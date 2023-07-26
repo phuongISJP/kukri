@@ -364,7 +364,6 @@ describe( 'ReportService Test', () => {
         const campaignIds = "1";
         const locale = 'en';
         const excelFileName = 'excelFileName';
-        const customerTypes = 'existing';
         let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignIds, invoiceNo );
         conditions.selectedPeriodBase = periodBase.conversionDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
@@ -375,11 +374,11 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( Observable.of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, campaignIds, customerTypes,zoneId, locale, excelFileName );
+        underTest.exportConversionReportData( siteId, conditions, campaignIds,zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&campaignIds=1&locale=en&customerTypes=existing&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&campaignIds=1&locale=en&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -393,7 +392,6 @@ describe( 'ReportService Test', () => {
         const campaignIds = "1";
         const locale = 'en';
         const excelFileName = 'excelFileName';
-        const customerTypes = 'existing';
         let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignIds, invoiceNo );
         conditions.selectedPeriodBase = periodBase.paidDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-19', siteId, conditions.selectedPeriodBase, locale );
@@ -404,11 +402,11 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, campaignIds, customerTypes, zoneId, locale, excelFileName );
+        underTest.exportConversionReportData( siteId, conditions, campaignIds, zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&customerTypes=existing&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -421,7 +419,6 @@ describe( 'ReportService Test', () => {
         const campaignId = null;
         const locale = 'en';
         const excelFileName = 'excelFileName';
-        const customerTypes = 'existing';
         let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
         conditions.selectedPeriodBase = periodBase.paidDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
@@ -432,11 +429,11 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, null, customerTypes, zoneId, locale, excelFileName );
+        underTest.exportConversionReportData( siteId, conditions, null, zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=null&locale=en&customerTypes=existing&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=null&locale=en&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -461,11 +458,11 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, campaignIds, customerTypes, zoneId, locale, excelFileName );
+        underTest.exportConversionReportData( siteId, conditions, campaignIds, zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&customerTypes=existing&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
