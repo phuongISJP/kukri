@@ -222,7 +222,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     onScroll() {
         let currentScrollPosition: number = this.viewportScroller.getScrollPosition()[1] + window.innerHeight;
         let pageHeight: number = document.getElementsByTagName( 'body' )[0].scrollHeight;
-        console.log('selectedTabName', this.selectedTabName)
         if ( this.isCampaignStillAvailable() && this.isScrolledToBottom( currentScrollPosition, pageHeight ) && !this.isFetchingMoreCampaigns ) {
             this.isFetchingMoreCampaigns = true;
             this.loadCampaigns();
