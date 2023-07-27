@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import {
   ConversionProduct,
   ConversionReport,
@@ -10,25 +10,27 @@ import {
 import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
 import { ConversionDetailsComponent } from '../conversion-details/conversion-details.component';
 import { MatDialog } from '@angular/material';
+import { first } from "rxjs/operators";
 
 @Component({
   selector: 'app-campaign-conversion',
   templateUrl: './campaign-conversion.component.html',
   styleUrls: ['./campaign-conversion.component.scss']
 })
-export class CampaignConversionComponent extends BasePaginationComponent<ConversionReport> implements OnInit {
+export class CampaignConversionComponent extends BasePaginationComponent<ConversionReport> implements OnInit, AfterViewInit {
+  @ViewChild('tableReport', {static:false}) tableReport : ElementRef
+  @Input() conditions: ConversionReportConditions = new ConversionReportConditions();
+  @Output() backPage = new EventEmitter();
+  @Input() customerType: string;
   @Input() campaignId: number;
   isLoading: boolean;
   isFailed: boolean;
   zoneId: string;
-  @Input() conditions: ConversionReportConditions = new ConversionReportConditions();
   currentPage: number;
-  @Input() customerType: string;
+  campaignName: string;
 
-  @Output() backPage = new EventEmitter();
   campaignSummaryPage: number;
   campaignSummaryPageSize: number;
-   @ViewChild('tableReport', {static:false}) tableReport : ElementRef
 
   constructor(
     private countryService: CountryService,
@@ -41,6 +43,11 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   ngOnInit() {
     this.loadZoneId();
     this.setPage(1);
+    this.reportService.campaignDetail$.pipe(first()).subscribe(campaignDetails => {
+        if (campaignDetails) {
+            this.campaignName = campaignDetails.campaignName;
+        }
+    });
   }
 
   ngAfterViewInit() {
@@ -58,10 +65,12 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
 
   setCurrentPageData() {
     this.isLoading = true;
-    this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.campaignId,
-      this.customerType).subscribe((conversionReportDetails: ConversionReport[]) => {
-        this.data = conversionReportDetails;
-        this.allItemsCount = this.data.length;
+    this.conditions.page = this.currentPage;
+    this.conditions.limit = this.selectedPageSize.value as number;
+    this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.campaignId
+      ).subscribe(conversionReportDetails => {
+        this.data = conversionReportDetails.content;
+        this.allItemsCount = conversionReportDetails.totalItems;
         this.isLoading = false;
         this.setPagination();
       }, error => {

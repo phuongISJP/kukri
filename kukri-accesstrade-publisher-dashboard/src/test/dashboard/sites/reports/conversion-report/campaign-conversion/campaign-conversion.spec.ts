@@ -1,19 +1,13 @@
-import {
-    inject,
-    TestBed
-} from "@angular/core/testing";
-import {  of } from "rxjs";
+import { inject, TestBed } from "@angular/core/testing";
+import { of } from "rxjs";
 import { MatDialog } from "@angular/material";
+import { ConversionProduct, ConversionReport, CountryService, ReportService, SiteService } from "src/app";
 import {
-    ActivatedRoute
-} from "@angular/router";
+    CampaignConversionComponent
+} from "src/app/dashboard/sites/reports/conversion-report/campaign-conversion/campaign-conversion.component";
 import {
-    ConversionReport,
-    CountryService,
-    ReportService,
-    SiteService
-} from "src/app";
-import { CampaignConversionComponent } from "src/app/dashboard/sites/reports/conversion-report/campaign-conversion/campaign-conversion.component";
+    ConversionDetailsComponent
+} from "../../../../../../app/dashboard/sites/reports/conversion-report/conversion-details/conversion-details.component";
 
 class MockReportService {
 
@@ -22,6 +16,7 @@ class MockReportService {
 
     getConversionProducts() {
     }
+    campaignDetail$ = of({});
 }
 
 class MockCountryService {
@@ -71,37 +66,66 @@ describe('Test CampaignConversionComponent: ', () => {
         // given
         spyOn(underTest, 'loadZoneId').and.stub();
         spyOn(underTest, 'setPage').and.stub();
+        spyOn(mockReportService.campaignDetail$, 'subscribe').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect(mockReportService.campaignDetail$.subscribe).toHaveBeenCalled();
         expect(underTest.loadZoneId).toHaveBeenCalled();
         expect(underTest.setPage).toHaveBeenCalled();
     });
 
     it('Method setCurrentPageData SHOULD set correct campaign conversion reports and call method setPagination WHEN get conversions report successfully', () => {
         // given
+        underTest.isLoading = true;
+        const siteId: number = 123;
         const conversion1: ConversionReport = createConversion(123);
         const conversion2: ConversionReport = createConversion(412);
-        const expected = [conversion1, conversion2];
+        const expected = {
+            content: [conversion1, conversion2],
+            totalItems: 2
+        };
         const conversionCount: number = 2;
 
         spyOn(mockReportService, 'getConversionReportDetails').and.returnValue(of(expected));
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
         spyOn(underTest, 'setPagination').and.stub();
-        spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
 
         // when
         underTest.setCurrentPageData();
 
         // then
-        expect(underTest.data).toBe(expected);
+        expect(underTest.data).toEqual(expected.content);
         expect(underTest.allItemsCount).toBe(conversionCount);
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.setPagination).toHaveBeenCalled();
     });
 
-        
+    it('Method showConversionDetails SHOULD open the ConversionDetailsComponent dialog with correct data', () => {
+        const mockCampaignName = 'Sample Campaign';
+        const mockConversionReport = createConversion(123);
+
+        const mockConversionProducts: ConversionProduct[] = [
+            new ConversionProduct(),
+            new ConversionProduct(),
+        ];
+
+        spyOn(mockReportService, 'getConversionProducts').and.returnValue(of(mockConversionProducts));
+        spyOn(mockDialog, 'open').and.stub();
+
+        underTest.showConversionDetails(mockCampaignName, mockConversionReport);
+
+        expect(mockDialog.open).toHaveBeenCalledWith(ConversionDetailsComponent, {
+            data: {
+                campaignName: mockCampaignName,
+                transactionId: mockConversionReport.verificationId,
+                conversionProducts: mockConversionProducts,
+            },
+        });
+    });
+
     function createConversion(reward: number): ConversionReport {
         let conversion: ConversionReport = new ConversionReport();
         conversion.reward = reward;

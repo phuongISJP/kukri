@@ -4,12 +4,12 @@
             <ngx-loading [show]="isLoading" ></ngx-loading>
         </div>
     </ng-container>
-    <div *ngIf="data"class="conversion-report panel background mb20 table-responsive" >
+    <div *ngIf="data" class="conversion-report panel background mb20 table-responsive" >
         <div class="panel-heading" #tableReport>
             <a (click)="back()" class="back-btn mr-2">
                 <i class=" arrow fa fa-arrow-left"></i>
             </a>
-            <span>Perfect Beauty - Solusi Produk Kecantikan Online Terlengkap di Indonesia</span>
+            <span>{{campaignName}}</span>
         </div>
         <ng-container>
             <div *ngIf="isLoading" class="loading">
@@ -34,7 +34,7 @@
                         <ng-container *ngFor="let conversionReport of data; let conversionReportIndex = index">
                             <tr>
                                 <td class="text-left"><a href="javascript:void(0);"
-                                        (click)="showConversionDetails('Perfect Beauty - Solusi Produk Kecantikan Online Terlengkap di Indonesia ', conversionReport)">{{conversionReport.verificationId}}</a>
+                                        (click)="showConversionDetails(campaignName, conversionReport)">{{conversionReport.verificationId}}</a>
                                 </td>
                                 <td class="text-left">{{conversionReport.customerType}}</td>
                                 <td class="text-left">{{conversionReport.clickTime}}</td>

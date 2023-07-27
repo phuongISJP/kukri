@@ -9,6 +9,8 @@ export class ConversionReportConditions {
     public selectedCampaignIds: string;
     public selectedCampaignNames: string[];
     public invoiceNumber: string;
+    public page: number;
+    public limit: number;
 
     constructor( fromDate?: string, toDate?: string ) {
         this.fromDate = fromDate;

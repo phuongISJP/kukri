@@ -29,7 +29,7 @@
                 <ng-container *ngIf="currentPageData && currentPageData.length > 0">
                     <tbody>
                     <ng-container *ngFor="let campaignSummary of currentPageData; let conversionIndex = index">
-                        <tr class="clickable" (click)="redirectTo(campaignSummary.campaignId, campaignSummary.customerType)">
+                        <tr class="clickable" (click)="redirectTo(campaignSummary.campaignId, campaignSummary.customerType, campaignSummary.campaignName)">
                         <td class="text-left">
                             <mat-checkbox [(ngModel)]="campaignSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
                             </mat-checkbox>

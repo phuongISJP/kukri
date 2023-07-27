@@ -23,13 +23,13 @@ import { BasePaginationComponent } from 'src/app/shared/components/base-paginati
 export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSummary> implements OnInit{
   @Input() conditions: ConversionReportConditions;
   @Input() isDefaultResult: boolean;
-  currentPageData: CampaignSummary[];
   @Output() onChangeSummaryCount = new EventEmitter<any>();
+  @Output() onDetails = new EventEmitter<any>();
+  currentPageData: CampaignSummary[];
   isPostbackEnabled: boolean = false;
   isLoading: boolean;
   isFailed: boolean;
   zoneId: string;
-  @Output() onDetails = new EventEmitter<any>();
   constructor(private reportService: ReportService,
     private siteService: SiteService,
     private countryService: CountryService,
@@ -49,6 +49,8 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
 
   setCurrentPageData() {
     this.isLoading = true;
+    this.conditions.page = this.currentPage;
+    this.conditions.limit = this.selectedPageSize.value as number;
     this.reportService.getConversionCampaignSummaryReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.currentPage, this.currentPageSize).subscribe(
       (conversionReportDetails: ConversionReportDetails) => {
         localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
@@ -105,7 +107,8 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
       })
   }
 
-  redirectTo(campaignId: number, customerType: string) {
+  redirectTo(campaignId: number, customerType: string, campaignName: string) {
+    this.reportService.setCampaignDetail({campaignId, customerType, campaignName})
     this.onDetails.emit({ campaignId, customerType });
   }
 }

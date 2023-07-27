@@ -15,3 +15,12 @@ export class CampaignSummary {
     public conversionCount: number;
     public conversionReports: ConversionReport[] = [];
 }
+
+export class CampaignDetails {
+    constructor(
+        public campaignId: number,
+        public campaignName: string,
+        public customerType: string,
+    ) {
+    }
+}
