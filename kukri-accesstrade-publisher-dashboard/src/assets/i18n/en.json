@@ -291,6 +291,7 @@
   "OPT_9": "opt_9",
   "OPT_10": "opt_10",
   "All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.": "All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.",
+  "Customize Data": "Customize Data",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Postback Settings",

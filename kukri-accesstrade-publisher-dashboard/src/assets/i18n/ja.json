@@ -319,7 +319,7 @@
   "OPT_9": "opt_9",
   "OPT_10": "opt_10",
   "All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.": "すべてのカスタムサブIDは同じ名前と値でポストバックから送信されます。 カスタムサブIDのために、追加でポストバックを設定する必要がありません。",
-
+  "Customize Data": "Customize Data",
   "__UPDATE SUB IDS__": "update-sub-ids.component.html",
   "Name is required": "名前は必須です。",
   "Value is required": "値は必須です。",

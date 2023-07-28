@@ -343,7 +343,6 @@ describe( 'UpdatePostbackComponent Test', () => {
             new PostbackParameter( 'OPT2', 'opt2', 'SUB_ID_OPT' ),
             new PostbackParameter( 'OPT1', 'opt1', 'SUB_ID_OPT' )
         ];
-        spyOn( underTest, 'translatePostbackParameter').and.stub();
         spyOn( underTest.conversionDataTypesForSelector, 'sort' ).and.stub();
         spyOn( underTest.utmSubIds, 'sort' ).and.stub();
         spyOn( underTest.targetSubIds, 'sort' ).and.stub();
@@ -353,7 +352,6 @@ describe( 'UpdatePostbackComponent Test', () => {
         underTest.sortPostbackParameterSelector();
 
         // then
-        expect( underTest.translatePostbackParameter ).toHaveBeenCalledTimes( 4 );
         expect( underTest.conversionDataTypesForSelector.sort ).toHaveBeenCalledWith( underTest.sortCore);
         expect( underTest.utmSubIds.sort ).toHaveBeenCalledWith( underTest.sortCore );
         expect( underTest.targetSubIds.sort ).toHaveBeenCalledWith( underTest.sortCore );

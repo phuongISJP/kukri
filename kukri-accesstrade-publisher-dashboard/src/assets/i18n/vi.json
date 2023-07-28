@@ -292,6 +292,7 @@
   "OPT_9": "opt_9",
   "OPT_10": "opt_10",
   "All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.": "Tất cả Custom Sub IDs sẽ được gửi tự động cho bạn thông qua postback với cùng tên và giá trị. Không có cài đặt postpack bổ sung nào cần thiết cho Custom Sub IDs.",
+  "Customize Data": "Dữ liệu tuỳ chỉnh",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Cấu hình của Postback",

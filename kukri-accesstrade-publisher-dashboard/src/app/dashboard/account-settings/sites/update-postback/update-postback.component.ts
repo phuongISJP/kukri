@@ -5,7 +5,7 @@ import {
     customSubIdMessage,
     Item,
     ItemGroup,
-    LocalizationService,
+    LocalizationService, optionalSubIdMessage,
     Postback,
     PostbackParameter,
     postbackParameterTypeName,
@@ -76,6 +76,7 @@ export class UpdatePostbackComponent implements OnInit {
     postbackUrl: string;
     postbackParameters: PostbackParameter[];
     customSubIdMessage: string;
+    optionSubIdMessage: string = optionalSubIdMessage;
 
     parameterTypesForSelector: ItemGroup[] = [];
     selectedParameterType: ItemGroup = new ItemGroup();
@@ -107,6 +108,7 @@ export class UpdatePostbackComponent implements OnInit {
             this.generatePostbackUrl();
         } );
         this.postbackParametersControl.valueChanges.subscribe( value => this.handlePostbackParametersWhenChanges( value ) );
+        this.updatePostbackOnLanguageChange();
     }
 
     handlePostbackParametersWhenChanges( value: PostbackParameter[] ) {
@@ -202,7 +204,6 @@ export class UpdatePostbackComponent implements OnInit {
                         this.postback.basePostbackUrl
                     );
                     this.isLoading = false;
-                    this.updatePostbackOnLanguageChange();
                     this.basePostbackUrlControl.setValue( this.postback.basePostbackUrl );
                     this.updatePostbackParameter();
                 },
@@ -254,7 +255,6 @@ export class UpdatePostbackComponent implements OnInit {
     updatePostbackOnLanguageChange() {
         this.translateService.onLangChange.subscribe( () => {
             this.generatePostbackUrl();
-            this.updatePostbackParameter();
             this.sortPostbackParameterSelector();
         } );
     }
@@ -364,11 +364,18 @@ export class UpdatePostbackComponent implements OnInit {
             name: new FormControl( subId.name, Validators.required ),
             value: new FormControl( subId.value, Validators.required ),
         } ) );
+        const postbackParameter = this.postbackParametersControl.value;
+        this.sortingParametersByType( postbackParameter );
+        this.postbackParametersControl.setValue( postbackParameter );
         this.tempParameters.push( {
             type: postbackParameterTypeName.fixed,
             name: subId.name,
             value: subId.value
         } );
+        this.sortingParametersByType( this.tempParameters );
+        setTimeout( () => {
+            this.groupParametersByType();
+        }, 0 );
         this.customSubIdInputControl.reset();
     }
 
@@ -387,17 +394,9 @@ export class UpdatePostbackComponent implements OnInit {
         } );
     }
 
-    translatePostbackParameterSelectorName() {
-        this.translatePostbackParameter( this.conversionDataTypesForSelector );
-        this.translatePostbackParameter( this.utmSubIds );
-        this.translatePostbackParameter( this.targetSubIds );
-        this.translatePostbackParameter( this.optSubIds );
-    }
-
     sortCore = ( a: PostbackParameter, b: PostbackParameter ) => a.name.toUpperCase().localeCompare( b.name.toUpperCase() );
 
     sortPostbackParameterSelector() {
-        this.translatePostbackParameterSelectorName();
         this.conversionDataTypesForSelector.sort( this.sortCore );
         this.utmSubIds.sort( this.sortCore );
         this.targetSubIds.sort( this.sortCore );

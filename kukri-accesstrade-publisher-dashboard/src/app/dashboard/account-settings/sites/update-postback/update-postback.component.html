@@ -39,7 +39,7 @@
                                    (click)="addCustomSubId()"></i>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="row tabs">
                             <label class="text-left">{{"Parameters" | uppercase | translate}}</label>
                             <mat-tab-group dynamicHeight animationDuration="0">
                                 <mat-tab class="tab-element"
@@ -49,9 +49,8 @@
                                             <div *ngFor="let item of conversionDataInputControl.controls, index as i"
                                                  class="d-flex pdt15"
                                                  formGroupName="{{i}}">
-                                                <label class="w30 text-left mt10" data-toggle="tooltip"
-                                                       [title]="item.value.value">
-                                                    {{item.value.value | curlyCracket}}
+                                                <label class="w30 text-left mt10" data-toggle="tooltip">
+                                                    {{item.value.value | translate | curlyCracket }}
                                                 </label>
                                                 <div class="input-area w70">
                                                     <input appOnlyAlphabetNumber formControlName="name" type="text"
@@ -76,7 +75,7 @@
                                                  formGroupName="{{i}}">
                                                 <label class="w30 text-left mt10" data-toggle="tooltip"
                                                        [title]="item.value.value">
-                                                    {{item.value.value | curlyCracket}}
+                                                    {{item.value.value | translate | curlyCracket }}
                                                 </label>
                                                 <div class="input-area w70">
                                                     <input appOnlyAlphabetNumber formControlName="name" type="text"
@@ -101,7 +100,7 @@
                                                  formGroupName="{{i}}">
                                                 <label class="w30 text-left mt10" data-toggle="tooltip"
                                                        [title]="item.value.value">
-                                                    {{item.value.value | curlyCracket}}
+                                                    {{item.value.value | translate | curlyCracket }}
                                                 </label>
                                                 <div class="input-area w70">
                                                     <input appOnlyAlphabetNumber formControlName="name" type="text"
@@ -126,7 +125,7 @@
                                                  formGroupName="{{i}}">
                                                 <label class="w30 text-left mt10" data-toggle="tooltip"
                                                        [title]="item.value.value">
-                                                    {{item.value.value | curlyCracket}}
+                                                    {{item.value.value | translate | curlyCracket }}
                                                 </label>
                                                 <div class="input-area w70">
                                                     <input appOnlyAlphabetNumber formControlName="name" type="text"
@@ -143,6 +142,13 @@
                                         </div>
                                     </ng-template>
                                 </mat-tab>
+                                <mat-tab [label]="postbackParameterTypeName.custom | translate">
+                                    <ng-template matTabContent>
+                                        <div class="sub-id-tabs" formArrayName="optSubIdInput">
+                                            <p class="text-info">{{customSubIdMessage | translate}}</p>
+                                        </div>
+                                    </ng-template>
+                                </mat-tab>
                             </mat-tab-group>
                         </div>
                         <div class="row form-group mt20">
@@ -150,7 +156,7 @@
                             <div class="control-label d-flex align-items-center">
                                 <mat-checkbox [checked]="postback.postbackWhenConversionApproved" color="primary"
                                               formControlName="postbackWhenConversionApproved"><span
-                                        class="text-wrap text-light">{{"Send postback again if conversion status or any other conversion data is updated." | translate}}</span>
+                                        class="text-wrap text-light">{{ optionSubIdMessage | translate}}</span>
                                 </mat-checkbox>
                             </div>
                         </div>
@@ -181,10 +187,10 @@
                                         <div id="{{item.value.type + '_' + i}}">
                                             <label *ngIf="item.value.type !== postbackParameterTypeName.fixed"
                                                    class="control-label mt20"
-                                                   style="font-weight: 400">{{item.value.type | translate | uppercase}}</label>
+                                                   style="font-weight: 400">{{item.value.type | translate}}</label>
                                             <label *ngIf="item.value.type === postbackParameterTypeName.fixed"
                                                    class="control-label mt20"
-                                                   style="font-weight: 400">{{'Customize Data' | translate | uppercase}}</label>
+                                                   style="font-weight: 400">{{'Customize Data' | translate }}</label>
                                             <div class="sub-id-table-header">
                                                 <div class="w30 text-left mr10 text-bold">
                                                     {{'Data' | translate}}
@@ -197,11 +203,15 @@
                                         <div formGroupName="{{i}}" class="d-flex pdt15">
                                             <label *ngIf="item.value.type !== postbackParameterTypeName.fixed"
                                                    class="w30 text-left mr10 mt10">
-                                                {{item.value.value | curlyCracket}}
+                                                {{item.value.value | translate | curlyCracket}}
                                             </label>
-                                            <input placeholder="Value"
-                                                   *ngIf="item.value.type === postbackParameterTypeName.fixed"
-                                                   formControlName="value" class="w30 mr10 form-control">
+                                            <div *ngIf="item.value.type === postbackParameterTypeName.fixed" class="w30 mr10">
+                                                <input placeholder="Value"
+                                                       formControlName="value" class="w100 form-control">
+                                                <mat-error *ngIf="item.get('value').hasError('required')">
+                                                    {{REQUIRED_ERROR_MESSAGE | translate}}
+                                                </mat-error>
+                                            </div>
                                             <div class="input-name w70 d-flex mr10 justify-content-end">
                                                 <div class="w100">
                                                     <input appOnlyAlphabetNumber formControlName="name" type="text"
@@ -212,9 +222,6 @@
                                                     </mat-error>
                                                     <mat-error
                                                             *ngIf="postbackParametersControl.controls[i].get('name').hasError('onlyAlphabetNumber')">{{CHARACTER_ERROR_MESSAGE | translate}}
-                                                    </mat-error>
-                                                    <mat-error *ngIf="item.get('value').hasError('required')">
-                                                        {{REQUIRED_ERROR_MESSAGE | translate}}
                                                     </mat-error>
                                                     <mat-error
                                                             *ngIf="postbackParametersControl.controls[i].get('name').hasError('duplicate')">
