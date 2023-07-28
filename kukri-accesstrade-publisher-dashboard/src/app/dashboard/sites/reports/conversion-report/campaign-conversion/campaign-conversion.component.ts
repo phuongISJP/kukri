@@ -66,7 +66,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   setCurrentPageData() {
     this.isLoading = true;
     this.conditions.page = this.currentPage;
-    this.conditions.limit = this.selectedPageSize.value as number;
+    this.conditions.limit = this.selectedPageSize;
     this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.campaignId
       ).subscribe(conversionReportDetails => {
         this.data = conversionReportDetails.content;
@@ -90,6 +90,11 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
           }
         });
       })
+  }
+
+  pageChanged($event) {
+    this.conditions.page = $event;
+    this.setPage($event);
   }
 
   loadZoneId() {

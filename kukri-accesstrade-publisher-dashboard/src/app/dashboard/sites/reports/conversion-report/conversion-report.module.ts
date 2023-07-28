@@ -1,7 +1,15 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ConversionReportComponent } from './conversion-report.component';
-import { SingleAutocompleteModule, BaseModule, DateRangePickerModule, PipesModule, SingleSelectorModule, MultiSelectorModule } from '../../../../shared/modules';
+import {
+    SingleAutocompleteModule,
+    BaseModule,
+    DateRangePickerModule,
+    PipesModule,
+    SingleSelectorModule,
+    MultiSelectorModule,
+    AtPaginationModule
+} from '../../../../shared/modules';
 import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
 import { MatCheckboxModule, MatDialogModule } from '@angular/material';
 import { ConversionDetailsComponent } from './conversion-details/conversion-details.component';
@@ -27,7 +35,8 @@ import { NgxLoadingModule } from 'ngx-loading';
         RouterModule,
         CampaignSummaryModule,
         BrowserModule,
-        NgxLoadingModule
+        NgxLoadingModule,
+        AtPaginationModule
     ],
     entryComponents: [ConversionDetailsComponent],
     declarations: [ConversionReportComponent, ConversionDetailsComponent, CampaignConversionComponent],

@@ -1,16 +1,16 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import {
+  apiParamValueSeparator,
   CampaignSummary,
   ConversionReportConditions,
   ConversionReportDetails,
   CountryService,
-  ItemGroup,
-  LocalizationService,
-  ReportService, SiteService,
-  apiParamValueSeparator,
   exportFileLocalizationNames,
+  LocalizationService,
   localStorageName,
-  periodExportLocalizationNames
+  periodExportLocalizationNames,
+  ReportService,
+  SiteService
 } from 'src/app/shared';
 import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
 
@@ -49,8 +49,6 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
 
   setCurrentPageData() {
     this.isLoading = true;
-    this.conditions.page = this.currentPage;
-    this.conditions.limit = this.selectedPageSize.value as number;
     this.reportService.getConversionCampaignSummaryReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.currentPage, this.currentPageSize).subscribe(
       (conversionReportDetails: ConversionReportDetails) => {
         localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
@@ -67,6 +65,11 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
         this.isLoading = false;
       }
     );
+  }
+
+  pageChanged($event) {
+    this.conditions.page = $event;
+    this.setPage($event);
   }
 
   exportConversionReportDataToCSV() {
@@ -89,12 +92,6 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
               this.isFailed = true;
             })
       });
-  }
-
-  onPageSizeChanged(selectedPageSize: ItemGroup) {
-    this.selectedPageSize = selectedPageSize;
-    let pageSize = this.selectedPageSize.value as number;
-    this.setTablePageSize(pageSize);
   }
 
   loadZoneId() {

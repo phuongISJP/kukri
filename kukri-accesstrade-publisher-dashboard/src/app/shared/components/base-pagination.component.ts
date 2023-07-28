@@ -10,17 +10,16 @@ export class BasePaginationComponent<T> {
     showFrom: number = 0;
     showTo: number = 0;
     pageSizes = pageSizes;
-    selectedPageSize: ItemGroup = this.pageSizes[0];
+    selectedPageSize: number
     isChecked: boolean = false;
     allItemsCount: number;
     allComplete: boolean = false;
 
     constructor() { }
 
-    onPageSizeChanged(selectedPageSize: ItemGroup) {
+    onPageSizeChanged(selectedPageSize: number) {
         this.selectedPageSize = selectedPageSize;
-        let pageSize = this.selectedPageSize.value as number;
-        this.setTablePageSize(pageSize);
+        this.setTablePageSize(selectedPageSize);
     }
 
     setTablePageSize(size: number): void {
@@ -41,7 +40,7 @@ export class BasePaginationComponent<T> {
     setCurrentPageData() { }
 
     setPagination() {
-        let pageSize = this.selectedPageSize.value as number;
+        let pageSize = this.selectedPageSize;
         this.showFrom = (this.currentPage - 1) * pageSize + 1;
         this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount : (this.showFrom + pageSize - 1);
         this.allComplete = false;
