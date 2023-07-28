@@ -3,29 +3,12 @@
     border: solid 1px #e0e0e0;
     border-radius: 2px;
 }
-
-
-
 .table-action {
     display: flex;
     justify-content: space-between;
     padding: 22px 22px 0px;
 }
 
-.show-option {
-    display: flex;
-    align-items: baseline;
-    font-weight: bold;
-    display: absolute;
-}
-
-.page-size-selector {
-    width: 75px;
-}
-
-.show-content {
-    width: 50%;
-}
 .report-bottom {
     max-width: 100%;
     display: flex;
@@ -34,30 +17,6 @@
     justify-content: space-between;
     padding: 0 22px;
     min-height: 200px;
-}
-
-.pagination {
-    display: flex;
-    justify-content: flex-end;
-    padding-top: 20px;
-}
-.show-content {
-    justify-content: flex-start;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.show-option {
-    margin-top: -20px;
-}
-
-.pagination-fix {
-    padding-top: 0;
-}
-
-.show-content,.pagination-content {
-    width: 50%;
 }
 
 .no-data {
