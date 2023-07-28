@@ -24,6 +24,7 @@ describe('Test BasePaginationComponent: ', () => {
         //given
         underTest.currentPage = 1;
         underTest.allItemsCount = 12;
+        underTest.selectedPageSize = 10;
 
         // when
         underTest.setPagination();
