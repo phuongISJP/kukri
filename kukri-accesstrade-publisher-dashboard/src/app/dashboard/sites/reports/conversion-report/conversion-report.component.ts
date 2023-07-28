@@ -187,7 +187,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     changeConversionStatusSelector() {
-        this.conditions.invoiceNumber = '';
         if (this.conditions.selectedPeriodBase == periodBase.conversionDate) {
             this.changeConversionStatusSelectorForConversionDate();
         } else if (this.conditions.selectedPeriodBase == periodBase.confirmationDate) {

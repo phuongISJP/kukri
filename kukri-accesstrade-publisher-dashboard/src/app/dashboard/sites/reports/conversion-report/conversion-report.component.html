@@ -33,14 +33,11 @@
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <input daterangepicker name="dateRangePicker" class="form-control" [disabled] = "isDisablePeriodAndCampaign" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" (blur)="refreshPickerRangeValue()" readonly="readonly" />
                         </div>
-                        <div *ngIf="!isDisablePeriodAndCampaign" class="col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
-                            <ng-select name="campaignName" (change)="onCampaignNameChanged($event)" [multiple]="true"
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
+                            <ng-select name="campaignName" (change)="onCampaignNameChanged($event)" [multiple]="true" [readonly]="isDisablePeriodAndCampaign"
                                 [placeholder]="campaignPlaceHolder | translate" [clearable]="false" class="multi-select-campaign">
                                 <ng-option *ngFor="let campaign of campaignsForSelector" [value]="campaign">{{campaign.name}}</ng-option>
                             </ng-select>
-                        </div>
-                        <div *ngIf="isDisablePeriodAndCampaign" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input type="text" class="form-control" disabled [placeholder]="campaignPlaceHolder | translate">
                         </div>
                         <div *ngIf="conditions.selectedPeriodBase != periodBase.paidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>

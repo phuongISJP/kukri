@@ -1034,7 +1034,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.conditions = new ConversionReportConditions( '', '' );
         mockActivatedRoute.queryParams = Observable.of( { invoiceId: 'ATTH202109-9' } );
         spyOn(underTest, 'setSelectedPeriodBaseToPaidDate').and.stub();
-        spyOn(underTest, 'changeConversionStatusSelector').and.stub();
+        spyOn(underTest, 'changeConversionStatusSelectorForPaidDate').and.stub();
+        spyOn(underTest, 'changeStatusToApproved').and.stub();
         spyOn(underTest, 'findDatePeriodsBy').and.stub();
 
         // when
@@ -1043,7 +1044,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect(underTest.conditions.invoiceNumber).toEqual('ATTH202109-9');
         expect(underTest.setSelectedPeriodBaseToPaidDate).toHaveBeenCalled();
-        expect(underTest.changeConversionStatusSelector).toHaveBeenCalled();
+        expect(underTest.changeConversionStatusSelectorForPaidDate).toHaveBeenCalled();
+        expect(underTest.changeStatusToApproved).toHaveBeenCalled();
         expect(underTest.findDatePeriodsBy).toHaveBeenCalledWith('ATTH202109-9');
     });
 
