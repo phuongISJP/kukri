@@ -216,7 +216,7 @@ u {
     padding-left: 6px;
 }
 
-.traffic-restriction-options {
+.traffic-restriction-options, .campaign-application-options {
     display: flex;
     align-items: center;
     padding-top: 4px
@@ -289,6 +289,9 @@ u {
         flex-wrap: wrap;
     }
     .categories-label {
+        padding: 20px 0px 0px 16px;
+    }
+    .campaign-application-label {
         padding: 20px 0px 0px 0px;
     }
     .campaign-description {

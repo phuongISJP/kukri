@@ -11,23 +11,25 @@
             <div class="details-sub-label text-font-bold">{{"Period" | translate}}</div>
             <div class="pd4 campaing-duration text-font-normal">{{campaign.startDate ? (campaign.startDate | date) : '' }} {{campaign.startDate || campaign.endDate ? '~' : '-' }} {{campaign.endDate ? (campaign.endDate | date) : '' }}</div>
           </div>
-          <div class="col-md-2 col-xs-6 pd0">
+          <div class="col-md-3 col-xs-6 pd0">
             <div class="campaign-details-lable-padding">
               <div class="details-sub-label text-font-bold">{{"Type" | translate}}</div>
               <div class="pd4 text-font-normal">{{campaign.type}}</div>
             </div>
           </div>
           <div class="col-md-3 col-xs-6 pd0">
-            <div class="details-sub-label text-font-bold ">{{'Application' | translate}}</div>
-            <div *ngFor="let campaignApplication of campaignApplications" class="traffic-restriction-options">
-              <button type="button"
-                class="btn ion btn-icon-circle icon {{campaignApplication.value | siteStatusIconClass}}"
-                title="{{campaignApplication.value}}"></button>
-              <div class="pl6">{{campaignApplication.name | translate}}</div>
+            <div class="campaign-application-label">
+              <div class="details-sub-label text-font-bold ">{{'Application' | translate}}</div>
+              <div *ngFor="let campaignApplication of campaignApplications" class="campaign-application-options">
+                <button type="button"
+                  class="btn ion btn-icon-circle icon {{campaignApplication.value | siteStatusIconClass}}"
+                  title="{{campaignApplication.value}}"></button>
+                <div class="pl6">{{campaignApplication.name | translate}}</div>
+              </div>
             </div>
           </div>
-          <div class="col-md-4 col-xs-6 pd0">
-            <div class="campaign-details-lable-padding categories-label">
+          <div class="col-md-3 col-xs-6 pd0">
+            <div class="categories-label">
               <div class="details-sub-label text-font-bold ">{{"Categories" | translate}}</div>
               <div  class="pd4">
                 <div *ngFor="let category of campaign.categories">
