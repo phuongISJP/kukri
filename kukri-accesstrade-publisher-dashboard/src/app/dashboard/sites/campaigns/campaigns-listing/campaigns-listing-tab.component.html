@@ -189,6 +189,7 @@
 </div>
 <div *ngIf="!isCampaignStillAvailable() && startIndex > loadMoreCampaignCount" class="pd15">
     {{"No more campaign to load!" | translate}}
+    <div *ngIf="deviceInfo.isMobile" class="mh-100px"></div>
 </div>
 <div *ngIf="!isLoading && (
     (totalCampaignCount == 0 && selectedTabName !== campaignTabName.recommended) ||
