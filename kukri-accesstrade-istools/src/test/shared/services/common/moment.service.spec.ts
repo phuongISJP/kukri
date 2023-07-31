@@ -430,10 +430,11 @@ describe('MomentService Test', () => {
     // given
     const date = '2022-06-01 00:00:00';
     const dateFormat = 'YYYY-MM-DD HH:mm:ss';
-    const expected = moment(date, dateFormat)
+    const expected = moment(date, dateFormat);
 
     // when
     const actual = underTest.getMomentDateStringFormat(date, dateFormat);
+
     // then
     expect(expected).toEqual(actual);
   });

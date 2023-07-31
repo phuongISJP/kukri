@@ -23,8 +23,8 @@
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="search-area">
                     <div>
-                        <button class="btn w100-xs download-all mg10" type="button" (click)="downloadReport()">{{"Download" | translate}}</button>
-                        <button class="btn btn-success w100-xs mg10" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
+                        <button class="btn w100-xs download-all mg10 m-xs-5" type="button" (click)="downloadReport()">{{"Download" | translate}}</button>
+                        <button class="btn btn-success w100-xs mg10 m-xs-5" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
                     </div>
                     <div class="row search-option">
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
@@ -34,7 +34,16 @@
                             <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" (blur)="refreshPickerRangeValue()" readonly="readonly" />
                         </div>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
-                            <multi-selector name="campaignName" [selectedItemGroup]="selectedCampaigns.slice()" [itemGroups]="campaignsForSelector" [maxItemNumber]="campaignsForSelector.length" (onItemChanged)="onCampaignNameChanged($event)" [placeHolder]="campaignPlaceHolder | translate"></multi-selector>
+                            <ng-select
+                                    name="campaignName"
+                                    (change)="onCampaignNameChanged($event)"
+                                    [multiple]="true"
+                                    [placeholder]="campaignPlaceHolder | translate"
+                                    [clearable]="false"
+                                    class="multi-select-campaign"
+                            >
+                                <ng-option *ngFor="let campaign of campaignsForSelector" [value]="campaign">{{campaign.name}}</ng-option>
+                            </ng-select>
                         </div>
                         <div *ngIf="conditions.selectedPeriodBase != periodBase.paidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
@@ -65,11 +74,8 @@
     <div *ngIf="isFailed" class="alert alert-danger no-data">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
     <div *ngIf="isDefaultResult || (currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
         <div *ngIf="currentPageData && currentPageData.length > 0" class="table-action">
-            <div class="show-option">
-                {{"Show" | translate}} <single-selector class="page-size-selector" name="pageSize" [selectedItem]="selectedPageSize" [itemGroups]="pageSizes" (onItemChanged)="onPageSizeChanged($event)"></single-selector> {{"entries" | translate}}
-            </div>
             <div class="download">
-                <button [disabled]="!isChecked" (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;{{"Download" | translate}}</button>
+                <button (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;{{"Download" | translate}}</button>
             </div>
         </div>
         <div class="panel-body table-responsive">
@@ -101,9 +107,9 @@
                         <td class="text-left">{{campaignSummary.campaignName}}</td>
                         <td class="text-left">{{campaignSummary.verificationIdCount}}</td>
                         <td class="text-left">{{campaignSummary.customerType}}</td>
-                        <td class="text-left">{{campaignSummary.clickTimeCount}}</td>
-                        <td class="text-left">{{campaignSummary.conversionTimeCount}}</td>
-                        <td class="text-left">{{campaignSummary.confirmationTimeCount}}</td>
+                        <td class="text-left"></td>
+                        <td class="text-left"></td>
+                        <td class="text-left"></td>
                         <td class="text-right">{{campaignSummary.totalReward | thousandsSeparator}}</td>
                         <td class="text-left"></td>
                         </tr>
@@ -124,21 +130,29 @@
                         </ng-container>
                     </ng-container>
                     </tbody>
-                    <tr class="report-bottom">
-                        <td colspan="3">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</td>
-                        <td colspan="6">
-                            <div class="pagination">
-                                <ng-pagination [totalItems]="allItemsCount"
-                                        [maxSize]="currentPageSize"
-                                        (pageChanged)="pageChanged($event)"
-                                        first-text="{{ 'firstText' | translate }}"
-                                        last-text="{{ 'lastText' | translate }}">
-                                </ng-pagination>
-                            </div>
-                        </td>
-                    </tr>
                 </ng-container>
             </table>
+        </div>
+        <div class="report-bottom" *ngIf="currentPageData && currentPageData.length > 0">
+            <div class="show-content">
+                <div class="show-option">
+                    {{"Show" | translate}}
+                    <single-selector class="page-size-selector" name="pageSize"
+                                     [selectedItem]="selectedPageSize" [itemGroups]="pageSizes"
+                                     (onItemChanged)="onPageSizeChanged($event)"></single-selector>
+                </div>
+                <p class="showing-text">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</p>
+            </div>
+            <div class="pagination-content">
+                <div class="pagination pagination-fix">
+                    <ng-pagination [totalItems]="allItemsCount"
+                                   [maxSize]="currentPageSize"
+                                   (pageChanged)="pageChanged($event)"
+                                   first-text="{{ 'First' | translate }}"
+                                   last-text="{{ 'Last' | translate }}">
+                    </ng-pagination>
+                </div>
+            </div>
         </div>
     </div>
 </div>

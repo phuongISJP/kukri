@@ -1,3 +1,6 @@
+.d-none {
+    display: none;
+}
 .copy-link {
     border: 1px solid #E0E0E0;
     background-color: #FFFFFF;
@@ -22,12 +25,6 @@
 .text-no-wrap {
     white-space : nowrap;
     overflow: hidden;
-}
-
-.link-header {
-    text-align: left;
-    font-weight: bold;
-    font-size: 14px;
 }
 
 .pd6 {
@@ -63,6 +60,10 @@ code {
 
 code:focus {
     animation: select 100ms step-end forwards;
+    color: #0b74c7;
+    outline: none;
+    font-weight: 400;
+    font-size: 14px;
 }
 
 .center-block {
@@ -70,13 +71,66 @@ code:focus {
     justify-content: center;
     align-items: center;
     text-align: center;
-    min-height: 100vh;
 }
 
 .modal-body {
     display: block;
     overflow: auto;
     max-height: 500px;
+}
+
+.link-container {
+    position: relative;
+    padding: 8px;
+    border: 1px solid #E0E0E0;
+    text-align: left;
+    left: 8px;
+    border-radius: 2px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.link-container .link {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-color: transparent;
+    color: #3F51B5;
+    font-size: 14px;
+}
+
+.link-container .sub-id-toggle {
+    border-left: 1px solid #E0E0E0;
+    padding-left: 8px;
+    line-height: 2;
+    white-space: nowrap;
+    color: #F29339;
+    font-weight: 400;
+}
+
+.link-container .sub-id-toggle:hover {
+    cursor: pointer;
+    color: #F29339;
+}
+
+.text-500 {
+    font-weight: 500;
+    font-family: 'Roboto', serif;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.affiliate-link-modal {
+    overflow: unset;
+    .modal-dialog {
+        max-width: 90%;
+        max-height: 90%;
+        overflow: auto;
+        .modal-body {
+            overflow: unset;
+        }
+    }
 }
 
 @keyframes select {to { -webkit-user-select:text;
@@ -102,4 +156,10 @@ code:focus {
     .pd0 {
         padding: 0;
     }
+}
+
+.disabled {
+    pointer-events: none;
+    cursor: default;
+    opacity: 0.6;
 }

@@ -20,7 +20,6 @@ import {
   CampaignsSearchComponent,
 } from "../../../../shared";
 import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
-import { forkJoin } from 'rxjs';
 
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
 
@@ -67,7 +66,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     recommendedCampaignsCount : number = 0;
     promiseLoadingButton: Promise<boolean> = Promise.resolve(false);
     searchComponent: CampaignsSearchComponent;
-
+    campaignTabName = campaignTabName;
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
@@ -96,7 +95,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     };
 
     countCampaignSummary() {
-        this.campaignService.countCampaignSummaries( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
+        this.campaignService.countCampaignSummary$
             .subscribe(
                 ( campaignCount: CampaignCount ) => {
                     this.totalCampaignCount = campaignCount[this.campaignType];
@@ -223,7 +222,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     onScroll() {
         let currentScrollPosition: number = this.viewportScroller.getScrollPosition()[1] + window.innerHeight;
         let pageHeight: number = document.getElementsByTagName( 'body' )[0].scrollHeight;
-
         if ( this.isCampaignStillAvailable() && this.isScrolledToBottom( currentScrollPosition, pageHeight ) && !this.isFetchingMoreCampaigns ) {
             this.isFetchingMoreCampaigns = true;
             this.loadCampaigns();
@@ -263,6 +261,14 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.router.navigate([], { relativeTo: this.route, queryParams: queryParams }).then(() => {
             this.searchComponent.campaignSearchCondition = new CampaignSearchCondition( this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries );
             this.searchComponent.ngOnInit();
+        });
+    }
+
+    removeDuplicateData(campaigns: Campaign[]): Campaign[] {
+        return campaigns.filter((campaign, index, self) => {
+            return index === self.findIndex((t) => (
+                t.id === campaign.id
+            ));
         });
     }
 }

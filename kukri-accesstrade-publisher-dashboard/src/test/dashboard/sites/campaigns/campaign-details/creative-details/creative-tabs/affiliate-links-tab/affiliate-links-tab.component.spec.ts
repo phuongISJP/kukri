@@ -1,17 +1,33 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { CreativeLinks } from 'src/app/shared/models';
+import { CreativeLinks, SubId } from 'src/app/shared/models';
 import { AffiliateLinksTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/creative-details/creative-tabs/affiliate-links-tab/affiliate-links-tab.component';
+import { LocalStorageService } from "../../../../../../../../app";
 
+class MockLocalStorageService {
+    setItem( key: string, value: string ) {
+    }
+
+    getStringItem( key: string ): string {
+        return '';
+    }
+}
 describe( 'AffiliateLinksTabComponent Test', () => {
     let underTest: AffiliateLinksTabComponent;
+    const mockLocalStorageService = new MockLocalStorageService();
 
     beforeEach( () => {
-        TestBed.configureTestingModule({});
+        TestBed.configureTestingModule({
+            providers: [
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+            ]
+        });
     } );
 
     beforeEach(
-        inject( [], () => {
-            underTest = new AffiliateLinksTabComponent();
+        inject( [LocalStorageService], ( localStorageService ) => {
+            underTest = new AffiliateLinksTabComponent(
+                localStorageService
+            );
         } )
     );
 
@@ -19,12 +35,16 @@ describe( 'AffiliateLinksTabComponent Test', () => {
         // given
         const creative: CreativeLinks = new CreativeLinks();
         underTest.creative = creative;
+        const subIdsString = '[{"name":"subId1","value":"subId1"}]';
+        spyOn( mockLocalStorageService, 'getStringItem' ).withArgs('subIds').and.returnValue( subIdsString );
         spyOn( underTest, 'createCustomCreative' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( 'subIds' );
+        expect( underTest.subIds).toEqual( JSON.parse( subIdsString ) );
         expect( underTest.createCustomCreative ).toHaveBeenCalledWith( creative );
     } );
 

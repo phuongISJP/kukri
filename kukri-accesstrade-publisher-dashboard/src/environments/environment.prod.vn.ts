@@ -23,4 +23,8 @@ export module env {
     export const localMetaTagDescription = "";
     export const globalMetaTagDescription = "";
     export const influencerDashboardUrl = "https://influencer.accesstrade.global";
+    export const shopBonusPageLink = "https://shop-bonus.accesstrade.global/autologin.php?secret="
+    export const isShopBonusEnabled: any = {
+        vn: false
+    };
 }

@@ -1,49 +1,26 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition, } from '../../models';
 import {
-    ADDITIONAL_SUB_ID,
-    defaultAcceptedLandingUrlsPattern,
-    reportColumnType,
-    siteSubIdLimit,
-    TAB_VALUE
-} from '../../constants';
-import {
-    AcceptedUrl,
-    AcceptedUrls,
-    AdditionalSubId,
-    CustomCreative,
-    CustomCreativeLinksSearchCondition,
-    Item,
-    ItemGroup,
-    SubId,
-    SubIdGroup
-} from '../../models';
-import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
-import {
-    CampaignService,
     CountryService,
     CreativeService,
-    DateRangePickerService,
-    FileService,
     GoogleChartsService,
-    LocalizationService,
+    LocalStorageService,
     MomentService,
-    PublisherAccountService,
-    ReportService,
     SiteService
 } from '../../services';
-import {DatePipe} from '@angular/common';
-import {
-    DateBasedReportComponent
-} from '../../../dashboard/sites/reports/date-based-report.component';
+import { CREATIVE_IDS_KEY } from '../../constants/custom-creative/custom-creative';
+import { Subscription } from "rxjs/Subscription";
+import { defaultPeriodForMonthlyReport } from "../../constants";
+import { ActivatedRoute, Router } from "@angular/router";
 
 @Component( {
     selector: 'app-custom-creative-links',
     templateUrl: './custom-creative-links.component.html',
-    styleUrls: ['./custom-creative-links.component.css']
+    styleUrls: ['./custom-creative-links.component.scss']
 } )
 
-export class CustomCreativeLinksComponent extends DateBasedReportComponent {
+export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
 
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
@@ -51,516 +28,112 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
 
     isLoading: boolean = false;
     siteId: number;
-    isCustomCreativeAvailable: boolean;
-    showSubIds: boolean = false;
+    isCustomCreativeAvailable: boolean = false;
 
     isSearchingConditionExpanded: boolean;
-    pickerRangeSwitch = false;
-    refreshPickerRangeCharacter = ' ';
-    isExpanded = new EventEmitter<boolean>();
-    pages: Array<number> = [15, 30, 60];
-    mobilePages: Array<number> = [10, 20, 40];
-
-    originalCreatives: ItemGroup[] = [];
-    selectedOriginalCreative: Item = new ItemGroup( "", undefined );
-
-    customCreatives: CustomCreative[] = [];
-    customCreativesFilter: CustomCreative[] = [];
-    groupedCustomCreatives: CustomCreative[][] = [];
-    conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition();
-
-    subIdTabSelected: number = 0;
-    subIds: SubId[] = [];
-    acceptedUrls: AcceptedUrls;
-    acceptedLandingUrlsPattern: string;
-    acceptedImageUrlsPattern: string;
-    utms: AdditionalSubId[] = [];
-    targets: AdditionalSubId[] = [];
-    opts: AdditionalSubId[] = [];
-    umtsTabLabel = ADDITIONAL_SUB_ID.UTM_SUB_ID_LABEL;
-    targetTabLabel = ADDITIONAL_SUB_ID.TARGET_SUB_ID_LABEL;
-    optTabLabel = ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL;
-    customTabLabel = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
-    selectedIndex: number = 0;
-    maxLengthErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
-    characterErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
-
     createdCustomCreative: CustomCreative = new CustomCreative();
     isDisplayCreatedCreative: boolean = false;
-    isUtmSubIdTabValid: boolean = true;
-    isTargetSubIdTabValid: boolean = true;
-    isOptSubIdTabValid: boolean = true;
-    isCustomSubIdTabValid: boolean = true;
     isMobileView: boolean;
     creativeBoxWidth: number;
 
-    allowedCreativeGroupPerPage: number;
-    isDisplayPagination: boolean = false;
-    creativeStartIndex: number = 1;
-    creativeEndIndex: number;
-    totalCreativeCount: number;
-    pageIndex: number = 1;
-    maximumCreativePerPage: number;
-    isVisibleAcceptedUrlFormat = false;
-    landingUrls: AcceptedUrl[] = [];
-    landingUrlsPlaceHolder: string = '';
-    imageUrlsPlaceHolder: string = '';
-    paginationMessage = 'PaginationMessage {}';
-    localizedPaginationMessage = '';
-    itemPerGroup: number;
-    isNoData = true;
     isShowingSearch = false;
-
+    customCreativeSubscription: Subscription;
+    lastedCreativeIds: any[] = [];
+    totalItems: number;
+    customCreatives: CustomCreative[];
+    conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition();
+    fromDate: string;
+    toDate: string;
+    zoneId: string;
     constructor(
         protected creativeService: CreativeService,
         protected googleChartsService: GoogleChartsService,
-        protected localizationService: LocalizationService,
         protected siteService: SiteService,
-        private translate: TranslateService,
-        private datePipe: DatePipe,
-        campaignService: CampaignService,
-        dateRangePickerService: DateRangePickerService,
-        momentService: MomentService,
-        reportService: ReportService,
-        fileService: FileService,
-        countryService: CountryService,
-        publisherAccountService: PublisherAccountService
+        protected translate: TranslateService,
+        protected momentService: MomentService,
+        protected countryService: CountryService,
+        public localStorageService: LocalStorageService,
+        private router: Router,
+        private activatedRoute: ActivatedRoute
     ) {
-        super(creativeService, siteService, campaignService, dateRangePickerService,
-            momentService, googleChartsService, reportService, localizationService,
-            fileService, countryService, publisherAccountService);
     }
 
     ngOnInit() {
-        this.isLoading = true;
+        this.initConditions();
+        this.getIdFromStorage();
         this.siteId = this.siteService.getCurrentSiteId();
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
-
-        if (!this.isCustomCreativeAvailable) {
-            this.creativeService.listOriginalCreatives(this.siteId, this.campaignId)
-                .subscribe((originalCreatives: OriginalCreativeDetails[]) => {
-                this.originalCreatives = originalCreatives
-                    .map(originalCreative => new ItemGroup(originalCreative.name, originalCreative.landingUrl));
-                if (this.newCustomCreative.isQuickLink) {
-                    this.selectedOriginalCreative = this.originalCreatives[0];
-                } else {
-                    const selectedOriginalCreative = this.newCustomCreative.selectedOriginalCreative;
-                    if ( selectedOriginalCreative ) {
-                        this.selectedOriginalCreative = selectedOriginalCreative;
-                    }
-                }
-            });
-        }
-
-        this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
-            .flatMap( ( customCreatives: CustomCreative[] ) => {
-                this.customCreatives = customCreatives;
-                this.conditions.fromDate = this.getSortedDates(this.customCreatives)[0];
-                this.totalCreativeCount = this.customCreatives.length;
-                this.isNoData = this.totalCreativeCount === 0;
-                this.isShowingSearch = !this.isNoData;
-                this.setGroupedCustomCreatives(this.customCreatives, 15, 10);
-                return this.creativeService.getCustomCreativeAcceptedUrls( this.siteId, this.campaignId );
-            } ).flatMap( ( acceptedUrls: AcceptedUrls ) => {
-                this.acceptedUrls = acceptedUrls;
-                const acceptedLandingUrlsPatterns: string[] = [];
-                const acceptedImageUrlsPatterns: string[] = [];
-                this.acceptedUrls.landingUrls.forEach(item => acceptedLandingUrlsPatterns.push(item.validationValue));
-                this.acceptedUrls.imageUrls.forEach(item => acceptedImageUrlsPatterns.push(item.validationValue));
-                this.landingUrlsPlaceHolder = this.acceptedUrls.landingUrls.map(item => item.displayValue).join(', ');
-                this.imageUrlsPlaceHolder = this.acceptedUrls.imageUrls.map(item => item.displayValue).join(', ');
-                this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join( '|' );
-                this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join( '|' );
-                if ( !this.acceptedLandingUrlsPattern.trim() ) {
-                    this.acceptedLandingUrlsPattern = defaultAcceptedLandingUrlsPattern;
-                }
-                if ( !this.acceptedImageUrlsPattern.trim() ) {
-                    this.acceptedImageUrlsPattern = defaultAcceptedLandingUrlsPattern;
-                }
-                return this.siteService.listSubIds( this.siteId );
-            } ).subscribe( ( subIdGroup: SubIdGroup ) => {
-                for ( let i = 0; i < siteSubIdLimit; i++ ) {
-                    if ( subIdGroup.subIds[i] ) {
-                        this.subIds.push( subIdGroup.subIds[i] );
-                    } else {
-                        this.subIds.push( new SubId() );
-                    }
-                }
-                this.initConditions();
-                this.setRangePicker();
-                this.setDefaultLabelCustomSubIds();
-                this.updateOnLanguageChange();
-                this.isLoading = false;
-            },
-            error => {
-                this.isLoading = false;
-            });
-        this.generateSubIdAdditional();
+        this.isMobileView ? this.conditions.limit = 10 : this.conditions.limit = 15;
+        this.refreshCustomCreatives( this.campaignId );
     }
 
-    setGroupedCustomCreatives(customCreatives: CustomCreative[],
-                              maximumCreativePerPage: number,
-                              maximumCreativePerPageForMobile: number) {
-        if ( this.isMobileView ) {
-            this.groupedCustomCreatives = this.createGroup( customCreatives, 2 );
-            this.updatePaginationDetails(maximumCreativePerPageForMobile);
-        } else {
-            this.groupedCustomCreatives = this.createGroup( customCreatives, 3 );
-            this.updatePaginationDetails(maximumCreativePerPage);
+    ngOnDestroy() {
+        if ( this.customCreativeSubscription ) {
+            this.customCreativeSubscription.unsubscribe();
         }
     }
 
-    updatePaginationDetails( maximumCreativePerPage: number ): void {
-        this.maximumCreativePerPage = maximumCreativePerPage;
-        this.creativeEndIndex = maximumCreativePerPage;
-        this.allowedCreativeGroupPerPage = this.maximumCreativePerPage / this.itemPerGroup;
-        this.totalCreativeCount = this.customCreativesFilter.length > 0 ?
-            this.customCreativesFilter.length : this.totalCreativeCount;
-        this.isDisplayPagination = this.totalCreativeCount > this.creativeEndIndex;
-        if ( this.isDisplayPagination ) {
-            this.localizePaginationMessage();
-        }
-    }
-
-    setDefaultLabelCustomSubIds(): void {
-        this.subIds.forEach( ( item, index ) => {
-            item.label = 'Custom Sub ID ' + ++index;
-        } );
-    }
-
-    validateOriginalCreative( creativeNameValidation: any ) {
-        return this.validatorDefaultField( creativeNameValidation );
-    }
-
-    validateDefaultFields(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any ): boolean {
-        return this.validatorDefaultField( landingUrlValidation ) && this.validatorDefaultField( creativeNameValidation ) && this.validatorDefaultField( imageUrlValidation );
-    }
-
-    validateUtmSubIds() {
-        this.isUtmSubIdTabValid = this.validatorAllAdditionalSubIdsBy( this.utms );
-    }
-
-    validateTargetSubIds() {
-        this.isTargetSubIdTabValid = this.validatorAllAdditionalSubIdsBy( this.targets );
-    }
-
-    validateOptSubIds() {
-        this.isOptSubIdTabValid = this.validatorAllAdditionalSubIdsBy( this.opts );
-    }
-
-    validateCustomSubIds() {
-        this.isCustomSubIdTabValid = this.validatorAllCustomSubId();
-    }
-
-    validatorDefaultField( creativeValidation: any ): boolean {
-        if ( creativeValidation ) {
-            if ( creativeValidation.required || creativeValidation.url || creativeValidation.pattern ) {
-                return false;
-            }
-        } return true
-    }
-
-    validatorMaxLengthOfSubId( text: string ): boolean {
-        return text && text.length > ADDITIONAL_SUB_ID.INPUT_MAX_LENGTH;;
-    }
-
-    validatorCharacterOfSubId( text: string ): boolean {
-        return !ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_REGEX.test( text );
-    }
-
-    validatorAllAdditionalSubIdsBy( additionalSubIds: AdditionalSubId[] ): boolean {
-        for ( let subId of additionalSubIds ) {
-            if ( this.validatorCharacterOfSubId( subId.value ) || this.validatorMaxLengthOfSubId( subId.value ) ) {
-                return false;
-            }
-        } return true;
-    }
-
-    validatorAllCustomSubId(): boolean {
-        for ( let subId of this.subIds ) {
-            if ( ( !subId.name && subId.value ) || this.hasDuplicates( subId.name ) || this.validatorCharacterOfSubId( subId.name ) || this.validatorMaxLengthOfSubId( subId.name ) || subId.name && !subId.value || this.validatorCharacterOfSubId( subId.value ) || this.validatorMaxLengthOfSubId( subId.value ) ) {
-                return false;
-            }
-        } return true;
-    }
-
-    generateByOriginalCreative() {
-        this.setOriginalCreative();
-        this.generate();
-    }
-
-    generate() {
+    refreshCustomCreatives( campaignId: number, pageLimit?: number ) {
         this.isLoading = true;
-        this.newCustomCreative.subIds = [];
-        this.setAdditionalSubIdsItem( this.utms );
-        this.setAdditionalSubIdsItem( this.targets );
-        this.setAdditionalSubIdsItem( this.opts );
-        for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-            if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
-                this.newCustomCreative.subIds.push( new Item( this.subIds[i].name, this.subIds[i].value ) );
-            }
+        this.isMobileView ? this.conditions.limit = 10 : this.conditions.limit = 15;
+        if ( pageLimit ) {
+            this.conditions.limit = pageLimit;
         }
-        this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
+        this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
+            .subscribe( ( response: CustomCreativeData ) => {
+                    this.creativeService.currentPageCustomCreatives.next( response );
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isLoading = false;
+                } );
+    }
+
+    getIdFromStorage() {
+        const ids = this.localStorageService.getStringItem( CREATIVE_IDS_KEY );
+        ids ? this.lastedCreativeIds = JSON.parse( ids ) : this.lastedCreativeIds = [];
+    }
+
+    generate( data: CustomCreative ) {
+        this.isLoading = true;
+        this.creativeService.generateCustomCreative( this.siteId, this.campaignId, data )
             .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                 this.createdCustomCreative = response.data;
                 if ( response.isStatusOk ) {
-                    this.createdCustomCreative.createdOn = this.momentService.getMoment();
-                    this.customCreatives.push( this.createdCustomCreative );
-                    this.customCreativesFilter = [];
-                    this.totalCreativeCount = this.customCreatives.length;
-                    this.isNoData = this.totalCreativeCount === 0;
+                    this.lastedCreativeIds = this.lastedCreativeIds.filter( ( creativeId ) => {
+                        return creativeId.campaignId !== this.campaignId;
+                    } );
+                    this.lastedCreativeIds.push( {
+                        creativeId: this.createdCustomCreative.id,
+                        campaignId: this.campaignId,
+                    } );
+                    this.router.navigate( [], {
+                        queryParams: { createdId: this.createdCustomCreative.id },
+                        relativeTo: this.activatedRoute
+                    } );
+                    this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
+                    this.refreshCustomCreatives( this.campaignId );
                     this.isShowingSearch = true;
-                    this.newCustomCreative = new CustomCreative();
-                    this.setGroupedCustomCreatives(this.customCreatives, 15, 10);
-                    this.initConditions();
-                    this.setRangePicker();
+                    this.isDisplayCreatedCreative = true;
                 }
-                this.showSubIds = false;
-                this.localizePaginationMessage();
-                this.isDisplayCreatedCreative = true;
-                this.isLoading = false;
             } );
     }
-
-    cleanUpSubIdFields( selectedSubIdTab: number ): void {
-        switch ( selectedSubIdTab ) {
-            case 0:
-                this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
-                this.isUtmSubIdTabValid = true;
-                break;
-            case 1:
-                this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
-                this.isTargetSubIdTabValid = true;
-                break;
-            case 2:
-                this.opts = this.initAdditionalSubId( ADDITIONAL_SUB_ID.OPTS );
-                this.isOptSubIdTabValid = true;
-                break;
-            case 3:
-                this.subIds = this.subIds.map( item => new SubId() );
-                this.setDefaultLabelCustomSubIds();
-                this.isCustomSubIdTabValid = true;
-                break;
-            default:
-                break;
-        }
-    }
-
-    initAdditionalSubId( additionalSubIds: AdditionalSubId[] ) {
-        return additionalSubIds.map( item => new AdditionalSubId( item.label, item.placeHolder ) );
-    }
-
-    setOriginalCreative() {
-        if ( !this.isCustomCreativeAvailable ) {
-            if ( this.selectedOriginalCreative ) {
-                this.newCustomCreative.landingUrl = this.selectedOriginalCreative.value.toString();
-            }
-        }
-    }
-
-    setAdditionalSubIdsItem( additionalSubIds: AdditionalSubId[] ) {
-        additionalSubIds.filter( subId => subId.value ).forEach( subId => {
-            this.newCustomCreative.subIds.push( new Item( subId.label, subId.value ) );
-        } );
-    }
-
-    onOriginalCreativeChanged( selectedOriginalCreative ) {
-        this.selectedOriginalCreative = selectedOriginalCreative;
-    }
-
-    hasDuplicates( name: string ) {
-        return name !== "" && this.subIds.filter( subId => subId.name == name ).length > 1;;
-    }
-
-    openOnlySelectedCreative( i: number ) {
-        var targetCreativeStatus = this.customCreatives.find( customCreative => customCreative.id === i ).isDisplayCreativeLinks;
-        this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
-        this.customCreatives.find( customCreative => customCreative.id === i ).isDisplayCreativeLinks = !targetCreativeStatus
-    }
-
-    createGroup( customCreatives: CustomCreative[], size: number ) {
-        this.itemPerGroup = size;
-        return customCreatives
-            .map( ( x, index ) => {
-                return index % size === 0 ? customCreatives.slice( index, index + size ) : null;
-            } )
-            .filter( x => x );
-    }
-
-    isSelectedSubIdTabEmpty() {
-        switch ( this.subIdTabSelected ) {
-            case TAB_VALUE.UTM_TAB:
-                return this.isAdditionalSubIdsEmpty( this.utms );
-            case TAB_VALUE.TARGET_TAB:
-                return this.isAdditionalSubIdsEmpty( this.targets );
-            case TAB_VALUE.OTP_TAB:
-                return this.isAdditionalSubIdsEmpty( this.opts );
-            case TAB_VALUE.CUSTOM_Tab:
-                return this.isSubIdsEmpty( );
-            default:
-                return false;
-        }
-    }
-
-    isAdditionalSubIdsEmpty( additionalSubIds: AdditionalSubId[] ) {
-        return additionalSubIds.every( subId => subId.value.length == 0 );
-    }
-
-    isSubIdsEmpty( ) {
-        return this.subIds.every( subId => ( subId.name.length == 0 && subId.value.length == 0 ) );
-    }
-
-    goToPreviousPage() {
-        if ( this.pageIndex > 1 ) {
-            this.closeAllCreatives();
-            this.pageIndex = this.pageIndex - 1;
-            this.creativeEndIndex = this.creativeStartIndex - 1;
-            this.creativeStartIndex = this.creativeStartIndex - this.maximumCreativePerPage;
-            this.localizePaginationMessage();
-        }
-    }
-
-    goToNextPage() {
-        if ( this.totalCreativeCount > this.maximumCreativePerPage &&
-            this.pageIndex < Math.floor( this.totalCreativeCount / this.maximumCreativePerPage ) + 1 ) {
-            this.closeAllCreatives();
-            this.pageIndex = this.pageIndex + 1;
-            this.creativeStartIndex = this.creativeEndIndex + 1;
-            const maximumCreativesCount = this.creativeEndIndex + this.maximumCreativePerPage;
-            this.creativeEndIndex = maximumCreativesCount > this.totalCreativeCount ? this.totalCreativeCount : maximumCreativesCount;
-            this.localizePaginationMessage();
-        }
-    }
-
-    closeAllCreatives(){
-        this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false ); 
-    }
-
-    isCustomCreativeVisibleForPaging( index: number ): boolean {
-        return index >= ( this.pageIndex * this.allowedCreativeGroupPerPage ) - this.allowedCreativeGroupPerPage &&
-            index < this.pageIndex * this.allowedCreativeGroupPerPage;
-    }
- 
-    openAcceptedUrlFormat(urls: AcceptedUrl[]) {
-        this.isVisibleAcceptedUrlFormat = true;
-        this.landingUrls = urls
-    }
-
-    closeAcceptedUrlFormat() {
-        this.isVisibleAcceptedUrlFormat = false;
-      }
-
-    private generateSubIdAdditional(): void {
-        this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
-        this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
-        this.opts = this.initAdditionalSubId( ADDITIONAL_SUB_ID.OPTS );
-    }
-
-    localizePaginationMessage() {
-        this.totalCreativeCount = this.customCreativesFilter.length > 0 ?
-            this.customCreativesFilter.length : this.totalCreativeCount;
-        const localizationParameters: { [key: string]: string } = {};
-        localizationParameters["creativeStartIndex"] = this.creativeStartIndex.toString();
-        localizationParameters["creativeEndIndex"] = this.creativeEndIndex.toString();
-        localizationParameters["totalCreativeCount"] = this.totalCreativeCount.toString();
-        this.localizationService.localizeWithParameters( this.paginationMessage, localizationParameters ).subscribe(
-            localizedMessage => {
-                this.localizedPaginationMessage = localizedMessage;
-            });
-    }
-
-    updateOnLanguageChange() {
-        this.translate.onLangChange.subscribe(() => {
-            this.localizePaginationMessage();
-        });
-    }
-    
-    changeTab(){
-        this.validateUtmSubIds();
-        this.validateTargetSubIds();
-        this.validateOptSubIds();
-        this.validateCustomSubIds();
-    }
-
-    onChange(value: any) {
-        this.resetIndex();
-        this.closeAllCreatives();
-        this.updatePaginationDetails(Number(value.target.value));
-        this.isDisplayPagination = true;
-        this.localizePaginationMessage();
-    }
-
-    resetIndex() {
-        if (this.pageIndex !== 1) {
-            this.pageIndex = 1;
-            this.creativeStartIndex = 1;
-        }
-    }
-
     initConditions() {
-        if (this.isShowingSearch) {
-            const toDate: string = this.momentService.getMoment();
-            this.conditions.fromDate = this.conditions.fromDate ?
-                this.datePipe.transform(this.conditions.fromDate, 'yyyy-MM-dd') : toDate;
-            this.conditions.toDate = toDate;
-            this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
-        }
-    }
-
-    search() {
-        if (this.conditions) {
-            this.closeAllCreatives();
-            this.resetIndex();
-            const fromDate = this.conditions.fromDate;
-            const toDate = this.conditions.toDate;
-            if (this.conditions.keyword) {
-                this.customCreativesFilter = this.customCreatives.filter(item => {
-                    return item.name.toLowerCase().includes(this.conditions.keyword.toLowerCase()) &&
-                        this.momentService.compareIsBetweenTwoDates(item.createdOn, fromDate, toDate);
-                });
-            } else {
-                this.customCreativesFilter = this.customCreatives.filter(item => {
-                    return this.momentService.compareIsBetweenTwoDates(item.createdOn, fromDate, toDate);
-                });
+        this.countryService.getZoneId().subscribe(
+            ( res: string ) => {
+                this.zoneId = res;
             }
-            this.isNoData = this.customCreativesFilter.length === 0;
-            this.isShowingSearch = true;
-            this.setGroupedCustomCreatives(this.customCreativesFilter, 15, 10);
-            if (this.isNoData) {
-                this.isDisplayPagination = false;
-            }
-        }
+        );
+        const page = 1;
+        const limit = 15;
+        this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
+        this.toDate = this.momentService.getDateToday();
+        const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
+        const toDate = this.momentService.createDateParameter( this.momentService.addDays( this.toDate, 1 ), this.zoneId );
+        this.conditions = new CustomCreativeLinksSearchCondition( page, limit, fromDate, toDate );
     }
-
-    showHideSearchCondition() {
-        this.isSearchingConditionExpanded = !this.isSearchingConditionExpanded;
-        this.isExpanded.emit(this.isSearchingConditionExpanded);
-    }
-
-    onDateRangeSelected( momentRange: any ) {
-        this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
-        this.conditions.toDate = this.momentService.formatDate( momentRange.end );
-        this.setRangePicker();
-    }
-
-    setRangePicker() {
-        this.initDateRangePickerWithoutShowCalendar(this.conditions.fromDate, this.conditions.toDate);
-    }
-
-    refreshPickerRangeValue() {
-        this.dateRangePicker.range = this.dateRangePicker.range.replace( '-', '~' ).trim();
-        if ( this.pickerRangeSwitch ) {
-            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter + this.refreshPickerRangeCharacter;
-        } else {
-            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter;
-        }
-        this.pickerRangeSwitch = !this.pickerRangeSwitch;
-    }
-
-    getSortedDates(customCreatives: any) {
-        const createdOns = customCreatives.map((customCreative) => new Date(customCreative.createdOn));
-        createdOns.sort((firstElement, secondElement) => firstElement - secondElement);
-        return createdOns;
+    closePanel( $event: boolean ) {
+        this.isDisplayCreatedCreative = $event;
     }
 }

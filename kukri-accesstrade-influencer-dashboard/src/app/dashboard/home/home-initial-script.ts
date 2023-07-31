@@ -1,11 +1,8 @@
 declare let $: any;
-export const initialize = () => {
+export const initialize = (ecommerceRows, financeRows, otherRows) => {
     $(document).ready(function () {
         $('body').removeAttr('class');
-        
-        // Tooltip
         $('[data-toggle="tooltip"]').tooltip();
-
         $('.widgets').text($(window).width());
         $(window).resize(function () {
             $('.widgets').text($(this).width());
@@ -15,8 +12,7 @@ export const initialize = () => {
             arrows: false,
             dots: false,
             infinite: false,
-            rows: 2,
-            // speed: 500,
+            rows: ecommerceRows,
             slidesToShow: 4.3,
             slidesToScroll: 1,
             responsive: [
@@ -33,7 +29,7 @@ export const initialize = () => {
             dots: false,
             arrows: false,
             infinite: false,
-            // speed: 500,
+            rows: financeRows,
             slidesToShow: 4.2,
             slidesToScroll: 2,
             responsive: [
@@ -50,7 +46,7 @@ export const initialize = () => {
             dots: false,
             arrows: false,
             infinite: false,
-            // speed: 500,
+            rows: otherRows,
             slidesToShow: 4.2,
             slidesToScroll: 2,
             responsive: [
