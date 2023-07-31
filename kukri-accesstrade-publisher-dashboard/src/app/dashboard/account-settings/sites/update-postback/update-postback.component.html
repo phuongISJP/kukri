@@ -185,12 +185,8 @@
                                 <div formArrayName="postbackParameters">
                                     <ng-container *ngFor="let item of postbackParametersControl.controls, index as i">
                                         <div id="{{item.value.type + '_' + i}}">
-                                            <label *ngIf="item.value.type !== postbackParameterTypeName.fixed"
-                                                   class="control-label mt20"
+                                            <label class="control-label mt20"
                                                    style="font-weight: 400">{{item.value.type | translate}}</label>
-                                            <label *ngIf="item.value.type === postbackParameterTypeName.fixed"
-                                                   class="control-label mt20"
-                                                   style="font-weight: 400">{{'Customize Data' | translate }}</label>
                                             <div class="sub-id-table-header">
                                                 <div class="w30 text-left mr10 text-bold">
                                                     {{'Data' | translate}}

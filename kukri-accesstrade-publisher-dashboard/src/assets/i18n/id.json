@@ -228,7 +228,7 @@
   "Delete": "Hapus",
 
   "__UPDATE POST BACK__": "update-postback.component.html",
-  "FIXED": "Fixed",
+  "FIXED": "Customize Data",
   "CONVERSION_DATA": "Data Konversi",
   "CONVERSION_PARAMTERS": "Parameter Konversi",
   "BANNER_ID": "Creative ID",
@@ -320,7 +320,7 @@
   "OPT_9": "opt_9",
   "OPT_10": "opt_10",
   "All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.": "Semua Custom Sub ID yang dibikin oleh anda akan otomatis dikirimkan lewat postback dengan nama dan isi yang sama. Tidak perlu menambah postback setting untuk Custom Sub ID yang dibikin oleh anda.",
-  "Customize Data": "Customize Data",
+
   "__UPDATE SUB IDS__": "update-sub-ids.component.html",
   "Name is required": "Wajib memasukan nama",
   "Value is required": "Wajib memasukan value",
