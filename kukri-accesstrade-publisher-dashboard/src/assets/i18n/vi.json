@@ -228,7 +228,7 @@
   "Delete": "Xóa",
 
   "__UPDATE POST BACK__": "update-postback.component.html",
-  "FIXED": "Cố định",
+  "FIXED": "Dữ liệu customize",
   "CONVERSION_DATA": "Dữ liệu conversion",
   "CONVERSION_PARAMTERS": "Tham số của conversion",
   "BANNER_ID": "Creative ID",

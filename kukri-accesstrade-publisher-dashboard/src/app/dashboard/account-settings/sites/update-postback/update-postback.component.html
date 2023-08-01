@@ -1,106 +1,256 @@
 <div class="col-md-12">
-  <div class="panel mb20 table-responsive">
-    <div class="panel-heading">
-      <h4 class="mb5 left">{{"Postback Settings" | translate}} > {{"Edit" | translate}}</h4>
+    <div class="panel mb20">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Postback Settings" | translate}} > {{"Edit" | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <form [formGroup]="editPostbackForm" class="postback-content" (ngSubmit)="update()">
+                <div class="main-group">
+                    <div class="col-md-6 col-xs-12 left-group">
+                        <div *ngIf="isFailed"
+                             class="alert alert-danger">{{"Failed to update postback settings." | translate}} {{"Please try again." | translate}}</div>
+                        <div class="row">
+                            <label class="control-label">{{"URL" | translate}}</label>
+                            <div class=" form-group">
+                                <input type="text" formControlName="basePostbackUrl" class="form-control" url>
+                                <mat-error
+                                        *ngIf="editPostbackForm.controls.basePostbackUrl.hasError('required')">{{REQUIRED_ERROR_MESSAGE | translate}}</mat-error>
+                                <mat-error
+                                        *ngIf="editPostbackForm.controls.basePostbackUrl.hasError('url')">{{"URL is not correct" | translate}}</mat-error>
+                            </div>
+                        </div>
+                        <div class="row pr5" formGroupName="customSubIdInput">
+                            <label class="w100 control-label">{{"Customize" | translate}}</label>
+                            <div class="row d-flex form-group">
+                                <div class="w50 col-md-6">
+                                    <input appOnlyAlphabetNumber type="text" formControlName="name" placeholder="Name"
+                                           class="form-control">
+                                    <mat-error
+                                            *ngIf="customSubIdInputControl.get('name').hasError('onlyAlphabetNumber')">{{CHARACTER_ERROR_MESSAGE | translate}}
+                                    </mat-error>
+                                </div>
+                                <div class="w50 col-md-6">
+                                    <input type="text" formControlName="value" placeholder="Value"
+                                           class="form-control">
+                                </div>
+                                <i class="action-icon ion ion-plus mr10"
+                                   [ngClass]="{'disabled': customSubIdInputControl.invalid || !customSubIdInputControl.value.name || !customSubIdInputControl.value.value}"
+                                   (click)="addCustomSubId()"></i>
+                            </div>
+                        </div>
+                        <div class="row tabs">
+                            <label class="text-left">{{"Parameters" | uppercase | translate}}</label>
+                            <mat-tab-group dynamicHeight animationDuration="0">
+                                <mat-tab class="tab-element"
+                                         [label]="postbackParameterTypeName.conversionData | translate">
+                                    <ng-template matTabContent>
+                                        <div class="sub-id-tabs" formArrayName="conversionDataInput">
+                                            <div *ngFor="let item of conversionDataInputControl.controls, index as i"
+                                                 class="d-flex pdt15"
+                                                 formGroupName="{{i}}">
+                                                <label class="w30 text-left mt10" data-toggle="tooltip">
+                                                    {{item.value.value | translate | curlyCracket }}
+                                                </label>
+                                                <div class="input-area w70">
+                                                    <input appOnlyAlphabetNumber formControlName="name" type="text"
+                                                           placeholder="Name"
+                                                           class="form-control">
+                                                    <mat-error
+                                                            *ngIf="conversionDataInputControl.controls[i].get('name').hasError('onlyAlphabetNumber')">{{CHARACTER_ERROR_MESSAGE | translate}}
+                                                    </mat-error>
+                                                </div>
+                                                <i class="action-icon ion ion-plus"
+                                                   [ngClass]="{'disabled': conversionDataInputControl.controls[i].invalid || !item.value.name}"
+                                                   (click)="addSubId(i, conversionDataInputControl )"></i>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </mat-tab>
+                                <mat-tab [label]="postbackParameterTypeName.utm | translate">
+                                    <ng-template matTabContent>
+                                        <div class="sub-id-tabs" formArrayName="utmSubIdInput">
+                                            <div *ngFor="let item of utmSubIdInputControl.controls, index as i"
+                                                 class="d-flex pdt15"
+                                                 formGroupName="{{i}}">
+                                                <label class="w30 text-left mt10" data-toggle="tooltip"
+                                                       [title]="item.value.value">
+                                                    {{item.value.value | translate | curlyCracket }}
+                                                </label>
+                                                <div class="input-area w70">
+                                                    <input appOnlyAlphabetNumber formControlName="name" type="text"
+                                                           placeholder="Name"
+                                                           class="form-control">
+                                                    <mat-error
+                                                            *ngIf="utmSubIdInputControl.controls[i].get('name').hasError('onlyAlphabetNumber')">{{CHARACTER_ERROR_MESSAGE | translate}}
+                                                    </mat-error>
+                                                </div>
+                                                <i class="action-icon ion ion-plus"
+                                                   [ngClass]="{'disabled': utmSubIdInputControl.controls[i].invalid || !item.value.name}"
+                                                   (click)="addSubId(i, utmSubIdInputControl)"></i>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </mat-tab>
+                                <mat-tab [label]="postbackParameterTypeName.target | translate">
+                                    <ng-template matTabContent>
+                                        <div class="sub-id-tabs" formArrayName="targetSubIdInput">
+                                            <div *ngFor="let item of targetSubIdInputControl.controls, index as i"
+                                                 class="d-flex pdt15"
+                                                 formGroupName="{{i}}">
+                                                <label class="w30 text-left mt10" data-toggle="tooltip"
+                                                       [title]="item.value.value">
+                                                    {{item.value.value | translate | curlyCracket }}
+                                                </label>
+                                                <div class="input-area w70">
+                                                    <input appOnlyAlphabetNumber formControlName="name" type="text"
+                                                           placeholder="Name"
+                                                           class="form-control">
+                                                    <mat-error
+                                                            *ngIf="targetSubIdInputControl.controls[i].get('name').hasError('onlyAlphabetNumber')">{{CHARACTER_ERROR_MESSAGE | translate}}
+                                                    </mat-error>
+                                                </div>
+                                                <i class="action-icon ion ion-plus"
+                                                   [ngClass]="{'disabled': targetSubIdInputControl.controls[i].invalid || !item.value.name}"
+                                                   (click)="addSubId(i, targetSubIdInputControl)"></i>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </mat-tab>
+                                <mat-tab [label]="postbackParameterTypeName.opt | translate">
+                                    <ng-template matTabContent>
+                                        <div class="sub-id-tabs" formArrayName="optSubIdInput">
+                                            <div *ngFor="let item of optSubIdInputControl.controls, index as i"
+                                                 class="d-flex pdt15"
+                                                 formGroupName="{{i}}">
+                                                <label class="w30 text-left mt10" data-toggle="tooltip"
+                                                       [title]="item.value.value">
+                                                    {{item.value.value | translate | curlyCracket }}
+                                                </label>
+                                                <div class="input-area w70">
+                                                    <input appOnlyAlphabetNumber formControlName="name" type="text"
+                                                           placeholder="Name"
+                                                           class="form-control">
+                                                    <mat-error
+                                                            *ngIf="optSubIdInputControl.controls[i].get('name').hasError('onlyAlphabetNumber')">{{CHARACTER_ERROR_MESSAGE | translate}}
+                                                    </mat-error>
+                                                </div>
+                                                <i class="action-icon ion ion-plus"
+                                                   [ngClass]="{'disabled': optSubIdInputControl.controls[i].invalid || !item.value.name}"
+                                                   (click)="addSubId(i, optSubIdInputControl)"></i>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </mat-tab>
+                                <mat-tab [label]="postbackParameterTypeName.custom | translate">
+                                    <ng-template matTabContent>
+                                        <div class="sub-id-tabs" formArrayName="optSubIdInput">
+                                            <p class="text-info">{{customSubIdMessage | translate}}</p>
+                                        </div>
+                                    </ng-template>
+                                </mat-tab>
+                            </mat-tab-group>
+                        </div>
+                        <div class="row form-group mt20">
+                            <label class="control-label">{{"Optional" | translate}}</label>
+                            <div class="control-label d-flex align-items-center">
+                                <mat-checkbox [checked]="postback.postbackWhenConversionApproved" color="primary"
+                                              formControlName="postbackWhenConversionApproved"><span
+                                        class="text-wrap text-light">{{ optionSubIdMessage | translate}}</span>
+                                </mat-checkbox>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <label class="control-label">{{ "Postback" | translate }}</label>
+                            <div class="control-label text-left">
+                                <mat-radio-group formControlName="postbackEnabled">
+                                    <mat-radio-button [value]="true" class="mr10" color="primary"
+                                                      [checked]="postback.postbackEnabled==true">{{ "Enable" | translate }}</mat-radio-button>
+                                    <mat-radio-button [value]="false" color="primary"
+                                                      [checked]="postback.postbackEnabled==false">{{ "Disable" | translate }}</mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12 right-group">
+                        <div class="form-group">
+                            <label class="control-label">{{"Preview" | translate}}</label>
+                            <div class="control-label text-left">
+                                <pre *ngIf="postback.basePostbackUrl"
+                                     class="text-left"><code>{{postbackUrl}}</code></pre>
+                            </div>
+                        </div>
+                        <div class="sub-ids-content">
+                            <div *ngIf="postbackParametersControl.controls.length > 0">
+                                <div formArrayName="postbackParameters">
+                                    <ng-container *ngFor="let item of postbackParametersControl.controls, index as i">
+                                        <div id="{{item.value.type + '_' + i}}">
+                                            <label class="control-label mt20"
+                                                   style="font-weight: 400">{{item.value.type | translate}}</label>
+                                            <div class="sub-id-table-header">
+                                                <div class="w30 text-left mr10 text-bold">
+                                                    {{'Data' | translate}}
+                                                </div>
+                                                <div class="w70 text-left mr10 text-bold">
+                                                    {{'Name' | translate}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div formGroupName="{{i}}" class="d-flex pdt15">
+                                            <label *ngIf="item.value.type !== postbackParameterTypeName.fixed"
+                                                   class="w30 text-left mr10 mt10">
+                                                {{item.value.value | translate | curlyCracket}}
+                                            </label>
+                                            <div *ngIf="item.value.type === postbackParameterTypeName.fixed" class="w30 mr10">
+                                                <input placeholder="Value"
+                                                       formControlName="value" class="w100 form-control">
+                                                <mat-error *ngIf="item.get('value').hasError('required')">
+                                                    {{REQUIRED_ERROR_MESSAGE | translate}}
+                                                </mat-error>
+                                            </div>
+                                            <div class="input-name w70 d-flex mr10 justify-content-end">
+                                                <div class="w100">
+                                                    <input appOnlyAlphabetNumber formControlName="name" type="text"
+                                                           placeholder="Name"
+                                                           class="form-control mb5">
+                                                    <mat-error *ngIf="item.get('name').hasError('required')">
+                                                        {{REQUIRED_ERROR_MESSAGE | translate}}
+                                                    </mat-error>
+                                                    <mat-error
+                                                            *ngIf="postbackParametersControl.controls[i].get('name').hasError('onlyAlphabetNumber')">{{CHARACTER_ERROR_MESSAGE | translate}}
+                                                    </mat-error>
+                                                    <mat-error
+                                                            *ngIf="postbackParametersControl.controls[i].get('name').hasError('duplicate')">
+                                                        {{'Parameter name already exists' | translate}}
+                                                    </mat-error>
+                                                </div>
+                                                <ng-container *ngIf="isValueChange(i)">
+                                                    <i class="action-icon ion ion-checkmark col-md-1 cursor-pointer fadeInRight"
+                                                       [ngClass]="{
+                                                    disabled: this.postbackParametersControl.controls[i].invalid
+                                                }"
+                                                       (click)="confirmChange(i)"></i>
+                                                    <i class="action-icon ion ion-ios-undo col-md-1 cursor-pointer fadeInRight"
+                                                       (click)="undoChange(i)"></i>
+                                                </ng-container>
+                                                <i *ngIf="!isValueChange(i)"
+                                                   class="action-icon ion ion-trash-a fadeInLeft"
+                                                   (click)="removeSubId(i, postbackParametersControl)"></i>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-button">
+                    <button type="button" class="btn btn-danger"
+                            [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">{{"Cancel" | translate}}</button>
+                    <button type="submit" class="btn btn-success ml5"
+                            [disabled]="editPostbackForm.invalid || JSON.stringify(this.postbackParametersControl.value) !== JSON.stringify(this.tempParameters)">{{"Update" | translate}}</button>
+                </div>
+            </form>
+        </div>
     </div>
-    <div class="panel-body">
-      <hr>
-      <form role="form" class="form-horizontal">
-        <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to update postback settings." | translate}} {{"Please try again." | translate}}</div>
-        <div class="row">
-          <div class="form-group">
-            <label class="col-md-2 control-label">{{"URL" | translate}}</label>
-            <div class="col-md-7 control-label text-left">
-              <input type="url" placeholder="Postback URL" class="form-control" name="basePostbackUrl" [(ngModel)]="postback.basePostbackUrl" #basePostbackUrl="ngModel" (ngModelChange)="generatePostbackUrl()" url required>
-              <p *ngIf="basePostbackUrl.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-              <p *ngIf="basePostbackUrl.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group">
-            <label class="col-md-2 control-label">{{"Parameters" | translate}}</label>
-            <div class="col-md-2">
-              <single-selector name="postbackParameterType" [hasChildren]="hasParameterTypeChildren" [selectedItem]="selectedParameterType" [itemGroups]="parameterTypesForSelector"
-                (onItemChanged)="onPostbackParameterTypeChanged($event)"></single-selector>
-            </div>
-            <div *ngIf="isSubIdCustomSelected" class="col-md-5 text-info">
-              {{ customSubIdMessage | translate }}
-            </div>
-            <div *ngIf="!isSubIdCustomSelected" class="col-md-2">
-              <input type="text" placeholder="name" class="form-control" name="name" [(ngModel)]="postbackParameter.name" #name="ngModel" required>
-              <p *ngIf="!postbackParameter.name" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-            </div>
-            <div *ngIf="isParameterTypeFixedSelected" class="col-md-2">
-              <input type="text" placeholder="value" class="form-control" name="value" [(ngModel)]="postbackParameter.value" #value="ngModel" required>
-              <p *ngIf="isParameterTypeFixedSelected && !postbackParameter.value" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-            </div>
-            <div *ngIf="isParameterTypeSubIdDataSelected" class="col-md-2">
-              <single-selector name="postbackSubIdData" [hasChildren]="hasSubIdDataChildren" [selectedItem]="selectedSubIdData" [itemGroups]="subIdDataListForSelector" (onItemChanged)="onPostbackSubIdDataChanged($event)"></single-selector>
-            </div>
-            <div *ngIf="isParameterTypeConversionDataSelected" class="col-md-2">
-              <single-selector name="postbackConversionDataType" [hasChildren]="hasConversionDataTypeChildren" [selectedItem]="selectedConversionDataType" [itemGroups]="conversionDataTypesForSelector"
-                (onItemChanged)="onPostbackConversionDataTypeChanged($event)"></single-selector>
-            </div>
-            <div *ngIf="!isSubIdCustomSelected" class="col-md-1">
-              <button type="button" class="btn btn-primary fa fa-plus icon small" title="Add" [disabled]="!postbackParameter.name || isParameterTypeFixedSelected && !postbackParameter.value" (click)="upsertPostbackParameter()"></button>
-            </div>
-          </div>
-          <div *ngFor="let parameter of postbackParameters; let i = index;" class="form-group">
-            <label class="col-md-2 control-label"></label>
-            <div class="col-md-2">{{ parameter.type }}</div>
-            <div class="col-md-2">{{ parameter.name }}</div>
-            <div class="col-md-2">{{ parameter.value }}</div>
-            <div class="col-md-1">
-              <button type="button" class="btn btn-danger fa fa-minus icon small" title="{{'Remove' | translate}}" (click)="deletePostbackParameter(parameter.name)"></button>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group">
-            <label class="col-md-2 control-label">{{"Optional" | translate}}</label>
-            <div class="col-md-7 control-label text-left">
-              <div class="ui-checkbox ui-checkbox-primary">
-                <label class="left">
-                  <input type="checkbox" name="postbackWhenConversionApproved" [(ngModel)]="postback.postbackWhenConversionApproved" #postbackWhenConversionApproved="ngModel">
-                  <span>{{"Send postback again if conversion status or any other conversion data is updated." | translate}}</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group">
-            <label class="col-md-2 control-label">{{"Postback" | translate}}</label>
-            <div class="col-md-7 control-label text-left">
-              <div class="ui-radio ui-radio-primary">
-                <label class="left">
-                  <input type="radio" name="postbackEnabled" [value]="true" [checked]="postback.postbackEnabled == true">
-                  <span (click)="postback.postbackEnabled = true">{{"Enable" | translate}}</span>
-                  <input type="radio" name="postbackEnabled" [value]="false" [checked]="postback.postbackEnabled == false">
-                  <span class="ml5" (click)="postback.postbackEnabled = false">{{"Disable" | translate}}</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group">
-            <label class="col-md-2 control-label">{{"Preview" | translate}}</label>
-            <div class="col-md-7 control-label text-left">
-              <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postbackUrl}}</code></pre>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group">
-            <div class="col-md-9 control-label">
-              <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">{{"Cancel" | translate}}</button>
-              <button type="button" class="btn btn-success ml5" [disabled]="basePostbackUrl.errors" (click)="update()">{{"Update" | translate}}</button>
-            </div>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
 </div>

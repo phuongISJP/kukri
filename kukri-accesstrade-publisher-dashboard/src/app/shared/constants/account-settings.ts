@@ -148,6 +148,7 @@ export module onboardingStatus {
 };
 
 export const customSubIdMessage: string = 'All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.'
+export const optionalSubIdMessage: string = 'Send postback again if conversion status or any other conversion data is updated.'
 
 export const optionalSubIds = [
     new SubId( 'ClickRef', 'clickRef', 'clickRef' ),

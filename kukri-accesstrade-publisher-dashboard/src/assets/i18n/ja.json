@@ -239,7 +239,7 @@
   "Back": "戻る",
 
   "__UPDATE POST BACK__": "update-postback.component.html",
-  "FIXED": "固定文字列",
+  "FIXED": "Customize Data",
   "CONVERSION_DATA": "成果情報",
   "CONVERSION_PARAMTERS": "コンバージョンパラメーター",
   "BANNER_ID": "クリエイティブID",
@@ -320,7 +320,7 @@
   "OPT_10": "opt_10",
   "All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.": "すべてのカスタムサブIDは同じ名前と値でポストバックから送信されます。 カスタムサブIDのために、追加でポストバックを設定する必要がありません。",
 
-  "__UPDATE SUB IDS__": "update-sub-ids.component.html",
+ "__UPDATE SUB IDS__": "update-sub-ids.component.html",
   "Name is required": "名前は必須です。",
   "Value is required": "値は必須です。",
   "Failed to update Sub IDs.": "サブIDの編集に失敗しました。",

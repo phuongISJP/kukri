@@ -239,7 +239,7 @@
   "Back": "返回", 
 
   "__UPDATE POST BACK__": "update-postback.component.html",
-  "FIXED": "固定字串",
+  "FIXED": "Customize Data",
   "CONVERSION_DATA": "交易紀錄",
   "CONVERSION_PARAMTERS": "追蹤標籤",
   "BANNER_ID": "素材ID",
