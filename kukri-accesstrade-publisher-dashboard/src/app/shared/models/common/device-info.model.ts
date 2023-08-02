@@ -1,5 +1,6 @@
-export interface DeviceInfo {
-    isMobile: boolean;
-    os: string;
-    osVersion: string;
+export class DeviceInfo {
+    constructor(
+        public isMobile?: boolean,
+        public os?: string
+    ) {}
 }
