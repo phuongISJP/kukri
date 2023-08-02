@@ -392,6 +392,7 @@
   "NOVEMBER": "พฤศจิกายน",
   "DECEMBER": "ธันวาคม",
   "Clear All": "ลบทั้งหมด",
+  "View report": "ดูรายงาน",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "แคมเปญที่รอการตรวจสอบ",
