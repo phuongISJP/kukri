@@ -1,12 +1,13 @@
-import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
-import { ActivatedRoute, Router } from '@angular/router';
-import { LocalizationService, PostbackParameter, postbackParameterTypeName, SiteService } from '../../../../../app';
-import { Observable, of } from 'rxjs';
+import {fakeAsync, inject, TestBed, tick} from '@angular/core/testing';
+import {ActivatedRoute, Router} from '@angular/router';
+import {LocalizationService, PostbackParameter, postbackParameterTypeName, SiteService} from '../../../../../app';
+import {Observable, of} from 'rxjs';
 import {
     UpdatePostbackComponent
 } from '../../../../../app/dashboard/account-settings/sites/update-postback/update-postback.component';
-import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { TranslateService } from '@ngx-translate/core';
+import {FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {TranslateService} from '@ngx-translate/core';
+import createSpyObj = jasmine.createSpyObj;
 
 class MockRouter {
     navigate(): void {
@@ -126,18 +127,21 @@ describe( 'UpdatePostbackComponent Test', () => {
 
     it( 'Method update SHOULD set isLoading to true and call preparePostback', () => {
         // given
+        const mockEvent = { preventDefault: jasmine.createSpy( 'preventDefault' ) };
         spyOn( underTest, 'preparePostback' );
 
         // when
-        underTest.update();
+        underTest.update(mockEvent);
 
         // then
+        expect( mockEvent.preventDefault ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( true );
         expect( underTest.preparePostback ).toHaveBeenCalled();
     } );
 
     it( 'Method update SHOULD navigate to the correct route WHEN postback is updated', fakeAsync( () => {
         // given
+        const mockEvent = { preventDefault: jasmine.createSpy( 'preventDefault' ) };
         underTest.siteId = 123;
         underTest.isLoading = true;
         underTest.editPostbackForm = formGroup;
@@ -155,10 +159,11 @@ describe( 'UpdatePostbackComponent Test', () => {
         spyOn( mockSiteService, 'updatePostback' ).and.returnValue( of( true ) );
 
         // when
-        underTest.update();
+        underTest.update(mockEvent);
         tick();
 
         // then
+        expect( mockEvent.preventDefault ).toHaveBeenCalled();
         expect( mockSiteService.updatePostback ).toHaveBeenCalledWith( 123, underTest.postback );
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account-settings/sites/postback/show', 123] );
     } ) );
@@ -399,5 +404,66 @@ describe( 'UpdatePostbackComponent Test', () => {
             { type: postbackParameterTypeName.opt, value: 'opt', name: 'opt' },
             { type: postbackParameterTypeName.custom, value: 'custom', name: 'custom' }
         ]);
+    });
+
+    it('Method removeSubId SHOULD remove an item from the controlArray and tempParameters and call groupParametersByType', async (done: DoneFn) => {
+        // given
+        const index = 1;
+        const controlArray = new FormArray([
+            new FormControl('subId1'),
+            new FormControl('subId2'),
+            new FormControl('subId3'),
+        ]);
+        underTest.tempParameters = [
+            { name: 'subId1', value: 'value1', type: 'utm' },
+            { name: 'subId2', value: 'value2', type: 'utm' },
+            { name: 'subId3', value: 'value3', type: 'utm' },
+        ];
+
+        spyOn(controlArray, 'removeAt').and.callThrough();
+        spyOn(underTest.tempParameters, 'splice').and.callThrough();
+        spyOn(underTest, 'groupParametersByType').and.stub();
+
+        // when
+        await underTest.removeSubId(index, controlArray);
+
+        // then
+        expect(controlArray.removeAt).toHaveBeenCalledWith(index);
+        expect(underTest.tempParameters.splice).toHaveBeenCalledWith(index, 1);
+        setTimeout(() => {
+            expect(underTest.groupParametersByType).toHaveBeenCalled();
+            done();
+        }, 0);
+    });
+
+    it('Method translatePostbackParameter SHOULD translate each parameter name in the PostbackParameter array', () => {
+        // given
+        const parameters: PostbackParameter[] = [
+            { name: 'parameter1', value: 'value1', type: 'FIXED' },
+            { name: 'parameter2', value: 'value2', type: 'FIXED' },
+            { name: 'parameter3', value: 'value3', type: 'FIXED' },
+        ];
+        spyOn(mockLocalizationService, 'localize').and.callFake((value: string) => `Translated_${value}`);
+
+        // when
+        underTest.translatePostbackParameter(parameters);
+
+        // then
+        expect(mockLocalizationService.localize).toHaveBeenCalledTimes(3);
+        expect(parameters[0].name).toBe('Translated_value1');
+        expect(parameters[1].name).toBe('Translated_value2');
+        expect(parameters[2].name).toBe('Translated_value3');
+    });
+
+    it('Method translatePostbackParameter SHOULD not translate parameter names WHEN PostbackParameter array is empty', () => {
+        // given
+        const parameters: PostbackParameter[] = [];
+        spyOn(mockLocalizationService, 'localize');
+
+        // when
+        underTest.translatePostbackParameter(parameters);
+
+        // then
+        expect(mockLocalizationService.localize).not.toHaveBeenCalled();
     });
 } );

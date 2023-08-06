@@ -18,6 +18,7 @@ import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@ang
 import { removeError, setControlError } from '../../../../shared/assets/scripts/customized/custom-validate';
 import REQUIRED_ERROR_MESSAGE = ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE;
 import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
+import PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = ADDITIONAL_SUB_ID.PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE;
 
 @Component( {
     templateUrl: 'update-postback.component.html',
@@ -98,6 +99,7 @@ export class UpdatePostbackComponent implements OnInit {
     protected readonly REQUIRED_ERROR_MESSAGE = REQUIRED_ERROR_MESSAGE;
     protected readonly JSON = JSON;
     protected readonly CHARACTER_ERROR_MESSAGE = CHARACTER_ERROR_MESSAGE;
+    protected readonly PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE;
 
     ngOnInit() {
         this.isLoading = true;
@@ -213,7 +215,8 @@ export class UpdatePostbackComponent implements OnInit {
                 } );
     }
 
-    update() {
+    update(event: any) {
+        event.preventDefault();
         this.isLoading = true;
         this.isFailed = false;
         this.preparePostback();
@@ -315,7 +318,7 @@ export class UpdatePostbackComponent implements OnInit {
         } );
     }
 
-    addSubId = ( index: number, inputControl: FormArray ) => {
+    addSubId = ( inputControl: FormArray, index: number ) => {
         const subId = inputControl.at( index ).value;
         this.postbackParametersControl.push( this.formBuilder.group( {
             type: new FormControl( subId.type ),
@@ -335,6 +338,7 @@ export class UpdatePostbackComponent implements OnInit {
         inputControl.at( index ).markAsPristine();
         setTimeout( () => {
             this.groupParametersByType();
+            this.postbackParametersControl.updateValueAndValidity();
         }, 0 );
     }
 
@@ -375,6 +379,7 @@ export class UpdatePostbackComponent implements OnInit {
         this.sortingParametersByType( this.tempParameters );
         setTimeout( () => {
             this.groupParametersByType();
+            this.postbackParametersControl.updateValueAndValidity();
         }, 0 );
         this.customSubIdInputControl.reset();
     }
