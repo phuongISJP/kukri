@@ -1,16 +1,24 @@
-import { Component } from '@angular/core';
-import { siteStatus, defaultPopupActionsButtonName, localStorageName } from "../../../../shared/constants";
+import {Component, OnInit} from '@angular/core';
+import {
+  siteStatus,
+  defaultPopupActionsButtonName,
+  localStorageName, PropertyStatus, PropertyTabs, PropertyTabIndexes, PropertyTabPaths
+
+} from "../../../../shared";
 import { Site, PopupConfiguration } from "../../../../shared/models";
 import { SiteService, LocalizationService } from '../../../../shared/services';
 import { TranslateService } from '@ngx-translate/core';
 
-const localizationStringDeleteSite: string = "Delete site {}";
-const localizationDeleteSiteParameterName: string = "siteToDelete";
+const localizationStringDeleteSite = 'Delete site {}';
+const localizationDeleteSiteParameterName = 'siteToDelete';
 
 @Component({
-templateUrl: 'list-sites.component.html'
+templateUrl: 'property-list.component.html'
 })
-export class ListSiteComponent {
+export class PropertyListComponent implements OnInit {
+
+
+  constructor(private siteService: SiteService, private translate: TranslateService, private localizationService: LocalizationService) { }
   sites: Site[];
   siteStatus = siteStatus;
   isLoading: boolean;
@@ -19,9 +27,8 @@ export class ListSiteComponent {
   isVisible = false;
   siteToDelete: Site = new Site();
   popupConfiguration = new PopupConfiguration();
-
-
-  constructor(private siteService: SiteService, private translate: TranslateService, private localizationService: LocalizationService) { }
+  propertyStatus = PropertyStatus;
+  protected readonly PropertyTabPaths = PropertyTabPaths;
 
   ngOnInit() {
     this.isLoading = true;
@@ -103,5 +110,4 @@ export class ListSiteComponent {
       }
     }
   }
-
 }

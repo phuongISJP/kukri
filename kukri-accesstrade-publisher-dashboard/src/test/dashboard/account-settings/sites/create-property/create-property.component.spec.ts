@@ -1,15 +1,26 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Response, ResponseOptions } from "@angular/http";
 import { Router } from '@angular/router';
-import { CreateSiteComponent } from '../../../../../app/dashboard/account-settings/sites/create-site/create-site.component';
-import { SiteService, CategoryService, Site, ItemGroup, CountryService } from '../../../../../app';
+import {
+    SiteService,
+    CategoryService,
+    Site,
+    ItemGroup,
+    CountryService,
+    PropertyTabPaths,
+    AccountTabPath
+} from '../../../../../app';
 import { Observable, throwError } from 'rxjs';
+import {
+    CreatePropertyComponent
+} from '../../../../../app/dashboard/account-settings/sites/create-property/create-property.component';
 
 class MockRouter {
     navigate(): void { };
 }
 
 class MockSiteService {
+    sitesIsEmpty$ = Observable.of(false);
     createSite() { };
     isAccessibleUrl() { };
     reloadSites = jasmine.createSpy('reloadSites');
@@ -23,8 +34,8 @@ class MockCountryService {
     isUrlAccessibleValidationEnabled() { };
 }
 
-describe( 'CreateSiteComponent Test', () => {
-    let underTest: CreateSiteComponent;
+describe( 'CreatePropertyComponent Test', () => {
+    let underTest: CreatePropertyComponent;
     let mockRouter = new MockRouter();
     const mockSiteService = new MockSiteService();
     const mockCategoryService = new MockCategoryService();
@@ -55,7 +66,7 @@ describe( 'CreateSiteComponent Test', () => {
 
     beforeEach( inject( [Router, SiteService, CategoryService, CountryService],
         ( router: Router, siteService: SiteService, categoryService: CategoryService, countryService: CountryService ) => {
-            underTest = new CreateSiteComponent( router, siteService, categoryService, countryService );
+            underTest = new CreatePropertyComponent( router, siteService, categoryService, countryService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct values WHEN called', () => {
@@ -63,11 +74,13 @@ describe( 'CreateSiteComponent Test', () => {
         const categories: ItemGroup[] = [new ItemGroup( itemName, itemValue )];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
         spyOn( mockCountryService, 'isUrlAccessibleValidationEnabled' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockSiteService.sitesIsEmpty$, 'subscribe' ).and.returnValue( Observable.of( false ) );
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect( mockSiteService.sitesIsEmpty$.subscribe ).toHaveBeenCalled();
         expect( underTest.categoryGroups.length ).toBe(1);
         expect( underTest.categoryGroups[0].name ).toBe(itemName);
         expect( underTest.categoryGroups[0].value ).toBe(itemValue);
@@ -198,6 +211,28 @@ describe( 'CreateSiteComponent Test', () => {
          expect( underTest.isLoading ).toBeFalsy( );
          expect( mockRouter.navigate ).not.toHaveBeenCalled();
      } );
+
+    it('Method goBack SHOULD navigate to AccountTabPath.profile if property is empty', () => {
+        // given
+        underTest.propertyEmpty = true;
+
+        // when
+        underTest.goBack();
+
+        // then
+        expect(mockRouter.navigate).toHaveBeenCalledWith([AccountTabPath.profile]);
+    });
+
+    it('Method goBack SHOULD navigate to PropertyTabPaths.list if property is not empty', () => {
+        // given
+        underTest.propertyEmpty = false;
+
+        // when
+        underTest.goBack();
+
+        // then
+        expect(mockRouter.navigate).toHaveBeenCalledWith([PropertyTabPaths.list]);
+    });
 
     function setUpData() {
         underTest.site.url = siteURL;

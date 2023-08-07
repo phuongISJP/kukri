@@ -1,0 +1,99 @@
+<div class="page page-dashboard ng-scope">
+    <h4 class="main-title">{{"Account Setting" | translate}}</h4>
+    <div class="panel">
+        <div class="account-setting-panel">
+            <div class="property-heading">
+                <i class="fa fa-arrow-left mr10 cursor-pointer" (click)="goBack()"></i>
+                <label class="mr10">{{'New Property' | titlecase}}</label>
+            </div>
+        </div>
+            <hr>
+        <div class="panel-body">
+            <form role="form" class="form-horizontal">
+                <div *ngIf="isFailed"
+                     class="alert alert-danger">{{"Failed to create a site." | translate}} {{"Please try again." | translate}}</div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{{"Site Name" | translate}}</label>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="name" [(ngModel)]="site.name" #name="ngModel"
+                               required>
+                        <p *ngIf="name.errors?.required"
+                           class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{{"Site URL" | translate}}</label>
+                    <div class="col-md-4">
+                        <input type="url" class="form-control" name="url" [(ngModel)]="site.url"
+                               (keyup)="onSiteUrlChanged()" (change)="onSiteUrlChanged()" #url="ngModel" url required>
+                        <p *ngIf="url.errors?.required"
+                           class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                        <p *ngIf="url.errors?.url"
+                           class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+                        <p *ngIf="isFailedAccessUrl"
+                           class="text-danger text-right xmedium">{{"URL is not accessible." | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{{"Type" | translate}}</label>
+                    <div class="col-md-4">
+                        <single-selector name="siteType" [hasChildren]="hasSiteTypeChildren" [selectedItem]="selectedType"
+                                         [itemGroups]="siteTypeGroups"
+                                         (onItemChanged)="onTypeChanged($event)"></single-selector>
+                        <p *ngIf="selectedType.value == 0"
+                           class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{{"Traffic" | translate}}</label>
+                    <div class="col-md-4">
+                        <single-selector name="traffic" [hasChildren]="hasTrafficChildren" [selectedItem]="selectedTraffic"
+                                         [itemGroups]="trafficGroups"
+                                         (onItemChanged)="onTrafficChanged($event)"></single-selector>
+                        <p *ngIf="selectedTraffic.value == 0"
+                           class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{{"Lead Generation" | translate}}</label>
+                    <div class="col-md-4">
+                        <single-selector name="leadGeneration" [hasChildren]="hasLeadGenerationChildren"
+                                         [selectedItem]="selectedLeadGeneration" [itemGroups]="leadGenerationGroups"
+                                         (onItemChanged)="onLeadGenerationChanged($event)"></single-selector>
+                        <p *ngIf="selectedLeadGeneration.value == 0"
+                           class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{{"Category" | translate}}</label>
+                    <div class="col-md-4">
+                        <multi-selector name="siteCategory" [hasChildren]="hasCategoryChildren"
+                                        [selectedItemGroup]="selectedCategories.slice()" [itemGroups]="categoryGroups"
+                                        [maxItemNumber]="siteCategoryLimit"
+                                        (onItemChanged)="onCategoryChanged($event)"></multi-selector>
+                        <p *ngIf="selectedCategories.length == 0"
+                           class="text-danger text-right xmedium">{{"Required" | translate}}
+                            ({{"up to" | translate}} {{siteCategoryLimit}} {{"categories" | translate}})</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{{"Description" | translate}}</label>
+                    <div class="col-md-4">
+                    <textarea rows="8" class="form-control resize-v" name="description"
+                              [(ngModel)]="site.description"></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-6 control-label">
+                        <button class="btn btn-default" [routerLink]="PropertyTabPaths.list"
+                                type="button">{{"Cancel" | translate}}</button>
+                        <button class="btn btn-primary ml5"
+                                [disabled]="name.errors || url.errors || selectedType.value == 0 || selectedCategories.length == 0 || selectedTraffic.value == 0 || selectedLeadGeneration.value == 0 || isFailedAccessUrl"
+                                type="button" (click)="create()">{{"Create" | translate}}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

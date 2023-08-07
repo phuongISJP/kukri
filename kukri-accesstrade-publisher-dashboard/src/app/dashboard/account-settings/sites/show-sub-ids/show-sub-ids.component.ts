@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { SubId, SubIdGroup } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
 import { TranslateService } from '@ngx-translate/core';
+import {PropertyTabPaths} from "../../../../shared";
 
 @Component( {
     templateUrl: 'show-sub-ids.component.html'
@@ -32,4 +33,6 @@ export class ShowSubIdsComponent {
             );
         });
     }
+
+    protected readonly PropertyTabPaths = PropertyTabPaths;
 }
