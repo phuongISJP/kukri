@@ -318,30 +318,6 @@ export class UpdatePostbackComponent implements OnInit {
         } );
     }
 
-    addSubId = ( inputControl: FormArray, index: number ) => {
-        const subId = inputControl.at( index ).value;
-        this.postbackParametersControl.push( this.formBuilder.group( {
-            type: new FormControl( subId.type ),
-            name: new FormControl( subId.name, Validators.required ),
-            value: new FormControl( subId.value, Validators.required )
-        } ) );
-        const postbackParameter = this.postbackParametersControl.value;
-        this.sortingParametersByType( postbackParameter );
-        this.postbackParametersControl.setValue( postbackParameter );
-        this.tempParameters.push( {
-            type: subId.type,
-            name: subId.name,
-            value: subId.value
-        } );
-        this.sortingParametersByType( this.tempParameters );
-        inputControl.at( index ).patchValue( { name: '' } );
-        inputControl.at( index ).markAsPristine();
-        setTimeout( () => {
-            this.groupParametersByType();
-            this.postbackParametersControl.updateValueAndValidity();
-        }, 0 );
-    }
-
     sortingParametersByType( parameters: PostbackParameter[] ) {
         const order = {
             [postbackParameterTypeName.conversionData]: 1,
@@ -361,27 +337,43 @@ export class UpdatePostbackComponent implements OnInit {
         } );
     }
 
-    addCustomSubId() {
+    addCustomSubId(): void {
         const subId = this.customSubIdInputControl.value;
-        this.postbackParametersControl.push( this.formBuilder.group( {
-            type: new FormControl( postbackParameterTypeName.fixed ),
-            name: new FormControl( subId.name, Validators.required ),
-            value: new FormControl( subId.value, Validators.required ),
-        } ) );
-        const postbackParameter = this.postbackParametersControl.value;
-        this.sortingParametersByType( postbackParameter );
-        this.postbackParametersControl.setValue( postbackParameter );
-        this.tempParameters.push( {
-            type: postbackParameterTypeName.fixed,
+        this.addSubIdToControls(subId, postbackParameterTypeName.fixed);
+        this.customSubIdInputControl.reset();
+    }
+
+    addSubId(index: number, inputControl: FormArray, ): void {
+        const subId = inputControl.at(index).value;
+        this.addSubIdToControls(subId, subId.type);
+        inputControl.at(index).patchValue({ name: '' });
+        inputControl.at(index).markAsPristine();
+    }
+
+    addSubIdToControls(subId: any, type: string): void {
+        const newSubIdGroup = this.formBuilder.group({
+            type: new FormControl(type),
+            name: new FormControl(subId.name, Validators.required),
+            value: new FormControl(subId.value, Validators.required),
+        });
+
+        this.postbackParametersControl.push(newSubIdGroup);
+        this.tempParameters.push({
+            type,
             name: subId.name,
-            value: subId.value
-        } );
-        this.sortingParametersByType( this.tempParameters );
-        setTimeout( () => {
+            value: subId.value,
+        });
+
+        const postbackParameter = this.postbackParametersControl.value;
+        this.sortingParametersByType(postbackParameter);
+        this.postbackParametersControl.setValue(postbackParameter);
+
+        this.sortingParametersByType(this.tempParameters);
+
+        setTimeout(() => {
             this.groupParametersByType();
             this.postbackParametersControl.updateValueAndValidity();
-        }, 0 );
-        this.customSubIdInputControl.reset();
+        }, 0);
     }
 
     removeSubId( index: number, controlArray: FormArray ) {
