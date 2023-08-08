@@ -8,7 +8,7 @@
             <form class="form-horizontal ng-pristine ng-valid" [formGroup]="searchForm"
                   (ngSubmit)="handleSearch()">
                 <div class="row">
-                    <label class="col-md-1 control-label required">{{"Conversion Date" | translate}}</label>
+                    <label class="col-md-1 control-label">{{"Conversion Date" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                         <input daterangepicker name="dateRangePicker"
                                class="form-control"
@@ -16,7 +16,7 @@
                                (selected)="onDateRangeSelected($event)"/>
                         <span matSuffix class="icon-calendar"></span>
                     </div>
-                    <label class="col-md-1 control-label required">{{"Calculation Types" | translate}}</label>
+                    <label class="col-md-1 control-label">{{"Calculation Types" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                         <mat-select formControlName="calculationType" class="form-control">
                             <mat-option *ngFor="let type of calculationTypes" [value]="type.value">
@@ -36,7 +36,7 @@
                         <mat-error *ngIf="searchForm.get('publisherId').hasError('maxLines')">
                             {{"Maximum 100 IDs" | translate}}</mat-error>
                     </div>
-                    <label class="col-md-1 control-label required">{{"Campaign IDs" | translate}}</label>
+                    <label class="col-md-1 control-label">{{"Campaign IDs" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                                             <textarea multilineNumberValidator formControlName="campaignId"
                                                       [placeholder]="'Campaign ID' | translate"
