@@ -23,6 +23,7 @@ export class SettingDetailComponent implements OnInit {
     ];
 
     ACTIVE = 'Active';
+    HYPHEN_SYMBOL = '-';
     protected readonly EXCLUDE_PUBLISHER_IDS_PATH = EXCLUDE_PUBLISHER_IDS_PATH;
     protected readonly TARGET_PUBLISHER_IDS_PATH = TARGET_PUBLISHER_IDS_PATH;
 
@@ -30,7 +31,7 @@ export class SettingDetailComponent implements OnInit {
         private dialogRef: MatDialogRef<SettingDetailComponent>,
         private router: Router,
         protected momentService: MomentService,
-        @Inject(MAT_DIALOG_DATA) public rankSettingDetail: AutoUpdateConversionRankSettingDetails
+        @Inject(MAT_DIALOG_DATA) public rankSettingDetail: any
     ) {
     }
 
@@ -55,6 +56,9 @@ export class SettingDetailComponent implements OnInit {
 
     get campaignIds() {
         const campaignIds = this.rankSettingDetail.campaignIds;
+        if (this.rankSettingDetail.clickedCampaign) {
+            return this.rankSettingDetail.clickedCampaign;
+        }
         return campaignIds && campaignIds.join(', ');
     }
 
@@ -90,5 +94,15 @@ export class SettingDetailComponent implements OnInit {
         if (this.rankSettingDetail.calculationType === calculationType.PUBLISHER_COMMISSION) {
             return calculationType.PUBLISHER_COMMISSION_LABEL;
         }
+    }
+
+    get targetPublisherIds() {
+        const targetPublisherIds = this.rankSettingDetail.targetPublisherIds;
+        return targetPublisherIds ? `${targetPublisherIds.length} entries` : this.HYPHEN_SYMBOL;
+    }
+
+    get excludePublisherIds() {
+        const excludePublisherIds = this.rankSettingDetail.excludePublisherIds;
+        return excludePublisherIds ? `${excludePublisherIds.length} entries` : this.HYPHEN_SYMBOL;
     }
 }

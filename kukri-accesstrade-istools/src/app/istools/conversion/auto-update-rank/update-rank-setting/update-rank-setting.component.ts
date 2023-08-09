@@ -45,6 +45,7 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
     protected readonly EXCLUDE_PUBLISHER_IDS_PATH = EXCLUDE_PUBLISHER_IDS_PATH;
     isDuplicateRank = false;
     isLessThanGreaterThanEqualValid = false;
+    HYPHEN_SYMBOL = '-';
 
     constructor(
         protected campaignService: CampaignService,
@@ -298,6 +299,16 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
     get resultIds() {
         const  resultIds = this.rankSettingDetail.resultIds;
         return resultIds && resultIds.join(', ');
+    }
+
+    get targetPublisherIds() {
+        const targetPublisherIds = this.rankSettingDetail.targetPublisherIds;
+        return targetPublisherIds ? `${targetPublisherIds.length} entries` : this.HYPHEN_SYMBOL;
+    }
+
+    get excludePublisherIds() {
+        const excludePublisherIds = this.rankSettingDetail.excludePublisherIds;
+        return excludePublisherIds ? `${excludePublisherIds.length} entries` : this.HYPHEN_SYMBOL;
     }
 
     get conversionStatus() {

@@ -54,9 +54,22 @@ describe('SettingDetailComponent Test', () => {
             underTest.rankSettingDetail = mockRankSettingDetail;
         }));
 
-    it('Method campaignIds SHOULD return campaign ids separated by comma WHEN rankSettingDetail is defined', () => {
+    it('Method campaignIds SHOULD return campaign ids separated by comma WHEN rankSettingDetail is defined and clickedCampaign is null', () => {
         // given
         const expected = '30, 33';
+        underTest.rankSettingDetail.clickedCampaign = null;
+
+        // when
+        const actual = underTest.campaignIds;
+
+        // then
+        expect(actual).toEqual(expected);
+    });
+
+    it('Method campaignIds SHOULD return clickedCampaign WHEN clickedCampaign is defined', () => {
+        // given
+        const expected = 39;
+        underTest.rankSettingDetail.clickedCampaign = 39;
 
         // when
         const actual = underTest.campaignIds;
@@ -166,6 +179,52 @@ describe('SettingDetailComponent Test', () => {
 
         // when
         const actual = underTest.calculationType;
+
+        // then
+        expect(actual).toEqual(expected);
+    });
+
+    it('Method targetPublisherIds SHOULD return hyphen symbol WHEN targetPublisherIds is null', () => {
+        // given
+        const expected = '-';
+        underTest.rankSettingDetail.targetPublisherIds = null;
+        // when
+        const actual = underTest.targetPublisherIds;
+
+        // then
+        expect(actual).toEqual(expected);
+    });
+
+    it('Method targetPublisherIds SHOULD return correct format WHEN targetPublisherIds is not null', () => {
+        // given
+        const expected = '2 entries';
+        underTest.rankSettingDetail.targetPublisherIds = [1, 2];
+
+        // when
+        const actual = underTest.targetPublisherIds;
+
+        // then
+        expect(actual).toEqual(expected);
+    });
+
+    it('Method excludePublisherIds SHOULD return hyphen symbol WHEN excludePublisherIds is null', () => {
+        // given
+        const expected = '-';
+        underTest.rankSettingDetail.excludePublisherIds = undefined;
+        // when
+        const actual = underTest.excludePublisherIds;
+
+        // then
+        expect(actual).toEqual(expected);
+    });
+
+    it('Method excludePublisherIds SHOULD return correct format WHEN excludePublisherIds is not null', () => {
+        // given
+        const expected = '2 entries';
+        underTest.rankSettingDetail.excludePublisherIds = [1, 2];
+
+        // when
+        const actual = underTest.excludePublisherIds;
 
         // then
         expect(actual).toEqual(expected);
