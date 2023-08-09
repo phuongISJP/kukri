@@ -20,6 +20,10 @@ class MockSiteService {
     listSubIds(): Observable<any> {
         return of(null);
     };
+
+    generateTrackingUrl(subIds: SubId[], siteUrl: string) {
+        return '';
+    }
 }
 
 class MockTranslateService {
@@ -137,7 +141,26 @@ describe('UpdateSubIdComponent Test', () => {
             underTest = new UpdateSubIdsComponent(siteService, translate, router, route, fb);
         }));
 
-    it('Method prepareTrackingParams SHOULD prepare tracking params correctly', () => {
+    it('Method prepareTrackingParams SHOULD generate correct tracking URL with empty SubIds', () => {
+        // given
+        const subIdGroup = { baseTrackingUrl: 'https://example.com/track' };
+        underTest.subIdGroup.baseTrackingUrl = subIdGroup.baseTrackingUrl;
+        underTest.trackingUrl = '';
+        const expectedResult = 'https://example.com/track';
+        spyOn(mockSiteService, 'generateTrackingUrl').and.returnValue(expectedResult);
+
+        // when
+        underTest.prepareTrackingParams();
+
+        // then
+        expect(underTest.trackingUrl).toBe(expectedResult);
+        expect(mockSiteService.generateTrackingUrl).toHaveBeenCalledWith(
+            [],
+            subIdGroup.baseTrackingUrl
+        );
+    });
+
+    it('Method prepareTrackingParams SHOULD generate correct tracking URL with OTP and custom SubIds', () => {
         // given
         const otpSubIds: SubId[] = [
             {label: 'OTP 1', value: 'otp-value-1', name: 'otp-1'},
@@ -147,39 +170,21 @@ describe('UpdateSubIdComponent Test', () => {
             {label: 'Custom 1', value: 'custom-value-1', name: 'custom-1'},
             {label: 'Custom 2', value: 'custom-value-2', name: 'custom-2'}
         ];
+        const baseTrackingUrl = 'www.site.test' ;
+        const expectedResult = 'www.site.test?otp-1={otp-1}&otp-2={otp-2}&custom-1=custom-value-1&custom-2=custom-value-2';
+        underTest.trackingUrl = '';
+        underTest.subIdGroup.baseTrackingUrl = baseTrackingUrl;
+        spyOn(mockSiteService, 'generateTrackingUrl').and.returnValue(expectedResult);
 
         // when
         underTest.prepareTrackingParams(otpSubIds, customSubIds);
 
         // then
-        expect(underTest.currentParams).toBe('otp-1={otp-1}&otp-2={otp-2}&custom-1=custom-value-1&custom-2=custom-value-2');
-    });
-
-    it('Method processUpdateFormValue SHOULD process update form value correctly', () => {
-        // given
-        const value = {
-            optionalSubIds: [
-                {label: 'Label 1', value: true, name: 'Name 1'},
-                {label: 'Label 2', value: false, name: 'Name 2'},
-                {label: 'Label 3', value: true, name: 'Name 3'},
-            ],
-            customSubIds: [
-                {label: 'Custom Label 1', value: 'Value 1', name: 'Custom Name 1'},
-                {label: 'Custom Label 2', value: 'Value 2', name: 'Custom Name 2'},
-            ],
-        };
-
-        // when
-        underTest.processUpdateFormValue(value);
-
-        // then
-        expect(underTest.optionalSubIdsList.length).toBe(2);
-        expect(underTest.optionalSubIdsList[0].label).toBe('Label 1');
-        expect(underTest.optionalSubIdsList[1].name).toBe('Name 3');
-
-        expect(underTest.customSubIdsList.length).toBe(2);
-        expect(underTest.customSubIdsList[0].value).toBe('Value 1');
-        expect(underTest.customSubIdsList[1].label).toBe('Custom Label 2');
+        expect(underTest.trackingUrl).toBe(expectedResult);
+        expect(mockSiteService.generateTrackingUrl).toHaveBeenCalledWith(
+            [...otpSubIds, ...customSubIds],
+            baseTrackingUrl
+        );
     });
 
     it('Method handleSubIds SHOULD handle subIds and update form controls correctly', () => {

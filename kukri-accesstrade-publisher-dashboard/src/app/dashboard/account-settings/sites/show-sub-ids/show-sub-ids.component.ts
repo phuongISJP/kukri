@@ -12,7 +12,7 @@ export class ShowSubIdsComponent {
     subIdGroup: SubIdGroup = new SubIdGroup();
     isLoading: boolean = false;
     isFailed: boolean = false;
-    currentParams: string;
+    trackingUrl: string;
     optionalSubIdsList: SubId[] = optionalSubIds;
     customSubIdsList: SubId[] = [];
     reviewSubIdsList: SubId[] = [];
@@ -37,6 +37,7 @@ export class ShowSubIdsComponent {
                         });
                         this.prepareTrackingParams( this.optionalSubIdsList, this.customSubIdsList );
                     }
+                    this.trackingUrl = this.siteService.generateTrackingUrl(this.reviewSubIdsList, this.subIdGroup.baseTrackingUrl);
                     this.isLoading = false;
                 },
                 error => {
@@ -48,14 +49,10 @@ export class ShowSubIdsComponent {
     }
 
     prepareTrackingParams( otpSubIds: SubId[] = [], customSubIds: SubId[] = [] ) {
-        this.currentParams = '';
         const optional = otpSubIds.filter( ( subId: SubId ) => subId.value );
         const otpSubIdsValue = optional.length > 0 ? optional.map( ( subId: SubId ) => {
             return new SubId( subId.label, '{' + subId.name + '}', subId.name );
         } ) : [];
-        this.currentParams += [...otpSubIdsValue, ...customSubIds].map( ( subId: SubId ) => {
-            return `${ subId.name }=${ subId.value }`;
-        } ).join( '&' );
         this.reviewSubIdsList = [...otpSubIdsValue, ...customSubIds];
     }
 }

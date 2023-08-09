@@ -14,6 +14,10 @@ class MockSiteService {
 
     isAccessibleUrl() {
     };
+
+    generateTrackingUrl(subIds: SubId[], siteUrl: string) {
+        return 'www.site.test';
+    }
 }
 
 
@@ -37,7 +41,6 @@ describe( 'ShowSubIdsComponent Test', () => {
         } ) );
     it('Method prepareTrackingParams SHOULD prepare tracking params correctly WHEN called', () => {
         // given
-        underTest.currentParams = '';
         const otpSubIds: SubId[] = [
             new SubId('label1', 'name1', 'name1'),
             new SubId('label2', 'name2', 'name2'),
@@ -46,7 +49,6 @@ describe( 'ShowSubIdsComponent Test', () => {
             new SubId('label3', 'value3', 'name3'),
             new SubId('label4', 'value4', 'name4'),
         ];
-        const expectParams = 'name1={name1}&name2={name2}&name3=value3&name4=value4';
         const expectedReviewSubIdsList: SubId[] = [
             new SubId('label1', '{name1}', 'name1'),
             new SubId('label2', '{name2}', 'name2'),
@@ -58,7 +60,6 @@ describe( 'ShowSubIdsComponent Test', () => {
         underTest.prepareTrackingParams(otpSubIds, customSubIds);
 
         // then
-        expect(underTest.currentParams).toBe(expectParams);
         expect(underTest.reviewSubIdsList).toEqual(expectedReviewSubIdsList);
     });
 } );
