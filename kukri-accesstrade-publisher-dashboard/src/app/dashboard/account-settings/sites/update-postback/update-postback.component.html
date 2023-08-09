@@ -164,9 +164,9 @@
                             <label class="control-label">{{ "Postback" | translate }}</label>
                             <div class="control-label text-left">
                                 <mat-radio-group formControlName="postbackEnabled">
-                                    <mat-radio-button [value]="true" class="mr10" color="primary"
+                                    <mat-radio-button [value]="true" class="mr10 mb10" color="primary"
                                                       [checked]="postback.postbackEnabled==true">{{ "Enable" | translate }}</mat-radio-button>
-                                    <mat-radio-button [value]="false" color="primary"
+                                <br/><mat-radio-button [value]="false" color="primary"
                                                       [checked]="postback.postbackEnabled==false">{{ "Disable" | translate }}</mat-radio-button>
                                 </mat-radio-group>
                             </div>

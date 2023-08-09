@@ -97,4 +97,7 @@
     font-size: 14px;
     color: #464646;
   }
+  ::ng-deep .mat-tab-label-active {
+    opacity: 1;
+  }
 }
