@@ -222,6 +222,9 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             item.label = 'Custom Sub ID ' + Number(index + 1);
             this.subIds[index] = {...item};
         } );
+        if(this.subIds.length == 0){
+            this.subIds.push(new SubId('','',  'Custom Sub ID 1' ));
+        }
     }
 
     private generateSubIdAdditional(): void {
