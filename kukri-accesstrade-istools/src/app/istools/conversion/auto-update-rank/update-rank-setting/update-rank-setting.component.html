@@ -97,7 +97,7 @@
                 {{"Cancel" | translate}}</button>
         </div>
         <div class="control-label">
-            <button class="btn btn-success" type="submit" [disabled]="editForm.invalid || !editForm.dirty">
+            <button class="btn btn-success" type="submit" [disabled]="editForm.invalid || !editForm.dirty || !isChangedRankSettings">
                 {{"Update" | translate}}</button>
         </div>
     </div>

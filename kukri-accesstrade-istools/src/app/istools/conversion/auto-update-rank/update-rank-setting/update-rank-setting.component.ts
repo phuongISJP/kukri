@@ -170,6 +170,7 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
                 this.tempValues.push(this.lastSettingLevel.value);
             }
             this.settingLevels.push(control);
+            this.settingLevels.markAsDirty();
         }
     }
 
@@ -327,5 +328,17 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
         if (this.rankSettingDetail.calculationType === calculationType.PUBLISHER_COMMISSION) {
             return calculationType.PUBLISHER_COMMISSION_LABEL;
         }
+    }
+
+    get isChangedRankSettings() {
+        const baseRankSettings = this.rankSettingDetail.rankSettings;
+        const updatedRankSettings = this.settingLevels.value;
+
+        return updatedRankSettings.length !== baseRankSettings.length
+            || this.rankSettingDetail.rankSettings.every((rankSetting, index) => {
+                return rankSetting.rank !== updatedRankSettings[index].rank
+                    || rankSetting.greaterThanEqual !== updatedRankSettings[index].greaterThanEqual
+                    || rankSetting.lessThan !== updatedRankSettings[index].lessThan;
+        });
     }
 }

@@ -346,4 +346,59 @@ describe('UpdateRankSettingComponent Test', () => {
         // then
         expect(actual).toEqual(expected);
     });
+
+    it('Method isChangedRankSettings SHOULD return false WHEN baseRankSettings is same updatedRankSettings', () => {
+        // given
+        underTest.rankSettingDetail.rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}];
+
+        // when
+        const actual = underTest.isChangedRankSettings;
+
+        // then
+        expect(actual).toEqual(false);
+    });
+
+    it('Method isChangedRankSettings SHOULD return true WHEN baseRankSettings.rank is different updatedRankSettings.rank', () => {
+        // given
+        underTest.rankSettingDetail.rankSettings = [{rank: 3, greaterThanEqual: 0, lessThan: 3}];
+
+        // when
+        const actual = underTest.isChangedRankSettings;
+
+        // then
+        expect(actual).toEqual(true);
+    });
+
+    it('Method isChangedRankSettings SHOULD return true WHEN baseRankSettings.greaterThanEqual is different updatedRankSettings.greaterThanEqual', () => {
+        // given
+        underTest.rankSettingDetail.rankSettings = [{rank: 6, greaterThanEqual: 6, lessThan: 3}];
+
+        // when
+        const actual = underTest.isChangedRankSettings;
+
+        // then
+        expect(actual).toEqual(true);
+    });
+
+    it('Method isChangedRankSettings SHOULD return true WHEN baseRankSettings.lessThan is different updatedRankSettings.lessThan', () => {
+        // given
+        underTest.rankSettingDetail.rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 9}];
+
+        // when
+        const actual = underTest.isChangedRankSettings;
+
+        // then
+        expect(actual).toEqual(true);
+    });
+
+    it('Method isChangedRankSettings SHOULD return true WHEN baseRankSettings.length is different updatedRankSettings.length', () => {
+        // given
+        underTest.rankSettingDetail.rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}, {rank: 6, greaterThanEqual: 0, lessThan: 3}];
+
+        // when
+        const actual = underTest.isChangedRankSettings;
+
+        // then
+        expect(actual).toEqual(true);
+    });
 });
