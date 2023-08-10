@@ -1,10 +1,12 @@
 import {Component, OnInit} from '@angular/core';
 import {
-    ItemTab, PropertyStatus,
+    ItemTab,
+    PropertyStatus,
     PropertyTabIndexes,
     PropertyTabNames,
     PropertyTabPaths,
-    PropertyTabs, Site,
+    PropertyTabs,
+    Site,
     SiteService
 } from '../../../../shared';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -21,6 +23,7 @@ export class BasePropertyComponent implements OnInit {
         private siteService: SiteService,
     ) {
     }
+
     propertyTabs = PropertyTabs;
     siteId: number;
     siteDetails: Site;
@@ -67,6 +70,7 @@ export class BasePropertyComponent implements OnInit {
                 this.router.navigate([PropertyTabPaths.details, this.siteId], {relativeTo: this.route});
         }
     }
+
     setCurrentTab(currentUrl: string): void {
         const propertyDetailsKeywords = ['property/details', 'property/edit'];
         const propertySubIdKeyword = 'sub-ids';

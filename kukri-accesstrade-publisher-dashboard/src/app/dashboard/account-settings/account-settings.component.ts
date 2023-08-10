@@ -2,13 +2,16 @@ import {Component} from '@angular/core';
 import {TranslateService} from '@ngx-translate/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {
-    AccountSettingsTabs, AccountTabName, AccountTabPath,
+    AccountSettingsTabs,
+    AccountTabName,
+    AccountTabPath,
     BANK_ACCOUNT_TAB_INDEX,
     BankAccountService,
     CHANGE_PASSWORD_TAB_INDEX,
     ItemTab,
     PROFILE_TAB_INDEX,
-    PROPERTIES_TAB_INDEX, PropertyTabPaths,
+    PROPERTIES_TAB_INDEX,
+    PropertyTabPaths,
     SiteService
 } from '../../shared';
 
