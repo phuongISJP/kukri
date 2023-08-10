@@ -16,7 +16,7 @@ export enum PropertyTabIndexes {
 
 export const PropertyTabNames = {
     details: 'Details',
-    subId: 'Sub ID',
+    trackingUrl: 'Tracking URL',
     postback: 'Postback',
 };
 export const PropertyTabPaths = {
@@ -25,15 +25,15 @@ export const PropertyTabPaths = {
     new: '/dashboard/account-settings/property/new',
     details: '/dashboard/account-settings/property/details',
     edit: '/dashboard/account-settings/property/edit',
-    showSubId: '/dashboard/account-settings/property/sub-ids/show',
-    editSubId: '/dashboard/account-settings/property/sub-ids/edit',
+    showSubId: '/dashboard/account-settings/property/tracking-url/show',
+    editSubId: '/dashboard/account-settings/property/tracking-url/edit',
     showPostback: '/dashboard/account-settings/property/postback/show',
     editPostback: '/dashboard/account-settings/property/postback/edit',
 };
 
 export const PropertyTabs: ItemTab[] = [
     new ItemTab(PropertyTabNames.details, PropertyTabPaths.details),
-    new ItemTab(PropertyTabNames.subId, PropertyTabPaths.showSubId),
+    new ItemTab(PropertyTabNames.trackingUrl, PropertyTabPaths.showSubId),
     new ItemTab(PropertyTabNames.postback, PropertyTabPaths.showPostback),
 ];
 

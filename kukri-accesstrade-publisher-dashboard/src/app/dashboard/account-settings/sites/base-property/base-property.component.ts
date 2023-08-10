@@ -57,7 +57,7 @@ export class BasePropertyComponent implements OnInit {
             case PropertyTabNames.details:
                 this.router.navigate([PropertyTabPaths.details, this.siteId], {relativeTo: this.route});
                 break;
-            case PropertyTabNames.subId:
+            case PropertyTabNames.trackingUrl:
                 this.router.navigate([PropertyTabPaths.showSubId, this.siteId], {relativeTo: this.route});
                 break;
             case PropertyTabNames.postback:

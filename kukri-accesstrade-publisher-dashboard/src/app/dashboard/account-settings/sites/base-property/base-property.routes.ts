@@ -23,11 +23,11 @@ export const BasePropertyRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'sub-ids/show/:siteId',
+                path: 'tracking-url/show/:siteId',
                 component: ShowSubIdsComponent,
             },
             {
-                path: 'sub-ids/edit/:siteId',
+                path: 'tracking-url/edit/:siteId',
                 component: UpdateSubIdsComponent,
                 pathMatch: 'full'
             },
