@@ -171,6 +171,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     showReport() {
         this.isDefaultResult = false;
         this.reportService.triggerCampaignSummaryPage();
+        this.isShowCampaignSummary = true;
+        this.isShowCampaignConversion = false;
     }
 
     changePendingStatusToAll() {

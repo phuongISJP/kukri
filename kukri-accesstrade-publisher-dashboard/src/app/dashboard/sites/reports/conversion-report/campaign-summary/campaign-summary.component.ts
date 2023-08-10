@@ -30,6 +30,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   isLoading: boolean;
   isFailed: boolean;
   zoneId: string;
+  isDownloading: boolean
   constructor(private reportService: ReportService,
     private siteService: SiteService,
     private countryService: CountryService,
@@ -73,25 +74,29 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   exportConversionReportDataToCSV() {
+    this.isDownloading = true;
     const conversionCampaignIdsSelected = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
     const customerTypes = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType ? campaignSummary.customerType : 'EMPTY');
     const localizationParameters: { [key: string]: string } = {};
     localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
     localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
     this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
-      fileName => {
-        this.reportService.exportConversionReportData(
-          this.siteService.getCurrentSiteId(),
-          this.conditions,
-          conversionCampaignIdsSelected.join(apiParamValueSeparator),
-          customerTypes.join(apiParamValueSeparator),
-          this.zoneId,
-          localStorage.getItem(localStorageName.locale), fileName).subscribe(
-            success => {},
-            error => {
-              this.isFailed = true;
-            })
-      });
+        fileName => {
+          this.reportService.exportConversionReportData(
+              this.siteService.getCurrentSiteId(),
+              this.conditions,
+              conversionCampaignIdsSelected.join(apiParamValueSeparator),
+              customerTypes.join(apiParamValueSeparator),
+              this.zoneId,
+              localStorage.getItem(localStorageName.locale), fileName).subscribe(
+              success => {
+                this.isDownloading = false;
+              },
+              error => {
+                this.isFailed = true;
+                this.isDownloading = false;
+              });
+        });
   }
 
   loadZoneId() {
