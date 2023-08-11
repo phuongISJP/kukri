@@ -219,6 +219,22 @@ describe( 'ReportService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion-summary?siteId=123' );
     });
 
+    it( 'Method getDatePeriodsBy SHOULD call correct API request and return correct data WHEN called', () => {
+        // given
+        const invoiceId = 'ATTH202109-9';
+        const expected = {fromDate: '2022-01-01', toDate: '2022-01-31'};
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.getDatePeriodsBy(invoiceId);
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/payment/find-pay-date?invoiceId=ATTH202109-9' );
+    });
+
     it( 'Method getConversionProducts SHOULD call correct API request and return correct data WHEN called', () => {
         // given
         const siteId = 123;

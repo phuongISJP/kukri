@@ -31,10 +31,10 @@
                             <single-selector name="dateType" [selectedItem]="selectedDateType" [itemGroups]="dateTypes" (onItemChanged)="onDateTypeChanged($event)"></single-selector>
                         </div>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" (blur)="refreshPickerRangeValue()" readonly="readonly" />
+                            <input daterangepicker name="dateRangePicker" class="form-control" [disabled] = "isDisablePeriodAndCampaign" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" (blur)="refreshPickerRangeValue()" readonly="readonly" />
                         </div>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
-                            <ng-select name="campaignName" (change)="onCampaignNameChanged($event)" [multiple]="true"
+                            <ng-select name="campaignName" (change)="onCampaignNameChanged($event)" [multiple]="true" [readonly]="isDisablePeriodAndCampaign"
                                 [placeholder]="campaignPlaceHolder | translate" [clearable]="false" class="multi-select-campaign">
                                 <ng-option *ngFor="let campaign of campaignsForSelector" [value]="campaign">{{campaign.name}}</ng-option>
                             </ng-select>
@@ -43,7 +43,7 @@
                             <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
                         </div>
                         <div *ngIf="conditions.selectedPeriodBase == periodBase.paidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input type="text" class="form-control" name="invoiceNumber" [(ngModel)]="conditions.invoiceNumber" placeholder="{{'Invoice Number' | translate}}">
+                            <input type="text" class="form-control" name="invoiceNumber" (input)="onInvoiceChanged($event)" (keyup.enter)="showReport()" [(ngModel)]="conditions.invoiceNumber" placeholder="{{'Invoice Number' | translate}}" >
                         </div>
                     </div>
                 </div>
@@ -70,7 +70,7 @@
     <div class="campaign-conversion" [class.panel-show]="isShowCampaignConversion" *ngIf="isShowCampaignConversion">
         <app-campaign-conversion [conditions]="conditions" [campaignId]="campaignId" [customerType] = "customerType" (backPage) = "back($event)"></app-campaign-conversion>
     </div>
-</div> 
+</div>
 
 <at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)" [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
 <at-popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>

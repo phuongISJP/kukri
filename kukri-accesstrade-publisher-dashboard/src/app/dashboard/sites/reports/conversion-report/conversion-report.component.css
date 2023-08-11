@@ -159,6 +159,12 @@ td[colspan="8"] {
     left: 100%;
     visibility: hidden;
 }
+
+input.form-control[disabled]{
+    cursor: not-allowed;
+    background-color: #eeeeee;
+}
+
 @media screen and (max-width: 768px) {
     .search-area {
         flex-direction: column-reverse;

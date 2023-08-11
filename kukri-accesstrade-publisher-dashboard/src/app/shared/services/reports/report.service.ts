@@ -449,6 +449,10 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion-summary?siteId=${siteId}`);
     }
 
+    getDatePeriodsBy(invoiceId: string): Observable<any> {
+        return this.apiService.getData(`/v1/publishers/me/reports/payment/find-pay-date?invoiceId=${invoiceId}`);
+    }
+
     /**
      * Flattens propertyToFlatten in originalReport. For example:
      *[
