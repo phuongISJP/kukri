@@ -240,7 +240,7 @@
   "Back": "ย้อนกลับ",
 
   "__UPDATE POST BACK__": "update-postback.component.html",
-  "FIXED": "Customize Data",
+  "FIXED": "Customize",
   "CONVERSION_DATA": "ข้อมูลคอนเวอร์ชัน",
   "CONVERSION_PARAMTERS": "ตัวแปรคอนเวอร์ชั่น",
   "BANNER_ID": "ไอดีแบนเนอร์",
