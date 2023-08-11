@@ -10,7 +10,7 @@
                     <div class="form-group d-flex flex-column align-items-start">
                         <label class="ml20 mb15 text-left control-label">{{"Affiliate Link Preview" | translate}}</label>
                         <div class="ml10 col-md-8 col-xs-12 control-label text-left pd10">
-                            <pre class="text-left"><code>{{this.subIdGroup.baseTrackingUrl + (this.currentParams ? '&' + this.currentParams : '')}}</code></pre>
+                            <pre class="text-left"><code>{{trackingUrl}}</code></pre>
                         </div>
                     </div>
                 </div>
@@ -97,7 +97,7 @@
                         <button type="button" class="btn btn-danger"
                                 [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', siteId]">{{"Cancel" | translate}}</button>
                         <button type="submit" class="btn btn-success ml5"
-                                [disabled]="isEditing() || editTrackingUrlForm.invalid || !editTrackingUrlForm.dirty">{{"Update" | translate}}</button>
+                                [disabled]="isEditing() || editTrackingUrlForm.invalid">{{"Update" | translate}}</button>
                     </div>
                 </div>
             </form>

@@ -213,7 +213,7 @@
   "Status": "สถานะ",
   "Tracking setting": "ตั้งค่าการติดตาม",
   "Sub IDs": "Sub IDs",
-  "Tracking URL": "Tracking URL",
+  "Tracking URL": "URL ติดตามผล",
   "Click Ref" : "Click Ref",
   "Sub 1": "Sub 1",
   "Sub 2": "Sub 2",
@@ -311,7 +311,7 @@
 
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "การตั้งค่า Sub ID ",
-  "Tracking URL Setting": "Tracking URL Setting",
+  "Tracking URL Setting": "การตั้งค่า URL ติดตามผล",
   "Failed to show Sub IDs.": "การแสดง Sub IDs ล้มเหลว",
   "Affiliate Link Preview": "การแสดงลิงค์แอฟฟิลิเอท",
 

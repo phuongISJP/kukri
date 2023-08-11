@@ -45,6 +45,7 @@ export class UpdateSubIdsComponent {
     customSubIdsList: SubId[] = [];
     editTrackingUrlForm: FormGroup;
     currentParams: string;
+    trackingUrl: string;
     isDuplicateWhenAddNew = false;
     isDuplicateWhenEdit = false;
     protected JSON = JSON;
@@ -112,12 +113,12 @@ export class UpdateSubIdsComponent {
                 value: this.subIdValueControl.value,
                 name: this.subIdNameControl.value
             };
-            this.customSubIdsFormArray.insert( 0, this.fb.group( {
+            this.customSubIdsFormArray.push(this.fb.group( {
                 label: new FormControl( data.label ),
                 value: new FormControl( data.value, [Validators.required] ),
                 name: new FormControl( data.name, [Validators.required] ),
             } ) );
-            this.tempSubIds.unshift( new SubId( data.label, data.value, data.name ) );
+            this.tempSubIds.push( new SubId( data.label, data.value, data.name ) );
         }
         this.subIdNameControl.reset();
         this.subIdValueControl.reset();
@@ -129,13 +130,7 @@ export class UpdateSubIdsComponent {
     }
 
     prepareTrackingParams( otpSubIds: SubId[] = [], customSubIds: SubId[] = [] ) {
-        this.currentParams = '';
-        const otpSubIdsValue = otpSubIds.length > 0 ? otpSubIds.map( ( subId: SubId ) => {
-            return new SubId( subId.label, '{' + subId.name + '}', subId.name );
-        } ) : [];
-        this.currentParams += otpSubIdsValue.concat( customSubIds ).map( ( subId: SubId ) => {
-            return `${ subId.name }=${ subId.value }`;
-        } ).join( '&' );
+        this.trackingUrl = this.siteService.generateTrackingUrl([...otpSubIds, ...customSubIds], this.subIdGroup.baseTrackingUrl)
     }
 
     handleSubIds( params: Params ) {
