@@ -73,7 +73,7 @@ export class BasePropertyComponent implements OnInit {
 
     setCurrentTab(currentUrl: string): void {
         const propertyDetailsKeywords = ['property/details', 'property/edit'];
-        const propertySubIdKeyword = 'sub-ids';
+        const propertySubIdKeyword = 'tracking-url';
         const propertyPostbackKeyword = 'postback';
 
         this.propertyTabs[PropertyTabIndexes.details].isCurrentTab = propertyDetailsKeywords.some(keyword => currentUrl.includes(keyword));
