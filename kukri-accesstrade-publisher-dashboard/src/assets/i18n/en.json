@@ -391,6 +391,10 @@
   "Self Conversion (only once)": "Self Conversion (only once)",
   "Reward Site": "Reward Site",
   "You don't have any affiliated campaigns at the moment.": "You don't have any affiliated campaigns at the moment.",
+  "Application": "Application",
+  "WEB_ONLY": "Web only",
+  "MOBILE_APP_ONLY": "Mobile App only",
+  "WEB_AND_MOBILE_APP": "Web and Modile App",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Applied Campaigns",

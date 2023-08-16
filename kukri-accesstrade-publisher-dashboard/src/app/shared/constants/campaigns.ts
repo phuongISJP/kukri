@@ -156,3 +156,9 @@ export const campaignTargetDeviceTypes: Item[] = [
 
 export const isSiteChange = 'isSiteChange';
 export const allowedImageExtensions: string[] = ['jpeg', 'jpg', 'png', 'svg', 'gif', 'bmp', 'eps'];
+
+export const campaignApplications: Item[] = [
+    new Item( 'WEB_ONLY', 'REJECTED' ),
+    new Item( 'MOBILE_APP_ONLY', 'REJECTED' ),
+    new Item( 'WEB_AND_MOBILE_APP', 'REJECTED' )
+];

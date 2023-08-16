@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import {
+    campaignApplications,
     campaignStatus,
     campaignTargetDeviceTypes,
     localStorageName,
@@ -40,6 +41,7 @@ export class DetailsTabComponent {
 
     trafficRestrictions: Item[] = [];
     targetDevices: Item[] = campaignTargetDeviceTypes;
+    campaignApplications: Item[] = campaignApplications;
 
     brandBiddingDetection = new Item( 'Brand Bidding', 'APPROVED' );
 
@@ -81,6 +83,16 @@ export class DetailsTabComponent {
         this.setTargetDevices();
         this.setCategories();
         this.countCategoryRewards();
+        this.setCampaignApplications();
+        
+    }
+
+    setCampaignApplications() {
+        this.campaignApplications.forEach(campaignApplication => {
+            if (this.campaign.campaignApplication == campaignApplication.name) {
+                campaignApplication.value = 'APPROVED';
+            }
+        });
     }
 
     setTargetDevices() {
