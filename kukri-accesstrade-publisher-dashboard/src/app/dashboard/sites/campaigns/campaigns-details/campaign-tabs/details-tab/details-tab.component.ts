@@ -41,7 +41,7 @@ export class DetailsTabComponent {
 
     trafficRestrictions: Item[] = [];
     targetDevices: Item[] = campaignTargetDeviceTypes;
-    campaignApplications: Item[] = campaignApplications;
+    campaignApplications: Item[] = [];
 
     brandBiddingDetection = new Item( 'Brand Bidding', 'APPROVED' );
 
@@ -88,10 +88,12 @@ export class DetailsTabComponent {
     }
 
     setCampaignApplications() {
-        this.campaignApplications.forEach(campaignApplication => {
-            if (this.campaign.campaignApplication == campaignApplication.name) {
-                campaignApplication.value = 'APPROVED';
+        campaignApplications.forEach(campaignApplication => {
+            const campaignApplicationItem = new Item(campaignApplication.name, 'REJECTED');
+            if (this.campaign.campaignApplication == campaignApplication.value) {
+                campaignApplicationItem.value = 'APPROVED';
             }
+            this.campaignApplications.push(campaignApplicationItem);
         });
     }
 

@@ -884,6 +884,10 @@
   "Paused on":"暫停於",
   "The campaigns which have been terminated":"已結束的品牌活動",
   "Terminated on":"結束於",
+  "All Applications":"所有應用程式",
+  "Web only":"僅限於網站",
+  "Moblile App only":"僅限於手機應用程式",
+  "Web and Moblile App":"網站和手機應用程式",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More": "查看更多",

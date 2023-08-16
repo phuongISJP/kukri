@@ -889,6 +889,10 @@
   "The campaigns which have been terminated":"Campaign telah dihentikan",
   "Terminated on":"Dihentikan pada",
   "Results from":"Hasil Pencarian dari",
+  "All Applications":"Semua aplikasi",
+  "Web only":"Khusus website",
+  "Moblile App only":"Khusus mobile app",
+  "Web and Moblile App":"Website dan mobile app",
 
    "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
    "Show More":"Tampilkan lebih banyak",

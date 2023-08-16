@@ -887,6 +887,10 @@
   "Paused on":"一時停止日",
   "The campaigns which have been terminated":"終了したキャンペーン",
   "Terminated on":"終了日",
+  "All Applications":"すべてのアプリケーション",
+  "Web only":"ウェブサイトのみ",
+  "Moblile App only":"モバイルアプリのみ",
+  "Web and Moblile App":"ウェブサイトとモバイルアプリ",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More":"もっと見る",
