@@ -76,7 +76,9 @@ export class DashboardComponent extends BaseComponent implements OnInit {
     }
 
     setCurrentSite(approvedSite: Site) {
-        this.siteService.setCurrentSiteId(approvedSite ? approvedSite.id : null);
+        if (!this.siteService.getCurrentSiteId()) {
+            this.siteService.setCurrentSiteId(approvedSite ? approvedSite.id : null);
+        }
     }
 
     saveSingleSignOn() {
