@@ -2,6 +2,7 @@
     <h4 >{{"Update Conversion Rank Setting" | translate}}</h4>
 </div>
 <hr class="mt0 mb0"/>
+<ng-template #hyphenText><span>{{HYPHEN_SYMBOL}}</span></ng-template>
 <form [formGroup]="editForm" (ngSubmit)="updateRankSetting()" class="pd10">
     <div class="form-fields">
         <ng-container *ngIf="rankSettingDetail">
@@ -16,29 +17,29 @@
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Calculation Type" | translate}}</div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{calculationType}}</div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Category ID" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.categoryId}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.categoryId ? rankSettingDetail.categoryId : HYPHEN_SYMBOL}}</div>
                 </div>
                 <div class="pt-3 row ">
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Target Publisher ID" | translate}}</div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-left">
-                        <a class="cursor-pointer" (click)="navigation(TARGET_PUBLISHER_IDS_PATH)">500 entries</a>
+                        <a class="cursor-pointer" *ngIf="targetPublisherIds !== HYPHEN_SYMBOL; else hyphenText" (click)="navigation(TARGET_PUBLISHER_IDS_PATH)">{{targetPublisherIds}}</a>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Result ID" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{resultIds}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{resultIds ? resultIds : HYPHEN_SYMBOL}}</div>
                 </div>
                 <div class="pt-3 row ">
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Exclude Publisher ID" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left"><a class="cursor-pointer"
-                                                                          (click)="navigation(EXCLUDE_PUBLISHER_IDS_PATH)">20
-                        entries</a></div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">
+                        <a class="cursor-pointer" *ngIf="excludePublisherIds !== HYPHEN_SYMBOL; else hyphenText" (click)="navigation(EXCLUDE_PUBLISHER_IDS_PATH)">{{excludePublisherIds}}</a>
+                    </div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Customer Type" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.customerType}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.customerType ? rankSettingDetail.customerType : HYPHEN_SYMBOL}}</div>
                 </div>
                 <div class="pt-3 row ">
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Conversion Status" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{conversionStatus}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{conversionStatus ? conversionStatus : HYPHEN_SYMBOL}}</div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Product ID" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.productId}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.productId ? rankSettingDetail.productId : HYPHEN_SYMBOL}}</div>
                 </div>
                 <table style="width: 100%; margin-top: 15px">
                     <thead>
@@ -96,7 +97,7 @@
                 {{"Cancel" | translate}}</button>
         </div>
         <div class="control-label">
-            <button class="btn btn-success" type="submit" [disabled]="editForm.invalid || !editForm.dirty">
+            <button class="btn btn-success" type="submit" [disabled]="editForm.invalid || !editForm.dirty || !isChangedRankSettings">
                 {{"Update" | translate}}</button>
         </div>
     </div>

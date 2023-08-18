@@ -256,7 +256,7 @@ describe('AutoUpdateRankComponent Test', () => {
         }];
         const zoneId = 'Asia/Jakarta';
         spyOn(underTest, 'prepareConditions').and.stub();
-        spyOn(mockAutoUpdateRankService, 'getRankSettings').and.returnValue(of({content: conversionRank}));
+        spyOn(mockAutoUpdateRankService, 'getRankSettings').and.returnValue(of({content: conversionRank, totalItems: 3}));
         spyOn(underTest, 'findZoneId').and.returnValue(zoneId);
 
         // when
@@ -264,7 +264,7 @@ describe('AutoUpdateRankComponent Test', () => {
 
         // then
         expect(underTest.currentPageData).toEqual(conversionRank);
-        expect(underTest.totalItems).toEqual(conversionRank.length);
+        expect(underTest.totalItems).toEqual(3);
         expect(underTest.isEmptyData).toEqual(underTest.currentPageData.length === 0);
         expect(underTest.isLoading).toEqual(false);
     });
@@ -359,11 +359,12 @@ describe('AutoUpdateRankComponent Test', () => {
         // given
         const id = '64a122cc27e872108833fe93';
         const errorResponse = new HttpErrorResponse({ status: 500 });
+        const clickedCampaign = 39;
         spyOn(underTest, 'setInFormationPopupConfiguration').and.stub();
         spyOn(mockAutoUpdateRankService, 'getConversionRankSettingDetails').and.returnValue(throwError(errorResponse));
 
         // when
-        underTest.processConversionRankSettingDetails(id);
+        underTest.processConversionRankSettingDetails(id, clickedCampaign);
 
         // then
         expect(underTest.isLoading).toEqual(false);
@@ -375,14 +376,66 @@ describe('AutoUpdateRankComponent Test', () => {
         // given
         const id = '64a122cc27e872108833fe93';
         const responseData = { details: 'conversion details' };
+        const clickedCampaign = 39;
         spyOn(mockMatDialog, 'open').and.stub();
         spyOn(mockAutoUpdateRankService, 'getConversionRankSettingDetails').and.returnValue(of(responseData));
 
         // when
-        underTest.processConversionRankSettingDetails(id);
+        underTest.processConversionRankSettingDetails(id, clickedCampaign);
 
         // then
         expect(underTest.isLoading).toEqual(false);
         expect(mockMatDialog.open).toHaveBeenCalled();
+    });
+    it('Method pageChanged SHOULD call method handleSearch WHEN currentPage different page', () => {
+        // given
+        underTest.page = 3;
+        spyOn(underTest, 'handleSearch').and.stub();
+        const event = { currentPage: 1 };
+
+        // when
+        underTest.pageChanged(event);
+
+        // then
+        expect(underTest.handleSearch).toHaveBeenCalled();
+    });
+
+    it('Method pageChanged SHOULD not call method handleSearch WHEN currentPage same page', () => {
+        // given
+        underTest.page = 3;
+        spyOn(underTest, 'handleSearch').and.stub();
+        const event = { currentPage: 3 };
+
+        // when
+        underTest.pageChanged(event);
+
+        // then
+        expect(underTest.handleSearch).not.toHaveBeenCalled();
+    });
+
+    it('Method setTablePageSize SHOULD call method handleSearch WHEN called', () => {
+        // given
+        spyOn(underTest, 'handleSearch').and.stub();
+
+        // when
+        underTest.setTablePageSize(3);
+
+        // then
+        expect(underTest.handleSearch).toHaveBeenCalled();
+    });
+
+    it('Method openDetail SHOULD call method processConversionRankSettingDetails WHEN called', () => {
+        // given
+        const conversionRank = new ConversionRank();
+        conversionRank.campaignIds = [39];
+        conversionRank.id = '64a122cc27e872108833fe93';
+        const clickedCampaign = 0;
+        spyOn(underTest, 'processConversionRankSettingDetails').and.stub();
+
+        // when
+        underTest.openDetail(conversionRank, clickedCampaign);
+
+        // then
+        expect(underTest.processConversionRankSettingDetails).toHaveBeenCalledWith('64a122cc27e872108833fe93', 39);
     });
 });

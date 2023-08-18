@@ -300,4 +300,105 @@ describe('UpdateRankSettingComponent Test', () => {
         // then
         expect(actual).toEqual(expected);
     });
+
+    it('Method targetPublisherIds SHOULD return hyphen symbol WHEN targetPublisherIds is null', () => {
+        // given
+        const expected = '-';
+        underTest.rankSettingDetail.targetPublisherIds = null;
+        // when
+        const actual = underTest.targetPublisherIds;
+
+        // then
+        expect(actual).toEqual(expected);
+    });
+
+    it('Method targetPublisherIds SHOULD return correct format WHEN targetPublisherIds is not null', () => {
+        // given
+        const expected = '2 entries';
+        underTest.rankSettingDetail.targetPublisherIds = [1, 2];
+
+        // when
+        const actual = underTest.targetPublisherIds;
+
+        // then
+        expect(actual).toEqual(expected);
+    });
+
+    it('Method excludePublisherIds SHOULD return hyphen symbol WHEN excludePublisherIds is null', () => {
+        // given
+        const expected = '-';
+        underTest.rankSettingDetail.excludePublisherIds = undefined;
+        // when
+        const actual = underTest.excludePublisherIds;
+
+        // then
+        expect(actual).toEqual(expected);
+    });
+
+    it('Method excludePublisherIds SHOULD return correct format WHEN excludePublisherIds is not null', () => {
+        // given
+        const expected = '2 entries';
+        underTest.rankSettingDetail.excludePublisherIds = [1, 2];
+
+        // when
+        const actual = underTest.excludePublisherIds;
+
+        // then
+        expect(actual).toEqual(expected);
+    });
+
+    it('Method isChangedRankSettings SHOULD return false WHEN baseRankSettings is same updatedRankSettings', () => {
+        // given
+        underTest.rankSettingDetail.rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}];
+
+        // when
+        const actual = underTest.isChangedRankSettings;
+
+        // then
+        expect(actual).toEqual(false);
+    });
+
+    it('Method isChangedRankSettings SHOULD return true WHEN baseRankSettings.rank is different updatedRankSettings.rank', () => {
+        // given
+        underTest.rankSettingDetail.rankSettings = [{rank: 3, greaterThanEqual: 0, lessThan: 3}];
+
+        // when
+        const actual = underTest.isChangedRankSettings;
+
+        // then
+        expect(actual).toEqual(true);
+    });
+
+    it('Method isChangedRankSettings SHOULD return true WHEN baseRankSettings.greaterThanEqual is different updatedRankSettings.greaterThanEqual', () => {
+        // given
+        underTest.rankSettingDetail.rankSettings = [{rank: 6, greaterThanEqual: 6, lessThan: 3}];
+
+        // when
+        const actual = underTest.isChangedRankSettings;
+
+        // then
+        expect(actual).toEqual(true);
+    });
+
+    it('Method isChangedRankSettings SHOULD return true WHEN baseRankSettings.lessThan is different updatedRankSettings.lessThan', () => {
+        // given
+        underTest.rankSettingDetail.rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 9}];
+
+        // when
+        const actual = underTest.isChangedRankSettings;
+
+        // then
+        expect(actual).toEqual(true);
+    });
+
+    it('Method isChangedRankSettings SHOULD return true WHEN baseRankSettings.length is different updatedRankSettings.length', () => {
+        // given
+        underTest.rankSettingDetail.rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}, {rank: 6, greaterThanEqual: 0, lessThan: 3}];
+
+        // when
+        const actual = underTest.isChangedRankSettings;
+
+        // then
+        expect(actual).toEqual(true);
+    });
 });

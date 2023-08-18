@@ -18,7 +18,7 @@ import {
     calculationType,
     AutoUpdateConversionRankSettingDetails,
     ResponseStatusCodes,
-    AutoUpdateRankService, ConversionRankHistories
+    AutoUpdateRankService, ConversionRankHistories, maxThreeMonthsPeriod
 } from '../../../shared';
 import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {BaseUpdateComponent} from '../base-update.component';
@@ -80,7 +80,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         this.hasPermission = true;
         this.initForm();
         this.initConditions();
-        this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod);
+        this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate, maxThreeMonthsPeriod);
         this.publisherIdsControl.valueChanges.subscribe((value) => {
             this.publisherIds = this.processInputValue(value);
             if (this.publisherIds.length > this.maxLines) {
@@ -127,8 +127,13 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     }
 
     pageChanged($event: any) {
-        this.fromItem = ($event.currentPage - 1) * this.pageSize + 1;
-        this.toItem = this.fromItem + this.pageSize - 1;
+        if (this.page !== $event.currentPage) {
+            this.fromItem = ($event.currentPage - 1) * this.pageSize + 1;
+            this.toItem = this.fromItem + this.pageSize - 1;
+            this.toItem = this.toItem > this.totalItems ? this.totalItems : this.toItem;
+            this.page = $event.currentPage;
+            this.handleSearch();
+        }
     }
 
     handleSearch() {
@@ -137,7 +142,9 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         this.autoUpdateRankService.getRankSettings(this.conditions, this.findZoneId()).subscribe(
             (responseData: any) => {
                 this.currentPageData = responseData.content;
-                this.totalItems = responseData.content.length;
+                this.totalItems = responseData.totalItems;
+                this.toItem = this.fromItem + this.pageSize - 1;
+                this.toItem = this.toItem > this.totalItems ? this.totalItems : this.toItem;
                 this.isEmptyData = this.currentPageData.length === 0;
                 this.isLoading = false;
             },
@@ -174,8 +181,11 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
 
     setTablePageSize(size: any) {
         this.pageSize = size;
-        this.prepareConditions();
-        this.cdr.detectChanges();
+        this.page = 1;
+        this.fromItem = 1;
+        this.toItem = this.fromItem + this.pageSize - 1;
+        this.toItem = this.toItem > this.totalItems ? this.totalItems : this.toItem;
+        this.handleSearch();
     }
 
     calculation() {
@@ -222,19 +232,19 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
 
         dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                this.processConversionRankSettingDetails(result.id);
+                this.processConversionRankSettingDetails(result.id, null);
             }
         });
     }
 
-    processConversionRankSettingDetails(id: string) {
+    processConversionRankSettingDetails(id: string, clickedCampaign: number) {
         this.isLoading = true;
         this.autoUpdateRankService.getConversionRankSettingDetails(id).subscribe(
             (responseData: AutoUpdateConversionRankSettingDetails) => {
                 responseData.id = id;
                 this.dialog.open(SettingDetailComponent, {
                     width: '920px',
-                    data: {...responseData}
+                    data: {...responseData, clickedCampaign}
                 });
                 this.isLoading = false;
             },
@@ -354,7 +364,8 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         this.confirmPopupConfiguration.messageWithInnerHtml = this.localizationService.localize(message);
     }
 
-    openDetail(item: ConversionRank) {
-        this.processConversionRankSettingDetails(item.id);
+    openDetail(item: ConversionRank, index) {
+        const clickedCampaign = item.campaignIds[index];
+        this.processConversionRankSettingDetails(item.id, clickedCampaign);
     }
 }

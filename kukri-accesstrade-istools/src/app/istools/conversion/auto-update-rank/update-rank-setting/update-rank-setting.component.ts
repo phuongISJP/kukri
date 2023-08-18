@@ -45,6 +45,7 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
     protected readonly EXCLUDE_PUBLISHER_IDS_PATH = EXCLUDE_PUBLISHER_IDS_PATH;
     isDuplicateRank = false;
     isLessThanGreaterThanEqualValid = false;
+    HYPHEN_SYMBOL = '-';
 
     constructor(
         protected campaignService: CampaignService,
@@ -169,6 +170,7 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
                 this.tempValues.push(this.lastSettingLevel.value);
             }
             this.settingLevels.push(control);
+            this.settingLevels.markAsDirty();
         }
     }
 
@@ -300,6 +302,16 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
         return resultIds && resultIds.join(', ');
     }
 
+    get targetPublisherIds() {
+        const targetPublisherIds = this.rankSettingDetail.targetPublisherIds;
+        return targetPublisherIds ? `${targetPublisherIds.length} entries` : this.HYPHEN_SYMBOL;
+    }
+
+    get excludePublisherIds() {
+        const excludePublisherIds = this.rankSettingDetail.excludePublisherIds;
+        return excludePublisherIds ? `${excludePublisherIds.length} entries` : this.HYPHEN_SYMBOL;
+    }
+
     get conversionStatus() {
         const conversionStatuses = this.rankSettingDetail.conversionStatuses.map(
             status => status.charAt(0) + status.slice(1).toLowerCase());
@@ -316,5 +328,17 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
         if (this.rankSettingDetail.calculationType === calculationType.PUBLISHER_COMMISSION) {
             return calculationType.PUBLISHER_COMMISSION_LABEL;
         }
+    }
+
+    get isChangedRankSettings() {
+        const baseRankSettings = this.rankSettingDetail.rankSettings;
+        const updatedRankSettings = this.settingLevels.value;
+
+        return updatedRankSettings.length !== baseRankSettings.length
+            || this.rankSettingDetail.rankSettings.every((rankSetting, index) => {
+                return rankSetting.rank !== updatedRankSettings[index].rank
+                    || rankSetting.greaterThanEqual !== updatedRankSettings[index].greaterThanEqual
+                    || rankSetting.lessThan !== updatedRankSettings[index].lessThan;
+        });
     }
 }

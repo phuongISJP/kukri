@@ -28,7 +28,7 @@ export class AutoUpdateRankService {
     getRankSettings(
         conditions: AutoUpdateConversionCondition,
         zoneId: string
-    ): Observable<ConversionRank[]> {
+    ): Observable<any> {
         const parameters: string[] = [
             `page=${conditions.page}`,
             `limit=${conditions.pageSize}`,

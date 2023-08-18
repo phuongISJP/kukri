@@ -1,14 +1,14 @@
 <section id="auto-update-rank">
     <div *ngIf="hasPermission" class="panel background mb20 table-responsive">
         <div class="panel-heading">
-            <h4 class="mb5 left">{{"Auto Update Conversion Rank" | translate}}</h4>
+            <h4 class="mb5 left">{{"Auto Update Conversion Rank Settings" | translate}}</h4>
         </div>
         <div class="panel-body">
             <hr>
             <form class="form-horizontal ng-pristine ng-valid" [formGroup]="searchForm"
                   (ngSubmit)="handleSearch()">
                 <div class="row">
-                    <label class="col-md-1 control-label required">{{"Conversion Date" | translate}}</label>
+                    <label class="col-md-1 control-label">{{"Conversion Date" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                         <input daterangepicker name="dateRangePicker"
                                class="form-control"
@@ -16,7 +16,7 @@
                                (selected)="onDateRangeSelected($event)"/>
                         <span matSuffix class="icon-calendar"></span>
                     </div>
-                    <label class="col-md-1 control-label required">{{"Calculation Types" | translate}}</label>
+                    <label class="col-md-1 control-label">{{"Calculation Type" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                         <mat-select formControlName="calculationType" class="form-control">
                             <mat-option *ngFor="let type of calculationTypes" [value]="type.value">
@@ -26,7 +26,7 @@
                     </div>
                 </div>
                 <div class="row pt-3">
-                    <label class="col-md-1 control-label">{{"Publisher IDs" | translate}}</label>
+                    <label class="col-md-1 control-label">{{"Publisher ID" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <textarea multilineNumberValidator formControlName="publisherId"
                                       [placeholder]="'Publisher ID' | translate"
@@ -36,7 +36,7 @@
                         <mat-error *ngIf="searchForm.get('publisherId').hasError('maxLines')">
                             {{"Maximum 100 IDs" | translate}}</mat-error>
                     </div>
-                    <label class="col-md-1 control-label required">{{"Campaign IDs" | translate}}</label>
+                    <label class="col-md-1 control-label">{{"Campaign ID" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                                             <textarea multilineNumberValidator formControlName="campaignId"
                                                       [placeholder]="'Campaign ID' | translate"
@@ -74,7 +74,7 @@
                 {{"Create" | translate}}</button>
             <button [disabled]="!isCalculationAvailable" class="btn btn-success mr10" type="button"
                     (click)="calculation()">
-                {{"Calculator" | translate}}</button>
+                {{"Calculate" | translate}}</button>
             <div class="page-size-controller" *ngIf="currentPageData && currentPageData.length > 0">
                 <ul class="list-unstyled right-elems ng-scope label-inline-block ">
                     <li class="floating-sidebar dropdown">
@@ -140,7 +140,7 @@
                                 </td>
                                 <td class="text-left max-w200">
                                     <p *ngFor="let name of item.campaignNames, index as i">
-                                        <a href="javascript:void(0);" (click)="openDetail(item)" class="">{{name}}</a>
+                                        <a href="javascript:void(0);" (click)="openDetail(item, i)" class="">{{name}}</a>
                                     </p>
                                 </td>
                                 <td class="text-left">{{item.fromDate | date:'yyyy-MM-dd'}}</td>

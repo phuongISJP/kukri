@@ -177,6 +177,8 @@
   "Failed to show bonus report. Please try again." : "Failed to show bonus report. Please try again.",
   "All statuses are unchecked" : "All statuses are unchecked",
 
+  "showingItems" : "全{{fromItem}}件中　{{toItem}}件から{{totalItems}}件までを表示",
+
   "AUTO_UPDATE_CONVERSION_RANK": "AUTO_UPDATE_CONVERSION_RANK",
   "Auto Update Conversion Rank": "Auto Update Conversion Rank",
   "Conversion Date From": "Conversion Date From",
