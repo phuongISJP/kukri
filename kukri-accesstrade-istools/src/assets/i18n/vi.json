@@ -163,6 +163,8 @@
   "Failed to show bonus report. Please try again." : "Failed to show bonus report. Please try again.",
   "All statuses are unchecked" : "All statuses are unchecked",
 
+  "showingItems" : "Hiển thị {{fromItem}} đến {{toItem}} trong {{totalItems}} mục",
+
   "AUTO_UPDATE_CONVERSION_RANK": "AUTO_UPDATE_CONVERSION_RANK",
   "Auto Update Conversion Rank": "Auto Update Conversion Rank",
   "Conversion Date From": "Conversion Date From",

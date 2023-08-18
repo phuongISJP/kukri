@@ -180,6 +180,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     }
 
     setTablePageSize(size: any) {
+        this.pageSize = size;
         this.page = 1;
         this.fromItem = 1;
         this.toItem = this.fromItem + this.pageSize - 1;

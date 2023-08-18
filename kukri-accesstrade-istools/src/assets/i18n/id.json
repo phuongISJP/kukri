@@ -177,6 +177,8 @@
   "Failed to show bonus report. Please try again." : "Failed to show bonus report. Please try again.",
   "All statuses are unchecked" : "All statuses are unchecked",
 
+  "showingItems" : "Menampilkan {{fromItem}} sampai {{toItem}} dari {{totalItems}} entri",
+
   "AUTO_UPDATE_CONVERSION_RANK": "AUTO_UPDATE_CONVERSION_RANK",
   "Auto Update Conversion Rank": "Auto Update Conversion Rank",
   "Conversion Date From": "Conversion Date From",
