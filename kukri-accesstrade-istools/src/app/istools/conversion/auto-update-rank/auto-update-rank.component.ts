@@ -142,7 +142,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         this.autoUpdateRankService.getRankSettings(this.conditions, this.findZoneId()).subscribe(
             (responseData: any) => {
                 this.currentPageData = responseData.content;
-                this.totalItems = responseData.totalItems;
+                this.totalItems = responseData.totalCount;
                 this.toItem = this.fromItem + this.pageSize - 1;
                 this.toItem = this.toItem > this.totalItems ? this.totalItems : this.toItem;
                 this.isEmptyData = this.currentPageData.length === 0;
