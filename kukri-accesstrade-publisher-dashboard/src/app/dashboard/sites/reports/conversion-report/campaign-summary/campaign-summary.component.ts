@@ -86,7 +86,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
               this.siteService.getCurrentSiteId(),
               this.conditions,
               conversionCampaignIdsSelected.join(apiParamValueSeparator),
-              customerTypes.join(apiParamValueSeparator),
+
               this.zoneId,
               localStorage.getItem(localStorageName.locale), fileName).subscribe(
               success => {
