@@ -159,6 +159,6 @@ export const allowedImageExtensions: string[] = ['jpeg', 'jpg', 'png', 'svg', 'g
 
 export const campaignApplications: ItemGroup[] =[
     new ItemGroup('Web only', 'WEB_ONLY'),
-    new ItemGroup('Moblile App only', 'MOBILE_APP_ONLY'),
-    new ItemGroup('Web and Moblile App', 'WEB_AND_MOBILE_APP')
+    new ItemGroup('Mobile App only', 'MOBILE_APP_ONLY'),
+    new ItemGroup('Web and Mobile App', 'WEB_AND_MOBILE_APP')
 ];

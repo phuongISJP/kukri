@@ -393,9 +393,6 @@
   "Reward Site": "Website yang mendapat komisi",
   "You don't have any affiliated campaigns at the moment.": "Saat ini anda belum mempunyai campaign yang berafiliasi dengan anda",
   "Application": "Aplikasi",
-  "WEB_ONLY": "Khusus website",
-  "MOBILE_APP_ONLY": "Khusus mobile app",
-  "WEB_AND_MOBILE_APP": "Website dan mobile app",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Campaign sudah di daftar",
@@ -891,8 +888,8 @@
   "Results from":"Hasil Pencarian dari",
   "All Applications":"Semua aplikasi",
   "Web only":"Khusus website",
-  "Moblile App only":"Khusus mobile app",
-  "Web and Moblile App":"Website dan mobile app",
+  "Mobile App only":"Khusus mobile app",
+  "Web and Mobile App":"Website dan mobile app",
 
    "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
    "Show More":"Tampilkan lebih banyak",

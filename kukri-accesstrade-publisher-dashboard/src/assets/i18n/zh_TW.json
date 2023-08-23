@@ -392,9 +392,6 @@
   "Reward Site": "返利網站",
   "You don't have any affiliated campaigns at the moment.": "無已批准的品牌活動",
   "Application": "應用",
-  "WEB_ONLY": "僅限於網站",
-  "MOBILE_APP_ONLY": "僅限於手機應用程式",
-  "WEB_AND_MOBILE_APP": "網站和手機應用程式",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "審核中的品牌活動",
@@ -886,8 +883,8 @@
   "Terminated on":"結束於",
   "All Applications":"所有應用程式",
   "Web only":"僅限於網站",
-  "Moblile App only":"僅限於手機應用程式",
-  "Web and Moblile App":"網站和手機應用程式",
+  "Mobile App only":"僅限於手機應用程式",
+  "Web and Mobile App":"網站和手機應用程式",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More": "查看更多",

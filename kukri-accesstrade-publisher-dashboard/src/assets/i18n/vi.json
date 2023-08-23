@@ -393,9 +393,6 @@
   "Reward Site": "Reward Site",
   "You don't have any affiliated campaigns at the moment.": "Hiện tại bạn không có Affiliated Campaign nào",
   "Application": "Ứng dụng",
-  "WEB_ONLY": "Website",
-  "MOBILE_APP_ONLY": "Ứng dụng điện thoại",
-  "WEB_AND_MOBILE_APP": "Website và ứng dụng điện thoại",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Campaign đã đăng ký",
@@ -891,8 +888,8 @@
   "Results from":"Các kết quả từ",
   "All Applications":"Tất cả ứng dụng",
   "Web only":"Website",
-  "Moblile App only":"Ứng dụng điện thoại",
-  "Web and Moblile App":"Website và ứng dụng điện thoại",
+  "Mobile App only":"Ứng dụng điện thoại",
+  "Web and Mobile App":"Website và ứng dụng điện thoại",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More":"Xem thêm",

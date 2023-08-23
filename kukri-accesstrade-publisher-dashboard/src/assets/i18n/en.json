@@ -392,9 +392,6 @@
   "Reward Site": "Reward Site",
   "You don't have any affiliated campaigns at the moment.": "You don't have any affiliated campaigns at the moment.",
   "Application": "Application",
-  "WEB_ONLY": "Web only",
-  "MOBILE_APP_ONLY": "Mobile App only",
-  "WEB_AND_MOBILE_APP": "Web and Modile App",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Applied Campaigns",
@@ -894,10 +891,10 @@
   "Results from":"Results from",
   "All Applications":"All Applications",
   "Web only":"Web only",
-  "Moblile App only":"Moblile App only",
-  "Web and Moblile App":"Web and Moblile App",
+  "Mobile App only":"Mobile App only",
+  "Web and Mobile App":"Web and Mobile App",
 
-    "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
+  "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
    "Show More":"Show More",
   "Show less":"Show less",
   "Traffic":"TRAFFIC",

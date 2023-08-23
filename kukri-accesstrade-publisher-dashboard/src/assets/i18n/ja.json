@@ -392,9 +392,6 @@
   "Reward Site": "ポイントサイト",
   "You don't have any affiliated campaigns at the moment.": "提携済みのキャンペーンがありません。",
   "Application": "アプリケーション",
-  "WEB_ONLY": "ウェブサイトのみ",
-  "MOBILE_APP_ONLY": "モバイルアプリのみ",
-  "WEB_AND_MOBILE_APP": "ウェブサイトとモバイルアプリ",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "申請中",
@@ -889,8 +886,8 @@
   "Terminated on":"終了日",
   "All Applications":"すべてのアプリケーション",
   "Web only":"ウェブサイトのみ",
-  "Moblile App only":"モバイルアプリのみ",
-  "Web and Moblile App":"ウェブサイトとモバイルアプリ",
+  "Mobile App only":"モバイルアプリのみ",
+  "Web and Mobile App":"ウェブサイトとモバイルアプリ",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More":"もっと見る",
