@@ -29,7 +29,7 @@
                 <ng-container *ngIf="currentPageData && currentPageData.length > 0">
                     <tbody>
                     <ng-container *ngFor="let campaignSummary of currentPageData; let conversionIndex = index">
-                        <tr class="clickable" (click)="redirectTo(campaignSummary.campaignId, campaignSummary.customerType)">
+                        <tr class="clickable" (click)="redirectTo(campaignSummary.campaignId, campaignSummary.customerType, campaignSummary.campaignName)">
                         <td class="text-left">
                             <mat-checkbox [(ngModel)]="campaignSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
                             </mat-checkbox>
@@ -47,25 +47,14 @@
             </table>
         </div>
         <div class="report-bottom" *ngIf="currentPageData && currentPageData.length > 0">
-            <div class="show-content">
-                <div class="show-option">
-                    {{"Show" | translate}}
-                    <single-selector class="page-size-selector" name="pageSize"
-                                     [selectedItem]="selectedPageSize" [itemGroups]="pageSizes"
-                                     (onItemChanged)="onPageSizeChanged($event)"></single-selector>
-                </div>
-                <p class="showing-text">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</p>
-            </div>
-            <div class="pagination-content">
-                <div class="pagination pagination-fix">
-                    <ng-pagination [totalItems]="allItemsCount"
-                                   [maxSize]="currentPageSize"
-                                   (pageChanged)="pageChanged($event)"
-                                   first-text="{{ 'First' | translate }}"
-                                   last-text="{{ 'Last' | translate }}">
-                    </ng-pagination>
-                </div>
-            </div>
+            <at-pagination
+                    [allItemsCount]="allItemsCount"
+                    [currentPage]="currentPage"
+                    [currentPageSize]="currentPageSize"
+                    (onPageSizeChange)="onPageSizeChanged($event)"
+                    (onPageChange)="pageChanged($event)"
+            ></at-pagination>
         </div>
     </div>
 </div>
+<loader [isLoaderVisible]="isDownloading"></loader>

@@ -28,6 +28,7 @@
 @import "sections/page.css";
 @import "sections/settings.css";
 @import "sections/themes.css";
+@import "fonts.googleapis.css";
 
 /* 
 	Import email styles.

@@ -1,8 +1,18 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { ActivatedRoute, Router } from "@angular/router";
 import { Observable, of } from "rxjs";
-import { CampaignSummary, ConversionReportDetails, CountryService, LocalizationService, ReportService, SiteService } from "src/app";
-import { CampaignSummaryComponent } from "src/app/dashboard/sites/reports/conversion-report/campaign-summary/campaign-summary.component";
+import {
+    CampaignSummary,
+    ConversionReportConditions,
+    ConversionReportDetails,
+    CountryService,
+    LocalizationService,
+    localStorageName,
+    ReportService,
+    SiteService
+} from "src/app";
+import {
+    CampaignSummaryComponent
+} from "src/app/dashboard/sites/reports/conversion-report/campaign-summary/campaign-summary.component";
 
 class MockReportService {
 
@@ -85,6 +95,9 @@ describe('Test CampaignSummayComponent: ', () => {
 
     it('Method setCurrentPageData SHOULD set correct conversion campaign summary reports and call method setPagination WHEN get conversions report successfully', () => {
         // given
+        underTest.conditions = new ConversionReportConditions();
+        underTest.conditions.page = 1;
+        underTest.conditions.limit = 10;
         const conversion1: CampaignSummary = createConversionCampaignSummary(123);
         const conversion2: CampaignSummary = createConversionCampaignSummary(412);
         const conversionReportItems: CampaignSummary[] = [conversion1, conversion2];
@@ -92,9 +105,10 @@ describe('Test CampaignSummayComponent: ', () => {
         const totalConversionsCount: number = 250;
         const isPostbackEnabled: boolean = false;
         const campaignCount: number = 2;
-        const expected: ConversionReportDetails = new ConversionReportDetails(conversionReportItems, totalReward, totalConversionsCount, false, 2, 'USD');
+        const expected: ConversionReportDetails = new ConversionReportDetails(conversionReportItems, totalReward, totalConversionsCount, isPostbackEnabled, campaignCount, 'USD');
 
-        const response: Observable<ConversionReportDetails> = Observable.of(expected);
+        const response: Observable<any> = of(expected);
+        spyOn(localStorage, 'setItem').and.stub();
         spyOn(mockReportService, 'getConversionCampaignSummaryReport').and.returnValue(response);
         spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
         spyOn(underTest, 'setPagination').and.stub();
@@ -103,12 +117,14 @@ describe('Test CampaignSummayComponent: ', () => {
         underTest.setCurrentPageData();
 
         // then
-        expect(underTest.data).toBe(conversionReportItems);
-        expect(underTest.currentPageData).toBe(conversionReportItems);
-        expect(underTest.allItemsCount).toBe(campaignCount);
-        expect(underTest.isPostbackEnabled).toBe(isPostbackEnabled);
         expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.isFailed).toBeFalsy();
+        expect(underTest.data).toEqual(conversionReportItems);
+        expect(underTest.currentPageData).toEqual(conversionReportItems);
+        expect(underTest.allItemsCount).toEqual(campaignCount);
+        expect(underTest.isPostbackEnabled).toEqual(isPostbackEnabled);
         expect(underTest.setPagination).toHaveBeenCalled();
+        expect(localStorage.setItem).toHaveBeenCalledWith(localStorageName.conversionReport, JSON.stringify(underTest.conditions));
     });
 
     function createConversionCampaignSummary(reward: number): CampaignSummary {

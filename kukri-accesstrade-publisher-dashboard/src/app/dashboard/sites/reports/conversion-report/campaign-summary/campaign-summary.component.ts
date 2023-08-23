@@ -1,16 +1,16 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import {
+  apiParamValueSeparator,
   CampaignSummary,
   ConversionReportConditions,
   ConversionReportDetails,
   CountryService,
-  ItemGroup,
-  LocalizationService,
-  ReportService, SiteService,
-  apiParamValueSeparator,
   exportFileLocalizationNames,
+  LocalizationService,
   localStorageName,
-  periodExportLocalizationNames
+  periodExportLocalizationNames,
+  ReportService,
+  SiteService
 } from 'src/app/shared';
 import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
 
@@ -23,13 +23,14 @@ import { BasePaginationComponent } from 'src/app/shared/components/base-paginati
 export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSummary> implements OnInit{
   @Input() conditions: ConversionReportConditions;
   @Input() isDefaultResult: boolean;
-  currentPageData: CampaignSummary[];
   @Output() onChangeSummaryCount = new EventEmitter<any>();
+  @Output() onDetails = new EventEmitter<any>();
+  currentPageData: CampaignSummary[];
   isPostbackEnabled: boolean = false;
   isLoading: boolean;
   isFailed: boolean;
   zoneId: string;
-  @Output() onDetails = new EventEmitter<any>();
+  isDownloading: boolean
   constructor(private reportService: ReportService,
     private siteService: SiteService,
     private countryService: CountryService,
@@ -67,31 +68,35 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     );
   }
 
+  pageChanged($event) {
+    this.conditions.page = $event;
+    this.setPage($event);
+  }
+
   exportConversionReportDataToCSV() {
+    this.isDownloading = true;
     const conversionCampaignIdsSelected = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
     const customerTypes = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType ? campaignSummary.customerType : 'EMPTY');
     const localizationParameters: { [key: string]: string } = {};
     localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
     localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
     this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
-      fileName => {
-        this.reportService.exportConversionReportData(
-          this.siteService.getCurrentSiteId(),
-          this.conditions,
-          conversionCampaignIdsSelected.join(apiParamValueSeparator),
-          this.zoneId,
-          localStorage.getItem(localStorageName.locale), fileName).subscribe(
-            success => {},
-            error => {
-              this.isFailed = true;
-            })
-      });
-  }
+        fileName => {
+          this.reportService.exportConversionReportData(
+              this.siteService.getCurrentSiteId(),
+              this.conditions,
+              conversionCampaignIdsSelected.join(apiParamValueSeparator),
 
-  onPageSizeChanged(selectedPageSize: ItemGroup) {
-    this.selectedPageSize = selectedPageSize;
-    let pageSize = this.selectedPageSize.value as number;
-    this.setTablePageSize(pageSize);
+              this.zoneId,
+              localStorage.getItem(localStorageName.locale), fileName).subscribe(
+              success => {
+                this.isDownloading = false;
+              },
+              error => {
+                this.isFailed = true;
+                this.isDownloading = false;
+              });
+        });
   }
 
   loadZoneId() {
@@ -104,7 +109,8 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
       })
   }
 
-  redirectTo(campaignId: number, customerType: string) {
+  redirectTo(campaignId: number, customerType: string, campaignName: string) {
+    this.reportService.setCampaignDetail({campaignId, customerType, campaignName})
     this.onDetails.emit({ campaignId, customerType });
   }
 }
