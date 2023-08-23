@@ -5,13 +5,15 @@ import { SitesModule} from './sites/sites.module';
 import { BankAccountModule} from './bank-account/bank-account.module';
 import { PublisherAccountModule} from './publisher-account/publisher-account.module';
 import { BaseModule } from '../../shared/modules';
+import {BasePropertyModule} from './sites/base-property/base-property.module';
 
 @NgModule( {
     imports: [
         BaseModule,
         SitesModule,
         BankAccountModule,
-        PublisherAccountModule
+        PublisherAccountModule,
+        BasePropertyModule
     ],
     declarations: [AccountSettingsComponent],
     exports: [AccountSettingsComponent]

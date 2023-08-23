@@ -12,7 +12,7 @@ import {
 import { SiteService } from '../../../../shared/services';
 import {
     postbackParameterTypes,
-    postbackParameterTypeValue
+    postbackParameterTypeValue, PropertyTabPaths
 } from '../../../../shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { LocalizationService } from '../../../../shared/services/common/localization.service';
@@ -323,4 +323,5 @@ export class UpdatePostbackComponent {
         return (nameA.localeCompare( nameB, undefined, { numeric: true } ) );
     }
 
+    protected readonly PropertyTabPaths = PropertyTabPaths;
 }

@@ -64,10 +64,10 @@
             <div class="row">
                 <div class="form-group display-only">
                     <div class="col-md-9 control-label">
-                        <button class="btn btn-primary" routerLink="/dashboard/account-settings/sites/list"
+                        <button class="btn btn-primary" [routerLink]="PropertyTabPaths.list"
                                 type="button">{{"Back" | translate}}</button>
                         <button class="btn btn-primary ml5"
-                                [routerLink]="['/dashboard/account-settings/sites/postback/edit', siteId]"
+                                [routerLink]="[PropertyTabPaths.editPostback, siteId]"
                                 type="button">{{"Edit" | translate}}</button>
                     </div>
                 </div>

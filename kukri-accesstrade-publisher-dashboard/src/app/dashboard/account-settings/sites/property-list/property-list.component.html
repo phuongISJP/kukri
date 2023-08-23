@@ -1,0 +1,53 @@
+<div class="panel mb20 table-responsive">
+    <div class="panel-heading d-flex justify-content-between">
+        <h4 class="mb5 left">{{"Property List" | translate}}</h4>
+        <button class="btn btn-primary"
+                [routerLink]="PropertyTabPaths.new"
+                type="button"><i class="ion ion-plus"></i> {{"New Property" | translate}}</button>
+    </div>
+        <div class="panel-body">
+            <div *ngIf="isFailed"
+                 class="alert alert-danger">{{"Failed to show sites." | translate}} {{"Please try again." | translate}}</div>
+            <div *ngIf="isDeletionFailed"
+                 class="alert alert-danger">{{"Failed to delete a site." | translate}} {{"Please try again." | translate}}</div>
+            <table class="table table-bordered table-striped table-condensed">
+                <thead>
+                <tr role="row">
+                    <th rowspan="1" colspan="1">{{"Property Name" | translate}}</th>
+                    <th rowspan="1" colspan="1">{{"Property Type" | translate}}</th>
+                    <th rowspan="1" colspan="1">{{"Status" | translate}}</th>
+                    <th rowspan="1" colspan="1">{{"Actions" | translate}}</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let site of sites" role="row">
+                    <td colspan="1"><a href="javascript:;"
+                                       [routerLink]="[PropertyTabPaths.details, site.id]">{{site.name}}</a>
+                    </td>
+                    <td colspan="1">
+                        {{site.type}}
+                    </td>
+                    <td colspan="1">
+                        <div class="badge badge-success" *ngIf="site.status == propertyStatus.approved">
+                            {{site.status | translate}}
+                        </div>
+                        <div class="badge badge-danger" *ngIf="site.status == propertyStatus.rejected">
+                            {{site.status | translate}}
+                        </div>
+                    </td>
+                    <td colspan="1">
+                        <button type="button" class="btn btn-default fa fa-pencil icon ml5"
+                                title="Edit"
+                                [routerLink]="[PropertyTabPaths.edit, site.id]"></button>
+                        <button type="button"
+                                class="btn btn-default ion ion-trash-b icon ml5" title="Delete"
+                                (click)="confirmDeletion(site.id)"></button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+</div>
+<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)"
+          [isVisible]="isVisible"></at-popup>
+<loader [isLoaderVisible]="isLoading"></loader>

@@ -17,10 +17,12 @@ import { localStorageName, postbackParameterTypeName } from '../../constants';
 
 @Injectable()
 export class SiteService {
-    sites = new BehaviorSubject<Site[]>(null)
-    currentSites = this.sites.asObservable()
+    sites = new BehaviorSubject<Site[]>(null);
+    currentSites = this.sites.asObservable();
     sitesIsEmpty = new BehaviorSubject<boolean>( true );
     sitesIsEmpty$ = this.sitesIsEmpty.asObservable();
+    siteDetails = new BehaviorSubject<Site>(null);
+    siteDetails$ = this.siteDetails.asObservable();
 
     constructor( private http: Http, private apiService: ApiService, private localizationService: LocalizationService ) { }
 

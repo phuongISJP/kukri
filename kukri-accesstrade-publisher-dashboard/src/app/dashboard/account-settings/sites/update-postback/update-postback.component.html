@@ -118,7 +118,7 @@
                 <div class="form-group">
                     <div class="col-md-9 control-label">
                         <button type="button" class="btn btn-default"
-                                [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">{{"Cancel" | translate}}</button>
+                                [routerLink]="[PropertyTabPaths.showPostback, siteId]">{{"Cancel" | translate}}</button>
                         <button type="button" class="btn btn-primary ml5" [disabled]="basePostbackUrl.errors"
                                 (click)="update()">{{"Update" | translate}}</button>
                     </div>

@@ -685,6 +685,10 @@ div.pre-wrapped {
   justify-content: center;
 }
 
+.justify-content-between {
+  justify-content: space-between;
+}
+
 .align-items-center {
   align-items: center;
 }
@@ -1257,4 +1261,12 @@ p .pr5 {
      color: var(--at-error);
      padding-left: 0.25rem;
      font-weight: bold;
+}
+
+.float-right {
+    float: right;
+}
+
+.cursor-pointer {
+    cursor: pointer;
 }
