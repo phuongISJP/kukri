@@ -1,32 +1,36 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import {
     AcceptedUrl,
     AcceptedUrls,
     ADDITIONAL_SUB_ID,
     AdditionalSubId,
     CreativeService,
-    CustomCreative,
-    CustomCreativeFormComponent,
+    CustomCreative, CustomCreativeData,
+    CustomCreativeFormComponent, CustomCreativeLinksSearchCondition,
+    defaultAcceptedLandingUrlsPattern, GoogleChartsService,
+    INPUT_MAX_URL,
     Item,
-    ItemGroup,
+    ItemGroup, MomentService,
     SiteService,
     SubId,
     SubIdGroup
 } from '../../../../app';
 import { Assert } from '../../../assert';
-import { CampaignAcceptLinkRule } from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
+import {
+    CampaignAcceptLinkRule
+} from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
+import { Subscription } from 'rxjs/Subscription';
 
 class MockCreativeService {
+
+    currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>(null);
+    currentPageCustomCreatives$: Observable<CustomCreativeData> = this.currentPageCustomCreatives.asObservable();
+
+    listCustomCreatives(siteId: number, campaignId: number, conditions: any): Observable<any> {
+        return null;
+    }
     getCustomCreativeAcceptedUrls(siteId: number, campaignId: number): Observable<any> {
-        return null;
-    }
-
-    generateCustomCreative(siteId: number, campaignId: number, newCustomCreative: CustomCreative): Observable<any> {
-        return null;
-    }
-
-    listOriginalCreatives(siteId: number, campaignId: number): Observable<any> {
         return null;
     }
 
@@ -45,28 +49,63 @@ class MockSiteService {
     }
 }
 
+class MockGoogleChartsService {
+    isSmartPhoneWidth(): boolean {
+        return false;
+    }
+}
+
+class MockMomentService {
+    getMoment() {
+        return null;
+    }
+    formatDate( momentDate: any, dateFormat: string ): string {
+        return null;
+    }
+
+    getDateToday(): any {
+        return null;
+    }
+
+    getDateDaysBefore( days: number ): any {
+        return null;
+    }
+}
+
 describe("CustomCreativeFormComponent Test", () => {
     let underTest: CustomCreativeFormComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
+    const mockGoogleChartsService = new MockGoogleChartsService();
+    const mockMomentService = new MockMomentService();
+    const siteId: number = 100;
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: GoogleChartsService, useValue: mockGoogleChartsService},
+                { provide: MomentService, useValue: mockMomentService}
             ]
         });
     });
 
     beforeEach(
-        inject([CreativeService, SiteService],
-            (creativeService: CreativeService,
-                siteService: SiteService) => {
+        inject([CreativeService, SiteService, GoogleChartsService, MomentService],
+            (
+                creativeService: CreativeService,
+                siteService: SiteService,
+                googleChartsService: GoogleChartsService,
+                momentService: MomentService
+            ) => {
                 underTest = new CustomCreativeFormComponent(
                     siteService,
-                    creativeService
+                    creativeService,
+                    googleChartsService,
+                    momentService,
                 );
+                underTest.customCreativeSubscription = new Subscription();
             }
         )
     );
@@ -76,10 +115,12 @@ describe("CustomCreativeFormComponent Test", () => {
         const landingUrls: AcceptedUrl[] = [{ "displayValue": '', "validationValue": '' }];
         const imageUrls: AcceptedUrl[] = [{ "displayValue": '', "validationValue": '' }];
         const acceptedUrls: AcceptedUrls = { "landingUrls": landingUrls, "imageUrls": imageUrls };
-        const siteId: number = 100;
         const subIdGroups: SubIdGroup = new SubIdGroup();
         underTest.isCustomCreativeAvailable = true;
         underTest.isMultipleCustomCreative = false;
+        underTest.isMobileView = false;
+        spyOn(underTest, 'initConditions').and.stub();
+        spyOn(mockGoogleChartsService, 'isSmartPhoneWidth').and.returnValue(false);
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
         spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
         spyOn(mockCreativeService, 'getCustomCreativeEnabledCampaigns').and.returnValue(Observable.of([]));
@@ -92,6 +133,8 @@ describe("CustomCreativeFormComponent Test", () => {
         // then
         expect(underTest.acceptedUrls).not.toBeNull();
         expect(underTest.subIds).not.toBeNull();
+        expect(underTest.siteId).toEqual(siteId);
+        expect(underTest.isMobileView).toBeFalsy();
         expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
         expect(mockCreativeService.getCustomCreativeAcceptedUrls).toHaveBeenCalledWith(siteId, underTest.campaignId);
         expect(mockCreativeService.getCustomCreativeEnabledCampaigns).not.toHaveBeenCalledWith(siteId);
@@ -184,7 +227,7 @@ describe("CustomCreativeFormComponent Test", () => {
 
     it('Method setDefaultLabelCustomSubIds SHOULD call method with correct count WHEN isMobileView is true', () => {
         // given
-        underTest.subIds = [new SubId(), new SubId()];
+        underTest.defaultSubId = [new SubId(), new SubId()];
 
         // when
         underTest.setDefaultLabelCustomSubIds();
@@ -296,10 +339,7 @@ describe("CustomCreativeFormComponent Test", () => {
         // then
         expect(underTest.subIds).not.toBeNull();
         expect(underTest.setDefaultLabelCustomSubIds).toHaveBeenCalled();
-        expect(underTest.subIds[0].name).toEqual('');
-        expect(underTest.subIds[0].value).toEqual('');
-        expect(underTest.subIds[1].name).toEqual('');
-        expect(underTest.subIds[1].value).toEqual('');
+        expect(underTest.subIds.length).toEqual(0);
         expect(underTest.isCustomSubIdTabValid).toBeTruthy();
     });
 
@@ -371,9 +411,9 @@ describe("CustomCreativeFormComponent Test", () => {
         // given
         underTest.newCustomCreative.subIds = [];
         const additionalSubIds: AdditionalSubId[] = Array(
-            { "label": "opt1", "placeHolder": "placeHolder1", "value": "value1" },
-            { "label": "opt2", "placeHolder": "placeHolder2", "value": "" },
-            { "label": "opt3", "placeHolder": "placeHolder3", "value": "value3" });
+            {"label": "opt1", "uiLabel": "Opt Sub ID 1", "placeHolder": "placeHolder1", "value": "value1" },
+            { "label": "opt2", "uiLabel": "Opt Sub ID 2", "placeHolder": "placeHolder2", "value": "" },
+            { "label": "opt3", "uiLabel": "Opt Sub ID 3", "placeHolder": "placeHolder3", "value": "value3" });
 
         // when
         underTest.setAdditionalSubIdsItem(additionalSubIds);
@@ -452,6 +492,438 @@ describe("CustomCreativeFormComponent Test", () => {
         // then
         expect(result).toBe(true);
     });
+
+    it('Method validatorMaximumUrls SHOULD return true WHEN urls lenght greater than max url', () => {
+        // given
+        const urls = [];
+        for (let i = 0; i < INPUT_MAX_URL + 1; i++) {
+            urls.push('https://subdomain.example.com/path/to/page#fragment');
+        }     
+
+        spyOn(underTest, 'textSeparator').and.returnValue(urls);
+
+        // when
+        const result = underTest.validatorMaximumUrls();
+
+        // then
+        expect(result).toBeTruthy();
+    });
+
+    it('Method validatorMaximumUrls SHOULD return false WHEN urls lenght less than max url', () => {
+        // given
+        const urls = [];
+        for (let i = 0; i < INPUT_MAX_URL; i++) {
+            urls.push('https://subdomain.example.com/path/to/page#fragment');
+        }     
+
+        spyOn(underTest, 'textSeparator').and.returnValue(urls);
+
+        // when
+        const result = underTest.validatorMaximumUrls();
+
+        // then
+        expect(result).toBeFalsy();
+    });
+
+    it('Method validFields SHOULD return true WHEN isUtmSubIdTabValid and isTargetSubIdTabValid and isOptSubIdTabValid and isCustomSubIdTabValid and is not inValidCreativeName and isMultipleCustomCreative and isAcceptedlandingUrlsFormat and not alertAcceptedUrlFormat and validImageUrl and selectedCampaign and urls is greater than zero', () => {
+        // given
+       underTest.isUtmSubIdTabValid = true;
+       underTest.isTargetSubIdTabValid = true;
+       underTest.isOptSubIdTabValid = true;
+       underTest.isCustomSubIdTabValid = true;
+       const inValidCreativeName = undefined;
+       const invalidLandingUrl = undefined;
+       const invalidImageUrl = undefined;
+
+        // when
+        const result = underTest.validFields(inValidCreativeName, invalidLandingUrl, invalidImageUrl);
+
+        // then
+        expect(result).toBeTruthy();
+    });
+
+    it('Method validFields SHOULD return true WHEN isNotUtmSubIdTabValid and isTargetSubIdTabValid and isOptSubIdTabValid and isCustomSubIdTabValid and is not inValidCreativeName and isCustomCreativeAvailable and validLandingUrl and validImageUrl', () => {
+        // given
+       underTest.isUtmSubIdTabValid = false;
+       underTest.isTargetSubIdTabValid = true;
+       underTest.isOptSubIdTabValid = true;
+       underTest.isCustomSubIdTabValid = true;
+       const inValidCreativeName = undefined;
+       const invalidLandingUrl = undefined;
+       const invalidImageUrl = undefined;
+
+        // when
+        const result = underTest.validFields(inValidCreativeName, invalidLandingUrl, invalidImageUrl);
+
+        // then
+        expect(result).toBeFalsy();
+    });
+    it('Method validFields SHOULD return true WHEN isUtmSubIdTabValid and isNotTargetSubIdTabValid and isOptSubIdTabValid and isCustomSubIdTabValid and is not inValidCreativeName and isCustomCreativeAvailable and validLandingUrl and validImageUrl', () => {
+        // given
+       underTest.isUtmSubIdTabValid = true;
+       underTest.isTargetSubIdTabValid = false;
+       underTest.isOptSubIdTabValid = true;
+       underTest.isCustomSubIdTabValid = true;
+       const inValidCreativeName = undefined;
+       const invalidLandingUrl = undefined;
+       const invalidImageUrl = undefined;
+
+        // when
+        const result = underTest.validFields(inValidCreativeName, invalidLandingUrl, invalidImageUrl);
+
+        // then
+        expect(result).toBeFalsy();
+    });
+
+    it('Method validFields SHOULD return true WHEN isUtmSubIdTabValid and isTargetSubIdTabValid and isNotOptSubIdTabValid and isCustomSubIdTabValid and is not inValidCreativeName and isCustomCreativeAvailable and validLandingUrl and validImageUrl', () => {
+        // given
+       underTest.isUtmSubIdTabValid = true;
+       underTest.isTargetSubIdTabValid = true;
+       underTest.isOptSubIdTabValid = false;
+       underTest.isCustomSubIdTabValid = true;
+       const inValidCreativeName = undefined;
+       const invalidLandingUrl = undefined;
+       const invalidImageUrl = undefined;
+
+        // when
+        const result = underTest.validFields(inValidCreativeName, invalidLandingUrl, invalidImageUrl);
+
+        // then
+        expect(result).toBeFalsy();
+    });
+
+    it('Method validFields SHOULD return true WHEN isUtmSubIdTabValid and isTargetSubIdTabValid and isOptSubIdTabValid and isNotCustomSubIdTabValid and is not inValidCreativeName and isCustomCreativeAvailable and validLandingUrl and validImageUrl', () => {
+        // given
+       underTest.isUtmSubIdTabValid = true;
+       underTest.isTargetSubIdTabValid = true;
+       underTest.isOptSubIdTabValid = true;
+       underTest.isCustomSubIdTabValid = false;
+       const inValidCreativeName = undefined;
+       const invalidLandingUrl = undefined;
+       const invalidImageUrl = undefined;
+
+        // when
+        const result = underTest.validFields(inValidCreativeName, invalidLandingUrl, invalidImageUrl);
+
+        // then
+        expect(result).toBeFalsy();
+    });
+
+    it('Method validFields SHOULD return true WHEN isUtmSubIdTabValid and isTargetSubIdTabValid and isOptSubIdTabValid and isCustomSubIdTabValid and is not inValidCreativeName and isNotCustomCreativeAvailable and isNotMultipleCustomCreative and selectedOriginalCreative', () => {
+        // given
+       underTest.isUtmSubIdTabValid = true;
+       underTest.isTargetSubIdTabValid = true;
+       underTest.isOptSubIdTabValid = true;
+       underTest.isCustomSubIdTabValid = true;
+       underTest.isCustomCreativeAvailable = false;
+       underTest.isMultipleCustomCreative = false;
+       const inValidCreativeName = undefined;
+       const invalidLandingUrl = undefined;
+       const invalidImageUrl = undefined;
+       underTest.selectedOriginalCreative = new Item ();
+
+        // when
+        const result = underTest.validFields(inValidCreativeName, invalidLandingUrl, invalidImageUrl);
+
+        // then
+        expect(result).toBeTruthy();
+    });
+
+    it('Method validFields SHOULD return false WHEN isUtmSubIdTabValid and isTargetSubIdTabValid and isOptSubIdTabValid and isCustomSubIdTabValid and is not inValidCreativeName', () => {
+        // given
+       underTest.isUtmSubIdTabValid = true;
+       underTest.isTargetSubIdTabValid = true;
+       underTest.isOptSubIdTabValid = true;
+       underTest.isCustomSubIdTabValid = true;
+       underTest.isCustomCreativeAvailable = true;
+       underTest.isMultipleCustomCreative = false;
+       const inValidCreativeName = undefined;
+       const invalidLandingUrl = undefined;
+       const invalidImageUrl = undefined;
+       underTest.selectedOriginalCreative = new Item ();
+
+        // when
+        const result = underTest.validFields(inValidCreativeName, invalidLandingUrl, invalidImageUrl);
+
+        // then
+        expect(result).toBeTruthy();
+    });
+
+    it('Method openFormatIsNotAcceptedUrl SHOULD return correct data WHEN called', () => {
+        // when
+        underTest.openFormatIsNotAcceptedUrl();
+
+        // then
+        expect(underTest.isVisibleAcceptedUrlFormat).toBeTruthy();
+        expect(underTest.isDomainRule).toBeFalsy();
+    });
+
+    it('Method getCustomCreativeAcceptedUrls SHOULD return correct WHEN called', () => {
+        // given
+        const acceptedUrls = new AcceptedUrls();
+        acceptedUrls.imageUrls = [new AcceptedUrl('https://subdomain.example.com', 'https://subdomain[.]example[.]com*')];
+        acceptedUrls.landingUrls = [new AcceptedUrl('https://subdomain.example.com', 'https://subdomain[.]example[.]com*')];
+        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
+        // when
+        underTest.getCustomCreativeAcceptedUrls();
+
+        // then
+        expect(underTest.acceptedUrls).toEqual(acceptedUrls);
+        expect(underTest.acceptedLandingUrlsPattern).toEqual('https://subdomain[.]example[.]com*');
+        expect(underTest.acceptedImageUrlsPattern).toEqual('https://subdomain[.]example[.]com*');
+    });
+    it('Method getCustomCreativeAcceptedUrls SHOULD return acceptedImageUrlsPattern is default value WHEN imageUrls is empty', () => {
+        // given
+        const acceptedUrls = new AcceptedUrls();
+        acceptedUrls.imageUrls = [new AcceptedUrl()];
+        acceptedUrls.landingUrls = [new AcceptedUrl('https://subdomain.example.com', 'https://subdomain[.]example[.]com*')];
+        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
+        // when
+        underTest.getCustomCreativeAcceptedUrls();
+
+        // then
+        expect(underTest.acceptedUrls).toEqual(acceptedUrls);
+        expect(underTest.acceptedLandingUrlsPattern).toEqual('https://subdomain[.]example[.]com*');
+        expect(underTest.acceptedImageUrlsPattern).toEqual(defaultAcceptedLandingUrlsPattern);
+    });
+    it('Method getCustomCreativeAcceptedUrls SHOULD return acceptedImageUrlsPattern and acceptedLandingUrlsPattern are default value WHEN landingUrls and  is empty', () => {
+        // given
+        const acceptedUrls = new AcceptedUrls();
+        acceptedUrls.imageUrls = [];
+        acceptedUrls.landingUrls = [];
+        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
+        // when
+        underTest.getCustomCreativeAcceptedUrls();
+
+        // then
+        expect(underTest.acceptedUrls).toEqual(acceptedUrls);
+        expect(underTest.acceptedLandingUrlsPattern).toEqual(defaultAcceptedLandingUrlsPattern);
+        expect(underTest.acceptedImageUrlsPattern).toEqual(defaultAcceptedLandingUrlsPattern);
+    });
+    it('Method showHideOptions SHOULD show options WHEN showOptions is false and selectedCampaign and isMultipleCustomCreative', () => {
+        // given
+        underTest.showOptions = false;
+        underTest.selectedCampaign = new Item();
+        // when
+        underTest.showHideOptions();
+
+        // then
+        expect(underTest.showOptions).toBeTruthy();
+    });
+
+    it('Method showHideOptions SHOULD show options WHEN showOptions is false and isNotMultipleCustomCreative', () => {
+        // given
+        underTest.showOptions = false;
+        underTest.isMultipleCustomCreative =  false;
+        // when
+        underTest.showHideOptions();
+
+        // then
+        expect(underTest.showOptions).toBeTruthy();
+    });
+
+    it('Method showHideOptions SHOULD hide options WHEN showOptions is true', () => {
+        // given
+        underTest.showOptions = true;
+        // when
+        underTest.showHideOptions();
+
+        // then
+        expect(underTest.showOptions).toBeFalsy();
+    });
+
+    it('Method onCampaignChanged SHOULD call getCustomCreativeAcceptedUrls and landingUrlsChanged WHEN selectedCampaign', () => {
+        // given
+        const expectedSelectedCampaign = new Item('Shopee', 1);
+        underTest.campaignId = 1;
+        spyOn(underTest, 'getCustomCreativeAcceptedUrls').and.stub();
+        spyOn(underTest, 'landingUrlsChanged').and.stub();
+
+        // when
+        underTest.onCampaignChanged(expectedSelectedCampaign);
+
+        // then
+        expect(underTest.selectedCampaign).toEqual(expectedSelectedCampaign);
+        expect(underTest.newCustomCreative.campaignName).toEqual('Shopee');
+        expect(underTest.newCustomCreative.campaignId).toEqual(1);
+        expect(underTest.campaignId).toEqual(1);
+        expect(underTest.getCustomCreativeAcceptedUrls).toHaveBeenCalled();
+        expect(underTest.landingUrlsChanged).toHaveBeenCalled();
+    });
+
+    it('Method onCampaignChanged SHOULD not call getCustomCreativeAcceptedUrls and landingUrlsChanged WHEN is not selectedCampaign', () => {
+        // given
+        const expectedSelectedCampaign = undefined;
+        spyOn(underTest, 'getCustomCreativeAcceptedUrls').and.stub();
+        spyOn(underTest, 'landingUrlsChanged').and.stub();
+
+        // when
+        underTest.onCampaignChanged(expectedSelectedCampaign);
+
+        // then
+        expect(underTest.selectedCampaign).toEqual(null);
+        expect(underTest.newCustomCreative.campaignName).toEqual(null);
+        expect(underTest.newCustomCreative.campaignId).toEqual(null);
+        expect(underTest.showOptions).toBeFalsy();
+        expect(underTest.alertAcceptedUrlFormat).toBeFalsy();
+        expect(underTest.landingUrlsPlaceHolder).toEqual('');
+        expect(underTest.landingUrlsPlaceHolderSeparateLine).toEqual('');
+        expect(underTest.acceptedUrls).toEqual(null);
+        expect(underTest.getCustomCreativeAcceptedUrls).not.toHaveBeenCalled();
+        expect(underTest.landingUrlsChanged).not.toHaveBeenCalled();
+    });
+
+    it('Method closeAcceptedUrlFormat SHOULD return correct WHEN called', () => {
+        // when
+        underTest.closeAcceptedUrlFormat();
+
+        // then
+        expect(underTest.isVisibleAcceptedUrlFormat).toBeFalsy();
+       
+    });
+
+    it('Method openAcceptedUrlFormat SHOULD return correct WHEN called', () => {
+        const expectedUrls = [new AcceptedUrl()];
+        // when
+        underTest.openAcceptedUrlFormat(expectedUrls);
+
+        // then
+        expect(underTest.landingUrls).toEqual(expectedUrls);
+        expect(underTest.isVisibleAcceptedUrlFormat).toBeTruthy();
+        expect(underTest.isDomainRule).toBeTruthy();
+       
+    });
+
+    it('Method onOriginalCreativeChanged SHOULD return correct WHEN called', () => {
+        const selectedOriginalCreative = new Item();
+        // when
+        underTest.onOriginalCreativeChanged(selectedOriginalCreative);
+
+        // then
+        expect(underTest.selectedOriginalCreative).toEqual(selectedOriginalCreative);
+    });
+
+    it('Method refreshCustomCreatives SHOULD call listCustomCreatives with the correct arguments', () => {
+        // given
+        const campaignId = 1;
+        underTest.siteId = 2;
+        const conditions = new CustomCreativeLinksSearchCondition(1, 15);
+        underTest.conditions = conditions;
+        const mockCustomCreatives = [
+            new CustomCreative('https://subdomain.example1.com', 'https://test1.com/test.jpg'),
+            new CustomCreative('https://subdomain.example2.com', 'https://test2.com/test.jpg'),
+            new CustomCreative('https://subdomain.example3.com', 'https://test3.com/test.jpg')
+        ];
+        spyOn(mockCreativeService, 'listCustomCreatives').and.returnValue(Observable.of(mockCustomCreatives));
+
+        // when
+        underTest.refreshCustomCreatives(campaignId);
+
+        // then
+        expect(mockCreativeService.listCustomCreatives).toHaveBeenCalledWith(underTest.siteId, campaignId, conditions);
+    });
+
+    it( 'Method pushOptAdditionSubId SHOULD add new AdditionalSubId WHEN Opt Sub IDs less than 10 item', () => {
+        // given
+        const opts = Array({"label" : "opt_1", "uiLabel" : "Opt Sub ID 1",  "placeHolder": "", "value": "" });
+        underTest.opts = opts;
+
+        // when
+        underTest.pushOptAdditionSubId()
+
+        // then
+        expect(underTest.opts.length).toEqual(2);
+        expect(underTest.opts[0].uiLabel).toEqual('Opt Sub ID 1');
+        expect(underTest.opts[0].label).toEqual('opt_1');
+        expect(underTest.opts[0].placeHolder).toEqual('');
+        expect(underTest.opts[0].value).toEqual('');
+        expect(underTest.opts[1].uiLabel).toEqual('Opt Sub ID 2');
+        expect(underTest.opts[1].label).toEqual('opt_2');
+        expect(underTest.opts[1].placeHolder).toEqual('');
+        expect(underTest.opts[1].value).toEqual('');
+    } );
+
+    it( 'Method pushOptAdditionSubId SHOULD do not add new AdditionalSubId WHEN Opt Sub IDs equal or more than  10 item', () => {
+        // given
+        underTest.opts.length = 10;
+
+        // when
+        underTest.pushOptAdditionSubId()
+
+        // then
+        expect(underTest.opts.length).toEqual(10);
+        expect(underTest.isMaximumOptSubID).toEqual(true);
+    } );
+
+    it( 'Method popOptAdditionSubId SHOULD delete OptAdditionSubId WHEN Opt Sub IDs more than 1 item', () => {
+        // given
+        underTest.opts.length = 2;
+
+        // when
+        underTest.popOptAdditionSubId()
+
+        // then
+        expect(underTest.opts.length).toEqual(1);
+    } );
+
+    it( 'Method popOptAdditionSubId SHOULD do not delete OptAdditionSubId WHEN Opt Sub IDs equal 1 item', () => {
+        // given
+        underTest.opts.length = 1;
+
+        // when
+        underTest.popOptAdditionSubId()
+
+        // then
+        expect(underTest.opts.length).toEqual(1);
+    } );
+
+    it( 'Method pushCustomSubId SHOULD add new  customSubId WHEN Custom Sub IDs less than 8(siteSubIdLimit) item', () => {
+        // given
+        underTest.subIds = Array({ "label": "Custom Sub ID 1", "name": "name1", "value": "value1" })
+
+        // when
+        underTest.pushCustomSubId()
+
+        // then
+        expect(underTest.subIds.length).toEqual(2);
+        expect(underTest.subIds[0].label).toEqual('Custom Sub ID 1')
+        expect(underTest.subIds[0].name).toEqual('name1')
+        expect(underTest.subIds[1].label).toEqual('Custom Sub ID 2')
+    } );
+
+    it( 'Method pushCustomSubId SHOULD do not add new  customSubId WHEN Custom Sub IDs equal or more than than 8(siteSubIdLimit) item', () => {
+        // given
+        underTest.subIds.length = 8;
+
+        // when
+        underTest.pushCustomSubId()
+
+        // then
+        expect(underTest.subIds.length).toEqual(8);
+        expect(underTest.isMaximumCustomSubID).toEqual(true);
+    } );
+
+    it( 'Method popCustomSubId SHOULD delete  customSubId WHEN Custom Sub IDs more than 1 item', () => {
+        // given
+        underTest.subIds.length = 2;
+
+        // when
+        underTest.popCustomSubId()
+
+        // then
+        expect(underTest.subIds.length).toEqual(1);
+    } );
+
+    it( 'Method popCustomSubId SHOULD do not delete  customSubId WHEN Custom Sub ID equal 1 item', () => {
+        // given
+        underTest.subIds.length = 1;
+
+        // when
+        underTest.popCustomSubId()
+
+        // then
+        expect(underTest.subIds.length).toEqual(1);
+    } );
 
     function initSubIds(): Array<SubId> {
         return Array(

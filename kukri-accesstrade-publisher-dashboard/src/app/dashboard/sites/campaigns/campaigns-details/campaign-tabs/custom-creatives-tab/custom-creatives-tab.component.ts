@@ -20,6 +20,6 @@ export class CustomCreativesTabComponent implements OnInit {
     ngOnInit() {
         this.campaignId = this.campaign.id;
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
-        this.newCustomCreative.selectedOriginalCreative =  new ItemGroup( "", undefined );
+        this.newCustomCreative.selectedOriginalCreative =  new ItemGroup( '', undefined );
     }
 }

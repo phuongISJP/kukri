@@ -394,6 +394,7 @@
   "Self Conversion (only once)": "Tự Conversion (Chỉ một lần)",
   "Reward Site": "Reward Site",
   "You don't have any affiliated campaigns at the moment.": "Hiện tại bạn không có Affiliated Campaign nào",
+  "Application": "Ứng dụng",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Campaign đã đăng ký",
@@ -887,6 +888,10 @@
   "The campaigns which have been terminated":"Chiến dịch đã dừng",
   "Terminated on":"Dừng ngày",
   "Results from":"Các kết quả từ",
+  "All Applications":"Tất cả ứng dụng",
+  "Web only":"Website",
+  "Mobile App only":"Ứng dụng điện thoại",
+  "Web and Mobile App":"Website và ứng dụng điện thoại",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More":"Xem thêm",
@@ -936,6 +941,10 @@
   "Social Media Platform": "Nền tảng mạng xã hội",
   "Social Messager App": "Ứng dụng nhắn tin",
   "Sub-affiliate Network": "Sub-affiliate Network",
+  "Direct Linking": "Direct Linking",
+  "Display Ads": "Display Ads",
+  "Native Ads": "Native Ads",
+  "Social Media Ads": "Quảng cáo mạng xã hội",
   "Allow": "Cho phép",
   "Not Allow": "Không cho phép",
 
@@ -961,5 +970,11 @@
   "anchorText": "Anchor Text",
   "trackingTemplate": "URL mẫu",
   "finalUrl": "URL sau khi hoàn thiện",
-  "subIds": "Sub Ids"
+  "subIds": "Sub Ids",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "Sub ID vẫn hoạt động ngay cả khi bị ẩn trong link affiliate",
+  "Show Sub ID" : "Hiện Sub ID",
+  "Hide Sub ID" : "Ẩn Sub ID",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 }

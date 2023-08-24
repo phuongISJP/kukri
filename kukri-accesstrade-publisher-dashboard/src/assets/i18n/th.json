@@ -400,6 +400,7 @@
   "Categories": "ประเภท",
   "Applied On": "สมัครที่",
   "You don't have any campaign applications requiring a review at the moment.": "คุณไม่มีการสมัครแคมเปญที่รอการพิจารณาในขณะนี้",
+  "Application": "แอปพลิเคชัน",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
   "Advanced Search": "การค้นหาขั้นสูง",
@@ -886,6 +887,10 @@
   "The campaigns which have been terminated":"แคมเปญที่ถูกยกเลิก",
   "Terminated on":"สิ้นสุดเมื่อ",
   "Results from":"ผลการค้นหา",
+  "All Applications":"แอพพลิเคชันทั้งหมด",
+  "Web only":"เว็บเท่านั้น",
+  "Mobile App only":"แอพมือถือเท่านั้น",
+  "Web and Mobile App":"เว็บและแอพมือถือ",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More":"แสดงเพิ่มเติม",
@@ -935,6 +940,10 @@
   "Social Media Platform": "แพลตฟอร์มโซเชียลมีเดีย",
   "Social Messager App": "แอพส่งข้อความผ่านโซเชียล",
   "Sub-affiliate Network": "Sub-affiliate Network",
+  "Direct Linking": "ลิงก์โดยตรง",
+  "Display Ads": "โฆษณาแบบรูปภาพ",
+  "Native Ads": "โฆษณาเนทีฟ",
+  "Social Media Ads": "โฆษณาบนโซเชียลมีเดีย",
   "Allow": "อนุญาต",
   "Not Allow": "ไม่อนุญาต",
 
@@ -960,5 +969,11 @@
   "anchorText": "Anchor Text",
   "trackingTemplate": "เทมเพลตการติดตาม",
   "finalUrl": "ลิงก์ไฟนอล",
-  "subIds": "Sub Ids"
+  "subIds": "Sub Ids",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "Sub IDs ยังสามารถใช้งานได้ถึงแม้ว่าจะถูกซ้อนใน affiliate link URL",
+  "Show Sub ID" : "แสดง Sub ID",
+  "Hide Sub ID" : "ซ่อน Sub ID",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 }

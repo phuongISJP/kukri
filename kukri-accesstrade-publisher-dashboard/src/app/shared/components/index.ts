@@ -16,3 +16,5 @@ export * from './popup-email-verification/popup-email-verification.component';
 export * from './affiliation-link-urls/affiliation-link-urls.component';
 export * from './custom-creative-form/custom-creative-form.component';
 export * from './at-pagination/at-pagination.component';
+export * from './your-custom-list/your-custom-list.component';
+export * from './affiliation-link-urls';

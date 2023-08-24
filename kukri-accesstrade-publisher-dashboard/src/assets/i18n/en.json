@@ -393,6 +393,7 @@
   "Self Conversion (only once)": "Self Conversion (only once)",
   "Reward Site": "Reward Site",
   "You don't have any affiliated campaigns at the moment.": "You don't have any affiliated campaigns at the moment.",
+  "Application": "Application",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Applied Campaigns",
@@ -890,8 +891,12 @@
   "The campaigns which have been terminated":"The campaigns which have been terminated",
   "Terminated on":"Terminated on",
   "Results from":"Results from",
+  "All Applications":"All Applications",
+  "Web only":"Web only",
+  "Mobile App only":"Mobile App only",
+  "Web and Mobile App":"Web and Mobile App",
 
-    "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
+  "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
    "Show More":"Show More",
   "Show less":"Show less",
   "Traffic":"TRAFFIC",
@@ -939,6 +944,10 @@
   "Social Media Platform": "Social Media Platform",
   "Social Messager App": "Social Messager App",
   "Sub-affiliate Network": "Sub-affiliate Network",
+  "Direct Linking": "Direct Linking",
+  "Display Ads": "Display Ads",
+  "Native Ads": "Native Ads",
+  "Social Media Ads": "Social Media Ads",
   "Allow": "Allow",
   "Not Allow": "Not Allow",
 
@@ -964,5 +973,12 @@
   "anchorText": "Anchor Text",
   "trackingTemplate": "Tracking Template",
   "finalUrl": "Final Url",
-  "subIds": "Sub Ids"
+  "subIds": "Sub Ids",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "Sub IDs will still work even they are hidden in affiliate link URL",
+  "Show Sub ID" : "Show Sub ID",
+  "Hide Sub ID" : "Hide Sub ID",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
+
 }

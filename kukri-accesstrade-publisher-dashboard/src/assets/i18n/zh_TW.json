@@ -393,6 +393,7 @@
   "Self Conversion (only once)": "會員本人交易（僅限一次）",
   "Reward Site": "返利網站",
   "You don't have any affiliated campaigns at the moment.": "無已批准的品牌活動",
+  "Application": "應用",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "審核中的品牌活動",
@@ -882,6 +883,10 @@
   "Paused on":"暫停於",
   "The campaigns which have been terminated":"已結束的品牌活動",
   "Terminated on":"結束於",
+  "All Applications":"所有應用程式",
+  "Web only":"僅限於網站",
+  "Mobile App only":"僅限於手機應用程式",
+  "Web and Mobile App":"網站和手機應用程式",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More": "查看更多",
@@ -931,6 +936,10 @@
   "Social Media Platform": "社交網絡",
   "Social Messager App": "消息應用程序",
   "Sub-affiliate Network": "附屬聯盟夥伴",
+  "Direct Linking": "直接鏈接",
+  "Display Ads": "展示型廣告",
+  "Native Ads": "原生廣告",
+  "Social Media Ads": "社交網絡廣告",
   "Allow": "允許",
   "Not Allow": "禁止",
 
@@ -956,5 +965,11 @@
   "anchorText": "文案",
   "trackingTemplate": "追蹤範本",
   "finalUrl": "最終到達網址",
-  "subIds": "追蹤標籤"
+  "subIds": "追蹤標籤",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "即使網址內的追蹤標籤被設置為隱藏狀態，系統仍然能夠照常追蹤數據",
+  "Show Sub ID" : "查看追蹤標籤",
+  "Hide Sub ID" : "隱藏追蹤標籤",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 }

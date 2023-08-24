@@ -1,18 +1,20 @@
 import { siteSubIdLimit } from '../../constants';
 
 export class SubId {
-    public label: string = '';
-    public value: string = '';
-    public name: string = '';
-
-    constructor() { }
+    constructor(
+        public name?: string,
+        public value?: string,
+        public label?: string,
+    ) {
+    }
 }
 
 export class SubIdGroup {
     public baseTrackingUrl: string = '';
-    public subIds: SubId[] = []; 
+    public subIds: SubId[] = [];
 
-    constructor() { }
+    constructor() {
+    }
 }
 
 export class PostbackSubId {
