@@ -30,6 +30,7 @@ import {
 } from './setting-detail/setting-detail.component';
 import {UpdateRankSettingComponent} from './update-rank-setting/update-rank-setting.component';
 import {RankHistoryComponent} from './rank-history/rank-history.component';
+import {take} from 'rxjs/operators';
 
 @Component({
     selector: 'app-auto-update-rank',
@@ -189,6 +190,13 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     }
 
     calculation() {
+        this.isShowConfirmPopup = true;
+        this.confirmPopupConfiguration.title = this.localizationService.localize(autoUpdateRankPopup.confirmCalculateTitle);
+        this.confirmPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize(autoUpdateRankPopup.okBtn);
+        this.confirmPopupConfiguration.actionCancellationButtonName = this.localizationService.localize(autoUpdateRankPopup.cancelBtn);
+        this.confirmPopupConfiguration.actionConfirmationButtonClass = autoUpdateRankPopup.xsW30;
+        this.confirmPopupConfiguration.isActionConfirmationButtonLeft = autoUpdateRankPopup.isActionConfirmationButtonLeft;
+        this.confirmPopupConfiguration.messageWithInnerHtml = this.localizationService.localize(autoUpdateRankPopup.confirmCalculateMessage);
     }
 
     createNew() {
@@ -311,7 +319,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
             }
         }
         this.isCalculationAvailable = this.selectedItems.length > 0 && this.selectedItems.every(item => item.status === true);
-    }
+    };
 
     resetSelectedItems = () => this.selectedItems = [];
     allChecked = (): boolean => this.selectedItems.length > 0 && this.selectedItems.length === this.currentPageData.length;
@@ -367,5 +375,18 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     openDetail(item: ConversionRank, index) {
         const clickedCampaign = item.campaignIds[index];
         this.processConversionRankSettingDetails(item.id, clickedCampaign);
+    }
+
+    confirmCalculateProcess(isConfirmed: boolean) {
+        if (isConfirmed) {
+            this.isShowConfirmPopup = false;
+            this.autoUpdateRankService.calculateRankSetting().pipe(take(1)).subscribe();
+            this.setInFormationPopupConfiguration(
+                autoUpdateRankPopup.requestCalculateTitle,
+                autoUpdateRankPopup.requestCalculateMessage
+            );
+        } else {
+            this.isShowConfirmPopup = false;
+        }
     }
 }

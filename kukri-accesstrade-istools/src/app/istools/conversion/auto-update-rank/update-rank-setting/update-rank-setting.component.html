@@ -68,6 +68,9 @@
                                     <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('invalidLessThan')" >
                                         {{'the input value is invalid' | translate}}
                                     </mat-error>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('lastLessThanMustBeEmpty')" >
+                                        {{'Less Than value of last row must be empty' | translate}}
+                                    </mat-error>
                                 </td>
                             </ng-container>
                             <td class="text-right" *ngIf="settingLevels.controls.length > 0">
