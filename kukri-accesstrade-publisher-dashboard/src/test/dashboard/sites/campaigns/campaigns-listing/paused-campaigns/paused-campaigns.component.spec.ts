@@ -15,8 +15,9 @@ import {
 import { PausedCampaignsComponent } from '../../../../../../app';
 
 class MockCampaignService {
-    listPausedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
-        selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<any> {
+    listPausedCampaigns(siteId: number, keyword: string, selectedCategories: string,
+        selectedCampaignTypes: string, selectedCampaignApplications: string,
+        selectedCountries: string): Observable<any> {
         return null;
     }
 }

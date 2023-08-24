@@ -23,8 +23,9 @@ class MockCampaignService {
         return null;
     }
 
-    countCampaignSummaries( siteId: number, keyword: string, selectedCategories: string,
-                            selectedCampaignTypes: string, selectedCountries: string ): Observable<CampaignCount> {
+    countCampaignSummaries(siteId: number, keyword: string, selectedCategories: string,
+            selectedCampaignTypes: string, selectedCampaignApplications: string,
+            selectedCountries: string): Observable<CampaignCount> {
         return null;
     }
 
@@ -82,7 +83,7 @@ class MockItemValuesPipe {
     }
 }
 
-describe( 'CampaignsListingComponent', () => {
+describe('CampaignsListingComponent', () => {
     let underTest: CampaignsListingComponent;
 
     const mockCampaignService = new MockCampaignService();
@@ -106,9 +107,10 @@ describe( 'CampaignsListingComponent', () => {
     const campaignCategories: ItemGroup[] = [new ItemGroup( 'AUTOMOTIVE', 26 )];
     const customerCountries: ItemGroup[] = [new ItemGroup( 'Indonesia', 'IDN' )];
     const campaignCount: CampaignCount = new CampaignCount( 4, 5, 6, 7, 8, 9 );
+    const searchedCampaignApplications = "WEB_ONLY|MOBILE_APP_ONLY";
 
-    beforeEach( () => {
-        TestBed.configureTestingModule( {
+    beforeEach(() => {
+        TestBed.configureTestingModule({
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
@@ -121,40 +123,41 @@ describe( 'CampaignsListingComponent', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: ItemValuesPipe, useValue: mockItemValuesPipe }
             ]
-        } );
-    } );
+        });
+    });
 
     beforeEach( inject( [CampaignService, SiteService, GoogleChartsService, CampaignTabService, LocalStorageService, PublisherAccountService, CategoryService, Router, ActivatedRoute, ItemValuesPipe],
-        ( campaignService: CampaignService,
-          siteService: SiteService,
-          googleChartsService: GoogleChartsService,
-          campaignTabService: CampaignTabService,
-          localStorageService: LocalStorageService,
-          publisherAccountService: PublisherAccountService,
-          categoryService: CategoryService,
-          router: Router,
-          activatedRoute: ActivatedRoute,
-          itemValuesPipe: ItemValuesPipe ) => {
-            underTest = new CampaignsListingComponent(
-                campaignService,
-                siteService,
-                googleChartsService,
-                campaignTabService,
-                localStorageService,
-                publisherAccountService,
-                categoryService,
-                router,
-                activatedRoute,
-                itemValuesPipe );
-        } ) );
+        (campaignService: CampaignService,
+            siteService: SiteService,
+            googleChartsService: GoogleChartsService,
+            campaignTabService: CampaignTabService,
+            localStorageService: LocalStorageService,
+            publisherAccountService: PublisherAccountService,
+            categoryService: CategoryService,
+            router: Router,
+            activatedRoute: ActivatedRoute,
+            itemValuesPipe: ItemValuesPipe ) => {
+                underTest = new CampaignsListingComponent(
+                        campaignService,
+                        siteService,
+                        googleChartsService,
+                        campaignTabService,
+                        localStorageService,
+                        publisherAccountService,
+                        categoryService,
+                        router,
+                        activatedRoute,
+                        itemValuesPipe );
+              }));
 
     it( 'Method ngOnInit SHOULD call correct methods and set values WHEN API call is successful', () => {
         // given
-        let route = TestBed.get( ActivatedRoute );
+        let route = TestBed.get(ActivatedRoute);
         route.queryParams = Observable.from( [{
             'keyword': searchedKeyword,
             'categories': searchedCategories,
             'campaignTypes': searchedCampaignTypes,
+            'campaignApplications': searchedCampaignApplications,
             'customerCountries': searchedCustomerCountries
         }] );
 
@@ -166,8 +169,6 @@ describe( 'CampaignsListingComponent', () => {
         spyOn( underTest, 'createCampaignTabItems' ).and.stub();
         spyOn( underTest, 'setCurrentTabCount' ).and.stub();
         spyOn( underTest, 'updateAllSelector' ).and.stub();
-        spyOn( mockCampaignService.countCampaignSummary, 'next' ).withArgs( campaignCount ).and.stub();
-        spyOn( underTest, 'navigateToFirstTab' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -179,30 +180,35 @@ describe( 'CampaignsListingComponent', () => {
         expect( underTest.selectedCampaignCategories ).toEqual( [new Item( '', '0' ), new Item( '', '1' )] );
         expect( underTest.selectedCampaignTypes ).toEqual( [new Item( '', 'CPA' ), new Item( '', 'CPL' )] );
         expect( underTest.selectedCountries ).toEqual( [new Item( '', 'IDN' ), new Item( '', 'JPN' )] );
-        expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes, searchedCustomerCountries );
-        expect( underTest.campaignCount ).toEqual( campaignCount );
+        expect( underTest.selectedCampaignApplications ).toEqual( [new Item( '', 'WEB_ONLY' ), new Item( '', 'MOBILE_APP_ONLY' )] );
+        expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith(
+                currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes,
+                searchedCampaignApplications, searchedCustomerCountries);
+        expect( underTest.campaignCount ).toBe( campaignCount );
 
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeFalsy();
         expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
-    } );
+    });
 
     it( 'Method ngOnInit SHOULD set true on failed WHEN error occurred', () => {
         // given
         const error = new Error();
 
-        let route = TestBed.get( ActivatedRoute );
+        let route = TestBed.get(ActivatedRoute);
         route.queryParams = Observable.from( [{
             'keyword': searchedKeyword,
             'categories': searchedCategories,
             'campaignTypes': searchedCampaignTypes,
-            'customerCountries': searchedCustomerCountries
+            'campaignApplications': searchedCampaignApplications,
+            'customerCountries': searchedCustomerCountries,
         }] );
 
         underTest.searchedKeyword = searchedKeyword;
         underTest.searchedCampaignCategories = searchedCategories;
         underTest.searchedCampaignTypes = searchedCampaignTypes;
         underTest.searchedCountries = searchedCustomerCountries;
+        underTest.searchedCampaignApplications = searchedCampaignApplications;
 
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
         spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
@@ -225,14 +231,16 @@ describe( 'CampaignsListingComponent', () => {
         expect( underTest.selectedCampaignCategories ).toEqual( [new Item( '', '0' ), new Item( '', '1' )] );
         expect( underTest.selectedCampaignTypes ).toEqual( [new Item( '', 'CPA' ), new Item( '', 'CPL' )] );
         expect( underTest.selectedCountries ).toEqual( [new Item( '', 'IDN' ), new Item( '', 'JPN' )] );
-        expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes, searchedCustomerCountries );
+        expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith(
+                currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes,
+                searchedCampaignApplications, searchedCustomerCountries);
         expect( underTest.createCampaignTabItems ).not.toHaveBeenCalled();
         expect( underTest.setCurrentTabCount ).not.toHaveBeenCalled();
 
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
-    } );
+    });
 
     it( 'Method changeTab SHOULD set selectedTabName and call navigateCampaignTab method WHEN called', () => {
         // given
@@ -444,4 +452,4 @@ describe( 'CampaignsListingComponent', () => {
         // then
         expect( result ).toBeFalsy();
     } );
-} );
+});

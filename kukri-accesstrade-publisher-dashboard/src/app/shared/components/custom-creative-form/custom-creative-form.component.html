@@ -85,12 +85,15 @@
             <i class="text-danger ion-android-alert" [hidden]="isUtmSubIdTabValid"></i>
           </ng-template>
           <div class="col-md-12 col-xs-12 mat-tab-content" *ngFor="let utm of utms; let i = index;">
-            <label class="col-md-12 col-xs-12 custom-creative-label">{{utm.label}}</label>
-            <div class="col-md-12 col-xs-12">
+            <label class="col-md-12 col-xs-12 custom-creative-label">{{utm.uiLabel}}</label>
+            <label class="col-md-2 col-xs-2 custom-creative-sub-label">{{utm.label}}</label>
+            <div class="col-md-10 col-xs-10">
               <input type="text" placeholder={{utm.placeHolder}} class="form-control" [name]="'utm' + i"
-                [(ngModel)]="utms[i].value" (ngModelChange)="validateUtmSubIds()">
-              <span *ngIf="validatorMaxLengthOfSubId(utms[i].value)" class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
-              <span *ngIf="validatorCharacterOfSubId(utms[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
+                     [(ngModel)]="utms[i].value" (ngModelChange)="validateUtmSubIds()">
+              <span *ngIf="validatorMaxLengthOfSubId(utms[i].value)"
+                    class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
+              <span *ngIf="validatorCharacterOfSubId(utms[i].value)"
+                    class="text-danger medium">{{characterErrorMessage | translate}}</span>
             </div>
           </div>
         </mat-tab>
@@ -100,8 +103,9 @@
             <i class="text-danger ion-android-alert" [hidden]="isTargetSubIdTabValid"></i>
           </ng-template>
           <div class="col-md-12 col-xs-12 mat-tab-content" *ngFor="let target of targets; let i = index;">
-            <label class="col-md-12 col-xs-12 custom-creative-label">{{target.label}}</label>
-            <div class="col-md-12 col-xs-12">
+            <label class="col-md-12 col-xs-12 custom-creative-label">{{target.uiLabel}}</label>
+            <label class="col-md-3 col-xs-3 custom-creative-sub-label">{{target.label}}</label>
+            <div class="col-md-9 col-xs-9">
               <input type="text" placeholder={{target.placeHolder}} class="form-control" [name]="'target' + i"
                 [(ngModel)]="targets[i].value" (ngModelChange)="validateTargetSubIds()">
               <span *ngIf="validatorMaxLengthOfSubId(targets[i].value)"
@@ -114,18 +118,35 @@
         <mat-tab class="mat-tab-sub-id">
           <ng-template mat-tab-label>{{optTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isOptSubIdTabValid"></i>
           </ng-template>
-          <div class="col-md-12 col-xs-12 mat-tab-content" *ngFor="let opt of opts; let i = index;">
-            <label class="col-md-12 col-xs-12 custom-creative-label">{{opt.label}}</label>
-            <div class="col-md-12 col-xs-12">
+          <alert [alertClassName]="'alert-success'" [alertSwitch]="isMaximumOptSubID"
+                 messages="{{'You can add maximum 10 Sub IDs.' | translate}}"></alert>
+          <div class="col-md-12 col-xs-12 mat-tab-content mb-3" *ngFor="let opt of opts; let i = index;">
+            <label class="col-md-12 col-xs-12 custom-creative-label">{{opt.uiLabel}}</label>
+            <label class="col-md-2 col-xs-2 custom-creative-sub-label">{{opt.label}}</label>
+            <div class="col-md-10 col-xs-10  input-group">
               <input type="text" class="form-control" [name]="'opt' + i" [(ngModel)]="opts[i].value" (ngModelChange)="validateOptSubIds()">
               <span *ngIf="validatorMaxLengthOfSubId(opts[i].value)" class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
               <span *ngIf="validatorCharacterOfSubId(opts[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
+              <span class="input-group-btn">
+                <ng-template [ngIf]="i > 0">
+                  <button type="button" class="btn btn-danger" (click)="popOptAdditionSubId()">
+                    <i class="fa fa-remove"></i>
+                  </button>
+                </ng-template>
+                 <ng-template [ngIf]="i == 0">
+                  <button type="button" class="btn btn-primary" (click)="pushOptAdditionSubId()">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </ng-template>
+              </span>
             </div>
           </div>
         </mat-tab>
         <mat-tab class="mat-tab-sub-id">
           <ng-template mat-tab-label>{{customTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isCustomSubIdTabValid"></i>
           </ng-template>
+          <alert [alertClassName]="'alert-success'" [alertSwitch]="isMaximumCustomSubID"
+                 messages="{{'You can add maximum 8 Sub IDs.' | translate}}"></alert>
           <div class="col-md-12 col-xs-12 mat-tab-content" *ngFor="let subId of subIds; let i = index;">
             <label class="col-md-12 col-xs-12 custom-creative-label">{{subIds[i].label}}</label>
             <div class="col-md-6 col-xs-6">
@@ -136,7 +157,7 @@
               <span *ngIf="validatorCharacterOfSubId(subIds[i].name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
               <span *ngIf="hasDuplicates(subIds[i].name)" class="text-danger medium">{{"Parameter already exists" | translate}}</span>
             </div>
-            <div class="col-md-6 col-xs-6">
+            <div class="col-md-5 col-xs-5">
               <input type="text" placeholder="value" class="form-control" [name]="'value' + i"
                 [(ngModel)]="subIds[i].value" (ngModelChange)="validateCustomSubIds()">
               <span *ngIf="subIds[i].name && !subIds[i].value" class="text-danger medium">{{"Value is required" | translate}}!</span>
@@ -144,6 +165,18 @@
                 class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
               <span *ngIf="validatorCharacterOfSubId(subIds[i].value)"
                 class="text-danger medium">{{characterErrorMessage | translate}}</span>
+            </div>
+            <div class="col-md-1 col-xs-1">
+              <ng-template [ngIf]="i > 0">
+                <button type="button" class="btn btn-danger" (click)="popCustomSubId()">
+                  <i class="fa fa-remove"></i>
+                </button>
+              </ng-template>
+              <ng-template [ngIf]="i == 0">
+                <button type="button" class="btn btn-primary" (click)="pushCustomSubId()">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </ng-template>
             </div>
           </div>
         </mat-tab>

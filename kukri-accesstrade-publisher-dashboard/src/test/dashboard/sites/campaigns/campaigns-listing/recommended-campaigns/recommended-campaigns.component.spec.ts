@@ -16,15 +16,22 @@ import {
 } from 'src/app';
 
 class MockCampaignService {
-    listFeaturedCampaigns( siteId: number ): Observable<Campaign[]> {
+    listFeaturedCampaigns(siteId: number, keyword: string, selectedCategories: string,
+            selectedCampaignTypes: string, selectedCampaignApplications: string,
+            selectedCountries: string ): Observable<Campaign[]> {
         return null;
     }
 
-    listFastestGrowingCampaigns( siteId: number ): Observable<Campaign[]> {
+    listFastestGrowingCampaigns(siteId: number, keyword: string,
+            selectedCategories: string, selectedCampaignTypes: string,
+            selectedCampaignApplications: string,
+            selectedCountries: string): Observable<Campaign[]> {
         return null;
     }
 
-    listTopCampaigns( siteId: number ): Observable<Campaign[]> {
+    listTopCampaigns(siteId: number, keyword: string, selectedCategories: string,
+            selectedCampaignTypes: string, selectedCampaignApplications: string,
+            selectedCountries: string): Observable<Campaign[]> {
         return null;
     }
 }
