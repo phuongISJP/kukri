@@ -448,7 +448,7 @@ describe('AutoUpdateRankComponent Test', () => {
         underTest.calculation();
 
         // then
-        expect(underTest.isShowConfirmPopup).toEqual(true);
+        expect(underTest.isShowCalculateConfirmPopup).toEqual(true);
     });
 
     it('Method confirmCalculateProcess SHOULD call method calculateRankSetting WHEN isConfirmed is true', () => {

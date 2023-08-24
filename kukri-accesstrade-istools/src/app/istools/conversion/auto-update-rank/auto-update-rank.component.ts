@@ -49,6 +49,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     maxLines = 100;
     isEmptyData = false;
     changedStatusItem: ConversionRank;
+    isShowCalculateConfirmPopup = false;
 
     constructor(
         protected campaignService: CampaignService,
@@ -190,7 +191,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     }
 
     calculation() {
-        this.isShowConfirmPopup = true;
+        this.isShowCalculateConfirmPopup = true;
         this.confirmPopupConfiguration.title = this.localizationService.localize(autoUpdateRankPopup.confirmCalculateTitle);
         this.confirmPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize(autoUpdateRankPopup.okBtn);
         this.confirmPopupConfiguration.actionCancellationButtonName = this.localizationService.localize(autoUpdateRankPopup.cancelBtn);
@@ -379,14 +380,14 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
 
     confirmCalculateProcess(isConfirmed: boolean) {
         if (isConfirmed) {
-            this.isShowConfirmPopup = false;
+            this.isShowCalculateConfirmPopup = false;
             this.autoUpdateRankService.calculateRankSetting().pipe(take(1)).subscribe();
             this.setInFormationPopupConfiguration(
                 autoUpdateRankPopup.requestCalculateTitle,
                 autoUpdateRankPopup.requestCalculateMessage
             );
         } else {
-            this.isShowConfirmPopup = false;
+            this.isShowCalculateConfirmPopup = false;
         }
     }
 }
