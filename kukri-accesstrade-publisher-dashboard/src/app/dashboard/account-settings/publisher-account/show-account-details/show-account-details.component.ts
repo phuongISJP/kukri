@@ -27,9 +27,10 @@ export class ShowAccountDetailsComponent {
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.isFailed = false;
-                this.accountType = account.accountType; 
-                if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]
-                    || accountTypes.OVERSEAS_INDIVIDUAL == accountTypes[this.accountType]) {
+                this.accountType = account.accountType;
+                if (accountTypes.INDIVIDUAL === accountTypes[this.accountType]
+                    || accountTypes.OVERSEAS_INDIVIDUAL === accountTypes[this.accountType]
+                    || accountTypes.INFLUENCER === accountTypes[this.accountType]) {
                     this.individual = account;
                     this.isIndividual = true;
                 } else {
