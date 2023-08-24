@@ -36,6 +36,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
     selectedCampaignCategories: Item[] = [];
     selectedCampaignTypes: Item[] = [];
     selectedCountries: Item[] = [];
+    selectedCampaignApplications: Item[] = [];
 
     campaignTabs: Item[];
 
@@ -45,6 +46,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
     searchedCampaignCategories: string = '';
     searchedCampaignTypes: string = '';
     searchedCountries: string = '';
+    searchedCampaignApplications: string = '';
 
     selectedTabCount:number | string = '0';
     campaignTabName = campaignTabName;
@@ -86,14 +88,22 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
             this.searchedCampaignCategories = params['categories'];
             this.searchedCampaignTypes = params['campaignTypes'];
             this.searchedCountries = params['customerCountries'];
-            this.campaignSearchCondition = new CampaignSearchCondition( this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries );
+            this.searchedCampaignApplications = params['campaignApplications'];
+            this.campaignSearchCondition = new CampaignSearchCondition(
+                    this.searchedKeyword, this.searchedCampaignCategories,
+                    this.searchedCampaignTypes, this.searchedCampaignApplications,
+                    this.searchedCountries);
+
             this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
             this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
             this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
             this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
+            this.selectedCampaignApplications = this.searchedCampaignApplications ? this.transform( this.searchedCampaignApplications ) : [];
             this.updateAllSelector();
-            this.campaignService.countCampaignSummaries( this.siteId, this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries )
-                .subscribe(( campaignCount: CampaignCount ) => {
+            this.campaignService.countCampaignSummaries( this.siteId, this.searchedKeyword,
+                    this.searchedCampaignCategories, this.searchedCampaignTypes,
+                    this.searchedCampaignApplications, this.searchedCountries)
+                .subscribe(( campaignCount : CampaignCount ) => {
                     this.campaignCount = campaignCount;
                     this.campaignService.countCampaignSummary.next(campaignCount);
                     this.createCampaignTabItems();
@@ -160,7 +170,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
                 keyword: this.searchedKeyword,
                 categories: this.searchedCampaignCategories,
                 campaignTypes: this.searchedCampaignTypes,
-                customerCountries: this.searchedCountries
+                customerCountries: this.searchedCountries,
+                campaignApplications: this.searchedCampaignApplications
             }, replaceUrl: true
         }).then(() => {
             this.updateAllSelector();
@@ -213,11 +224,17 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
         if (allSelector) {
             this.allSelector = allSelector;
         }
-        if (this.allSelector.length > 0 && (this.selectedCampaignCategories.length > 0 || this.selectedCampaignTypes.length > 0 || this.selectedCountries.length > 0)) {
-            const selectedSelectors: Item[] = [];
-            this.selectedCampaignCategories.concat(this.selectedCampaignTypes).concat(this.selectedCountries).forEach(data => {
-                const item = this.allSelector.find(selector => selector.value == data.value);
-                selectedSelectors.push(item);
+        if (this.allSelector.length > 0
+            && (this.selectedCampaignCategories.length > 0 
+                || this.selectedCampaignTypes.length > 0 
+                || this.selectedCampaignApplications.length > 0
+                || this.selectedCountries.length > 0)) {
+            let selectedSelectors: Item[] = [];
+            this.selectedCampaignCategories.concat(this.selectedCampaignTypes)
+                .concat(this.selectedCampaignApplications).concat(this.selectedCountries)
+                .forEach(data => {
+                    const item = this.allSelector.find(selector => selector.value == data.value);
+                    selectedSelectors.push(item);
             });
             this.childComponent.selectedSelectors = selectedSelectors;
         } else {

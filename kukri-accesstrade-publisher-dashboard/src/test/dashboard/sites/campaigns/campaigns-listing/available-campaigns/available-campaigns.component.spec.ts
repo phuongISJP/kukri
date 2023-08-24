@@ -15,8 +15,9 @@ import {
 import { AvailableCampaignsComponent } from '../../../../../../app';
 
 class MockCampaignService {
-    listUnaffiliatedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
-        selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<any> {
+    listUnaffiliatedCampaigns(siteId: number, keyword: string, selectedCategories: string,
+        selectedCampaignTypes: string, selectedCampaignApplications: string,
+        selectedCountries: string): Observable<any> {
         return null;
     }
 }

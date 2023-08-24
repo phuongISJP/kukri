@@ -392,6 +392,7 @@
   "Self Conversion (only once)": "Tự Conversion (Chỉ một lần)",
   "Reward Site": "Reward Site",
   "You don't have any affiliated campaigns at the moment.": "Hiện tại bạn không có Affiliated Campaign nào",
+  "Application": "Ứng dụng",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Campaign đã đăng ký",
@@ -885,6 +886,10 @@
   "The campaigns which have been terminated":"Chiến dịch đã dừng",
   "Terminated on":"Dừng ngày",
   "Results from":"Các kết quả từ",
+  "All Applications":"Tất cả ứng dụng",
+  "Web only":"Website",
+  "Mobile App only":"Ứng dụng điện thoại",
+  "Web and Mobile App":"Website và ứng dụng điện thoại",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More":"Xem thêm",

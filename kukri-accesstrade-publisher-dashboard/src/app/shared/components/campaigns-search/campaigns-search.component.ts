@@ -3,6 +3,7 @@ import { Item, ItemGroup } from 'src/app';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     apiParamValueSeparator,
+    campaignApplications,
     campaignTabName,
     campaignTypes
 } from '../../constants';
@@ -42,11 +43,13 @@ export class CampaignsSearchComponent {
     campaignCategories: ItemGroup[] = [];
     campaignTypes: ItemGroup[] = [];
     countries: ItemGroup[] = [];
+    campaignApplications: ItemGroup[] = [];
     selector: ItemGroup[] = [];
     selectedTabName = '';
     selectedCampaignCategories: Item[] = [];
     selectedCampaignTypes: Item[] = [];
     selectedCountries: Item[] = [];
+    selectedCampaignApplications: Item[] = [];
 
     campaignTabs: Item[];
 
@@ -60,6 +63,7 @@ export class CampaignsSearchComponent {
     searchedCampaignCategories: string = '';
     searchedCampaignTypes: string = '';
     searchedCountries: string = '';
+    searchedCampaignApplications: string = '';
 
     selectedTabCount: number | string = '0'
 
@@ -78,19 +82,26 @@ export class CampaignsSearchComponent {
     ngOnInit() {
         this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
         this.campaignTypes = [];
+        this.campaignApplications = [];
         campaignTypes.forEach( campaignType => {
             campaignType.checked = false;
             this.campaignTypes.push( campaignType );
+        });
+        campaignApplications.forEach( campaignApplication => {
+            campaignApplication.checked = false;
+            this.campaignApplications.push(campaignApplication);
         });
         this.searchedKeyword = this.campaignSearchCondition.keyword;
         this.searchedCampaignCategories = this.campaignSearchCondition.campaignCategories;
         this.searchedCampaignTypes = this.campaignSearchCondition.campaignTypes;
         this.searchedCountries = this.campaignSearchCondition.countries;
+        this.searchedCampaignApplications = this.campaignSearchCondition.campaignApplications;
 
         this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
         this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
         this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
         this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
+        this.selectedCampaignApplications = this.searchedCampaignApplications ? this.transform( this.searchedCampaignApplications ) : [];
         this.updateValues();
     }
 
@@ -101,6 +112,16 @@ export class CampaignsSearchComponent {
                 if ( campaignType.value == selectedCampaignType.value ) {
                     campaignType.checked = true;
                     selectedCampaignType.name = campaignType.name;
+                }
+            })
+        });
+
+        this.selector = this.selector.concat(campaignApplications);
+        this.campaignApplications.forEach(campaignApplication => {
+            this.selectedCampaignApplications.forEach(selectedCampaignApplication => {
+                if (campaignApplication.value == selectedCampaignApplication.value) {
+                    campaignApplication.checked = true;
+                    selectedCampaignApplication.name = campaignApplication.name;
                 }
             })
         });
@@ -158,10 +179,15 @@ export class CampaignsSearchComponent {
         this.selectedCountries = selectedCountries;
     }
 
+    onCampaignApplicationChanged( selectedCampaignApplications: ItemGroup[] ) {
+        this.selectedCampaignApplications = selectedCampaignApplications;
+    }
+
     search() {
         this.searchedKeyword = this.keyword;
         this.searchedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
         this.searchedCampaignTypes = this.itemValuesPipe.transform( this.selectedCampaignTypes, apiParamValueSeparator );
+        this.searchedCampaignApplications = this.itemValuesPipe.transform( this.selectedCampaignApplications, apiParamValueSeparator );
         this.searchedCountries = this.itemValuesPipe.transform( this.selectedCountries, apiParamValueSeparator );
         this.allSelector.emit( this.selector );
         this.navigateCampaignTab( ['dashboard/sites/campaigns/listing', this.tab] );
@@ -173,7 +199,8 @@ export class CampaignsSearchComponent {
                 keyword: this.searchedKeyword.trim(),
                 categories: this.searchedCampaignCategories,
                 campaignTypes: this.searchedCampaignTypes,
-                customerCountries: this.searchedCountries
+                customerCountries: this.searchedCountries,
+                campaignApplications: this.searchedCampaignApplications
             }, replaceUrl: true
         });
     }

@@ -43,9 +43,15 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
         this.campaignTabDescription = campaignTabDescription.available;
 
         forkJoin( [
-            this.campaignService.listFeaturedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
-            this.campaignService.listFastestGrowingCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
-            this.campaignService.listTopCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ) ]
+            this.campaignService.listFeaturedCampaigns(this.siteId, this.keyword,
+                    this.selectedCampaignCategories, this.selectedCampaignTypes,
+                    this.selectedCampaignApplications, this.selectedCountries),
+            this.campaignService.listFastestGrowingCampaigns(this.siteId, this.keyword,
+                    this.selectedCampaignCategories, this.selectedCampaignTypes,
+                    this.selectedCampaignApplications, this.selectedCountries),
+            this.campaignService.listTopCampaigns(this.siteId, this.keyword,
+                    this.selectedCampaignCategories, this.selectedCampaignTypes,
+                    this.selectedCampaignApplications, this.selectedCountries ) ]
         ).subscribe(
             data => {
                 this.recommendedCampaigns = [
