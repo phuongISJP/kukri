@@ -119,7 +119,7 @@
           <ng-template mat-tab-label>{{optTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isOptSubIdTabValid"></i>
           </ng-template>
           <alert [alertClassName]="'alert-success'" [alertSwitch]="isMaximumOptSubID"
-                 messages="{{'You can add maximum 10 Sub IDs.' | translate}}"></alert>
+                 messages="{{MAX_SUB_IDS_MESSAGE | translate : {limit: siteOptSubIdLimit} }}"></alert>
           <div class="col-md-12 col-xs-12 mat-tab-content mb-3" *ngFor="let opt of opts; let i = index;">
             <label class="col-md-12 col-xs-12 custom-creative-label">{{opt.uiLabel}}</label>
             <label class="col-md-2 col-xs-2 custom-creative-sub-label">{{opt.label}}</label>
@@ -129,14 +129,10 @@
               <span *ngIf="validatorCharacterOfSubId(opts[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
               <span class="input-group-btn">
                 <ng-template [ngIf]="i > 0">
-                  <button type="button" class="btn btn-danger" (click)="popOptAdditionSubId()">
-                    <i class="fa fa-remove"></i>
-                  </button>
+                  <i class="action-icon remove ml10 ion ion-minus cursor-pointer" (click)="popOptAdditionSubId()"></i>
                 </ng-template>
                  <ng-template [ngIf]="i == 0">
-                  <button type="button" class="btn btn-primary" (click)="pushOptAdditionSubId()">
-                    <i class="fa fa-plus"></i>
-                  </button>
+                   <i class="action-icon ml10 ion ion-plus cursor-pointer" (click)="pushOptAdditionSubId()"></i>
                 </ng-template>
               </span>
             </div>
@@ -146,7 +142,7 @@
           <ng-template mat-tab-label>{{customTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isCustomSubIdTabValid"></i>
           </ng-template>
           <alert [alertClassName]="'alert-success'" [alertSwitch]="isMaximumCustomSubID"
-                 messages="{{'You can add maximum 8 Sub IDs.' | translate}}"></alert>
+                 messages="{{MAX_SUB_IDS_MESSAGE | translate : { limit: siteSubIdLimit } }}"></alert>
           <div class="col-md-12 col-xs-12 mat-tab-content" *ngFor="let subId of subIds; let i = index;">
             <label class="col-md-12 col-xs-12 custom-creative-label">{{subIds[i].label}}</label>
             <div class="col-md-6 col-xs-6">
@@ -168,14 +164,10 @@
             </div>
             <div class="col-md-1 col-xs-1">
               <ng-template [ngIf]="i > 0">
-                <button type="button" class="btn btn-danger" (click)="popCustomSubId()">
-                  <i class="fa fa-remove"></i>
-                </button>
+                <i class="action-icon remove ion ion-minus col-md-1 cursor-pointer" (click)="popCustomSubId()"></i>
               </ng-template>
               <ng-template [ngIf]="i == 0">
-                <button type="button" class="btn btn-primary" (click)="pushCustomSubId()">
-                  <i class="fa fa-plus"></i>
-                </button>
+                <i class="action-icon ion ion-plus col-md-1 cursor-pointer" (click)="pushCustomSubId()"></i>
               </ng-template>
             </div>
           </div>

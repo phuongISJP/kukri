@@ -92,3 +92,19 @@
     border-bottom: 1px solid #E4E4E4;
     margin-top: 15px;
 }
+
+.action-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background: #dedede;
+    &.remove {
+        background: #dc0505;
+        color: white;
+    }
+}

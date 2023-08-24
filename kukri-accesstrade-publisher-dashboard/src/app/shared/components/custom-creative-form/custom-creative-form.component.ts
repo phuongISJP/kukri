@@ -16,8 +16,8 @@ import {
     commaSeparator,
     defaultAcceptedLandingUrlsPattern,
     defaultPeriodForMonthlyReport,
-    INPUT_MAX_URL,
-    MAX_URL_LENGTH_ERROR_MESSAGE,
+    INPUT_MAX_URL, MAX_SUB_IDS_MESSAGE,
+    MAX_URL_LENGTH_ERROR_MESSAGE, siteOptSubIdLimit,
     siteSubIdLimit,
     TAB_VALUE,
 } from '../../constants';
@@ -38,6 +38,14 @@ import * as moment from "moment";
 } )
 
 export class CustomCreativeFormComponent implements OnInit, OnDestroy {
+
+    constructor(
+        private siteService: SiteService,
+        private creativeService: CreativeService,
+        private googleChartsService: GoogleChartsService,
+        private momentService: MomentService,
+    ) {
+    }
     @Input() isCustomCreativeAvailable = false;
     @Input() isMultipleCustomCreative = false;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
@@ -90,13 +98,10 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     isMobileView = false;
     customCreativeData: CustomCreativeData;
 
-    constructor(
-        private siteService: SiteService,
-        private creativeService: CreativeService,
-        private googleChartsService: GoogleChartsService,
-        private momentService: MomentService,
-    ) {
-    }
+    protected readonly MAX_SUB_IDS_MESSAGE = MAX_SUB_IDS_MESSAGE;
+
+    protected readonly siteOptSubIdLimit = siteOptSubIdLimit;
+    protected readonly siteSubIdLimit = siteSubIdLimit;
 
     ngOnInit() {
         this.initConditions();
@@ -538,7 +543,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     }
 
     pushOptAdditionSubId() {
-        if (this.opts.length < 10) {
+        if (this.opts.length < siteOptSubIdLimit) {
             const index = this.opts.length + 1;
             this.opts.push(new AdditionalSubId( 'opt_' + index, 'Opt Sub ID ' + index,''));
         } else {
