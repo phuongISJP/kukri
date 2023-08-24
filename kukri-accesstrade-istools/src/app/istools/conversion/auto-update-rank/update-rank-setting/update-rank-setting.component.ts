@@ -248,7 +248,7 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
         const rankSettings = this.settingLevels.getRawValue().map(
             (setting) => new RankSetting(
                 Number(setting.greaterThanEqual),
-                setting.lessThan !== '' ? Number(setting.lessThan) : null,
+                setting.lessThan !== '' &&  setting.lessThan ? Number(setting.lessThan) : null,
                 Number(setting.rank)
             )
         );
