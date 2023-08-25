@@ -36,3 +36,13 @@ export module PaymentProcessStageDetailTitles {
     export const REWARD_PAID_THIS_MONTH: string = "Reward Paid This Month";
     export const BALANCE_FORWARDING_NEXT_MONTH: string = "Balance Forwarding to Next Month";
 }
+
+export const MIN_PAYMENT_TOOLTIP = 'MinimumPaymentToolTip{}';
+export const MIN_PAYMENT_INTERNAL_VALUE_ID = 'IDR 100.000';
+export const MIN_PAYMENT_INTERNATIONAl_VALUE_ID = 'USD 500';
+export const MIN_PAYMENT_INTERNAL_VALUE_SG = 'SGD 50';
+export const MIN_PAYMENT_INTERNATIONAl_VALUE_SG = 'USD 500';
+export const MIN_PAYMENT_INTERNAL_VALUE_MY = 'MYR 60';
+export const MIN_PAYMENT_INTERNATIONAl_VALUE_MY = 'MYR 600';
+export const MIN_PAYMENT_INTERNAL_VALUE_TH = 'THB 500';
+export const MIN_PAYMENT_INTERNATIONAl_VALUE_TH = 'THB 10,000';

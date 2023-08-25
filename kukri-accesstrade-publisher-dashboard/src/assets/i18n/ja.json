@@ -390,6 +390,7 @@
   "NOVEMBER": "11",
   "DECEMBER": "12",
   "Clear All": "入力をリセット",
+  "MinimumPaymentToolTip{}": "Minimum payment for {{countryName}} bank account is {{minInternal}}, International bank is {{minInternational}}",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済み",

@@ -407,6 +407,7 @@
   "NOVEMBER": "พฤศจิกายน",
   "DECEMBER": "ธันวาคม",
   "Clear All": "ลบทั้งหมด",
+  "MinimumPaymentToolTip{}": "Minimum payment for {{countryName}} bank account is {{minInternal}}, International bank is {{minInternational}}",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "แคมเปญที่รอการตรวจสอบ",

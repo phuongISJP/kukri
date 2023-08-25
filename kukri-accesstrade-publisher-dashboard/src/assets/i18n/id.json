@@ -391,6 +391,7 @@
   "NOVEMBER": "Nov",
   "DECEMBER": "Des",
   "Clear All": "Hapus semua",
+  "MinimumPaymentToolTip{}": "Minimum payment for {{countryName}} bank account is {{minInternal}}, International bank is {{minInternational}}",
   
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
