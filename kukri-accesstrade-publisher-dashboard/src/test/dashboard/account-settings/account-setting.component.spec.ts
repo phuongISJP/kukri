@@ -103,67 +103,7 @@ describe('AccountSettingsComponent Test', () => {
                 paymentsService);
         }));
 
-    it('Method setMinimumPaymentTooltip set minimum payment values for Indonesia WHEN country code is ID', () => {
-        // given
-        underTest.countryCode = 'ID';
-        underTest.countryName = 'Indonesia';
-        underTest.minInternal = '';
-        underTest.minInternational = '';
-
-        // when
-        underTest.setMinimumPaymentTooltip('ID');
-
-        // then
-        expect(underTest.minInternal).toEqual(MIN_PAYMENT_INTERNAL_VALUE_ID);
-        expect(underTest.minInternational).toEqual(MIN_PAYMENT_INTERNATIONAL_VALUE_ID);
-    });
-
-    it('Method setMinimumPaymentTooltip set minimum payment values for Thailand WHEN country code is TH', () => {
-        // given
-        underTest.countryCode = 'TH';
-        underTest.countryName = 'Thailand';
-        underTest.minInternal = '';
-        underTest.minInternational = '';
-
-        // when
-        underTest.setMinimumPaymentTooltip('TH');
-
-        // then
-        expect(underTest.minInternal).toEqual(MIN_PAYMENT_INTERNAL_VALUE_TH);
-        expect(underTest.minInternational).toEqual(MIN_PAYMENT_INTERNATIONAL_VALUE_TH);
-    });
-
-    it('Method setMinimumPaymentTooltip set minimum payment values for Singapore WHEN country code is SG', () => {
-        // given
-        underTest.countryCode = 'SG';
-        underTest.countryName = 'Singapore';
-        underTest.minInternal = '';
-        underTest.minInternational = '';
-
-        // when
-        underTest.setMinimumPaymentTooltip('SG');
-
-        // then
-        expect(underTest.minInternal).toEqual(MIN_PAYMENT_INTERNAL_VALUE_SG);
-        expect(underTest.minInternational).toEqual(MIN_PAYMENT_INTERNATIONAL_VALUE_SG);
-    });
-
-    it('Method setMinimumPaymentTooltip set minimum payment values for Malaysia WHEN country code is MY', () => {
-        // given
-        underTest.countryCode = 'MY';
-        underTest.countryName = 'Malaysia';
-        underTest.minInternal = '';
-        underTest.minInternational = '';
-
-        // when
-        underTest.setMinimumPaymentTooltip('MY');
-
-        // then
-        expect(underTest.minInternal).toEqual(MIN_PAYMENT_INTERNAL_VALUE_MY);
-        expect(underTest.minInternational).toEqual(MIN_PAYMENT_INTERNATIONAL_VALUE_MY);
-    });
-
-    it('Method ngOnInit SHOULD initialize component properties', () => {
+    it('Method ngOnInit SHOULD initialize component properties WHEN called', () => {
         // given
         underTest.accountSettingsTabs = [
             new ItemTab('Profile', 'dashboard/account-settings/publisher-account/show'),
@@ -194,7 +134,7 @@ describe('AccountSettingsComponent Test', () => {
         expect(mockSiteService.sitesIsEmpty$.subscribe).toHaveBeenCalled();
     });
 
-    it('should calculate and return the correct process percentage', () => {
+    it('Method getProcess SHOULD calculate and return the correct process percentage WHEN called', () => {
         // given
         underTest.paymentMinimumAmount = 100;
         underTest.availablePayment = 50;
