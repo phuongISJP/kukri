@@ -685,19 +685,13 @@ form.form-horizontal {
   border-top: 0 !important;
 }
 
-.form-control[name='dateRangePicker'][readonly] {
-    background: none;
-    cursor: pointer;
-}
-
-.form-control[name='monthRangePicker'][readonly] {
-    background: none;
-    cursor: pointer;
-}
-
+.form-control[name='dateRangePicker'][readonly],
+.form-control[name='monthRangePicker'][readonly],
+.form-control[name='compareMonthRangePicker'][readonly],
+.form-control[name='compareDateRangePicker'][readonly],
 .form-control[name='refereeRegistrationDateRangePicker'][readonly] {
-    background: none;
-    cursor: pointer;
+  background: none;
+  cursor: pointer;
 }
 
 .password-visibility-icon {
