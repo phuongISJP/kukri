@@ -14,10 +14,10 @@ import {
     MIN_PAYMENT_INTERNAL_VALUE_MY,
     MIN_PAYMENT_INTERNAL_VALUE_SG,
     MIN_PAYMENT_INTERNAL_VALUE_TH,
-    MIN_PAYMENT_INTERNATIONAl_VALUE_ID,
-    MIN_PAYMENT_INTERNATIONAl_VALUE_MY,
-    MIN_PAYMENT_INTERNATIONAl_VALUE_SG,
-    MIN_PAYMENT_INTERNATIONAl_VALUE_TH,
+    MIN_PAYMENT_INTERNATIONAL_VALUE_ID,
+    MIN_PAYMENT_INTERNATIONAL_VALUE_MY,
+    MIN_PAYMENT_INTERNATIONAL_VALUE_SG,
+    MIN_PAYMENT_INTERNATIONAL_VALUE_TH,
     MIN_PAYMENT_TOOLTIP,
     MinimumPaymentDetails,
     PaymentsService,
@@ -55,15 +55,15 @@ export class AccountSettingsComponent implements OnInit, AfterViewInit {
         protected countryService: CountryService,
         protected paymentService: PaymentsService
     ) {
-        activatedRoute.url.subscribe((val) => {
-            this.setCurrentTab(this.router.url);
-        });
     }
     accountSettingsTabs: ItemTab[] = AccountSettingsTabs;
 
     protected readonly BANK_ACCOUNT_TAB_INDEX = BANK_ACCOUNT_TAB_INDEX;
 
     ngOnInit() {
+        this.activatedRoute.url.subscribe((val) => {
+            this.setCurrentTab(this.router.url);
+        });
         this.getMinimumPaymentDetails();
         this.paymentService.getPaymentSummary().subscribe({
             next: (paymentSummary) => {
@@ -162,24 +162,24 @@ export class AccountSettingsComponent implements OnInit, AfterViewInit {
         switch (countryCode) {
             case 'ID':
                 this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_ID;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAl_VALUE_ID;
+                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_ID;
                 break;
             case 'SG':
                 this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_SG;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAl_VALUE_SG;
+                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_SG;
                 break;
             case 'MY':
                 this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_MY;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAl_VALUE_MY;
+                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_MY;
                 break;
             case 'TH':
                 this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_TH;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAl_VALUE_TH;
+                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_TH;
                 break;
             default:
                 this.countryName = 'Indonesia';
                 this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_ID;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAl_VALUE_ID;
+                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_ID;
         }
     }
 }
