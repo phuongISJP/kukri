@@ -147,34 +147,32 @@ export class AccountSettingsComponent implements OnInit, AfterViewInit {
             (minimumPaymentDetails: MinimumPaymentDetails) => {
                 this.publisherCurrency = minimumPaymentDetails.currency;
                 this.paymentMinimumAmount = Number(minimumPaymentDetails.minimumAmount);
+                this.setMinimumPaymentTooltip(this.publisherCurrency);
             }
         );
-        this.countryService.getCountries().subscribe({
-            next: (countries) => {
-                this.countryCode = countries[0].code;
-                this.countryName = countries[0].name;
-                this.setMinimumPaymentTooltip(this.countryCode);
-            },
-        });
     }
 
-    setMinimumPaymentTooltip(countryCode: string): void {
-        switch (countryCode) {
-            case 'ID':
+    setMinimumPaymentTooltip(currency: string): void {
+        switch (currency) {
+            case 'IDR':
                 this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_ID;
                 this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_ID;
+                this.countryName = 'Indonesia';
                 break;
-            case 'SG':
+            case 'SGD':
                 this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_SG;
                 this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_SG;
+                this.countryName = 'Singapore';
                 break;
-            case 'MY':
+            case 'MYR':
                 this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_MY;
                 this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_MY;
+                this.countryName = 'Malaysia';
                 break;
-            case 'TH':
+            case 'THB':
                 this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_TH;
                 this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_TH;
+                this.countryName = 'Thailand';
                 break;
             default:
                 this.countryName = 'Indonesia';
