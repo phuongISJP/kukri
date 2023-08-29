@@ -86,27 +86,22 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
             this.conditions.toDate,
             maxOneYearPeriod
         );
+        this.handleRankSettingsChange();
+    }
+
+    handleRankSettingsChange() {
         this.settingLevels.valueChanges.subscribe((values) => {
-            const rankValues = values.map((value) => Number(value.rank));
-            rankValues.forEach((value, index) => {
-                if (rankValues.indexOf(value) !== index && value > 0) {
-                    this.isDuplicateRank = true;
-                    this.settingLevels
-                        .at(index)
-                        .get('rank')
-                        .setErrors({duplicateRank: true});
-                } else {
-                    this.isDuplicateRank = false;
-                }
-            });
+            values = this.settingLevels.getRawValue();
+            this.validateRank(values);
 
             const lessThanValues = values.map((value) => value.lessThan);
             const greaterThanEqualValues = values.map((value) => value.greaterThanEqual);
             const settingRanges = [];
             lessThanValues.forEach((value, index) => {
                 const greaterThan = greaterThanEqualValues[index];
-                if (!hasRankSettingError(this.settingLevels.at(index)) &&
-                    STRING_EMPTY !== value && Number(value) <= Number(greaterThan)) {
+                this.validateLessThan(value, index);
+                if (!hasRankSettingError(this.settingLevels.at(index)) && value
+                    && Number(value) <= Number(greaterThan)) {
                     this.isLessThanGreaterThanEqualValid = true;
                     this.settingLevels
                         .at(index)
@@ -172,22 +167,10 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         const formGroup = this.settingLevels.at(index);
         const nextRankSetting = this.settingLevels.at(index + 1);
         if (formControlName === 'lessThan' && nextRankSetting) {
-            const currentLessThan = formGroup.value.lessThan;
-            const nextLessThan = nextRankSetting.value.lessThan;
-
-            if (STRING_EMPTY !== currentLessThan && STRING_EMPTY !== nextLessThan) {
-                if (Number(currentLessThan) <= Number(nextLessThan)) {
-                    this.settingLevels.controls[index + 1].get('greaterThanEqual').setValue(Number(currentLessThan));
-                } else if (!this.settingLevels
-                    .at(index)
-                    .get('lessThan').errors) {
-                    this.settingLevels
-                        .at(index)
-                        .get('lessThan')
-                        .setErrors({invalidLessThan: true});
-                }
+            const currentLessThan = this.settingLevels.at(index).value.lessThan;
+            if (STRING_EMPTY !== currentLessThan) {
+                this.settingLevels.controls[index + 1].get('greaterThanEqual').setValue(Number(currentLessThan));
             }
-
         }
         formGroup.markAsDirty();
     }
@@ -265,7 +248,7 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         if (this.settingLevels.length <= this.maxSettingItems) {
             const previousLessThanValue = Number(this.settingLevels.controls[index].get('lessThan').value);
             const control = this.formBuilder.group({
-                greaterThanEqual: new FormControl(previousLessThanValue || 0, [Validators.required]),
+                greaterThanEqual: new FormControl({value: previousLessThanValue || 0, disabled: true}, [Validators.required]),
                 lessThan: new FormControl(''),
                 rank: new FormControl('', [Validators.required, Validators.min(5)]),
             });
@@ -280,6 +263,17 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
     removeControl(index) {
         this.settingLevels.removeAt(index);
         this.tempValues.splice(index, 1);
+        this.updateGreaterThanEqual();
+    }
+
+    updateGreaterThanEqual() {
+        const lastIndex = this.settingLevels.getRawValue().length - 1;
+        this.settingLevels.getRawValue().forEach((value, index) => {
+            if (index < lastIndex) {
+                const currentLessThanValue = Number(this.settingLevels.controls[index].get('lessThan').value);
+                this.settingLevels.controls[index + 1].get('greaterThanEqual').setValue(currentLessThanValue);
+            }
+        });
     }
 
     get campaignIdsControl() {
@@ -299,7 +293,7 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
     }
 
     preparePayload(): void {
-        const rankSettings = this.settingLevels.value.map(
+        const rankSettings = this.settingLevels.getRawValue().map(
             (setting) =>
                 new RankSetting(
                     Number(setting.greaterThanEqual),
@@ -336,6 +330,28 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         if (this.resultIdsControl.value.length > 0) {
             const ids = this.resultIdsControl.value.split('\n');
             this.payload.resultIds = ids.map((id) => Number(id));
+        }
+    }
+
+    validateRank(rankSettings: any) {
+        const rankValues = rankSettings.map((value) => Number(value.rank));
+        rankValues.forEach((value, index) => {
+            if (rankValues.indexOf(value) !== index && value > 0) {
+                this.isDuplicateRank = true;
+                this.settingLevels.at(index).get('rank').setErrors({duplicateRank: true});
+            } else {
+                this.isDuplicateRank = false;
+            }
+        });
+    }
+
+    validateLessThan(value, index) {
+        const lastIndex = this.settingLevels.length - 1;
+        if (lastIndex !== index && this.settingLevels.at(index).get('lessThan').hasError('lastLessThanMustBeEmpty')) {
+            this.settingLevels.at(index).get('lessThan').setErrors(null);
+        } else if (!hasRankSettingError(this.settingLevels.at(index))
+            && lastIndex === index && value) {
+            this.settingLevels.at(index).get('lessThan').setErrors({lastLessThanMustBeEmpty: true});
         }
     }
 }

@@ -401,4 +401,105 @@ describe('UpdateRankSettingComponent Test', () => {
         // then
         expect(actual).toEqual(true);
     });
+
+    it('Method validateRank SHOULD set error WHEN duplicate rank', () => {
+        // given
+        const rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}, {rank: 6, greaterThanEqual: 0, lessThan: 3}];
+        underTest.editForm = new FormGroup({
+            settingLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(0),
+                    lessThan: new FormControl(3),
+                    rank: new FormControl(6)
+                }),
+                new FormGroup({
+                    greaterThanEqual: new FormControl(3),
+                    lessThan: new FormControl(6),
+                    rank: new FormControl(6)
+                })
+            ]),
+        });
+
+        // when
+        underTest.validateRank(rankSettings);
+
+        // then
+        expect(underTest.isDuplicateRank).toEqual(true);
+    });
+
+    it('Method validateRank SHOULD not set error WHEN not duplicate rank', () => {
+        // given
+        const rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}, {rank: 7, greaterThanEqual: 0, lessThan: 3}];
+        underTest.editForm = new FormGroup({
+            settingLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(0),
+                    lessThan: new FormControl(3),
+                    rank: new FormControl(6)
+                }),
+                new FormGroup({
+                    greaterThanEqual: new FormControl(3),
+                    lessThan: new FormControl(6),
+                    rank: new FormControl(7)
+                })
+            ]),
+        });
+
+        // when
+        underTest.validateRank(rankSettings);
+
+        // then
+        expect(underTest.isDuplicateRank).toEqual(false);
+    });
+
+    it('Method validateLessThan SHOULD set error is null WHEN lessThan has the lastLessThanMustBeEmpty error', () => {
+        // given
+        underTest.editForm = new FormGroup({
+            settingLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(0),
+                    lessThan: new FormControl(3),
+                    rank: new FormControl(6)
+                }),
+                new FormGroup({
+                    greaterThanEqual: new FormControl(3),
+                    lessThan: new FormControl(6),
+                    rank: new FormControl(7)
+                })
+            ]),
+        });
+        underTest.settingLevels.at(0).get('lessThan').setErrors({lastLessThanMustBeEmpty: true});
+        spyOn(underTest.settingLevels.at(0).get('lessThan'), 'setErrors');
+
+        // when
+        underTest.validateLessThan(3, 0);
+
+        // then
+        expect(underTest.settingLevels.at(0).get('lessThan').setErrors).toHaveBeenCalledWith(null);
+    });
+
+    it('Method updateGreaterThanEqual SHOULD update greaterThanEqual correctly when called', () => {
+        // given
+        underTest.editForm = new FormGroup({
+            settingLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(0),
+                    lessThan: new FormControl(3),
+                    rank: new FormControl(6)
+                }),
+                new FormGroup({
+                    greaterThanEqual: new FormControl(9),
+                    lessThan: new FormControl(6),
+                    rank: new FormControl(7)
+                })
+            ]),
+        });
+
+        // when
+        underTest.updateGreaterThanEqual();
+
+        // then
+        expect(underTest.settingLevels.controls[1].get('greaterThanEqual').value).toEqual(3);
+    });
+
 });

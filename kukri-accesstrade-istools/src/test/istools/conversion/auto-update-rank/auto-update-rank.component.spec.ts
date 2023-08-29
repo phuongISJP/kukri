@@ -1,6 +1,6 @@
 import {
     AutoUpdateConversionCondition, AutoUpdateConversionRankSettingDetails,
-    AutoUpdateRankComponent, AutoUpdateRankService,
+    AutoUpdateRankComponent, autoUpdateRankPopup, AutoUpdateRankService,
     CampaignService, ConversionRank, ConversionRankHistories,
     CountryService, DateRangePickerService,
     Item,
@@ -107,6 +107,10 @@ class MockAutoUpdateRankService {
     }
 
     updateStatusConversionRankSettings(payload: any): Observable<any> {
+        return null;
+    }
+
+    calculateRankSetting(): Observable<any> {
         return null;
     }
 
@@ -256,7 +260,7 @@ describe('AutoUpdateRankComponent Test', () => {
         }];
         const zoneId = 'Asia/Jakarta';
         spyOn(underTest, 'prepareConditions').and.stub();
-        spyOn(mockAutoUpdateRankService, 'getRankSettings').and.returnValue(of({content: conversionRank, totalItems: 3}));
+        spyOn(mockAutoUpdateRankService, 'getRankSettings').and.returnValue(of({content: conversionRank, totalCount: 3}));
         spyOn(underTest, 'findZoneId').and.returnValue(zoneId);
 
         // when
@@ -437,5 +441,42 @@ describe('AutoUpdateRankComponent Test', () => {
 
         // then
         expect(underTest.processConversionRankSettingDetails).toHaveBeenCalledWith('64a122cc27e872108833fe93', 39);
+    });
+
+    it('Method calculation SHOULD show the confirm popup WHEN called', () => {
+        // when
+        underTest.calculation();
+
+        // then
+        expect(underTest.isShowCalculateConfirmPopup).toEqual(true);
+    });
+
+    it('Method confirmCalculateProcess SHOULD call method calculateRankSetting WHEN isConfirmed is true', () => {
+        // give
+        spyOn(mockAutoUpdateRankService, 'calculateRankSetting').and.returnValue(of());
+        spyOn(underTest, 'setInFormationPopupConfiguration').and.stub();
+        // when
+        underTest.confirmCalculateProcess(true);
+
+        // then
+        expect(underTest.isShowConfirmPopup).toBe(false);
+        expect(mockAutoUpdateRankService.calculateRankSetting).toHaveBeenCalledTimes(1);
+        expect(underTest.setInFormationPopupConfiguration).toHaveBeenCalledWith(autoUpdateRankPopup.requestCalculateTitle,
+            autoUpdateRankPopup.requestCalculateMessage);
+    });
+
+    it('Method confirmCalculateProcess SHOULD set isShowConfirmPopup to false WHEN isConfirmed is false', () => {
+        // given
+        spyOn(mockAutoUpdateRankService, 'calculateRankSetting').and.returnValue(of());
+        spyOn(underTest, 'setInFormationPopupConfiguration').and.stub();
+
+        // when
+        underTest.confirmCalculateProcess(false);
+
+        // then
+        expect(underTest.isShowConfirmPopup).toBe(false);
+        expect(mockAutoUpdateRankService.calculateRankSetting).not.toHaveBeenCalledTimes(1);
+        expect(underTest.setInFormationPopupConfiguration).not.toHaveBeenCalledWith(autoUpdateRankPopup.requestCalculateTitle,
+            autoUpdateRankPopup.requestCalculateMessage);
     });
 });

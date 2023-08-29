@@ -19,7 +19,11 @@ export class MockApiService {
         return null;
     }
 
-    postDataAndGetResponseStatus(path: string, data: any): Observable<any> {
+    postDataAndGetResponseStatus(path: string): Observable<any> {
+        return null;
+    }
+
+    putDataAndGetResponseStatus(date: string): Observable<any> {
         return null;
     }
 }
@@ -269,5 +273,16 @@ describe('AutoUpdateRankService Test', () => {
             expect(value).toBe(expected);
         });
     });
+
+    it( 'Method calculateRankSetting SHOULD call correct method WHEN called', () => {
+        // given
+        spyOn( mockApiService, 'putDataAndGetResponseStatus' ).and.returnValue( of( true ) );
+
+        // when
+        underTest.calculateRankSetting();
+
+        // then
+        expect( mockApiService.putDataAndGetResponseStatus ).toHaveBeenCalledWith( '/v1/staff/conversion/automatic-update-rank-setting/calculate', '' );
+    } );
 
 });

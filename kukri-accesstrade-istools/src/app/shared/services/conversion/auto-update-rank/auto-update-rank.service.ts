@@ -179,4 +179,11 @@ export class AutoUpdateRankService {
             parameters.push(`publisherIds=${formattedPublisherIds}`);
         }
     }
+
+    /**
+     * Calculate rank settings
+     */
+    calculateRankSetting(): Observable<any> {
+        return this.apiService.putDataAndGetResponseStatus( '/v1/staff/conversion/automatic-update-rank-setting/calculate', '' );
+    }
 }

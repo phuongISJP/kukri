@@ -216,22 +216,157 @@ describe('CreateNewSettingComponent Test', () => {
 
     it('Method onInputChange SHOULD update the next rank setting WHEN changing lessThan field and exists the next rank setting', () => {
         // given
-        const index = 0;
         const formControlName = 'lessThan';
-        const formGroup = mockFormArray.at(0);
-
-        const nextRankSetting = mockFormArray.at(1);
-        spyOn(mockFormArray, 'at').and.returnValues(formGroup, nextRankSetting);
-        spyOn(nextRankSetting.get('greaterThanEqual'), 'setValue');
-        spyOn(formGroup, 'markAsDirty');
+        underTest.createForm = new FormGroup({
+            settingLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(0),
+                    lessThan: new FormControl(3),
+                    rank: new FormControl(6)
+                }),
+                new FormGroup({
+                    greaterThanEqual: new FormControl(0),
+                    lessThan: new FormControl(6),
+                    rank: new FormControl(6)
+                })
+            ]),
+        });
+        spyOn(underTest.settingLevels.controls[1].get('greaterThanEqual'), 'setValue');
 
         // when
         underTest.onInputChange(null, 0, formControlName);
 
         // then
-        expect(underTest.settingLevels.at).toHaveBeenCalledWith(index);
-        expect(underTest.settingLevels.at).toHaveBeenCalledWith(index + 1);
-        expect(nextRankSetting.get('greaterThanEqual').setValue).toHaveBeenCalledWith(2);
-        expect(formGroup.markAsDirty).toHaveBeenCalled();
+        expect(underTest.settingLevels.controls[1].get('greaterThanEqual').setValue).toHaveBeenCalledWith(3);
+    });
+
+    it('Method validateRank SHOULD set error WHEN duplicate rank', () => {
+        // given
+        const rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}, {rank: 6, greaterThanEqual: 0, lessThan: 3}];
+        underTest.createForm = new FormGroup({
+            settingLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(0),
+                    lessThan: new FormControl(3),
+                    rank: new FormControl(6)
+                }),
+                new FormGroup({
+                    greaterThanEqual: new FormControl(3),
+                    lessThan: new FormControl(6),
+                    rank: new FormControl(6)
+                })
+            ]),
+        });
+
+        // when
+        underTest.validateRank(rankSettings);
+
+        // then
+        expect(underTest.isDuplicateRank).toEqual(true);
+    });
+
+    it('Method validateRank SHOULD not set error WHEN not duplicate rank', () => {
+        // given
+        const rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}, {rank: 7, greaterThanEqual: 0, lessThan: 3}];
+        underTest.createForm = new FormGroup({
+            settingLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(0),
+                    lessThan: new FormControl(3),
+                    rank: new FormControl(6)
+                }),
+                new FormGroup({
+                    greaterThanEqual: new FormControl(3),
+                    lessThan: new FormControl(6),
+                    rank: new FormControl(7)
+                })
+            ]),
+        });
+
+        // when
+        underTest.validateRank(rankSettings);
+
+        // then
+        expect(underTest.isDuplicateRank).toEqual(false);
+    });
+
+    it('Method validateLessThan SHOULD set error is null WHEN lessThan has the lastLessThanMustBeEmpty error', () => {
+        // given
+        underTest.createForm = new FormGroup({
+            settingLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(0),
+                    lessThan: new FormControl(3),
+                    rank: new FormControl(6)
+                }),
+                new FormGroup({
+                    greaterThanEqual: new FormControl(3),
+                    lessThan: new FormControl(6),
+                    rank: new FormControl(7)
+                })
+            ]),
+        });
+        underTest.settingLevels.at(0).get('lessThan').setErrors({lastLessThanMustBeEmpty: true});
+        spyOn(underTest.settingLevels.at(0).get('lessThan'), 'setErrors');
+
+        // when
+        underTest.validateLessThan(3, 0);
+
+        // then
+        expect(underTest.settingLevels.at(0).get('lessThan').setErrors).toHaveBeenCalledWith(null);
+    });
+
+    it('Method ngOnInit SHOULD call methods correctly WHEN called', () => {
+        // given
+        spyOn(underTest, 'init').and.stub();
+        spyOn(underTest, 'initForm').and.stub();
+        spyOn(underTest, 'initConditions').and.stub();
+        spyOn(underTest, 'initDateRangePicker').and.stub();
+        spyOn(underTest, 'handleRankSettingsChange').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.init).toHaveBeenCalled();
+        expect(underTest.initForm).toHaveBeenCalled();
+        expect(underTest.initConditions).toHaveBeenCalled();
+        expect(underTest.initDateRangePicker).toHaveBeenCalled();
+        expect(underTest.handleRankSettingsChange).toHaveBeenCalled();
+    });
+
+    it('Method removeControl SHOULD call method updateGreaterThanEqual when called', () => {
+        // given
+        spyOn(underTest, 'updateGreaterThanEqual').and.stub();
+
+        // when
+        underTest.removeControl(0);
+
+        // then
+        expect(underTest.updateGreaterThanEqual).toHaveBeenCalled();
+    });
+
+    it('Method updateGreaterThanEqual SHOULD update greaterThanEqual correctly when called', () => {
+        // given
+        underTest.createForm = new FormGroup({
+            settingLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(0),
+                    lessThan: new FormControl(3),
+                    rank: new FormControl(6)
+                }),
+                new FormGroup({
+                    greaterThanEqual: new FormControl(9),
+                    lessThan: new FormControl(6),
+                    rank: new FormControl(7)
+                })
+            ]),
+        });
+
+        // when
+        underTest.updateGreaterThanEqual();
+
+        // then
+        expect(underTest.settingLevels.controls[1].get('greaterThanEqual').value).toEqual(3);
     });
 });

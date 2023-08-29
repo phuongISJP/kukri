@@ -72,9 +72,9 @@
         <div class="report-controller-container">
             <button class="btn btn-success mr5" type="button" (click)="createNew()">
                 {{"Create" | translate}}</button>
-            <button [disabled]="!isCalculationAvailable" class="btn btn-success mr10" type="button"
-                    (click)="calculation()">
-                {{"Calculate" | translate}}</button>
+            <button class="btn btn-success mr10" type="button" (click)="calculation()">
+                {{"Calculate" | translate}}
+            </button>
             <div class="page-size-controller" *ngIf="currentPageData && currentPageData.length > 0">
                 <ul class="list-unstyled right-elems ng-scope label-inline-block ">
                     <li class="floating-sidebar dropdown">
@@ -181,5 +181,7 @@
 <loader [isLoaderVisible]="isLoading"></loader>
 <at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)"
           [isVisible]="isShowConfirmPopup"></at-popup>
+<at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmCalculateProcess($event)"
+          [isVisible]="isShowCalculateConfirmPopup"></at-popup>
 <at-popup [popupConfiguration]="showInFormationPopupConfiguration" (confirmPopup)="closeInformationPopup()"
           [isVisible]="isShowInformationPopup"></at-popup>

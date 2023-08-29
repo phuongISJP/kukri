@@ -41,6 +41,12 @@ export module autoUpdateRankPopup {
     export const confirmCancelTitle = 'Confirm Cancel';
     export const confirmCancelUpdateMessage = 'Are you sure you want to cancel updating conversion rank setting?';
     export const confirmCancelCreateMessage = 'Are you sure you want to cancel adding conversion rank setting?';
+    export const confirmCalculateMessage = 'Would you like to calculate it?';
+    export const confirmCalculateTitle = 'Calculate';
+    export const requestCalculateTitle = 'Your request has been accepted!';
+    export const requestCalculateMessage = 'It may take several minutes for the system to calculate and update the rank. Please kindly wait for a moment. Thank you.';
+    export const okBtn = 'OK';
+    export const cancelBtn = 'Cancel';
 }
 
 export module conversionUpdateRankSettingTableHeader {
