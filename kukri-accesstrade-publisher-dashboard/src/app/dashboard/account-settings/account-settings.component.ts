@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {TranslateService} from '@ngx-translate/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {
@@ -24,7 +24,7 @@ import {
     styleUrls: ['account-settings.component.scss']
 })
 
-export class AccountSettingsComponent {
+export class AccountSettingsComponent implements OnInit {
     accountSettingsTabs: ItemTab[] = AccountSettingsTabs;
 
     constructor(
@@ -34,9 +34,6 @@ export class AccountSettingsComponent {
         protected bankAccountService: BankAccountService,
         protected siteService: SiteService
     ) {
-        activatedRoute.url.subscribe((val) => {
-            this.setCurrentTab(this.router.url);
-        });
     }
 
     ngOnInit() {
@@ -45,6 +42,10 @@ export class AccountSettingsComponent {
         });
         this.siteService.sitesIsEmpty$.subscribe(isRequired => {
             this.accountSettingsTabs[PROPERTIES_TAB_INDEX].isRequired = isRequired;
+        });
+
+        this.activatedRoute.url.subscribe(url => {
+            this.setCurrentTab(url[0].path);
         });
     }
 

@@ -226,7 +226,7 @@ export class UpdatePostbackComponent implements OnInit {
         this.siteService.updatePostback( this.siteId, this.postback ).subscribe(
             ( isUpdated: boolean ) => {
                 if ( isUpdated ) {
-                    this.router.navigate( ['/dashboard/account-settings/sites/postback/show', this.siteId] );
+                    this.router.navigate( [PropertyTabPaths.showPostback, this.siteId] );
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;
