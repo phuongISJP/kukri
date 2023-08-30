@@ -37,6 +37,10 @@ export class DateBasedReportComponent extends BaseReportComponent {
         this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
     }
 
+    initDateRangePickerWithoutShowCalendar( fromDate: string, toDate: string ) {
+        this.dateRangePicker = this.dateRangePickerService.generateOptionsForCustomCreativeSearch( fromDate, toDate, false );
+    }
+
     initComparisonDateRangePicker( compareFromDate: string, compareToDate: string ) {
         this.compareDateRangePicker = this.dateRangePickerService.generateOptions( compareFromDate, compareToDate );
     }

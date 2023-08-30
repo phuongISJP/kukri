@@ -1,0 +1,17 @@
+
+    <div class="row mb10 justify-content-start">
+        <div class="col-md-12 col-xs-12 text-500 text-left mb5">
+            {{linkTitle | translate}}
+        </div>
+        <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
+            <code data-toggle="tooltip" [title]="hideButton ? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)" class="link text-no-wrap">{{hideButton ? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)}}</code>
+            <a *ngIf="!hideButton" href="javascript:void(0)" class="sub-id-toggle" [ngClass]="{ 'd-none' : !subIdsString }" (click)="toggle()">{{toggleSubIdsVisibleText | translate}}</a>
+        </div>
+        <div class="col-md-1 col-xs-1 pd0 mt5">
+            <i class="ion ion-ios-copy copy-icon link-copy-icon" title="{{'Copy link' | translate}}" [clip]="hideButton? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)"
+               (onClip)="onCopy($event, decodeURIComponent(resultUrl))"></i>
+        </div>
+        <div class="col-md-1 col-xs-1 pd0 mt5">
+            <i class="ion ion-android-share-alt copy-icon link-copy-icon " (click)="share(decodeURIComponent(resultUrl))"></i>
+        </div>
+    </div>

@@ -4,7 +4,12 @@ import { PipesModule } from '../../../../shared/modules/pipes.module';
 import { NgModule } from '@angular/core';
 import { CampaignsDetailsComponent } from './campaigns-details.component';
 import { FormsModule } from '@angular/forms';
-import { BaseModule, SearchCheckboxModule, CampaignsSearchModule } from 'src/app/shared/modules';
+import {
+    BaseModule,
+    SearchCheckboxModule,
+    CampaignsSearchModule,
+    AffiliationLinkUrlsModule
+} from 'src/app/shared/modules';
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
@@ -28,7 +33,8 @@ import { CreativeDetailsModule} from './creative-details/creative-details.module
         CampaignsSearchModule,
         CampaignTabsModule,
         SimilarCategoryCampaignsModule,
-        CreativeDetailsModule
+        CreativeDetailsModule,
+        AffiliationLinkUrlsModule
     ],
     exports: [CampaignsDetailsComponent],
     providers: [CampaignService, NgNavigatorShareService],

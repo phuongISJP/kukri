@@ -237,6 +237,68 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
     }) );
 
+    it( 'Method signIn SHOULD not move page in WHEN account type is not influencer', fakeAsync(() => {
+        // given
+        const socialUser = new SocialUser();
+        const influencerUser = new InfluencerUser();
+        const correlationId = 'correlationId';
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
+        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( throwError( { status: 406 }) );
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
+
+        // when
+        underTest.signIn(socialUser);
+
+        // then
+        tick();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.socialUser ).toEqual( null );
+        expect( underTest.isLoggedIn ).toBeFalsy();
+        expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalled();
+        expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
+        expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
+        expect( underTest.isNotInfluencer ).toBeTruthy();
+        expect( underTest.isDeniedInfluencer ).toBeFalsy();
+    }) );
+
+    it( 'Method signIn SHOULD not move page in WHEN account is denied', fakeAsync(() => {
+        // given
+        const socialUser = new SocialUser();
+        const influencerUser = new InfluencerUser();
+        const correlationId = 'correlationId';
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
+        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( throwError( { status: 404 }) );
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
+
+        // when
+        underTest.signIn(socialUser);
+
+        // then
+        tick();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.socialUser ).toEqual( null );
+        expect( underTest.isLoggedIn ).toBeFalsy();
+        expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalled();
+        expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
+        expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
+        expect( underTest.isNotInfluencer ).toBeFalsy();
+        expect( underTest.isDeniedInfluencer ).toBeTruthy();
+    }) );
+
     it( 'Method signOut SHOULD remove user and call social network sign-out method WHEN called', () => {
         // given
         spyOn( underTest, 'showLoader' ).and.stub();

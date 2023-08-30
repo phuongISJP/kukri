@@ -1,5 +1,4 @@
-import {Item, ItemGroup, ItemTab} from '../models';
-
+import { Item, ItemGroup, SubId, ItemTab } from '../models';
 
 export module AccountTabName {
     export const profile: string = 'Profile';
@@ -210,6 +209,16 @@ export const PROPERTIES_TAB_INDEX: number = 3
 
 
 export const customSubIdMessage: string = 'All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.'
+export const optionalSubIdMessage: string = 'Send postback again if conversion status or any other conversion data is updated.'
+
+export const optionalSubIds = [
+    new SubId( 'ClickRef', 'clickRef', 'clickRef' ),
+    new SubId( 'Sub1', 'sub1', 'sub1' ),
+    new SubId( 'Sub2', 'sub2', 'sub2' ),
+    new SubId( 'Sub3', 'sub3', 'sub3' ),
+    new SubId( 'Sub4', 'sub4', 'sub4' ),
+    new SubId( 'Sub5', 'sub5', 'sub5' ),
+];
 
 export module cancelUpdatePopupConfig {
     export const title: string = 'Do you want leave this page?';

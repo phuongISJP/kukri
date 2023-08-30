@@ -107,6 +107,7 @@
     display: flex;
     align-items: baseline;
     font-weight: bold;
+    display: absolute;
 }
 
 .page-size-selector {
@@ -147,6 +148,37 @@ td[colspan="8"] {
     color: #2e5aac;
     padding: 10px 14px;
 }
+
+.report-bottom {
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 0 22px;
+    margin-top: 20px;
+    min-height: 200px;
+}
+
+.show-content {
+    justify-content: flex-start;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.show-option {
+    margin-top: -20px;
+}
+
+.pagination-fix {
+    padding-top: 0;
+}
+
+.show-content,.pagination-content {
+    width: 50%;
+}
+
 :host >>> .dropdown-menu .ui-select-choices-row .ui-select-choices-row-inner{
     white-space: normal;
 }
@@ -156,4 +188,39 @@ td[colspan="8"] {
     white-space: nowrap;
     width: 100%;
     display: inline-block;
+}
+
+:host >>> .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    display: inline-block;
+    max-width: 190px;
+}
+
+@media screen and (max-width: 768px) {
+    .search-area {
+        flex-direction: column-reverse;
+    }
+
+    :host >>> .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
+        max-width: 250px;
+    }
+
+    :host >>> .ng-select .ng-arrow-wrapper {
+        right: 5px;
+    }
+
+    .m-xs-5 {
+        margin: 5px;
+    }
+
+    .show-content {
+        padding-top: 20px;
+    }
+    .show-content, .pagination-content {
+        overflow: hidden;
+        width: 100%;
+    }
 }

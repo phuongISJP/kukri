@@ -151,6 +151,23 @@ export class ApiService {
             } )
         );
     }
+    /**
+     * Send request by POST method and get response event.
+     * @param {string} path - API url path.
+     * @param {any} data.
+     * @return {Observable<any>}
+     */
+    postDataAndExtractResultWithEvent( path: string, data: any ): Observable<any> {
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptionsEvent(correlationId).pipe(
+            mergeMap( requestOptions => {
+                return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
+                    map( response => response),
+                    catchError( response => this.handleError( response, correlationId ) )
+                );
+            } )
+        );
+    }
 
     /**
      * post data to api and get response status code.

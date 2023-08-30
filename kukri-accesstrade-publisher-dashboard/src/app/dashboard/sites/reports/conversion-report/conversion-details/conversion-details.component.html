@@ -1,0 +1,47 @@
+<div>
+    <div class="row">
+        <span style="font-weight: bold; font-size: 18px;">{{campaignName}}</span><span> - {{transactionId}}</span>
+        <button type="button" class="close"  mat-dialog-close>
+            <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+        </button>
+    </div>
+    <hr>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th class="text-left">{{"Category ID" | translate}}</th>
+                <th class="text-left">{{"Product ID" | translate}}</th>
+                <th class="text-right">{{"Quantity" | translate}}</th>
+                <th class="text-right">{{"Unit Price" | translate}}</th>
+                <th class="text-right">{{"Reward" | translate}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let conversionProduct of conversionProducts">
+                <tr>
+                    <td class="text-left">
+                        <ng-container *ngIf="conversionProduct.categoryId">
+                            {{conversionProduct.categoryId}}
+                        </ng-container>
+                        <ng-container *ngIf="!conversionProduct.categoryId">-</ng-container>
+                    </td>
+                    <td class="text-left">
+                        <ng-container *ngIf="conversionProduct.productId">
+                            {{conversionProduct.productId}}
+                        </ng-container>
+                        <ng-container *ngIf="!conversionProduct.productId">-</ng-container>
+                    </td>
+                    <td class="text-right">
+                        {{conversionProduct.quantity}}
+                    </td>
+                    <td class="text-right">
+                        {{conversionProduct.unitPrice | thousandsSeparator}}
+                    </td>
+                    <td class="text-right">
+                        {{conversionProduct.reward | thousandsSeparator}}
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+</div> 

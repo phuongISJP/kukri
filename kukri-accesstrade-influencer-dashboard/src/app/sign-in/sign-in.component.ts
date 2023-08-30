@@ -51,7 +51,8 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
     countries: Country[] = [];
     selectedCountry: Country = new Country( '', '' );
     shouldShowCountrySelection = false;
-    isNotActivated: boolean = false;
+    isNotInfluencer: boolean = false;
+    isDeniedInfluencer: boolean = false;
     subscribeGoogleLogin;
     constructor( private authService: SocialAuthService,
         private accessTradeAuthService: AccessTradeAuthService,
@@ -111,6 +112,8 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
     }
 
     signIn( user ) {
+        this.isNotInfluencer = false;
+        this.isDeniedInfluencer = false;
         this.socialUser = user;
         const correlationId = this.getCorrelationId();
         this.isLoggedIn = ( this.socialUser != null );
@@ -127,8 +130,10 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
                     this.hideLoader();
                 },
                 ( error: Response ) => {
-                    if ( error.status == ResponseStatusCodes.badRequest ) {
-                        this.isNotActivated = true;
+                    if ( error.status == ResponseStatusCodes.notAcceptable ) {
+                        this.isNotInfluencer = true;
+                    } else if ( error.status == ResponseStatusCodes.notFound ) {
+                        this.isDeniedInfluencer = true;
                     }
                     this.hideLoader();
                     this.isLoggedIn = false;

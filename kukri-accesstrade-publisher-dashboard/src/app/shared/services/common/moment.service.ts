@@ -20,6 +20,7 @@ export class MomentService {
     readonly dateTimeFormat: string = 'YYYYMMDDHHmmss';
     readonly dateRangeSeparator: string = ' ~ ';
     readonly dateTimeInMinuteFormat: string = 'HH:00, MMM DD';
+    readonly formatUTC: string = 'YYYY-MM-DDTHH:mm:ss[Z]';
 
     /**
      * Generate a number of unix time in seconds.
@@ -49,6 +50,10 @@ export class MomentService {
      */
     formatDate( momentDate: any, dateFormat: string = this.defaultDateFormat ): string {
         return momentDate.format( dateFormat );
+    }
+
+    formatUTCDateTime( momentDate: any, dateFormat: string = this.formatUTC ): string {
+        return moment( momentDate ).format( dateFormat );
     }
 
     /**
@@ -265,7 +270,7 @@ export class MomentService {
      * @param {number} duration of days to add
      * @return the incremented date by days with type 'moment.Moment'.
      */
-    addDaysWithTimezone( date: string, zoneId: string, duration: number ): moment.Moment {
+    addDaysWithTimezone( date: string | any, zoneId: string, duration: number ): moment.Moment {
         return momentTz.tz( date, zoneId ).add( duration, 'days' );
     }
 
@@ -359,6 +364,12 @@ export class MomentService {
         return this.getMoment().tz( zoneId );
     }
 
+    setDateTimeWithTimezone(date: string, zoneId: string) {
+        const localDateTime =  moment(date).tz(zoneId);
+        return this.formatDate(
+            localDateTime, this.dateTimeFormat );
+    }
+
     /**
      * Format the date time by date time in minute format.
      * @param {any} Date with type 'moment'.
@@ -380,5 +391,43 @@ export class MomentService {
      */
     getDateTimeInMinute(): string {
         return this.formatDate( this.getMoment(), this.dateTimeInMinuteFormat );
+    }
+
+    /**
+     * Returns the boolean compare between 'fromMomentDate' and 'toMomentDate'.
+     * @param targetDate target date to compare
+     * @param fromDate from date to be compared with targetDate
+     * @param toDate to date to be compared with targetDate
+     * @return the boolean compare between 'fromMomentDate' and 'toMomentDate'
+     */
+    compareIsBetweenTwoDates(targetDate: any, fromDate: any, toDate: any): boolean {
+        const momentTargetDate = this.getMomentDate(targetDate);
+        const momentFromDate = this.getMomentDate(fromDate);
+        const momentToDate = this.getMomentDate(toDate);
+        return momentTargetDate.isSameOrAfter(momentFromDate, 'day') &&
+            momentTargetDate.isSameOrBefore(momentToDate, 'day');
+    }
+
+    /**
+     * Returns date parameter for day.
+     * @param {string} date - the raw date.
+     * @param {string} zoneId of publisher's country.
+     * @param {number} numberOfDays - number of days need to be added.
+     * @return encoded date with timezone
+     */
+    createDateParameter(date: string | any, zoneId: string, numberOfDays: number = 0) {
+        const dateTime = this.addDaysWithTimezone(date, zoneId, numberOfDays);
+        return this.encodeURIComponent(dateTime.format());
+    }
+
+    /**
+     * Returns encoded string.
+     * @param {string} str - the string to encode
+     * @return encoded string
+     */
+    encodeURIComponent(str: string) {
+        return encodeURIComponent(str).replace(/[- _.!~*'()]/g, function (c) {
+            return '%' + c.charCodeAt(0).toString(16);
+        });
     }
 }
