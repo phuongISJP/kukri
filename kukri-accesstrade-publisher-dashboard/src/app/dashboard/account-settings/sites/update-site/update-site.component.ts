@@ -145,7 +145,7 @@ export class UpdateSiteComponent {
         this.siteService.updateSite( this.site ).subscribe(
             ( updatedSite: Site ) => {
                 if ( updatedSite && updatedSite.id > 0 ) {
-                    this.router.navigate( ['/dashboard/account-settings/sites/show', updatedSite.id] );
+                    this.router.navigate( [PropertyTabPaths.details, updatedSite.id] );
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;
