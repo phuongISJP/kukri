@@ -415,6 +415,7 @@
   "Self Conversion (only once)": "自己購入（一度だけ）",
   "Reward Site": "ポイントサイト",
   "You don't have any affiliated campaigns at the moment.": "提携済みのキャンペーンがありません。",
+  "Application": "アプリケーション",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "申請中",
@@ -907,6 +908,10 @@
   "Paused on":"一時停止日",
   "The campaigns which have been terminated":"終了したキャンペーン",
   "Terminated on":"終了日",
+  "All Applications":"すべてのアプリケーション",
+  "Web only":"ウェブサイトのみ",
+  "Mobile App only":"モバイルアプリのみ",
+  "Web and Mobile App":"ウェブサイトとモバイルアプリ",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More":"もっと見る",
@@ -956,6 +961,10 @@
   "Social Media Platform": "SNS",
   "Social Messager App": "メッセージアプリ",
   "Sub-affiliate Network": "サブアフィリエイトネットワーク",
+  "Direct Linking": "ダイレクトリンク",
+  "Display Ads": "ディスプレイ広告",
+  "Native Ads": "ネイティブ広告",
+  "Social Media Ads": "SNS広告",
   "Allow": "許可",
   "Not Allow": "禁止",
 

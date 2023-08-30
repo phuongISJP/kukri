@@ -10,7 +10,7 @@ export class PopupConfiguration {
     public actionConfirmationButtonClass: string;
     public messageWithInnerHtml: string;
     public leftButtonStyle: string;
-
+    public itemIndex: number;
     constructor() {
         this.title = "";
         this.message = "";
@@ -20,5 +20,6 @@ export class PopupConfiguration {
         this.isActionConfirmationButtonLeft = true;
         this.actionConfirmationButtonClass = '';
         this.leftButtonStyle = 'btn-success';
+        this.itemIndex = -1;
     }
 }

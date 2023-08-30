@@ -48,7 +48,7 @@ export class PaymentMassUpdateComponent extends BaseUpdateComponent {
         private paymentMassUpdateService: PaymentMassUpdateService,
         protected localizationService: LocalizationService,
         protected dateRangePickerService: DateRangePickerService
-    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService ); }
+    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService ); }
 
     ngOnInit(): void {
         this.initCountryCode();

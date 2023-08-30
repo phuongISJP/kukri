@@ -110,21 +110,21 @@ export class SearchCheckboxComponent {
 
     private updatePlaceHolder(): void {
         if ( this.selectedItemGroup.length == 0 ) {
-            this.placeHolder = this.localizationService.localize( 'All ' + this.selectorName );
+            this.placeHolder = this.localizationService.localize('All ' + this.selectorName);
             this.selectedValue = '';
         } else if ( this.selectedItemGroup.length == 1 ) {
-            this.selectedValue = this.selectedItemGroup[0].name;
+            this.selectedValue = this.localizationService.localize(this.selectedItemGroup[0].name);
             if ( !this.selectedValue ) {
                 this.searchedItemGroups.forEach( itemGroup => {
                     if ( itemGroup.value == this.selectedItemGroup[0].value ) {
-                        this.placeHolder = itemGroup.name;
-                        this.selectedValue = itemGroup.name;
+                        this.placeHolder = this.localizationService.localize(itemGroup.name);
+                        this.selectedValue = this.localizationService.localize(itemGroup.name);
                         itemGroup.checked = true;
                     } else if ( itemGroup.items ) {
                         itemGroup.items.forEach( item => {
                             if ( item.value == this.selectedItemGroup[0].value ) {
-                                this.placeHolder = item.name;
-                                this.selectedValue = item.name;
+                                this.placeHolder = this.localizationService.localize(item.name);
+                                this.selectedValue = this.localizationService.localize(item.name);
                                 item.checked = true;
                             }
                         } )
@@ -150,8 +150,8 @@ export class SearchCheckboxComponent {
     }
 
     private createSelectedValues(selectedItemGroup: Item[]): string {
-        return selectedItemGroup.map( selectedItem => {
-            return selectedItem.name;
+        return selectedItemGroup.map(selectedItem => {
+            return this.localizationService.localize(selectedItem.name);
         }).join(', ');
     }
 

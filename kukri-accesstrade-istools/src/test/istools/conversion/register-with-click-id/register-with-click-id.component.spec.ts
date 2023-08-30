@@ -15,7 +15,7 @@ import {
     MonthlyClosureService,
     MomentService,
     PermissionService,
-    StaffAccountService
+    StaffAccountService, DateRangePickerService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { RegisterWithClickIdComponent } from 'src/app/istools/conversion/register-with-click-id/register-with-click-id.component';
@@ -34,6 +34,9 @@ class MockCountryService {
 
 class MockLocalizationService {
     localizeWithParameters( localizationString: string, parameters = {}): Observable<string> {
+        return of( "" );
+    }
+    localize( localizationString: string ): Observable<string> {
         return of( "" );
     }
 };
@@ -55,6 +58,9 @@ class MockStaffAccountService {
     }
 };
 
+class MockDateRangePickerService {
+}
+
 describe( 'RegisterWithClickIdComponent Test', () => {
     let underTest: RegisterWithClickIdComponent;
     const mockCampaignService = new MockCampaignService();
@@ -65,6 +71,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockConversionService = new MockConversionService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockDateRangePickerService = new MockDateRangePickerService();
     const localizedString = 'localizedString';
     const countryCode = 'MY';
     const createMockFile = ( fileName: string = 'fileName' ): File => {
@@ -85,6 +92,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
                 { provide: StaffAccountService, useValue: mockStaffAccountService },
                 { provide: ConversionService, useValue: mockConversionService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: DateRangePickerService, useValue: mockDateRangePickerService},
             ]
         });
     });
@@ -98,9 +106,11 @@ describe( 'RegisterWithClickIdComponent Test', () => {
             permissionService: PermissionService,
             staffAccountService: StaffAccountService,
             conversionService: ConversionService,
-            localizationService: LocalizationService ) => {
+            localizationService: LocalizationService,
+            dateRangePickerService: DateRangePickerService
+          ) => {
             underTest = new RegisterWithClickIdComponent( campaignService, countryService, momentService,
-                monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService );
+                monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService, dateRangePickerService );
         }) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is true', () => {

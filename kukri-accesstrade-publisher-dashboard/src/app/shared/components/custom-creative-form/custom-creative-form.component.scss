@@ -5,6 +5,12 @@
     line-height: 20px;
     padding-top: 20px;
 }
+.custom-creative-sub-label {
+    font-weight: 500;
+    font-style: normal;
+    line-height: 20px;
+    padding-top: 10px;
+}
 .btn-overflow {
     display: block;
     overflow: hidden;
@@ -79,4 +85,10 @@
         border-radius: 5px;
         background-color: #EF6507;
     }
+}
+
+.advanced-tilte {
+    font-weight: 400;
+    border-bottom: 1px solid #E4E4E4;
+    margin-top: 15px;
 }

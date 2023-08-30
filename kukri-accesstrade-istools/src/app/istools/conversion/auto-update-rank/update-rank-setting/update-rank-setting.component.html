@@ -1,0 +1,110 @@
+<div class="dialog-header flex justify-content-between align-items-center">
+    <h4 >{{"Update Conversion Rank Setting" | translate}}</h4>
+</div>
+<hr class="mt0 mb0"/>
+<ng-template #hyphenText><span>{{HYPHEN_SYMBOL}}</span></ng-template>
+<form [formGroup]="editForm" (ngSubmit)="updateRankSetting()" class="pd10">
+    <div class="form-fields">
+        <ng-container *ngIf="rankSettingDetail">
+            <div class="form-fields">
+                <div class="pt-3 row  ">
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold flex-wrap">{{"Conversion Date" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{conversionDate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Campaign ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{campaignIds}}</div>
+                </div>
+                <div class="pt-3 row ">
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Calculation Type" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{calculationType}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Category ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.categoryId ? rankSettingDetail.categoryId : HYPHEN_SYMBOL}}</div>
+                </div>
+                <div class="pt-3 row ">
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Target Publisher ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">
+                        <a class="cursor-pointer" *ngIf="targetPublisherIds !== HYPHEN_SYMBOL; else hyphenText" (click)="navigation(TARGET_PUBLISHER_IDS_PATH)">{{targetPublisherIds}}</a>
+                    </div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Result ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{resultIds ? resultIds : HYPHEN_SYMBOL}}</div>
+                </div>
+                <div class="pt-3 row ">
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Exclude Publisher ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">
+                        <a class="cursor-pointer" *ngIf="excludePublisherIds !== HYPHEN_SYMBOL; else hyphenText" (click)="navigation(EXCLUDE_PUBLISHER_IDS_PATH)">{{excludePublisherIds}}</a>
+                    </div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Customer Type" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.customerType ? rankSettingDetail.customerType : HYPHEN_SYMBOL}}</div>
+                </div>
+                <div class="pt-3 row ">
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Conversion Status" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{conversionStatus ? conversionStatus : HYPHEN_SYMBOL}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Product ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.productId ? rankSettingDetail.productId : HYPHEN_SYMBOL}}</div>
+                </div>
+                <table style="width: 100%; margin-top: 15px">
+                    <thead>
+                        <tr class="top-border-grey">
+                            <th *ngFor="let header of displayColumns"
+                                style="padding: 10px">{{ header }}</th>
+                        </tr>
+                    </thead>
+                    <tbody formArrayName="settingLevels">
+                    <ng-container *ngFor="let control of settingLevels.controls; let i = index">
+                        <tr [formGroupName]="i">
+                            <ng-container *ngFor="let field of formControlNames">
+                                <td *ngIf="i < maxSettingItems && field !== 'isOldRank'" class="rank" >
+                                    <input numberValidator formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
+                                           (input)="onInputChange($event, i, field)"
+                                           class="form-control ng-untouched ng-pristine ng-valid rank-setting-input"/>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('numberValidator')">
+                                        {{'Not valid numbers' | translate}}</mat-error>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('required')">
+                                        {{'This field is required' | translate}}</mat-error>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('min')">
+                                        {{'Min value is 5' | translate}}</mat-error>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('duplicateRank')" >
+                                        {{'Can not duplicate with other rank' | translate}}
+                                    </mat-error>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('invalidLessThan')" >
+                                        {{'the input value is invalid' | translate}}
+                                    </mat-error>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('lastLessThanMustBeEmpty')" >
+                                        {{'Could you please add more settings greater than equal ' + settingLevels.controls[i].get(field).value | translate}}
+                                    </mat-error>
+                                </td>
+                            </ng-container>
+                            <td class="text-right" *ngIf="settingLevels.controls.length > 0">
+                                <button *ngIf="i >= settingLevels.controls.length - 1 && i < maxSettingItems "
+                                        class="btn btn-default fa fa-plus cursor-pointer pd10 pl20 pr20 mr5"
+                                        type="button" (click)="addControl(i)"></button>
+                                <button style="font-size: 18px; font-weight: lighter"
+                                        type="button"
+                                        class="btn btn-default fa fa-trash cursor-pointer text-danger"
+                                        *ngIf="settingLevels.controls.length > 1"
+                                        (click)="removeControl(i)"></button>
+                            </td>
+                        </tr>
+                        <mat-error class="text-right" *ngIf="settingLevels.at(i).hasError('lessThanGreaterThanEqual')" >
+                            {{'Less Than value must be greater than Greater Than Equal' | translate}}</mat-error>
+                        <mat-error class="text-right" *ngIf="settingLevels.at(i).hasError('rangeOverlapping')" >
+                            {{'Don\'t allow item inside settings has overlap.' | translate}}</mat-error>
+                    </ng-container>
+                    </tbody>
+                </table>
+            </div>
+        </ng-container>
+    </div>
+    <div class="row actions-btn mt10">
+        <div class="control-label">
+            <button class="btn btn-danger" type="button" (click)="cancel()">
+                {{"Cancel" | translate}}</button>
+        </div>
+        <div class="control-label">
+            <button class="btn btn-success" type="submit" [disabled]="editForm.invalid || !editForm.dirty || !isChangedRankSettings">
+                {{"Update" | translate}}</button>
+        </div>
+    </div>
+</form>
+<at-popup [popupConfiguration]="showInFormationPopupConfiguration" (confirmPopup)="closeInformationPopup()" [isVisible]="isShowInformationPopup"></at-popup>
+<at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)"
+          [isVisible]="isShowConfirmPopup"></at-popup>

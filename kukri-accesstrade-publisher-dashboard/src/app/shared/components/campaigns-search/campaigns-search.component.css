@@ -140,3 +140,24 @@ ul li a:hover {
 .padding-top-13px {
   padding-top: 13px;
 }
+
+.col-campaign-type, .col-campaign-application {
+  position: relative;
+  min-height: 1px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+@media (min-width: 992px) {
+  .col-campaign-type, .col-campaign-application {
+    float: left;
+  }
+
+  .col-campaign-type {
+    width: 12%;
+  }
+
+  .col-campaign-application {
+    width: 20%;
+  }
+}

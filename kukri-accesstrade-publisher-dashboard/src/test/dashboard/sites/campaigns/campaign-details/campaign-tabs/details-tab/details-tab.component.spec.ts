@@ -2,15 +2,9 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
 import { DetailsTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
 import { Campaign, CategoryReward, Item, ItemGroup, Reward } from 'src/app/shared/models';
-import { CampaignService, LocalStorageService, PublisherAccountService, LocalizationService } from 'src/app/shared/services';
+import { LocalStorageService, PublisherAccountService, LocalizationService } from 'src/app/shared/services';
 import { Assert } from 'src/test/assert';
 import { TranslateService } from '@ngx-translate/core';
-
-class MockCampaignService {
-    isBrandBiddingKeywordsAllowedBy( campaignId: number ): Observable<boolean> {
-        return null;
-    }
-}
 
 class MockSiteService {
     getCurrentSiteId(): number {
@@ -42,7 +36,7 @@ class MockLocalizationService {
 
 describe( 'DetailsTabComponent Test', () => {
     let underTest: DetailsTabComponent;
-    const mockCampaignService = new MockCampaignService();
+
     const mockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockTranslateService = new MockTranslateService();
@@ -55,7 +49,6 @@ describe( 'DetailsTabComponent Test', () => {
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
-                { provide: CampaignService, useValue: mockCampaignService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
@@ -64,14 +57,12 @@ describe( 'DetailsTabComponent Test', () => {
         });
     });
 
-    beforeEach( inject( [CampaignService, LocalStorageService, PublisherAccountService, LocalizationService, TranslateService],
-        ( campaignService: CampaignService,
-            localStorageService: LocalStorageService,
+    beforeEach( inject( [LocalStorageService, PublisherAccountService, LocalizationService, TranslateService],
+        ( localStorageService: LocalStorageService,
             publisherAccountService: PublisherAccountService,
             localizationService: LocalizationService,
             translateService: TranslateService) => {
             underTest = new DetailsTabComponent(
-                campaignService,
                 localStorageService,
                 publisherAccountService,
                 localizationService,
@@ -80,19 +71,92 @@ describe( 'DetailsTabComponent Test', () => {
     )
     );
 
-    it( 'Method ngOnInit SHOULD call correct method WHEN called', () => {
+    it('Method ngOnInit SHOULD call correct method WHEN called', () => {
         // given
         underTest.campaign = campaign;
-        spyOn( underTest, 'setValues' ).and.stub();
-        spyOn( underTest, 'updateOnLanguageChange' ).and.stub();
+        spyOn(underTest, 'setValues').and.stub();
+        spyOn(underTest, 'updateOnLanguageChange').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.isLoading ).toBeTruthy();
-        expect( underTest.isFailed ).toBeFalsy();
-        expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
+        expect(underTest.isLoading).toBeTruthy();
+        expect(underTest.updateOnLanguageChange).toHaveBeenCalled();
+    });
+
+    it('Method setValues SHOULD call correct methods and set correct values WHEN called', () => {
+        // given
+        const conversionWindow = 'conversionWindow';
+        const description = 'description';
+        const englishDescription = 'englishDescription';
+        const validationTermLocal = 'validationTermLocal';
+        const validationTermEnglish = 'validationTermEnglish';
+        const requiredActionLocal = 'requiredActionLocal';
+        const requiredActionEnglish = 'requiredActionEnglish';
+        const rejectConditionLocal = 'rejectConditionLocal';
+        const rejectConditionEnglish = 'rejectConditionEnglish';
+
+        const translatedValue = 'translatedValue';
+
+        campaign.conversionWindow = conversionWindow;
+        campaign.description = description;
+        campaign.englishDescription = englishDescription;
+        campaign.validationTermLocal = validationTermLocal;
+        campaign.validationTermEnglish = validationTermEnglish;
+        campaign.requiredActionLocal = requiredActionLocal;
+        campaign.requiredActionEnglish = requiredActionEnglish;
+        campaign.rejectConditionLocal = rejectConditionLocal;
+        campaign.rejectConditionEnglish = rejectConditionEnglish;
+
+        underTest.campaign = campaign;
+
+        spyOn( underTest, 'localizeConversionWindow' ).and.stub();
+        spyOn( underTest, 'getDisplayLanguageValue' ).and.returnValue(translatedValue);
+        spyOn( underTest, 'setCurrency' ).and.stub();
+        spyOn( underTest, 'setTargetDevices' ).and.stub();
+        spyOn( underTest, 'setCategories' ).and.stub();
+        spyOn( underTest, 'countCategoryRewards' ).and.stub();
+        spyOn( underTest, 'setCampaignApplications' ).and.stub();
+
+        // when
+        underTest.setValues();
+
+        // then
+        expect(underTest.localizeConversionWindow).toHaveBeenCalledWith(conversionWindow);
+
+        expect(underTest.getDisplayLanguageValue).toHaveBeenCalledWith(description, englishDescription);
+        expect(underTest.campaign.displayDescription).toBe(translatedValue);
+
+        expect(underTest.getDisplayLanguageValue).toHaveBeenCalledWith(validationTermLocal, validationTermEnglish);
+        expect(underTest.validationTerm).toBe(translatedValue);
+
+        expect(underTest.getDisplayLanguageValue).toHaveBeenCalledWith(requiredActionLocal, requiredActionEnglish);
+        expect(underTest.requiredAction).toBe(translatedValue);
+
+        expect(underTest.getDisplayLanguageValue).toHaveBeenCalledWith(rejectConditionLocal, rejectConditionEnglish);
+        expect(underTest.rejectCondition).toBe(translatedValue);
+
+        expect(underTest.setCurrency).toHaveBeenCalled();
+        expect(underTest.setTargetDevices).toHaveBeenCalled();
+        expect(underTest.setCategories).toHaveBeenCalled();
+        expect(underTest.countCategoryRewards).toHaveBeenCalled();
+        expect(underTest.setCampaignApplications).toHaveBeenCalled();
+    });
+
+    it( 'Method setCampaignApplications SHOULD should set correct values WHEN called', () => {
+        // given
+        underTest.campaign = campaign;
+        underTest.campaign.campaignApplication = 'MOBILE_APP_ONLY';
+
+        // when
+        underTest.setCampaignApplications();
+
+        // then
+        expect( underTest.campaignApplications.length ).toEqual( 3 );
+        assertValues( underTest.campaignApplications[0], 'Web only', rejected );
+        assertValues( underTest.campaignApplications[1], 'Moblile App only', approved );
+        assertValues( underTest.campaignApplications[2], 'Web and Moblile App', rejected );
     });
 
     it( 'Method setTargetDevices SHOULD should set correct values WHEN called', () => {
@@ -244,60 +308,16 @@ describe( 'DetailsTabComponent Test', () => {
     it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
         //given
         const expectedCurrencyCode = "THB";
-        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
+        spyOn(mockPublisherAccountService, 'getCurrency').and.returnValue(Observable.of(expectedCurrencyCode));
+        underTest.isLoading = true;
 
         // when
         underTest.setCurrency();
 
         // then
-        expect( mockPublisherAccountService.getCurrency ).toHaveBeenCalled();
-        expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
-    });
-
-    it( 'Method setBrandBiddingDetection SHOULD not call API WHEN campaign status is terminated', () => {
-        //given
-        underTest.campaign = campaign;
-        underTest.campaign.campaignStatus = 'TERMINATED';
-        spyOn( mockCampaignService, 'isBrandBiddingKeywordsAllowedBy' ).and.stub();
-
-        // when
-        underTest.setBrandBiddingDetection();
-
-        // then
-        expect( mockCampaignService.isBrandBiddingKeywordsAllowedBy ).not.toHaveBeenCalled();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isShowBrandBiddingDetection ).toBeFalsy();
-    });
-
-    it( 'Method setBrandBiddingDetection SHOULD call API WHEN campaign status is not terminated and is brand bidding keywords allowed', () => {
-        //given
-        underTest.campaign = campaign;
-        underTest.campaign.campaignStatus = 'RUNNING';
-        spyOn( mockCampaignService, 'isBrandBiddingKeywordsAllowedBy' ).and.returnValue( Observable.of( true ) );
-
-        // when
-        underTest.setBrandBiddingDetection();
-
-        // then
-        expect( mockCampaignService.isBrandBiddingKeywordsAllowedBy ).toHaveBeenCalled();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isShowBrandBiddingDetection ).toBeTruthy();
-        assertValues( underTest.brandBiddingDetection, 'Brand Bidding', rejected );
-    });
-
-    it( 'Method setBrandBiddingDetection SHOULD call API WHEN campaign status is not terminated and is not brand bidding keywords allowed', () => {
-        //given
-        underTest.campaign = campaign;
-        underTest.campaign.campaignStatus = 'RUNNING';
-        spyOn( mockCampaignService, 'isBrandBiddingKeywordsAllowedBy' ).and.returnValue( Observable.of( false ) );
-
-        // when
-        underTest.setBrandBiddingDetection();
-
-        // then
-        expect( mockCampaignService.isBrandBiddingKeywordsAllowedBy ).toHaveBeenCalled();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isShowBrandBiddingDetection ).toBeFalsy();
+        expect(mockPublisherAccountService.getCurrency).toHaveBeenCalled();
+        expect(underTest.currencyCode).toBe(expectedCurrencyCode);
+        expect(underTest.isLoading).toBeFalsy();
     });
 
     it( 'Method localizeConversionWindow SHOULD call set Default value WHEN conversion window is empty', () => {

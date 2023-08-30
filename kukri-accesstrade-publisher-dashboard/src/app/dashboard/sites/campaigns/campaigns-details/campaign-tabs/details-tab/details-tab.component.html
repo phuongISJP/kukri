@@ -7,26 +7,37 @@
       <div class="details-label text-font-normal">{{"CAMPAIGN" | translate}}</div>
       <div class="pd20 full-width">
         <div class="display-flex">
-          <div class="col-md-4 col-xs-6 pd0">
+          <div class="col-md-3 col-xs-6 pd0">
             <div class="details-sub-label text-font-bold">{{"Period" | translate}}</div>
             <div class="pd4 campaing-duration text-font-normal">{{campaign.startDate ? (campaign.startDate | date) : '' }} {{campaign.startDate || campaign.endDate ? '~' : '-' }} {{campaign.endDate ? (campaign.endDate | date) : '' }}</div>
           </div>
-          <div class="col-md-4 col-xs-6 pd0">
-          <div class="campaign-details-lable-padding">
-            <div class="details-sub-label text-font-bold">{{"Type" | translate}}</div>
-            <div class="pd4 text-font-normal">{{campaign.type}}</div>
-          </div>
-          </div>
-          <div class="col-md-4 col-xs-6 pd0">
-          <div class="campaign-details-lable-padding categories-label">
-            <div class="details-sub-label text-font-bold ">{{"Categories" | translate}}</div>
-            <div  class="pd4">
-            <div *ngFor="let category of campaign.categories">
-              <li>{{category.name}}</li>
-              <div *ngIf="subCategories.length > 0" class="sub-categories">{{subCategories | itemNames}}</div>
+          <div class="col-md-3 col-xs-6 pd0">
+            <div class="campaign-details-lable-padding">
+              <div class="details-sub-label text-font-bold">{{"Type" | translate}}</div>
+              <div class="pd4 text-font-normal">{{campaign.type}}</div>
             </div>
-         </div>
           </div>
+          <div class="col-md-3 col-xs-6 pd0">
+            <div class="campaign-application-label">
+              <div class="details-sub-label text-font-bold ">{{'Application' | translate}}</div>
+              <div *ngFor="let campaignApplication of campaignApplications" class="campaign-application-options">
+                <button type="button"
+                  class="btn ion btn-icon-circle icon {{campaignApplication.value | siteStatusIconClass}}"
+                  title="{{campaignApplication.value}}"></button>
+                <div class="pl6">{{campaignApplication.name | translate}}</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-xs-6 pd0">
+            <div class="categories-label">
+              <div class="details-sub-label text-font-bold ">{{"Categories" | translate}}</div>
+              <div  class="pd4">
+                <div *ngFor="let category of campaign.categories">
+                  <li>{{category.name}}</li>
+                  <div *ngIf="subCategories.length > 0" class="sub-categories">{{subCategories | itemNames}}</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
           <table>
@@ -134,21 +145,20 @@
           <div class ="col-md-4 col-xs-6">
             <div class="traffic-details-label text-font-bold">{{"Traffic Restrictions" | translate}}</div>
             <div class="all-traffic-details" [class.expand]="showFullCountries">
-              <div *ngIf="isShowBrandBiddingDetection" class="traffic-restriction-options">
-                <button type="button"
-                  class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
-                  title="{{brandBiddingDetection.value}}"></button>
-                <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/brand-bidding/details/', campaign.id]" target="_blank" class="pl6"><u>{{brandBiddingDetection.name | translate}} </u></a>
-              </div>
               <div *ngFor="let invalidTrafficRestriction of campaign.invalidTrafficRestrictions" class="traffic-restriction-options">
-              <button type="button"
-                class="btn ion btn-icon-circle icon {{'REJECTED' | siteStatusIconClass}}"
-                title="REJECTED"></button><div class="pl6">{{invalidTrafficRestriction | translate}}</div><br>
-              </div>
-              <div *ngIf="!isShowBrandBiddingDetection" class="traffic-restriction-options">
-                <button type="button"
-                    class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
-                    title="{{brandBiddingDetection.value}}"></button><div class="pl6">{{brandBiddingDetection.name | translate}}</div>
+                <button
+                  type="button"
+                  class="btn ion btn-icon-circle icon {{'REJECTED' | siteStatusIconClass}}"
+                  title="REJECTED"></button>
+                <div *ngIf="invalidTrafficRestriction != 'Brand Bidding'" class="pl6">
+                  {{invalidTrafficRestriction | translate}}
+                </div>
+                <a *ngIf="invalidTrafficRestriction === 'Brand Bidding'"
+                  href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/brand-bidding/details/', campaign.id]"
+                  target="_blank" class="pl6">
+                  <u>{{invalidTrafficRestriction | translate}} </u>
+                </a>
+                <br>
               </div>
               <div *ngFor="let validTrafficRestriction of campaign.validTrafficRestrictions" class="traffic-restriction-options">
                 <button type="button"
@@ -159,33 +169,33 @@
             <div class="pd4  text-font-normal">
               <a href="javascript:;"
                 (click)="showFullCountries = !showFullCountries">
-              <div *ngIf="showFullCountries">{{"Show less" | translate}}</div>
-              <div *ngIf="!showFullCountries">{{"Show More" | translate}}</div>
+              <div class="mb15" *ngIf="showFullCountries">{{"Show less" | translate}}</div>
+              <div class="mb15" *ngIf="!showFullCountries">{{"Show More" | translate}}</div>
               </a>
             </div>
           </div>
-    <div class ="col-md-4 col-xs-6">
-          <div>
-            <div class="traffic-details-label text-font-bold">{{"Target Devices" | translate}}</div>
-            <div class="pd4 text-font-normal">
-              <div *ngFor="let targetDevice of targetDevices" class="traffic-restriction-options">
-                <button type="button"
-                  class="btn ion btn-icon-circle icon {{targetDevice.value | siteStatusIconClass}}"
-                  title="{{targetDevice.value}}"></button><div class="pl6">{{targetDevice.name}}</div><br>
-              </div>
-            </div>
-          </div>
-          </div>
-    <div class ="col-md-4 col-xs-6">
-          <div>
-            <div class="traffic-details-label text-font-bold ">{{"Target Countries" | translate}}</div>
-            <div class="countries-lable" [class.expand]="showFullCountries">
+          <div class="col-md-4 col-xs-6">
+            <div>
+              <div class="traffic-details-label text-font-bold">{{"Target Devices" | translate}}</div>
               <div class="pd4 text-font-normal">
-                <div class="" *ngFor="let targetCountry of campaign.customerCountries" class="traffic-restriction-options"><div class="pl6"><li>{{targetCountry}}</li></div>
+                <div *ngFor="let targetDevice of targetDevices" class="traffic-restriction-options">
+                  <button type="button" class="btn ion btn-icon-circle icon {{targetDevice.value | siteStatusIconClass}}"
+                    title="{{targetDevice.value}}"></button>
+                  <div class="pl6">{{targetDevice.name}}</div><br>
                 </div>
               </div>
             </div>
           </div>
+          <div class ="col-md-4 col-xs-12">
+            <div>
+              <div class="traffic-details-label text-font-bold ">{{"Target Countries" | translate}}</div>
+              <div class="countries-lable" [class.expand]="showFullCountries">
+                <div class="pd4 text-font-normal">
+                  <div class="" *ngFor="let targetCountry of campaign.customerCountries" class="traffic-restriction-options"><div class="pl6"><li>{{targetCountry}}</li></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

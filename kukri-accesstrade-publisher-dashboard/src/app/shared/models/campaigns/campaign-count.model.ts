@@ -1,19 +1,15 @@
 export class CampaignCount {
 
-    unaffiliatedCampaignCount: number;
-    appliedCampaignCount: number;
-    affiliatedCampaignCount: number;
-    rejectedCampaignCount: number;
-    pausedCampaignCount: number;
-    terminatedCampaignCount: number;
-
-    constructor( unaffiliatedCampaignCount: number, appliedCampaignCount: number,
-        affiliatedCampaignCount: number, rejectedCampaignCount: number, pausedCampaignCount: number, terminatedCampaignCount: number ) {
-        this.unaffiliatedCampaignCount = unaffiliatedCampaignCount;
-        this.appliedCampaignCount = appliedCampaignCount;
-        this.affiliatedCampaignCount = affiliatedCampaignCount;
-        this.rejectedCampaignCount = rejectedCampaignCount;
-        this.pausedCampaignCount = pausedCampaignCount;
-        this.terminatedCampaignCount = terminatedCampaignCount;
+    constructor(
+        public featuredCampaignCount?: number,
+        public fastestGrowingCampaignCount?: number,
+        public topCampaignCount?: number,
+        public unaffiliatedCampaignCount?: number,
+        public appliedCampaignCount?: number,
+        public affiliatedCampaignCount?: number,
+        public rejectedCampaignCount?: number,
+        public pausedCampaignCount?: number,
+        public terminatedCampaignCount?: number
+    ) {
     }
 }

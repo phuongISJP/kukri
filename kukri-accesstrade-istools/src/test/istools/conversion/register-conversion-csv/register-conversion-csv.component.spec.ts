@@ -7,7 +7,7 @@ import {
     conversionPopupTitleOptions,
     ConversionService,
     conversionUpdateMessages,
-    CountryService,
+    CountryService, DateRangePickerService,
     defaultPopupActionsButtonName,
     LocalizationService,
     MomentService,
@@ -37,6 +37,9 @@ class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
         return of('');
     }
+    localize( localizationString: string ): Observable<string> {
+        return of( "" );
+    }
 }
 
 class MockMomentService {
@@ -60,6 +63,9 @@ class MockElementRef implements ElementRef {
     nativeElement = {'value': ''};
 }
 
+class MockDateRangePickerService {
+}
+
 describe('RegisterConversionCsvComponent Test', () => {
     let underTest: RegisterConversionCsvComponent;
     const mockCampaignService = new MockCampaignService();
@@ -70,6 +76,7 @@ describe('RegisterConversionCsvComponent Test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockConversionService = new MockConversionService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockDateRangePickerService = new MockDateRangePickerService();
     const localizedString = 'localizedString';
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], {type: 'text/html'});
@@ -89,6 +96,7 @@ describe('RegisterConversionCsvComponent Test', () => {
                 {provide: StaffAccountService, useValue: mockStaffAccountService},
                 {provide: ConversionService, useValue: mockConversionService},
                 {provide: LocalizationService, useValue: mockLocalizationService},
+                {provide: DateRangePickerService, useValue: mockDateRangePickerService},
             ]
         });
     });
@@ -102,9 +110,11 @@ describe('RegisterConversionCsvComponent Test', () => {
          permissionService: PermissionService,
          staffAccountService: StaffAccountService,
          conversionService: ConversionService,
-         localizationService: LocalizationService) => {
+         localizationService: LocalizationService,
+         dateRangePickerService: DateRangePickerService
+        ) => {
             underTest = new RegisterConversionCsvComponent(campaignService, countryService, momentService,
-                monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService);
+                monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService, dateRangePickerService);
             underTest.uploadFileInput = new MockElementRef()
         }));
 
