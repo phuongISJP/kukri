@@ -43,3 +43,10 @@ export const statesBoolean = [
 
 export const urlRegex = '^(https?://)[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]';
 export const urlPattern: RegExp = new RegExp( urlRegex );
+
+export module showingItemsText {
+    export const fromItem: string = 'fromItem';
+    export const toItem: string = 'toItem';
+    export const totalItems: string = 'totalItems';
+    export const showingItems: string = 'showingItems';
+}

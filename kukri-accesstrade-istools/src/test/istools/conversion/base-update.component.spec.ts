@@ -16,7 +16,7 @@ import {
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
     conversionPopupTitleOptions,
-    defaultPopupActionsButtonName
+    defaultPopupActionsButtonName, DateRangePickerService
 } from '../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 
@@ -57,6 +57,9 @@ class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
         return of("");
     }
+    localize( localizationString: string ): Observable<string> {
+        return of( "" );
+    }
 };
 
 class MockStaffAccountService {
@@ -68,6 +71,9 @@ class MockStaffAccountService {
 const countries = [{ code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" }];
 const closedMonths: ClosureTargetMonth[] = [{ countryCode: "ID", targetMonth: "2019-01" }, { countryCode: "MY", targetMonth: "2019-06" }];
 
+class MockDateRangePickerService {
+}
+
 describe('BaseUpdateComponent Test', () => {
     let underTest: BaseUpdateComponent;
     const mockCampaignService = new MockCampaignService();
@@ -77,6 +83,7 @@ describe('BaseUpdateComponent Test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockLocalizationService = new MockLocalizationService();
     const mockStaffAccountService = new MockStaffAccountService();
+    const mockDateRangePickerService = new MockDateRangePickerService();
     const localizedString = 'localizedString';
 
     beforeEach(() => {
@@ -88,7 +95,8 @@ describe('BaseUpdateComponent Test', () => {
                 { provide: MonthlyClosureService, useValue: mockMonthlyClosureService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: StaffAccountService, useValue: mockStaffAccountService }
+                { provide: StaffAccountService, useValue: mockStaffAccountService },
+                { provide: DateRangePickerService, useValue: mockDateRangePickerService },
             ]
         });
     });
@@ -101,10 +109,12 @@ describe('BaseUpdateComponent Test', () => {
             monthlyClosureService: MonthlyClosureService,
             permissionService: PermissionService,
             localizationService: LocalizationService,
-            staffAccountService: StaffAccountService) => {
+            staffAccountService: StaffAccountService,
+            dateRangePickerService: DateRangePickerService
+        ) => {
             underTest = new BaseUpdateComponent(campaignService, countryService, momentService,
                 monthlyClosureService, permissionService, localizationService,
-                staffAccountService);
+                staffAccountService, dateRangePickerService);
         }));
 
     it('Method init SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {

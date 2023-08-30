@@ -632,3 +632,108 @@ input.disabled-input[disabled] {
 .thead-gray {
     background-color: #f5f5f5;
 }
+
+.pt-3 {
+    padding-top: 1rem !important;
+}
+
+.pt-5 {
+    padding-top: 3rem !important;
+}
+
+.pt-7 {
+    padding-top: 5rem !important;
+}
+
+.pt-10 {
+    padding-top: 10rem !important;
+}
+
+.justify-content-center {
+    justify-content: center !important;
+}
+
+.justify-content-end {
+    justify-content: flex-end !important;
+}
+
+.justify-content-start {
+    justify-content: flex-start !important;
+}
+
+.justify-content-between {
+    justify-content: space-between !important;
+}
+
+.justify-content-around {
+    justify-content: space-around !important;
+}
+
+.align-items-center {
+    align-items: center !important;
+}
+
+.align-items-end {
+    align-items: flex-end !important;
+}
+
+.align-items-start {
+    align-items: flex-start !important;
+}
+
+.flex {
+    display: flex !important;
+}
+
+.close-icon {
+    position: absolute;
+    color: white;
+    padding: 5px;
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #dc0505;
+    border-radius: 4px;
+    top: 10px;
+    right: 0;
+}
+
+.required::after {
+    content: "*";
+    position: relative;
+    font-size: inherit;
+    color: #dc0505;
+    padding-left: 0.25rem;
+    font-weight: bold;
+}
+
+.swal2-styled.swal2-confirm, .swal2-styled.swal2-cancel {
+    font-size: 14px!important;
+    min-width: 60px;
+    border-radius: 2px!important;
+}
+
+.swal2-html-container {
+    font-size: 14px!important;
+    text-align: left!important;
+    margin-left: 0!important; ;
+}
+
+.swal2-title {
+    padding: 0 0 1em 0!important;
+    font-weight: 400!important;
+    border-bottom: 1px solid #eee;
+    text-align: left!important;
+}
+
+.swal2-popup.swal2-modal.swal2-show {
+    padding: 15px;
+    border-radius: 0;
+}
+
+.swal2-actions {
+    gap: 4rem;
+}
