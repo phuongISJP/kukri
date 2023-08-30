@@ -83,6 +83,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     campaignNames: Item[] = [];
     selectedCampaigns: ItemGroup[] = [];
     isDefaultResult = true;
+    invoiceNumber = '';
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,
@@ -116,6 +117,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.initConversionStatus();
         this.checkAccountActivated();
         this.setEmail();
+        this.invoiceNumber = this.conditions.invoiceNumber;
     }
 
     checkAccountActivated() {
@@ -172,9 +174,14 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     showReport() {
         this.isDefaultResult = false;
-        if (this.conditions.invoiceNumber) {
+        if (this.conditions.invoiceNumber
+            && this.conditions.selectedPeriodBase === periodBase.paidDate) {
             this.findDatePeriodsBy(this.conditions.invoiceNumber);
         } else {
+            if (this.conditions.invoiceNumber !== '') {
+                this.invoiceNumber = this.conditions.invoiceNumber;
+                this.conditions.invoiceNumber = '';
+            }
             this.reportService.triggerCampaignSummaryPage();
         }
         this.isShowCampaignSummary = true;
@@ -197,6 +204,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         } else if (this.conditions.selectedPeriodBase == periodBase.paidDate) {
             this.changeConversionStatusSelectorForPaidDate();
             this.changeStatusToApproved();
+            this.conditions.invoiceNumber = this.invoiceNumber;
         }
     }
 
@@ -411,6 +419,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     onInvoiceChanged($event: any): void {
+        this.invoiceNumber = $event.target.value;
         if (!$event.target.value) {
             this.isDisablePeriodAndCampaign = false;
         }
