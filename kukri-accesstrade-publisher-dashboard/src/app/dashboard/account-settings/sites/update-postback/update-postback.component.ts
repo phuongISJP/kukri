@@ -1,26 +1,23 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute, Params, Router} from '@angular/router';
 import {
     ADDITIONAL_SUB_ID,
     customSubIdMessage,
     Item,
     ItemGroup,
-    LocalizationService, optionalSubIdMessage,
+    LocalizationService,
+    optionalSubIdMessage,
     Postback,
     PostbackParameter,
     postbackParameterTypeName,
     postbackParameterTypes,
     PostbackSubId,
-    SubId
-} from '../../../../shared/models';
-import { SiteService } from '../../../../shared/services';
-import {
-    postbackParameterTypes,
-    postbackParameterTypeValue, PropertyTabPaths
-} from '../../../../shared/constants';
-import { TranslateService } from '@ngx-translate/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { removeError, setControlError } from '../../../../shared/assets/scripts/customized/custom-validate';
+    PropertyTabPaths,
+    SiteService
+} from '../../../../shared';
+import {TranslateService} from '@ngx-translate/core';
+import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {removeError, setControlError} from '../../../../shared/assets/scripts/customized/custom-validate';
 import REQUIRED_ERROR_MESSAGE = ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE;
 import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
 import PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = ADDITIONAL_SUB_ID.PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE;
@@ -105,6 +102,7 @@ export class UpdatePostbackComponent implements OnInit {
     protected readonly JSON = JSON;
     protected readonly CHARACTER_ERROR_MESSAGE = CHARACTER_ERROR_MESSAGE;
     protected readonly PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE;
+    protected readonly PropertyTabPaths = PropertyTabPaths;
 
     ngOnInit() {
         this.isLoading = true;
@@ -164,7 +162,7 @@ export class UpdatePostbackComponent implements OnInit {
     }
 
     handlePostback( params: Params ) {
-        this.siteId = parseInt( params.siteId );
+        this.siteId = Number( params.siteId );
         this.customSubIdMessage = customSubIdMessage;
 
         this.siteService.listPostbackConversionDataTypes()
@@ -425,5 +423,4 @@ export class UpdatePostbackComponent implements OnInit {
         this.postbackParametersControl.at( i ).setValue( this.tempParameters[i] );
         this.postbackParametersControl.at( i ).markAsPristine();
     }
-    protected readonly PropertyTabPaths = PropertyTabPaths;
 }

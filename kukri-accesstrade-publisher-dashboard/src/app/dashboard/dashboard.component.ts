@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, DoCheck, OnInit} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {env} from '../../environments/environment';
 import {
@@ -30,7 +30,7 @@ import {TutorialContainingPageBaseComponent} from './tutorial-containing-page-ba
     templateUrl: 'dashboard.component.html'
 })
 
-export class DashboardComponent extends TutorialContainingPageBaseComponent {
+export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck {
 
     private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     private aes256SingleSignOnIV: string = 'iv29V5ziYK3FlV1b';
@@ -236,13 +236,10 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             (currentCampaignStatus) => {
                 if (currentCampaignStatus == campaignStatus.terminated) {
                     this.isReferralMenuEnabled = false;
-                    this.isReferralUrlEnabled = false
                 } else if (currentCampaignStatus == campaignStatus.running) {
                     this.isReferralMenuEnabled = true;
-                    this.isReferralUrlEnabled = true
                 } else {
                     this.isReferralMenuEnabled = true;
-                    this.isReferralUrlEnabled = false
                 }
             }
         );
