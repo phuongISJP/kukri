@@ -1,27 +1,46 @@
-<mat-dialog-content class="mat-typography" style="color: #464646;" *ngIf="paymentProcessSummary">
+<mat-dialog-content class="payment-detail-content mat-typography" style="color: #464646;">
     <div class="mb20 title">
         <span style="font-size: 18px;">{{title | translate}}</span>
-        <button type="button" class="close"  mat-dialog-close>
+        <button type="button" class="close" mat-dialog-close>
             <span class="ion-android-close"></span>
         </button>
     </div>
-    <p>{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{paymentProcessSummary.totalReward | thousandsSeparator}}</span></p>
+    <p *ngIf="paymentProcessSummary">{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{paymentProcessSummary.totalReward | thousandsSeparator}}</span></p>
+    <p *ngIf="paymentInProcess">{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{paymentInProcess.totalReward | thousandsSeparator}}</span></p>
     <hr style="margin: 0;">
-    <div class="show-scrollbar">
+    <ng-container *ngIf="paymentProcessSummary">
+        <ng-container *ngTemplateOutlet="tableTmpl; context:{campaignRewards: paymentProcessSummary.content}"></ng-container>
+    </ng-container>
+    <ng-container *ngIf="paymentInProcess">
+        <mat-tab-group animationDuration="0">
+            <mat-tab label="{{'Paid' | translate | uppercase}}({{paymentInProcess.content.rewardPaid.campaignRewards.length}})">
+                <ng-container *ngTemplateOutlet="tableTmpl; context:{campaignRewards: paymentInProcess.content.rewardPaid.campaignRewards}"></ng-container>
+            </mat-tab>
+            <mat-tab label="{{'Under Processing' | translate | uppercase}}({{paymentInProcess.content.rewardBeingProcessPayment.campaignRewards.length}})">
+                <ng-container *ngTemplateOutlet="tableTmpl; context:{campaignRewards: paymentInProcess.content.rewardBeingProcessPayment.campaignRewards}"></ng-container>
+            </mat-tab>
+        </mat-tab-group>
+    </ng-container>
+</mat-dialog-content>
+
+<ng-template #tableTmpl let-campaignRewards="campaignRewards">
+    <div class="table-responsive">
         <table class="table table-striped mb0">
             <thead>
-                <tr>
-                    <th class="text-left">{{"Campaign Name" | translate}}</th>
-                    <th class="text-right">{{"Reward" | translate}}</th>
-                </tr>
+            <tr>
+                <th class="text-left">{{"Campaign Name" | translate}}</th>
+                <th class="text-left">{{"Month" | translate}}</th>
+                <th class="text-right">{{"Reward" | translate}}</th>
+            </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let campaignReward of paymentProcessSummary.campaignRewards">
-                    <td align="left">{{campaignReward.campaignName}}</td>
-                    <td align="right">{{campaignReward.reward | thousandsSeparator}}</td>
-                </tr>
+            <tr *ngFor="let campaignReward of campaignRewards">
+                <td class="text-left">{{campaignReward.campaignName}}</td>
+                <td class="text-left">{{convertMonth(campaignReward.rewardMonth.month, campaignReward.rewardMonth.year)}}</td>
+                <td class="text-right">{{campaignReward.reward | thousandsSeparator}}</td>
+            </tr>
             </tbody>
         </table>
-        <hr style="margin: 0;">
     </div>
-</mat-dialog-content>
+    <hr style="margin: 0;">
+</ng-template>

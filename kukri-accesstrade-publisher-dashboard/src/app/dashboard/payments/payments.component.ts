@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     BankAccountService,
@@ -12,28 +12,37 @@ import {
 } from '../../shared/services';
 import {
     BankAccount,
-    PaymentProcessSummary,
-    MinimumPaymentDetails,
+    Email,
     Payment,
+    PaymentProcessSummary,
     PaymentSummary,
-    PopupConfiguration,
-    Email
+    PopupConfiguration
 } from '../../shared/models';
 import {
-    yearMonthPipeFormat,
     datePipeDateFormat,
+    MIN_PAYMENT_INTERNAL_VALUE_ID,
+    MIN_PAYMENT_INTERNAL_VALUE_MY,
+    MIN_PAYMENT_INTERNAL_VALUE_SG,
+    MIN_PAYMENT_INTERNAL_VALUE_TH,
+    MIN_PAYMENT_INTERNATIONAL_VALUE_ID,
+    MIN_PAYMENT_INTERNATIONAL_VALUE_MY,
+    MIN_PAYMENT_INTERNATIONAL_VALUE_SG,
+    MIN_PAYMENT_INTERNATIONAL_VALUE_TH,
+    MIN_PAYMENT_TOOLTIP,
     monthlyReportDefaultFromMonthsBefore,
     PaymentStatus,
-    PaymentProcessStageDetailTitles,
-    supportPage,
     ResponseStatusCodes,
+    supportPage,
+    yearMonthPipeFormat,
 } from '../../shared/constants'
-import { MatDialog } from '@angular/material';
-import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
-import { ProcessStageComponent as ProcessStageDetailsComponent } from './process-stage-details/process-stage-details.component';
-import { TranslateService } from "@ngx-translate/core";
-import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
-import { Router } from '@angular/router';
+import {MatDialog} from '@angular/material';
+import {InvoiceDetailsComponent} from './invoice-details/invoice-details.component';
+import {
+    ProcessStageComponent as ProcessStageDetailsComponent
+} from './process-stage-details/process-stage-details.component';
+import {TranslateService} from "@ngx-translate/core";
+import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
+import {Router} from '@angular/router';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -43,7 +52,7 @@ const localizationEmailVerificationSupportPageParameterName: string = "supportPa
     styleUrls: ['payments.component.scss']
 })
 
-export class PaymentsComponent {
+export class PaymentsComponent implements OnInit {
 
     payments: Payment[];
     paymentStatus = PaymentStatus;
@@ -54,7 +63,7 @@ export class PaymentsComponent {
     monthRangePicker: any;
     publisherCurrency: string;
     paymentMinimumAmount: number;
-    availablePayment: number = 0;
+    availablePayment: number = 50000;
     paymentSummary: PaymentSummary;
     paymentProcessSummary: PaymentProcessSummary;
 
@@ -80,6 +89,10 @@ export class PaymentsComponent {
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
+    minInternal: string;
+    minInternational: string;
+    countryName: string;
+    minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP;
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
@@ -91,7 +104,7 @@ export class PaymentsComponent {
         private publisherAccountService: PublisherAccountService,
         private localizationService: LocalizationService,
         private authService: AuthService,
-        private router: Router) {
+        ) {
     }
 
     ngOnInit() {
@@ -104,16 +117,15 @@ export class PaymentsComponent {
         this.isAccountActivated();
         this.setEmail();
     }
-
     isAccountActivated() {
+        this.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0);
+        this.paymentProcessSummary = new PaymentProcessSummary(0, null);
         this.emailVerificationPopupConfiguration = new PopupConfiguration();
         this.publisherAccountService.isAccountActivated().subscribe(
             ( isAccountActivated: boolean ) => {
                 this.isShowEmailVerificationPopup = !isAccountActivated;
                 if ( this.isShowEmailVerificationPopup ) {
                     this.setEmailVerificationPopupConfiguration();
-                    this.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0, 0, 0, 0, 0);
-                    this.paymentProcessSummary = new PaymentProcessSummary(0, null);
                 } else {
                     this.initPaymentData();
                 }
@@ -158,12 +170,10 @@ export class PaymentsComponent {
         this.isChecked = false;
         this.isDownloadAllow = false;
         forkJoin( [this.paymentsService.getPaymentSummary(),
-            this.paymentsService.getProcessStageDetails(PaymentProcessType.REWARD_PENDING),
             this.countryService.isPendingFormerchantPayment(),
             this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber)] ).subscribe(
-            ( [paymentSummary, paymentProcessSummary, isPendingForMerchantPayment, paymentDetails]: [any, any, boolean, any] ) => {
+            ( [paymentSummary, isPendingForMerchantPayment, paymentDetails]: any[] ) => {
                 this.paymentSummary = paymentSummary;
-                this.paymentProcessSummary = paymentProcessSummary;
                 this.availablePayment = paymentSummary.availablePayment;
                 this.isPendingForMerchantPayment = isPendingForMerchantPayment;
                 this.payments = paymentDetails;
@@ -201,9 +211,10 @@ export class PaymentsComponent {
 
     getMinimumPaymentDetails(): void {
         this.countryService.getMinimumPaymentDetails().subscribe(
-            (minimumPaymentDetails: MinimumPaymentDetails) => {
+            (minimumPaymentDetails) => {
                 this.publisherCurrency = minimumPaymentDetails.currency;
                 this.paymentMinimumAmount = Number(minimumPaymentDetails.minimumAmount);
+                this.setMinimumPaymentTooltip(this.publisherCurrency);
             }
         );
     }
@@ -274,24 +285,18 @@ export class PaymentsComponent {
         }
     }
 
-    openProcessStageDetails(paymentProcessSummary: PaymentProcessSummary, type: PaymentProcessType) {
+    openProcessStageDetails(paymentProcessSummary: any, type: PaymentProcessType) {
         const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
-        dialogRef.componentInstance.paymentProcessSummary = paymentProcessSummary;
+        if (type === PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT) {
+            dialogRef.componentInstance.paymentInProcess = paymentProcessSummary;
+        } else {
+            dialogRef.componentInstance.paymentProcessSummary = paymentProcessSummary;
+        }
         this.setPaymentProcessStageDetailsTitle(dialogRef, type);
     }
 
     setPaymentProcessStageDetailsTitle( dialogRef: any, type: PaymentProcessType ) {
-        if ( type == PaymentProcessType.BALANCE_FORWARDED_FROM ) {
-            let message: { [key: string]: string } = {};
-            message["month"] = this.theTranslatedMonthBeforeLastMonth;
-            this.translateService.get( PaymentProcessStageDetailTitles.BALANCE_FORWARDED_FROM, message ).subscribe( value => {
-                dialogRef.componentInstance.title = value;
-            } );
-        } else if ( PaymentProcessStageDetailTitles[type] ) {
-            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles[type];
-        } else {
-            dialogRef.componentInstance.title = "undefined";
-        }
+        dialogRef.componentInstance.title = this.localizationService.localize(this.paymentProcessType[type]);
     }
 
     getProgressBarClass(): any {
@@ -374,5 +379,33 @@ export class PaymentsComponent {
           error => {
           }
         );
+    }
+    setMinimumPaymentTooltip(currency: string): void {
+        switch (currency) {
+            case 'IDR':
+                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_ID;
+                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_ID;
+                this.countryName = 'Indonesia';
+                break;
+            case 'SGD':
+                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_SG;
+                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_SG;
+                this.countryName = 'Singapore';
+                break;
+            case 'MYR':
+                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_MY;
+                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_MY;
+                this.countryName = 'Malaysia';
+                break;
+            case 'THB':
+                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_TH;
+                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_TH;
+                this.countryName = 'Thailand';
+                break;
+            default:
+                this.countryName = 'Indonesia';
+                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_ID;
+                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_ID;
+        }
     }
 }

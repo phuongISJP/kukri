@@ -27,12 +27,17 @@ export module PaymentLocalizationParameterNames{
 }
 
 export module PaymentProcessStageDetailTitles {
-    export const REWARD_PENDING: string = "Reward Pending for Approval";
-    export const REWARD_PENDING_MERCHANT_PAYMENT: string = "Reward Pending for Merchant's Payment";
-    export const REWARD_PENDING_INVOICE_CONFIRMATION: string = "Pending for Invoice Confirmation";
-    export const BALANCE_FORWARDED_FROM: string = "Balance Forwarded from";
-    export const REWARD_APPROVED_LAST_MONTH: string = "Reward Approved Last Month";
-    export const REWARD_BEING_PROCESSED_PAYMENT: string = "Reward Being Processed for Payment";
-    export const REWARD_PAID_THIS_MONTH: string = "Reward Paid This Month";
-    export const BALANCE_FORWARDING_NEXT_MONTH: string = "Balance Forwarding to Next Month";
+    export const rewardApproved: string = "Reward Approved";
+    export const rewardBeingProcessedPayment: string = "Reward Being Processed Payment";
+    export const rewardToBePaid: string = "Reward To Be Paid";
 }
+
+export const MIN_PAYMENT_TOOLTIP = 'MinimumPaymentToolTip{}';
+export const MIN_PAYMENT_INTERNAL_VALUE_ID = '100.000';
+export const MIN_PAYMENT_INTERNATIONAL_VALUE_ID = '500';
+export const MIN_PAYMENT_INTERNAL_VALUE_SG = '50';
+export const MIN_PAYMENT_INTERNATIONAL_VALUE_SG = '500';
+export const MIN_PAYMENT_INTERNAL_VALUE_MY = '60';
+export const MIN_PAYMENT_INTERNATIONAL_VALUE_MY = '600';
+export const MIN_PAYMENT_INTERNAL_VALUE_TH = '500';
+export const MIN_PAYMENT_INTERNATIONAL_VALUE_TH = '10,000';

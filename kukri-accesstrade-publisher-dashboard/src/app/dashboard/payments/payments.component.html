@@ -17,15 +17,20 @@
                 </div>
                 <div class="summary">
                     <div class=" bdright available-payments summary-withdraw">
-                        <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Reward to Be Paid" | translate}} ({{publisherCurrency}}) </span>
-                    <div><span *ngIf="paymentSummary" class="text-primary" style="font-size: 14px;">{{paymentSummary.availableWithdraw | thousandsSeparator}}</span></div> 
+                        <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Lifetime Total Paid Reward" | translate}} ({{publisherCurrency}}) <i class="question-mark" data-toggle="tooltip" title="{{'Total reward has been approved and paid' | translate}}"></i></span>
+                    <div><span *ngIf="paymentSummary" class="text-primary" style="font-size: 14px;">{{paymentSummary.availableWithdraw | thousandsSeparator}}</span></div>
                     </div>
                     <div class=" summary-minimum">
                         <div>
-                            <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}}) </span>
+                            <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}})
+                                <i class="question-mark" data-toggle="tooltip"
+                                   title="{{minimumPaymentTooltip | translate : {
+                                   countryName : countryName,
+                                   minInternal : minInternal,
+                                   minInternational : minInternational} }}"></i></span>
                             <div>
                                 <div class="inline-process minimum-progress">
-                                    <div class="text-primary" style="font-size: 14px;" *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
+                                    <div class="text-primary" style="font-size: 14px;"  *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
                                     <div class="progress mb0">
                                         <div class="progress-bar progress-bar-success"  [ngClass]="getProgressBarClass()"
                                             role="progressbar" [style.width.%]="getProgress()" aria-valuenow="getProgress()" aria-valuemin="0" aria-valuemax="100">
@@ -46,72 +51,15 @@
                 <div class="process-stage inline-process scrollx-hide-scrollbar" *ngIf="paymentSummary && paymentProcessSummary">
                     <ul>
                         <li class="text-primary sum-amount"><a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING, paymentProcessSummary.totalReward)">{{paymentProcessSummary.totalReward | thousandsSeparator}}</a></li>
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_APPROVED, paymentSummary.rewardApproved)">{{paymentSummary.rewardApproved | thousandsSeparator}}</a></li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
-                                <div class="dot"></div>
+                                <div class="dot" style="background-color: #000;"></div>
                                 <div class="line"></div>
                             </div>
                         </li>
-                        <li class="title-item">{{"Reward Pending for Approval" | translate}}</li>
-                    </ul>
-                    <ul *ngIf="isPendingForMerchantPayment">
-                        <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT, paymentSummary.rewardPendingMerchantPayment)">{{paymentSummary.rewardPendingMerchantPayment | thousandsSeparator}}</a>
-                        </li>
-                        <li>
-                            <div class="separator">
-                                <div class="line"></div>
-                                <div class="dot"></div>
-                                <div class="line"></div>
-                            </div>
-                        </li>
-                        <li class="title-item">{{"Reward Pending for Merchant's Payment" | translate}}</li>
-                    </ul>
-                    <ul>
-                        <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION, paymentSummary.rewardPendingInvoiceConfirmation)">{{paymentSummary.rewardPendingInvoiceConfirmation | thousandsSeparator}}</a>
-                        </li>
-                        <li>
-                            <div class="separator">
-                                <div class="line"></div>
-                                <div class="dot"></div>
-                                <div class="line"></div>
-                            </div>
-                        </li>
-                        <li class="title-item">{{"Pending for Invoice Confirmation" | translate}}</li>
-                    </ul>
-                    <ul>
-                        <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.BALANCE_FORWARDED_FROM, paymentSummary.balanceForwardedFrom)">{{paymentSummary.balanceForwardedFrom | thousandsSeparator}}</a>
-                        </li>
-                        <li>
-                            <div class="separator">
-                                <div class="line"></div>
-                                <div class="dot"  style="background-color: #3D50B6;"></div>
-                                <div class="line"></div>
-                            </div>
-                        </li>
-                        <li class="title-item">{{"Balance Forwarded from" |
-                            translate:{"month" : theTranslatedMonthBeforeLastMonth} }}</li>
-                    </ul>
-                    <ul>
-                        <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_APPROVED_LAST_MONTH, paymentSummary.rewardApprovedLastMonth)">{{paymentSummary.rewardApprovedLastMonth | thousandsSeparator}}</a>
-                        </li>
-                        <li>
-                            <div class="separator">
-                                <div class="line"></div>
-                                <div class="dot" style="background-color: #4BB04F"></div>
-                                <div class="line"></div>
-                            </div>
-                        </li>
-                        <li class="title-item">{{"Reward Approved Last Month" | translate}}</li>
+                        <li class="title-item">{{paymentProcessType.REWARD_APPROVED | translate}}</li>
                     </ul>
                     <ul>
                         <li class="text-primary sum-amount">
@@ -121,39 +69,25 @@
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
-                                <div class="dot" style="background-color: #4BB04F"></div>
+                                <div class="dot" style="background-color: #000;"></div>
                                 <div class="line"></div>
                             </div>
                         </li>
-                        <li class="title-item">{{"Reward Being Processed for Payment" | translate}}</li>
+                        <li class="title-item">{{paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT | translate}}</li>
                     </ul>
                     <ul>
                         <li class="text-primary sum-amount">
                             <a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PAID_THIS_MONTH, paymentSummary.rewardPaidThisMonth)">{{paymentSummary.rewardPaidThisMonth | thousandsSeparator}}</a>
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_TO_BE_PAID, paymentSummary.rewardToBePaid)">{{paymentSummary.rewardToBePaid | thousandsSeparator}}</a>
                         </li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
-                                <div class="dot" style="background-color: #4BB04F"></div>
+                                <div class="dot"  style="background-color: #000;"></div>
                                 <div class="line"></div>
                             </div>
                         </li>
-                        <li class="title-item">{{"Reward Paid This Month" | translate}}</li>
-                    </ul>
-                    <ul>
-                        <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.BALANCE_FORWARDING_NEXT_MONTH, paymentSummary.balanceForwardingToNextMonth)">{{paymentSummary.balanceForwardingToNextMonth | thousandsSeparator}}</a>
-                        </li>
-                        <li>
-                            <div class="separator">
-                                <div class="line"></div>
-                                <div class="dot"  style="background-color: #3D50B6;"></div>
-                                <div class="line"></div>
-                            </div>
-                        </li>
-                        <li class="title-item">{{"Balance Forwarding to Next Month" | translate}}</li>
+                        <li class="title-item">{{paymentProcessType.REWARD_TO_BE_PAID | translate}}</li>
                     </ul>
                 </div>
             </div>
