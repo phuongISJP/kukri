@@ -231,15 +231,18 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         );
     }
 
-    setReferralMenuAndInvitationUrlStatus(campaignId) {
-        this.campaignService.findCampaignStatus(campaignId).subscribe(
-            (currentCampaignStatus) => {
-                if (currentCampaignStatus == campaignStatus.terminated) {
+    setReferralMenuAndInvitationUrlStatus( campaignId ) {
+        this.campaignService.findCampaignStatus( campaignId ).subscribe(
+            ( currentCampaignStatus ) => {
+                if ( currentCampaignStatus == campaignStatus.terminated ) {
                     this.isReferralMenuEnabled = false;
-                } else if (currentCampaignStatus == campaignStatus.running) {
+                    this.isReferralUrlEnabled = false;
+                } else if ( currentCampaignStatus == campaignStatus.running ) {
                     this.isReferralMenuEnabled = true;
+                    this.isReferralUrlEnabled = true;
                 } else {
                     this.isReferralMenuEnabled = true;
+                    this.isReferralUrlEnabled = false;
                 }
             }
         );
