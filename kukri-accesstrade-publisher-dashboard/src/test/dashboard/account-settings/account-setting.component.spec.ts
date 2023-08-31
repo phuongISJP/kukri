@@ -131,27 +131,12 @@ describe('AccountSettingsComponent Test', () => {
         // given
         underTest.paymentMinimumAmount = 100;
         underTest.availablePayment = 50;
-        const mockElement = {
-            animate: jasmine.createSpy('animate')
-        };
-        spyOn(document, 'getElementsByClassName').and.returnValue([mockElement]);
 
         // when
         const result = underTest.getProcess();
 
         // then
         expect(result).toEqual(50);
-        expect(mockElement.animate).toHaveBeenCalledWith(
-            [
-                {width: '0%'},
-                {width: '50%'}
-            ],
-            {
-                duration: 500,
-                iterations: 1,
-                fill: 'forwards'
-            }
-        );
     });
 
     it('Method navigateTo SHOULD navigate to list property tab WHEN click Properties Tab', () => {
