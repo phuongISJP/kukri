@@ -20,7 +20,7 @@
                                     <div class="text-primary mr5 available-payment" style="font-size: 14px;" *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
                                     <div class="progress mb0 w100 mr5">
                                         <div id='progress-bar' class="progress-bar progress-bar-success" [ngClass]="getProgressBarClass()"
-                                             role="progressbar"  aria-valuenow="percent" aria-valuemin="0" aria-valuemax="100">
+                                             role="progressbar" [style.width.%]="getProcess()" aria-valuenow="getProcess()" aria-valuemin="0" aria-valuemax="100">
                                         </div>
                                     </div>
                                     <div class="text-primary" style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>

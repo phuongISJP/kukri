@@ -36,7 +36,7 @@ import {
     styleUrls: ['account-settings.component.scss']
 })
 
-export class AccountSettingsComponent implements OnInit, AfterViewInit {
+export class AccountSettingsComponent implements OnInit {
     availablePayment = 0;
     paymentMinimumAmount = 0;
     percent = 0;
@@ -78,24 +78,9 @@ export class AccountSettingsComponent implements OnInit, AfterViewInit {
             this.accountSettingsTabs[PROPERTIES_TAB_INDEX].isRequired = isRequired;
         });
     }
-
-    ngAfterViewInit() {
-        this.getProcess();
-    }
     getProcess = () => {
         if (this.availablePayment > 0) {
             this.percent = this.availablePayment / this.paymentMinimumAmount * 100;
-            const element = document.getElementsByClassName('progress-bar')[0];
-            if (element) {
-                element.animate([
-                    {width: '0%'},
-                    {width: this.percent + '%'}
-                ], {
-                    duration: 500,
-                    iterations: 1,
-                    fill: 'forwards'
-                });
-            }
             if (this.percent > 5) {
                 return this.percent;
             } else {
