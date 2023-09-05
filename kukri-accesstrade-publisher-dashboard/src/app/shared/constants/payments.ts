@@ -4,23 +4,25 @@ export module PaymentStatus {
     export const underProcess: string = 'UNDER_PROCESS';
     export const confirmed: string = 'CONFIRMED';
     export const problemReported: string = 'PROBLEM_REPORTED';
-};
+}
+;
 
 export module PaymentStatusIconClass {
     export const paid: string = "ion-social-usd btn-primary";
     export const underProcess: string = "ion-ios-clock btn-info ";
     export const confirmed: string = 'ion-checkmark btn-success';
     export const problemReported: string = 'ion-help btn-warning';
-};
+}
+;
 export const excelFileMIMEType: string = "application/vnd.ms-excel";
 export const zipFileMIMEType: string = "application/zip";
 
-export module PaymentLocalizationNames{
+export module PaymentLocalizationNames {
     export const paymentRequest: string = "Are you sure you'd like to request a payout of {} for {}?";
     export const confirmPayment: string = "Are you sure you'd like to confirm the payment for {}?";
     export const problemReport: string = "Are you sure you'd like to report a problem for the payment of {}?";
 }
-export module PaymentLocalizationParameterNames{
+export module PaymentLocalizationParameterNames {
     export const unpaidAmount: string = "unpaidAmount";
     export const rewardApprovedMonth: string = "rewardApprovedMonth";
     export const paymentDate: string = "paymentDate";
@@ -37,12 +39,25 @@ export module PaymentProcessStageDetailTitles {
     export const BALANCE_FORWARDING_NEXT_MONTH: string = "Balance Forwarding to Next Month";
 }
 
-export const MIN_PAYMENT_TOOLTIP = 'MinimumPaymentToolTip{}';
-export const MIN_PAYMENT_INTERNAL_VALUE_ID = 'IDR 100.000';
-export const MIN_PAYMENT_INTERNATIONAL_VALUE_ID = 'USD 500';
-export const MIN_PAYMENT_INTERNAL_VALUE_SG = 'SGD 50';
-export const MIN_PAYMENT_INTERNATIONAL_VALUE_SG = 'USD 500';
-export const MIN_PAYMENT_INTERNAL_VALUE_MY = 'MYR 60';
-export const MIN_PAYMENT_INTERNATIONAL_VALUE_MY = 'MYR 600';
-export const MIN_PAYMENT_INTERNAL_VALUE_TH = 'THB 500';
-export const MIN_PAYMENT_INTERNATIONAL_VALUE_TH = 'THB 10,000';
+export const MIN_PAYMENT_TOOLTIP_ID = 'MinimumPaymentToolTipID{}';
+export const MIN_PAYMENT_TOOLTIP_SG = 'MinimumPaymentToolTipSG{}';
+export const MIN_PAYMENT_TOOLTIP_MY = 'MinimumPaymentToolTipMY{}';
+export const MIN_PAYMENT_TOOLTIP_TH = 'MinimumPaymentToolTipTH{}';
+
+export enum MinimumPayment {
+    ID = 100000,
+    SG = 50,
+    MY = 60,
+    TH = 500,
+    ID_INTERNATIONAL = 500,
+    SG_INTERNATIONAL = 500,
+    MY_INTERNATIONAL = 600,
+    TH_INTERNATIONAL = 10000
+}
+
+export enum UserCurrencies {
+    IDR = 'IDR',
+    SGD = 'SGD',
+    MYR = 'MYR',
+    THB = 'THB'
+}

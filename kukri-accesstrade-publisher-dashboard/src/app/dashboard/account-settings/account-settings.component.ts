@@ -1,4 +1,4 @@
-import {AfterViewChecked, AfterViewInit, Component, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {TranslateService} from '@ngx-translate/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {
@@ -10,21 +10,18 @@ import {
     CHANGE_PASSWORD_TAB_INDEX,
     CountryService,
     ItemTab,
-    MIN_PAYMENT_INTERNAL_VALUE_ID,
-    MIN_PAYMENT_INTERNAL_VALUE_MY,
-    MIN_PAYMENT_INTERNAL_VALUE_SG,
-    MIN_PAYMENT_INTERNAL_VALUE_TH,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_ID,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_MY,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_SG,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_TH,
-    MIN_PAYMENT_TOOLTIP,
+    MIN_PAYMENT_TOOLTIP_ID,
+    MIN_PAYMENT_TOOLTIP_MY,
+    MIN_PAYMENT_TOOLTIP_SG,
+    MIN_PAYMENT_TOOLTIP_TH,
+    MinimumPayment,
     MinimumPaymentDetails,
     PaymentsService,
     PROFILE_TAB_INDEX,
     PROPERTIES_TAB_INDEX,
     PropertyTabPaths,
-    SiteService
+    SiteService,
+    UserCurrencies
 } from '../../shared';
 
 /**
@@ -42,10 +39,10 @@ export class AccountSettingsComponent implements OnInit {
     percent = 0;
     publisherCurrency: string;
     countryCode = '';
-    countryName = '';
-    minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP;
-    minInternal: string;
-    minInternational: string;
+    minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
+    minimumInternalPayment: number;
+    minimumInternationalPayment: number;
+
     constructor(
         protected translate: TranslateService,
         public router: Router,
@@ -56,6 +53,7 @@ export class AccountSettingsComponent implements OnInit {
         protected paymentService: PaymentsService
     ) {
     }
+
     accountSettingsTabs: ItemTab[] = AccountSettingsTabs;
 
     protected readonly BANK_ACCOUNT_TAB_INDEX = BANK_ACCOUNT_TAB_INDEX;
@@ -69,7 +67,8 @@ export class AccountSettingsComponent implements OnInit {
             next: (paymentSummary) => {
                 this.availablePayment = paymentSummary.availablePayment;
             },
-            error: (err) => {},
+            error: (err) => {
+            },
         });
         this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
             this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired = isRequired;
@@ -78,6 +77,7 @@ export class AccountSettingsComponent implements OnInit {
             this.accountSettingsTabs[PROPERTIES_TAB_INDEX].isRequired = isRequired;
         });
     }
+
     getProcess = () => {
         if (this.availablePayment > 0) {
             this.percent = this.availablePayment / this.paymentMinimumAmount * 100;
@@ -139,30 +139,30 @@ export class AccountSettingsComponent implements OnInit {
 
     setMinimumPaymentTooltip(currency: string): void {
         switch (currency) {
-            case 'IDR':
-                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_ID;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_ID;
-                this.countryName = 'Indonesia';
+            case UserCurrencies.IDR:
+                this.minimumInternalPayment = MinimumPayment.ID;
+                this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
                 break;
-            case 'SGD':
-                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_SG;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_SG;
-                this.countryName = 'Singapore';
+            case UserCurrencies.SGD:
+                this.minimumInternalPayment = MinimumPayment.SG;
+                this.minimumInternationalPayment = MinimumPayment.SG_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_SG;
                 break;
-            case 'MYR':
-                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_MY;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_MY;
-                this.countryName = 'Malaysia';
+            case UserCurrencies.MYR:
+                this.minimumInternalPayment = MinimumPayment.MY;
+                this.minimumInternationalPayment = MinimumPayment.MY_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_MY;
                 break;
-            case 'THB':
-                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_TH;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_TH;
-                this.countryName = 'Thailand';
+            case UserCurrencies.THB:
+                this.minimumInternalPayment = MinimumPayment.TH;
+                this.minimumInternationalPayment = MinimumPayment.TH_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_TH;
                 break;
             default:
-                this.countryName = 'Indonesia';
-                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_ID;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_ID;
+                this.minimumInternalPayment = MinimumPayment.ID;
+                this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
     }
 }
