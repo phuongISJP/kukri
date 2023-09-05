@@ -144,7 +144,7 @@ describe( 'DetailsTabComponent Test', () => {
         expect(underTest.setCampaignApplications).toHaveBeenCalled();
     });
 
-    it( 'Method setCampaignApplications SHOULD should set correct values WHEN called', () => {
+    it( 'Method setCampaignApplications SHOULD set correct values WHEN called', () => {
         // given
         underTest.campaign = campaign;
         underTest.campaign.campaignApplication = 'MOBILE_APP_ONLY';
@@ -155,8 +155,8 @@ describe( 'DetailsTabComponent Test', () => {
         // then
         expect( underTest.campaignApplications.length ).toEqual( 3 );
         assertValues( underTest.campaignApplications[0], 'Web only', rejected );
-        assertValues( underTest.campaignApplications[1], 'Moblile App only', approved );
-        assertValues( underTest.campaignApplications[2], 'Web and Moblile App', rejected );
+        assertValues( underTest.campaignApplications[1], 'Mobile App only', approved );
+        assertValues( underTest.campaignApplications[2], 'Web and Mobile App', rejected );
     });
 
     it( 'Method setTargetDevices SHOULD should set correct values WHEN called', () => {
