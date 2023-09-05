@@ -399,10 +399,15 @@
   "DECEMBER": "ธันวาคม",
   "Clear All": "ลบทั้งหมด",
   "View report": "ดูรายงาน",
-  "REWARD_APPROVED": "Approved",
+  "REWARD_APPROVED": "ได้รับการอนุมัติ",
   "REWARD_BEING_PROCESSED_PAYMENT": "กำลังดำเนินการชำระเงิน",
   "REWARD_TO_BE_PAID": "ยอดที่จะถูกจ่าย",
-  "MinimumPaymentToolTip{}": "สำหรับบัญชีในประเทศขั้นต่ำจะอยู่ที่ 500 บาท สำหรับบัญชีต่างประเทศขั้นต่ำจะอยู่ที่ 10,000 บาท",
+
+  "MinimumPaymentToolTipMY{}": "การชำระเงินขั้นต่ำสำหรับบัญชีธนาคารมาเลเซียคือ {{minimumInternalPayment}} ริงกิตมาเลเซีย ธนาคารระหว่างประเทศคือ {{minimumInternationalPayment}} ริงกิตมาเลเซีย",
+  "MinimumPaymentToolTipSG{}": "การชำระเงินขั้นต่ำสำหรับบัญชีธนาคารสิงคโปร์คือ {{minimumInternalPayment}} ดอลลาร์สิงคโปร์ ธนาคารระหว่างประเทศคือ {{minimumInternationalPayment}} ดอลลาร์สหรัฐ",
+  "MinimumPaymentToolTipTH{}": "สำหรับบัญชีในประเทศขั้นต่ำจะอยู่ที่ {{minimumInternalPayment}} บาท สำหรับบัญชีต่างประเทศขั้นต่ำจะอยู่ที่ {{minimumInternationalPayment}} บาท",
+  "MinimumPaymentToolTipID{}": "การชำระเงินขั้นต่ำสำหรับบัญชีธนาคารอินโดนีเซียคือ {{minimumInternalPayment}} รูเปียห์ธนาคารระหว่างประเทศคือ {{minimumInternationalPayment}} ดอลลาร์สหรัฐ",
+
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "แคมเปญที่รอการตรวจสอบ",
   "Failed to show applied campaigns.": "การแสดงแคมเปญที่สมัครแล้วล้มเหลว",

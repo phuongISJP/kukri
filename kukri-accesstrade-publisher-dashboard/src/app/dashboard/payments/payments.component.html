@@ -25,9 +25,8 @@
                             <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}})
                                 <i class="question-mark" data-toggle="tooltip"
                                    title="{{minimumPaymentTooltip | translate : {
-                                   countryName : countryName,
-                                   minInternal : minInternal,
-                                   minInternational : minInternational} }}"></i></span>
+                                   minimumInternalPayment : minimumInternalPayment | thousandsSeparator,
+                                   minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}"></i></span>
                             <div>
                                 <div class="inline-process minimum-progress">
                                     <div class="text-primary" style="font-size: 14px;"  *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
@@ -55,7 +54,7 @@
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
-                                <div class="dot" style="background-color: #000;"></div>
+                                <div class="dot"></div>
                                 <div class="line"></div>
                             </div>
                         </li>
@@ -69,7 +68,7 @@
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
-                                <div class="dot" style="background-color: #000;"></div>
+                                <div class="dot"></div>
                                 <div class="line"></div>
                             </div>
                         </li>
@@ -83,7 +82,7 @@
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
-                                <div class="dot"  style="background-color: #000;"></div>
+                                <div class="dot"></div>
                                 <div class="line"></div>
                             </div>
                         </li>

@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
@@ -20,19 +20,16 @@ import {
 } from '../../shared/models';
 import {
     datePipeDateFormat,
-    MIN_PAYMENT_INTERNAL_VALUE_ID,
-    MIN_PAYMENT_INTERNAL_VALUE_MY,
-    MIN_PAYMENT_INTERNAL_VALUE_SG,
-    MIN_PAYMENT_INTERNAL_VALUE_TH,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_ID,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_MY,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_SG,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_TH,
-    MIN_PAYMENT_TOOLTIP,
+    MIN_PAYMENT_TOOLTIP_ID,
+    MIN_PAYMENT_TOOLTIP_MY,
+    MIN_PAYMENT_TOOLTIP_SG,
+    MIN_PAYMENT_TOOLTIP_TH,
+    MinimumPayment,
     monthlyReportDefaultFromMonthsBefore,
     PaymentStatus,
     ResponseStatusCodes,
     supportPage,
+    UserCurrencies,
     yearMonthPipeFormat,
 } from '../../shared/constants'
 import {MatDialog} from '@angular/material';
@@ -42,7 +39,6 @@ import {
 } from './process-stage-details/process-stage-details.component';
 import {TranslateService} from "@ngx-translate/core";
 import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
-import {Router} from '@angular/router';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -89,10 +85,9 @@ export class PaymentsComponent implements OnInit {
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
-    minInternal: string;
-    minInternational: string;
-    countryName: string;
-    minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP;
+    minimumInternalPayment: number;
+    minimumInternationalPayment: number;
+    minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
@@ -382,30 +377,30 @@ export class PaymentsComponent implements OnInit {
     }
     setMinimumPaymentTooltip(currency: string): void {
         switch (currency) {
-            case 'IDR':
-                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_ID;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_ID;
-                this.countryName = 'Indonesia';
+            case UserCurrencies.IDR:
+                this.minimumInternalPayment = MinimumPayment.ID;
+                this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
                 break;
-            case 'SGD':
-                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_SG;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_SG;
-                this.countryName = 'Singapore';
+            case UserCurrencies.SGD:
+                this.minimumInternalPayment = MinimumPayment.SG;
+                this.minimumInternationalPayment = MinimumPayment.SG_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_SG;
                 break;
-            case 'MYR':
-                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_MY;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_MY;
-                this.countryName = 'Malaysia';
+            case UserCurrencies.MYR:
+                this.minimumInternalPayment = MinimumPayment.MY;
+                this.minimumInternationalPayment = MinimumPayment.MY_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_MY;
                 break;
-            case 'THB':
-                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_TH;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_TH;
-                this.countryName = 'Thailand';
+            case UserCurrencies.THB:
+                this.minimumInternalPayment = MinimumPayment.TH;
+                this.minimumInternationalPayment = MinimumPayment.TH_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_TH;
                 break;
             default:
-                this.countryName = 'Indonesia';
-                this.minInternal = MIN_PAYMENT_INTERNAL_VALUE_ID;
-                this.minInternational = MIN_PAYMENT_INTERNATIONAL_VALUE_ID;
+                this.minimumInternalPayment = MinimumPayment.ID;
+                this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
     }
 }

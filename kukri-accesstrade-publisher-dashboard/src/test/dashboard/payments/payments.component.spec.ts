@@ -1,4 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
+import {TestBed, inject} from '@angular/core/testing';
 import {
     ApiService,
     CountryService,
@@ -21,20 +21,18 @@ import {
     PopupConfiguration,
     Email,
     AuthService,
-    MIN_PAYMENT_INTERNAL_VALUE_ID,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_ID,
-    MIN_PAYMENT_INTERNAL_VALUE_TH,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_TH,
-    MIN_PAYMENT_INTERNAL_VALUE_SG,
-    MIN_PAYMENT_INTERNATIONAL_VALUE_SG,
-    MIN_PAYMENT_INTERNAL_VALUE_MY, MIN_PAYMENT_INTERNATIONAL_VALUE_MY
+    MIN_PAYMENT_TOOLTIP_ID,
+    MinimumPayment,
+    MIN_PAYMENT_TOOLTIP_TH,
+    MIN_PAYMENT_TOOLTIP_SG,
+    MIN_PAYMENT_TOOLTIP_MY
 } from '../../../app';
-import { TranslateService } from '@ngx-translate/core';
-import { Observable, of } from "rxjs"
-import { MatDialog } from '@angular/material';
-import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
-import { Router } from '@angular/router';
-import { Response, ResponseOptions } from '@angular/http';
+import {TranslateService} from '@ngx-translate/core';
+import {Observable, of} from "rxjs"
+import {MatDialog} from '@angular/material';
+import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
+import {Router} from '@angular/router';
+import {Response, ResponseOptions} from '@angular/http';
 
 class MockCountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
@@ -549,63 +547,63 @@ describe( 'PaymentsComponent Test', () => {
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
     } );
 
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Malaysia (MY) WHEN publisher currency is MYR', () => {
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Malaysia WHEN publisher currency is MYR', () => {
         // given
         underTest.publisherCurrency = 'MYR';
-        underTest.minInternal = '';
-        underTest.minInternational = '';
+        underTest.minimumInternalPayment = 0;
+        underTest.minimumInternationalPayment = 0;
 
         // when
         underTest.setMinimumPaymentTooltip('MYR');
 
         // then
-        expect(underTest.minInternal).toEqual(MIN_PAYMENT_INTERNAL_VALUE_MY);
-        expect(underTest.minInternational).toEqual(MIN_PAYMENT_INTERNATIONAL_VALUE_MY);
-        expect(underTest.countryName).toEqual('Malaysia');
+        expect(underTest.minimumInternalPayment).toEqual(MinimumPayment.MY);
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.MY_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_MY);
     });
 
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Singapore (SG) WHEN publisher currency is SGD', () => {
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Singapore WHEN publisher currency is SGD', () => {
         // given
         underTest.publisherCurrency = 'SGD';
-        underTest.minInternal = '';
-        underTest.minInternational = '';
+        underTest.minimumInternalPayment = 0;
+        underTest.minimumInternationalPayment = 0;
 
         // when
         underTest.setMinimumPaymentTooltip('SGD');
 
         // then
-        expect(underTest.minInternal).toEqual(MIN_PAYMENT_INTERNAL_VALUE_SG);
-        expect(underTest.minInternational).toEqual(MIN_PAYMENT_INTERNATIONAL_VALUE_SG);
-        expect(underTest.countryName).toEqual('Singapore');
+        expect(underTest.minimumInternalPayment).toEqual(MinimumPayment.SG);
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.SG_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_SG);
     });
 
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Thailand (TH) WHEN publisher currency is THB', () => {
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Thailand WHEN publisher currency is THB', () => {
         // given
         underTest.publisherCurrency = 'THB';
-        underTest.minInternal = '';
-        underTest.minInternational = '';
+        underTest.minimumInternalPayment = 0;
+        underTest.minimumInternationalPayment = 0;
 
         // when
         underTest.setMinimumPaymentTooltip('THB');
 
         // then
-        expect(underTest.minInternal).toEqual(MIN_PAYMENT_INTERNAL_VALUE_TH);
-        expect(underTest.minInternational).toEqual(MIN_PAYMENT_INTERNATIONAL_VALUE_TH);
-        expect(underTest.countryName).toEqual('Thailand');
+        expect(underTest.minimumInternalPayment).toEqual(MinimumPayment.TH);
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.TH_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_TH);
     });
 
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Indonesia (ID) WHEN publisher currency is IDR', () => {
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Indonesia WHEN publisher currency is IDR', () => {
         // given
         underTest.publisherCurrency = 'IDR';
-        underTest.minInternal = '';
-        underTest.minInternational = '';
+        underTest.minimumInternalPayment = 0;
+        underTest.minimumInternationalPayment = 0;
 
         // when
         underTest.setMinimumPaymentTooltip('IDR');
 
         // then
-        expect(underTest.minInternal).toEqual(MIN_PAYMENT_INTERNAL_VALUE_ID);
-        expect(underTest.minInternational).toEqual(MIN_PAYMENT_INTERNATIONAL_VALUE_ID);
-        expect(underTest.countryName).toEqual('Indonesia');
+        expect(underTest.minimumInternalPayment).toEqual(MinimumPayment.ID);
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.ID_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_ID);
     });
 });

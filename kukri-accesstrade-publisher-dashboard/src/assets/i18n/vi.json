@@ -383,10 +383,14 @@
   "DECEMBER": "12",
   "Clear All": "Xóa hết",
   "View report": "Xem báo cáo",
-  "REWARD_APPROVED": "Đã duyệt",
+  "REWARD_APPROVED": "Đã phê duyệt",
   "REWARD_BEING_PROCESSED_PAYMENT": "Đang tiến hành thanh toán",
   "REWARD_TO_BE_PAID": "Sẽ thanh toán",
-  "MinimumPaymentToolTip{}": "Minimum payment for {{countryName}} bank account is {{minInternal}}, International bank is {{minInternational}}",
+
+  "MinimumPaymentToolTipMY{}": "Thanh toán tối thiểu cho tài khoản ngân hàng Malaysia là {{minimumInternalPayment}} MYR, Ngân hàng quốc tế là MYR {{minimumInternationalPayment}} MYR",
+  "MinimumPaymentToolTipSG{}": "Thanh toán tối thiểu cho tài khoản ngân hàng Singapore là {{minimumInternalPayment}} SGD, Ngân hàng quốc tế là {{minimumInternationalPayment}} USD",
+  "MinimumPaymentToolTipTH{}": "Thanh toán tối thiểu cho tài khoản ngân hàng Thái Lan là {{minimumInternalPayment}} THB, Ngân hàng quốc tế là {{minimumInternationalPayment}} THB",
+  "MinimumPaymentToolTipID{}": "Thanh toán tối thiểu cho tài khoản ngân hàng Indonesia là {{minimumInternalPayment}} IDR, Ngân hàng quốc tế là {{minimumInternationalPayment}} USD",
   
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",

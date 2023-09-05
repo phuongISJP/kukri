@@ -32,12 +32,25 @@ export module PaymentProcessStageDetailTitles {
     export const rewardToBePaid: string = "Reward To Be Paid";
 }
 
-export const MIN_PAYMENT_TOOLTIP = 'MinimumPaymentToolTip{}';
-export const MIN_PAYMENT_INTERNAL_VALUE_ID = '100.000';
-export const MIN_PAYMENT_INTERNATIONAL_VALUE_ID = '500';
-export const MIN_PAYMENT_INTERNAL_VALUE_SG = '50';
-export const MIN_PAYMENT_INTERNATIONAL_VALUE_SG = '500';
-export const MIN_PAYMENT_INTERNAL_VALUE_MY = '60';
-export const MIN_PAYMENT_INTERNATIONAL_VALUE_MY = '600';
-export const MIN_PAYMENT_INTERNAL_VALUE_TH = '500';
-export const MIN_PAYMENT_INTERNATIONAL_VALUE_TH = '10,000';
+export const MIN_PAYMENT_TOOLTIP_ID = 'MinimumPaymentToolTipID{}';
+export const MIN_PAYMENT_TOOLTIP_SG = 'MinimumPaymentToolTipSG{}';
+export const MIN_PAYMENT_TOOLTIP_MY = 'MinimumPaymentToolTipMY{}';
+export const MIN_PAYMENT_TOOLTIP_TH = 'MinimumPaymentToolTipTH{}';
+
+export enum MinimumPayment {
+    ID = 100000,
+    SG = 50,
+    MY = 60,
+    TH = 500,
+    ID_INTERNATIONAL = 500,
+    SG_INTERNATIONAL = 500,
+    MY_INTERNATIONAL = 600,
+    TH_INTERNATIONAL = 10000
+}
+
+export enum UserCurrencies {
+    IDR = 'IDR',
+    SGD = 'SGD',
+    MYR = 'MYR',
+    THB = 'THB'
+}
