@@ -129,8 +129,14 @@ export class UpdateSubIdsComponent {
         this.tempSubIds.splice( index, 1 );
     }
 
-    prepareTrackingParams( otpSubIds: SubId[] = [], customSubIds: SubId[] = [] ) {
-        this.trackingUrl = this.siteService.generateTrackingUrl([...otpSubIds, ...customSubIds], this.subIdGroup.baseTrackingUrl)
+    prepareTrackingParams(otpSubIds: SubId[] = [], customSubIds: SubId[] = []) {
+        const convertValues = otpSubIds.concat( customSubIds );
+        convertValues.forEach( ( subId: SubId ) => {
+            if ( subId.value) {
+                subId.value = `{${subId.name}}`;
+            }
+        } );
+        this.trackingUrl = this.siteService.generateTrackingUrl(convertValues, this.subIdGroup.baseTrackingUrl)
     }
 
     handleSubIds( params: Params ) {
