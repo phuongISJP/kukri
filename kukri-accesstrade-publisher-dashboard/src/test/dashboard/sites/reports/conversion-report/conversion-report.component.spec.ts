@@ -250,6 +250,9 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'checkAccountActivated' ).and.stub();
         spyOn( underTest, 'setEmail' ).and.stub();
         spyOn(underTest, 'findReportByInvoiceAndPeriods').and.stub();
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.invoiceNumber = 'ATTH202109-9';
+        underTest.invoiceNumber = '';
 
         // when
         underTest.ngOnInit();
@@ -265,9 +268,10 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.initConversionStatus ).toHaveBeenCalled();
         expect( underTest.checkAccountActivated ).toHaveBeenCalled();
         expect( underTest.setEmail ).toHaveBeenCalled();
+        expect(underTest.invoiceNumber).toEqual('ATTH202109-9');
     } );
     
-    it( 'Method showReport SHOULD set campaign summary reports WHEN invoiceNumber is null', () => {
+    it( 'Method showReport SHOULD set campaign summary reports WHEN invoiceNumber is null and selectedPeriodBase is not paidDate', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.conditions.invoiceNumber = null;
@@ -281,10 +285,11 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect(mockReportService.triggerCampaignSummaryPage).toHaveBeenCalled();
     } );
 
-    it( 'Method showReport SHOULD call method findDatePeriodsBy WHEN invoiceNumber not null', () => {
+    it( 'Method showReport SHOULD call method findDatePeriodsBy WHEN invoiceNumber not null and selectedPeriodBase is paidDate', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.conditions.invoiceNumber = 'ATTH202109-9';
+        underTest.conditions.selectedPeriodBase = 'PAID_DATE';
         spyOn(underTest, 'findDatePeriodsBy').and.stub();
 
         // when
@@ -293,6 +298,23 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.isDefaultResult ).toBeFalsy();
         expect(underTest.findDatePeriodsBy).toHaveBeenCalledWith('ATTH202109-9');
+    } );
+
+    it( 'Method showReport SHOULD set correct data WHEN invoiceNumber is not null and selectedPeriodBase is not paidDate', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.invoiceNumber = 'ATTH202109-9';
+        underTest.conditions.selectedPeriodBase = 'CONVERSION_DATE';
+        spyOn(mockReportService, 'triggerCampaignSummaryPage').and.stub();
+
+        // when
+        underTest.showReport();
+
+        // then
+        expect( underTest.isDefaultResult ).toBeFalsy();
+        expect(mockReportService.triggerCampaignSummaryPage).toHaveBeenCalled();
+        expect(underTest.invoiceNumber).toEqual('ATTH202109-9');
+        expect(underTest.conditions.invoiceNumber).toEqual('');
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {
@@ -811,6 +833,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.conditions.selectedPeriodBase = periodBase.paidDate;
+        underTest.invoiceNumber = 'ATTH202109-9';
         spyOn( underTest, 'changeConversionStatusSelectorForPaidDate' ).and.stub();
         spyOn( underTest, 'changeStatusToApproved' ).and.stub();
 
@@ -820,6 +843,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.changeConversionStatusSelectorForPaidDate ).toHaveBeenCalled();
         expect( underTest.changeStatusToApproved ).toHaveBeenCalled();
+        expect( underTest.conditions.invoiceNumber).toEqual('ATTH202109-9');
     });
 
     it( 'Method changePendingStatusToAll SHOULD set conversion status value is all WHEN conversion status is pending', () => {
