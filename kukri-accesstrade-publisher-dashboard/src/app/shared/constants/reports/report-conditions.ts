@@ -1,6 +1,6 @@
 
 export module conversionStatus {
-    export const all: string = 'ALL';
+    export const all: string = 'ALL STATUS';
     export const approved: string = 'APPROVED';
     export const approvedAndPendingForMerchant: string = "APPROVED AND PENDING FOR MERCHANT'S PAYMENT";
     export const pending: string = 'PENDING';

@@ -33,7 +33,16 @@
 }
 
 .ng-select.ng-select-disabled > .ng-select-container {
-    background-color: #f9f9f9
+    background-color: #f9f9f9;
+}
+
+.multi-select-campaign.ng-select-disabled > .ng-select-container > .ng-value-container > .ng-input > input  {
+    cursor: not-allowed;
+}
+
+.multi-select-campaign.ng-select-disabled > .ng-select-container {
+    background-color: #eeeeee;
+    cursor: not-allowed;
 }
 
 .ng-select .ng-has-value .ng-placeholder {

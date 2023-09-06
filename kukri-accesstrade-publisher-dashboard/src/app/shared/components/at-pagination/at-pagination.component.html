@@ -1,0 +1,33 @@
+<div class="pagination-group" [ngClass]="className">
+    <div class="left-group p0-xs">
+        <div *ngIf="pageSizeChangeVisibility" class="pagination-message">
+            {{"Show" | translate}}
+            <ng-select
+                    [items]="pageSizeOptions"
+                    [clearable]="false"
+                    [searchable]="false"
+                    (change)="pageSizeChanged($event)"
+                    [ngModel]="currentPageSize"
+            >
+            </ng-select>
+            {{fromIndex}} - {{toIndex}} {{"of" | translate}} {{allItemsCount}}
+        </div>
+    </div>
+    <div class="right-group d-flex justify-content-end">
+        <ngb-pagination
+                *ngIf="allItemsCount > currentPageSize"
+                [collectionSize]="allItemsCount"
+                [pageSize]="currentPageSize"
+                [maxSize]="maxSize"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                [(page)]="currentPage"
+                (pageChange)="pageChanged($event)"
+        >
+            <ng-template ngbPaginationFirst><span class="material-symbols-outlined direction-text">first_page</span></ng-template>
+            <ng-template ngbPaginationLast><span class="material-symbols-outlined direction-text">last_page</span></ng-template>
+            <ng-template ngbPaginationPrevious><span class="material-symbols-outlined direction-text">chevron_left</span></ng-template>
+            <ng-template ngbPaginationNext><span class="material-symbols-outlined direction-text">chevron_right</span></ng-template>
+        </ngb-pagination>
+    </div>
+</div>
