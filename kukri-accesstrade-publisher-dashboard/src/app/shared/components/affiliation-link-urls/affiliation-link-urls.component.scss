@@ -10,7 +10,6 @@
 }
 
 .copy-link > code {
-    font-family: inherit;
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
@@ -56,6 +55,7 @@
 code {
     -webkit-user-select: all;
     user-select: all;
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
 }
 
 code:focus {
@@ -111,14 +111,6 @@ code:focus {
 .link-container .sub-id-toggle:hover {
     cursor: pointer;
     color: #F29339;
-}
-
-.text-500 {
-    font-weight: 500;
-    font-family: 'Roboto', serif;
-    font-style: normal;
-    font-size: 14px;
-    line-height: 20px;
 }
 
 .affiliate-link-modal {
