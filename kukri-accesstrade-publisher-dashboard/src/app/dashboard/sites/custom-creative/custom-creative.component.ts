@@ -4,10 +4,14 @@ import * as moment from 'moment';
 import {
     CountryService,
     CreativeService,
-    CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition, defaultPeriodForMonthlyReport,
-    DownloadCreative, LastedCreativeId,
+    CustomCreative,
+    CustomCreativeData,
+    CustomCreativeLinksSearchCondition,
+    defaultPeriodForMonthlyReport,
+    DownloadCreative,
     LocalizationService,
-    LocalStorageService, MomentService,
+    LocalStorageService,
+    MomentService,
     SiteService
 } from 'src/app/shared';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
@@ -63,7 +67,6 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
             this.currentPageCustomCreatives = customCreatives.content;
             this.totalItems = customCreatives.totalItems;
         } );
-
     }
 
     ngOnDestroy() {

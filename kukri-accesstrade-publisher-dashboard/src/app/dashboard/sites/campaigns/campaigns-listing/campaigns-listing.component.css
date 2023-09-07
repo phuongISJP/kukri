@@ -314,3 +314,7 @@ ul li a:hover {
     overflow-x: auto;
     overflow-y: hidden;
 }
+
+.not-existing-campaign {
+    display: none;
+}

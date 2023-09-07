@@ -171,9 +171,6 @@ class MockLocalizationService {
 
 class MockMatDialog { };
 
-class MockRouter {
-    
-}
 describe( "Test TopComponent: ", () => {
     let underTest: TopComponent;
     const mockReportService = new MockReportService;
@@ -190,7 +187,6 @@ describe( "Test TopComponent: ", () => {
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockMatDialog: MockMatDialog = new MockMatDialog();
-    const mockRouter = new MockRouter();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -208,14 +204,13 @@ describe( "Test TopComponent: ", () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: MatDialog, useValue: mockMatDialog },
-                { provide: Router, useValue: mockRouter }
             ]
         });
     });
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
         SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
-        PublisherAccountService, LocalStorageService, AuthService, MatDialog, Router], (
+        PublisherAccountService, LocalStorageService, AuthService, MatDialog], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -229,12 +224,11 @@ describe( "Test TopComponent: ", () => {
             localStorageService: LocalStorageService,
             authService: AuthService,
             matDialog: MatDialog,
-            router: Router,
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
                 dateRangePickerService, localizationService, publisherAccountService,
-                localStorageService, authService, matDialog, router );
+                localStorageService, authService, matDialog );
             localStorage.clear();
         }) );
 
@@ -750,6 +744,8 @@ describe( "Test TopComponent: ", () => {
         // given
         const notification = createNotification( 1, notificationStyle.default_style, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -775,7 +771,9 @@ describe( "Test TopComponent: ", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.notifications ).toEqual( notifications );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBe( latestCampaigns );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
@@ -794,6 +792,8 @@ describe( "Test TopComponent: ", () => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_onece, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
@@ -818,7 +818,9 @@ describe( "Test TopComponent: ", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.notifications ).toEqual( notifications );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBe( latestCampaigns );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
@@ -830,7 +832,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( notifications );
         expect( underTest.openNotificationDialog ).toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.hasCarouselStyle ).toBeFalsy();
         expect( underTest.setEmail ).toHaveBeenCalled();
     }) );
 
@@ -838,7 +839,9 @@ describe( "Test TopComponent: ", () => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_onece, 'description', notificationType.event, true );
         const notification2 = createNotification( 1, notificationStyle.carousel_popup_onece, 'description', notificationType.event, true );
+        const carouselNotifications = [notification2];
         const notifications = [notification, notification2];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -864,7 +867,8 @@ describe( "Test TopComponent: ", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBe( latestCampaigns );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
@@ -876,7 +880,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( popupNotifications );
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.hasCarouselStyle ).toBeTruthy();
         expect( underTest.setEmail ).toHaveBeenCalled();
     }) );
 
@@ -884,6 +887,8 @@ describe( "Test TopComponent: ", () => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
         const notification2 = createNotification( 1, notificationStyle.carousel_popup_every_time, 'description', notificationType.event, false );
+        const carouselNotifications = [notification2];
+        const defaultNotifications = [notification];
         const notifications = [notification, notification2];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -911,7 +916,8 @@ describe( "Test TopComponent: ", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBe( latestCampaigns );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
@@ -923,7 +929,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( notifications );
         expect( underTest.openNotificationDialog ).toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.hasCarouselStyle ).toBeTruthy();
         expect( underTest.setEmail ).toHaveBeenCalled();
     }) );
 
@@ -931,6 +936,8 @@ describe( "Test TopComponent: ", () => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -958,7 +965,8 @@ describe( "Test TopComponent: ", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBe( latestCampaigns );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
@@ -970,13 +978,14 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( popupNotifications );
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.hasCarouselStyle ).toBeFalsy();
         expect( underTest.setEmail ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get notifications", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
+        const carouselNotifications = [];
+        const defaultNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
@@ -1002,6 +1011,8 @@ describe( "Test TopComponent: ", () => {
 
         // then
         expect( underTest.notifications ).toBeUndefined();
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBeUndefined();
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
@@ -1020,6 +1031,8 @@ describe( "Test TopComponent: ", () => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -1048,7 +1061,8 @@ describe( "Test TopComponent: ", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBe( latestCampaigns );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
@@ -1067,6 +1081,8 @@ describe( "Test TopComponent: ", () => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -1096,7 +1112,8 @@ describe( "Test TopComponent: ", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBe( latestCampaigns );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
@@ -1116,6 +1133,8 @@ describe( "Test TopComponent: ", () => {
         const notifications = [new Notification()];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
+        const carouselNotifications = [];
+        const defaultNotifications = [];
         const zoneId = "Asia/Jakarta";
         const summaryReports = new SummaryReports();
         const activePopupNotificationId = 0;
@@ -1139,6 +1158,8 @@ describe( "Test TopComponent: ", () => {
 
         // then
         expect( underTest.notifications ).toBeUndefined();
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBeUndefined();
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
@@ -1156,6 +1177,8 @@ describe( "Test TopComponent: ", () => {
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get promoted campaigns", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
+        const carouselNotifications = [];
+        const defaultNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
@@ -1181,6 +1204,8 @@ describe( "Test TopComponent: ", () => {
 
         // then
         expect( underTest.notifications ).toBeUndefined();
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBeUndefined();
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
@@ -1198,6 +1223,8 @@ describe( "Test TopComponent: ", () => {
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get zone ID", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
+        const carouselNotifications = [];
+        const defaultNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
@@ -1223,6 +1250,8 @@ describe( "Test TopComponent: ", () => {
 
         // then
         expect( underTest.notifications ).toBeUndefined();
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBeUndefined();
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
@@ -1241,6 +1270,8 @@ describe( "Test TopComponent: ", () => {
         // given
         const notification = createNotification( 1, notificationStyle.default_style, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -1266,7 +1297,8 @@ describe( "Test TopComponent: ", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBe( latestCampaigns );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
@@ -1589,11 +1621,13 @@ describe( "Test TopComponent: ", () => {
         const expectedViewedNotificationIds = [2];
         spyOn( mockNotificationService, "insertViewedNotifications" ).and.returnValue( Observable.of( 1 ) );
         spyOn( mockLocalStorageService, "setBooleanItem" ).and.stub();
+        spyOn( underTest, 'createViewedNotificationIds').and.returnValue( expectedViewedNotificationIds );
 
         // when
         underTest.onCloseNotifications();
 
         // then
+        expect( mockNotificationService.insertViewedNotifications ).toHaveBeenCalledWith( expectedViewedNotificationIds );
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isReloaded, false );
     } );
 
@@ -1601,6 +1635,7 @@ describe( "Test TopComponent: ", () => {
         // given
         underTest.notifications = createNotifications( true );
         const expectedViewedNotificationIds = [];
+        spyOn( underTest, 'createViewedNotificationIds').and.returnValue( expectedViewedNotificationIds );
         spyOn( mockNotificationService, "insertViewedNotifications" ).and.stub();
         spyOn( mockLocalStorageService, "setBooleanItem" ).and.stub();
 
@@ -1609,7 +1644,6 @@ describe( "Test TopComponent: ", () => {
 
         // then
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isReloaded, false );
-        expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalled();
         expect( mockNotificationService.insertViewedNotifications ).not.toHaveBeenCalled();
     } );
 
@@ -1626,6 +1660,7 @@ describe( "Test TopComponent: ", () => {
                 notificationType.event,
                 false );
         underTest.notifications = [notification1, notification2];
+        underTest.popUpNotifications = [notification1, notification2];
         const expectedViewedNotificationIds = [2];
 
         // when
@@ -1638,6 +1673,7 @@ describe( "Test TopComponent: ", () => {
     it( "Method createViewedNotificationIds SHOULD return expected WHEN there is no unviewed popup once notifications", () => {
         // given
         underTest.notifications = createNotifications( true );
+        underTest.popUpNotifications = underTest.notifications.filter( notification => notification.style === notificationStyle.popup_onece)
         const expectedViewedNotificationIds = [];
 
         // when

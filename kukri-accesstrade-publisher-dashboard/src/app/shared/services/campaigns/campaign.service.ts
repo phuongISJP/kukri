@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { ApiService } from '../common';
 import { CheckboxNamesPipe, ItemValuesPipe } from '../../pipes';
 import {
@@ -15,6 +15,8 @@ import { defaultPopupOptions } from '../../constants/popup';
 
 @Injectable()
 export class CampaignService {
+    countCampaignSummary: BehaviorSubject<CampaignCount> = new BehaviorSubject<CampaignCount>(new CampaignCount());
+    countCampaignSummary$: Observable<CampaignCount> = this.countCampaignSummary.asObservable();
     private applicationConfirmationPopupConfiguration: PopupConfiguration = new PopupConfiguration();
 
     readonly separator = '?';
@@ -202,9 +204,5 @@ export class CampaignService {
 
     getBrandBiddingKeywordsBy( campaignId: number ): Observable<BrandBidding> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/brand-bidding/keywords` );
-    }
-
-    isBrandBiddingKeywordsAllowedBy( campaignId: number ): Observable<boolean> {
-        return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/is-brand-bidding-keywords-allowed` );
     }
 }
