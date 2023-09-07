@@ -1,16 +1,15 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { QuickLink, SubId, SubIdGroup, TextLink } from '../../models';
 import { SiteService } from "../../services";
 
 @Component( {
     selector: "at-affiliation-link-urls",
-    templateUrl: "affiliation-link-urls.component.html",
+    templateUrl: 'affiliation-link-urls.component.html',
     styleUrls: ['./affiliation-link-urls.component.scss']
 } )
 
-export class AffiliationLinkUrlsComponent implements OnInit{
-
+export class AffiliationLinkUrlsComponent implements OnInit {
     @Input() campaignName: string;
     @Input() campaignId: number;
     @Input() quickLink: QuickLink;
@@ -20,8 +19,8 @@ export class AffiliationLinkUrlsComponent implements OnInit{
     @Input( 'isVisibleAffiliationLinkUrls' )
     set setIsVisibleAffiliationLinkUrls( isVisibleAffiliationLinkUrls: boolean ) {
         this.isVisibleAffiliationLinkUrls = isVisibleAffiliationLinkUrls;
-        this.alertCopiedSuccessSwitch= undefined;
-        this.alertCopiedFailedSwitch= undefined;
+        this.alertCopiedSuccessSwitch = undefined;
+        this.alertCopiedFailedSwitch = undefined;
     };
 
     @Output() closeAffiliationLikUrls = new EventEmitter<boolean>();
@@ -48,6 +47,15 @@ export class AffiliationLinkUrlsComponent implements OnInit{
         } );
     }
 
+    @HostListener( 'document:click', ['$event'] )
+    clickOutsidePopup( event ) {
+        const element = document.getElementById( 'affiliateLinksModal' );
+        if ( event.target !== element ) {
+            return;
+        } else {
+            this.closeAffiliationLikUrls.emit();
+        }
+    }
     onCopy( event: any ) {
         if ( event.isCopied ) {
             this.copiedLink = event.affiliateLink;
@@ -58,7 +66,7 @@ export class AffiliationLinkUrlsComponent implements OnInit{
     }
 
     confirmDialog() {
-        this.closeAffiliationLikUrls.emit( );
+        this.closeAffiliationLikUrls.emit();
     }
 
     showCopiedSuccessAlert() {
@@ -77,9 +85,9 @@ export class AffiliationLinkUrlsComponent implements OnInit{
                 files: []
             } ).then( () => {
                 return;
-            } ).catch(( error ) => {
+            } ).catch( ( error ) => {
                 console.log( 'Error occurs while sharing in: ' + error );
-            });
+            } );
         }
     }
 }
