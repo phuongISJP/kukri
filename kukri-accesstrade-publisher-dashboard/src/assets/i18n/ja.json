@@ -46,6 +46,7 @@
   "campaignName": "キャンペーン名",
   "deviceType": "デバイス",
   "ALL": "すべて",
+  "ALL STATUS": "すべてのステータス",
   "creative Name": "クリエイティブ名",
   "creative Id": "クリエイティブID",
   "change": "増減",
@@ -374,6 +375,7 @@
   "NOVEMBER": "11",
   "DECEMBER": "12",
   "Clear All": "入力をリセット",
+  "View report": "レポート閲覧",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済み",
