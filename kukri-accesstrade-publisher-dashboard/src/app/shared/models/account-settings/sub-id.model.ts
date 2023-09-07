@@ -1,10 +1,8 @@
-import { siteSubIdLimit } from '../../constants';
-
 export class SubId {
     constructor(
-        public name?: string,
-        public value?: string,
         public label?: string,
+        public value?: string,
+        public name?: string,
     ) {
     }
 }
@@ -22,5 +20,6 @@ export class PostbackSubId {
     public targetSubIds: string[] = [];
     public optSubIds: string[] = [];
 
-    constructor() { }
+    constructor() {
+    }
 }

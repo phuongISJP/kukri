@@ -1,7 +1,7 @@
 <div class="col-md-12">
     <div class="panel mb20 table-responsive">
         <div class="panel-heading">
-            <h4 class="mb5 left">{{"Sub ID Settings" | translate}} > {{"Details" | translate}}</h4>
+            <h4 class="mb5 left">{{"Tracking URL Setting" | translate}} > {{"Details" | translate}}</h4>
         </div>
         <div class="panel-body">
             <hr>
@@ -9,9 +9,9 @@
                 <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show Sub IDs." | translate}} {{"Please try again." | translate}}</div>
                 <div class="row">
                     <div class="form-group display-only">
-                        <label class="col-md-2 control-label">{{"Sub IDs" | translate}}</label>
+                        <label class="col-md-2 control-label">{{"Tracking URL" | translate}}</label>
                         <div class="col-md-5 control-label">
-                            <ul class="text-left" *ngFor="let subId of subIdGroup.subIds">
+                            <ul class="text-left" *ngFor="let subId of reviewSubIdsList">
                                 <li *ngIf="subId" >{{subId.name}}={{subId.value}}</li>
                             </ul>
                         </div>

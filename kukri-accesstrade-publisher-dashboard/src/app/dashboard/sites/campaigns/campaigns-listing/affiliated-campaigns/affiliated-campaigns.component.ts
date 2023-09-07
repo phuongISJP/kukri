@@ -38,7 +38,7 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
         this.campaignService.listAffiliatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
-
+                this.campaigns = this.removeDuplicateData(this.campaigns);
                 this.isFailed = false;
                 this.isLoading = false;
                 this.isFetchingMoreCampaigns = false;

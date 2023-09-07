@@ -119,7 +119,10 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                 this.newestId = this.router.parseUrl( this.router.url ).queryParams['createdId'];
                 if (this.newestId && this.autoOpenCreated) {
                     const creativeShouldOpen = this.customCreatives.find( ( creative: CustomCreative ) => creative.id === Number(this.newestId) );
-                    if (creativeShouldOpen && creativeShouldOpen.isNew) { this.openOnlySelectedCreative(creativeShouldOpen.id); }
+                    if (creativeShouldOpen && creativeShouldOpen.isNew) {
+                        this.openOnlySelectedCreative(creativeShouldOpen.id);
+                        this.scrollTo(creativeShouldOpen.id);
+                    }
                 }
                 this.totalCreativeCount = data.totalItems;
                 this.isNoData = this.totalCreativeCount === 0;
@@ -359,5 +362,18 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     closePanel() {
         this.newestId = null;
         this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
+    }
+    private scrollTo( id: number ) {
+        setTimeout(() => {
+        const element = document.getElementById( id.toString());
+        if ( element ) {
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition - 100;
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+        }, 100);
     }
 }

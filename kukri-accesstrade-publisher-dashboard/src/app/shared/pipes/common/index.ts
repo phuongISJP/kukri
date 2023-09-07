@@ -14,3 +14,4 @@ export * from './truncate.pipe';
 export * from './highest-reward-summary.pipe';
 export * from './year-month-period.pipe';
 export * from './category-rewards.pipe';
+export * from './curly-cracket.pipe';

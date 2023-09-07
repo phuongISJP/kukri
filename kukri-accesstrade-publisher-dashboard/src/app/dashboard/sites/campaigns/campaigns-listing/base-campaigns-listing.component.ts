@@ -2,24 +2,25 @@ import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import { HostListener } from "@angular/core";
 import {
-  affiliationStatus,
-  campaignDateFormat,
-  campaignTabName,
-  Campaign,
-  CampaignCount,
-  CampaignGroup,
-  PopupConfiguration,
-  QuickLink,
-  TextLink,
-  CampaignService,
-  CreativeService,
-  LocalStorageService,
-  SiteService,
-  Item,
-  CampaignSearchCondition,
-  CampaignsSearchComponent,
+    affiliationStatus,
+    campaignDateFormat,
+    campaignTabName,
+    Campaign,
+    CampaignCount,
+    CampaignGroup,
+    PopupConfiguration,
+    QuickLink,
+    TextLink,
+    CampaignService,
+    CreativeService,
+    LocalStorageService,
+    SiteService,
+    Item,
+    CampaignSearchCondition,
+    CampaignsSearchComponent, DeviceInfo,
 } from "../../../../shared";
 import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
+import {detectDeviceInfo} from '../../../../shared/assets/scripts/device-detector/device-detector';
 
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
 
@@ -66,15 +67,17 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     recommendedCampaignsCount : number = 0;
     promiseLoadingButton: Promise<boolean> = Promise.resolve(false);
     searchComponent: CampaignsSearchComponent;
-
+    campaignTabName = campaignTabName;
+    deviceInfo: DeviceInfo;
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
-                 protected creativeService : CreativeService,
+                 protected creativeService: CreativeService,
                  protected localStorageService: LocalStorageService,
                  protected viewportScroller: ViewportScroller ) {
         super( localStorageService );
+        this.deviceInfo = detectDeviceInfo();
     }
 
     ngOnInit() {
@@ -95,7 +98,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     };
 
     countCampaignSummary() {
-        this.campaignService.countCampaignSummaries( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
+        this.campaignService.countCampaignSummary$
             .subscribe(
                 ( campaignCount: CampaignCount ) => {
                     this.totalCampaignCount = campaignCount[this.campaignType];
@@ -222,7 +225,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     onScroll() {
         let currentScrollPosition: number = this.viewportScroller.getScrollPosition()[1] + window.innerHeight;
         let pageHeight: number = document.getElementsByTagName( 'body' )[0].scrollHeight;
-
         if ( this.isCampaignStillAvailable() && this.isScrolledToBottom( currentScrollPosition, pageHeight ) && !this.isFetchingMoreCampaigns ) {
             this.isFetchingMoreCampaigns = true;
             this.loadCampaigns();
@@ -262,6 +264,14 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.router.navigate([], { relativeTo: this.route, queryParams: queryParams }).then(() => {
             this.searchComponent.campaignSearchCondition = new CampaignSearchCondition( this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries );
             this.searchComponent.ngOnInit();
+        });
+    }
+
+    removeDuplicateData(campaigns: Campaign[]): Campaign[] {
+        return campaigns.filter((campaign, index, self) => {
+            return index === self.findIndex((t) => (
+                t.id === campaign.id
+            ));
         });
     }
 }
