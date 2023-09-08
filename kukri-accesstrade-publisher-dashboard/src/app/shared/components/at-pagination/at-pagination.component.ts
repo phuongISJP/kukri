@@ -1,6 +1,6 @@
 /**
  * Author: Tan Nguyen
- * Version: 1.0.0
+ * Version: 1.0.1
  *
  * @description Pagination component implemented from Bootstrap Pagination.
  *
@@ -66,6 +66,7 @@ export class AtPaginationComponent implements OnInit {
     }
 
     pageSizeChanged( event: number ): void {
+        this.currentPage = 1;
         this.onPageSizeChange.emit( event );
         this.updatePaginationDetails( event );
     }
