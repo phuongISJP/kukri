@@ -38,10 +38,11 @@ export class AccountSettingsComponent implements OnInit {
     paymentMinimumAmount = 0;
     percent = 0;
     publisherCurrency: string;
-    countryCode = '';
+    countryCode: string;
     minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
     minimumInternalPayment: number;
     minimumInternationalPayment: number;
+    isLoading = false;
 
     constructor(
         protected translate: TranslateService,
@@ -66,8 +67,10 @@ export class AccountSettingsComponent implements OnInit {
         this.paymentService.getPaymentSummary().subscribe({
             next: (paymentSummary) => {
                 this.availablePayment = paymentSummary.availablePayment;
+                this.isLoading = false;
             },
             error: (err) => {
+                this.isLoading = false;
             },
         });
         this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
@@ -81,13 +84,7 @@ export class AccountSettingsComponent implements OnInit {
     getProcess = () => {
         if (this.availablePayment > 0) {
             this.percent = this.availablePayment / this.paymentMinimumAmount * 100;
-            if (this.percent > 5) {
-                return this.percent;
-            } else {
-                return 5;
-            }
-        } else {
-            return 0;
+            return Math.round(this.percent);
         }
     }
 

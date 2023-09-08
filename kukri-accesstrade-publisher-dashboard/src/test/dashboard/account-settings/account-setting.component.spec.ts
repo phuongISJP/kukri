@@ -134,10 +134,10 @@ describe('AccountSettingsComponent Test', () => {
         underTest.availablePayment = 50;
 
         // when
-        const result = underTest.getProcess();
+        const actual = underTest.getProcess();
 
         // then
-        expect(result).toEqual(50);
+        expect(actual).toEqual(50);
     });
 
     it('Method navigateTo SHOULD navigate to list property tab WHEN click Properties Tab', () => {
@@ -243,7 +243,7 @@ describe('AccountSettingsComponent Test', () => {
         expect(underTest.accountSettingsTabs[3].isCurrentTab).toBeTruthy();
     });
 
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Malaysia (MY) WHEN publisher currency is MYR', () => {
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Malaysia WHEN publisher currency is MYR', () => {
         // given
         underTest.publisherCurrency = 'MYR';
         underTest.minimumInternalPayment = 0;
@@ -258,7 +258,7 @@ describe('AccountSettingsComponent Test', () => {
         expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_MY);
     });
 
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Singapore (SG) WHEN publisher currency is SGD', () => {
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Singapore WHEN publisher currency is SGD', () => {
         // given
         underTest.publisherCurrency = 'SGD';
         underTest.minimumInternalPayment = 0;
@@ -273,7 +273,7 @@ describe('AccountSettingsComponent Test', () => {
         expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_SG);
     });
 
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Thailand (TH) WHEN publisher currency is THB', () => {
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Thailand WHEN publisher currency is THB', () => {
         // given
         underTest.publisherCurrency = 'THB';
         underTest.minimumInternalPayment = 0;
@@ -288,7 +288,7 @@ describe('AccountSettingsComponent Test', () => {
         expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_TH);
     });
 
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Indonesia (ID) WHEN publisher currency is IDR', () => {
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Indonesia WHEN publisher currency is IDR', () => {
         // given
         underTest.publisherCurrency = 'IDR';
         underTest.minimumInternalPayment = 0;
