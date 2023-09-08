@@ -150,14 +150,10 @@ td[colspan="8"] {
 }
 
 .switch-table .campaign-conversion.panel-show{
-    position: absolute;
-    width: 100%;
-    left: 0;
-    top: 0;
+    position: relative;
 }
 .switch-table .campaign-summary.panel-hidden{
-    left: 100%;
-    visibility: hidden;
+    display: none;
 }
 
 input.form-control[disabled]{
