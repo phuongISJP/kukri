@@ -35,7 +35,10 @@ export class PausedCampaignsComponent extends BaseCampaignsListingComponent {
         this.selectedTabName = campaignTabName.paused;
         this.campaignTabDescription = campaignTabDescription.paused;
 
-        this.campaignService.listPausedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
+        this.campaignService.listPausedCampaigns( this.siteId, this.keyword,
+                this.selectedCampaignCategories, this.selectedCampaignTypes,
+                this.selectedCampaignApplications, this.selectedCountries,
+                this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
                 this.campaigns = this.removeDuplicateData(this.campaigns);
@@ -50,5 +53,4 @@ export class PausedCampaignsComponent extends BaseCampaignsListingComponent {
                 this.isFetchingMoreCampaigns = false;
             } );
     }
-
 }

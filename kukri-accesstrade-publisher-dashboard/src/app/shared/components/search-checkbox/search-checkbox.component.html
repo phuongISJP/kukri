@@ -21,7 +21,7 @@
           <div class="ui-checkbox ui-checkbox-success">
             <label class="ui-checkbox-inline">
               <input type="checkbox" class="checkbox" [(ngModel)]="itemGroup.checked" (change)="change(itemGroup)">
-              <span>{{itemGroup.name}}</span>
+              <span>{{itemGroup.name | translate}}</span>
             </label>
           </div>
         </div>

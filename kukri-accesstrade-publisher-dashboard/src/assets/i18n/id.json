@@ -46,6 +46,7 @@
   "campaignName": "Nama Campaign",
   "deviceType": "Tipe device",
   "ALL": "Semua",
+  "ALL STATUS": "Semua Status",
   "creative Name": "Nama Kreatif",
   "creative Id": "Identitas Kreatif",
   "change": "Perubahan",
@@ -384,6 +385,7 @@
   "NOVEMBER": "Nov",
   "DECEMBER": "Des",
   "Clear All": "Hapus semua",
+  "View report": "Lihat Laporan",
   
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
@@ -401,6 +403,7 @@
   "Self Conversion (only once)": "Konversi sendiri (hanya satu kali)",
   "Reward Site": "Website yang mendapat komisi",
   "You don't have any affiliated campaigns at the moment.": "Saat ini anda belum mempunyai campaign yang berafiliasi dengan anda",
+  "Application": "Aplikasi",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Campaign sudah di daftar",
@@ -894,6 +897,10 @@
   "The campaigns which have been terminated":"Campaign telah dihentikan",
   "Terminated on":"Dihentikan pada",
   "Results from":"Hasil Pencarian dari",
+  "All Applications":"Semua aplikasi",
+  "Web only":"Khusus website",
+  "Mobile App only":"Khusus mobile app",
+  "Web and Mobile App":"Website dan mobile app",
 
    "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
    "Show More":"Tampilkan lebih banyak",

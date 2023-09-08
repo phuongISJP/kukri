@@ -1,0 +1,15 @@
+<div class="pagination-group">
+    <i *ngIf="currentPageData && currentPageData.length==0"
+       class="mt15 total-entries-text">{{ emptyDataMessage | translate }}</i>
+    <ng-container *ngIf="currentPageData.length > 0">
+        <div class="total-entries-text">
+            {{showingItemsTextLocalization(fromItem, toItem, totalItems) | async}}
+        </div>
+        <ng-pagination [totalItems]="totalItems"
+                       [maxSize]="pageSize"
+                       (pageChanged)="onPageChanged($event)"
+                       first-text="{{firstText | translate}}"
+                       last-text="{{lastText | translate}}">
+        </ng-pagination>
+    </ng-container>
+</div>

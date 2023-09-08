@@ -46,6 +46,7 @@
   "campaignName": "ชื่อแคมเปญ",
   "deviceType": "ชนิดอุปกรณ์",
   "ALL": "ทั้งหมด",
+  "ALL STATUS": "สถานะทั้งหมด",
   "creative Name": "ชื่อ Creative",
   "creative Id": "ไอดี Creative",
   "change": "เปลี่ยน",
@@ -399,6 +400,7 @@
   "NOVEMBER": "พฤศจิกายน",
   "DECEMBER": "ธันวาคม",
   "Clear All": "ลบทั้งหมด",
+  "View report": "ดูรายงาน",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "แคมเปญที่รอการตรวจสอบ",
@@ -406,6 +408,7 @@
   "Categories": "ประเภท",
   "Applied On": "สมัครที่",
   "You don't have any campaign applications requiring a review at the moment.": "คุณไม่มีการสมัครแคมเปญที่รอการพิจารณาในขณะนี้",
+  "Application": "แอปพลิเคชัน",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
   "Advanced Search": "การค้นหาขั้นสูง",
@@ -892,6 +895,10 @@
   "The campaigns which have been terminated":"แคมเปญที่ถูกยกเลิก",
   "Terminated on":"สิ้นสุดเมื่อ",
   "Results from":"ผลการค้นหา",
+  "All Applications":"แอพพลิเคชันทั้งหมด",
+  "Web only":"เว็บเท่านั้น",
+  "Mobile App only":"แอพมือถือเท่านั้น",
+  "Web and Mobile App":"เว็บและแอพมือถือ",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More":"แสดงเพิ่มเติม",

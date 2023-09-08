@@ -1,6 +1,12 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { CryptoService, AuthService, JwtService, LocalStorageService } from '../../shared/services';
+import {
+    AuthService,
+    CryptoService,
+    JwtService,
+    LocalStorageService,
+    SiteService
+} from '../../shared/services';
 import { localStorageName,} from '../../shared/constants';
 import * as uuid from 'uuid';
 
@@ -12,10 +18,17 @@ export class SuperSignInComponent {
 
     private aes256SuperSignInKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     private aes256SuperSignInIV: string = 'iv29V5ziYK3FlV1b';
-    
-    constructor( private activatedRoute: ActivatedRoute, private router: Router, private cryptoService: CryptoService, private authService: AuthService, private jwtService: JwtService, private localStorageService: LocalStorageService ) {
+
+    constructor(
+            private activatedRoute: ActivatedRoute,
+            private router: Router,
+            private cryptoService: CryptoService,
+            private authService: AuthService,
+            private jwtService: JwtService,
+            private localStorageService: LocalStorageService,
+            private siteService: SiteService) {
     }
-    
+
     ngOnInit() {
         let correlationId = uuid.v4();
         try {
@@ -28,6 +41,7 @@ export class SuperSignInComponent {
             this.authService.authenticate( email, authorization, correlationId ).subscribe(
                 success => {
                     this.jwtService.loadAuthInfo();
+                    this.saveSiteId(splitToken[2]);
                     this.router.navigate( ['/dashboard'] );
                 },
                 error => {
@@ -42,5 +56,11 @@ export class SuperSignInComponent {
 
     saveSingleSignOn( isUserSingleSignIn: boolean ) {
         this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, isUserSingleSignIn );
+    }
+
+    saveSiteId(siteId: string) {
+        if (siteId && siteId != 'true') {
+            this.siteService.setCurrentSiteId(Number(siteId));
+        }
     }
 }

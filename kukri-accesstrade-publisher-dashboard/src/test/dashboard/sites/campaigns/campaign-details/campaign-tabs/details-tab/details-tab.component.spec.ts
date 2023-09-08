@@ -117,6 +117,7 @@ describe( 'DetailsTabComponent Test', () => {
         spyOn( underTest, 'setTargetDevices' ).and.stub();
         spyOn( underTest, 'setCategories' ).and.stub();
         spyOn( underTest, 'countCategoryRewards' ).and.stub();
+        spyOn( underTest, 'setCampaignApplications' ).and.stub();
 
         // when
         underTest.setValues();
@@ -140,6 +141,22 @@ describe( 'DetailsTabComponent Test', () => {
         expect(underTest.setTargetDevices).toHaveBeenCalled();
         expect(underTest.setCategories).toHaveBeenCalled();
         expect(underTest.countCategoryRewards).toHaveBeenCalled();
+        expect(underTest.setCampaignApplications).toHaveBeenCalled();
+    });
+
+    it( 'Method setCampaignApplications SHOULD set correct values WHEN called', () => {
+        // given
+        underTest.campaign = campaign;
+        underTest.campaign.campaignApplication = 'MOBILE_APP_ONLY';
+
+        // when
+        underTest.setCampaignApplications();
+
+        // then
+        expect( underTest.campaignApplications.length ).toEqual( 3 );
+        assertValues( underTest.campaignApplications[0], 'Web only', rejected );
+        assertValues( underTest.campaignApplications[1], 'Mobile App only', approved );
+        assertValues( underTest.campaignApplications[2], 'Web and Mobile App', rejected );
     });
 
     it( 'Method setTargetDevices SHOULD should set correct values WHEN called', () => {

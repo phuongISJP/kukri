@@ -156,3 +156,9 @@ export const campaignTargetDeviceTypes: Item[] = [
 
 export const isSiteChange = 'isSiteChange';
 export const allowedImageExtensions: string[] = ['jpeg', 'jpg', 'png', 'svg', 'gif', 'bmp', 'eps'];
+
+export const campaignApplications: ItemGroup[] =[
+    new ItemGroup('Web only', 'WEB_ONLY'),
+    new ItemGroup('Mobile App only', 'MOBILE_APP_ONLY'),
+    new ItemGroup('Web and Mobile App', 'WEB_AND_MOBILE_APP')
+];

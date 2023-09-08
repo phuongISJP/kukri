@@ -46,6 +46,7 @@
   "campaignName": "品牌活動名稱",
   "deviceType": "客戶終端",
   "ALL": "全部",
+  "ALL STATUS": "所有狀態",
   "creative Name": "素材名稱",
   "creative Id": "素材ID",
   "change": "變動",
@@ -382,6 +383,7 @@
   "NOVEMBER": "11",
   "DECEMBER": "12",
   "Clear All": "重置所有设置",
+  "View report": "查看一覽表",
 
    "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "已批准的品牌活動",
@@ -399,6 +401,7 @@
   "Self Conversion (only once)": "會員本人交易（僅限一次）",
   "Reward Site": "返利網站",
   "You don't have any affiliated campaigns at the moment.": "無已批准的品牌活動",
+  "Application": "應用",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "審核中的品牌活動",
@@ -888,6 +891,10 @@
   "Paused on":"暫停於",
   "The campaigns which have been terminated":"已結束的品牌活動",
   "Terminated on":"結束於",
+  "All Applications":"所有應用程式",
+  "Web only":"僅限於網站",
+  "Mobile App only":"僅限於手機應用程式",
+  "Web and Mobile App":"網站和手機應用程式",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More": "查看更多",
