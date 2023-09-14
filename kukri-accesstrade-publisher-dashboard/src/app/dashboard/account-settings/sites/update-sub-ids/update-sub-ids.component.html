@@ -1,6 +1,6 @@
 <div class="panel mb20 table-responsive">
     <div class="panel-body">
-        <form [formGroup]="editTrackingUrlForm" class="form-horizontal" (ngSubmit)="update($event)">
+        <form [formGroup]="editTrackingUrlForm" (keydown.enter)="$event.preventDefault()" class="form-horizontal" (ngSubmit)="update()">
             <div
                  class="row">
                     <div class="form-group d-flex flex-column align-items-start">

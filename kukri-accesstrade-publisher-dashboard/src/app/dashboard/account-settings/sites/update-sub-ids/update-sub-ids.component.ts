@@ -76,8 +76,7 @@ export class UpdateSubIdsComponent {
         } );
     }
 
-    update(event: any) {
-        event.preventDefault();
+    update() {
         this.isLoading = true;
         this.isFailed = false;
         const subIdGroup: SubIdGroup = new SubIdGroup();

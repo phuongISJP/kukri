@@ -218,10 +218,10 @@ export class UpdatePostbackComponent implements OnInit {
                 } );
     }
 
-    update(event: any) {
-        event.preventDefault();
+    update() {
         this.isLoading = true;
         this.isFailed = false;
+
         this.preparePostback();
         this.siteService.updatePostback( this.siteId, this.postback ).subscribe(
             ( isUpdated: boolean ) => {
