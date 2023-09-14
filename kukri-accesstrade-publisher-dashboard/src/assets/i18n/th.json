@@ -46,6 +46,7 @@
   "campaignName": "ชื่อแคมเปญ",
   "deviceType": "ชนิดอุปกรณ์",
   "ALL": "ทั้งหมด",
+  "ALL STATUS": "สถานะทั้งหมด",
   "creative Name": "ชื่อ Creative",
   "creative Id": "ไอดี Creative",
   "change": "เปลี่ยน",
@@ -415,6 +416,7 @@
   "NOVEMBER": "พฤศจิกายน",
   "DECEMBER": "ธันวาคม",
   "Clear All": "ลบทั้งหมด",
+  "View report": "ดูรายงาน",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "แคมเปญที่รอการตรวจสอบ",

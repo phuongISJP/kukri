@@ -1,4 +1,6 @@
-import { ConversionReportAsyncExport } from './../../../../app/shared/models/reports/conversion-report/conversion-report-async-export.model';
+import {
+    ConversionReportAsyncExport
+} from './../../../../app/shared/models/reports/conversion-report/conversion-report-async-export.model';
 import { inject, TestBed } from '@angular/core/testing';
 import { conversionStatus, periodBase, refereeType } from '../../../../app/shared/constants';
 import {
@@ -8,17 +10,11 @@ import {
     ConversionReportConditions,
     ConversionReportDetails,
     ConversionSummary,
-    ItemGroup,
     RefereeReport,
     RefereeReportConditions,
     RefereeReportDetails
 } from '../../../../app/shared/models';
-import {
-    ApiService,
-    LocalizationService,
-    MomentService,
-    ReportService
-} from '../../../../app/shared/services';
+import { ApiService, LocalizationService, MomentService, ReportService } from '../../../../app/shared/services';
 
 import { Observable, of } from 'rxjs';
 import * as moment from 'moment';
@@ -146,9 +142,9 @@ describe( 'ReportService Test', () => {
         const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignIds, invoiceNo );
         const conversionReportItems: CampaignSummary[] = [];
         const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 100, 2, false, 1, 'USD');
-
+        const args = '/v1/publishers/me/reports/conversion/campaign-summary?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&page=1&limit=10&periodBase=CONVERSION_DATE&conversionStatuses=APPROVED&campaignIds=1&invoiceNumber=InvoiceNo'
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        spyOn( mockApiService, 'getData' ).withArgs(args).and.returnValue( of( expected ) );
 
         // when
         const actual = underTest.getConversionCampaignSummaryReport( siteId, conditions, zoneId, page, limit );
@@ -162,32 +158,45 @@ describe( 'ReportService Test', () => {
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
     });
 
-    it( 'Method getConversionReportDetails SHOULD call correct API request and return correct data WHEN called', () => {
+    it('Method getConversionReportDetails SHOULD call correct API request and return correct data WHEN called', async () => {
         // given
-        const fromDate = 'fromDate';
-        const toDate = 'toDate';
-        const invoiceNo = 'InvoiceNo';
         const siteId = 123;
-        const campaignId = 1;
-        const campaignIds = "1";
         const reward = 100;
-        const customerType = 'customerType';
-        const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignIds, invoiceNo );
-        const expected: ConversionReport[] = [createConversion(reward)];
+        const conditions = new ConversionReportConditions();
+        conditions.fromDate = '2023-07-01';
+        conditions.toDate = '2023-08-01';
+        const expectedFromDate = '2023-07-01T00:00:00.000Z';
+        const expectedToDate = '2023-08-01T00:00:00.000Z';
+        const campaignId = 456;
+        const zoneId = 'your-mock-zone-id';
 
-        spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        const expectedParameters = [
+            `siteId=${siteId}`,
+            `fromDate=${expectedFromDate}`,
+            `toDate=${expectedToDate}`,
+            `periodBase=${conditions.selectedPeriodBase}`,
+            `campaignId=${campaignId}`,
+            `page=1`,
+            `limit=10`,
+            `conversionStatuses=${conditions.selectedConversionStatus}`
+        ];
+
+        const mockResponse = {
+            content: [createConversion(reward)],
+            totalItems: 1,
+        };
+
+        spyOn(mockApiService, 'getData').and.returnValue(of(mockResponse));
+        spyOn(underTest, 'createDateParameterForDays').and.returnValues(expectedFromDate, expectedToDate);
 
         // when
-        const actual = underTest.getConversionReportDetails( siteId, conditions, zoneId, campaignId, customerType);
+        const result = await underTest.getConversionReportDetails(siteId, conditions, zoneId, campaignId).toPromise();
 
         // then
-        actual.subscribe( value => {
-            expect( value ).toBe( expected );
-        });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion/detail?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&campaignId=1&customerType=customerType&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo' );
-        expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( fromDate, zoneId );
-        expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
+        expect(result).toEqual(mockResponse);
+        expect(mockApiService.getData).toHaveBeenCalledWith(`/v1/publishers/me/reports/conversion/detail?${expectedParameters.join('&')}`);
+        expect(underTest.createDateParameterForDays).toHaveBeenCalledWith(conditions.fromDate, zoneId);
+        expect(underTest.createDateParameterForDays).toHaveBeenCalledWith(conditions.toDate, zoneId, 1);
     });
 
     it( 'Method getConversionSummary SHOULD call correct API request and return correct data WHEN called', () => {
@@ -208,6 +217,22 @@ describe( 'ReportService Test', () => {
             expect( value ).toBe( expected );
         });
         expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion-summary?siteId=123' );
+    });
+
+    it( 'Method getDatePeriodsBy SHOULD call correct API request and return correct data WHEN called', () => {
+        // given
+        const invoiceId = 'ATTH202109-9';
+        const expected = {fromDate: '2022-01-01', toDate: '2022-01-31'};
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.getDatePeriodsBy(invoiceId);
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/payment/find-pay-date?invoiceId=ATTH202109-9' );
     });
 
     it( 'Method getConversionProducts SHOULD call correct API request and return correct data WHEN called', () => {
@@ -364,7 +389,6 @@ describe( 'ReportService Test', () => {
         const campaignIds = "1";
         const locale = 'en';
         const excelFileName = 'excelFileName';
-        const customerTypes = 'existing';
         let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignIds, invoiceNo );
         conditions.selectedPeriodBase = periodBase.conversionDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
@@ -375,11 +399,11 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( Observable.of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, campaignIds, customerTypes,zoneId, locale, excelFileName );
+        underTest.exportConversionReportData( siteId, conditions, campaignIds,zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&campaignIds=1&locale=en&customerTypes=existing&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&campaignIds=1&locale=en&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -393,7 +417,6 @@ describe( 'ReportService Test', () => {
         const campaignIds = "1";
         const locale = 'en';
         const excelFileName = 'excelFileName';
-        const customerTypes = 'existing';
         let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignIds, invoiceNo );
         conditions.selectedPeriodBase = periodBase.paidDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-19', siteId, conditions.selectedPeriodBase, locale );
@@ -404,11 +427,11 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, campaignIds, customerTypes, zoneId, locale, excelFileName );
+        underTest.exportConversionReportData( siteId, conditions, campaignIds, zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&customerTypes=existing&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -421,7 +444,6 @@ describe( 'ReportService Test', () => {
         const campaignId = null;
         const locale = 'en';
         const excelFileName = 'excelFileName';
-        const customerTypes = 'existing';
         let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
         conditions.selectedPeriodBase = periodBase.paidDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
@@ -432,11 +454,11 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, null, customerTypes, zoneId, locale, excelFileName );
+        underTest.exportConversionReportData( siteId, conditions, null, zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=null&locale=en&customerTypes=existing&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=null&locale=en&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -461,11 +483,11 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, campaignIds, customerTypes, zoneId, locale, excelFileName );
+        underTest.exportConversionReportData( siteId, conditions, campaignIds, zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&customerTypes=existing&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -501,6 +523,8 @@ describe( 'ReportService Test', () => {
         const conditions: ConversionReportConditions = new ConversionReportConditions( fromDate, toDate );
         conditions.selectedCampaignIds = campaignIds;
         conditions.invoiceNumber = invoiceNumber;
+        conditions.page = 1;
+        conditions.limit = 10;
         return conditions;
     }
 

@@ -24,8 +24,9 @@ export class BaseQuickQuestionsComponent {
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 const accountType: string = account.accountType;
-                if ( accountTypes.INDIVIDUAL == accountTypes[accountType]
-                    || accountTypes.OVERSEAS_INDIVIDUAL == accountTypes[accountType] ) {
+                if ( accountTypes.INDIVIDUAL === accountTypes[accountType]
+                    || accountTypes.OVERSEAS_INDIVIDUAL === accountTypes[accountType]
+                    || accountTypes.INFLUENCER === accountTypes[accountType]) {
                     this.individual = account;
                 } else {
                     this.corporate = account;

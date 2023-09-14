@@ -46,6 +46,7 @@
   "campaignName": "Campaign name",
   "deviceType": "Device type",
   "ALL": "All",
+  "ALL STATUS": "All Status",
   "creative Name": "Creative name",
   "creative Id": "Creative id",
   "change": "Change",
@@ -398,6 +399,7 @@
   "NOVEMBER": "Nov",
   "DECEMBER": "Dec",
   "Clear All": "Clear All",
+  "View report": "View report",
   
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",

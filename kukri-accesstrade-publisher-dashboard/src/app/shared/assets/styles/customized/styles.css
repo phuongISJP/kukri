@@ -761,14 +761,13 @@ form.form-horizontal {
   border-top: 0 !important;
 }
 
-.form-control[name='dateRangePicker'][readonly] {
-    background: none;
-    cursor: pointer;
-}
-
+.form-control[name='dateRangePicker'][readonly],
+.form-control[name='monthRangePicker'][readonly],
+.form-control[name='compareMonthRangePicker'][readonly],
+.form-control[name='compareDateRangePicker'][readonly],
 .form-control[name='refereeRegistrationDateRangePicker'][readonly] {
-    background: none;
-    cursor: pointer;
+  background: none;
+  cursor: pointer;
 }
 
 .password-visibility-icon {
@@ -1297,6 +1296,37 @@ p .pr5 {
 .disabled {
     pointer-events: none;
     opacity: 0.4;
+}
+
+.back-btn {
+  font-size: 24px;
+  padding-left: 15px;
+  margin-top: 0.8rem;
+  text-align: center;
+  color: #464646;
+  width: 40px;
+  padding: 5px 0;
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+.back-btn:active {
+    color: #EF6507!important;
+}
+
+.table-overflow{
+  overflow: auto;
+  max-height: 600px;
+}
+.table-overflow::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+  background-color: #DEDEDE;
+}
+
+.table-overflow::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background-color: #EF6507;
 }
 
 .link-container {
