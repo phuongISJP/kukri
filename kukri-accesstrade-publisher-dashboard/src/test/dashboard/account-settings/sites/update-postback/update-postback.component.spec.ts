@@ -7,7 +7,6 @@ import {
 } from '../../../../../app/dashboard/account-settings/sites/update-postback/update-postback.component';
 import {FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {TranslateService} from '@ngx-translate/core';
-import createSpyObj = jasmine.createSpyObj;
 
 class MockRouter {
     navigate(): void {

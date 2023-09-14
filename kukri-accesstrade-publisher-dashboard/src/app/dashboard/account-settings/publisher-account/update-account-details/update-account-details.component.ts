@@ -66,7 +66,6 @@ export class UpdateAccountDetailsComponent {
                  private momentService: MomentService,
                  private dateRangePickerService: DateRangePickerService,
                  private localizationService: LocalizationService,
-                 private cdr: ChangeDetectorRef
     ) {}
 
     ngOnInit() {
