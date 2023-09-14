@@ -108,3 +108,13 @@
         color: white;
     }
 }
+
+.opacity-50 {
+    opacity: 0.5;
+}
+
+::ng-deep .mat-tab-body-content {
+    @media screen and (max-width: 768px){
+        padding-right: 10px;
+    }
+}

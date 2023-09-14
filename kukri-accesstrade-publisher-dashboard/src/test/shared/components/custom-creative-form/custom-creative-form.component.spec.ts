@@ -1,26 +1,32 @@
-import { inject, TestBed } from '@angular/core/testing';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import {inject, TestBed} from '@angular/core/testing';
+import {BehaviorSubject, Observable} from 'rxjs';
 import {
     AcceptedUrl,
     AcceptedUrls,
     ADDITIONAL_SUB_ID,
     AdditionalSubId,
     CreativeService,
-    CustomCreative, CustomCreativeData,
-    CustomCreativeFormComponent, CustomCreativeLinksSearchCondition,
-    defaultAcceptedLandingUrlsPattern, GoogleChartsService,
+    CustomCreative,
+    CustomCreativeData,
+    CustomCreativeFormComponent,
+    CustomCreativeLinksSearchCondition,
+    defaultAcceptedLandingUrlsPattern,
+    GoogleChartsService,
     INPUT_MAX_URL,
     Item,
-    ItemGroup, MomentService,
+    ItemGroup,
+    MomentService,
+    reportColumnType,
     SiteService,
     SubId,
     SubIdGroup
 } from '../../../../app';
-import { Assert } from '../../../assert';
+import {Assert} from '../../../assert';
 import {
     CampaignAcceptLinkRule
 } from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
-import { Subscription } from 'rxjs/Subscription';
+import {Subscription} from 'rxjs/Subscription';
+import {ElementRef} from "@angular/core";
 
 class MockCreativeService {
 
@@ -71,7 +77,6 @@ class MockMomentService {
         return null;
     }
 }
-
 describe("CustomCreativeFormComponent Test", () => {
     let underTest: CustomCreativeFormComponent;
     const mockCreativeService = new MockCreativeService();
@@ -125,7 +130,6 @@ describe("CustomCreativeFormComponent Test", () => {
         spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
         spyOn(mockCreativeService, 'getCustomCreativeEnabledCampaigns').and.returnValue(Observable.of([]));
         spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
-        spyOn(underTest, 'setDefaultLabelCustomSubIds').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -139,7 +143,6 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(mockCreativeService.getCustomCreativeAcceptedUrls).toHaveBeenCalledWith(siteId, underTest.campaignId);
         expect(mockCreativeService.getCustomCreativeEnabledCampaigns).not.toHaveBeenCalledWith(siteId);
         expect(mockSiteService.listSubIds).toHaveBeenCalledWith(siteId);
-        expect(underTest.setDefaultLabelCustomSubIds).toHaveBeenCalled();
     });
 
     it( 'Method getCustomCreativeEnabledCampaigns SHOULD work correctly WHEN not occurred error', () => {
@@ -317,20 +320,14 @@ describe("CustomCreativeFormComponent Test", () => {
         underTest.cleanUpSubIdFields(2);
 
         // then
-        expect(underTest.opts).not.toBeNull();
-        expect(underTest.opts[0].value).toEqual('value1');
-        expect(underTest.opts[1].value).toEqual('value2');
-        expect(underTest.opts[0].placeHolder).toEqual('');
-        expect(underTest.opts[1].placeHolder).toEqual('');
+        expect(underTest.opts.length).toEqual(0);
         expect(underTest.isOptSubIdTabValid).toBeTruthy();
-        expect(underTest.initAdditionalSubId).toHaveBeenCalledWith(ADDITIONAL_SUB_ID.OPTS);
     });
 
     it('Method cleanUpSubIdFields SHOULD set default value for custom tab WHEN Clear Sub IDs button is clicked', () => {
         // given
         underTest.subIds = Array({ "label": "label1", "name": "name1", "value": "value1" },
             { "label": "label2", "name": "name2", "value": "value2" });
-        spyOn(underTest, 'setDefaultLabelCustomSubIds').and.stub();
         underTest.isCustomSubIdTabValid = false;
 
         // when
@@ -338,7 +335,6 @@ describe("CustomCreativeFormComponent Test", () => {
 
         // then
         expect(underTest.subIds).not.toBeNull();
-        expect(underTest.setDefaultLabelCustomSubIds).toHaveBeenCalled();
         expect(underTest.subIds.length).toEqual(0);
         expect(underTest.isCustomSubIdTabValid).toBeTruthy();
     });
@@ -823,108 +819,151 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(mockCreativeService.listCustomCreatives).toHaveBeenCalledWith(underTest.siteId, campaignId, conditions);
     });
 
-    it( 'Method pushOptAdditionSubId SHOULD add new AdditionalSubId WHEN Opt Sub IDs less than 10 item', () => {
+    it('Method popOptAdditionSubId SHOULD remove the item at the specified index from opts WHEN called', () => {
         // given
-        const opts = Array({"label" : "opt_1", "uiLabel" : "Opt Sub ID 1",  "placeHolder": "", "value": "" });
-        underTest.opts = opts;
+        underTest.opts = [
+            new AdditionalSubId('opt_1', 'Opt Sub ID 1', ''),
+            new AdditionalSubId('opt_2', 'Opt Sub ID 2', '')
+        ];
+        const initialLength = underTest.opts.length;
+        const indexToRemove = 1;
 
         // when
-        underTest.pushOptAdditionSubId()
+        underTest.popOptAdditionSubId(indexToRemove);
 
         // then
-        expect(underTest.opts.length).toEqual(2);
-        expect(underTest.opts[0].uiLabel).toEqual('Opt Sub ID 1');
-        expect(underTest.opts[0].label).toEqual('opt_1');
-        expect(underTest.opts[0].placeHolder).toEqual('');
-        expect(underTest.opts[0].value).toEqual('');
-        expect(underTest.opts[1].uiLabel).toEqual('Opt Sub ID 2');
-        expect(underTest.opts[1].label).toEqual('opt_2');
-        expect(underTest.opts[1].placeHolder).toEqual('');
-        expect(underTest.opts[1].value).toEqual('');
-    } );
+        expect(underTest.opts.length).toBe(initialLength - 1);
+        expect(underTest.opts).not.toContain(new AdditionalSubId('opt_2', 'Opt Sub ID 2', ''));
+    });
 
-    it( 'Method pushOptAdditionSubId SHOULD do not add new AdditionalSubId WHEN Opt Sub IDs equal or more than  10 item', () => {
+    it('Method popOptAdditionSubId SHOULD update opts WHEN an item is removed', () => {
         // given
-        underTest.opts.length = 10;
+        underTest.opts = [
+            new AdditionalSubId('opt_1', 'Opt Sub ID 1', ''),
+            new AdditionalSubId('opt_2', 'Opt Sub ID 2', '')
+        ];
+        const indexToRemove = 1;
 
         // when
-        underTest.pushOptAdditionSubId()
+        underTest.popOptAdditionSubId(indexToRemove);
 
         // then
-        expect(underTest.opts.length).toEqual(10);
-        expect(underTest.isMaximumOptSubID).toEqual(true);
-    } );
+        expect(underTest.opts[0].label).toBe('opt_1');
+    });
 
-    it( 'Method popOptAdditionSubId SHOULD delete OptAdditionSubId WHEN Opt Sub IDs more than 1 item', () => {
-        // given
-        underTest.opts.length = 2;
+    it('Method popOptAdditionSubId SHOULD call validatorAllAdditionalSubIdsBy after removing an item', () => {
+       // given
+        spyOn(underTest, 'validatorAllAdditionalSubIdsBy').and.stub();
+        underTest.opts = [
+            new AdditionalSubId('opt_1', 'Opt Sub ID 1', ''),
+            new AdditionalSubId('opt_2', 'Opt Sub ID 2', '')
+        ];
+        const indexToRemove = 0;
 
         // when
-        underTest.popOptAdditionSubId()
+        underTest.popOptAdditionSubId(indexToRemove);
 
         // then
-        expect(underTest.opts.length).toEqual(1);
-    } );
+        expect(underTest.validatorAllAdditionalSubIdsBy).toHaveBeenCalledWith(underTest.opts);
+    });
 
-    it( 'Method popOptAdditionSubId SHOULD do not delete OptAdditionSubId WHEN Opt Sub IDs equal 1 item', () => {
+    it('Method popOptAdditionSubId SHOULD not remove an item WHEN opts is empty', () => {
         // given
-        underTest.opts.length = 1;
+        const initialLength = underTest.opts.length;
 
         // when
-        underTest.popOptAdditionSubId()
+        underTest.popOptAdditionSubId(0);
 
         // then
-        expect(underTest.opts.length).toEqual(1);
-    } );
+        expect(underTest.opts.length).toBe(initialLength);
+    });
 
-    it( 'Method pushCustomSubId SHOULD add new  customSubId WHEN Custom Sub IDs less than 8(siteSubIdLimit) item', () => {
+    it( 'Method pushCustomSubId SHOULD add new customSubId WHEN Custom Sub IDs less than 8(siteSubIdLimit) item', () => {
         // given
+        const name = 'name';
+        const value = 'value';
+        const nameInput = document.createElement('input');
+        const valueInput = document.createElement('input');
+        underTest.customSubIdValue = new ElementRef(valueInput);
+        underTest.customSubIdName = new ElementRef(nameInput);
         underTest.subIds = Array({ "label": "Custom Sub ID 1", "name": "name1", "value": "value1" })
+        spyOn(underTest, 'validatorAllCustomSubId').and.stub();
 
         // when
-        underTest.pushCustomSubId()
+        underTest.pushCustomSubId(name, value)
 
         // then
         expect(underTest.subIds.length).toEqual(2);
-        expect(underTest.subIds[0].label).toEqual('Custom Sub ID 1')
-        expect(underTest.subIds[0].name).toEqual('name1')
-        expect(underTest.subIds[1].label).toEqual('Custom Sub ID 2')
+        expect(underTest.subIds[0].name).toEqual('name1');
+        expect(underTest.customSubIdValue.nativeElement.value).toEqual('')
+        expect(underTest.customSubIdName.nativeElement.value).toEqual('')
+        expect(underTest.validatorAllCustomSubId).toHaveBeenCalled();
     } );
 
     it( 'Method pushCustomSubId SHOULD do not add new  customSubId WHEN Custom Sub IDs equal or more than than 8(siteSubIdLimit) item', () => {
         // given
+        const name = 'name';
+        const value = 'value';
         underTest.subIds.length = 8;
 
         // when
-        underTest.pushCustomSubId()
+        underTest.pushCustomSubId(name, value)
 
         // then
         expect(underTest.subIds.length).toEqual(8);
         expect(underTest.isMaximumCustomSubID).toEqual(true);
     } );
 
-    it( 'Method popCustomSubId SHOULD delete  customSubId WHEN Custom Sub IDs more than 1 item', () => {
+
+    it('Method popCustomSubId SHOULD remove the item at the specified index from subIds WHEN called', () => {
         // given
-        underTest.subIds.length = 2;
+        underTest.subIds = [{ name: 'Name1', value: 'Value1' }, { name: 'Name2', value: 'Value2' }];
+        const initialLength = underTest.subIds.length;
+        const indexToRemove = 1;
 
         // when
-        underTest.popCustomSubId()
+        underTest.popCustomSubId(indexToRemove);
 
         // then
-        expect(underTest.subIds.length).toEqual(1);
-    } );
+        expect(underTest.subIds.length).toBe(initialLength - 1);
+        expect(underTest.subIds).not.toContain({ name: 'Name2', value: 'Value2' });
+    });
 
-    it( 'Method popCustomSubId SHOULD do not delete  customSubId WHEN Custom Sub ID equal 1 item', () => {
+    it('Method popCustomSubId SHOULD update subIds WHEN an item is removed', () => {
         // given
-        underTest.subIds.length = 1;
+        underTest.subIds = [{ name: 'Name1', value: 'Value1' }, { name: 'Name2', value: 'Value2' }];
+        const indexToRemove = 0;
 
         // when
-        underTest.popCustomSubId()
+        underTest.popCustomSubId(indexToRemove);
 
         // then
-        expect(underTest.subIds.length).toEqual(1);
-    } );
+        expect(underTest.subIds[0]).toEqual({ name: 'Name2', value: 'Value2' });
+    });
 
+    it('Method popCustomSubId SHOULD call validatorAllCustomSubId after removing an item', () => {
+        // given
+        underTest.subIds = [{ name: 'Name1', value: 'Value1' }, { name: 'Name2', value: 'Value2' }];
+        spyOn(underTest, 'validatorAllCustomSubId').and.stub();
+        const indexToRemove = 0;
+
+        // when
+        underTest.popCustomSubId(indexToRemove);
+
+        // then
+        expect(underTest.validatorAllCustomSubId).toHaveBeenCalled();
+    });
+
+    it('Method popCustomSubId SHOULD not remove an item WHEN subIds is empty', () => {
+        // given
+        const initialLength = underTest.subIds.length;
+
+        // when
+        underTest.popCustomSubId(0);
+
+        // then
+        expect(underTest.subIds.length).toBe(initialLength);
+    });
     function initSubIds(): Array<SubId> {
         return Array(
             { "label": "", "name": "name1", "value": "value1" },
