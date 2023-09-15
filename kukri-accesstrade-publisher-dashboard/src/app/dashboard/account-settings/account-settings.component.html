@@ -11,8 +11,8 @@
                                 ({{publisherCurrency}})
                                 <i class="question-mark" data-toggle="tooltip"
                                    title="{{minimumPaymentTooltip | translate : {
-                                   minimumInternalPayment : minimumInternalPayment,
-                                   minimumInternationalPayment : minimumInternationalPayment} }}"></i>
+                                   minimumInternalPayment : minimumInternalPayment | thousandsSeparator,
+                                   minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}"></i>
                             </span>
                             <div>
                                 <div class="inline-process minimum-progress d-flex align-items-center">
