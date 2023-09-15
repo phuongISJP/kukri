@@ -3,7 +3,31 @@
     <div>
         <div class="account-setting-panel">
             <div class="panel-heading" name="account-setting">
-                <h4 class="title">{{"Account Setting" | translate}}</h4>
+                <div class="heading-group d-flex justify-content-between">
+                    <h4 class="title">{{"Account Setting" | translate}}</h4>
+                    <div class="summary-minimum" *ngIf="accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab">
+                        <div>
+                            <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}}
+                                ({{publisherCurrency}})
+                                <i class="question-mark" data-toggle="tooltip"
+                                   title="{{minimumPaymentTooltip | translate : {
+                                   minimumInternalPayment : minimumInternalPayment | thousandsSeparator,
+                                   minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}"></i>
+                            </span>
+                            <div>
+                                <div class="inline-process minimum-progress d-flex align-items-center">
+                                    <div class="text-primary mr5 available-payment" style="font-size: 14px;" *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
+                                    <div class="progress mb0 w100 mr5">
+                                        <div id='progress-bar' class="progress-bar progress-bar-success" [ngClass]="getProgressBarClass()"
+                                             role="progressbar" [style.width.%]="getProcess()" aria-valuenow="getProcess()" aria-valuemin="0" aria-valuemax="100">
+                                        </div>
+                                    </div>
+                                    <div class="text-primary" style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <hr class="single-line">
             </div>
             <ul class="settings-tab panel-heading">
@@ -16,3 +40,4 @@
     </div>
     <router-outlet></router-outlet>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>
