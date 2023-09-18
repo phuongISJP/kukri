@@ -1,124 +1,225 @@
-import { Component } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import {
+    ADDITIONAL_SUB_ID,
+    customSubIdMessage,
+    Item,
+    ItemGroup,
+    LocalizationService, optionalSubIdMessage,
     Postback,
     PostbackParameter,
-    ItemGroup,
-    Item,
-    SubIdGroup,
-    PostbackSubId,
-    SubId
-} from '../../../../shared/models';
-import { SiteService } from '../../../../shared/services';
-import {
+    postbackParameterTypeName,
     postbackParameterTypes,
-    postbackParameterTypeValue
-} from '../../../../shared/constants';
+    PostbackSubId,
+    SiteService
+} from '../../../../shared';
 import { TranslateService } from '@ngx-translate/core';
-import { LocalizationService } from '../../../../shared/services/common/localization.service';
-import { postbackParameterTypeName, customSubIdMessage } from '../../../../shared/constants/account-settings';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { removeError, setControlError } from '../../../../shared/assets/scripts/customized/custom-validate';
+import REQUIRED_ERROR_MESSAGE = ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE;
+import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
+import PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = ADDITIONAL_SUB_ID.PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE;
 
 @Component( {
-    templateUrl: 'update-postback.component.html'
+    templateUrl: 'update-postback.component.html',
+    styleUrls: ['update-postback.component.scss']
 } )
 
-export class UpdatePostbackComponent {
+export class UpdatePostbackComponent implements OnInit {
+    constructor(
+        private router: Router,
+        private route: ActivatedRoute,
+        private siteService: SiteService,
+        private translateService: TranslateService,
+        private localizationService: LocalizationService,
+        private formBuilder: FormBuilder,
+    ) {
+    }
+
+    get basePostbackUrlControl() {
+        return this.editPostbackForm.get( 'basePostbackUrl' ) as FormControl;
+    }
+
+    get customSubIdInputControl() {
+        return this.editPostbackForm.get( 'customSubIdInput' ) as FormGroup;
+    }
+
+    get conversionDataInputControl() {
+        return this.editPostbackForm.get( 'conversionDataInput' ) as FormArray;
+    }
+
+    get utmSubIdInputControl() {
+        return this.editPostbackForm.get( 'utmSubIdInput' ) as FormArray;
+    }
+
+    get targetSubIdInputControl() {
+        return this.editPostbackForm.get( 'targetSubIdInput' ) as FormArray;
+    }
+
+    get optSubIdInputControl() {
+        return this.editPostbackForm.get( 'optSubIdInput' ) as FormArray;
+    }
+
+    get postbackParametersControl() {
+        return this.editPostbackForm.get( 'postbackParameters' ) as FormArray;
+    }
+
+    get postbackEnabledControl() {
+        return this.editPostbackForm.get( 'postbackEnabled' ) as FormControl;
+    }
+
+    get postbackWhenConversionApprovedControl() {
+        return this.editPostbackForm.get( 'postbackWhenConversionApproved' ) as FormControl;
+    }
+
     siteId: number;
     postback: Postback = new Postback();
     postbackUrl: string;
-    postbackParameter: PostbackParameter = new PostbackParameter();
     postbackParameters: PostbackParameter[];
     customSubIdMessage: string;
+    optionSubIdMessage: string = optionalSubIdMessage;
 
-    // Parameter types selector
     parameterTypesForSelector: ItemGroup[] = [];
     selectedParameterType: ItemGroup = new ItemGroup();
-    hasParameterTypeChildren: boolean = false;
-    isParameterTypeFixedSelected: boolean = false;
-    isParameterTypeSubIdDataSelected: boolean = false;
-    isParameterTypeConversionDataSelected: boolean = false;
-    isSubIdCustomSelected: boolean = false;
+    isParameterTypeFixedSelected = false;
 
-    // Conversion data types selector
-    conversionDataTypesForSelector: ItemGroup[] = [];
-    selectedConversionDataType: ItemGroup = new ItemGroup();
-    hasConversionDataTypeChildren: boolean = false;
+    conversionDataTypesForSelector: PostbackParameter[] = [];
+    selectedConversionDataType: PostbackParameter = new PostbackParameter();
 
-    // SubId data selector
-    postbackSubId: PostbackSubId;
-    subIdDataListForSelector: ItemGroup[] = [];
-    utmSubIds: ItemGroup[] = [];
-    targetSubIds: ItemGroup[] = [];
-    optSubIds: ItemGroup[] = [];
-    selectedSubIdData: ItemGroup = new ItemGroup();
-    hasSubIdDataChildren: boolean = false;
+    utmSubIds: PostbackParameter[] = [];
+    targetSubIds: PostbackParameter[] = [];
+    optSubIds: PostbackParameter[] = [];
+    tempParameters: PostbackParameter[] = [];
+    isEditing = false;
 
-    isLoading: boolean = false;
-    isFailed: boolean = false;
-
-    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService, private translateService: TranslateService, private localizationService: LocalizationService ) {
-    }
+    isLoading = false;
+    isFailed = false;
+    editPostbackForm: FormGroup;
+    protected readonly postbackParameterTypeName = postbackParameterTypeName;
+    protected readonly REQUIRED_ERROR_MESSAGE = REQUIRED_ERROR_MESSAGE;
+    protected readonly JSON = JSON;
+    protected readonly CHARACTER_ERROR_MESSAGE = CHARACTER_ERROR_MESSAGE;
+    protected readonly PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE;
 
     ngOnInit() {
         this.isLoading = true;
-
-        this.route.params.subscribe( params => {
-            this.siteId = parseInt( params['siteId'] );
-            this.customSubIdMessage = customSubIdMessage;
-
-            this.siteService.listPostbackConversionDataTypes()
-                .flatMap( ( postbackConversionDataTypes: Item[] ) => {
-                    // Conversion data types selector
-                    for ( let conversionDataType of postbackConversionDataTypes ) {
-                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.value.toString(), conversionDataType.value);
-                        this.conversionDataTypesForSelector.push( conversionDataTypeForSelector );
-                    }
-                    this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
-
-                    // Parameter types selector
-                    for ( let parameterType of postbackParameterTypes ) {
-                        let parameterTypeForSelector = new ItemGroup( parameterType.name, parameterType.value );
-                        this.parameterTypesForSelector.push( parameterTypeForSelector );
-                    }
-                    this.selectedParameterType = this.parameterTypesForSelector[0];
-                    this.isParameterTypeFixedSelected = true;
-
-                    return this.siteService.listPostbackSubIds();
-                } )
-                .flatMap( ( postbackSubId: PostbackSubId ) => {
-                    for ( let subId of postbackSubId.utmSubIds ) {
-                        this.utmSubIds.push( new ItemGroup( subId, subId ) );
-                    }
-
-                    for ( let subId of postbackSubId.targetSubIds ) {
-                        this.targetSubIds.push( new ItemGroup( subId, subId ) );
-                    }
-
-                    for ( let subId of postbackSubId.optSubIds ) {
-                        this.optSubIds.push( new ItemGroup( subId, subId ) );
-                    }
-                    this.sortPostbackParameterSelector();
-
-                    return this.siteService.getPostback( this.siteId );
-                } )
-                .subscribe( ( postback: Postback ) => {
-                        this.postback = postback;
-                        this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
-                        this.isLoading = false;
-                        this.updatePostbackOnLanguageChange();
-                        this.updatePostbackParameter();
-                    },
-                    error => {
-                        this.isFailed = true;
-                        this.isLoading = false;
-                    } );
+        this.initForm();
+        this.route.params.subscribe( params => this.handlePostback( params ) );
+        this.basePostbackUrlControl.valueChanges.subscribe( value => {
+            this.postback.basePostbackUrl = value;
+            this.generatePostbackUrl();
         } );
+        this.postbackParametersControl.valueChanges.subscribe( value => this.handlePostbackParametersWhenChanges( value ) );
+        this.updatePostbackOnLanguageChange();
+    }
+
+    handlePostbackParametersWhenChanges( value: PostbackParameter[] ) {
+        this.checkDuplicate( value );
+        this.generatePostbackUrl();
+    }
+
+    isValueChange( i: number ) {
+        if ( i > -1 ) {
+            return this.postbackParametersControl.at( i ).value.name !== this.tempParameters[i].name
+                || this.postbackParametersControl.at( i ).value.value !== this.tempParameters[i].value;
+        }
+    }
+
+    checkDuplicate( value ) {
+        const control = this.postbackParametersControl;
+        value.forEach( ( item, index ) => {
+            if ( item.name ) {
+                const duplicate = value.filter( ( item2, index2 ) => {
+                    return item.name === item2.name && index !== index2;
+                } );
+                if ( duplicate.length > 0 ) {
+                    setControlError( control.at( index ).get( 'name' ), 'duplicate' );
+                } else {
+                    removeError( control.at( index ).get( 'name' ), 'duplicate' );
+                }
+            }
+        } );
+    }
+
+    initForm() {
+        this.editPostbackForm = this.formBuilder.group( {
+            basePostbackUrl: new FormControl( this.postback.basePostbackUrl, Validators.required ),
+            conversionDataInput: this.formBuilder.array( [] ),
+            utmSubIdInput: this.formBuilder.array( [] ),
+            targetSubIdInput: this.formBuilder.array( [] ),
+            optSubIdInput: this.formBuilder.array( [] ),
+            customSubIdInput: this.formBuilder.group( {
+                value: new FormControl(),
+                name: new FormControl(),
+            } ),
+            postbackParameters: this.formBuilder.array( [] ),
+            postbackWhenConversionApproved: new FormControl( false ),
+            postbackEnabled: new FormControl( false ),
+        } );
+    }
+
+    handlePostback( params: Params ) {
+        this.siteId = parseInt( params.siteId );
+        this.customSubIdMessage = customSubIdMessage;
+
+        this.siteService.listPostbackConversionDataTypes()
+            .flatMap( ( postbackConversionDataTypes: Item[] ) => {
+                for ( const conversionDataType of postbackConversionDataTypes ) {
+                    const conversionDataTypeForSelector =
+                        new PostbackParameter(
+                            postbackParameterTypeName.conversionData,
+                            conversionDataType.value.toString(),
+                            conversionDataType.value.toString() );
+                    this.conversionDataTypesForSelector.push( conversionDataTypeForSelector );
+                }
+                this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
+
+                for ( const parameterType of postbackParameterTypes ) {
+                    const parameterTypeForSelector = new ItemGroup( parameterType.name, parameterType.value );
+                    this.parameterTypesForSelector.push( parameterTypeForSelector );
+                }
+                this.selectedParameterType = this.parameterTypesForSelector[0];
+                this.isParameterTypeFixedSelected = true;
+
+                return this.siteService.listPostbackSubIds();
+            } )
+            .flatMap( ( postbackSubId: PostbackSubId ) => {
+                for ( const subId of postbackSubId.utmSubIds ) {
+                    this.utmSubIds.push( new PostbackParameter( postbackParameterTypeName.utm, subId, subId ) );
+                }
+
+                for ( const subId of postbackSubId.targetSubIds ) {
+                    this.targetSubIds.push( new PostbackParameter( postbackParameterTypeName.target, subId, subId ) );
+                }
+
+                for ( const subId of postbackSubId.optSubIds ) {
+                    this.optSubIds.push( new PostbackParameter( postbackParameterTypeName.opt, subId, subId ) );
+                }
+                this.sortPostbackParameterSelector();
+
+                return this.siteService.getPostback( this.siteId );
+            } )
+            .subscribe( ( postback: Postback ) => {
+                    this.postback = postback;
+                    this.postbackUrl = this.siteService.generatePostbackUrl(
+                        this.postback.postbackParameters,
+                        this.postback.basePostbackUrl
+                    );
+                    this.isLoading = false;
+                    this.basePostbackUrlControl.setValue( this.postback.basePostbackUrl );
+                    this.updatePostbackParameter();
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                } );
     }
 
     update() {
         this.isLoading = true;
         this.isFailed = false;
 
+        this.preparePostback();
         this.siteService.updatePostback( this.siteId, this.postback ).subscribe(
             ( isUpdated: boolean ) => {
                 if ( isUpdated ) {
@@ -135,192 +236,188 @@ export class UpdatePostbackComponent {
         );
     }
 
-    upsertPostbackParameter(): void {
-        // update
-        for ( let i: number = 0; i < this.postback.postbackParameters.length; i++ ) {
-            if ( this.postback.postbackParameters[i].name == this.postbackParameter.name ) {
-                this.postback.postbackParameters[i].value = this.postbackParameter.value;
-                this.postback.postbackParameters[i].type = this.selectedParameterType.name;
-                this.generatePostbackUrl();
-                this.resetParameterInput();
-
-                return;
-            }
+    preparePostback() {
+        if ( JSON.stringify( this.postbackParametersControl.value ) === JSON.stringify( this.tempParameters ) ) {
+            this.postbackParameters = this.postbackParametersControl.value.map( ( postbackParameter: PostbackParameter ) => {
+                return new PostbackParameter( postbackParameter.type, postbackParameter.name, postbackParameter.value );
+            } );
+            this.postback.postbackParameters = this.postbackParameters;
+            this.postback.basePostbackUrl = this.basePostbackUrlControl.value;
+            this.postback.postbackEnabled = this.postbackEnabledControl.value;
+            this.postback.postbackWhenConversionApproved = this.postbackWhenConversionApprovedControl.value;
+            this.isEditing = false;
+        } else {
+            this.isEditing = true;
         }
-
-        // insert
-        let parameter = new PostbackParameter(
-            this.selectedParameterType.name,
-            this.postbackParameter.name,
-            this.postbackParameter.value );
-        this.postback.postbackParameters.push( parameter );
-        this.generatePostbackUrl();
-        this.resetParameterInput();
-        this.updatePostbackParameter();
-
-    }
-
-    deletePostbackParameter( parameterName: string ): void {
-        for ( let i: number = 0; i < this.postback.postbackParameters.length; i++ ) {
-            if ( this.postback.postbackParameters[i].name == parameterName ) {
-                this.postback.postbackParameters.splice( i, 1 );
-
-                break;
-            }
-        }
-
-        this.generatePostbackUrl();
-        this.updatePostbackParameter();
-    }
-
-    onPostbackParameterTypeChanged( selectedParameterType: ItemGroup ): void {
-        this.selectedParameterType = selectedParameterType;
-
-        switch ( this.selectedParameterType.name ) {
-            case postbackParameterTypeName.utm:
-                this.selectedSubIdData = this.utmSubIds[0];
-                this.postbackParameter.value = this.selectedSubIdData.value.toString();
-                this.isParameterTypeFixedSelected = false;
-                this.isParameterTypeSubIdDataSelected = true;
-                this.isParameterTypeConversionDataSelected = false;
-                this.isSubIdCustomSelected = false;
-                this.subIdDataListForSelector = this.utmSubIds;
-                break;
-            case postbackParameterTypeName.target:
-                this.selectedSubIdData = this.targetSubIds[0];
-                this.postbackParameter.value = this.selectedSubIdData.value.toString();
-                this.isParameterTypeFixedSelected = false;
-                this.isParameterTypeSubIdDataSelected = true;
-                this.isParameterTypeConversionDataSelected = false;
-                this.isSubIdCustomSelected = false;
-                this.subIdDataListForSelector = this.targetSubIds;
-                break;
-            case postbackParameterTypeName.opt:
-                this.selectedSubIdData = this.optSubIds[0];
-                this.postbackParameter.value = this.selectedSubIdData.value.toString();
-                this.isParameterTypeFixedSelected = false;
-                this.isParameterTypeSubIdDataSelected = true;
-                this.isParameterTypeConversionDataSelected = false;
-                this.isSubIdCustomSelected = false;
-                this.subIdDataListForSelector = this.optSubIds;
-                break;
-            case postbackParameterTypeName.custom:
-                this.isParameterTypeFixedSelected = false;
-                this.isParameterTypeSubIdDataSelected = false;
-                this.isParameterTypeConversionDataSelected = false;
-                this.isSubIdCustomSelected = true;
-                this.subIdDataListForSelector = this.optSubIds;
-                break;
-            case postbackParameterTypeName.conversionData:
-                this.postbackParameter.value = this.selectedConversionDataType.value.toString();
-                this.isParameterTypeFixedSelected = false;
-                this.isParameterTypeSubIdDataSelected = false;
-                this.isParameterTypeConversionDataSelected = true;
-                this.isSubIdCustomSelected = false;
-                break;
-            default:
-                this.postbackParameter.value = '';
-                this.isParameterTypeFixedSelected = true;
-                this.isParameterTypeSubIdDataSelected = false;
-                this.isParameterTypeConversionDataSelected = false;
-                this.isSubIdCustomSelected = false;
-                break;
-        }
-    }
-
-    onPostbackSubIdDataChanged( selectedSubIdData: ItemGroup ): void {
-        this.selectedSubIdData = selectedSubIdData;
-        this.postbackParameter.value = this.selectedSubIdData.value.toString();
-    }
-
-    onPostbackConversionDataTypeChanged( selectedConversionDataType: ItemGroup ): void {
-        this.selectedConversionDataType = selectedConversionDataType;
-        this.postbackParameter.value = this.selectedConversionDataType.value.toString();
     }
 
     generatePostbackUrl(): void {
-        this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
+        this.postbackUrl = this.siteService.generatePostbackUrl( this.postbackParametersControl.value, this.basePostbackUrlControl.value );
     }
 
     updatePostbackOnLanguageChange() {
         this.translateService.onLangChange.subscribe( () => {
             this.generatePostbackUrl();
-            this.updatePostbackParameter();
             this.sortPostbackParameterSelector();
         } );
     }
 
-    resetParameterInput(): void {
-        this.postbackParameter.name = '';
-
-        switch ( this.selectedParameterType.value ) {
-            case postbackParameterTypeValue.subIdData:
-                this.selectedSubIdData = this.subIdDataListForSelector[0];
-                this.postbackParameter.value = this.selectedSubIdData.name;
-                break;
-            case postbackParameterTypeValue.conversionData:
-                this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
-                this.postbackParameter.value = this.selectedConversionDataType.name;
-                break;
-            default:
-                this.postbackParameter.value = '';
-                break;
-        }
-    }
-
     updatePostbackParameter() {
-        this.postbackParameters = [];
-        let index: number = 0;
-        for ( let parameter of this.postback.postbackParameters ) {
-            this.postbackParameters[index] = Object.assign( {}, parameter );
-            if ( parameter.type != postbackParameterTypeName.fixed ) {
-                this.postbackParameters[index].value = this.localizationService.localize( parameter.value );
+        this.postbackParameters = this.postback.postbackParameters;
+        this.sortingParametersByType( this.postbackParameters );
+        this.postbackEnabledControl.setValue( this.postback.postbackEnabled );
+        this.postbackWhenConversionApprovedControl.setValue( this.postback.postbackWhenConversionApproved );
+        const formBuilder = this.formBuilder;
+
+        this.postbackParameters.forEach( ( parameter ) => {
+            this.postbackParametersControl.push( formBuilder.group( {
+                type: new FormControl( parameter.type ),
+                name: new FormControl( parameter.name, Validators.required ),
+                value: new FormControl( parameter.value, Validators.required )
+            } ) );
+        } );
+        this.tempParameters = this.postbackParametersControl.value;
+        const addParameterToInputControl = ( parameter, inputControlArray ) => {
+            inputControlArray.push( formBuilder.group( {
+                type: new FormControl( parameter.type ),
+                name: new FormControl( '' ),
+                value: new FormControl( parameter.name ),
+            } ) );
+        };
+
+        [this.optSubIds, this.targetSubIds, this.utmSubIds].forEach( ( parameters, index ) => {
+            parameters.forEach( ( parameter ) => {
+                addParameterToInputControl( parameter, [
+                    this.optSubIdInputControl,
+                    this.targetSubIdInputControl,
+                    this.utmSubIdInputControl][index] );
+            } );
+        } );
+
+        this.conversionDataTypesForSelector.forEach( ( parameter ) => {
+            this.conversionDataInputControl.push( formBuilder.group( {
+                name: new FormControl( '' ),
+                value: new FormControl( parameter.name ),
+                type: postbackParameterTypeName.conversionData
+            } ) );
+        } );
+        setTimeout( () => {
+            this.groupParametersByType();
+        }, 0 );
+    }
+
+    groupParametersByType() {
+        Object.values( postbackParameterTypeName ).forEach( ( type ) => {
+            const elements = document.querySelectorAll( `[id^="${ type }"]` );
+            if ( elements.length > 0 ) {
+                for ( let i = 1; i < elements.length; i++ ) {
+                    elements[i].classList.add( 'hidden' );
+                }
+                elements[0].classList.remove( 'hidden' );
             }
-            this.postbackParameters[index].type = this.localizationService.localize( parameter.type );
-            index++;
-        }
+        } );
     }
 
-    translatePostbackParameter( parameters: ItemGroup[] ) {
-        let index = 0;
-        for ( let parameter of parameters ) {
-            let newParameter = Object.create( parameter );
-            parameters[ index ].name = this.localizationService.localize( newParameter.value.toString() );
-            index++;
-        }
+    sortingParametersByType( parameters: PostbackParameter[] ) {
+        const order = {
+            [postbackParameterTypeName.conversionData]: 1,
+            [postbackParameterTypeName.utm]: 2,
+            [postbackParameterTypeName.target]: 3,
+            [postbackParameterTypeName.opt]: 4,
+            [postbackParameterTypeName.custom]: 5,
+        };
+
+        parameters.sort( ( a, b ) => {
+            const typeA = a.type.toUpperCase();
+            const typeB = b.type.toUpperCase();
+            const orderA = order[typeA] || Number.MAX_SAFE_INTEGER;
+            const orderB = order[typeB] || Number.MAX_SAFE_INTEGER;
+
+            return orderA - orderB || typeA.localeCompare( typeB );
+        } );
     }
 
-    translatePostbackParameterSelectorName() {
-        this.translatePostbackParameter( this.conversionDataTypesForSelector );
-        this.translatePostbackParameter( this.utmSubIds );
-        this.translatePostbackParameter( this.targetSubIds );
-        this.translatePostbackParameter( this.optSubIds );
+    addCustomSubId(): void {
+        const subId = this.customSubIdInputControl.value;
+        this.addSubIdToControls(subId, postbackParameterTypeName.fixed);
+        this.customSubIdInputControl.reset();
     }
 
-    sortCore: any = function(itemGroupA: ItemGroup, itemGroupB: ItemGroup) {
-        let nameA: string = itemGroupA.name.toUpperCase();
-        let nameB: string = itemGroupB.name.toUpperCase();
-        if (nameA < nameB) {
-            return -1;
-        }
-        if (nameA > nameB) {
-            return 1;
-        }
-        return 0;
-    };
+    addSubId(index: number, inputControl: FormArray, ): void {
+        const subId = inputControl.at(index).value;
+        this.addSubIdToControls(subId, subId.type);
+        inputControl.at(index).patchValue({ name: '' });
+        inputControl.at(index).markAsPristine();
+    }
+
+    addSubIdToControls(subId: any, type: string): void {
+        const newSubIdGroup = this.formBuilder.group({
+            type: new FormControl(type),
+            name: new FormControl(subId.name, Validators.required),
+            value: new FormControl(subId.value, Validators.required),
+        });
+
+        this.postbackParametersControl.push(newSubIdGroup);
+        this.tempParameters.push({
+            type,
+            name: subId.name,
+            value: subId.value,
+        });
+
+        const postbackParameter = this.postbackParametersControl.value;
+        this.sortingParametersByType(postbackParameter);
+        this.postbackParametersControl.setValue(postbackParameter);
+
+        this.sortingParametersByType(this.tempParameters);
+
+        setTimeout(() => {
+            this.groupParametersByType();
+            this.postbackParametersControl.updateValueAndValidity();
+        }, 0);
+    }
+
+    removeSubId( index: number, controlArray: FormArray ) {
+        controlArray.removeAt( index );
+        this.tempParameters.splice( index, 1 );
+        setTimeout( () => {
+            this.groupParametersByType();
+        }, 0 );
+    }
+
+    translatePostbackParameter( parameters: PostbackParameter[] ) {
+        parameters.forEach( ( parameter, index ) => {
+            const newParameter = Object.create( parameter );
+            parameters[index].name = this.localizationService.localize( newParameter.value.toString() );
+        } );
+    }
+
+    sortCore = ( a: PostbackParameter, b: PostbackParameter ) => a.name.toUpperCase().localeCompare( b.name.toUpperCase() );
 
     sortPostbackParameterSelector() {
-        this.translatePostbackParameterSelectorName();
         this.conversionDataTypesForSelector.sort( this.sortCore );
         this.utmSubIds.sort( this.sortCore );
         this.targetSubIds.sort( this.sortCore );
         this.optSubIds.sort( this.sortWithEmbeddedNumber );
     }
 
-    sortWithEmbeddedNumber: any = function( itemGroupA: ItemGroup, itemGroupB: ItemGroup ) {
-        let nameA: string = itemGroupA.name.toUpperCase();
-        let nameB: string = itemGroupB.name.toUpperCase();
-        return (nameA.localeCompare( nameB, undefined, { numeric: true } ) );
+    sortWithEmbeddedNumber = ( a: PostbackParameter, b: PostbackParameter ) => {
+        const nameA = a.name.toUpperCase();
+        const nameB = b.name.toUpperCase();
+        return (nameA.localeCompare( nameB, undefined, { numeric: true } ));
     }
 
+    postbackEnabled( status: boolean ) {
+        this.editPostbackForm.get( 'postbackEnabled' ).patchValue( status );
+        this.postback.postbackEnabled = status;
+    }
+
+    confirmChange( i: number ) {
+        this.tempParameters[i] = this.postbackParametersControl.at( i ).value;
+        this.postbackParametersControl.at( i ).markAsPristine();
+    }
+
+    undoChange( i: number ) {
+        this.postbackParametersControl.at( i ).setValue( this.tempParameters[i] );
+        this.postbackParametersControl.at( i ).markAsPristine();
+    }
 }
