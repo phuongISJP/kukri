@@ -7,8 +7,8 @@ import {
     BankAccountService,
     bankAccountTypes,
     Currency,
-    CurrencyService,
-    ImageFileModel,
+    CurrencyService, DEFAULT_IMAGE, domesticsBankCode,
+    ImageFileModel, Item,
     ItemGroup,
     LocalizationService,
     otherBank
@@ -16,7 +16,8 @@ import {
 import {env} from '../../../../../environments/environment';
 
 @Component( {
-    templateUrl: 'update-bank-account.component.html'
+    templateUrl: 'update-bank-account.component.html',
+    styleUrls: ['update-bank-account.component.scss']
 } )
 
 export class UpdateBankAccountComponent {
@@ -29,7 +30,9 @@ export class UpdateBankAccountComponent {
     selectedCurrency: ItemGroup = new ItemGroup( " ", undefined );
 
     bankAccountTypes: ItemGroup[] = bankAccountTypes;
+    domesticBankCodes: ItemGroup[] = domesticsBankCode;
     selectedBankAccountType: ItemGroup = new ItemGroup( " ", undefined );
+    selectedDomesticBankCode: ItemGroup = domesticsBankCode[0];
     bankPassbookImage: ImageFileModel = new ImageFileModel;
     env = env;
 
@@ -38,6 +41,12 @@ export class UpdateBankAccountComponent {
     isOtherBank: boolean = false;
 
     accountTabPath = AccountTabPath;
+    defaultBankPassbookImage = DEFAULT_IMAGE;
+    hasBankAccountTypeChildren: boolean = false;
+    hasDomesticBankCode: boolean = false;
+    notFoundText: string = this.localizationService.localize( 'Not found bank name' );
+    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? this.localizationService.localize( 'Account number' ) : this.localizationService.localize( 'Account number (or IBAN)' );
+    readonly DOMESTIC_CODE_MAX_LENGTH = 4;
 
     constructor( private router: Router, private bankAccountService: BankAccountService,
         private currencyService: CurrencyService,
@@ -45,7 +54,6 @@ export class UpdateBankAccountComponent {
 
     ngOnInit() {
         this.isLoading = true;
-
         forkJoin( [
         this.bankAccountService.listBank(),
         this.currencyService.getAvailableCurrencies()] ).subscribe( data => {
@@ -82,7 +90,7 @@ export class UpdateBankAccountComponent {
         } );
     }
 
-    onBankChanged( selectedBank: ItemGroup ) {
+    onBankChanged( selectedBank: any ) {
         this.selectedBank = selectedBank;
         this.checkOtherBank();
     }
@@ -146,5 +154,13 @@ export class UpdateBankAccountComponent {
             };
             reader.readAsDataURL( event.target.files[0] );
         }
+    }
+
+    cancel() {
+        this.router.navigate( [this.accountTabPath.bankAccount] );
+    }
+
+    onDomesticBankCodeChanged(event: Item) {
+        this.hasDomesticBankCode = event.value !== 0;
     }
 }

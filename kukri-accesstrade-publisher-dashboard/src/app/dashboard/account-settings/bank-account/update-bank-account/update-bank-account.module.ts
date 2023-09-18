@@ -5,6 +5,7 @@ import { BaseModule } from '../../../../shared/modules';
 
 import { SingleSelectorModule, MultiSelectorModule} from '../../../../shared/modules';
 import { UpdateBankAccountComponent } from './update-bank-account.component';
+import {NgSelectModule} from "@ng-select/ng-select";
 
 @NgModule( {
     imports: [
@@ -12,7 +13,8 @@ import { UpdateBankAccountComponent } from './update-bank-account.component';
         FormsModule,
         CustomFormsModule,
         SingleSelectorModule,
-        MultiSelectorModule
+        MultiSelectorModule,
+        NgSelectModule,
     ],
     declarations: [UpdateBankAccountComponent],
     exports: [UpdateBankAccountComponent]

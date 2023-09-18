@@ -6,6 +6,8 @@ import { PublisherAccountRoutes } from './publisher-account/publisher-account.ro
 import {BasePropertyRoutes} from './sites/base-property/base-property.routes';
 import {PropertyListComponent} from "./sites/property-list/property-list.component";
 import {CreatePropertyComponent} from "./sites/create-property/create-property.component";
+import {ShowBankAccountComponent} from "./bank-account/show-bank-account/show-bank-account.component";
+import {UpdateBankAccountComponent} from "./bank-account/update-bank-account/update-bank-account.component";
 
 export const AccountSettingsRoutes: Routes = [
     {

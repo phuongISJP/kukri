@@ -26,6 +26,7 @@ import {
 
 export class AccountSettingsComponent implements OnInit {
     accountSettingsTabs: ItemTab[] = AccountSettingsTabs;
+    notice: string = 'Fill in your bank account details to ensure prompt payments.';
 
     constructor(
         protected translate: TranslateService,
@@ -76,6 +77,8 @@ export class AccountSettingsComponent implements OnInit {
         this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab = currentUrl.indexOf('bank-account') > -1;
         this.accountSettingsTabs[PROPERTIES_TAB_INDEX].isCurrentTab = currentUrl.indexOf('properties') > -1;
     }
+
+    protected readonly BANK_ACCOUNT_TAB_INDEX = BANK_ACCOUNT_TAB_INDEX;
 }
 
 

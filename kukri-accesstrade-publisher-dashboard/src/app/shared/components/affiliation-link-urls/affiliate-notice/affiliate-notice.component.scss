@@ -34,6 +34,19 @@
   opacity: 0.2;
 }
 
+.warning {
+  color: #785F33;
+  background: #F5F0C6;
+  border-color: #F4EABE;
+  .close-icon {
+    color: #785F33;
+  }
+}
+
+.z0 {
+  z-index: 0;
+}
+
 .notice-hidden {
     display: none;
 }

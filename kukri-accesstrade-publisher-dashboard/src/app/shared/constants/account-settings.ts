@@ -130,7 +130,14 @@ export const bankAccountTypes: ItemGroup[] = [
     new ItemGroup("CURRENT", 1),
     new ItemGroup("SAVINGS", 2)
 ];
-
+export const domesticsBankCode: ItemGroup[] = [
+    new ItemGroup("None", 0),
+    new ItemGroup("ABA", 1),
+    new ItemGroup("BLZ", 2),
+    new ItemGroup("BSB", 3),
+    new ItemGroup("IFSC", 4),
+    new ItemGroup("Sort Code", 5),
+];
 /**
  * PUBLISHER ACCOUNT TYPE
  */

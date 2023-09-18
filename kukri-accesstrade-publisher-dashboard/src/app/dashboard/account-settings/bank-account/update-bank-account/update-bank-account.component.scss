@@ -1,0 +1,33 @@
+.left-border {
+  border-left: solid 1px #E0E0E0;
+  @media screen and (max-width: 991px) {
+    border-left: none;
+  }
+}
+
+.upload-img-btn {
+  border: 1px solid #E0E0E0;
+  background: white;
+  border-radius: 2px;
+  display: flex;
+  padding: 4px 10px;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.padding-mobile {
+  margin-bottom: 30px;
+  @media screen and (max-width: 991px) {
+    padding: 0!important;
+  }
+}
+
+.control-label {
+  font-weight: 500;
+}
+
+::ng-deep .modern-style {
+  display: flex;
+  justify-content: left;
+}
