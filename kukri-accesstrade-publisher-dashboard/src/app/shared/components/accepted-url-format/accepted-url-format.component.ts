@@ -1,5 +1,5 @@
 
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
 import { AcceptedUrl } from '../../models';
 
 @Component( {
@@ -42,6 +42,16 @@ export class AcceptedUrlFormatComponent {
     };
 
     constructor() {
+    }
+
+    @HostListener( 'document:click', ['$event'] )
+    clickOutsidePopup( event ) {
+        const element = document.getElementById( 'acceptUrlsModal' );
+        if ( event.target !== element ) {
+            return;
+        } else {
+            this.closeAcceptedUrlFormat.emit( );
+        }
     }
 
     onCopy( isCopied: boolean, copiedLink: string ) {

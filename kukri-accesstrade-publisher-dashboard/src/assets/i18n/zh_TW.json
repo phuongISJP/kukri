@@ -214,6 +214,13 @@
   "Status": "狀態",
   "Tracking setting": "追蹤設定",
   "Sub IDs": "追蹤標籤",
+  "Tracking URL": "追蹤鏈接URL",
+  "Click Ref" : "Click Ref",
+  "Sub 1": "Sub 1",
+  "Sub 2": "Sub 2",
+  "Sub 3": "Sub 3",
+  "Sub 4": "Sub 4",
+  "Sub 5": "Sub 5",
   "Postback": "Postback",
   "New Site": "新增網站",
   "Confirmation": "確認",
@@ -233,7 +240,7 @@
   "Back": "返回", 
 
   "__UPDATE POST BACK__": "update-postback.component.html",
-  "FIXED": "固定字串",
+  "FIXED": "Customize",
   "CONVERSION_DATA": "交易紀錄",
   "CONVERSION_PARAMTERS": "追蹤標籤",
   "BANNER_ID": "素材ID",
@@ -265,6 +272,7 @@
 
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "追蹤標籤設定",
+  "Tracking URL Setting": "追蹤鏈接URL設置",
   "Failed to show Sub IDs.": "無法查看追蹤標籤",
   "Affiliate Link Preview": "預覽推廣網址",
 
