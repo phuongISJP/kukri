@@ -59,7 +59,7 @@ export class PaymentsComponent implements OnInit {
     monthRangePicker: any;
     publisherCurrency: string;
     paymentMinimumAmount: number;
-    availablePayment: number = 50000;
+    availablePayment: number = 0;
     paymentSummary: PaymentSummary;
     paymentProcessSummary: PaymentProcessSummary;
 
@@ -378,27 +378,22 @@ export class PaymentsComponent implements OnInit {
     setMinimumPaymentTooltip(currency: string): void {
         switch (currency) {
             case UserCurrencies.IDR:
-                this.minimumInternalPayment = MinimumPayment.ID;
                 this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
                 break;
             case UserCurrencies.SGD:
-                this.minimumInternalPayment = MinimumPayment.SG;
                 this.minimumInternationalPayment = MinimumPayment.SG_INTERNATIONAL;
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_SG;
                 break;
             case UserCurrencies.MYR:
-                this.minimumInternalPayment = MinimumPayment.MY;
                 this.minimumInternationalPayment = MinimumPayment.MY_INTERNATIONAL;
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_MY;
                 break;
             case UserCurrencies.THB:
-                this.minimumInternalPayment = MinimumPayment.TH;
                 this.minimumInternationalPayment = MinimumPayment.TH_INTERNATIONAL;
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_TH;
                 break;
             default:
-                this.minimumInternalPayment = MinimumPayment.ID;
                 this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
