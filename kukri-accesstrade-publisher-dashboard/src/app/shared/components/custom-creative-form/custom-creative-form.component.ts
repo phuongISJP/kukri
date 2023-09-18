@@ -40,7 +40,7 @@ import {CampaignAcceptLinkRule} from '../../models/campaigns/creatives/campaign-
 import {LANDING_AND_IMAGE_URL, LANDING_URLS_PLACEHOLDER_DEFAULT} from '../../constants/custom-creative/custom-creative';
 import {Subscription} from 'rxjs/Subscription';
 import * as moment from "moment";
-import {BehaviorSubject} from "rxjs";
+import {BehaviorSubject, Subject} from "rxjs";
 @Component( {
     selector: 'custom-creative-form',
     templateUrl: './custom-creative-form.component.html',
@@ -71,7 +71,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
     isCustomSubIdTabValid = true;
     isVisibleAcceptedUrlFormat = false;
     isMaximumOptSubID: boolean;
-    isMaximumCustomSubID: boolean;
+    isMaximumCustomSubID : boolean;
     subIdTabSelected = 0;
     subIds: SubId[] = [];
     defaultSubId: SubId[] = [];
@@ -553,8 +553,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
             this.opts[index].value = value;
             this.optionSubIdInput.nativeElement.value = '';
             this.isOptSubIdTabValid = this.validatorAllAdditionalSubIdsBy( this.opts );
-        } else {
-            this.isMaximumOptSubID = !this.isMaximumOptSubID;
         }
     }
 
@@ -575,8 +573,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
             this.customSubIdValue.nativeElement.value = '';
             this.customSubIdName.nativeElement.value = '';
             this.isCustomSubIdTabValid = this.validatorAllCustomSubId();
-        }else {
-            this.isMaximumCustomSubID = !this.isMaximumCustomSubID;
         }
     }
     popCustomSubId(i: number) {

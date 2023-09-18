@@ -16,7 +16,6 @@ import {
     Item,
     ItemGroup,
     MomentService,
-    reportColumnType,
     SiteService,
     SubId,
     SubIdGroup
@@ -31,7 +30,6 @@ import {ElementRef} from "@angular/core";
 class MockCreativeService {
 
     currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>(null);
-    currentPageCustomCreatives$: Observable<CustomCreativeData> = this.currentPageCustomCreatives.asObservable();
 
     listCustomCreatives(siteId: number, campaignId: number, conditions: any): Observable<any> {
         return null;
@@ -911,7 +909,6 @@ describe("CustomCreativeFormComponent Test", () => {
 
         // then
         expect(underTest.subIds.length).toEqual(8);
-        expect(underTest.isMaximumCustomSubID).toEqual(true);
     } );
 
 
