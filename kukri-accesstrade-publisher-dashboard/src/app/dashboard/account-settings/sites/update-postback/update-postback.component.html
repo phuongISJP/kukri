@@ -5,7 +5,7 @@
         </div>
         <div class="panel-body">
             <hr>
-            <form [formGroup]="editPostbackForm" class="postback-content" (ngSubmit)="update($event)">
+            <form [formGroup]="editPostbackForm" (keydown.enter)="$event.preventDefault()" class="postback-content" (ngSubmit)="update()">
                 <div class="main-group">
                     <div class="col-md-6 col-xs-12 left-group">
                         <div *ngIf="isFailed"
@@ -268,3 +268,4 @@
         </div>
     </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

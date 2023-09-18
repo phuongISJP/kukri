@@ -7,7 +7,6 @@ import {
 } from '../../../../../app/dashboard/account-settings/sites/update-postback/update-postback.component';
 import {FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {TranslateService} from '@ngx-translate/core';
-import createSpyObj = jasmine.createSpyObj;
 
 class MockRouter {
     navigate(): void {
@@ -127,21 +126,18 @@ describe( 'UpdatePostbackComponent Test', () => {
 
     it( 'Method update SHOULD set isLoading to true and call preparePostback', () => {
         // given
-        const mockEvent = { preventDefault: jasmine.createSpy( 'preventDefault' ) };
         spyOn( underTest, 'preparePostback' );
 
         // when
-        underTest.update(mockEvent);
+        underTest.update();
 
         // then
-        expect( mockEvent.preventDefault ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( true );
         expect( underTest.preparePostback ).toHaveBeenCalled();
     } );
 
     it( 'Method update SHOULD navigate to the correct route WHEN postback is updated', fakeAsync( () => {
         // given
-        const mockEvent = { preventDefault: jasmine.createSpy( 'preventDefault' ) };
         underTest.siteId = 123;
         underTest.isLoading = true;
         underTest.editPostbackForm = formGroup;
@@ -159,11 +155,10 @@ describe( 'UpdatePostbackComponent Test', () => {
         spyOn( mockSiteService, 'updatePostback' ).and.returnValue( of( true ) );
 
         // when
-        underTest.update(mockEvent);
+        underTest.update();
         tick();
 
         // then
-        expect( mockEvent.preventDefault ).toHaveBeenCalled();
         expect( mockSiteService.updatePostback ).toHaveBeenCalledWith( 123, underTest.postback );
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account-settings/sites/postback/show', 123] );
     } ) );

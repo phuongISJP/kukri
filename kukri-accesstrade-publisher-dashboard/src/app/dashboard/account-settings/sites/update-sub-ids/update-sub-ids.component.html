@@ -5,7 +5,7 @@
         </div>
         <div class="panel-body">
             <hr>
-            <form [formGroup]="editTrackingUrlForm" class="form-horizontal" (ngSubmit)="update()">
+            <form [formGroup]="editTrackingUrlForm" (keydown.enter)="$event.preventDefault()" class="form-horizontal" (ngSubmit)="update()">
                 <div class="row">
                     <div class="form-group d-flex flex-column align-items-start">
                         <label class="ml20 mb15 text-left control-label">{{"Affiliate Link Preview" | translate}}</label>
@@ -104,3 +104,4 @@
         </div>
     </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>
