@@ -1467,3 +1467,17 @@ p .pr5 {
 .cursor-pointer {
     cursor: pointer;
 }
+
+.question-mark {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+}
+.question-mark::after {
+    content:url(/assets/images/icons/question-mark.svg);
+    cursor: pointer;
+    position: absolute;
+    left: -5px;
+    top: 2px;
+}

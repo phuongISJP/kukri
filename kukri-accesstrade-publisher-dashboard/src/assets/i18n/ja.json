@@ -400,6 +400,10 @@
   "DECEMBER": "12",
   "Clear All": "入力をリセット",
   "View report": "レポート閲覧",
+  "MinimumPaymentToolTipMY{}": "Minimum payment for Malaysia bank account is MYR {{minimumInternalPayment}}, International bank is MYR {{minimumInternationalPayment}}",
+  "MinimumPaymentToolTipSG{}": "Minimum payment for Singapore bank account is SGD {{minimumInternalPayment}}, International bank is USD {{minimumInternationalPayment}}",
+  "MinimumPaymentToolTipTH{}": "Minimum payment for Thai bank account is THB {{minimumInternalPayment}}, International bank is THB {{minimumInternationalPayment}}",
+  "MinimumPaymentToolTipID{}": "Minimum payment for Indonesia bank account is IDR {{minimumInternalPayment}}, International bank is USD {{minimumInternationalPayment}}",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済み",
