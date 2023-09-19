@@ -30,22 +30,23 @@ export class ShowBankAccountComponent {
 
     getBankAccountInfo() {
         this.isLoading = true;
-        const bankAccount$ = new BehaviorSubject(this.bankAccountService.bankAccount$)
-        const isRequired$ = new BehaviorSubject(this.bankAccountService.bankAccountIsRequired$)
-        forkJoin([bankAccount$, isRequired$]).subscribe(([bankAccount, isRequired]) => {
+        this.bankAccountService.getBankAccount().subscribe({
+            next: (bankAccount) => {
+                this.bankAccountService.setBankAccount(bankAccount)
                 this.setData(bankAccount);
                 this.isLoading = false;
-                if (isRequired) this.router.navigate([this.accountTabPath.bankAccountEdit]);
             },
-            error => {
+            error: (error) => {
                 this.isFailed = true;
                 this.isLoading = false;
-            })
-        bankAccount$.complete();
-        isRequired$.complete();
+            }
+        });
+        this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
+            if (isRequired) this.router.navigate([this.accountTabPath.bankAccountEdit]);
+        });
     }
 
-    setData(bankAccount) {
+    setData(bankAccount: BankAccount) {
         this.bankAccount = bankAccount;
         const currency = this.bankAccount.currency;
         if (currency) {

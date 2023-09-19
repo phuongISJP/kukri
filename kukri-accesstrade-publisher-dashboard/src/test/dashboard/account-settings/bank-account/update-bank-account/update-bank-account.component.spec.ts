@@ -12,16 +12,20 @@ import {
     ItemGroup,
     LocalizationService
 } from '../../../../../app';
-import {Observable} from 'rxjs';
+import {BehaviorSubject, Observable, of} from 'rxjs';
+import {FormGuard} from "../../../../../app/shared/guards/form.guard";
 
 class MockRouter {
 }
 
 class MockBankAccountService {
+    bankAccount: BehaviorSubject<BankAccount> = new BehaviorSubject<BankAccount>(new BankAccount());
+    bankAccount$ = new Observable<BankAccount>();
     listBank() {
     };
-
-    bankAccount$ = new Observable<BankAccount>();
+    getBankAccount() {
+        return Observable.of(new BankAccount());
+    }
 }
 
 class MockCurrencyService {
@@ -34,12 +38,16 @@ class MockLocalizationService {
     };
 }
 
+class MockFormGuard {
+}
+
 describe('UpdateBankAccountComponent Test', () => {
     let underTest: UpdateBankAccountComponent;
     const mockBankAccountService = new MockBankAccountService();
     const mockCurrencyService = new MockCurrencyService();
     const mockLocalizationService = new MockLocalizationService();
     const mockRouter = new MockRouter();
+    const mockFormGuard = new MockFormGuard();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -47,15 +55,16 @@ describe('UpdateBankAccountComponent Test', () => {
                 {provide: Router, useValue: mockRouter},
                 {provide: BankAccountService, useValue: mockBankAccountService},
                 {provide: CurrencyService, useValue: mockCurrencyService},
-                {provide: LocalizationService, useValue: mockLocalizationService}
+                {provide: LocalizationService, useValue: mockLocalizationService},
+                {provide: FormGuard, useValue: mockFormGuard}
             ]
         });
     });
 
     beforeEach(inject([Router, BankAccountService, CurrencyService, LocalizationService],
         (router: Router, bankAccountService: BankAccountService, currencyService: CurrencyService,
-         localizationService: LocalizationService) => {
-            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService);
+         localizationService: LocalizationService, formGuard : FormGuard) => {
+            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, formGuard);
         }));
 
     it('Method ngOnInit SHOULD set correct data without selected data WHEN bank account had not data', () => {
@@ -63,6 +72,7 @@ describe('UpdateBankAccountComponent Test', () => {
         const bankAccount: BankAccount = new BankAccount();
         const banks: Item[] = [new Item("name1", 1), new Item("name2", 2)];
         const currencies: Currency[] = [new Currency("code1", "name1"), new Currency("code2", "name2")]
+        // spyOn(mockBankAccountService, 'bankAccount$').and.returnValue(Observable.of(bankAccount));
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
@@ -78,6 +88,7 @@ describe('UpdateBankAccountComponent Test', () => {
 
         // then
         expect(spyBankAccount).toEqual(mockBankAccountService.bankAccount$);
+        expect(underTest.bankAccount).toEqual(bankAccount);
         expect(underTest.currencies.length).toBe(2);
         expect(underTest.banks.length).toBe(2);
         expect(underTest.checkOtherBank).toHaveBeenCalled();
@@ -95,6 +106,7 @@ describe('UpdateBankAccountComponent Test', () => {
         const banks: Item[] = [new Item("name1", 1), new Item("name2", 2)];
         bankAccount.bankId = 2;
         const currencies: Currency[] = [new Currency("code1", "name1"), new Currency("code2", "name2")]
+        // spyOn(mockBankAccountService.bankAccount$, 'subscribe').and.returnValue(of(bankAccount));
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
@@ -110,6 +122,7 @@ describe('UpdateBankAccountComponent Test', () => {
 
         // then
         expect(spyBankAccount).toEqual(mockBankAccountService.bankAccount$);
+        expect(underTest.bankAccount).toEqual(bankAccount);
         expect(underTest.currencies.length).toBe(2);
         expect(underTest.banks.length).toBe(2);
         expect(underTest.checkOtherBank).toHaveBeenCalled();

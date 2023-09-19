@@ -1,26 +1,29 @@
-import {Component} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AccountTabPath,
     BankAccount,
     BankAccountService,
-    bankAccountTypes,
+    bankAccountTypes, cancelUpdatePopupConfig,
     Currency,
     CurrencyService, DEFAULT_IMAGE, domesticsBankCode,
     ImageFileModel, Item,
     ItemGroup,
     LocalizationService,
-    otherBank
+    otherBank, PopupConfiguration
 } from '../../../../shared';
 import {env} from '../../../../../environments/environment';
+import {NgForm} from "@angular/forms";
+import {CanComponentDeactivate, FormGuard} from "../../../../shared/guards/form.guard";
 
 @Component( {
     templateUrl: 'update-bank-account.component.html',
     styleUrls: ['update-bank-account.component.scss']
 } )
 
-export class UpdateBankAccountComponent {
+export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivate{
+    @ViewChild( 'editBankAccountForm', {static: true} ) editBankAccountForm: NgForm;
     bankAccount: BankAccount = new BankAccount();
 
     banks: ItemGroup[] = [];
@@ -31,6 +34,7 @@ export class UpdateBankAccountComponent {
 
     bankAccountTypes: ItemGroup[] = bankAccountTypes;
     domesticBankCodes: ItemGroup[] = domesticsBankCode;
+    bankCode = new ItemGroup( '', undefined );
     selectedBankAccountType: ItemGroup = new ItemGroup( " ", undefined );
     selectedDomesticBankCode: ItemGroup = domesticsBankCode[0];
     bankPassbookImage: ImageFileModel = new ImageFileModel;
@@ -44,16 +48,25 @@ export class UpdateBankAccountComponent {
     defaultBankPassbookImage = DEFAULT_IMAGE;
     hasBankAccountTypeChildren: boolean = false;
     hasDomesticBankCode: boolean = false;
-    notFoundText: string = this.localizationService.localize( 'Not found bank name' );
     readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? this.localizationService.localize( 'Account number' ) : this.localizationService.localize( 'Account number (or IBAN)' );
-    readonly DOMESTIC_CODE_MAX_LENGTH = 4;
+    readonly DOMESTIC_CODE_MAX_LENGTH: string = '64';
+    bankAccountIsRequired: boolean = false;
+    cancelPopupConfiguration = new PopupConfiguration();
+    isShowCancelConfirmationPopup: boolean = false;
 
-    constructor( private router: Router, private bankAccountService: BankAccountService,
+    constructor(
+        private router: Router,
+        private bankAccountService: BankAccountService,
         private currencyService: CurrencyService,
-        private localizationService: LocalizationService ) { }
+        private localizationService: LocalizationService,
+        private formGuard: FormGuard
+    ) {}
 
     ngOnInit() {
         this.isLoading = true;
+        this.bankAccountService.bankAccountIsRequired$.subscribe( isRequired => {
+            this.bankAccountIsRequired = isRequired;
+        } );
         forkJoin( [
         this.bankAccountService.listBank(),
         this.currencyService.getAvailableCurrencies()] ).subscribe( data => {
@@ -90,16 +103,19 @@ export class UpdateBankAccountComponent {
         } );
     }
 
-    onBankChanged( selectedBank: any ) {
+    onBankChanged( selectedBank: any) {
+        this.editBankAccountForm.form.markAsDirty();
         this.selectedBank = selectedBank;
         this.checkOtherBank();
     }
 
-    onBankAccountTypeChanged( selectedBankAccountType: ItemGroup ) {
+    onBankAccountTypeChanged(selectedBankAccountType: ItemGroup) {
+        this.editBankAccountForm.form.markAsDirty();
         this.selectedBankAccountType = selectedBankAccountType;
     }
 
     onCurrencyChanged( selectedCurrency: ItemGroup ) {
+        this.editBankAccountForm.form.markAsDirty();
         this.selectedCurrency = selectedCurrency;
         this.bankAccount.currency = new Currency(
             String( this.selectedCurrency.value ), String( this.selectedCurrency.name ) );
@@ -109,7 +125,7 @@ export class UpdateBankAccountComponent {
         this.isOtherBank = ( this.selectedBank.value == otherBank.value );
     }
 
-    update() {
+    update(form: any) {
         this.isLoading = true;
         this.isFailed = false;
 
@@ -120,6 +136,8 @@ export class UpdateBankAccountComponent {
         this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
                 if ( isBankAccountUpdated ) {
+                    this.isLoading = false;
+                    this.editBankAccountForm.form.markAsPristine();
                     this.router.navigate( [this.accountTabPath.bankAccount] );
                     this.bankAccountService.reloadBankAccountAfterUpdate();
                 } else {
@@ -156,8 +174,36 @@ export class UpdateBankAccountComponent {
         }
     }
 
-    cancel() {
-        this.router.navigate( [this.accountTabPath.bankAccount] );
+    cancelUpdate() {
+        if ( this.editBankAccountForm.dirty ) {
+            this.preparePopup();
+        } else {
+            this.router.navigate( [this.accountTabPath.bankAccount] );
+        }
+    }
+
+    canDeactivate(): boolean {
+        if (this.editBankAccountForm.dirty) {
+            this.preparePopup();
+        } else {
+            return true;
+        }
+    }
+
+    confirmCancel(isConfirmed: boolean) {
+        this.isShowCancelConfirmationPopup = false;
+        if (isConfirmed) {
+            this.router.navigate( [this.accountTabPath.bankAccount] );
+        }
+    }
+    preparePopup() {
+        this.isShowCancelConfirmationPopup = true;
+        this.cancelPopupConfiguration.isActionConfirmationButtonLeft = false;
+        this.cancelPopupConfiguration.actionConfirmationButtonClass = 'text-center';
+        this.cancelPopupConfiguration.title = this.localizationService.localize( cancelUpdatePopupConfig.title );
+        this.cancelPopupConfiguration.message = this.localizationService.localize( cancelUpdatePopupConfig.message );
+        this.cancelPopupConfiguration.actionCancellationButtonName = this.localizationService.localize( cancelUpdatePopupConfig.cancelButtonText );
+        this.cancelPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize( cancelUpdatePopupConfig.confirmButtonText );
     }
 
     onDomesticBankCodeChanged(event: Item) {
