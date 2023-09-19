@@ -27,16 +27,14 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     bankAccount: BankAccount = new BankAccount();
 
     banks: ItemGroup[] = [];
-    hasBankChildren: boolean = false;
     selectedBank: ItemGroup = new ItemGroup( " ", undefined );
     currencies: ItemGroup[] = [];
     selectedCurrency: ItemGroup = new ItemGroup( " ", undefined );
 
     bankAccountTypes: ItemGroup[] = bankAccountTypes;
     domesticBankCodes: ItemGroup[] = domesticsBankCode;
-    bankCode = new ItemGroup( '', undefined );
     selectedBankAccountType: ItemGroup = new ItemGroup( " ", undefined );
-    selectedDomesticBankCode: ItemGroup = domesticsBankCode[0];
+    selectedDomesticBankCodeType: ItemGroup = domesticsBankCode[0];
     bankPassbookImage: ImageFileModel = new ImageFileModel;
     env = env;
 
@@ -121,6 +119,12 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
             String( this.selectedCurrency.value ), String( this.selectedCurrency.name ) );
     }
 
+    onDomesticBankCodeChanged(event: ItemGroup) {
+        this.editBankAccountForm.form.markAsDirty();
+        this.selectedDomesticBankCodeType = event;
+        this.hasDomesticBankCode = event.value !== 0;
+    }
+
     checkOtherBank() {
         this.isOtherBank = ( this.selectedBank.value == otherBank.value );
     }
@@ -132,6 +136,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         this.bankAccount.bankId = Number( this.selectedBank.value );
         this.bankAccount.bankName = this.isOtherBank ? this.bankAccount.bankName : this.selectedBank.name;
         this.bankAccount.accountType = this.selectedBankAccountType.name;
+        this.bankAccount.domesticBankCodeType = this.selectedDomesticBankCodeType.name;
 
         this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
@@ -196,7 +201,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
             this.router.navigate( [this.accountTabPath.bankAccount] );
         }
     }
-    preparePopup() {
+    private preparePopup() {
         this.isShowCancelConfirmationPopup = true;
         this.cancelPopupConfiguration.isActionConfirmationButtonLeft = false;
         this.cancelPopupConfiguration.actionConfirmationButtonClass = 'text-center';
@@ -204,9 +209,5 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         this.cancelPopupConfiguration.message = this.localizationService.localize( cancelUpdatePopupConfig.message );
         this.cancelPopupConfiguration.actionCancellationButtonName = this.localizationService.localize( cancelUpdatePopupConfig.cancelButtonText );
         this.cancelPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize( cancelUpdatePopupConfig.confirmButtonText );
-    }
-
-    onDomesticBankCodeChanged(event: Item) {
-        this.hasDomesticBankCode = event.value !== 0;
     }
 }

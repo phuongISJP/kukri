@@ -446,4 +446,19 @@ describe('UpdateBankAccountComponent Test', () => {
         expect(underTest.editBankAccountForm.form.pristine).toBeFalsy();
         expect(result).toBeFalsy();
     });
+
+    it('Method onDomesticBankCodeChanged SHOULD set correct data WHEN called', () => {
+        // given
+        underTest.editBankAccountForm = new NgForm([], []);
+        const selectedDomesticBankCodeType = new ItemGroup("name1", 1);
+        spyOn(underTest.editBankAccountForm.form, 'markAsDirty').and.stub();
+
+        // when
+        underTest.onDomesticBankCodeChanged(selectedDomesticBankCodeType);
+
+        // then
+        expect(underTest.editBankAccountForm.form.markAsDirty).toHaveBeenCalled();
+        expect(underTest.selectedDomesticBankCodeType).toEqual(selectedDomesticBankCodeType);
+        expect(underTest.hasDomesticBankCode).toBeTruthy();
+    });
 });

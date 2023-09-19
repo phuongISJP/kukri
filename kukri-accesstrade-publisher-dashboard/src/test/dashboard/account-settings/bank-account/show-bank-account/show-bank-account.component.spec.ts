@@ -14,6 +14,14 @@ class MockRouter {
 class MockBankAccountService {
     bankAccount$ = new BehaviorSubject<BankAccount>(new BankAccount());
     bankAccountIsRequired$ = new BehaviorSubject<boolean>(false);
+
+    getBankAccount() {
+        return Observable.of(new BankAccount());
+    };
+
+    setBankAccount(bankAccount: BankAccount) {
+        this.bankAccount$.next(bankAccount);
+    };
 }
 
 describe('ShowBankAccountComponent Test', () => {
@@ -86,6 +94,7 @@ describe('ShowBankAccountComponent Test', () => {
         }).and.returnValue(Observable.of([bankAccount, false]));
         spyOn(bankAccount$, 'complete').and.stub();
         spyOn(isRequired$, 'complete').and.stub();
+
         // when
         underTest.getBankAccountInfo();
 
@@ -96,20 +105,21 @@ describe('ShowBankAccountComponent Test', () => {
 
     it('Method getBankAccountInfo SHOULD navigate to bank-account edit WHEN bankAccountService return null', () => {
         // given
-        const path = '/dashboard/account-settings/bank-account/edit';
-        const bankAccount$ = new BehaviorSubject(mockBankAccountService.bankAccount$)
-        const isRequired$ = new BehaviorSubject(mockBankAccountService.bankAccountIsRequired$)
-        spyOn(forkJoin([bankAccount$, isRequired$]), 'subscribe').and.callFake((callback) => {
-            callback([null, false]);
-        }).and.returnValue(Observable.of([null, true]));
-        spyOn(bankAccount$, 'complete').and.stub();
-        spyOn(isRequired$, 'complete').and.stub();
+        const spyOnBankAccountIsRequired$ = spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
+            spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(null));
+            spyOn(mockBankAccountService, 'setBankAccount').and.stub();
+            spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
+            });
 
-        // when
-        underTest.getBankAccountInfo();
+            // when
+            underTest.getBankAccountInfo();
 
-        // then
-        expect(mockRouter.navigate).toHaveBeenCalledWith([path]);
-        expect(underTest.isLoading).toBeFalsy();
+            // then
+            expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+            expect(mockBankAccountService.setBankAccount).not.toHaveBeenCalled();
+            expect(spyOnBankAccountIsRequired$).toHaveBeenCalled();
+            expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account-settings/bank-account/edit']);
+        });
     });
+
 });

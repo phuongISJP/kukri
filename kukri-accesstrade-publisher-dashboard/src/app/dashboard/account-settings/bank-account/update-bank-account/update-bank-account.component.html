@@ -77,7 +77,7 @@
                             <div>
                                 <single-selector name="domesticBankCodeType"
                                                  [isModernStyle]="true"
-                                                 [selectedItem]="selectedDomesticBankCode"
+                                                 [selectedItem]="selectedDomesticBankCodeType"
                                                  [itemGroups]="domesticBankCodes"
                                                  (onItemChanged)="onDomesticBankCodeChanged($event)"></single-selector>
                             </div>
@@ -89,7 +89,7 @@
                                        #domesticBankCode="ngModel"
                                        name="domesticBankCode"
                                        placeholder="{{'Domestic Bank Code' | translate}}"
-                                       [(ngModel)]="bankCode.name">
+                                       [(ngModel)]="bankAccount.domesticBankCode">
                                 <p *ngIf="domesticBankCode.errors?.required"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                 <p *ngIf="domesticBankCode.value?.length == DOMESTIC_CODE_MAX_LENGTH"
@@ -161,7 +161,7 @@
                 <button *ngIf="!bankAccountIsRequired" class="btn btn-default ml5" type="button"
                         (click)="cancelUpdate()">{{"Cancel" | translate}}</button>
                 <button class="btn btn-primary ml5" type="submit"
-                        [disabled]="!selectedBank.value ">{{"Update" | translate}}</button>
+                        [disabled]="!selectedBank.value || editBankAccountForm.invalid">{{"Update" | translate}}</button>
             </div>
         </form>
 </div>
