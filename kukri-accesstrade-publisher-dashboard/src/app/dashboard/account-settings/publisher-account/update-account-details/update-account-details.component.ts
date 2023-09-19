@@ -66,7 +66,6 @@ export class UpdateAccountDetailsComponent {
                  private momentService: MomentService,
                  private dateRangePickerService: DateRangePickerService,
                  private localizationService: LocalizationService,
-                 private cdr: ChangeDetectorRef
     ) {}
 
     ngOnInit() {
@@ -78,14 +77,14 @@ export class UpdateAccountDetailsComponent {
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.accountType = account.accountType;
-                if ( accountTypes.INDIVIDUAL == accountTypes[this.accountType]
-                    || accountTypes.OVERSEAS_INDIVIDUAL == accountTypes[this.accountType] ) {
+                if ( accountTypes.INDIVIDUAL === accountTypes[this.accountType]
+                    || accountTypes.OVERSEAS_INDIVIDUAL === accountTypes[this.accountType] || accountTypes.INFLUENCER === accountTypes[this.accountType]) {
                     this.individual = account;
                     this.birthday = this.individual.birthday;
                     this.isIndividual = true;
                     this.initDatePicker();
-                    for ( let genderType4Selector of this.genderTypes4Selector ) {
-                        if ( this.individual.gender == genderType4Selector.name ) {
+                    for ( const genderType4Selector of this.genderTypes4Selector ) {
+                        if ( this.individual.gender === genderType4Selector.name ) {
                             this.selectedGenderType = genderType4Selector;
                             break;
                         }

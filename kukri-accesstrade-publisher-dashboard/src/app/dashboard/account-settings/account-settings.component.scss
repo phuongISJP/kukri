@@ -73,3 +73,22 @@
     border-radius: 2px;
   }
 }
+
+.summary-minimum{
+  width: 280px;
+}
+
+.progress-bar-animation {
+    animation: progress-bar 2s ease-in-out;
+}
+@media screen and (max-width: 990px) {
+  .summary-minimum{
+    text-align: left;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .heading-group {
+    flex-direction: column;
+  }
+}
