@@ -1,5 +1,5 @@
 <div class="panel mb20 table-responsive">
-        <form #editBankAccountForm="ngForm" (ngSubmit)="update(editBankAccountForm.value)" role="form" class="ng-pristine ng-valid pd16">
+        <form #editBankAccountForm="ngForm" (ngSubmit)="update()" role="form" class="ng-pristine ng-valid pd16">
             <div *ngIf="isFailed"
                  class="alert alert-danger">{{"Failed to update the bank account." | translate}} {{"Please try again." | translate}}</div>
             <div class="row">

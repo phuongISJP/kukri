@@ -125,7 +125,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         this.isOtherBank = ( this.selectedBank.value == otherBank.value );
     }
 
-    update(form: any) {
+    update() {
         this.isLoading = true;
         this.isFailed = false;
 
