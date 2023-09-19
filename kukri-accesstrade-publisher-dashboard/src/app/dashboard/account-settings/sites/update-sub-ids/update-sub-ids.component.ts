@@ -44,7 +44,6 @@ export class UpdateSubIdsComponent {
     optionalSubIdsList: SubId[] = optionalSubIds;
     customSubIdsList: SubId[] = [];
     editTrackingUrlForm: FormGroup;
-    currentParams: string;
     trackingUrl: string;
     isDuplicateWhenAddNew = false;
     isDuplicateWhenEdit = false;
@@ -130,13 +129,13 @@ export class UpdateSubIdsComponent {
     }
 
     prepareTrackingParams(otpSubIds: SubId[] = [], customSubIds: SubId[] = []) {
-        const convertValues = otpSubIds.concat( customSubIds );
+        const convertValues = otpSubIds
         convertValues.forEach( ( subId: SubId ) => {
             if ( subId.value) {
                 subId.value = `{${subId.name}}`;
             }
         } );
-        this.trackingUrl = this.siteService.generateTrackingUrl(convertValues, this.subIdGroup.baseTrackingUrl)
+        this.trackingUrl = this.siteService.generateTrackingUrl(convertValues.concat(customSubIds), this.subIdGroup.baseTrackingUrl)
     }
 
     handleSubIds( params: Params ) {
