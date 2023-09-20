@@ -42,6 +42,7 @@ export class AffiliateLinkComponent implements OnInit {
             this.defaultParams = affiliateLink.split( '?' )[1];
         }
         if ( this.defaultParams ) {
+            // @ts-ignore
             const defaultParams: SubId[] = this.defaultParams.split( '&' ).map( ( param: string ) => {
                 const [name, value] = param.split( '=' );
                 return { name, value };
