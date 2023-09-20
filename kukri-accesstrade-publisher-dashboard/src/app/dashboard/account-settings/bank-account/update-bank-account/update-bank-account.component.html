@@ -1,5 +1,5 @@
 <div class="panel mb20 table-responsive">
-        <form #editBankAccountForm="ngForm" (ngSubmit)="update()" role="form" class="ng-pristine ng-valid pd16">
+        <form #editBankAccountForm="ngForm" (keydown.enter)="$event.preventDefault()" (ngSubmit)="update()" role="form" class="ng-pristine ng-valid pd16">
             <div *ngIf="isFailed"
                  class="alert alert-danger">{{"Failed to update the bank account." | translate}} {{"Please try again." | translate}}</div>
             <div class="row">
@@ -25,7 +25,7 @@
                             <div class="">
                                 <single-selector name="banks" [selectedItem]="selectedBank"
                                                  [itemGroups]="banks"
-                                                 (onItemChanged)="onBankChanged($event, editBankAccountForm)"
+                                                 (onItemChanged)="onBankChanged($event)"
                                 ></single-selector>
                                 <p *ngIf="!selectedBank.value"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
@@ -34,7 +34,7 @@
                                 <label class="control-label required">{{"Your Bank Name" | translate}}</label>
                                 <div class="">
                                     <input type="text" class="form-control" maxlength="256" name="bankName"
-                                           [(ngModel)]="bankAccount.bankName" #bankName="ngModel" required>
+                                           [(ngModel)]="bankAccount.bankName" #bankName="ngModel" [required]="isOtherBank">
                                     <p *ngIf="bankName.errors?.required"
                                        class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                 </div>
@@ -161,7 +161,7 @@
                 <button *ngIf="!bankAccountIsRequired" class="btn btn-default ml5" type="button"
                         (click)="cancelUpdate()">{{"Cancel" | translate}}</button>
                 <button class="btn btn-primary ml5" type="submit"
-                        [disabled]="!selectedBank.value || editBankAccountForm.invalid">{{"Update" | translate}}</button>
+                        [disabled]="!selectedCurrency.value || !selectedBank.value || editBankAccountForm.invalid">{{"Update" | translate}}</button>
             </div>
         </form>
 </div>

@@ -122,7 +122,12 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     onDomesticBankCodeChanged(event: ItemGroup) {
         this.editBankAccountForm.form.markAsDirty();
         this.selectedDomesticBankCodeType = event;
-        this.hasDomesticBankCode = event.value !== 0;
+        if ( event.value === 0) {
+            this.hasDomesticBankCode = false;
+            this.bankAccount.domesticBankCode = '';
+        } else {
+            this.hasDomesticBankCode = true;
+        }
     }
 
     checkOtherBank() {
