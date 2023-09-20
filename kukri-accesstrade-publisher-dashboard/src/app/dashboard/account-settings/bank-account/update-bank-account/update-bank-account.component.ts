@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, HostListener, OnInit, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
@@ -228,5 +228,11 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
 
     setTargetUrl() {
         this.targetUrl = this.formGuard.getTargetUrl();
+    }
+    @HostListener('window:beforeunload', ['$event']) unloadNotification($event: any) {
+        if (this.editBankAccountForm.dirty) {
+            $event.preventDefault();
+            $event.returnValue = true;
+        }
     }
 }
