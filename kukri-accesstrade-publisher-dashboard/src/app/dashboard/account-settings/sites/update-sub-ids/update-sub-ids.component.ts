@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, Params, Router } from '@angular/router';
-import { ADDITIONAL_SUB_ID, optionalSubIds, SiteService, SubId, SubIdGroup } from '../../../../shared';
-import { TranslateService } from '@ngx-translate/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { removeError, setControlError } from 'src/app/shared/assets/scripts/customized/custom-validate';
+import {Component} from '@angular/core';
+import {ActivatedRoute, Params, Router} from '@angular/router';
+import {ADDITIONAL_SUB_ID, optionalSubIds, SiteService, SubId, SubIdGroup} from '../../../../shared';
+import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {removeError, setControlError} from 'src/app/shared/assets/scripts/customized/custom-validate';
+import {TranslateService} from "@ngx-translate/core";
 import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
 
 @Component( {
@@ -44,7 +44,6 @@ export class UpdateSubIdsComponent {
     optionalSubIdsList: SubId[] = optionalSubIds;
     customSubIdsList: SubId[] = [];
     editTrackingUrlForm: FormGroup;
-    currentParams: string;
     trackingUrl: string;
     isDuplicateWhenAddNew = false;
     isDuplicateWhenEdit = false;
@@ -129,8 +128,15 @@ export class UpdateSubIdsComponent {
         this.tempSubIds.splice( index, 1 );
     }
 
-    prepareTrackingParams( otpSubIds: SubId[] = [], customSubIds: SubId[] = [] ) {
-        this.trackingUrl = this.siteService.generateTrackingUrl([...otpSubIds, ...customSubIds], this.subIdGroup.baseTrackingUrl)
+    prepareTrackingParams(otpSubIds: SubId[] = [], customSubIds: SubId[] = []) {
+        const optionsSubIdsValues = otpSubIds;
+        optionsSubIdsValues.forEach( ( subId: SubId ) => {
+            if ( subId.value) {
+                subId.value = `{${subId.name}}`;
+            }
+        } );
+
+        this.trackingUrl = this.siteService.generateTrackingUrl(optionsSubIdsValues.concat(customSubIds), this.subIdGroup.baseTrackingUrl);
     }
 
     handleSubIds( params: Params ) {
@@ -139,6 +145,7 @@ export class UpdateSubIdsComponent {
             ( subIdGroup: SubIdGroup ) => {
                 if ( subIdGroup ) {
                     this.subIdGroup = subIdGroup;
+                    this.trackingUrl = this.subIdGroup.baseTrackingUrl;
                 }
                 if ( this.subIdGroup.subIds.length > 0 ) {
                     this.optionalSubIdsList.forEach( ( optionalSubId: any ) => {
