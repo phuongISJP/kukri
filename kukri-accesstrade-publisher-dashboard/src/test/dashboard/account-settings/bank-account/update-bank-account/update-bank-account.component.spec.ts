@@ -4,6 +4,7 @@ import {
     UpdateBankAccountComponent
 } from '../../../../../app/dashboard/account-settings/bank-account/update-bank-account/update-bank-account.component';
 import {
+    AlertsService,
     BankAccount,
     BankAccountService,
     Currency,
@@ -12,8 +13,7 @@ import {
     ItemGroup,
     LocalizationService,
 } from '../../../../../app';
-import {BehaviorSubject, Observable} from 'rxjs';
-import {FormGuard} from "../../../../../app/shared/guards/form.guard";
+import {BehaviorSubject, Observable, of} from 'rxjs';
 import {NgForm} from "@angular/forms";
 
 class MockRouter {
@@ -29,10 +29,6 @@ class MockBankAccountService {
 
     getBankAccount() {
         return Observable.of(new BankAccount());
-    };
-
-    getBankAccountIsRequired() {
-        return Observable.of(false);
     };
 
     listBank() {
@@ -56,7 +52,9 @@ class MockLocalizationService {
     };
 }
 
-class MockFormGuard {
+class MockAlertService {
+    showSuccessSimple() {
+    }
 }
 
 describe('UpdateBankAccountComponent Test', () => {
@@ -65,7 +63,7 @@ describe('UpdateBankAccountComponent Test', () => {
     const mockCurrencyService = new MockCurrencyService();
     const mockLocalizationService = new MockLocalizationService();
     const mockRouter = new MockRouter();
-    const mockFormGuard = new MockFormGuard();
+    const mockAlertService = new MockAlertService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -74,15 +72,15 @@ describe('UpdateBankAccountComponent Test', () => {
                 {provide: BankAccountService, useValue: mockBankAccountService},
                 {provide: CurrencyService, useValue: mockCurrencyService},
                 {provide: LocalizationService, useValue: mockLocalizationService},
-                {provide: FormGuard, useValue: mockFormGuard}
+                {provide: AlertsService, useValue: mockAlertService},
             ]
         });
     });
 
     beforeEach(inject([Router, BankAccountService, CurrencyService, LocalizationService],
         (router: Router, bankAccountService: BankAccountService, currencyService: CurrencyService,
-         localizationService: LocalizationService, formGuard: FormGuard) => {
-            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, formGuard);
+         localizationService: LocalizationService, alertService: AlertsService) => {
+            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, alertService);
         }));
 
     it('Method ngOnInit SHOULD set correct data without selected data WHEN bank account had not data', () => {
@@ -342,6 +340,7 @@ describe('UpdateBankAccountComponent Test', () => {
         underTest.bankAccount.bankId = 2;
         underTest.bankAccount.accountType = "CURRENT";
         underTest.bankAccount.currency = new Currency("AUD", "Australia Dollar");
+
         const formData = new FormData();
         formData.append("bankId", "2");
         formData.append("bankName", "Bank 2");
@@ -350,12 +349,15 @@ describe('UpdateBankAccountComponent Test', () => {
         formData.append("accountHolderName", "");
         formData.append("accountNumber", "");
         formData.append("branchName", "");
+
         const isBankAccountUpdated = true;
         const navigateLink = ['/dashboard/account-settings/bank-account/show'];
+
         spyOn(underTest.editBankAccountForm.form, 'markAsDirty').and.stub();
-        spyOn(mockBankAccountService, 'updateBankAccount').and.returnValue(Observable.of(isBankAccountUpdated));
+        spyOn(mockBankAccountService, 'updateBankAccount').and.returnValue(of(isBankAccountUpdated));
         spyOn(mockRouter, 'navigate').and.stub();
         spyOn(mockBankAccountService, 'reloadBankAccountAfterUpdate').and.stub();
+        spyOn(underTest, 'showSuccessAlert').and.stub();
 
         // when
         underTest.update();
@@ -364,6 +366,7 @@ describe('UpdateBankAccountComponent Test', () => {
         expect(mockBankAccountService.updateBankAccount).toHaveBeenCalledWith(formData);
         expect(mockRouter.navigate).toHaveBeenCalledWith(navigateLink);
         expect(mockBankAccountService.reloadBankAccountAfterUpdate).toHaveBeenCalled();
+        expect(underTest.showSuccessAlert).toHaveBeenCalled();
     });
 
     it('Method update SHOULD set isFailed is true WHEN updateBankAccount is failed', () => {

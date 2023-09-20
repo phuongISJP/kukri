@@ -31,9 +31,4 @@ export class FormGuard implements CanDeactivate<CanComponentDeactivate> {
     ): boolean {
         return component.canDeactivate();
     }
-
-    reDirectToTargetUrl() {
-        console.log(this.targetUrl)
-        this.router.navigateByUrl(this.targetUrl);
-    }
 }

@@ -16,6 +16,7 @@ import {
 import {env} from '../../../../../environments/environment';
 import {NgForm} from "@angular/forms";
 import {CanComponentDeactivate, FormGuard} from "../../../../shared/guards/form.guard";
+import {AlertsService} from "../../../../shared/services/alerts/alerts.service";
 
 @Component( {
     templateUrl: 'update-bank-account.component.html',
@@ -57,7 +58,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         private bankAccountService: BankAccountService,
         private currencyService: CurrencyService,
         private localizationService: LocalizationService,
-        private formGuard: FormGuard
+        private alertService: AlertsService
     ) {}
 
     ngOnInit() {
@@ -150,6 +151,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
                     this.editBankAccountForm.form.markAsPristine();
                     this.router.navigate( [this.accountTabPath.bankAccount] );
                     this.bankAccountService.reloadBankAccountAfterUpdate();
+                    this.showSuccessAlert();
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;
@@ -214,5 +216,9 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         this.cancelPopupConfiguration.message = this.localizationService.localize( cancelUpdatePopupConfig.message );
         this.cancelPopupConfiguration.actionCancellationButtonName = this.localizationService.localize( cancelUpdatePopupConfig.cancelButtonText );
         this.cancelPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize( cancelUpdatePopupConfig.confirmButtonText );
+    }
+
+    showSuccessAlert() {
+        this.alertService.showSuccessSimple( this.localizationService.localize( 'Bank account updated successfully' ) );
     }
 }
