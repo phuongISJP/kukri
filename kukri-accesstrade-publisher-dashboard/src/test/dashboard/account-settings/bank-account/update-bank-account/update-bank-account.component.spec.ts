@@ -4,6 +4,7 @@ import {
     UpdateBankAccountComponent
 } from '../../../../../app/dashboard/account-settings/bank-account/update-bank-account/update-bank-account.component';
 import {
+    AlertsService,
     BankAccount,
     BankAccountService,
     Currency,
@@ -12,9 +13,9 @@ import {
     ItemGroup,
     LocalizationService,
 } from '../../../../../app';
-import {BehaviorSubject, Observable} from 'rxjs';
-import {FormGuard} from "../../../../../app/shared/guards/form.guard";
+import {BehaviorSubject, Observable, of} from 'rxjs';
 import {NgForm} from "@angular/forms";
+import {FormGuard} from "../../../../../app/shared/guards/form.guard";
 
 class MockRouter {
     navigate(): void {
@@ -29,10 +30,6 @@ class MockBankAccountService {
 
     getBankAccount() {
         return Observable.of(new BankAccount());
-    };
-
-    getBankAccountIsRequired() {
-        return Observable.of(false);
     };
 
     listBank() {
@@ -56,8 +53,12 @@ class MockLocalizationService {
     };
 }
 
-class MockFormGuard {
+class MockAlertService {
+    showSuccessSimple() {
+    }
 }
+
+class MockFormGuard {}
 
 describe('UpdateBankAccountComponent Test', () => {
     let underTest: UpdateBankAccountComponent;
@@ -65,6 +66,7 @@ describe('UpdateBankAccountComponent Test', () => {
     const mockCurrencyService = new MockCurrencyService();
     const mockLocalizationService = new MockLocalizationService();
     const mockRouter = new MockRouter();
+    const mockAlertService = new MockAlertService();
     const mockFormGuard = new MockFormGuard();
 
     beforeEach(() => {
@@ -74,6 +76,7 @@ describe('UpdateBankAccountComponent Test', () => {
                 {provide: BankAccountService, useValue: mockBankAccountService},
                 {provide: CurrencyService, useValue: mockCurrencyService},
                 {provide: LocalizationService, useValue: mockLocalizationService},
+                {provide: AlertsService, useValue: mockAlertService},
                 {provide: FormGuard, useValue: mockFormGuard}
             ]
         });
@@ -81,8 +84,8 @@ describe('UpdateBankAccountComponent Test', () => {
 
     beforeEach(inject([Router, BankAccountService, CurrencyService, LocalizationService],
         (router: Router, bankAccountService: BankAccountService, currencyService: CurrencyService,
-         localizationService: LocalizationService, formGuard: FormGuard) => {
-            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, formGuard);
+         localizationService: LocalizationService, alertService: AlertsService, formGuard: FormGuard) => {
+            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, alertService, formGuard);
         }));
 
     it('Method ngOnInit SHOULD set correct data without selected data WHEN bank account had not data', () => {
@@ -342,6 +345,7 @@ describe('UpdateBankAccountComponent Test', () => {
         underTest.bankAccount.bankId = 2;
         underTest.bankAccount.accountType = "CURRENT";
         underTest.bankAccount.currency = new Currency("AUD", "Australia Dollar");
+
         const formData = new FormData();
         formData.append("bankId", "2");
         formData.append("bankName", "Bank 2");
@@ -350,12 +354,15 @@ describe('UpdateBankAccountComponent Test', () => {
         formData.append("accountHolderName", "");
         formData.append("accountNumber", "");
         formData.append("branchName", "");
+
         const isBankAccountUpdated = true;
         const navigateLink = ['/dashboard/account-settings/bank-account/show'];
+
         spyOn(underTest.editBankAccountForm.form, 'markAsDirty').and.stub();
-        spyOn(mockBankAccountService, 'updateBankAccount').and.returnValue(Observable.of(isBankAccountUpdated));
+        spyOn(mockBankAccountService, 'updateBankAccount').and.returnValue(of(isBankAccountUpdated));
         spyOn(mockRouter, 'navigate').and.stub();
         spyOn(mockBankAccountService, 'reloadBankAccountAfterUpdate').and.stub();
+        spyOn(underTest, 'showSuccessAlert').and.stub();
 
         // when
         underTest.update();
@@ -364,6 +371,7 @@ describe('UpdateBankAccountComponent Test', () => {
         expect(mockBankAccountService.updateBankAccount).toHaveBeenCalledWith(formData);
         expect(mockRouter.navigate).toHaveBeenCalledWith(navigateLink);
         expect(mockBankAccountService.reloadBankAccountAfterUpdate).toHaveBeenCalled();
+        expect(underTest.showSuccessAlert).toHaveBeenCalled();
     });
 
     it('Method update SHOULD set isFailed is true WHEN updateBankAccount is failed', () => {
@@ -398,8 +406,10 @@ describe('UpdateBankAccountComponent Test', () => {
 
     it('Method confirmCancel SHOULD navigate to target link WHEN confirmed', () => {
         // given
+        underTest.editBankAccountForm = new NgForm([], []);
+        underTest.targetUrl = '/dashboard/account-settings/bank-account/show';
         const isConfirmed = true;
-        const navigateLink = ['/dashboard/account-settings/bank-account/show'];
+        const navigateLink = [underTest.targetUrl];
         spyOn(mockRouter, 'navigate').and.stub();
 
         // when
@@ -424,25 +434,36 @@ describe('UpdateBankAccountComponent Test', () => {
 
     it('Method canDeactivate SHOULD return true WHEN form is pristine', () => {
         // given
+        const targetUrl = '/dashboard/account-settings/bank-account/show';
+        underTest.targetUrl = targetUrl;
         underTest.editBankAccountForm = new NgForm([], []);
+        underTest.editBankAccountForm.form.markAsPristine();
+        spyOn(underTest, 'setTargetUrl').and.stub();
 
         // when
         const result = underTest.canDeactivate();
 
         // then
+        expect(underTest.setTargetUrl).toHaveBeenCalled();
+        expect(underTest.targetUrl).toEqual(targetUrl);
         expect(underTest.editBankAccountForm.form.pristine).toBeTruthy();
         expect(result).toBeTruthy();
     });
 
     it('Method canDeactivate SHOULD return false WHEN form is dirty', () => {
         // given
+        const targetUrl = '/dashboard/account-settings/bank-account/show';
+        underTest.targetUrl = targetUrl;
         underTest.editBankAccountForm = new NgForm([], []);
         underTest.editBankAccountForm.form.markAsDirty();
+        spyOn(underTest, 'setTargetUrl').and.stub();
 
         // when
         const result = underTest.canDeactivate();
 
         // then
+        expect(underTest.setTargetUrl).toHaveBeenCalled();
+        expect(underTest.targetUrl).toEqual(targetUrl);
         expect(underTest.editBankAccountForm.form.pristine).toBeFalsy();
         expect(result).toBeFalsy();
     });

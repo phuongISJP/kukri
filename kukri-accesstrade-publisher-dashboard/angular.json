@@ -36,7 +36,8 @@
               "src/app/shared/assets/styles/customized/multiselect.css",
               "src/app/shared/assets/styles/customized/smart-phone-styles.css",
               "src/app/shared/assets/styles/customized/vouchers-page.scss",
-              "src/app/shared/assets/styles/materia/material/ng-select.theme.scss"
+              "src/app/shared/assets/styles/materia/material/ng-select.theme.scss",
+              "src/app/shared/assets/styles/materia/plugins/toastr.scss"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",

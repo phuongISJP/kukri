@@ -29,6 +29,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialogModule } from '@angular/material';
 import { BrandBiddingKeywordsModule } from './brand-bidding-keywords/brand-bidding-keywords.module';
 import { NgxLoadingModule } from "ngx-loading";
+import {ToastrModule} from "ngx-toastr";
+import {AlertsService} from "./shared/services/alerts/alerts.service";
 
 @NgModule({
     imports: [
@@ -55,7 +57,8 @@ import { NgxLoadingModule } from "ngx-loading";
             secondaryColour: '#EF6507',
             tertiaryColour: '#EF6507',
             fullScreenBackdrop: false,
-        })
+        }),
+        ToastrModule.forRoot()
     ],
     declarations: [
         AppComponent
@@ -74,6 +77,7 @@ import { NgxLoadingModule } from "ngx-loading";
         ErrorLogService,
         ScrollService,
         TranslateService,
+        AlertsService,
         LocalizationService,
         LocalStorageService],
     bootstrap: [AppComponent]
