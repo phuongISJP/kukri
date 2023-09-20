@@ -6,7 +6,7 @@
  * * Usage: Can refer to update-bank-account.component.ts & bank-account.routes.ts
  */
 import {Injectable} from '@angular/core';
-import { CanDeactivate, NavigationEnd, Router} from '@angular/router';
+import {CanDeactivate, NavigationStart, Router} from '@angular/router';
 import {filter} from "rxjs/operators";
 
 export interface CanComponentDeactivate {
@@ -21,14 +21,19 @@ export class FormGuard implements CanDeactivate<CanComponentDeactivate> {
 
     constructor(private router: Router) {
         this.router.events
-            .pipe(filter(event => event instanceof NavigationEnd))
+            .pipe(filter(event => event instanceof NavigationStart))
             .subscribe((event) => {
                 this.targetUrl = event['url'];
             });
     }
+
     canDeactivate(
         component: CanComponentDeactivate
     ): boolean {
         return component.canDeactivate();
+    }
+
+    getTargetUrl(): string | null {
+        return this.targetUrl;
     }
 }

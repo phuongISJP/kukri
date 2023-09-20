@@ -18,6 +18,7 @@ export const BankAccountRoutes: Routes = [
             {
                 path: 'edit',
                 component: UpdateBankAccountComponent,
+                canDeactivate: [FormGuard],
                 pathMatch: 'full'
             }
         ]

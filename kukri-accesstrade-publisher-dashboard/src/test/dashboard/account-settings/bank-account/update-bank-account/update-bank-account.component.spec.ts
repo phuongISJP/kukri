@@ -15,6 +15,7 @@ import {
 } from '../../../../../app';
 import {BehaviorSubject, Observable, of} from 'rxjs';
 import {NgForm} from "@angular/forms";
+import {FormGuard} from "../../../../../app/shared/guards/form.guard";
 
 class MockRouter {
     navigate(): void {
@@ -57,6 +58,10 @@ class MockAlertService {
     }
 }
 
+class MockFormGuard {
+    getTargetUrl() {}
+}
+
 describe('UpdateBankAccountComponent Test', () => {
     let underTest: UpdateBankAccountComponent;
     const mockBankAccountService = new MockBankAccountService();
@@ -64,6 +69,7 @@ describe('UpdateBankAccountComponent Test', () => {
     const mockLocalizationService = new MockLocalizationService();
     const mockRouter = new MockRouter();
     const mockAlertService = new MockAlertService();
+    const mockFormGuard = new MockFormGuard();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -73,14 +79,15 @@ describe('UpdateBankAccountComponent Test', () => {
                 {provide: CurrencyService, useValue: mockCurrencyService},
                 {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: AlertsService, useValue: mockAlertService},
+                {provide: FormGuard, useClass: mockFormGuard}
             ]
         });
     });
 
     beforeEach(inject([Router, BankAccountService, CurrencyService, LocalizationService],
         (router: Router, bankAccountService: BankAccountService, currencyService: CurrencyService,
-         localizationService: LocalizationService, alertService: AlertsService) => {
-            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, alertService);
+         localizationService: LocalizationService, alertService: AlertsService, formGuard: FormGuard) => {
+            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, alertService, formGuard);
         }));
 
     it('Method ngOnInit SHOULD set correct data without selected data WHEN bank account had not data', () => {
@@ -439,13 +446,17 @@ describe('UpdateBankAccountComponent Test', () => {
 
     it('Method canDeactivate SHOULD return false WHEN form is dirty', () => {
         // given
+        const tartgetUrl = '/dashboard/account-settings/bank-account/show';
+        underTest.targetUrl = tartgetUrl;
         underTest.editBankAccountForm = new NgForm([], []);
         underTest.editBankAccountForm.form.markAsDirty();
+        spyOn(mockFormGuard, 'getTargetUrl').and.returnValue(tartgetUrl);
 
         // when
         const result = underTest.canDeactivate();
 
         // then
+        expect(underTest.targetUrl).toEqual(tartgetUrl);
         expect(underTest.editBankAccountForm.form.pristine).toBeFalsy();
         expect(result).toBeFalsy();
     });

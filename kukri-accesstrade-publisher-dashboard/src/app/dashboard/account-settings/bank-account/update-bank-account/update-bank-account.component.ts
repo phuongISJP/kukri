@@ -3,20 +3,24 @@ import {Router} from '@angular/router';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AccountTabPath,
+    AlertsService,
     BankAccount,
     BankAccountService,
-    bankAccountTypes, cancelUpdatePopupConfig,
+    bankAccountTypes,
+    cancelUpdatePopupConfig,
     Currency,
-    CurrencyService, DEFAULT_IMAGE, domesticsBankCode,
-    ImageFileModel, Item,
+    CurrencyService,
+    DEFAULT_IMAGE,
+    domesticsBankCode,
+    ImageFileModel,
     ItemGroup,
     LocalizationService,
-    otherBank, PopupConfiguration
+    otherBank,
+    PopupConfiguration
 } from '../../../../shared';
 import {env} from '../../../../../environments/environment';
 import {NgForm} from "@angular/forms";
 import {CanComponentDeactivate, FormGuard} from "../../../../shared/guards/form.guard";
-import {AlertsService} from "../../../../shared/services/alerts/alerts.service";
 
 @Component( {
     templateUrl: 'update-bank-account.component.html',
@@ -52,13 +56,15 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     bankAccountIsRequired: boolean = false;
     cancelPopupConfiguration = new PopupConfiguration();
     isShowCancelConfirmationPopup: boolean = false;
+    targetUrl: string | null;
 
     constructor(
         private router: Router,
         private bankAccountService: BankAccountService,
         private currencyService: CurrencyService,
         private localizationService: LocalizationService,
-        private alertService: AlertsService
+        private alertService: AlertsService,
+        private formGuard: FormGuard
     ) {}
 
     ngOnInit() {
@@ -187,14 +193,11 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     cancelUpdate() {
-        if ( this.editBankAccountForm.dirty ) {
-            this.preparePopup();
-        } else {
-            this.router.navigate( [this.accountTabPath.bankAccount] );
-        }
+        this.router.navigate([this.accountTabPath.bankAccount]);
     }
 
     canDeactivate(): boolean {
+        this.targetUrl = this.formGuard.getTargetUrl();
         if (this.editBankAccountForm.dirty) {
             this.preparePopup();
         } else {
@@ -205,7 +208,8 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     confirmCancel(isConfirmed: boolean) {
         this.isShowCancelConfirmationPopup = false;
         if (isConfirmed) {
-            this.router.navigate( [this.accountTabPath.bankAccount] );
+            this.editBankAccountForm.form.markAsPristine();
+            this.router.navigate( [this.targetUrl] );
         }
     }
     private preparePopup() {
