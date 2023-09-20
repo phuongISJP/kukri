@@ -58,9 +58,7 @@ class MockAlertService {
     }
 }
 
-class MockFormGuard {
-    getTargetUrl() {}
-}
+class MockFormGuard {}
 
 describe('UpdateBankAccountComponent Test', () => {
     let underTest: UpdateBankAccountComponent;
@@ -79,7 +77,7 @@ describe('UpdateBankAccountComponent Test', () => {
                 {provide: CurrencyService, useValue: mockCurrencyService},
                 {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: AlertsService, useValue: mockAlertService},
-                {provide: FormGuard, useClass: mockFormGuard}
+                {provide: FormGuard, useValue: mockFormGuard}
             ]
         });
     });
@@ -408,8 +406,10 @@ describe('UpdateBankAccountComponent Test', () => {
 
     it('Method confirmCancel SHOULD navigate to target link WHEN confirmed', () => {
         // given
+        underTest.editBankAccountForm = new NgForm([], []);
+        underTest.targetUrl = '/dashboard/account-settings/bank-account/show';
         const isConfirmed = true;
-        const navigateLink = ['/dashboard/account-settings/bank-account/show'];
+        const navigateLink = [underTest.targetUrl];
         spyOn(mockRouter, 'navigate').and.stub();
 
         // when
@@ -434,29 +434,36 @@ describe('UpdateBankAccountComponent Test', () => {
 
     it('Method canDeactivate SHOULD return true WHEN form is pristine', () => {
         // given
+        const targetUrl = '/dashboard/account-settings/bank-account/show';
+        underTest.targetUrl = targetUrl;
         underTest.editBankAccountForm = new NgForm([], []);
+        underTest.editBankAccountForm.form.markAsPristine();
+        spyOn(underTest, 'setTargetUrl').and.stub();
 
         // when
         const result = underTest.canDeactivate();
 
         // then
+        expect(underTest.setTargetUrl).toHaveBeenCalled();
+        expect(underTest.targetUrl).toEqual(targetUrl);
         expect(underTest.editBankAccountForm.form.pristine).toBeTruthy();
         expect(result).toBeTruthy();
     });
 
     it('Method canDeactivate SHOULD return false WHEN form is dirty', () => {
         // given
-        const tartgetUrl = '/dashboard/account-settings/bank-account/show';
-        underTest.targetUrl = tartgetUrl;
+        const targetUrl = '/dashboard/account-settings/bank-account/show';
+        underTest.targetUrl = targetUrl;
         underTest.editBankAccountForm = new NgForm([], []);
         underTest.editBankAccountForm.form.markAsDirty();
-        spyOn(mockFormGuard, 'getTargetUrl').and.returnValue(tartgetUrl);
+        spyOn(underTest, 'setTargetUrl').and.stub();
 
         // when
         const result = underTest.canDeactivate();
 
         // then
-        expect(underTest.targetUrl).toEqual(tartgetUrl);
+        expect(underTest.setTargetUrl).toHaveBeenCalled();
+        expect(underTest.targetUrl).toEqual(targetUrl);
         expect(underTest.editBankAccountForm.form.pristine).toBeFalsy();
         expect(result).toBeFalsy();
     });

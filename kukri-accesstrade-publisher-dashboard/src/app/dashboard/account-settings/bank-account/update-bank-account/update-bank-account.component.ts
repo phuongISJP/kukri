@@ -197,7 +197,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     canDeactivate(): boolean {
-        this.targetUrl = this.formGuard.getTargetUrl();
+        this.setTargetUrl();
         if (this.editBankAccountForm.dirty) {
             this.preparePopup();
         } else {
@@ -209,7 +209,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         this.isShowCancelConfirmationPopup = false;
         if (isConfirmed) {
             this.editBankAccountForm.form.markAsPristine();
-            this.router.navigate( [this.targetUrl] );
+            if (this.targetUrl) this.router.navigate([this.targetUrl]);
         }
     }
     private preparePopup() {
@@ -224,5 +224,9 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
 
     showSuccessAlert() {
         this.alertService.showSuccessSimple( this.localizationService.localize( 'Bank account updated successfully' ) );
+    }
+
+    setTargetUrl() {
+        this.targetUrl = this.formGuard.getTargetUrl();
     }
 }
