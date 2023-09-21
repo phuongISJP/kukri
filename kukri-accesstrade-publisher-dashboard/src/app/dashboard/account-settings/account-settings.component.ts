@@ -140,17 +140,14 @@ export class AccountSettingsComponent implements OnInit {
     setMinimumPaymentTooltip(currency: string): void {
         switch (currency) {
             case UserCurrencies.IDR:
-                this.minimumInternalPayment = MinimumPayment.ID;
                 this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
                 break;
             case UserCurrencies.SGD:
-                this.minimumInternalPayment = MinimumPayment.SG;
                 this.minimumInternationalPayment = MinimumPayment.SG_INTERNATIONAL;
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_SG;
                 break;
             case UserCurrencies.MYR:
-                this.minimumInternalPayment = MinimumPayment.MY;
                 this.minimumInternationalPayment = MinimumPayment.MY_INTERNATIONAL;
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_MY;
                 break;
