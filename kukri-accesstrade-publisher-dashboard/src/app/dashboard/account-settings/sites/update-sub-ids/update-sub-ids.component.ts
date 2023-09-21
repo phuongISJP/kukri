@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import {Component} from '@angular/core';
+import {ActivatedRoute, Params, Router} from '@angular/router';
 import {ADDITIONAL_SUB_ID, optionalSubIds, PropertyTabPaths, SiteService, SubId, SubIdGroup} from '../../../../shared';
-import { TranslateService } from '@ngx-translate/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { removeError, setControlError } from 'src/app/shared/assets/scripts/customized/custom-validate';
+import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {removeError, setControlError} from 'src/app/shared/assets/scripts/customized/custom-validate';
+import {TranslateService} from "@ngx-translate/core";
 import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
 
 @Component( {
@@ -129,13 +129,14 @@ export class UpdateSubIdsComponent {
     }
 
     prepareTrackingParams(otpSubIds: SubId[] = [], customSubIds: SubId[] = []) {
-        const convertValues = otpSubIds
-        convertValues.forEach( ( subId: SubId ) => {
+        const optionsSubIdsValues = otpSubIds;
+        optionsSubIdsValues.forEach( ( subId: SubId ) => {
             if ( subId.value) {
                 subId.value = `{${subId.name}}`;
             }
         } );
-        this.trackingUrl = this.siteService.generateTrackingUrl(convertValues.concat(customSubIds), this.subIdGroup.baseTrackingUrl)
+
+        this.trackingUrl = this.siteService.generateTrackingUrl(optionsSubIdsValues.concat(customSubIds), this.subIdGroup.baseTrackingUrl);
     }
 
     handleSubIds( params: Params ) {
