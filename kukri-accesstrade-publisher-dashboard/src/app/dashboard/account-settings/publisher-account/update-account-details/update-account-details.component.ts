@@ -230,6 +230,7 @@ export class UpdateAccountDetailsComponent {
     }
 
     checkFilePdf( link: string ) {
+        if ( link == null ) return false;
         return link.split( '.' ).pop().toLowerCase() === 'pdf';
     }
 }
