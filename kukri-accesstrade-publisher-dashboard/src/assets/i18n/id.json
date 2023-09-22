@@ -478,6 +478,7 @@
   "Show Sub IDs": "Tampilkan Sub ID",
   "Hide Sub IDs": "Sembunyikan Sub ID",
   "Affiliate link is generated successfully!": "Tautan afiliasi berhasil dibuat!",
+  "You can add maximum {} Sub IDs.": "Kamu dapat menambahkan maksimum {{limit}} Sub ID",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Menampilkan/copy link teks tidak berhasil",

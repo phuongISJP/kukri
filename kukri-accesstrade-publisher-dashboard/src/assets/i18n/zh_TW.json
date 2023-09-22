@@ -477,6 +477,7 @@
   "Show Sub IDs": "查看追蹤標籤",
   "Hide Sub IDs": "隱藏追蹤標籤",
   "Affiliate link is generated successfully!": "已成功建立推廣網址",
+  "You can add maximum {} Sub IDs.": "可以添加最多{{limit}}個追蹤標籤",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "無法查看或複製文案推廣碼",

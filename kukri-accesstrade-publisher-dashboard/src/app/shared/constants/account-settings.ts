@@ -39,6 +39,8 @@ export module siteStatusIconClass {
  *  SUB ID 
  */
 export const siteSubIdLimit: number = 8;
+export const siteOptSubIdLimit: number = 10;
+export const MAX_SUB_IDS_MESSAGE = 'You can add maximum {} Sub IDs.';
 
 
 /**
