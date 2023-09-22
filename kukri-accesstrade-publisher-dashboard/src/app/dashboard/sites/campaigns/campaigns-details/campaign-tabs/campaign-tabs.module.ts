@@ -13,17 +13,19 @@ import { AffiliateLinkTabModule } from './affiliate-link-tab/affiliate-link-tab.
 import { CreativesTabModule } from './creatives-tab/creatives-tab.module';
 import { CustomCreativesTabModule } from './custom-creatives-tab/custom-creatives-tab.module';
 import { ProductFeedTabModule } from './product-feed-tab/product-feed-tab.module';
+import { NgxLoadingModule } from "ngx-loading";
 
 @NgModule({
     imports: [
         AffiliateLinkTabModule,
-        BaseModule ,
+        BaseModule,
         CreativesTabModule,
         CustomCreativesTabModule,
         DetailsTabModule,
         MatTabsModule,
         PipesModule,
-        ProductFeedTabModule
+        ProductFeedTabModule,
+        NgxLoadingModule
     ],
     declarations: [CampaignTabsComponent],
     exports: [CampaignTabsComponent, MatTabsModule],

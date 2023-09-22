@@ -1,7 +1,5 @@
 
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { LocalStorageService } from "../../services/";
+import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
 import { AcceptedUrl } from '../../models';
 
 @Component( {
@@ -18,6 +16,9 @@ export class AcceptedUrlFormatComponent {
     alertCopiedSuccessSwitch: boolean;
     isVisibleAcceptedUrlFormat: boolean = false;
     landingUrls: AcceptedUrl[];
+    invalidLandingUrls: AcceptedUrl[];
+    isDomainRule: boolean;
+
     @Output() closeAcceptedUrlFormat = new EventEmitter<boolean>();
 
     @Input( 'landingUrls' )
@@ -25,12 +26,32 @@ export class AcceptedUrlFormatComponent {
         this.landingUrls = landingUrls;
     };
 
+    @Input( 'invalidLandingUrls' )
+    set setInvalidLandingUrls( invalidLandingUrls: AcceptedUrl[] ) {
+        this.invalidLandingUrls = invalidLandingUrls;
+    };
+
     @Input( 'isVisibleAcceptedUrlFormat' )
-    set setisVisibleAcceptedUrlFormat( isVisibleAcceptedUrlFormat: boolean ) {
+    set setVisibleAcceptedUrlFormat( isVisibleAcceptedUrlFormat: boolean ) {
         this.isVisibleAcceptedUrlFormat = isVisibleAcceptedUrlFormat;
     };
 
+    @Input( 'isDomainRule' )
+    set setDomainRule( isDomainRule: boolean ) {
+        this.isDomainRule = isDomainRule;
+    };
+
     constructor() {
+    }
+
+    @HostListener( 'document:click', ['$event'] )
+    clickOutsidePopup( event ) {
+        const element = document.getElementById( 'acceptUrlsModal' );
+        if ( event.target !== element ) {
+            return;
+        } else {
+            this.closeAcceptedUrlFormat.emit( );
+        }
     }
 
     onCopy( isCopied: boolean, copiedLink: string ) {

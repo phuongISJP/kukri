@@ -1,62 +1,53 @@
-<div *ngIf="isVisibleAffiliationLinkUrls" tabindex="-1" role="dialog" class="modal"
-  [class.center-block]="isVisibleAffiliationLinkUrls">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-style">
-        <div class="modal-header clearfix">
-          <div class="right">
-            <i class="fa fa-close label-clickable cusrsor-pointer"
-              (click)="confirmDialog()"></i>
-          </div>
-          <h4 class="modal-title">{{campaignName}}</h4>
+<div *ngIf="isVisibleAffiliationLinkUrls" tabindex="-1" id="affiliateLinksModal" role="dialog" class="modal affiliate-link-modal"
+     [class.center-block]="isVisibleAffiliationLinkUrls">
+    <div class="modal-dialog affiliate-link-modal">
+        <div class="modal-content">
+            <div class="modal-style">
+                <div class="modal-header clearfix">
+                    <div class="right">
+                        <i class="fa fa-close label-clickable cusrsor-pointer"
+                           (click)="confirmDialog()"></i>
+                    </div>
+                    <h4 class="modal-title">{{campaignName}}</h4>
+                </div>
+                <div class="underline"></div>
+                <div class="col-md-12 col-xs-12 mb10">
+                    <affiliate-notice *ngIf="subIds.length > 0 && textLinks?.length > 0" [notice]="notice | translate"></affiliate-notice>
+                    <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
+                           messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
+                    <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSuccessSwitch"
+                           messages="{{'Link copied' | translate}}"></alert>
+                </div>
+                <div class="modal-body mb10">
+                    <at-affiliate-link
+                        [linkTitle]="'Affiliate Link'"
+                        [link]="quickLink.affiliateLink"
+                        [subIds]="subIds"
+                        [hideButton]="true"
+                        [isAffiliateLink]="true"
+                        (copyAffiliateLink)="onCopy($event)"
+                        (shareAffiliateLink)="share($event)"
+                    ></at-affiliate-link>
+                    <ng-container *ngFor="let textLink of textLinks">
+                        <at-affiliate-link
+                            [linkTitle]="textLink.text"
+                            [link]="textLink.affiliateLink"
+                            [subIds]="subIds"
+                            (copyAffiliateLink)="onCopy($event)"
+                            (shareAffiliateLink)="share($event)"
+                        ></at-affiliate-link>
+                    </ng-container>
+                </div>
+                <div>
+                    <p class="align-text">{{"Want to get more links and codes? Please go to " | translate}}
+                        <a href="javascript:;"
+                           [routerLink]="['/dashboard/sites/campaigns/details/', campaignId, 'affiliated', 1]"
+                           target="_blank">{{"Affiliate Links" | translate}} </a>
+                        {{" tab on detail page." | translate}}
+                    </p>
+                </div>
+            </div>
         </div>
-        <div class="underline"></div>
-        <div class="col-md-12 col-xs-12">
-          <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
-            messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
-          <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSuccessSwitch"
-            messages="{{'Link copied' | translate}}"></alert>
-        </div>
-        <div class="modal-body">
-          <div *ngIf="quickLink" class="row mb10">
-            <div class="col-md-12 col-xs-12 link-header">
-                {{"Affiliate Link" | translate}}
-            </div>
-            <div class="col-md-10 col-xs-10">
-                <pre class="text-left copy-link "><code class ="text-no-wrap" tabindex="0">{{quickLink.affiliateLink}}</code></pre>
-            </div>
-            <div class="col-md-1 col-xs-1 pd0">
-              <i class="ion ion-ios-copy copy-icon link-copy-icon" title="{{'Copy link' | translate}}" [clip]="quickLink.affiliateLink"
-                (onClip)="onCopy($event, quickLink.affiliateLink)"></i>
-            </div>
-            <div class="col-md-1 col-xs-1 pd0">
-              <i class="ion ion-android-share-alt copy-icon link-copy-icon " (click)="share(quickLink.affiliateLink)"></i>
-            </div>
-          </div>
-          <div *ngFor="let textLink of textLinks" class="row mb10">
-             <div class="col-md-12 col-xs-12 link-header">
-                {{textLink.text}}
-            </div>
-            <div class="col-md-10 col-xs-10">
-                <pre class="text-left copy-link"><code class ="text-no-wrap"tabindex="0">{{textLink.affiliateLink}}</code></pre>
-            </div>
-            <div class="col-md-1 col-xs-1 pd0">
-              <i class="ion ion-ios-copy copy-icon link-copy-icon" title="{{'Copy link' | translate}}" [clip]="textLink.affiliateLink"
-                (onClip)="onCopy($event, textLink.affiliateLink)"></i>
-            </div>
-            <div class="col-md-1 col-xs-1 pd0">
-              <i class="ion ion-android-share-alt copy-icon link-copy-icon" (click)="share(textLink.affiliateLink)"></i>
-            </div>
-          </div>
-        </div>
-        <div>
-            <p class="align-text">{{"Want to get more links and codes? Please go to " | translate}}
-                <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaignId, 'affiliated', 1]" target="_blank">{{"Affiliate Links" | translate}} </a>
-                {{" tab on detail page." | translate}}
-            </p>
-        </div>
-      </div>
     </div>
-  </div>
 </div>
 <div class="modal-backdrop in" [hidden]="!isVisibleAffiliationLinkUrls"></div>

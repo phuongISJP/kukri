@@ -112,7 +112,7 @@ export class CreatePropertyComponent {
         this.siteService.createSite( this.site ).subscribe(
             ( createdSite: Site ) => {
                 if ( createdSite && createdSite.id > 0 ) {
-                    this.router.navigate( ['/dashboard/account-settings/sites/show', createdSite.id] );
+                    this.router.navigate( [PropertyTabPaths.details, createdSite.id] );
                     this.siteService.reloadSites();
                 } else {
                     this.isFailed = true;

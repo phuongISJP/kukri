@@ -37,8 +37,9 @@ export class ShowAccountDetailsComponent {
             account => {
                 this.isFailed = false;
                 this.accountType = account.accountType;
-                if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]
-                    || accountTypes.OVERSEAS_INDIVIDUAL == accountTypes[this.accountType]) {
+                if (accountTypes.INDIVIDUAL === accountTypes[this.accountType]
+                    || accountTypes.OVERSEAS_INDIVIDUAL === accountTypes[this.accountType]
+                    || accountTypes.INFLUENCER === accountTypes[this.accountType]) {
                     this.individual = account;
                     this.isIndividual = true;
                 } else {

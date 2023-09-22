@@ -4,6 +4,11 @@
     margin: 0 10px;
 }
 
+.affiliate-link {
+    margin-left: 0;
+    margin-right: 0;
+}
+
 .custom-creative-border {
     border: 1px solid #4AAB4E;
 }
@@ -51,7 +56,6 @@
 }
 
 .copy-link > code {
-    font-family: inherit;
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
@@ -84,6 +88,7 @@
 code {
     -webkit-user-select: all;
     user-select: all;
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
 }
 
 code:focus {

@@ -10,6 +10,7 @@ import {
     conversionUpdateConfirmParamNames,
     conversionUpdateMessages,
     CountryService,
+    DateRangePickerService,
     defaultPopupActionsButtonName,
     LocalizationService,
     MomentService,
@@ -53,8 +54,10 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
                 protected permissionService: PermissionService,
                 protected staffAccountService: StaffAccountService,
                 private conversionService: ConversionService,
-                protected localizationService: LocalizationService,) {
-        super(campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService);
+                protected localizationService: LocalizationService,
+                protected dateRangePickerService: DateRangePickerService,
+                ) {
+        super(campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService);
     }
 
     ngOnInit(): void {

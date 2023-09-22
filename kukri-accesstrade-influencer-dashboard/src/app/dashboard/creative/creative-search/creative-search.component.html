@@ -16,7 +16,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="search-side w-100 align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
+                <div class="search-side w-100 align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModalCreative">
                     <div class="limit-text-1 text-muted relative" *ngIf="!keyword">
                         {{"Search in" | translate}} {{selectedCampaignCategoryType | translate}}
                     </div>
@@ -30,30 +30,5 @@
         </div>
     </div>
 </nav>
-
-<div class="modal full-page fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
-    <div class="modal-dialog bg-white ">
-        <div class="modal-content border-0 rounded-0">
-            <div class="modal-header align-items-center border-bottom-0 py-0 px-2 px-md-3">
-                <div class="inner w-100 align-items-center d-flex">
-
-                        <span class="back-btn mr-2" data-dismiss="modal" aria-label="Close">
-                            <i class="fa fa-arrow-left"></i>
-                        </span>
-
-                    <form method="POST" name="" class="w-100">
-                        <div class="custom-search-cont w-100 rounded-circle">
-                            <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
-                            <div class="search-side w-100 align-items-center px-3 d-flex">
-                                <input type="text" name="searchResult" id="" [(ngModel)]="keyword" (keyup.enter)="clickButton.click()" placeholder="{{'Search in' | translate}} {{selectedCampaignCategoryType | translate}}" class="form-control pl-0" autofocus>
-                                <i #clickButton class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)" data-dismiss="modal"></i>
-                                <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 <app-e-commerce-creative-result [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [selectedCampaignCategoryType]="selectedCampaignCategoryType" [keyword]="keyword" [categoryByPath]="categoryByPath" #result></app-e-commerce-creative-result>
+<app-search-modal placeholder="{{'Search in' | translate}} {{selectedCampaignCategoryType | translate}}"  elementId="searchModalCreative" (inputKeyword)="redirectSearch($event)"></app-search-modal>

@@ -11,3 +11,7 @@ export * from './multiline-number-validator.module';
 export * from './quill-editor.module';
 export * from './no-space.module';
 export * from './single-upload.module';
+export * from './toggle-switch-button.module';
+export * from './pagination-group.module';
+export * from './number-validator.module';
+export * from './unique-value-validator.module';

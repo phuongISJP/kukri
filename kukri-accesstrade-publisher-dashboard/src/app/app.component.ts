@@ -1,14 +1,15 @@
 import { Component, ElementRef, Input, Renderer } from '@angular/core';
-import { Router, NavigationEnd, ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
-import { ScrollService, LocalizationService, LocalStorageService } from "./shared/services";
+import { 
+    LocalizationService,
+    LocalStorageService,
+    ScrollService
+} from "./shared/services";
 import { localStorageName } from "./shared/constants";
 import { Subscription } from 'rxjs/Subscription';
 import { env } from '../environments/environment';
-import { PureChat } from './shared/assets/scripts/purechat/purechat';
-
-declare var ga: Function;
 
 @Component( {
     selector: 'body',
@@ -35,26 +36,13 @@ export class AppComponent {
         this.subscription = scrollService.scroll.subscribe(( isScrollAvailable: boolean ) => {
             this.renderer.setElementClass( this.elementRef.nativeElement, 'modal-open', !isScrollAvailable );
         } );
-
         this.insertScriptForGoogleTagMamager();
-        ga( 'create', env.googleAnalyticsTrackingId );
-        router.events.distinctUntilChanged(( previous: any, current: any ) => {
-            if ( current instanceof NavigationEnd ) {
-                return previous.url === current.url;
-            }
 
-            return true;
-        } ).subscribe(( change: any ) => {
-            ga( 'send', 'pageview', change.url )
-        } );
         this.initMetaTag();
     }
 
     ngOnInit() {
         this.localizationService.init();
-        if ( env.isChatEnabled ) {
-            new PureChat();
-        }
         this.googleTagManagerUrlSafe = this.sanitizer.bypassSecurityTrustResourceUrl( this.googleTagManagerUrl );
         this.localStorageService.setBooleanItem( localStorageName.isReloaded, true );
     }
@@ -65,6 +53,19 @@ export class AppComponent {
 
     ngOnDestroy() {
         this.subscription.unsubscribe();
+    }
+
+    initMetaTag() {
+        this.route.queryParams.subscribe((params) => {
+            const countryCode = params['country'];
+            const localeCode = navigator.language.indexOf('-') >= 0 ? navigator.language.split('-')[0] : navigator.language;
+            const code = countryCode ? countryCode : localeCode;
+            if ((env.countryCode == 'ID' && code.toLowerCase() == 'id') || env.countryCode == 'TH' && localeCode.toLowerCase() == 'th') {
+                this.metaTagDescription = env.localMetaTagDescription;
+            } else {
+                this.metaTagDescription = env.globalMetaTagDescription;
+            }
+        });
     }
 
     insertScriptForGoogleTagMamager() {
@@ -84,18 +85,5 @@ export class AppComponent {
             const e = document.getElementsByTagName( 'script' )[0];
             e.parentNode.insertBefore( s, e );
         }
-    }
-
-    initMetaTag() {
-        this.route.queryParams.subscribe((params) => {
-            const countryCode = params['country'];
-            const localeCode = navigator.language.indexOf('-') >= 0 ? navigator.language.split('-')[0] : navigator.language;
-            const code = countryCode ? countryCode : localeCode;
-            if ((env.countryCode == 'ID' && code.toLowerCase() == 'id') || env.countryCode == 'TH' && localeCode.toLowerCase() == 'th') {
-                this.metaTagDescription = env.localMetaTagDescription;
-            } else {
-                this.metaTagDescription = env.globalMetaTagDescription;
-            }
-        });
     }
 }

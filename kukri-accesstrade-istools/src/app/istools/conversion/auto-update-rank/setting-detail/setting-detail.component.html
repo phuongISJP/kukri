@@ -1,0 +1,71 @@
+<div class="dialog-header" xmlns="http://www.w3.org/1999/html">
+    <h4>Conversion Rank Settings Details</h4>
+    <i class="close-icon fa fa-close cursor-pointer" (click)="closePopup()"></i>
+</div>
+<hr class="mt0 mb0"/>
+<ng-template #hyphenText><span>{{HYPHEN_SYMBOL}}</span></ng-template>
+<ng-container *ngIf="rankSettingDetail">
+    <div class="dialog-container">
+        <div class="pt-3 row flex flex-wrap">
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold flex-wrap">{{"Conversion Date From" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{fromDate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Campaign ID" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{campaignIds}}</div>
+        </div>
+        <div class="pt-3 row flex flex-wrap">
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Conversion Date To" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{toDate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Target Publisher ID" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">
+                <a class="cursor-pointer" *ngIf="targetPublisherIds !== HYPHEN_SYMBOL; else hyphenText" (click)="navigation(TARGET_PUBLISHER_IDS_PATH)">{{targetPublisherIds}}</a>
+            </div>
+        </div>
+        <div class="pt-3 row flex flex-wrap">
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Calculation Type" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{calculationType}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Exclude Publisher ID" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">
+                <a class="cursor-pointer" *ngIf="excludePublisherIds !== HYPHEN_SYMBOL; else hyphenText" (click)="navigation(EXCLUDE_PUBLISHER_IDS_PATH)">{{excludePublisherIds}}</a>
+            </div>
+        </div>
+        <div class="pt-3 row flex flex-wrap">
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Category ID" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.categoryId ? rankSettingDetail.categoryId : HYPHEN_SYMBOL}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Result ID" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{resultIds ? resultIds : HYPHEN_SYMBOL}}</div>
+        </div>
+        <div class="pt-3 row flex flex-wrap">
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Customer Type" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.customerType ? rankSettingDetail.customerType : HYPHEN_SYMBOL}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Product ID" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.productId ? rankSettingDetail.productId : HYPHEN_SYMBOL}}</div>
+        </div>
+        <div class="pt-3 row flex flex-wrap">
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Conversion Status" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{conversionStatus ? conversionStatus : HYPHEN_SYMBOL}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Status" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{status}}</div>
+        </div>
+    </div>
+    <table class="pt-3" style="width: 100%; margin-top: 15px; margin-bottom: 15px">
+        <thead>
+        <tr class="top-border-grey">
+            <th *ngFor="let header of displayColumns"
+                style="padding: 10px; width: 33%">{{ header }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let rankSetting of rankSettingDetail.rankSettings">
+            <tr>
+                <td>{{rankSetting.greaterThanEqual}}</td>
+                <td>{{rankSetting.lessThan}}</td>
+                <td>{{rankSetting.rank}}</td>
+            </tr>
+        </ng-container>
+
+        </tbody>
+    </table>
+</ng-container>
+<div class="dialog-footer" *ngIf="rankSettingDetail.status === ACTIVE">
+    <button class="btn btn-success" (click)="calculate()">{{'Calculate' | translate}}</button>
+</div>

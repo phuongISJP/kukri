@@ -30,4 +30,6 @@ export module localStorageName {
 
     export const voucher: string = 'voucher';
     export const isSingleSignOn: string = 'isSingleSignOn';
+    export const urlsShowing: string = 'urlsShowing';
+    export const subIds: string = 'subIds';
 };

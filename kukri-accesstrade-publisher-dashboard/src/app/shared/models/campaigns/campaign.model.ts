@@ -15,8 +15,6 @@ export class Campaign {
     endDate: Date;
     defaultRewards: Reward[];
     categoryRewards: CategoryReward[];
-    pointBack: boolean;
-    selfConversion: string;
     budgets: Reward[];
     description: string;
     englishDescription: string;
@@ -48,6 +46,9 @@ export class Campaign {
     validationTermEnglish: string;
     conversionWindow: string;
     isReferralCampaign: boolean;
+    validTrafficRestrictions: string;
+    invalidTrafficRestrictions: string;
+    campaignApplication: String;
 
     constructor( id: number, name: string ) {
         this.id = id;

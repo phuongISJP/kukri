@@ -12,3 +12,4 @@ export * from './additional-sub-id.model';
 export * from './sub-id-error-message.model';
 export * from './show-creative.model';
 export * from './campaign-search-condition.model';
+export * from './custom-creative-links-search-condition.model';

@@ -148,11 +148,6 @@
     margin: 0px 0px;
 }
 
-.traffic-details-label {
-    width: 211px;
-    height: 20px;
-}
-
 .traffic-details-countries {
     width: 211px;
     height: 100px;
@@ -171,7 +166,8 @@
 .btn-success.icon, .btn-danger.icon, .btn-default.icon {
     width: 12px;
     height: 12px;
-    font-size: 7px
+    font-size: 7px;
+    min-width: 12px;
 }
 
 u {
@@ -192,7 +188,7 @@ u {
 
 .countries-lable {
     overflow: hidden;
-    height: 120px;
+    height: 160px;
 }
 
 .font-bold {
@@ -220,7 +216,7 @@ u {
     padding-left: 6px;
 }
 
-.traffic-restriction-options {
+.traffic-restriction-options, .campaign-application-options {
     display: flex;
     align-items: center;
     padding-top: 4px
@@ -237,11 +233,17 @@ u {
     overflow: hidden;
     padding-left: 20px;
      color: #777777;
+    padding-bottom: 10px;
 }
 
 .all-category-reawrd {
     overflow: hidden;
-    height: 80px;
+    height: 120px;
+}
+
+.all-traffic-details {
+    overflow: hidden;
+    height: 155px;
 }
 
 .expand {
@@ -264,6 +266,10 @@ u {
     white-space: pre-wrap;
 }
 
+.pt-10 {
+    padding-top: 10px;
+}
+
 @media screen and (max-width: 768px) {
     .campaign-details {
         display: block;
@@ -283,6 +289,9 @@ u {
         flex-wrap: wrap;
     }
     .categories-label {
+        padding: 20px 0px 0px 16px;
+    }
+    .campaign-application-label {
         padding: 20px 0px 0px 0px;
     }
     .campaign-description {
@@ -306,5 +315,14 @@ u {
     }
     .smartphone-padding {
         padding: 0px;
+    }
+    .countries-lable {
+        height: 150px;
+    }
+    .all-traffic-details {
+        height: 250px;
+    }
+    .expand {
+        height: auto !important;
     }
 }

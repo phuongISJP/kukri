@@ -1,4 +1,4 @@
-<div *ngIf="isVisibleAcceptedUrlFormat" tabindex="-1" role="dialog" class="modal"
+<div *ngIf="isVisibleAcceptedUrlFormat" tabindex="-1" role="dialog" class="modal" id="acceptUrlsModal"
   [class.center-block]="isVisibleAcceptedUrlFormat">
   <div class="modal-dialog">
     <div class="modal-content">
@@ -20,13 +20,25 @@
         <div class="modal-body">
           <div *ngFor="let landingUrl of landingUrls" class="row form-group">
             <div class="col-md-11 col-xs-11">
-                <pre class="text-left copy-link text-no-wrap"><code tabindex="0">{{landingUrl.displayValue}}</code></pre>
+                <pre class="text-left copy-link text-no-wrap"><code tabindex="0" class="text-no-wrap">{{landingUrl.displayValue}}</code></pre>
             </div>
             <div class="col-md-1 col-xs-1 link-copy-icon">
               <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="landingUrl.displayValue"
                 (onClip)="onCopy($event, landingUrl.displayValue)"></i>
             </div>
           </div>
+          <ng-template [ngIf]="!isDomainRule && invalidLandingUrls?.length > 0">
+            <h4>{{"Landing URL is not in accepted URL formats" | translate}}</h4>
+            <div *ngFor="let invalidLandingUrl of invalidLandingUrls " class="row form-group">
+              <div class="col-md-11 col-xs-11">
+                <pre class="text-left copy-link text-no-wrap"><code tabindex="0" class="text-no-wrap">{{invalidLandingUrl.displayValue}}</code></pre>
+              </div>
+              <div class="col-md-1 col-xs-1 link-copy-icon">
+                <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="invalidLandingUrl.displayValue"
+                  (onClip)="onCopy($event, invalidLandingUrl.displayValue)"></i>
+              </div>
+            </div>
+          </ng-template>
         </div>
       </div>
     </div>

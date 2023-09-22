@@ -53,7 +53,6 @@ var Angular2Csv = (function () {
         this.getHeaders();
         this.getBody();
         if (this.csv == '') {
-            console.log("Invalid data");
             return;
         }
         this.fileName = this._options.filename.replace(/ /g, "_") + ".csv";

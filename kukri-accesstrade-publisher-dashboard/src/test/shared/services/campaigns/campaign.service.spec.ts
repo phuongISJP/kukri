@@ -23,10 +23,13 @@ describe( 'CampaignService Test', () => {
     const mockCheckboxNamesPipe = new CheckboxNamesPipe();
     const mockItemValuesPipe = new ItemValuesPipe();
 
+    const siteId = 1;
     const keyword = '';
     const selectedCampaignCategories = '';
     const selectedCampaignTypes = '';
+    const selectedCampaignApplications = '';
     const selectedCountries = '';
+    const campaignParameters = '?parameters';
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -84,146 +87,140 @@ describe( 'CampaignService Test', () => {
 
     it( 'Method listFastestGrowingCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
-        const siteId = 1;
-        const testCampaign: Campaign = new Campaign( 1, 'test' );
-        testCampaign.imageUrl = 'imageUrl';
-        testCampaign.categories = [new ItemGroup( 'Travel & Leisure', 1 )];
-        testCampaign.affiliatedDate = new Date( '2018-01-01' );
-        testCampaign.appliedDate = new Date( '2018-02-09' );
-        testCampaign.rejectedDate = new Date( '2018-06-06' );
-        testCampaign.affiliationStatus = 'NEW';
-        const expected: Campaign[] = [testCampaign];
-        const url: string = '/v1/publishers/me/sites/1/campaigns/fastest-growing-summary';
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        const campaigns: Campaign[] = [createCampaign()];
+        const expected = of(campaigns);
+        const url: string = '/v1/publishers/me/sites/1/campaigns/fastest-growing-summary?parameters';
+        spyOn(mockApiService, 'getData').and.returnValue(expected);
+        spyOn(underTest, 'createListCampaignParameter').and.returnValue(campaignParameters);
 
         // when
-        const actual = underTest.listFastestGrowingCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.listFastestGrowingCampaigns(siteId, keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries);
 
         // then
-        actual.subscribe( value => {
-            expect( value ).toBe( expected );
-        });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+        expect(actual).toBe(expected);
+        expect(mockApiService.getData).toHaveBeenCalledWith(url);
     });
 
     it( 'Method listTopCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
-        const siteId = 1;
-        const testCampaign: Campaign = new Campaign( 1, 'test' );
-        testCampaign.imageUrl = 'imageUrl';
-        testCampaign.categories = [new ItemGroup( 'Travel & Leisure', 1 )];
-        testCampaign.affiliatedDate = new Date( '2018-01-01' );
-        testCampaign.appliedDate = new Date( '2018-02-09' );
-        testCampaign.rejectedDate = new Date( '2018-06-06' );
-        testCampaign.affiliationStatus = 'NEW';
-        const expected: Campaign[] = [testCampaign];
-        const url: string = '/v1/publishers/me/sites/1/campaigns/top-summary';
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        const campaigns: Campaign[] = [createCampaign()];
+        const expected = of(campaigns);
+        const url: string = '/v1/publishers/me/sites/1/campaigns/top-summary?parameters';
+        spyOn(mockApiService, 'getData').and.returnValue(expected);
+        spyOn(underTest, 'createListCampaignParameter').and.returnValue(campaignParameters);
 
         // when
-        const actual = underTest.listTopCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.listTopCampaigns( siteId, keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries);
 
         // then
-        actual.subscribe( value => {
-            expect( value ).toBe( expected );
-        });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
-    })
+        expect(actual).toBe(expected);
+        expect(mockApiService.getData ).toHaveBeenCalledWith(url);
+    });
 
     it( 'Method listPausedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
-        const siteId = 1;
-        const expected: Campaign[] = [ createCampaign() ];
-        const testCampaign: Campaign = new Campaign( 1, 'test' );
-        testCampaign.imageUrl = 'imageUrl';
-        testCampaign.categories = [new ItemGroup( 'Travel & Leisure', 1 )];
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        const campaigns: Campaign[] = [createCampaign()];
+        const expected = of(campaigns);
+        const url: string = '/v1/publishers/me/sites/1/campaigns/paused-summary?parameters';
+        spyOn(mockApiService, 'getData').and.returnValue(expected);
+        spyOn(underTest, 'createListCampaignParameter').and.returnValue(campaignParameters);
 
         // when
-        const actual = underTest.listPausedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.listPausedCampaigns(siteId, keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries);
 
         // then
-        actual.subscribe( value => {
-            expect( value ).toBe( expected );
-        });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/1/campaigns/paused-summary' );
+        expect(actual).toBe(expected);
+        expect( mockApiService.getData ).toHaveBeenCalledWith(url);
     });
-
-   
 
     it( 'Method listTerminatedCampaigns SHOULD return call correct API request and correct data WHEN called', () => {
         // given
-        const siteId = 1;
-        const expected: Campaign[] = [ createCampaign() ];
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        const campaigns: Campaign[] = [createCampaign()];
+        const expected = of(campaigns);
+        const url: string = '/v1/publishers/me/sites/1/campaigns/terminated-summary?parameters';
+        spyOn(mockApiService, 'getData').and.returnValue(expected);
+        spyOn(underTest, 'createListCampaignParameter').and.returnValue(campaignParameters);
 
         // when
-        const actual = underTest.listTerminatedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.listTerminatedCampaigns(siteId, keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries);
 
         // then
-        actual.subscribe( value => {
-            expect( value ).toBe( expected );
-        });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/1/campaigns/terminated-summary' );
+        expect(actual).toBe(expected);
+        expect( mockApiService.getData ).toHaveBeenCalledWith(url);
     });
 
     it( 'Method listFeaturedCampaigns SHOULD return call correct API request and correct data WHEN called', () => {
         // given
-        const siteId = 1;
-        const expected: Campaign[] =  [ createCampaign() ];
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        const campaigns: Campaign[] = [createCampaign()];
+        const expected = of(campaigns);
+        const url: string = '/v1/publishers/me/sites/1/campaigns/featured-summary?parameters';
+        spyOn(mockApiService, 'getData').and.returnValue(expected);
+        spyOn(underTest, 'createListCampaignParameter').and.returnValue(campaignParameters);
 
         // when
-        const actual = underTest.listFeaturedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.listFeaturedCampaigns(siteId, keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries);
 
         // then
-        actual.subscribe( value => {
-            expect( value ).toBe( expected );
-        });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/1/campaigns/featured-summary' );
+        expect(actual).toBe(expected);
+        expect( mockApiService.getData ).toHaveBeenCalledWith(url);
     });
 
     it( 'Method listAffiliatedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
-        const siteId = 1;
-
-        const expected: Campaign[] = [new Campaign( 1, 'test' )];
-        const url: string = '/v1/publishers/me/sites/1/campaigns/affiliated';
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
-        spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '' );
+        const campaigns: Campaign[] = [createCampaign()];
+        const expected = of(campaigns);
+        const url: string = '/v1/publishers/me/sites/1/campaigns/affiliated?parameters';
+        spyOn(mockApiService, 'getData').and.returnValue(expected);
+        spyOn(underTest, 'createListCampaignParameter').and.returnValue(campaignParameters);
 
         // when
-        const actual = underTest.listAffiliatedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.listAffiliatedCampaigns(siteId, keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries);
 
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+        // then
+        expect(actual).toBe(expected);
+        expect(mockApiService.getData).toHaveBeenCalledWith(url);
     });
 
     it( 'Method createListCampaignParameter SHOULD return empty WHEN all search conditions are empty', () => {
         // given
         const targetSeparator = '?';
-
         const expected = '';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
+        const actual = underTest.createListCampaignParameter(keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries, targetSeparator);
 
         // then
-        expect( actual ).toBe( expected );
-    })
+        expect(actual).toBe(expected);
+    });
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by keyword', () => {
         // given
         const keyword = 'keyword';
         const targetSeparator = '?';
-
         const expected = '?keyword=keyword';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
+        const actual = underTest.createListCampaignParameter(keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries, targetSeparator);
 
         // then
-        expect( actual ).toBe( expected );
-    })
+        expect(actual).toBe(expected);
+    });
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCampaignCategories', () => {
         // given
@@ -234,104 +231,133 @@ describe( 'CampaignService Test', () => {
         const expected = '?categories=1';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
+        const actual = underTest.createListCampaignParameter(keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries, targetSeparator);
 
         // then
-        expect( actual ).toBe( expected );
-    })
+        expect(actual).toBe(expected);
+    });
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCampaignTypes', () => {
         // given
         const selectedCampaignTypes = '0';
         const targetSeparator = '?';
-
         const expected = '?campaignTypes=0';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
+        const actual = underTest.createListCampaignParameter(keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries, targetSeparator);
 
         // then
-        expect( actual ).toBe( expected );
-    })
+        expect(actual).toBe(expected);
+    });
+
+    it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedApplications', () => {
+        // given
+        const selectedCampaignApplications = 'WEB_ONLY';
+        const targetSeparator = '?';
+        const expected = '?campaignApplications=WEB_ONLY';
+
+        // when
+        const actual = underTest.createListCampaignParameter(keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries, targetSeparator);
+
+        // then
+        expect(actual).toBe(expected);
+    });
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCountries', () => {
         // given
         const selectedCountries = 'IDN';
         const targetSeparator = '?';
-
         const expected = '?customerCountries=IDN';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
+        const actual = underTest.createListCampaignParameter(keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries, targetSeparator);
 
         // then
-        expect( actual ).toBe( expected );
-    })
+        expect(actual).toBe(expected);
+    });
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN all search conditions are not empty', () => {
         // given
         const keyword = 'keyword';
         const selectedCampaignCategories = '1';
         const selectedCampaignTypes = '0';
+        const selectedCampaignApplications = 'MOBILE_APP_ONLY'
         const selectedCountries = 'IDN';
         const targetSeparator = '?';
-
-        const expected = '?keyword=keyword&categories=1&campaignTypes=0&customerCountries=IDN';
+        const expected = '?keyword=keyword&categories=1&campaignTypes=0&campaignApplications=MOBILE_APP_ONLY&customerCountries=IDN';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
+        const actual = underTest.createListCampaignParameter(keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries, targetSeparator);
 
         // then
-        expect( actual ).toBe( expected );
+        expect(actual).toBe(expected);
     });
 
     it( 'Method listRejectedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
-        const siteId = 1111;
-
-        const expected: Campaign[] = [ new Campaign( 111, 'testCampaignForListRejectedCampaigns' ) ];
-        const url: string = '/v1/publishers/me/sites/1111/campaigns/rejected?parameters';
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
-        spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '?parameters' );
+        const campaigns: Campaign[] = [createCampaign()];
+        const expected = of(campaigns);
+        const url: string = '/v1/publishers/me/sites/1/campaigns/rejected?parameters';
+        spyOn(mockApiService, 'getData').and.returnValue(expected);
+        spyOn(underTest, 'createListCampaignParameter').and.returnValue(campaignParameters);
 
         // when
-        const actual = underTest.listRejectedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.listRejectedCampaigns(siteId, keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications ,selectedCountries);
 
         // then
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+        expect(actual).toBe(expected);
+        expect(mockApiService.getData).toHaveBeenCalledWith(url);
     });
 
     it( 'Method listUnaffiliatedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
-        const siteId = 1;
-
-        const expected: Campaign[] = [new Campaign( 1, 'test' )];
+        const campaigns: Campaign[] = [createCampaign()];
+        const expected = of(campaigns)
         const startIndex = 0;
         const size = 18;
-        const url: string = '/v1/publishers/me/sites/1/campaigns/unaffiliated?page=1&limit=18';
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
-        spyOn( underTest, 'createListCampaignParameter' ).and.callThrough();
+        const url: string = '/v1/publishers/me/sites/1/campaigns/unaffiliated?parameters';
+        spyOn(mockApiService, 'getData').and.returnValue(expected);
+        spyOn(underTest, 'createListCampaignParameter').and.returnValue(campaignParameters);
 
         // when
-        const actual = underTest.listUnaffiliatedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, startIndex, size );
+        const actual = underTest.listUnaffiliatedCampaigns(siteId, keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries, startIndex, size);
 
         // then
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+        expect(actual).toBe(expected);
+        expect(mockApiService.getData).toHaveBeenCalledWith(url);
     });
 
     it( 'Method listAppliedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
-        const siteId = 2222;
-        const expected: Campaign[] = [ new Campaign( 222, 'testCampaignForListAppliedCampaigns' ) ];
-        const url: string = '/v1/publishers/me/sites/2222/campaigns/applied?parameters';
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
-        spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '?parameters' );
+        const campaigns: Campaign[] = [createCampaign()];
+        const expected = of(campaigns);
+        const url: string = '/v1/publishers/me/sites/1/campaigns/applied?parameters';
+        spyOn(underTest, 'createListCampaignParameter').and.returnValue(campaignParameters);
+        spyOn(mockApiService, 'getData').and.returnValue(expected);
 
         // when
-        const actual = underTest.listAppliedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.listAppliedCampaigns( siteId, keyword,
+                selectedCampaignCategories, selectedCampaignTypes,
+                selectedCampaignApplications, selectedCountries );
 
         // then
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+        expect(actual).toBe(expected);
+        expect(mockApiService.getData).toHaveBeenCalledWith(url);
+        
     });
 
     it( 'Method getBrandBiddingKeywordsBy SHOULD call correct API request and return correct data WHEN called', () => {
@@ -343,21 +369,6 @@ describe( 'CampaignService Test', () => {
 
         // when
         const actual = underTest.getBrandBiddingKeywordsBy( campaignId );
-
-        // then
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
-        Assert.assertSame( expected, actual );
-    });
-
-    it( 'Method isBrandBiddingKeywordsAllowedBy SHOULD call correct API request and return correct data WHEN called', () => {
-        // given
-        const campaignId = 2222;
-        const expected: BrandBidding = new BrandBidding( ['keyword'] );
-        const url: string = '/v1/publishers/me/campaigns/2222/is-brand-bidding-keywords-allowed';
-        spyOn( mockApiService, 'getData' ).and.returnValue( expected );
-
-        // when
-        const actual = underTest.isBrandBiddingKeywordsAllowedBy( campaignId );
 
         // then
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );

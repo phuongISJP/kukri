@@ -34,7 +34,7 @@ export class BasePropertyComponent implements OnInit {
 
     ngOnInit(): void {
         const currentUrl = this.router.url;
-        const siteId = currentUrl.split('/')[5];
+        const siteId = currentUrl.split('/').pop();
         this.siteId = Number(siteId);
         this.siteService.getSite(this.siteId).subscribe({
             next: (site: Site) => {

@@ -24,7 +24,6 @@ import {
 
 export class BaseReportComponent {
 
-    // Select
     conversionStatus = conversionStatus;
     deviceTypeForSelector: ItemGroup[] = [];
     selectedSubIdType: Item;
@@ -35,7 +34,6 @@ export class BaseReportComponent {
     selectedDateType: Item;
     selectedDeviceType: Item;
     selectedCampaigns: ItemGroup[] = [];
-    // Autocomplete inputs
     campaignsForSelector: ItemGroup[] = [];
     hasCampaignChildren: boolean = false;
     selectedCampaign: Item;
@@ -84,6 +82,12 @@ export class BaseReportComponent {
 
         if ( this.conditions.selectedCampaignId && Number( this.conditions.selectedCampaignId ) != 0 ) {
             this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
+        }
+
+        if ( this.conditions.selectedCampaignIds && this.conditions.selectedCampaignNames.length > 0 ) { 
+            const campaignIds = this.conditions.selectedCampaignIds.split('&');
+            const campaignNames = this.conditions.selectedCampaignNames;
+            this.selectedCampaigns = [new ItemGroup(campaignNames[0], campaignIds[0])];
         }
 
         if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {

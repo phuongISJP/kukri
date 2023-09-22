@@ -12,6 +12,7 @@ export class MultiSelectorComponent {
     @Input() maxItemNumber: number;
     @Input() hasChildren: boolean;
     @Output() onItemChanged: EventEmitter<Item[]> = new EventEmitter<Item[]>();
+    @Input() placeHolder: string = '';
     
     select(selectedItem: Item): void {
         for (let i:number = 0; i < this.selectedItemGroup.length; i++) {

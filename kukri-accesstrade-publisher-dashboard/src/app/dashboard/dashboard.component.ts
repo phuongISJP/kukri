@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, DoCheck, OnInit} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {env} from '../../environments/environment';
 import {
@@ -30,7 +30,7 @@ import {TutorialContainingPageBaseComponent} from './tutorial-containing-page-ba
     templateUrl: 'dashboard.component.html'
 })
 
-export class DashboardComponent extends TutorialContainingPageBaseComponent {
+export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck {
 
     private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     private aes256SingleSignOnIV: string = 'iv29V5ziYK3FlV1b';
@@ -58,6 +58,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     sites: Site[];
     sitesIsEmpty: boolean;
     isSingleSignOn: boolean = false;
+    shopBonusPageLink: string = '';
+    isShopBonusEnabled : boolean = false;
 
     constructor(
         private siteService: SiteService,
@@ -201,11 +203,21 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
             this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${this.publisherCountryCode}`;
+            this.shopBonusPageLink = this.getShopBonusPageLink() + `${aes256Secret}`;
+            this.setShopBonusEnabled(this.publisherCountryCode);
         });
     }
 
     getSuperPointPageLink() {
         return env.superPointPageLink;
+    }
+
+    setShopBonusEnabled(countryCode) {
+        this.isShopBonusEnabled = env.isShopBonusEnabled[countryCode.toLowerCase()];
+    }
+
+    getShopBonusPageLink() {
+        return env.shopBonusPageLink;
     }
 
     setReferralMenu() {
@@ -219,18 +231,18 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         );
     }
 
-    setReferralMenuAndInvitationUrlStatus(campaignId) {
-        this.campaignService.findCampaignStatus(campaignId).subscribe(
-            (currentCampaignStatus) => {
-                if (currentCampaignStatus == campaignStatus.terminated) {
+    setReferralMenuAndInvitationUrlStatus( campaignId ) {
+        this.campaignService.findCampaignStatus( campaignId ).subscribe(
+            ( currentCampaignStatus ) => {
+                if ( currentCampaignStatus == campaignStatus.terminated ) {
                     this.isReferralMenuEnabled = false;
-                    this.isReferralUrlEnabled = false
-                } else if (currentCampaignStatus == campaignStatus.running) {
+                    this.isReferralUrlEnabled = false;
+                } else if ( currentCampaignStatus == campaignStatus.running ) {
                     this.isReferralMenuEnabled = true;
-                    this.isReferralUrlEnabled = true
+                    this.isReferralUrlEnabled = true;
                 } else {
                     this.isReferralMenuEnabled = true;
-                    this.isReferralUrlEnabled = false
+                    this.isReferralUrlEnabled = false;
                 }
             }
         );

@@ -58,6 +58,7 @@ describe('BaseCampaignsListingComponent', () => {
     const searchedKeyword = "keyword";
     const searchedCategories = "0|1";
     const searchedCampaignTypes = "CPA|CPL";
+    const searchedCampaignApplications = "WEB_ONLY|MOBILE_APP_ONLY"
     const searchedCustomerCountries = "IDN|JPN";
 
     const campaignId = 15;
@@ -98,6 +99,7 @@ describe('BaseCampaignsListingComponent', () => {
             'keyword': searchedKeyword,
             'categories': searchedCategories,
             'campaignTypes': searchedCampaignTypes,
+            'campaignApplications': searchedCampaignApplications,
             'customerCountries': searchedCustomerCountries
         }] );
 
@@ -115,11 +117,16 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.keyword ).toBe( searchedKeyword );
         expect( underTest.selectedCampaignCategories ).toBe( searchedCategories );
         expect( underTest.selectedCampaignTypes ).toBe( searchedCampaignTypes );
+        expect( underTest.selectedCampaignApplications ).toBe( searchedCampaignApplications );
         expect( underTest.selectedCountries ).toBe( searchedCustomerCountries );
         expect( underTest.selectedCampaigns ).toEqual( {} );
         expect( underTest.countSelectedCampaign ).toBe( 0 );
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.countCampaignSummary ).toHaveBeenCalled();
+    });
+
+    it( 'Method countCampaignSummary SHOULD set correct values WHEN no error occur', () => {
+        
     });
 
     it( 'Method countSelectedCheckBox SHOULD set correct values WHEN displayCheckbox is true', () => {
@@ -345,9 +352,12 @@ describe('BaseCampaignsListingComponent', () => {
         underTest.keyword = 'keyword';
         underTest.selectedCampaignCategories = '27|28|29';
         underTest.selectedCampaignTypes = 'CPC';
+        underTest.selectedCampaignApplications = 'WEB_ONLY';
         underTest.selectedCountries = 'IDN';
         spyOn(underTest, 'navigate').and.stub();
-        const queryParams: Params = { keyword: 'keyword', categories: '27|28|29', campaignTypes: '', customerCountries: 'IDN' };
+        const queryParams: Params = {keyword: 'keyword', categories: '27|28|29',
+                campaignTypes: '', campaignApplications: 'WEB_ONLY',
+                customerCountries: 'IDN'};
 
         // when
         underTest.deleteSelector( new Item('', 'CPC') );
@@ -361,12 +371,34 @@ describe('BaseCampaignsListingComponent', () => {
         underTest.keyword = 'keyword';
         underTest.selectedCampaignCategories = '27|28|29';
         underTest.selectedCampaignTypes = 'CPC';
+        underTest.selectedCampaignApplications = 'WEB_ONLY';
         underTest.selectedCountries = 'IDN';
         spyOn(underTest, 'navigate').and.stub();
-        const queryParams: Params = { keyword: 'keyword', categories: '27|29', campaignTypes: 'CPC', customerCountries: 'IDN' };
+        const queryParams: Params = { keyword: 'keyword', categories: '27|29',
+                campaignTypes: 'CPC', campaignApplications: 'WEB_ONLY',
+                customerCountries: 'IDN' };
 
         // when
         underTest.deleteSelector( new Item('', '28') );
+
+        // then
+        expect( underTest.navigate ).toHaveBeenCalledWith( queryParams );
+    });
+
+    it('Method deleteSelector SHOULD delete selectedCampaignApplication correctly WHEN given selectedCampaignApplication data', () => {
+        // given
+        underTest.keyword = 'keyword';
+        underTest.selectedCampaignCategories = '27|28|29';
+        underTest.selectedCampaignTypes = 'CPC';
+        underTest.selectedCampaignApplications = 'WEB_ONLY';
+        underTest.selectedCountries = 'IDN|VND';
+        spyOn(underTest, 'navigate').and.stub();
+        const queryParams: Params = { keyword: 'keyword', categories: '27|28|29',
+                campaignTypes: 'CPC', campaignApplications: '',
+                customerCountries: 'IDN|VND' };
+
+        // when
+        underTest.deleteSelector( new Item('', 'WEB_ONLY') );
 
         // then
         expect( underTest.navigate ).toHaveBeenCalledWith( queryParams );
@@ -377,14 +409,30 @@ describe('BaseCampaignsListingComponent', () => {
         underTest.keyword = 'keyword';
         underTest.selectedCampaignCategories = '27|28|29';
         underTest.selectedCampaignTypes = 'CPC';
+        underTest.selectedCampaignApplications = 'WEB_ONLY';
         underTest.selectedCountries = 'IDN|VND';
         spyOn(underTest, 'navigate').and.stub();
-        const queryParams: Params = { keyword: 'keyword', categories: '27|28|29', campaignTypes: 'CPC', customerCountries: 'IDN' };
+        const queryParams: Params = { keyword: 'keyword', categories: '27|28|29',
+                campaignTypes: 'CPC', campaignApplications: 'WEB_ONLY',
+                customerCountries: 'IDN' };
 
         // when
         underTest.deleteSelector( new Item('', 'VND') );
 
         // then
         expect( underTest.navigate ).toHaveBeenCalledWith( queryParams );
+    });
+
+    it('Method removeDuplicateData SHOULD return correctly WHEN called', () => {
+        // given
+        const campaign = new Campaign(12,'abc');
+        const campaigns: Campaign [] = [campaign, campaign];
+
+        // when
+        const actual = underTest.removeDuplicateData( campaigns );
+
+        // then
+        expect( actual.length ).toEqual(1);
+        expect( actual).toEqual([campaign]);
     });
 });

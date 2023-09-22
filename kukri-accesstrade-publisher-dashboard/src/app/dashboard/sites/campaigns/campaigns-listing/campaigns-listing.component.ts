@@ -1,12 +1,7 @@
 import { BaseCampaignsListingComponent } from './base-campaigns-listing.component';
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
-import {
-    apiParamValueSeparator,
-    campaignTabName,
-    localStorageName,
-    isSiteChange
-} from '../../../../shared/constants';
+import { apiParamValueSeparator, campaignTabName, isSiteChange, localStorageName } from '../../../../shared/constants';
 import { CampaignCount, CampaignSearchCondition } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import {
@@ -26,7 +21,9 @@ import { ItemValuesPipe } from '../../../../shared/pipes';
     templateUrl: './campaigns-listing.component.html',
     styleUrls: ['./campaigns-listing.component.css']
 } )
-export class CampaignsListingComponent extends CampaignSearchBaseComponent {
+export class CampaignsListingComponent extends CampaignSearchBaseComponent implements AfterViewChecked{
+    @ViewChild('tabMessage', { static: false }) tabMessage: ElementRef;
+    @ViewChild('search', {static: false}) searchComponent;
 
     keyword: string;
     isLoading: boolean;
@@ -39,6 +36,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     selectedCampaignCategories: Item[] = [];
     selectedCampaignTypes: Item[] = [];
     selectedCountries: Item[] = [];
+    selectedCampaignApplications: Item[] = [];
 
     campaignTabs: Item[];
 
@@ -48,6 +46,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     searchedCampaignCategories: string = '';
     searchedCampaignTypes: string = '';
     searchedCountries: string = '';
+    searchedCampaignApplications: string = '';
 
     selectedTabCount:number | string = '0';
     campaignTabName = campaignTabName;
@@ -89,17 +88,29 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.searchedCampaignCategories = params['categories'];
             this.searchedCampaignTypes = params['campaignTypes'];
             this.searchedCountries = params['customerCountries'];
-            this.campaignSearchCondition = new CampaignSearchCondition( this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries );
+            this.searchedCampaignApplications = params['campaignApplications'];
+            this.campaignSearchCondition = new CampaignSearchCondition(
+                    this.searchedKeyword, this.searchedCampaignCategories,
+                    this.searchedCampaignTypes, this.searchedCampaignApplications,
+                    this.searchedCountries);
+
             this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
             this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
             this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
             this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
+            this.selectedCampaignApplications = this.searchedCampaignApplications ? this.transform( this.searchedCampaignApplications ) : [];
             this.updateAllSelector();
-            this.campaignService.countCampaignSummaries( this.siteId, this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries )
+            this.campaignService.countCampaignSummaries( this.siteId, this.searchedKeyword,
+                    this.searchedCampaignCategories, this.searchedCampaignTypes,
+                    this.searchedCampaignApplications, this.searchedCountries)
                 .subscribe(( campaignCount : CampaignCount ) => {
                     this.campaignCount = campaignCount;
+                    this.campaignService.countCampaignSummary.next(campaignCount);
                     this.createCampaignTabItems();
                     this.setCurrentTabCount( this.selectedTabName);
+                    if (this.selectedTabCount === 0) {
+                        this.navigateToFirstTab();
+                    }
                     this.isLoading = false;
                 },
                 error => {
@@ -109,12 +120,18 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         });
     }
 
+    ngAfterViewChecked() {
+        if (!this.childComponent.searchComponent) {
+            this.childComponent.searchComponent = this.searchComponent;
+        }
+    }
+
     getCurrentTab() {
         return this.router.url.split( /[//]+/ ).pop().split( /[/?]+/ ).shift();
     }
 
     setCurrentTabCount( selectedTabName: string ) {
-        var selectedTab = this.campaignTabs.find( campaignTab => campaignTab.name == selectedTabName );
+        const selectedTab = this.campaignTabs.find( campaignTab => campaignTab.name == selectedTabName );
         this.selectedTabCount = selectedTab.value;
     }
 
@@ -125,14 +142,26 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     createCampaignTabItems() {
         this.campaignTabs = [
-            new Item( campaignTabName.recommended, this.defaultCampaignCount ),
+            new Item( campaignTabName.recommended,
+                this.campaignCount.featuredCampaignCount +
+                this.campaignCount.fastestGrowingCampaignCount +
+                this.campaignCount.topCampaignCount
+            ),
             new Item( campaignTabName.available, this.campaignCount.unaffiliatedCampaignCount ),
             new Item( campaignTabName.applied, this.campaignCount.appliedCampaignCount ),
             new Item( campaignTabName.affiliated, this.campaignCount.affiliatedCampaignCount ),
             new Item( campaignTabName.rejected, this.campaignCount.rejectedCampaignCount ),
             new Item( campaignTabName.paused, this.campaignCount.pausedCampaignCount ),
             new Item( campaignTabName.terminated, this.campaignCount.terminatedCampaignCount )
-        ]
+        ];
+    }
+
+    isNotExistingCampaign() {
+        const campaignCount = Object.values( this.campaignCount ).reduce( ( a, b ) => a + b, 0 );
+        const panelCampaignTab = document.getElementsByClassName( 'panel-campaign-tab' )[0];
+        const isNotExisting = campaignCount === 0;
+        panelCampaignTab.classList.toggle( 'not-existing-campaign', isNotExisting );
+        return isNotExisting;
     }
 
     navigateCampaignTab( path: string[] ) {
@@ -141,7 +170,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 keyword: this.searchedKeyword,
                 categories: this.searchedCampaignCategories,
                 campaignTypes: this.searchedCampaignTypes,
-                customerCountries: this.searchedCountries
+                customerCountries: this.searchedCountries,
+                campaignApplications: this.searchedCampaignApplications
             }, replaceUrl: true
         }).then(() => {
             this.updateAllSelector();
@@ -153,7 +183,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     needReCentralAffiliatedTab() {
-        return this.isTutorialActivated() && this.isSmartPhone() && this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapAffiliated]
+        return this.isTutorialActivated() && this.isSmartPhone() && this.getCurrentStep() === this.tutorialStep[this.tutorialStep.tapAffiliated];
     }
 
     get selectedTabName() {
@@ -168,19 +198,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         }
         return '';
     }
-    @ViewChild("tabMessage", { static: false }) tabMessage: ElementRef;
-    @ViewChild('search', {static: false}) searchComponent;
-    ngAfterViewInit() {
-        this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
-    }
-
-    ngAfterViewChecked() {
-        if (!this.childComponent.searchComponent) {
-            this.childComponent.searchComponent = this.searchComponent;
-        }
-    }
-
-    @HostListener("window:scroll", [])
+    @HostListener('window:scroll', [])
     onWindowScroll() {
         const panelSelectorElements = document.getElementsByClassName('panel-selector');
         if ((document.body.scrollTop > this.position && document.body.scrollTop < this.lastScrollTop)) {
@@ -199,18 +217,24 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.isSearchingConditionExpanded = isExpanded;
         setTimeout(() => {
             this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
-        }, 100)
+        }, 100);
     }
 
     updateAllSelector(allSelector?: ItemGroup[]) {
         if (allSelector) {
             this.allSelector = allSelector;
         }
-        if (this.allSelector.length > 0 && (this.selectedCampaignCategories.length > 0 || this.selectedCampaignTypes.length > 0 || this.selectedCountries.length > 0)) {
+        if (this.allSelector.length > 0
+            && (this.selectedCampaignCategories.length > 0 
+                || this.selectedCampaignTypes.length > 0 
+                || this.selectedCampaignApplications.length > 0
+                || this.selectedCountries.length > 0)) {
             let selectedSelectors: Item[] = [];
-            this.selectedCampaignCategories.concat(this.selectedCampaignTypes).concat(this.selectedCountries).forEach(data => {
-                const item = this.allSelector.find(selector => selector.value == data.value);
-                selectedSelectors.push(item);
+            this.selectedCampaignCategories.concat(this.selectedCampaignTypes)
+                .concat(this.selectedCampaignApplications).concat(this.selectedCountries)
+                .forEach(data => {
+                    const item = this.allSelector.find(selector => selector.value == data.value);
+                    selectedSelectors.push(item);
             });
             this.childComponent.selectedSelectors = selectedSelectors;
         } else {
@@ -220,5 +244,23 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     shareSelectedSelectors(component: BaseCampaignsListingComponent) {
         this.childComponent = component;
+    }
+
+    navigateToFirstTab() {
+        if (this.campaignCount.topCampaignCount + this.campaignCount.featuredCampaignCount + this.campaignCount.fastestGrowingCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.recommended.toLowerCase()}`]);
+        } else if (this.campaignCount.unaffiliatedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.available.toLowerCase()}`]);
+        } else if (this.campaignCount.appliedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.applied.toLowerCase()}`]);
+        } else if (this.campaignCount.affiliatedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.affiliated.toLowerCase()}`]);
+        } else if (this.campaignCount.rejectedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.rejected.toLowerCase()}`]);
+        } else if (this.campaignCount.pausedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.paused.toLowerCase()}`]);
+        } else if (this.campaignCount.terminatedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.terminated.toLowerCase()}`]);
+        }
     }
 }

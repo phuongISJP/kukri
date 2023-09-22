@@ -10,7 +10,7 @@
 <div *ngIf="selectedSelectors.length > 0" class="col-md-12 mt10">
     <div class="display-flex hidden-scrollbar panel-selector">
         <div *ngFor="let selectedSelector of selectedSelectors" class="selector" (click)="deleteSelector(selectedSelector)">
-            <div class="ion selector-font">{{selectedSelector.name}}</div>
+            <div class="ion selector-font">{{selectedSelector.name | translate}}</div>
             <i class="ion ion-close-circled"></i>
         </div>
     </div>
@@ -190,11 +190,15 @@
 <div *ngIf="!isCampaignStillAvailable() && startIndex > loadMoreCampaignCount" class="pd15">
     {{"No more campaign to load!" | translate}}
 </div>
-<div *ngIf="!isLoading && hasMultipleCampaignGroup && recommendedCampaignsCount == 0" class="col-md-12 mt10">
+<div *ngIf="!isLoading && (
+    (totalCampaignCount == 0 && selectedTabName !== campaignTabName.recommended) ||
+    (recommendedCampaignsCount == 0 && selectedTabName === campaignTabName.recommended)
+)" class="col-md-12 mt10">
     <div class="panel pd10 mh-100px">
-        {{"No campaigns found at the moment." | translate}}
+        {{ "No campaigns found at the moment." | translate }}
     </div>
 </div>
+<div *ngIf="deviceInfo.isMobile" class="mh-100px"></div>
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup" [promiseLoading]="promiseLoadingButton"></at-popup>
 <at-affiliation-link-urls [quickLink]="quickLink" [textLinks]="textLinks" [campaignId]="campaignId" [campaignName]="campaignName" [isVisibleAffiliationLinkUrls]="isVisibleAffiliationLinkUrls" (closeAffiliationLikUrls)="closeAffiliationLikUrls()"></at-affiliation-link-urls>
 <tutorial-overlay id="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]"></tutorial-overlay>
