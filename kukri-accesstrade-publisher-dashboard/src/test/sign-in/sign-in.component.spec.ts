@@ -107,6 +107,7 @@ describe( 'SignInComponent Test', () => {
         underTest.account.password = "1134";
         underTest.isRemembered = true;
         const correlationId = 'correlationId';
+        const countryCode = null
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.of( "" ) );
         spyOn( mockJwtService, 'loadAuthInfo').and.stub();
         spyOn( underTest, 'setCurrentSite').and.stub();
@@ -117,7 +118,7 @@ describe( 'SignInComponent Test', () => {
         underTest.signIn();
 
         // then
-        expect( mockAuthService.signIn ).toHaveBeenCalledWith(underTest.account.name, underTest.account.password, correlationId);
+        expect( mockAuthService.signIn ).toHaveBeenCalledWith(underTest.account.name, underTest.account.password, correlationId, countryCode);
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).toHaveBeenCalled();

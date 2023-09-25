@@ -37,6 +37,14 @@ export module countryCodes {
     export const singapore: string = "SG";
     export const malaysia: string = "MY";
 };
+
+export module countryNames {
+    export const thailand: string = "Thailand";
+    export const indonesia: string = "Indonesia";
+    export const vietnam: string = "Vietnam";
+    export const singapore: string = "Singapore";
+    export const malaysia: string = "Malaysia";
+}
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
 export const supportPage = '#/dashboard/support';
