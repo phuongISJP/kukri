@@ -3,6 +3,7 @@ import { BankAccountComponent } from './bank-account.component';
 import { ShowBankAccountComponent } from './show-bank-account/show-bank-account.component';
 import { UpdateBankAccountComponent } from './update-bank-account/update-bank-account.component';
 import {FormGuard} from "../../../shared/guards/form.guard";
+import {OtpGuard} from "../../../shared/guards/otp.guard";
 
 
 export const BankAccountRoutes: Routes = [
@@ -13,12 +14,14 @@ export const BankAccountRoutes: Routes = [
             {
                 path: 'show',
                 component: ShowBankAccountComponent,
-                pathMatch: 'full'
+                pathMatch: 'full',
+                canActivate: [OtpGuard],
             },
             {
                 path: 'edit',
                 component: UpdateBankAccountComponent,
                 canDeactivate: [FormGuard],
+                canActivate: [OtpGuard],
                 pathMatch: 'full'
             }
         ]
