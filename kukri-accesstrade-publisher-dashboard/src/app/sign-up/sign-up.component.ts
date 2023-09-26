@@ -15,7 +15,7 @@ import {
     utmContent,
     utmCampaign,
     utmTerm,
-    facebookDomains,
+    facebookDomains, countryCodes,
 } from '../shared/constants';
 import {
     CountryDetail,
@@ -327,10 +327,11 @@ export class SignUpComponent {
 
     signIn( accountName: string, password: string ) {
         const correlationId = uuid.v4();
-        this.authService.signIn( accountName, password, correlationId ).subscribe(
+        this.authService.signIn( accountName, password, correlationId, this.selectedCountryCode ).subscribe(
             success => {
                 this.jwtService.loadAuthInfo();
                 this.saveSingleSignOn();
+                if (env.countryCode == countryCodes.indonesia) this.localStorageService.setItem( localStorageName.selectedCountry, this.selectedCountryCode );
                 this.router.navigate( ['/dashboard'] );
             }
         );
