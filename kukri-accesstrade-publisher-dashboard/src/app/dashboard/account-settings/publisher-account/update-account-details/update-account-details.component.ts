@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
+import {Component, ElementRef, ViewChild} from '@angular/core';
+import {Router} from '@angular/router';
 import {
     AccountTabPath,
     accountTypes,
@@ -17,8 +17,8 @@ import {
     PublisherAccountService
 } from '../../../../shared';
 import * as moment from 'moment';
-import { env } from "../../../../../environments/environment";
-import { NgForm } from "@angular/forms";
+import {env} from "../../../../../environments/environment";
+import {NgForm} from "@angular/forms";
 
 
 @Component( {
@@ -77,14 +77,16 @@ export class UpdateAccountDetailsComponent {
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.accountType = account.accountType;
-                if ( accountTypes.INDIVIDUAL === accountTypes[this.accountType]
-                    || accountTypes.OVERSEAS_INDIVIDUAL === accountTypes[this.accountType] || accountTypes.INFLUENCER === accountTypes[this.accountType]) {
+                if ( accountTypes.INDIVIDUAL == accountTypes[this.accountType]
+                    || accountTypes.OVERSEAS_INDIVIDUAL == accountTypes[this.accountType]
+                    || accountTypes.INFLUENCER == accountTypes[this.accountType]
+                ) {
                     this.individual = account;
                     this.birthday = this.individual.birthday;
                     this.isIndividual = true;
                     this.initDatePicker();
-                    for ( const genderType4Selector of this.genderTypes4Selector ) {
-                        if ( this.individual.gender === genderType4Selector.name ) {
+                    for ( let genderType4Selector of this.genderTypes4Selector ) {
+                        if ( this.individual.gender == genderType4Selector.name ) {
                             this.selectedGenderType = genderType4Selector;
                             break;
                         }
@@ -230,7 +232,6 @@ export class UpdateAccountDetailsComponent {
     }
 
     checkFilePdf( link: string ) {
-        if ( link == null ) return false;
         return link.split( '.' ).pop().toLowerCase() === 'pdf';
     }
 }

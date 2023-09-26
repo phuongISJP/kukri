@@ -48,6 +48,7 @@ export module AccountTabPath  {
     export const properties : string = "/dashboard/account-settings/properties/list";
     export const bankAccountEdit : string = "/dashboard/account-settings/bank-account/edit";
     export const profileEdit : string = "/dashboard/account-settings/publisher-account/edit";
+    export const otpVerification : string = "/dashboard/account-settings/bank-account/otp-verification";
 };
 
 export const AccountSettingsTabs: ItemTab[] = [

@@ -1,0 +1,36 @@
+<div class="wrapper">
+    <div class="content-container">
+        <div class="inner-content">
+            <h3>{{"Account Verification" | translate}} </h3>
+            <ng-container *ngIf="currentStep == otpVerificationStep[0]">
+                <p class="mt15" [innerHTML]="otpMessage | translate | safeHtml"></p>
+                <p class="mt15">{{'We will send the verification code to your email address' | translate}}</p>
+                <button class="btn btn-primary mt15 d-flex w100 justify-content-center" (click)="handleSendOtp()">{{'Send OTP' | translate}}</button>
+            </ng-container>
+            <ng-container *ngIf="currentStep == otpVerificationStep[1]">
+                    <alert *ngIf="isFailed" [alertClassName]="'alert-danger'" [messages]="inCorrectOTPMessage"
+                           [alertSwitch]="isInCorrectOTP"></alert>
+                    <alert [alertClassName]="'alert-success'" [messages]="otpSendSuccessMessage"
+                           [alertSwitch]="isResentOTP"></alert>
+                    <p class="mt15" [innerHTML]="'Enter the 6-digit verification code we sent to {}' | translate: {userEmail: userEmail}"></p>
+                    <p *ngIf="isShowCountDown" class="mt15">{{'Verification Code' | translate}} <span
+                            class="countdown-timer">{{minute}}</span></p>
+                    <form #otpForm="ngForm" (ngSubmit)="handleSubmitOtp()">
+                        <div #inputs class="inputs cursor-text d-flex justify-content-between"
+                             (click)="focusFistInput()">
+                            <input *ngFor="let input of [1,2,3,4,5,6], let index" class="input form-control" type="text"
+                                   name="otp{{index-1}}"
+                                   [(ngModel)]="otpValue[index-1]"
+                                   (keyup.enter)="$event.preventDefault()"
+                                   required
+                                   inputmode="numeric" maxlength="1"/>
+                        </div>
+                        <button [disabled]="otpForm.invalid" type="submit" class="btn btn-primary mt15 d-flex w100 justify-content-center">{{'Verify' | translate}}</button>
+                        <p class="mt15">{{'Didn’t receive the code?' | translate}} <a href="javascript:void(0);"
+                                                                                      (click)="handleResendOtp()">{{'Resend OTP' | translate}}</a>
+                        </p>
+                    </form>
+            </ng-container>
+        </div>
+    </div>
+</div>
