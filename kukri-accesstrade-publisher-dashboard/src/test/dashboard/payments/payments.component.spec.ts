@@ -1,4 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
+import {TestBed, inject} from '@angular/core/testing';
 import {
     ApiService,
     CountryService,
@@ -20,14 +20,19 @@ import {
     PublisherAccountService,
     PopupConfiguration,
     Email,
-    AuthService
+    AuthService,
+    MIN_PAYMENT_TOOLTIP_ID,
+    MinimumPayment,
+    MIN_PAYMENT_TOOLTIP_TH,
+    MIN_PAYMENT_TOOLTIP_SG,
+    MIN_PAYMENT_TOOLTIP_MY
 } from '../../../app';
-import { TranslateService } from '@ngx-translate/core';
-import { Observable, of } from "rxjs"
-import { MatDialog } from '@angular/material';
-import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
-import { Router } from '@angular/router';
-import { Response, ResponseOptions } from '@angular/http';
+import {TranslateService} from '@ngx-translate/core';
+import {Observable, of} from "rxjs"
+import {MatDialog} from '@angular/material';
+import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
+import {Router} from '@angular/router';
+import {Response, ResponseOptions} from '@angular/http';
 
 class MockCountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
@@ -157,9 +162,7 @@ describe( 'PaymentsComponent Test', () => {
         MatDialog,
         TranslateService,
         PublisherAccountService,
-        AuthService,
-        Router
-        ],
+        AuthService],
         (
             paymentsService: PaymentsService,
             momentService: MomentService,
@@ -170,8 +173,7 @@ describe( 'PaymentsComponent Test', () => {
             dialog: MatDialog,
             translateService: TranslateService,
             publisherAccountService: PublisherAccountService,
-            authService: AuthService,
-            router: Router) => {
+            authService: AuthService) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
@@ -182,8 +184,7 @@ describe( 'PaymentsComponent Test', () => {
                 translateService,
                 publisherAccountService,
                 localizationService,
-                authService,
-                router);
+                authService);
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
@@ -268,24 +269,27 @@ describe( 'PaymentsComponent Test', () => {
 
     it('Method initPaymentData SHOULD set correct data WHEN called', () => {
         // given
-        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
-        spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(paymentSummary));
-        const paymentProcessSummary = new PaymentProcessSummary(100, [new CampaignReward("test1", 40)]);
-        spyOn(mockPaymentsService, 'getProcessStageDetails').and.returnValue(Observable.of(paymentProcessSummary));
+        underTest.fromMonth = '2019-01';
+        underTest.toMonth = '2019-02';
+        underTest.invoiceNumber = '123';
+        underTest.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0);
+        const expectedPaymentSummary = new PaymentSummary(1, 2, 3, 4, 5);
+        spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(expectedPaymentSummary));
         spyOn(mockCountryService, 'isPendingFormerchantPayment').and.returnValue(Observable.of(true));
-        const paymentDetails = [new Payment(true, 'InvoiceNumber1', null, 100, 100, 100, 100, "2021-10-04")];
-        spyOn(mockPaymentsService, 'getPayments').and.returnValue(Observable.of(paymentDetails));
+        spyOn(mockPaymentsService, 'getPayments').and.returnValue(Observable.of([]));
 
         // when
         underTest.initPaymentData();
 
         // then
-        expect(underTest.paymentSummary).toBe(paymentSummary);
-        expect(underTest.paymentProcessSummary).toBe(paymentProcessSummary);
-        expect(underTest.availablePayment).toBe(paymentSummary.availablePayment);
-        expect(underTest.isPendingForMerchantPayment).toBeTruthy();
-        expect(underTest.payments).toBe(paymentDetails);
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.isChecked).toBeFalsy();
+        expect(underTest.isDownloadAllow).toBeFalsy();
+        expect(underTest.paymentSummary).toEqual(expectedPaymentSummary);
+        expect(mockCountryService.isPendingFormerchantPayment).toHaveBeenCalled();
+        expect(mockPaymentsService.getPayments).toHaveBeenCalledWith(underTest.fromMonth, underTest.toMonth, underTest.invoiceNumber);
     });
+
 
     it('Method checkBankAccount SHOULD alert update bank account WHEN bank account information is missed', () => {
         // given
@@ -412,10 +416,10 @@ describe( 'PaymentsComponent Test', () => {
         spyOn( underTest, 'openProcessStageDetails' ).and.stub();
 
         // when
-        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING, 100);
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT, 100);
 
         // then
-        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(1, PaymentProcessType.REWARD_PENDING);
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(1, PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT);
     });
 
     it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN reward is zero', () => {
@@ -424,7 +428,7 @@ describe( 'PaymentsComponent Test', () => {
         spyOn( underTest, 'openProcessStageDetails' ).and.stub();
 
         // when
-        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING, 0);
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT, 0);
 
         // then
         expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
@@ -542,4 +546,56 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.email.email ).toEqual( email );
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
     } );
+
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Malaysia WHEN publisher currency is MYR', () => {
+        // given
+        underTest.publisherCurrency = 'MYR';
+        underTest.minimumInternationalPayment = 0;
+
+        // when
+        underTest.setMinimumPaymentTooltip('MYR');
+
+        // then
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.MY_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_MY);
+    });
+
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Singapore WHEN publisher currency is SGD', () => {
+        // given
+        underTest.publisherCurrency = 'SGD';
+        underTest.minimumInternationalPayment = 0;
+
+        // when
+        underTest.setMinimumPaymentTooltip('SGD');
+
+        // then
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.SG_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_SG);
+    });
+
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Thailand WHEN publisher currency is THB', () => {
+        // given
+        underTest.publisherCurrency = 'THB';
+        underTest.minimumInternationalPayment = 0;
+
+        // when
+        underTest.setMinimumPaymentTooltip('THB');
+
+        // then
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.TH_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_TH);
+    });
+
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Indonesia WHEN publisher currency is IDR', () => {
+        // given
+        underTest.publisherCurrency = 'IDR';
+        underTest.minimumInternationalPayment = 0;
+
+        // when
+        underTest.setMinimumPaymentTooltip('IDR');
+
+        // then
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.ID_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_ID);
+    });
 });
