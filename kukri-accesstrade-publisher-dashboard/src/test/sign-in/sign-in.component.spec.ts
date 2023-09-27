@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { AuthService, JwtService, LocalStorageService } from '../../app';
+import {AuthService, ItemGroup, JwtService, LocalStorageService} from '../../app';
 import { Router } from '@angular/router';
 import {
     EMPTY,
@@ -55,6 +55,8 @@ export class MockLocalStorageService {
         return null;
     }
 
+    setItem( key: string, value: string ): void {}
+
     setBooleanItem( key: string, value: boolean ): void {
     }
 }
@@ -107,6 +109,7 @@ describe( 'SignInComponent Test', () => {
         underTest.account.password = "1134";
         underTest.isRemembered = true;
         const correlationId = 'correlationId';
+        const countryCode = null
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.of( "" ) );
         spyOn( mockJwtService, 'loadAuthInfo').and.stub();
         spyOn( underTest, 'setCurrentSite').and.stub();
@@ -117,7 +120,7 @@ describe( 'SignInComponent Test', () => {
         underTest.signIn();
 
         // then
-        expect( mockAuthService.signIn ).toHaveBeenCalledWith(underTest.account.name, underTest.account.password, correlationId);
+        expect( mockAuthService.signIn ).toHaveBeenCalledWith(underTest.account.name, underTest.account.password, correlationId, countryCode);
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
@@ -245,4 +248,55 @@ describe( 'SignInComponent Test', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ["/dashboard"] );
         expect( mockAuthService.getInitialUrl ).toEqual( EMPTY );
     } );
+
+    it("Method onCountryChanged SHOULD set selected country WHEN called", () => {
+        //given
+        const selectedCountry = new ItemGroup('Malaysia', 'MY');
+        spyOn(underTest, 'setCurrentCountry').and.stub();
+
+        //when
+        underTest.onCountryChanged(selectedCountry);
+
+        //then
+        expect(underTest.setCurrentCountry).toHaveBeenCalledWith(selectedCountry.value);
+        expect(underTest.selectedCountry).toEqual(selectedCountry);
+    });
+
+    it("Method setCurrentCountry SHOULD set selected country in local storage WHEN countryCode is provided", () => {
+        //given
+        const countryCode = 'MY';
+        spyOn(mockLocalStorageService, 'setItem').and.stub();
+
+        //when
+        underTest.setCurrentCountry(countryCode);
+
+        //then
+        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith('selectedCountry', countryCode);
+    });
+
+    it("Method setCurrentCountry SHOULD set selected country based on local storage WHEN countryCode is not provided", () => {
+        //given
+        const countryCode = 'MY';
+        const countryName = 'Malaysia';
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(countryCode);
+
+        //when
+        underTest.setCurrentCountry();
+
+        //then
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('selectedCountry');
+        expect(underTest.selectedCountry).toEqual(new ItemGroup(countryName, countryCode));
+    });
+
+    it("Method setCurrentCountry SHOULD set default country WHEN no local storage value and countryCode is not provided", () => {
+        //given
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(null);
+
+        //when
+        underTest.setCurrentCountry();
+
+        //then
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('selectedCountry');
+        expect(underTest.selectedCountry).toEqual(new ItemGroup('Malaysia', 'MY'));
+    });
 });
