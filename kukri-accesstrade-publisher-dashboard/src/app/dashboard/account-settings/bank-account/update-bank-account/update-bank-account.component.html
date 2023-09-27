@@ -23,10 +23,18 @@
                         <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
                             <label class="control-label required">{{"Bank Name" | translate}}</label>
                             <div class="">
-                                <single-selector name="banks" [selectedItem]="selectedBank"
-                                                 [itemGroups]="banks"
-                                                 (onItemChanged)="onBankChanged($event)"
-                                ></single-selector>
+                                <ng-select
+                                        name="banks"
+                                        [items]="banks"
+                                        bindLabel="name"
+                                        bindValue="value"
+                                        [clearable]="false"
+                                        [searchable]="true"
+                                        [multiple]="false"
+                                        [closeOnSelect]="true"
+                                        (change)="onBankChanged($event)"
+                                        [(ngModel)]="selectedBank.value"
+                                ></ng-select>
                                 <p *ngIf="!selectedBank.value"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
@@ -74,26 +82,28 @@
                     <div class="row ml0 mr0">
                         <div *ngIf="!env.isBankPassbookEnabled" class="col-md-6 col-sm-12 pdl15 padding-mobile">
                             <label class="control-label">{{"Domestic Bank Code" | translate}}</label>
-                            <div>
-                                <single-selector name="domesticBankCodeType"
-                                                 [isModernStyle]="true"
-                                                 [selectedItem]="selectedDomesticBankCodeType"
-                                                 [itemGroups]="domesticBankCodes"
-                                                 (onItemChanged)="onDomesticBankCodeChanged($event)"></single-selector>
-                            </div>
+                            <div class="row d-flex">
+                                <div class="p0 col-md-6 col-sm-12 col-xs-12">
+                                    <single-selector name="domesticBankCodeType"
+                                                     [isModernStyle]="true"
+                                                     [selectedItem]="selectedDomesticBankCodeType"
+                                                     [itemGroups]="domesticBankCodes"
+                                                     (onItemChanged)="onDomesticBankCodeChanged($event)"></single-selector>
+                                </div>
 
-                            <div class="mt15">
-                                <input [disabled]="!hasDomesticBankCode" type="text" class="form-control"
-                                       [required]="hasDomesticBankCode"
-                                       [maxlength]="DOMESTIC_CODE_MAX_LENGTH"
-                                       #domesticBankCode="ngModel"
-                                       name="domesticBankCode"
-                                       placeholder="{{'Domestic Bank Code' | translate}}"
-                                       [(ngModel)]="bankAccount.domesticBankCode">
-                                <p *ngIf="domesticBankCode.errors?.required"
-                                   class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                                <p *ngIf="domesticBankCode.value?.length == DOMESTIC_CODE_MAX_LENGTH"
-                                   class="text-info text-right xmedium">{{'Length should be less than 64 chars' | translate}}</p>
+                                <div class="p0 col-md-6 col-sm-12 col-xs-12 mr15 ml15">
+                                    <input [disabled]="!hasDomesticBankCode" type="text" class="form-control"
+                                           [required]="hasDomesticBankCode"
+                                           [maxlength]="DOMESTIC_CODE_MAX_LENGTH"
+                                           #domesticBankCode="ngModel"
+                                           name="domesticBankCode"
+                                           placeholder="{{'Domestic Bank Code' | translate}}"
+                                           [(ngModel)]="bankAccount.domesticBankCode">
+                                    <p *ngIf="domesticBankCode.errors?.required"
+                                       class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                                    <p *ngIf="domesticBankCode.value?.length == DOMESTIC_CODE_MAX_LENGTH"
+                                       class="text-info text-right xmedium">{{'Length should be less than 64 chars' | translate}}</p>
+                                </div>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
@@ -137,19 +147,35 @@
                         <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
                             <label class="control-label required">{{"Account Type" | translate}}</label>
                             <div>
-                                <single-selector name="bank" [hasChildren]="hasBankAccountTypeChildren"
-                                                 [isModernStyle]="true"
-                                                 [selectedItem]="selectedBankAccountType"
-                                                 [itemGroups]="bankAccountTypes"
-                                                 (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
+                                <ng-select
+                                        name="bankAccountType"
+                                        [items]="bankAccountTypes"
+                                        bindLabel="name"
+                                        bindValue="value"
+                                        [clearable]="false"
+                                        [searchable]="false"
+                                        [multiple]="false"
+                                        [closeOnSelect]="true"
+                                        (change)="onBankAccountTypeChanged($event)"
+                                        [(ngModel)]="selectedBankAccountType.value"
+                                ></ng-select>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12 pdl15 padding-mobile">
                             <label class="control-label required">{{"Currency" | translate}}</label>
                             <div class="">
-                                <single-selector name="currency" [selectedItem]="selectedCurrency"
-                                                 [itemGroups]="currencies"
-                                                 (onItemChanged)="onCurrencyChanged($event)"></single-selector>
+                                <ng-select
+                                        name="currency"
+                                        [items]="currencies"
+                                        bindLabel="name"
+                                        bindValue="value"
+                                        [clearable]="false"
+                                        [searchable]="true"
+                                        [multiple]="false"
+                                        [closeOnSelect]="true"
+                                        (change)="onCurrencyChanged($event)"
+                                        [(ngModel)]="selectedCurrency.value"
+                                ></ng-select>
                                 <p *ngIf="!selectedCurrency.value"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>

@@ -111,6 +111,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     onBankChanged( selectedBank: any) {
         this.editBankAccountForm.form.markAsDirty();
         this.selectedBank = selectedBank;
+        console.log(this.selectedBank)
         this.checkOtherBank();
     }
 
