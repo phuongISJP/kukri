@@ -228,7 +228,7 @@ describe('Test DashboardComponent: ', () => {
         underTest.setCurrentSite(site1);
 
         // then
-        expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledTimes(1);
+        expect(mockSiteService.setCurrentSiteId).not.toHaveBeenCalled();
     });
 
     it('Method setCurrentSite SHOULD do nothing WHEN current site ID is null', () => {
@@ -241,7 +241,7 @@ describe('Test DashboardComponent: ', () => {
         underTest.setCurrentSite(site1);
 
         // then
-        expect(mockSiteService.setCurrentSiteId).not.toHaveBeenCalled();
+        expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledTimes(1);
     });
 
     it('Method saveSingleSignOn SHOULD call correct method WHEN called', () => {

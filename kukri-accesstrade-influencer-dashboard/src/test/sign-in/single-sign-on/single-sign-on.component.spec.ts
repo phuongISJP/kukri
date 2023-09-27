@@ -173,7 +173,7 @@ describe( 'SingleSignOnComponent Test', () => {
         expect( underTest.redirectWithQueryParams ).toHaveBeenCalledWith( '/user-redirection' );
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
-        spyOn( underTest.saveSiteId ).not.toHaveBeenCalled();
+        expect( underTest.saveSiteId ).not.toHaveBeenCalled();
     } );
 
     it( 'Method saveCountryCode SHOULD call correct methods WHEN called', () => {
