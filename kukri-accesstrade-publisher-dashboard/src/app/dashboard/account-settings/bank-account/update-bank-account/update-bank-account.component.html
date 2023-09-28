@@ -31,6 +31,7 @@
                                         [clearable]="false"
                                         [searchable]="true"
                                         [multiple]="false"
+                                        [hideSelected]="true"
                                         [closeOnSelect]="true"
                                         (change)="onBankChanged($event)"
                                         [(ngModel)]="selectedBank.value"
@@ -156,6 +157,7 @@
                                         [searchable]="false"
                                         [multiple]="false"
                                         [closeOnSelect]="true"
+                                        [hideSelected]="true"
                                         (change)="onBankAccountTypeChanged($event)"
                                         [(ngModel)]="selectedBankAccountType.value"
                                 ></ng-select>
@@ -172,6 +174,7 @@
                                         [clearable]="false"
                                         [searchable]="true"
                                         [multiple]="false"
+                                        [hideSelected]="true"
                                         [closeOnSelect]="true"
                                         (change)="onCurrencyChanged($event)"
                                         [(ngModel)]="selectedCurrency.value"
