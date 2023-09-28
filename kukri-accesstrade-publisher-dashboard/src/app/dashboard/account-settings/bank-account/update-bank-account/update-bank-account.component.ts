@@ -49,7 +49,6 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
 
     accountTabPath = AccountTabPath;
     defaultBankPassbookImage = DEFAULT_IMAGE;
-    hasBankAccountTypeChildren: boolean = false;
     hasDomesticBankCode: boolean = false;
     readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? this.localizationService.localize( 'Account number' ) : this.localizationService.localize( 'Account number (or IBAN)' );
     readonly DOMESTIC_CODE_MAX_LENGTH: string = '64';
@@ -111,7 +110,6 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     onBankChanged( selectedBank: any) {
         this.editBankAccountForm.form.markAsDirty();
         this.selectedBank = selectedBank;
-        console.log(this.selectedBank)
         this.checkOtherBank();
     }
 
