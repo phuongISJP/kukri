@@ -55,10 +55,10 @@ export class OtpVerificationComponent implements OnInit {
     ngOnInit(): void {
         this.publisherAccountService.publisherAccount$.subscribe((publisherAccount: any) => {
             if (publisherAccount) {
-                this.userEmail = publisherAccount.email;
+                this.userEmail = publisherAccount.email || publisherAccount.contactEmail;
             }
         });
-        if(this.router.url.includes('step=2')) {
+        if (this.router.url.includes('step=2')) {
             this.currentStep = otpVerificationStep[1];
         } else {
             this.currentStep = otpVerificationStep[0];
@@ -71,9 +71,9 @@ export class OtpVerificationComponent implements OnInit {
         if (this.currentStep == otpVerificationStep[1]) {
             const target = event.target as HTMLElement;
             const key = event.key.toLowerCase();
-            let previous: HTMLInputElement , next: HTMLInputElement;
+            let previous: HTMLInputElement, next: HTMLInputElement;
             let firstInput: { focus: () => void; }, lastInput: { focus: () => void; }, currentInput: { value: string; };
-            if(target) {
+            if (target) {
                 previous = target.previousElementSibling as HTMLInputElement;
                 next = target.nextElementSibling as HTMLInputElement;
             }
@@ -85,24 +85,13 @@ export class OtpVerificationComponent implements OnInit {
             switch (key) {
                 case BACKSPACE:
                 case DELETE:
-                    target.innerHTML = '';
-                    if (previous) {
-                        previous.focus();
-                    }
+                    this.otpValue = [];
+                    let inputs = this.inputs.nativeElement.querySelectorAll('input');
+                    inputs.forEach((input: any) => {
+                        input.value = '';
+                    });
+                    firstInput.focus();
                     break;
-
-                case ARROW_LEFT:
-                    if (previous) {
-                        previous.focus();
-                    }
-                    break;
-
-                case ARROW_RIGHT:
-                    if (next) {
-                        next.focus();
-                    }
-                    break;
-
                 case HOME:
                     if (firstInput) {
                         firstInput.focus();
@@ -114,16 +103,7 @@ export class OtpVerificationComponent implements OnInit {
                     }
                     break;
             }
-            let numberKeyRegex = new RegExp('^[0-9]+$');
-            if (numberKeyRegex.test(key)) {
-                if (currentInput && currentInput.value != '') {
-                    currentInput.value = key;
-                    if (next) {
-                        next.focus();
-                    }
-                }
             }
-        }
     }
 
     @HostListener('window:input', ['$event'])
@@ -152,16 +132,12 @@ export class OtpVerificationComponent implements OnInit {
                 let inputs = this.inputs.nativeElement.querySelectorAll('input');
                 let pastedTextArray = pastedText.split('');
                 pastedTextArray.forEach((char: any, index: number) => {
-                    if (isNaN(Number(char))) {
-                        return;
-                    }
-                    if (index < inputs.length) {
+                    if (inputs[index] && !isNaN(Number(char))) {
                         inputs[index].value = char;
-                    }
-                    if (index == inputs.length - 1) {
-                        inputs[index].focus();
+                        this.otpValue[index] = Number(char);
                     }
                 });
+                this.setOtpValue();
                 event.preventDefault();
             }
         }
@@ -217,11 +193,7 @@ export class OtpVerificationComponent implements OnInit {
     }
 
     handleSubmitOtp() {
-        let inputs = this.inputs.nativeElement.querySelectorAll('input');
-        this.otpValue = [];
-        inputs.forEach((input: any) => {
-            this.otpValue.push(input.value);
-        });
+        this.setOtpValue();
         this.otpGuard.enteredOtpValue = this.otpValue.join('');
         if (this.otpGuard.canActivate()) {
             const queryParams = this.router.parseUrl(this.router.url).queryParams;
@@ -233,6 +205,20 @@ export class OtpVerificationComponent implements OnInit {
         } else {
             this.isFailed = true;
             this.isInCorrectOTP = !this.isInCorrectOTP;
+        }
+    }
+
+    setOtpValue() {
+        let inputs = this.inputs.nativeElement.querySelectorAll('input');
+        this.otpValue = [];
+        let isValid: boolean;
+        isValid = Array.from(inputs).every((input: any) => {
+            return input.value && !isNaN(Number(input.value));
+        });
+        if (isValid) {
+            inputs.forEach((input: any) => {
+                this.otpValue.push(input.value);
+            });
         }
     }
 }
