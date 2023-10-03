@@ -10,6 +10,8 @@
             <ng-container *ngIf="currentStep == otpVerificationStep[1]">
                     <alert *ngIf="isFailed" [alertClassName]="'alert-danger'" [messages]="inCorrectOTPMessage"
                            [alertSwitch]="isInCorrectOTP"></alert>
+                    <alert *ngIf="!isShowCountDown" [alertClassName]="'alert-danger'" [messages]="expiredOTPMessage"
+                       [alertSwitch]="isInCorrectOTP"></alert>
                     <alert [alertClassName]="'alert-success'" [messages]="otpSendSuccessMessage"
                            [alertSwitch]="isResentOTP"></alert>
                     <p class="mt15" [innerHTML]="'Enter the 6-digit verification code we sent to {}' | translate: {userEmail: userEmail}"></p>
@@ -25,7 +27,7 @@
                                    required
                                    inputmode="numeric" maxlength="1"/>
                         </div>
-                        <button [disabled]="otpForm.invalid" type="submit" class="btn btn-primary mt15 d-flex w100 justify-content-center">{{'Verify' | translate}}</button>
+                        <button *ngIf="isShowCountDown" [disabled]="otpForm.invalid" type="submit" class="btn btn-primary mt15 d-flex w100 justify-content-center">{{'Verify' | translate}}</button>
                         <p class="mt15">{{'Didn’t receive the code?' | translate}} <a href="javascript:void(0);"
                                                                                       (click)="handleResendOtp()">{{'Resend OTP' | translate}}</a>
                         </p>

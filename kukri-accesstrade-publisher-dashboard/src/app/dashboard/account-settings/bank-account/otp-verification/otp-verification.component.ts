@@ -16,7 +16,8 @@ import {OtpGuard} from "../../../../shared/guards/otp.guard";
 import {
     inCorrectOTPMessage,
     otpMessage, otpSendSuccessMessage,
-    otpVerificationStep
+    otpVerificationStep,
+    expiredOTPMessage
 } from "../../../../shared/constants/account-setting/bank-accout";
 
 
@@ -36,6 +37,7 @@ export class OtpVerificationComponent implements OnInit {
     protected readonly otpVerificationStep = otpVerificationStep;
     protected readonly otpMessage = otpMessage;
     protected readonly inCorrectOTPMessage = inCorrectOTPMessage;
+    protected readonly expiredOTPMessage = expiredOTPMessage;
     protected readonly otpSendSuccessMessage = otpSendSuccessMessage;
 
     constructor(
@@ -69,18 +71,11 @@ export class OtpVerificationComponent implements OnInit {
     @HostListener('window:keyup', ['$event'])
     keyEvent(event: KeyboardEvent) {
         if (this.currentStep == otpVerificationStep[1]) {
-            const target = event.target as HTMLElement;
             const key = event.key.toLowerCase();
-            let previous: HTMLInputElement, next: HTMLInputElement;
             let firstInput: { focus: () => void; }, lastInput: { focus: () => void; }, currentInput: { value: string; };
-            if (target) {
-                previous = target.previousElementSibling as HTMLInputElement;
-                next = target.nextElementSibling as HTMLInputElement;
-            }
             if (this.inputs && this.inputs.nativeElement) {
                 firstInput = this.inputs.nativeElement.querySelector('input');
                 lastInput = this.inputs.nativeElement.querySelector('input:last-child');
-                currentInput = this.inputs.nativeElement.querySelector('input:focus');
             }
             switch (key) {
                 case BACKSPACE:
@@ -154,8 +149,7 @@ export class OtpVerificationComponent implements OnInit {
         this.isShowCountDown = true;
         this.countDownDate = Number(localStorage.getItem(localStorageName.countDownDate));
         if (!this.countDownDate) {
-            this.countDownDate = new Date().getTime() + 5 * 60 * 1000;
-            localStorage.setItem(localStorageName.countDownDate, this.countDownDate.toString());
+            this.setLimitTime();
         }
 
         let x = setInterval(() => {
@@ -168,7 +162,6 @@ export class OtpVerificationComponent implements OnInit {
             if (distance < 0) {
                 clearInterval(x);
                 localStorage.removeItem(localStorageName.countDownDate);
-                this.isFailed = true;
                 this.isShowCountDown = false;
             }
         });
@@ -176,15 +169,13 @@ export class OtpVerificationComponent implements OnInit {
 
     handleResendOtp() {
         this.isResentOTP = !this.isResentOTP;
-        this.countDownDate = new Date().getTime() + 5 * 60 * 1000;
-        localStorage.setItem(localStorageName.countDownDate, this.countDownDate.toString());
+        this.setLimitTime();
         this.setCountdownTimer();
     }
 
     handleSendOtp() {
         this.currentStep = otpVerificationStep[1];
-        this.countDownDate = new Date().getTime() + 5 * 60 * 1000;
-        localStorage.setItem(localStorageName.countDownDate, this.countDownDate.toString());
+        this.setLimitTime();
         this.setCountdownTimer();
         this.router.navigate([AccountTabPath.otpVerification], {
             queryParams: {step: 2},
@@ -220,5 +211,10 @@ export class OtpVerificationComponent implements OnInit {
                 this.otpValue.push(input.value);
             });
         }
+    }
+
+    setLimitTime() {
+        this.countDownDate = new Date().getTime() + 5 * 60 * 1000;
+        localStorage.setItem(localStorageName.countDownDate, this.countDownDate.toString());
     }
 }
