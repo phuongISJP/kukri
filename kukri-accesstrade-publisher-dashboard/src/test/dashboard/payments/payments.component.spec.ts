@@ -20,13 +20,12 @@ import {
     PublisherAccountService,
     PopupConfiguration,
     Email,
-    AuthService
+    AuthService, Item
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of } from "rxjs"
 import { MatDialog } from '@angular/material';
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
-import { Router } from '@angular/router';
 import { Response, ResponseOptions } from '@angular/http';
 
 class MockCountryService {
@@ -35,6 +34,10 @@ class MockCountryService {
     }
 
     isPendingFormerchantPayment(): Observable<boolean> {
+        return null;
+    }
+
+    getPublisherCountryCode(): Observable<string> {
         return null;
     }
 }
@@ -96,10 +99,6 @@ class MockLocalizationService {
     }
 };
 
-class MockRouter {
-    
-}
-
 class MockAuthService {
     resendActivationLinkByEmail( email:Email ) : Observable<number> {
         return Observable.of( null );
@@ -117,7 +116,6 @@ describe( 'PaymentsComponent Test', () => {
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalizationService = new MockLocalizationService();
     const mockAuthService: MockAuthService = new MockAuthService();
-    const mockRouter = new MockRouter();
 
     const fromMonth: string = '2021-03';
     const toMonth: string = '2021-04';
@@ -142,7 +140,6 @@ describe( 'PaymentsComponent Test', () => {
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService},
                 { provide: LocalizationService, useValue: mockLocalizationService},
                 { provide: AuthService, useValue: mockAuthService },
-                { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
@@ -158,7 +155,6 @@ describe( 'PaymentsComponent Test', () => {
         TranslateService,
         PublisherAccountService,
         AuthService,
-        Router
         ],
         (
             paymentsService: PaymentsService,
@@ -171,7 +167,7 @@ describe( 'PaymentsComponent Test', () => {
             translateService: TranslateService,
             publisherAccountService: PublisherAccountService,
             authService: AuthService,
-            router: Router) => {
+            ) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
@@ -183,7 +179,7 @@ describe( 'PaymentsComponent Test', () => {
                 publisherAccountService,
                 localizationService,
                 authService,
-                router);
+                );
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
@@ -195,6 +191,7 @@ describe( 'PaymentsComponent Test', () => {
         spyOn(underTest, 'setMonthBeforeLastMonth').and.stub();
         spyOn(underTest, 'isAccountActivated').and.stub();
         spyOn(underTest, 'setEmail').and.stub();
+        spyOn(underTest, 'getCountryCode').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -203,10 +200,11 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
         expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
-        expect(underTest.setMonthBeforeLastMonth).toHaveBeenCalled();
-        expect(underTest.updateTheMonthBeforeLastMonthOnLanguageChange).toHaveBeenCalled();
+        expect( underTest.setMonthBeforeLastMonth ).toHaveBeenCalled();
+        expect( underTest.updateTheMonthBeforeLastMonthOnLanguageChange ).toHaveBeenCalled();
         expect( underTest.isAccountActivated ).toHaveBeenCalled();
         expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getCountryCode ).toHaveBeenCalled();
     });
 
     it( 'Method updateTheMonthBeforeLastMonthOnLanguageChange SHOULD call correct method WHEN called', () => {
@@ -481,9 +479,12 @@ describe( 'PaymentsComponent Test', () => {
         const email = new Email();
         email.email = "email";
         underTest.email = email;
+        const countryCode = "ID";
+        underTest.selectedCountry = new Item();
+        underTest.selectedCountry.value = countryCode;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.of( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email, countryCode ).and.returnValue( Observable.of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -491,7 +492,7 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isResendActivationLinkSuccess ).toBe( true );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email, countryCode );
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
@@ -499,16 +500,19 @@ describe( 'PaymentsComponent Test', () => {
         const email = new Email();
         email.email = "email";
         underTest.email = email;
+        const countryCode = "ID";
+        underTest.selectedCountry = new Item();
+        underTest.selectedCountry.value = countryCode;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email, countryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email, countryCode );
         expect( underTest.isIncorrectEmail ).toBe( true );
     } );
 
@@ -517,17 +521,20 @@ describe( 'PaymentsComponent Test', () => {
         const email = new Email();
         email.email = "email";
         underTest.email = email;
+        const countryCode = "ID";
+        underTest.selectedCountry = new Item();
+        underTest.selectedCountry.value = countryCode;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email, countryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
-        expect( underTest.isBadRequest ).toBe( true );
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email, countryCode );
+        expect( underTest.isBadRequest ).toBeTruthy();
     } );
 
     it( 'Method setMail SHOULD set correct email WHEN API call is successful', () => {
@@ -541,5 +548,33 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect( underTest.email.email ).toEqual( email );
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
+    } );
+
+    it( 'Method getCountryCode SHOULD set correct country code WHEN API call is successful', () => {
+        // given
+        const countryCode = 'ID';
+        underTest.selectedCountry = new Item()
+        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
+
+        // when
+        underTest.getCountryCode();
+
+        // then
+        expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
+        expect( underTest.selectedCountry.value ).toEqual( countryCode );
+    } );
+
+    it( 'Method getCountryCode SHOULD set correct country code WHEN API call is not successful', () => {
+        // given
+        const countryCode = 'ID';
+        underTest.selectedCountry = new Item()
+        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.throw( new Error('Error') ) );
+
+        // when
+        underTest.getCountryCode();
+
+        // then
+        expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
+        expect( underTest.selectedCountry.value ).toBe( undefined );
     } );
 });

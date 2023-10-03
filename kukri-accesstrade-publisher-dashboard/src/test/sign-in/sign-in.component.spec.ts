@@ -35,6 +35,10 @@ export class MockAuthService {
     set setInitialUrl( value: string ) {
         this.initialUrl = value;
     }
+
+    sendRecoveryCodeByEmail( email: string, countryCode: string ): Observable<any> {
+        return null;
+    }
 };
 
 export class MockJwtService {
@@ -86,7 +90,7 @@ describe( 'SignInComponent Test', () => {
     });
 
     beforeEach( inject( [AuthService, JwtService, Router, SiteService, LocalStorageService],
-        ( authService: AuthService, jwtService: JwtService, router: Router, mockSiteService, mockLocalStorageService ) => {
+        ( authService: AuthService, jwtService: JwtService, router: Router, mockSiteService: SiteService, mockLocalStorageService: LocalStorageService ) => {
             underTest = new SignInComponent( authService, jwtService, router, mockSiteService, mockLocalStorageService );
         } ) );
 

@@ -9,7 +9,7 @@ import {
     Site,
     SummaryReports,
     SummaryReportConditions,
-    Email
+    Email, Item, ItemGroup
 } from "../../shared/models";
 import {
     CampaignService,
@@ -36,7 +36,7 @@ import {
     summaryReportDecimalFormat,
     summaryReportPercentageFormat,
     supportPage,
-    ResponseStatusCodes
+    ResponseStatusCodes, countryNames, countryCodes
 } from '../../shared/constants';
 import {
     NotificationComponent
@@ -98,6 +98,12 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   isIncorrectEmail: boolean;
   isResendActivationLinkSuccess: boolean;
   isBadRequest: boolean;
+  selectedCountry: Item = new Item();
+  countries: ItemGroup[] = [
+      new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
+      new ItemGroup(countryNames.singapore, countryCodes.singapore),
+      new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
+  ];
 
   constructor(
     private reportService: ReportService,
@@ -165,6 +171,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
         this.setCurrency();
         this.setEmail();
+        this.getCountryCode();
     }
 
   initConditions() {
@@ -208,10 +215,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   isMonthlyConditions( momentRange: any ): boolean {
       const startDateOfMonth = momentRange.start.clone().startOf( this.month );
       const endDateOfMonth = momentRange.end.clone().endOf( this.month );
-      if ( startDateOfMonth.isSame( momentRange.start, this.day ) && endDateOfMonth.isSame( momentRange.end, this.day ) ) {
-          return true;
-      }
-      return false;
+      return startDateOfMonth.isSame(momentRange.start, this.day) && endDateOfMonth.isSame(momentRange.end, this.day);
   }
 
   setPopupConfiguration() {
@@ -370,7 +374,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   resendActivationLinkEmail() {
     this.isLoading = true;
-    this.authService.resendActivationLinkByEmail( this.email ).subscribe(
+    if(!this.selectedCountry.value) return;
+    this.authService.resendActivationLinkByEmail( this.email, this.selectedCountry.value ).subscribe(
         success => {
             this.isResendActivationLinkSuccess = true;
             this.isLoading = false;
@@ -475,4 +480,16 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         }
       );
   }
+  getCountryCode() {
+        this.isLoading = true;
+        this.countryService.getPublisherCountryCode().subscribe({
+            next: ( countryCode: string ) => {
+                this.selectedCountry = new Item(countryCode, countryCode);
+                this.isLoading = false;
+            },
+            error: () => {
+                this.isLoading = false;
+            }
+        });
+    }
 }

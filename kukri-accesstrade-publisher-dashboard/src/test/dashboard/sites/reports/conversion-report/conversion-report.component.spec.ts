@@ -250,6 +250,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'checkAccountActivated' ).and.stub();
         spyOn( underTest, 'setEmail' ).and.stub();
         spyOn(underTest, 'findReportByInvoiceAndPeriods').and.stub();
+        spyOn(underTest, 'getCountryCode').and.stub();
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.conditions.invoiceNumber = 'ATTH202109-9';
         underTest.invoiceNumber = '';
@@ -269,6 +270,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.checkAccountActivated ).toHaveBeenCalled();
         expect( underTest.setEmail ).toHaveBeenCalled();
         expect(underTest.invoiceNumber).toEqual('ATTH202109-9');
+        expect(underTest.getCountryCode).toHaveBeenCalled();
     } );
     
     it( 'Method showReport SHOULD set campaign summary reports WHEN invoiceNumber is null and selectedPeriodBase is not paidDate', () => {
@@ -925,18 +927,20 @@ describe( 'Test ConversionReportComponent: ', () => {
         // given
         const email = new Email();
         email.email = "email";
+        const countryCode = "ID";
+        underTest.selectedCountry = new Item(countryCode, countryCode);
         underTest.emailToResend = email;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.of( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email, countryCode ).and.returnValue( Observable.of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isResendActivationLinkSuccess ).toBe( true );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isResendActivationLinkSuccess ).toBeTruthy();
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email, countryCode );
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
@@ -944,17 +948,19 @@ describe( 'Test ConversionReportComponent: ', () => {
         const email = new Email();
         email.email = "email";
         underTest.emailToResend = email;
+        const countryCode = "ID";
+        underTest.selectedCountry = new Item(countryCode, countryCode);
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email, countryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
-        expect( underTest.isIncorrectEmail ).toBe( true );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email, countryCode );
+        expect( underTest.isIncorrectEmail ).toBeTruthy();
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
@@ -962,17 +968,19 @@ describe( 'Test ConversionReportComponent: ', () => {
         const email = new Email();
         email.email = "email";
         underTest.emailToResend = email;
+        const countryCode = "ID";
+        underTest.selectedCountry = new Item(countryCode, countryCode);
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email, countryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
-        expect( underTest.isBadRequest ).toBe( true );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email, countryCode );
+        expect( underTest.isBadRequest ).toBeTruthy();
     } );
 
     it( 'Method setMail SHOULD set correct email WHEN API call is successful', () => {

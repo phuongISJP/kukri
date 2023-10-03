@@ -1,40 +1,39 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {
-    ConversionReportConditions,
-    ConversionSummary,
-    Email,
-    Item,
-    ItemGroup,
-    PopupConfiguration
-} from '../../../../shared/models';
-import { ActivatedRoute } from '@angular/router';
-import {
-    campaignPlaceHolder,
-    conversionStatus,
-    defaultPeriodForDailyReport,
-    localStorageName,
-    periodBase,
-    ResponseStatusCodes,
-    supportPage,
-    apiParamValueSeparator
-} from '../../../../shared/constants';
-import {
+    apiParamValueSeparator,
     AuthService,
+    campaignPlaceHolder,
     CampaignService,
+    ConversionReportConditions,
+    conversionStatus,
+    ConversionSummary,
+    countryCodes,
+    countryNames,
     CountryService,
     CreativeService,
     DateRangePickerService,
+    defaultPeriodForDailyReport,
+    Email,
     FileService,
     GoogleChartsService,
+    Item,
+    ItemGroup,
     LocalizationService,
+    localStorageName,
+    LocalStorageService,
     MomentService,
+    periodBase,
+    PopupConfiguration,
     PublisherAccountService,
     ReferralService,
     ReportService,
-    SiteService
-} from '../../../../shared/services';
-import { DateBasedReportComponent } from '../date-based-report.component';
-import { ItemValuesPipe } from 'src/app/shared';
+    ResponseStatusCodes,
+    SiteService,
+    supportPage
+} from '../../../../shared';
+import {ActivatedRoute} from '@angular/router';
+import {DateBasedReportComponent} from '../date-based-report.component';
+import {ItemValuesPipe} from 'src/app/shared';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -84,6 +83,12 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     selectedCampaigns: ItemGroup[] = [];
     isDefaultResult = true;
     invoiceNumber = '';
+    selectedCountry: Item = new Item();
+    countries: ItemGroup[] = [
+        new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
+        new ItemGroup(countryNames.singapore, countryCodes.singapore),
+        new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
+    ];
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,
@@ -99,7 +104,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         protected publisherAccountService: PublisherAccountService,
         private authService: AuthService,
         private route: ActivatedRoute,
-        private itemValuesPipe: ItemValuesPipe
+        private itemValuesPipe: ItemValuesPipe,
     ) {
         super(creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService);
         this.selectedConversionStatus = new Item(this.conversionStatus.approved);
@@ -118,6 +123,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.checkAccountActivated();
         this.setEmail();
         this.invoiceNumber = this.conditions.invoiceNumber;
+        this.getCountryCode();
     }
 
     checkAccountActivated() {
@@ -148,7 +154,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     resendActivationLinkEmail() {
         this.isLoading = true;
-        this.authService.resendActivationLinkByEmail(this.emailToResend).subscribe(
+        if (!this.selectedCountry.value) return;
+        this.authService.resendActivationLinkByEmail(this.emailToResend, this.selectedCountry.value).subscribe(
             success => {
                 this.isResendActivationLinkSuccess = true;
                 this.isLoading = false;
@@ -423,5 +430,18 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         if (!$event.target.value) {
             this.isDisablePeriodAndCampaign = false;
         }
+    }
+
+    getCountryCode() {
+        this.isLoading = true;
+        this.countryService.getPublisherCountryCode().subscribe({
+            next: ( countryCode: string ) => {
+                this.selectedCountry = new Item(countryCode, countryCode);
+                this.isLoading = false;
+            },
+            error: () => {
+                this.isLoading = false;
+            }
+        });
     }
 }
