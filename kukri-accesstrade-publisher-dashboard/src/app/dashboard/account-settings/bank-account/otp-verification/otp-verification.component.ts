@@ -80,11 +80,7 @@ export class OtpVerificationComponent implements OnInit {
             switch (key) {
                 case BACKSPACE:
                 case DELETE:
-                    this.otpValue = [];
-                    let inputs = this.inputs.nativeElement.querySelectorAll('input');
-                    inputs.forEach((input: any) => {
-                        input.value = '';
-                    });
+                    this.clearOtp();
                     firstInput.focus();
                     break;
                 case HOME:
@@ -171,6 +167,7 @@ export class OtpVerificationComponent implements OnInit {
         this.isResentOTP = !this.isResentOTP;
         this.setLimitTime();
         this.setCountdownTimer();
+        this.clearOtp();
     }
 
     handleSendOtp() {
@@ -216,5 +213,13 @@ export class OtpVerificationComponent implements OnInit {
     setLimitTime() {
         this.countDownDate = new Date().getTime() + 5 * 60 * 1000;
         localStorage.setItem(localStorageName.countDownDate, this.countDownDate.toString());
+    }
+
+    clearOtp() {
+        let inputs = this.inputs.nativeElement.querySelectorAll('input');
+        if(!inputs) return;
+        inputs.forEach((input: any) => {
+            input.value = '';
+        });
     }
 }
