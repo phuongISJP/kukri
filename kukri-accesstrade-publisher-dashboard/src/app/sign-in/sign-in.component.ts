@@ -1,17 +1,24 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthService, JwtService, SiteService, LocalStorageService } from '../shared/services';
+import {Component} from '@angular/core';
+import {Router} from '@angular/router';
 import {
+    AuthService,
     availableLanguages,
+    countriesList,
+    countriesSelectList,
+    countryCodes,
     EMPTY,
+    Item,
+    ItemGroup,
+    JwtService,
     localStorageName,
-    siteStatus,
+    LocalStorageService,
     ResponseStatusCodes,
-    countryNames,
-    countryCodes
-} from '../shared/constants';
-import {Item, ItemGroup, SignIn, Site} from '../shared/models';
-import { Response } from "@angular/http";
+    SignIn,
+    Site,
+    SiteService,
+    siteStatus
+} from '../shared';
+import {Response} from "@angular/http";
 import * as uuid from 'uuid';
 import {env} from "../../environments/environment";
 
@@ -29,11 +36,7 @@ export class SignInComponent {
     systemErrorTime: string = '';
     correlationId: string = '';
     langAvailable: {};
-    countries: ItemGroup[] = [
-        new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
-        new ItemGroup(countryNames.singapore, countryCodes.singapore),
-        new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
-    ];
+    countries = countriesSelectList;
     selectedCountry: Item = new Item();
 
 
@@ -138,7 +141,7 @@ export class SignInComponent {
             const country = this.countries.find(item => item.value == localStorageCountryCode);
             this.selectedCountry = new ItemGroup(country.name, country.value);
         } else {
-            this.selectedCountry = new ItemGroup(countryNames.malaysia, countryCodes.malaysia);
+            this.selectedCountry = new ItemGroup(countriesList[env.countryCode], env.countryCode);
         }
 
     }

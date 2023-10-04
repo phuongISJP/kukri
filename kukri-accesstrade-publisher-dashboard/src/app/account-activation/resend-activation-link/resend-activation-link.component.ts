@@ -1,9 +1,10 @@
 import {Component} from '@angular/core';
 import {
     AuthService,
+    countriesList,
+    countriesSelectList,
     countryCodes,
-    countryNames,
-    Email,
+    Email, EmailCountryCode,
     Item,
     ItemGroup,
     localStorageName,
@@ -11,8 +12,7 @@ import {
     PublisherAccountService,
     ResponseStatusCodes
 } from '../../shared';
-import {Response} from "@angular/http";
-import {env} from "../../../environments/environment";
+import {env} from '../../../environments/environment';
 
 @Component( {
     templateUrl: 'resend-activation-link.component.html'
@@ -24,11 +24,7 @@ export class ResendActivationLinkComponent {
     isBadRequest: boolean = false;
     isShowingSuccessMessage: boolean = false;
     isLoading: boolean = false;
-    countries: ItemGroup[] = [
-        new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
-        new ItemGroup(countryNames.singapore, countryCodes.singapore),
-        new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
-    ];
+    countries = countriesSelectList;
     selectedCountry: Item = new Item();
 
     protected readonly env = env;
@@ -61,7 +57,8 @@ export class ResendActivationLinkComponent {
         this.isShowingSuccessMessage = false;
         this.isLoading = true;
         this.isBadRequest = false;
-        this.authService.resendActivationLinkByEmail( this.email, this.selectedCountry.value ).subscribe(
+        const emailCountryCode = new EmailCountryCode(this.email.email, this.selectedCountry.value.toString());
+        this.authService.resendActivationLinkByEmail( emailCountryCode ).subscribe(
             success => {
                 this.isShowingSuccessMessage = true;
                 this.isLoading = false;
@@ -92,7 +89,7 @@ export class ResendActivationLinkComponent {
             const country = this.countries.find(item => item.value == localStorageCountryCode);
             this.selectedCountry = new ItemGroup(country.name, country.value);
         } else {
-            this.selectedCountry = new ItemGroup(countryNames.malaysia, countryCodes.malaysia);
+            this.selectedCountry = new ItemGroup(countriesList[env.countryCode], env.countryCode);
         }
 
     }

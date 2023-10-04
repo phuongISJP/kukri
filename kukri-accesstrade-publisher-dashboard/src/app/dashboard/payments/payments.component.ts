@@ -3,16 +3,12 @@ import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     BankAccount,
-    BankAccountService, countryCodes,
-    countryNames,
+    BankAccountService,
     CountryService,
     datePipeDateFormat,
     DateRangePickerService,
-    Email, Item,
-    ItemGroup,
+    EmailCountryCode,
     LocalizationService,
-    localStorageName,
-    LocalStorageService,
     MinimumPaymentDetails,
     MomentService,
     monthlyReportDefaultFromMonthsBefore,
@@ -20,7 +16,6 @@ import {
     PaymentProcessStageDetailTitles,
     PaymentProcessSummary,
     PaymentsService,
-    PaymentStatus,
     PaymentSummary,
     PopupConfiguration,
     PublisherAccountService,
@@ -76,16 +71,10 @@ export class PaymentsComponent {
 
     emailVerificationPopupConfiguration: PopupConfiguration;
     isShowEmailVerificationPopup: boolean = false;
-    email: Email = new Email();
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
-    selectedCountry: Item = new Item();
-    countries: ItemGroup[] = [
-        new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
-        new ItemGroup(countryNames.singapore, countryCodes.singapore),
-        new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
-    ];
+    emailCountryCode: EmailCountryCode = new EmailCountryCode();
 
     constructor(
         private paymentsService: PaymentsService,
@@ -109,8 +98,7 @@ export class PaymentsComponent {
         this.setMonthBeforeLastMonth();
         this.updateTheMonthBeforeLastMonthOnLanguageChange();
         this.isAccountActivated();
-        this.setEmail();
-        this.getCountryCode();
+        this.getEmailCountryCode();
     }
 
     isAccountActivated() {
@@ -143,8 +131,7 @@ export class PaymentsComponent {
 
     resendActivationLinkEmail() {
         this.isLoading = true;
-        if(!this.selectedCountry.value) return;
-        this.authService.resendActivationLinkByEmail( this.email, this.selectedCountry.value ).subscribe(
+        this.authService.resendActivationLinkByEmail( this.emailCountryCode ).subscribe(
             success => {
                 this.isResendActivationLinkSuccess = true;
                 this.isLoading = false;
@@ -375,26 +362,16 @@ export class PaymentsComponent {
         } );
     }
 
-    setEmail() {
-        this.publisherAccountService.getEmail().subscribe(
-          ( email: string ) => {
-              this.email.email = email;
-          },
-          error => {
-          }
-        );
-    }
-
-    getCountryCode() {
+    getEmailCountryCode() {
         this.isLoading = true;
-        this.countryService.getPublisherCountryCode().subscribe({
-            next: ( countryCode: string ) => {
-                this.selectedCountry = new Item(countryCode, countryCode);
+        forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
+            next: ([countryCode, email] ) => {
+                this.emailCountryCode = new EmailCountryCode(email, countryCode);
                 this.isLoading = false;
             },
             error: () => {
                 this.isLoading = false;
-            }
-        });
+            },
+        })
     }
 }

@@ -1,6 +1,6 @@
 import {ForgotPasswordComponent} from "../../app/sign-in/forgot-password/forgot-password.component";
 import {inject, TestBed} from "@angular/core/testing";
-import {AuthService, Item, localStorageName, LocalStorageService} from "../../app";
+import {AuthService, EmailCountryCode, Item, ItemGroup, LocalStorageService} from "../../app";
 import {Router} from "@angular/router";
 import {MockAuthService, MockLocalStorageService, MockRouter} from "./sign-in.component.spec";
 import {Observable} from "rxjs/Observable";
@@ -39,40 +39,66 @@ describe( 'ForgotPasswordComponent Test', () => {
         expect( underTest.setCurrentCountry ).toHaveBeenCalled();
     });
 
-    it( 'Method onCountryChanged SHOULD set selectedCountry WHEN called', () => {
-        // given
-        const selectedCountry = new Item();
-        selectedCountry.value = "ID";
-        spyOn( underTest, 'setCurrentCountry' ).and.stub();
+    it("Method onCountryChanged SHOULD set selected country WHEN called", () => {
+        //given
+        const selectedCountry = new ItemGroup('Malaysia', 'MY');
+        spyOn(underTest, 'setCurrentCountry').and.stub();
 
-        // when
-        underTest.onCountryChanged( selectedCountry );
+        //when
+        underTest.onCountryChanged(selectedCountry);
 
-        // then
-        expect( underTest.selectedCountry ).toEqual( selectedCountry );
-        expect( underTest.setCurrentCountry ).toHaveBeenCalledWith( selectedCountry.value );
-    } );
+        //then
+        expect(underTest.setCurrentCountry).toHaveBeenCalledWith(selectedCountry.value);
+        expect(underTest.selectedCountry).toEqual(selectedCountry);
+    });
 
-    it( 'Method setCurrentCountry SHOULD set selectedCountry WHEN called with countryCode', () => {
-        // given
-        const countryCode = "ID";
-        underTest.selectedCountry = new Item();
-        underTest.selectedCountry.value = countryCode;
-        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+    it("Method setCurrentCountry SHOULD set selected country in local storage WHEN countryCode is provided", () => {
+        //given
+        const countryCode = 'MY';
+        spyOn(mockLocalStorageService, 'setItem').and.stub();
 
-        // when
-        underTest.setCurrentCountry( countryCode );
+        //when
+        underTest.setCurrentCountry(countryCode);
 
-        // then
-        expect( underTest.selectedCountry.value ).toEqual( countryCode );
-        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( localStorageName.selectedCountry, countryCode );
-    } );
+        //then
+        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith('selectedCountry', countryCode);
+    });
+
+    it("Method setCurrentCountry SHOULD set selected country based on local storage WHEN countryCode is not provided", () => {
+        //given
+        const countryCode = 'MY';
+        const countryName = 'Malaysia';
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(countryCode);
+
+        //when
+        underTest.setCurrentCountry();
+
+        //then
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('selectedCountry');
+        expect(underTest.selectedCountry).toEqual(new ItemGroup(countryName, countryCode));
+    });
+
+    it("Method setCurrentCountry SHOULD set default country WHEN no local storage value and countryCode is not provided", () => {
+        //given
+        const defaultCountryCode = 'ID';
+        underTest.selectedCountry = new ItemGroup();
+        underTest.selectedCountry.value = defaultCountryCode;
+        underTest.selectedCountry.name = 'Indonesia';
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(undefined);
+
+        //when
+        underTest.setCurrentCountry();
+
+        //then
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('selectedCountry');
+    });
 
     it( 'Method sendEmail SHOULD set isIncorrectEmail WHEN API call is failed', () => {
         // given
         const countryCode = "ID";
         underTest.selectedCountry = new Item();
         underTest.selectedCountry.value = countryCode;
+        underTest.emailCountryCode = new EmailCountryCode( underTest.email.email, underTest.selectedCountry.value );
         spyOn( mockAuthService, 'sendRecoveryCodeByEmail' ).and.returnValue( Observable.throwError( '' ) );
 
         // when
@@ -80,7 +106,7 @@ describe( 'ForgotPasswordComponent Test', () => {
 
         // then
         expect( underTest.isIncorrectEmail ).toBe( true );
-        expect( mockAuthService.sendRecoveryCodeByEmail ).toHaveBeenCalledWith( underTest.email, underTest.selectedCountry.value );
+        expect( mockAuthService.sendRecoveryCodeByEmail ).toHaveBeenCalledWith( underTest.emailCountryCode );
     } );
 
     it( 'Method sendEmail SHOULD navigate WHEN API call is success', () => {
@@ -88,6 +114,7 @@ describe( 'ForgotPasswordComponent Test', () => {
         const countryCode = "ID";
         underTest.selectedCountry = new Item();
         underTest.selectedCountry.value = countryCode;
+        underTest.emailCountryCode = new EmailCountryCode( underTest.email.email, underTest.selectedCountry.value );
         spyOn( mockAuthService, 'sendRecoveryCodeByEmail' ).and.returnValue( Observable.of( '' ) );
 
         // when
@@ -95,34 +122,6 @@ describe( 'ForgotPasswordComponent Test', () => {
 
         // then
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-in/reset-password'] );
-        expect( mockAuthService.sendRecoveryCodeByEmail ).toHaveBeenCalledWith( underTest.email, underTest.selectedCountry.value );
-    } );
-
-    it( 'Method setCurrentCountry SHOULD set selectedCountry WHEN called without countryCode', () => {
-        // given
-        const countryCode = "ID";
-        underTest.selectedCountry = new Item();
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( countryCode );
-
-        // when
-        underTest.setCurrentCountry( );
-
-        // then
-        expect( underTest.selectedCountry.value ).toEqual( countryCode );
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.selectedCountry );
-    } );
-
-    it( 'Method setCurrentCountry SHOULD set selectedCountry WHEN called without countryCode and localStorageCountryCode is null', () => {
-        // given
-        const countryCode = "MY";
-        underTest.selectedCountry = new Item();
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( null );
-
-        // when
-        underTest.setCurrentCountry( );
-
-        // then
-        expect( underTest.selectedCountry.value ).toEqual( countryCode );
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.selectedCountry );
+        expect( mockAuthService.sendRecoveryCodeByEmail ).toHaveBeenCalledWith( underTest.emailCountryCode );
     } );
 } );

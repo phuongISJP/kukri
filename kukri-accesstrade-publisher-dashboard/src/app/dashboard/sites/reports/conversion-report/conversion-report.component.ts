@@ -7,20 +7,18 @@ import {
     ConversionReportConditions,
     conversionStatus,
     ConversionSummary,
-    countryCodes,
-    countryNames,
     CountryService,
     CreativeService,
     DateRangePickerService,
     defaultPeriodForDailyReport,
     Email,
+    EmailCountryCode,
     FileService,
     GoogleChartsService,
     Item,
     ItemGroup,
     LocalizationService,
     localStorageName,
-    LocalStorageService,
     MomentService,
     periodBase,
     PopupConfiguration,
@@ -34,6 +32,7 @@ import {
 import {ActivatedRoute} from '@angular/router';
 import {DateBasedReportComponent} from '../date-based-report.component';
 import {ItemValuesPipe} from 'src/app/shared';
+import {forkJoin} from "rxjs/observable/forkJoin";
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -48,10 +47,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     conditions: ConversionReportConditions;
     periodBase = periodBase;
     conversionSummary: ConversionSummary;
-    selectedConversionIndex: string = "";
     totalConversionsCount: number = 0;
     totalReward: number = 0;
-    indexPrefix: string = 'indexPrefix';
 
     currencyCode: string = '';
     pickerRangeSwitch: boolean = false;
@@ -83,12 +80,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     selectedCampaigns: ItemGroup[] = [];
     isDefaultResult = true;
     invoiceNumber = '';
-    selectedCountry: Item = new Item();
-    countries: ItemGroup[] = [
-        new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
-        new ItemGroup(countryNames.singapore, countryCodes.singapore),
-        new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
-    ];
+    emailCountryCode: EmailCountryCode;
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,
@@ -121,9 +113,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.findReportByInvoiceAndPeriods();
         this.initConversionStatus();
         this.checkAccountActivated();
-        this.setEmail();
         this.invoiceNumber = this.conditions.invoiceNumber;
-        this.getCountryCode();
+        this.getEmailCountryCode();
     }
 
     checkAccountActivated() {
@@ -154,8 +145,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     resendActivationLinkEmail() {
         this.isLoading = true;
-        if (!this.selectedCountry.value) return;
-        this.authService.resendActivationLinkByEmail(this.emailToResend, this.selectedCountry.value).subscribe(
+        this.authService.resendActivationLinkByEmail(this.emailCountryCode).subscribe(
             success => {
                 this.isResendActivationLinkSuccess = true;
                 this.isLoading = false;
@@ -354,27 +344,17 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             this.isShowDownloadConfirmationPopup = false;
             this.reportService.requestConversionReportForAsyncExport(this.siteService.getCurrentSiteId(), this.conditions,
                 this.zoneId, localStorage.getItem(localStorageName.locale)).subscribe(
-                    success => {
-                        this.isLoading = false;
-                        this.setDownloadProcessInformationPopupConfiguration();
-                    },
-                    error => {
-                        this.isLoading = false;
-                    });
+                success => {
+                    this.isLoading = false;
+                    this.setDownloadProcessInformationPopupConfiguration();
+                },
+                error => {
+                    this.isLoading = false;
+                });
         } else {
             this.isLoading = false;
             this.isShowDownloadConfirmationPopup = false;
         }
-    }
-
-    setEmail() {
-        this.publisherAccountService.getEmail().subscribe(
-            (email: string) => {
-                this.emailToResend.email = email;
-            },
-            error => {
-            }
-        );
     }
 
     onCampaignNameChanged(selectedCampaigns: ItemGroup[]) {
@@ -432,16 +412,16 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         }
     }
 
-    getCountryCode() {
+    getEmailCountryCode() {
         this.isLoading = true;
-        this.countryService.getPublisherCountryCode().subscribe({
-            next: ( countryCode: string ) => {
-                this.selectedCountry = new Item(countryCode, countryCode);
+        forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
+            next: ([countryCode, email] ) => {
+                this.emailCountryCode = new EmailCountryCode(email, countryCode);
                 this.isLoading = false;
             },
             error: () => {
                 this.isLoading = false;
-            }
-        });
+            },
+        })
     }
 }

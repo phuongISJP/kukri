@@ -1,50 +1,43 @@
-import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import {Component} from '@angular/core';
+import {Observable} from 'rxjs';
+import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
+    AuthService,
     Campaign,
-    Notification,
-    OnboardingTaskProgress,
-    PopupConfiguration,
-    Site,
-    SummaryReports,
-    SummaryReportConditions,
-    Email, Item, ItemGroup
-} from "../../shared/models";
-import {
     CampaignService,
     CountryService,
-    NotificationService,
-    NumberService,
-    ReportService,
-    SiteService,
-    MomentService,
     DateRangePickerService,
-    LocalizationService,
-    PublisherAccountService,
-    LocalStorageService,
-    AuthService
-} from '../../shared/services';
-import {
     defaultPopupActionsButtonName,
     defaultPopupOptions,
+    EmailCountryCode,
+    LocalizationService,
     localStorageName,
-    notificationType,
+    LocalStorageService,
+    MomentService,
+    Notification,
+    NotificationComponent,
+    NotificationService,
     notificationStyle,
+    notificationType,
+    NumberService,
     onboardingStatus,
+    OnboardingTaskProgress,
+    PopupConfiguration,
+    PublisherAccountService,
+    ReportService,
+    ResponseStatusCodes,
+    Site,
+    SiteService,
     siteStatus,
+    SummaryReportConditions,
     summaryReportDecimalFormat,
     summaryReportPercentageFormat,
-    supportPage,
-    ResponseStatusCodes, countryNames, countryCodes
-} from '../../shared/constants';
-import {
-    NotificationComponent
-} from '../../shared/components';
-import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
-import { MatDialog } from '@angular/material/dialog';
-import { map, switchMap } from 'rxjs/operators';
-import { Router } from '@angular/router';
+    SummaryReports,
+    supportPage
+} from "../../shared";
+import {TutorialContainingPageBaseComponent} from "../tutorial-containing-page-base";
+import {MatDialog} from '@angular/material/dialog';
+import {map, switchMap} from 'rxjs/operators';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -94,16 +87,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   currentOnboardingStatus: string = '';
   activePopupNotificationId: number = 0;
   activeNotificationId: number = 0;
-  email: Email = new Email();
   isIncorrectEmail: boolean;
   isResendActivationLinkSuccess: boolean;
   isBadRequest: boolean;
-  selectedCountry: Item = new Item();
-  countries: ItemGroup[] = [
-      new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
-      new ItemGroup(countryNames.singapore, countryCodes.singapore),
-      new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
-  ];
+  emailCountryCode: EmailCountryCode;
 
   constructor(
     private reportService: ReportService,
@@ -170,8 +157,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         } );
 
         this.setCurrency();
-        this.setEmail();
-        this.getCountryCode();
+        this.getEmailCountryCode();
     }
 
   initConditions() {
@@ -374,8 +360,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   resendActivationLinkEmail() {
     this.isLoading = true;
-    if(!this.selectedCountry.value) return;
-    this.authService.resendActivationLinkByEmail( this.email, this.selectedCountry.value ).subscribe(
+    this.authService.resendActivationLinkByEmail( this.emailCountryCode ).subscribe(
         success => {
             this.isResendActivationLinkSuccess = true;
             this.isLoading = false;
@@ -458,38 +443,29 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       });
   }
 
-    onCloseNotifications() {
-        this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
-        const viewedNotificationIds = this.createViewedNotificationIds();
-        if (viewedNotificationIds.length > 0) {
-            this.notificationService.insertViewedNotifications(viewedNotificationIds).subscribe();
-        }
-    }
-
-    createViewedNotificationIds() {
-        return this.popUpNotifications.filter(notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece))
-            .map(notification => notification.id);
-    }
-
-  setEmail() {
-      this.publisherAccountService.getEmail().subscribe(
-        ( email: string ) => {
-            this.email.email = email;
-        },
-        error => {
-        }
-      );
+  onCloseNotifications() {
+      this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
+      const viewedNotificationIds = this.createViewedNotificationIds();
+      if (viewedNotificationIds.length > 0) {
+          this.notificationService.insertViewedNotifications(viewedNotificationIds).subscribe();
+      }
   }
-  getCountryCode() {
-        this.isLoading = true;
-        this.countryService.getPublisherCountryCode().subscribe({
-            next: ( countryCode: string ) => {
-                this.selectedCountry = new Item(countryCode, countryCode);
-                this.isLoading = false;
-            },
-            error: () => {
-                this.isLoading = false;
-            }
-        });
-    }
+
+  createViewedNotificationIds() {
+      return this.popUpNotifications.filter(notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece))
+          .map(notification => notification.id);
+  }
+
+  getEmailCountryCode() {
+      this.isLoading = true;
+      forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
+          next: ([countryCode, email] ) => {
+              this.emailCountryCode = new EmailCountryCode(email, countryCode);
+              this.isLoading = false;
+          },
+          error: () => {
+              this.isLoading = false;
+          },
+      })
+  }
 }
