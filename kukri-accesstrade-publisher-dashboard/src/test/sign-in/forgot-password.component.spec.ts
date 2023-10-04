@@ -98,15 +98,15 @@ describe( 'ForgotPasswordComponent Test', () => {
         const countryCode = "ID";
         underTest.selectedCountry = new Item();
         underTest.selectedCountry.value = countryCode;
-        underTest.emailCountryCode = new EmailCountryCode( underTest.email.email, underTest.selectedCountry.value );
-        spyOn( mockAuthService, 'sendRecoveryCodeByEmail' ).and.returnValue( Observable.throwError( '' ) );
+        underTest.emailCountryCode = new EmailCountryCode( underTest.email, underTest.selectedCountry.value );
+        spyOn( mockAuthService, 'sendRecoveryCodeBy' ).and.returnValue( Observable.throwError( '' ) );
 
         // when
         underTest.sendEmail();
 
         // then
         expect( underTest.isIncorrectEmail ).toBe( true );
-        expect( mockAuthService.sendRecoveryCodeByEmail ).toHaveBeenCalledWith( underTest.emailCountryCode );
+        expect( mockAuthService.sendRecoveryCodeBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
     } );
 
     it( 'Method sendEmail SHOULD navigate WHEN API call is success', () => {
@@ -114,14 +114,14 @@ describe( 'ForgotPasswordComponent Test', () => {
         const countryCode = "ID";
         underTest.selectedCountry = new Item();
         underTest.selectedCountry.value = countryCode;
-        underTest.emailCountryCode = new EmailCountryCode( underTest.email.email, underTest.selectedCountry.value );
-        spyOn( mockAuthService, 'sendRecoveryCodeByEmail' ).and.returnValue( Observable.of( '' ) );
+        underTest.emailCountryCode = new EmailCountryCode( underTest.email, underTest.selectedCountry.value );
+        spyOn( mockAuthService, 'sendRecoveryCodeBy' ).and.returnValue( Observable.of( '' ) );
 
         // when
         underTest.sendEmail();
 
         // then
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-in/reset-password'] );
-        expect( mockAuthService.sendRecoveryCodeByEmail ).toHaveBeenCalledWith( underTest.emailCountryCode );
+        expect( mockAuthService.sendRecoveryCodeBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
     } );
 } );

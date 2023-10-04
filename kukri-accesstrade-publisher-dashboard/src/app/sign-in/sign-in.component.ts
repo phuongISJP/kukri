@@ -3,8 +3,8 @@ import {Router} from '@angular/router';
 import {
     AuthService,
     availableLanguages,
-    countriesList,
-    countriesSelectList,
+    countries,
+    globalDashboardCountries,
     countryCodes,
     EMPTY,
     Item,
@@ -36,7 +36,7 @@ export class SignInComponent {
     systemErrorTime: string = '';
     correlationId: string = '';
     langAvailable: {};
-    countries = countriesSelectList;
+    countries = globalDashboardCountries;
     selectedCountry: Item = new Item();
 
 
@@ -141,7 +141,7 @@ export class SignInComponent {
             const country = this.countries.find(item => item.value == localStorageCountryCode);
             this.selectedCountry = new ItemGroup(country.name, country.value);
         } else {
-            this.selectedCountry = new ItemGroup(countriesList[env.countryCode], env.countryCode);
+            this.selectedCountry = new ItemGroup(countries[env.countryCode], env.countryCode);
         }
 
     }

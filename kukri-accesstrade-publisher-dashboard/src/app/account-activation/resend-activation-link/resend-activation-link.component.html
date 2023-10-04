@@ -20,7 +20,7 @@
                     <div class="form-group form-group-lg">
                         <ng-container *ngIf="env.countryCode == countryCodes.indonesia">
                             <label class="control-label medium">{{"Country" | translate}}</label>
-                            <single-selector name="country" [selectedItem]="selectedCountry" [itemGroups]="countries" (onItemChanged)="onCountryChanged($event)"></single-selector>
+                            <single-selector name="country" [selectedItem]="selectedCountry" [itemGroups]="selectedcountries" (onItemChanged)="onCountryChanged($event)"></single-selector>
                         </ng-container>
                         <input type="email" name="email" class="form-control mt15" placeholder="{{'Email' | translate}}" #emailValidation="ngModel" [(ngModel)]="email.email" email required>
                         <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>

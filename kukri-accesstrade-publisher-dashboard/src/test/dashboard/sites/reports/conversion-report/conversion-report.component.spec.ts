@@ -25,7 +25,7 @@ import {
     conversionStatus,
     ConversionSummary,
     defaultPeriodForDailyReport,
-    Email, EmailCountryCode,
+    EmailCountryCode,
     ItemValuesPipe,
     localStorageName,
     periodBase,
@@ -148,7 +148,7 @@ class MockRouter {
 };
 
 class MockAuthService {
-    resendActivationLinkByEmail( email:Email ) : Observable<number> {
+    resendActivationLinkBy( emailCountryCode:EmailCountryCode ) : Observable<number> {
         return Observable.of( null );
     }
 };
@@ -926,13 +926,10 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        const countryCode = "ID";
-        underTest.emailCountryCode = new EmailCountryCode( email.email, countryCode );
+        underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.of( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -940,46 +937,38 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isResendActivationLinkSuccess ).toBeTruthy();
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( underTest.emailCountryCode );
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.emailToResend = email;
-        const countryCode = "ID";
-        underTest.emailCountryCode = new EmailCountryCode( email.email, countryCode );
+        underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( underTest.emailCountryCode );
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
         expect( underTest.isIncorrectEmail ).toBeTruthy();
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.emailToResend = email;
-        const countryCode = "ID";
-        underTest.emailCountryCode = new EmailCountryCode(email.email, countryCode);
+        underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( underTest.emailCountryCode );
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
         expect( underTest.isBadRequest ).toBeTruthy();
     } );
 

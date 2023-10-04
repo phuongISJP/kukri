@@ -1,10 +1,10 @@
 import {Component} from '@angular/core';
 import {
     AuthService,
-    countriesList,
-    countriesSelectList,
+    countries,
+    globalDashboardCountries,
     countryCodes,
-    Email, EmailCountryCode,
+    EmailCountryCode,
     Item,
     ItemGroup,
     localStorageName,
@@ -19,12 +19,12 @@ import {env} from '../../../environments/environment';
 } )
 
 export class ResendActivationLinkComponent {
-    email: Email = new Email();
+    email: string;
     isIncorrectEmail: boolean = false;
     isBadRequest: boolean = false;
     isShowingSuccessMessage: boolean = false;
     isLoading: boolean = false;
-    countries = countriesSelectList;
+    selectedcountries = globalDashboardCountries;
     selectedCountry: Item = new Item();
 
     protected readonly env = env;
@@ -41,7 +41,7 @@ export class ResendActivationLinkComponent {
             this.isLoading = true;
             this.publisherAccountService.getEmail().subscribe(
                 ( email: string ) => {
-                    this.email.email = email;
+                    this.email = email;
                     this.isLoading = false;
                 },
                 ( error: Response ) => {
@@ -57,14 +57,14 @@ export class ResendActivationLinkComponent {
         this.isShowingSuccessMessage = false;
         this.isLoading = true;
         this.isBadRequest = false;
-        const emailCountryCode = new EmailCountryCode(this.email.email, this.selectedCountry.value.toString());
-        this.authService.resendActivationLinkByEmail( emailCountryCode ).subscribe(
+        const emailCountryCode = new EmailCountryCode(this.email, this.selectedCountry.value.toString());
+        this.authService.resendActivationLinkBy( emailCountryCode ).subscribe(
             success => {
                 this.isShowingSuccessMessage = true;
                 this.isLoading = false;
             },
             ( error: Response ) => {
-                if ( error.status == ResponseStatusCodes.notFound ) {
+                if ( error.status === ResponseStatusCodes.notFound ) {
                     this.isIncorrectEmail = true;
                 } else {
                     this.isBadRequest = true;
@@ -86,10 +86,10 @@ export class ResendActivationLinkComponent {
         }
         const localStorageCountryCode = this.localStorageService.getStringItem(localStorageName.selectedCountry);
         if (localStorageCountryCode) {
-            const country = this.countries.find(item => item.value == localStorageCountryCode);
+            const country = this.selectedcountries.find(item => item.value === localStorageCountryCode);
             this.selectedCountry = new ItemGroup(country.name, country.value);
         } else {
-            this.selectedCountry = new ItemGroup(countriesList[env.countryCode], env.countryCode);
+            this.selectedCountry = new ItemGroup(countries[env.countryCode], env.countryCode);
         }
 
     }

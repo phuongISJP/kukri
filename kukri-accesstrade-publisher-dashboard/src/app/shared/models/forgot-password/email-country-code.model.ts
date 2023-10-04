@@ -1,6 +1,3 @@
-export class Email {
-    email: string;
-}
 export class EmailCountryCode {
     email: string;
     countryCode: string;

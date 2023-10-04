@@ -39,7 +39,7 @@ export module countryCodes {
     export const malaysia: string = "MY";
 };
 
-export const countriesList = {
+export const countries = {
     'TH' : 'Thailand',
     'ID' : 'Indonesia',
     'VN' : 'Vietnam',
@@ -54,7 +54,7 @@ export module countryNames {
     export const singapore: string = "Singapore";
     export const malaysia: string = "Malaysia";
 }
-export const countriesSelectList: ItemGroup[] = [
+export const globalDashboardCountries: ItemGroup[] = [
     new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
     new ItemGroup(countryNames.singapore, countryCodes.singapore),
     new ItemGroup(countryNames.malaysia, countryCodes.malaysia),

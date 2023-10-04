@@ -6,7 +6,7 @@ import { catchError, map, mergeMap } from 'rxjs/operators';
 import {apiRequestHeader, countryCodes, localStorageName} from '../../constants';
 import {
     ActivatedAccount,
-    Email, EmailCountryCode,
+    EmailCountryCode,
     Recovery,
     SignUpCorporation,
     SignUpIndividual
@@ -125,11 +125,11 @@ export class AuthService {
             && localStorage.getItem( localStorageName.secretKey ) != null;
     }
 
-    sendRecoveryCodeByEmail( emailCountryCode: EmailCountryCode ) : Observable<any> {
+    sendRecoveryCodeBy( emailCountryCode: EmailCountryCode ) : Observable<any> {
         return this.apiService.postDataAndExtractResultWithoutJwt('/passwordrecovery', emailCountryCode);
     }
 
-    resendActivationLinkByEmail( emailCountryCode: EmailCountryCode ) : Observable<number> {
+    resendActivationLinkBy( emailCountryCode: EmailCountryCode ) : Observable<number> {
             return this.apiService.postDataAndGetResponseStatusWithoutJwt('/resendActivationLink', emailCountryCode);
     }
 

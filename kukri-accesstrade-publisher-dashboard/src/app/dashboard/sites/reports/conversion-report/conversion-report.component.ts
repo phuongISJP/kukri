@@ -11,7 +11,6 @@ import {
     CreativeService,
     DateRangePickerService,
     defaultPeriodForDailyReport,
-    Email,
     EmailCountryCode,
     FileService,
     GoogleChartsService,
@@ -58,7 +57,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     emailVerificationPopupConfiguration: PopupConfiguration;
     isShowEmailVerificationPopup: boolean = false;
-    emailToResend = new Email();
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
@@ -145,7 +143,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     resendActivationLinkEmail() {
         this.isLoading = true;
-        this.authService.resendActivationLinkByEmail(this.emailCountryCode).subscribe(
+        this.authService.resendActivationLinkBy(this.emailCountryCode).subscribe(
             success => {
                 this.isResendActivationLinkSuccess = true;
                 this.isLoading = false;

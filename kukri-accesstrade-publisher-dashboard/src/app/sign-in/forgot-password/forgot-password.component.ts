@@ -1,9 +1,8 @@
 import {Component} from '@angular/core';
 import {Router} from '@angular/router';
 import {
-    AuthService, countriesList, countriesSelectList,
+    AuthService, countries, globalDashboardCountries,
     countryCodes,
-    Email,
     EmailCountryCode,
     Item,
     ItemGroup,
@@ -17,11 +16,11 @@ import {env} from 'src/environments/environment';
 })
 
 export class ForgotPasswordComponent {
-    email: Email = new Email();
-    isIncorrectEmail:boolean;
+    email: string;
+    isIncorrectEmail:boolean = false;
     isShowingGuideMessage:boolean = true;
     isLoading: boolean = true;
-    countries = countriesSelectList;
+    countries = globalDashboardCountries;
     selectedCountry: Item = new Item();
     emailCountryCode: EmailCountryCode;
 
@@ -39,8 +38,8 @@ export class ForgotPasswordComponent {
     sendEmail() {
         this.isIncorrectEmail = false;
         this.isLoading = true;
-        this.emailCountryCode = new EmailCountryCode(this.email.email, this.selectedCountry.value.toString());
-        this.authService.sendRecoveryCodeByEmail(this.emailCountryCode).subscribe(
+        this.emailCountryCode = new EmailCountryCode(this.email, this.selectedCountry.value.toString());
+        this.authService.sendRecoveryCodeBy(this.emailCountryCode).subscribe(
             success => {
                 this.router.navigate( ['/sign-in/reset-password'] );
             },
@@ -66,7 +65,7 @@ export class ForgotPasswordComponent {
             const country = this.countries.find(item => item.value == localStorageCountryCode);
             this.selectedCountry = new ItemGroup(country.name, country.value);
         } else {
-            this.selectedCountry = new ItemGroup(countriesList[env.countryCode], env.countryCode);
+            this.selectedCountry = new ItemGroup(countries[env.countryCode], env.countryCode);
         }
 
     }

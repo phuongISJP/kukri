@@ -360,7 +360,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   resendActivationLinkEmail() {
     this.isLoading = true;
-    this.authService.resendActivationLinkByEmail( this.emailCountryCode ).subscribe(
+    this.authService.resendActivationLinkBy( this.emailCountryCode ).subscribe(
         success => {
             this.isResendActivationLinkSuccess = true;
             this.isLoading = false;

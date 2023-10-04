@@ -36,7 +36,7 @@ export class MockAuthService {
         this.initialUrl = value;
     }
 
-    sendRecoveryCodeByEmail( email: string, countryCode: string ): Observable<any> {
+    sendRecoveryCodeBy( email: string, countryCode: string ): Observable<any> {
         return null;
     }
 };
