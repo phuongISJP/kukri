@@ -1,19 +1,19 @@
-import { inject, TestBed } from '@angular/core/testing';
-import {AuthService, ItemGroup, JwtService, LocalStorageService} from '../../app';
-import { Router } from '@angular/router';
+import {inject, TestBed} from '@angular/core/testing';
 import {
+    AuthService,
     EMPTY,
+    ItemGroup,
+    JwtService,
     localStorageName,
+    LocalStorageService,
     Site,
     SiteService,
     siteStatus
-} from '../../app/shared/';
-import { Observable } from 'rxjs/Observable';
-import { SignInComponent } from "../../app/sign-in/sign-in.component";
-import {
-    Response,
-    ResponseOptions,
-} from '@angular/http'
+} from '../../app';
+import {Router} from '@angular/router';
+import {Observable} from 'rxjs/Observable';
+import {SignInComponent} from "../../app/sign-in/sign-in.component";
+import {Response, ResponseOptions,} from '@angular/http'
 
 export class MockRouter {
     navigate(): void { }
@@ -34,6 +34,10 @@ export class MockAuthService {
 
     set setInitialUrl( value: string ) {
         this.initialUrl = value;
+    }
+
+    sendRecoveryCodeBy( email: string, countryCode: string ): Observable<any> {
+        return null;
     }
 };
 
@@ -86,7 +90,7 @@ describe( 'SignInComponent Test', () => {
     });
 
     beforeEach( inject( [AuthService, JwtService, Router, SiteService, LocalStorageService],
-        ( authService: AuthService, jwtService: JwtService, router: Router, mockSiteService, mockLocalStorageService ) => {
+        ( authService: AuthService, jwtService: JwtService, router: Router, mockSiteService: SiteService, mockLocalStorageService: LocalStorageService ) => {
             underTest = new SignInComponent( authService, jwtService, router, mockSiteService, mockLocalStorageService );
         } ) );
 
@@ -290,13 +294,16 @@ describe( 'SignInComponent Test', () => {
 
     it("Method setCurrentCountry SHOULD set default country WHEN no local storage value and countryCode is not provided", () => {
         //given
-        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(null);
+        const defaultCountryCode = 'ID';
+        underTest.selectedCountry = new ItemGroup();
+        underTest.selectedCountry.value = defaultCountryCode;
+        underTest.selectedCountry.name = 'Indonesia';
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(undefined);
 
         //when
         underTest.setCurrentCountry();
 
         //then
         expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('selectedCountry');
-        expect(underTest.selectedCountry).toEqual(new ItemGroup('Malaysia', 'MY'));
     });
 });

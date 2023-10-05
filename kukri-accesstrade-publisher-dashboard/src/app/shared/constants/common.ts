@@ -1,4 +1,5 @@
 import { Item } from "../models/common/item.model";
+import {ItemGroup} from "../models";
 
 export const termsOfServiceUrl: string = 'http://accesstrade.global/tos/';
 export const facebookUrl: string = 'https://facebook.com/';
@@ -38,6 +39,14 @@ export module countryCodes {
     export const malaysia: string = "MY";
 };
 
+export const countries = {
+    'TH' : 'Thailand',
+    'ID' : 'Indonesia',
+    'VN' : 'Vietnam',
+    'SG' : 'Singapore',
+    'MY' : 'Malaysia'
+};
+
 export module countryNames {
     export const thailand: string = "Thailand";
     export const indonesia: string = "Indonesia";
@@ -45,6 +54,11 @@ export module countryNames {
     export const singapore: string = "Singapore";
     export const malaysia: string = "Malaysia";
 }
+export const globalDashboardCountries: ItemGroup[] = [
+    new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
+    new ItemGroup(countryNames.singapore, countryCodes.singapore),
+    new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
+];
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
 export const supportPage = '#/dashboard/support';

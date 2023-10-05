@@ -3,10 +3,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, mergeMap } from 'rxjs/operators';
-import { apiRequestHeader, localStorageName } from '../../constants';
+import {apiRequestHeader, countryCodes, localStorageName} from '../../constants';
 import {
     ActivatedAccount,
-    Email,
+    EmailCountryCode,
     Recovery,
     SignUpCorporation,
     SignUpIndividual
@@ -125,12 +125,12 @@ export class AuthService {
             && localStorage.getItem( localStorageName.secretKey ) != null;
     }
 
-    sendRecoveryCodeByEmail( email:Email ) : Observable<any> {
-        return this.apiService.postDataAndExtractResultWithoutJwt('/passwordrecovery', email);
+    sendRecoveryCodeBy( emailCountryCode: EmailCountryCode ) : Observable<any> {
+        return this.apiService.postDataAndExtractResultWithoutJwt('/passwordrecovery', emailCountryCode);
     }
 
-    resendActivationLinkByEmail( email:Email ) : Observable<number> {
-        return this.apiService.postDataAndGetResponseStatusWithoutJwt('/resendActivationLink', email);
+    resendActivationLinkBy( emailCountryCode: EmailCountryCode ) : Observable<number> {
+            return this.apiService.postDataAndGetResponseStatusWithoutJwt('/resendActivationLink', emailCountryCode);
     }
 
     resetPassword( recoveryCode:Recovery) : Observable<any> {

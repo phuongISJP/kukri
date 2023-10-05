@@ -38,7 +38,7 @@ export class PublisherAccountService {
         return this.apiService.putDataAndExtractResult( '/v1/publishers/me/account/onboarding-status', onboardingStatus );
     }
 
-    getEmail(): Observable<String> {
+    getEmail(): Observable<string> {
         return this.apiService.getPlainText( '/v1/publishers/me/account/email' );
     }
 
