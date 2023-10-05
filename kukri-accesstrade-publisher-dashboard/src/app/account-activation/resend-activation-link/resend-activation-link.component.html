@@ -22,7 +22,7 @@
                             <label class="control-label medium">{{"Country" | translate}}</label>
                             <single-selector name="country" [selectedItem]="selectedCountry" [itemGroups]="selectedcountries" (onItemChanged)="onCountryChanged($event)"></single-selector>
                         </ng-container>
-                        <input type="email" name="email" class="form-control mt15" placeholder="{{'Email' | translate}}" #emailValidation="ngModel" [(ngModel)]="email.email" email required>
+                        <input type="email" name="email" class="form-control mt15" placeholder="{{'Email' | translate}}" #emailValidation="ngModel" [(ngModel)]="email" email required>
                         <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                         <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
                     </div>
