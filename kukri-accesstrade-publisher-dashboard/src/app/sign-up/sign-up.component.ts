@@ -1,28 +1,25 @@
-import { Component, Renderer2 } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import {Component, Renderer2} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
 import {
     aes256IV,
     aes256Key,
     agencyIdParam,
+    countryCodes,
+    facebookDomains,
     facebookUrl,
+    globalSignInCountries,
     publisherRegistrationCampaign,
     reCaptchaScriptId,
     SCHEME_HTTP,
     SCHEME_HTTPS,
     termsOfServiceUrl,
-    utmSource,
-    utmMedium,
-    utmContent,
     utmCampaign,
+    utmContent,
+    utmMedium,
+    utmSource,
     utmTerm,
-    facebookDomains, countryCodes,
 } from '../shared/constants';
-import {
-    CountryDetail,
-    SignUpCorporation,
-    SignUpIndividual,
-    TrackingDetails
-} from '../shared/models';
+import {CountryDetail, ItemGroup, SignUpCorporation, SignUpIndividual, TrackingDetails} from '../shared/models';
 import {
     AuthService,
     CampaignService,
@@ -34,11 +31,11 @@ import {
     SiteService,
     StringService,
 } from '../shared/services';
-import { env } from '../../environments/environment';
-import { localStorageName } from "../shared/constants/local-storage";
-import { defaultLanguageByCountryCode } from "../shared/constants/common";
-import { Item } from "../shared/models/common/item.model";
-import { Observable } from 'rxjs';
+import {env} from '../../environments/environment';
+import {localStorageName} from '../shared/constants/local-storage';
+import {defaultLanguageByCountryCode} from '../shared/constants/common';
+import {Item} from '../shared/models/common/item.model';
+import {Observable} from 'rxjs';
 import * as uuid from 'uuid';
 
 @Component( {
@@ -331,7 +328,8 @@ export class SignUpComponent {
             success => {
                 this.jwtService.loadAuthInfo();
                 this.saveSingleSignOn();
-                if (env.countryCode == countryCodes.indonesia) this.localStorageService.setItem( localStorageName.selectedCountry, this.selectedCountryCode );
+                const selectedCountry = globalSignInCountries.find(item => item.value === this.selectedCountryCode);
+                if (env.countryCode === countryCodes.indonesia) this.localStorageService.setItem( localStorageName.selectedCountry, selectedCountry.name );
                 this.router.navigate( ['/dashboard'] );
             }
         );
