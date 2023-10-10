@@ -1,0 +1,64 @@
+<div class="row">
+    <div class="container-fluid">
+        <div class="mt30 pl20 pr20">
+            <div class="panel pd20">
+                <h5> [111] FlowerAdvisor > Product feed list</h5>
+            </div>
+        </div>
+        <div class="col-xs-12 pd20">
+            <div class="col-xs-12 panel">
+                <div class="pd20">
+                    <h4 class="text-uppercase">
+                        Product Feed List
+                    </h4>
+                </div>
+                <hr>
+                <div class="pd20">
+                    <form role="form" class="form-horizontal">
+                        <div class="bg-grey">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-md-3 table-header">Product Feed Name</th>
+                                        <th class="col-md-3 table-header">Description</th>
+                                        <th class="col-md-3 table-header">File Name</th>
+                                        <th class="col-md-3 table-header"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="mb12-xs">
+                                        <td class="col-md-3 table-contents">
+                                            <input type="text" class="form-control" name="productFeedName" [(ngModel)]="productFeed.name" maxlength="128" #name="ngModel" required>
+                                        </td>
+                                        <td class="col-md-3 table-contents">
+                                            <textarea type="text" class="form-control" name="productFeedDescription" [(ngModel)]="productFeed.description" maxlength="512"></textarea>
+                                        </td>
+                                        <td class="col-md-3 table-contents">
+                                            <single-selector name="fileName" [selectedItem]="getSelectedFileName(productFeed.fileName)" [itemGroups]="fileNameForSelector"
+                                            (onItemChanged)="onFileNameChanged($event, productFeed)"></single-selector>
+                                        </td>
+                                        <td class="col-md-3 table-contents">
+                                            <button type="button" class="btn btn-success" (click)="saveProductFeedDetails(productFeed)" [disabled]="name.invalid || !productFeed.fileName">{{"Save" | translate}}</button>
+                                            <button type="button" class="btn btn-danger ml10" (click)="clearProductFeed()">{{"Cancel" | translate}}</button>
+                                        </td>
+                                    </tr>
+                                    <tr *ngFor="let productFeed of productFeedList">
+                                            <td class="col-md-3 table-contents">{{productFeed.name}}</td>
+                                            <td class="col-md-3 table-contents">{{productFeed.description}}</td>
+                                            <td class="col-md-3 table-contents">{{productFeed.fileName}}</td>
+                                            <td class="col-md-3 table-contents"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12 text-right">
+                                <button type="button" class="btn btn-success" routerLink="/istools/product-feed/{{campaignId}}">{{"Back" | translate}}</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
