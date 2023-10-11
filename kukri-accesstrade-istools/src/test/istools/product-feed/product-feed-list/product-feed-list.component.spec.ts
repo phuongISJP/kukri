@@ -1,4 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from "@angular/router";
 import { Observable, from } from 'rxjs'
 import { ItemGroup, ProductFeed, status } from 'src/app';
@@ -8,28 +9,37 @@ class MockActivatedRoute {
     params: Observable<any> = null;
 }
 
+class MockFormBuilder {
+    group() { };
+}
+
 describe('ProductFeedListComponent Test', () => {
     let underTest: ProductFeedListComponent;
     let mockActivatedRoute = new MockActivatedRoute();
+    let mockFormBuilder = new MockFormBuilder();
 
     beforeEach(() => {
         mockActivatedRoute = {
             'params': from([{ 'campaignId': '1' }])
         };
-
+        mockFormBuilder = {
+            group: jasmine.createSpy('group')
+        };
         TestBed.configureTestingModule({
             providers: [
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: FormBuilder, useValue: mockFormBuilder }
             ]
         });
     });
 
     beforeEach(
-        inject([ActivatedRoute],
+        inject([ActivatedRoute, FormBuilder],
             (
                 activatedRoute: ActivatedRoute,
+                formBuilder: FormBuilder,
             ) => {
-                underTest = new ProductFeedListComponent(activatedRoute);
+                underTest = new ProductFeedListComponent(activatedRoute, formBuilder);
             })
     );
 
@@ -88,18 +98,53 @@ describe('ProductFeedListComponent Test', () => {
         expect(productFeed.status).toBe(status.activate);
     });
 
-    it("Method edit SHOULD update data correctly WHEN called", () => {
+    it("Method undoProductFeed SHOULD undo data correctly WHEN called", () => {
         // given
+        const initForm = new FormGroup({
+            productFeedName: new FormControl('aaaaaa'),
+            description: new FormControl('bbbb'),
+            fileName: new FormControl('filename.csv')
+        });
+        underTest.editProductFeedForm = initForm;
         underTest.productFeedList = getProductFeeds();
         underTest.productFeedList[2].isEnableEdit = true;
         spyOn(underTest, 'removeHiddenClass').and.stub();
 
         // when
+        underTest.undoProductFeed(2);
+
+        // then
+        expect(underTest.productFeedList[2].name).toEqual('aaaaaa');
+        expect(underTest.productFeedList[2].description).toEqual('bbbb');;
+        expect(underTest.productFeedList[2].fileName).toEqual('filename.csv');;
+        expect(underTest.productFeedList[2].isEnableEdit).toBeFalsy();
+        expect(underTest.removeHiddenClass).toHaveBeenCalled();
+    });
+
+    it("Method edit SHOULD call addHiddenClass WHEN called", () => {
+        // given
+        const initForm = new FormGroup({
+            productFeedName: new FormControl(''),
+            description: new FormControl(''),
+            fileName: new FormControl('')
+        });
+        underTest.editProductFeedForm = initForm;
+        underTest.productFeedList = getProductFeeds();
+        underTest.productFeedList[2].isEnableEdit = true;
+        spyOn(underTest.editProductFeedForm.get('productFeedName'), 'setValue').and.returnValue(underTest.productFeedList[2].name);
+        spyOn(underTest.editProductFeedForm.get('description'), 'setValue').and.returnValue(underTest.productFeedList[2].description);
+        spyOn(underTest.editProductFeedForm.get('fileName'), 'setValue').and.returnValue(underTest.productFeedList[2].fileName);
+        spyOn(underTest, 'addHiddenClass').and.stub();
+
+        // when
         underTest.edit(2);
 
         // then
+        expect(underTest.editProductFeedForm.get('productFeedName').setValue).toHaveBeenCalledWith(underTest.productFeedList[2].name);
+        expect(underTest.editProductFeedForm.get('description').setValue).toHaveBeenCalledWith(underTest.productFeedList[2].description);
+        expect(underTest.editProductFeedForm.get('fileName').setValue).toHaveBeenCalledWith(underTest.productFeedList[2].fileName);
         expect(underTest.productFeedList[2].isEnableEdit).toBeFalsy();
-        expect(underTest.removeHiddenClass).toHaveBeenCalled();
+        expect(underTest.addHiddenClass).toHaveBeenCalled();
     });
 
     function getProductFeeds(): ProductFeed[] {

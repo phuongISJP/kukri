@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from "@angular/router";
 import { ItemGroup, ProductFeed } from '../../../shared/models';
 import { Item, status } from 'src/app/shared';
-import { log } from 'console';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Component({
     templateUrl: './product-feed-list.component.html',
@@ -13,13 +13,12 @@ export class ProductFeedListComponent implements OnInit {
     campaignId: number;
     isLoading: boolean;
     isEnableEdit = false;
-    public productFeedList: ProductFeed[];
-    productFeedListTemp: ProductFeed[];
-    currentEditingItem: ProductFeed
+    productFeedList: ProductFeed[];
     fileNameForSelector: ItemGroup[] = [];
     selectedFileName = new ItemGroup();
+    editProductFeedForm: FormGroup;
 
-    constructor(protected route: ActivatedRoute) { }
+    constructor(protected route: ActivatedRoute, private formBuilder: FormBuilder) { }
 
     ngOnInit(): void {
         this.route.params.subscribe(
@@ -28,9 +27,18 @@ export class ProductFeedListComponent implements OnInit {
             }
         );
         this.loadProductFeedList();
-
         this.initFileNames();
-        this.productFeedListTemp = this.productFeedList
+        this.initEditForm();
+    }
+
+    get productFeedNameControl() {
+        return this.editProductFeedForm.get( 'productFeedName' ) as FormControl;
+    }
+    get descriptionControl() {
+        return this.editProductFeedForm.get( 'description' ) as FormControl;
+    }
+    get fileNameControl() {
+        return this.editProductFeedForm.get( 'fileName' ) as FormControl;
     }
 
     loadProductFeedList() {
@@ -52,6 +60,14 @@ export class ProductFeedListComponent implements OnInit {
             new ItemGroup('filename05.csv', 'filename05.csv'),
             new ItemGroup('filename06.csv', 'filename06.csv')
         ];
+    }
+
+    initEditForm() {
+        this.editProductFeedForm = this.formBuilder.group( {
+            productFeedName: new FormControl( '', Validators.required ),
+            description: new FormControl( ''),
+            fileName: new FormControl( '', Validators.required)
+        } );
     }
 
     onFileNameChanged(selectedFileName: ItemGroup, productFeed: ProductFeed) {
@@ -97,13 +113,17 @@ export class ProductFeedListComponent implements OnInit {
     }
 
     edit(i: number) {
+        this.productFeedNameControl.setValue(this.productFeedList[i].name);
+        this.descriptionControl.setValue(this.productFeedList[i].description);
+        this.fileNameControl.setValue(this.productFeedList[i].fileName);
         this.productFeedList[i].isEnableEdit = !this.productFeedList[i].isEnableEdit;
-        this.currentEditingItem = this.productFeedList[i]
         this.addHiddenClass(i);
     }
 
     undoProductFeed(i: number) {
-        this.productFeedList[i] = this.productFeedListTemp[i];
+        this.productFeedList[i].name = this.productFeedNameControl.value;
+        this.productFeedList[i].description = this.descriptionControl.value;
+        this.productFeedList[i].fileName = this.fileNameControl.value;
         this.productFeedList[i].isEnableEdit = false;
         this.removeHiddenClass(i);
     }

@@ -27,6 +27,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    <tr *ngIf="productFeedList.length === 0"> <td>No data available in table</td></tr>
                                     <tr class="mb12-xs" *ngFor="let productFeed of productFeedList; let idx = index ">
                                         <ng-container *ngIf="!productFeed.isEnableEdit">
                                             <td class="col-md-3 table-contents">{{productFeed.name}}</td>
