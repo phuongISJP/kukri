@@ -36,9 +36,9 @@ export class AuthService {
      * @param {string} correlationId for tracing log
      * @return {Observable<any>}
      */
-    signIn( id: string, password: string, correlationId: string, countryCode?: string ): Observable<any> {
+    signIn( id: string, password: string, correlationId: string, countryCode?: string, isGlobal?: boolean ): Observable<any> {
         return this.stringService.hashSha256( id.toLowerCase() + ':' + this.stringService.hashMd5( password ) ).pipe(
-            mergeMap( ( authorization: string ) => this.authenticate(id, authorization, correlationId, countryCode || null) )
+            mergeMap((authorization: string) => this.authenticate(id, authorization, correlationId, countryCode || null, isGlobal || false))
         );
     }
 
@@ -50,14 +50,16 @@ export class AuthService {
      * @param {string} countryCode
      * @return {Observable<any>}
      */
-    authenticate( id: string, authorization: string, correlationId: string, countryCode?: string ): Observable<any> {
+    authenticate( id: string, authorization: string, correlationId: string, countryCode?: string, isGlobal?: boolean ): Observable<any> {
         let headers: HttpHeaders = new HttpHeaders({
             'Authorization': authorization,
             'Content-Type': apiRequestHeader.contentType,
             'X-Correlation-ID': correlationId
         });
         let params = `/auth/${id}`;
-        if (countryCode) params += `?countryCode=${countryCode}`;
+        params += `?isGlobal=${isGlobal}`;
+        if (countryCode) params += `&countryCode=${countryCode}`;
+
 
         return this.http.get( env.apiUrl + params, { headers: headers }).pipe(
             map( this.saveAuthInfo ),

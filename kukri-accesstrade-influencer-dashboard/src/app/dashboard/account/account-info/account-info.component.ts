@@ -22,6 +22,9 @@ export class AccountInfoComponent extends BaseComponent {
     
     private aes256SuperSignInKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     private aes256SuperSignInIV: string = 'iv29V5ziYK3FlV1b';
+    private readonly EMAIL_INDEX = 0;
+    private readonly AUTHORIZATION_INDEX = 1;
+    private readonly IS_GLOBAL_INDEX = 2;
     bankAccount: BankAccount;
     account: Account; 
     isBankAccountFullFilled: boolean = false;
@@ -92,12 +95,13 @@ export class AccountInfoComponent extends BaseComponent {
     }
 
     generateToken( decryptedToken: string ): string {
-        const splitToken = decryptedToken.split(":")
-        const email = splitToken[0];
-        const authorization = splitToken[1].substring( 0, 64 );
+        const splitToken = decryptedToken.split(':');
+        const email = splitToken[this.EMAIL_INDEX];
+        const authorization = splitToken[this.AUTHORIZATION_INDEX].substring( 0, 64 );
+        const isGlobal = splitToken[this.IS_GLOBAL_INDEX];
         const isUserSingleSignIn = true;
         return encodeURIComponent( this.cryptoService.encryptAES256Base64(
-            `${email}:${authorization}:${isUserSingleSignIn}`,
+            `${email}:${authorization}:${isGlobal}:${isUserSingleSignIn}`,
             this.aes256SuperSignInKey,
             this.aes256SuperSignInIV ) );
     }

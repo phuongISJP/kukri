@@ -4,7 +4,7 @@ import {
     AuthService,
     availableLanguages,
     countries,
-    globalDashboardCountries,
+    globalSignInCountries,
     countryCodes,
     EMPTY,
     Item,
@@ -36,7 +36,7 @@ export class SignInComponent {
     systemErrorTime: string = '';
     correlationId: string = '';
     langAvailable: {};
-    countries = globalDashboardCountries;
+    countries = globalSignInCountries;
     selectedCountry: Item = new Item();
 
 
@@ -79,8 +79,9 @@ export class SignInComponent {
             localStorage.removeItem( localStorageName.accountName );
         }
         this.correlationId = this.getCorrelationId();
-        const countryCode = env.countryCode == countryCodes.indonesia ? this.selectedCountry.value.toString() : null;
-        this.authService.signIn( this.account.name, this.account.password, this.correlationId, countryCode ).subscribe(
+        const countryCode = env.countryCode === countryCodes.indonesia ? this.selectedCountry.value.toString() : null;
+        const isGlobal = env.countryCode === countryCodes.indonesia ? this.selectedCountry.checked : false;
+        this.authService.signIn( this.account.name, this.account.password, this.correlationId, countryCode, isGlobal ).subscribe(
             success => {
                 this.isLoading = false;
                 this.jwtService.loadAuthInfo();
@@ -128,20 +129,19 @@ export class SignInComponent {
     }
     onCountryChanged( selectedCountry: Item ) {
         this.selectedCountry = selectedCountry;
-        this.setCurrentCountry( selectedCountry.value);
+        this.setCurrentCountry( selectedCountry.name);
     }
 
-    setCurrentCountry(countryCode?: string | number) {
-        if (countryCode) {
-            this.localStorageService.setItem(localStorageName.selectedCountry, countryCode);
+    setCurrentCountry(countryName?: string | number) {
+        if (countryName) {
+            this.localStorageService.setItem(localStorageName.selectedCountry, countryName);
             return;
         }
         const localStorageCountryCode = this.localStorageService.getStringItem(localStorageName.selectedCountry);
         if (localStorageCountryCode) {
-            const country = this.countries.find(item => item.value == localStorageCountryCode);
-            this.selectedCountry = new ItemGroup(country.name, country.value);
+            this.selectedCountry = this.countries.find(item => item.name === localStorageCountryCode);
         } else {
-            this.selectedCountry = new ItemGroup(countries[env.countryCode], env.countryCode);
+            this.selectedCountry = new ItemGroup(countries[env.countryCode], env.countryCode, null, false);
         }
 
     }

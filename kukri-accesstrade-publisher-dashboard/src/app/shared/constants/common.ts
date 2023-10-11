@@ -53,12 +53,21 @@ export module countryNames {
     export const vietnam: string = "Vietnam";
     export const singapore: string = "Singapore";
     export const malaysia: string = "Malaysia";
+    export const global: string = "Global";
 }
 export const globalDashboardCountries: ItemGroup[] = [
     new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
     new ItemGroup(countryNames.singapore, countryCodes.singapore),
     new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
 ];
+
+export const globalSignInCountries: ItemGroup[] = [
+    new ItemGroup(countryNames.indonesia, countryCodes.indonesia, null, false),
+    new ItemGroup(countryNames.singapore, countryCodes.singapore, null, false),
+    new ItemGroup(countryNames.malaysia, countryCodes.malaysia, null, false),
+    new ItemGroup(countryNames.global, countryCodes.singapore, null, true)
+];
+
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
 export const supportPage = '#/dashboard/support';
