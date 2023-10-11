@@ -37,10 +37,10 @@ export class SuperSignInComponent {
     ngOnInit() {
         let correlationId = uuid.v4();
         try {
-            let token = this.activatedRoute.snapshot.queryParams['token'];
-            let splitToken = this.cryptoService.decryptAES256(token, this.aes256SuperSignInKey, this.aes256SuperSignInIV).split(":");
-            let email = splitToken[this.EMAIL_INDEX];
-            let authorization = splitToken[this.AUTHORIZATION_INDEX].substring(0, 64);
+            const token = this.activatedRoute.snapshot.queryParams['token'];
+            const splitToken = this.cryptoService.decryptAES256(token, this.aes256SuperSignInKey, this.aes256SuperSignInIV).split(":");
+            const email = splitToken[this.EMAIL_INDEX];
+            const authorization = splitToken[this.AUTHORIZATION_INDEX].substring(0, 64);
             const isGlobal = splitToken[this.IS_GLOBAL_INDEX] && splitToken[this.IS_GLOBAL_INDEX] === 'true';
             this.authService.signOut();
             this.saveSingleSignOn( splitToken.length === this.NUMBER_OF_PARAMETERS_TOKEN && splitToken[this.SITE_ID_INDEX] == "true");
