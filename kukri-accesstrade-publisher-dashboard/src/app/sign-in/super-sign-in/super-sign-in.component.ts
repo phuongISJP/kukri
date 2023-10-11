@@ -41,7 +41,7 @@ export class SuperSignInComponent {
             let splitToken = this.cryptoService.decryptAES256(token, this.aes256SuperSignInKey, this.aes256SuperSignInIV).split(":");
             let email = splitToken[this.EMAIL_INDEX];
             let authorization = splitToken[this.AUTHORIZATION_INDEX].substring(0, 64);
-            const isGlobal = splitToken[this.IS_GLOBAL_INDEX] && splitToken[this.IS_GLOBAL_INDEX] === 'true' ? true : false;
+            const isGlobal = splitToken[this.IS_GLOBAL_INDEX] && splitToken[this.IS_GLOBAL_INDEX] === 'true';
             this.authService.signOut();
             this.saveSingleSignOn( splitToken.length === this.NUMBER_OF_PARAMETERS_TOKEN && splitToken[this.SITE_ID_INDEX] == "true");
             this.authService.authenticate( email, authorization, correlationId, null, isGlobal).subscribe(
