@@ -57,14 +57,14 @@ export module countryNames {
 }
 export const globalDashboardCountries: ItemGroup[] = [
     new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
-    new ItemGroup(countryNames.singapore, countryCodes.singapore),
     new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
+    new ItemGroup(countryNames.singapore, countryCodes.singapore)
 ];
 
 export const globalSignInCountries: ItemGroup[] = [
     new ItemGroup(countryNames.indonesia, countryCodes.indonesia, null, false),
-    new ItemGroup(countryNames.singapore, countryCodes.singapore, null, false),
     new ItemGroup(countryNames.malaysia, countryCodes.malaysia, null, false),
+    new ItemGroup(countryNames.singapore, countryCodes.singapore, null, false),
     new ItemGroup(countryNames.global, countryCodes.singapore, null, true)
 ];
 
