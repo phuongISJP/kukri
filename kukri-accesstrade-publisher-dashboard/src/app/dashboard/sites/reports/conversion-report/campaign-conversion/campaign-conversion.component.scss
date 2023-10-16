@@ -1,0 +1,30 @@
+.conversion-report {
+  .panel-heading {
+    padding-bottom: 0;
+    font-size: 16px;
+    text-transform: none;
+    font-weight: 400;
+
+    i {
+      color: #464646;
+    }
+  }
+}
+
+.btn-status {
+  color: white;
+  border: none;
+  border-radius: 2px;
+  width: 80px;
+}
+
+.report-bottom {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 22px;
+  min-height: 120px;
+}
+

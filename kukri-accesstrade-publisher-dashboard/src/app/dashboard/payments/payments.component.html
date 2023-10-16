@@ -143,6 +143,7 @@
                             <th class="text-right">{{"WHT" | translate}}</th>
                             <th class="text-right">{{"Paid Amount" | translate}}</th>
                             <th class="text-right">{{"Paid Date" | translate}}</th>
+                            <th class="text-right">{{"Conversion" | translate}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -163,6 +164,7 @@
                             <td align="right">{{payment.wht | thousandsSeparator}}</td>
                             <td align="right">{{payment.paidAmount | thousandsSeparator}}</td>
                             <td align="right">{{payment.paymentDate | date: datePipeDateFormat}}</td>
+                            <td align="right"><a [routerLink] ="['/dashboard/sites/reports/conversion']" [queryParams]="{invoiceId: payment.invoiceNumber}" target="_blank">{{"View report" | translate}} <i class="fa fa-external-link"></i></a></td>
                         </tr>
                     </tbody>
                     <tbody *ngIf="payments?.length == 0">

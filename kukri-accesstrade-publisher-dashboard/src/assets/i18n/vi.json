@@ -46,6 +46,7 @@
   "campaignName": "Tên campaign ",
   "deviceType": "Loại thiết bị",
   "ALL": "Tất cả",
+  "ALL STATUS": "Trạng thái",
   "creative Name": "Tên creative",
   "creative Id": "Creative Id",
   "change": "Thay đổi",
@@ -213,6 +214,13 @@
   "Status": "Trạng thái",
   "Tracking setting": "Cài đặt Tracking",
   "Sub IDs": "Sub IDs",
+  "Tracking URL": "Tracking URL",
+  "Click Ref" : "Click Ref",
+  "Sub 1": "Sub 1",
+  "Sub 2": "Sub 2",
+  "Sub 3": "Sub 3",
+  "Sub 4": "Sub 4",
+  "Sub 5": "Sub 5",
   "Postback": "Postback",
   "New Site": "Tạo Site mới",
   "Confirmation": "Xác nhận",
@@ -221,7 +229,7 @@
   "Delete": "Xóa",
 
   "__UPDATE POST BACK__": "update-postback.component.html",
-  "FIXED": "Cố định",
+  "FIXED": "Customize",
   "CONVERSION_DATA": "Dữ liệu conversion",
   "CONVERSION_PARAMTERS": "Tham số của conversion",
   "BANNER_ID": "Creative ID",
@@ -304,6 +312,7 @@
 
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "Cấu hình của Sub ID",
+  "Tracking URL Setting": "Cài đặt Tracking URL",
   "Failed to show Sub IDs.": "Lỗi khi hiển thị Sub IDs.",
   "Affiliate Link Preview": "Xem trước Affiliate Link",
 
