@@ -1,39 +1,35 @@
-import { Component } from '@angular/core';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import {Component} from '@angular/core';
+import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
+    BankAccount,
     BankAccountService,
     CountryService,
+    datePipeDateFormat,
     DateRangePickerService,
+    EmailCountryCode,
     LocalizationService,
-    MomentService,
-    PaymentsService,
-    PublisherAccountService,
-} from '../../shared/services';
-import {
-    BankAccount,
-    PaymentProcessSummary,
     MinimumPaymentDetails,
+    MomentService,
+    monthlyReportDefaultFromMonthsBefore,
     Payment,
+    PaymentProcessStageDetailTitles,
+    PaymentProcessSummary,
+    PaymentsService,
     PaymentSummary,
     PopupConfiguration,
-    Email
-} from '../../shared/models';
-import {
-    yearMonthPipeFormat,
-    datePipeDateFormat,
-    monthlyReportDefaultFromMonthsBefore,
-    PaymentStatus,
-    PaymentProcessStageDetailTitles,
-    supportPage,
+    PublisherAccountService,
     ResponseStatusCodes,
-} from '../../shared/constants'
-import { MatDialog } from '@angular/material';
-import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
-import { ProcessStageComponent as ProcessStageDetailsComponent } from './process-stage-details/process-stage-details.component';
-import { TranslateService } from "@ngx-translate/core";
-import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
-import { Router } from '@angular/router';
+    supportPage,
+    yearMonthPipeFormat,
+} from '../../shared';
+import {MatDialog} from '@angular/material';
+import {InvoiceDetailsComponent} from './invoice-details/invoice-details.component';
+import {
+    ProcessStageComponent as ProcessStageDetailsComponent
+} from './process-stage-details/process-stage-details.component';
+import {TranslateService} from "@ngx-translate/core";
+import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -46,7 +42,6 @@ const localizationEmailVerificationSupportPageParameterName: string = "supportPa
 export class PaymentsComponent {
 
     payments: Payment[];
-    paymentStatus = PaymentStatus;
     datePipeDateFormat: string = datePipeDateFormat;
     yearMonthPipeFormat: string = yearMonthPipeFormat;
     alertDownloadFailed: boolean = true;
@@ -76,10 +71,11 @@ export class PaymentsComponent {
 
     emailVerificationPopupConfiguration: PopupConfiguration;
     isShowEmailVerificationPopup: boolean = false;
-    email: Email = new Email();
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
+    emailCountryCode: EmailCountryCode = new EmailCountryCode();
+
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
@@ -91,7 +87,7 @@ export class PaymentsComponent {
         private publisherAccountService: PublisherAccountService,
         private localizationService: LocalizationService,
         private authService: AuthService,
-        private router: Router) {
+        ) {
     }
 
     ngOnInit() {
@@ -102,7 +98,7 @@ export class PaymentsComponent {
         this.setMonthBeforeLastMonth();
         this.updateTheMonthBeforeLastMonthOnLanguageChange();
         this.isAccountActivated();
-        this.setEmail();
+        this.getEmailCountryCode();
     }
 
     isAccountActivated() {
@@ -135,7 +131,7 @@ export class PaymentsComponent {
 
     resendActivationLinkEmail() {
         this.isLoading = true;
-        this.authService.resendActivationLinkByEmail( this.email ).subscribe(
+        this.authService.resendActivationLinkBy( this.emailCountryCode ).subscribe(
             success => {
                 this.isResendActivationLinkSuccess = true;
                 this.isLoading = false;
@@ -366,13 +362,16 @@ export class PaymentsComponent {
         } );
     }
 
-    setEmail() {
-        this.publisherAccountService.getEmail().subscribe(
-          ( email: string ) => {
-              this.email.email = email;
-          },
-          error => {
-          }
-        );
+    getEmailCountryCode() {
+        this.isLoading = true;
+        forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
+            next: ([countryCode, email] ) => {
+                this.emailCountryCode = new EmailCountryCode(email, countryCode);
+                this.isLoading = false;
+            },
+            error: () => {
+                this.isLoading = false;
+            },
+        })
     }
 }

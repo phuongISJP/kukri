@@ -1,16 +1,26 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthService, JwtService, SiteService, LocalStorageService } from '../shared/services';
+import {Component} from '@angular/core';
+import {Router} from '@angular/router';
 import {
+    AuthService,
     availableLanguages,
+    countries,
+    globalSignInCountries,
+    countryCodes,
     EMPTY,
+    Item,
+    ItemGroup,
+    JwtService,
     localStorageName,
-    siteStatus,
-    ResponseStatusCodes
-} from '../shared/constants';
-import { SignIn, Site } from '../shared/models';
-import { Response } from "@angular/http";
+    LocalStorageService,
+    ResponseStatusCodes,
+    SignIn,
+    Site,
+    SiteService,
+    siteStatus
+} from '../shared';
+import {Response} from "@angular/http";
 import * as uuid from 'uuid';
+import {env} from "../../environments/environment";
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -26,20 +36,30 @@ export class SignInComponent {
     systemErrorTime: string = '';
     correlationId: string = '';
     langAvailable: {};
+    countries = globalSignInCountries;
+    selectedCountry: Item = new Item();
+
 
     constructor( private authService: AuthService,
                  private jwtService: JwtService,
                  private router: Router, private siteService: SiteService,
                  private localStorageService: LocalStorageService ) {
+        this.setCurrentCountry();
     }
 
     ngOnInit() {
+        this.initCountryInfo();
         this.langAvailable = availableLanguages;
         this.authService.signOut();
         let accountName: string = localStorage.getItem( localStorageName.accountName );
         if ( accountName != null ) {
             this.account.name = accountName;
             this.isRemembered = true;
+        }
+    }
+    initCountryInfo() {
+        if(env.countryCode == countryCodes.indonesia) {
+            this.setCurrentCountry();
         }
     }
 
@@ -59,7 +79,9 @@ export class SignInComponent {
             localStorage.removeItem( localStorageName.accountName );
         }
         this.correlationId = this.getCorrelationId();
-        this.authService.signIn( this.account.name, this.account.password, this.correlationId ).subscribe(
+        const countryCode = env.countryCode === countryCodes.indonesia ? this.selectedCountry.value.toString() : null;
+        const isGlobal = env.countryCode === countryCodes.indonesia ? this.selectedCountry.checked : false;
+        this.authService.signIn( this.account.name, this.account.password, this.correlationId, countryCode, isGlobal ).subscribe(
             success => {
                 this.isLoading = false;
                 this.jwtService.loadAuthInfo();
@@ -105,4 +127,25 @@ export class SignInComponent {
     saveSingleSignOn() {
         this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
     }
+    onCountryChanged( selectedCountry: Item ) {
+        this.selectedCountry = selectedCountry;
+        this.setCurrentCountry( selectedCountry.name);
+    }
+
+    setCurrentCountry(countryName?: string | number) {
+        if (countryName) {
+            this.localStorageService.setItem(localStorageName.selectedCountry, countryName);
+            return;
+        }
+        const localStorageCountryCode = this.localStorageService.getStringItem(localStorageName.selectedCountry);
+        if (localStorageCountryCode) {
+            this.selectedCountry = this.countries.find(item => item.name === localStorageCountryCode);
+        } else {
+            this.selectedCountry = new ItemGroup(countries[env.countryCode], env.countryCode, null, false);
+        }
+
+    }
+
+    protected readonly env = env;
+    protected readonly countryCodes = countryCodes;
 }
