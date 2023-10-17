@@ -1,40 +1,37 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {
-    ConversionReportConditions,
-    ConversionSummary,
-    Email,
-    Item,
-    ItemGroup,
-    PopupConfiguration
-} from '../../../../shared/models';
-import { ActivatedRoute } from '@angular/router';
-import {
-    campaignPlaceHolder,
-    conversionStatus,
-    defaultPeriodForDailyReport,
-    localStorageName,
-    periodBase,
-    ResponseStatusCodes,
-    supportPage,
-    apiParamValueSeparator
-} from '../../../../shared/constants';
-import {
+    apiParamValueSeparator,
     AuthService,
+    campaignPlaceHolder,
     CampaignService,
+    ConversionReportConditions,
+    conversionStatus,
+    ConversionSummary,
     CountryService,
     CreativeService,
     DateRangePickerService,
+    defaultPeriodForDailyReport,
+    EmailCountryCode,
     FileService,
     GoogleChartsService,
+    Item,
+    ItemGroup,
     LocalizationService,
+    localStorageName,
     MomentService,
+    periodBase,
+    PopupConfiguration,
     PublisherAccountService,
     ReferralService,
     ReportService,
-    SiteService
-} from '../../../../shared/services';
-import { DateBasedReportComponent } from '../date-based-report.component';
-import { ItemValuesPipe } from 'src/app/shared';
+    ResponseStatusCodes,
+    SiteService,
+    supportPage
+} from '../../../../shared';
+import {ActivatedRoute} from '@angular/router';
+import {DateBasedReportComponent} from '../date-based-report.component';
+import {ItemValuesPipe} from 'src/app/shared';
+import {forkJoin} from "rxjs/observable/forkJoin";
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -49,10 +46,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     conditions: ConversionReportConditions;
     periodBase = periodBase;
     conversionSummary: ConversionSummary;
-    selectedConversionIndex: string = "";
     totalConversionsCount: number = 0;
     totalReward: number = 0;
-    indexPrefix: string = 'indexPrefix';
 
     currencyCode: string = '';
     pickerRangeSwitch: boolean = false;
@@ -62,7 +57,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     emailVerificationPopupConfiguration: PopupConfiguration;
     isShowEmailVerificationPopup: boolean = false;
-    emailToResend = new Email();
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
@@ -84,6 +78,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     selectedCampaigns: ItemGroup[] = [];
     isDefaultResult = true;
     invoiceNumber = '';
+    emailCountryCode: EmailCountryCode;
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,
@@ -99,7 +94,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         protected publisherAccountService: PublisherAccountService,
         private authService: AuthService,
         private route: ActivatedRoute,
-        private itemValuesPipe: ItemValuesPipe
+        private itemValuesPipe: ItemValuesPipe,
     ) {
         super(creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService);
         this.selectedConversionStatus = new Item(this.conversionStatus.approved);
@@ -116,8 +111,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.findReportByInvoiceAndPeriods();
         this.initConversionStatus();
         this.checkAccountActivated();
-        this.setEmail();
         this.invoiceNumber = this.conditions.invoiceNumber;
+        this.getEmailCountryCode();
     }
 
     checkAccountActivated() {
@@ -148,7 +143,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     resendActivationLinkEmail() {
         this.isLoading = true;
-        this.authService.resendActivationLinkByEmail(this.emailToResend).subscribe(
+        this.authService.resendActivationLinkBy(this.emailCountryCode).subscribe(
             success => {
                 this.isResendActivationLinkSuccess = true;
                 this.isLoading = false;
@@ -347,27 +342,17 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             this.isShowDownloadConfirmationPopup = false;
             this.reportService.requestConversionReportForAsyncExport(this.siteService.getCurrentSiteId(), this.conditions,
                 this.zoneId, localStorage.getItem(localStorageName.locale)).subscribe(
-                    success => {
-                        this.isLoading = false;
-                        this.setDownloadProcessInformationPopupConfiguration();
-                    },
-                    error => {
-                        this.isLoading = false;
-                    });
+                success => {
+                    this.isLoading = false;
+                    this.setDownloadProcessInformationPopupConfiguration();
+                },
+                error => {
+                    this.isLoading = false;
+                });
         } else {
             this.isLoading = false;
             this.isShowDownloadConfirmationPopup = false;
         }
-    }
-
-    setEmail() {
-        this.publisherAccountService.getEmail().subscribe(
-            (email: string) => {
-                this.emailToResend.email = email;
-            },
-            error => {
-            }
-        );
     }
 
     onCampaignNameChanged(selectedCampaigns: ItemGroup[]) {
@@ -423,5 +408,18 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         if (!$event.target.value) {
             this.isDisablePeriodAndCampaign = false;
         }
+    }
+
+    getEmailCountryCode() {
+        this.isLoading = true;
+        forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
+            next: ([countryCode, email] ) => {
+                this.emailCountryCode = new EmailCountryCode(email, countryCode);
+                this.isLoading = false;
+            },
+            error: () => {
+                this.isLoading = false;
+            },
+        })
     }
 }

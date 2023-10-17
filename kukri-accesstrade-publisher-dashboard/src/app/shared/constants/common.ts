@@ -1,4 +1,5 @@
 import { Item } from "../models/common/item.model";
+import {ItemGroup} from "../models";
 
 export const termsOfServiceUrl: string = 'http://accesstrade.global/tos/';
 export const facebookUrl: string = 'https://facebook.com/';
@@ -37,6 +38,36 @@ export module countryCodes {
     export const singapore: string = "SG";
     export const malaysia: string = "MY";
 };
+
+export const countries = {
+    'TH' : 'Thailand',
+    'ID' : 'Indonesia',
+    'VN' : 'Vietnam',
+    'SG' : 'Singapore',
+    'MY' : 'Malaysia'
+};
+
+export module countryNames {
+    export const thailand: string = "Thailand";
+    export const indonesia: string = "Indonesia";
+    export const vietnam: string = "Vietnam";
+    export const singapore: string = "Singapore";
+    export const malaysia: string = "Malaysia";
+    export const global: string = "Global";
+}
+export const globalDashboardCountries: ItemGroup[] = [
+    new ItemGroup(countryNames.indonesia, countryCodes.indonesia),
+    new ItemGroup(countryNames.malaysia, countryCodes.malaysia),
+    new ItemGroup(countryNames.singapore, countryCodes.singapore)
+];
+
+export const globalSignInCountries: ItemGroup[] = [
+    new ItemGroup(countryNames.indonesia, countryCodes.indonesia, null, false),
+    new ItemGroup(countryNames.malaysia, countryCodes.malaysia, null, false),
+    new ItemGroup(countryNames.singapore, countryCodes.singapore, null, false),
+    new ItemGroup(countryNames.global, countryCodes.singapore, null, true)
+];
+
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
 export const supportPage = '#/dashboard/support';
