@@ -48,27 +48,27 @@ describe( 'ForgotPasswordComponent Test', () => {
         underTest.onCountryChanged(selectedCountry);
 
         //then
-        expect(underTest.setCurrentCountry).toHaveBeenCalledWith(selectedCountry.value);
+        expect(underTest.setCurrentCountry).toHaveBeenCalledWith('Malaysia');
         expect(underTest.selectedCountry).toEqual(selectedCountry);
     });
 
-    it("Method setCurrentCountry SHOULD set selected country in local storage WHEN countryCode is provided", () => {
+    it("Method setCurrentCountry SHOULD set selected country in local storage WHEN countryName is provided", () => {
         //given
-        const countryCode = 'MY';
+        const countryName = 'Malaysia';
         spyOn(mockLocalStorageService, 'setItem').and.stub();
 
         //when
-        underTest.setCurrentCountry(countryCode);
+        underTest.setCurrentCountry(countryName);
 
         //then
-        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith('selectedCountry', countryCode);
+        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith('selectedCountry', countryName);
     });
 
-    it("Method setCurrentCountry SHOULD set selected country based on local storage WHEN countryCode is not provided", () => {
+    it("Method setCurrentCountry SHOULD set selected country based on local storage WHEN countryName is not provided", () => {
         //given
         const countryCode = 'MY';
         const countryName = 'Malaysia';
-        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(countryCode);
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue('Malaysia');
 
         //when
         underTest.setCurrentCountry();
@@ -78,7 +78,7 @@ describe( 'ForgotPasswordComponent Test', () => {
         expect(underTest.selectedCountry).toEqual(new ItemGroup(countryName, countryCode));
     });
 
-    it("Method setCurrentCountry SHOULD set default country WHEN no local storage value and countryCode is not provided", () => {
+    it("Method setCurrentCountry SHOULD set default country WHEN no local storage value and countryName is not provided", () => {
         //given
         const defaultCountryCode = 'ID';
         underTest.selectedCountry = new ItemGroup();

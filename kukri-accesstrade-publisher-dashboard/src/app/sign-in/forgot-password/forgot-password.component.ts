@@ -52,17 +52,20 @@ export class ForgotPasswordComponent {
 
     onCountryChanged( selectedCountry: Item ) {
         this.selectedCountry = selectedCountry;
-        this.setCurrentCountry( selectedCountry.value);
+        this.setCurrentCountry( selectedCountry.name);
     }
 
-    setCurrentCountry(countryCode?: string | number) {
-        if (countryCode) {
-            this.localStorageService.setItem(localStorageName.selectedCountry, countryCode);
+    setCurrentCountry(countryName?: string | number) {
+        if (countryName) {
+            this.localStorageService.setItem(localStorageName.selectedCountry, countryName);
             return;
         }
         const localStorageCountryCode = this.localStorageService.getStringItem(localStorageName.selectedCountry);
+        let country = null;
         if (localStorageCountryCode) {
-            const country = this.countries.find(item => item.value == localStorageCountryCode);
+            country = this.countries.find(item => item.name === localStorageCountryCode);
+        }
+        if (country) {
             this.selectedCountry = new ItemGroup(country.name, country.value);
         } else {
             this.selectedCountry = new ItemGroup(countries[env.countryCode], env.countryCode);
