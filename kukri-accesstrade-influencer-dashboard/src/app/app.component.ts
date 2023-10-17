@@ -15,6 +15,7 @@ export class AppComponent {
     googleTagManagerUrl: string = 'https://www.googletagmanager.com/ns.html?id=' + env.googleTagManagerId;
     googleTagManagerUrlSafe: SafeResourceUrl;
     metaTagDescription: string;
+    loginGoogleClientId: string;
 
     constructor(
         private localizationService: LocalizationService,
@@ -24,6 +25,7 @@ export class AppComponent {
         private activatedRoute: ActivatedRoute ) {
             this.insertScriptForGoogleTagMamager();
             this.initMetaTag();
+            this.loginGoogleClientId = env.loginGoogleClientId;
     }
 
     ngOnInit() {
