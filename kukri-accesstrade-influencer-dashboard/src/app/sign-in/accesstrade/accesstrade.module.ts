@@ -6,9 +6,7 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
 
 import { AccesstradeComponent } from './accesstrade.component';
 import { AlertModule, BaseModule } from '../../shared/modules';
-import { provideConfig } from '../../shared/constants';
 import { FormsModule } from '@angular/forms';
-import { SocialLoginModule } from '@abacritt/angularx-social-login';
 
 @NgModule( {
     imports: [
@@ -17,14 +15,7 @@ import { SocialLoginModule } from '@abacritt/angularx-social-login';
         CarouselModule,
         NgbModule,
         RouterModule,
-        AlertModule,
-        SocialLoginModule
-    ],
-    providers: [
-        {
-            provide: 'SocialAuthServiceConfig',
-            useValue: provideConfig()
-        }
+        AlertModule
     ],
     declarations: [ AccesstradeComponent ],
     exports: [ AccesstradeComponent ]

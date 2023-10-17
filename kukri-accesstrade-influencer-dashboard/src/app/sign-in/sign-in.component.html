@@ -47,9 +47,14 @@
                                         messages="{{'No account was found for this email address.' | translate}}"></alert>
                                 </ng-container>
                                 <div class="login-button">
-                                    <asl-google-signin-button size="large" type="standard"
-                                            width="330" shape="pill"
-                                            class="btn btn-block btn-social btn-lg btn-sign-in"></asl-google-signin-button>
+                                    <button type="button" (click)="googleSignIn()"
+                                            *ngIf="!isLoggedIn"
+                                            class="btn btn-block btn-social btn-lg btn-sign-in">
+                                        <div class="child-btn-container">
+                                            <img src="assets/images/google-icon.svg" class="img-logo" alt="">
+                                            <span>{{'Sign in with' | translate}} Google</span>
+                                        </div>
+                                    </button>
                                     <button type="button" (click)="signInWithAccesstrade()"
                                             *ngIf="!isLoggedIn"
                                             class="btn btn-block btn-social btn-lg btn-sign-in">
