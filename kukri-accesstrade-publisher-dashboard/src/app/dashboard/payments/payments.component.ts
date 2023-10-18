@@ -5,14 +5,10 @@ import {
     BankAccountService,
     CountryService,
     DateRangePickerService,
-    LocalizationService,
-    MomentService,
-    PaymentsService,
-    PublisherAccountService,
+    LocalizationService
 } from '../../shared/services';
 import {
     BankAccount,
-    Email,
     Payment,
     PaymentProcessSummary,
     PaymentSummary,
@@ -26,12 +22,16 @@ import {
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
     monthlyReportDefaultFromMonthsBefore,
-    PaymentStatus,
     ResponseStatusCodes,
     supportPage,
     UserCurrencies,
     yearMonthPipeFormat,
-} from '../../shared/constants'
+    MomentService,
+    PaymentsService,
+    PublisherAccountService,
+    EmailCountryCode,
+} from '../../shared';
+
 import {MatDialog} from '@angular/material';
 import {InvoiceDetailsComponent} from './invoice-details/invoice-details.component';
 import {
@@ -51,7 +51,6 @@ const localizationEmailVerificationSupportPageParameterName: string = "supportPa
 export class PaymentsComponent implements OnInit {
 
     payments: Payment[];
-    paymentStatus = PaymentStatus;
     datePipeDateFormat: string = datePipeDateFormat;
     yearMonthPipeFormat: string = yearMonthPipeFormat;
     alertDownloadFailed: boolean = true;
@@ -81,13 +80,13 @@ export class PaymentsComponent implements OnInit {
 
     emailVerificationPopupConfiguration: PopupConfiguration;
     isShowEmailVerificationPopup: boolean = false;
-    email: Email = new Email();
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
-    minimumInternalPayment: number;
     minimumInternationalPayment: number;
     minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
+    emailCountryCode: EmailCountryCode = new EmailCountryCode();
+
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
@@ -110,7 +109,7 @@ export class PaymentsComponent implements OnInit {
         this.setMonthBeforeLastMonth();
         this.updateTheMonthBeforeLastMonthOnLanguageChange();
         this.isAccountActivated();
-        this.setEmail();
+        this.getEmailCountryCode();
     }
     isAccountActivated() {
         this.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0);
@@ -142,7 +141,7 @@ export class PaymentsComponent implements OnInit {
 
     resendActivationLinkEmail() {
         this.isLoading = true;
-        this.authService.resendActivationLinkByEmail( this.email ).subscribe(
+        this.authService.resendActivationLinkBy( this.emailCountryCode ).subscribe(
             success => {
                 this.isResendActivationLinkSuccess = true;
                 this.isLoading = false;
@@ -366,14 +365,17 @@ export class PaymentsComponent implements OnInit {
         } );
     }
 
-    setEmail() {
-        this.publisherAccountService.getEmail().subscribe(
-          ( email: string ) => {
-              this.email.email = email;
-          },
-          error => {
-          }
-        );
+    getEmailCountryCode() {
+        this.isLoading = true;
+        forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
+            next: ([countryCode, email] ) => {
+                this.emailCountryCode = new EmailCountryCode(email, countryCode);
+                this.isLoading = false;
+            },
+            error: () => {
+                this.isLoading = false;
+            },
+        })
     }
     setMinimumPaymentTooltip(currency: string): void {
         switch (currency) {

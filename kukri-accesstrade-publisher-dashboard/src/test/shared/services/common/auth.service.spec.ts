@@ -49,12 +49,14 @@ describe( 'AuthService Test', () => {
         const hashSha256 = 'hashSha256';
         const credentials = 'credentials';
         const correlationId = 'correlationId';
+        const countryCode = 'MY';
+        const isGlobal = false;
         spyOn( stringService, 'hashSha256' ).and.returnValue( of( hashSha256 ) );
         spyOn( stringService, 'hashMd5' ).and.returnValue( hashMd5 );
         spyOn( underTest, 'authenticate' ).and.returnValue( of( credentials ) );
 
         // when
-        const actual = underTest.signIn( id, password, correlationId );
+        const actual = underTest.signIn( id, password, correlationId, countryCode, isGlobal );
 
         // then
         actual.subscribe( value => {
@@ -62,7 +64,7 @@ describe( 'AuthService Test', () => {
             expect( value ).toBe( credentials );
             expect( stringService.hashMd5 ).toHaveBeenCalledWith( password );
             expect( stringService.hashSha256 ).toHaveBeenCalledWith( lowerCaseId + ':' + hashMd5 );
-            expect( underTest.authenticate ).toHaveBeenCalledWith( id, hashSha256, correlationId );
+            expect( underTest.authenticate ).toHaveBeenCalledWith( id, hashSha256, correlationId, countryCode, isGlobal );
         });
     }) );
 });
