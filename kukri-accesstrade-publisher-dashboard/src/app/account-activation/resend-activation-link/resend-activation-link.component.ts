@@ -84,10 +84,10 @@ export class ResendActivationLinkComponent {
             this.localStorageService.setItem(localStorageName.selectedCountry, countryName);
             return;
         }
-        const localStorageCountryCode = this.localStorageService.getStringItem(localStorageName.selectedCountry);
+        const localStorageCountryName = this.localStorageService.getStringItem(localStorageName.selectedCountry);
         let country = null;
-        if (localStorageCountryCode) {
-            country = this.selectedcountries.find(item => item.name === localStorageCountryCode);
+        if (localStorageCountryName) {
+            country = this.selectedcountries.find(item => item.name === localStorageCountryName);
         }
         if ( country ) {
             this.selectedCountry = new ItemGroup(country.name, country.value);
