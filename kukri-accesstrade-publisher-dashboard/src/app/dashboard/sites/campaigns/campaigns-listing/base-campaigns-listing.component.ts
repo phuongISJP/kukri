@@ -2,24 +2,25 @@ import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import { HostListener } from "@angular/core";
 import {
-  affiliationStatus,
-  campaignDateFormat,
-  campaignTabName,
-  Campaign,
-  CampaignCount,
-  CampaignGroup,
-  PopupConfiguration,
-  QuickLink,
-  TextLink,
-  CampaignService,
-  CreativeService,
-  LocalStorageService,
-  SiteService,
-  Item,
-  CampaignSearchCondition,
-  CampaignsSearchComponent,
+    affiliationStatus,
+    campaignDateFormat,
+    campaignTabName,
+    Campaign,
+    CampaignCount,
+    CampaignGroup,
+    PopupConfiguration,
+    QuickLink,
+    TextLink,
+    CampaignService,
+    CreativeService,
+    LocalStorageService,
+    SiteService,
+    Item,
+    CampaignSearchCondition,
+    CampaignsSearchComponent, DeviceInfo,
 } from "../../../../shared";
 import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
+import {detectDeviceInfo} from '../../../../shared/assets/scripts/device-detector/device-detector';
 
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
 
@@ -68,14 +69,16 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     promiseLoadingButton: Promise<boolean> = Promise.resolve(false);
     searchComponent: CampaignsSearchComponent;
     campaignTabName = campaignTabName;
+    deviceInfo: DeviceInfo;
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
-                 protected creativeService : CreativeService,
+                 protected creativeService: CreativeService,
                  protected localStorageService: LocalStorageService,
                  protected viewportScroller: ViewportScroller ) {
         super( localStorageService );
+        this.deviceInfo = detectDeviceInfo();
     }
 
     ngOnInit() {

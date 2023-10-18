@@ -901,7 +901,7 @@ button.mat-flat-button.mat-button-base.mat-primary[disabled] {
 }
 
 .mat-dialog-container {
-    padding: 15px !important;
+    padding: 5px 15px !important;
 }
 
 .mat-dialog-container h3 {

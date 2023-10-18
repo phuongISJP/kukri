@@ -233,8 +233,8 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
             item.label = 'Custom Sub ID ' + Number(index + 1);
             this.subIds[index] = {...item};
         } );
-        if(this.subIds.length == 0){
-            this.subIds.push(new SubId('','',  'Custom Sub ID 1' ));
+        if (this.subIds.length == 0) {
+            this.subIds.push(new SubId('Custom Sub ID 1' , '',  '' ));
         }
     }
 
@@ -378,7 +378,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
         this.setAdditionalSubIdsItem( this.opts );
         for ( let i = 0; i < siteSubIdLimit; i++ ) {
             if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
-                this.newCustomCreative.subIds.push( new SubId( this.subIds[i].name, this.subIds[i].value ) );
+                this.newCustomCreative.subIds.push( new SubId( this.subIds[i].name, this.subIds[i].value, this.subIds[i].name ) );
             }
         }
         this.newCustomCreative.campaignId = this.selectedCampaign ? Number( this.selectedCampaign.value ) : null;
@@ -408,7 +408,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
 
     setAdditionalSubIdsItem( additionalSubIds: AdditionalSubId[] ) {
         additionalSubIds.filter( subId => subId.value ).forEach( subId => {
-            this.newCustomCreative.subIds.push( new SubId( subId.label, subId.value ) );
+            this.newCustomCreative.subIds.push( new SubId( subId.label, subId.value, subId.label ) );
         } );
     }
 

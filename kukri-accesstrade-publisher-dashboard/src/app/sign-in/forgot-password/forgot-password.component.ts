@@ -1,29 +1,45 @@
-import { Component, Input } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthService } from '../../shared/services';
-import { Email } from '../../shared/models';
-import { TranslateService } from '@ngx-translate/core';
+import {Component} from '@angular/core';
+import {Router} from '@angular/router';
+import {
+    AuthService, countries, globalDashboardCountries,
+    countryCodes,
+    EmailCountryCode,
+    Item,
+    ItemGroup,
+    localStorageName,
+    LocalStorageService
+} from '../../shared';
+import {env} from 'src/environments/environment';
 
 @Component({
     templateUrl: 'forgot-password.component.html'
 })
 
 export class ForgotPasswordComponent {
-    email: Email = new Email();
-    isIncorrectEmail:boolean;
+    email: string;
+    isIncorrectEmail:boolean = false;
     isShowingGuideMessage:boolean = true;
     isLoading: boolean = true;
+    countries = globalDashboardCountries;
+    selectedCountry: Item = new Item();
+    emailCountryCode: EmailCountryCode;
 
-    constructor(private authService:AuthService, private router:Router, private translate: TranslateService) { }
+    constructor(
+        private authService:AuthService,
+        private router:Router,
+        private localStorageService: LocalStorageService,
+        ) { }
     
     ngOnInit() {
         this.isLoading = false;
+        this.setCurrentCountry();
     }
 
     sendEmail() {
         this.isIncorrectEmail = false;
         this.isLoading = true;
-        this.authService.sendRecoveryCodeByEmail(this.email).subscribe(
+        this.emailCountryCode = new EmailCountryCode(this.email, this.selectedCountry.value.toString());
+        this.authService.sendRecoveryCodeBy(this.emailCountryCode).subscribe(
             success => {
                 this.router.navigate( ['/sign-in/reset-password'] );
             },
@@ -33,4 +49,30 @@ export class ForgotPasswordComponent {
             }
         );
     }
+
+    onCountryChanged( selectedCountry: Item ) {
+        this.selectedCountry = selectedCountry;
+        this.setCurrentCountry( selectedCountry.name);
+    }
+
+    setCurrentCountry(countryName?: string | number) {
+        if (countryName) {
+            this.localStorageService.setItem(localStorageName.selectedCountry, countryName);
+            return;
+        }
+        const localStorageCountryName = this.localStorageService.getStringItem(localStorageName.selectedCountry);
+        let country = null;
+        if (localStorageCountryName) {
+            country = this.countries.find(item => item.name === localStorageCountryName);
+        }
+        if (country) {
+            this.selectedCountry = new ItemGroup(country.name, country.value);
+        } else {
+            this.selectedCountry = new ItemGroup(countries[env.countryCode], env.countryCode);
+        }
+
+    }
+
+    protected readonly env = env;
+    protected readonly countryCodes = countryCodes;
 }

@@ -1,9 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { ApiService, LocalizationService, MomentService } from '../common';
 import {
+    CampaignDetails,
     CampaignReport,
     CampaignReportConditions,
+    ConversionProduct,
+    ConversionReport,
     ConversionReportConditions,
     ConversionReportDetails,
     CreativeReport,
@@ -20,37 +23,42 @@ import {
     MonthlyDeviceReportConditions,
     MonthlyReportConditions,
     MonthlyReports,
-    RefereeReportDetails,
     RefereeReportConditions,
+    RefereeReportDetails,
     SummaryReportConditions,
-    SummaryReports,
-    ConversionReport,
-    ConversionProduct
+    SummaryReports
 } from '../../models';
 import {
     apiParamSeparator,
-    apiParamValueSeparator,
     conversionStatus,
+    csvFileMIMEType,
     deviceType,
     exportConversionHeaderKeys,
     periodBase,
-    refereeType,
-    excelFileMIMEType,
-    csvFileMIMEType
+    refereeType
 } from '../../constants';
-import { ConversionReportAsyncExport } from '../../models/reports/conversion-report/conversion-report-async-export.model';
+import {
+    ConversionReportAsyncExport
+} from '../../models/reports/conversion-report/conversion-report-async-export.model';
 import { SubIdReport } from '../../models/reports/sub-report/sub-id-report.model';
 import { SubIdReportConditions } from '../../models/reports/sub-report/sub-id-report-conditions.model';
 import { ConversionSummary } from '../../models/reports/conversion-report/conversion-summary.model';
-import { ItemValuesPipe } from '../../pipes';
 
 @Injectable()
 export class ReportService {
+    triggerCampaignSummary = new BehaviorSubject<boolean>(false);
+    triggerCampaignSummary$ = this.triggerCampaignSummary.asObservable();
+    campaignDetail = new BehaviorSubject<CampaignDetails>(null);
+    campaignDetail$ = this.campaignDetail.asObservable();
 
     constructor(
         private apiService: ApiService,
         private localizationService: LocalizationService,
         private momentService: MomentService) { }
+
+    setCampaignDetail(campaignDetail: any) {
+        this.campaignDetail.next(campaignDetail);
+    }
 
     getDailyReport(siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean, zoneId: string): Observable<DailyReports> {
         let parameters: string[] = [
@@ -177,14 +185,16 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/campaign-summary?${parameters.join(apiParamSeparator)}`);
     }
 
-    getConversionReportDetails(siteId: number, conditions: ConversionReportConditions, zoneId: string, campaignId: number,  customerType: string): Observable<ConversionReport[]> {
+    getConversionReportDetails(siteId: number, conditions: ConversionReportConditions, zoneId: string, campaignId: number): Observable<{content: ConversionReport[], totalItems: number}> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays(conditions.fromDate, zoneId),
             `toDate=` + this.createDateParameterForDays(conditions.toDate, zoneId, 1),
             `periodBase=${conditions.selectedPeriodBase}`,
             `campaignId=${campaignId}`,
-            `customerType=${customerType}`];
+            `page=${conditions.page || 1}`,
+            `limit=${conditions.limit || 10}`,
+        ];
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
@@ -234,15 +244,14 @@ export class ReportService {
         return this.apiService.putDataAndExtractResult(`/v1/publishers/me/reports/conversion/async-export`, conditionsForDownload);
     }
 
-    exportConversionReportData(siteId: number, conditions: ConversionReportConditions, campaignIds: string, customerTypes: string, zoneId: string, locale: string, fileName: string): Observable<any> {
+    exportConversionReportData(siteId: number, conditions: ConversionReportConditions, campaignIds: string, zoneId: string, locale: string, fileName: string): Observable<any> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays(conditions.fromDate, zoneId),
             `toDate=` + this.createDateParameterForDays(conditions.toDate, zoneId, 1),
             `periodBase=${conditions.selectedPeriodBase}`,
             `campaignIds=${campaignIds}`,
-            `locale=${locale}`,
-            `customerTypes=${customerTypes}`
+            `locale=${locale}`
         ];
 
         if (conditions.selectedConversionStatus != conversionStatus.all) {
@@ -439,6 +448,10 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion-summary?siteId=${siteId}`);
     }
 
+    getDatePeriodsBy(invoiceId: string): Observable<any> {
+        return this.apiService.getData(`/v1/publishers/me/reports/payment/find-pay-date?invoiceId=${invoiceId}`);
+    }
+
     /**
      * Flattens propertyToFlatten in originalReport. For example:
      *[
@@ -595,5 +608,13 @@ export class ReportService {
         return encodeURIComponent(str).replace(/[- _.!~*'()]/g, function (c) {
             return '%' + c.charCodeAt(0).toString(16);
         });
+    }
+
+    public triggerCampaignSummaryPage() {
+        this.triggerCampaignSummary.next(true);
+    }
+
+    public onTriggerCampaignSummary() {
+        return this.triggerCampaignSummary.asObservable();
     }
 }

@@ -12,3 +12,4 @@ export * from './product-feed';
 export * from './campaign-closure';
 export * from './campaign-budget';
 export * from './bonus';
+export * from './conversion'

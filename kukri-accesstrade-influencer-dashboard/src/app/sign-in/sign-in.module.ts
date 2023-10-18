@@ -5,9 +5,7 @@ import { SignInComponent } from './sign-in.component';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { BaseModule } from '../shared/modules';
-import { SocialLoginModule } from '@abacritt/angularx-social-login';
 import { RouterModule } from '@angular/router';
-import { provideConfig } from '../shared/constants/';
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
 import { MatDialogModule, MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 import { SingleSignOnModule } from './single-sign-on/single-sign-on.module';
@@ -21,15 +19,10 @@ import { AccessTradeModule } from './accesstrade/accesstrade.module';
         NgbModule,
         RouterModule,
         SingleSignOnModule,
-        SocialLoginModule,
         AccessTradeModule,
         AlertModule
     ],
     providers: [
-        {
-            provide: 'SocialAuthServiceConfig',
-            useValue: provideConfig()
-        },
         {
             provide: MAT_DIALOG_DEFAULT_OPTIONS,
             useValue: { hasBackdrop: false }

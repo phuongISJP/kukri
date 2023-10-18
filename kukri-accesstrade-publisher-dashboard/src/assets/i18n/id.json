@@ -46,6 +46,7 @@
   "campaignName": "Nama Campaign",
   "deviceType": "Tipe device",
   "ALL": "Semua",
+  "ALL STATUS": "Semua Status",
   "creative Name": "Nama Kreatif",
   "creative Id": "Identitas Kreatif",
   "change": "Perubahan",
@@ -213,6 +214,13 @@
   "Status": "Status",
   "Tracking setting": "Seting tracking",
   "Sub IDs": "sub id",
+  "Tracking URL": "Tracking URL",
+  "Click Ref" : "Click Ref",
+  "Sub 1": "Sub 1",
+  "Sub 2": "Sub 2",
+  "Sub 3": "Sub 3",
+  "Sub 4": "Sub 4",
+  "Sub 5": "Sub 5",
   "Postback": "Postback",
   "New Site": "Site baru",
   "Confirmation": "Konfirmasi",
@@ -221,7 +229,7 @@
   "Delete": "Hapus",
 
   "__UPDATE POST BACK__": "update-postback.component.html",
-  "FIXED": "Fixed",
+  "FIXED": "Customize",
   "CONVERSION_DATA": "Data Konversi",
   "CONVERSION_PARAMTERS": "Parameter Konversi",
   "BANNER_ID": "Creative ID",
@@ -265,6 +273,7 @@
 
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "Seting Sub ID",
+  "Tracking URL Setting": "Tracking URL Setting",
   "Failed to show Sub IDs.": "Menampilkan Sub ID tidak berhasil",
   "Affiliate Link Preview": "Preview link afiliasi",
 
@@ -318,6 +327,7 @@
   "Value is required": "Wajib memasukan value",
   "Failed to update Sub IDs.": "Sub ID tidak berhasil diperbaharui",
   "Parameter already exists": "Parameter sudah ada",
+
 
   "__PAYMENTS__": "payments.component.html",
   "Payments": "Pembayaran",
@@ -375,6 +385,7 @@
   "NOVEMBER": "Nov",
   "DECEMBER": "Des",
   "Clear All": "Hapus semua",
+  "View report": "Lihat Laporan",
   
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",

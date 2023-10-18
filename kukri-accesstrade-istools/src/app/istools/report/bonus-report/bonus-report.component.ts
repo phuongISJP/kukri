@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import {Component} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
 
 import {MatDialog} from '@angular/material/dialog';
@@ -36,7 +36,6 @@ import {
     SiteService
 } from '../../../shared';
 import {DateBasedReportComponent} from '../date-based-report.component';
-import {BonusTableComponent} from "./bonus-table/bonus-table.component";
 
 @Component({
     selector: 'at-bonus-report',
@@ -44,10 +43,6 @@ import {BonusTableComponent} from "./bonus-table/bonus-table.component";
     styleUrls: ['./bonus-report.component.scss']
 })
 export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> {
-    @ViewChild('bonusTable1', {static: false}) bonusTable1: BonusTableComponent;
-    @ViewChild('bonusTable2', {static: false}) bonusTable2: BonusTableComponent;
-    @ViewChild('bonusTable3', {static: false}) bonusTable3: BonusTableComponent;
-    @ViewChild('bonusTable4', {static: false}) bonusTable4: BonusTableComponent;
     isFixedBonus: boolean = false;
     isConversionBonus: boolean = false;
     isAllBonusType: boolean = true;

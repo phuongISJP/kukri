@@ -1,0 +1,22 @@
+::placeholder {
+  vertical-align: middle;
+}
+
+.align-right {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+.actions-btn {
+  i {
+    font-size: 1.8em;
+    margin-right: 0.5em;
+  }
+}
+
+.max-w200 {
+  max-width: 200px;
+  a {
+    white-space: pre-line;
+  }
+}
