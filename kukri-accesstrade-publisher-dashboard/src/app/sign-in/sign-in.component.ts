@@ -137,9 +137,9 @@ export class SignInComponent {
             this.localStorageService.setItem(localStorageName.selectedCountry, countryName);
             return;
         }
-        const localStorageCountryCode = this.localStorageService.getStringItem(localStorageName.selectedCountry);
-        if (localStorageCountryCode) {
-            this.selectedCountry = this.countries.find(item => item.name === localStorageCountryCode);
+        const localStorageCountryName = this.localStorageService.getStringItem(localStorageName.selectedCountry);
+        if (localStorageCountryName) {
+            this.selectedCountry = this.countries.find(item => item.name === localStorageCountryName);
         } else {
             this.selectedCountry = new ItemGroup(countries[env.countryCode], env.countryCode, null, false);
         }

@@ -76,17 +76,20 @@ export class ResendActivationLinkComponent {
 
     onCountryChanged( selectedCountry: Item ) {
         this.selectedCountry = selectedCountry;
-        this.setCurrentCountry( selectedCountry.value);
+        this.setCurrentCountry( selectedCountry.name);
     }
 
-    setCurrentCountry(countryCode?: string | number) {
-        if (countryCode) {
-            this.localStorageService.setItem(localStorageName.selectedCountry, countryCode);
+    setCurrentCountry(countryName?: string | number) {
+        if (countryName) {
+            this.localStorageService.setItem(localStorageName.selectedCountry, countryName);
             return;
         }
-        const localStorageCountryCode = this.localStorageService.getStringItem(localStorageName.selectedCountry);
-        if (localStorageCountryCode) {
-            const country = this.selectedcountries.find(item => item.value === localStorageCountryCode);
+        const localStorageCountryName = this.localStorageService.getStringItem(localStorageName.selectedCountry);
+        let country = null;
+        if (localStorageCountryName) {
+            country = this.selectedcountries.find(item => item.name === localStorageCountryName);
+        }
+        if ( country ) {
             this.selectedCountry = new ItemGroup(country.name, country.value);
         } else {
             this.selectedCountry = new ItemGroup(countries[env.countryCode], env.countryCode);
