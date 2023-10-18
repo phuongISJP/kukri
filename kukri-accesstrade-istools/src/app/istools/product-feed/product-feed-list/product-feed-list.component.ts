@@ -11,8 +11,6 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 
 export class ProductFeedListComponent implements OnInit {
     campaignId: number;
-    isLoading: boolean;
-    isEnableEdit = false;
     productFeedList: ProductFeed[];
     fileNameForSelector: ItemGroup[] = [];
     selectedFileName = new ItemGroup();
