@@ -1,6 +1,15 @@
 import {Component, Input} from "@angular/core";
 import {Router} from "@angular/router";
-import {cacheName, CacheService, CreativeSearchCacheData, CreativeSummary, ScrollCacheData} from "src/app/shared";
+import {
+    BaseComponent,
+    cacheName,
+    CacheService, CampaignService,
+    CATEGORY_CREATIVE_SIZE,
+    CreativeSearchCacheData, CreativeService,
+    CreativeSummary,
+    ScrollCacheData
+} from "src/app/shared";
+import {first, forkJoin} from "rxjs";
 
 @Component({
     selector: 'creative-single-item',
@@ -12,15 +21,26 @@ export class CreativeSingleItemComponent {
     @Input() creativeSummary: CreativeSummary;
     @Input() brands: Map<string, any> = new Map();
     @Input() siteId: string ;
-    @Input() campaignsByBrand : any[];
     isShowPanel: boolean;
     campaignId : string ;
+    campaignsByBrand : any[] = [];
 
     constructor(
         private router: Router,
-        private cacheService: CacheService
+        private cacheService: CacheService,
+        private campaignService: CampaignService,
     ) {
 
+    }
+
+    ngOnInit() {
+        this.findCreativeData();
+    }
+
+    findCreativeData() {
+        this.campaignService.campaignsByBrand$.pipe(first()).subscribe((campaigns: any[]) => {
+            this.campaignsByBrand = campaigns;
+        });
     }
 
     openPanel() {
@@ -33,8 +53,12 @@ export class CreativeSingleItemComponent {
     }
 
     getCampaignId(brandName: string) {
-        const brandId = this.campaignsByBrand.find(brand => brand.name === brandName).id;
-        return brandId;
+        const selectedCampaign = this.campaignsByBrand.find(brand => brand.name === brandName);
+        if (selectedCampaign) {
+            return selectedCampaign.id;
+        } else {
+            return undefined;
+        }
     }
 
     redirectBrand(brandName: string) {
@@ -55,5 +79,10 @@ export class CreativeSingleItemComponent {
 
     getScrollY() {
         return window.scrollY;
+    }
+
+    details(brandName: string) {
+        this.campaignId = this.getCampaignId(brandName);
+        this.router.navigateByUrl(`dashboard/${this.campaignId}/campaign-details`);
     }
 }

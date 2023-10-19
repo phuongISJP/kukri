@@ -77,6 +77,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
           this.brands.set(brand.name, brand.imageUrl);
         });
         this.campaignsByBrand = (data[1][this.selectedCampaignCategoryType]);
+        this.campaignService.campaignsByBrand.next(this.campaignsByBrand);
         this.hideLoader();
         this.initScript();
       });

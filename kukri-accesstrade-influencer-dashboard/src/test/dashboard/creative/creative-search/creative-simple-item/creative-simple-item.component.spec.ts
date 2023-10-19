@@ -1,10 +1,10 @@
-import {fakeAsync, inject, TestBed, tick} from '@angular/core/testing';
-import {Params, Router} from '@angular/router';
-import {Observable, of} from 'rxjs';
-import {CacheService, CreativeSearchCacheData, CreativeSummary, ScrollCacheData} from 'src/app';
+import {inject, TestBed} from '@angular/core/testing';
+import {Router} from '@angular/router';
+import {CacheService, CampaignService, CreativeSearchCacheData, CreativeSummary, ScrollCacheData} from 'src/app';
 import {
     CreativeSingleItemComponent
 } from 'src/app/dashboard/creative/creative-search/creative-single-item/creative-single-item.component';
+import {BehaviorSubject, Observable, of} from "rxjs";
 
 class MockRouter {
     navigateByUrl(...params): Promise<boolean> {
@@ -25,24 +25,41 @@ class MockCacheService {
     };
 }
 
+class MockCampaignService {
+
+}
+
 describe('CreativeSingleItemComponent Test', () => {
     let underTest: CreativeSingleItemComponent;
     let mockRouter = new MockRouter();
     let mockCacheService = new MockCacheService();
+    let mockCampaignService = new MockCampaignService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 {provide: Router, useValue: mockRouter},
-                {provide: CacheService, useValue: mockCacheService}
+                {provide: CacheService, useValue: mockCacheService},
+                {provide: CampaignService, useValue: mockCampaignService}
             ]
         });
     });
 
     beforeEach(inject([Router, CacheService],
-        (router: Router, mockCacheService: CacheService) => {
-            underTest = new CreativeSingleItemComponent(router, mockCacheService);
+        (router: Router, cacheService: CacheService, campaignService: CampaignService) => {
+            underTest = new CreativeSingleItemComponent(router, cacheService, campaignService);
         }));
+
+    it('Method ngOnInit SHOULD call findCreativeData WHEN called', () => {
+        // given
+        spyOn(underTest, 'findCreativeData').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.findCreativeData).toHaveBeenCalled();
+    });
 
     it('Method redirectBrand SHOULD navigate correct url WHEN called', () => {
         // given
