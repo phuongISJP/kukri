@@ -60,10 +60,6 @@ export class AddProductFeedComponent implements OnInit {
         this.productFeed = new ProductFeed('', '', '', status.deactivate);
     }
 
-    clearProductFeed() {
-        this.productFeed = new ProductFeed('', '', '', '');
-    }
-
     getSelectedFileName(fileName: string): Item {
         return new Item(fileName);
     }
