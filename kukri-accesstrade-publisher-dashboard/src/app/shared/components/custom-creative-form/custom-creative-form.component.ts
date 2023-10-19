@@ -146,7 +146,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
             this.defaultSubId = subIdGroup.subIds;
            if(subIdGroup.subIds.length > 0 ) {
                subIdGroup.subIds.forEach((item) => {
-                   this.subIds.push(new SubId(item.name, item.value));
+                   this.subIds.push(new SubId(item.name, item.value, item.name));
                });
            }
         } );
