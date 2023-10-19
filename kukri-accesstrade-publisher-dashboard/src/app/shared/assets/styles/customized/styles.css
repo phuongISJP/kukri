@@ -1373,3 +1373,8 @@ code {
 .b24-widget-button-inner-container, .bx-touch .b24-widget-button-inner-container {
     transform: scale(.65) !important;
 }
+
+.disabled {
+    pointer-events: none;
+    opacity: 0.4;
+}

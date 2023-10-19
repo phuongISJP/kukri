@@ -159,7 +159,7 @@ describe( 'DetailsTabComponent Test', () => {
         assertValues( underTest.campaignApplications[2], 'Web and Mobile App', rejected );
     });
 
-    it( 'Method setTargetDevices SHOULD should set correct values WHEN called', () => {
+    it( 'Method setTargetDevices SHOULD set correct values WHEN called', () => {
         // given
         underTest.campaign = campaign;
         underTest.campaign.deviceTypes = ['Android', 'iPhone'];
@@ -176,7 +176,7 @@ describe( 'DetailsTabComponent Test', () => {
         assertValues( underTest.targetDevices[4], 'iPhone', approved );
     });
 
-    it( 'Method setCategories SHOULD should set correct values WHEN campaign has 1 main category', () => {
+    it( 'Method setCategories SHOULD set correct values WHEN campaign has 1 main category', () => {
         // given
         underTest.campaign = campaign;
         const items: Item[] = [new Item( 'itemName', 'itemValue' )];
@@ -190,7 +190,7 @@ describe( 'DetailsTabComponent Test', () => {
     });
 
 
-    it( 'Method setCategories SHOULD should set correct values WHEN campaign has more than 1 main category', () => {
+    it( 'Method setCategories SHOULD set correct values WHEN campaign has more than 1 main category', () => {
         // given
         underTest.campaign = campaign;
         const items: Item[] = [];
