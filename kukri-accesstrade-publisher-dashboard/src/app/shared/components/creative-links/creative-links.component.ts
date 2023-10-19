@@ -50,13 +50,6 @@ export class CreativeLinksComponent {
     }
 
     showCopiedSuccessAlert() {
-        const subIdsString = this.subIds.map( subId => {
-            return subId.name + '=' + subId.value;
-        } ).join( '&' );
-        const currentLink = subIdsString && !this.isAffiliateLink ? this.customCreative.affiliateLink + '?' + subIdsString : this.customCreative.affiliateLink;
-        if (currentLink.includes(this.copiedLink)) {
-            this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
-        }
         switch ( this.copiedLink ) {
             case this.customCreative.textLink:
                 this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
@@ -71,6 +64,7 @@ export class CreativeLinksComponent {
                 this.alertFinalUrlCopiedSuccessSwitch = !this.alertFinalUrlCopiedSuccessSwitch;
                 break;
             default:
+                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
                 break;
         }
     }

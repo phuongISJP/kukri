@@ -487,8 +487,11 @@
   "Show Sub IDs":"サブIDを表示",
   "Hide Sub IDs":"サブIDを隠す",
   "Affiliate link is generated successfully!": "アフィリエイトリンクが生成されました。",
+  "You can add maximum {} Sub IDs.": "サブIDは最大{{limit}}個まで追加できます",
 
-  "__LIST TEXT LINKS__": "list-text-links.component.html",
+
+
+ "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "テキストリンクの参照またはコピーに失敗しました。",
   "list_text_link_alert_copied_success": "テキストリンクのHtmlリンクコード {{list_text_link_copied_text}} ({{list_text_link_copied_id}}) がコピーされました。",
   "ID": "ID",
