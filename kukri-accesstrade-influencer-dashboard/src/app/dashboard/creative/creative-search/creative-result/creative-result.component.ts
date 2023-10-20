@@ -6,6 +6,7 @@ import {
     BaseComponent,
     cacheName,
     CacheService,
+    CampaignsByBrand,
     CampaignService,
     CATEGORY_CREATIVE_SIZE,
     CreativeSearchCacheData,
@@ -24,7 +25,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     brands = new Map();
     isNoResult: boolean = false;
     siteId: string = '';
-    campaignsByBrand : any[] = [];
+    campaignsByBrand: CampaignsByBrand[] = [];
     
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,

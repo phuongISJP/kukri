@@ -1,8 +1,18 @@
-import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
-import { Router, ActivatedRoute, Params } from '@angular/router';
+import {fakeAsync, inject, TestBed, tick} from '@angular/core/testing';
+import {ActivatedRoute, Params, Router} from '@angular/router';
 import {BehaviorSubject, Observable, of} from 'rxjs';
-import { CacheService, CampaignService, CreativeService, CreativeSummary, SiteService, ScrollCacheData, CreativeSearchCacheData } from 'src/app';
-import { CreativeResultComponent } from 'src/app/dashboard/creative/creative-search/creative-result/creative-result.component';
+import {
+    CacheService,
+    CampaignService,
+    CreativeSearchCacheData,
+    CreativeService,
+    CreativeSummary,
+    ScrollCacheData,
+    SiteService
+} from 'src/app';
+import {
+    CreativeResultComponent
+} from 'src/app/dashboard/creative/creative-search/creative-result/creative-result.component';
 
 class MockCreativeService{
     findCreatives(keyword: string, brand: string, campaignCategoryType: string, size: number = 10): Observable<CreativeSummary[]> {

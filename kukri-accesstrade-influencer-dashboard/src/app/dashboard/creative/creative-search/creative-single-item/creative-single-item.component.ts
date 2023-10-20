@@ -1,15 +1,14 @@
-import {Component, Input} from "@angular/core";
-import {Router} from "@angular/router";
+import {Component, Input} from '@angular/core';
+import {Router} from '@angular/router';
 import {
-    BaseComponent,
     cacheName,
-    CacheService, CampaignService,
-    CATEGORY_CREATIVE_SIZE,
-    CreativeSearchCacheData, CreativeService,
+    CacheService,
+    CampaignsByBrand,
+    CampaignService,
+    CreativeSearchCacheData,
     CreativeSummary,
     ScrollCacheData
-} from "src/app/shared";
-import {first, forkJoin} from "rxjs";
+} from 'src/app/shared';
 
 @Component({
     selector: 'creative-single-item',
@@ -22,8 +21,9 @@ export class CreativeSingleItemComponent {
     @Input() brands: Map<string, any> = new Map();
     @Input() siteId: string ;
     isShowPanel: boolean;
-    campaignId : string ;
-    campaignsByBrand : any[] = [];
+    campaignId : number ;
+    campaignsByBrand: CampaignsByBrand[] = [];
+    isLoading: boolean;
 
     constructor(
         private router: Router,
@@ -38,8 +38,15 @@ export class CreativeSingleItemComponent {
     }
 
     findCreativeData() {
-        this.campaignService.campaignsByBrand$.pipe(first()).subscribe((campaigns: any[]) => {
-            this.campaignsByBrand = campaigns;
+        this.isLoading = true;
+        this.campaignService.campaignsByBrand$.subscribe({
+            next: (campaignsByBrand: CampaignsByBrand[]) => {
+                console.log(campaignsByBrand)
+                this.campaignsByBrand = campaignsByBrand;
+            },
+            error: () => {
+                this.isLoading = false;
+            },
         });
     }
 
@@ -83,6 +90,6 @@ export class CreativeSingleItemComponent {
 
     details(brandName: string) {
         this.campaignId = this.getCampaignId(brandName);
-        this.router.navigateByUrl(`dashboard/${this.campaignId}/campaign-details`);
+        if(this.campaignId) this.router.navigateByUrl(`dashboard/${this.campaignId}/campaign-details`);
     }
 }

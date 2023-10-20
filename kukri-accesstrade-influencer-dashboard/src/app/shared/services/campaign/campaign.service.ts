@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import {BehaviorSubject, Observable} from 'rxjs';
 import { apiParamSeparator, } from '../../constants';
 import { ApiService } from '../common/api.service';
-import { ALL, Campaign } from '../../models';
+import {ALL, Campaign, CampaignsByBrand} from '../../models';
 
 @Injectable()
 export class CampaignService {
 
     constructor( private apiService: ApiService ) { }
-    campaignsByBrand = new BehaviorSubject([]);
+    campaignsByBrand: BehaviorSubject<CampaignsByBrand[]> = new BehaviorSubject([]);
     campaignsByBrand$ = this.campaignsByBrand.asObservable();
     applyCampaigns( siteId: string, campaignIds: number[] ): Observable<boolean> {
         return this.apiService.postDataAndExtractResult( `/v1/campaigns/affiliate`,

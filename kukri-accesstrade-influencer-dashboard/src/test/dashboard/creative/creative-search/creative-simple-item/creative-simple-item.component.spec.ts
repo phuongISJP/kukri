@@ -1,10 +1,18 @@
 import {inject, TestBed} from '@angular/core/testing';
 import {Router} from '@angular/router';
-import {CacheService, CampaignService, CreativeSearchCacheData, CreativeSummary, ScrollCacheData} from 'src/app';
+import {
+    CacheService,
+    CampaignsByBrand,
+    CampaignService,
+    CreativeSearchCacheData,
+    CreativeSummary,
+    ScrollCacheData
+} from 'src/app';
 import {
     CreativeSingleItemComponent
 } from 'src/app/dashboard/creative/creative-search/creative-single-item/creative-single-item.component';
-import {BehaviorSubject, Observable, of} from "rxjs";
+import {BehaviorSubject, Observable} from "rxjs";
+import "rxjs-compat/add/observable/of";
 
 class MockRouter {
     navigateByUrl(...params): Promise<boolean> {
@@ -26,7 +34,8 @@ class MockCacheService {
 }
 
 class MockCampaignService {
-
+    campaignsByBrand: BehaviorSubject<CampaignsByBrand[]> = new BehaviorSubject(null);
+    campaignsByBrand$: Observable<CampaignsByBrand[]> = this.campaignsByBrand.asObservable();
 }
 
 describe('CreativeSingleItemComponent Test', () => {
@@ -40,7 +49,7 @@ describe('CreativeSingleItemComponent Test', () => {
             providers: [
                 {provide: Router, useValue: mockRouter},
                 {provide: CacheService, useValue: mockCacheService},
-                {provide: CampaignService, useValue: mockCampaignService}
+                {provide: CampaignService, useValue: mockCampaignService},
             ]
         });
     });
@@ -105,4 +114,36 @@ describe('CreativeSingleItemComponent Test', () => {
         // then
         expect(mockCacheService.set).toHaveBeenCalledWith('creativeSearch', scrollCacheData);
     });
+
+    it('Method details SHOULD navigate to creative detail WHEN called', () => {
+        // given
+        const campaignId = 123;
+        const brandName = "nike";
+        spyOn(mockRouter, 'navigateByUrl').and.stub();
+        spyOn(underTest, 'getCampaignId').and.returnValue(campaignId);
+
+        // when
+        underTest.details(brandName);
+
+        // then
+        expect(underTest.getCampaignId).toHaveBeenCalledWith(brandName);
+        expect(underTest.campaignId).toEqual(campaignId);
+        expect(mockRouter.navigateByUrl).toHaveBeenCalledWith(`dashboard/${campaignId}/campaign-details`);
+    });
+
+    it('Method details SHOULD not navigate to creative detail WHEN campaignId undefined', () => {
+        // given
+        const brandName = "nike";
+        spyOn(mockRouter, 'navigateByUrl').and.stub();
+        spyOn(underTest, 'getCampaignId').and.returnValue(undefined);
+
+        // when
+        underTest.details(brandName);
+
+        // then
+        expect(underTest.getCampaignId).toHaveBeenCalledWith(brandName);
+        expect(underTest.campaignId).toBeUndefined();
+        expect(mockRouter.navigateByUrl).not.toHaveBeenCalled();
+    });
+
 });
