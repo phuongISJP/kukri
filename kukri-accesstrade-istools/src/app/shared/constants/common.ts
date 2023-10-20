@@ -50,3 +50,8 @@ export module showingItemsText {
     export const totalItems: string = 'totalItems';
     export const showingItems: string = 'showingItems';
 }
+
+export module status {
+    export const activate : string = 'Activate';
+    export const deactivate : string = 'Deactivate';
+}
