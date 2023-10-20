@@ -1,10 +1,9 @@
-import { inject, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, Router } from '@angular/router';
+import {inject, TestBed} from '@angular/core/testing';
+import {ActivatedRoute, Router} from '@angular/router';
 import {
     CampaignsDetailsComponent
 } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaigns-details.component';
-import { creativeType, localStorageName } from 'src/app/shared/constants';
-import { Campaign, ItemGroup, QuickLink, ShowCreative, SubId, SubIdGroup } from 'src/app/shared/models';
+import {Campaign, ItemGroup, ProductFeed, QuickLink, ShowCreative, SubId, SubIdGroup} from 'src/app/shared/models';
 import {
     CampaignService,
     CountryService,
@@ -13,9 +12,9 @@ import {
     PublisherAccountService,
     SiteService
 } from 'src/app/shared/services';
-import { NgNavigatorShareService } from 'ng-navigator-share';
-import { Observable, of } from 'rxjs';
-import quickLink = creativeType.quickLink;
+import {NgNavigatorShareService} from 'ng-navigator-share';
+import {BehaviorSubject, Observable, of} from 'rxjs';
+import {ElementRef} from "@angular/core";
 
 class MockCampaignService {
     getCampaignDetails() {
@@ -31,15 +30,19 @@ class MockCampaignService {
     }
 
     listUnaffiliatedCampaigns(siteId: number, keyword: string, selectedCategories: string,
-            selectedCampaignTypes: string, selectedCountries: string, startIndex: number = 0, size: number = 0) {
+                              selectedCampaignTypes: string, selectedCountries: string, startIndex: number = 0, size: number = 0) {
         return null;
     }
 }
 
 class MockCreativeService {
+    selectedProductFeed: BehaviorSubject<ProductFeed> = new BehaviorSubject<ProductFeed>(null);
+    selectedProductFeed$: Observable<ProductFeed> = this.selectedProductFeed.asObservable();
+
     listCreativeAvailabilities(siteId: number, campaignId: number) {
         return null;
     }
+
     getQuickLink(siteId: number, campaignId: number) {
         return null;
     }
@@ -52,9 +55,10 @@ class MockCountryService {
 }
 
 class MockLocalStorageService {
-    setItem( key: string, value: string ) {
+    setItem(key: string, value: string) {
     }
-    getStringItem( key: string ): string | null {
+
+    getStringItem(key: string): string | null {
         return null;
     }
 }
@@ -63,7 +67,8 @@ class MockPublisherAccountService {
     getHashedPublisherId(): string {
         return null;
     }
-    updateOnboardingStatus( onboardingStatus: string ): boolean {
+
+    updateOnboardingStatus(onboardingStatus: string): boolean {
         return false;
     }
 }
@@ -72,7 +77,7 @@ class MockSiteService {
     getCurrentSiteId() {
     };
 
-    listSubIds( siteId: number ): Observable<SubIdGroup> {
+    listSubIds(siteId: number): Observable<SubIdGroup> {
         return of(null);
     }
 }
@@ -86,10 +91,11 @@ class MockNgNavigatorShareService {
 }
 
 class MockRouter {
-    navigate(): void {};
+    navigate(): void {
+    };
 }
 
-describe( 'CampaignsDetailsComponent Test', () => {
+describe('CampaignsDetailsComponent Test', () => {
     let underTest: CampaignsDetailsComponent;
     const mockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
@@ -102,7 +108,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockCountryService = new MockCountryService();
 
-    const currentSiteId:number = 10;
+    const currentSiteId: number = 10;
     const subIds: SubId[] = [
         new SubId('name1', 'subId1'),
         new SubId('name2', 'subId2'),
@@ -111,24 +117,24 @@ describe( 'CampaignsDetailsComponent Test', () => {
         subIds,
         baseTrackingUrl: 'baseTrackingUrl'
     };
-    const referralCampaignId:number = 100;
-    const campaignId:number = 123;
+    const referralCampaignId: number = 100;
+    const campaignId: number = 123;
     const campaignName: string = 'campaignName';
-    const categoryName:string = 'categoryName';
-    const categoryValue:number = 11;
-    const categoryValueCharacter:string = '11';
-    const campaignCategories:ItemGroup[] = [new ItemGroup(categoryName, categoryValue)];
+    const categoryName: string = 'categoryName';
+    const categoryValue: number = 11;
+    const categoryValueCharacter: string = '11';
+    const campaignCategories: ItemGroup[] = [new ItemGroup(categoryName, categoryValue)];
     const originListTab: string = 'originListTab';
     const selectedTabIndex: number = 2;
     const countryCode: string = 'ID';
     const hashedPublisherId: string = 'hashedPublisherId';
-    const publisherInvitationLinkUrl:string = 'publisherInvitationLinkUrl';
+    const publisherInvitationLinkUrl: string = 'publisherInvitationLinkUrl';
     const campaign: Campaign = new Campaign(campaignId, campaignName);
     const error = new Error();
     const categories: ItemGroup[] = [];
 
-    beforeEach( () => {
-        TestBed.configureTestingModule( {
+    beforeEach(() => {
+        TestBed.configureTestingModule({
             providers: [
                 {provide: ActivatedRoute, useValue: mockActivatedRoute},
                 {provide: CampaignService, useValue: mockCampaignService},
@@ -140,19 +146,19 @@ describe( 'CampaignsDetailsComponent Test', () => {
                 {provide: PublisherAccountService, useValue: mockPublisherAccountService},
                 {provide: CountryService, useValue: mockCountryService}
             ]
-        } );
-    } );
+        });
+    });
 
-    beforeEach( inject( [ActivatedRoute, CampaignService, SiteService, CreativeService, NgNavigatorShareService, Router, LocalStorageService, PublisherAccountService, CountryService],
-        ( activatedRoute: ActivatedRoute,
-            campaignService: CampaignService,
-            siteService: SiteService,
-            creativeService: CreativeService,
-            ngNavigatorShareService: NgNavigatorShareService,
-            router: Router,
-            localStorageService: LocalStorageService,
-            publisherAccountService: PublisherAccountService,
-            countryService: CountryService) => {
+    beforeEach(inject([ActivatedRoute, CampaignService, SiteService, CreativeService, NgNavigatorShareService, Router, LocalStorageService, PublisherAccountService, CountryService],
+        (activatedRoute: ActivatedRoute,
+         campaignService: CampaignService,
+         siteService: SiteService,
+         creativeService: CreativeService,
+         ngNavigatorShareService: NgNavigatorShareService,
+         router: Router,
+         localStorageService: LocalStorageService,
+         publisherAccountService: PublisherAccountService,
+         countryService: CountryService) => {
             underTest = new CampaignsDetailsComponent(
                 activatedRoute,
                 campaignService,
@@ -162,14 +168,14 @@ describe( 'CampaignsDetailsComponent Test', () => {
                 router,
                 localStorageService,
                 publisherAccountService,
-                countryService );
+                countryService);
             underTest.subIds = subIds;
             underTest.siteId = currentSiteId;
-        }) );
+        }));
 
     it('Method ngOnInit SHOULD set correct data and call correct methods WHEN finding campaign is error', () => {
         // given
-        mockActivatedRoute.params = Observable.of( { 'id': campaignId, } );
+        mockActivatedRoute.params = Observable.of({'id': campaignId,});
         underTest.siteId = currentSiteId;
 
         spyOn(underTest, 'setQueryParameters').and.stub();
@@ -206,7 +212,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         mockActivatedRoute.params = Observable.of({
             'id': campaignId,
             'originListTab': originListTab,
-            'tabIndex': selectedTabIndex 
+            'tabIndex': selectedTabIndex
         });
         spyOn(underTest, 'setQueryParameters').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
@@ -246,7 +252,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         mockActivatedRoute.params = Observable.of({
             'id': campaignId,
             'originListTab': originListTab,
-            'tabIndex': selectedTabIndex 
+            'tabIndex': selectedTabIndex
         });
         spyOn(underTest, 'setQueryParameters').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
@@ -285,7 +291,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         mockActivatedRoute.params = Observable.of({
             'id': campaignId,
             'originListTab': originListTab,
-            'tabIndex': selectedTabIndex 
+            'tabIndex': selectedTabIndex
         });
         const creativeAvailabilityFlags: Campaign = new Campaign(campaignId, campaignName);
         creativeAvailabilityFlags.quickLinkAvailable = false;
@@ -328,7 +334,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         mockActivatedRoute.params = Observable.of({
             'id': campaignId,
             'originListTab': originListTab,
-            'tabIndex': selectedTabIndex 
+            'tabIndex': selectedTabIndex
         });
         const creativeAvailabilityFlags: Campaign = new Campaign(campaignId, campaignName);
         creativeAvailabilityFlags.quickLinkAvailable = true;
@@ -371,12 +377,12 @@ describe( 'CampaignsDetailsComponent Test', () => {
         mockActivatedRoute.params = Observable.of({
             'id': campaignId,
             'originListTab': originListTab,
-            'tabIndex': selectedTabIndex 
+            'tabIndex': selectedTabIndex
         });
         const creativeAvailabilityFlags: Campaign = new Campaign(campaignId, campaignName);
         creativeAvailabilityFlags.quickLinkAvailable = true;
         const quickLink: QuickLink = new QuickLink();
-        const affiliateLink:string = 'affiliateLink';
+        const affiliateLink: string = 'affiliateLink';
         quickLink.affiliateLink = affiliateLink;
 
         spyOn(underTest, 'setQueryParameters').and.stub();
@@ -472,7 +478,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isLoading).toBeFalsy();
     });
 
-    it( 'Method onCopyLink SHOULD set false to alertCopiedLink WHEN given true', () => {
+    it('Method onCopyLink SHOULD set false to alertCopiedLink WHEN given true', () => {
         // given
         underTest.alertCopiedLink = true;
 
@@ -483,7 +489,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.alertCopiedLink).toBeFalsy();
     });
 
-    it( 'Method onCopyLink SHOULD do nothing WHEN given false', () => {
+    it('Method onCopyLink SHOULD do nothing WHEN given false', () => {
         // given
         underTest.alertCopiedLink = true;
 
@@ -494,7 +500,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.alertCopiedLink).toBeTruthy();
     });
 
-    it( 'Method confirmApplication SHOULD add given campaign ID to applyingCampaignIds WHEN given campaign ID is not including applyingCampaignIds', () => {
+    it('Method confirmApplication SHOULD add given campaign ID to applyingCampaignIds WHEN given campaign ID is not including applyingCampaignIds', () => {
         // given
         underTest.applyingCampaignIds = [];
         spyOn(underTest, 'setPopupConfiguration').and.stub();
@@ -507,7 +513,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.setPopupConfiguration).toHaveBeenCalled();
     });
 
-    it( 'Method confirmApplication SHOULD add given campaign ID to applyingCampaignIds WHEN given campaign ID is not including applyingCampaignIds', () => {
+    it('Method confirmApplication SHOULD add given campaign ID to applyingCampaignIds WHEN given campaign ID is not including applyingCampaignIds', () => {
         // given
         const campaignId1 = 222;
         underTest.applyingCampaignIds = [campaignId1, campaignId];
@@ -522,7 +528,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.setPopupConfiguration).toHaveBeenCalled();
     });
 
-    it( 'Method setPopupConfiguration SHOULD set correct data WHEN called', () => {
+    it('Method setPopupConfiguration SHOULD set correct data WHEN called', () => {
         // when
         underTest.setPopupConfiguration();
 
@@ -535,7 +541,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isVisibleConfirmPopup).toBeTruthy();
     });
 
-    it( 'Method confirmPopup SHOULD call correct methods WHEN given true', () => {
+    it('Method confirmPopup SHOULD call correct methods WHEN given true', () => {
         // given
         const applyingCampaignIds = [campaignId];
         underTest.applyingCampaignIds = applyingCampaignIds;
@@ -553,7 +559,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.showApplyCampaignDonePopUp).toHaveBeenCalled();
     });
 
-    it( 'Method confirmPopup SHOULD call correct methods WHEN given false', () => {
+    it('Method confirmPopup SHOULD call correct methods WHEN given false', () => {
         // given
         const applyingCampaignIds = [campaignId];
         underTest.applyingCampaignIds = applyingCampaignIds;
@@ -571,7 +577,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.showApplyCampaignDonePopUp).not.toHaveBeenCalled();
     });
 
-    it( 'Method applyCampaigns SHOULD call correct methods WHEN updating affiliation status is error', () => {
+    it('Method applyCampaigns SHOULD call correct methods WHEN updating affiliation status is error', () => {
         // given
         underTest.isVisibleConfirmPopup = true;
         spyOn(mockCampaignService, 'applyCampaignsAndGetResponseStatus').and.returnValue(Observable.throw(error));
@@ -579,7 +585,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
 
         // when
         underTest.applyCampaigns();
-        
+
         // then
         expect(underTest.isVisibleConfirmPopup).toBeFalsy();
         expect(underTest.isLoading).toBeFalsy();
@@ -587,7 +593,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.ngOnInit).not.toHaveBeenCalled();
     });
 
-    it( 'Method applyCampaigns SHOULD call correct methods WHEN updating affiliation status is error', () => {
+    it('Method applyCampaigns SHOULD call correct methods WHEN updating affiliation status is error', () => {
         // given
         const updatedCount = 1;
         const applyingCampaignIds = [campaignId];
@@ -599,7 +605,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
 
         // when
         underTest.applyCampaigns();
-        
+
         // then
         expect(underTest.isVisibleConfirmPopup).toBeFalsy();
         expect(underTest.isLoading).toBeFalsy();
@@ -607,7 +613,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.ngOnInit).toHaveBeenCalled();
     });
 
-    it( 'Method findSimilarCategoryCampaigns SHOULD do nothing WHEN given categories is null', () => {
+    it('Method findSimilarCategoryCampaigns SHOULD do nothing WHEN given categories is null', () => {
         // given
         underTest.isLoading = true;
         spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.stub();
@@ -620,7 +626,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(mockCampaignService.listUnaffiliatedCampaigns).not.toHaveBeenCalled();
     });
 
-    it( 'Method findSimilarCategoryCampaigns SHOULD do nothing WHEN given categories is null', () => {
+    it('Method findSimilarCategoryCampaigns SHOULD do nothing WHEN given categories is null', () => {
         // given
         underTest.isLoading = true;
         spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.stub();
@@ -633,7 +639,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(mockCampaignService.listUnaffiliatedCampaigns).not.toHaveBeenCalled();
     });
 
-    it( 'Method findSimilarCategoryCampaigns SHOULD set correct data WHEN given categories is not null and categories size is not zero and finding unaffiliated campaigns is error', () => {
+    it('Method findSimilarCategoryCampaigns SHOULD set correct data WHEN given categories is not null and categories size is not zero and finding unaffiliated campaigns is error', () => {
         // given
         spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.returnValue(Observable.throw(error));
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
@@ -647,15 +653,15 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isFailed).toBeTruthy();
         expect(mockCampaignService.listUnaffiliatedCampaigns).toHaveBeenCalledWith(
-                currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
+            currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
     });
 
-    it( 'Method findSimilarCategoryCampaigns SHOULD set correct data WHEN given categories is not null and categories size is not zero and finding unaffiliated campaigns is success', () => {
+    it('Method findSimilarCategoryCampaigns SHOULD set correct data WHEN given categories is not null and categories size is not zero and finding unaffiliated campaigns is success', () => {
         // given
         const campaignId1 = 124;
-        const unAffiliatedCampaign1:Campaign = new Campaign(campaignId, campaignName);
-        const unAffiliatedCampaign2:Campaign = new Campaign(campaignId1, campaignName);
-        const unAffiliatedCampaigns:Campaign[] = [unAffiliatedCampaign1, unAffiliatedCampaign2];
+        const unAffiliatedCampaign1: Campaign = new Campaign(campaignId, campaignName);
+        const unAffiliatedCampaign2: Campaign = new Campaign(campaignId1, campaignName);
+        const unAffiliatedCampaigns: Campaign[] = [unAffiliatedCampaign1, unAffiliatedCampaign2];
         underTest.campaign = campaign;
         spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.returnValue(Observable.of(unAffiliatedCampaigns));
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
@@ -673,14 +679,14 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isFailed).toBeFalsy();
         expect(mockCampaignService.listUnaffiliatedCampaigns).toHaveBeenCalledWith(
-                currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
+            currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
         expect(underTest.createSimilarCategoryCampaignsBy).toHaveBeenCalledWith([unAffiliatedCampaign2]);
     });
 
-    it( 'Method showDetails SHOULD set correct data WHEN called', () => {
+    it('Method showDetails SHOULD set correct data WHEN called', () => {
         // given
-        const creativeType:number = 1;
-        const creative:ShowCreative = new ShowCreative(campaignId, 'RUNNING', creativeType, null);
+        const creativeType: number = 1;
+        const creative: ShowCreative = new ShowCreative(campaignId, 'RUNNING', creativeType, null);
         underTest.isCreativeVisible = false;
 
         // when
@@ -691,9 +697,9 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.creative).toEqual(creative);
     });
 
-    it( 'Method hideCreativeDetails SHOULD set correct data WHEN called', () => {
+    it('Method hideCreativeDetails SHOULD set correct data WHEN called', () => {
         // given
-        const tabIndex:number = 2;
+        const tabIndex: number = 2;
         underTest.isCreativeVisible = true;
 
         // when
@@ -704,7 +710,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isCreativeVisible).toBeFalsy();
     });
 
-    it( 'Method showFinishedAffiliationPopUp SHOULD do nothing WHEN isTutorialActivated is false', () => {
+    it('Method showFinishedAffiliationPopUp SHOULD do nothing WHEN isTutorialActivated is false', () => {
         // given
         underTest.isVisibleTutorialCopiedAffiliationDone = false;
         spyOn(underTest, 'isTutorialActivated').and.returnValue(false);
@@ -719,7 +725,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isVisibleTutorialCopiedAffiliationDone).toBeFalsy();
     });
 
-    it( 'Method hideCreativeDetails SHOULD do nothing WHEN isTutorialActivated is true and current step is not tapGetAffiliationLinkEnd', () => {
+    it('Method hideCreativeDetails SHOULD do nothing WHEN isTutorialActivated is true and current step is not tapGetAffiliationLinkEnd', () => {
         // given
         underTest.isVisibleTutorialCopiedAffiliationDone = false;
         spyOn(underTest, 'isTutorialActivated').and.returnValue(true);
@@ -735,7 +741,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isVisibleTutorialCopiedAffiliationDone).toBeFalsy();
     });
 
-    it( 'Method hideCreativeDetails SHOULD set correct data WHEN isTutorialActivated is true and current step is tapGetAffiliationLinkEnd', () => {
+    it('Method hideCreativeDetails SHOULD set correct data WHEN isTutorialActivated is true and current step is tapGetAffiliationLinkEnd', () => {
         // given
         underTest.isVisibleTutorialCopiedAffiliationDone = false;
         spyOn(underTest, 'isTutorialActivated').and.returnValue(true);
@@ -753,7 +759,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isVisibleTutorialCopiedAffiliationDone).toBeTruthy();
     });
 
-    it( 'Method closeFinishedAffiliationPopUp SHOULD set correct data and call correct method WHEN called', () => {
+    it('Method closeFinishedAffiliationPopUp SHOULD set correct data and call correct method WHEN called', () => {
         // given
         underTest.isVisibleTutorialCopiedAffiliationDone = true;
         spyOn(underTest, 'handleGetAnAffiliateLinkPopupResult').and.stub();
@@ -766,7 +772,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.handleGetAnAffiliateLinkPopupResult).toHaveBeenCalled();
     });
 
-    it( 'Method showApplyCampaignDonePopUp SHOULD do nothing WHEN isTutorialActivated is false', () => {
+    it('Method showApplyCampaignDonePopUp SHOULD do nothing WHEN isTutorialActivated is false', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = false;
         spyOn(underTest, 'isTutorialActivated').and.returnValue(false);
@@ -781,7 +787,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isVisibleTutorialAppliedCampaignDone).toBeFalsy();
     });
 
-    it( 'Method showApplyCampaignDonePopUp SHOULD do nothing WHEN isTutorialActivated is true and current step is not tapYes', () => {
+    it('Method showApplyCampaignDonePopUp SHOULD do nothing WHEN isTutorialActivated is true and current step is not tapYes', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = false;
         spyOn(underTest, 'isTutorialActivated').and.returnValue(true);
@@ -797,7 +803,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isVisibleTutorialAppliedCampaignDone).toBeFalsy();
     });
 
-    it( 'Method showApplyCampaignDonePopUp SHOULD set correct data WHEN isTutorialActivated is true and current step is tapYes', () => {
+    it('Method showApplyCampaignDonePopUp SHOULD set correct data WHEN isTutorialActivated is true and current step is tapYes', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = false;
         spyOn(underTest, 'isTutorialActivated').and.returnValue(true);
@@ -814,7 +820,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.isVisibleTutorialAppliedCampaignDone).toBeTruthy();
     });
 
-    it( 'Method closeFinishedAffiliationPopUp SHOULD set correct data and call correct method WHEN called', () => {
+    it('Method closeFinishedAffiliationPopUp SHOULD set correct data and call correct method WHEN called', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = true;
         spyOn(mockRouter, 'navigate').and.stub();
@@ -827,7 +833,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard']);
     });
 
-    it( 'Method handleGetAnAffiliateLinkPopupResult SHOULD set correct data and call correct method WHEN called', () => {
+    it('Method handleGetAnAffiliateLinkPopupResult SHOULD set correct data and call correct method WHEN called', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = true;
         underTest.isLoading = true;
@@ -845,17 +851,19 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard']);
     });
 
-    it( 'Method setQueryParameters SHOULD set correct data method WHEN called', () => {
+    it('Method setQueryParameters SHOULD set correct data method WHEN called', () => {
         // given
         const keyword: string = 'keyword';
         const categories: string = 'categories';
         const campaignTypes: string = 'campaignTypes';
         const customerCountries: string = 'customerCountries';
         const campaignApplications: string = 'campaignApplications';
-        mockActivatedRoute.queryParams = Observable.of({'keyword': keyword,
-                'categories': categories, 'campaignTypes': campaignTypes,
-                'campaignApplications': campaignApplications,
-                'customerCountries': customerCountries});
+        mockActivatedRoute.queryParams = Observable.of({
+            'keyword': keyword,
+            'categories': categories, 'campaignTypes': campaignTypes,
+            'campaignApplications': campaignApplications,
+            'customerCountries': customerCountries
+        });
 
         // when
         underTest.setQueryParameters();
@@ -869,7 +877,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.campaignSearchCondition.countries).toEqual(customerCountries);
     });
 
-    it( 'Method generatePublisherInvitationLinkUrl SHOULD return correct url WHEN isProductionGlobalDashboard is true', () => {
+    it('Method generatePublisherInvitationLinkUrl SHOULD return correct url WHEN isProductionGlobalDashboard is true', () => {
         // given
         const countryCode = 'sg';
         const appendParameterUrl = 'country=sg&referral_id=hashedPublisherId';
@@ -888,7 +896,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.appendParameters).toHaveBeenCalledWith(countryCode, hashedPublisherId);
     });
 
-    it( 'Method generatePublisherInvitationLinkUrl SHOULD return correct url WHEN isProductionGlobalDashboard is false', () => {
+    it('Method generatePublisherInvitationLinkUrl SHOULD return correct url WHEN isProductionGlobalDashboard is false', () => {
         // given
         const countryCode = 'id';
         const appendParameterUrl = 'country=sg&referral_id=hashedPublisherId';
@@ -907,7 +915,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.appendParameters).toHaveBeenCalledWith(countryCode, hashedPublisherId);
     });
 
-    it( 'Method generateInfluencerInvitationLinkUrl SHOULD return correct url WHEN called', () => {
+    it('Method generateInfluencerInvitationLinkUrl SHOULD return correct url WHEN called', () => {
         // given
         const countryCode = 'sg';
         const appendParameterUrl = 'country=sg&referral_id=hashedPublisherId';
@@ -924,7 +932,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.appendParametersForInfluencerReferral).toHaveBeenCalledWith(countryCode, hashedPublisherId);
     });
 
-    it( 'Method appendParameters SHOULD return parameter with country code WHEN isCountrySelectionEnabled is true', () => {
+    it('Method appendParameters SHOULD return parameter with country code WHEN isCountrySelectionEnabled is true', () => {
         // given
         const countryCode = 'SG';
         const expected = 'country=sg&referral_id=hashedPublisherId';
@@ -937,7 +945,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(expected).toEqual(actual);
     });
 
-    it( 'Method appendParameters SHOULD return parameter without country code WHEN isCountrySelectionEnabled is false', () => {
+    it('Method appendParameters SHOULD return parameter without country code WHEN isCountrySelectionEnabled is false', () => {
         // given
         const countryCode = 'TH';
         const expected = 'referral_id=hashedPublisherId';
@@ -950,7 +958,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(expected).toEqual(actual);
     });
 
-    it( 'Method appendParametersForInfluencerReferral SHOULD return correct data WHEN called', () => {
+    it('Method appendParametersForInfluencerReferral SHOULD return correct data WHEN called', () => {
         // given
         const countryCode = 'SG';
         const expected = 'country=sg&referral_id=hashedPublisherId';
@@ -961,4 +969,114 @@ describe( 'CampaignsDetailsComponent Test', () => {
         // then
         expect(expected).toEqual(actual);
     });
-} );
+
+    it('Method onCopyProductFeedLink SHOULD set alertProductFeedCopiedSwitch to true WHEN isCopied is true', () => {
+        // given
+        underTest.alertProductFeedCopiedSwitch = false;
+
+        // when
+        underTest.onCopyProductFeedLink(true);
+
+        // then
+        expect(underTest.alertProductFeedCopiedSwitch).toBeTruthy();
+    });
+
+    it('Method ngAfterViewInit SHOULD call correct method WHEN called', () => {
+        // given
+        const productFeeds: ProductFeed[] = [
+            {
+                baseUrl: 'baseUrl',
+                name: 'Product Feed 1',
+                description: 'description',
+                updatedAt: 'updatedAt',
+                id: 1,
+            },
+            {
+                baseUrl: 'baseUrl',
+                name: 'Product Feed 2',
+                description: 'description',
+                updatedAt: 'updatedAt',
+                id: 2,
+            }
+        ];
+        underTest.selectedProductFeed = new ProductFeed();
+        spyOn(mockCreativeService.selectedProductFeed$, 'subscribe').and.callFake((callback) => {
+            callback(productFeeds[0]);
+        });
+
+        // when
+        underTest.ngAfterViewInit();
+
+        // then
+        expect(mockCreativeService.selectedProductFeed$.subscribe).toHaveBeenCalled();
+        expect(underTest.selectedProductFeed).toEqual(productFeeds[0]);
+    });
+
+    it('Method showProductFeedDetail SHOULD assign correct class to element WHEN called', () => {
+        // given
+        underTest.campaignDetailsContent = new ElementRef(document.createElement('div'));
+        underTest.productFeedDetails = new ElementRef(document.createElement('div'));
+        const campaignDetailElement = underTest.campaignDetailsContent.nativeElement;
+        const productFeedDetailElement = underTest.productFeedDetails.nativeElement;
+        spyOn(campaignDetailElement.classList, 'add').withArgs('hidden').and.stub();
+        spyOn(productFeedDetailElement.classList, 'remove').withArgs('hidden').and.stub();
+
+        // when
+        underTest.showProductFeedDetail();
+
+        // then
+        expect(campaignDetailElement.classList.add).toHaveBeenCalledWith('hidden')
+        expect(productFeedDetailElement.classList.remove).toHaveBeenCalledWith('hidden')
+    });
+
+    it('Method showProductFeedDetail SHOULD not assign class to element WHEN campaignDetailsContent or productFeedDetails undefined', () => {
+        // given
+        underTest.campaignDetailsContent = undefined as ElementRef;
+        underTest.productFeedDetails = undefined as ElementRef;
+        const campaignDetailElement = undefined as ElementRef;
+        const productFeedDetailElement = undefined as ElementRef;
+
+        // when
+        underTest.showProductFeedDetail();
+
+        // then
+        expect(underTest.campaignDetailsContent).toBeUndefined();
+        expect(underTest.productFeedDetails).toBeUndefined();
+        expect(campaignDetailElement).toBeUndefined();
+        expect(productFeedDetailElement).toBeUndefined();
+    });
+
+    it('Method hideProductFeedDetail SHOULD assign correct class to element WHEN called', () => {
+        // given
+        underTest.campaignDetailsContent = new ElementRef(document.createElement('div'));
+        underTest.productFeedDetails = new ElementRef(document.createElement('div'));
+        const campaignDetailElement = underTest.campaignDetailsContent.nativeElement;
+        const productFeedDetailElement = underTest.productFeedDetails.nativeElement;
+        spyOn(campaignDetailElement.classList, 'remove').withArgs('hidden').and.stub();
+        spyOn(productFeedDetailElement.classList, 'add').withArgs('hidden').and.stub();
+
+        // when
+        underTest.hideProductFeedDetail();
+
+        // then
+        expect(campaignDetailElement.classList.remove).toHaveBeenCalledWith('hidden')
+        expect(productFeedDetailElement.classList.add).toHaveBeenCalledWith('hidden')
+    });
+
+    it('Method hideProductFeedDetail SHOULD not assign class to element WHEN campaignDetailsContent or productFeedDetails undefined', () => {
+        // given
+        underTest.campaignDetailsContent = undefined as ElementRef;
+        underTest.productFeedDetails = undefined as ElementRef;
+        const campaignDetailElement = undefined as ElementRef;
+        const productFeedDetailElement = undefined as ElementRef;
+
+        // when
+        underTest.hideProductFeedDetail();
+
+        // then
+        expect(underTest.campaignDetailsContent).toBeUndefined();
+        expect(underTest.productFeedDetails).toBeUndefined();
+        expect(campaignDetailElement).toBeUndefined();
+        expect(productFeedDetailElement).toBeUndefined();
+    });
+});

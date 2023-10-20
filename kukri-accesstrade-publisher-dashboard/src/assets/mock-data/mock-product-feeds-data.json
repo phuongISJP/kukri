@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "name": "Product Feed 1",
+        "description": "Does your app need to \n\nstore Comma Separated Values or simply .CSV files? \n\nDo all .csv files within the app is able to show all the tabular data in plain text?",
+        "baseUrl": "https://sample-videos.com/csv/Sample-Spreadsheet-1000-rows.csv",
+        "updatedAt": "2021-03-03T15:00:00.000Z"
+    },
+    {
+        "id": 2,
+        "name": "Product Feed 2",
+        "description": "Test .csv or Comma Separated Values files with ease using this free service. Do you need to store tremendous amount of records within your app? Does .csv files show plain text holding all the tabular data altogether? Then why not download the test or demo file completely free. Download demo .csv files starting from 10 rows up to almost half a million rows. Select the one that goes well with your requirements. You can even find options dealing with .csv files that can store records, data or values with 100, 1000, 5000, 10000, 50000, and 100000 rows.",
+        "baseUrl": "https://sample-videos.com/csv/Sample-Spreadsheet-1000-rows.csv",
+        "updatedAt": "2021-06-03T15:00:00.000Z"
+    },
+    {
+        "id": 3,
+        "name": "Product Feed 3",
+        "description": "Testing your php, c#, or any other programming language code targeted towards CSV file import functionality becomes a cakewalk using this absolutely free service. Getting sample CSV files for demo/test use is not something you will find elsewhere. Let your app store thousands of values with tremendous ease by testing the file before you can actually implement it.\n\nDownload dummy csv file which contains enough bulk entries.\n\n",
+        "baseUrl": "https://sample-videos.com/csv/Sample-Spreadsheet-1000-rows.csv",
+        "updatedAt": "2021-12-03T15:00:00.000Z"
+    },
+    {
+        "id": 4,
+        "name": "Product Feed 4",
+        "description": "Product Feed 4 Description",
+        "baseUrl": "https://sample-videos.com/csv/Sample-Spreadsheet-1000-rows.csv",
+        "updatedAt": "2021-09-03T15:00:00.000Z"
+    },
+    {
+        "id": 5,
+        "name": "Product Feed 5",
+        "description": "Product Feed 5 Description",
+        "baseUrl": "https://sample-videos.com/csv/Sample-Spreadsheet-1000-rows.csv",
+        "updatedAt": "2021-02-03T15:00:00.000Z"
+    }
+]
