@@ -113,7 +113,8 @@ export class SearchCheckboxComponent {
             this.placeHolder = this.localizationService.localize('All ' + this.selectorName);
             this.selectedValue = '';
         } else if ( this.selectedItemGroup.length == 1 ) {
-            this.selectedValue = this.localizationService.localize(this.selectedItemGroup[0].name);
+            const key = this.selectedItemGroup[0].name || this.selectedItemGroup[0].value.toString();
+            this.selectedValue = this.localizationService.localize(key);
             if ( !this.selectedValue ) {
                 this.searchedItemGroups.forEach( itemGroup => {
                     if ( itemGroup.value == this.selectedItemGroup[0].value ) {
@@ -151,7 +152,8 @@ export class SearchCheckboxComponent {
 
     private createSelectedValues(selectedItemGroup: Item[]): string {
         return selectedItemGroup.map(selectedItem => {
-            return this.localizationService.localize(selectedItem.name);
+            const key = selectedItem.name || selectedItem.value.toString();
+            return this.localizationService.localize(key);
         }).join(', ');
     }
 
