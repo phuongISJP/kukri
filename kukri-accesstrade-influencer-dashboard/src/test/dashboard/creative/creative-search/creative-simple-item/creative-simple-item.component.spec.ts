@@ -11,8 +11,7 @@ import {
 import {
     CreativeSingleItemComponent
 } from 'src/app/dashboard/creative/creative-search/creative-single-item/creative-single-item.component';
-import {BehaviorSubject, Observable} from "rxjs";
-import "rxjs-compat/add/observable/of";
+import {BehaviorSubject, Observable, of} from 'rxjs';
 
 class MockRouter {
     navigateByUrl(...params): Promise<boolean> {
@@ -144,6 +143,18 @@ describe('CreativeSingleItemComponent Test', () => {
         expect(underTest.getCampaignId).toHaveBeenCalledWith(brandName);
         expect(underTest.campaignId).toBeUndefined();
         expect(mockRouter.navigateByUrl).not.toHaveBeenCalled();
+    });
+
+    it('Method findCreativeData SHOULD set campaigns by branch correctly WHEN called', () => {
+        // given
+        const expectedData: CampaignsByBrand[] = [];
+        spyOn(underTest, 'observableCampaignChange').and.returnValue(of(expectedData));
+
+        // when
+        underTest.findCreativeData();
+
+        // then
+        expect(underTest.campaignsByBrand).toEqual(expectedData);
     });
 
 });

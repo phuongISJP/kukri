@@ -38,16 +38,14 @@ export class CreativeSingleItemComponent {
     }
 
     findCreativeData() {
-        this.isLoading = true;
-        this.campaignService.campaignsByBrand$.subscribe({
+        this.observableCampaignChange().subscribe({
             next: (campaignsByBrand: CampaignsByBrand[]) => {
-                console.log(campaignsByBrand)
                 this.campaignsByBrand = campaignsByBrand;
-            },
-            error: () => {
-                this.isLoading = false;
-            },
+            }
         });
+    }
+    observableCampaignChange() {
+        return this.campaignService.campaignsByBrand$;
     }
 
     openPanel() {
