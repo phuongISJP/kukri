@@ -1,6 +1,14 @@
-import {Component, Input} from "@angular/core";
-import {Router} from "@angular/router";
-import {cacheName, CacheService, CreativeSearchCacheData, CreativeSummary, ScrollCacheData} from "src/app/shared";
+import {Component, Input} from '@angular/core';
+import {Router} from '@angular/router';
+import {
+    cacheName,
+    CacheService,
+    CampaignsByBrand,
+    CampaignService,
+    CreativeSearchCacheData,
+    CreativeSummary,
+    ScrollCacheData
+} from 'src/app/shared';
 
 @Component({
     selector: 'creative-single-item',
@@ -12,15 +20,32 @@ export class CreativeSingleItemComponent {
     @Input() creativeSummary: CreativeSummary;
     @Input() brands: Map<string, any> = new Map();
     @Input() siteId: string ;
-    @Input() campaignsByBrand : any[];
     isShowPanel: boolean;
-    campaignId : string ;
+    campaignId : number ;
+    campaignsByBrand: CampaignsByBrand[] = [];
+    isLoading: boolean;
 
     constructor(
         private router: Router,
-        private cacheService: CacheService
+        private cacheService: CacheService,
+        private campaignService: CampaignService,
     ) {
 
+    }
+
+    ngOnInit() {
+        this.findCreativeData();
+    }
+
+    findCreativeData() {
+        this.observableCampaignChange().subscribe({
+            next: (campaignsByBrand: CampaignsByBrand[]) => {
+                this.campaignsByBrand = campaignsByBrand;
+            }
+        });
+    }
+    observableCampaignChange() {
+        return this.campaignService.campaignsByBrand$;
     }
 
     openPanel() {
@@ -33,8 +58,12 @@ export class CreativeSingleItemComponent {
     }
 
     getCampaignId(brandName: string) {
-        const brandId = this.campaignsByBrand.find(brand => brand.name === brandName).id;
-        return brandId;
+        const selectedCampaign = this.campaignsByBrand.find(brand => brand.name === brandName);
+        if (selectedCampaign) {
+            return selectedCampaign.id;
+        } else {
+            return undefined;
+        }
     }
 
     redirectBrand(brandName: string) {
@@ -55,5 +84,10 @@ export class CreativeSingleItemComponent {
 
     getScrollY() {
         return window.scrollY;
+    }
+
+    details(brandName: string) {
+        this.campaignId = this.getCampaignId(brandName);
+        if(this.campaignId) this.router.navigateByUrl(`dashboard/${this.campaignId}/campaign-details`);
     }
 }

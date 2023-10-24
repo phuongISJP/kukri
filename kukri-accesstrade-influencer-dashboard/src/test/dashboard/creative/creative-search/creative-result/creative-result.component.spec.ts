@@ -1,8 +1,18 @@
-import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
-import { Router, ActivatedRoute, Params } from '@angular/router';
-import { Observable, of } from 'rxjs';
-import { CacheService, CampaignService, CreativeService, CreativeSummary, SiteService, ScrollCacheData, CreativeSearchCacheData } from 'src/app';
-import { CreativeResultComponent } from 'src/app/dashboard/creative/creative-search/creative-result/creative-result.component';
+import {fakeAsync, inject, TestBed, tick} from '@angular/core/testing';
+import {ActivatedRoute, Params, Router} from '@angular/router';
+import {BehaviorSubject, Observable, of} from 'rxjs';
+import {
+    CacheService,
+    CampaignService,
+    CreativeSearchCacheData,
+    CreativeService,
+    CreativeSummary,
+    ScrollCacheData,
+    SiteService
+} from 'src/app';
+import {
+    CreativeResultComponent
+} from 'src/app/dashboard/creative/creative-search/creative-result/creative-result.component';
 
 class MockCreativeService{
     findCreatives(keyword: string, brand: string, campaignCategoryType: string, size: number = 10): Observable<CreativeSummary[]> {
@@ -11,6 +21,7 @@ class MockCreativeService{
 }
 
 class MockCampaignService {
+    campaignsByBrand = new BehaviorSubject([]);
     getCampaignsAvailableForInfluencer(siteId: string): Observable<any> {
         return of([{id:1, name:"name1", imageUrl:"imagrUrl1"}, {id:2, name:"name2", imageUrl:"imagrUrl2"}]);
     }
@@ -125,6 +136,7 @@ describe( 'CreativeResultComponent', () => {
         let campaigns = {"Others" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(of(campaigns));
         spyOn( underTest, 'initScript' ).and.stub();
+        spyOn( mockCampaignService.campaignsByBrand, 'next' ).and.stub();
 
         // when
         underTest.findCreativeData();
