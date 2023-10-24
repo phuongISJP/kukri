@@ -6,6 +6,7 @@ import {
     BaseComponent,
     cacheName,
     CacheService,
+    CampaignsByBrand,
     CampaignService,
     CATEGORY_CREATIVE_SIZE,
     CreativeSearchCacheData,
@@ -24,7 +25,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     brands = new Map();
     isNoResult: boolean = false;
     siteId: string = '';
-    campaignsByBrand : any[] = [];
+    campaignsByBrand: CampaignsByBrand[] = [];
     
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,
@@ -77,6 +78,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
           this.brands.set(brand.name, brand.imageUrl);
         });
         this.campaignsByBrand = (data[1][this.selectedCampaignCategoryType]);
+        this.campaignService.campaignsByBrand.next(this.campaignsByBrand);
         this.hideLoader();
         this.initScript();
       });

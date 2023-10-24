@@ -45,11 +45,7 @@ export class NotificationComponent implements OnChanges {
         this.viewedNotificationIds = this.createViewedNotificationIds();
         this.storageViewed(this.viewedNotificationIds);
         if (this.viewedNotificationIds.length > 0) {
-            this.notificationService.insertViewedNotifications(this.viewedNotificationIds).subscribe(res => {
-                },
-                err => {
-                    alert(err.error.errorMessage);
-                })
+            this.notificationService.insertViewedNotifications(this.viewedNotificationIds).subscribe()
         } else {
             this.storageViewed(this.viewedNotificationIds);
         }
