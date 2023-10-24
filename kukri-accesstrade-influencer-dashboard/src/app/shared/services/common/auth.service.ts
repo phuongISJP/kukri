@@ -109,8 +109,8 @@ export class AuthService {
             'Content-Type': apiRequestHeader.contentType,
             'X-Correlation-ID': correlationId
         });
-
-        return this.http.get(this.apiService.getBaseApiUrl() + `/influencer/auth/${id}`, { headers: headers }).pipe(
+        const countryCode = localStorage.getItem(localStorageName.countryCode);
+        return this.http.get(this.apiService.getBaseApiUrl() + `/influencer/auth/${id}?countryCode=${countryCode}`, { headers: headers }).pipe(
             map(this.saveAuthInfo),
             catchError(response => this.handleError(response, correlationId))
         );
