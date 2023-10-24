@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { aes256IV, aes256Key, AuthService as AccessTradeAuthService, BaseComponent, CryptoService, InfluencerUser, JwtService, localStorageName, LocalStorageService, publisherDashboardForgetPasswordPage, SiteService, socialNetworkType, utmCampaign, utmContent, utmMedium, utmSource, utmTerm } from 'src/app/shared';
+import { aes256IV, aes256Key, AuthService as AccessTradeAuthService, BaseComponent, CryptoService, InfluencerUser, JwtService, localStorageName, LocalStorageService, CountryService, countryCodes, publisherDashboardForgetPasswordPage, SiteService, socialNetworkType, utmCampaign, utmContent, utmMedium, utmSource, utmTerm } from 'src/app/shared';
 import { ResponseStatusCodes } from 'src/app/shared/constants/response';
 import { SignIn } from 'src/app/shared/models/sign-in/sign-in.model';
 import { env } from 'src/environments/environment';
@@ -24,6 +24,7 @@ export class AccesstradeComponent extends BaseComponent implements OnInit {
     systemErrorTime: string = '';
     correlationId: any = '';
     showPassword: boolean = false;
+    countryCode: string = '';
     langAvailable: {};
 
     constructor( private accessTradeAuthService: AccessTradeAuthService,
@@ -31,6 +32,7 @@ export class AccesstradeComponent extends BaseComponent implements OnInit {
         private router: Router,
         private activatedRoute: ActivatedRoute,
         private localStorageService: LocalStorageService,
+        private countryService: CountryService,
         private cryptoService: CryptoService) {
         super();
         GoogleAuth.initialize();
@@ -81,6 +83,7 @@ export class AccesstradeComponent extends BaseComponent implements OnInit {
         this.isNotInfluencer = false;
         this.isNotActivated = false;
         this.correlationId = '';
+        this.countryCode = this.getCountryCode();
 
         this.showLoader();
 
@@ -89,7 +92,7 @@ export class AccesstradeComponent extends BaseComponent implements OnInit {
             return;
         }
         this.correlationId = this.getCorrelationId();
-        this.accessTradeAuthService.signIn(this.account.name, this.account.password, this.correlationId).subscribe(
+        this.accessTradeAuthService.signIn(this.account.name, this.account.password, this.correlationId, this.countryCode).subscribe(
             success => {
                 this.hideLoader();
                 this.jwtService.loadAuthInfo();
@@ -206,5 +209,9 @@ export class AccesstradeComponent extends BaseComponent implements OnInit {
             queryParams: this.activatedRoute.snapshot.queryParams,
             queryParamsHandling: 'merge',
         } );
+    }
+
+    getCountryCode(): string {
+        return this.countryService.getCountryCode() || countryCodes.malaysia;
     }
 }
