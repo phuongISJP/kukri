@@ -1,9 +1,7 @@
 import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import {
-    AuthService as AccessTradeAuthService, CryptoService, InfluencerUser, JwtService, LocalStorageService, socialNetworkType
-} from '../../../app/shared';
+import {AuthService as AccessTradeAuthService, CryptoService, InfluencerUser, JwtService, LocalStorageService, CountryService, socialNetworkType} from '../../../app/shared';
 import { AccesstradeComponent } from '../../../app/sign-in/accesstrade/accesstrade.component';
 
 export class MockRouter {
@@ -16,7 +14,7 @@ class MockAccessTradeAuthService {
     }
     signOut(): void {
     }
-    signIn(id: string, password: string, correlationId: string) : any {
+    signIn(id: string, password: string, correlationId: string, countryCode: string) : any {
     }
 }
 
@@ -50,12 +48,17 @@ class MockCryptoService {
     }
 }
 
+class MockCountryService {
+    getCountryCode(): any {}
+}
+
 describe('AccesstradeComponent Test', () => {
     let underTest: AccesstradeComponent;
     let mockRouter: MockRouter;
     const mockAccessTradeAuthService: MockAccessTradeAuthService = new MockAccessTradeAuthService();
     const mockJwtService: MockJwtService = new MockJwtService();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockCountryService = new MockCountryService();
     const mockCryptoService = new MockCryptoService();
     const mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     const utmSource: string = 'utm_source';
@@ -65,6 +68,7 @@ describe('AccesstradeComponent Test', () => {
     const utmTerm: string = 'utm_term';
     const referralId = 15;
     const agencyId = "9";
+    const countryCode = 'ID';
 
     beforeEach(() => {
         mockRouter = {
@@ -76,16 +80,17 @@ describe('AccesstradeComponent Test', () => {
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Router, useValue: mockRouter },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: CountryService, useValue: mockCountryService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: CryptoService, useValue: mockCryptoService },
+                { provide: CryptoService, useValue: mockCryptoService }
             ]
         });
     });
 
-    beforeEach(inject([AccessTradeAuthService, JwtService, Router, ActivatedRoute, LocalStorageService, CryptoService],
+    beforeEach(inject([AccessTradeAuthService, JwtService, Router, ActivatedRoute, LocalStorageService, CountryService, CryptoService],
         (accessTradeAuthService: AccessTradeAuthService,
-            jwtService: JwtService, router: Router, activatedRoute: ActivatedRoute, localStorageService: LocalStorageService, cryptoService: CryptoService) => {
-            underTest = new AccesstradeComponent(accessTradeAuthService, jwtService, router, activatedRoute, localStorageService, cryptoService);
+            jwtService: JwtService, router: Router, activatedRoute: ActivatedRoute, localStorageService: LocalStorageService, countryService: CountryService, cryptoService: CryptoService) => {
+            underTest = new AccesstradeComponent(accessTradeAuthService, jwtService, router, activatedRoute, localStorageService, countryService, cryptoService);
         }));
 
     it('Method ngOnInit SHOULD call sign out method WHEN called', () => {
@@ -246,6 +251,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'correlationId').and.returnValue(correlationId);
+        
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
         spyOn(mockAccessTradeAuthService, 'signIn').and.stub();
 
@@ -265,6 +271,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
+        spyOn(underTest, 'getCountryCode').and.returnValue(countryCode);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
@@ -276,7 +283,7 @@ describe('AccesstradeComponent Test', () => {
         // then
         tick();
         expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId);
+        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId, countryCode);
         expect(mockJwtService.loadAuthInfo).toHaveBeenCalled();
         expect(underTest.saveSingleSignOn).toHaveBeenCalled();
         expect(underTest.completeSignInAction).toHaveBeenCalled();
@@ -290,6 +297,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
+        spyOn(underTest, 'getCountryCode').and.returnValue(countryCode);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
@@ -301,7 +309,7 @@ describe('AccesstradeComponent Test', () => {
         // then
         tick();
         expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId);
+        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId, countryCode);
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.saveSingleSignOn).not.toHaveBeenCalled();
         expect(underTest.completeSignInAction).not.toHaveBeenCalled();
@@ -316,6 +324,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
+        spyOn(underTest, 'getCountryCode').and.returnValue(countryCode);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
@@ -327,7 +336,7 @@ describe('AccesstradeComponent Test', () => {
         // then
         tick();
         expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId);
+        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId, countryCode);
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.saveSingleSignOn).not.toHaveBeenCalled();
         expect(underTest.completeSignInAction).not.toHaveBeenCalled();
@@ -342,6 +351,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
+        spyOn(underTest, 'getCountryCode').and.returnValue(countryCode);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
@@ -354,7 +364,7 @@ describe('AccesstradeComponent Test', () => {
         // then
         tick();
         expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId);
+        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId, countryCode);
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.saveSingleSignOn).not.toHaveBeenCalled();
         expect(underTest.completeSignInAction).not.toHaveBeenCalled();
@@ -397,6 +407,39 @@ describe('AccesstradeComponent Test', () => {
 
         // then
         expect(actual).toBeNull();
+    });
+
+    it('Method getCountryCode SHOULD return Malaysia country when countryCode is empty', () => {
+        // given
+        spyOn(mockCountryService, 'getCountryCode').and.returnValue("");
+
+        // when
+        const actual = underTest.getCountryCode();
+
+        // then
+        expect(actual).toEqual('MY');
+    });
+
+    it('Method getCountryCode SHOULD return Malaysia country when countryCode is undefined', () => {
+        // given
+        spyOn(mockCountryService, 'getCountryCode').and.returnValue(undefined);
+
+        // when
+        const actual = underTest.getCountryCode();
+
+        // then
+        expect(actual).toEqual('MY');
+    });
+
+    it('Method getCountryCode SHOULD return correct country when countryCode is not empty', () => {
+        // given
+        spyOn(mockCountryService, 'getCountryCode').and.returnValue(countryCode);
+
+        // when
+        const actual = underTest.getCountryCode();
+
+        // then
+        expect(actual).toEqual(countryCode);
     });
 
     it('Method forgetPassword SHOULD call open new window method WHEN called', () => {
