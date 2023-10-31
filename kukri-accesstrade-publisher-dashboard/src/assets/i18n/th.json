@@ -503,6 +503,7 @@
   "Show Sub IDs": "แสดง Sub IDs",
   "Hide Sub IDs": "ซ่อน Sub IDs",
   "Affiliate link is generated successfully!": "สร้างแอฟฟิลิเอทลิงก์สำเร็จ",
+  "You can add maximum {} Sub IDs.": "คุณสามารถเพิ่มได้มากสุด {{limit}} Sub IDs",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "การแสดง/คัดลอกลิงค์ข้อความล้มเหลว",

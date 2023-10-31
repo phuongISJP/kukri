@@ -505,6 +505,7 @@
   "Show Sub IDs": "Hiện Sub ID",
   "Hide Sub IDs": "Ẩn Sub ID",
   "Affiliate link is generated successfully!": "Liên kết Affiliate được tạo thành công!",
+  "You can add maximum {} Sub IDs.": "Bạn có thể thêm tối đa {{limit}} Sub IDs",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Phát sinh lỗi khi hiển thị/sao chép đường dẫn",

@@ -505,6 +505,7 @@
   "Show Sub IDs": "Show Sub IDs",
   "Hide Sub IDs": "Hide Sub IDs",
   "Affiliate link is generated successfully!": "Affiliate link is generated successfully!",
+  "You can add maximum {} Sub IDs.": "You can add maximum {{limit}} Sub IDs.",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Failed to show/copy the text links.",

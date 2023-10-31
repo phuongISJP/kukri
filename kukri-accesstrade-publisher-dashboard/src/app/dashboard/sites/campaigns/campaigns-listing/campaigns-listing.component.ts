@@ -23,7 +23,7 @@ import { ItemValuesPipe } from '../../../../shared/pipes';
 } )
 export class CampaignsListingComponent extends CampaignSearchBaseComponent implements AfterViewChecked{
     @ViewChild('tabMessage', { static: false }) tabMessage: ElementRef;
-    @ViewChild('search', {static: false}) searchComponent;
+    @ViewChild('search', {static: false}) searchComponent: any;
 
     keyword: string;
     isLoading: boolean;
