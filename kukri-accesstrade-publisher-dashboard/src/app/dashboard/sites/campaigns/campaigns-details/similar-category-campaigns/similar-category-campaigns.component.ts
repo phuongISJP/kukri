@@ -1,11 +1,7 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { Campaign } from '../../../../../shared/models';
-import { Item, ItemGroup } from 'src/app';
-import { Router } from '@angular/router'
-import {
-    CampaignService,
-    SiteService
-} from '../../../../../shared/services';
+import {Component, Input, OnInit} from '@angular/core';
+import {Campaign} from '../../../../../shared';
+import {Router} from '@angular/router'
+import {CampaignService, SiteService} from '../../../../../shared';
 
 @Component( {
     selector: 'app-similar-category-campaigns',
