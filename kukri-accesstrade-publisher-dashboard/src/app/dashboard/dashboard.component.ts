@@ -254,9 +254,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     generateToken(): string {
         const userUid = this.localStorageService.getStringItem( localStorageName.userUid ) || "";
         const secretKey = this.localStorageService.getStringItem( localStorageName.secretKey ) || "";
-        const isUserSingleSignIn = true;
+        const siteId = this.localStorageService.getStringItem( localStorageName.currentSiteId ) || "";
         return encodeURIComponent( this.cryptoService.encryptAES256(
-            `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}:${isUserSingleSignIn}`,
+            `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}:${siteId}`,
             this.aes256SingleSignOnKey,
             this.aes256SingleSignOnIV ) );
     }

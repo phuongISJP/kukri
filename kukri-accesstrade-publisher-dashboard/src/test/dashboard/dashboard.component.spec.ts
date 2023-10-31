@@ -505,6 +505,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( actual ).toBe( encryptedToken );
         expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.userUid );
         expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.secretKey );
+        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.currentSiteId );
     });
 
     function createPublisherAccount( accountType:string ): any {
