@@ -1,28 +1,37 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
-    BankAccount,
     BankAccountService,
     CountryService,
-    datePipeDateFormat,
     DateRangePickerService,
-    EmailCountryCode,
-    LocalizationService,
-    MinimumPaymentDetails,
-    MomentService,
-    monthlyReportDefaultFromMonthsBefore,
+    LocalizationService
+} from '../../shared/services';
+import {
+    BankAccount,
     Payment,
-    PaymentProcessStageDetailTitles,
     PaymentProcessSummary,
-    PaymentsService,
     PaymentSummary,
-    PopupConfiguration,
-    PublisherAccountService,
+    PopupConfiguration
+} from '../../shared/models';
+import {
+    datePipeDateFormat,
+    MIN_PAYMENT_TOOLTIP_ID,
+    MIN_PAYMENT_TOOLTIP_MY,
+    MIN_PAYMENT_TOOLTIP_SG,
+    MIN_PAYMENT_TOOLTIP_TH,
+    MinimumPayment,
+    monthlyReportDefaultFromMonthsBefore,
     ResponseStatusCodes,
     supportPage,
+    UserCurrencies,
     yearMonthPipeFormat,
+    MomentService,
+    PaymentsService,
+    PublisherAccountService,
+    EmailCountryCode,
 } from '../../shared';
+
 import {MatDialog} from '@angular/material';
 import {InvoiceDetailsComponent} from './invoice-details/invoice-details.component';
 import {
@@ -39,7 +48,7 @@ const localizationEmailVerificationSupportPageParameterName: string = "supportPa
     styleUrls: ['payments.component.scss']
 })
 
-export class PaymentsComponent {
+export class PaymentsComponent implements OnInit {
 
     payments: Payment[];
     datePipeDateFormat: string = datePipeDateFormat;
@@ -74,6 +83,8 @@ export class PaymentsComponent {
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
+    minimumInternationalPayment: number;
+    minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
     emailCountryCode: EmailCountryCode = new EmailCountryCode();
 
     constructor(
@@ -100,16 +111,15 @@ export class PaymentsComponent {
         this.isAccountActivated();
         this.getEmailCountryCode();
     }
-
     isAccountActivated() {
+        this.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0);
+        this.paymentProcessSummary = new PaymentProcessSummary(0, null);
         this.emailVerificationPopupConfiguration = new PopupConfiguration();
         this.publisherAccountService.isAccountActivated().subscribe(
             ( isAccountActivated: boolean ) => {
                 this.isShowEmailVerificationPopup = !isAccountActivated;
                 if ( this.isShowEmailVerificationPopup ) {
                     this.setEmailVerificationPopupConfiguration();
-                    this.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0, 0, 0, 0, 0);
-                    this.paymentProcessSummary = new PaymentProcessSummary(0, null);
                 } else {
                     this.initPaymentData();
                 }
@@ -154,12 +164,10 @@ export class PaymentsComponent {
         this.isChecked = false;
         this.isDownloadAllow = false;
         forkJoin( [this.paymentsService.getPaymentSummary(),
-            this.paymentsService.getProcessStageDetails(PaymentProcessType.REWARD_PENDING),
             this.countryService.isPendingFormerchantPayment(),
             this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber)] ).subscribe(
-            ( [paymentSummary, paymentProcessSummary, isPendingForMerchantPayment, paymentDetails]: [any, any, boolean, any] ) => {
+            ( [paymentSummary, isPendingForMerchantPayment, paymentDetails]: any[] ) => {
                 this.paymentSummary = paymentSummary;
-                this.paymentProcessSummary = paymentProcessSummary;
                 this.availablePayment = paymentSummary.availablePayment;
                 this.isPendingForMerchantPayment = isPendingForMerchantPayment;
                 this.payments = paymentDetails;
@@ -197,9 +205,10 @@ export class PaymentsComponent {
 
     getMinimumPaymentDetails(): void {
         this.countryService.getMinimumPaymentDetails().subscribe(
-            (minimumPaymentDetails: MinimumPaymentDetails) => {
+            (minimumPaymentDetails) => {
                 this.publisherCurrency = minimumPaymentDetails.currency;
                 this.paymentMinimumAmount = Number(minimumPaymentDetails.minimumAmount);
+                this.setMinimumPaymentTooltip(this.publisherCurrency);
             }
         );
     }
@@ -270,24 +279,18 @@ export class PaymentsComponent {
         }
     }
 
-    openProcessStageDetails(paymentProcessSummary: PaymentProcessSummary, type: PaymentProcessType) {
+    openProcessStageDetails(paymentProcessSummary: any, type: PaymentProcessType) {
         const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
-        dialogRef.componentInstance.paymentProcessSummary = paymentProcessSummary;
+        if (type === PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT) {
+            dialogRef.componentInstance.paymentInProcess = paymentProcessSummary;
+        } else {
+            dialogRef.componentInstance.paymentProcessSummary = paymentProcessSummary;
+        }
         this.setPaymentProcessStageDetailsTitle(dialogRef, type);
     }
 
     setPaymentProcessStageDetailsTitle( dialogRef: any, type: PaymentProcessType ) {
-        if ( type == PaymentProcessType.BALANCE_FORWARDED_FROM ) {
-            let message: { [key: string]: string } = {};
-            message["month"] = this.theTranslatedMonthBeforeLastMonth;
-            this.translateService.get( PaymentProcessStageDetailTitles.BALANCE_FORWARDED_FROM, message ).subscribe( value => {
-                dialogRef.componentInstance.title = value;
-            } );
-        } else if ( PaymentProcessStageDetailTitles[type] ) {
-            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles[type];
-        } else {
-            dialogRef.componentInstance.title = "undefined";
-        }
+        dialogRef.componentInstance.title = this.localizationService.localize(this.paymentProcessType[type]);
     }
 
     getProgressBarClass(): any {
@@ -373,5 +376,28 @@ export class PaymentsComponent {
                 this.isLoading = false;
             },
         })
+    }
+    setMinimumPaymentTooltip(currency: string): void {
+        switch (currency) {
+            case UserCurrencies.IDR:
+                this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
+                break;
+            case UserCurrencies.SGD:
+                this.minimumInternationalPayment = MinimumPayment.SG_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_SG;
+                break;
+            case UserCurrencies.MYR:
+                this.minimumInternationalPayment = MinimumPayment.MY_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_MY;
+                break;
+            case UserCurrencies.THB:
+                this.minimumInternationalPayment = MinimumPayment.TH_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_TH;
+                break;
+            default:
+                this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
+                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
+        }
     }
 }
