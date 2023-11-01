@@ -26,7 +26,6 @@ import {
 import { TutorialContainingPageBaseComponent } from '../../../tutorial-containing-page-base';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { forkJoin } from 'rxjs/observable/forkJoin';
-import { HIDE_SUB_ID, SHOW_SUB_ID } from '../../../../shared/constants/custom-creative/custom-creative';
 
 @Component({
     selector: 'app-campaigns-details',
@@ -46,13 +45,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     campaign: Campaign;
     quickLink: QuickLink;
     quickLinkUrl: string;
-    toggleSubIdsVisibleText = SHOW_SUB_ID;
     subIdsString: string;
     subIds: SubId[];
     siteId: number;
-    urlWithoutSubIds: string;
-    isShowSubIds = false;
-    resultUrl: string;
     urlsShowing: string[] = [];
 
     originTab = '';
@@ -77,7 +72,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     isVisibleConfirmPopup = false;
 
     similarCategory: string;
-    similarCategoryValue;
+    similarCategoryValue: string;
     campaigns: Campaign[] = [];
     similarCategoryCampaigns: Campaign[] = [];
 

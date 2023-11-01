@@ -2,7 +2,8 @@ import { inject, TestBed } from '@angular/core/testing';
 import { CampaignTabsComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/campaign-tabs.component';
 import { Campaign } from 'src/app/shared/models';
 import { CreativeService, SiteService } from 'src/app/shared/services';
-import { Observable } from 'rxjs';
+import {Observable, of} from 'rxjs';
+import {ActivatedRoute, Params, Router} from "@angular/router";
 
 class MockCreativeService {
     listCreativeAvailabilities( siteId: number, campaignId: number ): Observable<Campaign> {
@@ -15,30 +16,48 @@ class MockSiteService {
         return 0;
     }
 }
+
+class MockRouter {
+    navigate(): void { };
+}
+
+class MockActivatedRoute {
+    queryParams: Observable<any> = null;
+}
 describe( 'CampaignTabsComponent Test', () => {
     let underTest: CampaignTabsComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
+    let mockActivatedRoute = new MockActivatedRoute();
+    let mockRouter = new MockRouter();
     const campaignId: number = 111;
     const siteId: number = 2222;
+    const tabIndex: number = 1;
 
     beforeEach(() => {
+        mockRouter = {
+            navigate: jasmine.createSpy( 'navigate' ),
+        }
+        mockActivatedRoute = {
+            'queryParams': Observable.from( [{ 'tabIndex': tabIndex }] )
+        };
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: Router, useValue: mockRouter },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
         });
     });
 
-    beforeEach( inject( [CreativeService, SiteService],
-        ( creativeService: CreativeService,
-            siteService: SiteService ) => {
-            underTest = new CampaignTabsComponent(
-                creativeService,
-                siteService );
-        }
-    )
+    beforeEach(inject([CreativeService, SiteService, Router, ActivatedRoute],
+            (
+                creativeService: CreativeService, siteService: SiteService,
+                router: Router, route: ActivatedRoute) => {
+                underTest = new CampaignTabsComponent(creativeService, siteService, router, route);
+            }
+        )
     );
 
     it( 'Method ngOnInit SHOULD set correct data WHEN API call is successful', () => {
@@ -91,5 +110,29 @@ describe( 'CampaignTabsComponent Test', () => {
         expect( underTest.isQuickLinkAvailable ).toBeFalsy();
         expect( underTest.isAffiliatedCampaign ).toBeFalsy();
         expect( underTest.isLoading ).toBeFalsy();
+    });
+
+    it('Method ngAfterViewInit SHOULD set correct data', () => {
+        // given
+        underTest.selectedTab = tabIndex;
+        const params = {tabIndex: tabIndex};
+        spyOn(mockActivatedRoute, 'queryParams').and.returnValue(of(params));
+
+        // when
+        underTest.ngAfterViewInit();
+
+        // then
+        expect(underTest.selectedTab).toEqual(tabIndex);
+    });
+
+    it('Method tabChanged SHOULD navigate to correct url WHEN called', () => {
+        // when
+        underTest.tabChanged(tabIndex);
+
+        // then
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['./'], {
+            relativeTo: mockActivatedRoute,
+            queryParams: { tabIndex: tabIndex },
+        });
     });
 });

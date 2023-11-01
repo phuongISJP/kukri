@@ -3,7 +3,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import {
     CampaignsDetailsComponent
 } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaigns-details.component';
-import { creativeType, localStorageName } from 'src/app/shared/constants';
 import { Campaign, ItemGroup, QuickLink, ShowCreative, SubId, SubIdGroup } from 'src/app/shared/models';
 import {
     CampaignService,
@@ -15,7 +14,6 @@ import {
 } from 'src/app/shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { Observable, of } from 'rxjs';
-import quickLink = creativeType.quickLink;
 
 class MockCampaignService {
     getCampaignDetails() {

@@ -1,17 +1,16 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { Campaign, ShowCreative } from '../../../../../shared/models';
-import { affiliationStatus, campaignTab, customCreativeTabName } from '../../../../../shared/constants';
-import { CreativeService, SiteService } from 'src/app/shared';
+import {Component, EventEmitter, Input, Output, ViewChild} from '@angular/core';
+import {affiliationStatus, Campaign, customCreativeTabName, ShowCreative} from '../../../../../shared';
+import {CreativeService, SiteService} from 'src/app/shared';
+import {ActivatedRoute, Router} from "@angular/router";
 
 @Component( {
     selector: 'app-campaign-tabs',
     templateUrl: './campaign-tabs.component.html',
-    styleUrls: ['./campaign-tabs.component.css']
+    styleUrls: ['./campaign-tabs.component.scss']
 })
 export class CampaignTabsComponent {
-
+    @Input() selectedTab : number;
     @Input() campaign: Campaign;
-    @Input() selectedTab: number = 0;
     @Output() showCreativeDetails = new EventEmitter();
 
     selectedTabName = '';
@@ -26,8 +25,13 @@ export class CampaignTabsComponent {
     affiliationStatuses: any = affiliationStatus;
     isLoading: boolean = false;
 
-    constructor( private creativeService: CreativeService,
-        private siteService: SiteService ) { }
+    constructor(private creativeService: CreativeService,
+                private siteService: SiteService,
+                private router: Router,
+                private route: ActivatedRoute
+    ) {
+
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -47,6 +51,14 @@ export class CampaignTabsComponent {
             });
     }
 
+    ngAfterViewInit() {
+        setTimeout(() => {
+            this.route.queryParams.subscribe(params => {
+                this.selectedTab = params['tabIndex'] || 0;
+            });
+        }, 500);
+    }
+
     setCustomCreativeTabName() {
         if ( this.isCustomCreativeAvailable ) {
             this.customCreativeTabName = customCreativeTabName.customCreative
@@ -58,5 +70,9 @@ export class CampaignTabsComponent {
 
     showDetails( creative: ShowCreative ) {
         this.showCreativeDetails.emit( creative );
+    }
+
+    tabChanged(event: number) {
+        this.router.navigate(['./'], {relativeTo: this.route, queryParams: {tabIndex: event}});
     }
 }
