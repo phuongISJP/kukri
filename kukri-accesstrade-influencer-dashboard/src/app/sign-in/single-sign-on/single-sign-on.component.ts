@@ -6,8 +6,7 @@ import {
     CryptoService,
     JwtService,
     LocalStorageService,
-    LocalizationService,
-    SiteService
+    LocalizationService
 } from '../../shared/services';
 
 @Component( {
@@ -27,8 +26,7 @@ export class SingleSignOnComponent {
         private jwtService: JwtService,
         private cryptoService: CryptoService,
         private localStorageService: LocalStorageService,
-        private localizationService: LocalizationService,
-        private siteService: SiteService) {
+        private localizationService: LocalizationService) {
     }
 
     ngOnInit() {
@@ -46,7 +44,6 @@ export class SingleSignOnComponent {
                     this.setLanguageByCountryCode( this.countryCode.toLowerCase() );
                     this.jwtService.loadAuthInfo();
                     this.saveSingleSignOn(response.isUserSingleSignIn);
-                    this.saveSiteId(splitToken[3]);
                     this.router.navigate( ['/dashboard'] );
                 },
                 error => {
@@ -76,11 +73,5 @@ export class SingleSignOnComponent {
 
     setLanguageByCountryCode( countryCode: string ) {
         this.localizationService.setLanguage( defaultLanguageByCountryCode.find( item => item.name === countryCode ).value );
-    }
-
-    saveSiteId(siteId: string) {
-        if (siteId) {
-            this.siteService.setCurrentSiteId(Number(siteId));
-        }
     }
 }
