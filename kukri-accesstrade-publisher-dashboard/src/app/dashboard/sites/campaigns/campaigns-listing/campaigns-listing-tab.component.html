@@ -1,5 +1,5 @@
-<div class="col-md-12  panel-campaign-tab">
-    <div class="panel pd10 h60px" *ngIf="!isLoading">
+<div class="col-md-12  panel-campaign-tab border-radius-20">
+    <div class="panel pd10 h60px border-radius-10-bottom" *ngIf="!isLoading">
         <div *ngIf="countSelectedCampaign == '0'" class="pd5">{{campaignTabDescription| translate}}</div>
         <div *ngIf="countSelectedCampaign > 0">
             <div class="label-inline-block pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div>
@@ -89,7 +89,7 @@
                                     </div>
                                 </div>
                                 <div *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated">
-                                    <button class="btn btn-success my2 w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
+                                    <button class="btn btn-default my2 w100 border-radius-20 no-box-shadow" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
                                 </div>
                                 <div *ngIf="campaign.affiliationStatus == affiliationStatus.applying">
                                     <div class="row padding-top-13px">
@@ -161,7 +161,7 @@
                         </div>
                     </div>
                     <div *ngIf="selectedTabName == 'Available'">
-                        <button class="btn btn-success w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
+                        <button class="btn btn-default w100 border-radius-20 no-box-shadow" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
                     </div>
                     <div *ngIf="selectedTabName == 'Applied'" class="row">
                         <div class="text-left field-name">{{"Applied On" | translate}}:</div>

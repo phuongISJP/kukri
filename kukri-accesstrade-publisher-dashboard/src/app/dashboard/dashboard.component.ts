@@ -26,7 +26,8 @@ import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-
 
 @Component( {
     selector: 'body',
-    templateUrl: 'dashboard.component.html'
+    templateUrl: 'dashboard.component.html',
+    styleUrls: ['dashboard.component.scss']
 })
 
 export class DashboardComponent extends TutorialContainingPageBaseComponent {
@@ -259,5 +260,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}:${isUserSingleSignIn}`,
             this.aes256SingleSignOnKey,
             this.aes256SingleSignOnIV ) );
+    }
+
+    toggleDropdown( event ) {
+        console.log( event.target );
     }
 }
