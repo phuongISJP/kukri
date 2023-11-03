@@ -112,14 +112,14 @@ describe( 'CampaignTabsComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
     });
 
-    it('Method ngAfterViewInit SHOULD set correct data', () => {
+    it('Method setSelectedTabIndex SHOULD set correct data', () => {
         // given
         underTest.selectedTab = tabIndex;
         const params = {tabIndex: tabIndex};
         spyOn(mockActivatedRoute, 'queryParams').and.returnValue(of(params));
 
         // when
-        underTest.ngAfterViewInit();
+        underTest.setSelectedTabIndex();
 
         // then
         expect(underTest.selectedTab).toEqual(tabIndex);

@@ -45,18 +45,17 @@ export class CampaignTabsComponent {
                 this.isQuickLinkAvailable = campaign.quickLinkAvailable;
                 this.setCustomCreativeTabName();
                 this.isAffiliatedCampaign = this.campaign.affiliationStatus === this.affiliationStatuses.approved;
+                this.setSelectedTabIndex();
                 this.isLoading = false;
             }, error => {
                 this.isLoading = false;
             });
     }
 
-    ngAfterViewInit() {
-        setTimeout(() => {
-            this.route.queryParams.subscribe(params => {
-                this.selectedTab = params['tabIndex'] || 0;
-            });
-        }, 500);
+    setSelectedTabIndex() {
+        this.route.queryParams.subscribe(params => {
+            this.selectedTab = params['tabIndex'] || 0;
+        });
     }
 
     setCustomCreativeTabName() {
