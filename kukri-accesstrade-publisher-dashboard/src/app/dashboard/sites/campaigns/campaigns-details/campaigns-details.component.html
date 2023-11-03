@@ -147,6 +147,7 @@
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
 <alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink" messages="{{'Link copied' | translate }}"></alert>
+<alert [alertClassName]="'alert-danger'" class="voucher-alert" [alertSwitch]="alertFailCopiedLink" messages="{{'Failed to show/copy the invitation URL' | translate}} {{'Please try again.' | translate}}"></alert>
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>
 <at-popup [popupConfiguration]="tutorialApplyCampaignDonePopupConfiguration" (confirmPopup)="closeApplyCampaignDonePopUp()" [isVisible]="isVisibleTutorialAppliedCampaignDone" [isPopupOk]="true"></at-popup>
 <at-popup [popupConfiguration]="tutorialAffiliatedDonePopupConfiguration" (confirmPopup)="closeFinishedAffiliationPopUp()" [isVisible]="isVisibleTutorialCopiedAffiliationDone" [isPopupOk]="true"></at-popup>

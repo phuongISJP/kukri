@@ -986,6 +986,19 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(mockReferralService.upsertReferral).toHaveBeenCalled();
     });
 
+    it( 'Method onCopyReferralLink SHOULD call upsertReferral method and set false to alertCopiedLink WHEN upsert referral is error', () => {
+        // given
+        underTest.alertFailCopiedLink = true;
+        spyOn(mockReferralService, 'upsertReferral').and.returnValue(Observable.throw(error));
+
+        // when
+        underTest.onCopyReferralLink(true);
+
+        // then
+        expect(underTest.alertFailCopiedLink).toBeFalsy();
+        expect(mockReferralService.upsertReferral).toHaveBeenCalled();
+    });
+
     it( 'Method onCopyReferralLink SHOULD do nothing WHEN given false', () => {
         // given
         underTest.alertCopiedLink = true;

@@ -70,6 +70,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     applyingCampaignIds: number[] = [];
     alertCopiedLink: boolean;
+    alertFailCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
     tutorialApplyCampaignDonePopupConfiguration = new PopupConfiguration();
     tutorialAffiliatedDonePopupConfiguration = new PopupConfiguration();
@@ -193,7 +194,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             this.referralService.upsertReferral().subscribe( () => {
                 this.alertCopiedLink = !this.alertCopiedLink;
             }, error => {
-                // do nothing
+                this.alertFailCopiedLink = !this.alertFailCopiedLink;
             } );
         }
     }
