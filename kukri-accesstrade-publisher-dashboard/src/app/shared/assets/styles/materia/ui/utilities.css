@@ -264,6 +264,10 @@
   border-radius: 10px !important;
 }
 
+.none-radius {
+  border-radius: 0 !important;
+}
+
 .border-radius-10-top {
   border-radius: 10px 10px 0 0 !important;
 }

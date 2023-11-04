@@ -2178,6 +2178,7 @@ select[multiple].form-group-lg .form-control {
   user-select: none;
   font-family: Metropolis, sans-serif;
   font-weight: 500;
+  border-radius: 20px;
 }
 .btn:focus,
 .btn:active:focus,

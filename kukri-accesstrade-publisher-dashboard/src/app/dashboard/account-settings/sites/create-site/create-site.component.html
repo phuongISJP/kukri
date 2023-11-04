@@ -60,7 +60,7 @@
                 <div class="form-group">
                     <div class="col-md-6 control-label">
                         <button class="btn btn-danger" routerLink="/dashboard/account-settings/sites/list" type="button">{{"Cancel" | translate}}</button>
-                        <button class="btn btn-success ml5" [disabled]="name.errors || url.errors || selectedType.value == 0 || selectedCategories.length == 0 || selectedTraffic.value == 0 || selectedLeadGeneration.value == 0 || isFailedAccessUrl" type="button" (click)="create()">{{"Create" | translate}}</button>
+                        <button class="btn btn-primary ml5" [disabled]="name.errors || url.errors || selectedType.value == 0 || selectedCategories.length == 0 || selectedTraffic.value == 0 || selectedLeadGeneration.value == 0 || isFailedAccessUrl" type="button" (click)="create()">{{"Create" | translate}}</button>
                     </div>
                 </div>
             </form>
