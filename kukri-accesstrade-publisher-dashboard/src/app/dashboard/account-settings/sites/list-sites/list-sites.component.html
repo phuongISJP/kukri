@@ -31,11 +31,11 @@
 							<td colspan="1"><a href="javascript:;"
 								[routerLink]="['/dashboard/account-settings/sites/postback/show', site.id]">{{"Postback" | translate}}</a></td>
 							<td colspan="1">
-								<button type="button" class="btn btn-primary fa fa-pencil icon ml5"
+								<button type="button" class="btn btn-primary ion ion-edit icon ml5"
 									title="Edit"
 									[routerLink]="['/dashboard/account-settings/sites/edit', site.id]"></button>
 								<button type="button"
-									class="btn btn-danger ion ion-trash-b icon ml5" title="Delete"
+									class="btn btn-danger ion ion-trash-a icon ml5" title="Delete"
 									(click)="confirmDeletion(site.id)"></button>
 							</td>
 						</tr>
