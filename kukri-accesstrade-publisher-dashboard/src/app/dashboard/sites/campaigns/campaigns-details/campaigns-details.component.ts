@@ -21,7 +21,8 @@ import {
     QuickLink,
     referralInvitationURLByCountryCode,
     ShowCreative,
-    SiteService, SubId, SubIdGroup
+    SiteService, SubId, SubIdGroup,
+    ReferralService
 } from '../../../../shared';
 import { TutorialContainingPageBaseComponent } from '../../../tutorial-containing-page-base';
 import { NgNavigatorShareService } from 'ng-navigator-share';
@@ -64,6 +65,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     applyingCampaignIds: number[] = [];
     alertCopiedLink: boolean;
+    alertFailCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
     tutorialApplyCampaignDonePopupConfiguration = new PopupConfiguration();
     tutorialAffiliatedDonePopupConfiguration = new PopupConfiguration();
@@ -90,7 +92,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                  protected router: Router,
                  protected localStorageService: LocalStorageService,
                  protected publisherAccountService: PublisherAccountService,
-                 protected countryService: CountryService) {
+                 protected countryService: CountryService,
+                 protected referralService: ReferralService) {
         super( localStorageService );
         if ( this.localStorageService.getStringItem( isSiteChange ) ) {
             this.localStorageService.removeItem( isSiteChange );
@@ -178,6 +181,16 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     onCopyLink( isCopied: boolean ) {
         if ( isCopied ) {
             this.alertCopiedLink = !this.alertCopiedLink;
+        }
+    }
+
+    onCopyReferralLink( isCopied: boolean ) {
+        if ( isCopied ) {
+            this.referralService.upsertReferral().subscribe( () => {
+                this.alertCopiedLink = !this.alertCopiedLink;
+            }, error => {
+                this.alertFailCopiedLink = !this.alertFailCopiedLink;
+            } );
         }
     }
 
