@@ -261,8 +261,4 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             this.aes256SingleSignOnKey,
             this.aes256SingleSignOnIV ) );
     }
-
-    toggleDropdown( event ) {
-        console.log( event.target );
-    }
 }
