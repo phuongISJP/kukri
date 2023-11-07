@@ -1406,3 +1406,19 @@ code {
 .google-visualization-table-tr-head {
     background-color: #ffffff!important;
 }
+
+.sort-ascending .google-visualization-table-sortind:after {
+    content: '' !important;
+    background-image: url("/assets/images/icons/arrow_upward.svg");
+}
+
+.google-visualization-table-sortind:after {
+    content: '' !important;
+    background-image: url("/assets/images/icons/arrow_downward.svg");
+    background-size: 14px 14px;
+    display: inline-flex;
+    background-position-y: 2px;
+    width: 14px;
+    height: 14px;
+    top: 0;
+}
