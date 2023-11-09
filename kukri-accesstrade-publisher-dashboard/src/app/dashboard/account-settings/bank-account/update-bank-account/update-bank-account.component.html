@@ -93,7 +93,7 @@
                 </div>
                 <div class="form-group">
                     <div class="col-md-6 control-label">
-                        <button class="btn btn-danger" type="button" [routerLink]="['/dashboard/account-settings/bank-account/show']">{{"Cancel" | translate}}</button>
+                        <button class="btn btn-default" type="button" [routerLink]="['/dashboard/account-settings/bank-account/show']">{{"Cancel" | translate}}</button>
                         <button class="btn btn-primary ml5" type="submit" [disabled]="!selectedBank.value || branchName.errors || accountHolderName.errors || accountNumber.errors || (isOtherBank && bankName.errors) || !selectedCurrency.value || zipCode.errors || address.errors">{{"Update" | translate}}</button>
                     </div>
                 </div>
