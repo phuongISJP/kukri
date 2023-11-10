@@ -152,12 +152,4 @@ ul li a:hover {
   .col-campaign-type, .col-campaign-application {
     float: left;
   }
-
-  .col-campaign-type {
-    width: 12%;
-  }
-
-  .col-campaign-application {
-    width: 20%;
-  }
 }
