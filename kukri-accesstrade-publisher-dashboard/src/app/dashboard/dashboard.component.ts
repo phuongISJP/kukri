@@ -26,7 +26,8 @@ import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-
 
 @Component( {
     selector: 'body',
-    templateUrl: 'dashboard.component.html'
+    templateUrl: 'dashboard.component.html',
+    styleUrls: ['dashboard.component.scss']
 })
 
 export class DashboardComponent extends TutorialContainingPageBaseComponent {

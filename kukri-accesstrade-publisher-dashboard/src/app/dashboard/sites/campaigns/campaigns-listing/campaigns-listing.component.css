@@ -64,7 +64,7 @@ ul li a:hover {
 .campaign-block {
     padding: 10px;
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
-    border-radius: 2px;
+    border-radius: 10px;
     max-width: 100%;
     max-height: 100%;
 }
@@ -173,25 +173,28 @@ ul li a:hover {
     top:55px;
     width: 100%;
     position: fixed;
-    z-index: 1;
+    z-index: 999;
     left: 222px;
+    background: #fff;
+    border-bottom: 1px solid #EEEEEE;
 }
 .scroll-tab-to-top-msg {
     top:101px;
     width: 100%;
     position: fixed;
-    z-index: 1;
-    border-bottom: 1px solid #EEEEEE;
+    z-index: 999;
+    border-top: 1px solid #EEEEEE;
     height: 60px;
     left: 222px;
     padding-left: 0px;
+    background: #fff;
 }
 
 .selector-to-top-msg {
     top: 160px;
     width: 100%;
     position: fixed;
-    z-index: 1;
+    z-index: 99999;
     border-bottom: 1px solid #EEEEEE;
     left: 222px;
     padding-left: 10px;

@@ -29,6 +29,7 @@
 @import "sections/settings.css";
 @import "sections/themes.css";
 @import "fonts.googleapis.css";
+@import "_variables.css";
 
 /* 
 	Import email styles.
@@ -53,3 +54,4 @@
 	Import material styles.
 */
 @import "material/material.css";
+@import "metropolis/metropolis-fonts.css";
