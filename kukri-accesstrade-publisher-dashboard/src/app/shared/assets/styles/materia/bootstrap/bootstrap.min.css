@@ -4469,7 +4469,7 @@ a.list-group-item-danger.active:focus {
   margin-bottom: 21px;
   background-color: #ffffff;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: 10px;
   -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
 }
@@ -4502,8 +4502,8 @@ a.list-group-item-danger.active:focus {
   padding: 8px 22px;
   background-color: #f7f9fa;
   border-top: 1px solid #f7f7f7;
-  border-bottom-right-radius: 1px;
-  border-bottom-left-radius: 1px;
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 10px;
 }
 .panel > .list-group,
 .panel > .panel-collapse > .list-group {

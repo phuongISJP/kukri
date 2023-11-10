@@ -128,12 +128,18 @@
 .ui-select-multiple.ui-select-bootstrap input.ui-select-search {
   background-color: transparent !important;
   /* To prevent double background when disabled */
-  border: none;
+  border: 1px solid #e7e7e7;
   outline: none;
   height: 1.666666em;
   width: 100%;
   cursor: text;
+  padding: 8px 12px;
 }
+
+input.ui-select-search:focus {
+  border: 1px solid #0a308b!important;
+}
+
 .ui-select-multiple.ui-select-bootstrap {
   overflow: visible;
 }
