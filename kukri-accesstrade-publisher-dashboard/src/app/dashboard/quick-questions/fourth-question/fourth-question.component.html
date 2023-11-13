@@ -16,7 +16,7 @@
             <single-selector name="leadGeneration" [hasChildren]="hasLeadGenerationChildren" [selectedItem]="selectedLeadGeneration" [itemGroups]="leadGenerationGroups" (onItemChanged)="onLeadGenerationChanged($event)"></single-selector>
           </div>
           <div class="clearfix">
-            <button type="button" class="btn btn-success w100 mt5"
+            <button type="button" class="btn btn-primary w100 mt5"
               (click)="finish()"
               [disabled]="selectedLeadGeneration.value == 0">{{"Finish" | translate}}</button>
           </div>

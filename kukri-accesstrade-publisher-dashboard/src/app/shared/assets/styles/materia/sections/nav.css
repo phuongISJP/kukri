@@ -45,18 +45,18 @@
   }
 }
 .main-container .nav-wrap .nav-head {
-  height: 55px;
-  display: table;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  width: 65px;
   position: fixed;
-  padding-left: 22px;
   z-index: 1000;
   -webkit-transition: 0.25s ease-in;
   -o-transition: 0.25s ease-in;
   transition: 0.25s ease-in;
-  background: #303F9F;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  background: #FFF;
+  border-bottom: 1px solid #eee;
 }
 .main-container .nav-wrap .nav-head .site-logo {
   color: #fff;

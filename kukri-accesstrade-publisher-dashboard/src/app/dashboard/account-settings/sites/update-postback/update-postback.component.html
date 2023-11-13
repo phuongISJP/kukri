@@ -259,7 +259,7 @@
                     </div>
                 </div>
                 <div class="action-button">
-                    <button type="button" class="btn btn-danger"
+                    <button type="button" class="btn btn-default"
                             [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">{{"Cancel" | translate}}</button>
                     <button type="submit" class="btn btn-success ml5"
                             [disabled]="editPostbackForm.invalid || JSON.stringify(this.postbackParametersControl.value) !== JSON.stringify(this.tempParameters)">{{"Update" | translate}}</button>

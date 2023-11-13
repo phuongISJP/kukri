@@ -1,4 +1,4 @@
-<form *ngIf="newCustomCreative" role="form" class="col-xs-12 form-horizontal ng-pristine ng-valid bg-white">
+<form *ngIf="newCustomCreative" role="form" class="col-xs-12 form-horizontal ng-pristine ng-valid bg-white border-radius-10">
   <ng-template [ngIf]="alertAcceptedUrlFormat">
     <div class="format-danger">{{"Landing URL is not in accepted URL formats" | translate}}. <a href="javascript:;"
         (click)="openFormatIsNotAcceptedUrl();"> {{ "Details" | translate}}</a></div>
@@ -203,7 +203,7 @@
         <div class="col-xs-12">
           <div class="common-button-area" [class.pt-20]="showOptions">
             <div *ngIf="showOptions" class="col-xs-6 d-inline-xs">
-              <button class="btn btn-block btn-light btn-clear-sub-id btn-overflow" type="button"
+              <button class="btn btn-block btn-default btn-clear-sub-id btn-overflow" type="button"
                 [disabled]="isSelectedSubIdTabEmpty()" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>
             </div>
             <div class="d-inline-xs" [class.col-xs-12]="!showOptions" [class.col-xs-6]="showOptions">
@@ -229,7 +229,7 @@
         <div class="col-md-6">
           <div class="common-button-area">
             <div class="col-md-6 d-inline-xs">
-              <button *ngIf="showOptions" class="btn btn-block btn-light btn-clear-sub-id btn-overflow" type="button"
+              <button *ngIf="showOptions" class="btn btn-block btn-default btn-clear-sub-id btn-overflow" type="button"
                 [disabled]="isSelectedSubIdTabEmpty()" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>
             </div>
             <div class="col-md-6 d-inline-xs">

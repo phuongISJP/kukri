@@ -121,6 +121,10 @@
   padding-right: 0 !important;
 }
 
+.pdr10 {
+  padding-right: 10px !important;
+}
+
 .pdr15 {
   padding-right: 15px !important;
 }
@@ -131,6 +135,9 @@
 
 .pdl0 {
   padding-left: 0 !important;
+}
+.pdl10 {
+  padding-left: 10px;
 }
 .pdl20 {
   padding-left: 20px;
@@ -222,6 +229,9 @@
 .w10 {
   width: 10%;
 }
+.w15 {
+  width: 18%;
+}
 .w5 {
   width: 5%;
 }
@@ -260,21 +270,44 @@
   position: absolute !important;
 }
 
-.border-radius-10 {
-  border-radius: 10px !important;
+.border-radius-20 {
+  border-radius: 20px !important;
+}
+
+.remove-border-radius-top {
+  border-top-left-radius: 0!important;
+  border-top-right-radius: 0!important;
+}
+
+.remove-border-radius-bottom {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.border-radius-20 {
+  border-radius: 20px;
+}
+
+.flex-wrap {
+  flex-wrap: wrap!important;
+}
+
+.none-radius {
+  border-radius: 0 !important;
 }
 
 .border-radius-10-top {
   border-radius: 10px 10px 0 0 !important;
 }
 
+.border-radius-10 {
+  border-radius: 10px !important;
+}
+
 .border-radius-10-bottom {
   border-radius: 0 0 10px 10px !important;
 }
 
-.border-radius-20 {
-  border-radius: 20px !important;
-}
 
 .no-box-shadow {
   box-shadow: none!important;

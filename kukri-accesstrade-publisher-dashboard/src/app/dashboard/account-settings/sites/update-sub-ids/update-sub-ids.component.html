@@ -94,9 +94,9 @@
                      class="alert alert-danger">{{"Failed to update Sub IDs." | translate}} {{"Please try again." | translate}}</div>
                 <div class="form-group">
                     <div class="col-md-8 col-xs-12 control-label">
-                        <button type="button" class="btn btn-danger"
+                        <button type="button" class="btn btn-default"
                                 [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', siteId]">{{"Cancel" | translate}}</button>
-                        <button type="submit" class="btn btn-success ml5"
+                        <button type="submit" class="btn btn-primary ml5"
                                 [disabled]="isEditing() || editTrackingUrlForm.invalid">{{"Update" | translate}}</button>
                     </div>
                 </div>

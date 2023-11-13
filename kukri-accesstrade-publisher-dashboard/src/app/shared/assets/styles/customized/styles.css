@@ -575,9 +575,7 @@ div.panel div.panel-default {
   white-space: pre-wrap;
   font-size: 14px;
 }
-.main-container .nav-wrap.nav-expand .nav-head {
-  padding-left: 55px;
-}
+
 .hide-element {
   display: none;
 }
@@ -871,7 +869,7 @@ p .pr5 {
 
 .logo-image {
     width: 141px;
-    height: 52.5px;
+    height: auto;
 }
 
 .th-success-activated-banner {
@@ -957,15 +955,7 @@ p .pr5 {
   left: 50%;
   transform: translate(-50%, -50%);
 }
-/* .ui-select-custom {
-  padding-left: 2px!important;
-  font-weight: 600;
-}
-.ui-select-custom :before {
-  left: .4rem;
-  content: '笨�';
-  font-weight: 600;
-} */
+
 .ui-select-bootstrap .ui-select-choices-row > a{
   display: flex!important;
 }
@@ -1422,3 +1412,4 @@ code {
     height: 14px;
     top: 0;
 }
+

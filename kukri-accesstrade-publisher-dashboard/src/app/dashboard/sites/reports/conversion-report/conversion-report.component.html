@@ -1,6 +1,6 @@
 <ng-container *ngIf="conversionSummary">
     <div class="col-md-12">
-        <div class="first-panel">
+        <div class="first-panel border-radius-10-top">
             <div class="col-md-6 panel-heading">
                 <h4 class="mb5 left">{{"Conversion Report" | translate}}</h4>
             </div>
@@ -19,12 +19,12 @@
         </div>
     </div>
     <div class="col-md-12">
-        <div class="dash-head mb10">
+        <div class="dash-head mb10 border-radius-10-bottom">
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="search-area">
                     <div>
-                        <button class="btn w100-xs download-all mg10 m-xs-5" type="button" (click)="downloadReport()">{{"Download" | translate}}</button>
-                        <button class="btn btn-success w100-xs mg10 m-xs-5" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
+                        <button class="btn btn-default w100-xs download-all mg10 m-xs-5" type="button" (click)="downloadReport()">{{"Download" | translate}}</button>
+                        <button class="btn btn-primary w100-xs mg10 m-xs-5" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
                     </div>
                     <div class="row search-option">
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
@@ -51,12 +51,12 @@
         </div>
     </div>
     <div class="col-md-12">
-        <div class="mb10 conversion-reward">
-            <div class="col-md-6 conversion-area">
+        <div class="mb10 row d-flex gap10">
+            <div class="col-md-6 col-xs-12 panel conversion-area">
                 <p class="text-left number-conversions"><strong>{{totalConversionsCount}}</strong></p>
                 {{"Conversions" | translate}}
             </div>
-            <div class="col-md-6 reward-area">
+            <div class="col-md-6 col-xs-12 panel reward-area">
                 <p class="text-left reward-last-month"><strong>{{totalReward | thousandsSeparator}}</strong></p>
                 {{"Reward" | translate}} ({{ conversionSummary.currencyCode}})
             </div>
