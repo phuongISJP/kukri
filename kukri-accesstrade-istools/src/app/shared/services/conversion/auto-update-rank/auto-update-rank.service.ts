@@ -88,7 +88,7 @@ export class AutoUpdateRankService {
             zoneId
         );
         return this.apiService.postDataAndGetResponseStatus(
-            `/v1/staff/conversion/automatic-update-rank-settings`,
+            `/v1/staff/conversion/create-automatic-update-rank-settings`,
             payload
         );
     }
@@ -102,7 +102,7 @@ export class AutoUpdateRankService {
         payload: AutoUpdateConversionRankUpdatePayload
     ): Observable<any> {
         return this.apiService.putDataAndExtractData(
-            `/v1/staff/conversion/automatic-update-rank-settings`,
+            `/v1/staff/conversion/update-automatic-update-rank-settings`,
             payload
         );
     }

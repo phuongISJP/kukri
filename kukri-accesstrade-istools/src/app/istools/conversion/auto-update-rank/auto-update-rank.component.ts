@@ -18,7 +18,7 @@ import {
     calculationType,
     AutoUpdateConversionRankSettingDetails,
     ResponseStatusCodes,
-    AutoUpdateRankService, ConversionRankHistories, maxThreeMonthsPeriod
+    AutoUpdateRankService, ConversionRankHistories, maxThreeMonthsPeriod, Permissions
 } from '../../../shared';
 import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {BaseUpdateComponent} from '../base-update.component';
@@ -31,6 +31,7 @@ import {
 import {UpdateRankSettingComponent} from './update-rank-setting/update-rank-setting.component';
 import {RankHistoryComponent} from './rank-history/rank-history.component';
 import {take} from 'rxjs/operators';
+import {forkJoin} from 'rxjs';
 
 @Component({
     selector: 'app-auto-update-rank',
@@ -50,6 +51,9 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     isEmptyData = false;
     changedStatusItem: ConversionRank;
     isShowCalculateConfirmPopup = false;
+    hasPermissionOfSearch = false;
+    hasPermissionOfCalculate = false;
+    hasPermissionOfCreate = false;
 
     constructor(
         protected campaignService: CampaignService,
@@ -96,6 +100,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
                 this.campaignIdsControl.setErrors({maxLines: true});
             }
         });
+        this.setPermissions();
     }
 
     initConditions(): void {
@@ -389,5 +394,20 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         } else {
             this.isShowCalculateConfirmPopup = false;
         }
+    }
+
+    setPermissions() {
+        this.isLoading = true;
+        forkJoin([
+            this.permissionService.hasPermission(Permissions.searchConversionRankSettings),
+            this.permissionService.hasPermission(Permissions.createConversionRankSettings),
+            this.permissionService.hasPermission(Permissions.calculateConversionRankSettings)]).subscribe(
+            ([hasPermissionOfSearch, hasPermissionOfCreate, hasPermissionOfCalculate]) => {
+                this.hasPermissionOfSearch = hasPermissionOfSearch;
+                this.hasPermissionOfCreate = hasPermissionOfCreate;
+                this.hasPermissionOfCalculate = hasPermissionOfCalculate;
+                this.isLoading = false;
+            }
+        );
     }
 }

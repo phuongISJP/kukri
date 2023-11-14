@@ -200,6 +200,7 @@ describe('AutoUpdateRankComponent Test', () => {
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(underTest, 'initDateRangePicker').and.stub();
         spyOn(underTest, 'init').and.stub();
+        spyOn(underTest, 'setPermissions').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -215,6 +216,7 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(underTest.publisherIds).toEqual(mockProcessedValue);
         expect(underTest.campaignIds).toEqual(mockProcessedValue);
         expect(underTest.init).toHaveBeenCalled();
+        expect(underTest.setPermissions).toHaveBeenCalled();
     });
 
 
@@ -478,5 +480,25 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(mockAutoUpdateRankService.calculateRankSetting).not.toHaveBeenCalledTimes(1);
         expect(underTest.setInFormationPopupConfiguration).not.toHaveBeenCalledWith(autoUpdateRankPopup.requestCalculateTitle,
             autoUpdateRankPopup.requestCalculateMessage);
+    });
+
+    it('Method setPermissions SHOULD set permissions correctly WHEN called', () => {
+        // given
+        spyOn(mockPermissionService, 'hasPermission')
+            .withArgs('automatic_update_conversion_rank_setting:view').and.returnValue(of(true))
+            .withArgs('automatic_update_conversion_rank_setting:create').and.returnValue(of(true))
+            .withArgs('automatic_update_conversion_rank_setting:calculate').and.returnValue(of(true));
+
+        // when
+        underTest.setPermissions();
+
+        // then
+        expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:view');
+        expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:create');
+        expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:calculate');
+        expect(underTest.hasPermissionOfSearch).toBeTruthy();
+        expect(underTest.hasPermissionOfCreate).toBeTruthy();
+        expect(underTest.hasPermissionOfCalculate).toBeTruthy();
+        expect(underTest.isLoading).toBeFalsy();
     });
 });
