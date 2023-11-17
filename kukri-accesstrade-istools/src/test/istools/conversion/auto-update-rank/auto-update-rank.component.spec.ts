@@ -496,9 +496,9 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:view');
         expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:create');
         expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:calculate');
-        expect(underTest.hasPermissionOfSearch).toBeTruthy();
-        expect(underTest.hasPermissionOfCreate).toBeTruthy();
-        expect(underTest.hasPermissionOfCalculate).toBeTruthy();
+        expect(underTest.hasViewPermission).toBeTruthy();
+        expect(underTest.hasCreatePermission).toBeTruthy();
+        expect(underTest.hasCalculatePermission).toBeTruthy();
         expect(underTest.isLoading).toBeFalsy();
     });
 });

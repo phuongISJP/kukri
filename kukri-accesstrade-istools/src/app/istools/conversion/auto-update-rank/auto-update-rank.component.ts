@@ -51,9 +51,9 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     isEmptyData = false;
     changedStatusItem: ConversionRank;
     isShowCalculateConfirmPopup = false;
-    hasPermissionOfSearch = false;
-    hasPermissionOfCalculate = false;
-    hasPermissionOfCreate = false;
+    hasViewPermission = false;
+    hasCalculatePermission = false;
+    hasCreatePermission = false;
 
     constructor(
         protected campaignService: CampaignService,
@@ -399,13 +399,13 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     setPermissions() {
         this.isLoading = true;
         forkJoin([
-            this.permissionService.hasPermission(Permissions.searchConversionRankSettings),
+            this.permissionService.hasPermission(Permissions.viewConversionRankSettings),
             this.permissionService.hasPermission(Permissions.createConversionRankSettings),
             this.permissionService.hasPermission(Permissions.calculateConversionRankSettings)]).subscribe(
             ([hasPermissionOfSearch, hasPermissionOfCreate, hasPermissionOfCalculate]) => {
-                this.hasPermissionOfSearch = hasPermissionOfSearch;
-                this.hasPermissionOfCreate = hasPermissionOfCreate;
-                this.hasPermissionOfCalculate = hasPermissionOfCalculate;
+                this.hasViewPermission = hasPermissionOfSearch;
+                this.hasCreatePermission = hasPermissionOfCreate;
+                this.hasCalculatePermission = hasPermissionOfCalculate;
                 this.isLoading = false;
             }
         );

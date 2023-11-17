@@ -240,7 +240,7 @@ describe('AutoUpdateRankService Test', () => {
     it('Method updateConversionRankSettings SHOULD return correct data WHEN called', () => {
         // Given
         const expected = 200;
-        const url = '/v1/staff/conversion/update-automatic-update-rank-settings';
+        const url = '/v1/staff/conversion/automatic-update-rank-settings/update';
         const id = '649e3edb97ad34440d706201';
         const rankSettings: RankSetting[] = [{greaterThanEqual: 0, lessThan: 3, rank: 5}];
         const payload: AutoUpdateConversionRankUpdatePayload =

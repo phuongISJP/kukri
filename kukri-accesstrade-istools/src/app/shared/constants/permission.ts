@@ -14,7 +14,7 @@ export module Permissions {
     export const rejectedToPendingOrApproved: string = "developer:rejected_to_pending_or_approved";
     export const pendingToApprovedOrRejected: string = "action_approval:mass_action_approve_csv";
     export const viewBonusReport: string = "report:view_bonus_report";
-    export const searchConversionRankSettings: string = "automatic_update_conversion_rank_setting:view";
+    export const viewConversionRankSettings: string = "automatic_update_conversion_rank_setting:view";
     export const createConversionRankSettings: string = "automatic_update_conversion_rank_setting:create";
     export const calculateConversionRankSettings: string = "automatic_update_conversion_rank_setting:calculate";
 }
