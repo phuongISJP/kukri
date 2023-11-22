@@ -1397,6 +1397,12 @@ code {
     background-color: #ffffff!important;
 }
 
+.google-visualization-table-tr-head th,
+.google-visualization-table-tr-even td,
+.google-visualization-table-tr-odd td {
+    padding: 12px 8px!important;
+}
+
 .sort-ascending .google-visualization-table-sortind:after {
     content: '' !important;
     background-image: url("/assets/images/icons/arrow_upward.svg");
