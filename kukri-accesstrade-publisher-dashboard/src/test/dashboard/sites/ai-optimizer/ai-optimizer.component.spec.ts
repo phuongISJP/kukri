@@ -10,7 +10,7 @@ import { periodFrom, periodTo } from 'src/app/shared/constants/ai-optimizer/ai-o
 
 class MockCampaignService {
 
-    listAffiliatedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
+    listRunningAffiliatedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
         return null;
     }
 }
@@ -156,14 +156,14 @@ describe( 'AiOptimizerComponent Test', () => {
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         underTest.conditions = new AiOptimizerConditions( '', '' );
         const currentSiteId: number = 2;
-        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        spyOn( mockCampaignService, 'listRunningAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( of( currentSiteId ) );
 
         // when
         underTest.loadCampaigns();
 
         // then
-        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( mockCampaignService.listRunningAffiliatedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
     } );

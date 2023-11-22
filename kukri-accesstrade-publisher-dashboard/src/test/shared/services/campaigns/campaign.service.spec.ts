@@ -53,6 +53,40 @@ describe( 'CampaignService Test', () => {
             }
     ));
 
+    it( 'Method listAffiliatedCampaignsName SHOULD call correct API request and return correct data WHEN called', () => {
+        // given
+        const siteId = 1;
+        const expected: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        const url: string = '/v1/publishers/me/campaigns/affiliated/names?siteId=1';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.listAffiliatedCampaignsName(siteId);
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+    });
+
+    it( 'Method listRunningAffiliatedCampaignsName SHOULD call correct API request and return correct data WHEN called', () => {
+        // given
+        const siteId = 1;
+        const expected: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        const url: string = '/v1/publishers/me/campaigns/running-affiliated/names?siteId=1';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.listRunningAffiliatedCampaignsName(siteId);
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+    });
+
     it( 'Method listRunningCampaignsName SHOULD call correct API request and return correct data WHEN called', () => {
         // given
         const expected: ItemGroup[] = [new ItemGroup( 'test', 1 )];
