@@ -1,8 +1,12 @@
 <div class="page page-dashboard ng-scope">
-    <div class="mb20" style="font-weight: 500; font-size: 10px; line-height: 20px; text-transform: uppercase;"><span>{{"home" |translate}} </span> <span class="ion-android-arrow-forward"> </span><span class="text-primary"> {{"Payments" |translate}}</span></div>
+    <div class="mb20" style="font-weight: 500; font-size: 10px; line-height: 20px; text-transform: uppercase;">
+        <span>{{"home" |translate}} </span> <span class="ion-android-arrow-forward"> </span><span
+            class="text-primary"> {{"Payments" |translate}}</span></div>
     <div class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
         <div *ngIf="shouldShowUpdateBankAccountAlert" class="alert-bank-account">
-            <span style="color:#785F33; font-size: 12px;">{{"Fill in your bank account details to ensure prompt payments" | translate}} <a [routerLink]="['/dashboard/account-settings/bank-account/edit']" class="text-bold" style="text-decoration: underline; color:#806839">{{"Update details" | translate}}</a>
+            <span style="color:#785F33; font-size: 12px;">{{"Fill in your bank account details to ensure prompt payments" | translate}}
+                <a [routerLink]="['/dashboard/account-settings/bank-account/edit']" class="text-bold"
+                   style="text-decoration: underline; color:#806839">{{"Update details" | translate}}</a>
             </span>
             <button type="button" class="close" data-target="#alert-bank-account" data-dismiss="alert">
                 <span class="ion-android-close"></span>
@@ -17,25 +21,40 @@
                 </div>
                 <div class="summary">
                     <div class=" bdright available-payments summary-withdraw">
-                        <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Lifetime Total Paid Reward" | translate}} ({{publisherCurrency}}) <i class="question-mark" data-toggle="tooltip" title="{{'Total reward has been approved and paid' | translate}}"></i></span>
-                    <div><span *ngIf="paymentSummary" class="text-primary" style="font-size: 14px;">{{paymentSummary.availableWithdraw | thousandsSeparator}}</span></div>
+                        <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Lifetime Total Paid Reward" | translate}}
+                            ({{publisherCurrency}})
+                            <span atTooltip="{{'Total reward has been approved and paid' | translate}}"
+                                  tooltipPlacement="up">
+                                <i class="question-mark"></i>
+                                    </span>
+                        </span>
+                        <div><span *ngIf="paymentSummary" class="text-primary"
+                                   style="font-size: 14px;">{{paymentSummary.availableWithdraw | thousandsSeparator}}</span>
+                        </div>
                     </div>
                     <div class=" summary-minimum">
                         <div>
-                            <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}})
-                                <i class="question-mark" data-toggle="tooltip"
-                                   title="{{minimumPaymentTooltip | translate : {
+                            <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}}
+                                ({{publisherCurrency}})
+                                    <span atTooltip="{{minimumPaymentTooltip | translate : {
                                    minimumInternalPayment : paymentMinimumAmount | thousandsSeparator,
-                                   minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}"></i></span>
+                                   minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}"
+                                          tooltipPlacement="{{window.innerWidth < 768 ? 'up': 'left'}}">
+                                <i class="question-mark"></i>
+                                    </span>
+                            </span>
                             <div>
                                 <div class="inline-process minimum-progress">
-                                    <div class="text-primary" style="font-size: 14px;"  *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
+                                    <div class="text-primary" style="font-size: 14px;"
+                                         *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
                                     <div class="progress mb0">
-                                        <div class="progress-bar progress-bar-success"  [ngClass]="getProgressBarClass()"
-                                            role="progressbar" [style.width.%]="getProgress()" aria-valuenow="getProgress()" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar progress-bar-success" [ngClass]="getProgressBarClass()"
+                                             role="progressbar" [style.width.%]="getProgress()"
+                                             aria-valuenow="getProgress()" aria-valuemin="0" aria-valuemax="100">
                                         </div>
                                     </div>
-                                    <div class="text-primary" style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>
+                                    <div class="text-primary"
+                                         style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>
                                 </div>
                             </div>
                         </div>
@@ -45,60 +64,67 @@
         </div>
         <div class="panel-body">
             <div class="clearfix">
-            <div>
-                <h6 ><span style="font-weight: 700;">{{"PROCESS STAGES" | translate}}</span><span> ({{publisherCurrency}})</span></h6>
-                <div class="process-stage inline-process scrollx-hide-scrollbar" *ngIf="paymentSummary && paymentProcessSummary">
-                    <ul>
-                        <li class="text-primary sum-amount"><a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_APPROVED, paymentSummary.rewardApproved)">{{paymentSummary.rewardApproved | thousandsSeparator}}</a></li>
-                        <li>
-                            <div class="separator">
-                                <div class="line"></div>
-                                <div class="dot"></div>
-                                <div class="line"></div>
-                            </div>
-                        </li>
-                        <li class="title-item">{{paymentProcessType.REWARD_APPROVED | translate}}
-                            <i class="question-mark" data-toggle="tooltip"
-                               title="{{'Reward that has been approved after conversion validation.' | translate}}"></i>
-                        </li>
-                    </ul>
-                    <ul>
-                        <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT, paymentSummary.rewardProcessedPayment)">{{paymentSummary.rewardProcessedPayment | thousandsSeparator}}</a>
-                        </li>
-                        <li>
-                            <div class="separator">
-                                <div class="line"></div>
-                                <div class="dot"></div>
-                                <div class="line"></div>
-                            </div>
-                        </li>
-                        <li class="title-item">{{paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT | translate}}
-                            <i class="question-mark" data-toggle="tooltip"
-                               title="{{'Amount that will be paid in this month.' | translate}}"></i>
-                        </li>
-                    </ul>
-                    <ul>
-                        <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_TO_BE_PAID, paymentSummary.rewardToBePaid)">{{paymentSummary.rewardToBePaid | thousandsSeparator}}</a>
-                        </li>
-                        <li>
-                            <div class="separator">
-                                <div class="line"></div>
-                                <div class="dot"></div>
-                                <div class="line"></div>
-                            </div>
-                        </li>
-                        <li class="title-item">{{paymentProcessType.REWARD_TO_BE_PAID | translate}}
-                            <i class="question-mark" data-toggle="tooltip"
-                               title="{{'Amount will be paid on the following month payment cycle.' | translate}}"></i>
-                        </li>
-                    </ul>
+                <div>
+                    <h6><span
+                            style="font-weight: 700;">{{"PROCESS STAGES" | translate}}</span><span> ({{publisherCurrency}}
+                        )</span></h6>
+                    <div class="process-stage inline-process scrollx-hide-scrollbar"
+                         *ngIf="paymentSummary && paymentProcessSummary">
+                        <ul>
+                            <li class="text-primary sum-amount"><a href="javascript:void(0);"
+                                                                   (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_APPROVED, paymentSummary.rewardApproved)">{{paymentSummary.rewardApproved | thousandsSeparator}}</a>
+                            </li>
+                            <li>
+                                <div class="separator">
+                                    <div class="line"></div>
+                                    <div class="dot"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </li>
+                            <li class="title-item">{{paymentProcessType.REWARD_APPROVED | translate}}
+                                <span atTooltip="{{'Reward that has been approved after conversion validation.' | translate}}" tooltipPlacement="up">
+                                <i class="question-mark"></i>
+                            </span>
+                            </li>
+                        </ul>
+                        <ul>
+                            <li class="text-primary sum-amount">
+                                <a href="javascript:void(0);"
+                                   (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT, paymentSummary.rewardProcessedPayment)">{{paymentSummary.rewardProcessedPayment | thousandsSeparator}}</a>
+                            </li>
+                            <li>
+                                <div class="separator">
+                                    <div class="line"></div>
+                                    <div class="dot"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </li>
+                            <li class="title-item">{{paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT | translate}}
+                                <span atTooltip="{{'Amount that will be paid in this month.' | translate}}" tooltipPlacement="up">
+                                    <i class="question-mark"></i>
+                                </span>
+                            </li>
+                        </ul>
+                        <ul>
+                            <li class="text-primary sum-amount">
+                                <a href="javascript:void(0);"
+                                   (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_TO_BE_PAID, paymentSummary.rewardToBePaid)">{{paymentSummary.rewardToBePaid | thousandsSeparator}}</a>
+                            </li>
+                            <li>
+                                <div class="separator">
+                                    <div class="line"></div>
+                                    <div class="dot"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </li>
+                            <li class="title-item">{{paymentProcessType.REWARD_TO_BE_PAID | translate}}
+                                <span atTooltip="{{'Amount will be paid on the following month payment cycle.' | translate}}" tooltipPlacement="up">
+                                <i class="question-mark"></i>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
             </div>
         </div>
     </div>
@@ -107,65 +133,76 @@
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="row form-group">
                     <div class="col-md-5">
-                        <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
+                        <input daterangepicker name="monthRangePicker" class="form-control"
+                               [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range"
+                               (selected)="onMonthRangeSelected($event)"/>
                     </div>
                     <div class="col-md-1"></div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" name="invoiceNumber" [(ngModel)]="invoiceNumber" placeholder="{{'Invoice Number' | translate}}">
+                        <input type="text" class="form-control" name="invoiceNumber" [(ngModel)]="invoiceNumber"
+                               placeholder="{{'Invoice Number' | translate}}">
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-success w100-xs search-button right" type="button" (click)="searchPayments()">{{"Show Report" | translate}}</button>
+                        <button class="btn btn-success w100-xs search-button right" type="button"
+                                (click)="searchPayments()">{{"Show Report" | translate}}</button>
                     </div>
                 </div>
             </form>
         </div>
         <div class="panel-body">
             <div>
-                <button class="csv-download-button btn-sm" [disabled]="!isDownloadAllow" (click)="download()"><i class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
+                <button class="csv-download-button btn-sm" [disabled]="!isDownloadAllow" (click)="download()"><i
+                        class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
             </div>
             <br/>
             <div class="scrollx-hide-scrollbar">
-                <table class="table table-striped"  style="white-space: nowrap;">
+                <table class="table table-striped" style="white-space: nowrap;">
                     <thead>
-                        <tr>
-                            <th class="text-center">
-                                <div class="ui-checkbox ui-checkbox-success">
-                                    <label class="ui-checkbox-inline">
-                                        <input [checked]="isChecked" [disabled]="payments?.length == 0" type="checkbox" (change)="checkUncheckAll($event)">
-                                        <span></span>
-                                    </label>
-                                </div>
-                            </th>
-                            <th class="text-left">{{"Invoice Number" | translate}}</th>
-                            <th class="text-right">{{"Approved Month" | translate}}</th>
-                            <th class="text-right">{{"Reward Approved" | translate}}</th>
-                            <th class="text-right">{{"VAT" | translate}}</th>
-                            <th class="text-right">{{"WHT" | translate}}</th>
-                            <th class="text-right">{{"Paid Amount" | translate}}</th>
-                            <th class="text-right">{{"Paid Date" | translate}}</th>
-                            <th class="text-right">{{"Conversion" | translate}}</th>
-                        </tr>
+                    <tr>
+                        <th class="text-center">
+                            <div class="ui-checkbox ui-checkbox-success">
+                                <label class="ui-checkbox-inline">
+                                    <input [checked]="isChecked" [disabled]="payments?.length == 0" type="checkbox"
+                                           (change)="checkUncheckAll($event)">
+                                    <span></span>
+                                </label>
+                            </div>
+                        </th>
+                        <th class="text-left">{{"Invoice Number" | translate}}</th>
+                        <th class="text-right">{{"Approved Month" | translate}}</th>
+                        <th class="text-right">{{"Reward Approved" | translate}}</th>
+                        <th class="text-right">{{"VAT" | translate}}</th>
+                        <th class="text-right">{{"WHT" | translate}}</th>
+                        <th class="text-right">{{"Paid Amount" | translate}}</th>
+                        <th class="text-right">{{"Paid Date" | translate}}</th>
+                        <th class="text-right">{{"Conversion" | translate}}</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let payment of payments">
-                            <td class="text-center">
-                                <div class="ui-checkbox ui-checkbox-success">
-                                    <label class="ui-checkbox-inline">
-                                        <input type="checkbox" [checked]="payment.isCheck"
-                                            (click)="toggleCheckItem(payment.invoiceNumber, $event)">
-                                        <span></span>
-                                    </label>
-                                </div>
-                            </td>
-                            <td align="left"><a href="javascript:void(0);" (click)="showPopupInvoiceDetails(payment.invoiceNumber)">{{payment.invoiceNumber}}</a></td>
-                            <td align="right">{{payment.rewardApprovedMonthPeriod | yearMonthPeriod: yearMonthPipeFormat}}</td>
-                            <td align="right">{{payment.totalAmount | thousandsSeparator}}</td>
-                            <td align="right">{{payment.vat | thousandsSeparator}}</td>
-                            <td align="right">{{payment.wht | thousandsSeparator}}</td>
-                            <td align="right">{{payment.paidAmount | thousandsSeparator}}</td>
-                            <td align="right">{{payment.paymentDate | date: datePipeDateFormat}}</td>
-                            <td align="right"><a [routerLink] ="['/dashboard/sites/reports/conversion']" [queryParams]="{invoiceId: payment.invoiceNumber}" target="_blank">{{"View report" | translate}} <i class="fa fa-external-link"></i></a></td>
-                        </tr>
+                    <tr *ngFor="let payment of payments">
+                        <td class="text-center">
+                            <div class="ui-checkbox ui-checkbox-success">
+                                <label class="ui-checkbox-inline">
+                                    <input type="checkbox" [checked]="payment.isCheck"
+                                           (click)="toggleCheckItem(payment.invoiceNumber, $event)">
+                                    <span></span>
+                                </label>
+                            </div>
+                        </td>
+                        <td align="left"><a href="javascript:void(0);"
+                                            (click)="showPopupInvoiceDetails(payment.invoiceNumber)">{{payment.invoiceNumber}}</a>
+                        </td>
+                        <td align="right">{{payment.rewardApprovedMonthPeriod | yearMonthPeriod: yearMonthPipeFormat}}</td>
+                        <td align="right">{{payment.totalAmount | thousandsSeparator}}</td>
+                        <td align="right">{{payment.vat | thousandsSeparator}}</td>
+                        <td align="right">{{payment.wht | thousandsSeparator}}</td>
+                        <td align="right">{{payment.paidAmount | thousandsSeparator}}</td>
+                        <td align="right">{{payment.paymentDate | date: datePipeDateFormat}}</td>
+                        <td align="right"><a [routerLink]="['/dashboard/sites/reports/conversion']"
+                                             [queryParams]="{invoiceId: payment.invoiceNumber}"
+                                             target="_blank">{{"View report" | translate}} <i
+                                class="fa fa-external-link"></i></a></td>
+                    </tr>
                     </tbody>
                     <tbody *ngIf="payments?.length == 0">
                     <tr>
@@ -177,9 +214,15 @@
         </div>
     </div>
 </div>
-<alert [alertClassName]="'download-alert'" class="" [alertSwitch]="isFailed" messages="{{'Failed to download invoice' | translate }}"></alert>
-<at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="resendActivationLinkEmail($event)" [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>
+<alert [alertClassName]="'download-alert'" class="" [alertSwitch]="isFailed"
+       messages="{{'Failed to download invoice' | translate }}"></alert>
+<at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration"
+                             (confirmPopup)="resendActivationLinkEmail($event)"
+                             [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>
 <loader [isLoaderVisible]="isLoading"></loader>
-<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest" messages = "{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
-<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isIncorrectEmail" messages = "{{'No account was found for this email address.' | translate}}"></alert>
-<alert [alertClassName]="'alert-success alert-center-top'" [alertSwitch]="isResendActivationLinkSuccess" messages = "{{'We have sent the activation link to your email address.' | translate}}"></alert>
+<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
+       messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
+<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isIncorrectEmail"
+       messages="{{'No account was found for this email address.' | translate}}"></alert>
+<alert [alertClassName]="'alert-success alert-center-top'" [alertSwitch]="isResendActivationLinkSuccess"
+       messages="{{'We have sent the activation link to your email address.' | translate}}"></alert>

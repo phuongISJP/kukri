@@ -2,34 +2,30 @@ import {Component, OnInit} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
+    BankAccount,
     BankAccountService,
     CountryService,
-    DateRangePickerService,
-    LocalizationService
-} from '../../shared/services';
-import {
-    BankAccount,
-    Payment,
-    PaymentProcessSummary,
-    PaymentSummary,
-    PopupConfiguration
-} from '../../shared/models';
-import {
     datePipeDateFormat,
+    DateRangePickerService,
+    EmailCountryCode,
+    LocalizationService,
     MIN_PAYMENT_TOOLTIP_ID,
     MIN_PAYMENT_TOOLTIP_MY,
     MIN_PAYMENT_TOOLTIP_SG,
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
+    MomentService,
     monthlyReportDefaultFromMonthsBefore,
+    Payment,
+    PaymentProcessSummary,
+    PaymentsService,
+    PaymentSummary,
+    PopupConfiguration,
+    PublisherAccountService,
     ResponseStatusCodes,
     supportPage,
     UserCurrencies,
-    yearMonthPipeFormat,
-    MomentService,
-    PaymentsService,
-    PublisherAccountService,
-    EmailCountryCode,
+    yearMonthPipeFormat
 } from '../../shared';
 
 import {MatDialog} from '@angular/material';
@@ -86,6 +82,7 @@ export class PaymentsComponent implements OnInit {
     minimumInternationalPayment: number;
     minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
     emailCountryCode: EmailCountryCode = new EmailCountryCode();
+    protected readonly window = window;
 
     constructor(
         private paymentsService: PaymentsService,
