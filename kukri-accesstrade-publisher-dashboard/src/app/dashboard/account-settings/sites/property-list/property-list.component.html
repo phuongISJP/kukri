@@ -14,7 +14,6 @@
                 <thead>
                 <tr role="row">
                     <th rowspan="1" colspan="1">{{"Property Name" | translate}}</th>
-                    <th rowspan="1" colspan="1">{{"Property Type" | translate}}</th>
                     <th rowspan="1" colspan="1">{{"Status" | translate}}</th>
                     <th rowspan="1" colspan="1">{{"Actions" | translate}}</th>
                 </tr>
@@ -23,9 +22,6 @@
                 <tr *ngFor="let site of sites" role="row">
                     <td colspan="1"><a href="javascript:;"
                                        [routerLink]="[PropertyTabPaths.details, site.id]">{{site.name}}</a>
-                    </td>
-                    <td colspan="1">
-                        {{site.type}}
                     </td>
                     <td colspan="1">
                         <div class="badge badge-success" *ngIf="site.status == propertyStatus.approved">
