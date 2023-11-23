@@ -270,24 +270,8 @@
   position: absolute !important;
 }
 
-.border-radius-10 {
-  border-radius: 10px !important;
-}
-
-.border-radius-10-top {
-  border-radius: 10px 10px 0 0 !important;
-}
-
-.border-radius-10-bottom {
-  border-radius: 0 0 10px 10px !important;
-}
-
 .border-radius-20 {
   border-radius: 20px !important;
-}
-
-.no-box-shadow {
-  box-shadow: none!important;
 }
 
 .remove-border-radius-top {
@@ -308,10 +292,6 @@
   flex-wrap: wrap!important;
 }
 
-.border-radius-10 {
-  border-radius: 10px !important;
-}
-
 .none-radius {
   border-radius: 0 !important;
 }
@@ -320,18 +300,19 @@
   border-radius: 10px 10px 0 0 !important;
 }
 
+.border-radius-10 {
+  border-radius: 10px !important;
+}
+
 .border-radius-10-bottom {
   border-radius: 0 0 10px 10px !important;
 }
 
-.border-radius-20 {
-  border-radius: 20px !important;
+
+.no-box-shadow {
+  box-shadow: none!important;
 }
 
 .border-color-grey {
   border: 1px solid #E7E7E7!important;
-}
-
-.no-box-shadow {
-  box-shadow: none!important;
 }
