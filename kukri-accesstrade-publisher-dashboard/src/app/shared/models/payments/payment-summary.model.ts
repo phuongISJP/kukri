@@ -1,6 +1,6 @@
 export class PaymentSummary {
     constructor(
-        public availableWithdraw: number,
+        public lifetimeTotalPaidReward: number,
         public availablePayment: number,
         public rewardApproved: number,
         public rewardProcessedPayment: number,
