@@ -185,6 +185,9 @@
   "Update": "Update",
   "Bank Passbook Photo": "Foto buku rekening bank",
   "Identity Card Photo": "Foto KTP",
+  "Do you want leave this page?": "Do you want leave this page?",
+  "Data you entered will be not saved": "Data you entered will be not saved",
+  "Leave": "Leave",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "Ubah Password",
@@ -270,6 +273,19 @@
   "__SHOW SITE__": "show-site.component.html",
   "Category": "Kategori",
   "Failed to show a site.": "Menampilkan site tidak berhasil",
+
+  "__ACCOUNT PROPERTIES__": "__ACCOUNT PROPERTIES__",
+  "Properties": "Sumber Traffic",
+  "New Property": "Sumber Traffic Baru",
+  "Property List": "Daftar Sumber Traffic",
+  "Property Name": "Nama Sumber Traffic",
+  "Property Type": "Tipe Sumber Traffic",
+  "Action": "Tindakan",
+  "Property is updated successfully": "Sumber Traffic berhasil diperbarui",
+  "New property is created successfully": "Sumber Traffic baru berhasil dibuat",
+  "Choose Property Type": "Pilih Tipe Sumber Traffic",
+  "Description here": "Deskripsi di sini",
+  "Choose Category": "Pilih Kategori",
 
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "Seting Sub ID",
@@ -403,7 +419,12 @@
   "MinimumPaymentToolTipSG{}": "Pembayaran minimum untuk Bank lokal Singapura adalah SGD {{minimumInternalPayment}}, Bank internasional adalah SGD {{minimumInternationalPayment}}",
   "MinimumPaymentToolTipTH{}": "Pembayaran minimum untuk Bank lokal Thailand adalah THB {{minimumInternalPayment}}, Bank internasional adalah THB {{minimumInternationalPayment}}",
   "MinimumPaymentToolTipID{}": "Pembayaran minimum untuk Bank lokal adalah IDR{{minimumInternalPayment}}, Bank internasional adalah USD {{minimumInternationalPayment}}",
-  
+
+  "MinimumPaymentToolTipMY{}": "Pembayaran minimum untuk Bank lokal Malaysia adalah MYR {{minimumInternalPayment}}, Bank internasional adalah MYR {{minimumInternationalPayment}}",
+  "MinimumPaymentToolTipSG{}": "Pembayaran minimum untuk Bank lokal Singapura adalah SGD {{minimumInternalPayment}}, Bank internasional adalah SGD {{minimumInternationalPayment}}",
+  "MinimumPaymentToolTipTH{}": "Pembayaran minimum untuk Bank lokal Thailand adalah THB {{minimumInternalPayment}}, Bank internasional adalah THB {{minimumInternationalPayment}}",
+  "MinimumPaymentToolTipID{}": "Pembayaran minimum untuk Bank lokal adalah IDR{{minimumInternalPayment}}, Bank internasional adalah USD {{minimumInternationalPayment}}",
+
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
   "Failed to show affiliated campaigns.": "Tampilan campaign afiliasi tidak berhasil",

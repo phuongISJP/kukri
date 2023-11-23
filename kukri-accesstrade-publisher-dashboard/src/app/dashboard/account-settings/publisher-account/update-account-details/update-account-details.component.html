@@ -1,242 +1,287 @@
-<div class="col-md-12">
-    <div class="panel mb20 table-responsive">
-        <div class="panel-heading">
-          <h4 class="mb5 left">{{"Profile" | translate}}</h4>
-        </div>
-        <div class="panel-body">
-          <hr>
-          <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to update the account." | translate}} {{"Please try again." | translate}}</div>
-          <form (ngSubmit)="individualSubmit()" *ngIf="isIndividual" class="form-horizontal ng-pristine ng-valid">
-            <div class="form-group">
-                <label class="col-md-2 control-label">{{"Last Name" | translate}}</label>
-                <div class="col-md-4">
-                    <input type="text" class="form-control" name="lastName" [(ngModel)]="individual.lastName">
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-2 control-label">{{"First Name" | translate}}</label>
-                <div class="col-md-4">
-                    <input type="text" class="form-control" name="firstName" [(ngModel)]="individual.firstName">
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-2 control-label">{{"Gender" | translate}}</label>
-                <div class="col-md-4">
-                    <single-selector name="gender" [selectedItem]="selectedGenderType" [itemGroups]="genderTypes4Selector" (onItemChanged)="onGenderChanged($event)" ></single-selector>
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-2 control-label">{{"Birthday" | translate}}</label>
-                <div class="col-md-4">
-                    <div class="input-group">
-                      <input daterangepicker name="datePicker" class="form-control" [options]="datePicker.options" [ngModel]="datePicker.date" (selected)="onDateSelected($event)" />
-                      <span class="input-group-btn">
-                        <button type="button" class="btn btn-default ion ion-calendar"
-                          tabindex="0" ></button>
-                      </span>
-                    </div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-2 control-label">{{"Zip Code" | translate}}</label>
-                <div class="col-md-4">
-                    <input type="text" class="form-control" name="zipCode" [(ngModel)]="individual.zipCode">
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-2 control-label">{{"Province" | translate}}</label>
-                <div class="col-md-4">
-                    <input type="text" class="form-control" name="province" [(ngModel)]="individual.province">
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-2 control-label">{{"City" | translate}}</label>
-                <div class="col-md-4">
-                     <input type="text" class="form-control" name="city" [(ngModel)]="individual.city">
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-2 control-label">{{"Address" | translate}}</label>
-                <div class="col-md-4">
-                     <input type="text" class="form-control" name="address" [(ngModel)]="individual.address">
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-2 control-label">{{"Email" | translate}}</label>
-                <div class="col-md-4">
-                     <input type="email" class="form-control" name="email" [(ngModel)]="individual.email" readonly>
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-2 control-label">{{"Phone Number" | translate}}</label>
-                <div class="col-md-4">
-                     <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="individual.phoneNumber">
-                </div>
-            </div>
-            <div class="form-group" *ngIf="env.isIdCardEnabled">
-                <label class="col-md-2 control-label">{{"Identity Card Number" | translate}}</label>
-                <div class="col-md-4">
-                     <input type="text" class="form-control" name="idCardNumber" [(ngModel)]="individual.idCardNumber">
-                </div>
-            </div>
-
-              <div class="form-group" *ngIf="env.isIdCardEnabled">
-                  <label class="col-md-2 control-label">{{"Identity Card Photo" | translate}}</label>
-                  <div class="col-md-3">
-                      <p class="text-left">{{individual.idCardImageName}}</p>
-                      <input type="file" (change)="uploadImage($event, idCardImage)"  accept=".jpg,.jpeg,.png,.gif,.bmp">
-                      <div *ngIf="idCardImage?.imageEncodedData" >
-                          <img src="{{idCardImage.imageEncodedData}}" class="certificate-image">
-                      </div>
-                  </div>
-              </div>
-
-              <div class="form-group">
-                <div class="col-md-6 control-label">
-                    <button type="submit" class="btn btn-success">{{"Update" | translate}}</button>
-                    <button type="button" class="btn btn-danger ml5" [routerLink]="['/dashboard/account-settings/publisher-account/show']">{{"Cancel" | translate}}</button>
-                </div>
-            </div>
-          </form>
-          
-          <form (ngSubmit)="corporateSubmit()" #corporateForm="ngForm" *ngIf="!isIndividual" class="form-horizontal ng-pristine ng-valid">
-              <div class="form-group">
-                <h4 class="col-md-12">{{"Corporate Information" | translate}}</h4>
-              </div>
-              <hr>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Company Name" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="companyName" [(ngModel)]="corporate.companyName" #companyName="ngModel" required>
-                  <p *ngIf="companyName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                  </div>
-              </div>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Zip Code" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="zipCode" [(ngModel)]="corporate.zipCode">
-                  </div>
-              </div>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Province" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="province" [(ngModel)]="corporate.province">
-                  </div>
-              </div>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"City" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="city" [(ngModel)]="corporate.city">
-                  </div>
-              </div>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Address" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
-                  </div>
-              </div>
-              <div *ngIf="isLegacyPublisherIdentificationDataEnabled">
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"NPWP Number" | translate}}</label>
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" name="npwpNumber" [(ngModel)]="corporate.npwpNumber" #npwpNumber="ngModel" [required]="npwpImage.imageEncodedData">
-                        <p *ngIf="npwpNumber.errors?.required && npwpImage.imageEncodedData" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"NPWP Photo" | translate}}</label>
-                    <div class="col-md-3">
-                        <input type="file" (change)="uploadImage($event, npwpImage)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
-                        <div *ngIf="npwpImage.imageEncodedData" >
-                            <img src="{{npwpImage.imageEncodedData}}" class="certificate-image">
+<div class="panel mb20 table-responsive" *ngIf="isIndividual">
+    <div class="panel-body">
+        <div *ngIf="isFailed"
+             class="alert alert-danger">{{"Failed to update the account." | translate}} {{"Please try again." | translate}}</div>
+        <form (ngSubmit)="individualSubmit()" class="form-horizontal ng-pristine ng-valid" #individualForm="ngForm">
+            <div class="row update-account-details">
+                <div class="column-1 col-sm-3" *ngIf="env.isIdCardEnabled">
+                    <div class="form-group">
+                        <label class="control-label" style="margin-bottom: 15px">{{"Identity Card Photo" | translate}}</label>
+                        <div class="upload-image-group">
+                            <input #idCardImageInput type="file" (change)="uploadImage($event, idCardImage)"
+                                   accept=".jpg,.jpeg,.png,.gif,.bmp" style="display: none">
+                            <img src="{{idCardImage.imageEncodedData || defaultImage}}" class="certificate-image">
+                            <button (click)="handleIdCardImageChange($event)"
+                                    class="upload-button">{{'Upload Photo' | translate}}</button>
                         </div>
                     </div>
-                    <div class="col-md-2">
-                        <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificate-image">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"PKP Number" | translate}}</label>
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" name="pkpNumber" [(ngModel)]="corporate.pkpNumber" #pkpNumber="ngModel" [required]="pkpImage.imageEncodedData">
-                        <p *ngIf="pkpNumber.errors?.required && pkpImage.imageEncodedData" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"PKP Photo" | translate}}</label>
-                    <div class="col-md-3">
-                        <input type="file" (change)="uploadImage($event, pkpImage)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
-                        <div *ngIf="pkpImage.imageEncodedData" >
-                            <img src="{{pkpImage.imageEncodedData}}" class="certificate-image">
+                    <div class="form-group" *ngIf="env.isIdCardEnabled">
+                        <label class="control-label">{{"Identity Card Number" | translate}}</label>
+                        <div style="padding-right: 10px">
+                            <input type="text" class="form-control" name="idCardNumber"
+                                   [(ngModel)]="individual.idCardNumber">
                         </div>
                     </div>
-                    <div class="col-md-2">
-                        <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" class="certificate-image">
+                </div>
+                <div class="column-2 {{env.isIdCardEnabled ? 'left-border col-sm-9' : 'col-sm-12'}}">
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"First Name" | translate}}</label>
+                            <input type="text" class="form-control" name="firstName"
+                                   [(ngModel)]="individual.firstName">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Last Name" | translate}}</label>
+                            <input type="text" class="form-control" name="lastName"
+                                   [(ngModel)]="individual.lastName">
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Gender" | translate}}</label>
+                            <single-selector name="gender" [selectedItem]="selectedGenderType"
+                                             [itemGroups]="genderTypes4Selector"
+                                             (onItemChanged)="onGenderChanged($event)"></single-selector>
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Birthday" | translate}}</label>
+                            <div class="input-group">
+                                <input daterangepicker name="datePicker" class="form-control"
+                                       [options]="datePicker.options"
+                                       [ngModel]="datePicker.date" (selected)="onDateSelected($event)"/>
+                                <span class="input-group-btn">
+                                <button type="button" class="btn btn-default ion ion-calendar"
+                                        tabindex="0"></button></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Address" | translate}}</label>
+                            <input type="text" class="form-control" name="address" [(ngModel)]="individual.address">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"City" | translate}}</label>
+                            <input type="text" class="form-control" name="city" [(ngModel)]="individual.city">
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Province" | translate}}</label>
+                            <input type="text" class="form-control" name="province"
+                                   [(ngModel)]="individual.province">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Zip Code" | translate}}</label>
+                            <input type="text" class="form-control" name="zipCode" [(ngModel)]="individual.zipCode">
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Phone Number" | translate}}</label>
+                            <input type="text" class="form-control" name="phoneNumber"
+                                   [(ngModel)]="individual.phoneNumber">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Email" | translate}}</label>
+                            <input type="email" class="form-control" name="email" [(ngModel)]="individual.email"
+                                   readonly>
+                        </div>
                     </div>
                 </div>
-              </div>
-              <div class="form-group" *ngIf="env.isCommercialRegistrationNumberEnabled">
-                  <label class="col-md-2 control-label">{{"Commercial Registration Number" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="commercialRegistrationNumber" [(ngModel)]="corporate.commercialRegistrationNumber">
-                  </div>
-              </div>
-              <div class="form-group" *ngIf="env.isVATNumberEnabled">
-                  <label class="col-md-2 control-label">{{"VAT Number" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="vatNumber" [(ngModel)]="corporate.vatNumber">
-                  </div>
-              </div>
-              <div class="form-group">
-                <h4 class="col-md-12">{{"Contact Information" | translate}}</h4>
-              </div>
-              <hr>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Last Name" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="contactLastName" [(ngModel)]="corporate.contactLastName" #lastName="ngModel" required>
-                      <p *ngIf="lastName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                  </div>
-              </div>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"First Name" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="contactFirstName" [(ngModel)]="corporate.contactFirstName" #firstName="ngModel" required>
-                      <p *ngIf="firstName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                  </div>
-              </div>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Department" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="contactDepartment" [(ngModel)]="corporate.contactDepartment">
-                  </div>
-              </div>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Position" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="contactPosition" [(ngModel)]="corporate.contactPosition">
-                  </div>
-              </div>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Email" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="contactEmail" [(ngModel)]="corporate.contactEmail" readonly>
-                  </div>
-              </div>
-              <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Phone Number" | translate}}</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="contactPhoneNumber" [(ngModel)]="corporate.contactPhoneNumber">
-                  </div>
-              </div>
-              <div class="form-group">
-                  <div class="col-md-6 control-label">
-                      <button type="submit" class="btn btn-success" [disabled]="!corporateForm.form.valid">{{"Update" | translate}}</button>
-                      <button type="button" class="btn btn-danger ml5" [routerLink]="['/dashboard/account-settings/publisher-account/show']">{{"Cancel" | translate}}</button>
-                  </div>
-              </div>
+            </div>
+            <div class="row-item row">
+                <div class="form-group col-sm-12 d-flex justify-content-end control-label">
+                    <button type="button" class="btn col-xs-6 col-sm-1 btn-default mr10"
+                            (click)="handleCancelUpdate()">{{"Cancel" | translate}}</button>
+                    <button type="submit" class="btn col-xs-6 col-sm-1 btn-primary">{{"Update" | translate}}</button>
+                </div>
+            </div>
         </form>
-      </div>
     </div>
 </div>
+<div class="panel mb20 table-responsive" *ngIf="!isIndividual">
+    <div *ngIf="isFailed"
+         class="alert alert-danger">{{"Failed to update the account." | translate}} {{"Please try again." | translate}}</div>
+    <form (ngSubmit)="corporateSubmit()" #corporateForm="ngForm"
+          class="form-horizontal ng-pristine ng-valid">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Corporate Information" | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <div class="row update-account-details">
+                <div class="column-1 {{isLegacyPublisherIdentificationDataEnabled ? 'col-sm-6' : 'col-sm-12'}}">
+                    <div class="row-item row">
+                        <div class="form-group col-sm-12" *ngIf="isLegacyPublisherIdentificationDataEnabled">
+                            <label class="control-label">{{"Company Name" | translate}}</label>
+                            <input type="text" class="form-control" name="companyName"
+                                   [(ngModel)]="corporate.companyName"
+                                   #companyName="ngModel" required>
+                            <p *ngIf="companyName.errors?.required"
+                               class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Address" | translate}}</label>
+                            <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"City" | translate}}</label>
+                            <input type="text" class="form-control" name="city" [(ngModel)]="corporate.city">
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Province" | translate}}</label>
+                            <input type="text" class="form-control" name="province"
+                                   [(ngModel)]="corporate.province">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Zip Code" | translate}}</label>
+                            <input type="text" class="form-control" name="zipCode" [(ngModel)]="corporate.zipCode">
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6" *ngIf="env.isCommercialRegistrationNumberEnabled">
+                            <label class="control-label">{{"Commercial Registration Number" | translate}}</label>
+                            <input type="text" class="form-control" name="commercialRegistrationNumber"
+                                   [(ngModel)]="corporate.commercialRegistrationNumber">
+                        </div>
+                        <div class="form-group col-sm-6" *ngIf="env.isVATNumberEnabled">
+                            <label class="control-label">{{"VAT Number" | translate}}</label>
+                            <input type="text" class="form-control" name="vatNumber"
+                                   [(ngModel)]="corporate.vatNumber">
+                        </div>
+                    </div>
+                </div>
+                <div class="pdl20 column-2 col-sm-6" *ngIf="isLegacyPublisherIdentificationDataEnabled">
+                    <div class="row-item row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="control-label">{{"NPWP Number" | translate}}</label>
+                                <input type="text" class="form-control" name="npwpNumber"
+                                       [(ngModel)]="corporate.npwpNumber"
+                                       #npwpNumber="ngModel" [required]="npwpImage.imageEncodedData">
+                                <p *ngIf="npwpNumber.errors?.required && npwpImage.imageEncodedData"
+                                   class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label mb15">{{"NPWP Photo" | translate}}</label>
+                                <div class="w100">
+                                    <input #npwpImageInput (change)="uploadImage($event, npwpImage) ; corporate.npwpImageUrl = ''"
+                                           [accept]="acceptedFileTypes"
+                                           placeholder="Upload file"
+                                           style="display: none" type="file">
+                                    <img *ngIf="!npwpImage.isPdf && !checkFilePdf(corporate.npwpImageUrl)"
+                                         (click)="handleNpwpImageChange()"
+                                         class="certificate-image"
+                                         src="{{npwpImage.imageEncodedData || corporate.npwpImageUrl || defaultImage}}"
+                                         style="cursor: pointer" alt="">
+                                    <img *ngIf="npwpImage.isPdf || checkFilePdf(corporate.npwpImageUrl)"
+                                         (click)="handleNpwpImageChange()"
+                                         class="certificate-image"
+                                         src="{{pdfImage}}"
+                                         style="cursor: pointer" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="control-label">{{"PKP Number" | translate}}</label>
+                                <input type="text" class="form-control" name="pkpNumber"
+                                       [(ngModel)]="corporate.pkpNumber"
+                                       #pkpNumber="ngModel" [required]="pkpImage.imageEncodedData">
+                                <p *ngIf="pkpNumber.errors?.required && pkpImage.imageEncodedData"
+                                   class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label mb15">{{"PKP Photo" | translate}}</label>
+                                <div class="w100">
+                                    <input #pkpImageInput (change)="uploadImage($event, pkpImage); corporate.pkpImageUrl = ''"
+                                           [accept]="acceptedFileTypes"
+                                           placeholder="Upload file"
+                                           style="display: none" type="file">
+                                    <img *ngIf="!pkpImage.isPdf && !checkFilePdf(corporate.pkpImageUrl)"
+                                         (click)="handlePkpImageChange()"
+                                         class="certificate-image"
+                                         src="{{pkpImage.imageEncodedData || corporate.pkpImageUrl || defaultImage}}"
+                                         style="cursor: pointer" alt="">
+                                    <img *ngIf="pkpImage.isPdf || checkFilePdf(corporate.pkpImageUrl)"
+                                         (click)="handlePkpImageChange()"
+                                         class="certificate-image"
+                                         src="{{pdfImage}}"
+                                         style="cursor: pointer" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Contact Information" | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <div class="row update-account-details">
+                <div class="col-sm-12">
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"First Name" | translate}}</label>
+                            <input type="text" class="form-control" name="contactFirstName"
+                                   [(ngModel)]="corporate.contactFirstName" #firstName="ngModel" required>
+                            <p *ngIf="firstName.errors?.required"
+                               class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Last Name" | translate}}</label>
+                            <input type="text" class="form-control" name="contactLastName"
+                                   [(ngModel)]="corporate.contactLastName" #lastName="ngModel" required>
+                            <p *ngIf="lastName.errors?.required"
+                               class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Department" | translate}}</label>
+                            <input type="text" class="form-control" name="contactDepartment"
+                                   [(ngModel)]="corporate.contactDepartment">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Position" | translate}}</label>
+                            <input type="text" class="form-control" name="contactPosition"
+                                   [(ngModel)]="corporate.contactPosition">
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Phone Number" | translate}}</label>
+                            <input type="text" class="form-control" name="contactPhoneNumber"
+                                   [(ngModel)]="corporate.contactPhoneNumber">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Email" | translate}}</label>
+                            <input type="text" class="form-control" name="contactEmail"
+                                   [(ngModel)]="corporate.contactEmail"
+                                   readonly>
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group d-flex justify-content-end col-sm-12 control-label gap-5">
+                            <button type="button" class="btn col-xs-6 col-sm-1 mr10 btn-default "
+                                    (click)="handleCompanyCancelUpdate()">{{"Cancel" | translate}}</button>
+                            <button type="submit" class="btn col-xs-6 col-sm-1 btn-primary"
+                                    [disabled]="!corporateForm.form.valid">{{"Update" | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
 <loader [isLoaderVisible]="isLoading"></loader>
+<at-popup popupWidthClass="modal-md" [popupConfiguration]="cancelPopupConfiguration"
+          (confirmPopup)="confirmCancel($event)"
+          [isVisible]="isShowCancelConfirmationPopup"></at-popup>

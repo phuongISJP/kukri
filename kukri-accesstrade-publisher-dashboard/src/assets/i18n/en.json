@@ -184,6 +184,9 @@
   "Update": "Update",
   "Bank Passbook Photo": "Bank Passbook Photo",
   "Identity Card Photo": "Identity Card Photo",
+  "Do you want leave this page?": "Do you want leave this page?",
+  "Data you entered will be not saved": "Data you entered will be not saved",
+  "Leave": "Leave",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "Change Password",
@@ -309,6 +312,19 @@
   "Category": "Category",
   "Failed to show a site.": "Failed to show a site.",
 
+ "__ACCOUNT PROPERTIES__": "__ACCOUNT PROPERTIES__",
+ "Properties": "Properties",
+ "New Property": "New Property",
+ "Property List": "Property List",
+ "Property Name": "Property Name",
+ "Property Type": "Property Type",
+ "Action": "Action",
+ "Property is updated successfully": "Property is updated successfully",
+ "New property is created successfully": "New property is created successfully",
+ "Choose Property Type": "Choose Property Type",
+ "Description here": "Description here",
+ "Choose Category": "Choose Category",
+
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "Sub ID Settings",
   "Tracking URL Setting": "Tracking URL Setting",
@@ -390,6 +406,12 @@
   "DECEMBER": "Dec",
   "Clear All": "Clear All",
   "View report": "View report",
+
+  "MinimumPaymentToolTipMY{}": "Minimum payment for Malaysia bank account is MYR {{minimumInternalPayment}}, International bank is MYR {{minimumInternationalPayment}}",
+  "MinimumPaymentToolTipSG{}": "Minimum payment for Singapore bank account is SGD {{minimumInternalPayment}}, International bank is USD {{minimumInternationalPayment}}",
+  "MinimumPaymentToolTipTH{}": "Minimum payment for Thai bank account is THB {{minimumInternalPayment}}, International bank is THB {{minimumInternationalPayment}}",
+  "MinimumPaymentToolTipID{}": "Minimum payment for Indonesia bank account is IDR {{minimumInternalPayment}}, International bank is USD {{minimumInternationalPayment}}",
+
   "REWARD_APPROVED": "Reward Approved",
   "Reward that has been approved after conversion validation.": "Reward that has been approved after conversion validation.",
   "REWARD_BEING_PROCESSED_PAYMENT": "Payments in Progress",
@@ -401,7 +423,7 @@
   "MinimumPaymentToolTipSG{}": "Minimum payment for Singapore bank account is SGD {{minimumInternalPayment}}, International bank is USD {{minimumInternationalPayment}}",
   "MinimumPaymentToolTipTH{}": "Minimum payment for Thai bank account is THB {{minimumInternalPayment}}, International bank is THB {{minimumInternationalPayment}}",
   "MinimumPaymentToolTipID{}": "Minimum payment for Indonesia bank account is IDR {{minimumInternalPayment}}, International bank is USD {{minimumInternationalPayment}}",
-  
+
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
   "Failed to show affiliated campaigns.": "Failed to show affiliated campaigns.",

@@ -10,16 +10,24 @@ import {
     hasTrafficChildren,
     leadGenerations,
     hasLeadGenerationChildren,
-    facebookUrl
+    PropertyTabPaths, AccountSettingsTabs, AccountTabPath,
 } from '../../../../shared/constants';
 import { Item, ItemGroup, Site } from '../../../../shared/models';
 import { CategoryService, CountryService, SiteService } from '../../../../shared/services';
 
 @Component( {
-    templateUrl: 'create-site.component.html'
+    templateUrl: 'create-property.component.html',
+    styleUrls: ['../../account-settings.component.scss', 'create-property.component.scss']
 })
 
-export class CreateSiteComponent {
+export class CreatePropertyComponent {
+
+    constructor(
+        private router: Router,
+        private siteService: SiteService,
+        private categoryService: CategoryService,
+        private countryService: CountryService ) {
+    }
     categoryGroups: ItemGroup[] = [];
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
@@ -42,13 +50,9 @@ export class CreateSiteComponent {
     isFailed: boolean = false;
     isFailedAccessUrl: boolean = false;
     isUrlAccessibleValidationEnabled: boolean = true;
+    propertyEmpty: boolean = false;
 
-    constructor(
-        private router: Router,
-        private siteService: SiteService,
-        private categoryService: CategoryService,
-        private countryService: CountryService ) {
-    }
+    protected readonly PropertyTabPaths = PropertyTabPaths;
 
     ngOnInit() {
         this.categoryService.getCategories().subscribe( categories => {
@@ -56,6 +60,9 @@ export class CreateSiteComponent {
         } );
         this.countryService.isUrlAccessibleValidationEnabled().subscribe( isUrlAccessibleValidationEnabled => {
             this.isUrlAccessibleValidationEnabled = isUrlAccessibleValidationEnabled;
+        } );
+        this.siteService.sitesIsEmpty$.subscribe( isEmpty => {
+            this.propertyEmpty = isEmpty;
         } );
     }
 
@@ -105,7 +112,8 @@ export class CreateSiteComponent {
         this.siteService.createSite( this.site ).subscribe(
             ( createdSite: Site ) => {
                 if ( createdSite && createdSite.id > 0 ) {
-                    this.router.navigate( ['/dashboard/account-settings/sites/show', createdSite.id] );
+                    this.router.navigate( [PropertyTabPaths.details, createdSite.id] );
+                    this.siteService.reloadSites();
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;
@@ -127,5 +135,13 @@ export class CreateSiteComponent {
 
     onSiteUrlChanged() {
         this.isFailedAccessUrl = false;
+    }
+
+    goBack() {
+        if ( this.propertyEmpty) {
+            this.router.navigate( [AccountTabPath.profile] );
+        } else {
+            this.router.navigate( [PropertyTabPaths.list] );
+        }
     }
 }

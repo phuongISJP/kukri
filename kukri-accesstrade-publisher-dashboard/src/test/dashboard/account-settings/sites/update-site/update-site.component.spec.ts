@@ -185,7 +185,7 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.sendUpdateSiteRequest();
 
         // then
-        expect( underTest.isLoading ).toBeFalsy;
+        expect( underTest.isLoading ).toBeFalsy();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [expectedNavigateLink, id] );
         expect( underTest.site.categories.length ).toBe(1);
         expect( underTest.site.categories[0].name ).toBe(itemName);
@@ -205,7 +205,7 @@ describe( 'UpdateSiteComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( mockRouter.navigate ).not.toHaveBeenCalledWith([expectedNavigateLink, id]);
+        expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
     it( 'Method sendUpdateSiteRequest SHOULD not redirect to account setting WHEN error occured', () => {
@@ -221,7 +221,7 @@ describe( 'UpdateSiteComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( mockRouter.navigate ).not.toHaveBeenCalledWith([expectedNavigateLink, id]);
+        expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
     function setUpData() {

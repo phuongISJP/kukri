@@ -4912,7 +4912,8 @@ button.close {
 .modal-dialog {
   position: relative;
   width: auto;
-  margin: 10px;
+  max-width: 600px;
+  margin: 0 auto;
 }
 .modal-content {
   position: relative;
@@ -4978,19 +4979,39 @@ button.close {
   height: 50px;
   overflow: scroll;
 }
+
+.modal-sm p {
+  text-align: center;
+}
+
 @media (min-width: 768px) {
   .modal-dialog {
     width: 600px;
     margin: 30px auto;
   }
+
   .modal-content {
     -webkit-box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
   }
+
   .modal-sm {
-    width: 300px;
+    width: 350px;
   }
 }
+
+@media  (min-width: 320px) {
+  .modal-dialog {
+    width: 400px;
+    margin: 30px auto;
+  }
+
+  .modal-sm {
+    width: 350px;
+  }
+
+}
+
 @media (min-width: 992px) {
   .modal-lg {
     width: 900px;

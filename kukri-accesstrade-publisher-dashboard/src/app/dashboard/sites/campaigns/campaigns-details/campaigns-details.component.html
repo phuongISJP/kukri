@@ -107,7 +107,7 @@
               </div>
             </div>
             <div class="button-float apply-button-tutorial-wrapper">
-              <button class="btn btn-success apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
+              <button class="btn btn-primary apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
             </div>
           </div>
           <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && campaign.campaignStatus!=='TERMINATED'" class="button-float float_left">
@@ -118,7 +118,7 @@
                     [direction]="'left floated-direction'">
             </tutorial-tooltip>
             <div class="apply-button-tutorial-wrapper" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapApply])">
-              <button class="btn btn-success apply-now" type="button" (click)="confirmApplication(campaign.id); goToStep(tutorialStep[tutorialStep.tapYes])"
+              <button class="btn btn-primary apply-now" type="button" (click)="confirmApplication(campaign.id); goToStep(tutorialStep[tutorialStep.tapYes])"
                       >{{"Apply Now" | translate}}</button>
             </div>
 

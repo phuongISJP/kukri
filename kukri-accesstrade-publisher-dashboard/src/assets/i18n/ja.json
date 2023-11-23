@@ -185,6 +185,9 @@
   "Update": "更新",
   "Bank Passbook Photo": "通帳の画像",
   "Identity Card Photo": "Identity Cardの写真",
+  "Do you want leave this page?": "Do you want leave this page?",
+  "Data you entered will be not saved": "Data you entered will be not saved",
+  "Leave": "Leave",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "パスワード変更",
@@ -269,6 +272,19 @@
   "__SHOW SITE__": "show-site.component.html",
   "Category": "カテゴリ",
   "Failed to show a site.": "WEBサイト参照に失敗しました。",
+
+  "__ACCOUNT PROPERTIES__": "__ACCOUNT PROPERTIES__",
+  "Properties": "プロパティ",
+  "New Property": "新規作成",
+  "Property List": "プロパティ一覧",
+  "Property Name": "プロパティ名",
+  "Property Type": "プロパティタイプ",
+  "Action": "アクション",
+  "Property is updated successfully": "プロパティが更新されました。",
+  "New property is created successfully": "新しいプロパティが追加されました。",
+  "Choose Property Type": "プロパティタイプを選択",
+  "Description here": "詳細を記入",
+  "Choose Category": "カテゴリを選択",
 
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "サブID設定",
@@ -391,6 +407,7 @@
   "DECEMBER": "12",
   "Clear All": "入力をリセット",
   "View report": "レポート閲覧",
+
   "REWARD_APPROVED": "承認済み報酬額",
   "Reward that has been approved after conversion validation.": "成果確認完了後に承認された報酬額",
   "REWARD_BEING_PROCESSED_PAYMENT": "支払い処理中",

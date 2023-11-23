@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { optionalSubIds, SubId, SubIdGroup } from '../../../../shared';
 import { SiteService } from '../../../../shared';
+import {PropertyTabPaths} from "../../../../shared";
 
 @Component( {
     templateUrl: 'show-sub-ids.component.html'
@@ -55,4 +56,6 @@ export class ShowSubIdsComponent {
         } ) : [];
         this.reviewSubIdsList = [...otpSubIdsValue, ...customSubIds];
     }
+
+    protected readonly PropertyTabPaths = PropertyTabPaths;
 }
