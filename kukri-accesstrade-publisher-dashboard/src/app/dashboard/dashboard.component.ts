@@ -95,7 +95,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         this.setSuperPointEnabled();
         this.setSmartLinkTagEnabled();
         this.isSingleSignOn = this.localStorageService.getBooleanItem(localStorageName.isSingleSignOn);
-        this.setInfluencerPublisher();
+        this.setInfluencePublisher();
         this.getCurrentBankAccount();
     }
 
@@ -264,12 +264,13 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         )
     }
 
-    setInfluencerPublisher() {
+    setInfluencePublisher() {
         this.isLoading = true;
         this.publisherAccountService.getAccount().subscribe(
             publisherAccount => {
                 this.isLoading = false;
                 const accountType: string = publisherAccount.accountType;
+                this.publisherAccountService.setPublisherAccount(publisherAccount);
                 this.isInfluencerPublisher = (accountTypes.INFLUENCER == accountTypes[accountType]);
                 if (this.isInfluencerPublisher) {
                     this.influencerDashboardUrl = this.generateInfluencerLinkUrl();

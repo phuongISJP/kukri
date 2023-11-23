@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
-import { Observable } from 'rxjs';
+import {BehaviorSubject, Observable} from 'rxjs';
  
 import { ApiService } from '../common';
 import { Password, IndividualAccount, CorporateAccount } from '../../models';
@@ -9,7 +9,12 @@ import { localStorageName } from '../../constants';
 @Injectable()
 export class PublisherAccountService {
     constructor( private http: Http, private apiService: ApiService) { }
-    
+    publisherAccount: BehaviorSubject<any> = new BehaviorSubject<any>(null);
+    publisherAccount$ = this.publisherAccount.asObservable();
+
+    setPublisherAccount( publisherAccount: any ) {
+        this.publisherAccount.next( publisherAccount );
+    }
     updatePassword(password: Password): Observable<boolean> {
         return this.apiService.putDataAndExtractResult('/v1/publishers/me/password', password);
     }

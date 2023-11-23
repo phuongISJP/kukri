@@ -32,6 +32,6 @@ export module localStorageName {
     export const isSingleSignOn: string = 'isSingleSignOn';
     export const urlsShowing: string = 'urlsShowing';
     export const subIds: string = 'subIds';
-
+    export const countDownDate: string = 'countDownDate';
     export const selectedCountry: string = 'selectedCountry';
 };

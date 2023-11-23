@@ -65,6 +65,10 @@ class MockPublisherAccountService {
     getAccount(): Observable<any> {
         return null;
     }
+
+    setPublisherAccount(publisherAccount: any) {
+        return null;
+    }
 }
 
 class MockReferralService {
@@ -200,7 +204,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'setReferralMenu').and.stub();
         spyOn(underTest, 'setSuperPointEnabled').and.stub();
         spyOn(underTest, 'setSmartLinkTagEnabled').and.stub();
-        spyOn(underTest, 'setInfluencerPublisher').and.stub();
+        spyOn(underTest, 'setInfluencePublisher').and.stub();
         spyOn(underTest, 'getCurrentBankAccount').and.stub();
         spyOn(underTest, 'getListSite').and.stub();
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(isSingleSignOn);
@@ -220,7 +224,7 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.setReferralMenu).toHaveBeenCalled();
         expect(underTest.setSuperPointEnabled).toHaveBeenCalled();
         expect(underTest.setSmartLinkTagEnabled).toHaveBeenCalled();
-        expect(underTest.setInfluencerPublisher).toHaveBeenCalled();
+        expect(underTest.setInfluencePublisher).toHaveBeenCalled();
         expect(underTest.getCurrentBankAccount).toHaveBeenCalled();
         expect(underTest.getListSite).toHaveBeenCalled();
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
@@ -238,7 +242,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'setReferralMenu').and.stub();
         spyOn(underTest, 'setSuperPointEnabled').and.stub();
         spyOn(underTest, 'setSmartLinkTagEnabled').and.stub();
-        spyOn(underTest, 'setInfluencerPublisher').and.stub();
+        spyOn(underTest, 'setInfluencePublisher').and.stub();
         spyOn(underTest, 'getCurrentBankAccount').and.stub();
         spyOn(underTest, 'getListSite').and.stub();
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(isSingleSignOn);
@@ -256,7 +260,7 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.setReferralMenu).toHaveBeenCalled();
         expect(underTest.setSuperPointEnabled).toHaveBeenCalled();
         expect(underTest.setSmartLinkTagEnabled).toHaveBeenCalled();
-        expect(underTest.setInfluencerPublisher).toHaveBeenCalled();
+        expect(underTest.setInfluencePublisher).toHaveBeenCalled();
         expect(underTest.getCurrentBankAccount).toHaveBeenCalled();
         expect(underTest.getListSite).toHaveBeenCalled()
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
@@ -514,24 +518,26 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.isSmartLinkTagMenuEnabled).toBeTruthy();
     });
 
-    it('Method setInfluencerPublisher SHOULD set correct influencer dashboard Url WHEN publisher account exist and account type is influencer', () => {
+    it('Method setInfluencePublisher SHOULD set correct influencer dashboard Url WHEN publisher account exist and account type is influencer', () => {
         // given
         const publisherAccount: any = createPublisherAccount('INFLUENCER');
         const influencerDashboardUrl: string = 'influencerDashboardUrl'
         underTest.isLoading = true;
         spyOn(mockPublisherAccountService, 'getAccount').and.returnValue(Observable.of(publisherAccount));
+        spyOn(mockPublisherAccountService, 'setPublisherAccount').withArgs(publisherAccount).and.stub();
         spyOn(underTest, 'generateInfluencerLinkUrl').and.returnValue(influencerDashboardUrl);
 
         // when
-        underTest.setInfluencerPublisher();
+        underTest.setInfluencePublisher();
 
         // then
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isInfluencerPublisher).toBeTruthy();
         expect(underTest.influencerDashboardUrl).toBe(influencerDashboardUrl);
+        expect(mockPublisherAccountService.setPublisherAccount).toHaveBeenCalledWith(publisherAccount);
     });
 
-    it('Method setInfluencerPublisher SHOULD set empty to influencer dashboard Url WHEN publisher account exist and account type is not influencer', () => {
+    it('Method setInfluencePublisher SHOULD set empty to influencer dashboard Url WHEN publisher account exist and account type is not influencer', () => {
         // given
         const publisherAccount: any = createPublisherAccount('INDIVIDUAL');
         underTest.isLoading = true;
@@ -539,7 +545,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'generateInfluencerLinkUrl').and.stub();
 
         // when
-        underTest.setInfluencerPublisher();
+        underTest.setInfluencePublisher();
 
         // then
         expect(underTest.isLoading).toBeFalsy();
@@ -548,7 +554,7 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.generateInfluencerLinkUrl).not.toHaveBeenCalled();
     });
 
-    it('Method setInfluencerPublisher SHOULD set correct values WHEN an error occurred', () => {
+    it('Method setInfluencePublisher SHOULD set correct values WHEN an error occurred', () => {
         // given
         underTest.isLoading = true;
         underTest.isFailed = false;
@@ -556,7 +562,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'generateInfluencerLinkUrl').and.stub();
 
         // when
-        underTest.setInfluencerPublisher();
+        underTest.setInfluencePublisher();
 
         // then
         expect(underTest.isLoading).toBeFalsy();

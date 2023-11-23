@@ -204,6 +204,10 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         }
     }
 
+    canActivate(): boolean {
+        return true;
+    }
+
     confirmCancel(isConfirmed: boolean) {
         this.isShowCancelConfirmationPopup = false;
         if (isConfirmed) {
