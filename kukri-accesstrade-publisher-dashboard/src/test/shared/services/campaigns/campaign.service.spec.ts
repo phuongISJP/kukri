@@ -70,15 +70,15 @@ describe( 'CampaignService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     });
 
-    it( 'Method listRunningAffiliatedCampaignsName SHOULD call correct API request and return correct data WHEN called', () => {
+    it( 'Method listAffiliatedRejectedProhibitedCampaignsName SHOULD call correct API request and return correct data WHEN called', () => {
         // given
         const siteId = 1;
         const expected: ItemGroup[] = [new ItemGroup( 'test', 1 )];
-        const url: string = '/v1/publishers/me/campaigns/running-affiliated/names?siteId=1';
+        const url: string = '/v1/publishers/me/campaigns/affiliated-rejected-prohibited/names?siteId=1';
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.listRunningAffiliatedCampaignsName(siteId);
+        const actual = underTest.listAffiliatedRejectedProhibitedCampaignsName(siteId);
 
         // then
         actual.subscribe( value => {

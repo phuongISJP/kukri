@@ -44,12 +44,12 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/affiliated${parameters}` );
     }
 
-    listRunningAffiliatedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
-        return this.apiService.getData( `/v1/publishers/me/campaigns/running-affiliated/names?siteId=${siteId}` );
-    }
-
     listAffiliatedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/affiliated/names?siteId=${siteId}` );
+    }
+
+    listAffiliatedRejectedProhibitedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
+        return this.apiService.getData( `/v1/publishers/me/campaigns/affiliated-rejected-prohibited/names?siteId=${siteId}` );
     }
 
     listRunningCampaignsName(): Observable<ItemGroup[]> {

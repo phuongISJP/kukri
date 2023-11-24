@@ -68,7 +68,7 @@ export class AiOptimizerComponent implements OnInit {
 
     loadCampaigns() {
         this.isLoading = true;
-        this.campaignService.listRunningAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(( campaigns: ItemGroup[] ) => {
+        this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(( campaigns: ItemGroup[] ) => {
             this.campaignsForSelector = campaigns;
             this.isLoading = false;
         },
