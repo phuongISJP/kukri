@@ -4,7 +4,7 @@ declare let document: any;
 let domain = document.location.hostname;
 export const influencerDashboardUrl = `https://${domain}/#/`;
 
-export const termOfUseDomain: string = 'https://accesstrade.global/';
+export const termOfUseDomain: string = '/assets/';
 export const availableLanguages: Item<string>[] = [
     new Item("en", "English"),
     new Item("id", "Bahasa Indonesia"),
