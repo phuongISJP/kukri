@@ -24,7 +24,7 @@ class MockCreativeService {
 }
 class MockCampaignService {
 
-    listAffiliatedCampaignsName(siteId: number): Observable<ItemGroup[]> {
+    listRunningAffiliatedCampaignsName(siteId: number): Observable<ItemGroup[]> {
         return null;
     }
 }

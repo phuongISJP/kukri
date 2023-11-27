@@ -117,7 +117,7 @@ export class BaseReportComponent {
 
     loadCampaigns() {
         this.isLoading = true;
-        this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).flatMap(
+        this.campaignService.listAffiliatedRejectedProhibitedCampaignsName( this.siteService.getCurrentSiteId() ).flatMap(
             ( campaigns: ItemGroup[] ) => {
                 this.campaignsForSelector = campaigns;
                 let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
