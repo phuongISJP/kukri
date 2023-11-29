@@ -41,6 +41,18 @@ export class ApiService {
         )
     }
 
+    getDataWithOtpToken( path: string, otpToken: string ): Observable<any> {
+        const correlationId = uuid.v4();
+        return this.jwtService.generateRequestOptionsWithOtpToken(correlationId, otpToken).pipe(
+            mergeMap( ( requestOptions: any ) => {
+                return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
+                    map( this.extractBody ),
+                    catchError( response => this.handleError( response, correlationId ) )
+                );
+            } )
+        )
+    }
+
     getOTP( path: string ): Observable<any> {
         const correlationId = uuid.v4();
         return this.jwtService.generateRequestOptions(correlationId).pipe(

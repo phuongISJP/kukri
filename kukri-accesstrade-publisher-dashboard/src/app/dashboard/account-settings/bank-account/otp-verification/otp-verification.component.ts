@@ -2,13 +2,15 @@ import {Component, ElementRef, HostListener, OnInit, ViewChild} from '@angular/c
 import {NgForm} from '@angular/forms';
 import {
     AccountTabPath,
-    BACKSPACE, BankAccountService,
+    BACKSPACE,
+    BankAccountService,
     DELETE,
     END,
     expiredOTPMessage,
     HOME,
     inCorrectOTPMessage,
     localStorageName,
+    LocalStorageService,
     otpMessage,
     otpSendSuccessMessage,
     otpVerificationStep,
@@ -42,7 +44,8 @@ export class OtpVerificationComponent implements OnInit {
         private publisherAccountService: PublisherAccountService,
         private router: Router,
         private otpGuard: OtpGuard,
-        private bankAccountService: BankAccountService
+        private bankAccountService: BankAccountService,
+        private localStorageService: LocalStorageService
     ) {
     }
 
@@ -55,6 +58,15 @@ export class OtpVerificationComponent implements OnInit {
 
 
     ngOnInit(): void {
+        if (this.isOtpTokenExist()) {
+            this.otpGuard.isValidOtp = true;
+            this.otpGuard.canActivate();
+            if (this.otpGuard.targetUrl && this.otpGuard.targetUrl.includes('edit')) {
+                this.router.navigate([AccountTabPath.bankAccountEdit]);
+            } else {
+                this.router.navigate([AccountTabPath.bankAccount]);
+            }
+        }
         this.publisherAccountService.publisherAccount$.subscribe((publisherAccount: any) => {
             if (publisherAccount) {
                 this.publicherAccount = publisherAccount;
@@ -68,7 +80,6 @@ export class OtpVerificationComponent implements OnInit {
         }
         this.setCountdownTimer();
     }
-
     @HostListener('window:keyup', ['$event'])
     keyEvent(event: KeyboardEvent) {
         if (this.currentStep == otpVerificationStep[1]) {
@@ -169,6 +180,12 @@ export class OtpVerificationComponent implements OnInit {
         this.setLimitTime();
         this.setCountdownTimer();
         this.clearOtp();
+        this.bankAccountService.requestOtp().subscribe((response: any) => {
+                this.isFailed = false;
+            },
+            error => {
+                this.isFailed = true;
+            });
     }
 
     handleSendOtp() {
@@ -195,7 +212,18 @@ export class OtpVerificationComponent implements OnInit {
     handleSubmitOtp() {
         this.setOtpValue();
         this.otpGuard.enteredOtpValue = this.otpValue.join('');
-        const isOTPValid = this.otpGuard.validateOTP(this.otpGuard.enteredOtpValue);
+        this.bankAccountService.verifyOtp(this.otpValue.join('')).subscribe({
+            next: (response: any) => {
+                console.log(response);
+                this.localStorageService.setItem(localStorageName.otpToken, response.otpToken);
+                this.isFailed = false;
+            },
+            error: (error: any) => {
+                console.log(error);
+                this.isFailed = true;
+                this.isInCorrectOTP = !this.isInCorrectOTP;
+            }
+        });
     }
 
     setOtpValue() {
@@ -223,5 +251,10 @@ export class OtpVerificationComponent implements OnInit {
         inputs.forEach((input: any) => {
             input.value = '';
         });
+    }
+
+    isOtpTokenExist() {
+        const otpToken = localStorage.getItem(localStorageName.otpToken);
+        return !!otpToken;
     }
 }

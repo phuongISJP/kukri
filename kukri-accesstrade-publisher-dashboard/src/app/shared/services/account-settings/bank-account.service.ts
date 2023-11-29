@@ -4,6 +4,7 @@ import {BehaviorSubject, Observable} from 'rxjs';
 
 import {ApiService} from '../common';
 import {BankAccount, Item} from '../../models';
+import {localStorageName} from '../../constants';
 
 @Injectable()
 export class BankAccountService {
@@ -16,7 +17,9 @@ export class BankAccountService {
     }
 
     getBankAccount(): Observable<BankAccount> {
-        return this.apiService.getData('/v1/publishers/me/bankaccount');
+        const otpToken = localStorage.getItem(localStorageName.otpToken);
+        console.log('otpToken', otpToken);
+        return this.apiService.getDataWithOtpToken('/v1/publishers/me/bankaccount', otpToken);
     }
 
     reloadBankAccountAfterUpdate() {
@@ -74,6 +77,6 @@ export class BankAccountService {
     }
 
     verifyOtp(otp: string): Observable<boolean> {
-        return this.apiService.getOTP('/v1/publishers/me/otp/' + otp);
+        return this.apiService.getData('/v1/publishers/me/otp/' + otp);
     }
 }

@@ -34,4 +34,6 @@ export module localStorageName {
     export const subIds: string = 'subIds';
     export const countDownDate: string = 'countDownDate';
     export const selectedCountry: string = 'selectedCountry';
+
+    export const otpToken: string = 'otpToken';
 };
