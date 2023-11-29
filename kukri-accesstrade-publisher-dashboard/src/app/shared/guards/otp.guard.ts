@@ -9,6 +9,8 @@ import {Injectable} from '@angular/core';
 import {CanActivate, NavigationStart, Router, UrlTree} from '@angular/router';
 import {Observable} from 'rxjs';
 import {AccountTabPath} from "../constants";
+import {BankAccountService} from '../services';
+import {switchMap} from 'rxjs/operators';
 
 @Injectable({
     providedIn: 'root',
@@ -16,7 +18,7 @@ import {AccountTabPath} from "../constants";
 export class OtpGuard implements CanActivate {
     targetUrl: string | null = null;
 
-    constructor(private router: Router) {
+    constructor(private router: Router, private bankAccountService: BankAccountService) {
         this.router.events
             .subscribe((event) => {
                 if (event instanceof NavigationStart) {

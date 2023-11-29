@@ -41,6 +41,18 @@ export class ApiService {
         )
     }
 
+    getOTP( path: string ): Observable<any> {
+        const correlationId = uuid.v4();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
+            mergeMap( ( requestOptions: any ) => {
+                return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
+                    map( this.extractResult ),
+                    catchError( response => this.handleError( response, correlationId ) )
+                );
+            } )
+        )
+    }
+
     /**
      * Send request by GET method and receives response as text.
      *

@@ -68,4 +68,12 @@ export class BankAccountService {
             !!bankAccount.accountNumber
         );
     }
+
+    requestOtp(): Observable<boolean> {
+        return this.apiService.getOTP('/v1/publishers/me/otp');
+    }
+
+    verifyOtp(otp: string): Observable<boolean> {
+        return this.apiService.getOTP('/v1/publishers/me/otp/' + otp);
+    }
 }
