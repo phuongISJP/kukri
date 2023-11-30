@@ -18,6 +18,7 @@ import {
 } from '../../../../shared';
 import {Router} from '@angular/router';
 import {OtpGuard} from '../../../../shared/guards/otp.guard';
+import {switchMapTo, tap} from 'rxjs/operators';
 
 
 @Component({
@@ -29,6 +30,7 @@ export class OtpVerificationComponent implements OnInit {
     @ViewChild('inputs', {static: false}) inputs: ElementRef;
     @ViewChild('otpForm', {static: false}) otpForm: NgForm;
     userEmail: string = '';
+    otpToken: string;
     isShowCountDown: boolean;
     currentStep = otpVerificationStep[0];
     otpValue: any = [];
@@ -59,13 +61,7 @@ export class OtpVerificationComponent implements OnInit {
 
     ngOnInit(): void {
         if (this.isOtpTokenExist()) {
-            this.otpGuard.isValidOtp = true;
-            this.otpGuard.canActivate();
-            if (this.otpGuard.targetUrl && this.otpGuard.targetUrl.includes('edit')) {
-                this.router.navigate([AccountTabPath.bankAccountEdit]);
-            } else {
-                this.router.navigate([AccountTabPath.bankAccount]);
-            }
+            this.getBankAccount();
         }
         this.publisherAccountService.publisherAccount$.subscribe((publisherAccount: any) => {
             if (publisherAccount) {
@@ -80,6 +76,7 @@ export class OtpVerificationComponent implements OnInit {
         }
         this.setCountdownTimer();
     }
+
     @HostListener('window:keyup', ['$event'])
     keyEvent(event: KeyboardEvent) {
         if (this.currentStep == otpVerificationStep[1]) {
@@ -212,19 +209,45 @@ export class OtpVerificationComponent implements OnInit {
     handleSubmitOtp() {
         this.setOtpValue();
         this.otpGuard.enteredOtpValue = this.otpValue.join('');
-        this.bankAccountService.verifyOtp(this.otpValue.join('')).subscribe({
-            next: (response: any) => {
-                console.log(response);
-                this.localStorageService.setItem(localStorageName.otpToken, response.otpToken);
-                this.isFailed = false;
-            },
-            error: (error: any) => {
-                console.log(error);
-                this.isFailed = true;
-                this.isInCorrectOTP = !this.isInCorrectOTP;
-            }
-        });
+        this.bankAccountService.verifyOtp(this.otpGuard.enteredOtpValue)
+            .pipe(
+                tap(response => {
+                    this.storeOtpToken(response.otpToken);
+                    this.updateStateOnSuccess(response);
+                }),
+                switchMapTo(this.bankAccountService.getBankAccount()),
+                tap(response => {
+                    this.bankAccountService.setBankAccount(response);
+                    this.navigateToBankAccount();
+                })
+            )
+            .subscribe({
+                error: error => {
+                    this.updateStateOnError();
+                }
+            });
     }
+
+    storeOtpToken(token: any) {
+        this.localStorageService.setItem(localStorageName.otpToken, token);
+        this.isFailed = false;
+    }
+
+    updateStateOnSuccess(response: any) {
+        this.otpGuard.isValidOtp = true;
+        this.otpGuard.canActivate();
+    }
+
+    navigateToBankAccount() {
+        this.router.navigate([AccountTabPath.bankAccount]);
+    }
+
+    updateStateOnError() {
+        this.isInCorrectOTP = true;
+        this.otpGuard.isValidOtp = false;
+        this.otpGuard.canActivate();
+    }
+
 
     setOtpValue() {
         let inputs = this.inputs.nativeElement.querySelectorAll('input');
@@ -254,7 +277,15 @@ export class OtpVerificationComponent implements OnInit {
     }
 
     isOtpTokenExist() {
-        const otpToken = localStorage.getItem(localStorageName.otpToken);
-        return !!otpToken;
+        this.otpToken = localStorage.getItem(localStorageName.otpToken);
+        return !!this.otpToken;
+    }
+
+    getBankAccount() {
+        this.bankAccountService.getBankAccount().subscribe({
+            next: (response: any) => {
+                this.bankAccountService.setBankAccount(response);
+            }
+        });
     }
 }

@@ -1,9 +1,8 @@
 import {Component} from '@angular/core';
 import {Router} from '@angular/router';
-import {AccountTabPath, BankAccount, BankAccountService, LocalStorageService, otherBank} from '../../../../shared';
+import {AccountTabPath, BankAccount, BankAccountService, otherBank} from '../../../../shared';
 import {env} from '../../../../../environments/environment';
-import {forkJoin} from 'rxjs/observable/forkJoin';
-import {BehaviorSubject} from 'rxjs';
+
 
 @Component({
     templateUrl: 'show-bank-account.component.html'

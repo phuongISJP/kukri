@@ -76,7 +76,7 @@ export class BankAccountService {
         return this.apiService.getOTP('/v1/publishers/me/otp');
     }
 
-    verifyOtp(otp: string): Observable<boolean> {
+    verifyOtp(otp: string): Observable<any> {
         return this.apiService.getData('/v1/publishers/me/otp/' + otp);
     }
 }
