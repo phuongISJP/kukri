@@ -2,6 +2,7 @@ import {Component} from '@angular/core';
 import {Router} from '@angular/router';
 import {AccountTabPath, BankAccount, BankAccountService, otherBank} from '../../../../shared';
 import {env} from '../../../../../environments/environment';
+import {OtpGuard} from '../../../../shared/guards/otp.guard';
 
 
 @Component({
@@ -20,6 +21,7 @@ export class ShowBankAccountComponent {
     constructor(
         public router: Router,
         private bankAccountService: BankAccountService,
+        private otpGuard: OtpGuard
     ) {
     }
 
@@ -31,13 +33,16 @@ export class ShowBankAccountComponent {
         this.isLoading = true;
         this.bankAccountService.getBankAccount().subscribe({
             next: (bankAccount) => {
-                this.bankAccountService.setBankAccount(bankAccount)
+                this.bankAccountService.setBankAccount(bankAccount);
                 this.setData(bankAccount);
                 this.isLoading = false;
             },
             error: (error) => {
                 this.isFailed = true;
                 this.isLoading = false;
+                this.otpGuard.isValidOtp = false;
+                this.otpGuard.canActivate();
+                this.router.navigate([this.accountTabPath.otpVerification]);
             }
         });
         this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {

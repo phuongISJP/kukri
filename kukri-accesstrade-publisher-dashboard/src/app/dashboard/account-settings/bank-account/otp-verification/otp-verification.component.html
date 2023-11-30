@@ -5,7 +5,10 @@
             <ng-container *ngIf="currentStep == otpVerificationStep[0]">
                 <p class="mt15" [innerHTML]="otpMessage | translate | safeHtml"></p>
                 <p class="mt15">{{'We will send the verification code to your email address' | translate}}</p>
-                <button class="btn btn-primary mt15 d-flex w100 justify-content-center" (click)="handleSendOtp()">{{'Send OTP' | translate}}</button>
+                <button [disabled]="isLoading"  class="d-flex gap10 btn btn-primary mt15 d-flex w100 justify-content-center align-items-center" (click)="handleSendOtp()">
+                    <span>{{'Send OTP' | translate}}</span>
+                    <span *ngIf="isLoading" class="spinner-border spinner-border-sm"></span>
+                </button>
             </ng-container>
             <ng-container *ngIf="currentStep == otpVerificationStep[1]">
                     <alert *ngIf="isFailed" [alertClassName]="'alert-danger'" [messages]="inCorrectOTPMessage"

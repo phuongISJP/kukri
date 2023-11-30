@@ -7,12 +7,13 @@ import {
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
 import { mergeMap, map, catchError } from 'rxjs/operators';
-import { apiRequestHeader } from '../../constants';
+import {apiRequestHeader, localStorageName} from '../../constants';
 import { env } from '../../../../environments/environment';
 import { JwtService } from "./jwt.service";
 import { FileService } from "./file.service";
 import { ErrorLogService } from "../logs/error-log.service";
 import * as uuid from 'uuid';
+import otpToken = localStorageName.otpToken;
 
 @Injectable()
 export class ApiService {
@@ -51,6 +52,18 @@ export class ApiService {
                 );
             } )
         )
+    }
+
+    putFormDataWithOtpToken( path: string, formData: FormData, otpToken: string ): Observable<any> {
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateAuthorizationHeader(correlationId).pipe(
+            mergeMap( ( headerList: HttpHeaders ) => {
+                return this.http.put<any>( this.getBaseApiUrl() + path, formData, this.generateRequestHeaderWithOtpToken( headerList, otpToken ) ).pipe(
+                    map( this.extractResult ),
+                    catchError( response => this.handleError( response, correlationId ) )
+                );
+            } )
+        );
     }
 
     getOTP( path: string ): Observable<any> {
@@ -397,6 +410,11 @@ export class ApiService {
 
     private generateRequestOptionsByHeaders( headerList: HttpHeaders ): any {
         return { headers: headerList, observe: 'response' };
+    }
+
+    private generateRequestHeaderWithOtpToken( headerList: HttpHeaders , otpToken: string ): any {
+        let headers: HttpHeaders = headerList.append('X-Otp-token', otpToken);
+        return { headers, observe: 'response' };
     }
 
     private getCorrelationId(): string {

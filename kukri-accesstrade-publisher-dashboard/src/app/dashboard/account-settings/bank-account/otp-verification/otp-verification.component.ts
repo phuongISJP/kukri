@@ -18,7 +18,7 @@ import {
 } from '../../../../shared';
 import {Router} from '@angular/router';
 import {OtpGuard} from '../../../../shared/guards/otp.guard';
-import {switchMapTo, tap} from 'rxjs/operators';
+import {switchMap, switchMapTo, tap} from 'rxjs/operators';
 
 
 @Component({
@@ -62,6 +62,8 @@ export class OtpVerificationComponent implements OnInit {
     ngOnInit(): void {
         if (this.isOtpTokenExist()) {
             this.getBankAccount();
+        } else {
+            this.updateStateOnError();
         }
         this.publisherAccountService.publisherAccount$.subscribe((publisherAccount: any) => {
             if (publisherAccount) {
@@ -186,8 +188,8 @@ export class OtpVerificationComponent implements OnInit {
     }
 
     handleSendOtp() {
+        this.isLoading = true;
         this.bankAccountService.requestOtp().subscribe((response: any) => {
-            this.isLoading = true;
             if (response) {
                 this.isResentOTP = true;
                 this.currentStep = otpVerificationStep[1];
@@ -213,12 +215,10 @@ export class OtpVerificationComponent implements OnInit {
             .pipe(
                 tap(response => {
                     this.storeOtpToken(response.otpToken);
-                    this.updateStateOnSuccess(response);
+                    this.updateStateOnSuccess();
                 }),
-                switchMapTo(this.bankAccountService.getBankAccount()),
                 tap(response => {
-                    this.bankAccountService.setBankAccount(response);
-                    this.navigateToBankAccount();
+                    this.router.url.includes('edit') ? this.navigateToEdit() : this.navigateToBankAccount();
                 })
             )
             .subscribe({
@@ -233,7 +233,7 @@ export class OtpVerificationComponent implements OnInit {
         this.isFailed = false;
     }
 
-    updateStateOnSuccess(response: any) {
+    updateStateOnSuccess() {
         this.otpGuard.isValidOtp = true;
         this.otpGuard.canActivate();
     }
@@ -242,10 +242,15 @@ export class OtpVerificationComponent implements OnInit {
         this.router.navigate([AccountTabPath.bankAccount]);
     }
 
+    navigateToEdit() {
+        this.router.navigate([AccountTabPath.bankAccountEdit]);
+    }
+
     updateStateOnError() {
         this.isInCorrectOTP = true;
         this.otpGuard.isValidOtp = false;
         this.otpGuard.canActivate();
+        this.isFailed = true;
     }
 
 
@@ -284,7 +289,16 @@ export class OtpVerificationComponent implements OnInit {
     getBankAccount() {
         this.bankAccountService.getBankAccount().subscribe({
             next: (response: any) => {
+                this.updateStateOnSuccess()
                 this.bankAccountService.setBankAccount(response);
+                this.router.url.includes('edit') ? this.navigateToEdit() : this.navigateToBankAccount();
+            },
+            error: (error) => {
+                this.isFailed = true;
+                this.router.navigate([AccountTabPath.otpVerification], {
+                    queryParams: {step: otpVerificationStep[0]},
+                    queryParamsHandling: 'merge'
+                });
             }
         });
     }

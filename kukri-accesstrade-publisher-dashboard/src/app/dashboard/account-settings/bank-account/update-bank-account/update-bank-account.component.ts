@@ -21,24 +21,25 @@ import {
 import {env} from '../../../../../environments/environment';
 import {NgForm} from "@angular/forms";
 import {CanComponentDeactivate, FormGuard} from "../../../../shared/guards/form.guard";
+import {OtpGuard} from '../../../../shared/guards/otp.guard';
 
-@Component( {
+@Component({
     templateUrl: 'update-bank-account.component.html',
     styleUrls: ['update-bank-account.component.scss']
-} )
+})
 
-export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivate{
-    @ViewChild( 'editBankAccountForm', {static: true} ) editBankAccountForm: NgForm;
+export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivate {
+    @ViewChild('editBankAccountForm', {static: true}) editBankAccountForm: NgForm;
     bankAccount: BankAccount = new BankAccount();
 
     banks: ItemGroup[] = [];
-    selectedBank: ItemGroup = new ItemGroup( " ", undefined );
+    selectedBank: ItemGroup = new ItemGroup(" ", undefined);
     currencies: ItemGroup[] = [];
-    selectedCurrency: ItemGroup = new ItemGroup( " ", undefined );
+    selectedCurrency: ItemGroup = new ItemGroup(" ", undefined);
 
     bankAccountTypes: ItemGroup[] = bankAccountTypes;
     domesticBankCodes: ItemGroup[] = domesticsBankCode;
-    selectedBankAccountType: ItemGroup = new ItemGroup( " ", undefined );
+    selectedBankAccountType: ItemGroup = new ItemGroup(" ", undefined);
     selectedDomesticBankCodeType: ItemGroup = domesticsBankCode[0];
     bankPassbookImage: ImageFileModel = new ImageFileModel;
     env = env;
@@ -50,12 +51,13 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     accountTabPath = AccountTabPath;
     defaultBankPassbookImage = DEFAULT_IMAGE;
     hasDomesticBankCode: boolean = false;
-    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? this.localizationService.localize( 'Account number' ) : this.localizationService.localize( 'Account number (or IBAN)' );
+    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? this.localizationService.localize('Account number') : this.localizationService.localize('Account number (or IBAN)');
     readonly DOMESTIC_CODE_MAX_LENGTH: string = '64';
     bankAccountIsRequired: boolean = false;
     cancelPopupConfiguration = new PopupConfiguration();
     isShowCancelConfirmationPopup: boolean = false;
     targetUrl: string | null;
+    currency: string = "";
 
     constructor(
         private router: Router,
@@ -63,20 +65,21 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         private currencyService: CurrencyService,
         private localizationService: LocalizationService,
         private alertService: AlertsService,
-        private formGuard: FormGuard
+        private formGuard: FormGuard,
+        private otpGuard: OtpGuard
     ) {}
 
     ngOnInit() {
         this.isLoading = true;
-        this.bankAccountService.bankAccountIsRequired$.subscribe( isRequired => {
+        this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
             this.bankAccountIsRequired = isRequired;
         } );
         forkJoin( [
         this.bankAccountService.listBank(),
         this.currencyService.getAvailableCurrencies()] ).subscribe( data => {
-            this.bankAccountService.bankAccount$.subscribe( bankAccount => {
+            this.bankAccountService.bankAccount$.subscribe(bankAccount => {
                 this.bankAccount = bankAccount;
-            })
+            }, () => this.handleErrors());
             const currencies = data[1];
             this.currencies = currencies .map(currency=> new ItemGroup(`${currency.code} - ${currency.name}`, currency.code ));
             this.selectedCurrency = new ItemGroup( " ", undefined );
@@ -204,10 +207,6 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         }
     }
 
-    canActivate(): boolean {
-        return true;
-    }
-
     confirmCancel(isConfirmed: boolean) {
         this.isShowCancelConfirmationPopup = false;
         if (isConfirmed) {
@@ -215,6 +214,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
             if (this.targetUrl) this.router.navigate([this.targetUrl]);
         }
     }
+
     private preparePopup() {
         this.isShowCancelConfirmationPopup = true;
         this.cancelPopupConfiguration.isActionConfirmationButtonLeft = false;
@@ -226,12 +226,21 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     showSuccessAlert() {
-        this.alertService.showSuccessSimple( this.localizationService.localize( 'Bank account updated successfully' ) );
+        this.alertService.showSuccessSimple(this.localizationService.localize('Bank account updated successfully'));
     }
 
     setTargetUrl() {
         this.targetUrl = this.formGuard.getTargetUrl();
     }
+
+    handleErrors() {
+        this.isFailed = true;
+        this.isLoading = false;
+        this.otpGuard.isValidOtp = false;
+        this.otpGuard.canActivate();
+        this.router.navigate([this.accountTabPath.otpVerification]);
+    }
+
     @HostListener('window:beforeunload', ['$event']) unloadNotification($event: any) {
         if (this.editBankAccountForm.dirty) {
             $event.preventDefault();

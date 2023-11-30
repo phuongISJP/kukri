@@ -33,7 +33,8 @@ export class BankAccountService {
     }
 
     updateBankAccount(formData: FormData): Observable<boolean> {
-        return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/bankaccount', formData);
+        const otpToken = localStorage.getItem(localStorageName.otpToken);
+        return this.apiService.putFormDataWithOtpToken('/v1/publishers/me/bankaccount', formData, otpToken);
     }
 
     listBank(): Observable<Item[]> {
