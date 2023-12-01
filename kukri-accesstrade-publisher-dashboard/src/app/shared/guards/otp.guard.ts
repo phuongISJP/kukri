@@ -6,14 +6,7 @@
  * * Usage: Can refer to otp-verification.component.ts & bank-account.routes.ts
  */
 import {Injectable} from '@angular/core';
-import {
-    ActivatedRouteSnapshot,
-    CanActivate,
-    NavigationStart,
-    Router,
-    RouterStateSnapshot,
-    UrlTree
-} from '@angular/router';
+import {CanActivate, NavigationStart, Router, UrlTree} from '@angular/router';
 import {Observable} from 'rxjs';
 import {AccountTabPath} from "../constants";
 import {BankAccountService} from '../services';
@@ -39,6 +32,7 @@ export class OtpGuard implements CanActivate {
     canActivate(): boolean | UrlTree | Observable<boolean | UrlTree> | Promise<boolean | UrlTree> {
         if (!this.isValidOtp) {
             if (this.targetUrl && this.targetUrl.includes('edit')) {
+                console.log('this.targetUrl', this.targetUrl);
                 this.router.navigate([AccountTabPath.otpVerification], {
                     queryParams: {target: 'edit'},
                     queryParamsHandling: 'merge'

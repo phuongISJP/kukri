@@ -38,11 +38,7 @@ export class ShowBankAccountComponent {
                 this.isLoading = false;
             },
             error: (error) => {
-                this.isFailed = true;
-                this.isLoading = false;
-                this.otpGuard.isValidOtp = false;
-                this.otpGuard.canActivate();
-                this.router.navigate([this.accountTabPath.otpVerification]);
+                this.handleErrors();
             }
         });
         this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
@@ -57,5 +53,12 @@ export class ShowBankAccountComponent {
             this.currency = `${currency.code} - ${currency.name}`;
         }
         this.isOtherBank = this.bankAccount.bankId == otherBank.value;
+    }
+    handleErrors() {
+        this.isFailed = true;
+        this.isLoading = false;
+        this.otpGuard.isValidOtp = false;
+        this.otpGuard.canActivate();
+        this.router.navigate([this.accountTabPath.otpVerification]);
     }
 }

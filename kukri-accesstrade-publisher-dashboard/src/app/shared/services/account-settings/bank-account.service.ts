@@ -1,5 +1,4 @@
 import {Injectable} from '@angular/core';
-import {Http} from '@angular/http';
 import {BehaviorSubject, Observable} from 'rxjs';
 
 import {ApiService} from '../common';
@@ -13,12 +12,11 @@ export class BankAccountService {
     bankAccount$ = this.initBankAccount.asObservable();
     bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
 
-    constructor(private http: Http, private apiService: ApiService) {
+    constructor(private apiService: ApiService) {
     }
 
     getBankAccount(): Observable<BankAccount> {
         const otpToken = localStorage.getItem(localStorageName.otpToken);
-        console.log('otpToken', otpToken);
         return this.apiService.getDataWithOtpToken('/v1/publishers/me/bankaccount', otpToken);
     }
 

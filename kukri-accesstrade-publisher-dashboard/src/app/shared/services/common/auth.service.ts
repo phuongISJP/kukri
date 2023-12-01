@@ -115,6 +115,7 @@ export class AuthService {
         localStorage.removeItem( localStorageName.summaryReport );
         localStorage.removeItem( localStorageName.refereeReport );
         localStorage.removeItem( localStorageName.urlsShowing );
+        localStorage.removeItem( localStorageName.otpToken);
     }
 
     /**

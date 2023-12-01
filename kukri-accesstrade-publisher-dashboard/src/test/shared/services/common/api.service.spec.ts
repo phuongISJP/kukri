@@ -1,8 +1,8 @@
-import { async, inject, TestBed, } from '@angular/core/testing';
-import { ApiService, ErrorLogService, FileService, JwtService } from '../../../../app';
-import { Router } from '@angular/router';
-import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
-import { Observable, of, throwError } from 'rxjs';
+import {async, inject, TestBed} from '@angular/core/testing';
+import {ApiService, ErrorLogService, FileService, JwtService} from '../../../../app';
+import {Router} from '@angular/router';
+import {HttpClient, HttpHeaders, HttpResponse} from '@angular/common/http';
+import {Observable, of, throwError} from 'rxjs';
 
 export class MockJwtService {
     generateRequestOptions(correlationId: string): Observable<any> {
@@ -12,6 +12,10 @@ export class MockJwtService {
     generateAuthorizationHeader(correlationId: string): Observable<any> {
         return null;
     };
+
+    generateRequestOptionsWithOtpToken(correlationId: string, token: string): Observable<any> {
+        return of(null);
+    }
 }
 
 export class MockErrorLogService {
@@ -666,5 +670,126 @@ describe( 'ApiService Test', () => {
                 expect( mockRouter.navigate ).not.toHaveBeenCalled();
                 expect( errorLogService.handleErrorLog ).toHaveBeenCalledWith('stack', correlationId);
             });
+    });
+
+    it('Method getOTP SHOULD return correct data WHEN no error occurs', (done: DoneFn) => {
+        // given
+        const path = '/path';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse({  status: 200 });
+        spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions))
+        spyOn(underTest, 'handleError');
+        spyOn(http, 'get').and.returnValue(of(responseMock));
+
+        // when
+        const actual = underTest.getOTP(path);
+
+        // then
+        actual.subscribe(
+            value => {
+                expect(value).not.toBeNull();
+                expect(underTest.handleError).not.toHaveBeenCalled();
+                done();
+            },
+        );
+    });
+
+    it( 'Method getOTP SHOULD call handle error WHEN error occurs', async(() => {
+        // given
+        const path = '/path';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
+        spyOn( http, 'get' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
+
+        // when
+        underTest.getOTP( path ).subscribe( value => { }, error => { });
+
+        // then
+        expect( http.get ).toHaveBeenCalledWith( 'http://localhost:8338/path', requestOptions );
+        expect( underTest.handleError ).toHaveBeenCalled();
+    }) );
+
+    it( 'Method getDataWithOtpToken SHOULD return correct data WHEN no error occurs', () => {
+        // given
+        const path = '/path';
+        const otpToken = 'otpToken';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        requestOptions.headers.append( 'x-Otp-Token', otpToken );
+        spyOn( mockJwtService, 'generateRequestOptionsWithOtpToken' ).and.returnValue( of( requestOptions ) );
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json' });
+        spyOn( underTest, 'handleError' );
+        spyOn( http, 'get' ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        const actual = underTest.getDataWithOtpToken( path, otpToken );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).not.toBeNull();
+            expect( value ).toBe( 'json' );
+            expect( mockJwtService.generateRequestOptionsWithOtpToken ).toHaveBeenCalled();
+            expect( underTest.handleError ).not.toHaveBeenCalled();
+        });
+    });
+
+    it( 'Method getDataWithOtpToken SHOULD call handle error WHEN error occurs', async(() => {
+        // given
+        const path = '/path';
+        const otpToken = 'otpToken';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        spyOn( mockJwtService, 'generateRequestOptionsWithOtpToken' ).and.returnValue( of( requestOptions ) );
+        spyOn( http, 'get' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
+
+        // when
+        underTest.getDataWithOtpToken( path, otpToken ).subscribe( value => { }, error => { });
+
+        // then
+        expect( http.get ).toHaveBeenCalledWith( 'http://localhost:8338/path', requestOptions );
+        expect( underTest.handleError ).toHaveBeenCalled();
+    }) );
+
+
+    it( 'Method putFormDataWithOtpToken SHOULD return correct data WHEN no error occurs', () => {
+        // given
+        const path = '/path';
+        const otpToken = 'otpToken';
+        const formData = new FormData();
+        spyOn( mockJwtService, 'generateAuthorizationHeader' ).and.returnValue( of( new HttpHeaders( { 'Authorization': 'Bearer token', 'x-Otp-Token' : 'OTP Token' }) ) );
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        spyOn( http, 'put' ).and.returnValue( of( responseMock ) );
+        spyOn( underTest, 'handleError' );
+
+        // when
+        const actual = underTest.putFormDataWithOtpToken( path, formData, otpToken );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).not.toBeNull();
+            expect( value ).toBe( true );
+            expect( mockJwtService.generateAuthorizationHeader ).toHaveBeenCalled();
+            expect( http.put ).toHaveBeenCalled();
+            expect( underTest.handleError ).not.toHaveBeenCalled();
+        });
+    });
+
+    it( 'Method putFormDataWithOtpToken SHOULD handle error WHEN error occurs', () => {
+        // given
+        const path = '/path';
+        const formData = new FormData();
+        const otpToken = 'otpToken';
+        spyOn( mockJwtService, 'generateAuthorizationHeader' ).and.returnValue( of( new HttpHeaders( {  'Authorization': 'Bearer token', 'x-Otp-Token' : 'OTP Token' }) ) );
+        spyOn( http, 'put' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
+
+        // when
+        underTest.putFormDataWithOtpToken( path, formData, otpToken ).subscribe(
+            actual => { }, error => { }
+        );
+
+        // then
+        expect( http.put ).toHaveBeenCalled();
+        expect( underTest.handleError ).toHaveBeenCalled();
     });
 });

@@ -150,7 +150,7 @@
   "Currency": "สกุลเงิน",
 
   "Verify OTP": "Verify OTP",
-  "The OTP has expired. Please try again.": "OTP หมดอายุแล้ว กรุณาลองอีกครั้ง",
+  "The OTP has expired. Please try again": "OTP หมดอายุแล้ว กรุณาลองอีกครั้ง",
   "Account Verification": "การยืนยันบัญชี",
   "To help keep your account and information secure we need to confirm your identity with a <b>One-Time Password</b> (OTP)." : "เพื่อช่วยรักษาบัญชีและข้อมูลของคุณให้ปลอดภัย เราจำเป็นต้องยืนยันตัวตนของคุณด้วยรหัสผ่านแบบใช้ครั้งเดียว (OTP)",
   "We will send the verification code to your email address": "เราจะส่งรหัสยืนยันไปยังที่อยู่อีเมลของคุณ",
@@ -161,7 +161,7 @@
   "Didn’t receive the code?": "ไม่ได้รับรหัส?",
   "Resend OTP": "ส่ง OTP อีกครั้ง",
   "Incorrect OTP. Please try again": "รหัส OTP ไม่ถูกต้อง กรุณาลองอีกครั้ง",
-  "A new OTP has been sent": "ส่งรหัส OTP ใหม่แล้ว",
+  "A new OTP has been sent.": "ส่งรหัส OTP ใหม่แล้ว",
   "OTP from ACCESSTRADE": "OTP จาก ACCESSTRADE",
   "It will expire in 5 minutes.Don’t share it with anyone.": "จะหมดอายุใน 5 นาที อย่าแชร์ให้ใคร",
 

@@ -18,7 +18,7 @@ import {
 } from '../../../../shared';
 import {Router} from '@angular/router';
 import {OtpGuard} from '../../../../shared/guards/otp.guard';
-import {switchMap, switchMapTo, tap} from 'rxjs/operators';
+import {tap} from 'rxjs/operators';
 
 
 @Component({
@@ -49,17 +49,21 @@ export class OtpVerificationComponent implements OnInit {
         private bankAccountService: BankAccountService,
         private localStorageService: LocalStorageService
     ) {
+
     }
 
     account: any = {};
     isFailed: boolean = false;
     minute: string = '';
     countDownDate: number = 0;
+    countDownResendOtp: number = 0;
+    isResentOTPMessage: boolean = false;
     isResentOTP: boolean;
     isLoading: boolean;
-
+    isVerifingOtp: boolean;
 
     ngOnInit(): void {
+        this.isVerifingOtp = true;
         if (this.isOtpTokenExist()) {
             this.getBankAccount();
         } else {
@@ -76,7 +80,8 @@ export class OtpVerificationComponent implements OnInit {
         } else {
             this.currentStep = otpVerificationStep[0];
         }
-        this.setCountdownTimer();
+        this.setCountdownTimer(5);
+        this.setCountdownResendOtp();
     }
 
     @HostListener('window:keyup', ['$event'])
@@ -152,34 +157,13 @@ export class OtpVerificationComponent implements OnInit {
         }
     }
 
-    setCountdownTimer() {
-        this.isShowCountDown = true;
-        this.countDownDate = Number(localStorage.getItem(localStorageName.countDownDate));
-        if (!this.countDownDate) {
-            this.setLimitTime();
-        }
-
-        let x = setInterval(() => {
-            let now = new Date().getTime();
-            let distance = this.countDownDate - now;
-            let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            let seconds: any = Math.floor((distance % (1000 * 60)) / 1000);
-            seconds = seconds < 10 ? '0' + seconds : seconds;
-            this.minute = minutes + ':' + seconds;
-            if (distance < 0) {
-                clearInterval(x);
-                localStorage.removeItem(localStorageName.countDownDate);
-                this.isShowCountDown = false;
-            }
-        });
-    }
-
     handleResendOtp() {
         this.isResentOTP = !this.isResentOTP;
         this.setLimitTime();
-        this.setCountdownTimer();
         this.clearOtp();
-        this.bankAccountService.requestOtp().subscribe((response: any) => {
+        this.setLimitTimeForResendOtp(0.5);
+        this.setCountdownResendOtp();
+        this.bankAccountService.requestOtp().subscribe(() => {
                 this.isFailed = false;
             },
             error => {
@@ -194,17 +178,17 @@ export class OtpVerificationComponent implements OnInit {
                 this.isResentOTP = true;
                 this.currentStep = otpVerificationStep[1];
                 this.setLimitTime();
-                this.setCountdownTimer();
+                this.setCountdownTimer(5);
                 this.router.navigate([AccountTabPath.otpVerification], {
                     queryParams: {step: otpVerificationStep[1]},
                     queryParamsHandling: 'merge'
                 });
                 this.isLoading = false;
                 this.isFailed = false;
-            } else {
-                this.isLoading = false;
-                this.isFailed = true;
             }
+        }, error => {
+            this.isLoading = false;
+            this.isFailed = true;
         });
     }
 
@@ -216,45 +200,103 @@ export class OtpVerificationComponent implements OnInit {
                 tap(response => {
                     this.storeOtpToken(response.otpToken);
                     this.updateStateOnSuccess();
-                }),
-                tap(response => {
-                    this.router.url.includes('edit') ? this.navigateToEdit() : this.navigateToBankAccount();
                 })
             )
             .subscribe({
+                next: () => {
+                    this.router.url.includes('target=edit') ? this.navigateToEdit() : this.navigateToBankAccount();
+                },
                 error: error => {
+                    this.isInCorrectOTP = !this.isInCorrectOTP;
+                    this.isFailed = true;
                     this.updateStateOnError();
                 }
             });
     }
 
+    getBankAccount() {
+        this.bankAccountService.getBankAccount().subscribe({
+            next: (response: any) => {
+                this.updateStateOnSuccess();
+                this.bankAccountService.setBankAccount(response);
+                this.router.url.includes('target=edit') ? this.navigateToEdit() : this.navigateToBankAccount();
+                this.isVerifingOtp = false;
+            },
+            error: (error) => {
+                this.isFailed = true;
+                this.isVerifingOtp = false;
+                this.router.navigate([AccountTabPath.otpVerification], {
+                    queryParams: {step: otpVerificationStep[0]},
+                    queryParamsHandling: 'merge'
+                });
+            }
+        });
+    }
+
     storeOtpToken(token: any) {
         this.localStorageService.setItem(localStorageName.otpToken, token);
-        this.isFailed = false;
     }
 
     updateStateOnSuccess() {
         this.otpGuard.isValidOtp = true;
+        this.isFailed = false;
         this.otpGuard.canActivate();
-    }
-
-    navigateToBankAccount() {
-        this.router.navigate([AccountTabPath.bankAccount]);
-    }
-
-    navigateToEdit() {
-        this.router.navigate([AccountTabPath.bankAccountEdit]);
     }
 
     updateStateOnError() {
-        this.isInCorrectOTP = true;
         this.otpGuard.isValidOtp = false;
         this.otpGuard.canActivate();
-        this.isFailed = true;
+        this.isVerifingOtp = false;
     }
 
+    private setCountdownTimer(minute: number) {
+        this.isShowCountDown = true;
+        this.countDownDate = Number(localStorage.getItem(localStorageName.countDownDate));
+        if (!this.countDownDate) {
+            this.setLimitTime(minute);
+        }
+        let countDown = setInterval(() => {
+            let now = new Date().getTime();
+            let distance = this.countDownDate - now;
+            let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds: any = Math.floor((distance % (1000 * 60)) / 1000);
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            this.minute = minutes + ':' + seconds;
+            if (distance < 0) {
+                clearInterval(countDown);
+                localStorage.removeItem(localStorageName.countDownDate);
+                this.isShowCountDown = false;
+            }
+        });
+    }
 
-    setOtpValue() {
+    private setCountdownResendOtp() {
+        this.isResentOTPMessage = true;
+        this.countDownResendOtp = Number(localStorage.getItem(localStorageName.resendOtpCountDown));
+        if (!this.countDownResendOtp) {
+            this.isResentOTPMessage = false;
+            this.setLimitTimeForResendOtp(0.5);
+        }
+        let countDown = setInterval(() => {
+            let now = new Date().getTime();
+            let distance = this.countDownResendOtp - now;
+            if (distance < 0) {
+                clearInterval(countDown);
+                localStorage.removeItem(localStorageName.resendOtpCountDown);
+                this.isResentOTPMessage = false;
+            }
+        });
+    }
+
+    private navigateToBankAccount() {
+        this.router.navigate([AccountTabPath.bankAccount]);
+    }
+
+    private navigateToEdit() {
+        this.router.navigate([AccountTabPath.bankAccountEdit]);
+    }
+
+    private setOtpValue() {
         let inputs = this.inputs.nativeElement.querySelectorAll('input');
         this.otpValue = [];
         let isValid: boolean;
@@ -268,12 +310,17 @@ export class OtpVerificationComponent implements OnInit {
         }
     }
 
-    setLimitTime() {
-        this.countDownDate = new Date().getTime() + 5 * 60 * 1000;
+    private setLimitTime(minute: number = 5) {
+        this.countDownDate = new Date().getTime() + minute * 60 * 1000;
         localStorage.setItem(localStorageName.countDownDate, this.countDownDate.toString());
     }
 
-    clearOtp() {
+    private setLimitTimeForResendOtp(minute: number = 0.5) {
+        const initTime = new Date().getTime() + minute * 60 * 1000;
+        localStorage.setItem(localStorageName.resendOtpCountDown, initTime.toString());
+    }
+
+    private clearOtp() {
         let inputs = this.inputs.nativeElement.querySelectorAll('input');
         if (!inputs) return;
         inputs.forEach((input: any) => {
@@ -284,22 +331,5 @@ export class OtpVerificationComponent implements OnInit {
     isOtpTokenExist() {
         this.otpToken = localStorage.getItem(localStorageName.otpToken);
         return !!this.otpToken;
-    }
-
-    getBankAccount() {
-        this.bankAccountService.getBankAccount().subscribe({
-            next: (response: any) => {
-                this.updateStateOnSuccess()
-                this.bankAccountService.setBankAccount(response);
-                this.router.url.includes('edit') ? this.navigateToEdit() : this.navigateToBankAccount();
-            },
-            error: (error) => {
-                this.isFailed = true;
-                this.router.navigate([AccountTabPath.otpVerification], {
-                    queryParams: {step: otpVerificationStep[0]},
-                    queryParamsHandling: 'merge'
-                });
-            }
-        });
     }
 }
