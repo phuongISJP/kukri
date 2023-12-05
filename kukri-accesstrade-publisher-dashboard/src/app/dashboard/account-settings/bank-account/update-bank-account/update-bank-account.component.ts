@@ -37,7 +37,6 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     selectedCurrency: ItemGroup = new ItemGroup( " ", undefined );
 
     bankAccountTypes: ItemGroup[] = bankAccountTypes;
-    domesticBankCodes: ItemGroup[] = domesticsBankCode;
     selectedBankAccountType: ItemGroup = new ItemGroup( " ", undefined );
     selectedDomesticBankCodeType: ItemGroup = domesticsBankCode[0];
     bankPassbookImage: ImageFileModel = new ImageFileModel;
@@ -51,7 +50,6 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     defaultBankPassbookImage = DEFAULT_IMAGE;
     hasDomesticBankCode: boolean = false;
     readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? this.localizationService.localize( 'Account number' ) : this.localizationService.localize( 'Account number (or IBAN)' );
-    readonly DOMESTIC_CODE_MAX_LENGTH: string = '64';
     bankAccountIsRequired: boolean = false;
     cancelPopupConfiguration = new PopupConfiguration();
     isShowCancelConfirmationPopup: boolean = false;

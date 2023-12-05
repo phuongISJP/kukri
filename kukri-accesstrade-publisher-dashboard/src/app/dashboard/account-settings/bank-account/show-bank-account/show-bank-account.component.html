@@ -1,20 +1,16 @@
 <div class="panel">
-        <div class="panel-heading">
-            <h4 class="mb5 left">{{"Bank Account" | translate}} > {{"Details" | translate}}</h4>
-        </div>
         <div class="panel-body">
-            <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the bank account." | translate}} {{"Please try again." | translate}}</div>
                 <div class="row">
-                    <div class="col-md-6 col-sm-12 form-group display-only">
+                    <div class="form-group display-only">
                         <label class="col-md-2 control-label">{{"Bank Name" | translate}}</label>
                         <div class="col-md-4 control-label">
                             <p class="text-left" *ngIf="isOtherBank">{{"Others" | translate}}</p>
                             <p class="text-left" *ngIf="!isOtherBank">{{bankAccount.bankName}}</p>
                         </div>
                     </div>
-                    <div class="col-md-6 col-sm-12 form-group display-only">
+                    <div class="form-group display-only">
                         <label class="col-md-2 control-label">{{"Branch Name" | translate}}</label>
                         <div class="col-md-4 control-label">
                             <p class="text-left">{{bankAccount.branchName}}</p>
@@ -36,13 +32,13 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-6 col-sm-12 form-group display-only">
+                    <div class="form-group display-only">
                         <label class="col-md-2 control-label">{{"SWIFT/BIC Code" | translate}}</label>
                         <div class="col-md-4 control-label">
                             <p class="text-left">{{bankAccount.swiftBicCode}}</p>
                         </div>
                     </div>
-                    <div class="col-md-6 col-sm-12 form-group display-only">
+                    <div class="form-group display-only">
                         <label class="col-md-2 control-label">{{"IFSC" | translate}}</label>
                         <div class="col-md-4 control-label">
                             <p class="text-left">{{bankAccount.ifsc}}</p>
@@ -84,7 +80,7 @@
                     </div>
                 </div>
                 <div class="form-group display-only">
-                    <div class="col-md-6 control-label">
+                    <div class="col-md-4 control-label">
                         <button class="btn btn-primary" type="button" [routerLink]="['/dashboard/account-settings/bank-account/edit']">{{"Edit" | translate}}</button>
                     </div>
                 </div>
