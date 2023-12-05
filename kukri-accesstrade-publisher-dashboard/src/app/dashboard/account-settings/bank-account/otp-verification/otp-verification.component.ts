@@ -160,7 +160,7 @@ export class OtpVerificationComponent implements OnInit {
 
     handleResendOtp() {
         this.isResentOTP = !this.isResentOTP;
-        this.setLimitTime();
+        this.setCountdownTimer(5)
         this.clearOtp();
         this.setLimitTimeForResendOtp(0.5);
         this.setCountdownResendOtp();
@@ -315,6 +315,7 @@ export class OtpVerificationComponent implements OnInit {
     private setLimitTime(minute: number = 5) {
         this.countDownDate = new Date().getTime() + minute * 60 * 1000;
         localStorage.setItem(localStorageName.countDownDate, this.countDownDate.toString());
+        this.isShowCountDown = true;
     }
 
     private setLimitTimeForResendOtp(minute: number = 0.5) {

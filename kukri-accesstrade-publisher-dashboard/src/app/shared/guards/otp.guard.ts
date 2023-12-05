@@ -32,7 +32,6 @@ export class OtpGuard implements CanActivate {
     canActivate(): boolean | UrlTree | Observable<boolean | UrlTree> | Promise<boolean | UrlTree> {
         if (!this.isValidOtp) {
             if (this.targetUrl && this.targetUrl.includes('edit')) {
-                console.log('this.targetUrl', this.targetUrl);
                 this.router.navigate([AccountTabPath.otpVerification], {
                     queryParams: {target: 'edit'},
                     queryParamsHandling: 'merge'
