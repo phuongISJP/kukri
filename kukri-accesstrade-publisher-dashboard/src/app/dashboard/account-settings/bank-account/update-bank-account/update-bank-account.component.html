@@ -21,8 +21,9 @@
                 <div class="right-group col-md-9 col-sm-12" [ngClass]="{'left-border col-md-9 pdl30' : env.isBankPassbookEnabled}">
                     <div class="row ml0 mr0">
                         <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
+                            <div class="row">
+                                <div class="mt15 col-md-6 col-sm-12">
                             <label class="control-label required">{{"Bank Name" | translate}}</label>
-                            <div class="">
                                 <ng-select
                                         name="banks"
                                         [items]="banks"
@@ -38,14 +39,15 @@
                                 ></ng-select>
                                 <p *ngIf="!selectedBank.value"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                            </div>
-                            <div class="mt15" [hidden]="!isOtherBank">
-                                <label class="control-label required">{{"Your Bank Name" | translate}}</label>
-                                <div class="">
-                                    <input type="text" class="form-control" maxlength="256" name="bankName"
-                                           [(ngModel)]="bankAccount.bankName" #bankName="ngModel" [required]="isOtherBank">
-                                    <p *ngIf="bankName.errors?.required"
-                                       class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                                </div>
+                                <div class="mt15 col-md-6 col-sm-12" [hidden]="!isOtherBank">
+                                    <label class="control-label required">{{"Your Bank Name" | translate}}</label>
+                                    <div class="">
+                                        <input type="text" class="form-control" maxlength="256" name="bankName"
+                                               [(ngModel)]="bankAccount.bankName" #bankName="ngModel" [required]="isOtherBank">
+                                        <p *ngIf="bankName.errors?.required"
+                                           class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
