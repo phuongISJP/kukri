@@ -112,7 +112,7 @@ describe('OtpVerificationComponent Test', () => {
         mockOtpGuard.enteredOtpValue = '123456';
         spyOn(mockBankAccountService, 'verifyOtp').and.returnValue(Observable.of(response));
         spyOn(underTest, 'updateStateOnSuccess').and.stub();
-        spyOn(underTest, 'storeOtpToken').withArgs(response.otpToken).and.stub();
+        spyOn(underTest, 'setOtpToken').withArgs(response.otpToken).and.stub();
 
         // when
         underTest.handleSubmitOtp();
@@ -120,7 +120,7 @@ describe('OtpVerificationComponent Test', () => {
         // then
         expect(mockBankAccountService.verifyOtp).toHaveBeenCalledWith(mockOtpGuard.enteredOtpValue);
         expect(underTest.updateStateOnSuccess).toHaveBeenCalled();
-        expect(underTest.storeOtpToken).toHaveBeenCalledWith(response.otpToken);
+        expect(underTest.setOtpToken).toHaveBeenCalledWith(response.otpToken);
     });
 
     it('Method handleSubmitOtp SHOULD handle error WHEN otp not correct', () => {
@@ -143,13 +143,13 @@ describe('OtpVerificationComponent Test', () => {
         expect(underTest.isFailed).toBeTruthy();
     });
 
-    it('Method storeOtpToken SHOULD set token to local storage WHEN called', () => {
+    it('Method setOtpToken SHOULD set token to local storage WHEN called', () => {
         // given
         const otpToken = 'OTPToken';
         spyOn(mockLocalStorageService, 'setItem').withArgs('otpToken', otpToken).and.stub();
 
         // when
-        underTest.storeOtpToken(otpToken);
+        underTest.setOtpToken(otpToken);
 
         // then
         expect(mockLocalStorageService.setItem).toHaveBeenCalledWith('otpToken', otpToken);

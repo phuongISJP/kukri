@@ -29,19 +29,25 @@ import {tap} from 'rxjs/operators';
 export class OtpVerificationComponent implements OnInit {
     @ViewChild('inputs', {static: false}) inputs: ElementRef;
     @ViewChild('otpForm', {static: false}) otpForm: NgForm;
-    userEmail: string = '';
-    otpToken: string;
-    isShowCountDown: boolean;
-    currentStep = otpVerificationStep[0];
-    otpValue: any = [];
-    isInCorrectOTP: boolean = false;
-    isExpiredOTP: boolean = false;
-    publicherAccount: any = {};
     protected readonly otpVerificationStep = otpVerificationStep;
     protected readonly otpMessage = otpMessage;
     protected readonly inCorrectOTPMessage = inCorrectOTPMessage;
     protected readonly expiredOTPMessage = expiredOTPMessage;
     protected readonly otpSendSuccessMessage = otpSendSuccessMessage;
+    protected readonly STEP1 = 0;
+    protected readonly STEP2 = 1;
+    protected readonly OTP_LIMIT_TIME = 5;
+    protected readonly OTP_RESEND_LIMIT_TIME = 0.5;
+    protected readonly TARGET_EDIT = 'target=edit';
+    protected readonly MERGE = 'merge';
+    userEmail: string = '';
+    otpToken: string;
+    isShowCountDown: boolean;
+    otpValue: any = [];
+    isInCorrectOTP: boolean = false;
+    isExpiredOTP: boolean = false;
+    publisherAccount: any = {};
+    currentStep = otpVerificationStep[this.STEP1];
 
     constructor(
         private publisherAccountService: PublisherAccountService,
@@ -72,22 +78,22 @@ export class OtpVerificationComponent implements OnInit {
         }
         this.publisherAccountService.publisherAccount$.subscribe((publisherAccount: any) => {
             if (publisherAccount) {
-                this.publicherAccount = publisherAccount;
+                this.publisherAccount = publisherAccount;
                 this.userEmail = publisherAccount.email || publisherAccount.contactEmail;
             }
         });
         if (this.router.url.includes('step=2')) {
-            this.currentStep = otpVerificationStep[1];
+            this.currentStep = otpVerificationStep[this.STEP2];
         } else {
-            this.currentStep = otpVerificationStep[0];
+            this.currentStep = otpVerificationStep[this.STEP1];
         }
-        this.setCountdownTimer(5);
+        this.setCountdownTimer(this.OTP_LIMIT_TIME);
         this.setCountdownResendOtp();
     }
 
     @HostListener('window:keyup', ['$event'])
     keyEvent(event: KeyboardEvent) {
-        if (this.currentStep == otpVerificationStep[1]) {
+        if (this.currentStep == otpVerificationStep[this.STEP2]) {
             const key = event.key.toLowerCase();
             let firstInput: { focus: () => void; }, lastInput: { focus: () => void; }, currentInput: { value: string; };
             if (this.inputs && this.inputs.nativeElement) {
@@ -132,7 +138,7 @@ export class OtpVerificationComponent implements OnInit {
 
     @HostListener('paste', ['$event'])
     onPaste(event: ClipboardEvent) {
-        if (this.currentStep == otpVerificationStep[1]) {
+        if (this.currentStep == otpVerificationStep[this.STEP2]) {
             let clipboardData = event.clipboardData || (window as any).clipboardData;
             if (clipboardData) {
                 let pastedText = clipboardData.getData('text');
@@ -160,9 +166,9 @@ export class OtpVerificationComponent implements OnInit {
 
     handleResendOtp() {
         this.isResentOTP = !this.isResentOTP;
-        this.setCountdownTimer(5)
+        this.setCountdownTimer(this.OTP_LIMIT_TIME)
         this.clearOtp();
-        this.setLimitTimeForResendOtp(0.5);
+        this.setLimitTimeForResendOtp(this.OTP_RESEND_LIMIT_TIME);
         this.setCountdownResendOtp();
         this.bankAccountService.requestOtp().subscribe(() => {
                 this.isFailed = false;
@@ -177,12 +183,12 @@ export class OtpVerificationComponent implements OnInit {
         this.bankAccountService.requestOtp().subscribe((response: any) => {
             if (response) {
                 this.isResentOTP = true;
-                this.currentStep = otpVerificationStep[1];
+                this.currentStep = otpVerificationStep[this.STEP2];
                 this.setLimitTime();
-                this.setCountdownTimer(5);
+                this.setCountdownTimer(this.OTP_LIMIT_TIME);
                 this.router.navigate([AccountTabPath.otpVerification], {
-                    queryParams: {step: otpVerificationStep[1]},
-                    queryParamsHandling: 'merge'
+                    queryParams: {step: otpVerificationStep[this.STEP2]},
+                    queryParamsHandling: this.MERGE
                 });
                 this.isLoading = false;
                 this.isFailed = false;
@@ -199,13 +205,13 @@ export class OtpVerificationComponent implements OnInit {
         this.bankAccountService.verifyOtp(this.otpGuard.enteredOtpValue)
             .pipe(
                 tap(response => {
-                    this.storeOtpToken(response.otpToken);
+                    this.setOtpToken(response.otpToken);
                     this.updateStateOnSuccess();
                 })
             )
             .subscribe({
                 next: () => {
-                    this.router.url.includes('target=edit') ? this.navigateToEdit() : this.navigateToBankAccount();
+                    this.handleNavigate();
                 },
                 error: error => {
                     this.isInCorrectOTP = !this.isInCorrectOTP;
@@ -220,21 +226,21 @@ export class OtpVerificationComponent implements OnInit {
             next: (response: any) => {
                 this.updateStateOnSuccess();
                 this.bankAccountService.setBankAccount(response);
-                this.router.url.includes('target=edit') ? this.navigateToEdit() : this.navigateToBankAccount();
+                this.handleNavigate();
                 this.isVerifingOtp = false;
             },
             error: (error) => {
                 this.isFailed = true;
                 this.isVerifingOtp = false;
                 this.router.navigate([AccountTabPath.otpVerification], {
-                    queryParams: {step: otpVerificationStep[0]},
-                    queryParamsHandling: 'merge'
+                    queryParams: {step: otpVerificationStep[this.STEP1]},
+                    queryParamsHandling: this.MERGE
                 });
             }
         });
     }
 
-    storeOtpToken(token: any) {
+    setOtpToken(token: any) {
         this.localStorageService.setItem(localStorageName.otpToken, token);
     }
 
@@ -248,6 +254,10 @@ export class OtpVerificationComponent implements OnInit {
         this.otpGuard.isValidOtp = false;
         this.otpGuard.canActivate();
         this.isVerifingOtp = false;
+    }
+
+    private handleNavigate() {
+        this.router.url.includes(this.TARGET_EDIT) ? this.navigateToEdit() : this.navigateToBankAccount();
     }
 
     private setCountdownTimer(minute: number) {
@@ -277,7 +287,7 @@ export class OtpVerificationComponent implements OnInit {
         this.countDownResendOtp = Number(localStorage.getItem(localStorageName.resendOtpCountDown));
         if (!this.countDownResendOtp) {
             this.isResentOTPMessage = false;
-            this.setLimitTimeForResendOtp(0.5);
+            this.setLimitTimeForResendOtp(this.OTP_RESEND_LIMIT_TIME);
         }
         let countDown = setInterval(() => {
             let now = new Date().getTime();
