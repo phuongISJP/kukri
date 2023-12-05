@@ -35,6 +35,7 @@ export class OtpVerificationComponent implements OnInit {
     currentStep = otpVerificationStep[0];
     otpValue: any = [];
     isInCorrectOTP: boolean = false;
+    isExpiredOTP: boolean = false;
     publicherAccount: any = {};
     protected readonly otpVerificationStep = otpVerificationStep;
     protected readonly otpMessage = otpMessage;
@@ -266,6 +267,7 @@ export class OtpVerificationComponent implements OnInit {
                 clearInterval(countDown);
                 localStorage.removeItem(localStorageName.countDownDate);
                 this.isShowCountDown = false;
+                this.isExpiredOTP = !this.isExpiredOTP;
             }
         });
     }
