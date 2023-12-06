@@ -107,7 +107,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
 
     onBankChanged( selectedBank: any) {
         this.editBankAccountForm.form.markAsDirty();
-        this.selectedBank = selectedBank;
+        this.selectedBank.value = selectedBank.value;
         this.checkOtherBank();
     }
 
@@ -135,6 +135,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     checkOtherBank() {
+        console.log(this.selectedBank.value, otherBank.value);
         this.isOtherBank = ( this.selectedBank.value == otherBank.value );
     }
 
@@ -236,4 +237,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
             $event.returnValue = true;
         }
     }
+
+    protected readonly BankAccount = BankAccount;
+    protected readonly otherBank = otherBank;
 }

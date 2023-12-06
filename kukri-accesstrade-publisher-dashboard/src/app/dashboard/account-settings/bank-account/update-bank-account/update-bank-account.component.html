@@ -22,29 +22,29 @@
                     <div class="row ml0 mr0">
                         <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
                             <div class="row">
-                                <div class="mt15 col-md-6 col-sm-12">
-                            <label class="control-label required">{{"Bank Name" | translate}}</label>
-                                <ng-select
-                                        name="banks"
-                                        [items]="banks"
-                                        bindLabel="name"
-                                        bindValue="value"
-                                        [clearable]="false"
-                                        [searchable]="true"
-                                        [multiple]="false"
-                                        [hideSelected]="true"
-                                        [closeOnSelect]="true"
-                                        (change)="onBankChanged($event)"
-                                        [(ngModel)]="selectedBank.value"
-                                ></ng-select>
-                                <p *ngIf="!selectedBank.value"
-                                   class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                                <div class="col-sm-12" [ngClass]="{'col-md-6' : isOtherBank}">
+                                    <label class="control-label required">{{"Bank Name" | translate}}</label>
+                                    <ng-select
+                                            name="banks"
+                                            [items]="banks"
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            [clearable]="false"
+                                            [searchable]="true"
+                                            [multiple]="false"
+                                            [closeOnSelect]="true"
+                                            (change)="onBankChanged($event)"
+                                            [(ngModel)]="selectedBank.value"
+                                    ></ng-select>
+                                    <p *ngIf="!selectedBank.value"
+                                       class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                 </div>
-                                <div class="mt15 col-md-6 col-sm-12" [hidden]="!isOtherBank">
+                                <div class="col-md-6 col-sm-12" [hidden]="!isOtherBank">
                                     <label class="control-label required">{{"Your Bank Name" | translate}}</label>
                                     <div class="">
                                         <input type="text" class="form-control" maxlength="256" name="bankName"
-                                               [(ngModel)]="bankAccount.bankName" #bankName="ngModel" [required]="isOtherBank">
+                                               [(ngModel)]="bankAccount.bankName" #bankName="ngModel"
+                                               [required]="isOtherBank">
                                         <p *ngIf="bankName.errors?.required"
                                            class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                     </div>
