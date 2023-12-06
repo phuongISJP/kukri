@@ -11,11 +11,12 @@ import {
     CurrencyService,
     Item,
     ItemGroup,
-    LocalizationService,
+    LocalizationService
 } from '../../../../../app';
 import {BehaviorSubject, Observable, of} from 'rxjs';
 import {NgForm} from "@angular/forms";
 import {FormGuard} from "../../../../../app/shared/guards/form.guard";
+import {OtpGuard} from '../../../../../app/shared/guards/otp.guard';
 
 class MockRouter {
     navigate(): void {
@@ -60,6 +61,9 @@ class MockAlertService {
 
 class MockFormGuard {}
 
+class MockOtpGuard {
+}
+
 describe('UpdateBankAccountComponent Test', () => {
     let underTest: UpdateBankAccountComponent;
     const mockBankAccountService = new MockBankAccountService();
@@ -68,6 +72,7 @@ describe('UpdateBankAccountComponent Test', () => {
     const mockRouter = new MockRouter();
     const mockAlertService = new MockAlertService();
     const mockFormGuard = new MockFormGuard();
+    const mockOtpGuard = new MockOtpGuard();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -77,15 +82,16 @@ describe('UpdateBankAccountComponent Test', () => {
                 {provide: CurrencyService, useValue: mockCurrencyService},
                 {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: AlertsService, useValue: mockAlertService},
-                {provide: FormGuard, useValue: mockFormGuard}
+                {provide: FormGuard, useValue: mockFormGuard},
+                {provide: OtpGuard, useValue: mockOtpGuard}
             ]
         });
     });
 
-    beforeEach(inject([Router, BankAccountService, CurrencyService, LocalizationService],
+    beforeEach(inject([Router, BankAccountService, CurrencyService, LocalizationService, AlertsService, FormGuard, OtpGuard],
         (router: Router, bankAccountService: BankAccountService, currencyService: CurrencyService,
-         localizationService: LocalizationService, alertService: AlertsService, formGuard: FormGuard) => {
-            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, alertService, formGuard);
+         localizationService: LocalizationService, alertService: AlertsService, formGuard: FormGuard, otpGuard: OtpGuard) => {
+            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, alertService, formGuard, otpGuard);
         }));
 
     it('Method ngOnInit SHOULD set correct data without selected data WHEN bank account had not data', () => {
