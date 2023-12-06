@@ -19,6 +19,7 @@ class MockApiService {
     }
 
     getOTP() {}
+
 }
 
 describe('BankAccountService Test', () => {

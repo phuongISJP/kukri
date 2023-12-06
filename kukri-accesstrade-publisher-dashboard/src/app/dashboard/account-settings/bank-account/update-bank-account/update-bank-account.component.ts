@@ -23,26 +23,27 @@ import {NgForm} from "@angular/forms";
 import {CanComponentDeactivate, FormGuard} from "../../../../shared/guards/form.guard";
 import {OtpGuard} from '../../../../shared/guards/otp.guard';
 
-@Component({
+@Component( {
     templateUrl: 'update-bank-account.component.html',
     styleUrls: ['update-bank-account.component.scss']
-})
+} )
 
-export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivate {
-    @ViewChild('editBankAccountForm', {static: true}) editBankAccountForm: NgForm;
+export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivate{
+    @ViewChild( 'editBankAccountForm', {static: true} ) editBankAccountForm: NgForm;
+    env = env;
+    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? this.localizationService.localize( 'Account number' ) : this.localizationService.localize( 'Account number (or IBAN)' );
+    protected readonly BankAccount = BankAccount;
     bankAccount: BankAccount = new BankAccount();
 
     banks: ItemGroup[] = [];
-    selectedBank: ItemGroup = new ItemGroup(" ", undefined);
+    selectedBank: ItemGroup = new ItemGroup( " ", undefined );
     currencies: ItemGroup[] = [];
-    selectedCurrency: ItemGroup = new ItemGroup(" ", undefined);
+    selectedCurrency: ItemGroup = new ItemGroup( " ", undefined );
 
     bankAccountTypes: ItemGroup[] = bankAccountTypes;
-    domesticBankCodes: ItemGroup[] = domesticsBankCode;
-    selectedBankAccountType: ItemGroup = new ItemGroup(" ", undefined);
+    selectedBankAccountType: ItemGroup = new ItemGroup( " ", undefined );
     selectedDomesticBankCodeType: ItemGroup = domesticsBankCode[0];
     bankPassbookImage: ImageFileModel = new ImageFileModel;
-    env = env;
 
     isLoading: boolean = false;
     isFailed: boolean = false;
@@ -51,8 +52,6 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     accountTabPath = AccountTabPath;
     defaultBankPassbookImage = DEFAULT_IMAGE;
     hasDomesticBankCode: boolean = false;
-    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? this.localizationService.localize('Account number') : this.localizationService.localize('Account number (or IBAN)');
-    readonly DOMESTIC_CODE_MAX_LENGTH: string = '64';
     bankAccountIsRequired: boolean = false;
     cancelPopupConfiguration = new PopupConfiguration();
     isShowCancelConfirmationPopup: boolean = false;
@@ -104,7 +103,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
             this.checkOtherBank();
 
             this.isLoading = false;
-        }, error => {
+        }, () => {
             this.isFailed = true;
             this.isLoading = false;
         } );
@@ -112,7 +111,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
 
     onBankChanged( selectedBank: any) {
         this.editBankAccountForm.form.markAsDirty();
-        this.selectedBank = selectedBank;
+        this.selectedBank.value = selectedBank.value;
         this.checkOtherBank();
     }
 
@@ -146,12 +145,10 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     update() {
         this.isLoading = true;
         this.isFailed = false;
-
         this.bankAccount.bankId = Number( this.selectedBank.value );
         this.bankAccount.bankName = this.isOtherBank ? this.bankAccount.bankName : this.selectedBank.name;
         this.bankAccount.accountType = this.selectedBankAccountType.name;
         this.bankAccount.domesticBankCodeType = this.selectedDomesticBankCodeType.name;
-
         this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
                 if ( isBankAccountUpdated ) {

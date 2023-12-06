@@ -196,7 +196,7 @@ describe( 'UpdateSiteComponent Test', () => {
         // given
         const site: Site = new Site();
         underTest.site = site;
-        const expectedNavigateLink = '/dashboard/account-settings/sites/show';
+        const expectedNavigateLink = '/dashboard/account-settings/property/details';
         setUpData();
         spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.of( site ) );
 
@@ -212,7 +212,7 @@ describe( 'UpdateSiteComponent Test', () => {
         // given
         const site: Site = new Site();
         underTest.site = site;
-        const expectedNavigateLink = '/dashboard/account-settings/sites/show';
+        const expectedNavigateLink = '/dashboard/account-settings/property/details';
         setUpData();
         spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.throw( new Error( 'error' ) ));
 
