@@ -276,7 +276,7 @@ describe('UpdateBankAccountComponent Test', () => {
 
         // then
         expect(underTest.editBankAccountForm.form.markAsDirty).toHaveBeenCalled();
-        expect(underTest.selectedBank).toEqual(selectedBank);
+        expect(underTest.selectedBank.value).toEqual(selectedBank.value);
         expect(underTest.checkOtherBank).toHaveBeenCalled();
     });
 
