@@ -5,47 +5,58 @@ import {
 } from '../../../../../app/dashboard/account-settings/bank-account/show-bank-account/show-bank-account.component';
 import {BankAccount, BankAccountService, Currency} from '../../../../../app';
 import {BehaviorSubject, Observable} from 'rxjs';
-import {forkJoin} from "rxjs/observable/forkJoin";
+import {OtpGuard} from '../../../../../app/shared/guards/otp.guard';
 
 class MockRouter {
     navigate: (path: string) => void;
 }
 
 class MockBankAccountService {
-    bankAccount$ = new BehaviorSubject<BankAccount>(new BankAccount());
-    bankAccountIsRequired$ = new BehaviorSubject<boolean>(false);
+    bankAccount : BehaviorSubject<any> = new BehaviorSubject<any>(null);
+    bankAccountIsRequired : BehaviorSubject<any> = new BehaviorSubject<any>(null);
+    bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
+
 
     getBankAccount() {
         return Observable.of(new BankAccount());
     };
 
     setBankAccount(bankAccount: BankAccount) {
-        this.bankAccount$.next(bankAccount);
+        this.bankAccount.next(bankAccount);
     };
+}
+
+class MockOtpGuard {
+    isValidOtp: boolean;
+    canActivate() {
+        return true;
+    }
 }
 
 describe('ShowBankAccountComponent Test', () => {
     let underTest: ShowBankAccountComponent;
     const mockBankAccountService = new MockBankAccountService();
     const mockRouter = new MockRouter();
+    const mockOtpGuard = new MockOtpGuard();
     beforeEach(() => {
         mockRouter.navigate = jasmine.createSpy('navigate');
         TestBed.configureTestingModule({
             providers: [
                 {provide: Router, useValue: mockRouter},
                 {provide: BankAccountService, useValue: mockBankAccountService},
+                {provide: OtpGuard, useValue: mockOtpGuard}
             ]
         });
     });
 
-    beforeEach(inject([Router, BankAccountService],
-        (router: Router, bankAccountService: BankAccountService) => {
-            underTest = new ShowBankAccountComponent(router, bankAccountService);
+    beforeEach(inject([Router, BankAccountService, OtpGuard],
+        (router: Router, bankAccountService: BankAccountService, otpGuard: OtpGuard) => {
+            underTest = new ShowBankAccountComponent(router, bankAccountService, otpGuard);
         }));
 
     it('Method ngOnInit SHOULD call getBankAccountInfo method WHEN component initial', () => {
         // given
-        spyOn(underTest, 'getBankAccountInfo').and.stub()
+        spyOn(underTest, 'getBankAccountInfo').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -85,41 +96,83 @@ describe('ShowBankAccountComponent Test', () => {
     it('Method getBankAccountInfo SHOULD set data WHEN bankAccountService return data', () => {
         // given
         const bankAccount = new BankAccount();
+        const isRequired = false;
         bankAccount.currency = new Currency("code", "name");
-        const bankAccount$ = new BehaviorSubject(mockBankAccountService.bankAccount$)
-        const isRequired$ = new BehaviorSubject(mockBankAccountService.bankAccountIsRequired$)
         spyOn(underTest, 'setData').and.stub();
-        spyOn(forkJoin([bankAccount$, isRequired$]), 'subscribe').and.callFake((callback) => {
-            callback([bankAccount, false]);
-        }).and.returnValue(Observable.of([bankAccount, false]));
-        spyOn(bankAccount$, 'complete').and.stub();
-        spyOn(isRequired$, 'complete').and.stub();
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
+            return callback(isRequired);
+        });
+        spyOn(mockBankAccountService, 'setBankAccount').withArgs(bankAccount).and.stub();
 
         // when
         underTest.getBankAccountInfo();
 
         // then
-        expect(underTest.setData).toHaveBeenCalled();
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+        expect(mockBankAccountService.setBankAccount).toHaveBeenCalledWith(bankAccount)
+        expect(underTest.setData).toHaveBeenCalledWith(bankAccount);
+        expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
+        expect(mockRouter.navigate).not.toHaveBeenCalled();
         expect(underTest.isLoading).toBeFalsy();
     });
 
     it('Method getBankAccountInfo SHOULD navigate to bank-account edit WHEN bankAccountService return null', () => {
         // given
-        const spyOnBankAccountIsRequired$ = spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
-            spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(null));
-            spyOn(mockBankAccountService, 'setBankAccount').and.stub();
-            spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
-            });
-
-            // when
-            underTest.getBankAccountInfo();
-
-            // then
-            expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
-            expect(mockBankAccountService.setBankAccount).not.toHaveBeenCalled();
-            expect(spyOnBankAccountIsRequired$).toHaveBeenCalled();
-            expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account-settings/bank-account/edit']);
+        const bankAccount = null;
+        const isRequired = true;
+        spyOn(underTest, 'setData').and.stub();
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
+            return callback(isRequired);
         });
+        spyOn(mockBankAccountService, 'setBankAccount').withArgs(bankAccount).and.stub();
+
+        // when
+        underTest.getBankAccountInfo();
+
+        // then
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+        expect(mockBankAccountService.setBankAccount).toHaveBeenCalledWith(bankAccount)
+        expect(underTest.setData).toHaveBeenCalledWith(bankAccount);
+        expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account-settings/bank-account/edit']);
+        expect(underTest.isLoading).toBeFalsy();
+    });
+
+    it('Method getBankAccountInfo SHOULD navigate to otp-verification WHEN bankAccountService return error', () => {
+        // given
+        const isRequired = false;
+        underTest.isLoading = true;
+        spyOn(underTest, 'setData').and.stub();
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.throw({}));
+        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
+            return callback(isRequired);
+        });
+        spyOn(underTest, 'handleErrors').and.stub();
+
+        // when
+        underTest.getBankAccountInfo();
+
+        // then
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+        expect(underTest.handleErrors).toHaveBeenCalled();
+        expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
+    });
+
+    it('Method handleErrors SHOULD set data WHEN bankAccountService return error', () => {
+        // given
+        const navigatePath = '/dashboard/account-settings/bank-account/otp-verification';
+        mockOtpGuard.isValidOtp = false;
+        spyOn(mockOtpGuard, 'canActivate').and.stub();
+
+        // when
+        underTest.handleErrors();
+
+        // then
+        expect(mockOtpGuard.canActivate).toHaveBeenCalled();
+        expect(mockRouter.navigate).toHaveBeenCalledWith([navigatePath]);
+        expect(underTest.isLoading).toBeFalsy();
     });
 
 });

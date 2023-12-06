@@ -1,18 +1,22 @@
 <div class="wrapper">
-    <div class="content-container">
+    <ngx-loading [show]="isVerifingOtp"></ngx-loading>
+    <div class="content-container" *ngIf="!isVerifingOtp">
         <div class="inner-content">
             <h3>{{"Account Verification" | translate}} </h3>
             <ng-container *ngIf="currentStep == otpVerificationStep[0]">
                 <p class="mt15" [innerHTML]="otpMessage | translate | safeHtml"></p>
                 <p class="mt15">{{'We will send the verification code to your email address' | translate}}</p>
-                <button class="btn btn-primary mt15 d-flex w100 justify-content-center" (click)="handleSendOtp()">{{'Send OTP' | translate}}</button>
+                <button [disabled]="isLoading"  class="d-flex gap10 btn btn-primary mt15 d-flex w100 justify-content-center align-items-center" (click)="handleSendOtp()">
+                    <span>{{'Send OTP' | translate}}</span>
+                    <span *ngIf="isLoading" class="spinner-border spinner-border-sm"></span>
+                </button>
             </ng-container>
             <ng-container *ngIf="currentStep == otpVerificationStep[1]">
-                    <alert *ngIf="isFailed" [alertClassName]="'alert-danger'" [messages]="inCorrectOTPMessage"
+                    <alert *ngIf="isFailed" [alertClassName]="'alert-danger'" [messages]="inCorrectOTPMessage | translate"
                            [alertSwitch]="isInCorrectOTP"></alert>
-                    <alert *ngIf="!isShowCountDown" [alertClassName]="'alert-danger'" [messages]="expiredOTPMessage"
-                       [alertSwitch]="isInCorrectOTP"></alert>
-                    <alert [alertClassName]="'alert-success'" [messages]="otpSendSuccessMessage"
+                    <alert *ngIf="!isShowCountDown" [alertClassName]="'alert-danger'" [messages]="expiredOTPMessage | translate"
+                       [alertSwitch]="isExpiredOTP"></alert>
+                    <alert [alertClassName]="'alert-success'" [messages]="otpSendSuccessMessage | translate"
                            [alertSwitch]="isResentOTP"></alert>
                     <p class="mt15" [innerHTML]="'Enter the 6-digit verification code we sent to {}' | translate: {userEmail: userEmail}"></p>
                     <p *ngIf="isShowCountDown" class="mt15">{{'Verification Code' | translate}} <span
@@ -27,8 +31,8 @@
                                    required
                                    inputmode="numeric" maxlength="1"/>
                         </div>
-                        <button *ngIf="isShowCountDown" [disabled]="otpForm.invalid" type="submit" class="btn btn-primary mt15 d-flex w100 justify-content-center">{{'Verify' | translate}}</button>
-                        <p class="mt15">{{'Didn’t receive the code?' | translate}} <a href="javascript:void(0);"
+                        <button [disabled]="otpForm.invalid" type="submit" class="btn btn-primary mt15 d-flex w100 justify-content-center">{{'Verify' | translate}}</button>
+                        <p class="mt15">{{'Didn’t receive the code?' | translate}} <a href="javascript:void(0);" [ngClass]="{'disabled': isResentOTPMessage}"
                                                                                       (click)="handleResendOtp()">{{'Resend OTP' | translate}}</a>
                         </p>
                     </form>

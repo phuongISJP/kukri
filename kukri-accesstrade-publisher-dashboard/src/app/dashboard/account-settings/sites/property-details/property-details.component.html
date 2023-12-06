@@ -1,43 +1,63 @@
-<div class="panel mb20">
-    <div class="panel-body">
-        <div *ngIf="isFailed"
-             class="alert alert-danger">{{"Failed to show a site." | translate}} {{"Please try again." | translate}}</div>
-        <div class="property-details-content">
-            <div class="col-md-4 col-sm-12">
-                <label class="control-label">{{"Property Type" | translate}}</label>
-                <div class="control-label">
-                    <p *ngIf="site.type != 'EMPTY'" class="text-left">{{site.type | translate}}</p>
-                </div>
-                <label class="control-label">{{"Site Type" | translate}}</label>
-                <div class="control-label">
-                    <p *ngIf="site.type != 'EMPTY'" class="text-left">{{site.type | translate}}</p>
-                </div>
-            </div>
-            <div class="col-md-4 col-sm-12">
-                <label class="control-label">{{"Site Name" | translate}}</label>
-                <div class="control-label">
-                    <p class="text-left">{{site.name}}</p>
-                </div>
-                <label class="control-label">{{"Monthly Unique Users" | translate}}</label>
-                <div class="control-label">
-                    <p class="text-left">{{site.traffic}}</p>
-                </div>
-            </div>
-            <div class="col-md-4 col-sm-12">
-                <label class="control-label">{{"Site URL" | translate}}</label>
-                <div class="control-label">
-                    <p class="text-left">{{site.url | translate}}</p>
-                </div>
-                <label class="control-label">{{"Category" | translate}}</label>
-                <div class="control-label">
-                    <p class="text-left">{{siteCategories.join(", ")}}</p>
-                </div>
-            </div>
+<div class="col-md-12">
+    <div class="panel mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Sites" | translate}} > {{"Details" | translate}}</h4>
         </div>
-        <div class="d-flex justify-content-end">
-            <button class="btn btn-primary edit-button ml5" type="button"
-                    [routerLink]="[PropertyTabPaths.edit, site.id]">{{"Edit" | translate}}</button>
+        <div class="panel-body">
+            <hr>
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show a site." | translate}} {{"Please try again." | translate}}</div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Site Name" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p class="text-left">{{site.name}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Site URL" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p class="text-left">{{site.url}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Type" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p *ngIf="site.type != 'EMPTY'" class="text-left">{{site.type | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Traffic" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p *ngIf="site.traffic != 'EMPTY'" class="text-left">{{site.traffic | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Lead Generation" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p *ngIf="site.leadGeneration != 'EMPTY'" class="text-left">{{site.leadGeneration | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Category" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p class="text-left">{{siteCategories.join(", ")}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Description" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <pre *ngIf="site.description" class="text-left pre-wrapped">{{site.description}}</pre>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <div class="col-md-6 control-label">
+                        <button class="btn btn-primary edit-button ml5" type="button"
+                                [routerLink]="[PropertyTabPaths.edit, site.id]">{{"Edit" | translate}}</button>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
+

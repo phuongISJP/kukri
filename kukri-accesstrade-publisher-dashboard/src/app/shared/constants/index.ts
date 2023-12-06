@@ -18,3 +18,4 @@ export * from './additional-sub-id';
 export * from './faq';
 export * from './account-setting/account-setting';
 export * from './keycodes'
+export * from './account-setting/bank-accout'

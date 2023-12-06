@@ -2,8 +2,8 @@ import {Component} from '@angular/core';
 import {Router} from '@angular/router';
 import {AccountTabPath, BankAccount, BankAccountService, otherBank} from '../../../../shared';
 import {env} from '../../../../../environments/environment';
-import {forkJoin} from 'rxjs/observable/forkJoin';
-import {BehaviorSubject} from 'rxjs';
+import {OtpGuard} from '../../../../shared/guards/otp.guard';
+
 
 @Component({
     templateUrl: 'show-bank-account.component.html'
@@ -20,7 +20,8 @@ export class ShowBankAccountComponent {
 
     constructor(
         public router: Router,
-        private bankAccountService: BankAccountService
+        private bankAccountService: BankAccountService,
+        private otpGuard: OtpGuard
     ) {
     }
 
@@ -32,13 +33,12 @@ export class ShowBankAccountComponent {
         this.isLoading = true;
         this.bankAccountService.getBankAccount().subscribe({
             next: (bankAccount) => {
-                this.bankAccountService.setBankAccount(bankAccount)
+                this.bankAccountService.setBankAccount(bankAccount);
                 this.setData(bankAccount);
                 this.isLoading = false;
             },
             error: (error) => {
-                this.isFailed = true;
-                this.isLoading = false;
+                this.handleErrors();
             }
         });
         this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
@@ -53,5 +53,12 @@ export class ShowBankAccountComponent {
             this.currency = `${currency.code} - ${currency.name}`;
         }
         this.isOtherBank = this.bankAccount.bankId == otherBank.value;
+    }
+    handleErrors() {
+        this.isFailed = true;
+        this.isLoading = false;
+        this.otpGuard.isValidOtp = false;
+        this.otpGuard.canActivate();
+        this.router.navigate([this.accountTabPath.otpVerification]);
     }
 }

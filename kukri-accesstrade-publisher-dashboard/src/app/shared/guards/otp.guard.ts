@@ -9,6 +9,7 @@ import {Injectable} from '@angular/core';
 import {CanActivate, NavigationStart, Router, UrlTree} from '@angular/router';
 import {Observable} from 'rxjs';
 import {AccountTabPath} from "../constants";
+import {BankAccountService} from '../services';
 
 @Injectable({
     providedIn: 'root',
@@ -16,7 +17,7 @@ import {AccountTabPath} from "../constants";
 export class OtpGuard implements CanActivate {
     targetUrl: string | null = null;
 
-    constructor(private router: Router) {
+    constructor(private router: Router, private bankAccountService: BankAccountService) {
         this.router.events
             .subscribe((event) => {
                 if (event instanceof NavigationStart) {
@@ -26,10 +27,10 @@ export class OtpGuard implements CanActivate {
     }
 
     enteredOtpValue: string | null = null;
+    isValidOtp: boolean = false;
 
     canActivate(): boolean | UrlTree | Observable<boolean | UrlTree> | Promise<boolean | UrlTree> {
-        const isOTPValid = this.validateOTP(this.enteredOtpValue);
-        if (!isOTPValid) {
+        if (!this.isValidOtp) {
             if (this.targetUrl && this.targetUrl.includes('edit')) {
                 this.router.navigate([AccountTabPath.otpVerification], {
                     queryParams: {target: 'edit'},
@@ -46,9 +47,5 @@ export class OtpGuard implements CanActivate {
         } else {
             return true;
         }
-    }
-    validateOTP(otp: string | null): boolean {
-        const storedOTP = '123456';
-        return otp === storedOTP;
     }
 }

@@ -2,8 +2,9 @@ import {NgModule} from "@angular/core";
 import {OtpVerificationComponent} from "./otp-verification.component";
 import {CommonModule} from "@angular/common";
 import {TranslateModule} from "@ngx-translate/core";
-import {BaseModule, PipesModule} from "../../../../shared/modules";
+import {BaseModule, LoaderModule, PipesModule} from "../../../../shared/modules";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import {NgxLoadingModule} from 'ngx-loading';
 
 @NgModule({
     imports: [
@@ -12,7 +13,9 @@ import {FormsModule, ReactiveFormsModule} from "@angular/forms";
         BaseModule,
         FormsModule,
         PipesModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        LoaderModule,
+        NgxLoadingModule
     ],
     declarations: [OtpVerificationComponent],
     exports: [OtpVerificationComponent]

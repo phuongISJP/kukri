@@ -1,9 +1,9 @@
 import {Injectable} from '@angular/core';
-import {Http} from '@angular/http';
 import {BehaviorSubject, Observable} from 'rxjs';
 
 import {ApiService} from '../common';
 import {BankAccount, Item} from '../../models';
+import {localStorageName} from '../../constants';
 
 @Injectable()
 export class BankAccountService {
@@ -12,11 +12,12 @@ export class BankAccountService {
     bankAccount$ = this.initBankAccount.asObservable();
     bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
 
-    constructor(private http: Http, private apiService: ApiService) {
+    constructor(private apiService: ApiService) {
     }
 
     getBankAccount(): Observable<BankAccount> {
-        return this.apiService.getData('/v1/publishers/me/bankaccount');
+        const otpToken = localStorage.getItem(localStorageName.otpToken);
+        return this.apiService.getDataWithOtpToken('/v1/publishers/me/bankaccount', otpToken);
     }
 
     reloadBankAccountAfterUpdate() {
@@ -30,7 +31,8 @@ export class BankAccountService {
     }
 
     updateBankAccount(formData: FormData): Observable<boolean> {
-        return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/bankaccount', formData);
+        const otpToken = localStorage.getItem(localStorageName.otpToken);
+        return this.apiService.putFormDataWithOtpToken('/v1/publishers/me/bankaccount', formData, otpToken);
     }
 
     listBank(): Observable<Item[]> {
@@ -67,5 +69,13 @@ export class BankAccountService {
             !!bankAccount.accountHolderName &&
             !!bankAccount.accountNumber
         );
+    }
+
+    requestOtp(): Observable<boolean> {
+        return this.apiService.getOTP('/v1/publishers/me/otp');
+    }
+
+    verifyOtp(otp: string): Observable<any> {
+        return this.apiService.getData('/v1/publishers/me/otp/' + otp);
     }
 }

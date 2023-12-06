@@ -150,7 +150,7 @@
   "Currency": "貨幣",
 
   "Verify OTP": "Verify OTP",
-  "The OTP has expired. Please try again.": "您的一次性驗證碼已過期。請再試一次。",
+  "The OTP has expired. Please try again": "您的一次性驗證碼已過期。請再試一次。",
   "Account Verification": "帳戶驗證",
   "To help keep your account and information secure we need to confirm your identity with a <b>One-Time Password</b> (OTP)." : "為了確保您的帳戶和信息安全，我們需要使用<b>一次性驗證碼</b> (OTP) 確認您的身份。",
   "We will send the verification code to your email address": "我們會將驗證碼發送到您的電子郵件地址",
@@ -161,7 +161,7 @@
   "Didn’t receive the code?": "沒有收到驗證碼？",
   "Resend OTP": "重新發送一次性驗證碼",
   "Incorrect OTP. Please try again": "一次性驗證碼不正確。請再試一次。",
-  "A new OTP has been sent": "新的一次性驗證碼已發送給您。",
+  "A new OTP has been sent.": "新的一次性驗證碼已發送給您。",
   "OTP from ACCESSTRADE": "訪問一次性驗證碼",
   "It will expire in 5 minutes.Don’t share it with anyone.": "有效期限為5分鐘。請勿提供驗證碼給任何人。",
 
