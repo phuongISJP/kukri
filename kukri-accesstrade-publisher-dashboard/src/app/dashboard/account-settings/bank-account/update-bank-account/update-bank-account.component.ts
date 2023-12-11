@@ -30,6 +30,7 @@ import {OtpGuard} from '../../../../shared/guards/otp.guard';
 
 export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivate{
     @ViewChild( 'editBankAccountForm', {static: true} ) editBankAccountForm: NgForm;
+    env = env;
     readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? this.localizationService.localize( 'Account number' ) : this.localizationService.localize( 'Account number (or IBAN)' );
     protected readonly BankAccount = BankAccount;
     bankAccount: BankAccount = new BankAccount();
@@ -43,7 +44,6 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     selectedBankAccountType: ItemGroup = new ItemGroup( " ", undefined );
     selectedDomesticBankCodeType: ItemGroup = domesticsBankCode[0];
     bankPassbookImage: ImageFileModel = new ImageFileModel;
-    env = env;
 
     isLoading: boolean = false;
     isFailed: boolean = false;
@@ -103,7 +103,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
             this.checkOtherBank();
 
             this.isLoading = false;
-        }, error => {
+        }, () => {
             this.isFailed = true;
             this.isLoading = false;
         } );
@@ -145,12 +145,10 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     update() {
         this.isLoading = true;
         this.isFailed = false;
-
         this.bankAccount.bankId = Number( this.selectedBank.value );
         this.bankAccount.bankName = this.isOtherBank ? this.bankAccount.bankName : this.selectedBank.name;
         this.bankAccount.accountType = this.selectedBankAccountType.name;
         this.bankAccount.domesticBankCodeType = this.selectedDomesticBankCodeType.name;
-
         this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
                 if ( isBankAccountUpdated ) {

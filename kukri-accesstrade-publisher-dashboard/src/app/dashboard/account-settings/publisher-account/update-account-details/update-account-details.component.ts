@@ -232,6 +232,6 @@ export class UpdateAccountDetailsComponent {
     }
 
     checkFilePdf( link: string ) {
-        return link.split( '.' ).pop().toLowerCase() === 'pdf';
+        return link && link.toLowerCase().endsWith( ".pdf" );
     }
 }
