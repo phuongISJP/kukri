@@ -17,10 +17,11 @@ import {
     SiteService,
     Item,
     CampaignSearchCondition,
-    CampaignsSearchComponent, DeviceInfo,
+    CampaignsSearchComponent, DeviceInfo, creativeType
 } from "../../../../shared";
 import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
 import {detectDeviceInfo} from '../../../../shared/assets/scripts/device-detector/device-detector';
+import quickLink = creativeType.quickLink;
 
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
 
@@ -198,14 +199,15 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.isLoading = true;
         this.campaignId = campaignId;
         this.campaignName = campaignName;
+        this.quickLink = new QuickLink();
         this.creativeService.getQuickLink( this.siteId, campaignId )
-        .subscribe(( quickLink: QuickLink ) => {
-            this.quickLink = quickLink;
-            this.isVisibleAffiliationLinkUrls = true;
-            this.getTextLinks(campaignId);
-        }, error => {
-            this.getTextLinks(campaignId);
-        });
+            .subscribe((quickLink: QuickLink) => {
+                this.quickLink = quickLink;
+                this.isVisibleAffiliationLinkUrls = true;
+                this.getTextLinks(campaignId);
+            }, error => {
+                this.getTextLinks(campaignId);
+            });
     }
 
     getTextLinks(campaignId: number) {
