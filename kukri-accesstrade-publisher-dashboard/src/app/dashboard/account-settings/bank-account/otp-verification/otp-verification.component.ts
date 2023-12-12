@@ -166,6 +166,7 @@ export class OtpVerificationComponent implements OnInit {
 
     handleResendOtp() {
         this.isResentOTP = !this.isResentOTP;
+        this.setLimitTime(this.OTP_LIMIT_TIME)
         this.setCountdownTimer(this.OTP_LIMIT_TIME)
         this.clearOtp();
         this.setLimitTimeForResendOtp(this.OTP_RESEND_LIMIT_TIME);
