@@ -175,4 +175,15 @@ describe('ShowBankAccountComponent Test', () => {
         expect(underTest.isLoading).toBeFalsy();
     });
 
+    it('Method edit SHOULD navigate to bank-account edit WHEN called', () => {
+        // given
+        const bankAccountEditLink= '/dashboard/account-settings/bank-account/edit';
+
+        // when
+        underTest.edit();
+
+        // then
+        expect(mockRouter.navigate).toHaveBeenCalledWith([bankAccountEditLink]);
+    });
+
 });

@@ -10,7 +10,7 @@
                         <div class="upload-image-group">
                             <input #idCardImageInput type="file" (change)="uploadImage($event, idCardImage)"
                                    accept=".jpg,.jpeg,.png,.gif,.bmp" style="display: none">
-                            <img src="{{idCardImage.imageEncodedData || defaultImage}}" class="certificate-image">
+                            <img src="{{idCardImage.imageEncodedData || individual.idCardImageName || defaultImage}}" class="certificate-image">
                             <button (click)="handleIdCardImageChange($event)"
                                     class="upload-button">{{'Upload Photo' | translate}}</button>
                         </div>
