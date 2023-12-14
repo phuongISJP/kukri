@@ -1,22 +1,32 @@
 import {Component} from '@angular/core';
 import {Router} from '@angular/router';
-import {AccountTabPath, BankAccount, BankAccountService, otherBank} from '../../../../shared';
+import {
+    AccountTabPath,
+    BankAccount,
+    BankAccountService,
+    DEFAULT_IMAGE,
+    ImageFileModel,
+    otherBank
+} from '../../../../shared';
 import {env} from '../../../../../environments/environment';
 import {OtpGuard} from '../../../../shared/guards/otp.guard';
 
-
 @Component({
-    templateUrl: 'show-bank-account.component.html'
+    templateUrl: 'show-bank-account.component.html',
+    styleUrls: ['show-bank-account.component.scss']
 })
 
 export class ShowBankAccountComponent {
-    bankAccount: BankAccount = new BankAccount();
+    bankAccount = new BankAccount;
     isLoading: boolean = false;
     isFailed: boolean = false;
     isOtherBank: boolean = false;
     currency: string = "";
     env = env;
     accountTabPath = AccountTabPath;
+    bankPassbookImage = new ImageFileModel;
+    defaultBankPassbookImage = DEFAULT_IMAGE;
+    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? 'Account number' : 'Account number (or IBAN)';
 
     constructor(
         public router: Router,
@@ -54,6 +64,10 @@ export class ShowBankAccountComponent {
         }
         this.isOtherBank = this.bankAccount.bankId == otherBank.value;
     }
+
+    edit() {
+        this.router.navigate([this.accountTabPath.bankAccountEdit]);
+    }
     handleErrors() {
         this.isFailed = true;
         this.isLoading = false;
@@ -61,4 +75,5 @@ export class ShowBankAccountComponent {
         this.otpGuard.canActivate();
         this.router.navigate([this.accountTabPath.otpVerification]);
     }
+
 }

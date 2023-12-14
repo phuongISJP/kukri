@@ -12,6 +12,7 @@ import {
 } from "../../../../../app/dashboard/account-settings/bank-account/otp-verification/otp-verification.component";
 import {OtpGuard} from "../../../../../app/shared/guards/otp.guard";
 import {ElementRef} from '@angular/core';
+import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
 
 class MockOtpGuard {
     isValidOtp: boolean;
@@ -104,7 +105,7 @@ describe('OtpVerificationComponent Test', () => {
         expect(underTest.currentStep).toEqual(otpVerificationStep[0]);
     });
 
-    it('Method handleSubmitOtp SHOULD call method correctly WHEN otp verify success', () => {
+    it('Method handleSubmitOtp SHOULD call method correctly WHEN OTP verify success', () => {
         // given
         underTest.inputs.nativeElement.value = ['1', '2', '3', '4', '5', '6'];
         underTest.otpValue = ['1', '2', '3', '4', '5', '6'];
@@ -123,14 +124,19 @@ describe('OtpVerificationComponent Test', () => {
         expect(underTest.setOtpToken).toHaveBeenCalledWith(response.otpToken);
     });
 
-    it('Method handleSubmitOtp SHOULD handle error WHEN otp not correct', () => {
+    it('Method handleSubmitOtp SHOULD handle error WHEN OTP verify not success', () => {
         // given
         underTest.inputs.nativeElement.value = ['1', '2', '3', '4', '5', '6'];
         underTest.otpValue = ['1', '2', '3', '4', '5', '6'];
         underTest.isInCorrectOTP = false;
         underTest.isFailed = false;
         mockOtpGuard.enteredOtpValue = '123456';
-        spyOn(mockBankAccountService, 'verifyOtp').and.returnValue(Observable.throw('error'));
+        const mockError = {
+            error: {
+                errorMessage: 'errorMessage'
+            }
+        };
+        spyOn(mockBankAccountService, 'verifyOtp').and.returnValue(Observable.throw(mockError));
         spyOn(underTest, 'updateStateOnError').and.stub();
 
         // when
@@ -141,6 +147,7 @@ describe('OtpVerificationComponent Test', () => {
         expect(underTest.updateStateOnError).toHaveBeenCalled();
         expect(underTest.isInCorrectOTP).toBeTruthy();
         expect(underTest.isFailed).toBeTruthy();
+        expect(underTest.errorMessage).toEqual(mockError.error.errorMessage);
     });
 
     it('Method setOtpToken SHOULD set token to local storage WHEN called', () => {

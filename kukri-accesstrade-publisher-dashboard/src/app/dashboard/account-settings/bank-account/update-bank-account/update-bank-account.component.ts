@@ -180,6 +180,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     uploadImage( event, imageFile: ImageFileModel ) {
+        this.editBankAccountForm.form.markAsDirty();
         if ( event.target.files && event.target.files[0] ) {
             let reader = new FileReader();
             imageFile.imageEncodedData = ( <FileReader>event.target ).result as string;

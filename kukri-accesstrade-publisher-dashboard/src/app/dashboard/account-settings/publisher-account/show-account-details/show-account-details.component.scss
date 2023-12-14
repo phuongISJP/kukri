@@ -1,13 +1,7 @@
 .account-details {
   display: flex;
   margin: 0!important;
-  .colum-1 {
-    .identity-card {
-      width: 100px;
-      height: 100px;
-      object-fit: contain;
-    }
-  }
+
   .column-2.col-sm-9.left-border {
     border-left: 1px solid #EEEEEE;
     padding-left: 20px;

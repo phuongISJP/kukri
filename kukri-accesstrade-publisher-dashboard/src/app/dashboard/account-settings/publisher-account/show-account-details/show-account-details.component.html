@@ -1,5 +1,5 @@
 
-    <div class="panel mb20 table-responsive" *ngIf="isIndividual">
+    <div class="panel mb20 table-responsive" *ngIf="isIndividual && !isLoading">
         <div class="panel-body">
             <div *ngIf="isFailed"
                  class="alert alert-danger">{{"Failed to show the account details." | translate}} {{"Please try again." | translate}}</div>
@@ -8,7 +8,7 @@
                     <div class="colum-1 col-sm-3 col-xs-12" *ngIf="env.isIdCardEnabled">
                         <div class="form-group">
                             <label class="text-left">{{"Identity Card Photo" | translate}}</label>
-                            <img [src]="defaultImage" class="img-responsive identity-card">
+                            <img [src]="individual.idCardImageName || defaultImage" class="img-responsive certificate-image">
                         </div>
                         <div class="form-group">
                             <label class="text-left">{{"Identity Card Number" | translate}}</label>
@@ -80,7 +80,7 @@
             </form>
         </div>
     </div>
-    <div class="panel mb20 table-responsive" *ngIf="!isIndividual">
+    <div class="panel mb20 table-responsive" *ngIf="!isIndividual && !isLoading">
         <div class="panel-heading">
             <h4 class="mb5 left">{{"Corporate Information" | translate}}</h4>
         </div>

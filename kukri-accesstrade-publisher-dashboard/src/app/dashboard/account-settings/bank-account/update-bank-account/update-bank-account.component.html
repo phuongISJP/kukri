@@ -6,12 +6,8 @@
                 <div class="form-group col-md-3 col-sm-12 pdr20" *ngIf="env.isBankPassbookEnabled">
                     <label class="mb15">{{"Bank Passbook Photo" | translate}}</label>
                     <div class="d-flex gap-30 align-items-center">
-                        <img *ngIf="!bankPassbookImage?.imageEncodedData" [src]="defaultBankPassbookImage"
+                        <img [src]="bankPassbookImage.imageEncodedData || bankAccount.bankPassbookImageName || defaultBankPassbookImage"
                              class="certificate-image" alt=""/>
-                        <div *ngIf="bankPassbookImage?.imageEncodedData">
-                            <img [src]="bankPassbookImage.imageEncodedData" class="certificate-image"
-                                 [alt]="bankAccount.bankPassbookImageName">
-                        </div>
                         <input type="file" (change)="uploadImage($event, bankPassbookImage)"
                                accept=".jpg,.jpeg,.png,.gif,.bmp" style="display:none" #imageInput>
                         <button type="button" (click)="imageInput.click()"
