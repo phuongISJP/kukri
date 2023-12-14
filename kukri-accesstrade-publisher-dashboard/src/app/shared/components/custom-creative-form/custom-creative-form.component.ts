@@ -3,11 +3,9 @@ import {
     ElementRef,
     EventEmitter,
     Input,
-    OnChanges,
     OnDestroy,
     OnInit,
     Output,
-    SimpleChanges,
     ViewChild
 } from '@angular/core';
 import {
@@ -40,7 +38,6 @@ import {CampaignAcceptLinkRule} from '../../models/campaigns/creatives/campaign-
 import {LANDING_AND_IMAGE_URL, LANDING_URLS_PLACEHOLDER_DEFAULT} from '../../constants/custom-creative/custom-creative';
 import {Subscription} from 'rxjs/Subscription';
 import * as moment from "moment";
-import {BehaviorSubject, Subject} from "rxjs";
 @Component( {
     selector: 'custom-creative-form',
     templateUrl: './custom-creative-form.component.html',
@@ -70,8 +67,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
     isOptSubIdTabValid = true;
     isCustomSubIdTabValid = true;
     isVisibleAcceptedUrlFormat = false;
-    isMaximumOptSubID: boolean;
-    isMaximumCustomSubID : boolean;
     subIdTabSelected = 0;
     subIds: SubId[] = [];
     defaultSubId: SubId[] = [];
@@ -109,10 +104,10 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
     customCreativeSubscription: Subscription;
     conditions: CustomCreativeLinksSearchCondition;
     isMobileView = false;
+    isFailedGenerate = false;
     protected readonly MAX_SUB_IDS_MESSAGE = MAX_SUB_IDS_MESSAGE;
     protected readonly siteOptSubIdLimit = siteOptSubIdLimit;
     protected readonly siteSubIdLimit = siteSubIdLimit;
-    newSubIdItemsValid: boolean;
     ngOnInit() {
         this.initConditions();
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
@@ -327,10 +322,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
         return additionalSubIds.every( subId => subId.value.length === 0 );
     }
 
-    isSubIdsEmpty() {
-        return this.subIds.every( subId => !subId.name && !subId.value );
-    }
-
     cleanUpSubIdFields( selectedSubIdTab: number ): void {
         switch ( selectedSubIdTab ) {
             case 0:
@@ -373,30 +364,30 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
     generate() {
         this.setOriginalCreative();
         this.newCustomCreative.subIds = [];
-        this.setAdditionalSubIdsItem( this.utms );
-        this.setAdditionalSubIdsItem( this.targets );
-        this.setAdditionalSubIdsItem( this.opts );
-        for ( let i = 0; i < siteSubIdLimit; i++ ) {
-            if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
-                this.newCustomCreative.subIds.push( new SubId( this.subIds[i].name, this.subIds[i].value, this.subIds[i].name ) );
+        this.setAdditionalSubIdsItem(this.utms);
+        this.setAdditionalSubIdsItem(this.targets);
+        this.setAdditionalSubIdsItem(this.opts);
+        for (let i = 0; i < siteSubIdLimit; i++) {
+            if (this.subIds[i] && this.subIds[i].name && this.subIds[i].value) {
+                this.newCustomCreative.subIds.push(new SubId(this.subIds[i].name, this.subIds[i].value, this.subIds[i].name));
             }
         }
-        this.newCustomCreative.campaignId = this.selectedCampaign ? Number( this.selectedCampaign.value ) : null;
+        this.newCustomCreative.campaignId = this.selectedCampaign ? Number(this.selectedCampaign.value) : null;
         this.newCustomCreative.campaignName = this.selectedCampaign ? this.selectedCampaign.name : null;
         const urls = this.newCustomCreative.landingUrls;
-        this.newCustomCreative.landingUrls = [...new Set( urls )].filter( url => url );
-        this.onGenerate.emit( this.newCustomCreative );
+        this.newCustomCreative.landingUrls = [...new Set(urls)].filter(url => url);
+        this.onGenerate.emit(this.newCustomCreative);
         this.showOptions = false;
         this.newCustomCreative = new CustomCreative();
         this.urls = '';
-        [...Array( 4 ).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
+        [...Array(4).keys()].forEach(index => this.cleanUpSubIdFields(index));
         this.subIdTabSelected = 0;
         this.landingUrlsChanged();
     }
 
     setOriginalCreative() {
         if ( !this.isCustomCreativeAvailable && !this.isMultipleCustomCreative ) {
-            if ( this.selectedOriginalCreative ) {
+            if ( this.selectedOriginalCreative && this.selectedOriginalCreative.value ) {
                 this.newCustomCreative.landingUrl = this.selectedOriginalCreative.value.toString();
             }
         }

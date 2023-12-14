@@ -1,25 +1,26 @@
-import { ActivatedRoute, Params, Router } from '@angular/router';
-import { ViewportScroller } from "@angular/common";
-import { HostListener } from "@angular/core";
+import {ActivatedRoute, Params, Router} from '@angular/router';
+import {ViewportScroller} from "@angular/common";
+import {HostListener} from "@angular/core";
 import {
     affiliationStatus,
-    campaignDateFormat,
-    campaignTabName,
     Campaign,
     CampaignCount,
+    campaignDateFormat,
     CampaignGroup,
+    CampaignSearchCondition,
+    CampaignService,
+    CampaignsSearchComponent,
+    campaignTabName,
+    CreativeService,
+    DeviceInfo,
+    Item,
+    LocalStorageService,
     PopupConfiguration,
     QuickLink,
-    TextLink,
-    CampaignService,
-    CreativeService,
-    LocalStorageService,
     SiteService,
-    Item,
-    CampaignSearchCondition,
-    CampaignsSearchComponent, DeviceInfo,
+    TextLink
 } from "../../../../shared";
-import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
+import {TutorialContainingPageBaseComponent} from "../../../tutorial-containing-page-base";
 import {detectDeviceInfo} from '../../../../shared/assets/scripts/device-detector/device-detector';
 
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
@@ -198,14 +199,15 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.isLoading = true;
         this.campaignId = campaignId;
         this.campaignName = campaignName;
+        this.quickLink = new QuickLink();
         this.creativeService.getQuickLink( this.siteId, campaignId )
-        .subscribe(( quickLink: QuickLink ) => {
-            this.quickLink = quickLink;
-            this.isVisibleAffiliationLinkUrls = true;
-            this.getTextLinks(campaignId);
-        }, error => {
-            this.getTextLinks(campaignId);
-        });
+            .subscribe((quickLink: QuickLink) => {
+                this.quickLink = quickLink;
+                this.isVisibleAffiliationLinkUrls = true;
+                this.getTextLinks(campaignId);
+            }, error => {
+                this.getTextLinks(campaignId);
+            });
     }
 
     getTextLinks(campaignId: number) {
