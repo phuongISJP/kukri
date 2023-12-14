@@ -1,27 +1,27 @@
-import { ActivatedRoute, Params, Router } from '@angular/router';
-import { ViewportScroller } from "@angular/common";
-import { HostListener } from "@angular/core";
+import {ActivatedRoute, Params, Router} from '@angular/router';
+import {ViewportScroller} from "@angular/common";
+import {HostListener} from "@angular/core";
 import {
     affiliationStatus,
-    campaignDateFormat,
-    campaignTabName,
     Campaign,
     CampaignCount,
+    campaignDateFormat,
     CampaignGroup,
+    CampaignSearchCondition,
+    CampaignService,
+    CampaignsSearchComponent,
+    campaignTabName,
+    CreativeService,
+    DeviceInfo,
+    Item,
+    LocalStorageService,
     PopupConfiguration,
     QuickLink,
-    TextLink,
-    CampaignService,
-    CreativeService,
-    LocalStorageService,
     SiteService,
-    Item,
-    CampaignSearchCondition,
-    CampaignsSearchComponent, DeviceInfo, creativeType
+    TextLink
 } from "../../../../shared";
-import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
+import {TutorialContainingPageBaseComponent} from "../../../tutorial-containing-page-base";
 import {detectDeviceInfo} from '../../../../shared/assets/scripts/device-detector/device-detector';
-import quickLink = creativeType.quickLink;
 
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
 
