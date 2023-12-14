@@ -31,7 +31,6 @@ export class OtpVerificationComponent implements OnInit {
     @ViewChild('otpForm', {static: false}) otpForm: NgForm;
     protected readonly otpVerificationStep = otpVerificationStep;
     protected readonly otpMessage = otpMessage;
-    protected readonly inCorrectOTPMessage = inCorrectOTPMessage;
     protected readonly expiredOTPMessage = expiredOTPMessage;
     protected readonly otpSendSuccessMessage = otpSendSuccessMessage;
     protected readonly STEP1 = 0;
@@ -40,6 +39,7 @@ export class OtpVerificationComponent implements OnInit {
     protected readonly OTP_RESEND_LIMIT_TIME = 0.5;
     protected readonly TARGET_EDIT = 'target=edit';
     protected readonly MERGE = 'merge';
+    errorMessage: string = '';
     userEmail: string = '';
     otpToken: string;
     isShowCountDown: boolean;
@@ -217,6 +217,7 @@ export class OtpVerificationComponent implements OnInit {
                 error: error => {
                     this.isInCorrectOTP = !this.isInCorrectOTP;
                     this.isFailed = true;
+                    this.errorMessage = error.error.errorMessage;
                     this.updateStateOnError();
                 }
             });
