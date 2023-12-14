@@ -12,6 +12,7 @@ import {
 } from "../../../../../app/dashboard/account-settings/bank-account/otp-verification/otp-verification.component";
 import {OtpGuard} from "../../../../../app/shared/guards/otp.guard";
 import {ElementRef} from '@angular/core';
+import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
 
 class MockOtpGuard {
     isValidOtp: boolean;
@@ -130,7 +131,12 @@ describe('OtpVerificationComponent Test', () => {
         underTest.isInCorrectOTP = false;
         underTest.isFailed = false;
         mockOtpGuard.enteredOtpValue = '123456';
-        spyOn(mockBankAccountService, 'verifyOtp').and.returnValue(Observable.throw('error'));
+        const mockError = {
+            error: {
+                errorMessage: 'errorMessage'
+            }
+        };
+        spyOn(mockBankAccountService, 'verifyOtp').and.returnValue(Observable.throw(mockError));
         spyOn(underTest, 'updateStateOnError').and.stub();
 
         // when
@@ -141,7 +147,7 @@ describe('OtpVerificationComponent Test', () => {
         expect(underTest.updateStateOnError).toHaveBeenCalled();
         expect(underTest.isInCorrectOTP).toBeTruthy();
         expect(underTest.isFailed).toBeTruthy();
-        expect(underTest.errorMessage).toEqual('OTP is incorrect');
+        expect(underTest.errorMessage).toEqual(mockError.error.errorMessage);
     });
 
     it('Method setOtpToken SHOULD set token to local storage WHEN called', () => {
