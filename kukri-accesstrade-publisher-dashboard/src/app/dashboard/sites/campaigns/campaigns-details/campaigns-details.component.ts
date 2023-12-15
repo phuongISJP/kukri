@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
-import { Response } from '@angular/http';
-import { ActivatedRoute, Router } from '@angular/router';
-import { env } from '../../../../../environments/environment';
+import {Component} from '@angular/core';
+import {Response} from '@angular/http';
+import {ActivatedRoute, Router} from '@angular/router';
+import {env} from '../../../../../environments/environment';
 import {
     affiliationStatus,
     Campaign,
@@ -20,13 +20,15 @@ import {
     PublisherAccountService,
     QuickLink,
     referralInvitationURLByCountryCode,
+    ReferralService,
     ShowCreative,
-    SiteService, SubId, SubIdGroup,
-    ReferralService
+    SiteService,
+    SubId,
+    SubIdGroup
 } from '../../../../shared';
-import { TutorialContainingPageBaseComponent } from '../../../tutorial-containing-page-base';
-import { NgNavigatorShareService } from 'ng-navigator-share';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import {TutorialContainingPageBaseComponent} from '../../../tutorial-containing-page-base';
+import {NgNavigatorShareService} from 'ng-navigator-share';
+import {forkJoin} from 'rxjs/observable/forkJoin';
 
 @Component({
     selector: 'app-campaigns-details',

@@ -4,37 +4,38 @@ import {
     aes256IV,
     aes256Key,
     agencyIdParam,
+    AuthService,
+    CampaignService,
     countryCodes,
+    CountryDetail,
+    CountryService,
+    CryptoService,
+    defaultLanguageByCountryCode,
     facebookDomains,
     facebookUrl,
     globalSignInCountries,
+    Item,
+    JwtService,
+    LocalizationService,
+    localStorageName,
+    LocalStorageService,
     publisherRegistrationCampaign,
     reCaptchaScriptId,
     SCHEME_HTTP,
     SCHEME_HTTPS,
-    termsOfServiceUrl,
+    SignUpCorporation,
+    SignUpIndividual,
+    SiteService,
+    StringService,
+    termsOfServicePath,
+    TrackingDetails,
     utmCampaign,
     utmContent,
     utmMedium,
     utmSource,
-    utmTerm,
-} from '../shared/constants';
-import {CountryDetail, ItemGroup, SignUpCorporation, SignUpIndividual, TrackingDetails} from '../shared/models';
-import {
-    AuthService,
-    CampaignService,
-    CountryService,
-    CryptoService,
-    JwtService,
-    LocalizationService,
-    LocalStorageService,
-    SiteService,
-    StringService,
-} from '../shared/services';
+    utmTerm
+} from '../shared';
 import {env} from '../../environments/environment';
-import {localStorageName} from '../shared/constants/local-storage';
-import {defaultLanguageByCountryCode} from '../shared/constants/common';
-import {Item} from '../shared/models/common/item.model';
 import {Observable} from 'rxjs';
 import * as uuid from 'uuid';
 
@@ -212,7 +213,7 @@ export class SignUpComponent {
     }
 
     get publisherTermsOfServiceUrl(): string {
-        return `${termsOfServiceUrl}ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
+        return `${termsOfServicePath}ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
     }
 
     setCountryCodeByParameter() {

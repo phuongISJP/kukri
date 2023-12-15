@@ -302,6 +302,7 @@ describe('BaseCampaignsListingComponent', () => {
         // given
         spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( throwError( "" ) );
         spyOn( underTest, 'getTextLinks' ).and.stub();
+        underTest.quickLink = new QuickLink();
 
         // when
         underTest.getAffiliationLinks( campaignId, campaignName );
@@ -310,7 +311,7 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
         expect( underTest.campaignId ).toBe(campaignId);
         expect( underTest.campaignName ).toBe(campaignName);
-        expect( underTest.quickLink ).toBeUndefined();
+        expect( underTest.quickLink ).toEqual(new QuickLink());
         expect( underTest.isLoading ).toBeTruthy();
         expect( underTest.isFailed ).toBeFalsy();
         expect( underTest.getTextLinks ).toHaveBeenCalledWith( campaignId );

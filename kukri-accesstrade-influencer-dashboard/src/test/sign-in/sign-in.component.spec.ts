@@ -346,7 +346,7 @@ describe( 'SignInComponent Test', () => {
         const actual = underTest.termsOfServiceUrl;
 
         // then
-        expect( actual ).toBe( 'https://accesstrade.global/tos/ACCESSTRADE_MY_TOS_FOR_PUBLISHER.pdf' );
+        expect( actual ).toBe( '/assets/tos/ACCESSTRADE_MY_TOS_FOR_PUBLISHER.pdf' );
     } );
 
     it( 'Method privacyPolicyUrl SHOULD return correct URL WHEN called', () => {
@@ -357,7 +357,7 @@ describe( 'SignInComponent Test', () => {
         const actual = underTest.privacyPolicyUrl;
 
         // then
-        expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_MY_PRIVACY_POLICY.pdf' );
+        expect( actual ).toBe( '/assets/pp/ACCESSTRADE_MY_PRIVACY_POLICY.pdf' );
     } );
 
     it( 'Method completeSignInAction SHOULD call complete sign-in methods WHEN called', () => {

@@ -298,7 +298,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     loadCampaigns() {
-        this.campaignService.listAffiliatedCampaignsName(this.siteService.getCurrentSiteId()).subscribe(
+        this.campaignService.listAffiliatedRejectedProhibitedCampaignsName(this.siteService.getCurrentSiteId()).subscribe(
             (campaigns: ItemGroup[]) => {
                 this.campaignsForSelector = campaigns;
                 this.route.params.subscribe(params => {

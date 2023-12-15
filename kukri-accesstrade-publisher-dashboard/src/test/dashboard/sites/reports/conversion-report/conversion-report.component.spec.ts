@@ -38,7 +38,7 @@ class MockCreativeService {
 
 class MockCampaignService {
 
-    listAffiliatedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
+    listAffiliatedRejectedProhibitedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
         return null;
     }
 }
@@ -481,7 +481,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign WHEN API call is successful and current route is forwarded from referral menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
-        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( of( campaigns ) );
         spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
@@ -489,7 +489,7 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( underTest.setSelectedReferralCampaign ).toHaveBeenCalled();
-        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( mockCampaignService.listAffiliatedRejectedProhibitedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
     } );
@@ -497,14 +497,14 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign WHEN API call is successful and current route is forwarded from report menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
-        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( of( campaigns ) );
         spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
 
         // then
-        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( mockCampaignService.listAffiliatedRejectedProhibitedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
     } );
@@ -512,14 +512,14 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN error occurred and error instance is Error', () => {
         // given
         const error = new Error();
-        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( throwError( error ) );
+        spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( throwError( error ) );
         spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
 
         // then
-        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( mockCampaignService.listAffiliatedRejectedProhibitedCampaignsName ).toHaveBeenCalled();
         expect( underTest.isFailed ).toBeTruthy();
     } );
 
