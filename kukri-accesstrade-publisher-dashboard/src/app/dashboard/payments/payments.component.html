@@ -1,5 +1,4 @@
 <div class="page page-dashboard ng-scope">
-    <div class="mb20" style="font-weight: 500; font-size: 10px; line-height: 20px; text-transform: uppercase;"><span>{{"home" |translate}} </span> <span class="ion-android-arrow-forward"> </span><span class="text-primary"> {{"Payments" |translate}}</span></div>
     <div class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
         <div *ngIf="shouldShowUpdateBankAccountAlert" class="alert-bank-account">
             <span style="color:#785F33; font-size: 12px;">{{"Fill in your bank account details to ensure prompt payments" | translate}} <a [routerLink]="['/dashboard/account-settings/bank-account/edit']" class="text-bold" style="text-decoration: underline; color:#806839">{{"Update details" | translate}}</a>
