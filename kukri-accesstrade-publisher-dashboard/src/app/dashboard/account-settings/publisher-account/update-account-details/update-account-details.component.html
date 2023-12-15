@@ -1,4 +1,4 @@
-<div class="panel mb20 table-responsive" *ngIf="isIndividual">
+<div class="panel mb20 table-responsive" *ngIf="isIndividual && !isLoading">
     <div class="panel-body">
         <div *ngIf="isFailed"
              class="alert alert-danger">{{"Failed to update the account." | translate}} {{"Please try again." | translate}}</div>
@@ -61,15 +61,15 @@
                             <input type="text" class="form-control" name="address" [(ngModel)]="individual.address">
                         </div>
                         <div class="form-group col-sm-6">
-                            <label class="control-label">{{"City" | translate}}</label>
-                            <input type="text" class="form-control" name="city" [(ngModel)]="individual.city">
+                            <label class="control-label">{{"Province" | translate}}</label>
+                            <input type="text" class="form-control" name="province"
+                                   [(ngModel)]="individual.province">
                         </div>
                     </div>
                     <div class="row-item row">
                         <div class="form-group col-sm-6">
-                            <label class="control-label">{{"Province" | translate}}</label>
-                            <input type="text" class="form-control" name="province"
-                                   [(ngModel)]="individual.province">
+                            <label class="control-label">{{"City" | translate}}</label>
+                            <input type="text" class="form-control" name="city" [(ngModel)]="individual.city">
                         </div>
                         <div class="form-group col-sm-6">
                             <label class="control-label">{{"Zip Code" | translate}}</label>
@@ -100,7 +100,7 @@
         </form>
     </div>
 </div>
-<div class="panel mb20 table-responsive" *ngIf="!isIndividual">
+<div class="panel mb20 table-responsive" *ngIf="!isIndividual && !isLoading">
     <div *ngIf="isFailed"
          class="alert alert-danger">{{"Failed to update the account." | translate}} {{"Please try again." | translate}}</div>
     <form (ngSubmit)="corporateSubmit()" #corporateForm="ngForm"
@@ -128,15 +128,15 @@
                             <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
                         </div>
                         <div class="form-group col-sm-6">
-                            <label class="control-label">{{"City" | translate}}</label>
-                            <input type="text" class="form-control" name="city" [(ngModel)]="corporate.city">
+                            <label class="control-label">{{"Province" | translate}}</label>
+                            <input type="text" class="form-control" name="province"
+                                   [(ngModel)]="corporate.province">
                         </div>
                     </div>
                     <div class="row-item row">
                         <div class="form-group col-sm-6">
-                            <label class="control-label">{{"Province" | translate}}</label>
-                            <input type="text" class="form-control" name="province"
-                                   [(ngModel)]="corporate.province">
+                            <label class="control-label">{{"City" | translate}}</label>
+                            <input type="text" class="form-control" name="city" [(ngModel)]="corporate.city">
                         </div>
                         <div class="form-group col-sm-6">
                             <label class="control-label">{{"Zip Code" | translate}}</label>

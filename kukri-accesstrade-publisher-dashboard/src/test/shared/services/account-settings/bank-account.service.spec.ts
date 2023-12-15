@@ -198,7 +198,7 @@ describe('BankAccountService Test', () => {
         const resultValid = underTest.checkBankAccountIsRequired(mockBankAccountData);
 
         // then
-        expect(resultValid).toBeTruthy();
+        expect(resultValid).toBeFalsy();
     });
 
     it('Method checkBankAccountIsRequired SHOULD check if bank account is required correctly', () => {
@@ -207,7 +207,7 @@ describe('BankAccountService Test', () => {
         const resultInvalid = underTest.checkBankAccountIsRequired(mockInvalidBankAccount);
 
         // then
-        expect(resultInvalid).toBeFalsy();
+        expect(resultInvalid).toBeTruthy();
     });
 
 });

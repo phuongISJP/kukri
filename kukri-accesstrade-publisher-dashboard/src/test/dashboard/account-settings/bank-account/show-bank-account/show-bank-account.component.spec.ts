@@ -24,6 +24,14 @@ class MockBankAccountService {
     setBankAccount(bankAccount: BankAccount) {
         this.bankAccount.next(bankAccount);
     };
+
+    checkBankAccountIsRequired() {
+        return true;
+    }
+
+    setBankAccountIsRequired(isRequired: boolean) {
+        this.bankAccountIsRequired.next(isRequired);
+    }
 }
 
 class MockOtpGuard {
@@ -104,6 +112,8 @@ describe('ShowBankAccountComponent Test', () => {
             return callback(isRequired);
         });
         spyOn(mockBankAccountService, 'setBankAccount').withArgs(bankAccount).and.stub();
+        spyOn(mockBankAccountService, 'checkBankAccountIsRequired').withArgs(bankAccount).and.returnValue(isRequired);
+        spyOn(mockBankAccountService, 'setBankAccountIsRequired').withArgs(isRequired).and.stub();
 
         // when
         underTest.getBankAccountInfo();
@@ -111,6 +121,8 @@ describe('ShowBankAccountComponent Test', () => {
         // then
         expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
         expect(mockBankAccountService.setBankAccount).toHaveBeenCalledWith(bankAccount)
+        expect(mockBankAccountService.checkBankAccountIsRequired).toHaveBeenCalledWith(bankAccount);
+        expect(mockBankAccountService.setBankAccountIsRequired).toHaveBeenCalledWith(isRequired);
         expect(underTest.setData).toHaveBeenCalledWith(bankAccount);
         expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
         expect(mockRouter.navigate).not.toHaveBeenCalled();

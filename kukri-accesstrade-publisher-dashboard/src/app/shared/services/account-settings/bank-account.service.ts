@@ -58,17 +58,15 @@ export class BankAccountService {
      * @returns {boolean} - boolean - false: request bank account, true: bank account already added
      */
     checkBankAccountIsRequired(bankAccount: BankAccount) {
-        return (
-            !!bankAccount &&
-            !!bankAccount.bankId &&
-            !!bankAccount.bankName &&
-            !!bankAccount.branchName &&
-            !!bankAccount.zipCode &&
-            !!bankAccount.address &&
-            !!bankAccount.currency &&
-            !!bankAccount.accountHolderName &&
-            !!bankAccount.accountNumber
-        );
+        return !(bankAccount &&
+            bankAccount.bankId &&
+            bankAccount.bankName &&
+            bankAccount.branchName &&
+            bankAccount.zipCode &&
+            bankAccount.address &&
+            bankAccount.currency &&
+            bankAccount.accountHolderName &&
+            bankAccount.accountNumber);
     }
 
     requestOtp(): Observable<boolean> {
