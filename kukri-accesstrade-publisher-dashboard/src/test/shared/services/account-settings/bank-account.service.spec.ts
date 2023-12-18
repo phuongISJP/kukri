@@ -1,6 +1,14 @@
-import {ApiService, BankAccount, BankAccountService, Currency, Item, localStorageName} from '../../../../app';
+import {
+    ApiService,
+    BankAccount,
+    BankAccountService,
+    Currency,
+    Item,
+    localStorageName,
+    PublisherAccountService
+} from '../../../../app';
 import {inject, TestBed} from '@angular/core/testing';
-import {BehaviorSubject, Observable, of} from 'rxjs';
+import {BehaviorSubject, Observable, of, throwError} from 'rxjs';
 
 class MockApiService {
     getDataWithOtpToken() {
@@ -22,9 +30,16 @@ class MockApiService {
 
 }
 
+class MockPublisherAccountService {
+    accountSettingsChecking(): Observable<any> {
+        return of({});
+    }
+}
+
 describe('BankAccountService Test', () => {
     let underTest: BankAccountService;
     const mockApiService = new MockApiService();
+    const mockPublisherAccountService = new MockPublisherAccountService();
     const mockBankAccountData: BankAccount = {
         bankId: 1,
         bankName: 'bankName',
@@ -42,32 +57,17 @@ describe('BankAccountService Test', () => {
         domesticBankCodeType: 'domesticBankCodeType'
     };
 
-    const mockInvalidBankAccount: BankAccount = {
-        bankId: null,
-        bankName: null,
-        branchName: null,
-        accountNumber: null,
-        accountHolderName: null,
-        accountType: null,
-        bankPassbookImageName: null,
-        swiftBicCode: null,
-        currency: null,
-        zipCode: null,
-        ifsc: null,
-        address: null,
-        domesticBankCode: null,
-        domesticBankCodeType: null
-    };
-
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
-                {provide: ApiService, useValue: mockApiService}]
+                {provide: ApiService, useValue: mockApiService},
+                {provide: PublisherAccountService, useValue: mockPublisherAccountService}
+            ]
         });
     });
 
-    beforeEach(inject([ApiService], (apiService: ApiService) => {
-        underTest = new BankAccountService(apiService);
+    beforeEach(inject([ApiService, PublisherAccountService], (apiService: ApiService, publisherAccountService: PublisherAccountService) => {
+        underTest = new BankAccountService(apiService, publisherAccountService);
     }));
 
     it('Method getBankAccount SHOULD return bank account WHEN called', () => {
@@ -88,21 +88,20 @@ describe('BankAccountService Test', () => {
 
     it('Method reloadBankAccountAfterUpdate SHOULD reload bank account after update successfully', () => {
         // given
-        spyOn(underTest, 'getBankAccount').and.returnValue(of(mockBankAccountData));
-        spyOn(underTest, 'checkBankAccountIsRequired').and.returnValue(true);
-        spyOn(underTest, 'setBankAccount').and.callThrough();
-        spyOn(underTest, 'setBankAccountIsRequired').and.callThrough();
+        const mockBankAccount = new BankAccount();
+        mockBankAccount.bankId = 1;
+        mockBankAccount.bankName = 'bankName';
+        spyOn(underTest, 'getBankAccount').and.returnValue(of(mockBankAccount));
+        spyOn(underTest, 'checkBankAccountIsRequired').and.stub();
+        spyOn(underTest, 'setBankAccount').and.stub();
 
         // when
         underTest.reloadBankAccountAfterUpdate();
 
         // then
         expect(underTest.getBankAccount).toHaveBeenCalled();
-        expect(underTest.checkBankAccountIsRequired).toHaveBeenCalledWith(mockBankAccountData);
-        underTest.getBankAccount().subscribe(() => {
-            expect(underTest.setBankAccount).toHaveBeenCalledWith(mockBankAccountData);
-            expect(underTest.setBankAccountIsRequired).toHaveBeenCalledWith(false);
-        });
+        expect(underTest.checkBankAccountIsRequired).toHaveBeenCalled();
+        expect(underTest.setBankAccount).toHaveBeenCalledWith(mockBankAccount);
     });
 
     it('Method updateBankAccount SHOULD update bank account WHEN called', () => {
@@ -192,22 +191,53 @@ describe('BankAccountService Test', () => {
         expect(underTest.bankAccountIsRequired.next).toHaveBeenCalledWith(mockIsRequired);
     });
 
-    it('Method checkBankAccountIsRequired SHOULD check if bank account is required correctly', () => {
+    it('Method checkBankAccountIsRequired SHOULD set correct data WHEN bank account is valid', () => {
+        //given
+        const checkingResult = {
+            isBankAccountValid: true
+        };
+        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(of(checkingResult));
+        spyOn(underTest, 'setBankAccountIsRequired').withArgs(false).and.stub();
 
         // when
-        const resultValid = underTest.checkBankAccountIsRequired(mockBankAccountData);
+        underTest.checkBankAccountIsRequired();
 
         // then
-        expect(resultValid).toBeFalsy();
+        expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
+        expect(underTest.setBankAccountIsRequired).toHaveBeenCalledWith(false);
     });
 
-    it('Method checkBankAccountIsRequired SHOULD check if bank account is required correctly', () => {
+    it('Method checkBankAccountIsRequired SHOULD set correct data WHEN bank account is invalid', () => {
+        //given
+        const checkingResult = {
+            isBankAccountValid: false
+        };
+        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(of(checkingResult));
+        spyOn(underTest, 'setBankAccountIsRequired').withArgs(true).and.stub();
 
         // when
-        const resultInvalid = underTest.checkBankAccountIsRequired(mockInvalidBankAccount);
+        underTest.checkBankAccountIsRequired();
 
         // then
-        expect(resultInvalid).toBeTruthy();
+        expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
+        expect(underTest.setBankAccountIsRequired).toHaveBeenCalledWith(true);
     });
+
+    it('Method checkBankAccountIsRequired SHOULD set correct data WHEN call account setting checking error ', () => {
+        //given
+        const checkingResult = {
+            isBankAccountValid: false
+        };
+        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(throwError('error'));
+        spyOn(underTest, 'setBankAccountIsRequired').withArgs(true).and.stub();
+
+        // when
+        underTest.checkBankAccountIsRequired();
+
+        // then
+        expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
+        expect(underTest.setBankAccountIsRequired).toHaveBeenCalledWith(true);
+    });
+
 
 });

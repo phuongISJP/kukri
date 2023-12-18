@@ -2,35 +2,26 @@ import {Component, OnInit} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
-    BankAccountService,
     CountryService,
-    DateRangePickerService,
-    LocalizationService
-} from '../../shared/services';
-import {
-    BankAccount,
-    Payment,
-    PaymentProcessSummary,
-    PaymentSummary,
-    PopupConfiguration
-} from '../../shared/models';
-import {
     datePipeDateFormat,
+    DateRangePickerService,
+    EmailCountryCode,
+    LocalizationService,
     MIN_PAYMENT_TOOLTIP_ID,
     MIN_PAYMENT_TOOLTIP_MY,
     MIN_PAYMENT_TOOLTIP_SG,
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
+    MomentService,
     monthlyReportDefaultFromMonthsBefore,
+    PaymentsService,
+    PublisherAccountService,
     ResponseStatusCodes,
     supportPage,
     UserCurrencies,
-    yearMonthPipeFormat,
-    MomentService,
-    PaymentsService,
-    PublisherAccountService,
-    EmailCountryCode,
+    yearMonthPipeFormat
 } from '../../shared';
+import {Payment, PaymentProcessSummary, PaymentSummary, PopupConfiguration} from '../../shared/models';
 
 import {MatDialog} from '@angular/material';
 import {InvoiceDetailsComponent} from './invoice-details/invoice-details.component';
@@ -92,7 +83,6 @@ export class PaymentsComponent implements OnInit {
         private momentService: MomentService,
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService,
-        private bankAccountService: BankAccountService,
         private dialog: MatDialog,
         private translateService: TranslateService,
         private publisherAccountService: PublisherAccountService,
@@ -392,4 +382,5 @@ export class PaymentsComponent implements OnInit {
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
     }
+
 }

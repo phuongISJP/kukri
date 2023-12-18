@@ -79,12 +79,6 @@ class MockTranslateService {
 class MockLocalStorageService {
 }
 
-class MockBankAccountService {
-    getBankAccount(): Observable<BankAccount>{
-        return null;
-    }
-}
-
 class MockMatDialog {
 }
 
@@ -120,7 +114,6 @@ describe( 'PaymentsComponent Test', () => {
     const mockApiService = new MockApiService();
     const mockTranslateService = new MockTranslateService();
     const mockLocalStorageService = new MockLocalStorageService();
-    const mockBankAccountService = new MockBankAccountService();
     const mockMatDialog = new MockMatDialog();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalizationService = new MockLocalizationService();
@@ -143,7 +136,6 @@ describe( 'PaymentsComponent Test', () => {
                 { provide: PaymentsService, useValue: mockPaymentsService },
                 { provide: ApiService, useValue: mockApiService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: BankAccountService, useValue: mockBankAccountService },
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: MatDialog, useValue: mockMatDialog},
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService},
@@ -159,7 +151,6 @@ describe( 'PaymentsComponent Test', () => {
         DateRangePickerService,
         LocalizationService,
         CountryService,
-        BankAccountService,
         MatDialog,
         TranslateService,
         PublisherAccountService,
@@ -170,7 +161,6 @@ describe( 'PaymentsComponent Test', () => {
             dateRangePickerService: DateRangePickerService,
             localizationService: LocalizationService,
             countryService: CountryService,
-            bankAccountService: BankAccountService,
             dialog: MatDialog,
             translateService: TranslateService,
             publisherAccountService: PublisherAccountService,
@@ -180,7 +170,6 @@ describe( 'PaymentsComponent Test', () => {
                 momentService,
                 dateRangePickerService,
                 countryService,
-                bankAccountService,
                 dialog,
                 translateService,
                 publisherAccountService,

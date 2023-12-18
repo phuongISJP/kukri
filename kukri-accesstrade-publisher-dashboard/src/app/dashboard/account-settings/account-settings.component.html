@@ -1,6 +1,14 @@
 <div class="page page-dashboard ng-scope">
     <h4 class="main-title">{{"Account Settings" | translate}}</h4>
-    <affiliate-notice [notice]="notice" className="warning mb10 z0" *ngIf="this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired"></affiliate-notice>
+    <div class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
+        <div *ngIf="this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired" class="alert-bank-account">
+            <span style="color:#785F33; font-size: 12px;">{{"Fill in your bank account details to ensure prompt payments" | translate}}
+            </span>
+            <button type="button" class="close" data-target="#alert-bank-account" data-dismiss="alert">
+                <span class="ion-android-close"></span>
+            </button>
+        </div>
+    </div>
     <div>
         <div class="account-setting-panel">
             <div class="panel-heading" name="account-setting">

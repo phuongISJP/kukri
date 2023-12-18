@@ -6,6 +6,7 @@ import {BaseModule, LoaderModule, PopupModule} from '../../../../shared/modules'
 import { SingleSelectorModule, MultiSelectorModule} from '../../../../shared/modules';
 import { UpdateBankAccountComponent } from './update-bank-account.component';
 import {NgSelectModule} from "@ng-select/ng-select";
+import {DirectivesModule} from '../../../../shared/modules/directives.module';
 
 @NgModule( {
     imports: [
@@ -17,6 +18,7 @@ import {NgSelectModule} from "@ng-select/ng-select";
         NgSelectModule,
         LoaderModule,
         PopupModule,
+        DirectivesModule
     ],
     declarations: [UpdateBankAccountComponent],
     exports: [UpdateBankAccountComponent]

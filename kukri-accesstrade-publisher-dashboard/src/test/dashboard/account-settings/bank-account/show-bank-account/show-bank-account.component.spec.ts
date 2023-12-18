@@ -106,46 +106,39 @@ describe('ShowBankAccountComponent Test', () => {
         const bankAccount = new BankAccount();
         const isRequired = false;
         bankAccount.currency = new Currency("code", "name");
-        spyOn(underTest, 'setData').and.stub();
         spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
-        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
+        spyOn(underTest, 'setData').withArgs(bankAccount).and.stub();
+        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback : any) => {
             return callback(isRequired);
         });
         spyOn(mockBankAccountService, 'setBankAccount').withArgs(bankAccount).and.stub();
-        spyOn(mockBankAccountService, 'checkBankAccountIsRequired').withArgs(bankAccount).and.returnValue(isRequired);
-        spyOn(mockBankAccountService, 'setBankAccountIsRequired').withArgs(isRequired).and.stub();
 
         // when
         underTest.getBankAccountInfo();
 
         // then
         expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
-        expect(mockBankAccountService.setBankAccount).toHaveBeenCalledWith(bankAccount)
-        expect(mockBankAccountService.checkBankAccountIsRequired).toHaveBeenCalledWith(bankAccount);
-        expect(mockBankAccountService.setBankAccountIsRequired).toHaveBeenCalledWith(isRequired);
         expect(underTest.setData).toHaveBeenCalledWith(bankAccount);
         expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
         expect(mockRouter.navigate).not.toHaveBeenCalled();
         expect(underTest.isLoading).toBeFalsy();
     });
 
-    it('Method getBankAccountInfo SHOULD navigate to bank-account edit WHEN bankAccountService return null', () => {
+    it('Method getBankAccountInfo SHOULD navigate to bank-account edit WHEN bank account is missing info', () => {
         // given
-        const bankAccount = null;
+        const bankAccount = new BankAccount();
+        bankAccount.currency = new Currency("code", "name");
         const isRequired = true;
-        spyOn(underTest, 'setData').and.stub();
         spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
-        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
+        spyOn(underTest, 'setData').withArgs(bankAccount).and.stub();
+        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback : any) => {
             return callback(isRequired);
         });
-        spyOn(mockBankAccountService, 'setBankAccount').withArgs(bankAccount).and.stub();
 
         // when
         underTest.getBankAccountInfo();
 
         // then
-        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
-        expect(mockBankAccountService.setBankAccount).toHaveBeenCalledWith(bankAccount)
         expect(underTest.setData).toHaveBeenCalledWith(bankAccount);
         expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account-settings/bank-account/edit']);

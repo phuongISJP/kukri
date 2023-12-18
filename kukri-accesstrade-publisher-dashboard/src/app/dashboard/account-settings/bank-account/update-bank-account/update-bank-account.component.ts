@@ -154,9 +154,9 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
                 if ( isBankAccountUpdated ) {
                     this.isLoading = false;
                     this.editBankAccountForm.form.markAsPristine();
-                    this.router.navigate( [this.accountTabPath.bankAccount] );
                     this.bankAccountService.reloadBankAccountAfterUpdate();
                     this.showSuccessAlert();
+                    this.router.navigate( [this.accountTabPath.bankAccount] );
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;

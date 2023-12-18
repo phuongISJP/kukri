@@ -44,8 +44,6 @@ export class ShowBankAccountComponent {
         this.bankAccountService.getBankAccount().subscribe({
             next: (bankAccount) => {
                 this.bankAccountService.setBankAccount(bankAccount);
-                const isRequest = this.bankAccountService.checkBankAccountIsRequired(bankAccount)
-                this.bankAccountService.setBankAccountIsRequired(isRequest);
                 this.setData(bankAccount);
                 this.isLoading = false;
             },
@@ -57,6 +55,8 @@ export class ShowBankAccountComponent {
             if (isRequired) this.router.navigate([this.accountTabPath.bankAccountEdit]);
         });
     }
+
+
 
     setData(bankAccount: BankAccount) {
         this.bankAccount = bankAccount;

@@ -101,7 +101,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
     accountSettingsChecking() {
         this.publisherAccountService.accountSettingsChecking().subscribe({
-            next: (response : any) => {
+            next: (response: any) => {
                 this.bankAccountService.setBankAccountIsRequired(!response.isBankAccountValid);
                 this.bankAccountService.bankAccountIsRequired$.subscribe(
                     isRequiredItems => this.bankAccountIsRequired = isRequiredItems

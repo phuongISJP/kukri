@@ -4,6 +4,7 @@ import {BehaviorSubject, Observable} from 'rxjs';
 import {ApiService} from '../common';
 import {BankAccount, Item} from '../../models';
 import {localStorageName} from '../../constants';
+import {PublisherAccountService} from './publisher-account.service';
 
 @Injectable()
 export class BankAccountService {
@@ -12,7 +13,7 @@ export class BankAccountService {
     bankAccount$ = this.initBankAccount.asObservable();
     bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
 
-    constructor(private apiService: ApiService) {
+    constructor(private apiService: ApiService, private publisherAccountService: PublisherAccountService) {
     }
 
     getBankAccount(): Observable<BankAccount> {
@@ -23,9 +24,8 @@ export class BankAccountService {
     reloadBankAccountAfterUpdate() {
         this.getBankAccount().subscribe(
             data => {
-                let isRequired = !this.checkBankAccountIsRequired(data);
+                this.checkBankAccountIsRequired();
                 this.setBankAccount(data);
-                this.setBankAccountIsRequired(isRequired);
             }
         );
     }
@@ -53,20 +53,17 @@ export class BankAccountService {
         this.bankAccountIsRequired.next(isRequired);
     }
 
-    /** Check status of bank account is request or not
-     * @param bankAccount - bank account data
-     * @returns {boolean} - boolean - false: request bank account, true: bank account already added
-     */
-    checkBankAccountIsRequired(bankAccount: BankAccount) {
-        return !(bankAccount &&
-            bankAccount.bankId &&
-            bankAccount.bankName &&
-            bankAccount.branchName &&
-            bankAccount.zipCode &&
-            bankAccount.address &&
-            bankAccount.currency &&
-            bankAccount.accountHolderName &&
-            bankAccount.accountNumber);
+    checkBankAccountIsRequired() {
+        this.publisherAccountService.accountSettingsChecking().subscribe(
+            {
+                next: (res: any) => {
+                    this.setBankAccountIsRequired(!res.isBankAccountValid);
+                },
+                error: (err) => {
+                    this.setBankAccountIsRequired(true);
+                }
+            }
+        );
     }
 
     requestOtp(): Observable<boolean> {
