@@ -96,6 +96,10 @@ class MockPublisherAccountService {
     getEmail(): Observable<String> {
         return Observable.of( "" );
     }
+
+    accountSettingsChecking(): Observable<any> {
+        return Observable.of( {} );
+    }
 }
 
 class MockLocalizationService {
@@ -290,19 +294,10 @@ describe( 'PaymentsComponent Test', () => {
 
     it('Method checkBankAccount SHOULD alert update bank account WHEN bank account information is missed', () => {
         // given
-        const bankAccount = new BankAccount();
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
-
-        // when
-        underTest.checkBankAccount();
-
-        // then
-        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
-    });
-
-    it('Method checkBankAccount SHOULD alert update bank account WHEN get bank account occurred error', () => {
-        // given
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.throwError(""));
+        const accountSettingCheck = {
+            isBankAccountValid: false,
+        }
+        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingCheck));
 
         // when
         underTest.checkBankAccount();
@@ -313,49 +308,16 @@ describe( 'PaymentsComponent Test', () => {
 
     it('Method checkBankAccount SHOULD do not alert update bank account WHEN  bank account information is full', () => {
         // given
-        const bankAccount: BankAccount = new BankAccount();
-        bankAccount.accountType = "CURRENT";
-        const currency = new Currency("code1", "name1");
-        bankAccount.currency = currency;
-        bankAccount.bankId = 1;
-        bankAccount.accountNumber = '345432536';
-        bankAccount.address = 'A';
-        bankAccount.bankName = "BII";
-        bankAccount.branchName = "cipulir";
-        bankAccount.accountType = "SAVING";
-        bankAccount.accountHolderName = "iqbal mukmin";
-        bankAccount.accountNumber = "47605962945";
-        bankAccount.zipCode = "70000";
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+        const accountSettingCheck = {
+            isBankAccountValid: true,
+        }
+        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingCheck));
 
         // when
         underTest.checkBankAccount();
 
         // then
         expect(underTest.shouldShowUpdateBankAccountAlert).toBeFalsy();
-    });
-
-    it('Method checkBankAccount SHOULD alert update bank account WHEN  one of the bank account information is missed', () => {
-        // given
-        const bankAccount: BankAccount = new BankAccount();
-        bankAccount.accountType = "CURRENT";
-        const currency = new Currency("code1", "name1");
-        bankAccount.currency = currency;
-        bankAccount.bankId = 1;
-        bankAccount.accountNumber = '345432536';
-        bankAccount.address = 'A';
-        bankAccount.bankName = "BII";
-        bankAccount.branchName = "cipulir";
-        bankAccount.accountType = "SAVING";
-        bankAccount.accountHolderName = "iqbal mukmin";
-        bankAccount.accountNumber = "47605962945";
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
-
-        // when
-        underTest.checkBankAccount();
-
-        // then
-        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
     });
 
     it('Method checkAndUnCheckAll SHOULD set isChecked equals false WHEN existing item in payments has ischeck equals false', () => {

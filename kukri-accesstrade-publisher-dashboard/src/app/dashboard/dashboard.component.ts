@@ -96,7 +96,18 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         this.setSmartLinkTagEnabled();
         this.isSingleSignOn = this.localStorageService.getBooleanItem(localStorageName.isSingleSignOn);
         this.setInfluencePublisher();
-        this.getCurrentBankAccount();
+        this.accountSettingsChecking();
+    }
+
+    accountSettingsChecking() {
+        this.publisherAccountService.accountSettingsChecking().subscribe({
+            next: (response : any) => {
+                this.bankAccountService.setBankAccountIsRequired(!response.isBankAccountValid);
+                this.bankAccountService.bankAccountIsRequired$.subscribe(
+                    isRequiredItems => this.bankAccountIsRequired = isRequiredItems
+                );
+            }
+        });
     }
 
     getListSite() {
@@ -125,30 +136,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             });
         }
     }
-
-    getCurrentBankAccount() {
-        this.isLoading = true;
-        this.bankAccountService.getBankAccount().subscribe(
-            (bankAccount: BankAccount) => {
-                this.bankAccount = bankAccount;
-                this.setBankAccountInfo(bankAccount);
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
-    }
-
-    setBankAccountInfo(bankAccount: BankAccount) {
-        this.bankAccountService.setBankAccount(bankAccount);
-        this.bankAccountService.setBankAccountIsRequired(!this.bankAccountService.checkBankAccountIsRequired(bankAccount));
-        this.bankAccountService.bankAccountIsRequired$.subscribe(
-            isRequiredItems => this.bankAccountIsRequired = isRequiredItems
-        );
-    }
-
     signOut() {
         this.router.navigate(['/sign-in']);
     }

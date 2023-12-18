@@ -326,19 +326,11 @@ export class PaymentsComponent implements OnInit {
     }
 
     checkBankAccount() {
-        this.bankAccountService.getBankAccount().subscribe(
-            ( bankAccount: BankAccount ) => {
-                if ( bankAccount && bankAccount.bankId && bankAccount.bankName && bankAccount.branchName && bankAccount.zipCode && bankAccount.address
-                    && bankAccount.currency && bankAccount.accountHolderName && bankAccount.accountNumber ) {
-                    this.shouldShowUpdateBankAccountAlert = false;
-                } else {
-                    this.shouldShowUpdateBankAccountAlert = true;
-                }
-            },
-            error => {
-                this.shouldShowUpdateBankAccountAlert = true;
+        this.publisherAccountService.accountSettingsChecking().subscribe({
+            next: ( response: any ) => {
+                this.shouldShowUpdateBankAccountAlert = !response.isBankAccountValid;
             }
-        );
+        });
     }
 
     checkAndUnCheckAll(): void {
