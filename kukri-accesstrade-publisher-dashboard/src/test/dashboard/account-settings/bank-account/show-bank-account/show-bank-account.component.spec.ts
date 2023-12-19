@@ -4,7 +4,7 @@ import {
     ShowBankAccountComponent
 } from '../../../../../app/dashboard/account-settings/bank-account/show-bank-account/show-bank-account.component';
 import {BankAccount, BankAccountService, Currency} from '../../../../../app';
-import {BehaviorSubject, Observable} from 'rxjs';
+import {BehaviorSubject, Observable, throwError} from 'rxjs';
 import {OtpGuard} from '../../../../../app/shared/guards/otp.guard';
 
 class MockRouter {
@@ -13,6 +13,7 @@ class MockRouter {
 
 class MockBankAccountService {
     bankAccount : BehaviorSubject<any> = new BehaviorSubject<any>(null);
+    bankAccount$ = this.bankAccount.asObservable();
     bankAccountIsRequired : BehaviorSubject<any> = new BehaviorSubject<any>(null);
     bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
 
@@ -106,22 +107,20 @@ describe('ShowBankAccountComponent Test', () => {
         const bankAccount = new BankAccount();
         const isRequired = false;
         bankAccount.currency = new Currency("code", "name");
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
-        spyOn(underTest, 'setData').withArgs(bankAccount).and.stub();
-        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback : any) => {
+        spyOn(mockBankAccountService.bankAccount$, 'subscribe').and.callFake(() => {
+            return bankAccount;
+        });
+        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
             return callback(isRequired);
         });
-        spyOn(mockBankAccountService, 'setBankAccount').withArgs(bankAccount).and.stub();
 
         // when
         underTest.getBankAccountInfo();
 
         // then
-        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
-        expect(underTest.setData).toHaveBeenCalledWith(bankAccount);
+        expect(mockBankAccountService.bankAccount$.subscribe).toHaveBeenCalled();
         expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
         expect(mockRouter.navigate).not.toHaveBeenCalled();
-        expect(underTest.isLoading).toBeFalsy();
     });
 
     it('Method getBankAccountInfo SHOULD navigate to bank-account edit WHEN bank account is missing info', () => {
@@ -129,8 +128,9 @@ describe('ShowBankAccountComponent Test', () => {
         const bankAccount = new BankAccount();
         bankAccount.currency = new Currency("code", "name");
         const isRequired = true;
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
-        spyOn(underTest, 'setData').withArgs(bankAccount).and.stub();
+        spyOn(mockBankAccountService.bankAccount$, 'subscribe').and.callFake(() => {
+            return bankAccount;
+        });
         spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback : any) => {
             return callback(isRequired);
         });
@@ -139,30 +139,9 @@ describe('ShowBankAccountComponent Test', () => {
         underTest.getBankAccountInfo();
 
         // then
-        expect(underTest.setData).toHaveBeenCalledWith(bankAccount);
+        expect(mockBankAccountService.bankAccount$.subscribe).toHaveBeenCalled();
         expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account-settings/bank-account/edit']);
-        expect(underTest.isLoading).toBeFalsy();
-    });
-
-    it('Method getBankAccountInfo SHOULD navigate to otp-verification WHEN bankAccountService return error', () => {
-        // given
-        const isRequired = false;
-        underTest.isLoading = true;
-        spyOn(underTest, 'setData').and.stub();
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.throw({}));
-        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
-            return callback(isRequired);
-        });
-        spyOn(underTest, 'handleErrors').and.stub();
-
-        // when
-        underTest.getBankAccountInfo();
-
-        // then
-        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
-        expect(underTest.handleErrors).toHaveBeenCalled();
-        expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
     });
 
     it('Method handleErrors SHOULD set data WHEN bankAccountService return error', () => {

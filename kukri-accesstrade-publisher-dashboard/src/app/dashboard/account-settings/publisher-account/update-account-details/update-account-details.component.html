@@ -94,7 +94,7 @@
                 <div class="form-group col-sm-12 d-flex justify-content-end control-label">
                     <button type="button" class="btn col-xs-6 col-sm-1 btn-default mr10"
                             (click)="handleCancelUpdate()">{{"Cancel" | translate}}</button>
-                    <button type="submit" class="btn col-xs-6 col-sm-1 btn-primary">{{"Update" | translate}}</button>
+                    <button type="submit" [disabled]="!individualForm.form.dirty || !individualForm.form.valid" class="btn col-xs-6 col-sm-1 btn-primary">{{"Update" | translate}}</button>
                 </div>
             </div>
         </form>
@@ -273,7 +273,7 @@
                             <button type="button" class="btn col-xs-6 col-sm-1 mr10 btn-default "
                                     (click)="handleCompanyCancelUpdate()">{{"Cancel" | translate}}</button>
                             <button type="submit" class="btn col-xs-6 col-sm-1 btn-primary"
-                                    [disabled]="!corporateForm.form.valid">{{"Update" | translate}}</button>
+                                    [disabled]="!corporateForm.form.valid || !corporateForm.form.dirty">{{"Update" | translate}}</button>
                         </div>
                     </div>
                 </div>
