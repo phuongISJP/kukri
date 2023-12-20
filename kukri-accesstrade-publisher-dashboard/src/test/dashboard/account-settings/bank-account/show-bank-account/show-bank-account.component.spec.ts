@@ -4,7 +4,7 @@ import {
     ShowBankAccountComponent
 } from '../../../../../app/dashboard/account-settings/bank-account/show-bank-account/show-bank-account.component';
 import {BankAccount, BankAccountService, Currency} from '../../../../../app';
-import {BehaviorSubject, Observable, throwError} from 'rxjs';
+import {BehaviorSubject, Observable} from 'rxjs';
 import {OtpGuard} from '../../../../../app/shared/guards/otp.guard';
 
 class MockRouter {
@@ -107,18 +107,17 @@ describe('ShowBankAccountComponent Test', () => {
         const bankAccount = new BankAccount();
         const isRequired = false;
         bankAccount.currency = new Currency("code", "name");
-        spyOn(mockBankAccountService.bankAccount$, 'subscribe').and.callFake(() => {
-            return bankAccount;
-        });
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
         spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
             return callback(isRequired);
         });
+
 
         // when
         underTest.getBankAccountInfo();
 
         // then
-        expect(mockBankAccountService.bankAccount$.subscribe).toHaveBeenCalled();
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
         expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
         expect(mockRouter.navigate).not.toHaveBeenCalled();
     });
@@ -128,9 +127,7 @@ describe('ShowBankAccountComponent Test', () => {
         const bankAccount = new BankAccount();
         bankAccount.currency = new Currency("code", "name");
         const isRequired = true;
-        spyOn(mockBankAccountService.bankAccount$, 'subscribe').and.callFake(() => {
-            return bankAccount;
-        });
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
         spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback : any) => {
             return callback(isRequired);
         });
@@ -139,7 +136,7 @@ describe('ShowBankAccountComponent Test', () => {
         underTest.getBankAccountInfo();
 
         // then
-        expect(mockBankAccountService.bankAccount$.subscribe).toHaveBeenCalled();
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
         expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account-settings/bank-account/edit']);
     });

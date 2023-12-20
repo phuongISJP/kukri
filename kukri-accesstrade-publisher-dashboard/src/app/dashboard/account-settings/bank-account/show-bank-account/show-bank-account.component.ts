@@ -41,9 +41,10 @@ export class ShowBankAccountComponent {
 
     getBankAccountInfo() {
         this.isLoading = true;
-        this.bankAccountService.bankAccount$.subscribe({
+        this.bankAccountService.getBankAccount().subscribe({
             next: (bankAccount) => {
-                this.bankAccount = bankAccount;
+                this.bankAccountService.setBankAccount(bankAccount);
+                this.setData(bankAccount);
                 this.isLoading = false;
             }
         });

@@ -1,18 +1,17 @@
-import {fakeAsync, inject, TestBed, tick} from '@angular/core/testing';
+import {inject, TestBed} from '@angular/core/testing';
 import {Router} from '@angular/router';
 import {
-    BankAccountService, localStorageName,
+    BankAccountService,
     LocalStorageService,
     otpVerificationStep,
     PublisherAccountService
 } from '../../../../../app';
-import {BehaviorSubject, Observable, of} from 'rxjs';
+import {BehaviorSubject, Observable} from 'rxjs';
 import {
     OtpVerificationComponent
 } from "../../../../../app/dashboard/account-settings/bank-account/otp-verification/otp-verification.component";
 import {OtpGuard} from "../../../../../app/shared/guards/otp.guard";
 import {ElementRef} from '@angular/core';
-import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
 
 class MockOtpGuard {
     isValidOtp: boolean;
@@ -114,6 +113,7 @@ describe('OtpVerificationComponent Test', () => {
         spyOn(mockBankAccountService, 'verifyOtp').and.returnValue(Observable.of(response));
         spyOn(underTest, 'updateStateOnSuccess').and.stub();
         spyOn(underTest, 'setOtpToken').withArgs(response.otpToken).and.stub();
+        spyOn(underTest, 'getBankAccount').and.stub();
 
         // when
         underTest.handleSubmitOtp();
@@ -122,6 +122,7 @@ describe('OtpVerificationComponent Test', () => {
         expect(mockBankAccountService.verifyOtp).toHaveBeenCalledWith(mockOtpGuard.enteredOtpValue);
         expect(underTest.updateStateOnSuccess).toHaveBeenCalled();
         expect(underTest.setOtpToken).toHaveBeenCalledWith(response.otpToken);
+        expect(underTest.getBankAccount).toHaveBeenCalled();
     });
 
     it('Method handleSubmitOtp SHOULD handle error WHEN OTP verify not success', () => {
