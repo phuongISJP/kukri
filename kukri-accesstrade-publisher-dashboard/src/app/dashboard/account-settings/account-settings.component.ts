@@ -74,12 +74,11 @@ export class AccountSettingsComponent implements OnInit {
                 this.isLoading = false;
             },
         });
+
         this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
             this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired = isRequired;
         });
-        this.siteService.sitesIsEmpty$.subscribe(isRequired => {
-            this.accountSettingsTabs[PROPERTIES_TAB_INDEX].isRequired = isRequired;
-        });
+
         this.activatedRoute.url.subscribe((val) => {
             this.setCurrentTab(window.location.href);
         });

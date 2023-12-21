@@ -42,6 +42,10 @@ class MockBankAccountService {
 
     reloadBankAccountAfterUpdate(): void {
     }
+
+    setBankAccountIsRequired(isRequired: boolean) {
+        this.bankAccountIsRequired.next(isRequired);
+    }
 }
 
 class MockCurrencyService {
@@ -321,11 +325,12 @@ describe('UpdateBankAccountComponent Test', () => {
         underTest.selectedBank = new ItemGroup("Other", -1);
 
         // when
-        underTest.checkOtherBank();
+        underTest.checkOtherBank(underTest.selectedBank);
 
         // then
         expect(underTest.selectedBank).toEqual(otherBank);
         expect(underTest.isOtherBank).toBeTruthy();
+        expect(underTest.bankAccount.bankName).toEqual('');
     });
 
     it('Method checkOtherBank SHOULD set isOtherBank is false WHEN selectedBank is not Other', () => {
@@ -334,11 +339,12 @@ describe('UpdateBankAccountComponent Test', () => {
         underTest.selectedBank = new ItemGroup("Bank 2", 2);
 
         // when
-        underTest.checkOtherBank();
+        underTest.checkOtherBank(underTest.selectedBank);
 
         // then
         expect(underTest.selectedBank).not.toEqual(otherBank);
         expect(underTest.isOtherBank).toBeFalsy();
+        expect(underTest.bankAccount.bankName).toEqual('Bank 2');
     });
 
     it('Method update SHOULD set correct data WHEN called', () => {

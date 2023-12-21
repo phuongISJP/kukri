@@ -8,7 +8,6 @@ import {
     END,
     expiredOTPMessage,
     HOME,
-    inCorrectOTPMessage,
     localStorageName,
     LocalStorageService,
     otpMessage,
@@ -212,6 +211,7 @@ export class OtpVerificationComponent implements OnInit {
             )
             .subscribe({
                 next: () => {
+                    this.getBankAccount();
                     this.handleNavigate();
                 },
                 error: error => {

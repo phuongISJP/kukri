@@ -100,7 +100,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
                 this.selectedBankAccountType = availableBankAccountType ? availableBankAccountType : this.selectedBankAccountType;
             }
 
-            this.checkOtherBank();
+            this.checkOtherBank(this.selectedBank);
 
             this.isLoading = false;
         }, () => {
@@ -112,7 +112,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     onBankChanged( selectedBank: any) {
         this.editBankAccountForm.form.markAsDirty();
         this.selectedBank.value = selectedBank.value;
-        this.checkOtherBank();
+        this.checkOtherBank(selectedBank);
     }
 
     onBankAccountTypeChanged(selectedBankAccountType: ItemGroup) {
@@ -138,8 +138,13 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         }
     }
 
-    checkOtherBank() {
-        this.isOtherBank = ( this.selectedBank.value == otherBank.value );
+    checkOtherBank(selectedBank : any) {
+        this.isOtherBank =  selectedBank.value == otherBank.value;
+        if ( this.isOtherBank ) {
+            this.bankAccount.bankName = '';
+        } else {
+            this.bankAccount.bankName = selectedBank.name;
+        }
     }
 
     update() {
@@ -148,12 +153,12 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         this.bankAccount.bankId = Number( this.selectedBank.value );
         this.bankAccount.bankName = this.isOtherBank ? this.bankAccount.bankName : this.selectedBank.name;
         this.bankAccount.accountType = this.selectedBankAccountType.name;
-        this.bankAccount.domesticBankCodeType = this.selectedDomesticBankCodeType.name;
         this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
                 if ( isBankAccountUpdated ) {
                     this.isLoading = false;
                     this.editBankAccountForm.form.markAsPristine();
+                    this.bankAccountService.setBankAccountIsRequired( false)
                     this.router.navigate( [this.accountTabPath.bankAccount] );
                     this.bankAccountService.reloadBankAccountAfterUpdate();
                     this.showSuccessAlert();

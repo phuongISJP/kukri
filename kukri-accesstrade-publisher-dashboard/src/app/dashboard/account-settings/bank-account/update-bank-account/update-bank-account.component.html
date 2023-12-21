@@ -5,13 +5,13 @@
             <div class="row">
                 <div class="form-group col-md-3 col-sm-12 pdr20" *ngIf="env.isBankPassbookEnabled">
                     <label class="mb15">{{"Bank Passbook Photo" | translate}}</label>
-                    <div class="d-flex gap-30 align-items-center">
+                    <div class="align-items-center">
                         <img [src]="bankPassbookImage.imageEncodedData || bankAccount.bankPassbookImageName || defaultBankPassbookImage"
                              class="certificate-image" alt=""/>
                         <input type="file" (change)="uploadImage($event, bankPassbookImage)"
                                accept=".jpg,.jpeg,.png,.gif,.bmp" style="display:none" #imageInput>
                         <button type="button" (click)="imageInput.click()"
-                                class="upload-img-btn">{{'Upload Photo' | translate}}</button>
+                                class="upload-img-btn mt20">{{'Upload Photo' | translate}}</button>
                     </div>
                 </div>
                 <div class="right-group col-md-9 col-sm-12" [ngClass]="{'left-border col-md-9 pdl30' : env.isBankPassbookEnabled}">
@@ -40,8 +40,8 @@
                                     <div class="">
                                         <input type="text" class="form-control" maxlength="256" name="bankName"
                                                [(ngModel)]="bankAccount.bankName" #bankName="ngModel"
-                                               [required]="isOtherBank">
-                                        <p *ngIf="bankName.errors?.required"
+                                               [required]="isOtherBank" whitespaceValidator>
+                                        <p *ngIf="bankName.errors?.required || bankName.errors?.whitespaceValidator"
                                            class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                     </div>
                                 </div>
@@ -52,8 +52,8 @@
                             <div class="">
                                 <input type="text" class="form-control" name="branchName"
                                        [(ngModel)]="bankAccount.branchName"
-                                       #branchName="ngModel" required>
-                                <p *ngIf="branchName.errors?.required"
+                                       #branchName="ngModel" required whitespaceValidator>
+                                <p *ngIf="branchName.errors?.required || branchName.errors?.whitespaceValidator"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -63,8 +63,8 @@
                             <label class="control-label required">{{"Branch Address" | translate}}</label>
                             <div class="">
                                 <input type="text" class="form-control address" maxlength="512" name="address"
-                                       [(ngModel)]="bankAccount.address" #address="ngModel" required>
-                                <p *ngIf="address.errors?.required"
+                                       [(ngModel)]="bankAccount.address" #address="ngModel" required whitespaceValidator>
+                                <p *ngIf="address.errors?.required || address.errors?.whitespaceValidator"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -72,8 +72,8 @@
                             <label class="control-label required">{{"Branch Zip Code" | translate}}</label>
                             <div class="">
                                 <input type="text" class="form-control" maxlength="10" name="zipCode"
-                                       [(ngModel)]="bankAccount.zipCode" #zipCode="ngModel" required>
-                                <p *ngIf="zipCode.errors?.required"
+                                       [(ngModel)]="bankAccount.zipCode" #zipCode="ngModel" required whitespaceValidator>
+                                <p *ngIf="zipCode.errors?.required || zipCode.errors?.whitespaceValidator"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -82,15 +82,19 @@
                         <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
                             <label class="control-label">{{"SWIFT/BIC Code" | translate}}</label>
                             <div class="">
-                                <input type="text" class="form-control" maxlength="16" name="swiftBicCode"
-                                       [(ngModel)]="bankAccount.swiftBicCode">
+                                <input type="text" class="form-control" maxlength="16" name="swiftBicCode" #swiftBicCode="ngModel"
+                                       [(ngModel)]="bankAccount.swiftBicCode" required whitespaceValidator>
+                                <p *ngIf="swiftBicCode.errors?.required || swiftBicCode.errors?.whitespaceValidator"
+                                   class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12 pdl15 padding-mobile">
                             <label class="control-label">{{"IFSC" | translate}}</label>
                             <div class="">
-                                <input type="text" class="form-control" maxlength="11" name="ifsc"
-                                       [(ngModel)]="bankAccount.ifsc">
+                                <input type="text" class="form-control" maxlength="11" name="ifsc" #ifsc="ngModel"
+                                       [(ngModel)]="bankAccount.ifsc" required whitespaceValidator>
+                                <p *ngIf="ifsc.errors?.required || ifsc.errors?.whitespaceValidator"
+                                   class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
                     </div>
@@ -100,8 +104,8 @@
                             <div class="">
                                 <input type="text" class="form-control" name="accountHolderName"
                                        [(ngModel)]="bankAccount.accountHolderName" #accountHolderName="ngModel"
-                                       required>
-                                <p *ngIf="accountHolderName.errors?.required"
+                                       required whitespaceValidator>
+                                <p *ngIf="accountHolderName.errors?.required || accountHolderName.errors?.whitespaceValidator"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -110,8 +114,8 @@
                             <div class="">
                                 <input type="text" class="form-control" name="accountNumber"
                                        [(ngModel)]="bankAccount.accountNumber"
-                                       #accountNumber="ngModel" required>
-                                <p *ngIf="accountNumber.errors?.required"
+                                       #accountNumber="ngModel" required whitespaceValidator>
+                                <p *ngIf="accountNumber.errors?.required || accountNumber.errors?.whitespaceValidator"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -165,7 +169,7 @@
                 'col-xs-6' : !bankAccountIsRequired,
                 'col-xs-12' : bankAccountIsRequired
                 }" class="col-md-1 btn btn-primary ml5" type="submit"
-                        [disabled]="!selectedCurrency.value || !selectedBank.value || editBankAccountForm.invalid">{{"Update" | translate}}</button>
+                        [disabled]="!editBankAccountForm.form.dirty || !selectedCurrency.value || !selectedBank.value || editBankAccountForm.invalid">{{"Update" | translate}}</button>
             </div>
         </form>
 </div>

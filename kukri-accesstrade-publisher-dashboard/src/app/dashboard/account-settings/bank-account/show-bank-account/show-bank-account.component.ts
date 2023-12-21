@@ -46,9 +46,6 @@ export class ShowBankAccountComponent {
                 this.bankAccountService.setBankAccount(bankAccount);
                 this.setData(bankAccount);
                 this.isLoading = false;
-            },
-            error: (error) => {
-                this.handleErrors();
             }
         });
         this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {

@@ -112,7 +112,6 @@ describe('AccountSettingsComponent Test', () => {
         spyOn(mockActivatedRoute.url, 'subscribe').and.returnValue(of(currentURL));
         spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(of(paymentSummary));
         spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.returnValue(of(true));
-        spyOn(mockSiteService.sitesIsEmpty$, 'subscribe').and.returnValue(of(false));
         spyOn(underTest, 'getMinimumPaymentDetails').and.stub();
 
         // when
@@ -124,8 +123,6 @@ describe('AccountSettingsComponent Test', () => {
         expect(underTest.availablePayment).toEqual(paymentSummary.availablePayment);
         expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
         expect(underTest.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired).toBeFalsy();
-        expect(underTest.accountSettingsTabs[PROPERTIES_TAB_INDEX].isRequired).toBeFalsy();
-        expect(mockSiteService.sitesIsEmpty$.subscribe).toHaveBeenCalled();
     });
 
     it('Method getProcess SHOULD calculate and return the correct process percentage WHEN called', () => {
