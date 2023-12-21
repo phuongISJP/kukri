@@ -24,7 +24,7 @@
             <p *ngIf="phoneNumberValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
             <br>
             <div class="clearfix">
-              <button type="button" class="btn btn-success w100 mt5"
+              <button type="button" class="btn btn-primary w100 mt5"
                 (click)="nextQuestion()"
                 [disabled]="lastNameValidation.errors || firstNameValidation.errors || phoneNumberValidation.errors">&gt;</button>
             </div>
@@ -40,7 +40,7 @@
             <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="corporate.contactPhoneNumber" #phoneNumberValidation="ngModel" required>
             <p *ngIf="phoneNumberValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
             <div class="clearfix">
-              <button type="button" class="btn btn-success w100 mt5"
+              <button type="button" class="btn btn-primary w100 mt5"
                 (click)="nextQuestion()"
                 [disabled]="lastNameValidation.errors || firstNameValidation.errors || phoneNumberValidation.errors">&gt;</button>
             </div>

@@ -163,7 +163,7 @@
     text-align: left;
 }
 
-.btn-success.icon, .btn-danger.icon {
+.btn-success.icon, .btn-danger.icon, .btn-default.icon {
     width: 12px;
     height: 12px;
     font-size: 7px;

@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Postback } from '../../../../shared/models';
 import { SiteService, LocalizationService } from '../../../../shared/services';
 import { TranslateService } from '@ngx-translate/core';
-import { postbackParameterTypeName } from '../../../../shared/constants/account-settings';
+import {postbackParameterTypeName, PropertyTabPaths} from '../../../../shared/constants/account-settings';
 import { PostbackParameter } from '../../../../shared/models/account-settings/postback.model';
 
 @Component( {
@@ -11,6 +11,9 @@ import { PostbackParameter } from '../../../../shared/models/account-settings/po
 })
 
 export class ShowPostbackComponent {
+
+    constructor( private route: ActivatedRoute, private siteService: SiteService, private translateService: TranslateService, private localizationService: LocalizationService ) {
+    }
     siteId: number;
     postback: Postback = new Postback();
     localizedPostbankParameters: PostbackParameter[] = [];
@@ -18,8 +21,7 @@ export class ShowPostbackComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private route: ActivatedRoute, private siteService: SiteService, private translateService: TranslateService, private localizationService: LocalizationService ) {
-    }
+    protected readonly PropertyTabPaths = PropertyTabPaths;
 
     ngOnInit() {
         this.isLoading = true;

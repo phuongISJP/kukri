@@ -52,7 +52,7 @@
         <div class="row">
           <div class="form-group">
             <div class="col-xs-12 col-md-8 control-label mt20-xs control-label text-right">
-              <button class="btn btn-success w100-xs" type="button" (click)="showReport()">{{"Show Report" |
+              <button class="btn btn-primary w100-xs" type="button" (click)="showReport()">{{"Show Report" |
                 translate}}</button>
             </div>
           </div>
@@ -64,7 +64,7 @@
     <div *ngIf="report && report.length > 0" class="panel-body table-responsive scroll-y-auto-xs">
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && barNumberOption">
-          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison"
+          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-default]="!isInDateRangeComparison"
             [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true"
             aria-expanded="false">
             {{isFullChartShown ? barNumberOption.all : barNumberOption.top}}
@@ -80,7 +80,7 @@
         translate}} {{"sorted by" | translate}}</label>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
-          <button *ngIf="chartSeriesName" class="btn btn-legend btn-danger" data-toggle="dropdown" type="button"
+          <button *ngIf="chartSeriesName" class="btn btn-legend btn-default" data-toggle="dropdown" type="button"
             aria-haspopup="true" aria-expanded="false">
             {{chartSeriesName | translate}}
             <span class="caret"></span>

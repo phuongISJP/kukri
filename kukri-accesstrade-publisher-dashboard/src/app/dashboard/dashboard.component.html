@@ -16,7 +16,7 @@
       <li>
         <div class="site-logo center visible-xs">
           <a href="#/dashboard">
-            <span><img class="logo-image" src="assets/images/accesstrade_logo_white.png"  height="34" width="74"></span>
+            <span><img class="logo-image" src="{{logoImage}}" height="auto" width="74"></span>
           </a>
         </div>
       </li>
@@ -42,7 +42,7 @@
       <div class="nav-head">
         <!-- site logo -->
         <a href="#/dashboard" class="site-logo text-uppercase">
-          <span><img src="assets/images/accesstrade_logo_white.png" alt="ACCESSTRADE" height="40" width="108"></span>
+          <span><img src="{{logoImage}}" alt="ACCESSTRADE" height="auto" width="108"></span>
         </a>
       </div>
       <!-- Site nav (vertical) -->
@@ -194,38 +194,12 @@
               <span class="text">{{"Payments" | translate}}</span>
             </a>
           </li>
-          <li class="dropdown" *ngIf="!isSingleSignOn">
-            <a href="#" data-toggle="dropdown">
+          <li class="dropdown menu-item" name="account-settings" *ngIf="!isSingleSignOn">
+            <a [routerLink]="accountTabPath.profile">
               <i class="ion ion-android-settings"></i>
               <span class="text">{{"Account Settings" | translate}}</span>
-              <i class="arrow ion-chevron-left"></i>
             </a>
-            <ul class="inner-drop list-unstyled">
-              <li>
-                <a routerLink="/dashboard/account-settings/publisher-account/show">
-                  <i class="ion ion-android-person"></i>
-                  {{"Profile" | translate}}
-                </a>
-              </li>
-              <li>
-                <a routerLink="/dashboard/account-settings/publisher-account/update-password">
-                  <i class="ion ion-locked"></i>
-                  {{"Change Password" | translate}}
-                </a>
-              </li>
-              <li>
-                <a routerLink="/dashboard/account-settings/bank-account/show">
-                  <i class="ion ion-card"></i>
-                  {{"Bank Account" | translate}}
-                </a>
-              </li>
-              <li>
-                <a routerLink="/dashboard/account-settings/sites/list">
-                  <i class="ion ion-android-bookmark"></i>
-                  {{"Sites" | translate}}
-                </a>
-              </li>
-            </ul>
+              <span *ngIf="bankAccountIsRequired " class="ion ion-android-alert exclamation-mark"></span>
           </li>
           <li *ngIf="isReferralMenuEnabled" class="dropdown">
             <a href="#" data-toggle="dropdown">

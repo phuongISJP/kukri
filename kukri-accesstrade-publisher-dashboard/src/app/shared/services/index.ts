@@ -8,3 +8,4 @@ export * from './support';
 export * from './logs';
 export * from './referral';
 export * from './voucher';
+export * from './alerts/alerts.service';

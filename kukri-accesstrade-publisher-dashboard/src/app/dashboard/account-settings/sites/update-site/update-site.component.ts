@@ -10,7 +10,7 @@ import {
     traffics,
     hasTrafficChildren,
     leadGenerations,
-    hasLeadGenerationChildren
+    hasLeadGenerationChildren, PropertyTabs, PropertyTabIndexes, PropertyTabPaths
 } from '../../../../shared/constants';
 import { ItemGroup, Item, Site } from '../../../../shared/models';
 import { SiteService, CategoryService, CountryService } from '../../../../shared/services';
@@ -20,6 +20,14 @@ import { SiteService, CategoryService, CountryService } from '../../../../shared
 })
 
 export class UpdateSiteComponent {
+
+    constructor(
+        private router: Router,
+        private route: ActivatedRoute,
+        private siteService: SiteService,
+        private categoryService: CategoryService,
+        private countryService: CountryService ) {
+    }
     categoryGroups: ItemGroup[] = [];
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
@@ -32,7 +40,7 @@ export class UpdateSiteComponent {
     trafficGroups: ItemGroup[] = traffics;
     hasTrafficChildren: boolean = hasTrafficChildren;
     selectedTraffic: ItemGroup = traffics[0];
-    
+
     leadGenerationGroups: ItemGroup[] = leadGenerations;
     hasLeadGenerationChildren: boolean = hasLeadGenerationChildren;
     selectedLeadGeneration: ItemGroup = leadGenerations[0];
@@ -42,14 +50,7 @@ export class UpdateSiteComponent {
     isFailed: boolean = false;
     isFailedAccessUrl = false;
     isUrlAccessibleValidationEnabled: boolean = true;
-
-    constructor(
-        private router: Router,
-        private route: ActivatedRoute,
-        private siteService: SiteService,
-        private categoryService: CategoryService,
-        private countryService: CountryService ) {
-    }
+    protected readonly PropertyTabPaths = PropertyTabPaths;
 
     ngOnInit() {
         this.isLoading = true;
@@ -65,7 +66,7 @@ export class UpdateSiteComponent {
                 ( site: Site ) => {
                     this.site = site;
                     this.site.id = siteId;
-                    
+
                     for ( let i: number = 0; i < siteTypes.length; i++ ) {
                         if (this.site.type == siteTypes[i].name) {
                             this.selectedType = siteTypes[i];
@@ -98,11 +99,11 @@ export class UpdateSiteComponent {
             );
         });
     }
-    
+
     onTypeChanged(selectedType: ItemGroup) {
         this.selectedType = selectedType;
     }
-    
+
     onCategoryChanged(selectedCategories: ItemGroup[]) {
         this.selectedCategories = selectedCategories;
     }
@@ -144,7 +145,7 @@ export class UpdateSiteComponent {
         this.siteService.updateSite( this.site ).subscribe(
             ( updatedSite: Site ) => {
                 if ( updatedSite && updatedSite.id > 0 ) {
-                    this.router.navigate( ['/dashboard/account-settings/sites/show', updatedSite.id] );
+                    this.router.navigate( [PropertyTabPaths.details, updatedSite.id] );
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;
