@@ -149,6 +149,22 @@
   "SWIFT/BIC Code": "รหัส SWIFT/BIC",
   "Currency": "สกุลเงิน",
 
+  "Verify OTP": "Verify OTP",
+  "The OTP has expired. Please try again": "OTP หมดอายุแล้ว กรุณาลองอีกครั้ง",
+  "Account Verification": "การยืนยันบัญชี",
+  "To help keep your account and information secure we need to confirm your identity with a <b>One-Time Password</b> (OTP)." : "เพื่อช่วยรักษาบัญชีและข้อมูลของคุณให้ปลอดภัย เราจำเป็นต้องยืนยันตัวตนของคุณด้วยรหัสผ่านแบบใช้ครั้งเดียว (OTP)",
+  "We will send the verification code to your email address": "เราจะส่งรหัสยืนยันไปยังที่อยู่อีเมลของคุณ",
+  "Send OTP": "ส่งรหัส OTP",
+  "Enter the 6-digit verification code we sent to {}": "ป้อนรหัสยืนยัน 6 หลักที่เราส่งไปที่ <b>{{userEmail}}</b>",
+  "Verification Code": "รหัสยืนยัน",
+  "Verify": "ยืนยัน",
+  "Didn’t receive the code?": "ไม่ได้รับรหัส?",
+  "Resend OTP": "ส่ง OTP อีกครั้ง",
+  "Incorrect OTP. Please try again": "รหัส OTP ไม่ถูกต้อง กรุณาลองอีกครั้ง",
+  "A new OTP has been sent.": "ส่งรหัส OTP ใหม่แล้ว",
+  "OTP from ACCESSTRADE": "OTP จาก ACCESSTRADE",
+  "It will expire in 5 minutes.Don’t share it with anyone.": "จะหมดอายุใน 5 นาที อย่าแชร์ให้ใคร",
+
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "การอัพเดทบัญชีธนาคารล้มเหลว",
 
@@ -185,6 +201,9 @@
   "Update": "อัพเดท",
   "Bank Passbook Photo": "รูปสมุดบัญชีเงินฝากธนาคาร",
   "Identity Card Photo": "รูปบัตรประชาชน",
+  "Do you want leave this page?": "Do you want leave this page?",
+  "Data you entered will be not saved": "Data you entered will be not saved",
+  "Leave": "Leave",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "เปลี่ยนรหัสผ่าน",
@@ -310,6 +329,19 @@
   "Category": "ประเภท",
   "Failed to show a site.": "การแสดงไซต์ล้มเหลว",
 
+  "__ACCOUNT PROPERTIES__": "__ACCOUNT PROPERTIES__",
+  "Properties": "พรอเปอร์ตี้",
+  "New Property": "พรอเปอร์ตี้ใหม่",
+  "Property List": "รายชื่อพรอเปอร์ตี้",
+  "Property Name": "ชื่อพรอเปอร์ตี้",
+  "Property Type": "รูปแบบพรอเปอร์ตี้",
+  "Action": "ดำเนินการ",
+  "Property is updated successfully": "พรอเปอร์ตี้ได้รับการอัพเดทสมบูรณ์",
+  "New property is created successfully": "พรอเปอร์ตี้ใหม่ได้รับการอัพเดทสมบูรณ์",
+  "Choose Property Type": "เลือกพรอเปอร์ตี้ใหม่",
+  "Description here": "ใส่รายละเอียดที่นี่",
+  "Choose Category": "เลือกหมวดหมู่",
+
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "การตั้งค่า Sub ID ",
   "Tracking URL Setting": "การตั้งค่า URL ติดตามผล",
@@ -407,6 +439,12 @@
   "DECEMBER": "ธันวาคม",
   "Clear All": "ลบทั้งหมด",
   "View report": "ดูรายงาน",
+
+  "MinimumPaymentToolTipMY{}": "การชำระเงินขั้นต่ำสำหรับบัญชีธนาคารมาเลเซียคือ {{minimumInternalPayment}} ริงกิตมาเลเซีย ธนาคารระหว่างประเทศคือ {{minimumInternationalPayment}} ริงกิตมาเลเซีย",
+  "MinimumPaymentToolTipSG{}": "การชำระเงินขั้นต่ำสำหรับบัญชีธนาคารสิงคโปร์คือ {{minimumInternalPayment}} ดอลลาร์สิงคโปร์ ธนาคารระหว่างประเทศคือ {{minimumInternationalPayment}} ดอลลาร์สหรัฐ",
+  "MinimumPaymentToolTipTH{}": "สำหรับบัญชีในประเทศขั้นต่ำจะอยู่ที่ {{minimumInternalPayment}} บาท สำหรับบัญชีต่างประเทศขั้นต่ำจะอยู่ที่ {{minimumInternationalPayment}} บาท",
+  "MinimumPaymentToolTipID{}": "การชำระเงินขั้นต่ำสำหรับบัญชีธนาคารอินโดนีเซียคือ {{minimumInternalPayment}} รูเปียห์ธนาคารระหว่างประเทศคือ {{minimumInternationalPayment}} ดอลลาร์สหรัฐ",
+
   "REWARD_APPROVED": "ได้รับการอนุมัติ",
   "Reward that has been approved after conversion validation.": "ค่าคอมมิชชั่นได้รับการอนุมัติหลังจากการตรวจสอบ",
   "REWARD_BEING_PROCESSED_PAYMENT": "กำลังดำเนินการชำระเงิน",
@@ -414,10 +452,6 @@
   "REWARD_TO_BE_PAID": "ยอดที่จะถูกจ่าย",
   "Amount will be paid on the following month payment cycle.": "ค่าคอมมิชชั่นที่จะได้รับโอนในเดือนถัดไป",
 
- "MinimumPaymentToolTipMY{}": "การชำระเงินขั้นต่ำสำหรับบัญชีธนาคารมาเลเซียคือ {{minimumInternalPayment}} ริงกิตมาเลเซีย ธนาคารระหว่างประเทศคือ {{minimumInternationalPayment}} ริงกิตมาเลเซีย",
-  "MinimumPaymentToolTipSG{}": "การชำระเงินขั้นต่ำสำหรับบัญชีธนาคารสิงคโปร์คือ {{minimumInternalPayment}} ดอลลาร์สิงคโปร์ ธนาคารระหว่างประเทศคือ {{minimumInternationalPayment}} ดอลลาร์สหรัฐ",
-  "MinimumPaymentToolTipTH{}": "สำหรับบัญชีในประเทศขั้นต่ำจะอยู่ที่ {{minimumInternalPayment}} บาท สำหรับบัญชีต่างประเทศขั้นต่ำจะอยู่ที่ {{minimumInternationalPayment}} บาท",
-  "MinimumPaymentToolTipID{}": "การชำระเงินขั้นต่ำสำหรับบัญชีธนาคารอินโดนีเซียคือ {{minimumInternalPayment}} รูเปียห์ธนาคารระหว่างประเทศคือ {{minimumInternationalPayment}} ดอลลาร์สหรัฐ",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "แคมเปญที่รอการตรวจสอบ",

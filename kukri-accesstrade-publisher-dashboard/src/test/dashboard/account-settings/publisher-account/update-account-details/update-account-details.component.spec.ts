@@ -5,7 +5,7 @@ import {
     CountryService,
     MomentService,
     DateRangePickerService,
-    IndividualAccount, CorporateAccount
+    IndividualAccount, CorporateAccount, LocalizationService
 } from '../../../../../app';
 import { Observable } from 'rxjs';
 import {
@@ -40,6 +40,7 @@ describe( 'UpdateAccountDetailsComponent Test', () => {
     const mockMomentService = new MockMomentService();
     const mockRouter = new MockRouter();
     const mockDateRangePickerService = new MockDateRangePickerService();
+    const mockLocalizationService = jasmine.createSpyObj( 'LocalizationService', ['translate'] );
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -48,16 +49,17 @@ describe( 'UpdateAccountDetailsComponent Test', () => {
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: MomentService, useValue: mockMomentService },
-                { provide: DateRangePickerService, useValue: mockDateRangePickerService }
+                { provide: DateRangePickerService, useValue: mockDateRangePickerService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         } );
     } );
 
-    beforeEach( inject( [Router, PublisherAccountService, CountryService, MomentService, DateRangePickerService],
+    beforeEach( inject( [Router, PublisherAccountService, CountryService, MomentService, DateRangePickerService, LocalizationService],
         ( router: Router, publisherAccountService: PublisherAccountService, countryService: CountryService,
-          momentService: MomentService, dateRangePickerService: DateRangePickerService) => {
+          momentService: MomentService, dateRangePickerService: DateRangePickerService,  localizationService: LocalizationService,) => {
             underTest = new UpdateAccountDetailsComponent( router, publisherAccountService, countryService,
-                momentService, dateRangePickerService );
+                momentService, dateRangePickerService, localizationService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set individual account data WHEN publisher account type is Individual', () => {

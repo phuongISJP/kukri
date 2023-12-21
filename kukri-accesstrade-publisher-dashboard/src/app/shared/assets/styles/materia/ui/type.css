@@ -19,10 +19,10 @@ h6 {
   font-weight: bold;
 }
 .text-primary {
-  color: #3f51b5;
+  color: var(--at-primary);
 }
 a.text-primary:hover {
-  color: #32408f;
+  color: var(--at-secondary);
 }
 .text-warning {
   color: #FFEB3B;

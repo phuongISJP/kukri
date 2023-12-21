@@ -4,18 +4,18 @@ import { CustomFormsModule } from 'ng2-validation'
 
 import { BaseModule } from '../../../../shared/modules';
 import { SingleSelectorModule, MultiSelectorModule, LoaderModule } from '../../../../shared/modules';
-import { CreateSiteComponent } from './create-site.component';
+import { CreatePropertyComponent } from './create-property.component';
 
 @NgModule( {
     imports: [
         BaseModule,
         FormsModule,
         CustomFormsModule,
-        SingleSelectorModule, 
+        SingleSelectorModule,
         MultiSelectorModule
     ],
-    declarations: [CreateSiteComponent],
-    exports: [CreateSiteComponent]
+    declarations: [CreatePropertyComponent],
+    exports: [CreatePropertyComponent]
 })
 
-export class CreateSiteModule { }
+export class CreatePropertyModule { }

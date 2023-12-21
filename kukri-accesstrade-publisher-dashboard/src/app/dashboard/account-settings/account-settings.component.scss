@@ -1,0 +1,111 @@
+.account-setting-panel {
+  background: var(--white);
+}
+
+.panel-heading::-webkit-scrollbar {
+  display: none;
+}
+
+.panel-heading[name="account-setting"] {
+  padding-bottom: 0;
+
+  hr.single-line {
+    border-bottom: 1px solid var(--light-gray);
+    margin-bottom: 0 !important;
+    margin-top: 15px;
+  }
+}
+
+.settings-tab {
+  display: flex;
+  padding: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  li {
+    display: flex;
+    flex-wrap: nowrap;
+    list-style: none !important;
+    cursor: pointer;
+    padding: 10px;
+    align-items: center;
+
+    &.active {
+      border-bottom: 3px solid var(--at-secondary);
+    }
+
+    a {
+      padding: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+      color: var(--grey-04);
+    }
+  }
+}
+
+.main-title {
+  font-family: 'Roboto', serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #777777;
+}
+
+.property-heading {
+  padding: 16px 16px 0;
+  display: flex;
+  align-items: center;
+  label {
+    color: #464646;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 0;
+  }
+  .badge {
+    border-radius: 2px;
+  }
+}
+
+.summary-minimum{
+  width: 280px;
+}
+
+.progress-bar-animation {
+    animation: progress-bar 2s ease-in-out;
+}
+@media screen and (max-width: 990px) {
+  .summary-minimum{
+    text-align: left;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .heading-group {
+    flex-direction: column;
+  }
+}
+
+.alert-bank-account{
+  margin:  0 22px;
+  padding: 7px 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  .close{
+    opacity: 1;
+    color:#785F33;
+    width: 20px;
+  }
+}
+.panel-alert{
+  background-color: f5f0c7;
+}

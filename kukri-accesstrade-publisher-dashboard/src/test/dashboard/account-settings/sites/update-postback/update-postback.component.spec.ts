@@ -160,7 +160,7 @@ describe( 'UpdatePostbackComponent Test', () => {
 
         // then
         expect( mockSiteService.updatePostback ).toHaveBeenCalledWith( 123, underTest.postback );
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account-settings/sites/postback/show', 123] );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account-settings/property/postback/show', 123] );
     } ) );
 
     it( 'Method groupParametersByType SHOULD group parameters by type and apply "hidden" class', () => {

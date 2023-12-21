@@ -128,8 +128,8 @@
 .ui-radio-primary label > input:checked + span:before,
 .ui-checkbox-primary label > input:checked + i:before,
 .ui-radio-primary label > input:checked + i:before {
-  background-color: #3f51b5;
-  border: 1px solid #3c4dac;
+  background-color: var(--at-primary);
+  border: 1px solid var(--at-primary);;
 }
 .ui-checkbox-pink label > input:checked + span:after,
 .ui-radio-pink label > input:checked + span:after,

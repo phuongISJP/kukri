@@ -3,6 +3,7 @@ import {
     ApiService, CountryService
 } from '../../../../app';
 import { of } from 'rxjs';
+import {Http} from '@angular/http';
 
 export class MockApiService {
     getDataAndExtractDataWithoutJwt() { }
