@@ -1,0 +1,10 @@
+<div class="go-back pl-4 pr-4 pt-4 cursor-pointer" (click)="goBack()"><i class="fa fa-angle-left"></i>Go back</div>
+<hr>
+<div class="row p-4">
+    <p class="text-center">
+        {{ 'maintenanceMessage' | translate }}
+    </p>
+</div>
+<div class="link-to-dashboard">
+    <a [href]="publisherDashboardUrl" target="_blank">{{ 'Go to Publisher Dashboard' | translate }}</a>
+</div>

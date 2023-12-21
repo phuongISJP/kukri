@@ -196,6 +196,7 @@
 
 	"__ACCOUNT_PROFILE__": "account-profile.component.html",
 	"Profile": "ประวัติ",
+	"maintenanceMessage": "ทางทีมงานกำลังแก้ไขหน้านี้ โปรดลงชื่อเข้าใช้ระบบหลังบ้านสำหรับนักโปรโมตสินค้าออนไลน์ (Publisher Dashboard) เพื่อดูหรือแก้ไขบัญชีธนาคารของคุณ",
 
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "คัดลอกลิงก์เชิญเพื่อน",

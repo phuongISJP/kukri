@@ -155,6 +155,7 @@
 	"Show more" : "Show more",
 	"Show less" : "Show less",
 	"Sign in to Publisher Pro Dashboard":"Sign in to Publisher Pro Dashboard",
+	"maintenanceMessage": "We're doing maintenance for this page, please login to Publisher Dashboard to view or modify your bank account there.",
 
 	"__AFFILIATE_LINK__": "affiliate-link.component.html",
 	"copyLinkSuccess": "Copied to clipboard",
