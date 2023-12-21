@@ -83,18 +83,14 @@
                             <label class="control-label">{{"SWIFT/BIC Code" | translate}}</label>
                             <div class="">
                                 <input type="text" class="form-control" maxlength="16" name="swiftBicCode" #swiftBicCode="ngModel"
-                                       [(ngModel)]="bankAccount.swiftBicCode" required whitespaceValidator>
-                                <p *ngIf="swiftBicCode.errors?.required || swiftBicCode.errors?.whitespaceValidator"
-                                   class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                                       [(ngModel)]="bankAccount.swiftBicCode">
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12 pdl15 padding-mobile">
                             <label class="control-label">{{"IFSC" | translate}}</label>
                             <div class="">
                                 <input type="text" class="form-control" maxlength="11" name="ifsc" #ifsc="ngModel"
-                                       [(ngModel)]="bankAccount.ifsc" required whitespaceValidator>
-                                <p *ngIf="ifsc.errors?.required || ifsc.errors?.whitespaceValidator"
-                                   class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                                       [(ngModel)]="bankAccount.ifsc">
                             </div>
                         </div>
                     </div>
