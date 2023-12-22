@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {AfterViewInit, Component, OnInit} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { slider } from 'src/app/shared/animations';
 @Component({
@@ -14,6 +14,6 @@ export class AccountComponent implements OnInit {
     }
 
     prepareRoute(outlet: RouterOutlet): boolean {
-      return outlet && outlet.activatedRouteData && outlet.activatedRouteData['animation'];
+        return outlet && outlet.activatedRouteData && outlet.activatedRouteData['animation'];
     }
 }
