@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {env} from '../../../../environments/environment';
 import {CryptoService, localStorageName, PublisherAccountService} from '../../../shared';
 
+
 @Component({
     templateUrl: './maintenance.component.html',
     styleUrls: ['./maintenance.component.scss']

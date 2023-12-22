@@ -5,7 +5,7 @@ import {BankAccountComponent} from './bank-account.component';
 import {BankAccountEditorModule} from './bank-account-editor/bank-account-editor.module';
 import {NewBankAccountModule} from './new-bank-account/new-bank-account.module';
 import {BankAccountDetailsModule} from './bank-account-details/bank-account-details.module';
-import {MaintenanceModule} from "./maintenance/maintenance.module";
+import {MaintenanceModule} from './maintenance/maintenance.module';
 
 
 @NgModule( {

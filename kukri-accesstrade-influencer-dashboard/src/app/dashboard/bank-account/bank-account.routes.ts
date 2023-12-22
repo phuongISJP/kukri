@@ -11,18 +11,16 @@ export const BankAccountRoutes: Routes = [
                 path: 'new',
                 component: MaintenanceComponent,
                 pathMatch: 'full',
-                data: {animation: 'NewBankAccount'}
             },
             {
                 path: 'edit',
                 component: MaintenanceComponent,
                 pathMatch: 'full',
-                data: {animation: 'EditBankAccount'}
             },
             {
                 path: '',
                 component: MaintenanceComponent,
-                pathMatch: 'full'
+                pathMatch: 'full',
             }
         ]
     }
