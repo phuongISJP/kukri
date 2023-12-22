@@ -44,4 +44,8 @@ export class PublisherAccountService {
     getSsoToken(): Observable<string> {
         return this.apiService.getPlainText( '/v1/publishers/me/account/sso-token' );
     }
+
+    accountSettingsChecking(): Observable<any> {
+        return this.apiService.getData('/v1/publisher/me/account-setting-checking');
+    }
 }

@@ -1,0 +1,36 @@
+.link-to-dashboard {
+  display: flex;
+  justify-content: center;
+
+  a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 5px;
+    background-color: #ef6507;
+
+    &:hover {
+      background-color: #e14d34;
+    }
+  }
+}
+
+.go-back {
+  font-size: 16px;
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover {
+    color: #e14d34;
+  }
+
+  i {
+    font-size: 20px;
+    margin-right: 10px;
+    &:hover {
+      color: #e14d34;
+    }
+  }
+}
