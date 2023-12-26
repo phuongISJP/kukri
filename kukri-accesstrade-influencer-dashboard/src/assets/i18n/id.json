@@ -154,6 +154,7 @@
 	"Show more" : "Lihat selengkapnya",
 	"Show less" : "Lihat lebih sedikit",
 	"Sign in to Publisher Pro Dashboard":"Masuk ke Dashboard Publisher Pro",
+	"maintenanceMessage": "Kami sedang melakukan maintenance untuk halaman ini, silakan login ke Dashboard Publisher untuk melihat atau mengubah rekening bank Anda di sana.",
 
 	"__AFFILIATE_LINK__": "affiliate-link.component.html",
 	"copyLinkSuccess": "Copied to clipboard",

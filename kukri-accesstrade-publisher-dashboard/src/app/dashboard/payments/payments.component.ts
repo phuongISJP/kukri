@@ -2,8 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
-    BankAccount,
-    BankAccountService,
     CountryService,
     datePipeDateFormat,
     DateRangePickerService,
@@ -18,7 +16,6 @@ import {
     monthlyReportDefaultFromMonthsBefore,
     Payment,
     PaymentProcessSummary,
-    PaymentsService,
     PaymentSummary,
     PopupConfiguration,
     PublisherAccountService,
@@ -89,7 +86,6 @@ export class PaymentsComponent implements OnInit {
         private momentService: MomentService,
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService,
-        private bankAccountService: BankAccountService,
         private dialog: MatDialog,
         private translateService: TranslateService,
         private publisherAccountService: PublisherAccountService,
@@ -323,19 +319,11 @@ export class PaymentsComponent implements OnInit {
     }
 
     checkBankAccount() {
-        this.bankAccountService.getBankAccount().subscribe(
-            ( bankAccount: BankAccount ) => {
-                if ( bankAccount && bankAccount.bankId && bankAccount.bankName && bankAccount.branchName && bankAccount.zipCode && bankAccount.address
-                    && bankAccount.currency && bankAccount.accountHolderName && bankAccount.accountNumber ) {
-                    this.shouldShowUpdateBankAccountAlert = false;
-                } else {
-                    this.shouldShowUpdateBankAccountAlert = true;
-                }
-            },
-            error => {
-                this.shouldShowUpdateBankAccountAlert = true;
+        this.publisherAccountService.accountSettingsChecking().subscribe({
+            next: ( response: any ) => {
+                this.shouldShowUpdateBankAccountAlert = !response.isBankAccountValid;
             }
-        );
+        });
     }
 
     checkAndUnCheckAll(): void {
@@ -397,4 +385,5 @@ export class PaymentsComponent implements OnInit {
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
     }
+
 }

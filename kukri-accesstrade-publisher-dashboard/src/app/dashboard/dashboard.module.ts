@@ -10,7 +10,7 @@ import { FaqModule } from './faq/faq.module';
 import { AboutUsModule } from './about-us/about-us.module';
 import {
     ApiService,
-    AuthService,
+    AuthService, BankAccountService,
     CategoryService,
     DateRangePickerService,
     FileService,
@@ -39,7 +39,7 @@ import { ReferralModule } from './referral/referral.module';
         QuickQuestionsModule,
         ReferralModule
     ],
-    providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService ],
+    providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService, BankAccountService],
     declarations: [DashboardComponent],
     exports: [DashboardComponent]
 })

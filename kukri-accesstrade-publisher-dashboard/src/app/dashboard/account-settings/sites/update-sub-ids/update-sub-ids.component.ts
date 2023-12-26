@@ -1,6 +1,6 @@
 import {Component} from '@angular/core';
 import {ActivatedRoute, Params, Router} from '@angular/router';
-import {ADDITIONAL_SUB_ID, optionalSubIds, SiteService, SubId, SubIdGroup} from '../../../../shared';
+import {ADDITIONAL_SUB_ID, optionalSubIds, PropertyTabPaths, SiteService, SubId, SubIdGroup} from '../../../../shared';
 import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {removeError, setControlError} from 'src/app/shared/assets/scripts/customized/custom-validate';
 import {TranslateService} from "@ngx-translate/core";
@@ -91,7 +91,7 @@ export class UpdateSubIdsComponent {
             this.siteService.updateSubIds( this.siteId, subIdGroup ).subscribe(
                 ( isUpdated: boolean ) => {
                     if ( isUpdated ) {
-                        this.router.navigate( ['/dashboard/account-settings/sites/sub-ids/show', this.siteId] );
+                        this.router.navigate( [ PropertyTabPaths.showSubId, this.siteId] );
                     } else {
                         this.isFailed = true;
                         this.isLoading = false;
@@ -234,4 +234,6 @@ export class UpdateSubIdsComponent {
     isEditing() {
         return (JSON.stringify( this.tempSubIds ) !== JSON.stringify( this.customSubIdsList ));
     }
+
+    protected readonly PropertyTabPaths = PropertyTabPaths;
 }

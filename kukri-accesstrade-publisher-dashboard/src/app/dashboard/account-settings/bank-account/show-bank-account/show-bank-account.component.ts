@@ -1,38 +1,59 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { BankAccount } from '../../../../shared/models';
-import { BankAccountService } from '../../../../shared/services';
-import { otherBank } from '../../../../shared/constants';
-import { env } from '../../../../../environments/environment';
+import {Component} from '@angular/core';
+import {Router} from '@angular/router';
+import {
+    AccountTabPath,
+    BankAccount,
+    BankAccountService,
+    DEFAULT_IMAGE,
+    ImageFileModel,
+    otherBank
+} from '../../../../shared';
+import {env} from '../../../../../environments/environment';
+import {OtpGuard} from '../../../../shared/guards/otp.guard';
 
-@Component( {
-    templateUrl: 'show-bank-account.component.html'
+@Component({
+    templateUrl: 'show-bank-account.component.html',
+    styleUrls: ['show-bank-account.component.scss']
 })
 
 export class ShowBankAccountComponent {
-    bankAccount: BankAccount = new BankAccount();
+    bankAccount = new BankAccount;
     isLoading: boolean = false;
     isFailed: boolean = false;
     isOtherBank: boolean = false;
     currency: string = "";
     env = env;
+    accountTabPath = AccountTabPath;
+    bankPassbookImage = new ImageFileModel;
+    defaultBankPassbookImage = DEFAULT_IMAGE;
+    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? 'Account number' : 'Account number (or IBAN)';
 
-    constructor( private route: ActivatedRoute,
-            private bankAccountService: BankAccountService ) { }
-
-    ngOnInit() {
-        this.isLoading = true;
-
-        this.bankAccountService.getBankAccount().subscribe(
-            (bankAccount: BankAccount) => {
-                this.setData(bankAccount);
-                this.isLoading = false; 
-            },
-            error => { this.isFailed = true; this.isLoading = false; }
-        );
+    constructor(
+        public router: Router,
+        private bankAccountService: BankAccountService,
+        private otpGuard: OtpGuard
+    ) {
     }
 
-    setData(bankAccount) {
+    ngOnInit() {
+        this.getBankAccountInfo();
+    }
+
+    getBankAccountInfo() {
+        this.isLoading = true;
+        this.bankAccountService.getBankAccount().subscribe({
+            next: (bankAccount) => {
+                this.bankAccountService.setBankAccount(bankAccount);
+                this.setData(bankAccount);
+                this.isLoading = false;
+            }
+        });
+        this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
+            if (isRequired) this.router.navigate([this.accountTabPath.bankAccountEdit]);
+        });
+    }
+
+    setData(bankAccount: BankAccount) {
         this.bankAccount = bankAccount;
         const currency = this.bankAccount.currency;
         if (currency) {
@@ -40,4 +61,16 @@ export class ShowBankAccountComponent {
         }
         this.isOtherBank = this.bankAccount.bankId == otherBank.value;
     }
+
+    edit() {
+        this.router.navigate([this.accountTabPath.bankAccountEdit]);
+    }
+    handleErrors() {
+        this.isFailed = true;
+        this.isLoading = false;
+        this.otpGuard.isValidOtp = false;
+        this.otpGuard.canActivate();
+        this.router.navigate([this.accountTabPath.otpVerification]);
+    }
+
 }

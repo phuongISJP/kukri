@@ -96,3 +96,4 @@ export const MAX_URL_LENGTH_ERROR_MESSAGE = 'Maximum 100 URLs';
 export const INPUT_MAX_URL = 100;
 
 export const commaSeparator = ',';
+export const DEFAULT_IMAGE: string = '../../assets/images/default-img.svg';

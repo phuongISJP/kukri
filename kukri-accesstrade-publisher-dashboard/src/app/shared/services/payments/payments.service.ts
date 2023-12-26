@@ -1,16 +1,11 @@
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import 'rxjs/Rx' ;
-import {
-    ApiService,
-    LocalStorageService,
-    MomentService
-} from '../common';
-import { Payment, PaymentSummary, PaymentProcessSummary, CampaignReward } from '../../models';
-import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
-import { CampaignRewardDetail } from '../../models/payments/campaign-reward-detail.model';
-import { InvoiceDetail } from '../../models/payments/invoice-detail.model';
-import { PaymentProcessType } from '../../models/payments/payment-process.model';
+import {Injectable} from '@angular/core';
+import {Observable} from 'rxjs';
+import 'rxjs/Rx';
+import {ApiService, LocalStorageService, MomentService} from '../common';
+import {Payment, PaymentSummary} from '../../models';
+import {excelFileMIMEType, zipFileMIMEType} from "../../constants/";
+import {InvoiceDetail} from '../../models/payments/invoice-detail.model';
+import {PaymentProcessType} from '../../models/payments/payment-process.model';
 
 @Injectable()
 export class PaymentsService {

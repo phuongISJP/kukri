@@ -11,8 +11,8 @@
 }
 .form-control:focus {
   box-shadow: none;
-  border-bottom-color: #1976D2;
-  box-shadow: inset 0 -1px #1976D2;
+  border-bottom-color: var(--at-secondary);
+  box-shadow: inset 0 -1px var(--at-secondary);
   content: "";
 }
 .form-control::-moz-placeholder {

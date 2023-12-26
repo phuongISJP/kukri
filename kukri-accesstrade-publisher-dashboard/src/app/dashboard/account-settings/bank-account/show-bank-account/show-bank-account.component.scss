@@ -1,0 +1,21 @@
+.left-border {
+    border-left: solid 1px #E0E0E0;
+    @media screen and (max-width: 991px) {
+        border-left: none;
+    }
+}
+
+.padding-mobile {
+    margin-bottom: 30px;
+    @media screen and (max-width: 991px) {
+        padding: 0!important;
+    }
+}
+
+.control-label {
+    font-weight: 500;
+}
+
+.address {
+    z-index: 10;
+}
