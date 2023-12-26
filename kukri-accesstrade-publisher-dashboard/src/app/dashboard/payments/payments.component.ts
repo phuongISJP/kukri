@@ -31,9 +31,8 @@ import {InvoiceDetailsComponent} from './invoice-details/invoice-details.compone
 import {
     ProcessStageComponent as ProcessStageDetailsComponent
 } from './process-stage-details/process-stage-details.component';
-import {TranslateService} from "@ngx-translate/core";
-import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
 import {TranslateService} from '@ngx-translate/core';
+import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
 
 const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
