@@ -915,6 +915,7 @@ p .pr5 {
     width: 141px;
     object-fit: contain;
     height: auto;
+    object-fit: contain;
 }
 
 .th-success-activated-banner {
