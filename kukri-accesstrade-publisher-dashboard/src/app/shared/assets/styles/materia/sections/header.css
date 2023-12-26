@@ -34,7 +34,7 @@
 }
 @media (max-width: 767px) {
   .site-head {
-    background: var(--at-primary);
+    background: white;
   }
   .site-head ul.left-elems > li > .site-logo {
     position: absolute;

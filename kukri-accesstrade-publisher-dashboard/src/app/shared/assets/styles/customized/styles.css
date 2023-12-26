@@ -1245,6 +1245,10 @@ p .pr5 {
     white-space: pre-line;
 }
 
+.word-break-all {
+    word-break: break-all !important;
+}
+
 .text-light {
     font-weight: 400;
 }
