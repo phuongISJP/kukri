@@ -1,7 +1,6 @@
-import { Item } from "../models/common/item.model";
-import {ItemGroup} from "../models";
+import {Item, ItemGroup} from "../models";
 
-export const termsOfServiceUrl: string = 'http://accesstrade.global/tos/';
+export const termsOfServicePath: string = '/assets/tos/';
 export const facebookUrl: string = 'https://facebook.com/';
 export const datePipeMonthFormat: string = 'MMM y';
 export const datePipeDateFormat: string = 'MMM dd, y';
@@ -97,3 +96,4 @@ export const MAX_URL_LENGTH_ERROR_MESSAGE = 'Maximum 100 URLs';
 export const INPUT_MAX_URL = 100;
 
 export const commaSeparator = ',';
+export const DEFAULT_IMAGE: string = '../../assets/images/default-img.svg';

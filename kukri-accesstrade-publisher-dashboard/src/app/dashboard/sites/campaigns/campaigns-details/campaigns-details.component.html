@@ -70,7 +70,7 @@
               <div class="align-right">
                 <div class="pd6">
                   <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
-                      clip="{{publisherInvitationLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
+                      clip="{{publisherInvitationLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyReferralLink($event)"></i>
                 </div>
               </div>
           </div>
@@ -84,7 +84,7 @@
             <div class="align-right">
               <div class="pd6">
                 <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
-                    clip="{{influencerInvitationLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
+                    clip="{{influencerInvitationLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyReferralLink($event)"></i>
               </div>
             </div>
           </div>
@@ -107,7 +107,7 @@
               </div>
             </div>
             <div class="button-float apply-button-tutorial-wrapper">
-              <button class="btn btn-success apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
+              <button class="btn btn-primary apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
             </div>
           </div>
           <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && campaign.campaignStatus!=='TERMINATED'" class="button-float float_left">
@@ -118,7 +118,7 @@
                     [direction]="'left floated-direction'">
             </tutorial-tooltip>
             <div class="apply-button-tutorial-wrapper" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapApply])">
-              <button class="btn btn-success apply-now border-radius-20" type="button" (click)="confirmApplication(campaign.id); goToStep(tutorialStep[tutorialStep.tapYes])"
+              <button class="btn btn-primary apply-now border-radius-20" type="button" (click)="confirmApplication(campaign.id); goToStep(tutorialStep[tutorialStep.tapYes])"
                       >{{"Apply Now" | translate}}</button>
             </div>
 
@@ -147,6 +147,7 @@
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
 <alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink" messages="{{'Link copied' | translate }}"></alert>
+<alert [alertClassName]="'alert-danger'" class="voucher-alert" [alertSwitch]="alertFailCopiedLink" messages="{{'Failed to show/copy the invitation URL' | translate}} {{'Please try again.' | translate}}"></alert>
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>
 <at-popup [popupConfiguration]="tutorialApplyCampaignDonePopupConfiguration" (confirmPopup)="closeApplyCampaignDonePopUp()" [isVisible]="isVisibleTutorialAppliedCampaignDone" [isPopupOk]="true"></at-popup>
 <at-popup [popupConfiguration]="tutorialAffiliatedDonePopupConfiguration" (confirmPopup)="closeFinishedAffiliationPopUp()" [isVisible]="isVisibleTutorialCopiedAffiliationDone" [isPopupOk]="true"></at-popup>

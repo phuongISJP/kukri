@@ -195,37 +195,11 @@
             </a>
           </li>
           <li class="dropdown menu-item" *ngIf="!isSingleSignOn">
-            <a href="#" data-toggle="dropdown" class="parent-link">
+            <a [routerLink]="AccountTabPath.profile" class="parent-link">
               <span class="material-symbols-outlined">settings</span>
               <span class="text-menu">{{"Account Settings" | translate}}</span>
-              <span class="material-symbols-outlined arrow-right">chevron_right</span>
+                <span *ngIf="bankAccountIsRequired " class="ion ion-android-alert exclamation-mark"></span>
             </a>
-            <ul class="inner-drop list-unstyled">
-              <li class="sub-menu-item">
-                <a routerLink="/dashboard/account-settings/publisher-account/show" class="sub-link">
-                  <span class="material-symbols-outlined">account_box</span>
-                  {{"Profile" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a routerLink="/dashboard/account-settings/publisher-account/update-password" class="sub-link">
-                  <span class="material-symbols-outlined">lock</span>
-                  {{"Change Password" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a routerLink="/dashboard/account-settings/bank-account/show" class="sub-link">
-                  <span class="material-symbols-outlined">credit_card</span>
-                  {{"Bank Account" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a routerLink="/dashboard/account-settings/sites/list" class="sub-link">
-                  <span class="material-symbols-outlined">collections_bookmark</span>
-                  {{"Sites" | translate}}
-                </a>
-              </li>
-            </ul>
           </li>
           <li *ngIf="isReferralMenuEnabled" class="dropdown menu-item">
             <a href="#" data-toggle="dropdown" class="parent-link">

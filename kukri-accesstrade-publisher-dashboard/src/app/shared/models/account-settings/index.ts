@@ -9,3 +9,4 @@ export * from './country.model';
 export * from './onboarding-task-progress.model';
 export * from './currency.model';
 export * from './country-detail.model';
+export * from './account-setting.model';

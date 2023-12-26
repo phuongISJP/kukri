@@ -1,91 +1,93 @@
-<div class="col-md-12">
-    <div class="panel mb20 table-responsive">
-        <div class="panel-heading">
-            <h4 class="mb5 left">{{"Bank Account" | translate}} > {{"Details" | translate}}</h4>
-        </div>
-        <div class="panel-body">
-            <hr>
-            <form role="form" class="form-horizontal ng-pristine ng-valid">
-                <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the bank account." | translate}} {{"Please try again." | translate}}</div>
-                <div class="form-group display-only">
-                    <label class="col-md-2 control-label">{{"Bank Name" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left" *ngIf="isOtherBank">{{"Others" | translate}}</p>
-                        <p class="text-left" *ngIf="!isOtherBank">{{bankAccount.bankName}}</p>
+<div class="panel">
+    <div class="panel-body">
+        <div class="form-horizontal ng-valid">
+            <div *ngIf="isFailed"
+                 class="alert alert-danger">{{"Failed to show the bank account." | translate}} {{"Please try again." | translate}}</div>
+            <div class="row">
+                <div class="form-group col-md-3 col-sm-12 pdr20" *ngIf="env.isBankPassbookEnabled">
+                    <label class="mb15">{{"Bank Passbook Photo" | translate}}</label>
+                    <div class="d-flex gap-30 align-items-center">
+                        <img *ngIf="!bankPassbookImage?.imageEncodedData" [src]="bankAccount.bankPassbookImageName || defaultBankPassbookImage"
+                             class="certificate-image" alt=""/>
                     </div>
                 </div>
-                <div class="form-group display-only" *ngIf="isOtherBank">
-                    <label class="col-md-2 control-label">{{"Your Bank Name" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.bankName}}</p>
+                <div class="right-group col-md-9 col-sm-12"
+                     [ngClass]="{'left-border col-md-9 pdl30' : env.isBankPassbookEnabled}">
+                    <div class="row ml0 mr0">
+                        <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
+                            <label class="control-label">{{"Bank Name" | translate}}</label>
+                            <div class="">
+                                {{bankAccount.bankName}}
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 pdl15 padding-mobile">
+                            <label class="control-label">{{"Branch Name" | translate}}</label>
+                            <div class="">
+                                {{bankAccount.branchName}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ml0 mr0">
+                        <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
+                            <label class="control-label">{{"Branch Address" | translate}}</label>
+                            <div class="">
+                                {{bankAccount.address}}
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-md-12 pdl15 padding-mobile">
+                            <label class="control-label">{{"Branch Zip Code" | translate}}</label>
+                            <div class="">
+                                {{bankAccount.zipCode}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ml0 mr0">
+                        <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
+                            <label class="control-label">{{"SWIFT/BIC Code" | translate}}</label>
+                            <div class="">
+                                {{bankAccount.swiftBicCode}}
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 pdl15 padding-mobile">
+                            <label class="control-label">{{"IFSC" | translate}}</label>
+                            <div class="">
+                                {{bankAccount.ifsc}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ml0 mr0">
+                        <div class="col-md-6 col-sm-12 pdr15 padding-mobile ">
+                            <label class="control-label ">{{"Account Name" | translate}}</label>
+                            <div class="">
+                                {{bankAccount.accountHolderName}}
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 pdl15 padding-mobile">
+                            <label class="control-label ">{{ACCOUNT_NUMBER_LABEL | translate}}</label>
+                            <div class="">
+                                {{bankAccount.accountNumber}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ml0 mr0">
+                        <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
+                            <label class="control-label">{{"Account Type" | translate}}</label>
+                            <div>
+                                {{bankAccount.accountType}}
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 pdl15 padding-mobile">
+                            <label class="control-label">{{"Currency" | translate}}</label>
+                            <div class="">
+                                {{bankAccount.currency?.code}} - {{bankAccount.currency?.name}}
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="form-group display-only">
-                    <label class="col-md-2 control-label">{{"Branch Name" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.branchName}}</p>
-                    </div>
-                </div>
-                <div class="form-group display-only">
-                    <label class="col-md-2 control-label">{{"Zip Code" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.zipCode}}</p>
-                    </div>
-                </div>
-                <div class="form-group display-only">
-                    <label class="col-md-2 control-label">{{"Address" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.address}}</p>
-                    </div>
-                </div>
-                <div class="form-group display-only">
-                    <label class="col-md-2 control-label">{{"SWIFT/BIC Code" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.swiftBicCode}}</p>
-                    </div>
-                </div>
-                <div class="form-group display-only">
-                    <label class="col-md-2 control-label">{{"IFSC" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.ifsc}}</p>
-                    </div>
-                </div>
-                <div class="form-group display-only">
-                    <label class="col-md-2 control-label">{{"Account Type" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.accountType}}</p>
-                    </div>
-                </div>
-                <div class="form-group display-only">
-                    <label class="col-md-2 control-label">{{"Currency" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{currency}}</p>
-                    </div>
-                </div>
-                <div class="form-group display-only">
-                    <label class="col-md-2 control-label">{{"Account Name" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.accountHolderName}}</p>
-                    </div>
-                </div>
-                <div class="form-group display-only">
-                    <label class="col-md-2 control-label">{{"Account Number" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.accountNumber}}</p>
-                    </div>
-                </div>
-                <div class="form-group display-only" *ngIf="env.isBankPassbookEnabled">
-                    <label class="col-md-2 control-label">{{"Bank Passbook Photo" | translate}}</label>
-                    <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.bankPassbookImageName}}</p>
-                    </div>
-                </div>
-                <div class="form-group display-only">
-                    <div class="col-md-6 control-label">
-                        <button class="btn btn-primary" type="button" [routerLink]="['/dashboard/account-settings/bank-account/edit']">{{"Edit" | translate}}</button>
-                    </div>
-                </div>
-            </form>
+            </div>
+            <div class="row control-label d-flex justify-content-end">
+                <button class="col-md-1 col-xs-12 btn btn-primary" type="button" (click)="edit()">{{"Edit" | translate}}</button>
+            </div>
         </div>
     </div>
 </div>

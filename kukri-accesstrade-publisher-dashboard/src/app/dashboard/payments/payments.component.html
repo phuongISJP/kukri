@@ -18,7 +18,7 @@
                 <div class="summary">
                     <div class=" bdright available-payments summary-withdraw">
                         <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Lifetime Total Paid Reward" | translate}} ({{publisherCurrency}}) <i class="question-mark" data-toggle="tooltip" title="{{'Total reward has been approved and paid' | translate}}"></i></span>
-                    <div><span *ngIf="paymentSummary" class="text-primary" style="font-size: 14px;">{{paymentSummary.availableWithdraw | thousandsSeparator}}</span></div>
+                    <div><span *ngIf="paymentSummary" class="text-primary" style="font-size: 14px;">{{paymentSummary.lifetimeTotalPaidReward | thousandsSeparator}}</span></div>
                     </div>
                     <div class=" summary-minimum">
                         <div>

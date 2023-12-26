@@ -1,62 +1,80 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
-import { ShowBankAccountComponent } from '../../../../../app/dashboard/account-settings/bank-account/show-bank-account/show-bank-account.component';
-import { BankAccountService, BankAccount, Currency } from '../../../../../app';
-import { Observable } from 'rxjs';
+import {inject, TestBed} from '@angular/core/testing';
+import {Router} from '@angular/router';
+import {
+    ShowBankAccountComponent
+} from '../../../../../app/dashboard/account-settings/bank-account/show-bank-account/show-bank-account.component';
+import {BankAccount, BankAccountService, Currency} from '../../../../../app';
+import {BehaviorSubject, Observable} from 'rxjs';
+import {OtpGuard} from '../../../../../app/shared/guards/otp.guard';
 
-class MockActivatedRoute {
+class MockRouter {
+    navigate: (path: string) => void;
 }
 
 class MockBankAccountService {
-    getBankAccount() {};
+    bankAccount : BehaviorSubject<any> = new BehaviorSubject<any>(null);
+    bankAccount$ = this.bankAccount.asObservable();
+    bankAccountIsRequired : BehaviorSubject<any> = new BehaviorSubject<any>(null);
+    bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
+
+
+    getBankAccount() {
+        return Observable.of(new BankAccount());
+    };
+
+    setBankAccount(bankAccount: BankAccount) {
+        this.bankAccount.next(bankAccount);
+    };
+
+    checkBankAccountIsRequired() {
+        return true;
+    }
+
+    setBankAccountIsRequired(isRequired: boolean) {
+        this.bankAccountIsRequired.next(isRequired);
+    }
 }
 
-describe( 'ShowBankAccountComponent Test', () => {
+class MockOtpGuard {
+    isValidOtp: boolean;
+    canActivate() {
+        return true;
+    }
+}
+
+describe('ShowBankAccountComponent Test', () => {
     let underTest: ShowBankAccountComponent;
     const mockBankAccountService = new MockBankAccountService();
-    const mockActivatedRoute = new MockActivatedRoute();
-
+    const mockRouter = new MockRouter();
+    const mockOtpGuard = new MockOtpGuard();
     beforeEach(() => {
-        TestBed.configureTestingModule( {
+        mockRouter.navigate = jasmine.createSpy('navigate');
+        TestBed.configureTestingModule({
             providers: [
-                { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: BankAccountService, useValue: mockBankAccountService },
+                {provide: Router, useValue: mockRouter},
+                {provide: BankAccountService, useValue: mockBankAccountService},
+                {provide: OtpGuard, useValue: mockOtpGuard}
             ]
-        } );
-    } );
+        });
+    });
 
-    beforeEach( inject( [ActivatedRoute, BankAccountService],
-        ( route: ActivatedRoute, bankAccountService: BankAccountService) => {
-            underTest = new ShowBankAccountComponent( route, bankAccountService );
-        } ) );
+    beforeEach(inject([Router, BankAccountService, OtpGuard],
+        (router: Router, bankAccountService: BankAccountService, otpGuard: OtpGuard) => {
+            underTest = new ShowBankAccountComponent(router, bankAccountService, otpGuard);
+        }));
 
-    it( 'Method ngOnInit SHOULD call setData method WHEN not occurred error', () => {
+    it('Method ngOnInit SHOULD call getBankAccountInfo method WHEN component initial', () => {
         // given
-        const bankAccount = new BankAccount();
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of(bankAccount) );
-        spyOn( underTest, 'setData' ).and.stub();
+        spyOn(underTest, 'getBankAccountInfo').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.setData ).toHaveBeenCalledWith( bankAccount );
-    } );
+        expect(underTest.getBankAccountInfo).toHaveBeenCalled();
+    });
 
-    it( 'Method ngOnInit SHOULD not call setData method WHEN occurred error', () => {
-        // given
-        const bankAccount = new BankAccount();
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.throwError("") );
-        spyOn( underTest, 'setData' ).and.stub();
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.setData ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method setData SHOULD not set currency and isOtherBank data method WHEN bank data had not values', () => {
+    it('Method setData SHOULD not set currency and isOtherBank data method WHEN bank data had not values', () => {
         // given
         const bankAccount = new BankAccount();
 
@@ -64,12 +82,12 @@ describe( 'ShowBankAccountComponent Test', () => {
         underTest.setData(bankAccount);
 
         // then
-        expect( underTest.bankAccount ).toBe( bankAccount );
-        expect( underTest.currency ).toBe('');
-        expect( underTest.isOtherBank ).toBeFalsy();
-    } );
+        expect(underTest.bankAccount).toBe(bankAccount);
+        expect(underTest.currency).toBe('');
+        expect(underTest.isOtherBank).toBeFalsy();
+    });
 
-    it( 'Method setData SHOULD set currency and isOtherBank WHEN bank data had values', () => {
+    it('Method setData SHOULD set currency and isOtherBank WHEN bank data had values', () => {
         // given
         const bankAccount = new BankAccount();
         bankAccount.currency = new Currency("code", "name");
@@ -79,8 +97,74 @@ describe( 'ShowBankAccountComponent Test', () => {
         underTest.setData(bankAccount);
 
         // then
-        expect( underTest.bankAccount ).toBe( bankAccount );
-        expect( underTest.currency ).toBe("code - name");
-        expect( underTest.isOtherBank ).toBeTruthy();
-    } );
-} );
+        expect(underTest.bankAccount).toBe(bankAccount);
+        expect(underTest.currency).toBe("code - name");
+        expect(underTest.isOtherBank).toBeTruthy();
+    });
+
+    it('Method getBankAccountInfo SHOULD set data WHEN bankAccountService return data', () => {
+        // given
+        const bankAccount = new BankAccount();
+        const isRequired = false;
+        bankAccount.currency = new Currency("code", "name");
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
+            return callback(isRequired);
+        });
+
+
+        // when
+        underTest.getBankAccountInfo();
+
+        // then
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+        expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
+        expect(mockRouter.navigate).not.toHaveBeenCalled();
+    });
+
+    it('Method getBankAccountInfo SHOULD navigate to bank-account edit WHEN bank account is missing info', () => {
+        // given
+        const bankAccount = new BankAccount();
+        bankAccount.currency = new Currency("code", "name");
+        const isRequired = true;
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback : any) => {
+            return callback(isRequired);
+        });
+
+        // when
+        underTest.getBankAccountInfo();
+
+        // then
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+        expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account-settings/bank-account/edit']);
+    });
+
+    it('Method handleErrors SHOULD set data WHEN bankAccountService return error', () => {
+        // given
+        const navigatePath = '/dashboard/account-settings/bank-account/otp-verification';
+        mockOtpGuard.isValidOtp = false;
+        spyOn(mockOtpGuard, 'canActivate').and.stub();
+
+        // when
+        underTest.handleErrors();
+
+        // then
+        expect(mockOtpGuard.canActivate).toHaveBeenCalled();
+        expect(mockRouter.navigate).toHaveBeenCalledWith([navigatePath]);
+        expect(underTest.isLoading).toBeFalsy();
+    });
+
+    it('Method edit SHOULD navigate to bank-account edit WHEN called', () => {
+        // given
+        const bankAccountEditLink= '/dashboard/account-settings/bank-account/edit';
+
+        // when
+        underTest.edit();
+
+        // then
+        expect(mockRouter.navigate).toHaveBeenCalledWith([bankAccountEditLink]);
+    });
+
+});

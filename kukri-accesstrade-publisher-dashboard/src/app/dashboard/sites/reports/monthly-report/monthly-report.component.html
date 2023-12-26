@@ -58,7 +58,7 @@
       <div *ngIf="customReport && customReport.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
-          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInMonthRangeComparison" [class.btn-purple]="isInMonthRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-default]="!isInMonthRangeComparison" [class.btn-purple]="isInMonthRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
             {{chartSeriesName | translate}}
             <span class="caret"></span>
           </button>

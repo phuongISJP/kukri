@@ -3,6 +3,7 @@
     padding: 15px;
   }
 }
+
 .postback-content {
   display: flex;
   flex-direction: column;
@@ -97,7 +98,14 @@
     font-size: 14px;
     color: #464646;
   }
+
   ::ng-deep .mat-tab-label-active {
     opacity: 1;
   }
+
+}
+
+.reduce-padding-10 {
+  padding-left: 0;
+  padding-right: 0;
 }

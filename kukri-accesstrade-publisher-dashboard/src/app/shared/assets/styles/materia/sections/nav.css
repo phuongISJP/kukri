@@ -58,6 +58,7 @@
   background: #FFF;
   border-bottom: 1px solid #eee;
 }
+
 .main-container .nav-wrap .nav-head .site-logo {
   color: #fff;
   font-weight: bolder;
@@ -74,6 +75,9 @@
   position: absolute;
   top: 12.33333333px;
   margin-left: 22px;
+}
+.main-container .nav-wrap .nav-head .site-logo > img {
+  object-fit: contain;
 }
 .main-container .nav-wrap .nav-foot {
   background: #f0f0f0;

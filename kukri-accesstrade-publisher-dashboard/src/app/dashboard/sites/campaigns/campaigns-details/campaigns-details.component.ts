@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
-import { Response } from '@angular/http';
-import { ActivatedRoute, Router } from '@angular/router';
-import { env } from '../../../../../environments/environment';
+import {Component} from '@angular/core';
+import {Response} from '@angular/http';
+import {ActivatedRoute, Router} from '@angular/router';
+import {env} from '../../../../../environments/environment';
 import {
     affiliationStatus,
     Campaign,
@@ -20,14 +20,15 @@ import {
     PublisherAccountService,
     QuickLink,
     referralInvitationURLByCountryCode,
+    ReferralService,
     ShowCreative,
-    SiteService, SubId, SubIdGroup
+    SiteService,
+    SubId,
+    SubIdGroup
 } from '../../../../shared';
-import { TutorialContainingPageBaseComponent } from '../../../tutorial-containing-page-base';
-import { NgNavigatorShareService } from 'ng-navigator-share';
-import { forkJoin } from 'rxjs/observable/forkJoin';
-import { HIDE_SUB_ID, SHOW_SUB_ID } from '../../../../shared/constants/custom-creative/custom-creative';
-
+import {TutorialContainingPageBaseComponent} from '../../../tutorial-containing-page-base';
+import {NgNavigatorShareService} from 'ng-navigator-share';
+import {forkJoin} from 'rxjs/observable/forkJoin';
 @Component({
     selector: 'app-campaigns-details',
     templateUrl: './campaigns-details.component.html',
@@ -46,13 +47,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     campaign: Campaign;
     quickLink: QuickLink;
     quickLinkUrl: string;
-    toggleSubIdsVisibleText = SHOW_SUB_ID;
     subIdsString: string;
     subIds: SubId[];
     siteId: number;
-    urlWithoutSubIds: string;
-    isShowSubIds = false;
-    resultUrl: string;
     urlsShowing: string[] = [];
 
     originTab = '';
@@ -69,6 +66,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     applyingCampaignIds: number[] = [];
     alertCopiedLink: boolean;
+    alertFailCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
     tutorialApplyCampaignDonePopupConfiguration = new PopupConfiguration();
     tutorialAffiliatedDonePopupConfiguration = new PopupConfiguration();
@@ -95,7 +93,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                  protected router: Router,
                  protected localStorageService: LocalStorageService,
                  protected publisherAccountService: PublisherAccountService,
-                 protected countryService: CountryService) {
+                 protected countryService: CountryService,
+                 protected referralService: ReferralService) {
         super( localStorageService );
         if ( this.localStorageService.getStringItem( isSiteChange ) ) {
             this.localStorageService.removeItem( isSiteChange );
@@ -183,6 +182,16 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     onCopyLink( isCopied: boolean ) {
         if ( isCopied ) {
             this.alertCopiedLink = !this.alertCopiedLink;
+        }
+    }
+
+    onCopyReferralLink( isCopied: boolean ) {
+        if ( isCopied ) {
+            this.referralService.upsertReferral().subscribe( () => {
+                this.alertCopiedLink = !this.alertCopiedLink;
+            }, error => {
+                this.alertFailCopiedLink = !this.alertFailCopiedLink;
+            } );
         }
     }
 

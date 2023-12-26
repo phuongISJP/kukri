@@ -1,4 +1,5 @@
 import { Currency } from './';
+import {Item} from "../common";
 
 export class BankAccount {
 
@@ -14,6 +15,8 @@ export class BankAccount {
     public zipCode: string;
     public ifsc: string;
     public address: string;
+    public domesticBankCode: string;
+    public domesticBankCodeType: string;
 
     constructor() { }
 

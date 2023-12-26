@@ -62,7 +62,7 @@
 
                 </div>
                 <div class="col-md-8 col-xs-12 align-right">
-                    <div class="control-label">
+                    <div *ngIf="hasViewPermission" class="control-label">
                         <button class="btn btn-success" type="submit" [disabled]="searchForm.invalid">
                             {{"Search" | translate}}</button>
                     </div>
@@ -70,9 +70,9 @@
             </form>
         </div>
         <div class="report-controller-container">
-            <button class="btn btn-success mr5" type="button" (click)="createNew()">
+            <button *ngIf="hasCreatePermission" class="btn btn-success mr5" type="button" (click)="createNew()">
                 {{"Create" | translate}}</button>
-            <button class="btn btn-success mr10" type="button" (click)="calculation()">
+            <button *ngIf="hasCalculatePermission" class="btn btn-success mr10" type="button" (click)="calculation()">
                 {{"Calculate" | translate}}
             </button>
             <div class="page-size-controller" *ngIf="currentPageData && currentPageData.length > 0">
