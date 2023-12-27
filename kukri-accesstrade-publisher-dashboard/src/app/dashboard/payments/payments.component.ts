@@ -14,25 +14,28 @@ import {
     MinimumPayment,
     MomentService,
     monthlyReportDefaultFromMonthsBefore,
+    Payment,
+    PaymentProcessSummary,
     PaymentsService,
+    PaymentSummary,
+    PopupConfiguration,
     PublisherAccountService,
     ResponseStatusCodes,
     supportPage,
     UserCurrencies,
     yearMonthPipeFormat
 } from '../../shared';
-import {Payment, PaymentProcessSummary, PaymentSummary, PopupConfiguration} from '../../shared/models';
 
 import {MatDialog} from '@angular/material';
 import {InvoiceDetailsComponent} from './invoice-details/invoice-details.component';
 import {
     ProcessStageComponent as ProcessStageDetailsComponent
 } from './process-stage-details/process-stage-details.component';
-import {TranslateService} from "@ngx-translate/core";
+import {TranslateService} from '@ngx-translate/core';
 import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
 
-const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
-const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
+const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
+const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
 
 @Component({
     templateUrl: 'payments.component.html',
@@ -77,6 +80,7 @@ export class PaymentsComponent implements OnInit {
     minimumInternationalPayment: number;
     minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
     emailCountryCode: EmailCountryCode = new EmailCountryCode();
+    protected readonly window = window;
 
     constructor(
         private paymentsService: PaymentsService,
@@ -357,7 +361,7 @@ export class PaymentsComponent implements OnInit {
             error: () => {
                 this.isLoading = false;
             },
-        })
+        });
     }
     setMinimumPaymentTooltip(currency: string): void {
         switch (currency) {
