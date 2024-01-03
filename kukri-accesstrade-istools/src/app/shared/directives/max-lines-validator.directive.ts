@@ -12,6 +12,9 @@ export class MaxLinesValidatorDirective implements Validator {
     }
 
     isValid(value: string): boolean {
+        if (value == null || value.length == 0) {
+            return true;
+        }
         const values: string[] = value.split('\n');
         return values.filter(item => item.trim().length > 0).length <= this.multilineValidator;
     }

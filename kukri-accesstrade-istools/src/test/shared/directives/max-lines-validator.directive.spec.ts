@@ -91,4 +91,26 @@ describe('MaxLinesValidatorDirective Test', () => {
         // then
         expect(result).toBeTruthy();
     });
+
+    it('Method isValid SHOULD return true WHEN given value is null', () => {
+        // given
+        underTest.multilineValidator = 2;
+
+        // when
+        const result = underTest.isValid(null);
+
+        // then
+        expect(result).toBeTruthy();
+    });
+
+    it('Method isValid SHOULD return true WHEN given value is empty', () => {
+        // given
+        underTest.multilineValidator = 2;
+
+        // when
+        const result = underTest.isValid('');
+
+        // then
+        expect(result).toBeTruthy();
+    });
 });
