@@ -29,7 +29,7 @@ export class TooltipDirective {
 
     private showTooltip() {
         this.renderer.setAttribute(this.el.nativeElement, 'tooltip', this.tooltipText);
-        if(this.tooltipPlacement) {
+        if (this.tooltipPlacement) {
             this.renderer.setAttribute(this.el.nativeElement, 'flow', this.tooltipPlacement);
         }
     }

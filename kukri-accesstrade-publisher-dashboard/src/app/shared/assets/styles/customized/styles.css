@@ -1482,8 +1482,14 @@ code {
     content:url(/assets/images/icons/question-mark.svg);
     cursor: pointer;
     position: absolute;
-    left: -5px;
-    top: 2px;
+    left: -3px;
+    top: -3px;
+}
+
+.at-tooltip {
+    position: absolute;
+    display: inline-block;
+    text-align: left;
 }
 
 .disabled {

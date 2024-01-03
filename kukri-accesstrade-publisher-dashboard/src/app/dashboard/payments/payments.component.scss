@@ -16,7 +16,6 @@
 .inline-process{
     display:flex;
     justify-content: space-between;
-    padding-top: 16px;
 }
 .progress{
     margin: 0 7px;
@@ -138,7 +137,7 @@ ul li.sum-amount{
 .summary-withdraw{
     float:left;
     width: 300px;
-    padding: 0 8px;
+    padding: 0 24px;
 }
 .summary-minimum{
     float:left;
