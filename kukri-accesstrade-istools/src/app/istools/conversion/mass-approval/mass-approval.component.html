@@ -5,7 +5,7 @@
         </div>
         <div class="panel-body">
             <hr>
-            <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="hasPermission">
+            <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="hasPermission" #massApprovedForm="ngForm">
                 <div class="row">
                     <div class="form-group" *ngIf="isCountrySelectionEnabled">
                         <label class="col-sm-1 control-label">{{"Country" | translate}}</label>
@@ -93,7 +93,7 @@
                             </div>
                         </div>
                         <div class="col-md-1 control-label">
-                            <button class="btn btn-success" type="button" (click)="update()" [disabled]="(conditions.selectedConversionIdType == updateIdType.conversionId && idsValidation.invalid) || !conditions.ids || !conditions.selectedCampaignName">
+                            <button class="btn btn-success" type="button" (click)="update()" [disabled]="((conditions.selectedConversionIdType == updateIdType.conversionId || conditions.selectedConversionIdType == updateIdType.transactionId) && idsValidation.invalid) || !conditions.ids || !conditions.selectedCampaignName">
                                 {{"Update" | translate}}</button>
                         </div>
                     </div>
