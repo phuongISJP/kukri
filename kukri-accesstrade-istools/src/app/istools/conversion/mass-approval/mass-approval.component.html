@@ -87,7 +87,7 @@
                         <div class="col-md-3 control-label">
                             <textarea name="ids" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.ids" (change)="idsFormatter()" multilineNumberValidator [maxLinesValidator]="maxLines" #idsValidation="ngModel" [required]="true" wrap="hard"></textarea>
                             <p *ngIf="idsValidation?.errors?.required " class="text-danger text-right xmedium">{{"Required" | translate}}</p> 
-                            <div *ngIf="idsValidation.invalid && (idsValidation.dirty || idsValidation.touched) && conditions.selectedConversionIdType == updateIdType.conversionId">
+                            <div *ngIf="idsValidation.invalid && (idsValidation.dirty || idsValidation.touched) && (conditions.selectedConversionIdType == updateIdType.conversionId || conditions.selectedConversionIdType == updateIdType.transactionId)">
                                 <p *ngIf="idsValidation?.errors.numericalInvalid" class="text-danger text-right xmedium">{{"Not valid numbers." | translate}}</p>
                                 <p *ngIf="idsValidation?.errors.maxLinesExceed" class="text-danger text-right xmedium">{{"The maximum number of records should not exceed {} items" | translate : {maxLines: maxLines | thousandsSeparator} }}</p>
                             </div>

@@ -59,7 +59,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     updateFailPopupConfiguration = new PopupConfiguration();
     updateSuccessPopupConfiguration = new PopupConfiguration();
     errorMessage: string;
-    maxLines = 100000;
+    maxLines = 5;
 
 
     constructor( protected campaignService: CampaignService,
