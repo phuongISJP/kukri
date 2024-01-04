@@ -18,10 +18,11 @@
                         <div>
                             <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}}
                                 ({{publisherCurrency}})
-                                <i class="question-mark" data-toggle="tooltip"
-                                   title="{{minimumPaymentTooltip | translate : {
+                                <span class="at-tooltip" atTooltip="{{minimumPaymentTooltip | translate : {
                                    minimumInternalPayment : paymentMinimumAmount | thousandsSeparator,
-                                   minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}"></i>
+                                   minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}" tooltipPlacement="left">
+                                <i class="question-mark"></i>
+                                </span>
                             </span>
                             <div>
                                 <div class="inline-process minimum-progress d-flex align-items-center">
