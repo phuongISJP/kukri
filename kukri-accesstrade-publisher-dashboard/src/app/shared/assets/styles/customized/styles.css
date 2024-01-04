@@ -1488,8 +1488,6 @@ code {
 
 .at-tooltip {
     position: absolute;
-    display: inline-block;
-    text-align: left;
 }
 
 .disabled {
