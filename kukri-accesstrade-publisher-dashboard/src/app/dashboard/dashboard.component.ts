@@ -83,12 +83,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
         this.errorLogService.commitAvailableErrorLog();
         this.getListSite();
-        if (this.siteService.getCurrentSiteId()) {
-            this.hasApprovedSite = true;
-            this.isLoading = false;
-        } else {
-            this.setCurrentSite();
-        }
         this.endApplyCampaignTutorial();
         this.generateSuperLoginLinks();
         this.setReferralMenu();
@@ -116,6 +110,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
                 this.siteService.setSites(sites);
                 this.siteService.sitesIsEmpty$.subscribe(isEmpty => this.sitesIsEmpty = isEmpty);
                 this.siteService.currentSites.subscribe(sites => this.sites = sites);
+                this.setCurrentSite();
                 this.isLoading = false;
             },
             error => {
