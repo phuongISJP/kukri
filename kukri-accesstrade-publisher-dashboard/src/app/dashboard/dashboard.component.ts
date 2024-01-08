@@ -27,7 +27,8 @@ import {TutorialContainingPageBaseComponent} from './tutorial-containing-page-ba
 
 @Component({
     selector: 'body',
-    templateUrl: 'dashboard.component.html'
+    templateUrl: 'dashboard.component.html',
+    styleUrls: ['dashboard.component.scss']
 })
 
 export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck {
@@ -287,4 +288,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             this.aes256SingleSignOnKey,
             this.aes256SingleSignOnIV));
     }
+
+    protected readonly AccountTabPath = AccountTabPath;
 }

@@ -48,7 +48,6 @@
 }
 
 .download-all {
-    border-color: #4aab4e;
     margin: 10px 20px;
     background-color: #ffffff;
 }
@@ -88,12 +87,10 @@
 }
 
 .conversion-area {
-    border-right: 5px solid #efefef;
     padding: 22px;
 }
 
 .reward-area {
-    border-left: 5px solid #efefef;
     padding: 22px;
 }
 
