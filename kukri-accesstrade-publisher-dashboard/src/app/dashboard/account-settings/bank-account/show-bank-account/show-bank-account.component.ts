@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {
     AccountTabPath,
@@ -16,7 +16,7 @@ import {OtpGuard} from '../../../../shared/guards/otp.guard';
     styleUrls: ['show-bank-account.component.scss']
 })
 
-export class ShowBankAccountComponent {
+export class ShowBankAccountComponent implements OnInit {
     bankAccount = new BankAccount;
     isLoading: boolean = false;
     isFailed: boolean = false;
@@ -46,6 +46,9 @@ export class ShowBankAccountComponent {
                 this.bankAccountService.setBankAccount(bankAccount);
                 this.setData(bankAccount);
                 this.isLoading = false;
+            },
+            error: () => {
+                this.handleErrors();
             }
         });
         this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
