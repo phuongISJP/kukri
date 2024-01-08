@@ -15,3 +15,4 @@ export * from './toggle-switch-button.module';
 export * from './pagination-group.module';
 export * from './number-validator.module';
 export * from './unique-value-validator.module';
+export * from './max-lines-validator.module';
