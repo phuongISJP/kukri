@@ -28,8 +28,7 @@
                                 <i class="question-mark"></i>
                                     </span>
                         </span>
-                        <div><span *ngIf="paymentSummary" class="text-primary"
-                                   style="font-size: 14px;">{{paymentSummary.lifetimeTotalPaidReward | thousandsSeparator}}</span>
+                        <div><span *ngIf="paymentSummary" style="font-size: 14px;">{{paymentSummary.lifetimeTotalPaidReward | thousandsSeparator}}</span>
                         </div>
                     </div>
                     <div class=" summary-minimum">
@@ -45,7 +44,7 @@
                             </span>
                             <div>
                                 <div class="inline-process minimum-progress">
-                                    <div class="text-primary" style="font-size: 14px;"
+                                    <div style="font-size: 14px;"
                                          *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
                                     <div class="progress mb0">
                                         <div class="progress-bar progress-bar-success" [ngClass]="getProgressBarClass()"
@@ -53,8 +52,7 @@
                                              aria-valuenow="getProgress()" aria-valuemin="0" aria-valuemax="100">
                                         </div>
                                     </div>
-                                    <div class="text-primary"
-                                         style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>
+                                    <div style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>
                                 </div>
                             </div>
                         </div>

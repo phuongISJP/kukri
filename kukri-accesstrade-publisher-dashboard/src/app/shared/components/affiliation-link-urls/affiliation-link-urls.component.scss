@@ -116,11 +116,28 @@ code:focus {
 .affiliate-link-modal {
     overflow: unset;
     .modal-dialog {
-        max-width: 90%;
         max-height: 90%;
-        overflow: auto;
+        max-width: 90%;
+        .modal-title {
+            font-weight: 500;
+        }
         .modal-body {
-            overflow: unset;
+            max-height: 50%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding-right:2em;
+            padding-top: 0.5em;
+            &::-webkit-scrollbar {
+                width: 5px;
+                height: 5px;
+                background-color: var(--grey-01);
+                border-radius: 5px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                border-radius: 5px;
+                background-color: var(--at-primary);
+            }
         }
     }
 }
@@ -132,7 +149,7 @@ code:focus {
 
 .align-text{
      text-align: left;
-     padding : 20px;
+     padding : 8px 20px;
 }
 
 @media screen and (max-width: 768px) {

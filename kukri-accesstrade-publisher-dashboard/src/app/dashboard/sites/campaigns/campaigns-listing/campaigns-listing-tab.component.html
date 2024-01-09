@@ -89,7 +89,7 @@
                                     </div>
                                 </div>
                                 <div *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated">
-                                    <button class="btn btn-primary my2 w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
+                                    <button class="btn btn-default apply-btn my2 w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
                                 </div>
                                 <div *ngIf="campaign.affiliationStatus == affiliationStatus.applying">
                                     <div class="row padding-top-13px">
@@ -161,7 +161,7 @@
                         </div>
                     </div>
                     <div *ngIf="selectedTabName == 'Available'">
-                        <button class="btn btn-primary w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
+                        <button class="btn btn-default apply-btn w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
                     </div>
                     <div *ngIf="selectedTabName == 'Applied'" class="row">
                         <div class="text-left field-name">{{"Applied On" | translate}}:</div>
@@ -175,7 +175,7 @@
                             <div class="text-left field-name">{{"Rejected On" | translate}}:</div>
                             <div class="text-right field-name">{{campaign.rejectedDate | customDate: datePipeDateFormat}}</div>
                         </div>
-                        <button class="btn btn-primary w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
+                        <button class="btn btn-default w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
                     </div>
                 </div>
             </div>

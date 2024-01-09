@@ -63,14 +63,14 @@ ul li a:hover {
 
 .campaign-block {
     padding: 10px;
-    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 10px;
     max-width: 100%;
     max-height: 100%;
 }
 
 .campaign-block:hover {
-    box-shadow: 0px 0px 4px #4CAF50;
+    border-color: var(--at-secondary);
 }
 
 .campaign-block div {
@@ -320,4 +320,14 @@ ul li a:hover {
 
 .not-existing-campaign {
     display: none;
+}
+
+.apply-btn {
+    box-shadow: none;
+    &:hover {
+        background: var(--at-primary)!important;
+        color: white;
+        border: 1px solid var(--at-primary);
+        transition: 0.3s ease-in-out;
+    }
 }
