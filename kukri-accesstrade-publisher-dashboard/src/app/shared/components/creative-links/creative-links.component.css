@@ -11,6 +11,7 @@
 
 .custom-creative-border {
     border: 1px solid #4AAB4E;
+    border-radius: 10px;
 }
 
 .link-name-normal {
@@ -52,7 +53,7 @@
     background-color: #FFFFFF;
     color: #3F51B5;
     padding: 8px;
-    border-radius: 2px;
+    border-radius: 40px;
 }
 
 .copy-link > code {

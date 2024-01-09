@@ -1521,10 +1521,17 @@ code {
     background-color: #ffffff!important;
 }
 
-.google-visualization-table-tr-head th,
-.google-visualization-table-tr-even td,
-.google-visualization-table-tr-odd td {
-    padding: 12px 8px!important;
+.google-visualization-table-tr-head th span,
+.google-visualization-table-tr-even td span,
+.google-visualization-table-tr-odd td span {
+    padding: 10px!important;
+}
+
+.google-visualization-table-tr-head,
+.google-visualization-table-tr-even,
+.google-visualization-table-tr-odd
+{
+    height: 40px;
 }
 
 .sort-ascending .google-visualization-table-sortind:after {
@@ -1545,4 +1552,10 @@ code {
 
 .minimum-progress .progress, .minimum-progress .progress .progress-bar {
     border-radius: 5px;
+}
+
+.dropdown-select-button {
+    border: 1px solid #E0E0E0;
+    box-shadow: none;
+    text-align: left;
 }

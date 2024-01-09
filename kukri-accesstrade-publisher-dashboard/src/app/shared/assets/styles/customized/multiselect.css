@@ -155,7 +155,7 @@ input.ui-select-search:focus {
 }
 .ui-select-multiple.ui-select-bootstrap .ui-select-match-item {
   outline: 0;
-  padding: 0.6rem 1rem;
+  padding: 0.6em;
   border: none;
   height: 30px;
   background: var(--at-success);
@@ -186,4 +186,10 @@ input.ui-select-search:focus {
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 100%;
+}
+
+@media screen and (max-width: 480px){
+  .ui-select-multiple.ui-select-bootstrap .ui-select-match-item {
+    max-width: 100px;
+  }
 }

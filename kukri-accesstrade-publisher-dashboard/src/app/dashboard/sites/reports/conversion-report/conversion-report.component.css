@@ -76,10 +76,6 @@
     margin-top: 10px;
 }
 
-.campaign-option {
-    margin-top: 6px;
-}
-
 .conversion-reward {
     overflow: auto;
     padding: 0;
@@ -158,6 +154,12 @@ input.form-control[disabled]{
     background-color: #eeeeee;
 }
 
+:host ::ng-deep {
+    .ui-select-multiple.ui-select-bootstrap {
+        padding: 0;
+    }
+}
+
 @media screen and (max-width: 768px) {
     .search-area {
         flex-direction: column-reverse;
@@ -172,7 +174,11 @@ input.form-control[disabled]{
     }
 
     .m-xs-5 {
-        margin: 5px;
+        margin: 5px 5px 5px 0;
     }
 
+}
+
+.field {
+    margin-bottom: 6px;
 }
