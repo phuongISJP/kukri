@@ -110,7 +110,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
                 this.siteService.setSites(sites);
                 this.siteService.sitesIsEmpty$.subscribe(isEmpty => this.sitesIsEmpty = isEmpty);
                 this.siteService.currentSites.subscribe(sites => this.sites = sites);
-                this.setCurrentSite();
+                this.detectCurrentSite();
                 this.isLoading = false;
             },
             error => {
@@ -119,7 +119,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             }
         );
     }
-
     setCurrentSite() {
         if (this.sites != null) {
             this.sites.forEach(site => {
@@ -281,5 +280,13 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}:${isUserSingleSignIn}`,
             this.aes256SingleSignOnKey,
             this.aes256SingleSignOnIV));
+    }
+
+    private detectCurrentSite() {
+        if (this.siteService.getCurrentSiteId()) {
+            this.hasApprovedSite = true;
+        } else {
+            this.setCurrentSite();
+        }
     }
 }
