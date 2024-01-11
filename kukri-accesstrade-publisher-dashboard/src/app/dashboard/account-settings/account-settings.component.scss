@@ -20,8 +20,9 @@
   display: flex;
   padding: 0;
   flex-wrap: nowrap;
-  overflow-x: auto;
+  overflow-x: scroll;
   overflow-y: hidden;
+  height: 50px;
 
   li {
     display: flex;
@@ -87,6 +88,12 @@
 @media screen and (max-width: 420px) {
   .heading-group {
     flex-direction: column;
+  }
+}
+
+.heading-group {
+  .title {
+    margin-bottom: 1.3em;
   }
 }
 

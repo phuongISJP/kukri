@@ -1,4 +1,4 @@
-import {Component, DoCheck, OnInit} from '@angular/core';
+import {Component, DoCheck, ElementRef, HostListener, OnInit, ViewChild} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {env} from '../../environments/environment';
 import {
@@ -33,6 +33,22 @@ import {TutorialContainingPageBaseComponent} from './tutorial-containing-page-ba
 
 export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck {
 
+    constructor(
+        private siteService: SiteService,
+        private authService: AuthService,
+        private errorLogService: ErrorLogService,
+        private publisherAccountService: PublisherAccountService,
+        private router: Router,
+        protected localStorageService: LocalStorageService,
+        private referralService: ReferralService,
+        private campaignService: CampaignService,
+        private countryService: CountryService,
+        private cryptoService: CryptoService,
+        private bankAccountService: BankAccountService
+    ) {
+        super(localStorageService);
+    }
+
     private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     private aes256SingleSignOnIV: string = 'iv29V5ziYK3FlV1b';
 
@@ -60,23 +76,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     sitesIsEmpty: boolean;
     isSingleSignOn: boolean = false;
     shopBonusPageLink: string = '';
-    isShopBonusEnabled : boolean = false;
+    isShopBonusEnabled: boolean = false;
 
-    constructor(
-        private siteService: SiteService,
-        private authService: AuthService,
-        private errorLogService: ErrorLogService,
-        private publisherAccountService: PublisherAccountService,
-        private router: Router,
-        protected localStorageService: LocalStorageService,
-        private referralService: ReferralService,
-        private campaignService: CampaignService,
-        private countryService: CountryService,
-        private cryptoService: CryptoService,
-        private bankAccountService: BankAccountService
-    ) {
-        super(localStorageService);
-    }
+    protected readonly AccountTabPath = AccountTabPath;
 
     ngOnInit() {
         this.checkOnboardingStatus();
@@ -137,6 +139,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             });
         }
     }
+
     signOut() {
         this.router.navigate(['/sign-in']);
     }
@@ -219,13 +222,13 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         );
     }
 
-    setReferralMenuAndInvitationUrlStatus( campaignId ) {
-        this.campaignService.findCampaignStatus( campaignId ).subscribe(
-            ( currentCampaignStatus ) => {
-                if ( currentCampaignStatus == campaignStatus.terminated ) {
+    setReferralMenuAndInvitationUrlStatus(campaignId) {
+        this.campaignService.findCampaignStatus(campaignId).subscribe(
+            (currentCampaignStatus) => {
+                if (currentCampaignStatus == campaignStatus.terminated) {
                     this.isReferralMenuEnabled = false;
                     this.isReferralUrlEnabled = false;
-                } else if ( currentCampaignStatus == campaignStatus.running ) {
+                } else if (currentCampaignStatus == campaignStatus.running) {
                     this.isReferralMenuEnabled = true;
                     this.isReferralUrlEnabled = true;
                 } else {
@@ -289,5 +292,23 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             this.aes256SingleSignOnIV));
     }
 
-    protected readonly AccountTabPath = AccountTabPath;
+    @HostListener('document:click', ['$event'])
+    onClick(event: PointerEvent) {
+        if (this.isNavigationExpanded && event.target["classList"].contains('show')) {
+            this.isNavigationExpanded = false;
+        }
+        if (this.isNavigationExpanded && window.innerWidth <= 768) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    }
+    @HostListener('window:resize', ['$event'])
+    onResize(event) {
+        if (window.innerWidth > 768) {
+            this.isNavigationExpanded = false;
+            document.body.style.overflow = '';
+        }
+    }
+
 }

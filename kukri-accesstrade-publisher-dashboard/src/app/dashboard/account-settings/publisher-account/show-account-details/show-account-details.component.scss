@@ -42,7 +42,7 @@
 .REJECTED-label {
   background: var(--at-error);
   border: 1px solid var(--at-error);
-  border-radius: 2px;
+  border-radius: 10px;
   color: #fff;
   padding: 1px 4px;
   margin-left: 4px;
@@ -51,7 +51,7 @@
 .PENDING-label {
   background: var(--at-alert);
   border: 1px solid var(--at-alert);
-  border-radius: 2px;
+  border-radius: 10px;
   color: #fff;
   padding: 1px 4px;
   margin-left: 4px;

@@ -270,4 +270,9 @@
     .main-container .nav-wrap {
         box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
     }
+    .main-container .nav-wrap .nav-head {
+        width: 100%!important;
+        margin-left: 0;
+        z-index: 10;
+    }
 }

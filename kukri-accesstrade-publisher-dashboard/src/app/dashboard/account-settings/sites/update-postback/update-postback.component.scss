@@ -60,17 +60,6 @@
     max-height: 290px;
     overflow: auto;
     padding: 15px;
-
-    &::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
-      background-color: #DEDEDE;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      border-radius: 5px;
-      background-color: #EF6507;
-    }
   }
 
 

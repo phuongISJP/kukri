@@ -43,7 +43,7 @@
   transition: box-shadow 0.2s ease-in;
 }
 .panel-hovered:hover {
-  box-shadow: 0 3px 12px 0 rgba(0, 0, 0, 0.15);
+  box-shadow: none
 }
 .panel-stacked {
   position: relative;

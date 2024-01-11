@@ -379,7 +379,7 @@ input.mat-input-element {
 }
 
 .mat-stepper-horizontal, .mat-stepper-vertical {
-    font-family: Roboto, "Helvetica Neue", sans-serif
+    font-family: var(--font-family)
 }
 
 .mat-step-label {
@@ -401,7 +401,7 @@ input.mat-input-element {
 }
 
 .mat-tab-group {
-    font-family: Roboto, "Helvetica Neue", sans-serif
+    font-family: var(--font-family);
 }
 
 .mat-tab-label, .mat-tab-link {
