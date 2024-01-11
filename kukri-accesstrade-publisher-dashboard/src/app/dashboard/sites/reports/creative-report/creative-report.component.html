@@ -43,7 +43,7 @@
     <div *ngIf="report && report.length > 0" class="panel-body table-responsive scroll-y-auto-xs">
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && barNumberOption">
-          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-default]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
             {{isFullChartShown ? barNumberOption.all : barNumberOption.top}}
             <span class="caret"></span>
           </button>
@@ -56,7 +56,7 @@
       <label *ngIf="chartOptions && !isInDateRangeComparison" class="ml5 mr5">{{"creatives sorted by" | translate}}</label>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
-          <button *ngIf="chartSeriesName" class="btn btn-legend btn-danger" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+          <button *ngIf="chartSeriesName" class="btn btn-legend btn-default" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
             {{chartSeriesName | translate}}
             <span class="caret"></span>
           </button>

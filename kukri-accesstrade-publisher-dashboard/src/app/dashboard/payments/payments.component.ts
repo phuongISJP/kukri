@@ -2,34 +2,28 @@ import {Component, OnInit} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
-    BankAccountService,
     CountryService,
-    DateRangePickerService,
-    LocalizationService
-} from '../../shared/services';
-import {
-    BankAccount,
-    Payment,
-    PaymentProcessSummary,
-    PaymentSummary,
-    PopupConfiguration
-} from '../../shared/models';
-import {
     datePipeDateFormat,
+    DateRangePickerService,
+    EmailCountryCode,
+    LocalizationService,
     MIN_PAYMENT_TOOLTIP_ID,
     MIN_PAYMENT_TOOLTIP_MY,
     MIN_PAYMENT_TOOLTIP_SG,
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
+    MomentService,
     monthlyReportDefaultFromMonthsBefore,
+    Payment,
+    PaymentProcessSummary,
+    PaymentsService,
+    PaymentSummary,
+    PopupConfiguration,
+    PublisherAccountService,
     ResponseStatusCodes,
     supportPage,
     UserCurrencies,
-    yearMonthPipeFormat,
-    MomentService,
-    PaymentsService,
-    PublisherAccountService,
-    EmailCountryCode,
+    yearMonthPipeFormat
 } from '../../shared';
 
 import {MatDialog} from '@angular/material';
@@ -37,11 +31,11 @@ import {InvoiceDetailsComponent} from './invoice-details/invoice-details.compone
 import {
     ProcessStageComponent as ProcessStageDetailsComponent
 } from './process-stage-details/process-stage-details.component';
-import {TranslateService} from "@ngx-translate/core";
+import {TranslateService} from '@ngx-translate/core';
 import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
 
-const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
-const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
+const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
+const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
 
 @Component({
     templateUrl: 'payments.component.html',
@@ -86,13 +80,13 @@ export class PaymentsComponent implements OnInit {
     minimumInternationalPayment: number;
     minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
     emailCountryCode: EmailCountryCode = new EmailCountryCode();
+    protected readonly window = window;
 
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService,
-        private bankAccountService: BankAccountService,
         private dialog: MatDialog,
         private translateService: TranslateService,
         private publisherAccountService: PublisherAccountService,
@@ -326,19 +320,11 @@ export class PaymentsComponent implements OnInit {
     }
 
     checkBankAccount() {
-        this.bankAccountService.getBankAccount().subscribe(
-            ( bankAccount: BankAccount ) => {
-                if ( bankAccount && bankAccount.bankId && bankAccount.bankName && bankAccount.branchName && bankAccount.zipCode && bankAccount.address
-                    && bankAccount.currency && bankAccount.accountHolderName && bankAccount.accountNumber ) {
-                    this.shouldShowUpdateBankAccountAlert = false;
-                } else {
-                    this.shouldShowUpdateBankAccountAlert = true;
-                }
-            },
-            error => {
-                this.shouldShowUpdateBankAccountAlert = true;
+        this.publisherAccountService.accountSettingsChecking().subscribe({
+            next: ( response: any ) => {
+                this.shouldShowUpdateBankAccountAlert = !response.isBankAccountValid;
             }
-        );
+        });
     }
 
     checkAndUnCheckAll(): void {
@@ -375,7 +361,7 @@ export class PaymentsComponent implements OnInit {
             error: () => {
                 this.isLoading = false;
             },
-        })
+        });
     }
     setMinimumPaymentTooltip(currency: string): void {
         switch (currency) {
@@ -400,4 +386,5 @@ export class PaymentsComponent implements OnInit {
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
     }
+
 }

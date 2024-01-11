@@ -1,0 +1,44 @@
+
+.enable-arrow-color {
+    color: #464646;
+}
+
+.disable-arrow-color {
+    color: #AAAAAA;
+    cursor: default;
+}
+
+.accepted-url-format {
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+.dash {
+    margin-right: 4px;
+    margin-left: 4px;
+}
+
+.pt-20 {
+    padding-top: 20px;
+}
+
+.pr-10 {
+    padding-right: 10px!important;
+}
+
+.pl-10 {
+    padding-left: 10px;
+}
+
+.custom-list-label {
+    display: inline-block;
+    padding-top: 10px;
+}
+
+.caret-toggle::after {
+    top: 70%;
+}
+
+.pd0 {
+    padding: 0;
+}

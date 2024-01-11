@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CustomFormsModule } from 'ng2-validation';
-import { BaseModule } from '../../../../shared/modules';
+import {BaseModule, LoaderModule, PopupModule} from '../../../../shared/modules';
 
 import { SingleSelectorModule, MultiSelectorModule} from '../../../../shared/modules';
 import { UpdateBankAccountComponent } from './update-bank-account.component';
+import {NgSelectModule} from "@ng-select/ng-select";
+import {DirectivesModule} from '../../../../shared/modules/directives.module';
 
 @NgModule( {
     imports: [
@@ -12,7 +14,11 @@ import { UpdateBankAccountComponent } from './update-bank-account.component';
         FormsModule,
         CustomFormsModule,
         SingleSelectorModule,
-        MultiSelectorModule
+        MultiSelectorModule,
+        NgSelectModule,
+        LoaderModule,
+        PopupModule,
+        DirectivesModule
     ],
     declarations: [UpdateBankAccountComponent],
     exports: [UpdateBankAccountComponent]

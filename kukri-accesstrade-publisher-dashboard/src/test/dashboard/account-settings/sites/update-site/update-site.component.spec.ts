@@ -175,7 +175,7 @@ describe( 'UpdateSiteComponent Test', () => {
     it( 'Method sendUpdateSiteRequest SHOULD redirect to account setting WHEN update site successfully', () => {
         // given
         const site: Site = new Site();
-        const expectedNavigateLink = '/dashboard/account-settings/sites/show';
+        const expectedNavigateLink = '/dashboard/account-settings/property/details';
         site.id = id;
         underTest.site = site;
         setUpData();
@@ -185,7 +185,7 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.sendUpdateSiteRequest();
 
         // then
-        expect( underTest.isLoading ).toBeFalsy;
+        expect( underTest.isLoading ).toBeFalsy();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [expectedNavigateLink, id] );
         expect( underTest.site.categories.length ).toBe(1);
         expect( underTest.site.categories[0].name ).toBe(itemName);
@@ -196,7 +196,7 @@ describe( 'UpdateSiteComponent Test', () => {
         // given
         const site: Site = new Site();
         underTest.site = site;
-        const expectedNavigateLink = '/dashboard/account-settings/sites/show';
+        const expectedNavigateLink = '/dashboard/account-settings/property/details';
         setUpData();
         spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.of( site ) );
 
@@ -205,14 +205,14 @@ describe( 'UpdateSiteComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( mockRouter.navigate ).not.toHaveBeenCalledWith([expectedNavigateLink, id]);
+        expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
     it( 'Method sendUpdateSiteRequest SHOULD not redirect to account setting WHEN error occured', () => {
         // given
         const site: Site = new Site();
         underTest.site = site;
-        const expectedNavigateLink = '/dashboard/account-settings/sites/show';
+        const expectedNavigateLink = '/dashboard/account-settings/property/details';
         setUpData();
         spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.throw( new Error( 'error' ) ));
 
@@ -221,7 +221,7 @@ describe( 'UpdateSiteComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( mockRouter.navigate ).not.toHaveBeenCalledWith([expectedNavigateLink, id]);
+        expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
     function setUpData() {

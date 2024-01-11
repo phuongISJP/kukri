@@ -75,7 +75,7 @@
   color: #fff;
 }
 .panel-footer-primary {
-  background: #3f51b5;
+  background: var(--at-primary);
 }
 .panel-footer-success {
   background: #4CAF50;

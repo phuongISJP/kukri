@@ -1,12 +1,17 @@
-import { NgModule } from '@angular/core';
-import { OnlyAlphabetNumberDirective, } from '../directives/only-alphanumeric/only-alphabet-number.directive';
+import {NgModule} from '@angular/core';
+import {OnlyAlphabetNumberDirective} from '../directives/only-alphanumeric/only-alphabet-number.directive';
+import {WhitespaceValidatorDirective} from '../directives/whitespcae-validator/whitespace-validator.directive';
+import {TooltipDirective} from '../directives/at-tooltip/at-tooltip.directive';
 
-@NgModule( {
-    declarations: [OnlyAlphabetNumberDirective],
+
+@NgModule({
+    declarations: [OnlyAlphabetNumberDirective, WhitespaceValidatorDirective, TooltipDirective],
     exports: [
-        OnlyAlphabetNumberDirective
+        OnlyAlphabetNumberDirective,
+        WhitespaceValidatorDirective,
+        TooltipDirective
     ]
-} )
+})
 
 export class DirectivesModule {
 }
