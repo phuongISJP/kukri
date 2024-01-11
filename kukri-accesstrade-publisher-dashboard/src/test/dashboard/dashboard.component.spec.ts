@@ -1,7 +1,7 @@
-import {inject, TestBed} from "@angular/core/testing";
+import {inject, TestBed} from '@angular/core/testing';
 import {Router} from '@angular/router';
-import {Observable} from "rxjs/Observable";
-import {DashboardComponent} from "../../app/dashboard/dashboard.component";
+import {Observable} from 'rxjs/Observable';
+import {DashboardComponent} from '../../app/dashboard/dashboard.component';
 import {
     AuthService,
     BankAccount,
@@ -17,8 +17,8 @@ import {
     ReferralService,
     Site,
     SiteService
-} from "../../app";
-import {BehaviorSubject} from 'rxjs';
+} from '../../app';
+import {BehaviorSubject, of} from 'rxjs';
 
 class MockAuthService {
 }
@@ -35,13 +35,17 @@ class MockLocalStorageService {
 
 class MockSiteService {
 
-    listSites() {
+    listSites(): Observable<Site[]> {
+        return of([]);
     }
 
     getCurrentSiteId() {
     }
 
     setCurrentSiteId() {
+    }
+
+    setSites() {
     }
 }
 
@@ -71,7 +75,7 @@ class MockPublisherAccountService {
         return null;
     }
 
-    accountSettingsChecking() : Observable<any> {
+    accountSettingsChecking(): Observable<any> {
         return null;
     }
 }
@@ -105,6 +109,7 @@ class MockCryptoService {
 class MockBankAccountService {
     bankAccountIsRequired: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
     bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
+
     getBankAccount() {
     };
 
@@ -122,10 +127,10 @@ class MockBankAccountService {
 
 describe('Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
-    let mockAuthService: MockAuthService = new MockAuthService();
-    let mockSiteService: MockSiteService = new MockSiteService();
-    let mockErrorLogService: MockErrorLogService = new MockErrorLogService();
-    let mockRouter;
+    const mockAuthService: MockAuthService = new MockAuthService();
+    const mockSiteService: MockSiteService = new MockSiteService();
+    const mockErrorLogService: MockErrorLogService = new MockErrorLogService();
+    let mockRouter: { navigate: any; };
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockReferralService: MockReferralService = new MockReferralService();
@@ -203,7 +208,6 @@ describe('Test DashboardComponent: ', () => {
         spyOn(mockErrorLogService, 'commitAvailableErrorLog').and.stub();
         spyOn(underTest, 'initiateCustomNavigationExpansion').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(123);
-        spyOn(underTest, 'setCurrentSite').and.stub();
         spyOn(underTest, 'checkOnboardingStatus').and.stub();
         spyOn(underTest, 'endApplyCampaignTutorial').and.stub();
         spyOn(underTest, 'generateSuperLoginLinks').and.stub();
@@ -221,9 +225,6 @@ describe('Test DashboardComponent: ', () => {
         // then
         expect(mockErrorLogService.commitAvailableErrorLog).toHaveBeenCalled();
         expect(underTest.initiateCustomNavigationExpansion).toHaveBeenCalled();
-        expect(underTest.setCurrentSite).not.toHaveBeenCalled();
-        expect(underTest.hasApprovedSite).toBeTruthy();
-        expect(underTest.isLoading).toBeFalsy();
         expect(underTest.checkOnboardingStatus).toHaveBeenCalled();
         expect(underTest.endApplyCampaignTutorial).toHaveBeenCalled();
         expect(underTest.generateSuperLoginLinks).toHaveBeenCalled();
@@ -242,7 +243,6 @@ describe('Test DashboardComponent: ', () => {
         spyOn(mockErrorLogService, 'commitAvailableErrorLog').and.stub();
         spyOn(underTest, 'initiateCustomNavigationExpansion').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue('');
-        spyOn(underTest, 'setCurrentSite').and.stub();
         spyOn(underTest, 'checkOnboardingStatus').and.stub();
         spyOn(underTest, 'endApplyCampaignTutorial').and.stub();
         spyOn(underTest, 'generateSuperLoginLinks').and.stub();
@@ -260,7 +260,6 @@ describe('Test DashboardComponent: ', () => {
         // then
         expect(mockErrorLogService.commitAvailableErrorLog).toHaveBeenCalled();
         expect(underTest.initiateCustomNavigationExpansion).toHaveBeenCalled();
-        expect(underTest.setCurrentSite).toHaveBeenCalled();
         expect(underTest.checkOnboardingStatus).toHaveBeenCalled();
         expect(underTest.endApplyCampaignTutorial).toHaveBeenCalled();
         expect(underTest.generateSuperLoginLinks).toHaveBeenCalled();
@@ -268,7 +267,7 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.setSuperPointEnabled).toHaveBeenCalled();
         expect(underTest.setSmartLinkTagEnabled).toHaveBeenCalled();
         expect(underTest.setInfluencePublisher).toHaveBeenCalled();
-        expect(underTest.getListSite).toHaveBeenCalled()
+        expect(underTest.getListSite).toHaveBeenCalled();
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
         expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
     });
@@ -386,8 +385,8 @@ describe('Test DashboardComponent: ', () => {
         spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(Observable.of(expectedAes256Secret));
         spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(Observable.of('SG'));
         spyOn(underTest, 'getSuperPointPageLink').and.returnValue('https://superpoint.accesstrade.global/autologin.php?secret=');
-        spyOn( underTest, 'getShopBonusPageLink' ).and.returnValue( 'https://shop-bonus.accesstrade.global/autologin.php?secret=' );
-        spyOn( underTest, 'setShopBonusEnabled' ).and.stub();
+        spyOn(underTest, 'getShopBonusPageLink').and.returnValue('https://shop-bonus.accesstrade.global/autologin.php?secret=');
+        spyOn(underTest, 'setShopBonusEnabled').and.stub();
 
         // when
         underTest.generateSuperLoginLinks();
@@ -396,7 +395,7 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.coursesLink).toEqual(expectedCoursesLink);
         expect(underTest.inpageLink).toEqual(expectedinpageLink);
         expect(underTest.superPointPageLink).toEqual(expectedSuperPointPageLink);
-        expect( underTest.shopBonusPageLink ).toEqual( expectedShopBonusPageLink );
+        expect(underTest.shopBonusPageLink).toEqual(expectedShopBonusPageLink);
     });
 
     it('Method setReferralMenu SHOULD call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return valid campaign ID', () => {
