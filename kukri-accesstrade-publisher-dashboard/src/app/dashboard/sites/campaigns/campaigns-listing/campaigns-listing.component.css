@@ -331,3 +331,9 @@ ul li a:hover {
         transition: 0.3s ease-in-out;
     }
 }
+
+.ion-close {
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 300;
+}

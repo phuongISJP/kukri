@@ -173,6 +173,7 @@ input.ui-select-search:focus {
 
 .ui-select-match-close {
   color: #fff;
+  opacity: 1;
 }
 /* fix hide/show angular animation */
 .ui-select-match.ng-hide-add,

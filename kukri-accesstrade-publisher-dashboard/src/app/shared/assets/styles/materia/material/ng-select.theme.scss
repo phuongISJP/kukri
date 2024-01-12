@@ -120,9 +120,14 @@
 .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
     font-size: .9em;
     margin-bottom: 5px;
-    background-color: #ebf5ff;
-    border-radius: 2px;
-    margin-right: 5px
+    background-color: var(--at-success);
+    border-radius: 30px;
+    margin-right: 5px;
+    color: #fff;
+    height: 30px;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
 }
 
 [dir="rtl"] .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
@@ -161,7 +166,8 @@
 }
 
 .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-icon.left {
-    border-right: 1px solid #b8dbff
+    border-right: none;
+    font-size: 16px;
 }
 
 [dir="rtl"] .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-icon.left {
