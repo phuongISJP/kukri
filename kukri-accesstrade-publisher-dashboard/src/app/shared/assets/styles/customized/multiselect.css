@@ -160,6 +160,9 @@ input.ui-select-search:focus {
   height: 30px;
   background: var(--at-success);
   color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ui-select-multiple.ui-select-bootstrap .ui-select-match-item:hover {

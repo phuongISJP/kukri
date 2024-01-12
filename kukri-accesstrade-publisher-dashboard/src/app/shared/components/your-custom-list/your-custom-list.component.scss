@@ -306,3 +306,13 @@
     margin-top: 2.5px;
   }
 }
+
+@media screen and (max-width: 768px) {
+  .search-form-fields {
+    max-width: 100%!important;
+    padding: 0 15px!important;
+    .search-field {
+      padding: 0!important;
+    }
+  }
+}

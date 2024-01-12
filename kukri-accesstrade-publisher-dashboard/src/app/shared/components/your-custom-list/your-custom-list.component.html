@@ -9,20 +9,20 @@
         <form role="form"
               class="search-form">
             <div class="row form-group">
-                <div class="col-md-12 col-xs-12 p0-xs rm-px">
+                <div class="col-md-12 col-xs-12 p0-xs rm-px search-form-fields">
                     <div class="col-md-4 col-xs-12 p0-xs download-btn d-flex justify-content-start mb5">
                         <button [disabled]="groupedCustomCreatives.length===0" class="btn btn-default" type="button"
                                 (click)="download()"><i class="fa fa-download"></i>{{"Download" | translate}}
                         </button>
                     </div>
                     <div class="col-md-8 col-xs-12 p0-xs d-flex-item-xs">
-                        <div class="col-md-5 col-xs-12 mt-20-xs">
+                        <div class="col-md-5 col-xs-12 mt-20-xs search-field">
                             <input type="text" name="keyword" [(ngModel)]="conditions.keyword"
                                    placeholder="{{'Keyword' | translate}}"
                                    class="rm-px ui-select-search form-control ng-untouched ng-pristine ng-valid">
                         </div>
                         <div
-                                class="ng-valid ng-dirty ng-valid-parse d-flex col-md-5 col-xs-12 mt-20-xs">
+                                class="ng-valid ng-dirty ng-valid-parse d-flex col-md-5 col-xs-12 mt-20-xs search-field">
                             <input daterangepicker name="dateRangePicker"
                                    class="form-control"
                                    [options]="dateRangePicker.options"
