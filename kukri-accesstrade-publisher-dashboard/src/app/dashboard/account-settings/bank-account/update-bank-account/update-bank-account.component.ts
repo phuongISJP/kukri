@@ -229,7 +229,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     showSuccessAlert() {
-        this.alertService.showSuccessSimple(this.localizationService.localize('Bank account updated successfully'));
+        this.alertService.showSuccessSimple(this.localizationService.localize('Bank account is updated successfully'));
     }
 
     setTargetUrl() {
