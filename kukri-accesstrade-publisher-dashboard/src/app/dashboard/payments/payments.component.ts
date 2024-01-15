@@ -14,7 +14,7 @@ import {
     MinimumPayment,
     MomentService,
     monthlyReportDefaultFromMonthsBefore,
-    Payment,
+    Payment, PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION,
     PaymentProcessSummary,
     PaymentsService,
     PaymentSummary,
@@ -81,6 +81,7 @@ export class PaymentsComponent implements OnInit {
     minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
     emailCountryCode: EmailCountryCode = new EmailCountryCode();
     protected readonly window = window;
+    PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION = PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION;
 
     constructor(
         private paymentsService: PaymentsService,
