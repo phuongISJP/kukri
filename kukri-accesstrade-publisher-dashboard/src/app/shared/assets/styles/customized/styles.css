@@ -1036,6 +1036,9 @@ p .pr5 {
   padding: 24px;
 }
 
+.mat-dialog-container {
+    border-radius: 10px!important;
+}
 
 .display-mobile-only a{
     color:#464646;

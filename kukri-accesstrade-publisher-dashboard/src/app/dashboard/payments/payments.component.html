@@ -1,9 +1,6 @@
 <div class="page page-dashboard ng-scope">
-    <div class="mb20" style="font-weight: 500; font-size: 10px; line-height: 20px; text-transform: uppercase;">
-        <span>{{ "home" |translate }} </span> <span class="ion-android-arrow-forward"> </span><span
-            class="text-primary"> {{ "Payments" |translate }}</span></div>
-    <div class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
-        <div *ngIf="shouldShowUpdateBankAccountAlert" class="alert-bank-account">
+    <div *ngIf="shouldShowUpdateBankAccountAlert" class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
+        <div  class="alert-bank-account">
             <span style="color:#785F33; font-size: 12px;">{{ "Fill in your bank account details to ensure prompt payments" | translate }}
                 <a [routerLink]="['/dashboard/account-settings/bank-account/edit']" class="text-bold"
                    style="text-decoration: underline; color:#806839">{{ "Update details" | translate }}</a>
@@ -25,7 +22,7 @@
                             ({{ publisherCurrency }})
                             <span class="at-tooltip"
                                   atTooltip="{{'Total reward paid to you since registration with ACCESSTRADE' | translate}}"
-                                  tooltipPlacement="up">
+                                  tooltipPlacement="down">
                                 <i class="question-mark"></i>
                                     </span>
                         </span>
@@ -127,7 +124,7 @@
                             <li class="title-item">{{ paymentProcessType.REWARD_TO_BE_PAID | translate }}
                                 <span class="at-tooltip"
                                       atTooltip="{{PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION | translate}}"
-                                      tooltipPlacement="down">
+                                      tooltipPlacement="left">
                                 <i class="question-mark"></i>
                                 </span>
                             </li>
@@ -141,8 +138,8 @@
         <div class="panel-heading">
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="row form-group">
-                    <div class="col-md-5">
-                        <input daterangepicker name="monthRangePicker" class="form-control"
+                    <div class="col-md-5 caret-toggle">
+                        <input daterangepicker name="monthRangePicker" class="form-control dropdown"
                                [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range"
                                (selected)="onMonthRangeSelected($event)"/>
                     </div>
