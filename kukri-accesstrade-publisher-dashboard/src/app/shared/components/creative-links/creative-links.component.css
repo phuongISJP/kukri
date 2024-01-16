@@ -46,6 +46,8 @@
 .link-copy-wrapper {
     display: inline-block;
     width: calc(100% - 80px);
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .copy-link {
@@ -63,6 +65,9 @@
     display: flex;
     align-items: center;
     letter-spacing: 0.5px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 .affiliate-link-area {
