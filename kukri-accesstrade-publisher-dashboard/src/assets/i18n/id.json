@@ -428,6 +428,11 @@
   "Amount that will be paid in this month.": "Jumlah yang akan dibayarkan bulan ini",
   "REWARD_TO_BE_PAID": "Pembayaran ditahan sampai persyaratan terpenuhi",
   "Amount will be paid on the following month payment cycle.": "Jumlah yang akan dibayarkan pada siklus pembayaran bulan berikutnya.",
+  "PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION": "Pembayaran ditangguhkan hingga mencapai jumlah pembayaran minimum.\n\nUntuk perusahaan, pembayaran akan ditangguhkan hingga mencapai jumlah minimum dan faktur diterbitkan ke tim akunting kita.",
+  "Reward amount that has been validated and approved but pending payment from merchant" : "Komisi yang sudah divalidasi dan disetujui tetapi menunggu pembayaran dari Advertiser",
+  "Your Lifetime Reward" : "Total Akumulasi Komisi",
+  "Total reward paid to you since registration with ACCESSTRADE" : "Total Komisi yang telah dibayarkan sejak mendaftar Accesstrade.",
+
   "Branch Address" : "Alamat Kantor Cabang",
   "Branch Zip Code" : "Kode Pos Kantor Cabang",
   "Do you want to leave this page?": "Apakah kamu ingin meninggalkan halaman ini?",
@@ -435,18 +440,11 @@
   "Profile is updated successfully" : "Profil berhasil diperbarui",
   "Bank account is updated successfully" : "Akun Bank berhasil diperbarui",
   "Account number (or IBAN)": "Nomor rekening (atau IBAN)",
-   "PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION": "Pembayaran ditangguhkan hingga mencapai jumlah pembayaran minimum.\n\nUntuk perusahaan, pembayaran akan ditangguhkan hingga mencapai jumlah minimum dan faktur diterbitkan ke tim akunting kita.",
-   "Reward amount that has been validated and approved but pending payment from merchant" : "Komisi yang sudah divalidasi dan disetujui tetapi menunggu pembayaran dari Advertiser",
-   "Your Lifetime Reward" : "Total Akumulasi Komisi",
-   "Total reward paid to you since registration with ACCESSTRADE" : "Total Komisi yang telah dibayarkan sejak mendaftar Accesstrade.",
 
   "MinimumPaymentToolTipMY{}": "Pembayaran minimum untuk Bank lokal Malaysia adalah MYR {{minimumInternalPayment}}, Bank internasional adalah MYR {{minimumInternationalPayment}}",
   "MinimumPaymentToolTipSG{}": "Pembayaran minimum untuk Bank lokal Singapura adalah SGD {{minimumInternalPayment}}, Bank internasional adalah SGD {{minimumInternationalPayment}}",
   "MinimumPaymentToolTipTH{}": "Pembayaran minimum untuk Bank lokal Thailand adalah THB {{minimumInternalPayment}}, Bank internasional adalah THB {{minimumInternationalPayment}}",
   "MinimumPaymentToolTipID{}": "Pembayaran minimum untuk Bank lokal adalah IDR{{minimumInternalPayment}}, Bank internasional adalah USD {{minimumInternationalPayment}}",
-
-
-
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
