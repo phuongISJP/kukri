@@ -24,7 +24,7 @@ ul::-webkit-scrollbar,
 ul li a {
     text-decoration: none;
     padding: 14px 14px 12px 14px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: bold;
     color: inherit;
 }
