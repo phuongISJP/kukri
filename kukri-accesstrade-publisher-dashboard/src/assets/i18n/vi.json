@@ -201,8 +201,6 @@
   "Update": "Cập nhật",
   "Bank Passbook Photo": "Ảnh sổ ngân hàng",
   "Identity Card Photo": "Ảnh thẻ ID",
-  "Do you want leave this page?": "Do you want leave this page?",
-  "Data you entered will be not saved": "Data you entered will be not saved",
   "Leave": "Xác nhận",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
@@ -429,6 +427,13 @@
   "Amount that will be paid in this month.": "Số tiền sẽ được thanh toán trong tháng này.",
   "REWARD_TO_BE_PAID": "Sẽ thanh toán",
   "Amount will be paid on the following month payment cycle.": "Số tiền sẽ được thanh toán trong chu kỳ thanh toán tháng sau.",
+  "Branch Address" : "Địa chỉ chi nhánh",
+  "Branch Zip Code" : "Mã vùng chi nhánh",
+  "Do you want to leave this page?": "Bạn muốn rời khỏi trang này?",
+  "Data you have entered may not be saved" : "Dữ liệu mà bạn đã nhập có thể không được lưu lại.",
+  "Profile is updated successfully" : "Hồ sơ cập nhật thành công",
+  "Bank account is updated successfully" : "Tài khoản ngân hàng cập nhật thành công",
+  "Account number (or IBAN)": "Số tài khoản (hoặc IBAN)",
 
   "MinimumPaymentToolTipMY{}": "Thanh toán tối thiểu cho tài khoản ngân hàng Malaysia là {{minimumInternalPayment}} MYR, Ngân hàng quốc tế là MYR {{minimumInternationalPayment}} MYR",
   "MinimumPaymentToolTipSG{}": "Thanh toán tối thiểu cho tài khoản ngân hàng Singapore là {{minimumInternalPayment}} SGD, Ngân hàng quốc tế là {{minimumInternationalPayment}} USD",
