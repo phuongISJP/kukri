@@ -201,9 +201,7 @@
   "Update": "Update",
   "Bank Passbook Photo": "Foto buku rekening bank",
   "Identity Card Photo": "Foto KTP",
-  "Do you want leave this page?": "Do you want leave this page?",
-  "Data you entered will be not saved": "Data you entered will be not saved",
-  "Leave": "Leave",
+  "Leave": "Keluar",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "Ubah Password",
@@ -430,6 +428,13 @@
   "Amount that will be paid in this month.": "Jumlah yang akan dibayarkan bulan ini",
   "REWARD_TO_BE_PAID": "Pembayaran ditahan sampai persyaratan terpenuhi",
   "Amount will be paid on the following month payment cycle.": "Jumlah yang akan dibayarkan pada siklus pembayaran bulan berikutnya.",
+  "Branch Address" : "Alamat Kantor Cabang",
+  "Branch Zip Code" : "Kode Pos Kantor Cabang",
+  "Do you want to leave this page?": "Apakah kamu ingin meninggalkan halaman ini?",
+  "Data you have entered may not be saved" : "Data yang kamu masukan mungkin belum disimpan",
+  "Profile is updated successfully" : "Profil berhasil diperbarui",
+  "Bank account is updated successfully" : "Akun Bank berhasil diperbarui",
+  "Account number (or IBAN)": "Nomor rekening (atau IBAN)",
    "PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION": "Pembayaran ditangguhkan hingga mencapai jumlah pembayaran minimum.\n\nUntuk perusahaan, pembayaran akan ditangguhkan hingga mencapai jumlah minimum dan faktur diterbitkan ke tim akunting kita.",
    "Reward amount that has been validated and approved but pending payment from merchant" : "Komisi yang sudah divalidasi dan disetujui tetapi menunggu pembayaran dari Advertiser",
    "Your Lifetime Reward" : "Total Akumulasi Komisi",
@@ -439,6 +444,8 @@
   "MinimumPaymentToolTipSG{}": "Pembayaran minimum untuk Bank lokal Singapura adalah SGD {{minimumInternalPayment}}, Bank internasional adalah SGD {{minimumInternationalPayment}}",
   "MinimumPaymentToolTipTH{}": "Pembayaran minimum untuk Bank lokal Thailand adalah THB {{minimumInternalPayment}}, Bank internasional adalah THB {{minimumInternationalPayment}}",
   "MinimumPaymentToolTipID{}": "Pembayaran minimum untuk Bank lokal adalah IDR{{minimumInternalPayment}}, Bank internasional adalah USD {{minimumInternationalPayment}}",
+
+
 
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",

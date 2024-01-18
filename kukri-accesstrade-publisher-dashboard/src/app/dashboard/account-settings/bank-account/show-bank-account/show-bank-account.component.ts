@@ -26,7 +26,7 @@ export class ShowBankAccountComponent implements OnInit {
     accountTabPath = AccountTabPath;
     bankPassbookImage = new ImageFileModel;
     defaultBankPassbookImage = DEFAULT_IMAGE;
-    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? 'Account number' : 'Account number (or IBAN)';
+    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? 'Account Number' : 'Account number (or IBAN)';
 
     constructor(
         public router: Router,
