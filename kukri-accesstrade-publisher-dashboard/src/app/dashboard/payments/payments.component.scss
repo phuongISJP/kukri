@@ -173,3 +173,28 @@ ul li.sum-amount{
     font-size: 18px;
     right: 20px;
 }
+
+
+.mobile-tooltip {
+    position: relative;
+}
+
+.mobile-tooltip .question-mark::after {
+    top: 2px;
+}
+
+@media screen and (max-width: 767px) {
+    [tooltip][flow^="left"]::after {
+        top: -3em !important;
+        width: 22em;
+        font-size: 10px;
+    }
+
+
+    [tooltip][flow^="right"]::after {
+        width: 15em!important;
+    }
+    [tooltip][flow^="down"]::after {
+        width: 15em!important;
+    }
+}

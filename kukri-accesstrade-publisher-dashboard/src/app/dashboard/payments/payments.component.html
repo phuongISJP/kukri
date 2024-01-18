@@ -63,7 +63,7 @@
         </div>
         <div class="panel-body">
             <div class="clearfix">
-                <div>
+                <div *ngIf="!isMobile">
                     <h6 class="font-weight-700"><span>{{ "PROCESS STAGES" | translate }}</span><span> ({{ publisherCurrency }})</span></h6>
                     <div class="process-stage inline-process scrollx-hide-scrollbar"
                          *ngIf="paymentSummary && paymentProcessSummary">
@@ -120,6 +120,71 @@
                             </li>
                             <li class="title-item">{{ paymentProcessType.REWARD_TO_BE_PAID | translate }}
                                 <span class="at-tooltip"
+                                      atTooltip="{{PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION | translate}}"
+                                      tooltipPlacement="left">
+                                <i class="question-mark"></i>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div *ngIf="isMobile">
+                    <h6 class="font-weight-700"><span>{{ "PROCESS STAGES" | translate }}</span><span> ({{ publisherCurrency }})</span></h6>
+                    <div class="process-stage inline-process scrollx-hide-scrollbar"
+                         *ngIf="paymentSummary && paymentProcessSummary">
+                        <ul>
+                            <li class="text-primary sum-amount"><a href="javascript:void(0);"
+                                                                   (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_APPROVED, paymentSummary.rewardApproved)">{{ paymentSummary.rewardApproved | thousandsSeparator }}</a>
+                            </li>
+                            <li>
+                                <div class="separator">
+                                    <div class="line"></div>
+                                    <div class="dot"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </li>
+                            <li class="title-item">{{ paymentProcessType.REWARD_APPROVED | translate }}
+                                <span class="mobile-tooltip"
+                                      atTooltip="{{'Reward amount that has been validated and approved but pending payment from merchant' | translate}}"
+                                      tooltipPlacement="right">
+                                <i class="question-mark"></i>
+                            </span>
+                            </li>
+                        </ul>
+                        <ul>
+                            <li class="text-primary sum-amount">
+                                <a href="javascript:void(0);"
+                                   (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT, paymentSummary.rewardProcessedPayment)">{{ paymentSummary.rewardProcessedPayment | thousandsSeparator }}</a>
+                            </li>
+                            <li>
+                                <div class="separator">
+                                    <div class="line"></div>
+                                    <div class="dot"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </li>
+                            <li class="title-item">{{ paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT | translate }}
+                                <span class="mobile-tooltip"
+                                      atTooltip="{{'Amount that will be paid in this month.' | translate}}"
+                                      tooltipPlacement="up">
+                                <i class="question-mark"></i>
+                                </span>
+                            </li>
+                        </ul>
+                        <ul>
+                            <li class="text-primary sum-amount">
+                                <a href="javascript:void(0);"
+                                   (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_TO_BE_PAID, paymentSummary.rewardToBePaid)">{{ paymentSummary.rewardToBePaid | thousandsSeparator }}</a>
+                            </li>
+                            <li>
+                                <div class="separator">
+                                    <div class="line"></div>
+                                    <div class="dot"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </li>
+                            <li class="title-item">{{ paymentProcessType.REWARD_TO_BE_PAID | translate }}
+                                <span class="mobile-tooltip"
                                       atTooltip="{{PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION | translate}}"
                                       tooltipPlacement="left">
                                 <i class="question-mark"></i>
