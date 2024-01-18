@@ -1,3 +1,8 @@
+.amount-value {
+    font-size: 14px;
+    color: var(--grey-04);
+    font-weight: bold;
+}
 .separator{
     display:flex;
     align-items: center;
@@ -49,12 +54,12 @@ ul .title-item{
     }
 }
 .panel-alert{
-    background-color: f5f0c7;
+    background-color: #f5f0c7;
 }
 .csv-download-button {
     background: #FFFFFF;
     border: 1px solid #E0E0E0;
-    border-radius: 2px;
+    border-radius: 40px;
 }
 
 .csv-download-button:disabled{
@@ -161,5 +166,35 @@ ul li.sum-amount{
     }
     .summary{
         float: none;
+    }
+}
+
+.caret-toggle::after {
+    font-size: 18px;
+    right: 20px;
+}
+
+
+.mobile-tooltip {
+    position: relative;
+}
+
+.mobile-tooltip .question-mark::after {
+    top: 2px;
+}
+
+@media screen and (max-width: 767px) {
+    [tooltip][flow^="left"]::after {
+        top: -3em !important;
+        width: 22em;
+        font-size: 10px;
+    }
+
+
+    [tooltip][flow^="right"]::after {
+        width: 15em!important;
+    }
+    [tooltip][flow^="down"]::after {
+        width: 15em!important;
     }
 }
