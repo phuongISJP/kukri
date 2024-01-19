@@ -22,7 +22,7 @@
                             ({{ publisherCurrency }})
                             <span class="at-tooltip"
                                   atTooltip="{{'Total reward paid to you since registration with ACCESSTRADE' | translate}}"
-                                  tooltipPlacement="down">
+                                  tooltipPlacement="up">
                                 <i class="question-mark"></i>
                                     </span>
                         </span>
@@ -37,7 +37,7 @@
                                 <span class="at-tooltip" atTooltip="{{minimumPaymentTooltip | translate : {
                                    minimumInternalPayment : paymentMinimumAmount | thousandsSeparator,
                                    minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}"
-                                      tooltipPlacement="{{window.innerWidth < 768 ? 'up': 'left'}}">
+                                      tooltipPlacement="{{isMobile ? 'down' : 'left'}}">
                                     <i class="question-mark"></i>
                                     </span>
                             </span>
