@@ -27,22 +27,22 @@
                         <button class="btn btn-primary w100-xs mg10 m-xs-5" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
                     </div>
                     <div class="row search-option">
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <div class="field col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <single-selector name="dateType" [selectedItem]="selectedDateType" [itemGroups]="dateTypes" (onItemChanged)="onDateTypeChanged($event)"></single-selector>
                         </div>
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <div class="field col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <input daterangepicker name="dateRangePicker" class="form-control" [disabled] = "isDisablePeriodAndCampaign" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" (blur)="refreshPickerRangeValue()" readonly="readonly" />
                         </div>
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
+                        <div class="field col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
                             <ng-select name="campaignName" (change)="onCampaignNameChanged($event)" [multiple]="true" [readonly]="isDisablePeriodAndCampaign"
                                 [placeholder]="campaignPlaceHolder | translate" [clearable]="false" class="multi-select-campaign">
                                 <ng-option *ngFor="let campaign of campaignsForSelector" [value]="campaign">{{campaign.name}}</ng-option>
                             </ng-select>
                         </div>
-                        <div *ngIf="conditions.selectedPeriodBase != periodBase.paidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <div *ngIf="conditions.selectedPeriodBase != periodBase.paidDate" class="field col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
                         </div>
-                        <div *ngIf="conditions.selectedPeriodBase == periodBase.paidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <div *ngIf="conditions.selectedPeriodBase == periodBase.paidDate" class="field col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <input type="text" class="form-control" name="invoiceNumber" (input)="onInvoiceChanged($event)" (keyup.enter)="showReport()" [(ngModel)]="conditions.invoiceNumber" placeholder="{{'Invoice Number' | translate}}" >
                         </div>
                     </div>

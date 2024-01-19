@@ -48,3 +48,7 @@
     min-height: 35px;
     background: transparent;
 }
+
+.caret-toggle::after {
+    top: 38% !important;
+}

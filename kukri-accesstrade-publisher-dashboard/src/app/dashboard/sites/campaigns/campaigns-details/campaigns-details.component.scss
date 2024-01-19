@@ -67,6 +67,7 @@
     -webkit-box-orient: vertical;
     text-overflow: ellipsis;
     display: -webkit-box;
+    font-weight: 500;
 }
 
 .campaign-basic-details {
@@ -349,7 +350,7 @@
         white-space: nowrap!important;
         overflow: hidden;
         text-overflow: ellipsis;
-        color: #3F51B5;
+        color: var(--grey-04);
     }
 
     .sub-id-toggle {

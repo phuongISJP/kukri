@@ -11,7 +11,7 @@
     <div class="display-flex hidden-scrollbar panel-selector">
         <div *ngFor="let selectedSelector of selectedSelectors" class="selector" (click)="deleteSelector(selectedSelector)">
             <div class="ion selector-font">{{selectedSelector.name | translate}}</div>
-            <i class="ion ion-close-circled"></i>
+            <span class="close ui-select-match-close" role="button" tabindex="0"><svg fill="#fff" height="16" viewBox="0 -960 960 960" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"></path></svg></span>
         </div>
     </div>
 </div>
@@ -89,7 +89,7 @@
                                     </div>
                                 </div>
                                 <div *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated">
-                                    <button class="btn btn-primary my2 w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
+                                    <button class="btn btn-default apply-btn my2 w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
                                 </div>
                                 <div *ngIf="campaign.affiliationStatus == affiliationStatus.applying">
                                     <div class="row padding-top-13px">
@@ -161,7 +161,7 @@
                         </div>
                     </div>
                     <div *ngIf="selectedTabName == 'Available'">
-                        <button class="btn btn-primary w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
+                        <button class="btn btn-default apply-btn w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
                     </div>
                     <div *ngIf="selectedTabName == 'Applied'" class="row">
                         <div class="text-left field-name">{{"Applied On" | translate}}:</div>
@@ -175,7 +175,7 @@
                             <div class="text-left field-name">{{"Rejected On" | translate}}:</div>
                             <div class="text-right field-name">{{campaign.rejectedDate | customDate: datePipeDateFormat}}</div>
                         </div>
-                        <button class="btn btn-primary w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
+                        <button class="btn btn-default apply-btn w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
                     </div>
                 </div>
             </div>

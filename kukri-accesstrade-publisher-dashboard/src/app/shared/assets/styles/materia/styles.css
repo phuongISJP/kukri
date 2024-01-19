@@ -31,6 +31,7 @@
 @import "sections/themes.css";
 @import "fonts.googleapis.css";
 @import "_variables.css";
+@import "plugins/animate.min.css";
 
 /* 
 	Import email styles.

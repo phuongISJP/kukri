@@ -1,3 +1,8 @@
+<div class="nav-overlay" [ngClass]="{
+      'show' : isNavigationExpanded,
+      'hide' : !isNavigationExpanded
+      }">
+</div>
 <div id="app" class="app off-canvas theme-zero background " [class.nav-expand]="isNavigationExpanded">
   <!-- header -->
   <header class="site-head fixedHeader" id="site-head">
@@ -6,7 +11,7 @@
         <a (click)="isNavigationExpanded = !isNavigationExpanded; goToStep(tutorialStep[tutorialStep.tapCampaigns])"
           [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])"
           class="nav-trigger ion visible-xs vertical-center" [class.ion-drag]="!isNavigationExpanded"
-          [class.ion-android-close]="isNavigationExpanded" style="color: #464646">
+          [class.ion-android-close]="isNavigationExpanded" style="color: #464646;">
           <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"
             [message]="'Tap menu icon'">
           </tutorial-tooltip>
@@ -38,8 +43,9 @@
   <!--     main-container -->
   <div class="main-container theme-zero clearfix">
     <!--         main-navigation -->
-    <aside class="nav-wrap ps-container nav-expand scrollable-xs" [class.nav-offcanvas]="isNavigationExpanded" id="site-nav" data-perfect-scrollbar="">
-      <div class="nav-head">
+      <aside class="nav-wrap ps-container nav-expand " [class.nav-offcanvas]="isNavigationExpanded" id="site-nav" data-perfect-scrollbar="">
+
+        <div class="nav-head">
         <!-- site logo -->
         <a href="#/dashboard" class="site-logo text-uppercase">
           <span><img src="assets/images/at_logo_new.png" alt="ACCESSTRADE" height="auto" width="138"></span>
@@ -71,7 +77,6 @@
                (click)="nextStepTutorial({})" >
               <span class="material-symbols-outlined">campaign</span>
               <span class="text-menu">{{"Campaigns" | translate}}</span>
-
             </a>
           </li>
           <li *ngIf="isShopBonusEnabled" class="menu-item">

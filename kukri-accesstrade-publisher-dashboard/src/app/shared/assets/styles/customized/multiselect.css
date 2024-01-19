@@ -55,9 +55,9 @@
 }
 .ui-select-bootstrap > .ui-select-match {
   text-align: left;
-  background: #fff;
-  box-shdow: 0 1px rgba(0, 0, 0, 0.04);
   position: absolute;
+  top: 8px;
+  left: 8px;
 }
 .ui-select-bootstrap > .ui-select-match > button.btn {
   box-shadow: none;
@@ -74,11 +74,12 @@
 .ui-select-bootstrap > .ui-select-search:focus {
   border: 1px solid #eeeeee;
 }
+
 .ui-select-bootstrap .ui-select-choices {
   width: 100%;
   padding: 4px;
   height: auto;
-  border-radius: 0 0 2px 2px;
+  border-radius: 10px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   max-height: 250px;
   border-top: 0;
@@ -97,7 +98,7 @@
 }
 .ui-select-bootstrap .ui-select-choices-row.active > a {
   outline: 0;
-  background-color: #3f51b5;
+  background-color: var(--at-secondary);
   color: #fff;
 }
 .ui-select-bootstrap .ui-select-choices-row.disabled > a,
@@ -119,8 +120,9 @@
 .ui-select-bootstrap .ui-select-choices-row > a:focus {
   text-decoration: none;
   color: #fff;
-  background-color: #3f51b5;
+  background-color: var(--at-secondary);
 }
+
 .ui-select-multiple.ui-select-bootstrap {
   height: auto;
   padding: .3em;
@@ -130,14 +132,15 @@
   /* To prevent double background when disabled */
   border: 1px solid #e7e7e7;
   outline: none;
-  height: 1.666666em;
+  height: 38px;
   width: 100%;
   cursor: text;
   padding: 8px 12px;
+  margin-bottom: 0.5em;
 }
 
 input.ui-select-search:focus {
-  border: 1px solid #0a308b!important;
+  border: 1px solid var(--at-secondary);
 }
 
 .ui-select-multiple.ui-select-bootstrap {
@@ -147,9 +150,30 @@ input.ui-select-search:focus {
 .ui-select-multiple.ui-select-bootstrap .ui-select-match .close {
   font-size: 16px;
   line-height: 1.2;
+  opacity: 0.8;
+  margin-left: 2px;
 }
 .ui-select-multiple.ui-select-bootstrap .ui-select-match-item {
   outline: 0;
+  padding: 0.6em;
+  border: none;
+  height: 30px;
+  background: var(--at-success);
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item:hover {
+  background: var(--at-success)!important;
+  color: #fff!important;
+}
+
+
+.ui-select-match-close {
+  color: #fff;
+  opacity: 1;
 }
 /* fix hide/show angular animation */
 .ui-select-match.ng-hide-add,
@@ -166,4 +190,10 @@ input.ui-select-search:focus {
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 100%;
+}
+
+@media screen and (max-width: 480px){
+  .ui-select-multiple.ui-select-bootstrap .ui-select-match-item {
+    max-width: 100px;
+  }
 }

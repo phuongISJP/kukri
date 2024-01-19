@@ -216,7 +216,9 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
     activeCampaignSearch(isExpanded: boolean) {
         this.isSearchingConditionExpanded = isExpanded;
         setTimeout(() => {
-            this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
+            if (this.tabMessage) {
+                this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
+            }
         }, 100);
     }
 

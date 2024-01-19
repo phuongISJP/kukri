@@ -1,7 +1,6 @@
 <div class="page page-dashboard ng-scope">
-    <h4 class="main-title">{{"Account Setting" | translate}}</h4>
     <div>
-        <div class="account-setting-panel">
+        <div class="account-setting-panel border-radius-10">
             <div class="property-heading">
                 <span class="material-symbols-outlined cursor-pointer mr5" (click)="goBack()">arrow_left_alt</span>
                 <label class="mr10">{{siteDetails?.name | titlecase}}</label>
@@ -15,6 +14,7 @@
                     <span *ngIf="tab.isRequired" class="ion ion-android-alert exclamation-mark"></span>
                 </li>
             </ul>
+
         </div>
     </div>
     <router-outlet></router-outlet>

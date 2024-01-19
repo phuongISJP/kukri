@@ -82,6 +82,7 @@ export class PaymentsComponent implements OnInit {
     emailCountryCode: EmailCountryCode = new EmailCountryCode();
     protected readonly window = window;
     PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION = PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION;
+    isMobile: boolean = false;
 
     constructor(
         private paymentsService: PaymentsService,
@@ -105,6 +106,7 @@ export class PaymentsComponent implements OnInit {
         this.updateTheMonthBeforeLastMonthOnLanguageChange();
         this.isAccountActivated();
         this.getEmailCountryCode();
+        this.isMobile = this.window.innerWidth <= 768;
     }
     isAccountActivated() {
         this.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0);
