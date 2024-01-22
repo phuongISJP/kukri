@@ -452,9 +452,13 @@
   "REWARD_APPROVED": "ได้รับการอนุมัติ",
   "Reward that has been approved after conversion validation.": "ค่าคอมมิชชั่นได้รับการอนุมัติหลังจากการตรวจสอบ",
   "REWARD_BEING_PROCESSED_PAYMENT": "กำลังดำเนินการชำระเงิน",
-  "Amount that will be paid in this month.": "ค่าคอมมิชชั่นที่จะได้รับโอนในเดือน...",
-  "REWARD_TO_BE_PAID": "ยอดที่จะถูกจ่าย",
+  "Amount that will be paid in this month.": "ค่าคอมมิชชั่นที่จะได้รับโอนในเดือนนี้",
+  "REWARD_TO_BE_PAID": "การชำระเงินจะถูกระงับจนกว่าจะเป็นไปตามข้อกำหนด",
   "Amount will be paid on the following month payment cycle.": "ค่าคอมมิชชั่นที่จะได้รับโอนในเดือนถัดไป",
+  "PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION": "การชำระเงินถูกระงับจนกว่าจะถึงขั้นต่ำในการทำจ่าย.\n\nสำหรับบริษัท การชำระเงินจะถูกระงับจนกว่าจะถึงยอดขั้นต่ำและจะมีการออกใบแจ้งหนี้ให้กับฝ่ายบัญชี",
+  "Reward amount that has been validated and approved but pending payment from merchant" : "จำนวนยอดที่ได้รับการตรวจสอบและอนุมัติแล้ว แต่อยู่ระหว่างรอการชำระเงินจากร้านค้า",
+  "Your Lifetime Reward" : "รายได้ทั้งหมดตั้งแต่เริ่มต้น",
+  "Total reward paid to you since registration with ACCESSTRADE" : "รายได้ทั้ั้งหมดที่ถูกจ่ายตั้งแต่สมัครกับ",
 
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",

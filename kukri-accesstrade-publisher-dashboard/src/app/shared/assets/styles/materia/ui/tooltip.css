@@ -1,5 +1,5 @@
 .tooltip-inner {
-  border-radius: 1px;
+  border-radius: 5px;
   padding: 6px 10px;
 }
 
@@ -26,7 +26,7 @@
 [tooltip]::before,
 [tooltip]::after {
   text-transform: none;
-  font-size: .9em;
+  font-size: 12px;
   line-height: 1;
   user-select: none;
   pointer-events: none;
@@ -42,14 +42,16 @@
 [tooltip]::after {
   content: attr(tooltip);
   font-family: Roboto, sans-serif;
-  text-align: center;
-  width: 18em;
+  text-align: left;
+  width: 20em;
   overflow: hidden;
   padding: 1ch 1.5ch;
-  border-radius: .3ch;
+  line-height: 1.5rem;
+  border-radius: 5px;
   box-shadow: 0 1em 2em -.5em rgba(0, 0, 0, 0.35);
   background: #333;
   color: #fff;
+  white-space: pre-line;
   z-index: 1000;
 }
 

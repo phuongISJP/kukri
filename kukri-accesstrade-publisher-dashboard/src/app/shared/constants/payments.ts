@@ -37,6 +37,8 @@ export const MIN_PAYMENT_TOOLTIP_SG = 'MinimumPaymentToolTipSG{}';
 export const MIN_PAYMENT_TOOLTIP_MY = 'MinimumPaymentToolTipMY{}';
 export const MIN_PAYMENT_TOOLTIP_TH = 'MinimumPaymentToolTipTH{}';
 
+export const PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION = 'PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION';
+
 export enum MinimumPayment {
     ID = 100000,
     SG = 50,

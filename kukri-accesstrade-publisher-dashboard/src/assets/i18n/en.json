@@ -437,10 +437,14 @@
 
   "REWARD_APPROVED": "Reward Approved",
   "Reward that has been approved after conversion validation.": "Reward that has been approved after conversion validation.",
-  "REWARD_BEING_PROCESSED_PAYMENT": "Payments in Progress",
+  "REWARD_BEING_PROCESSED_PAYMENT": "Payment in Progress",
   "Amount that will be paid in this month.": "Amount that will be paid in this month.",
-  "REWARD_TO_BE_PAID": "To be Paid",
+  "REWARD_TO_BE_PAID": "Payment Held Until Requirement Met",
   "Amount will be paid on the following month payment cycle.": "Amount will be paid on the following month payment cycle.",
+  "PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION": "Payment is currently on hold until the minimum payment amount is being achieved.\n\nFor company, the payment will be on hold until the minimum is achieved and an invoice is issued to our finance team.",
+  "Reward amount that has been validated and approved but pending payment from merchant" : "Reward amount that has been validated and approved but pending payment from merchant",
+  "Your Lifetime Reward" : "Your Lifetime Reward",
+  "Total reward paid to you since registration with ACCESSTRADE" : "Total reward paid to you since registration with ACCESSTRADE.",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
