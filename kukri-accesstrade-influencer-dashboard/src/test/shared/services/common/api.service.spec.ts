@@ -1,4 +1,4 @@
-import { inject, TestBed, waitForAsync } from '@angular/core/testing';
+import {async, inject, TestBed, waitForAsync} from '@angular/core/testing';
 import { ApiService, ErrorLogService, JwtService } from '../../../../app';
 import { Router } from '@angular/router';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
@@ -52,6 +52,7 @@ describe('ApiService Test', () => {
     const baseUrl = 'http://localhost:8338';
 
     beforeEach(() => {
+        // @ts-ignore
         TestBed.configureTestingModule({
             providers: [ApiService,
                 { provide: ErrorLogService, useValue: new MockErrorLogService() },
@@ -195,7 +196,7 @@ describe('ApiService Test', () => {
         );
 
         // then
-        expect(http.post).toHaveBeenCalled()
+        expect(http.post).toHaveBeenCalled();
         expect(underTest.handleError).toHaveBeenCalled();
     });
 
@@ -237,7 +238,7 @@ describe('ApiService Test', () => {
         );
 
         // then
-        expect(http.post).toHaveBeenCalled()
+        expect(http.post).toHaveBeenCalled();
         expect(underTest.handleError).toHaveBeenCalled();
     });
 

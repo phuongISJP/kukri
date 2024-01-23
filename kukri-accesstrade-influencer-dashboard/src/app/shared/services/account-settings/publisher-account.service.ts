@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import {BehaviorSubject, Observable} from 'rxjs';
 import {
     localStorageName,
 } from '../../constants';
@@ -8,8 +8,8 @@ import { Account } from '../../models';
  
 @Injectable()
 export class PublisherAccountService {
+
     constructor( private apiService: ApiService) { }
-    
     getAccount(): Observable<Account> {
         return this.apiService.getData('/v1/publishers/me/account');
     }

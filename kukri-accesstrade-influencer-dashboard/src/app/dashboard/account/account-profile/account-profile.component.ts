@@ -14,9 +14,9 @@ export class AccountProfileComponent extends BaseComponent implements OnInit {
   readonly noImagePath = 'assets/images/no-image-camera-icon.png';
 
   constructor(private location: Location,
-    private router: Router,
-    private publisherAccountService: PublisherAccountService,
-    private authService: AuthService) {
+              private router: Router,
+              private publisherAccountService: PublisherAccountService,
+              private authService: AuthService) {
       super();
   }
 

@@ -1,0 +1,109 @@
+$max-width: 420px;
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh;
+
+  .go-back {
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    padding: 40px 15px 12px;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 0.5px 0 0 var(--grey-07);
+    h5 {
+      padding: 0!important;
+        margin: 0!important;
+    }
+  }
+
+  .content-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-top: none;
+    margin-bottom: 0;
+    height: 100%;
+    @media screen and (max-width: 768px) {
+      align-items: flex-start;
+    }
+    position: relative;
+
+    .inner-content {
+      padding: 16px;
+      background: white;
+      width: 100%;
+      max-width: $max-width;
+
+      .inputs {
+        margin-bottom: 16px;
+        &.incorrect {
+          .input {
+            border: 1px solid var(--at-error);
+          }
+        }
+      }
+
+      .alert-group {
+        position: absolute;
+        top: 12px;
+        width: calc(100% - 32px);
+        z-index: 999;
+        left: 16px;
+      }
+
+      h3 {
+        text-align: center;
+        margin: 0 0 16px 0;
+        color: var(--dark);
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: 0.5px;
+      }
+
+      .countdown-timer {
+        color: var(--at-primary-light);
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.5px;
+      }
+
+      .input {
+        width: 45px;
+        border: 1px solid var(--grey-06);
+        border-radius: 10px;
+        text-align: center;
+        cursor: not-allowed;
+        pointer-events: none;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: 0.5px;
+        color: var(--dark);
+        padding: 6px 12px;
+      }
+
+      .input:focus, input:active {
+        border: 1px solid var(--at-primary-light);
+        outline: none;
+        box-shadow: none;
+      }
+    }
+  }
+}
+
+.action-button {
+  display: flex;
+  padding: 15px;
+  justify-content: center;
+  width: 100%;
+  box-shadow: 0 0.5px 0 0 var(--grey-07) inset;
+}

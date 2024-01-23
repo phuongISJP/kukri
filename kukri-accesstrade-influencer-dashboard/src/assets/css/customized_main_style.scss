@@ -326,3 +326,23 @@ span#cat-dropdown {
     max-width: 250px;
   }
 }
+
+.btn-primary {
+    background-color: var(--at-primary)!important;
+    border-color: var(--at-primary)!important;
+}
+
+a.text-primary, a.text-primary:hover {
+    color: var(--at-primary)!important;
+}
+
+a.text-primary:active {
+  color: var(--grey-03);
+}
+
+a.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    color: var(--grey-03) !important;
+}
+
