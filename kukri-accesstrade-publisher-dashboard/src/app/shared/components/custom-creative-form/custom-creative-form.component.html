@@ -16,7 +16,7 @@
     <div *ngIf="isMultipleCustomCreative">
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}
         <label *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="dash">-</label>
-        <a *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="accepted-url-format" routerLink="."
+        <a *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="accepted-url-format" href="javascript:void(0);"
           (click)="openAcceptedUrlFormat(acceptedUrls.landingUrls);"> {{ "Accepted URL Formats" | translate}}</a><i
           class="text-danger"> * </i>
       </label>
@@ -32,7 +32,7 @@
     <div [hidden]="!isCustomCreativeAvailable">
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}
         <label *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="dash">-</label>
-        <a *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="accepted-url-format" routerLink="."
+        <a *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="accepted-url-format" href="javascript:void(0);"
           (click)="openAcceptedUrlFormat(acceptedUrls.landingUrls);"> {{ "Accepted URL Formats" | translate}}</a><i
           class="text-danger"> * </i>
       </label>
@@ -65,7 +65,7 @@
       <div>
         <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}<label
             *ngIf="acceptedUrls && acceptedUrls.imageUrls?.length > 0" class="dash">-</label><a
-            *ngIf="acceptedUrls && acceptedUrls.imageUrls?.length > 0" class="accepted-url-format" routerLink="."
+            *ngIf="acceptedUrls && acceptedUrls.imageUrls?.length > 0" class="accepted-url-format" href="javascript:void(0);"
             (click)="openAcceptedUrlFormat(acceptedUrls.imageUrls);"> {{ "Accepted URL Formats" | translate}}</a></label>
         <input type="url" class="form-control" name="imageUrl"
           placeholder="{{imageUrlsPlaceHolder ? ('Accepted URL Formats' | translate) + ': ' + imageUrlsPlaceHolder : ''}}"
