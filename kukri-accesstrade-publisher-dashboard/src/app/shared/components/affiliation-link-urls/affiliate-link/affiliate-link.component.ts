@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import { LocalStorageService } from '../../../services';
 import { HIDE_SUB_ID, SHOW_SUB_ID } from '../../../constants/custom-creative/custom-creative';
 import { SubId } from '../../../models';
@@ -10,7 +10,7 @@ import { localStorageName } from '../../../constants';
     styleUrls: ['../affiliation-link-urls.component.scss']
 } )
 
-export class AffiliateLinkComponent implements OnInit {
+export class AffiliateLinkComponent implements OnInit, OnChanges {
 
     constructor(
         private localStorageService: LocalStorageService
@@ -42,7 +42,6 @@ export class AffiliateLinkComponent implements OnInit {
             this.defaultParams = affiliateLink.split( '?' )[1];
         }
         if ( this.defaultParams ) {
-            // @ts-ignore
             const defaultParams: SubId[] = this.defaultParams.split( '&' ).map( ( param: string ) => {
                 const [name, value] = param.split( '=' );
                 return { name, value };
@@ -63,6 +62,12 @@ export class AffiliateLinkComponent implements OnInit {
         this.toggleSubIdsVisibleText = this.isShowSubIds ? HIDE_SUB_ID : SHOW_SUB_ID;
         this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIdsString : '');
         this.urlWithSubIds = this.urlWithoutSubIds + (this.subIdsString ?  '?' + this.subIdsString : '');
+    }
+
+    ngOnChanges(changes: SimpleChanges) {
+        if ( changes.link && changes.link.currentValue ) {
+            this.ngOnInit();
+        }
     }
 
     onCopy( isCopied: boolean, affiliateLink: string ) {
