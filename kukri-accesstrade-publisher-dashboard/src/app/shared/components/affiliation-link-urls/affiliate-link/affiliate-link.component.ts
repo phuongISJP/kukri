@@ -37,6 +37,16 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
     protected readonly decodeURIComponent = decodeURIComponent;
 
     ngOnInit() {
+        this.handleAffiliateLink();
+    }
+
+    ngOnChanges(changes: SimpleChanges) {
+        if (changes.link && changes.link.currentValue) {
+            this.handleAffiliateLink();
+        }
+    }
+
+    handleAffiliateLink = () => {
         const affiliateLink = this.link;
         if ( this.isAffiliateLink ) {
             this.defaultParams = affiliateLink.split( '?' )[1];
@@ -62,12 +72,6 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
         this.toggleSubIdsVisibleText = this.isShowSubIds ? HIDE_SUB_ID : SHOW_SUB_ID;
         this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIdsString : '');
         this.urlWithSubIds = this.urlWithoutSubIds + (this.subIdsString ?  '?' + this.subIdsString : '');
-    }
-
-    ngOnChanges(changes: SimpleChanges) {
-        if ( changes.link && changes.link.currentValue ) {
-            this.ngOnInit();
-        }
     }
 
     onCopy( isCopied: boolean, affiliateLink: string ) {

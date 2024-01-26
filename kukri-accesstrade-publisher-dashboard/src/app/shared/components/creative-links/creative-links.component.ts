@@ -8,7 +8,7 @@ import { CustomCreative, SubId } from '../../models';
     styleUrls: ['./creative-links.component.css']
 } )
 
-export class CreativeLinksComponent implements OnInit, OnChanges{
+export class CreativeLinksComponent implements  OnChanges {
     @Input() creativeBoxWidth: number = 0;
     @Input() customCreative: CustomCreative;
     @Input() isDisplayCreativeLinks: boolean;
@@ -29,11 +29,6 @@ export class CreativeLinksComponent implements OnInit, OnChanges{
         private ngNavigatorShareService: NgNavigatorShareService,
         ) {
     }
-
-    ngOnInit() {
-
-    }
-
     ngOnChanges(changes: SimpleChanges) {
         if ( changes.customCreative && changes.customCreative.currentValue ) {
             this.customCreative = changes.customCreative.currentValue;
