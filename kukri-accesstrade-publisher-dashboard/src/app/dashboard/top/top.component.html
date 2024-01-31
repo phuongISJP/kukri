@@ -56,7 +56,7 @@
                   </div>
                   <div class="col-xs-2 padding-left-zero padding-right-zero align-right">
                      <div class="btn-group">
-                       <button *ngIf="!onboardingTaskProgress.isQuickQuestionsAnswered" type="submit" class="btn btn-primary button-5px-6px" [routerLink]="['/dashboard/quick-questions/first-question']">{{"Try"}}</button>
+                       <button *ngIf="!onboardingTaskProgress.isQuickQuestionsAnswered" type="button" class="btn btn-primary button-5px-6px" [routerLink]="['/dashboard/quick-questions/first-question']">{{"Try" | translate}}</button>
                      </div>
                   </div>
                 </div>
@@ -76,7 +76,7 @@
                   </div>
                   <div class="col-xs-2 padding-left-zero padding-right-zero align-right">
                      <div class="btn-group">
-                       <button type="submit" class="btn btn-primary button-5px-6px" (click)="showApplyCampaignTutorial()">{{"Try"}}</button>
+                       <button *ngIf="onboardingTaskProgress.isQuickQuestionsAnswered && !onboardingTaskProgress.isCampaignAppliedOrAffiliated" type="button" class="btn btn-primary button-5px-6px" (click)="showApplyCampaignTutorial()">{{"Try" | translate}}</button>
                      </div>
                   </div>
                 </div>
@@ -95,7 +95,7 @@
                   </div>
                   <div class="col-xs-2 padding-left-zero padding-right-zero align-right">
                      <div class="btn-group">
-                       <button *ngIf="onboardingTaskProgress.isQuickQuestionsAnswered && onboardingTaskProgress.isCampaignAppliedOrAffiliated" type="submit" class="btn btn-primary button-5px-6px" (click)="showGetAffiliateLinkTutorial();">{{"Try"}}</button>
+                       <button *ngIf="onboardingTaskProgress.isQuickQuestionsAnswered && onboardingTaskProgress.isCampaignAppliedOrAffiliated" type="button" class="btn btn-primary button-5px-6px" (click)="showGetAffiliateLinkTutorial();">{{"Try" | translate}}</button>
                      </div>
                   </div>
                 </div>

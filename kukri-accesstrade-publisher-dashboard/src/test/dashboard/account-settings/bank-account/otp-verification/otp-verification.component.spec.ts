@@ -59,7 +59,7 @@ describe('OtpVerificationComponent Test', () => {
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockOtpGuard = new MockOtpGuard();
     const mockRouter = {
-        url: 'otp-verification?step=1', // Đặt URL mock tùy theo trường hợp kiểm tra của bạn
+        url: 'otp-verification?step=1',
         navigate: jasmine.createSpy('navigate')
     };
     const mockBankAccountService = new MockBankAccountService();
