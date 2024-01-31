@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import { LocalStorageService } from '../../../services';
 import { HIDE_SUB_ID, SHOW_SUB_ID } from '../../../constants/custom-creative/custom-creative';
 import { SubId } from '../../../models';
@@ -10,7 +10,7 @@ import { localStorageName } from '../../../constants';
     styleUrls: ['../affiliation-link-urls.component.scss']
 } )
 
-export class AffiliateLinkComponent implements OnInit {
+export class AffiliateLinkComponent implements OnInit, OnChanges {
 
     constructor(
         private localStorageService: LocalStorageService
@@ -37,12 +37,21 @@ export class AffiliateLinkComponent implements OnInit {
     protected readonly decodeURIComponent = decodeURIComponent;
 
     ngOnInit() {
+        this.handleAffiliateLink();
+    }
+
+    ngOnChanges(changes: SimpleChanges) {
+        if (changes.link && changes.link.currentValue) {
+            this.handleAffiliateLink();
+        }
+    }
+
+    handleAffiliateLink = () => {
         const affiliateLink = this.link;
         if ( this.isAffiliateLink ) {
             this.defaultParams = affiliateLink.split( '?' )[1];
         }
         if ( this.defaultParams ) {
-            // @ts-ignore
             const defaultParams: SubId[] = this.defaultParams.split( '&' ).map( ( param: string ) => {
                 const [name, value] = param.split( '=' );
                 return { name, value };

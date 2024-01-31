@@ -35,6 +35,34 @@ describe( 'AffiliateLinkComponent Test', () => {
 
     it('Method ngOnInit SHOULD initialize component properties correctly WHEN called', () => {
         // given
+        underTest.link = 'https://test.com?subIds=1';
+        spyOn(underTest, 'handleAffiliateLink').and.stub();
+
+        // When
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.handleAffiliateLink).toHaveBeenCalled();
+    });
+
+    it('Method ngOnChanges SHOULD call handleAffiliateLink WHEN have changes', () => {
+        // given
+        const changes: any = {
+            link: {
+                currentValue: 'https://test.com?subIds=1'
+            }
+        };
+        spyOn(underTest, 'handleAffiliateLink').and.stub();
+
+        // When
+        underTest.ngOnChanges(changes);
+
+        // then
+        expect(underTest.handleAffiliateLink).toHaveBeenCalled();
+    });
+
+    it('Method handleAffiliateLink SHOULD update properties correctly WHEN called', () => {
+        // given
         const affiliateLink = 'https://test.com?subIds=1';
         const urlWithoutSubIds = 'https://test.com';
         underTest.link = affiliateLink;
