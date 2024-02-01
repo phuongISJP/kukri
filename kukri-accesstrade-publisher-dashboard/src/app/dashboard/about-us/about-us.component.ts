@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {ChangeDetectorRef, Component} from '@angular/core';
 import { CompanyDetails } from '../../shared/models';
 import { DomSanitizer } from '@angular/platform-browser';
 import { CountryService } from "../../shared/services/account-settings/country.service";
@@ -17,7 +17,11 @@ export class AboutUsComponent {
     firstAddress: Address;
     secondAddress: Address;
 
-    constructor( private sanitizer: DomSanitizer, private countryService: CountryService ) {
+    constructor(
+        private sanitizer: DomSanitizer,
+        private countryService: CountryService,
+        private cdr: ChangeDetectorRef
+    ) {
     }
 
     ngOnInit() {

@@ -169,22 +169,25 @@ export class OtpVerificationComponent implements OnInit {
 
     handleSendOtp() {
         this.isLoading = true;
-        this.bankAccountService.requestOtp().subscribe((response: any) => {
-            if (response) {
-                this.isResentOTP = true;
-                this.currentStep = otpVerificationStep[this.STEP2];
-                this.setLimitTime();
-                this.setCountdownTimer(this.OTP_LIMIT_TIME);
-                this.router.navigate([otpVerificationPath], {
-                    queryParams: {step: otpVerificationStep[this.STEP2]},
-                    queryParamsHandling: this.MERGE
-                });
+        this.bankAccountService.requestOtp().subscribe({
+            next: (response: any) => {
+                if (response) {
+                    this.isResentOTP = true;
+                    this.currentStep = otpVerificationStep[this.STEP2];
+                    this.setLimitTime();
+                    this.setCountdownTimer(this.OTP_LIMIT_TIME);
+                    this.router.navigate([otpVerificationPath], {
+                        queryParams: {step: otpVerificationStep[this.STEP2]},
+                        queryParamsHandling: this.MERGE
+                    });
+                    this.isLoading = false;
+                    this.isFailed = false;
+                }
+            },
+            error: error => {
                 this.isLoading = false;
-                this.isFailed = false;
-            }
-        }, error => {
-            this.isLoading = false;
-            this.isFailed = true;
+                this.isFailed = true;
+            },
         });
     }
 
