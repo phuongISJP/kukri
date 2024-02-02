@@ -29,8 +29,8 @@ export class OtpVerificationComponent implements OnInit {
     protected readonly otpSendSuccessMessage = otpSendSuccessMessage;
     protected readonly STEP1 = 0;
     protected readonly STEP2 = 1;
-    protected readonly OTP_LIMIT_TIME = 5;
-    protected readonly OTP_RESEND_LIMIT_TIME = 0.5;
+    protected readonly OTP_LIMIT_TIME_IN_SECOND = 300;
+    protected readonly OTP_RESEND_LIMIT_TIME_IN_SECOND = 30;
     protected readonly TARGET_EDIT = 'target=edit';
     protected readonly MERGE = 'merge';
     errorMessage = '';
@@ -42,6 +42,8 @@ export class OtpVerificationComponent implements OnInit {
     isExpiredOTP = false;
     currentStep = otpVerificationStep[this.STEP1];
     isVerifingOtp = false;
+    timeToResendOtp: number;
+    timeToInputOTp: number;
 
     constructor(
         private publisherAccountService: PublisherAccountService,
@@ -74,7 +76,7 @@ export class OtpVerificationComponent implements OnInit {
         } else {
             this.currentStep = otpVerificationStep[this.STEP1];
         }
-        this.setCountdownTimer(this.OTP_LIMIT_TIME);
+        this.setCountdownTimer(this.OTP_LIMIT_TIME_IN_SECOND);
         this.setCountdownResendOtp();
     }
 
@@ -154,10 +156,10 @@ export class OtpVerificationComponent implements OnInit {
 
     handleResendOtp() {
         this.isResentOTP = !this.isResentOTP;
-        this.setLimitTime(this.OTP_LIMIT_TIME);
-        this.setCountdownTimer(this.OTP_LIMIT_TIME);
+        this.setLimitTime(this.OTP_LIMIT_TIME_IN_SECOND);
+        this.setCountdownTimer(this.OTP_LIMIT_TIME_IN_SECOND);
         this.clearOtp();
-        this.setLimitTimeForResendOtp(this.OTP_RESEND_LIMIT_TIME);
+        this.setLimitTimeForResendOtp(this.OTP_RESEND_LIMIT_TIME_IN_SECOND);
         this.setCountdownResendOtp();
         this.bankAccountService.requestOtp().subscribe(() => {
                 this.isFailed = false;
@@ -175,7 +177,7 @@ export class OtpVerificationComponent implements OnInit {
                     this.isResentOTP = true;
                     this.currentStep = otpVerificationStep[this.STEP2];
                     this.setLimitTime();
-                    this.setCountdownTimer(this.OTP_LIMIT_TIME);
+                    this.setCountdownTimer(this.OTP_LIMIT_TIME_IN_SECOND);
                     this.router.navigate([otpVerificationPath], {
                         queryParams: {step: otpVerificationStep[this.STEP2]},
                         queryParamsHandling: this.MERGE
@@ -271,12 +273,8 @@ export class OtpVerificationComponent implements OnInit {
         }
         const countDown = setInterval(() => {
             const now = new Date().getTime();
-            const distance = this.countDownDate - now;
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            let seconds: any = Math.floor((distance % (1000 * 60)) / 1000);
-            seconds = seconds < 10 ? '0' + seconds : seconds;
-            this.minute = minutes + ':' + seconds;
-            if (distance < 0) {
+            this.timeToInputOTp = this.countDownDate - now;
+            if (this.timeToInputOTp < 0) {
                 clearInterval(countDown);
                 localStorage.removeItem(localStorageName.countDownDate);
                 this.isShowCountDown = false;
@@ -290,12 +288,12 @@ export class OtpVerificationComponent implements OnInit {
         this.countDownResendOtp = Number(localStorage.getItem(localStorageName.resendOtpCountDown));
         if (!this.countDownResendOtp) {
             this.isResentOTPMessage = false;
-            this.setLimitTimeForResendOtp(this.OTP_RESEND_LIMIT_TIME);
+            this.setLimitTimeForResendOtp(this.OTP_RESEND_LIMIT_TIME_IN_SECOND);
         }
         const countDown = setInterval(() => {
             const now = new Date().getTime();
-            const distance = this.countDownResendOtp - now;
-            if (distance < 0) {
+            this.timeToResendOtp = this.countDownResendOtp - now;
+            if (this.timeToResendOtp < 0) {
                 clearInterval(countDown);
                 localStorage.removeItem(localStorageName.resendOtpCountDown);
                 this.isResentOTPMessage = false;
@@ -323,17 +321,16 @@ export class OtpVerificationComponent implements OnInit {
                 this.otpValue.push(input.value);
             });
         }
-        console.log(this.otpValue);
     }
 
-    private setLimitTime(minute: number = 5) {
-        this.countDownDate = new Date().getTime() + minute * 60 * 1000;
+    private setLimitTime(second: number = 300) {
+        this.countDownDate = new Date().getTime() + second * 1000;
         localStorage.setItem(localStorageName.countDownDate, this.countDownDate.toString());
         this.isShowCountDown = true;
     }
 
-    private setLimitTimeForResendOtp(minute: number = 0.5) {
-        const initTime = new Date().getTime() + minute * 60 * 1000;
+    private setLimitTimeForResendOtp(second: number = 30) {
+        const initTime = new Date().getTime() + second * 1000;
         localStorage.setItem(localStorageName.resendOtpCountDown, initTime.toString());
     }
     private clearOtp() {
