@@ -210,10 +210,13 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/detail?${parameters.join(apiParamSeparator)}`);
     }
 
-    getConversionProducts(verificationId: string, status: string, confirmationtime: Date, zoneId: string): Observable<ConversionProduct[]> {
-        let parameters: string[] = [
+    getConversionProducts(verificationId: string, status: string, campaignId: number,
+                          confirmationtime: Date,
+                          zoneId: string): Observable<ConversionProduct[]> {
+        const parameters: string[] = [
             `transactionId=${verificationId}`,
-            `status=${status}`
+            `status=${status}`,
+            `campaignId=${campaignId}`
         ];
         if (confirmationtime) {
             const date = this.createDateParameterForDays(confirmationtime, zoneId);
