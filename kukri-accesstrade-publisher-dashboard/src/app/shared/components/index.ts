@@ -18,3 +18,4 @@ export * from './custom-creative-form/custom-creative-form.component';
 export * from './at-pagination/at-pagination.component';
 export * from './your-custom-list/your-custom-list.component';
 export * from './affiliation-link-urls';
+export * from './at-tabs/at-tabs.component';

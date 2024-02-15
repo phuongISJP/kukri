@@ -7,6 +7,7 @@ import {PublisherAccountModule} from './publisher-account/publisher-account.modu
 import {BaseModule, PipesModule} from '../../shared/modules';
 import {BasePropertyModule} from './sites/base-property/base-property.module';
 import {DirectivesModule} from "../../shared/modules/directives.module";
+import {AtTabsModule} from "../../shared/modules/at-tabs.module";
 
 @NgModule( {
     imports: [
@@ -16,7 +17,8 @@ import {DirectivesModule} from "../../shared/modules/directives.module";
         PublisherAccountModule,
         BasePropertyModule,
         PipesModule,
-        DirectivesModule
+        DirectivesModule,
+        AtTabsModule
     ],
     declarations: [AccountSettingsComponent],
     exports: [AccountSettingsComponent]

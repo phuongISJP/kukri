@@ -1,0 +1,6 @@
+<ul class="settings-tab panel-heading" #tabContainer>
+    <li *ngFor="let tab of itemTabs" [ngClass]="{'active': tab.isCurrentTab}">
+        <a (click)="navigateTo($event, tab)">{{ tab.label | translate | uppercase}}</a>
+        <span *ngIf="tab.isRequired" class="ion ion-android-alert exclamation-mark"></span>
+    </li>
+</ul>
