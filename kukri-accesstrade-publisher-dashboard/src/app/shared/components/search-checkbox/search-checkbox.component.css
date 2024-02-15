@@ -48,3 +48,8 @@
     min-height: 35px;
     background: transparent;
 }
+
+.dropdown-panel {
+    max-height: calc(100vh /2);
+    overflow-y: auto;
+}
