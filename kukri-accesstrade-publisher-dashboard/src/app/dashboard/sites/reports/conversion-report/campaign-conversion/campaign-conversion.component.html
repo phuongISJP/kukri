@@ -34,7 +34,8 @@
                         <ng-container *ngFor="let conversionReport of data; let conversionReportIndex = index">
                             <tr>
                                 <td class="text-left"><a href="javascript:void(0);"
-                                        (click)="showConversionDetails(campaignName, conversionReport)">{{conversionReport.verificationId}}</a>
+                                        (click)="showConversionDetails(campaignName,
+                                        conversionReport, campaignId)">{{conversionReport.verificationId}}</a>
                                 </td>
                                 <td class="text-left">{{conversionReport.customerType}}</td>
                                 <td class="text-left">{{conversionReport.clickTime}}</td>
