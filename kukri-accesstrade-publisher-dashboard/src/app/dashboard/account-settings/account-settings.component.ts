@@ -91,8 +91,8 @@ export class AccountSettingsComponent implements OnInit {
         }
     }
 
-    navigateTo(event: any) {
-        switch (event.label) {
+    navigateTo(tab: ItemTab) {
+        switch (tab.label) {
             case AccountTabName.profile:
                 this.router.navigate([AccountTabPath.profile], {relativeTo: this.activatedRoute});
                 break;
@@ -103,7 +103,7 @@ export class AccountSettingsComponent implements OnInit {
                 this.router.navigate([AccountTabPath.bankAccount], {relativeTo: this.activatedRoute});
                 break;
             case AccountTabName.properties:
-                if (!event.isRequired) {
+                if (!tab.isRequired) {
                     this.router.navigate([AccountTabPath.properties], {relativeTo: this.activatedRoute});
                 } else {
                     this.router.navigate([PropertyTabPaths.new], {relativeTo: this.activatedRoute});
