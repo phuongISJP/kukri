@@ -6,7 +6,10 @@ export class ScrollTabDirective {
     constructor(private el: ElementRef) { }
     @HostListener('click', ['$event'])
     onClick(event: MouseEvent): void {
-        const tabElement = (event.target as Element).closest('li');
+        let tabElement = event.target as HTMLElement;
+        while (tabElement && !tabElement.matches('li, div')) {
+            tabElement = tabElement.parentElement;
+        }
         if (tabElement) {
             const tabContainer = this.el.nativeElement;
             if (tabElement.offsetLeft < tabContainer.scrollLeft) {
