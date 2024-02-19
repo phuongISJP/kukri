@@ -12,6 +12,7 @@ import { BaseModule } from "./base.module";
 import { CustomFormsModule } from "ng2-validation";
 import { YourCustomListModule } from "./your-custom-list.module";
 import { NgxLoadingModule } from "ngx-loading";
+import {DirectivesModule} from "./directives.module";
 
 @NgModule( {
     imports: [
@@ -27,6 +28,7 @@ import { NgxLoadingModule } from "ngx-loading";
         SingleAutocompleteModule,
         YourCustomListModule,
         NgxLoadingModule,
+        DirectivesModule,
     ],
     declarations: [ CustomCreativeFormComponent ],
     exports: [ CustomCreativeFormComponent ],

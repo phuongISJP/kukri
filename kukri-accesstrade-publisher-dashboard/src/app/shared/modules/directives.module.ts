@@ -11,7 +11,7 @@ import {ScrollTabDirective} from '../directives/scroll-tab/scroll-tab.directive'
         OnlyAlphabetNumberDirective,
         WhitespaceValidatorDirective,
         TooltipDirective,
-        ScrollTabDirective
+        ScrollTabDirective,
     ]
 })
 

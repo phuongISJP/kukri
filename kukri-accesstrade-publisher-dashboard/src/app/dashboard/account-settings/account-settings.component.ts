@@ -61,9 +61,6 @@ export class AccountSettingsComponent implements OnInit {
     protected readonly BANK_ACCOUNT_TAB_INDEX = BANK_ACCOUNT_TAB_INDEX;
 
     ngOnInit() {
-        this.activatedRoute.url.subscribe((val) => {
-            this.setCurrentTab(this.router.url);
-        });
         this.getMinimumPaymentDetails();
         this.paymentService.getPaymentSummary().subscribe({
             next: (paymentSummary) => {
@@ -109,6 +106,8 @@ export class AccountSettingsComponent implements OnInit {
                     this.router.navigate([PropertyTabPaths.new], {relativeTo: this.activatedRoute});
                 }
                 break;
+            default:
+                this.router.navigate([AccountTabPath.profile], {relativeTo: this.activatedRoute});
         }
     }
 

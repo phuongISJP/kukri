@@ -7,20 +7,19 @@ export class ScrollTabDirective {
     @HostListener('click', ['$event'])
     onClick(event: MouseEvent): void {
         let tabElement = event.target as HTMLElement;
-        while (tabElement && !tabElement.matches('li, div')) {
+        while (tabElement && !tabElement.matches('li')) {
             tabElement = tabElement.parentElement;
         }
         if (tabElement) {
-            const tabContainer = this.el.nativeElement;
-            if (tabElement.offsetLeft < tabContainer.scrollLeft) {
-                tabContainer.scrollLeft = tabElement.offsetLeft - 50;
-            }
-
-            const tabRight = tabElement.offsetLeft + tabElement.offsetWidth;
-            const containerVisibleRight = tabContainer.scrollLeft + tabContainer.offsetWidth;
-            if (tabRight > containerVisibleRight) {
-                tabContainer.scrollLeft = tabRight - tabContainer.offsetWidth + 50;
-            }
+            tabElement.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center'});
+        }
+    }
+    @HostListener('selectedIndexChange', ['$event'])
+    onTabChange(index: number) {
+        const tabGroupElement = this.el.nativeElement;
+        const activeTabLabel = tabGroupElement.querySelector('.mat-tab-label-active');
+        if (activeTabLabel) {
+            activeTabLabel.scrollIntoView({behavior: 'smooth', block: 'center', inline: 'center'});
         }
     }
 }
