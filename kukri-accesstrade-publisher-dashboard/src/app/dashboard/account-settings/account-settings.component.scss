@@ -18,7 +18,7 @@
 
 .settings-tab {
   display: flex;
-  padding: 0;
+  padding: 0 8px;
   flex-wrap: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
@@ -28,19 +28,24 @@
     flex-wrap: nowrap;
     list-style: none !important;
     cursor: pointer;
-    padding: 10px;
     align-items: center;
+    white-space: nowrap;
 
     &.active {
-      border-bottom: 3px solid var(--at-secondary);
+      a {
+        border-bottom: 3px solid var(--at-secondary);
+      }
     }
 
     a {
-      padding: 12px;
+      display: flex;
+      gap: 5px;
+      padding: 14px;
       font-size: 12px;
       font-weight: bold;
-      white-space: nowrap;
       color: var(--grey-04);
+      border-bottom: 3px solid transparent;
+      text-align: left;
     }
   }
 }
@@ -87,7 +92,7 @@
   }
 }
 
-@media screen and (max-width: 420px) {
+@media screen and (max-width: 720px) {
   .heading-group {
     flex-direction: column;
   }
@@ -95,7 +100,7 @@
 
 .alert-bank-account{
   margin:  0 22px;
-  padding: 7px 0;
+  padding: 14px 0;
   display: flex;
   flex-direction: row;
   align-items: flex-start;
