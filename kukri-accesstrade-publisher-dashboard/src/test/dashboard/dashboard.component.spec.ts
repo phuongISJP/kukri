@@ -16,7 +16,7 @@ import {
     PublisherAccountService,
     ReferralService,
     Site,
-    SiteService
+    SiteService, tutorialStep
 } from '../../app';
 import {BehaviorSubject, of} from 'rxjs';
 
@@ -576,6 +576,26 @@ describe('Test DashboardComponent: ', () => {
         expect(actual).toBe(encryptedToken);
         expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith(localStorageName.userUid);
         expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith(localStorageName.secretKey);
+    });
+
+    it('Method handleToggleNavigation SHOULD expand navigation and remove scrollable-xs WHEN isTutorialActivated returns true', () => {
+        // given
+        const asideElement = document.createElement('aside');
+        const navElement = document.createElement('nav');
+        const scrollableElement = document.createElement('ul');
+        document.body.appendChild(asideElement);
+        asideElement.appendChild(navElement);
+        navElement.appendChild(scrollableElement);
+        spyOn(underTest, 'isTutorialActivated').and.returnValue(true);
+        spyOn(underTest, 'goToStep').and.stub();
+
+        // when
+        underTest.handleToggleNavigation();
+
+        // then
+        expect(underTest.isNavigationExpanded).toBeTruthy();
+        expect(scrollableElement.classList.contains('scrollable')).toBeFalsy();
+        expect(underTest.goToStep).toHaveBeenCalledWith(tutorialStep[tutorialStep.tapCampaigns]);
     });
 
     function createPublisherAccount(accountType: string): any {

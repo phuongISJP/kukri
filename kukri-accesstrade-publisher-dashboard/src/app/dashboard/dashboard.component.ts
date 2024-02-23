@@ -1,4 +1,4 @@
-import {Component, DoCheck, OnInit} from '@angular/core';
+import {Component, DoCheck, HostListener, OnInit} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {env} from '../../environments/environment';
 import {
@@ -11,7 +11,7 @@ import {
     campaignStatus,
     CountryService,
     CryptoService,
-    ErrorLogService,
+    ErrorLogService, isTutorialActivated,
     localStorageName,
     LocalStorageService,
     onboardingStatus,
@@ -19,7 +19,7 @@ import {
     ReferralService,
     Site,
     SiteService,
-    siteStatus
+    siteStatus, tutorialStep
 } from '../shared';
 import {CustomNavigationExpansion} from '../shared/assets/scripts/customized/custom-navigation-expansion';
 import {Router} from '@angular/router';
@@ -27,7 +27,8 @@ import {TutorialContainingPageBaseComponent} from './tutorial-containing-page-ba
 
 @Component({
     selector: 'body',
-    templateUrl: 'dashboard.component.html'
+    templateUrl: 'dashboard.component.html',
+    styleUrls: ['dashboard.component.scss']
 })
 
 export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck {
@@ -59,7 +60,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     sitesIsEmpty: boolean;
     isSingleSignOn: boolean = false;
     shopBonusPageLink: string = '';
-    isShopBonusEnabled : boolean = false;
+    isShopBonusEnabled: boolean = false;
 
     constructor(
         private siteService: SiteService,
@@ -119,6 +120,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             }
         );
     }
+
     setCurrentSite() {
         if (this.sites != null) {
             this.sites.forEach(site => {
@@ -130,6 +132,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             });
         }
     }
+
     signOut() {
         this.router.navigate(['/sign-in']);
     }
@@ -139,6 +142,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             !event.target.parentNode.hasAttribute('data-toggle')) {
             this.isNavigationExpanded = !this.isNavigationExpanded;
         }
+        this.scrollDisable();
     }
 
     initiateCustomNavigationExpansion() {
@@ -160,6 +164,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     ngDoCheck() {
         if (this.isTutorialActivated()) {
             this.doSwitchTutorial();
+            document.body.style.overflow = 'hidden';
         }
     }
 
@@ -212,13 +217,13 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         );
     }
 
-    setReferralMenuAndInvitationUrlStatus( campaignId ) {
-        this.campaignService.findCampaignStatus( campaignId ).subscribe(
-            ( currentCampaignStatus ) => {
-                if ( currentCampaignStatus == campaignStatus.terminated ) {
+    setReferralMenuAndInvitationUrlStatus(campaignId) {
+        this.campaignService.findCampaignStatus(campaignId).subscribe(
+            (currentCampaignStatus) => {
+                if (currentCampaignStatus == campaignStatus.terminated) {
                     this.isReferralMenuEnabled = false;
                     this.isReferralUrlEnabled = false;
-                } else if ( currentCampaignStatus == campaignStatus.running ) {
+                } else if (currentCampaignStatus == campaignStatus.running) {
                     this.isReferralMenuEnabled = true;
                     this.isReferralUrlEnabled = true;
                 } else {
@@ -287,6 +292,47 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             this.hasApprovedSite = true;
         } else {
             this.setCurrentSite();
+        }
+    }
+
+    @HostListener('document:click', ['$event'])
+    onClick(event: PointerEvent) {
+        if (this.isNavigationExpanded && event.target["classList"].contains('show') && !this.isTutorialActivated()) {
+            this.isNavigationExpanded = false;
+        }
+        this.scrollDisable();
+    }
+
+    @HostListener('window:resize', ['$event'])
+    onResize() {
+        if (window.innerWidth > 768) {
+            this.isNavigationExpanded = false;
+            document.body.style.overflow = '';
+        }
+    }
+
+    handleToggleNavigation() {
+        if (this.isNavigationExpanded && this.isTutorialActivated()) {
+            this.isNavigationExpanded = true;
+        } else {
+            this.isNavigationExpanded = !this.isNavigationExpanded;
+        }
+        const asideElement = document.querySelector('.navigation-menu');
+        if (asideElement) {
+            if (this.isTutorialActivated()) {
+                asideElement.classList.remove('scrollable');
+            } else {
+                asideElement.classList.add('scrollable');
+            }
+        }
+        this.goToStep(tutorialStep[tutorialStep.tapCampaigns]);
+    }
+
+    private scrollDisable() {
+        if (this.isNavigationExpanded && window.innerWidth <= 768) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
         }
     }
 }
