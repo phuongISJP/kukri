@@ -130,6 +130,7 @@
   "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.": "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.",
   "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.": "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.",
   "Inform": "Inform",
+  "Try Now": "Try Now",
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "Account Settings",

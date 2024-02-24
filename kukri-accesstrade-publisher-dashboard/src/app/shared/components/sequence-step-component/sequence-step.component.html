@@ -1,0 +1,9 @@
+<div class="d-flex align-items-center mb-20 w100">
+    <span *ngIf="status===stepStatus.NOT_STARTED" class="step-number-rounded not-started"><span class="step-number">{{step}}</span></span>
+    <span *ngIf="status===stepStatus.TODO" class="step-number-rounded status-todo"><span class="step-number">{{step}}</span></span>
+    <span *ngIf="status===stepStatus.COMPLETED" class="material-symbols-rounded status-complete font-medium">check_circle</span>
+    <span class="step-title">{{stepTitle | translate}}</span>
+</div>
+<div class="step-separator" [ngClass]="{'is-lasted': isLasted}">
+    <button *ngIf="buttonText" (click)="click()" type="button" class="try-button btn btn-sm">{{ buttonText | translate}}</button>
+</div>
