@@ -329,7 +329,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
               this.onboardingTaskProgress = res;
               this.setOnboardingProgress();
               this.checkOnboardingStatus();
-                this.checkTaskProgress();
+              this.checkTaskProgress();
           } ) );
   }
 
