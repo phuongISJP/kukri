@@ -1,0 +1,71 @@
+.font-medium {
+  font-size: 30px;
+}
+
+.step-separator {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 14px;
+  min-height: 10px;
+  border-left: 1px solid #CACACA;
+  height: 100%;
+  padding-left: 1.9em;
+
+  &.is-lasted {
+    border-left: none;
+  }
+}
+
+.try-button {
+  max-width: 300px;
+  border: 1px solid #EF6507;
+  color: #EF6507;
+  background: transparent;
+  border-radius: 20px;
+  box-shadow: none;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+}
+
+.step-title {
+  margin-left: 0.5em;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.step-number-rounded {
+  padding: 4px;
+  display: flex;
+  color: #fff;
+
+  &.status-todo {
+    .step-number {
+      background: #1AAA55;
+    }
+  }
+
+  &.not-started {
+    .step-number {
+      background: #CACACA;
+    }
+  }
+}
+
+.status-complete {
+  color: #1AAA55!important;
+}
+
+.step-number {
+  font-weight: 300;
+  border-radius: 40px;
+  background: #CACACA;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
