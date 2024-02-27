@@ -360,9 +360,6 @@
                               <th class="text-left">{{"Postback URL" | translate}}</th>
                               <th class="text-left">{{"Device Type" | translate}}</th>
                               <th class="text-left">{{"Publisher Site User ID" | translate}}</th>
-                              <th class="text-left">{{"Click Referer" | translate}}</th>
-                              <th class="text-left">{{"Click URL" | translate}}</th>
-                              <th class="text-left">{{"Click User Agent" | translate}}</th>
                               <th class="text-left">{{"Publisher Sub IDs" | translate}}</th>
                           </tr>
                       </thead>
@@ -411,9 +408,6 @@
                                   <td class="text-left">{{conversionReport.postbackUrl | truncatePipe : 40}}</td>
                                   <td class="text-left">{{deviceTypeNames[conversionReport.deviceType]}}</td>
                                   <td class="text-left">{{conversionReport.pointbackId}}</td>
-                                  <td class="text-left">{{conversionReport.clickReferer}}</td>
-                                  <td class="text-left">{{conversionReport.clickUrl}}</td>
-                                  <td class="text-left">{{conversionReport.clickUserAgent}}</td>
                                   <td class="text-left">
                                       <span *ngFor="let parameter of conversionReport.parameters; let i = index"><ng-container *ngIf="i > 0">&</ng-container>{{parameter.name}}={{parameter.value}}</span>
                                   </td>
