@@ -1,0 +1,37 @@
+<div class="keyword-column">
+    <div class="keyword-list" (dblclick)="showEdit()" *ngIf="!isShowEdit" data-bs-toggle="tooltip"
+         data-bs-placement="top" title="Double click to edit">
+        <span *ngFor="let keyword of keywords" class="keyword">{{ keyword }}</span>
+    </div>
+    <div class="keyword-list edit" *ngIf="isShowEdit">
+        <div class="keyword" *ngFor="let keyword of keywords, index as idx" [@fadeOut]>
+            <span>{{ keyword }}</span>
+            <i class="remove-icon ion ion-android-close" (click)="removeKeyword(idx)"></i>
+        </div>
+        <div class="add-keyword w100">
+            <form [formGroup]="addKeywordForm" (ngSubmit)="addKeyword()">
+                <textarea formControlName="keyword" placeholder="Enter keyword or paste multiple"
+                          class="w100 form-control"></textarea>
+                <button type="submit" [disabled]="addKeywordForm.invalid" class="btn btn-default mt10">Add</button>
+            </form>
+        </div>
+    </div>
+    <div class="action-buttons ml10">
+        <ng-container *ngIf="isShowEdit">
+            <button type="button" class="btn-apply" (click)="applyEdit()" [disabled]="!keywordFormValid || keywords.length == 0">
+                <i class="ion ion-checkmark" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn-undo" (click)="undoEdit()">
+                <i class="ion ion-ios-undo" aria-hidden="true"></i>
+            </button>
+        </ng-container>
+        <ng-container *ngIf="!isShowEdit">
+            <button type="button" class="btn-edit" (click)="showEdit()">
+                <i class="ion ion-edit" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn-delete" (click)="deleteRow()">
+                <i class="ion ion-trash-a" aria-hidden="true"></i>
+            </button>
+        </ng-container>
+    </div>
+</div>
