@@ -19,7 +19,7 @@ export class ScrollTabDirective {
         const tabGroupElement = this.el.nativeElement;
         const activeTabLabel = tabGroupElement.querySelector('.mat-tab-label-active');
         if (activeTabLabel) {
-            activeTabLabel.scrollIntoView({behavior: 'smooth', block: 'center', inline: 'center'});
+            activeTabLabel.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center'});
         }
     }
 }

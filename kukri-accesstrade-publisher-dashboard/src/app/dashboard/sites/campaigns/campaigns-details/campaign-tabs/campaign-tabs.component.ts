@@ -1,7 +1,7 @@
-import {Component, EventEmitter, Input, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {affiliationStatus, Campaign, customCreativeTabName, ShowCreative} from '../../../../../shared';
 import {CreativeService, SiteService} from 'src/app/shared';
-import {ActivatedRoute, Router} from "@angular/router";
+import {ActivatedRoute, Router} from '@angular/router';
 
 @Component( {
     selector: 'app-campaign-tabs',
