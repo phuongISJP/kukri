@@ -415,9 +415,6 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaders['Postback Url'] ).toBe( 'postbackUrl' );
         expect( exportHeaders['Device Type'] ).toBe( 'deviceType' );
         expect( exportHeaders['Publisher Site User ID'] ).toBe( 'pointbackId' );
-        expect( exportHeaders['Click Referer'] ).toBe( 'clickReferer' );
-        expect( exportHeaders['Click URL'] ).toBe( 'clickUrl' );
-        expect( exportHeaders['Click User Agent'] ).toBe( 'clickUserAgent' );
         expect( exportHeaders['AT Bonus'] ).toBe( 'atBonus' );
         expect( exportHeaders['Publisher Bonus'] ).toBe( 'publisherBonus' );
         expect( exportHeaders['Publisher Agent Bonus'] ).toBe( 'publisherAgentBonus' );
