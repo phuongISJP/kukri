@@ -109,7 +109,7 @@
 
 body {
     background-color: #fff;
-    font-family: 'Roboto-regular';
+    font-family: 'Roboto';
     color: #212529;
 
 }
@@ -1413,6 +1413,10 @@ form input {
 a.disabled {
     pointer-events: none;
     cursor: default;
+}
+
+.otp .alert-constant {
+    font-size: 16px;
 }
 
 .word-wrap-break {

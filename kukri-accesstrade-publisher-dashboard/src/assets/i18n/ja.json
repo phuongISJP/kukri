@@ -130,6 +130,7 @@
   "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.": "ご登録頂いたWEBサイトはただいま審査中です。審査が終わりましたら、提携可能なキャンペーンが表示されます。審査が終わるまで暫くお待ちください。",
   "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.": "ご登録頂いたWEBサイトは審査で却下されました。WEBサイトの登録情報をご確認の上、再度登録してください。",
   "Inform": "情報",
+  "Try Now": "やってみましょう",
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "アカウント設定",

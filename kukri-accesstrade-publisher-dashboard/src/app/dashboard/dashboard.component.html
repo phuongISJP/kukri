@@ -1,9 +1,14 @@
+<div class="nav-overlay" [ngClass]="{
+      'show' : isNavigationExpanded,
+      'hide' : !isNavigationExpanded
+      }">
+</div>
 <div id="app" class="app off-canvas theme-zero background " [class.nav-expand]="isNavigationExpanded">
   <!-- header -->
   <header class="site-head fixedHeader" id="site-head">
     <ul class="list-unstyled left-elems visible-xs">
       <li>
-        <a (click)="isNavigationExpanded = !isNavigationExpanded; goToStep(tutorialStep[tutorialStep.tapCampaigns])"
+        <a (click)="handleToggleNavigation()"
           [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])"
           class="nav-trigger ion visible-xs vertical-center" [class.ion-drag]="!isNavigationExpanded"
           [class.ion-android-close]="isNavigationExpanded">
@@ -38,7 +43,7 @@
   <!--     main-container -->
   <div class="main-container theme-zero clearfix">
     <!--         main-navigation -->
-    <aside class="nav-wrap ps-container nav-expand scrollable-xs" [class.nav-offcanvas]="isNavigationExpanded" id="site-nav" data-perfect-scrollbar="">
+    <aside class="nav-wrap ps-container nav-expand" [class.nav-offcanvas]="isNavigationExpanded" id="site-nav" data-perfect-scrollbar="">
       <div class="nav-head">
         <!-- site logo -->
         <a href="#/dashboard" class="site-logo text-uppercase">
@@ -48,7 +53,7 @@
       <!-- Site nav (vertical) -->
       <nav class="site-nav clearfix" role="navigation">
         <!-- navigation -->
-        <ul class="list-unstyled clearfix nav-list mb15 keep-open navigation-menu" (click)="toggle($event)">
+        <ul class="list-unstyled clearfix nav-list mb15 keep-open navigation-menu scrollable" (click)="toggle($event)">
           <li>
             <a routerLink="/dashboard">
               <i class="ion ion-arrow-graph-up-right"></i>

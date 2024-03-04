@@ -1494,3 +1494,7 @@ code {
     pointer-events: none;
     opacity: 0.4;
 }
+
+.smooth-scroll {
+    scroll-behavior: smooth;
+}

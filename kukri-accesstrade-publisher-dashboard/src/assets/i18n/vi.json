@@ -130,6 +130,7 @@
   "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.": "Trang web của bạn đang được xét duyệt, khi xét duyệt xong thì những campaign mà bạn có thể đăng ký sẽ hiện ra cho bạn chọn, từ giờ đến khi đó vui lòng đợi giây lát.",
   "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.": "Tất cả trang web của bạn đã bị từ chối vì lí do nào đó, hãy xem lại và gửi đăng ký cho chúng tôi nhé.",
   "Inform": "Thông báo",
+  "Try Now": "Thử ngay",
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "Tài khoản",

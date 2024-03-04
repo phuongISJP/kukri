@@ -51,11 +51,11 @@ export class AccountInfoComponent extends BaseComponent implements OnInit{
         forkJoin([
             this.publisherAccountService.getAccount(),
             this.publisherAccountService.getSsoToken(),
-            this.publisherAccountService.accountSettingsChecking()
+            this.publisherAccountService.accountSettingsChecking(),
         ]).subscribe({
-            next: ([account, ssoToken, accountChecking]) => {
+            next: ([account, ssoToken, checkingResponse]) => {
                 this.account = account;
-                this.isBankAccountFullFilled = accountChecking.isBankAccountValid;
+                this.isBankAccountFullFilled = checkingResponse.isBankAccountValid;
                 const decryptedToken = this.cryptoService.decryptAES256(decodeURIComponent(ssoToken), this.aes256SuperSignInKey, this.aes256SuperSignInIV);
                 this.publisherDashboarUrl = this.publisherDashboarUrl + this.generateToken(decryptedToken);
                 this.isSingleSignOn = this.localStorageService.getBooleanItem(localStorageName.isSingleSignOn);

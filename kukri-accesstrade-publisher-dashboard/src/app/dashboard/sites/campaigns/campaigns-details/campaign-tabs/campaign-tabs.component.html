@@ -1,5 +1,4 @@
 <mat-tab-group *ngIf="selectedTab >= 0"
-        class="scroll"
         animationDuration="0"
         [(selectedIndex)]="selectedTab"
         (selectedIndexChange)="tabChanged($event)"
@@ -11,8 +10,8 @@
             </div>
         </ng-template>
     </mat-tab>
-    <div *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING' && !campaign.isReferralCampaign">
-        <div *ngIf="isQuickLinkAvailable || isTextLinksAvailable">
+    <ng-container *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING' && !campaign.isReferralCampaign">
+        <ng-container *ngIf="isQuickLinkAvailable || isTextLinksAvailable">
             <mat-tab label="{{'Affiliate Links' | translate}}">
                 <ngx-loading [show]="isLoading"></ngx-loading>
                 <ng-template matTabContent>
@@ -23,8 +22,8 @@
                     </div>
                 </ng-template>
             </mat-tab>
-        </div>
-        <div *ngIf="isAffiliatedCampaign && isImageCreativeGroupAvailable">
+        </ng-container>
+        <ng-container *ngIf="isAffiliatedCampaign && isImageCreativeGroupAvailable">
             <mat-tab label="{{'Banners' | translate}}">
                 <ngx-loading [show]="isLoading"></ngx-loading>
                 <ng-template matTabContent>
@@ -34,8 +33,8 @@
                     </div>
                 </ng-template>
             </mat-tab>
-        </div>
-        <div *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING' && !campaign.isReferralCampaign">
+        </ng-container>
+        <ng-container *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING' && !campaign.isReferralCampaign">
             <mat-tab label="{{customCreativeTabName | translate}}">
                 <ng-template matTabContent>
                     <ngx-loading [show]="isLoading"></ngx-loading>
@@ -45,8 +44,8 @@
                     </div>
                 </ng-template>
             </mat-tab>
-        </div>
-        <div *ngIf="isAffiliatedCampaign && isProductFeedAvailable && campaign.campaignStatus==='RUNNING'">
+        </ng-container>
+        <ng-container *ngIf="isAffiliatedCampaign && isProductFeedAvailable && campaign.campaignStatus==='RUNNING'">
             <mat-tab label="{{'Product Feed' | translate}}">
                 <ng-template matTabContent>
                     <ngx-loading [show]="isLoading"></ngx-loading>
@@ -55,8 +54,7 @@
                     </div>
                 </ng-template>
             </mat-tab>
-        </div>
-    </div>
+        </ng-container>
+    </ng-container>
 </mat-tab-group>
 <loader [isLoaderVisible]="isLoading"></loader>
-

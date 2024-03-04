@@ -13,6 +13,7 @@ import {CustomCreativesTabModule} from './custom-creatives-tab/custom-creatives-
 import {ProductFeedTabModule} from './product-feed-tab/product-feed-tab.module';
 import {NgxLoadingModule} from "ngx-loading";
 import {MatTabsModule} from "@angular/material/tabs";
+import {DirectivesModule} from "../../../../../shared/modules/directives.module";
 
 @NgModule({
     imports: [
@@ -25,6 +26,7 @@ import {MatTabsModule} from "@angular/material/tabs";
         ProductFeedTabModule,
         NgxLoadingModule,
         MatTabsModule,
+        DirectivesModule,
     ],
     declarations: [CampaignTabsComponent],
     exports: [CampaignTabsComponent],

@@ -1,7 +1,7 @@
 import { forkJoin } from 'rxjs';
 import { Location } from '@angular/common';
 import {
-  BankAccount,
+  BankAccount, bankAccountDetailsPath,
   BankAccountService,
   bankAccountTypes,
   BaseComponent,
@@ -76,7 +76,7 @@ export class BankAccountFormComponent extends BaseComponent {
       (isBankAccountUpdated: boolean) => {
         this.hideLoader();
         if (isBankAccountUpdated) {
-          this.router.navigate(['/dashboard/account/bank-account']);
+          this.router.navigate([bankAccountDetailsPath]);
         }
       },
       error => {
