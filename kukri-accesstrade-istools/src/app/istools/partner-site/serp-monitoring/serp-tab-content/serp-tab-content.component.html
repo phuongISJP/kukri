@@ -2,11 +2,7 @@
     <div class="panel-heading">
         <span class="">Keyword</span>
     </div>
-    <ngx-skeleton-loader *ngIf="isLoading"
-                         count="6"
-                         [theme]="{ 'border-radius': '0', height: '32px' }"
-    ></ngx-skeleton-loader>
-    <div class="panel-body"  *ngIf="!isLoading">
+    <div class="panel-body">
         <form [formGroup]="keywordForm">
             <div class="row">
                 <div class="col-md-12">
@@ -20,7 +16,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr class="new-row"  *ngIf="isAddnew">
+                            <tr class="new-row" *ngIf="isAddnew">
                                 <td class="keyword-list-column">
                                     <input
                                             class="form-control"
@@ -28,7 +24,8 @@
                                             placeholder="Enter list name"
                                             formControlName="newListName"
                                     />
-                                    <p class="text-danger" *ngIf="newListNameControl.invalid && newListNameControl.touched">
+                                    <p class="text-danger"
+                                       *ngIf="newListNameControl.invalid && newListNameControl.touched">
                                         List name is required
                                     </p>
                                 </td>
@@ -36,32 +33,54 @@
                                     <app-keyword-list
                                             (clickApply)="saveNewKeywordList($event)"
                                             (clickCancel)="cancelNewKeywordList()"
+                                            [keywordFormValid]="newListNameControl.valid"
                                     >
                                     </app-keyword-list>
                                 </td>
                             </tr>
                             <ng-container formArrayName="keywordList">
-                                <tr *ngFor="let keywords of keywordListControl.controls, index as index"
-                                    formGroupName="{{index}}" [@fadeOut]>
-                                    <td class="keyword-list-column" >
-                                        <span id="category-{{index}}">{{ keywords.get('category').value }}</span>
-                                        <input id="category-input-{{index}}" class="form-control hidden" formControlName="category" type="text" placeholder="Enter list name" />
-                                        <p class="text-danger" *ngIf="keywordListControl.at(index).get('category').invalid && keywordListControl.at(index).get('category').touched">
-                                            List name is required
-                                        </p>
-                                    </td>
-                                    <td>
-                                        <app-keyword-list
-                                                [initKeywords]="keywordList[index].keywords"
-                                                [keywordFormValid]="keywordListControl.at(index).valid"
-                                                (clickApply)="saveKeywords($event, index)"
-                                                (clickDelete)="deletedKeywordList($event, index)"
-                                                (clickEdit)="editListName(index)"
-                                                (clickCancel)="cancelEditListName(index)"
-                                        >
-                                        </app-keyword-list>
-                                    </td>
-                                </tr>
+                                <ng-container *ngIf="isLoading">
+                                    <tr *ngFor="let loadingRow of [1,2,3,4,5]">
+                                        <td>
+                                            <ngx-skeleton-loader
+                                                    count="1"
+                                                    [theme]="{ 'border-radius': '0', height: '32px' }"
+                                            ></ngx-skeleton-loader>
+                                        </td>
+                                        <td>
+                                            <ngx-skeleton-loader
+                                                    count="1"
+                                                    [theme]="{ 'border-radius': '0', height: '32px' }"
+                                            ></ngx-skeleton-loader>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                                <ng-container *ngIf="!isLoading">
+                                    <tr *ngFor="let keywords of keywordListControl.controls, index as index"
+                                        formGroupName="{{index}}" [@fadeOut]>
+                                        <td class="keyword-list-column">
+                                            <span id="category-{{index}}">{{ keywords.get('category').value }}</span>
+                                            <input id="category-input-{{index}}" class="form-control hidden"
+                                                   formControlName="category" type="text"
+                                                   placeholder="Enter list name"/>
+                                            <p class="text-danger"
+                                               *ngIf="keywordListControl.at(index).get('category').invalid && keywordListControl.at(index).get('category').touched">
+                                                List name is required
+                                            </p>
+                                        </td>
+                                        <td>
+                                            <app-keyword-list
+                                                    [initKeywords]="keywordList[index].keywords"
+                                                    [keywordFormValid]="keywordListControl.at(index).valid"
+                                                    (clickApply)="saveKeywords($event, index)"
+                                                    (clickDelete)="deletedKeywordList(index)"
+                                                    (clickEdit)="editListName(index)"
+                                                    (clickCancel)="cancelEditListName(index)"
+                                            >
+                                            </app-keyword-list>
+                                        </td>
+                                    </tr>
+                                </ng-container>
                             </ng-container>
                             <tr *ngIf="isNodata">
                                 <td colspan="2">No data available in table</td>
@@ -76,10 +95,29 @@
     <div class="panel-heading">
         <span>Setting</span>
     </div>
-    <div class="panel-body setting-group" >
+    <div class="panel-body setting-group">
+        <alert [isActivated]="saveSettingSuccess" alertClassName="alert-success" [messages]="successMessage"
+               [autoHide]="true"></alert>
         <form [formGroup]="settingForm" (ngSubmit)="saveSetting()">
             <div class="row">
                 <div class="col-md-6 col-sm-12">
+                    <ng-container *ngIf="isLoading">
+                        <div *ngFor="let loadingRow of [1,2,3]" class="row setting-row">
+                            <div class="col-xs-6 col-sm-4 col-md-6 col-lg-4">
+                                <ngx-skeleton-loader
+                                        count="1"
+                                        [theme]="{ 'border-radius': '0', height: '32px' }"
+                                ></ngx-skeleton-loader>
+                            </div>
+                            <div class="col-xs-6 col-sm-8 col-md-6 col-lg-8">
+                                <ngx-skeleton-loader
+                                        count="1"
+                                        [theme]="{ 'border-radius': '0', height: '32px' }"
+                                ></ngx-skeleton-loader>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="!isLoading">
                     <div class="row setting-row">
                         <div class="col-xs-6 col-sm-4 col-md-6 col-lg-4 ">
                             <label>Google search result monitoring</label>
@@ -94,12 +132,12 @@
                         </div>
                         <div class="col-xs-12 col-md-6 col-lg-8">
                             <ng-select [items]="cities"
-                                        bindLabel="name"
-                                        formControlName="city"
-                                        placeholder="Search city by English name"
-                                        [multiple]="false"
-                                        [searchable]="true"
-                                        [clearable]="true"
+                                       bindLabel="name"
+                                       formControlName="city"
+                                       placeholder="Search city by English name"
+                                       [multiple]="false"
+                                       [searchable]="true"
+                                       [clearable]="true"
                             ></ng-select>
                         </div>
                     </div>
@@ -120,9 +158,11 @@
                             <button type="submit" class="btn btn-primary text-center">Save Setting</button>
                         </div>
                     </div>
+                    </ng-container>
                 </div>
             </div>
         </form>
     </div>
 </div>
-<at-popup [popupConfiguration]="confirmDeletePopupConfig" (confirmPopup)="confirmDelete($event)" [isVisible]="isShowConfirmDeletePopup" class=""></at-popup>
+<at-popup [popupConfiguration]="confirmDeletePopupConfig" (confirmPopup)="confirmDelete($event)"
+          [isVisible]="isShowConfirmDeletePopup" class=""></at-popup>

@@ -32,12 +32,13 @@ export class SerpMonitoringComponent implements OnInit {
     ngOnInit() {
         this.isLoading = true;
         this.route.queryParams.subscribe(params => {
-            this.selectedCountryCode = params.countryCode;
+            if (params && params.countryCode) {
+                this.selectedCountryCode = params.countryCode;
+            }
         });
         forkJoin([this.permissionService.isAllCountryDataAccessPermitted(),
-            this.countryService.getStaffCountryCode(),
             this.countryService.getActiveCountries()]).subscribe(
-            ([isAllCountryDataAccessPermitted, countryCode, activeCountries]) => {
+            ([isAllCountryDataAccessPermitted, activeCountries]) => {
                 if (isAllCountryDataAccessPermitted) {
                     this.activeCountries = activeCountries;
                     const indonesiaIndex = this.activeCountries.findIndex(country => country.code === 'ID');
@@ -66,10 +67,5 @@ export class SerpMonitoringComponent implements OnInit {
             queryParams: this.activeCountries[index].code ? {countryCode: this.activeCountries[index].code} : {},
             relativeTo: this.route
         });
-    }
-
-    saveSetting() {
-        this.isSaveSetting = !this.isSaveSetting;
-        this.successMessage = 'The settings have been saved successfully.';
     }
 }

@@ -1,8 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {animate, style, transition, trigger} from '@angular/animations';
-import {reportColumnType} from "../../../../shared";
-import string = reportColumnType.string;
 
 @Component({
     selector: 'app-keyword-list',

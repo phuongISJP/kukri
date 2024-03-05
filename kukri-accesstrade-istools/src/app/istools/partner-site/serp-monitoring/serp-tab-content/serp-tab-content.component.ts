@@ -1,9 +1,10 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {FREQUENCIES, KeywordList, PopupConfiguration, SerpMonitoringService} from '../../../../shared';
-import {ActivatedRoute} from "@angular/router";
-import {animate, style, transition, trigger} from "@angular/animations";
-import {forkJoin} from "rxjs";
+import {ActivatedRoute} from '@angular/router';
+import {animate, style, transition, trigger} from '@angular/animations';
+import {forkJoin} from 'rxjs';
+import * as uuid from 'uuid';
 
 @Component({
     selector: 'app-serp-tab-content',
@@ -21,7 +22,6 @@ import {forkJoin} from "rxjs";
 
 export class SerpTabContentComponent implements OnInit {
     @Input() countryCode: string;
-    @Output() clickSave: EventEmitter<any> = new EventEmitter<any>();
     keywordForm: FormGroup;
     settingForm: FormGroup;
     frequencies = FREQUENCIES;
@@ -32,6 +32,8 @@ export class SerpTabContentComponent implements OnInit {
     isShowConfirmDeletePopup: boolean;
     isLoading: boolean;
     cities: string[] = [];
+    successMessage: string;
+    saveSettingSuccess = false;
 
     constructor(
         private serpMonitoringService: SerpMonitoringService,
@@ -124,22 +126,26 @@ export class SerpTabContentComponent implements OnInit {
         this.newListNameControl.reset();
     }
 
-    saveNewKeywordList($event: any) {
-        this.keywordListControl.insert(0,
-            this.formBuilder.group({
-                id: new FormControl(0),
-                category: this.keywordForm.get('newListName').value,
-                keywords: new FormControl($event),
-            }));
+    saveNewKeywordList($event: string[]) {
+        const payload: KeywordList = {
+            id: uuid.v4(),
+            category: this.newListNameControl.value,
+            keywords: $event
+        };
+        // TODO: call API to save new keyword list, must change logic
+        this.keywordList.unshift(payload);
+        this.keywordListControl.insert(0, this.createKeywordListForm(payload));
         this.isAddnew = false;
     }
 
     editListName(index: number) {
         const inputField = <HTMLInputElement>document.getElementById('category-input-' + index);
         const listName = document.getElementById('category-' + index);
-        inputField.classList.remove('hidden');
-        listName.classList.add('hidden');
-        inputField.value = listName.textContent;
+        if (inputField && listName) {
+            inputField.classList.remove('hidden');
+            listName.classList.add('hidden');
+            inputField.value = listName.textContent;
+        }
     }
 
     saveKeywords($event: any, index: number) {
@@ -154,21 +160,23 @@ export class SerpTabContentComponent implements OnInit {
         this.closeEdit(index);
     }
 
-    deletedKeywordList($event: any, index: number) {
+    deletedKeywordList(index: number) {
         this.setupConfirmDeletePopupConfig(index);
-        // TODO: call API to delete keyword list
     }
 
     saveSetting() {
-        this.clickSave.emit();
+        this.saveSettingSuccess = !this.saveSettingSuccess;
+        this.successMessage = 'Setting saved successfully';
         // TODO: call API to save setting
     }
 
     closeEdit(index: number) {
         const inputField = <HTMLInputElement>document.getElementById('category-input-' + index);
         const listName = document.getElementById('category-' + index);
-        inputField.classList.add('hidden');
-        listName.classList.remove('hidden');
+        if (inputField && listName) {
+            inputField.classList.add('hidden');
+            listName.classList.remove('hidden');
+        }
     }
 
     setupConfirmDeletePopupConfig(index: number) {

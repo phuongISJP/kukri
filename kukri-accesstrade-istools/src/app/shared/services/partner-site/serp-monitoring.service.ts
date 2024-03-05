@@ -2,16 +2,14 @@ import {Injectable} from '@angular/core';
 import {ApiService} from '../common';
 import {KeywordList, KeywordListPayload} from '../../models';
 import {Observable} from 'rxjs';
-import {HttpClient} from '@angular/common/http';
 import {keywordListSG, keywordListID, keywordListMY} from './mock-keyword-list';
-import {citiesOfIndonesia, citiesOfMalaysia, citiesOfSingapore} from "./mock-cities";
+import {citiesOfIndonesia, citiesOfMalaysia, citiesOfSingapore} from './mock-cities';
 
 @Injectable()
 export class SerpMonitoringService {
 
     constructor(
         private apiService: ApiService,
-        private http: HttpClient
     ) {
     }
 

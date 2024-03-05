@@ -10,7 +10,7 @@
                [autoHide]="true"></alert>
         <mat-tab-group (selectedIndexChange)="navigateTo($event)" [selectedIndex]="selectedTabIndex">
             <mat-tab *ngFor="let country of activeCountries" label="{{country.name | uppercase}}">
-                <app-serp-tab-content [countryCode]="country.code" (clickSave)="saveSetting()"></app-serp-tab-content>
+                <app-serp-tab-content [countryCode]="country.code"></app-serp-tab-content>
             </mat-tab>
         </mat-tab-group>
     </div>
