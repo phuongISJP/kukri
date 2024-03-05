@@ -6,7 +6,7 @@ import {BankAccountModule} from './bank-account/bank-account.module';
 import {PublisherAccountModule} from './publisher-account/publisher-account.module';
 import {BaseModule, PipesModule} from '../../shared/modules';
 import {BasePropertyModule} from './sites/base-property/base-property.module';
-import {DirectivesModule} from "../../shared/modules/directives.module";
+import {DirectivesModule} from '../../shared/modules/directives.module';
 
 @NgModule( {
     imports: [
@@ -16,7 +16,7 @@ import {DirectivesModule} from "../../shared/modules/directives.module";
         PublisherAccountModule,
         BasePropertyModule,
         PipesModule,
-        DirectivesModule
+        DirectivesModule,
     ],
     declarations: [AccountSettingsComponent],
     exports: [AccountSettingsComponent]

@@ -25,7 +25,7 @@ import {
     onboardingStatus,
     OnboardingTaskProgress,
     AuthService,
-    EmailCountryCode
+    EmailCountryCode, StepStatus
 } from "../../../app";
 import * as moment from "moment";
 import { MatDialog } from '@angular/material/dialog';
@@ -33,6 +33,7 @@ import {
     Response,
     ResponseOptions,
 } from '@angular/http'
+import {Router} from "@angular/router";
 
 class MockReportService {
     getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
@@ -173,6 +174,10 @@ class MockLocalizationService {
 
 class MockMatDialog { };
 
+class MockRouter {
+    navigate( commands: any[], extras?: any ): void { }
+}
+
 describe( "Test TopComponent: ", () => {
     let underTest: TopComponent;
     const mockReportService = new MockReportService;
@@ -189,6 +194,7 @@ describe( "Test TopComponent: ", () => {
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockMatDialog: MockMatDialog = new MockMatDialog();
+    const mockRouter: MockRouter = new MockRouter();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -205,6 +211,7 @@ describe( "Test TopComponent: ", () => {
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: AuthService, useValue: mockAuthService },
+                { provide: Router, useValue: mockRouter },
                 { provide: MatDialog, useValue: mockMatDialog },
             ]
         });
@@ -212,7 +219,7 @@ describe( "Test TopComponent: ", () => {
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
         SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
-        PublisherAccountService, LocalStorageService, AuthService, MatDialog], (
+        PublisherAccountService, LocalStorageService, AuthService, Router, MatDialog], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -225,12 +232,13 @@ describe( "Test TopComponent: ", () => {
             publisherAccountService: PublisherAccountService,
             localStorageService: LocalStorageService,
             authService: AuthService,
+            router: Router,
             matDialog: MatDialog,
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
                 dateRangePickerService, localizationService, publisherAccountService,
-                localStorageService, authService, matDialog );
+                localStorageService, authService, router, matDialog );
             localStorage.clear();
         }) );
 
@@ -1672,65 +1680,67 @@ describe( "Test TopComponent: ", () => {
         expect( actual ).toEqual( expectedViewedNotificationIds );
     } );
 
-    it( "Method createViewedNotificationIds SHOULD return expected WHEN there is no unviewed popup once notifications", () => {
+    it("Method createViewedNotificationIds SHOULD return expected WHEN there is no unviewed popup once notifications", () => {
         // given
-        underTest.notifications = createNotifications( true );
-        underTest.popUpNotifications = underTest.notifications.filter( notification => notification.style === notificationStyle.popup_onece)
+        underTest.notifications = createNotifications(true);
+        underTest.popUpNotifications = underTest.notifications.filter(notification => notification.style === notificationStyle.popup_onece)
         const expectedViewedNotificationIds = [];
 
         // when
         const actual = underTest.createViewedNotificationIds();
 
         // then
-        expect( actual ).toEqual( expectedViewedNotificationIds );
-    } );
+        expect(actual).toEqual(expectedViewedNotificationIds);
+    });
 
-    it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated",  async(() => {
-            // given
-            spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( of( false ) );
-            spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
-    
-            // when
-            const actual = underTest.checkAccountActivated();
-    
-            // then
-            actual.subscribe(()=>{
-                expect( underTest.isShowEmailVerificationPopup ).toBeTruthy();
-                expect( underTest.setEmailVerificationPopupConfiguration ).toHaveBeenCalled();
-            })
-        }));
-
-    it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
+    it("Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated", async(() => {
         // given
-        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( of( true ) );
-        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+        spyOn(mockPublisherAccountService, "isAccountActivated").and.returnValue(of(false));
+        spyOn(underTest, "setEmailVerificationPopupConfiguration").and.stub();
 
         // when
         const actual = underTest.checkAccountActivated();
 
         // then
-        actual.subscribe(()=>{
-            expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
-            expect( underTest.setEmailVerificationPopupConfiguration ).not.toHaveBeenCalled();
-        })
+        actual.subscribe(() => {
+            expect(underTest.isShowEmailVerificationPopup).toBeTruthy();
+            expect(underTest.setEmailVerificationPopupConfiguration).toHaveBeenCalled();
+        });
+    }));
+
+    it("Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
+        // given
+        spyOn(mockPublisherAccountService, "isAccountActivated").and.returnValue(of(true));
+        spyOn(underTest, "setEmailVerificationPopupConfiguration").and.stub();
+
+        // when
+        const actual = underTest.checkAccountActivated();
+
+        // then
+        actual.subscribe(() => {
+            expect(underTest.isShowEmailVerificationPopup).toBeFalsy();
+            expect(underTest.setEmailVerificationPopupConfiguration).not.toHaveBeenCalled();
+        });
     });
 
-    it( "Method checkOnboardingTaskProgress SHOULD call setOnboardingProgress and checkOnboardingStatus method and set onboardingTaskProgress WHEN called", () => {
+    it("Method checkOnboardingTaskProgress SHOULD call setOnboardingProgress and checkOnboardingStatus method and set onboardingTaskProgress WHEN called", () => {
         // given
         const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
-        spyOn( mockPublisherAccountService, 'getOnboardingTaskProgress' ).and.returnValue(of(onboardingTaskProgress));
-        spyOn( underTest, 'setOnboardingProgress' ).and.stub();
-        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
+        spyOn(mockPublisherAccountService, 'getOnboardingTaskProgress').and.returnValue(of(onboardingTaskProgress));
+        spyOn(underTest, 'setOnboardingProgress').and.stub();
+        spyOn(underTest, 'checkOnboardingStatus').and.stub();
+        spyOn(underTest, 'checkTaskProgress').and.stub();
 
         // when
         const actual = underTest.checkOnboardingTaskProgress();
 
         // then
-        actual.subscribe(()=>{
-            expect( underTest.setOnboardingProgress ).toHaveBeenCalled();
-            expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
-            expect( underTest.onboardingTaskProgress ).toEqual( onboardingTaskProgress );
-        })
+        actual.subscribe(() => {
+            expect(underTest.setOnboardingProgress).toHaveBeenCalled();
+            expect(underTest.checkOnboardingStatus).toHaveBeenCalled();
+            expect(underTest.checkTaskProgress).toHaveBeenCalled();
+            expect(underTest.onboardingTaskProgress).toEqual(onboardingTaskProgress);
+        });
     });
 
     it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
@@ -1796,8 +1806,112 @@ describe( "Test TopComponent: ", () => {
         expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
         expect( underTest.emailCountryCode ).toEqual( new EmailCountryCode(email, countryCode) );
-    })
+    });
 
+    it('Method checkTaskProgress SHOULD set correct data WHEN called and current onboarding step is answered quick questions', () => {
+        // given
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isQuickQuestionsAnswered = false;
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = false;
+        onboardingTaskProgress.isCreativeAccessed = false;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+
+        // when
+        underTest.checkTaskProgress();
+
+        // then
+        expect(underTest.shouldShowStep2Button).toBeTruthy();
+    });
+
+    it('Method checkTaskProgress SHOULD set correct data WHEN called and current onboarding step is applied campaign or affiliated', () => {
+        // given
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        underTest.step2Status = StepStatus.NOT_STARTED;
+        underTest.step3Status = StepStatus.NOT_STARTED;
+        onboardingTaskProgress.isQuickQuestionsAnswered = true;
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = false;
+        onboardingTaskProgress.isCreativeAccessed = false;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+
+        // when
+        underTest.checkTaskProgress();
+
+        // then
+        expect(underTest.shouldShowStep3Button).toBeTruthy();
+        expect(underTest.shouldShowStep2Button).toBeFalsy();
+        expect(underTest.step2Status).toBe(StepStatus.COMPLETED);
+        expect(underTest.step3Status).toBe(StepStatus.TODO);
+    });
+
+    it('Method checkTaskProgress SHOULD set correct data WHEN called and current onboarding step is creative accessed', () => {
+        // given
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        underTest.step3Status = StepStatus.NOT_STARTED;
+        underTest.step4Status = StepStatus.NOT_STARTED;
+        onboardingTaskProgress.isQuickQuestionsAnswered = true;
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = true;
+        onboardingTaskProgress.isCreativeAccessed = false;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+
+        // when
+        underTest.checkTaskProgress();
+
+        // then
+        expect(underTest.shouldShowStep3Button).toBeFalsy();
+        expect(underTest.shouldShowStep4Button).toBeTruthy();
+        expect(underTest.step3Status).toBe(StepStatus.COMPLETED);
+        expect(underTest.step4Status).toBe(StepStatus.TODO);
+    });
+
+    it('Method checkTaskProgress SHOULD set correct data WHEN called and all onboarding steps are completed', () => {
+        // given
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        underTest.step4Status = StepStatus.NOT_STARTED;
+        onboardingTaskProgress.isQuickQuestionsAnswered = true;
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = true;
+        onboardingTaskProgress.isCreativeAccessed = true;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+
+        // when
+        underTest.checkTaskProgress();
+
+        // then
+        expect(underTest.shouldShowStep4Button).toBeFalsy();
+        expect(underTest.step4Status).toBe(StepStatus.COMPLETED);
+    });
+
+    it('Method doStep SHOULD call correct methods WHEN called and step is 2', () => {
+        // given
+        spyOn(underTest, 'showQuickQuestionsTutorial').and.stub();
+
+        // when
+        underTest.doStep(2);
+
+        // then
+        expect(underTest.showQuickQuestionsTutorial).toHaveBeenCalled();
+    });
+
+    it('Method doStep SHOULD call correct methods WHEN called and step is 3', () => {
+        // given
+        spyOn(underTest, 'showApplyCampaignTutorial').and.stub();
+
+        // when
+        underTest.doStep(3);
+
+        // then
+        expect(underTest.showApplyCampaignTutorial).toHaveBeenCalled();
+    });
+
+    it('Method doStep SHOULD call correct methods WHEN called and step is 4', () => {
+        // given
+        spyOn(underTest, 'showGetAffiliateLinkTutorial').and.stub();
+
+        // when
+        underTest.doStep(4);
+
+        // then
+        expect(underTest.showGetAffiliateLinkTutorial).toHaveBeenCalled();
+    });
 });
 
 function createNotification( id: number,

@@ -8,8 +8,8 @@ import { Account } from '../../models';
  
 @Injectable()
 export class PublisherAccountService {
+
     constructor( private apiService: ApiService) { }
-    
     getAccount(): Observable<Account> {
         return this.apiService.getData('/v1/publishers/me/account');
     }

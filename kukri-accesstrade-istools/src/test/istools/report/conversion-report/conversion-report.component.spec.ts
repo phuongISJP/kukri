@@ -415,9 +415,6 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaders['Postback Url'] ).toBe( 'postbackUrl' );
         expect( exportHeaders['Device Type'] ).toBe( 'deviceType' );
         expect( exportHeaders['Publisher Site User ID'] ).toBe( 'pointbackId' );
-        expect( exportHeaders['Click Referer'] ).toBe( 'clickReferer' );
-        expect( exportHeaders['Click URL'] ).toBe( 'clickUrl' );
-        expect( exportHeaders['Click User Agent'] ).toBe( 'clickUserAgent' );
         expect( exportHeaders['AT Bonus'] ).toBe( 'atBonus' );
         expect( exportHeaders['Publisher Bonus'] ).toBe( 'publisherBonus' );
         expect( exportHeaders['Publisher Agent Bonus'] ).toBe( 'publisherAgentBonus' );
@@ -468,13 +465,10 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[37] ).toBe( 'Postback Url' );
         expect( exportHeaderLabels[38] ).toBe( 'Device Type' );
         expect( exportHeaderLabels[39] ).toBe( 'Publisher Site User ID' );
-        expect( exportHeaderLabels[40] ).toBe( 'Click Referer' );
-        expect( exportHeaderLabels[41] ).toBe( 'Click URL' );
-        expect( exportHeaderLabels[42] ).toBe( 'Click User Agent' );
-        expect( exportHeaderLabels[43] ).toBe( 'c1' );
-        expect( exportHeaderLabels[44] ).toBe( '2' );
-        expect( exportHeaderLabels[45] ).toBe( 'c3-1' );
-        expect( exportHeaderLabels[46] ).toBe( 'c3-2' );
+        expect( exportHeaderLabels[40] ).toBe( 'c1' );
+        expect( exportHeaderLabels[41] ).toBe( '2' );
+        expect( exportHeaderLabels[42] ).toBe( 'c3-1' );
+        expect( exportHeaderLabels[43] ).toBe( 'c3-2' );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {

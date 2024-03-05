@@ -102,6 +102,23 @@ export class JwtService {
         }
     }
 
+    generateRequestOptionsWithOtpToken(correlationId: string, otpToken: string): Observable<any> {
+        return from(
+            this.generateCryptoKey( this.secretKey )
+                .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
+                .then(( token: string ) => {
+                    let headerList: HttpHeaders = new HttpHeaders({
+                        'Authorization': 'Bearer ' + token,
+                        'Content-Type': apiRequestHeader.contentType,
+                        'X-ACCESSTRADE-USER-TYPE': 'publisher',
+                        'X-Correlation-ID': correlationId,
+                        'X-Otp-token': otpToken
+                    });
+                    return { headers: headerList, observe: 'response' };
+                })
+        );
+    }
+
     /**
      * Generate a crypto key by a secret key.
      * @param {string} A secret key string.

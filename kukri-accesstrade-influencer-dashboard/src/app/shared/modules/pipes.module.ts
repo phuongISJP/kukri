@@ -12,9 +12,10 @@ import {
     EmptyValToDashPipe,
     ItemNamesPipe,
     CategoryRewardsPipe,
-    SanitizeHtmlPipe
+    SanitizeHtmlPipe,
+    MinuteSecondPipe
 } from '../pipes';
-import { RewardsPipe } from "../pipes";
+import { RewardsPipe } from '../pipes';
 
 @NgModule( {
     declarations: [
@@ -30,7 +31,8 @@ import { RewardsPipe } from "../pipes";
         EmptyValToDashPipe,
         ItemNamesPipe,
         CategoryRewardsPipe,
-        SanitizeHtmlPipe
+        SanitizeHtmlPipe,
+        MinuteSecondPipe
     ],
     exports: [
         ThousandsSeparatorPipe,
@@ -45,7 +47,8 @@ import { RewardsPipe } from "../pipes";
         EmptyValToDashPipe,
         ItemNamesPipe,
         CategoryRewardsPipe,
-        SanitizeHtmlPipe
+        SanitizeHtmlPipe,
+        MinuteSecondPipe
     ]
 })
 
