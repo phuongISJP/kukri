@@ -34,7 +34,7 @@ export class KeywordListComponent implements OnInit {
 
     ngOnInit(): void {
         this.initAddKeywordForm();
-        this.keywords = this.initKeywords;
+        this.keywords = [...this.initKeywords];
         if (this.keywords.length === 0) {
             this.isShowEdit = true;
         }
@@ -47,6 +47,8 @@ export class KeywordListComponent implements OnInit {
     }
 
     showEdit() {
+        // TODO: must check again when integrate API
+        this.keywords = [...this.initKeywords];
         this.isShowEdit = true;
         this.clickEdit.emit();
     }
@@ -73,7 +75,7 @@ export class KeywordListComponent implements OnInit {
     }
 
     undoEdit() {
-        this.keywords = this.initKeywords;
+        this.keywords = [...this.initKeywords];
         this.closeEdit();
     }
 

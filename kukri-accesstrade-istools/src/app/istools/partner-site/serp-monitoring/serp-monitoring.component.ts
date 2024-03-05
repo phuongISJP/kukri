@@ -30,6 +30,7 @@ export class SerpMonitoringComponent implements OnInit {
     }
 
     ngOnInit() {
+        this.isLoading = true;
         this.route.queryParams.subscribe(params => {
             this.selectedCountryCode = params.countryCode;
         });
