@@ -12,13 +12,12 @@
             <form [formGroup]="addKeywordForm" (ngSubmit)="addKeyword()">
                 <textarea formControlName="keyword" placeholder="Enter keyword or paste multiple"
                           class="w100 form-control"></textarea>
-                <button type="submit" [disabled]="addKeywordForm.invalid" class="btn btn-default mt10">Add</button>
             </form>
         </div>
     </div>
     <div class="action-buttons ml10">
         <ng-container *ngIf="isShowEdit">
-            <button type="button" class="btn-apply" (click)="applyEdit()" [disabled]="!keywordFormValid || keywords.length == 0">
+            <button type="button" class="btn-apply" (click)="applyEdit()" [disabled]="!keywordFormValid || (this.keywords.length === 0 && this.addKeywordForm.invalid)">
                 <i class="ion ion-checkmark" aria-hidden="true"></i>
             </button>
             <button type="button" class="btn-undo" (click)="undoEdit()">

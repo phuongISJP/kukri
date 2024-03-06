@@ -74,10 +74,12 @@ export class KeywordListComponent implements OnInit {
 
     undoEdit() {
         this.keywords = [...this.initKeywords];
+        this.addKeywordForm.reset();
         this.closeEdit();
     }
 
     applyEdit() {
+        if (this.addKeywordForm.valid) { this.addKeyword(); }
         this.clickApply.emit(this.keywords);
         this.closeEdit();
     }

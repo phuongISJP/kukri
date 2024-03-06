@@ -66,14 +66,14 @@ export class SerpTabContentComponent implements OnInit {
 
     initForm() {
         this.keywordForm = this.formBuilder.group({
-            newListName: new FormControl(null),
-            newListKeywords: new FormControl(null),
+            newListName: new FormControl(null, Validators.required),
+            newListKeywords: new FormControl(null, Validators.required),
             keywordList: this.formBuilder.array([])
         });
         this.settingForm = this.formBuilder.group({
             settingId: new FormControl(0, Validators.required),
             isMonitoringEnabled: new FormControl(false),
-            city: new FormControl(null),
+            city: new FormControl(null, Validators.required),
             frequency: new FormControl(this.frequencies[0].value),
         });
     }
