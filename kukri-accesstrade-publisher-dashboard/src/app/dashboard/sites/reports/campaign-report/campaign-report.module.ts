@@ -3,15 +3,17 @@ import { FormsModule } from '@angular/forms';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import { CampaignReportComponent } from './campaign-report.component';
 import { SingleAutocompleteModule, BaseModule , DateRangePickerModule, SingleSelectorModule } from '../../../../shared/modules';
+import {DirectivesModule} from "../../../../shared/modules/directives.module";
 
 @NgModule( {
     imports: [
-        BaseModule ,
+        BaseModule,
         FormsModule,
         Ng2GoogleChartsModule,
         SingleAutocompleteModule,
         DateRangePickerModule,
-        SingleSelectorModule
+        SingleSelectorModule,
+        DirectivesModule
     ],
     declarations: [CampaignReportComponent],
     exports: [CampaignReportComponent]

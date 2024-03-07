@@ -74,7 +74,7 @@
         </ul>
       </div>
       <div class="download-btn-container">
-        <button class="btn" type="button" (click)="exportTableToCSV(report, dailyDeviceReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.dailyDeviceReport, needToBeFlattenedReportPropertyName)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+        <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(report, dailyDeviceReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.dailyDeviceReport, needToBeFlattenedReportPropertyName)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="panel-body">

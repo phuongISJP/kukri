@@ -5,7 +5,7 @@ import {Directive, ElementRef, Renderer2, Input, OnChanges} from '@angular/core'
 })
 export class LoadingButtonDirective implements OnChanges {
     @Input() showLoading = false;
-    @Input() spinnerPosition = 'right';
+    @Input() spinnerPosition = 'left';
     @Input() spinnerSize = 'sm';
 
     constructor(private el: ElementRef, private renderer: Renderer2) {

@@ -103,7 +103,7 @@
         </ul>
       </div>
       <div class="download-btn-container">
-        <button class="btn" type="button" (click)="exportTableToCSV(reportForDownloading, dailyReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.dailyReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+        <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(reportForDownloading, dailyReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.dailyReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="col-xs-12 panel-body">
