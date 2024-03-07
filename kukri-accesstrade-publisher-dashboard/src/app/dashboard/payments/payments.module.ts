@@ -1,7 +1,12 @@
 import {NgModule} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {PaymentsComponent} from './payments.component';
-import {BaseModule, DateRangePickerModule, PipesModule, SingleSelectorModule} from '../../shared/modules';
+import {
+    BaseModule,
+    DateRangePickerModule,
+    PipesModule,
+    SingleSelectorModule
+} from '../../shared/modules';
 import {PaymentsService, ThousandsSeparatorPipe} from '../../shared';
 import {InvoiceDetailsModule} from 'src/app/dashboard/payments/invoice-details/invoice-details.module';
 import {InvoiceDetailsComponent} from './invoice-details/invoice-details.component';
@@ -18,7 +23,7 @@ import {DirectivesModule} from '../../shared/modules/directives.module';
         SingleSelectorModule,
         InvoiceDetailsModule,
         ProcessStageDetailsModule,
-        DirectivesModule
+        DirectivesModule,
     ],
     declarations: [PaymentsComponent],
     entryComponents: [

@@ -19,4 +19,3 @@ export * from './at-pagination/at-pagination.component';
 export * from './your-custom-list/your-custom-list.component';
 export * from './affiliation-link-urls';
 export * from './sequence-step-component/sequence-step.component';
-export * from './loading-button/loading-button.component';

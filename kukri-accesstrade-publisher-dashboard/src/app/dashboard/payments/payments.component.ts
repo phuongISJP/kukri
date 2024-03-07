@@ -57,6 +57,7 @@ export class PaymentsComponent implements OnInit {
     paymentProcessSummary: PaymentProcessSummary;
 
     isLoading: boolean;
+    showLoadingBtn: boolean;
     isFailed: boolean;
     fromMonth: string = "";
     toMonth: string = "";
@@ -217,15 +218,15 @@ export class PaymentsComponent implements OnInit {
     }
 
     download(): void {
-        this.isLoading = true;
-        let targetInvoiceNumbers: string[] = this.createTargetInvoiceNumbers();
+        this.showLoadingBtn = true;
+        const targetInvoiceNumbers: string[] = this.createTargetInvoiceNumbers();
         this.paymentsService.downloadInvoice(targetInvoiceNumbers).subscribe(
             result => {
-                this.isLoading = false;
+                this.showLoadingBtn = false;
             },
             error => {
                 this.alertDownloadFailed = !this.alertDownloadFailed;
-                this.isLoading = false;
+                this.showLoadingBtn = false;
                 this.isFailed = true;
             }
         );
