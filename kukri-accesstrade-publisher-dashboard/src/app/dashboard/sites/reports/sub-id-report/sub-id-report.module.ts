@@ -3,6 +3,7 @@ import { FormsModule } from "@angular/forms";
 import { Ng2GoogleChartsModule } from "ng2-google-charts";
 import { BaseModule, DateRangePickerModule, SingleAutocompleteModule, SingleSelectorModule } from "src/app/shared/modules";
 import { SubIdReportComponent } from "./sub-id-report.component";
+import {DirectivesModule} from "../../../../shared/modules/directives.module";
 @NgModule( {
     imports: [
         BaseModule,
@@ -10,7 +11,8 @@ import { SubIdReportComponent } from "./sub-id-report.component";
         Ng2GoogleChartsModule,
         SingleAutocompleteModule,
         SingleSelectorModule,
-        DateRangePickerModule
+        DateRangePickerModule,
+        DirectivesModule
     ],
     declarations: [SubIdReportComponent],
 })
