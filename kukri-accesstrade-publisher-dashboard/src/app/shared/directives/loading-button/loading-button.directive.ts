@@ -21,13 +21,10 @@ export class LoadingButtonDirective implements OnChanges {
             if (this.spinnerPosition === 'left') {
                 this.renderer.insertBefore(button, spinner, button.firstChild);
                 this.renderer.setStyle(spinner, 'margin-right', '0.5rem');
-
             }
             if (this.spinnerPosition === 'right') {
                 this.renderer.appendChild(this.el.nativeElement, spinner);
             }
-
-
         } else {
             this.renderer.setProperty(button, 'disabled', false);
             const spinner = this.el.nativeElement.querySelector('.spinner-border');

@@ -84,6 +84,7 @@ export class PaymentsComponent implements OnInit {
     protected readonly window = window;
     PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION = PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION;
     isMobile: boolean = false;
+    isSearching: boolean = false;
 
     constructor(
         private paymentsService: PaymentsService,
@@ -189,15 +190,15 @@ export class PaymentsComponent implements OnInit {
     }
 
     searchPayments(): void {
-        this.isLoading = true;
+        this.isSearching = true;
         this.isChecked = false;
         this.isDownloadAllow = false;
         this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber.trim()).subscribe(data => {
             this.payments = data;
-            this.isLoading = false;
+            this.isSearching = false;
         },
         error => {
-            this.isLoading = false;
+            this.isSearching = false;
         });
     }
 

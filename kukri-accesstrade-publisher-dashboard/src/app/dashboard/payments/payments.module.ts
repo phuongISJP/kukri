@@ -13,6 +13,7 @@ import {InvoiceDetailsComponent} from './invoice-details/invoice-details.compone
 import {ProcessStageComponent} from './process-stage-details/process-stage-details.component';
 import {ProcessStageDetailsModule} from './process-stage-details/process-stage-details.module';
 import {DirectivesModule} from '../../shared/modules/directives.module';
+import {NgxLoadingModule} from "ngx-loading";
 
 @NgModule( {
     imports: [
@@ -24,6 +25,7 @@ import {DirectivesModule} from '../../shared/modules/directives.module';
         InvoiceDetailsModule,
         ProcessStageDetailsModule,
         DirectivesModule,
+        NgxLoadingModule,
     ],
     declarations: [PaymentsComponent],
     entryComponents: [

@@ -4,6 +4,7 @@ import { Ng2GoogleChartsModule } from "ng2-google-charts";
 import { BaseModule, DateRangePickerModule, SingleAutocompleteModule, SingleSelectorModule } from "src/app/shared/modules";
 import { SubIdReportComponent } from "./sub-id-report.component";
 import {DirectivesModule} from "../../../../shared/modules/directives.module";
+import {NgxLoadingModule} from "ngx-loading";
 @NgModule( {
     imports: [
         BaseModule,
@@ -12,7 +13,8 @@ import {DirectivesModule} from "../../../../shared/modules/directives.module";
         SingleAutocompleteModule,
         SingleSelectorModule,
         DateRangePickerModule,
-        DirectivesModule
+        DirectivesModule,
+        NgxLoadingModule
     ],
     declarations: [SubIdReportComponent],
 })
