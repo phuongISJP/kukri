@@ -1123,6 +1123,20 @@ p .pr5 {
     display: none;
 }
 
+.scrollbar-style {
+    &::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+        background-color: var(--grey-01);
+        border-radius: 5px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        background-color: var(--at-primary);
+    }
+}
+
 @media screen and (max-width: 768px) {
     .mat-tab-label-container {
         width: 582px;

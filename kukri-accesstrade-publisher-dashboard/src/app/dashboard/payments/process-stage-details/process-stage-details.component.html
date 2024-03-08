@@ -24,15 +24,17 @@
 </mat-dialog-content>
 
 <ng-template #tableTmpl let-campaignRewards="campaignRewards">
-    <div class="table-responsive">
+    <table class="table table-striped mb0">
+        <thead>
+        <tr>
+            <th class="text-left">{{"Campaign Name" | translate}}</th>
+            <th class="text-left">{{"Month" | translate}}</th>
+            <th class="text-right">{{"Reward" | translate}}</th>
+        </tr>
+        </thead>
+    </table>
+    <div class="table-content-wrapper">
         <table class="table table-striped mb0">
-            <thead>
-            <tr>
-                <th class="text-left">{{"Campaign Name" | translate}}</th>
-                <th class="text-left">{{"Month" | translate}}</th>
-                <th class="text-right">{{"Reward" | translate}}</th>
-            </tr>
-            </thead>
             <tbody>
             <tr *ngFor="let campaignReward of campaignRewards">
                 <td class="text-left">{{campaignReward.campaignName}}</td>
