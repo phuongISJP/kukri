@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
@@ -43,7 +43,6 @@ const localizationEmailVerificationSupportPageParameterName: string = 'supportPa
 })
 
 export class PaymentsComponent implements OnInit {
-
     payments: Payment[];
     datePipeDateFormat: string = datePipeDateFormat;
     yearMonthPipeFormat: string = yearMonthPipeFormat;
@@ -82,7 +81,7 @@ export class PaymentsComponent implements OnInit {
     emailCountryCode: EmailCountryCode = new EmailCountryCode();
     protected readonly window = window;
     PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION = PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION;
-    isMobile: boolean = false;
+    isMobile = false;
 
     constructor(
         private paymentsService: PaymentsService,
@@ -277,7 +276,14 @@ export class PaymentsComponent implements OnInit {
     }
 
     openProcessStageDetails(paymentProcessSummary: any, type: PaymentProcessType) {
-        const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
+        const mobileConfig = {
+            width: '100%',
+            height: '100%',
+            maxWidth: '100%',
+            maxHeight: '100%',
+            panelClass: 'mobile-dialog-container'
+        };
+        const dialogRef = this.dialog.open(ProcessStageDetailsComponent, this.isMobile ? mobileConfig : {});
         if (type === PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT) {
             dialogRef.componentInstance.paymentInProcess = paymentProcessSummary;
         } else {
