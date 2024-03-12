@@ -5,4 +5,4 @@ export * from './email-template';
 export * from './reports';
 export * from './affiliation';
 export * from './bonus';
-export * from './conversion'
+export * from './partner-site';

@@ -565,6 +565,11 @@ pre.pre-wrapped {
 .cursor-pointer {
   cursor: pointer;
 }
+
+.cursor-text {
+    cursor: text;
+}
+
 .cursor-default {
     cursor: default !important;
 }
@@ -681,6 +686,10 @@ input.disabled-input[disabled] {
     align-items: flex-start !important;
 }
 
+.pt0 {
+    padding-top: 0 !important;
+}
+
 .flex {
     display: flex !important;
 }
@@ -737,3 +746,4 @@ input.disabled-input[disabled] {
 .swal2-actions {
     gap: 4rem;
 }
+
