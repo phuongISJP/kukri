@@ -215,10 +215,12 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         .subscribe(( textLinks: TextLink[] ) => {
             this.textLinks = textLinks;
             this.isVisibleAffiliationLinkUrls = true;
+            this.stopScrollingForBody();
             this.isLoading = false;
         }, error => {
             this.isFailed = true;
             this.isLoading = false;
+            this.enableScrollingForBody();
         });
     }
 
@@ -226,6 +228,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.textLinks = undefined;
         this.quickLink = undefined;
         this.isVisibleAffiliationLinkUrls = false;
+        this.enableScrollingForBody();
     }
 
     @HostListener( 'window:scroll', [] )
@@ -287,5 +290,12 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
                 t.id === campaign.id
             ));
         });
+    }
+
+    private stopScrollingForBody() {
+        document.body.style.overflow = 'hidden';
+    }
+    private enableScrollingForBody() {
+        document.body.style.overflow = '';
     }
 }

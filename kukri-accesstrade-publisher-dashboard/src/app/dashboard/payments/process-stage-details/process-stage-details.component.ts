@@ -30,13 +30,13 @@ export class ProcessStageComponent implements AfterViewInit {
         this.isMobile = window.innerWidth < 768;
         const headerHeight = this.paymentProcessHeader.nativeElement.offsetHeight;
         const deviceHeight = window.innerHeight;
-        this.tableDetailHeight = '50vh'
-            if (this.isMobile) {
-                this.tableDetailHeight = `${deviceHeight - headerHeight - 88}px`;
-                if(this.paymentInProcess){
-                    this.tableDetailHeight = `${deviceHeight - headerHeight - 140}px`;
-                }
+        this.tableDetailHeight = '50vh';
+        if ( this.isMobile ) {
+            this.tableDetailHeight = `${deviceHeight - headerHeight - 88}px`;
+            if ( this.paymentInProcess ) {
+                this.tableDetailHeight = `${deviceHeight - headerHeight - 140}px`;
             }
+        }
     }
 
     @HostListener('window:resize', ['$event'])
