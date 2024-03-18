@@ -5,6 +5,7 @@ import {TranslateModule} from "@ngx-translate/core";
 import {BaseModule, LoaderModule, PipesModule} from "../../../../shared/modules";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {NgxLoadingModule} from 'ngx-loading';
+import {DirectivesModule} from "../../../../shared/modules/directives.module";
 
 @NgModule({
     imports: [
@@ -15,7 +16,8 @@ import {NgxLoadingModule} from 'ngx-loading';
         PipesModule,
         ReactiveFormsModule,
         LoaderModule,
-        NgxLoadingModule
+        NgxLoadingModule,
+        DirectivesModule
     ],
     declarations: [OtpVerificationComponent],
     exports: [OtpVerificationComponent]

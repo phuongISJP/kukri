@@ -8,6 +8,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CreativeLinksModule } from './creative-links.module';
 import { PaginationModule } from "./pagination.module";
 import { NgbPaginationModule } from "@ng-bootstrap/ng-bootstrap";
+import {DirectivesModule} from "./directives.module";
 
 
 @NgModule( {
@@ -19,7 +20,8 @@ import { NgbPaginationModule } from "@ng-bootstrap/ng-bootstrap";
         TranslateModule,
         CreativeLinksModule,
         PaginationModule,
-        NgbPaginationModule
+        NgbPaginationModule,
+        DirectivesModule
     ],
     declarations: [YourCustomListComponent],
     exports: [YourCustomListComponent],
