@@ -416,11 +416,11 @@ export class PaymentsComponent implements OnInit {
     }
 
     private disableScrollingForBody() {
-        document.body.style.overflow = 'hidden';
+        document.body.classList.add('no-scroll');
     }
 
     private enableScrollingForBody() {
-        document.body.style.overflow = '';
+        document.body.classList.remove('no-scroll');
     }
 
 }

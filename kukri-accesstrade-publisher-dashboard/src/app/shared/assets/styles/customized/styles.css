@@ -1512,3 +1512,7 @@ code {
 .smooth-scroll {
     scroll-behavior: smooth;
 }
+
+.no-scroll {
+    overflow: hidden;
+}

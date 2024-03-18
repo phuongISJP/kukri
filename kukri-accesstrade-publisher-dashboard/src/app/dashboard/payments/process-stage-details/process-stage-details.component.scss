@@ -6,19 +6,13 @@
 .table-content-wrapper {
     overflow-x: hidden ;
     overflow-y: auto ;
-    @media screen and (max-width: 768px) {
-        max-height: 100% !important;
-    }
 }
 
 :host {
     ::ng-deep {
         .mat-dialog-content {
             max-height: unset;
-            @media screen and (max-width: 768px) {
-                max-height: 100% !important;
-                overflow: hidden!important;
-            }
+            overflow: hidden!important;
         }
 
         .mat-tab-label-container {

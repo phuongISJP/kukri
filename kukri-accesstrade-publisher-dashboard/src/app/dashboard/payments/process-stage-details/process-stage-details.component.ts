@@ -1,6 +1,14 @@
-import {AfterViewInit, Component, ElementRef, HostListener, ViewChild} from '@angular/core';
-import {PaymentInProcessState, PaymentProcessSummary} from '../../../shared';
+import {
+    AfterViewInit,
+    Component,
+    ElementRef,
+    HostListener,
+    Inject,
+    ViewChild
+} from '@angular/core';
+import { PaymentInProcessState, PaymentProcessSummary } from '../../../shared';
 import * as moment from 'moment';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
     templateUrl: 'process-stage-details.component.html',
@@ -16,7 +24,9 @@ export class ProcessStageComponent implements AfterViewInit {
 
     ngAfterViewInit() {
         if (this.paymentProcessHeader) {
+            setTimeout(() => {
             this.updateHeight();
+            }, 1000);
         }
     }
 

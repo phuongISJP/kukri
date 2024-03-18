@@ -1,3 +1,6 @@
 :host ::ng-deep {
-
+  .mat-dialog-content {
+    overflow: hidden !important;
+    max-height: unset;
+  }
 }

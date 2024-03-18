@@ -12,15 +12,19 @@ import { datePipeMonthFormat, } from '../../../shared';
     templateUrl: 'invoice-details.component.html',
     styleUrls: ['invoice-details.component.scss']
 } )
-export class InvoiceDetailsComponent implements OnInit {
-    @ViewChild('paymentDetailHeader', {static: true}) paymentDetailHeader: ElementRef;
+export class InvoiceDetailsComponent implements AfterViewInit {
+    @ViewChild( 'paymentDetailHeader', { static: false } ) paymentDetailHeader: ElementRef;
     invoiceDetail: InvoiceDetail;
     datePipeMonthFormat: string = datePipeMonthFormat;
     isMobile = false;
     tableDetailHeight: string;
 
-    ngOnInit() {
-        if ( this.paymentDetailHeader ) { this.updateHeight(); }
+    ngAfterViewInit() {
+        if ( this.paymentDetailHeader ) {
+            setTimeout( () => {
+                this.updateHeight();
+            }, 1000 );
+        }
     }
 
     private updateHeight() {
