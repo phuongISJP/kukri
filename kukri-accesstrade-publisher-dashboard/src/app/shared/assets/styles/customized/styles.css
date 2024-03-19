@@ -259,6 +259,7 @@ fieldset[disabled] .btn-primary:hover,
     position: relative;
     z-index: 9999 !important;
 }
+
 .tutorial-tooltip {
     opacity: 1;
     z-index: 9999 !important;
@@ -1511,4 +1512,37 @@ code {
 
 .smooth-scroll {
     scroll-behavior: smooth;
+}
+
+:root {
+    --liner-gradient: linear-gradient(90deg, #ec2d2d, #ef6507, #ffd44c);
+    --liner-gradient-reverse: linear-gradient(90deg, #ffd44c, #ef6507, #ec2d2d);
+}
+
+.layout-upper-relative::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    top: 0;
+    left: 0;
+    border: 3px solid;
+    border-image: var(--liner-gradient) 1;
+    background-size: 400% 400%;
+    animation: borderAnimation 1.5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes borderAnimation {
+    0% {
+        border-image: var(--liner-gradient) 1;
+    }
+
+    50% {
+        border-image: var(--liner-gradient-reverse) 1;
+    }
+
+    100% {
+        border-image:  var(--liner-gradient) 1;
+    }
 }
