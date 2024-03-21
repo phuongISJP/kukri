@@ -50,7 +50,7 @@ export class BaseReportComponent {
 
     isShowDownloadConfirmationPopup: boolean = false;
     isShowDownloadInformationPopup: boolean = false;
-    isSearchingConditionExpanded: boolean;
+    isSearchingConditionExpanded = true;
 
     downloadConfirmationPopupConfiguration = new PopupConfiguration();
     downloadInformationPopupConfiguration = new PopupConfiguration();

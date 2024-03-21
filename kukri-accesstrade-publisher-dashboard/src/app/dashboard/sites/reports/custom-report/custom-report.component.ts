@@ -118,7 +118,6 @@ export class CustomReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new CustomReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {

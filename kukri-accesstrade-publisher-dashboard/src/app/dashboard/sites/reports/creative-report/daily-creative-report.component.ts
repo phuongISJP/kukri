@@ -109,7 +109,6 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyCreativeReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {

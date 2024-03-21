@@ -108,7 +108,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
         let toDate: string = this.momentService.getMonthToday();
         this.conditions = new MonthlyReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
