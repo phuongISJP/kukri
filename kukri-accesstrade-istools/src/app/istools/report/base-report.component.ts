@@ -375,7 +375,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.tableColumnNames );
         this.tableOptions.options['frozenColumns'] = this.tableOption;
         this.currentPageSize = this.tableOptions.options.pageSize;
-    } 
+    }
     
     loadReportItems<R extends Report<M>>( reportDetail: Observable<R>, doNext ): void {
         this.isLoading = true;

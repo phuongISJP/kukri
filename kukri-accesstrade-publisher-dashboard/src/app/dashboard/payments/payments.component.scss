@@ -190,11 +190,16 @@ ul li.sum-amount{
         font-size: 10px;
     }
 
-
     [tooltip][flow^="right"]::after {
         width: 15em!important;
     }
+
     [tooltip][flow^="down"]::after {
         width: 15em!important;
+    }
+
+    .process-stage.inline-process.scrollx-hide-scrollbar {
+        min-height: 150px;
+        padding-top: 2em;
     }
 }

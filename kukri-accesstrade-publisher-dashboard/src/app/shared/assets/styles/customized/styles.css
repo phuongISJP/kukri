@@ -244,9 +244,9 @@ fieldset[disabled] .btn-primary:hover,
     left: 0;
     right: 0;
     margin: auto;
-    width:  40px;
-    height: 40px;
-    background: rgba(220, 220, 230, 0.8);
+    width:  50px;
+    height: 50px;
+    background: rgba(220, 220, 230, 1);
     border-radius: 10px;
     -webkit-border-radius: 10px;
     -moz-border-radius: 10px;
@@ -259,9 +259,9 @@ fieldset[disabled] .btn-primary:hover,
     bottom: 10px;
     left: 10px;
     right: 10px;
-    width: 20px;
-    height: 20px;
-    background: #1aa;
+    width: 30px;
+    height: 30px;
+    background: url('/assets/images/shuriken.svg') no-repeat;
     -webkit-animation: spin 1.5s linear infinite;
     -moz-animation: spin 1.5s linear infinite;
     -ms-animation: spin 1.5s linear infinite;
@@ -1603,4 +1603,8 @@ code {
 
 .dropdown-menu, .ui-select-bootstrap .ui-select-choices {
     border-radius: 10px!important;
+}
+
+.smooth-scroll {
+    scroll-behavior: smooth;
 }

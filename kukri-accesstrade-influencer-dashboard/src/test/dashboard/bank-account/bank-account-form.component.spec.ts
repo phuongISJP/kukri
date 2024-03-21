@@ -6,29 +6,29 @@ import {
     Item
 } from '../../../app';
 import { Router } from '@angular/router';
-import { Location } from '@angular/common';
 import { BankAccountFormComponent } from 'src/app/dashboard/bank-account/bank-account-form/bank-account-form.component';
 
 export class MockLocation {
     back(): void { }
-};
+}
 
 export class MockRouter {
-    navigate(...params : any): void { };
-};
+    navigate(...params: any): void { };
+}
 
 export class MockBankAccountService {
     getBankAccount(): Observable<BankAccount> { return null };
     listBank(): Observable<Item<string>[]>{ return null};
     updateBankAccount(): Observable<boolean> { return null };
-};
+}
 
 describe('BankAccountFormComponent', () => {
     let underTest: BankAccountFormComponent;
     const mockRouter: MockRouter = new MockRouter();
     const mockBankAccountService = new MockBankAccountService();
-    
+
     beforeEach(() => {
+        // @ts-ignore
         TestBed.configureTestingModule({
             providers: [
                 { provide: BankAccountService, useValue: mockBankAccountService },
@@ -36,7 +36,7 @@ describe('BankAccountFormComponent', () => {
            ]
          });
     });
- 
+
     beforeEach( inject( [BankAccountService, Router],
             (bankAccountService: BankAccountService, router: Router) => {
         underTest = new BankAccountFormComponent(bankAccountService, router);
@@ -118,7 +118,7 @@ describe('BankAccountFormComponent', () => {
 
         // then
         expect( underTest.hideLoader ).toHaveBeenCalled();
-        expect( mockRouter.navigate ).toHaveBeenCalledWith([ '/dashboard/account/bank-account' ]);
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([ 'dashboard/account/bank-account' ]);
     });
 
     it( 'Method update SHOULD not navigate to bank account details page and hide loader WHEN update API is not success', () => {
@@ -135,7 +135,7 @@ describe('BankAccountFormComponent', () => {
         // then
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
-   
+
     });
 
     it( 'Method prepareFormData SHOULD return correct formData WHEN called', () => {

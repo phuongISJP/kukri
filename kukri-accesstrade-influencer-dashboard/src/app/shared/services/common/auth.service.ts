@@ -47,6 +47,9 @@ export class AuthService {
         localStorage.removeItem( localStorageName.currentSiteId );
         localStorage.removeItem( localStorageName.sortBy );
         localStorage.removeItem( localStorageName.sortType );
+        localStorage.removeItem( localStorageName.otpToken );
+        localStorage.removeItem( localStorageName.countDownDate );
+        localStorage.removeItem( localStorageName.resendOtpCountDown );
     }
 
     /**

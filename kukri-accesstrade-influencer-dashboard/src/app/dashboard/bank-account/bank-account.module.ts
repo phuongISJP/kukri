@@ -6,6 +6,7 @@ import {BankAccountEditorModule} from './bank-account-editor/bank-account-editor
 import {NewBankAccountModule} from './new-bank-account/new-bank-account.module';
 import {BankAccountDetailsModule} from './bank-account-details/bank-account-details.module';
 import {MaintenanceModule} from './maintenance/maintenance.module';
+import {OtpVerificationModule} from './otp-verification/otp-verification.module';
 
 
 @NgModule( {
@@ -14,7 +15,8 @@ import {MaintenanceModule} from './maintenance/maintenance.module';
         NewBankAccountModule,
         BankAccountEditorModule,
         BankAccountDetailsModule,
-        MaintenanceModule
+        MaintenanceModule,
+        OtpVerificationModule
     ],
     declarations: [BankAccountComponent],
     exports: [BankAccountComponent]

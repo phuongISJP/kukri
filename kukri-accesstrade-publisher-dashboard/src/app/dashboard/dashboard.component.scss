@@ -63,6 +63,17 @@
   display: none;
 }
 
+.scrollable {
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: 90%;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
 @media screen and (max-width: 767px) {
   .nav-overlay {
     display: block;

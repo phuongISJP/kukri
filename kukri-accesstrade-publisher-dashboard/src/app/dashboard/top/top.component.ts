@@ -28,7 +28,7 @@ import {
     ResponseStatusCodes,
     Site,
     SiteService,
-    siteStatus,
+    siteStatus, StepStatus,
     SummaryReportConditions,
     summaryReportDecimalFormat,
     summaryReportPercentageFormat,
@@ -38,6 +38,7 @@ import {
 import {TutorialContainingPageBaseComponent} from "../tutorial-containing-page-base";
 import {MatDialog} from '@angular/material/dialog';
 import {map, switchMap} from 'rxjs/operators';
+import {Router} from "@angular/router";
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -47,7 +48,7 @@ declare let $: any;
 
 @Component({
   templateUrl: 'top.component.html',
-  styleUrls: ['top.component.css']
+  styleUrls: ['top.component.scss']
 })
 
 export class TopComponent extends TutorialContainingPageBaseComponent {
@@ -80,6 +81,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   readonly periodForComparation: number = 1;
   readonly day: any = 'day';
   readonly month: any = 'month';
+  protected readonly stepStatus = StepStatus;
   isShowApplyCampaignTooltip: boolean = true;
   isShowGetAffiliateLinkTooltip: boolean = true;
   onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
@@ -91,6 +93,18 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   isResendActivationLinkSuccess: boolean;
   isBadRequest: boolean;
   emailCountryCode: EmailCountryCode;
+  STEP1: number = 1;
+  STEP2: number = 2;
+  STEP3: number = 3;
+  STEP4: number = 4;
+  step2Status: number = StepStatus.TODO;
+  step3Status: number = StepStatus.NOT_STARTED;
+  step4Status: number = StepStatus.NOT_STARTED;
+  shouldShowStep2Button: boolean = false;
+  shouldShowStep3Button: boolean = false;
+  shouldShowStep4Button: boolean = false;
+  buttonText = 'Try Now';
+
 
   constructor(
     private reportService: ReportService,
@@ -105,6 +119,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private publisherAccountService: PublisherAccountService,
     protected localStorageService: LocalStorageService,
     private authService: AuthService,
+    private router: Router,
     private dialog: MatDialog) {
       super(localStorageService);
   }
@@ -314,6 +329,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
               this.onboardingTaskProgress = res;
               this.setOnboardingProgress();
               this.checkOnboardingStatus();
+              this.checkTaskProgress();
           } ) );
   }
 
@@ -399,6 +415,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       }
   }
 
+  showQuickQuestionsTutorial() {
+      this.router.navigate(['/dashboard/quick-questions/first-question']);
+  };
+
   showApplyCampaignTutorial() {
       if ( this.isShowApplyCampaignTooltip ) {
           this.startApplyCampaignTutorial();
@@ -468,4 +488,35 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           },
       })
   }
+
+    checkTaskProgress() {
+        if ( !this.onboardingTaskProgress.isQuickQuestionsAnswered ) {
+            this.shouldShowStep2Button = true;
+        }
+        if ( this.onboardingTaskProgress.isQuickQuestionsAnswered ) {
+            this.shouldShowStep2Button = false;
+            this.shouldShowStep3Button = true;
+            this.step2Status = StepStatus.COMPLETED;
+            this.step3Status = StepStatus.TODO;
+        }
+        if ( this.onboardingTaskProgress.isCampaignAppliedOrAffiliated ) {
+            this.shouldShowStep3Button = false;
+            this.shouldShowStep4Button = true;
+            this.step3Status = StepStatus.COMPLETED;
+            this.step4Status = StepStatus.TODO;
+        }
+        if ( this.onboardingTaskProgress.isCreativeAccessed ) {
+            this.shouldShowStep4Button = false;
+            this.step4Status = StepStatus.COMPLETED;
+        }
+    }
+
+    doStep(step: number) {
+        switch (step) {
+            case this.STEP2: this.showQuickQuestionsTutorial(); break;
+            case this.STEP3: this.showApplyCampaignTutorial();  break;
+            case this.STEP4: this.showGetAffiliateLinkTutorial(); break;
+            default: break;
+        }
+    }
 }

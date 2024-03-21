@@ -14,4 +14,7 @@ export module localStorageName {
     export const isSingleSignOn: string = 'isSingleSignOn';
     export const apiTimestampKey: string = 'timestampApi';
     export const isReloaded: string = 'isReloaded';
+    export const otpToken: string = 'otpToken';
+    export const resendOtpCountDown: string = 'resendOtpCountDown';
+    export const countDownDate: string = 'countDownDate';
 }

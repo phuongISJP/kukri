@@ -52,3 +52,8 @@
 .caret-toggle::after {
     top: 38% !important;
 }
+
+.dropdown-panel {
+    max-height: calc(100vh /2);
+    overflow-y: auto;
+}

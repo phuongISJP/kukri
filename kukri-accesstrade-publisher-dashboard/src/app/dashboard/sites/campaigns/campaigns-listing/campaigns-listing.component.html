@@ -2,7 +2,7 @@
     <app-campaigns-search #search [tab]="selectedTabName.toLowerCase()" [campaignSearchCondition]="campaignSearchCondition" (isExpanded)="activeCampaignSearch($event)" (allSelector)="updateAllSelector($event)"></app-campaigns-search>
     <div class="col-md-12 mt10">
         <div class="panel remove-border-radius-bottom"  [ngClass]="{'scroll-tabs-to-top': navIsFixed}" #tabMessage *ngIf="!isLoading && !isNotExistingCampaign()">
-            <ul class="campaign-tab" [class.slide-affiliated-tab-to-center-mobile]="needReCentralAffiliatedTab()" ngClass="{{getRightClassBaseOnLocale()}}">
+            <ul class="campaign-tab smooth-scroll" [class.slide-affiliated-tab-to-center-mobile]="needReCentralAffiliatedTab()" ngClass="{{getRightClassBaseOnLocale()}}"  appScrollTab>
 
                 <li *ngFor="let tab of campaignTabs" >
                     <a href="javascript:void(0)"

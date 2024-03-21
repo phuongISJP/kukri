@@ -231,8 +231,8 @@ export const optionalSubIds = [
 ];
 
 export module cancelUpdatePopupConfig {
-    export const title: string = 'Do you want leave this page?';
-    export const message: string = 'Data you have entered will not be saved';
+    export const title: string = 'Do you want to leave this page?';
+    export const message: string = 'Data you have entered may not be saved';
     export const confirmButtonText: string = 'Leave';
     export const cancelButtonText: string = 'Cancel';
 }

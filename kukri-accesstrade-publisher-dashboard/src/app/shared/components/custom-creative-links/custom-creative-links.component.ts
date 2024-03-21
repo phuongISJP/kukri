@@ -45,6 +45,7 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
     fromDate: string;
     toDate: string;
     zoneId: string;
+    tabIndex: number = 0;
     constructor(
         protected creativeService: CreativeService,
         protected googleChartsService: GoogleChartsService,
@@ -66,6 +67,9 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
         this.isMobileView ? this.conditions.limit = 10 : this.conditions.limit = 15;
         this.refreshCustomCreatives( this.campaignId );
+        this.activatedRoute.queryParams.subscribe(params => {
+            this.tabIndex = params['tabIndex'];
+        });
     }
 
     ngOnDestroy() {
@@ -108,10 +112,13 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
                         creativeId: this.createdCustomCreative.id,
                         campaignId: this.campaignId,
                     } );
-                    this.router.navigate( [], {
-                        queryParams: { createdId: this.createdCustomCreative.id },
+                    this.router.navigate([], {
+                        queryParams: {
+                            createdId: this.createdCustomCreative.id,
+                            tabIndex: this.tabIndex
+                        },
                         relativeTo: this.activatedRoute
-                    } );
+                    });
                     this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
                     this.refreshCustomCreatives( this.campaignId );
                     this.isShowingSearch = true;

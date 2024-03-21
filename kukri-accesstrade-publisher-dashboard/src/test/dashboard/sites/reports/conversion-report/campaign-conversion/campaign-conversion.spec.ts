@@ -105,6 +105,7 @@ describe('Test CampaignConversionComponent: ', () => {
 
     it('Method showConversionDetails SHOULD open the ConversionDetailsComponent dialog with correct data', () => {
         const mockCampaignName = 'Sample Campaign';
+        const mockCampaignId = 123;
         const mockConversionReport = createConversion(123);
 
         const mockConversionProducts: ConversionProduct[] = [
@@ -115,7 +116,7 @@ describe('Test CampaignConversionComponent: ', () => {
         spyOn(mockReportService, 'getConversionProducts').and.returnValue(of(mockConversionProducts));
         spyOn(mockDialog, 'open').and.stub();
 
-        underTest.showConversionDetails(mockCampaignName, mockConversionReport);
+        underTest.showConversionDetails(mockCampaignName, mockConversionReport, mockCampaignId);
 
         expect(mockDialog.open).toHaveBeenCalledWith(ConversionDetailsComponent, {
             data: {

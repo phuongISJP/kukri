@@ -15,23 +15,25 @@ import { AffiliatedCampaignsComponent } from './affiliated-campaigns';
 import { RejectedCampaignsComponent } from './rejected-campaigns/rejected-campaigns.component';
 import { PausedCampaignsComponent } from './paused-campaigns';
 import { TerminatedCampaignsComponent } from './terminated-campaigns/terminated-campaigns.component';
+import {DirectivesModule} from "../../../../shared/modules/directives.module";
 
 @NgModule({
   declarations: [
     CampaignsListingComponent, RecommendedCampaignsComponent, AvailableCampaignsComponent,
     AppliedCampaignsComponent, AffiliatedCampaignsComponent, RejectedCampaignsComponent,
     PausedCampaignsComponent, TerminatedCampaignsComponent],
-  imports: [
-    BaseModule,
-    FormsModule,
-    MatExpansionModule,
-    PipesModule,
-    ClipModule,
-    InfiniteScrollModule,
-    SearchCheckboxModule,
-    CampaignsSearchModule,
-    AffiliationLinkUrlsModule
-  ],
+    imports: [
+        BaseModule,
+        FormsModule,
+        MatExpansionModule,
+        PipesModule,
+        ClipModule,
+        InfiniteScrollModule,
+        SearchCheckboxModule,
+        CampaignsSearchModule,
+        AffiliationLinkUrlsModule,
+        DirectivesModule
+    ],
   exports: [CampaignsListingComponent],
   providers: [CampaignService, NgNavigatorShareService]
 })

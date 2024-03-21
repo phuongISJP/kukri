@@ -2213,16 +2213,6 @@ mat-footer-row, mat-header-row, mat-row, td.mat-cell, td.mat-footer-cell, th.mat
     color: rgba(0, 0, 0, .54)
 }
 
-.mat-step-header .mat-step-icon {
-    background-color: rgba(0, 0, 0, .54);
-    color: #fff
-}
-
-.mat-step-header .mat-step-icon-selected, .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit {
-    background-color: var(--at-primary);
-    color: #fff
-}
-
 .mat-step-header .mat-step-icon-state-error {
     background-color: transparent;
     color: #f44336

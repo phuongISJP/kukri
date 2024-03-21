@@ -130,6 +130,7 @@
   "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.": "เว็บไซต์ของคุณอยู่ในขั้นตอนรอการอนุมัติ หากได้รับการอนุมัติแล้ว จะแสดงแคมเปญที่คุณสามารถเข้าร่วมได้ โปรดรอขั้นตอนการอนุมัติเสร็จสิ้น",
   "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.": "เว็บไซต์ของคุณไม่ได้รับการอนุมัติ โปรดตรวจสอบข้อมูลให้ถูกต้อง และทำการลงทะเบียนใหม่อีกครั้ง",
   "Inform": "ข้อมูล",
+  "Try Now": "เริ่มเลย",
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "การตั้งค่าบัญชี",
@@ -148,7 +149,6 @@
   "Your Bank Name": "ชื่อธนาคาร",
   "SWIFT/BIC Code": "รหัส SWIFT/BIC",
   "Currency": "สกุลเงิน",
-
   "Verify OTP": "Verify OTP",
   "The OTP has expired. Please try again": "OTP หมดอายุแล้ว กรุณาลองอีกครั้ง",
   "Account Verification": "การยืนยันบัญชี",
@@ -164,6 +164,13 @@
   "A new OTP has been sent.": "ส่งรหัส OTP ใหม่แล้ว",
   "OTP from ACCESSTRADE": "OTP จาก ACCESSTRADE",
   "It will expire in 5 minutes.Don’t share it with anyone.": "จะหมดอายุใน 5 นาที อย่าแชร์ให้ใคร",
+  "Branch Address" : "ที่อยู่สาขา",
+  "Branch Zip Code" : "รหัสไปรษณีย์สาขา",
+  "Do you want to leave this page?": "คุณต้องการออกจากหน้านี้ใช่หรือไม่?",
+  "Data you have entered may not be saved" : "ข้อมูลของคุณยังไม่ได้ถูกบันทึก",
+  "Profile is updated successfully" : "อัพเดทโปรไฟล์เรียบร้อย",
+  "Bank account is updated successfully" : "อัพเดทโปรไฟล์เรียบร้อย",
+  "Account number (or IBAN)": "เลขบัญชี (หรือ IBAN)",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "การอัพเดทบัญชีธนาคารล้มเหลว",
@@ -201,9 +208,7 @@
   "Update": "อัพเดท",
   "Bank Passbook Photo": "รูปสมุดบัญชีเงินฝากธนาคาร",
   "Identity Card Photo": "รูปบัตรประชาชน",
-  "Do you want leave this page?": "Do you want leave this page?",
-  "Data you entered will be not saved": "Data you entered will be not saved",
-  "Leave": "Leave",
+  "Leave": "ออกจากหน้านี้",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "เปลี่ยนรหัสผ่าน",

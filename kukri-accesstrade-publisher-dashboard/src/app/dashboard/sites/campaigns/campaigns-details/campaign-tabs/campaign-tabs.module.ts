@@ -1,19 +1,19 @@
-import { NgModule } from '@angular/core';
-import { MatTabsModule } from '@angular/material/tabs';
-
-import { CampaignTabsComponent } from './campaign-tabs.component';
-import { BaseModule, PipesModule } from '../../../../../shared/modules';
-import { DetailsTabComponent } from './details-tab/details-tab.component';
-import { AffiliateLinkTabComponent } from './affiliate-link-tab/affiliate-link-tab.component';
-import { CreativesTabComponent } from './creatives-tab/creatives-tab.component';
-import { CustomCreativesTabComponent } from './custom-creatives-tab/custom-creatives-tab.component';
-import { ProductFeedTabComponent } from './product-feed-tab/product-feed-tab.component';
-import { DetailsTabModule } from './details-tab/details-tab.module';
-import { AffiliateLinkTabModule } from './affiliate-link-tab/affiliate-link-tab.module';
-import { CreativesTabModule } from './creatives-tab/creatives-tab.module';
-import { CustomCreativesTabModule } from './custom-creatives-tab/custom-creatives-tab.module';
-import { ProductFeedTabModule } from './product-feed-tab/product-feed-tab.module';
-import { NgxLoadingModule } from "ngx-loading";
+import {NgModule} from '@angular/core';
+import {CampaignTabsComponent} from './campaign-tabs.component';
+import {BaseModule, PipesModule} from '../../../../../shared/modules';
+import {DetailsTabComponent} from './details-tab';
+import {AffiliateLinkTabComponent} from './affiliate-link-tab';
+import {CreativesTabComponent} from './creatives-tab';
+import {CustomCreativesTabComponent} from './custom-creatives-tab';
+import {ProductFeedTabComponent} from './product-feed-tab';
+import {DetailsTabModule} from './details-tab/details-tab.module';
+import {AffiliateLinkTabModule} from './affiliate-link-tab/affiliate-link-tab.module';
+import {CreativesTabModule} from './creatives-tab/creatives-tab.module';
+import {CustomCreativesTabModule} from './custom-creatives-tab/custom-creatives-tab.module';
+import {ProductFeedTabModule} from './product-feed-tab/product-feed-tab.module';
+import {NgxLoadingModule} from "ngx-loading";
+import {MatTabsModule} from "@angular/material/tabs";
+import {DirectivesModule} from "../../../../../shared/modules/directives.module";
 
 @NgModule({
     imports: [
@@ -22,13 +22,14 @@ import { NgxLoadingModule } from "ngx-loading";
         CreativesTabModule,
         CustomCreativesTabModule,
         DetailsTabModule,
-        MatTabsModule,
         PipesModule,
         ProductFeedTabModule,
-        NgxLoadingModule
+        NgxLoadingModule,
+        MatTabsModule,
+        DirectivesModule,
     ],
     declarations: [CampaignTabsComponent],
-    exports: [CampaignTabsComponent, MatTabsModule],
+    exports: [CampaignTabsComponent],
     entryComponents: [
         AffiliateLinkTabComponent,
         CreativesTabComponent,
@@ -38,4 +39,5 @@ import { NgxLoadingModule } from "ngx-loading";
     ]
 })
 
-export class CampaignTabsModule { }
+export class CampaignTabsModule {
+}

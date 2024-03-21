@@ -97,3 +97,9 @@ export const INPUT_MAX_URL = 100;
 
 export const commaSeparator = ',';
 export const DEFAULT_IMAGE: string = '../../assets/images/default-img.svg';
+
+export enum StepStatus {
+    COMPLETED = 1,
+    TODO = 2,
+    NOT_STARTED = 3,
+}

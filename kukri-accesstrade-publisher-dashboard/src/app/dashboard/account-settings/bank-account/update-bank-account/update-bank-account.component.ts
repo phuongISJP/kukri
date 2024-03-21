@@ -31,7 +31,7 @@ import {OtpGuard} from '../../../../shared/guards/otp.guard';
 export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivate{
     @ViewChild( 'editBankAccountForm', {static: true} ) editBankAccountForm: NgForm;
     env = env;
-    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? this.localizationService.localize( 'Account number' ) : this.localizationService.localize( 'Account number (or IBAN)' );
+    readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? 'Account Number' : 'Account number (or IBAN)';
     protected readonly BankAccount = BankAccount;
     bankAccount: BankAccount = new BankAccount();
 
@@ -229,7 +229,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     showSuccessAlert() {
-        this.alertService.showSuccessSimple(this.localizationService.localize('Bank account updated successfully'));
+        this.alertService.showSuccessSimple(this.localizationService.localize('Bank account is updated successfully'));
     }
 
     setTargetUrl() {

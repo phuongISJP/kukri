@@ -5,7 +5,7 @@ import {
     CountryService,
     MomentService,
     DateRangePickerService,
-    IndividualAccount, CorporateAccount, LocalizationService
+    IndividualAccount, CorporateAccount, LocalizationService, AlertsService
 } from '../../../../../app';
 import { Observable } from 'rxjs';
 import {
@@ -41,6 +41,7 @@ describe( 'UpdateAccountDetailsComponent Test', () => {
     const mockRouter = new MockRouter();
     const mockDateRangePickerService = new MockDateRangePickerService();
     const mockLocalizationService = jasmine.createSpyObj( 'LocalizationService', ['translate'] );
+    const mockAlertsService = jasmine.createSpyObj( 'AlertsService', ['showSuccessSimple'] );
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -50,16 +51,17 @@ describe( 'UpdateAccountDetailsComponent Test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: AlertsService, useValue: mockAlertsService}
             ]
         } );
     } );
 
-    beforeEach( inject( [Router, PublisherAccountService, CountryService, MomentService, DateRangePickerService, LocalizationService],
+    beforeEach( inject( [Router, PublisherAccountService, CountryService, MomentService, DateRangePickerService, LocalizationService, AlertsService],
         ( router: Router, publisherAccountService: PublisherAccountService, countryService: CountryService,
-          momentService: MomentService, dateRangePickerService: DateRangePickerService,  localizationService: LocalizationService,) => {
+          momentService: MomentService, dateRangePickerService: DateRangePickerService,  localizationService: LocalizationService, alertsService: AlertsService) => {
             underTest = new UpdateAccountDetailsComponent( router, publisherAccountService, countryService,
-                momentService, dateRangePickerService, localizationService );
+                momentService, dateRangePickerService, localizationService, alertsService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set individual account data WHEN publisher account type is Individual', () => {

@@ -37,7 +37,7 @@
                                 <span class="at-tooltip" atTooltip="{{minimumPaymentTooltip | translate : {
                                    minimumInternalPayment : paymentMinimumAmount | thousandsSeparator,
                                    minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}"
-                                      tooltipPlacement="{{window.innerWidth < 768 ? 'up': 'left'}}">
+                                      tooltipPlacement="{{isMobile ? 'down' : 'left'}}">
                                     <i class="question-mark"></i>
                                     </span>
                             </span>
@@ -211,7 +211,7 @@
                                placeholder="{{'Invoice Number' | translate}}">
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-primary w100-xs search-button right" type="button"
+                        <button  class="btn btn-primary w100-xs search-button right" type="button"
                                 (click)="searchPayments()">{{ "Show Report" | translate }}
                         </button>
                     </div>
@@ -220,66 +220,71 @@
         </div>
         <div class="panel-body">
             <div>
-                <button class="csv-download-button btn-sm" [disabled]="!isDownloadAllow" (click)="download()"><i
-                        class="fa fa-download" aria-hidden="true"></i> {{ "Download" | translate }}
+                <button [showLoading]="showLoadingBtn" class="csv-download-button btn-sm" [disabled]="!isDownloadAllow" (click)="download()">
+                    <i *ngIf="!showLoadingBtn" class="fa fa-download" aria-hidden="true"></i> {{ "Download" | translate }}
                 </button>
             </div>
             <br/>
-            <div class="scrollx-hide-scrollbar">
-                <table class="table table-striped" style="white-space: nowrap;">
-                    <thead>
-                    <tr>
-                        <th class="text-center">
-                            <div class="ui-checkbox ui-checkbox-success">
-                                <label class="ui-checkbox-inline">
-                                    <input [checked]="isChecked" [disabled]="payments?.length == 0" type="checkbox"
-                                           (change)="checkUncheckAll($event)">
-                                    <span></span>
-                                </label>
-                            </div>
-                        </th>
-                        <th class="text-left">{{ "Invoice Number" | translate }}</th>
-                        <th class="text-right">{{ "Approved Month" | translate }}</th>
-                        <th class="text-right">{{ "Reward Approved" | translate }}</th>
-                        <th class="text-right">{{ "VAT" | translate }}</th>
-                        <th class="text-right">{{ "WHT" | translate }}</th>
-                        <th class="text-right">{{ "Paid Amount" | translate }}</th>
-                        <th class="text-right">{{ "Paid Date" | translate }}</th>
-                        <th class="text-right">{{ "Conversion" | translate }}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr *ngFor="let payment of payments">
-                        <td class="text-center">
-                            <div class="ui-checkbox ui-checkbox-success">
-                                <label class="ui-checkbox-inline">
-                                    <input type="checkbox" [checked]="payment.isCheck"
-                                           (click)="toggleCheckItem(payment.invoiceNumber, $event)">
-                                    <span></span>
-                                </label>
-                            </div>
-                        </td>
-                        <td align="left"><a href="javascript:void(0);"
-                                            (click)="showPopupInvoiceDetails(payment.invoiceNumber)">{{ payment.invoiceNumber }}</a>
-                        </td>
-                        <td align="right">{{ payment.rewardApprovedMonthPeriod | yearMonthPeriod: yearMonthPipeFormat }}</td>
-                        <td align="right">{{ payment.totalAmount | thousandsSeparator }}</td>
-                        <td align="right">{{ payment.vat | thousandsSeparator }}</td>
-                        <td align="right">{{ payment.wht | thousandsSeparator }}</td>
-                        <td align="right">{{ payment.paidAmount | thousandsSeparator }}</td>
-                        <td align="right">{{ payment.paymentDate | date: datePipeDateFormat }}</td>
-                        <td align="right"><a [routerLink]="['/dashboard/sites/reports/conversion']"
-                                             [queryParams]="{invoiceId: payment.invoiceNumber}"
-                                             target="_blank">{{ "View report" | translate }} <i
-                                class="fa fa-external-link"></i></a></td>
-                    </tr>
-                    </tbody>
-                    <tbody *ngIf="payments?.length == 0">
-                    <tr>
-                        <td colspan="7">{{ "No payment data is available for this period." | translate }}</td>
-                    </tr>
-                    </tbody>
-                </table>
+            <ng-container *ngIf="!isSearching">
+                <div class="scrollx-hide-scrollbar">
+                    <table class="table table-striped" style="white-space: nowrap;">
+                        <thead>
+                        <tr>
+                            <th class="text-center">
+                                <div class="ui-checkbox ui-checkbox-success">
+                                    <label class="ui-checkbox-inline">
+                                        <input [checked]="isChecked" [disabled]="payments?.length == 0" type="checkbox"
+                                               (change)="checkUncheckAll($event)">
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </th>
+                            <th class="text-left">{{ "Invoice Number" | translate }}</th>
+                            <th class="text-right">{{ "Approved Month" | translate }}</th>
+                            <th class="text-right">{{ "Reward Approved" | translate }}</th>
+                            <th class="text-right">{{ "VAT" | translate }}</th>
+                            <th class="text-right">{{ "WHT" | translate }}</th>
+                            <th class="text-right">{{ "Paid Amount" | translate }}</th>
+                            <th class="text-right">{{ "Paid Date" | translate }}</th>
+                            <th class="text-right">{{ "Conversion" | translate }}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let payment of payments">
+                            <td class="text-center">
+                                <div class="ui-checkbox ui-checkbox-success">
+                                    <label class="ui-checkbox-inline">
+                                        <input type="checkbox" [checked]="payment.isCheck"
+                                               (click)="toggleCheckItem(payment.invoiceNumber, $event)">
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td align="left"><a href="javascript:void(0);"
+                                                (click)="showPopupInvoiceDetails(payment.invoiceNumber)">{{ payment.invoiceNumber }}</a>
+                            </td>
+                            <td align="right">{{ payment.rewardApprovedMonthPeriod | yearMonthPeriod: yearMonthPipeFormat }}</td>
+                            <td align="right">{{ payment.totalAmount | thousandsSeparator }}</td>
+                            <td align="right">{{ payment.vat | thousandsSeparator }}</td>
+                            <td align="right">{{ payment.wht | thousandsSeparator }}</td>
+                            <td align="right">{{ payment.paidAmount | thousandsSeparator }}</td>
+                            <td align="right">{{ payment.paymentDate | date: datePipeDateFormat }}</td>
+                            <td align="right"><a [routerLink]="['/dashboard/sites/reports/conversion']"
+                                                 [queryParams]="{invoiceId: payment.invoiceNumber}"
+                                                 target="_blank">{{ "View report" | translate }} <i
+                                    class="fa fa-external-link"></i></a></td>
+                        </tr>
+                        </tbody>
+                        <tbody *ngIf="payments?.length == 0">
+                        <tr>
+                            <td colspan="7">{{ "No payment data is available for this period." | translate }}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </ng-container>
+            <div class="loading" *ngIf="isSearching">
+                <ngx-loading [show]="true"></ngx-loading>
             </div>
         </div>
     </div>
