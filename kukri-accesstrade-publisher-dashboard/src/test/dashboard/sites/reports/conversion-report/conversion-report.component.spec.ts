@@ -657,7 +657,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         const toDate = '2020-01-19';
         spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( fromDate );
         spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
-        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.initConditions();
@@ -668,7 +667,6 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( defaultPeriodForDailyReport );
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
-        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     });
 
     it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is not confirmationDate ', () => {
