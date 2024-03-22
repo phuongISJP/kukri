@@ -26,7 +26,7 @@
                                     />
                                     <p class="text-danger"
                                        *ngIf="newListNameControl.invalid && newListNameControl.touched">
-                                        List name is required
+                                        {{LIST_NAME_IS_REQUIRED}}
                                     </p>
                                 </td>
                                 <td>
@@ -65,7 +65,7 @@
                                                    placeholder="Enter list name"/>
                                             <p class="text-danger"
                                                *ngIf="keywordListControl.at(index).get('category').invalid && keywordListControl.at(index).get('category').touched">
-                                                List name is required
+                                                {{LIST_NAME_IS_REQUIRED}}
                                             </p>
                                         </td>
                                         <td>
@@ -96,8 +96,6 @@
         <span>Setting</span>
     </div>
     <div class="panel-body setting-group">
-        <alert [isActivated]="saveSettingSuccess" alertClassName="alert-success" [messages]="successMessage"
-               [autoHide]="true"></alert>
         <form [formGroup]="settingForm" (ngSubmit)="saveSetting()">
             <div class="row">
                 <div class="col-md-6 col-sm-12">
@@ -155,7 +153,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12 flex justify-content-center">
-                            <button type="submit" class="btn btn-primary text-center" [disabled]="settingForm.invalid">Save Setting</button>
+                            <button type="submit" class="btn btn-primary text-center" [disabled]="settingForm.invalid || !settingForm.dirty">Save Setting</button>
                         </div>
                     </div>
                     </ng-container>

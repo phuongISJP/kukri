@@ -30,3 +30,4 @@ export * from './creative.service';
 export * from './product-feed-synchronization.service';
 export * from './world-city-details.service';
 export * from './http-cancel.service';
+export * from './alerts.service';

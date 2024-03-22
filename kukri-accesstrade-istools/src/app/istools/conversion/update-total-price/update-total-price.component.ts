@@ -67,7 +67,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
 
   showError(msg: string) {
     this.toaster.show(msg, "", {
-      timeOut: 30000,
+      timeOut: 3000,
       positionClass: "toast-top-center",
       toastClass: 'global-toast-error',
     });
@@ -75,7 +75,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
 
   showSuccess(msg: string) {
     this.toaster.show(msg, "", {
-      timeOut: 30000,
+      timeOut: 3000,
       positionClass: "toast-top-center",
       toastClass: 'global-toast-success',
     });

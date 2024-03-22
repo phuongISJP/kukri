@@ -17,7 +17,6 @@ export class SerpMonitoringComponent implements OnInit {
     activeCountries: Country[] = [];
     tabContent = '';
     selectedTabIndex = 0;
-    isSaveSetting: boolean;
     successMessage = '';
     errorMessage = '';
 
@@ -41,7 +40,7 @@ export class SerpMonitoringComponent implements OnInit {
             ([isAllCountryDataAccessPermitted, activeCountries]) => {
                 if (isAllCountryDataAccessPermitted) {
                     this.activeCountries = activeCountries;
-                    const indonesiaIndex = this.activeCountries.findIndex(country => country.code === 'ID');
+                    const indonesiaIndex = this.activeCountries.findIndex(country => country.code === 'ID' );
                     if (indonesiaIndex !== -1) {
                         this.activeCountries.push(this.activeCountries.splice(indonesiaIndex, 1)[0]);
                     }

@@ -45,7 +45,6 @@ export class KeywordListComponent implements OnInit {
     }
 
     showEdit() {
-        // TODO: must check again when integrate API
         this.keywords = [...this.initKeywords];
         this.isShowEdit = true;
         this.clickEdit.emit();

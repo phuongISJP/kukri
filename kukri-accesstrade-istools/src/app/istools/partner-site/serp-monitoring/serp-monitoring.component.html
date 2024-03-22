@@ -6,8 +6,6 @@
         </div>
     </div>
     <div class="panel-body pt0">
-        <alert [alertClassName]="'alert-success'" [isActivated]="isSaveSetting" messages="{{successMessage}}"
-               [autoHide]="true"></alert>
         <mat-tab-group (selectedIndexChange)="navigateTo($event)" [selectedIndex]="selectedTabIndex">
             <mat-tab *ngFor="let country of activeCountries" label="{{country.name | uppercase}}">
                 <app-serp-tab-content [countryCode]="country.code"></app-serp-tab-content>
