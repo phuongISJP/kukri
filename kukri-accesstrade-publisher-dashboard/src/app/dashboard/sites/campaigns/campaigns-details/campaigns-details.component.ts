@@ -29,6 +29,7 @@ import {
 import {TutorialContainingPageBaseComponent} from '../../../tutorial-containing-page-base';
 import {NgNavigatorShareService} from 'ng-navigator-share';
 import {forkJoin} from 'rxjs/observable/forkJoin';
+
 @Component({
     selector: 'app-campaigns-details',
     templateUrl: './campaigns-details.component.html',
@@ -75,7 +76,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     isVisibleConfirmPopup = false;
 
     similarCategory: string;
-    similarCategoryValue;
+    similarCategoryValue: string;
     campaigns: Campaign[] = [];
     similarCategoryCampaigns: Campaign[] = [];
 

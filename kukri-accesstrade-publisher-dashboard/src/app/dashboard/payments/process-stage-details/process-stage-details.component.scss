@@ -1,4 +1,21 @@
 .payment-detail-content {
     overflow-x: hidden ;
+}
+
+.table-content-wrapper {
+    overflow-x: hidden ;
     overflow-y: auto ;
+    max-height: 50vh;
+}
+
+:host {
+    ::ng-deep {
+        .mat-dialog-content {
+            max-height: unset;
+        }
+
+        .mat-tab-label-container {
+            max-width: 100%;
+        }
+    }
 }

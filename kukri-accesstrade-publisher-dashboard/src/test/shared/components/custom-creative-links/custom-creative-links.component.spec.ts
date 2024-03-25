@@ -107,6 +107,7 @@ class MockRouter {
 }
 
 class MockActivatedRoute {
+    queryParams: Observable<any> = Observable.of( {} );
 }
 
 describe( 'CustomCreativeLinksComponent Test', () => {
@@ -186,6 +187,7 @@ describe( 'CustomCreativeLinksComponent Test', () => {
         const conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition( 1, 15 );
         underTest.conditions = conditions;
         underTest.isMobileView = false;
+        underTest.tabIndex = 0;
         spyOn( underTest, 'initConditions' ).and.stub();
         spyOn( underTest, 'getIdFromStorage' ).and.stub();
         spyOn( underTest, 'refreshCustomCreatives' ).and.stub();
@@ -193,6 +195,7 @@ describe( 'CustomCreativeLinksComponent Test', () => {
         spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( false );
         const htmlElement: HTMLElement = document.createElement( 'new-creative' );
         spyOn( document, 'getElementById' ).and.returnValue( htmlElement );
+        spyOn(mockActivatedRoute.queryParams, 'subscribe').and.callFake((callback: Function) => callback({tabIndex: 3}));
 
         // when
         underTest.ngOnInit();
@@ -200,6 +203,8 @@ describe( 'CustomCreativeLinksComponent Test', () => {
         // then
         Assert.assertSame( underTest.siteId, siteId );
         Assert.assertSame( underTest.conditions, conditions );
+        expect( mockActivatedRoute.queryParams.subscribe ).toHaveBeenCalled();
+        expect( underTest.tabIndex ).toEqual( 3 );
         expect( underTest.initConditions ).toHaveBeenCalled();
         expect( underTest.getIdFromStorage ).toHaveBeenCalled();
         expect( underTest.refreshCustomCreatives ).toHaveBeenCalled();

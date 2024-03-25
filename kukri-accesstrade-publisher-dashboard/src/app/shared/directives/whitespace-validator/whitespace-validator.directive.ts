@@ -12,7 +12,6 @@ import {AbstractControl, NG_VALIDATORS, Validator, ValidatorFn} from '@angular/f
     ]
 })
 export class WhitespaceValidatorDirective implements Validator{
-    whitespaceRegex = /^\s*$/;
     validate(control: AbstractControl): { [key: string]: any } | null {
         const validator = this.customValidator();
         return validator(control);
@@ -20,8 +19,11 @@ export class WhitespaceValidatorDirective implements Validator{
 
     customValidator(): ValidatorFn {
         return (control: AbstractControl): { [key: string]: any } | null => {
-            let value = control.value;
-            const isAllowed = value && value.trim().length > 0;
+            const value = control.value;
+            if (value === null || value === '') {
+                return null;
+            }
+            const isAllowed = /\S/.test(value);
             return isAllowed ? null : { whitespaceValidator: true };
         };
     }

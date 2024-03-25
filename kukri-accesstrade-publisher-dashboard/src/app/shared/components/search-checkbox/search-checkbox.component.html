@@ -6,7 +6,7 @@
            [readonly]="true"
            (click)="checkDropdownMenuSize()">
   </div>
-  <ul class="ui-select-choices ui-select-choices-content dropdown-menu scrollbar-style" role="menu" (click)="stopPropagation($event)">
+  <ul class="ui-select-choices ui-select-choices-content dropdown-menu dropdown-panel scrollbar-style" role="menu" (click)="stopPropagation($event)">
     <div class="search-box-outline" [hidden]="isHiddenSearchBox">
       <input type="text" placeholder="Search" class="search-box border-radius-20" [(ngModel)]="keyword" (keyup)="search($event)" />
     </div>

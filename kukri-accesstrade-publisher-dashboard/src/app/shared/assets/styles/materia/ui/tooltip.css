@@ -52,7 +52,7 @@
   background: #333;
   color: #fff;
   white-space: pre-line;
-  z-index: 1000;
+  z-index: 9999;
 }
 
 [tooltip]:hover::before,

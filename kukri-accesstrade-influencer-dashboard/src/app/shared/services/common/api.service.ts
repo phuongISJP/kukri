@@ -278,6 +278,42 @@ export class ApiService {
             );
     }
 
+    getDataWithOtpToken( path: string, otpToken: string ): Observable<any> {
+        const correlationId = uuid.v4();
+        return this.jwtService.generateRequestOptionsWithOtpToken(correlationId, otpToken).pipe(
+            mergeMap( ( requestOptions: any ) => {
+                return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
+                    map( this.extractBody ),
+                    catchError( response => this.handleError( response, correlationId ) )
+                );
+            } )
+        )
+    }
+
+    putFormDataWithOtpToken( path: string, formData: FormData, otpToken: string ): Observable<any> {
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateAuthorizationHeader(correlationId).pipe(
+            mergeMap( ( headerList: HttpHeaders ) => {
+                return this.http.put<any>( this.getBaseApiUrl() + path, formData, this.generateRequestHeaderWithOtpToken( headerList, otpToken ) ).pipe(
+                    map( this.extractResult ),
+                    catchError( response => this.handleError( response, correlationId ) )
+                );
+            } )
+        );
+    }
+
+    getOTP( path: string ): Observable<any> {
+        const correlationId = uuid.v4();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
+            mergeMap( ( requestOptions: any ) => {
+                return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
+                    map( this.extractResult ),
+                    catchError( response => this.handleError( response, correlationId ) )
+                );
+            } )
+        )
+    }
+
     /**
      * Made public for testing.
      */
@@ -343,5 +379,10 @@ export class ApiService {
 
     private getCorrelationId(): string {
         return uuid.v4();
+    }
+
+    private generateRequestHeaderWithOtpToken( headerList: HttpHeaders , otpToken: string ): any {
+        let headers: HttpHeaders = headerList.append('X-Otp-token', otpToken);
+        return { headers, observe: 'response' };
     }
 }

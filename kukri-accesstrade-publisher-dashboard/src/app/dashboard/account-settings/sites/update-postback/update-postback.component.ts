@@ -21,6 +21,7 @@ import {removeError, setControlError} from '../../../../shared/assets/scripts/cu
 import REQUIRED_ERROR_MESSAGE = ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE;
 import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
 import PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = ADDITIONAL_SUB_ID.PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE;
+import {MatTabChangeEvent} from "@angular/material/tabs";
 
 @Component( {
     templateUrl: 'update-postback.component.html',
@@ -422,5 +423,11 @@ export class UpdatePostbackComponent implements OnInit {
     undoChange( i: number ) {
         this.postbackParametersControl.at( i ).setValue( this.tempParameters[i] );
         this.postbackParametersControl.at( i ).markAsPristine();
+    }
+    onTabChange(index: number) {
+        const label = document.getElementsByClassName('mat-tab-label-active');
+        if (label) {
+            label.item(0).scrollIntoView({behavior: 'smooth', block: 'center', inline: 'center'});
+        }
     }
 }

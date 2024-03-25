@@ -141,6 +141,24 @@ describe('ShowBankAccountComponent Test', () => {
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account-settings/bank-account/edit']);
     });
 
+    it('Method getBankAccountInfo SHOULD call handleErrors method WHEN error in API call', () => {
+        // given
+        const isRequired = true;
+        spyOn(underTest, 'handleErrors').and.stub();
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue( Observable.throw( new Error('error') ) );
+        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback: any) => {
+            return callback(isRequired);
+        });
+
+        // when
+        underTest.getBankAccountInfo();
+
+        // then
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+        expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
+        expect(underTest.handleErrors).toHaveBeenCalled();
+    });
+
     it('Method handleErrors SHOULD set data WHEN bankAccountService return error', () => {
         // given
         const navigatePath = '/dashboard/account-settings/bank-account/otp-verification';

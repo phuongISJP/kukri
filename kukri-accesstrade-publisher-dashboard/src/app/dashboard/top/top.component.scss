@@ -1,0 +1,65 @@
+.cdk-overlay-container {
+  z-index: 9999 !important;
+}
+
+.cdk-overlay-dark-backdrop {
+  opacity: 0.8 !important;
+}
+
+#notificationTopModal {
+  margin: unset;
+}
+
+.carousel-inner {
+  text-align: center;
+}
+
+.explore-content {
+  border-radius: 10px;
+}
+
+.head-content {
+  font-size: 20px;
+  font-weight: 700;
+  color: #464646;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.onboarding-progress {
+  label {
+    font-weight: 400;
+    font-size: 18px;
+    color: #464646;
+    line-height: 24px;
+  }
+  .progress-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 33%;
+    @media screen and (max-width: 768px) {
+      max-width: 100%;
+    }
+    .percent {
+      font-size: 14px;
+      color: #464646;
+      font-weight: 700;
+      padding-top: 0 !important;
+    }
+
+    .bar {
+      width: 100%;
+      padding-bottom: 0;
+      margin-left: 8px;
+      padding-top: 15px;
+    }
+  }
+
+}
+
+.panel-body {
+  padding: 16px;
+}
+

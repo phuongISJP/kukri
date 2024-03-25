@@ -1,6 +1,6 @@
-import {Component, DoCheck, ElementRef, HostListener, OnInit, ViewChild} from '@angular/core';
-import {forkJoin} from 'rxjs/observable/forkJoin';
-import {env} from '../../environments/environment';
+import { Component, DoCheck, HostListener, OnInit } from '@angular/core';
+import { forkJoin } from 'rxjs/observable/forkJoin';
+import { env } from '../../environments/environment';
 import {
     AccountTabPath,
     accountTypes,
@@ -19,11 +19,14 @@ import {
     ReferralService,
     Site,
     SiteService,
-    siteStatus
+    siteStatus,
+    tutorialStep
 } from '../shared';
-import {CustomNavigationExpansion} from '../shared/assets/scripts/customized/custom-navigation-expansion';
-import {Router} from '@angular/router';
-import {TutorialContainingPageBaseComponent} from './tutorial-containing-page-base';
+import {
+    CustomNavigationExpansion
+} from '../shared/assets/scripts/customized/custom-navigation-expansion';
+import { Router } from '@angular/router';
+import { TutorialContainingPageBaseComponent } from './tutorial-containing-page-base';
 
 @Component({
     selector: 'body',
@@ -86,12 +89,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
         this.errorLogService.commitAvailableErrorLog();
         this.getListSite();
-        if (this.siteService.getCurrentSiteId()) {
-            this.hasApprovedSite = true;
-            this.isLoading = false;
-        } else {
-            this.setCurrentSite();
-        }
         this.endApplyCampaignTutorial();
         this.generateSuperLoginLinks();
         this.setReferralMenu();
@@ -119,6 +116,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
                 this.siteService.setSites(sites);
                 this.siteService.sitesIsEmpty$.subscribe(isEmpty => this.sitesIsEmpty = isEmpty);
                 this.siteService.currentSites.subscribe(sites => this.sites = sites);
+                this.detectCurrentSite();
                 this.isLoading = false;
             },
             error => {
@@ -149,6 +147,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             !event.target.parentNode.hasAttribute('data-toggle')) {
             this.isNavigationExpanded = !this.isNavigationExpanded;
         }
+        this.scrollDisable();
     }
 
     initiateCustomNavigationExpansion() {
@@ -170,6 +169,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     ngDoCheck() {
         if (this.isTutorialActivated()) {
             this.doSwitchTutorial();
+            document.body.style.overflow = 'hidden';
         }
     }
 
@@ -311,4 +311,37 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         }
     }
 
+
+    private detectCurrentSite() {
+        if (this.siteService.getCurrentSiteId()) {
+            this.hasApprovedSite = true;
+        } else {
+            this.setCurrentSite();
+        }
+    }
+
+    handleToggleNavigation() {
+        if (this.isNavigationExpanded && this.isTutorialActivated()) {
+            this.isNavigationExpanded = true;
+        } else {
+            this.isNavigationExpanded = !this.isNavigationExpanded;
+        }
+        const asideElement = document.querySelector('.navigation-menu');
+        if (asideElement) {
+            if (this.isTutorialActivated()) {
+                asideElement.classList.remove('scrollable');
+            } else {
+                asideElement.classList.add('scrollable');
+            }
+        }
+        this.goToStep(tutorialStep[tutorialStep.tapCampaigns]);
+    }
+
+    private scrollDisable() {
+        if (this.isNavigationExpanded && window.innerWidth <= 768) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    }
 }

@@ -8,7 +8,7 @@
   <header class="site-head fixedHeader" id="site-head">
     <ul class="list-unstyled left-elems visible-xs">
       <li>
-        <a (click)="isNavigationExpanded = !isNavigationExpanded; goToStep(tutorialStep[tutorialStep.tapCampaigns])"
+        <a (click)="handleToggleNavigation()"
           [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])"
           class="nav-trigger ion visible-xs vertical-center" [class.ion-drag]="!isNavigationExpanded"
           [class.ion-android-close]="isNavigationExpanded" style="color: #464646;">
@@ -54,7 +54,7 @@
       <!-- Site nav (vertical) -->
       <nav class="site-nav clearfix" role="navigation">
         <!-- navigation -->
-        <ul class="list-unstyled clearfix nav-list mb15 keep-open navigation-menu" (click)="toggle($event)">
+        <ul class="list-unstyled clearfix nav-list mb15 keep-open navigation-menu scrollable" (click)="toggle($event)">
           <li class="menu-item">
             <a routerLink="/dashboard" class="parent-link">
               <span class="material-symbols-outlined">grid_view</span>
