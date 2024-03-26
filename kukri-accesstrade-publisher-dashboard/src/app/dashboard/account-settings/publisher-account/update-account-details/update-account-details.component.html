@@ -8,11 +8,18 @@
                     <div class="form-group">
                         <label class="control-label" style="margin-bottom: 15px">{{"Identity Card Photo" | translate}}</label>
                         <div class="upload-image-group">
-                            <input #idCardImageInput type="file" (change)="uploadImage($event, idCardImage)"
-                                   accept=".jpg,.jpeg,.png,.gif,.bmp" style="display: none">
-                            <img src="{{idCardImage.imageEncodedData || individual.idCardImageName || defaultImage}}" class="certificate-image">
-                            <button (click)="handleIdCardImageChange($event)"
-                                    class="upload-button">{{'Upload Photo' | translate}}</button>
+                            <div class="d-flex gap10 align-items-end">
+                                <input #idCardImageInput type="file" (change)="uploadImage($event, idCardImage)"
+                                       accept=".jpg,.jpeg,.png,.gif,.bmp" style="display: none">
+                                <img src="{{idCardImage.imageEncodedData}}" class="certificate-image" *ngIf="idCardImage.imageEncodedData">
+                                <div>
+                                    <span class="badge-uploaded rounded-pill bg-success mb10" *ngIf="idCardImage.imageEncodedData">
+                                        {{"Uploaded" | translate}}
+                                    </span>
+                                    <button (click)="handleIdCardImageChange($event)"
+                                            class="upload-button">{{'Upload Photo' | translate}}</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="form-group" *ngIf="env.isIdCardEnabled">

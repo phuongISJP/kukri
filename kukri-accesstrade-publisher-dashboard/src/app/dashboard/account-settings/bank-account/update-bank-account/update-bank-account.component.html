@@ -4,14 +4,19 @@
                  class="alert alert-danger">{{"Failed to update the bank account." | translate}} {{"Please try again." | translate}}</div>
             <div class="row">
                 <div class="form-group col-md-3 col-sm-12 pdr20" *ngIf="env.isBankPassbookEnabled">
-                    <label class="mb15">{{"Bank Passbook Photo" | translate}}</label>
-                    <div class="align-items-center">
-                        <img [src]="bankPassbookImage.imageEncodedData || bankAccount.bankPassbookImageName || defaultBankPassbookImage"
-                             class="certificate-image" alt=""/>
+                    <label class="mb5">{{"Bank Passbook Photo" | translate}}</label>
+                    <div class="align-items-end d-flex gap10">
+                        <img [src]="bankPassbookImage.imageEncodedData"
+                             class="certificate-image" alt="" *ngIf="bankPassbookImage.imageEncodedData"/>
                         <input type="file" (change)="uploadImage($event, bankPassbookImage)"
                                accept=".jpg,.jpeg,.png,.gif,.bmp" style="display:none" #imageInput>
-                        <button type="button" (click)="imageInput.click()"
-                                class="upload-img-btn mt20">{{'Upload Photo' | translate}}</button>
+                        <div>
+                             <span class="badge-uploaded rounded-pill bg-success mb10" *ngIf="bankPassbookImage.imageEncodedData">
+                                {{"Uploaded" | translate}}
+                            </span>
+                            <button type="button" (click)="imageInput.click()"
+                                    class="upload-img-btn mt20">{{'Upload Photo' | translate}}</button>
+                        </div>
                     </div>
                 </div>
                 <div class="right-group col-md-9 col-sm-12" [ngClass]="{'left-border col-md-9 pdl30' : env.isBankPassbookEnabled}">

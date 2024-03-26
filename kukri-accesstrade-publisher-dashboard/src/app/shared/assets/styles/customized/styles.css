@@ -1498,3 +1498,14 @@ code {
 .smooth-scroll {
     scroll-behavior: smooth;
 }
+
+.rounded-pill {
+    border-radius: 50rem !important
+}
+
+.badge-uploaded {
+    font-weight: 400;
+    padding: 2px 6px;
+    font-size: 12px;
+    display: table;
+}
