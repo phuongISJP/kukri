@@ -85,7 +85,7 @@
             </ul>
           </div>
           <div class="download-btn-container">
-            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(report, campaignReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.campaignReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(report, campaignReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.campaignReport)">{{"Download" | translate}} <i *ngIf="!showLoadingBtn" class="fa fa-download" aria-hidden="true"></i></button>
           </div>
         </div>
         <div class="panel-body">

@@ -137,7 +137,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
     }
 
     showReport() {
-        this.isLoading = true;
+        this.isFindingReport = true;
         this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.customReportTableColumnNames = customReportTableColumnNames;
@@ -154,7 +154,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
                 this.report = customReports.report;
                 this.saveConditions( localStorageName.customReport );
                 if ( !this.report || this.report.length == 0 ) {
-                    this.isLoading = false;
+                    this.isFindingReport = false;
                     return;
                 }
 
@@ -173,11 +173,11 @@ export class CustomReportComponent extends DateBasedReportComponent {
                 this.drawTable();
                 this.drawComparisonChart();
                 this.setTablePageSize( tablePageSizes[0] );
-                this.isLoading = false;
+                this.isFindingReport = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.isFindingReport = false;
             }
         );
     }

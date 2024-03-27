@@ -128,14 +128,14 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     }
 
     showReport() {
-        this.isLoading = true;
+        this.isFindingReport = true;
 
         this.reportService.getDailyCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison, this.zoneId ).subscribe(
             ( dailyCreativeReports: DailyCreativeReports ) => {
                 this.report = dailyCreativeReports.report;
                 this.saveConditions( localStorageName.dailyCreativeReport );
                 if ( !this.report || this.report.length == 0 ) {
-                    this.isLoading = false;
+                    this.isFindingReport = false;
                     return;
                 }
                 this.comparisonReport = dailyCreativeReports.report;
@@ -144,11 +144,11 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
                 this.drawTable();
                 this.drawComparisonChart();
 
-                this.isLoading = false;
+                this.isFindingReport = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.isFindingReport = false;
             }
         );
     }

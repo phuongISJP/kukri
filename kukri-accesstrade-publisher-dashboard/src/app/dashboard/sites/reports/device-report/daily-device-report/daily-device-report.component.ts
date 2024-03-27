@@ -117,7 +117,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     }
 
     showReport() {
-        this.isLoading = true;
+        this.isFindingReport = true;
         this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == periodBase.conversionDate ) {
             this.dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
@@ -132,18 +132,18 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
                 this.report = monthlyDeviceReports;
                 this.saveConditions( localStorageName.dailyDeviceReport );
                 if ( !this.report || this.report.length == 0 ) {
-                    this.isLoading = false;
+                    this.isFindingReport = false;
                     return;
                 }
 
                 this.drawTable();
                 this.drawLineChart();
 
-                this.isLoading = false;
+                this.isFindingReport = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.isFindingReport = false;
             }
         );
     }

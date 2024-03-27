@@ -59,7 +59,7 @@
         </div>
       </form>
     </div>
-      <ng-container *ngIf="isLoading">
+      <ng-container *ngIf="!isFindingReport">
             <div *ngIf="report && report.length == 0" class="panel-body">{{"No report data is available for these criteria at
               the moment." | translate}}</div>
             <div *ngIf="report && report.length > 0" class="panel-body table-responsive scroll-y-auto-xs">
@@ -118,7 +118,7 @@
                 <div class="download-btn-container">
                   <button class="btn" type="button" [showLoading]="showLoadingBtn"
                     (click)="exportSubIdTableToCSV(report, subIdReportTableColumnNamesDispayed, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.subIdReport)">{{"Download"
-                    | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+                    | translate}} <i *ngIf="!showLoadingBtn" class="fa fa-download" aria-hidden="true"></i></button>
                 </div>
               </div>
               <div class="panel-body">
@@ -126,7 +126,7 @@
               </div>
             </div>
       </ng-container>
-      <div class="loading" *ngIf="isLoading">
+      <div class="loading" *ngIf="isFindingReport">
           <ngx-loading [show]="true"></ngx-loading>
       </div>
   </div>

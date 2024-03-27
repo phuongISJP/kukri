@@ -43,6 +43,7 @@ export class BaseReportComponent {
     // Others
     conditions: any;
     isLoading: boolean;
+    isFindingReport: boolean;
     isFailed: boolean;
     zoneId: string;
     email: string;

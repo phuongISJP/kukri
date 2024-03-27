@@ -110,7 +110,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     }
 
     showReport() {
-        this.isLoading = true;
+        this.isFindingReport = true;
         if ( this.conditions.selectedPeriodBase == periodBase.conversionDate ) {
             this.monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNames;
             this.chartSeriesNames = monthlyDeviceReportChartSeriesNames;
@@ -125,7 +125,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
                 this.report = monthlyDeviceReports;
                 this.saveConditions( localStorageName.monthlyDeviceReport );
                 if ( !this.report || this.report.length == 0 ) {
-                    this.isLoading = false;
+                    this.isFindingReport = false;
                     return;
                 }
 
@@ -133,11 +133,11 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
                 this.drawPieChart();
                 this.drawComparisonPieChart();
 
-                this.isLoading = false;
+                this.isFindingReport = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.isFindingReport = false;
             }
         );
     }
