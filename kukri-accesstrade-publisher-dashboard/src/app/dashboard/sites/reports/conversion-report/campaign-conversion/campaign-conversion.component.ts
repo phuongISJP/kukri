@@ -87,15 +87,15 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
       .subscribe((conversionProducts: ConversionProduct[]) => {
         this.dialog.open(ConversionDetailsComponent, {
           data: {
-            campaignName: campaignName,
+            campaignName,
             transactionId: conversionReport.verificationId,
-            conversionProducts: conversionProducts
+            conversionProducts
           }
         });
-      })
+      });
   }
 
-  pageChanged($event) {
+  pageChanged($event: number) {
     this.conditions.page = $event;
     this.setPage($event);
   }
@@ -107,7 +107,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
       },
       error => {
         this.isFailed = true;
-      })
+      });
   }
 
   back() {

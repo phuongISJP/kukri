@@ -9,7 +9,7 @@
     <div *ngIf="isDefaultResult || ( currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
         <div *ngIf="!isLoading && currentPageData && currentPageData.length > 0" class="table-action">
             <div class="download">
-                <button type="button" (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;CSV</button>
+                <button [showLoading]="showLoadingBtn" type="button" (click)="exportConversionReportDataToCSV()" class="btn download-btn"><i *ngIf="!showLoadingBtn" class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
             </div>
         </div>
         <div *ngIf="!isLoading" class="panel-body table-responsive">
@@ -57,4 +57,3 @@
         </div>
     </div>
 </div>
-<loader [isLoaderVisible]="isDownloading"></loader>
