@@ -32,10 +32,10 @@ import { forkJoin } from 'rxjs';
     templateUrl: './serp-tab-content.component.html',
     styleUrls: ['./serp-tab-content.component.scss'],
     animations: [
-        trigger( 'fadeOut', [
-            transition( ':leave', [
-                style( { opacity: 1 } ),
-                animate( '0.5s ease-out', style( { opacity: 0 } ) )
+        trigger('fadeOut', [
+            transition(':leave', [
+                style({ opacity: 1 }),
+                animate('0.5s ease-out', style({ opacity: 0 }))
             ] )
         ] )
     ]
