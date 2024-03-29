@@ -1,7 +1,17 @@
-import {Component} from '@angular/core';
+import {
+    AfterViewChecked,
+    Component,
+    ElementRef,
+    OnInit,
+    ViewChild
+} from '@angular/core';
 import {Response} from '@angular/http';
 import {ActivatedRoute, Router} from '@angular/router';
+
 import {env} from '../../../../../environments/environment';
+import {NgNavigatorShareService} from 'ng-navigator-share';
+import {forkJoin} from 'rxjs/observable/forkJoin';
+
 import {
     affiliationStatus,
     Campaign,
@@ -27,15 +37,15 @@ import {
     SubIdGroup
 } from '../../../../shared';
 import {TutorialContainingPageBaseComponent} from '../../../tutorial-containing-page-base';
-import {NgNavigatorShareService} from 'ng-navigator-share';
-import {forkJoin} from 'rxjs/observable/forkJoin';
 
 @Component({
     selector: 'app-campaigns-details',
     templateUrl: './campaigns-details.component.html',
     styleUrls: ['./campaigns-details.component.scss'],
 })
-export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent {
+export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewChecked {
+    @ViewChild('affiliateLinkBlock', {static: false}) affiliateLinkBlock: ElementRef;
+    @ViewChild('linkBlock', {static: false}) linkBlock: ElementRef;
 
     isLoading = false;
     isFailed = false;
@@ -157,6 +167,17 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                     });
             }
         });
+    }
+
+    ngAfterViewChecked() {
+        if (this.affiliateLinkBlock) {
+            const blockWidth = this.affiliateLinkBlock.nativeElement.offsetWidth;
+            const isMobile = window.innerWidth < 480;
+            this.linkBlock.nativeElement.style.width = blockWidth - 32 + 'px';
+            if (isMobile) {
+                this.linkBlock.nativeElement.style.width = blockWidth * 0.7 + 'px';
+            }
+        }
     }
 
     findReferralLinks() {
