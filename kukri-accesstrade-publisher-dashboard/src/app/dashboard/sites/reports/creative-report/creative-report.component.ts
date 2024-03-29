@@ -117,7 +117,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     }
 
     showReport() {
-        this.isLoading = true;
+       this.isFindingReport = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.creativeReportTableColumnNames = creativeReportTableColumnNames;
             this.chartSeriesNames = creativeReportChartSeriesNames;
@@ -132,17 +132,17 @@ export class CreativeReportComponent extends DateBasedReportComponent {
                 this.setCreativeNamesForReport( this.report );
                 this.saveConditions( localStorageName.creativeReport );
                 if ( !this.report || this.report.length == 0 ) {
-                    this.isLoading = false;
+                   this.isFindingReport = false;
                     return;
                 }
 
                 this.drawTable();
                 this.drawBarChart();
-                this.isLoading = false;
+               this.isFindingReport = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+               this.isFindingReport = false;
             }
         );
     }

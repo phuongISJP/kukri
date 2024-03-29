@@ -5,6 +5,7 @@ import { CustomReportComponent } from './custom-report.component';
 import { SingleAutocompleteModule, BaseModule , DateRangePickerModule, SingleSelectorModule } from '../../../../shared/modules';
 import {DirectivesModule} from "../../../../shared/modules/directives.module";
 import {NgxLoadingModule} from "ngx-loading";
+import { CommonModule } from "@angular/common";
 
 @NgModule( {
     imports: [
@@ -15,7 +16,8 @@ import {NgxLoadingModule} from "ngx-loading";
         DateRangePickerModule,
         SingleSelectorModule,
         DirectivesModule,
-        NgxLoadingModule
+        NgxLoadingModule,
+        CommonModule
     ],
     declarations: [CustomReportComponent],
     exports: [CustomReportComponent]

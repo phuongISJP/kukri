@@ -120,7 +120,7 @@ export class SubIdReportComponent extends DateBasedReportComponent {
     }
 
     showReport() {
-        this.isLoading = true;
+        this.isFindingReport = true;
         this.conditions.selectedSubIdType = this.selectedSubIdType.name;
         this.subIdReportTableColumnNames = [reportColumnName[reportColumnName.subId]].concat( subIdReportTableColumnNames );
         this.subIdReportTableColumnNamesDispayed = [this.conditions.selectedSubIdType].concat( subIdReportTableColumnNames );
@@ -130,16 +130,16 @@ export class SubIdReportComponent extends DateBasedReportComponent {
                 this.report = subIdReports;
                 this.saveConditions( localStorageName.subIdReport );
                 if ( !this.report || this.report.length == 0 ) {
-                    this.isLoading = false;
+                    this.isFindingReport = false;
                     return;
                 }
                 this.drawTable();
                 this.drawBarChart();
-                this.isLoading = false;
+                this.isFindingReport = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.isFindingReport = false;
             }
         );
     }

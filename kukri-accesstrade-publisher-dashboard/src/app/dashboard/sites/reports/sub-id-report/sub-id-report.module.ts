@@ -5,6 +5,7 @@ import { BaseModule, DateRangePickerModule, SingleAutocompleteModule, SingleSele
 import { SubIdReportComponent } from "./sub-id-report.component";
 import {DirectivesModule} from "../../../../shared/modules/directives.module";
 import {NgxLoadingModule} from "ngx-loading";
+import { CommonModule } from "@angular/common";
 @NgModule( {
     imports: [
         BaseModule,
@@ -14,7 +15,8 @@ import {NgxLoadingModule} from "ngx-loading";
         SingleSelectorModule,
         DateRangePickerModule,
         DirectivesModule,
-        NgxLoadingModule
+        NgxLoadingModule,
+        CommonModule
     ],
     declarations: [SubIdReportComponent],
 })

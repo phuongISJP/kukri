@@ -30,7 +30,6 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   isLoading: boolean;
   isFailed: boolean;
   zoneId: string;
-  isDownloading: boolean
   constructor(private reportService: ReportService,
     private siteService: SiteService,
     private countryService: CountryService,
@@ -74,7 +73,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   exportConversionReportDataToCSV() {
-    this.isDownloading = true;
+    this.showLoadingBtn = true;
     const conversionCampaignIdsSelected = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
     const customerTypes = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType ? campaignSummary.customerType : 'EMPTY');
     const localizationParameters: { [key: string]: string } = {};
@@ -90,11 +89,11 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
               this.zoneId,
               localStorage.getItem(localStorageName.locale), fileName).subscribe(
               success => {
-                this.isDownloading = false;
+                this.showLoadingBtn = false;
               },
               error => {
                 this.isFailed = true;
-                this.isDownloading = false;
+                this.showLoadingBtn = false;
               });
         });
   }

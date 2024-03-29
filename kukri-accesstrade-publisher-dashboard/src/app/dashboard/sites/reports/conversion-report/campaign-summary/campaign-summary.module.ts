@@ -5,6 +5,7 @@ import { CampaignSummaryComponent } from "./campaign-summary.component";
 import { MatCheckboxModule } from "@angular/material";
 import { FormsModule } from "@angular/forms";
 import { NgxLoadingModule } from "ngx-loading";
+import { DirectivesModule } from "../../../../../shared/modules/directives.module";
 
 @NgModule({
     declarations: [CampaignSummaryComponent],
@@ -17,7 +18,8 @@ import { NgxLoadingModule } from "ngx-loading";
         SingleSelectorModule,
         PipesModule,
         NgxLoadingModule,
-        AtPaginationModule
+        AtPaginationModule,
+        DirectivesModule
     ]
 })
 export class CampaignSummaryModule {
