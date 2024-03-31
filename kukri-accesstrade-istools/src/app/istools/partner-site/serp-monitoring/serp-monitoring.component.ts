@@ -1,8 +1,10 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
-import {Country, CountryService, PermissionService} from '../../../shared';
-import {forkJoin} from 'rxjs';
 import {HttpErrorResponse} from '@angular/common/http';
+
+import {forkJoin} from 'rxjs';
+
+import {Country, CountryService, PermissionService} from '../../../shared';
 
 @Component({
     selector: 'app-serp-monitoring',
@@ -19,6 +21,7 @@ export class SerpMonitoringComponent implements OnInit {
     selectedTabIndex = 0;
     successMessage = '';
     errorMessage = '';
+    isAllCountryDataAccessPermitted = false;
 
     constructor(
         private route: ActivatedRoute,
@@ -38,20 +41,18 @@ export class SerpMonitoringComponent implements OnInit {
         forkJoin([this.permissionService.isAllCountryDataAccessPermitted(),
             this.countryService.getActiveCountries()]).subscribe(
             ([isAllCountryDataAccessPermitted, activeCountries]) => {
-                if (isAllCountryDataAccessPermitted) {
-                    this.activeCountries = activeCountries;
-                    const indonesiaIndex = this.activeCountries.findIndex(country => country.code === 'ID' );
+                this.isAllCountryDataAccessPermitted = isAllCountryDataAccessPermitted;
+                this.activeCountries = activeCountries;
+                this.activeCountryCode = this.activeCountries[0].code;
+                if (this.isAllCountryDataAccessPermitted) {
+                    const indonesiaIndex = this.activeCountries.findIndex(country => country.code === 'ID');
                     if (indonesiaIndex !== -1) {
                         this.activeCountries.push(this.activeCountries.splice(indonesiaIndex, 1)[0]);
                     }
+                    this.activeCountryCode = this.selectedCountryCode = this.selectedCountryCode || 'MY';
+                    this.selectedTabIndex = this.activeCountries.findIndex(country => country.code === this.selectedCountryCode);
+                    this.navigateTo(this.selectedTabIndex);
                 }
-                if (this.selectedCountryCode) {
-                    this.activeCountryCode = this.selectedCountryCode;
-                } else {
-                    this.activeCountryCode = 'MY';
-                    this.selectedCountryCode = 'MY';
-                }
-                this.selectedTabIndex = this.activeCountries.findIndex(country => country.code === this.selectedCountryCode);
                 this.isLoading = false;
             },
             (error: HttpErrorResponse) => {
@@ -62,8 +63,9 @@ export class SerpMonitoringComponent implements OnInit {
     }
 
     navigateTo(index: number) {
+        const countryCode = this.activeCountries[index].code;
         this.router.navigate([], {
-            queryParams: this.activeCountries[index].code ? {countryCode: this.activeCountries[index].code} : {},
+            queryParams: countryCode ? {countryCode} : {},
             relativeTo: this.route
         });
     }

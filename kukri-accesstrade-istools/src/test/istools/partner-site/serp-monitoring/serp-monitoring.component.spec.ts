@@ -2,7 +2,7 @@ import {inject, TestBed} from '@angular/core/testing';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Country, CountryService, PermissionService} from '../../../../app';
 import {SerpMonitoringComponent} from '../../../../app/istools/partner-site';
-import {Observable, of} from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 
 class MockRouter {
     navigate(): void { }
@@ -58,7 +58,7 @@ describe('SerpMonitoringComponent Test', () => {
             })
     );
 
-    it('Method ngOnInit SHOULD set correct values WHEN called success and  isAllCountryDataAccessPermitted is true', (() => {
+    it('Method ngOnInit SHOULD set correct values WHEN called success and isAllCountryDataAccessPermitted is true', (() => {
         // given
         const isAllCountryDataAccessPermitted = true;
         const queryParams = {countryCode: 'ID'};
@@ -79,25 +79,25 @@ describe('SerpMonitoringComponent Test', () => {
         expect(underTest.activeCountries).toEqual(activeCountries);
     }));
 
-    it('Method ngOnInit SHOULD set correct values WHEN called success and  isAllCountryDataAccessPermitted is false', (() => {
+    it('Method ngOnInit SHOULD set correct values WHEN called success and isAllCountryDataAccessPermitted is false', (() => {
         // given
+        const countries: Country[] = [
+            {code: 'TH', name: 'Thailand', zoneId: 'Asia/Bangkok'},
+        ];
         const isAllCountryDataAccessPermitted = false;
-        const queryParams = {countryCode: 'ID'};
-        queryParams.countryCode = 'ID';
         spyOn(mockPermissionService, 'isAllCountryDataAccessPermitted').and.returnValue(of(isAllCountryDataAccessPermitted));
-        spyOn(mockCountryService, 'getActiveCountries').and.returnValue(of(activeCountries));
-        mockActivatedRoute.queryParams = of(queryParams);
+        spyOn(mockCountryService, 'getActiveCountries').and.returnValue(of(countries));
 
         // when
         underTest.ngOnInit();
 
         // then
         expect(mockCountryService.getActiveCountries).toHaveBeenCalled();
-        expect(underTest.selectedCountryCode).toBe('ID');
-        expect(underTest.activeCountryCode).toBe('ID');
-        expect(underTest.selectedTabIndex).toBe(-1);
+        expect(mockPermissionService.isAllCountryDataAccessPermitted).toHaveBeenCalled();
+        expect(underTest.activeCountryCode).toBe(countries[0].code);
+        expect(underTest.selectedTabIndex).toBe(0);
         expect(underTest.isLoading).toBe(false);
-        expect(underTest.activeCountries).toEqual([]);
+        expect(underTest.activeCountries).toEqual(countries);
     }));
 
     it('Method ngOnInit SHOULD set default values WHEN called success and  isAllCountryDataAccessPermitted is true and selectedCountryCode is null', (() => {
@@ -118,6 +118,22 @@ describe('SerpMonitoringComponent Test', () => {
         expect(underTest.selectedTabIndex).toBe(0);
         expect(underTest.isLoading).toBe(false);
         expect(underTest.activeCountries).toEqual(activeCountries);
+    }));
+
+    it('Method ngOnInit SHOULD handle error WHEN called and error occurred', (() => {
+        // given
+        const error = {error: {message: 'error'}};
+        spyOn(mockPermissionService, 'isAllCountryDataAccessPermitted').and.returnValue(throwError(error));
+        spyOn(mockCountryService, 'getActiveCountries').and.returnValue(of(activeCountries));
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(mockCountryService.getActiveCountries).toHaveBeenCalled();
+        expect(mockCountryService.getActiveCountries).toHaveBeenCalled();
+        expect(underTest.isLoading).toBe(false);
+        expect(underTest.errorMessage).toBe('error');
     }));
 
     it('Method navigateTo SHOULD navigate to correct route WHEN called', () => {

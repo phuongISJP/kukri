@@ -7,7 +7,11 @@ export const FREQUENCIES: Item[] = [
 ];
 
 export const SAVE_SETTING_SUCCESS_MSG = 'Setting saved successfully';
+export const SAVE_SETTING_FAILED_MSG = 'Failed to save setting';
+export const SAVE_KEYWORD_LIST_FAILED_MSG = 'Failed to save keyword list';
+export const DISABLED_SETTING_MSG = `Google keyword analytics is disabled for this country`;
 export const DELETE_KEYWORD_LIST_CONFIRM_MSG = `Are you sure you'd like to delete the keyword list?`;
+export const FAIL_TO_DELETE_KEYWORD_LIST_MSG = `Failed to delete keyword list`;
 export const DELETE_STR = 'Delete';
 export const YES_STR = 'Yes';
 export const NO_STR = 'No';

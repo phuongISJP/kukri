@@ -6,7 +6,9 @@
         <form [formGroup]="keywordForm">
             <div class="row">
                 <div class="col-md-12">
-                    <button type="button" class="btn btn-primary" (click)="addNewKeywordList()">Add New</button>
+                    <button type="button" class="btn btn-primary"
+                            (click)="addNewKeywordList()">Add New
+                    </button>
                     <div class="table-responsive">
                         <table class="table table-bordered">
                             <thead>
@@ -26,7 +28,7 @@
                                     />
                                     <p class="text-danger"
                                        *ngIf="newListNameControl.invalid && newListNameControl.touched">
-                                        {{LIST_NAME_IS_REQUIRED}}
+                                        {{ LIST_NAME_IS_REQUIRED }}
                                     </p>
                                 </td>
                                 <td>
@@ -60,12 +62,13 @@
                                         formGroupName="{{index}}" [@fadeOut]>
                                         <td class="keyword-list-column">
                                             <span id="category-{{index}}">{{ keywords.get('category').value }}</span>
-                                            <input id="category-input-{{index}}" class="form-control hidden"
+                                            <input id="category-input-{{index}}"
+                                                   class="form-control hidden"
                                                    formControlName="category" type="text"
                                                    placeholder="Enter list name"/>
                                             <p class="text-danger"
                                                *ngIf="keywordListControl.at(index).get('category').invalid && keywordListControl.at(index).get('category').touched">
-                                                {{LIST_NAME_IS_REQUIRED}}
+                                                {{ LIST_NAME_IS_REQUIRED }}
                                             </p>
                                         </td>
                                         <td>
@@ -116,51 +119,61 @@
                         </div>
                     </ng-container>
                     <ng-container *ngIf="!isLoading">
-                    <div class="row setting-row">
-                        <div class="col-xs-6 col-sm-4 col-md-6 col-lg-4 ">
-                            <label>Google search result monitoring</label>
+                        <div class="row setting-row">
+                            <div class="col-xs-6 col-sm-4 col-md-6 col-lg-4 ">
+                                <label>Google search result monitoring</label>
+                            </div>
+                            <div class="col-xs-6 col-sm-8 col-md-6 col-lg-8">
+                                <mat-slide-toggle color="primary"
+                                                  formControlName="isMonitoringEnabled" (change)="toggleChange($event)"></mat-slide-toggle>
+                            </div>
                         </div>
-                        <div class="col-xs-6 col-sm-8 col-md-6 col-lg-8">
-                            <mat-slide-toggle color="primary" formControlName="isMonitoringEnabled"></mat-slide-toggle>
+                        <div class="setting-rows"
+                             [ngClass]="{'disabled': !settingForm.get('isMonitoringEnabled')?.value }">
+                            <div class="row setting-row">
+                                <div class="col-xs-12 col-md-6 col-lg-4 ">
+                                    <label> City </label>
+                                </div>
+                                <div class="col-xs-12 col-md-6 col-lg-8">
+                                    <ng-select [items]="cities"
+                                               bindLabel="name"
+                                               formControlName="city"
+                                               placeholder="Search city by English name"
+                                               [multiple]="false"
+                                               [searchable]="true"
+                                               [clearable]="false"
+                                    ></ng-select>
+                                </div>
+                            </div>
+                            <div class="row setting-row">
+                                <div class="col-xs-6 col-sm-4 col-md-6 col-lg-4">
+                                    <label>Frequency</label>
+                                </div>
+                                <div class="col-xs-6 col-sm-8 col-md-6 col-lg-8">
+                                    <mat-radio-group formControlName="frequency"
+                                                     class="frequencies">
+                                        <mat-radio-button
+                                                *ngFor="let frequency of frequencies"
+                                                [value]="frequency.value">
+                                            {{ frequency.name }}
+                                        </mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 flex justify-content-center">
+                                    <button type="submit"
+                                            class="btn btn-primary text-center"
+                                            [disabled]="settingForm.invalid || !settingForm.dirty">
+                                        Save Setting
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row setting-row">
-                        <div class="col-xs-12 col-md-6 col-lg-4 ">
-                            <label> City </label>
-                        </div>
-                        <div class="col-xs-12 col-md-6 col-lg-8">
-                            <ng-select [items]="cities"
-                                       bindLabel="name"
-                                       formControlName="city"
-                                       placeholder="Search city by English name"
-                                       [multiple]="false"
-                                       [searchable]="true"
-                                       [clearable]="false"
-                            ></ng-select>
-                        </div>
-                    </div>
-                    <div class="row setting-row">
-                        <div class="col-xs-6 col-sm-4 col-md-6 col-lg-4">
-                            <label>Frequency</label>
-                        </div>
-                        <div class="col-xs-6 col-sm-8 col-md-6 col-lg-8">
-                            <mat-radio-group formControlName="frequency" class="frequencies">
-                                <mat-radio-button *ngFor="let frequency of frequencies" [value]="frequency.value">
-                                    {{ frequency.name }}
-                                </mat-radio-button>
-                            </mat-radio-group>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 flex justify-content-center">
-                            <button type="submit" class="btn btn-primary text-center" [disabled]="settingForm.invalid || !settingForm.dirty">Save Setting</button>
-                        </div>
-                    </div>
                     </ng-container>
                 </div>
             </div>
         </form>
     </div>
 </div>
-<at-popup [popupConfiguration]="confirmDeletePopupConfig" (confirmPopup)="confirmDelete($event)"
-          [isVisible]="isShowConfirmDeletePopup" class=""></at-popup>
+<at-popup [popupConfiguration]="confirmDeletePopupConfig" (confirmPopup)="confirmDelete($event)" [isVisible]="isShowConfirmDeletePopup" class=""></at-popup>

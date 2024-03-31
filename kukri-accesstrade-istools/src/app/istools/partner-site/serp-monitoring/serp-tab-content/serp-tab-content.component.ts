@@ -1,4 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { animate, style, transition, trigger } from '@angular/animations';
+import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import {
     FormArray,
     FormBuilder,
@@ -6,26 +8,30 @@ import {
     FormGroup,
     Validators
 } from '@angular/forms';
+
+import { forkJoin } from 'rxjs';
+
 import {
     AlertsService,
     DELETE_KEYWORD_LIST_CONFIRM_MSG,
     DELETE_STR,
     DISABLE_STR,
+    DISABLED_SETTING_MSG,
     ENABLE_STR,
+    FAIL_TO_DELETE_KEYWORD_LIST_MSG,
     FREQUENCIES,
     KeywordList,
     KeywordListPayload,
     LIST_NAME_IS_REQUIRED,
     NO_STR,
     PopupConfiguration,
-    SAVE_SETTING_SUCCESS_MSG, SaveSettingPayload,
+    SAVE_SETTING_FAILED_MSG,
+    SAVE_SETTING_SUCCESS_MSG,
+    SaveSettingPayload,
     SerpMonitoringService,
     UpdateKeywordListPayload,
     YES_STR
 } from '../../../../shared';
-import { ActivatedRoute } from '@angular/router';
-import { animate, style, transition, trigger } from '@angular/animations';
-import { forkJoin } from 'rxjs';
 
 @Component( {
     selector: 'app-serp-tab-content',
@@ -41,29 +47,7 @@ import { forkJoin } from 'rxjs';
     ]
 } )
 
-export class SerpTabContentComponent implements OnInit {
-
-    constructor(
-        private serpMonitoringService: SerpMonitoringService,
-        private activatedRoute: ActivatedRoute,
-        private formBuilder: FormBuilder,
-        private alertsService: AlertsService
-    ) {
-    }
-
-    get keywordListControl() {
-        return (this.keywordForm.get( 'keywordList' ) as FormArray);
-    }
-
-    get newListNameControl() {
-        return this.keywordForm.get( 'newListName' );
-
-    }
-
-    get newListKeywordsControl() {
-        return this.keywordForm.get( 'newListKeywords' );
-    }
-
+export class SerpTabContentComponent implements OnInit, OnChanges {
     @Input() countryCode: string;
     keywordForm: FormGroup;
     settingForm: FormGroup;
@@ -76,16 +60,36 @@ export class SerpTabContentComponent implements OnInit {
     isLoading: boolean;
     cities: string[] = [];
     isFailed = false;
-
+    
     protected readonly LIST_NAME_IS_REQUIRED = LIST_NAME_IS_REQUIRED;
+    constructor(
+        private serpMonitoringService: SerpMonitoringService,
+        private formBuilder: FormBuilder,
+        private alertsService: AlertsService
+    ) {
+    }
+    
+    get keywordListControl() {
+        return (this.keywordForm.get( 'keywordList' ) as FormArray);
+    }
 
+    get newListNameControl() {
+        return this.keywordForm.get( 'newListName' );
+
+    }
+
+    get newListKeywordsControl() {
+        return this.keywordForm.get( 'newListKeywords' );
+    }
     ngOnInit(): void {
         this.initForm();
-        this.activatedRoute.queryParams.subscribe( params => {
-            if ( params.countryCode === this.countryCode ) {
-                this.getSerpMonitoringData();
-            }
-        } );
+    }
+
+    ngOnChanges(changes: SimpleChanges) {
+        const countryCode = changes.countryCode;
+        if (countryCode && countryCode.currentValue) {
+            this.getSerpMonitoringData();
+        }
     }
 
     initForm() {
@@ -126,9 +130,9 @@ export class SerpTabContentComponent implements OnInit {
                 this.isFailed = false;
                 this.isLoading = false;
             },
-            error: () => {
+            error: (error) => {
                 this.isLoading = false;
-                this.isFailed = true;
+                this.alertsService.showError( error.error.errorMessage );
             }
         } );
     }
@@ -153,8 +157,8 @@ export class SerpTabContentComponent implements OnInit {
                 } );
                 this.isFailed = false;
             },
-            error: () => {
-                this.isFailed = true;
+            error: (error) => {
+                this.alertsService.showError( error.error.errorMessage );
             }
         } );
     }
@@ -186,8 +190,8 @@ export class SerpTabContentComponent implements OnInit {
             next: () => {
                 this.reloadKeywordList();
             },
-            error: () => {
-                this.isFailed = true;
+            error: (error) => {
+                this.alertsService.showError( error.error.errorMessage );
             }
         } );
         this.isAddnew = false;
@@ -215,8 +219,8 @@ export class SerpTabContentComponent implements OnInit {
                 this.keywordListControl.at( index ).get( 'category' ).patchValue( payload.category );
                 this.keywordList[index].keywords = payload.keywords;
             },
-            error: () => {
-                this.isFailed = true;
+            error: (error) => {
+                this.alertsService.showError( error.error.errorMessage );
             }
         } );
     }
@@ -234,14 +238,14 @@ export class SerpTabContentComponent implements OnInit {
         const status = this.settingForm.value.isMonitoringEnabled ? ENABLE_STR : DISABLE_STR;
         const payload: SaveSettingPayload = {
             countryCode: this.countryCode, status, city: this.settingForm.value.city,
-            frequency: FREQUENCIES.find( (item) => item.value === this.settingForm.value.frequency ).value.toString()
+            frequency: FREQUENCIES.find( ( item ) => item.value === this.settingForm.value.frequency ).value.toString()
         };
         this.serpMonitoringService.saveSetting( payload ).subscribe( {
             next: () => {
-                this.alertsService.showSuccess( SAVE_SETTING_SUCCESS_MSG );
+                this.alertsService.showSuccess( status === ENABLE_STR ? SAVE_SETTING_SUCCESS_MSG : DISABLED_SETTING_MSG );
             },
             error: () => {
-                this.isFailed = true;
+               this.alertsService.showError( SAVE_SETTING_FAILED_MSG );
             }
         } );
     }
@@ -267,20 +271,32 @@ export class SerpTabContentComponent implements OnInit {
 
     confirmDelete( $event: boolean ) {
         if ( $event ) {
-            const keywordId = this.keywordListControl.at( this.confirmDeletePopupConfig.itemIndex ).get( 'id' ).value;
+            const keywordIndex = this.confirmDeletePopupConfig.itemIndex;
+            const keywordId = this.keywordList[keywordIndex].id;
             this.serpMonitoringService.deleteKeywordList( keywordId )
                 .subscribe( {
                     next: () => {
-                        this.isNodata = this.keywordListControl.length === 0;
                         this.isShowConfirmDeletePopup = false;
-                        this.keywordListControl.removeAt( this.confirmDeletePopupConfig.itemIndex );
+                        this.keywordListControl.removeAt( keywordIndex );
+                        this.keywordList.splice( keywordIndex, 1 );
+                        this.isNodata = this.keywordListControl.length === 0;
                     },
-                    error: () => {
-                        this.isFailed = true;
+                    error: (error) => {
+                        this.alertsService.showError( FAIL_TO_DELETE_KEYWORD_LIST_MSG );
                     }
                 } );
         } else {
             this.isShowConfirmDeletePopup = false;
         }
+    }
+
+    toggleChange( $event: MatSlideToggleChange ) {
+            if ( !$event.checked ) {
+                this.settingForm.value.isMonitoringEnabled = false;
+                if (!this.settingForm.value.city) {
+                    this.settingForm.patchValue({city: this.cities[0]});
+                }
+                this.saveSetting();
+            }
     }
 }

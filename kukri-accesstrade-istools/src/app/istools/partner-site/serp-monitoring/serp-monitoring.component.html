@@ -6,11 +6,14 @@
         </div>
     </div>
     <div class="panel-body pt0">
-        <mat-tab-group (selectedIndexChange)="navigateTo($event)" [selectedIndex]="selectedTabIndex">
+        <mat-tab-group *ngIf="isAllCountryDataAccessPermitted" (selectedIndexChange)="navigateTo($event)" [selectedIndex]="selectedTabIndex">
             <mat-tab *ngFor="let country of activeCountries" label="{{country.name | uppercase}}">
                 <app-serp-tab-content [countryCode]="country.code"></app-serp-tab-content>
             </mat-tab>
         </mat-tab-group>
+        <div *ngIf="!isAllCountryDataAccessPermitted">
+            <app-serp-tab-content [countryCode]="activeCountryCode"></app-serp-tab-content>
+        </div>
     </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
