@@ -108,7 +108,6 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyDeviceReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {

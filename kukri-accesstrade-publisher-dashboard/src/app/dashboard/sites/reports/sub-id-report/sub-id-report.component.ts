@@ -89,7 +89,6 @@ export class SubIdReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateDaysBefore(periodToDateForSubIdReport);
         this.conditions = new SubIdReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
     updateReportTableAndChartOnLanguageChange() {
         this.translate.onLangChange.subscribe(() => {
