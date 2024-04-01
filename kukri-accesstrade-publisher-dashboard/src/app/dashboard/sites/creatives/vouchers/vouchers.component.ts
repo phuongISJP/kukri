@@ -48,7 +48,7 @@ export class VouchersComponent implements OnInit {
     isLoading = true;
     alertCopiedLink: boolean;
     alertCopiedPromoCode: boolean;
-    isSearchingConditionExpanded: boolean;
+    isSearchingConditionExpanded: boolean = true;
     lastScrollTop = 0;
     showLoadingBtn: boolean;
 
