@@ -170,7 +170,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     }
 
     ngAfterViewChecked() {
-        if (this.affiliateLinkBlock) {
+        if (this.affiliateLinkBlock && this.linkBlock) {
             const blockWidth = this.affiliateLinkBlock.nativeElement.offsetWidth;
             const isMobile = window.innerWidth < 480;
             this.linkBlock.nativeElement.style.width = blockWidth - 32 + 'px';
