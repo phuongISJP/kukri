@@ -1515,8 +1515,11 @@ code {
 }
 
 :root {
-    --liner-gradient: linear-gradient(90deg, #ec2d2d, #ef6507, #ffd44c);
-    --liner-gradient-reverse: linear-gradient(90deg, #ffd44c, #ef6507, #ec2d2d);
+    --angle: 45deg;
+    --opacity: 0.5;
+    --gr-01: #ff0202;
+    --gr-02: #EF6507;
+    --gr-03: #f29417;
 }
 
 .layout-upper-relative::after {
@@ -1527,22 +1530,32 @@ code {
     top: 0;
     left: 0;
     border: 3px solid;
-    border-image: var(--liner-gradient) 1;
-    background-size: 400% 400%;
-    animation: borderAnimation 1.5s linear infinite;
+    border-image: conic-gradient(
+            from var(--angle),
+            var(--gr-01) 0deg 72deg,
+            var(--gr-02) 72deg 288deg,
+            var(--gr-01) 288deg 432deg,
+            var(--gr-03) 432deg 648deg,
+            var(--gr-01) 648deg 720deg
+    ) 1 stretch;
     pointer-events: none;
 }
 
-@keyframes borderAnimation {
-    0% {
-        border-image: var(--liner-gradient) 1;
+@supports (background: conic-gradient(at 50% 50%, #0000 0deg 90deg, #0000 90deg 180deg)) {
+
+    .layout-upper-relative::after {
+        animation: rotate 1s linear infinite;
     }
 
-    50% {
-        border-image: var(--liner-gradient-reverse) 1;
+    @property --angle {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
     }
 
-    100% {
-        border-image:  var(--liner-gradient) 1;
+    @keyframes rotate {
+        to {
+            --angle: 360deg;
+        }
     }
 }
