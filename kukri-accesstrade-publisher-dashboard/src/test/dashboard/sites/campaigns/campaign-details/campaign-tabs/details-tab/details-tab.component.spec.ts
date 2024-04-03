@@ -94,6 +94,7 @@ describe( 'DetailsTabComponent Test', () => {
         const validationTermEnglish = 'validationTermEnglish';
         const requiredActionLocal = 'requiredActionLocal';
         const requiredActionEnglish = 'requiredActionEnglish';
+        const rejectConditions = ['rejectCondition1', 'rejectCondition2'];
         const rejectConditionLocal = 'rejectConditionLocal';
         const rejectConditionEnglish = 'rejectConditionEnglish';
 
@@ -106,6 +107,7 @@ describe( 'DetailsTabComponent Test', () => {
         campaign.validationTermEnglish = validationTermEnglish;
         campaign.requiredActionLocal = requiredActionLocal;
         campaign.requiredActionEnglish = requiredActionEnglish;
+        campaign.rejectConditions = rejectConditions;
         campaign.rejectConditionLocal = rejectConditionLocal;
         campaign.rejectConditionEnglish = rejectConditionEnglish;
 
@@ -136,6 +138,7 @@ describe( 'DetailsTabComponent Test', () => {
 
         expect(underTest.getDisplayLanguageValue).toHaveBeenCalledWith(rejectConditionLocal, rejectConditionEnglish);
         expect(underTest.rejectCondition).toBe(translatedValue);
+        expect(underTest.rejectConditions).toBe(rejectConditions);
 
         expect(underTest.setCurrency).toHaveBeenCalled();
         expect(underTest.setTargetDevices).toHaveBeenCalled();

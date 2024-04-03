@@ -78,19 +78,39 @@
       </div>
 
       <div class="pd20 full-width">
-      <div class="display-flex flex-wrap">
-        <div class="col-md-6 col-xs-6 pd0">
-          <div class="conversion-details-label text-font-bold">{{"Required Action" | translate}}</div>
-          <div
-            class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped" [innerHtml]="requiredAction"></div>
-        </div>
-        <div class="col-md-6 col-xs-6 pd0">
-          <div class="campaign-details-lable-padding">
+        <div class="display-flex flex-wrap">
+          <div class="col-md-6 col-xs-6 pd0">
             <div class="conversion-details-label text-font-bold">{{"Reject Condition" | translate}}</div>
-            <div
-              class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped" [innerHtml]="rejectCondition"></div>
+            <ng-container *ngIf="rejectConditions?.length > 0 && rejectCondition !== defaultValue">
+              <ng-container [ngTemplateOutlet]="rejectConditionsTemplate"
+                            [ngTemplateOutletContext]="{
+                              rejectConditions: campaign?.rejectConditions
+                            }"></ng-container>
+              <ng-container [ngTemplateOutlet]="rejectConditionTemplate"
+                            [ngTemplateOutletContext]="{
+                              rejectCondition: rejectCondition
+                            }"></ng-container>
+            </ng-container>
+            <ng-container *ngIf="rejectConditions?.length > 0 && rejectCondition === defaultValue">
+              <ng-container [ngTemplateOutlet]="rejectConditionsTemplate"
+                            [ngTemplateOutletContext]="{
+                              rejectConditions: campaign?.rejectConditions
+                            }"></ng-container>
+            </ng-container>
+            <ng-container *ngIf="!rejectConditions?.length">
+              <ng-container [ngTemplateOutlet]="rejectConditionTemplate"
+                            [ngTemplateOutletContext]="{
+                              rejectCondition: rejectCondition
+                            }"></ng-container>
+            </ng-container>
           </div>
-        </div>
+          <div class="col-md-6 col-xs-6 pd0">
+            <div class="campaign-details-lable-padding">
+              <div class="conversion-details-label text-font-bold">{{"Required Action" | translate}}</div>
+              <div
+                class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped" [innerHtml]="requiredAction"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -200,3 +220,17 @@
         </div>
       </div>
     </div>
+
+<ng-template #rejectConditionsTemplate let-rejectConditions="rejectConditions">
+    <div *ngFor="let rejectConditionItem of rejectConditions" class="campaign-application-options">
+        <button type="button"
+                class="btn ion btn-icon-circle icon ion-close btn-danger"
+                title="{{rejectConditionItem}}"></button>
+        <div class="pl6">{{rejectConditionItem | translate}}</div>
+    </div>
+</ng-template>
+
+<ng-template #rejectConditionTemplate let-rejectCondition="rejectCondition">
+    <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped"
+         [innerHtml]="rejectCondition"></div>
+</ng-template>
