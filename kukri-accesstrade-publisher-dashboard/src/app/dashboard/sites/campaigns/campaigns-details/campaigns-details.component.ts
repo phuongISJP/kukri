@@ -95,6 +95,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
     readonly defaultStartIndex: number = 0;
     readonly defaultCampaignCount = 18;
+    readonly linkBlockPadding = 32;
+    readonly linkBlockPaddingMobile = 0.7;
+    readonly mobileWidth = 480;
 
     constructor( protected route: ActivatedRoute,
                  protected campaignService: CampaignService,
@@ -172,10 +175,10 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     ngAfterViewChecked() {
         if (this.affiliateLinkBlock && this.linkBlock) {
             const blockWidth = this.affiliateLinkBlock.nativeElement.offsetWidth;
-            const isMobile = window.innerWidth < 480;
-            this.linkBlock.nativeElement.style.width = blockWidth - 32 + 'px';
+            const isMobile = window.innerWidth < this.mobileWidth;
+            this.linkBlock.nativeElement.style.width = blockWidth - this.linkBlockPadding + 'px';
             if (isMobile) {
-                this.linkBlock.nativeElement.style.width = blockWidth * 0.7 + 'px';
+                this.linkBlock.nativeElement.style.width = blockWidth * this.linkBlockPaddingMobile + 'px';
             }
         }
     }
