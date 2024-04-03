@@ -80,6 +80,7 @@ export class CampaignsSearchComponent {
         }
 
     ngOnInit() {
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
         this.campaignTypes = [];
         this.campaignApplications = [];
         campaignTypes.forEach( campaignType => {

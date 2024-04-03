@@ -48,7 +48,7 @@ export class VouchersComponent implements OnInit {
     isLoading = true;
     alertCopiedLink: boolean;
     alertCopiedPromoCode: boolean;
-    isSearchingConditionExpanded: boolean = true;
+    isSearchingConditionExpanded: boolean;
     lastScrollTop = 0;
     showLoadingBtn: boolean;
 
@@ -71,6 +71,7 @@ export class VouchersComponent implements OnInit {
     }
 
     initConditions() {
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
         this.conditions = new VoucherConditions();
     }
 
