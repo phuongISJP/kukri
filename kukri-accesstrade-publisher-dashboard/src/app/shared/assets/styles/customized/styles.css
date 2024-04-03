@@ -1514,6 +1514,10 @@ code {
     scroll-behavior: smooth;
 }
 
+.no-scroll {
+    overflow: hidden;
+}
+
 :root {
     --angle: 45deg;
     --opacity: 0.5;

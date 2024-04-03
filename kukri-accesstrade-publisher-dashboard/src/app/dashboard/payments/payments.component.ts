@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
     AuthService,
@@ -43,7 +43,6 @@ const localizationEmailVerificationSupportPageParameterName: string = 'supportPa
 })
 
 export class PaymentsComponent implements OnInit {
-
     payments: Payment[];
     datePipeDateFormat: string = datePipeDateFormat;
     yearMonthPipeFormat: string = yearMonthPipeFormat;
@@ -118,6 +117,7 @@ export class PaymentsComponent implements OnInit {
             ( isAccountActivated: boolean ) => {
                 this.isShowEmailVerificationPopup = !isAccountActivated;
                 if ( this.isShowEmailVerificationPopup ) {
+                    this.disableScrollingForBody();
                     this.setEmailVerificationPopupConfiguration();
                 } else {
                     this.initPaymentData();
@@ -145,6 +145,7 @@ export class PaymentsComponent implements OnInit {
                 this.isResendActivationLinkSuccess = true;
                 this.isLoading = false;
                 this.isShowEmailVerificationPopup = false;
+                this.enableScrollingForBody();
             },
             ( error: Response ) => {
                 if ( error.status == ResponseStatusCodes.notFound ) {
@@ -154,6 +155,7 @@ export class PaymentsComponent implements OnInit {
                 }
                 this.isLoading = false;
                 this.isShowEmailVerificationPopup = false;
+                this.enableScrollingForBody();
             }
         );
     }
@@ -250,15 +252,27 @@ export class PaymentsComponent implements OnInit {
 
     showPopupInvoiceDetails(invoiceNumber: string) {
         this.isLoading = true;
+        this.disableScrollingForBody();
+        const configForMobile = {
+            width: '100%',
+            height: '100%',
+            maxWidth: '100%',
+            maxHeight: '100%',
+            panelClass: 'mobile-dialog-container'
+        };
         this.paymentsService.getInvoiceDetail(invoiceNumber).subscribe(
             result => {
                 this.isLoading = false;
-                const dialogRef = this.dialog.open(InvoiceDetailsComponent);
+                const dialogRef = this.dialog.open(InvoiceDetailsComponent, this.isMobile ? configForMobile : {});
                 dialogRef.componentInstance.invoiceDetail = result;
+                dialogRef.afterClosed().subscribe(() => {
+                    this.enableScrollingForBody();
+                });
             },
             error => {
                 this.isLoading = false;
                 this.isFailed = true;
+                this.enableScrollingForBody();
             }
         );
     }
@@ -279,13 +293,24 @@ export class PaymentsComponent implements OnInit {
     }
 
     openProcessStageDetails(paymentProcessSummary: any, type: PaymentProcessType) {
-        const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
+        this.disableScrollingForBody();
+        const mobileConfig = {
+            width: '100%',
+            height: '100%',
+            maxWidth: '100%',
+            maxHeight: '100%',
+            panelClass: 'mobile-dialog-container'
+        };
+        const dialogRef = this.dialog.open(ProcessStageDetailsComponent, this.isMobile ? mobileConfig : {});
         if (type === PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT) {
             dialogRef.componentInstance.paymentInProcess = paymentProcessSummary;
         } else {
             dialogRef.componentInstance.paymentProcessSummary = paymentProcessSummary;
         }
         this.setPaymentProcessStageDetailsTitle(dialogRef, type);
+        dialogRef.afterClosed().subscribe(() => {
+            this.enableScrollingForBody();
+        });
     }
 
     setPaymentProcessStageDetailsTitle( dialogRef: any, type: PaymentProcessType ) {
@@ -390,6 +415,14 @@ export class PaymentsComponent implements OnInit {
                 this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
+    }
+
+    private disableScrollingForBody() {
+        document.body.classList.add('no-scroll');
+    }
+
+    private enableScrollingForBody() {
+        document.body.classList.remove('no-scroll');
     }
 
 }
