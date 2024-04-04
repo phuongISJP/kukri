@@ -32,5 +32,8 @@ export class PopupEmailVerificationComponent {
 
     closePopup() {
         this.isVisible = false;
+        const body = document.getElementsByTagName( 'body' )[0];
+        body.classList.remove( 'no-scroll' );
+        body.style.overflow = '';
     }
 }
