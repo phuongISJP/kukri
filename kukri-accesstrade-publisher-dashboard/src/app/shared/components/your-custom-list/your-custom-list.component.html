@@ -11,8 +11,8 @@
             <div class="row form-group">
                 <div class="col-md-12 col-xs-12 p0-xs rm-px">
                     <div class="col-md-4 col-xs-12 p0-xs download-btn d-flex justify-content-start mb5">
-                        <button [disabled]="groupedCustomCreatives.length===0" class="btn btn-default" type="button"
-                                (click)="download()"><i class="fa fa-download"></i>{{"Download" | translate}}
+                        <button [showLoading]="showLoadingBtn" [disabled]="groupedCustomCreatives.length===0" class="btn btn-default" type="button"
+                                (click)="download()"><i *ngIf="!showLoadingBtn" class="fa fa-download"></i>{{"Download" | translate}}
                         </button>
                     </div>
                     <div class="col-md-8 col-xs-12 p0-xs d-flex-item-xs">

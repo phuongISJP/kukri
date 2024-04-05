@@ -35,7 +35,7 @@
     <div class="panel">
         <ul>
             <li *ngFor="let promoCategory of promoCategories; let last = last" [ngClass]="{'last-category-tab': last}"><a [ngClass]="{'active': promoCategory.categoryId === selectedPromoCategory}" (click)="changeTab(promoCategory.categoryId)">{{promoCategory.categoryId | translate | uppercase}}<span class="promo-number">&nbsp;({{promoCategory.numberOfPromos}})</span></a></li>
-            <button class="csv-download-button" title="{{'Download All' | translate}}" (click)="exportCSVFile()"><i class="ion ion-archive"></i>&nbsp;&nbsp;CSV</button>
+            <button [showLoading]="showLoadingBtn" class="csv-download-button" title="{{'Download All' | translate}}" (click)="exportCSVFile()"><i *ngIf="!showLoadingBtn" class="ion ion-archive"></i>&nbsp;&nbsp;{{'Download' | translate}}</button>
         </ul>
     </div>
 </div>

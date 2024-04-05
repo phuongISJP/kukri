@@ -93,6 +93,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     newestId: number;
 
     protected readonly Number = Number;
+    showLoadingBtn: boolean;
 
     ngOnInit(): void {
         this.getIdFromStorage();
@@ -292,6 +293,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     }
 
     download() {
+        this.showLoadingBtn = true;
         if ( this.customCreatives.length === 0 ) {
             return;
         }
@@ -336,7 +338,9 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         };
 
         new Angular5Csv( csv, fileName, options );
-
+        setTimeout( () => {
+            this.showLoadingBtn = false;
+        }, 1000 );
     }
 
     showHideSearchCondition() {
