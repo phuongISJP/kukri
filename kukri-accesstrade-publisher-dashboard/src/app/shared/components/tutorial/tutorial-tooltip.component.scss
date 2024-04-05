@@ -1,0 +1,16 @@
+@media screen and (max-width: 767px) {
+  .bottom-custom-size .tooltip-arrow {
+    left: 5%;
+  }
+
+  .bottom-custom-size .tooltip-inner {
+    width: 150px;
+  }
+
+  .right-custom-size {
+    top: 20%;
+    float: left;
+    left: 100%;
+    width: 100%;
+  }
+}
