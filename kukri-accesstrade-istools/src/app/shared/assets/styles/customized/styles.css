@@ -747,3 +747,10 @@ input.disabled-input[disabled] {
     gap: 4rem;
 }
 
+.disabled {
+    pointer-events: none;
+    cursor: default;
+    opacity: 0.6;
+    filter: grayscale(100%);
+}
+

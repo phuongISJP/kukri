@@ -1,31 +1,67 @@
-import {inject, TestBed} from '@angular/core/testing';
-import {KeywordList, PopupConfiguration, SerpMonitoringService} from '../../../../../app';
-import {ActivatedRoute} from '@angular/router';
-import {FormArray, FormBuilder, FormControl, Validators} from '@angular/forms';
+import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
+import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import {
-    SerpTabContentComponent
-} from '../../../../../app/istools/partner-site';
-import {Observable, of, throwError} from 'rxjs';
+    FormArray,
+    FormBuilder,
+    FormControl,
+    FormGroup,
+    Validators
+} from '@angular/forms';
 
-class MockActivatedRoute {
-    queryParams = of({countryCode: 'MY'});
-}
+import { Observable, of, throwError } from 'rxjs';
+
+import {
+    AlertsService,
+    KeywordList,
+    KeywordListPayload,
+    PopupConfiguration,
+    SAVE_SETTING_FAILED_MSG,
+    SAVE_SETTING_SUCCESS_MSG,
+    SerpMonitoringService
+} from '../../../../../app';
+import { SerpTabContentComponent } from '../../../../../app/istools/partner-site';
 
 class MockSerpMonitoringService {
     getKeywordList(): Observable<any> {
         return of([]);
     }
 
+    createKeywordList(): Observable<any> {
+        return of(null);
+    }
+
+    updateKeywordList(): Observable<any> {
+        return of(null);
+    }
+
+    getSetting(): Observable<any> {
+        return of({});
+    }
+
     getCities(): Observable<any> {
         return of([]);
     }
+
+    saveSetting(): Observable<any> {
+        return of(null);
+    }
+
+    deleteKeywordList(): Observable<any> {
+        return of(null);
+    }
+}
+
+class MockAlertsService {
+    showSuccess() {}
+
+    showError() {}
 }
 
 describe('SerpTabContentComponent Test', () => {
     let underTest: SerpTabContentComponent;
     const mockSerpMonitoringService = new MockSerpMonitoringService();
-    const mockActivatedRoute = new MockActivatedRoute();
     const mockFormBuilder = new FormBuilder();
+    const mockAlertsService = new MockAlertsService();
     const keywordList: KeywordList[] = [
         {id: 1, category: 'keyword1', keywords: ['keyword1', 'keyword2', 'keyword3']},
         {id: 2, category: 'keyword2', keywords: ['keyword4', 'keyword5', 'keyword6']}
@@ -36,25 +72,43 @@ describe('SerpTabContentComponent Test', () => {
         'Kota Kinabalu',
         'Kuching',
     ];
+    const setting = {
+        countryCode: 'ID',
+        city: 'Majene',
+        frequency: 'EVERY_MONTH',
+        status: 'ENABLE'
+    };
+
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 {provide: SerpMonitoringService, useValue: mockSerpMonitoringService},
-                {provide: ActivatedRoute, useValue: mockActivatedRoute},
                 {provide: FormBuilder, useValue: mockFormBuilder},
+                {provide: AlertsService, useValue: mockAlertsService}
             ]
         });
     });
     beforeEach(
-        inject([SerpMonitoringService, ActivatedRoute, FormBuilder],
+        inject([SerpMonitoringService, FormBuilder, AlertsService],
             (
                 serpMonitoringService: SerpMonitoringService,
-                activatedRoute: ActivatedRoute,
                 formBuilder: FormBuilder,
+                alertsService: AlertsService
             ) => {
-                underTest = new SerpTabContentComponent(serpMonitoringService, activatedRoute, formBuilder);
+                underTest = new SerpTabContentComponent(serpMonitoringService, formBuilder, alertsService);
             })
     );
+
+    it('Method ngOnInit SHOULD initialize form WHEN component initialize', () => {
+        // given
+        spyOn(underTest, 'initForm').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.initForm).toHaveBeenCalled();
+    });
 
     it('Method keywordListControl SHOULD return the FormArray control for keywordList', () => {
         // given
@@ -92,27 +146,49 @@ describe('SerpTabContentComponent Test', () => {
         expect(newListKeywordsControl instanceof FormControl).toBe(true);
     });
 
-    it('Method ngOnInit SHOULD initialize form and called correct method WHEN component initialize', () => {
+    it('Mehod ngOnChanges SHOULD call getSerpMonitoringData WHEN called and given country code valid', () => {
         // given
-        const queryParams = {countryCode: 'ID'};
-        queryParams.countryCode = 'ID';
-        underTest.countryCode = 'ID';
-        mockActivatedRoute.queryParams = of(queryParams);
-        spyOn(underTest, 'initForm').and.stub();
-        spyOn(underTest, 'getKeywordList').and.stub();
+        const changes = {
+            countryCode: {
+                previousValue: 'MY',
+                currentValue: 'ID',
+                firstChange: false,
+                isFirstChange: () => false
+            }
+        };
+        spyOn(underTest, 'getSerpMonitoringData').and.stub();
 
         // when
-        underTest.ngOnInit();
+        underTest.ngOnChanges(changes);
 
         // then
-        expect(underTest.initForm).toHaveBeenCalled();
-        expect(underTest.getKeywordList).toHaveBeenCalled();
+        expect(underTest.getSerpMonitoringData).toHaveBeenCalled();
+    });
+
+    it('Method ngOnChanges SHOULD not call getSerpMonitoringData WHEN called and and country code undefined', () => {
+        // given
+        const changes = {
+            countryCode: {
+                previousValue: 'MY',
+                currentValue: undefined,
+                firstChange: false,
+                isFirstChange: () => false
+            }
+        };
+
+        spyOn(underTest, 'getSerpMonitoringData').and.stub();
+
+        // when
+        underTest.ngOnChanges(changes);
+
+        // then
+        expect(underTest.getSerpMonitoringData).not.toHaveBeenCalled();
     });
 
     it('Method initForm SHOULD initialize correct forms WHEN called', () => {
         // given
-        underTest.keywordForm = null;
-        underTest.settingForm = null;
+        underTest.keywordForm = new FormGroup({});
+        underTest.settingForm = new FormGroup({});
 
         // when
         underTest.initForm();
@@ -128,8 +204,9 @@ describe('SerpTabContentComponent Test', () => {
         expect(underTest.settingForm.get('city')).toBeDefined();
     });
 
-    it('createKeywordListForm SHOULD return a FormGroup with correct values', () => {
+    it('Method createKeywordListForm SHOULD return a FormGroup with correct values', () => {
         // given
+        initKeywordForm();
         const mockData: KeywordList = {
             id: 1,
             category: 'sport',
@@ -148,60 +225,180 @@ describe('SerpTabContentComponent Test', () => {
         expect(formGroup.get('keywords').valid).toBe(true);
     });
 
-    it('Method getKeywordList SHOULD call service and set correct values WHEN called', () => {
+    it('Method saveNewKeywordList SHOULD save new keyword list WHEN called successfully', () => {
+        // given
+        initKeywordForm();
+        underTest.newListNameControl.setValue('category1');
+        underTest.countryCode = 'ID';
+        const mockEvent = ['keyword7', 'keyword8', 'keyword9'];
+        const payload: KeywordListPayload = {
+            countryCode: underTest.countryCode,
+            category: underTest.newListNameControl.value,
+            keywords: mockEvent
+        };
+        spyOn(mockSerpMonitoringService, 'createKeywordList').withArgs(payload).and.returnValue(of(null));
+        spyOn(underTest, 'reloadKeywordList').and.stub();
+
+        // when
+        underTest.saveNewKeywordList(mockEvent);
+
+        // then
+        expect(mockSerpMonitoringService.createKeywordList).toHaveBeenCalledWith(payload);
+        expect(underTest.reloadKeywordList).toHaveBeenCalled();
+        expect(underTest.isFailed).toBeFalsy();
+        expect(underTest.isAddnew).toBeFalsy();
+    });
+
+    it('Method saveNewKeywordList SHOULD not save new keyword list WHEN called and error occurred', () => {
+        // given
+        initKeywordForm();
+        underTest.newListNameControl.setValue('category1');
+        underTest.countryCode = 'ID';
+        const mockEvent = ['keyword7', 'keyword8', 'keyword9'];
+        const payload: KeywordListPayload = {
+            countryCode: underTest.countryCode,
+            category: underTest.newListNameControl.value,
+            keywords: mockEvent
+        };
+        const mockError = {error: {errorMessage: 'error'}};
+        spyOn(mockSerpMonitoringService, 'createKeywordList').and.returnValue(throwError(mockError));
+        spyOn(mockAlertsService, 'showError').and.stub();
+        spyOn(underTest, 'reloadKeywordList').and.stub();
+
+        // when
+        underTest.saveNewKeywordList(mockEvent);
+
+        // then
+        expect(mockSerpMonitoringService.createKeywordList).toHaveBeenCalledWith(payload);
+        expect(underTest.reloadKeywordList).not.toHaveBeenCalled();
+        expect(mockAlertsService.showError).toHaveBeenCalledWith(mockError.error.errorMessage);
+    });
+
+    it('Method getSerpMonitoringData SHOULD call service and set correct values WHEN called', () => {
         // given
         underTest.countryCode = 'MY';
         underTest.keywordList = [];
         underTest.cities = [];
         initKeywordForm();
+        initSettingForm();
         spyOn(mockSerpMonitoringService, 'getKeywordList').and.returnValue(of(keywordList));
         spyOn(mockSerpMonitoringService, 'getCities').and.returnValue(of(cities));
+        spyOn(mockSerpMonitoringService, 'getSetting').and.returnValue(of(setting));
         spyOn(underTest, 'createKeywordListForm').and.callThrough();
 
         // when
-        underTest.getKeywordList();
+        underTest.getSerpMonitoringData();
 
         // then
         expect(mockSerpMonitoringService.getKeywordList).toHaveBeenCalledWith(underTest.countryCode);
         expect(mockSerpMonitoringService.getCities).toHaveBeenCalledWith(underTest.countryCode);
+        expect(mockSerpMonitoringService.getSetting).toHaveBeenCalledWith(underTest.countryCode);
         expect(underTest.createKeywordListForm).toHaveBeenCalledTimes(keywordList.length);
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.keywordList).toEqual(keywordList);
         expect(underTest.keywordForm.get('keywordList').value).toEqual(keywordList);
+        expect(underTest.settingForm.get('city').value).toBe(setting.city);
+        expect(underTest.settingForm.get('isMonitoringEnabled').value).toBeTruthy();
+        expect(underTest.settingForm.get('frequency').value).toBe('EVERY_MONTH');
         expect(underTest.cities).toEqual(cities);
     });
 
-    it('Method getKeywordList SHOULD set correct values WHEN service return empty keywordList', () => {
+    it('Method getSerpMonitoringData SHOULD set correct values WHEN service return empty keywordList', () => {
         // given
+        initSettingForm();
+        initKeywordForm();
         underTest.countryCode = 'MY';
         spyOn(mockSerpMonitoringService, 'getKeywordList').and.returnValue(of([]));
         spyOn(mockSerpMonitoringService, 'getCities').and.returnValue(of(cities));
+        spyOn(mockSerpMonitoringService, 'getSetting').and.returnValue(of(setting));
 
         // when
-        underTest.getKeywordList();
+        underTest.getSerpMonitoringData();
 
         // then
         expect(mockSerpMonitoringService.getKeywordList).toHaveBeenCalledWith(underTest.countryCode);
         expect(mockSerpMonitoringService.getCities).toHaveBeenCalledWith(underTest.countryCode);
+        expect(mockSerpMonitoringService.getSetting).toHaveBeenCalledWith(underTest.countryCode);
         expect(underTest.isNodata).toBeTruthy();
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.keywordList).toEqual([]);
         expect(underTest.cities).toEqual(cities);
+        expect(underTest.settingForm.get('city').value).toBe(setting.city);
+        expect(underTest.settingForm.get('isMonitoringEnabled').value).toBe(setting.status === 'ENABLE');
+        expect(underTest.settingForm.get('frequency').value).toBe(setting.frequency);
     });
 
-    it('Method getKeywordList SHOULD set correct values WHEN service return error', () => {
+    it('Method getSerpMonitoringData SHOULD set correct values WHEN service return error', () => {
         // given
         underTest.countryCode = 'MY';
-        spyOn(mockSerpMonitoringService, 'getKeywordList').and.returnValue(throwError('error'));
+        const mockError = {error: {errorMessage: 'error'}};
+        spyOn(mockSerpMonitoringService, 'getKeywordList').and.returnValue(throwError(mockError));
         spyOn(mockSerpMonitoringService, 'getCities').and.returnValue(of(cities));
+        spyOn(mockSerpMonitoringService, 'getSetting').and.returnValue(of(setting));
+        spyOn(mockAlertsService, 'showError').and.stub();
 
         // when
-        underTest.getKeywordList();
+        underTest.getSerpMonitoringData();
 
         // then
         expect(mockSerpMonitoringService.getKeywordList).toHaveBeenCalledWith(underTest.countryCode);
         expect(mockSerpMonitoringService.getCities).toHaveBeenCalledWith(underTest.countryCode);
+        expect(mockSerpMonitoringService.getSetting).toHaveBeenCalledWith(underTest.countryCode);
         expect(underTest.isLoading).toBeFalsy();
+        expect(mockAlertsService.showError).toHaveBeenCalledWith(mockError.error.errorMessage);
+    });
+
+    it('Method reloadKeywordList SHOULD call service and set correct values WHEN service return empty keywordList', () => {
+        // given
+        underTest.countryCode = 'MY';
+        underTest.keywordList = [];
+        initKeywordForm();
+        spyOn(mockSerpMonitoringService, 'getKeywordList').and.returnValue(of([]));
+        spyOn(underTest, 'createKeywordListForm').and.callThrough();
+
+        // when
+        underTest.reloadKeywordList();
+
+        // then
+        expect(mockSerpMonitoringService.getKeywordList).toHaveBeenCalledWith(underTest.countryCode);
+        expect(underTest.createKeywordListForm).not.toHaveBeenCalled();
+        expect(underTest.keywordList).toEqual([]);
+        expect(underTest.isNodata).toBeTruthy();
+        expect(underTest.keywordForm.get('keywordList').value).toEqual([]);
+    });
+
+    it('Method reloadKeywordList SHOULD call service and set correct values WHEN called', () => {
+        // given
+        underTest.countryCode = 'MY';
+        underTest.keywordList = [];
+        initKeywordForm();
+        spyOn(mockSerpMonitoringService, 'getKeywordList').and.returnValue(of(keywordList));
+        spyOn(underTest, 'createKeywordListForm').and.callThrough();
+
+        // when
+        underTest.reloadKeywordList();
+
+        // then
+        expect(mockSerpMonitoringService.getKeywordList).toHaveBeenCalledWith(underTest.countryCode);
+        expect(underTest.createKeywordListForm).toHaveBeenCalledTimes(keywordList.length);
+        expect(underTest.keywordList).toEqual(keywordList);
+        expect(underTest.keywordListControl.length).toBe(keywordList.length);
+    });
+
+    it('Method reloadKeywordList SHOULD set correct values WHEN service return error', () => {
+        // given
+        underTest.countryCode = 'MY';
+        initKeywordForm();
+        const mockError = {error: {errorMessage: 'error'}};
+        spyOn(mockSerpMonitoringService, 'getKeywordList').and.returnValue(throwError(mockError));
+        spyOn(mockAlertsService, 'showError').and.stub();
+
+        // when
+        underTest.reloadKeywordList();
+
+        // then
+        expect(mockSerpMonitoringService.getKeywordList).toHaveBeenCalledWith(underTest.countryCode);
+        expect(mockAlertsService.showError).toHaveBeenCalledWith(mockError.error.errorMessage);
     });
 
     it('Method addNewKeywordList SHOULD update form validator WHEN called', () => {
@@ -295,28 +492,104 @@ describe('SerpTabContentComponent Test', () => {
         document.body.removeChild(listName);
     });
 
-    it('Method saveKeywords SHOULD update keywordList WHEN called', () => {
+    it('Method saveKeywords SHOULD update keywordList WHEN called',() => {
         // given
         const index = 0;
-        const event = ['keyword1', 'keyword2', 'keyword3'];
+        underTest.keywordForm = new FormBuilder().group({
+            keywordList: new FormArray([
+                new FormBuilder().group({
+                    id: new FormControl(keywordList[0].id),
+                    category: new FormControl(keywordList[0].category),
+                    keywords: new FormControl(keywordList[0].keywords)
+                }),
+            ]),
+            newListName: new FormControl(null, Validators.required),
+            newListKeywords: new FormControl(null, Validators.required)
+        }) as any;
         underTest.keywordList = keywordList;
-        initKeywordForm();
-        const keywordListControl = underTest.keywordListControl;
-        keywordListControl.push(underTest.createKeywordListForm(keywordList[0]));
-        spyOn(underTest, 'closeEdit').and.stub();
+        const mockEvent = ['keyword7', 'keyword8', 'keyword9'];
+        const payload = {
+            category: keywordList[0].category,
+            keywords: mockEvent
+        };
+        spyOn(mockSerpMonitoringService, 'updateKeywordList').and.returnValue(of(null));
+        spyOn(underTest, 'reloadKeywordList').and.stub();
 
         // when
-        underTest.saveKeywords(event, index);
+        underTest.saveKeywords(mockEvent, index);
 
         // then
-        expect(underTest.keywordList[index].category).toBe(underTest.keywordListControl.at(index).get('category').value);
-        expect(underTest.keywordList[index].keywords).toEqual(event);
-        expect(underTest.closeEdit).toHaveBeenCalledWith(index);
+        expect(mockSerpMonitoringService.updateKeywordList).toHaveBeenCalledWith(keywordList[0].id, payload);
+        expect(underTest.reloadKeywordList).toHaveBeenCalled();
     });
+
+    it('Method saveKeywords SHOULD not update keywordList WHEN called and error occurred', () => {
+        // given
+        const index = 0;
+        underTest.keywordForm = new FormBuilder().group({
+            keywordList: new FormArray([
+                new FormBuilder().group({
+                    id: new FormControl(keywordList[0].id),
+                    category: new FormControl(keywordList[0].category),
+                    keywords: new FormControl(keywordList[0].keywords)
+                })
+            ]),
+            newListName: new FormControl(null, Validators.required),
+            newListKeywords: new FormControl(null, Validators.required)
+        }) as any;
+        underTest.keywordList = keywordList;
+        const mockEvent = null;
+        const payload = {
+            category: keywordList[0].category,
+            keywords: mockEvent
+        };
+        const mockError = {error: {errorMessage: 'error'}};
+        spyOn(mockSerpMonitoringService, 'updateKeywordList').and.returnValue(throwError(mockError));
+        spyOn(mockAlertsService, 'showError').and.stub();
+
+        // when
+        underTest.saveKeywords(mockEvent, index);
+
+        // then
+        expect(mockSerpMonitoringService.updateKeywordList).toHaveBeenCalledWith(keywordList[0].id, payload);
+        expect(mockAlertsService.showError).toHaveBeenCalledWith(mockError.error.errorMessage);
+    });
+
+    it('Method saveKeywords SHOULD not update keywordList WHEN called',  fakeAsync(() => {
+        // given
+        const index = 0;
+        underTest.keywordForm = new FormBuilder().group({
+            keywordList: new FormArray([
+                new FormBuilder().group({
+                    id: new FormControl(1),
+                    category: new FormControl('keyword1'),
+                    keywords: new FormControl(['keyword1', 'keyword2', 'keyword3'])
+                }),
+                new FormBuilder().group({
+                    id: new FormControl(2),
+                    category: new FormControl('keyword2'),
+                    keywords: new FormControl(['keyword4', 'keyword5', 'keyword6'])
+                })
+            ]),
+            newListName: new FormControl(null, Validators.required),
+            newListKeywords: new FormControl(null, Validators.required)
+        }) as any;
+        underTest.keywordList = keywordList;
+        const mockEvent = [];
+        spyOn(underTest, 'reloadKeywordList').and.stub();
+
+        // when
+        underTest.saveKeywords(mockEvent, index);
+        tick();
+
+        // then
+        expect(underTest.reloadKeywordList).toHaveBeenCalled();
+        expect(underTest.keywordListControl.length).toBe(2);
+    }));
 
     it('Method cancelEditListName SHOULD reset category value WHEN called', () => {
         // given
-        const index = 0
+        const index = 0;
         underTest.keywordList = keywordList;
         initKeywordForm();
         const keywordListControl = underTest.keywordListControl;
@@ -346,15 +619,45 @@ describe('SerpTabContentComponent Test', () => {
 
     it('Method saveSetting SHOULD save setting and show success message WHEN called', () => {
         // given
-        underTest.saveSettingSuccess = false;
-        underTest.successMessage = '';
+        initSettingForm();
+        underTest.countryCode = 'ID';
+        const payload = {
+            countryCode: underTest.countryCode,
+            city: underTest.settingForm.get('city').value,
+            frequency: underTest.settingForm.get('frequency').value,
+            status: 'ENABLE'
+        };
+        spyOn(mockSerpMonitoringService, 'saveSetting').withArgs(payload).and.returnValue(of(null));
+        spyOn(mockAlertsService, 'showSuccess').and.stub();
 
         // when
         underTest.saveSetting();
 
         // then
-        expect(underTest.saveSettingSuccess).toBeTruthy();
-        expect(underTest.successMessage).toBe('Setting saved successfully');
+        expect(mockSerpMonitoringService.saveSetting).toHaveBeenCalledWith(payload);
+        expect(mockAlertsService.showSuccess).toHaveBeenCalledWith(SAVE_SETTING_SUCCESS_MSG);
+    });
+
+    it('Method saveSetting SHOULD show error message WHEN called and error occurred', () => {
+        // given
+        initSettingForm();
+        underTest.countryCode = 'ID';
+        const payload = {
+            countryCode: underTest.countryCode,
+            city: underTest.settingForm.get('city').value,
+            frequency: underTest.settingForm.get('frequency').value,
+            status: 'ENABLE'
+        };
+        const mockError = {error: {errorMessage: 'error'}};
+        spyOn(mockSerpMonitoringService, 'saveSetting').withArgs(payload).and.returnValue(throwError(mockError));
+        spyOn(mockAlertsService, 'showError').and.stub();
+
+        // when
+        underTest.saveSetting();
+
+        // then
+        expect(mockSerpMonitoringService.saveSetting).toHaveBeenCalledWith(payload);
+        expect(mockAlertsService.showError).toHaveBeenCalledWith(SAVE_SETTING_FAILED_MSG);
     });
 
     it('Method setupConfirmDeletePopupConfig SHOULD set correct values WHEN called', () => {
@@ -379,6 +682,8 @@ describe('SerpTabContentComponent Test', () => {
     it('Method confirmDelete SHOULD delete keyword list WHEN called', () => {
         // given
         initKeywordForm();
+        underTest.keywordListControl.push(underTest.createKeywordListForm(keywordList[0]));
+        underTest.keywordListControl.push(underTest.createKeywordListForm(keywordList[1]));
         const mockEvent = true;
         const index = 0;
         underTest.confirmDeletePopupConfig = new PopupConfiguration();
@@ -386,16 +691,20 @@ describe('SerpTabContentComponent Test', () => {
         underTest.keywordList = keywordList;
         underTest.isNodata = false;
         underTest.isShowConfirmDeletePopup = true;
+        const keywordId = underTest.keywordListControl.at(index).get('id').value;
         spyOn(underTest.keywordListControl, 'removeAt').and.callThrough();
         spyOn(underTest, 'setupConfirmDeletePopupConfig').and.stub();
+        spyOn(mockSerpMonitoringService, 'deleteKeywordList').withArgs(keywordId).and.returnValue(of(null));
 
         // when
         underTest.confirmDelete(mockEvent);
 
         // then
         expect(underTest.keywordListControl.removeAt).toHaveBeenCalledWith(index);
-        expect(underTest.isNodata).toBe(underTest.keywordListControl.length === 0);
+        expect(mockSerpMonitoringService.deleteKeywordList).toHaveBeenCalledWith(keywordId);
+        expect(underTest.isNodata).toBeFalsy();
         expect(underTest.isShowConfirmDeletePopup).toBeFalsy();
+        expect(underTest.keywordListControl.length).toBe(1);
     });
 
     it('Method confirmDelete SHOULD not delete keyword list WHEN called', () => {
@@ -420,11 +729,61 @@ describe('SerpTabContentComponent Test', () => {
         expect(underTest.isShowConfirmDeletePopup).toBeFalsy();
     });
 
+    it('Method toggleChange SHOULD set correct values WHEN called', () => {
+        // given
+        initSettingForm();
+        underTest.cities = cities;
+        underTest.settingForm.get('isMonitoringEnabled').setValue(false);
+        underTest.settingForm.get('city').setValue('Majene');
+        const mockEvent: MatSlideToggleChange = {
+            source: null,
+            checked: false
+        };
+        spyOn(underTest, 'saveSetting').and.stub();
+
+        // when
+        underTest.toggleChange(mockEvent);
+
+        // then
+        expect(underTest.settingForm.get('isMonitoringEnabled').value).toBe(false);
+        expect(underTest.settingForm.get('city').value).toBe('Majene');
+        expect(underTest.saveSetting).toHaveBeenCalled();
+    });
+
+    it('Method toggleChange SHOULD not set correct values WHEN called', () => {
+        // given
+        initSettingForm();
+        underTest.cities = cities;
+        underTest.settingForm.get('isMonitoringEnabled').setValue(true);
+        underTest.settingForm.get('city').setValue('Majene');
+        const mockEvent: MatSlideToggleChange = {
+            source: null,
+            checked: true
+        };
+        spyOn(underTest, 'saveSetting').and.stub();
+
+        // when
+        underTest.toggleChange(mockEvent);
+
+        // then
+        expect(underTest.settingForm.get('isMonitoringEnabled').value).toBe(true);
+        expect(underTest.settingForm.get('city').value).toBe('Majene');
+        expect(underTest.saveSetting).not.toHaveBeenCalled();
+    });
+
     function initKeywordForm() {
-        underTest.keywordForm = new FormBuilder().group({
+        underTest.keywordForm = mockFormBuilder.group({
             keywordList: new FormArray([]),
             newListName: new FormControl(null, Validators.required),
             newListKeywords: new FormControl(null, Validators.required)
+        }) as any;
+    }
+
+    function initSettingForm() {
+        underTest.settingForm = mockFormBuilder.group({
+            isMonitoringEnabled: new FormControl(setting.status),
+            city: new FormControl(setting.city),
+            frequency: new FormControl(setting.frequency)
         }) as any;
     }
 
