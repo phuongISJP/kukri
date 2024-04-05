@@ -173,6 +173,7 @@ export class SubIdReportComponent extends DateBasedReportComponent {
     }
 
     exportSubIdTableToCSV(report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string): void {
+        this.showLoadingBtn = true;
         const reportHeaderClone: string[] = reportHeader.slice();
         let reportToExport: string[][] = [];
 
@@ -187,6 +188,9 @@ export class SubIdReportComponent extends DateBasedReportComponent {
         this.localizationService.localizeWithParameters(exportFileName, localizationParameters).subscribe(
             fileName => {
                 this.fileService.downloadCSVFile(reportToExport, fileName);
+                setTimeout(() => {
+                    this.showLoadingBtn = false;
+                }, 1000);
             });
     }
 

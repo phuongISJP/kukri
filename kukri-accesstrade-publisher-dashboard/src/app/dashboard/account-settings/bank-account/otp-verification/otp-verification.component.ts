@@ -165,8 +165,8 @@ export class OtpVerificationComponent implements OnInit {
 
     handleResendOtp() {
         this.isResentOTP = !this.isResentOTP;
-        this.setLimitTime(this.OTP_LIMIT_TIME)
-        this.setCountdownTimer(this.OTP_LIMIT_TIME)
+        this.setLimitTime(this.OTP_LIMIT_TIME);
+        this.setCountdownTimer(this.OTP_LIMIT_TIME);
         this.clearOtp();
         this.setLimitTimeForResendOtp(this.OTP_RESEND_LIMIT_TIME);
         this.setCountdownResendOtp();
@@ -200,6 +200,7 @@ export class OtpVerificationComponent implements OnInit {
     }
 
     handleSubmitOtp() {
+        this.isLoading = true;
         this.setOtpValue();
         this.otpGuard.enteredOtpValue = this.otpValue.join('');
         this.bankAccountService.verifyOtp(this.otpGuard.enteredOtpValue)
@@ -213,12 +214,14 @@ export class OtpVerificationComponent implements OnInit {
                 next: () => {
                     this.getBankAccount();
                     this.handleNavigate();
+                    this.isLoading = false;
                 },
                 error: error => {
                     this.isInCorrectOTP = !this.isInCorrectOTP;
                     this.isFailed = true;
                     this.errorMessage = error.error.errorMessage;
                     this.updateStateOnError();
+                    this.isLoading = false;
                 }
             });
     }

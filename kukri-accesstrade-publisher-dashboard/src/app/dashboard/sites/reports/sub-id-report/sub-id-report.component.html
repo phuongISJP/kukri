@@ -59,71 +59,75 @@
         </div>
       </form>
     </div>
-    <div *ngIf="report && report.length == 0" class="panel-body">{{"No report data is available for these criteria at
-      the moment." | translate}}</div>
-    <div *ngIf="report && report.length > 0" class="panel-body table-responsive scroll-y-auto-xs">
-      <label class="control-label dropdown dropdown-legend">
-        <div *ngIf="chartOptions && barNumberOption">
-          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-default]="!isInDateRangeComparison"
-            [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true"
-            aria-expanded="false">
-            {{isFullChartShown ? barNumberOption.all : barNumberOption.top}}
-            <span class="caret"></span>
-          </button>
-          <ul class="dropdown-menu">
-            <li><a href="javascript:;" (click)="showTopChart()">{{barNumberOption.top}}</a></li>
-            <li><a href="javascript:;" (click)="showFullChart()">{{barNumberOption.all | translate}}</a></li>
-          </ul>
-        </div>
-      </label>
-      <label *ngIf="chartOptions && !isInDateRangeComparison" class="ml5 mr5">{{conditions.selectedSubIdType |
-        translate}} {{"sorted by" | translate}}</label>
-      <label class="control-label dropdown dropdown-legend">
-        <div *ngIf="chartOptions && chartSeriesNames">
-          <button *ngIf="chartSeriesName" class="btn btn-legend btn-default" data-toggle="dropdown" type="button"
-            aria-haspopup="true" aria-expanded="false">
-            {{chartSeriesName | translate}}
-            <span class="caret"></span>
-          </button>
-          <ul class="dropdown-menu">
-            <li *ngFor="let name of chartSeriesNames">
-              <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name | translate}}</a>
-            </li>
-          </ul>
-        </div>
-      </label>
-      <div class="w700px-xs">
-        <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawBarChart()"></google-chart>
+      <ng-container *ngIf="isLoading">
+            <div *ngIf="report && report.length == 0" class="panel-body">{{"No report data is available for these criteria at
+              the moment." | translate}}</div>
+            <div *ngIf="report && report.length > 0" class="panel-body table-responsive scroll-y-auto-xs">
+              <label class="control-label dropdown dropdown-legend">
+                <div *ngIf="chartOptions && barNumberOption">
+                  <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-default]="!isInDateRangeComparison"
+                    [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true"
+                    aria-expanded="false">
+                    {{isFullChartShown ? barNumberOption.all : barNumberOption.top}}
+                    <span class="caret"></span>
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li><a href="javascript:;" (click)="showTopChart()">{{barNumberOption.top}}</a></li>
+                    <li><a href="javascript:;" (click)="showFullChart()">{{barNumberOption.all | translate}}</a></li>
+                  </ul>
+                </div>
+              </label>
+              <label *ngIf="chartOptions && !isInDateRangeComparison" class="ml5 mr5">{{conditions.selectedSubIdType |
+                translate}} {{"sorted by" | translate}}</label>
+              <label class="control-label dropdown dropdown-legend">
+                <div *ngIf="chartOptions && chartSeriesNames">
+                  <button *ngIf="chartSeriesName" class="btn btn-legend btn-default" data-toggle="dropdown" type="button"
+                    aria-haspopup="true" aria-expanded="false">
+                    {{chartSeriesName | translate}}
+                    <span class="caret"></span>
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li *ngFor="let name of chartSeriesNames">
+                      <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name | translate}}</a>
+                    </li>
+                  </ul>
+                </div>
+              </label>
+              <div class="w700px-xs">
+                <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawBarChart()"></google-chart>
+              </div>
+              <div class="report-controller-container" *ngIf="tableOptions">
+                <div class="page-size-controller">
+                  <ul class="list-unstyled right-elems ng-scope label-inline-block ">
+                    <li class="floating-sidebar dropdown">
+                      <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true"
+                        class="btn dropdown-toggle">
+                        {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true"
+                          aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down"
+                            aria-hidden="true"></i></span>
+                      </button>
+                      <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang">
+                        <li>
+                          <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable"
+                            (click)="setTablePageSize(size)">{{size}}</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+                <div class="download-btn-container">
+                  <button class="btn" type="button" [showLoading]="showLoadingBtn"
+                    (click)="exportSubIdTableToCSV(report, subIdReportTableColumnNamesDispayed, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.subIdReport)">{{"Download"
+                    | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <div class="panel-body">
+                <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
+              </div>
+            </div>
+      </ng-container>
+      <div class="loading" *ngIf="isLoading">
+          <ngx-loading [show]="true"></ngx-loading>
       </div>
-      <div class="report-controller-container" *ngIf="tableOptions">
-        <div class="page-size-controller">
-          <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-            <li class="floating-sidebar dropdown">
-              <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true"
-                class="btn dropdown-toggle">
-                {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true"
-                  aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down"
-                    aria-hidden="true"></i></span>
-              </button>
-              <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang">
-                <li>
-                  <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable"
-                    (click)="setTablePageSize(size)">{{size}}</a>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-        <div class="download-btn-container">
-          <button class="btn" type="button"
-            (click)="exportSubIdTableToCSV(report, subIdReportTableColumnNamesDispayed, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.subIdReport)">{{"Download"
-            | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
-        </div>
-      </div>
-      <div class="panel-body">
-        <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
-      </div>
-    </div>
   </div>
 </div>
-<loader [isLoaderVisible]="isLoading"></loader>
