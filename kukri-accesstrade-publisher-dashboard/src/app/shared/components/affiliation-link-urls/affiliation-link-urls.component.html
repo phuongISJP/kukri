@@ -1,4 +1,4 @@
-<div *ngIf="isVisibleAffiliationLinkUrls" tabindex="-1" id="affiliateLinksModal" role="dialog" class="modal affiliate-link-modal"
+<div *ngIf="isVisibleAffiliationLinkUrls" tabindex="-1" id="affiliateLinksModal" role="dialog" class="modal affiliate-link-modal-wrapper"
      [class.center-block]="isVisibleAffiliationLinkUrls">
     <div class="modal-dialog affiliate-link-modal">
         <div class="modal-content">
@@ -8,17 +8,18 @@
                         <i class="fa fa-close label-clickable cusrsor-pointer"
                            (click)="confirmDialog()"></i>
                     </div>
-                    <h4 class="modal-title">{{campaignName}}</h4>
+                    <h4 class="modal-title">{{ campaignName }}</h4>
+                    <div class="underline"></div>
+                    <div class="col-md-12 col-xs-12 mb10">
+                        <affiliate-notice *ngIf="subIds.length > 0 && textLinks?.length > 0"
+                                          [notice]="notice | translate"></affiliate-notice>
+                        <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
+                               messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
+                        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSuccessSwitch"
+                               messages="{{'Link copied' | translate}}"></alert>
+                    </div>
                 </div>
-                <div class="underline"></div>
-                <div class="col-md-12 col-xs-12 mb10">
-                    <affiliate-notice *ngIf="subIds.length > 0 && textLinks?.length > 0" [notice]="notice | translate"></affiliate-notice>
-                    <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
-                           messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
-                    <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSuccessSwitch"
-                           messages="{{'Link copied' | translate}}"></alert>
-                </div>
-                <div class="modal-body mb10">
+                <div class="modal-body mb10 scrollbar-style">
                     <ng-container *ngIf="quickLink.affiliateLink">
                         <at-affiliate-link
                                 [linkTitle]="'Affiliate Link'"

@@ -55,6 +55,8 @@ export class BaseReportComponent {
     downloadConfirmationPopupConfiguration = new PopupConfiguration();
     downloadInformationPopupConfiguration = new PopupConfiguration();
 
+    showLoadingBtn: boolean = false;
+
     constructor(
         protected creativeService: CreativeService,
         protected siteService: SiteService,
@@ -199,6 +201,7 @@ export class BaseReportComponent {
     }
 
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, reportPropertyNameToFlatten: string = "" ): void {
+        this.showLoadingBtn = true;
         let reportHeaderClone: string[] = reportHeader.slice();
         let reportToExport: string[][] = [];
         if ( reportPropertyNameToFlatten ) {
@@ -218,7 +221,14 @@ export class BaseReportComponent {
         this.localizationService.localizeWithParameters( exportFileName, localizationParameters ).subscribe(
             fileName => {
                 this.fileService.downloadCSVFile( reportToExport, fileName );
-            } );
+                setTimeout(() => {
+                    this.showLoadingBtn = false;
+                }, 1000);
+            }, error => {
+                setTimeout(() => {
+                    this.showLoadingBtn = false;
+                }, 1000);
+            });
     }
 
     loadZoneId() {

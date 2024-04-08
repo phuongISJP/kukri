@@ -121,6 +121,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             (isAccountActivated: boolean) => {
                 this.isShowEmailVerificationPopup = !isAccountActivated;
                 if (this.isShowEmailVerificationPopup) {
+                    this.disableScrollingForBody();
                     this.setEmailVerificationPopupConfiguration();
                 } else {
                     this.initConversionData();
@@ -148,6 +149,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 this.isResendActivationLinkSuccess = true;
                 this.isLoading = false;
                 this.isShowEmailVerificationPopup = false;
+                this.enableScrollingForBody();
             },
             (error: Response) => {
                 if (error.status == ResponseStatusCodes.notFound) {
@@ -157,6 +159,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 }
                 this.isLoading = false;
                 this.isShowEmailVerificationPopup = false;
+                this.enableScrollingForBody();
             }
         );
     }
@@ -421,5 +424,13 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 this.isLoading = false;
             },
         })
+    }
+
+    private disableScrollingForBody() {
+        document.body.style.overflow = 'hidden';
+    }
+
+    private enableScrollingForBody() {
+        document.body.style.overflow = '';
     }
 }

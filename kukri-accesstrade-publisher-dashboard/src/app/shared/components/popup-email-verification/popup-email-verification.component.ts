@@ -3,12 +3,12 @@
  */
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { PopupConfiguration } from "../../models/popup/popup-configuration.model";
-import { LocalStorageService } from "../../services";
+import { PopupConfiguration } from "../../models";
+import { LocalStorageService } from '../../services';
 
 @Component( {
-    selector: "at-popup-email-verification",
-    templateUrl: "popup-email-verification.component.html",
+    selector: 'at-popup-email-verification',
+    templateUrl: 'popup-email-verification.component.html',
     styleUrls: ['popup-email-verification.component.scss']
 } )
 
@@ -32,5 +32,8 @@ export class PopupEmailVerificationComponent {
 
     closePopup() {
         this.isVisible = false;
+        const body = document.getElementsByTagName( 'body' )[0];
+        body.classList.remove( 'no-scroll' );
+        body.style.overflow = '';
     }
 }

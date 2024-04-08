@@ -14,6 +14,7 @@ import {
 } from 'src/app/shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { Observable, of } from 'rxjs';
+import {ElementRef} from "@angular/core";
 
 class MockCampaignService {
     getCampaignDetails() {
@@ -418,6 +419,46 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(mockCreativeService.listCreativeAvailabilities).toHaveBeenCalledWith(currentSiteId, campaignId);
         expect(mockCreativeService.getQuickLink).toHaveBeenCalledWith(currentSiteId, campaignId);
         expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
+    });
+
+    it('Method ngAfterviewChecked SHOULD set correct values WHEN called and device is mobile', () => {
+        // given
+        underTest.affiliateLinkBlock = new ElementRef<any>(null);
+        const affiliateLinkBlock = document.createElement('div');
+        affiliateLinkBlock.style.width = '100px';
+        document.body.appendChild(affiliateLinkBlock);
+        const linkBlock = document.createElement('div');
+        document.body.appendChild(linkBlock);
+        underTest.linkBlock = new ElementRef<any>(linkBlock);
+        underTest.affiliateLinkBlock = new ElementRef<any>(affiliateLinkBlock);
+        const blockWidth = underTest.affiliateLinkBlock.nativeElement.offsetWidth;
+        spyOnProperty(window, 'innerWidth').and.returnValue(400);
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect(underTest.linkBlock.nativeElement.style.width).toEqual(blockWidth * 0.7 + 'px');
+    });
+
+    it('Method ngAfterviewChecked SHOULD set correct values WHEN called and device is not mobile', () => {
+        // given
+        underTest.affiliateLinkBlock = new ElementRef<any>(null);
+        const affiliateLinkBlock = document.createElement('div');
+        affiliateLinkBlock.style.width = '500px';
+        document.body.appendChild(affiliateLinkBlock);
+        const linkBlock = document.createElement('div');
+        document.body.appendChild(linkBlock);
+        underTest.linkBlock = new ElementRef<any>(linkBlock);
+        underTest.affiliateLinkBlock = new ElementRef<any>(affiliateLinkBlock);
+        const blockWidth = underTest.affiliateLinkBlock.nativeElement.offsetWidth;
+        spyOnProperty(window, 'innerWidth').and.returnValue(800);
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect(underTest.linkBlock.nativeElement.style.width).toEqual(blockWidth - 32 + 'px');
     });
 
     it('Method findReferralLinks SHOULD set correct data WHEN finding enabled influencer referral is error', () => {

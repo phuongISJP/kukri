@@ -1,7 +1,17 @@
-import {Component} from '@angular/core';
+import {
+    AfterViewChecked,
+    Component,
+    ElementRef,
+    OnInit,
+    ViewChild
+} from '@angular/core';
 import {Response} from '@angular/http';
 import {ActivatedRoute, Router} from '@angular/router';
+
 import {env} from '../../../../../environments/environment';
+import {NgNavigatorShareService} from 'ng-navigator-share';
+import {forkJoin} from 'rxjs/observable/forkJoin';
+
 import {
     affiliationStatus,
     Campaign,
@@ -27,15 +37,15 @@ import {
     SubIdGroup
 } from '../../../../shared';
 import {TutorialContainingPageBaseComponent} from '../../../tutorial-containing-page-base';
-import {NgNavigatorShareService} from 'ng-navigator-share';
-import {forkJoin} from 'rxjs/observable/forkJoin';
 
 @Component({
     selector: 'app-campaigns-details',
     templateUrl: './campaigns-details.component.html',
     styleUrls: ['./campaigns-details.component.scss'],
 })
-export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent {
+export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewChecked {
+    @ViewChild('affiliateLinkBlock', {static: false}) affiliateLinkBlock: ElementRef;
+    @ViewChild('linkBlock', {static: false}) linkBlock: ElementRef;
 
     isLoading = false;
     isFailed = false;
@@ -85,6 +95,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
     readonly defaultStartIndex: number = 0;
     readonly defaultCampaignCount = 18;
+    readonly linkBlockPadding = 32;
+    readonly linkBlockPaddingMobile = 0.7;
+    readonly mobileWidth = 480;
 
     constructor( protected route: ActivatedRoute,
                  protected campaignService: CampaignService,
@@ -157,6 +170,17 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                     });
             }
         });
+    }
+
+    ngAfterViewChecked() {
+        if (this.affiliateLinkBlock && this.linkBlock) {
+            const blockWidth = this.affiliateLinkBlock.nativeElement.offsetWidth;
+            const isMobile = window.innerWidth < this.mobileWidth;
+            this.linkBlock.nativeElement.style.width = blockWidth - this.linkBlockPadding + 'px';
+            if (isMobile) {
+                this.linkBlock.nativeElement.style.width = blockWidth * this.linkBlockPaddingMobile + 'px';
+            }
+        }
     }
 
     findReferralLinks() {
