@@ -25,7 +25,7 @@ import {ActivatedRoute, Router} from '@angular/router';
     templateUrl: './campaigns-listing.component.html',
     styleUrls: ['./campaigns-listing.component.css']
 } )
-export class CampaignsListingComponent extends CampaignSearchBaseComponent implements AfterViewChecked{
+export class CampaignsListingComponent extends CampaignSearchBaseComponent implements AfterViewChecked {
     @ViewChild('tabMessage', { static: false }) tabMessage: ElementRef;
     @ViewChild('search', {static: false}) searchComponent: any;
 

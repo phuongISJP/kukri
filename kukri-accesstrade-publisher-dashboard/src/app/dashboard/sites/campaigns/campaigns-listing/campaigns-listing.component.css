@@ -246,6 +246,10 @@ ul li a:hover {
         overflow-y: scroll;
     }
 
+    .lockScroll {
+        overflow: hidden!important;
+    }
+
     .campaign-category-name {
         white-space: nowrap;
         overflow: hidden;
