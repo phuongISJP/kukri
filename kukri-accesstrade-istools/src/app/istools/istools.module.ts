@@ -16,6 +16,7 @@ import { FeaturedCampaignModule } from './featured-campaign';
 import {PopupModule} from '../shared';
 import {TranslateModule} from '@ngx-translate/core';
 import {BaseBonusModule} from './bonus/base-bonus.module';
+import {PartnerSiteModule} from './partner-site';
 
 @NgModule({
     imports: [
@@ -35,6 +36,7 @@ import {BaseBonusModule} from './bonus/base-bonus.module';
         PopupModule,
         TranslateModule,
         BaseBonusModule,
+        PartnerSiteModule
     ],
     providers: [],
     declarations: [IstoolsComponent],
