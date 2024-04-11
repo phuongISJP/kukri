@@ -5,7 +5,6 @@ import {
     campaignTargetDeviceTypes,
     localStorageName,
     rewardType,
-    statusType 
 } from '../../../../../../shared/constants';
 import {
     BrandBidding,
@@ -54,6 +53,7 @@ export class DetailsTabComponent {
     validationTerm: string = '';
     requiredAction: string = '';
     rejectCondition: string = '';
+    rejectConditions: string[] = [];
     isTerminatedCampaign: boolean = false;
     campaignStatus = campaignStatus;
     conversionWindow : string = "conversionWindow {}";
@@ -78,6 +78,7 @@ export class DetailsTabComponent {
         this.validationTerm = this.getDisplayLanguageValue( this.campaign.validationTermLocal, this.campaign.validationTermEnglish );
         this.requiredAction = this.getDisplayLanguageValue( this.campaign.requiredActionLocal, this.campaign.requiredActionEnglish );
         this.rejectCondition = this.getDisplayLanguageValue( this.campaign.rejectConditionLocal, this.campaign.rejectConditionEnglish );
+        this.rejectConditions = this.campaign.rejectConditions;
         this.setCurrency();
         this.isTerminatedCampaign = this.campaign.campaignStatus === this.campaignStatus.terminated;
         this.setTargetDevices();
@@ -154,6 +155,7 @@ export class DetailsTabComponent {
     updateOnLanguageChange() {
         this.translate.onLangChange.subscribe(() => {
             this.localizeConversionWindow(this.campaign.conversionWindow);
+            this.rejectCondition = this.getDisplayLanguageValue(this.campaign.rejectConditionLocal, this.campaign.rejectConditionEnglish);
         });
     }
 
