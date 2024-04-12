@@ -988,15 +988,15 @@ describe('CampaignsDetailsComponent Test', () => {
                 baseUrl: 'baseUrl',
                 name: 'Product Feed 1',
                 description: 'description',
-                updatedAt: 'updatedAt',
-                id: 1,
+                updatedTime: 'updatedTime',
+                creativeId: 1,
             },
             {
                 baseUrl: 'baseUrl',
                 name: 'Product Feed 2',
                 description: 'description',
-                updatedAt: 'updatedAt',
-                id: 2,
+                updatedTime: 'updatedTime',
+                creativeId: 2,
             }
         ];
         underTest.selectedProductFeed = new ProductFeed();

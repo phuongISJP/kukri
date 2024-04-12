@@ -89,12 +89,8 @@ export class CreativeService {
         return this.apiService.getData( `/v1/campaigns/${campaignId}/creatives/special/availability?siteId=${siteId}` );
     }
 
-    getProductFeedUrl( siteId: number, campaignId: number ): Observable<ProductFeed> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/productfeed/url` );
-    }
-
     getProductFeeds( siteId: number, campaignId: number ): Observable<ProductFeed[]> {
-        return this.http.get( `assets/mock-data/mock-product-feeds-data.json` ).delay(3000).map( res => res.json() );
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/productfeed/urls` );
     }
 
     getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> {
