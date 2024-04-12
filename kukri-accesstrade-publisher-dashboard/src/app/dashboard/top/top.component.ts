@@ -259,6 +259,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           }
           this.setPopupConfiguration();
           this.isShowEmailVerificationPopup = false;
+          this.enableScrollingForBody();
         }
       }
     );
@@ -276,6 +277,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     this.isShowPopupAllow = false;
     this.isShowEmailVerificationPopup = false;
     localStorage[localStorageName.canShowNoActiveSitePopup] = Number(this.isShowPopupAllow);
+    this.enableScrollingForBody();
   }
 
   showReport() {
@@ -317,6 +319,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           map( res => {
               this.isShowEmailVerificationPopup = !res;
               if ( this.isShowEmailVerificationPopup ) {
+                  this.disableScrollingForBody();
                   this.setEmailVerificationPopupConfiguration();
               }
           } )
@@ -357,6 +360,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           ( isAccountActivated: boolean ) => {
               this.isShowEmailVerificationPopup = !isAccountActivated;
               if ( this.isShowEmailVerificationPopup ) {
+                  this.disableScrollingForBody();
                   this.setEmailVerificationPopupConfiguration();
               }
           }
@@ -381,6 +385,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             this.isResendActivationLinkSuccess = true;
             this.isLoading = false;
             this.isShowEmailVerificationPopup = false;
+            this.enableScrollingForBody();
         },
         ( error: Response ) => {
             if ( error.status == ResponseStatusCodes.notFound ) {
@@ -390,6 +395,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             }
             this.isLoading = false;
             this.isShowEmailVerificationPopup = false;
+            this.enableScrollingForBody();
         }
     );
   }
@@ -518,5 +524,13 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             case this.STEP4: this.showGetAffiliateLinkTutorial(); break;
             default: break;
         }
+    }
+
+    private disableScrollingForBody() {
+        document.body.classList.add('no-scroll');
+    }
+
+    private enableScrollingForBody() {
+        document.body.classList.remove('no-scroll');
     }
 }

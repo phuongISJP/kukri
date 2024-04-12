@@ -29,10 +29,10 @@
       <div class="campaign-name">
         <div class="campaign-name-ellipsis">{{campaign.name}}</div>
       </div>
-      <div class="campaign-basic-details">
+      <div class="campaign-basic-details" #affiliateLinkBlock>
         <div class="head-contain" *ngIf="campaign.campaignStatus==='RUNNING' && campaign.affiliationStatus == affiliationStatuses.approved && isQuickLinkAvailable && !isReferralCampaign">
           <div class="mt6 ft14">{{"Quick Link" | translate}}</div>
-          <div class="display-flex">
+          <div class="display-flex" #linkBlock>
               <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
                 <code data-toggle="tooltip" [title]="quickLinkUrl" class="link text-no-wrap">{{quickLinkUrl}}</code>
               </div>

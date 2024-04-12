@@ -1,28 +1,29 @@
-<mat-dialog-content class="payment-detail-content mat-typography" style="color: #464646;">
-    <div class="mb20 title">
-        <span style="font-size: 18px;">{{title | translate}}</span>
-        <button type="button" class="close" mat-dialog-close>
-            <span class="ion-android-close"></span>
-        </button>
+<mat-dialog-content class="payment-detail-content mat-typography">
+    <div  #paymentProcessHeader>
+        <div class="mb20 title">
+            <span style="font-size: 18px;">{{title | translate}}</span>
+            <button type="button" class="close" mat-dialog-close>
+                <span class="ion-android-close"></span>
+            </button>
+        </div>
+        <p *ngIf="paymentProcessSummary">{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{paymentProcessSummary.totalReward | thousandsSeparator}}</span></p>
+        <p *ngIf="paymentInProcess">{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{paymentInProcess.totalReward | thousandsSeparator}}</span></p>
+        <hr style="margin: 0;">
     </div>
-    <p *ngIf="paymentProcessSummary">{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{paymentProcessSummary.totalReward | thousandsSeparator}}</span></p>
-    <p *ngIf="paymentInProcess">{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{paymentInProcess.totalReward | thousandsSeparator}}</span></p>
-    <hr style="margin: 0;">
-    <ng-container *ngIf="paymentProcessSummary">
-        <ng-container *ngTemplateOutlet="tableTmpl; context:{campaignRewards: paymentProcessSummary.content}"></ng-container>
-    </ng-container>
-    <ng-container *ngIf="paymentInProcess">
-        <mat-tab-group animationDuration="0">
-            <mat-tab label="{{'Paid' | translate | uppercase}}({{paymentInProcess.content.rewardPaid.totalReward | thousandsSeparator}})">
-                <ng-container *ngTemplateOutlet="tableTmpl; context:{campaignRewards: paymentInProcess.content.rewardPaid.campaignRewards}"></ng-container>
-            </mat-tab>
-            <mat-tab label="{{'Under Processing' | translate | uppercase}}({{paymentInProcess.content.rewardBeingProcessPayment.totalReward | thousandsSeparator}})">
-                <ng-container *ngTemplateOutlet="tableTmpl; context:{campaignRewards: paymentInProcess.content.rewardBeingProcessPayment.campaignRewards}"></ng-container>
-            </mat-tab>
-        </mat-tab-group>
-    </ng-container>
+        <ng-container *ngIf="paymentProcessSummary">
+            <ng-container *ngTemplateOutlet="tableTmpl; context:{campaignRewards: paymentProcessSummary.content}"></ng-container>
+        </ng-container>
+        <ng-container *ngIf="paymentInProcess">
+            <mat-tab-group animationDuration="0">
+                <mat-tab label="{{'Paid' | translate | uppercase}}({{paymentInProcess.content.rewardPaid.totalReward | thousandsSeparator}})">
+                    <ng-container *ngTemplateOutlet="tableTmpl; context:{campaignRewards: paymentInProcess.content.rewardPaid.campaignRewards}"></ng-container>
+                </mat-tab>
+                <mat-tab label="{{'Under Processing' | translate | uppercase}}({{paymentInProcess.content.rewardBeingProcessPayment.totalReward | thousandsSeparator}})">
+                    <ng-container *ngTemplateOutlet="tableTmpl; context:{campaignRewards: paymentInProcess.content.rewardBeingProcessPayment.campaignRewards}"></ng-container>
+                </mat-tab>
+            </mat-tab-group>
+        </ng-container>
 </mat-dialog-content>
-
 <ng-template #tableTmpl let-campaignRewards="campaignRewards">
     <table class="table table-striped mb0">
         <thead>
@@ -33,7 +34,7 @@
         </tr>
         </thead>
     </table>
-    <div class="table-content-wrapper">
+    <div class="table-content-wrapper scrollbar-style" [style.max-height]="tableDetailHeight">
         <table class="table table-striped mb0">
             <tbody>
             <tr *ngFor="let campaignReward of campaignRewards">

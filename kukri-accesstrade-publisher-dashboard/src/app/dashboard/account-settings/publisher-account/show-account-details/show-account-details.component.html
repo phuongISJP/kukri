@@ -8,7 +8,9 @@
                     <div class="colum-1 col-sm-3 col-xs-12" *ngIf="env.isIdCardEnabled">
                         <div class="form-group">
                             <label class="text-left">{{"Identity Card Photo" | translate}}</label>
-                            <img [src]="individual.idCardImageName || defaultImage" class="img-responsive certificate-image">
+                            <span class="badge-uploaded rounded-pill bg-success" *ngIf="individual.idCardImageName">
+                                {{"Uploaded" | translate}}
+                            </span>
                         </div>
                         <div class="form-group">
                             <label class="text-left">{{"Identity Card Number" | translate}}</label>

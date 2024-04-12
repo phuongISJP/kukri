@@ -25,6 +25,7 @@
 .campaign-logo {
     height: 76px;
     margin: 32px 32px;
+    width: 30%;
 }
 
 .campaign-logo img {
@@ -74,33 +75,6 @@
     margin: 4px 0px 0px 16px;
     .display-flex {
         justify-content: space-between;
-        @media screen and (max-width: 319px){
-            width: 40%;
-        }
-        @media screen and (min-width: 320px) and (max-width: 411px){
-            width: 40%;
-        }
-        @media screen and (min-width: 412px) and (max-width: 539px){
-            width: 50%;
-        }
-        @media screen and (min-width: 540px) and (max-width: 767px){
-            width: 65%;
-        }
-        @media screen and (min-width: 768px) and (max-width: 899px){
-            width: 60%;
-        }
-        @media screen and (min-width: 900px) and (max-width: 920px){
-            width: 65%;
-        }
-        @media screen and (min-width: 921px) and (max-width: 1024px){
-            width: 50%;
-        }
-        @media screen and (min-width: 1025px) and (max-width: 1280px){
-            width: 70%;
-        }
-        @media screen and (min-width: 1281px){
-            width: 95%;
-        }
     }
 }
 
@@ -237,7 +211,7 @@
 }
 
 .campaign-details-block {
-    width: 100%;
+    width: 70%;
 }
 
 .copy-icon {

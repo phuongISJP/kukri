@@ -23,7 +23,7 @@
         <div *ngIf="campaignsGroup.campaigns.length > 0" class="col-md-12 col-xs-12 mt10 control-label">
             <h4 class="mb5">{{campaignsGroup.name | translate}}</h4>
             <div>
-                <div class="horizontal-scroll">
+                <div class="horizontal-scroll" [class.lockScroll]="isSmartPhone() && isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
                     <div *ngFor="let campaign of campaignsGroup.campaigns; let first = first">
                         <div class="col-md-2 col-xs-6 campaign-card" [style.width]="campaignBoxWidthForMobile">
                             <div class="campaign-block bg-white">
@@ -52,7 +52,8 @@
                                             [switchStatus]="switchTutorial"
                                             [step]="tutorialStep[tutorialStep.tapLogo]"
                                             [message]="'Tap the logo of a campaign'"
-                                            [direction]="'top'">
+                                            [direction]="'right'"
+                                            additionalClass="right-custom-size">
                                     </tutorial-tooltip>
                                     <div class="visible-xs"
                                          (click)="goToStep(tutorialStep[tutorialStep.tapApply])">

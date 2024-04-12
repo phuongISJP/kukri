@@ -246,7 +246,7 @@ fieldset[disabled] .btn-primary:hover,
     margin: auto;
     width:  50px;
     height: 50px;
-    background: rgba(220, 220, 230, 1);
+    background: rgba(220, 220, 230, 0.8);
     border-radius: 10px;
     -webkit-border-radius: 10px;
     -moz-border-radius: 10px;
@@ -282,6 +282,7 @@ fieldset[disabled] .btn-primary:hover,
     position: relative;
     z-index: 9999 !important;
 }
+
 .tutorial-tooltip {
     opacity: 1;
     z-index: 9999 !important;
@@ -1607,4 +1608,65 @@ code {
 
 .smooth-scroll {
     scroll-behavior: smooth;
+}
+
+.rounded-pill {
+    border-radius: 50rem !important
+}
+
+.badge-uploaded {
+    font-weight: 400;
+    padding: 2px 6px;
+    font-size: 12px;
+    display: table;
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+
+:root {
+    --angle: 45deg;
+    --opacity: 0.5;
+    --gr-01: #ff0202;
+    --gr-02: #EF6507;
+    --gr-03: #f29417;
+}
+
+.layout-upper-relative::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    top: 0;
+    left: 0;
+    border: 3px solid;
+    border-image: conic-gradient(
+            from var(--angle),
+            var(--gr-01) 0deg 72deg,
+            var(--gr-02) 72deg 288deg,
+            var(--gr-01) 288deg 432deg,
+            var(--gr-03) 432deg 648deg,
+            var(--gr-01) 648deg 720deg
+    ) 1 stretch;
+    pointer-events: none;
+}
+
+@supports (background: conic-gradient(at 50% 50%, #0000 0deg 90deg, #0000 90deg 180deg)) {
+
+    .layout-upper-relative::after {
+        animation: rotate 1s linear infinite;
+    }
+
+    @property --angle {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+    }
+
+    @keyframes rotate {
+        to {
+            --angle: 360deg;
+        }
+    }
 }

@@ -407,10 +407,12 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
         this.isVisibleAcceptedUrlFormat = true;
         this.landingUrls = urls;
         this.isDomainRule = true;
+        this.disableScrollingForBody();
     }
 
     closeAcceptedUrlFormat() {
         this.isVisibleAcceptedUrlFormat = false;
+        this.enableScrollingForBody();
     }
 
     onCampaignChanged( selectedCampaign: Item ): void {
@@ -574,5 +576,13 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
             });
         }
         this.isCustomSubIdTabValid = this.validatorAllCustomSubId();
+    }
+
+    private disableScrollingForBody() {
+        document.body.classList.add('no-scroll');
+    }
+
+    private enableScrollingForBody() {
+        document.body.classList.remove('no-scroll');
     }
 }

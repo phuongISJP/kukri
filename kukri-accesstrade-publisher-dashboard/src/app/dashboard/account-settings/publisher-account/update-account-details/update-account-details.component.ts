@@ -38,6 +38,7 @@ export class UpdateAccountDetailsComponent implements OnInit {
     corporate = new CorporateAccount();
     isLoading: boolean = true;
     isFailed: boolean = false;
+    isUploaded: boolean = false;
 
     pkpImage: ImageFileModel;
     npwpImage: ImageFileModel;
@@ -128,6 +129,7 @@ export class UpdateAccountDetailsComponent implements OnInit {
             imageFile.isPdf = fileExtension === 'pdf';
             reader.onload = (event) => {
                 imageFile.imageEncodedData = (<FileReader>event.target).result as string;
+                this.individualForm.form.markAsDirty();
             };
             reader.readAsDataURL(event.target.files[0]);
         }
@@ -142,6 +144,7 @@ export class UpdateAccountDetailsComponent implements OnInit {
             result => {
                 this.showSuccessAlert();
                 this.router.navigate([AccountTabPath.profile]);
+                this.isUploaded = true;
             }, error => {
                 this.isFailed = true;
                 this.isLoading = false;

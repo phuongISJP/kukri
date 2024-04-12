@@ -5,11 +5,10 @@
                  class="alert alert-danger">{{"Failed to show the bank account." | translate}} {{"Please try again." | translate}}</div>
             <div class="row">
                 <div class="form-group col-md-3 col-sm-12 pdr20" *ngIf="env.isBankPassbookEnabled">
-                    <label class="mb15">{{"Bank Passbook Photo" | translate}}</label>
-                    <div class="d-flex gap-30 align-items-center">
-                        <img *ngIf="!bankPassbookImage?.imageEncodedData" [src]="bankAccount.bankPassbookImageName || defaultBankPassbookImage"
-                             class="certificate-image" alt=""/>
-                    </div>
+                    <label class="mb5">{{"Bank Passbook Photo" | translate}}</label>
+                    <span class="badge-uploaded rounded-pill bg-success" *ngIf="bankAccount.bankPassbookImageName">
+                        {{"Uploaded" | translate}}
+                    </span>
                 </div>
                 <div class="right-group col-md-9 col-sm-12"
                      [ngClass]="{'left-border col-md-9 pdl30' : env.isBankPassbookEnabled}">
