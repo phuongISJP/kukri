@@ -59,7 +59,7 @@
         </div>
       </form>
     </div>
-      <ng-container *ngIf="isLoading">
+      <ng-container *ngIf="!isLoading">
             <div *ngIf="report && report.length == 0" class="panel-body">{{"No report data is available for these criteria at
               the moment." | translate}}</div>
             <div *ngIf="report && report.length > 0" class="panel-body table-responsive scroll-y-auto-xs">
