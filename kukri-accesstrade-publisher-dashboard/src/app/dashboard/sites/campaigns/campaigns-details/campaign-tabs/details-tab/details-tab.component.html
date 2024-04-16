@@ -145,25 +145,46 @@
           <div class ="col-md-4 col-xs-6">
             <div class="traffic-details-label text-font-bold">{{"Traffic Restrictions" | translate}}</div>
             <div class="all-traffic-details" [class.expand]="showFullCountries">
-              <div *ngFor="let invalidTrafficRestriction of campaign.invalidTrafficRestrictions" class="traffic-restriction-options">
+              <div *ngFor="let invalidTrafficRestriction of campaign.invalidTrafficRestrictions, index as idx" class="traffic-restriction-options">
                 <button
                   type="button"
-                  class="btn ion btn-icon-circle icon {{'REJECTED' | siteStatusIconClass}}"
-                  title="REJECTED"></button>
-                <div *ngIf="invalidTrafficRestriction != 'Brand Bidding'" class="pl6">
-                  {{invalidTrafficRestriction | translate}}
-                </div>
-                <a *ngIf="invalidTrafficRestriction === 'Brand Bidding'"
-                  href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/brand-bidding/details/', campaign.id]"
-                  target="_blank" class="pl6">
-                  <u>{{invalidTrafficRestriction | translate}} </u>
-                </a>
+                  class="btn ion btn-icon-circle icon {{REJECTED | siteStatusIconClass}}"
+                  [title]="REJECTED"></button>
+                  <div *ngIf="invalidTrafficRestriction != 'Brand Bidding'"
+                       class="pl6 d-flex align-items-center">
+                      <span id="{{REJECTED}}-text-{{idx}}">{{ invalidTrafficRestriction | translate }}</span>
+                      <span id="{{REJECTED}}-icon-{{idx}}"
+                            class="help material-symbols-outlined cursor-pointer"
+                            (mouseover)="handleHoverItem(REJECTED, idx)"
+                            (mouseleave)="handleLeaveItem(REJECTED, idx)"
+                            [atTooltip]="trafficRestrictionsTooltips[invalidTrafficRestriction] | translate">help</span>
+                  </div>
+                  <div *ngIf="invalidTrafficRestriction === 'Brand Bidding'"
+                       class="d-flex align-items-center">
+                      <a id="{{REJECTED}}-text-{{idx}}" href="javascript:;"
+                         [routerLink]="['/dashboard/sites/campaigns/brand-bidding/details/', campaign.id]"
+                         target="_blank" class="pl6">
+                          {{ invalidTrafficRestriction | translate }}
+                      </a>
+                      <span id="{{REJECTED}}-icon-{{idx}}"
+                            class="help material-symbols-outlined cursor-pointer"
+                            (mouseover)="handleHoverItem(REJECTED, idx, true)"
+                            (mouseleave)="handleLeaveItem(REJECTED, idx)"
+                            [atTooltip]="trafficRestrictionsTooltips[invalidTrafficRestriction] | translate">help</span>
+                  </div>
                 <br>
               </div>
-              <div *ngFor="let validTrafficRestriction of campaign.validTrafficRestrictions" class="traffic-restriction-options">
+              <div *ngFor="let validTrafficRestriction of campaign.validTrafficRestrictions, index as idx" class="traffic-restriction-options">
                 <button type="button"
                   class="btn ion btn-icon-circle icon {{'APPROVED' | siteStatusIconClass}}"
-                  title="APPROVED"></button><div class="pl6">{{validTrafficRestriction | translate}}</div><br>
+                  [title]="APPROVED"></button>
+                  <div class="pl6 d-flex align-items-center">
+                      <span id="{{APPROVED}}-text-{{idx}}" class="">{{validTrafficRestriction | translate}}</span>
+                      <span id="{{APPROVED}}-icon-{{idx}}" class="help material-symbols-outlined cursor-pointer"
+                            (mouseover)="handleHoverItem(APPROVED, idx)"
+                            (mouseleave)="handleLeaveItem(APPROVED, idx)"
+                            [atTooltip]="trafficRestrictionsTooltips[validTrafficRestriction] | translate">help</span>
+                  </div><br>
               </div>
             </div>
             <div class="pd4  text-font-normal">

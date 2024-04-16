@@ -242,7 +242,7 @@ u {
 }
 
 .all-traffic-details {
-    overflow: hidden;
+    overflow-y: hidden;
     height: 155px;
 }
 
@@ -268,6 +268,10 @@ u {
 
 .pt-10 {
     padding-top: 10px;
+}
+
+.help.material-symbols-outlined.cursor-pointer::after {
+    left: 50px!important;
 }
 
 @media screen and (max-width: 768px) {
@@ -324,5 +328,9 @@ u {
     }
     .expand {
         height: auto !important;
+    }
+
+    .add-hover-color:hover {
+        color: var(--at-primary);
     }
 }

@@ -391,6 +391,96 @@ describe( 'DetailsTabComponent Test', () => {
         expect( actual ).toBe( 'Customer Type1: new - Sales (~2.2%)' );
     });
 
+    it('Method handleHoverItem SHOULD set correct values WHEN showFullCountries is false', () => {
+        // given
+        const index = 0;
+        const prefix = 'REJECTED';
+        const expectedWidth = 100;
+        const mockIcon = document.createElement('div');
+        const mockText = document.createElement('div');
+        mockIcon.setAttribute('id', prefix + '-icon-' + index);
+        mockText.setAttribute('id', prefix + '-text-' + index);
+        mockText.style.width = expectedWidth + 'px';
+        document.body.appendChild(mockIcon);
+        document.body.appendChild(mockText);
+        spyOn(mockText, 'offsetWidth').and.returnValue(expectedWidth);
+        underTest.showFullCountries = false;
+
+        // when
+        underTest.handleHoverItem(prefix, index);
+
+        // then
+        expect(mockText.style.width).toEqual(expectedWidth + 'px');
+        expect(mockIcon.style.position).toEqual('absolute');
+        expect(mockIcon.style.zIndex).toEqual('9999');
+        expect(mockIcon.style.left).toEqual('127.8px');
+        document.body.removeChild(mockIcon);
+        document.body.removeChild(mockText);
+    });
+
+    it('Method handleHoverItem SHOULD set correct values WHEN showFullCountries is false and isBrandBidding is true', () => {
+        // given
+        const index = 0;
+        const expectedWidth = 100;
+        const prefix = 'REJECTED';
+        const mockIcon = document.createElement('div');
+        const mockText = document.createElement('div');
+        mockIcon.setAttribute('id', prefix + '-icon-' + index);
+        mockText.setAttribute('id', prefix + '-text-' + index);
+        mockText.style.width = expectedWidth + 'px';
+        document.body.appendChild(mockIcon);
+        document.body.appendChild(mockText);
+        spyOn(mockText, 'offsetWidth').and.returnValue(expectedWidth);
+        underTest.showFullCountries = false;
+
+        // when
+        underTest.handleHoverItem(prefix, index, true);
+
+        // then
+        expect(mockText.style.width).toEqual(expectedWidth + 'px');
+        expect(mockIcon.style.position).toEqual('absolute');
+        expect(mockIcon.style.zIndex).toEqual('9999');
+        expect(mockIcon.style.left).toEqual('122px');
+        document.body.removeChild(mockIcon);
+        document.body.removeChild(mockText);
+    });
+
+    it('Method handleHoverItem SHOULD not set values WHEN showFullCountries is true', () => {
+        // given
+        const index = 0;
+        const prefix = 'REJECTED';
+        const mockIcon = document.createElement('div');
+        const mockText = document.createElement('div');
+        document.body.appendChild(mockIcon);
+        document.body.appendChild(mockText);
+        underTest.showFullCountries = true;
+
+        // when
+        underTest.handleHoverItem(prefix, index);
+
+        // then
+        expect(mockText.hasAttribute('style')).toBeFalsy();
+        expect(mockIcon.hasAttribute('style')).toBeFalsy();
+        document.body.removeChild(mockIcon);
+        document.body.removeChild(mockText);
+    });
+
+    it('Method handleLeaveItem SHOULD remove style attribute WHEN called', () => {
+        // given
+        const index = 0;
+        const prefix = 'REJECTED';
+        const mockIcon = document.createElement('div');
+        mockIcon.setAttribute('id', prefix + '-icon-' + index);
+        document.body.appendChild(mockIcon);
+
+        // when
+        underTest.handleLeaveItem(prefix, index);
+
+        // then
+        expect(mockIcon.hasAttribute('style')).toBeFalsy();
+        document.body.removeChild(mockIcon);
+    });
+
     function assertValues( item: Item, name?: string, value?: number | string ) {
         expect( item.name ).toEqual( name );
         expect( item.value ).toEqual( value );
