@@ -23,7 +23,7 @@
                 </ng-template>
             </mat-tab>
         </ng-container>
-        <ng-container *ngIf="isAffiliatedCampaign && isImageCreativeGroupAvailable">
+        <ng-container *ngIf="isImageCreativeGroupAvailable">
             <mat-tab label="{{'Banners' | translate}}">
                 <ngx-loading [show]="isLoading"></ngx-loading>
                 <ng-template matTabContent>
@@ -34,7 +34,6 @@
                 </ng-template>
             </mat-tab>
         </ng-container>
-        <ng-container *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING' && !campaign.isReferralCampaign">
             <mat-tab label="{{customCreativeTabName | translate}}">
                 <ng-template matTabContent>
                     <ngx-loading [show]="isLoading"></ngx-loading>
@@ -44,19 +43,16 @@
                     </div>
                 </ng-template>
             </mat-tab>
-        </ng-container>
-        <ng-container *ngIf="isAffiliatedCampaign && isProductFeedAvailable && campaign.campaignStatus==='RUNNING'">
+        <ng-container *ngIf="isProductFeedAvailable">
             <mat-tab label="{{'Product Feed' | translate}}">
                 <ng-template matTabContent>
                     <ngx-loading [show]="isLoading"></ngx-loading>
-                    <div>
+                    <div class="col-md-12 col-xs-12 pd0">
                         <app-product-feed-tab [campaign]="campaign"></app-product-feed-tab>
                     </div>
                 </ng-template>
             </mat-tab>
         </ng-container>
-        <mat-tab disabled></mat-tab>
-        <mat-tab disabled></mat-tab>
     </ng-container>
 </mat-tab-group>
 <loader [isLoaderVisible]="isLoading"></loader>
