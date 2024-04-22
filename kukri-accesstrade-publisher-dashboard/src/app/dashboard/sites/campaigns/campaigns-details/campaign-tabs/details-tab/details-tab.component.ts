@@ -1,4 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import {
+    AfterViewChecked,
+    Component,
+    Input,
+    OnInit,
+} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import * as moment from 'moment';
 import { env } from '../../../../../../../environments/environment';
@@ -24,14 +29,7 @@ import {
     templateUrl: './details-tab.component.html',
     styleUrls: ['./details-tab.component.css']
 })
-export class DetailsTabComponent implements OnInit {
-
-    constructor(
-        private localStorageService: LocalStorageService,
-        private publisherAccountService: PublisherAccountService,
-        private localizationService: LocalizationService,
-        private translate: TranslateService) { }
-
+export class DetailsTabComponent implements OnInit, AfterViewChecked {
     @Input() campaign: Campaign;
 
     noImagePath = 'assets/images/no-image.png';
@@ -63,10 +61,20 @@ export class DetailsTabComponent implements OnInit {
 
     protected readonly trafficRestrictionsTooltips = TrafficRestrictionsTooltips;
 
+    constructor(
+        private localStorageService: LocalStorageService,
+        private publisherAccountService: PublisherAccountService,
+        private localizationService: LocalizationService,
+        private translate: TranslateService) { }
+
     ngOnInit() {
         this.isLoading = true;
         this.setValues();
         this.updateOnLanguageChange();
+    }
+
+    ngAfterViewChecked() {
+        this.handleShowMore();
     }
 
     setValues() {
@@ -81,7 +89,6 @@ export class DetailsTabComponent implements OnInit {
         this.setCategories();
         this.countCategoryRewards();
         this.setCampaignApplications();
-
     }
 
     setCampaignApplications() {
@@ -185,23 +192,15 @@ export class DetailsTabComponent implements OnInit {
         return `${name} (${below}${rewardAmount} ${merchantCountryCurrencyCode})`;
     }
 
-    handleHoverItem( prefix: string, index: number, isBrandBidding?: boolean) {
-        const icon = document.getElementById( prefix + '-icon-' + index );
-        const text = document.getElementById( prefix + '-text-' + index );
-        if (!this.showFullCountries) {
-        const fixedMargin = 27.8;
-        const brandBiddingMargin = 22;
-        const textWidth = text.offsetWidth;
-        icon.style.position = 'absolute';
-        icon.style.zIndex = '9999';
-        icon.style.left = textWidth + (isBrandBidding ? brandBiddingMargin : fixedMargin ) + 'px';
-        }
+    showMoreToggle() {
+        this.showFullCountries = !this.showFullCountries;
+        this.handleShowMore();
     }
 
-    handleLeaveItem(prefix: string, index: number ) {
-        const icon = document.getElementById( prefix + '-icon-' + index );
-        icon.removeAttribute( 'style' );
+    handleShowMore() {
+        const lines = document.getElementsByClassName( 'restriction-item' );
+        Array.from(lines).forEach((line: HTMLElement, idx: number) => {
+            this.showFullCountries || idx <= 5 ? line.classList.remove('hidden') : line.classList.add('hidden');
+        });
     }
-
-    protected readonly window = window;
 }

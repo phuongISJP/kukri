@@ -55,20 +55,21 @@ describe( 'DetailsTabComponent Test', () => {
                 { provide: TranslateService, useValue: mockTranslateService }
             ]
         });
+        createMockElements();
     });
 
     beforeEach( inject( [LocalStorageService, PublisherAccountService, LocalizationService, TranslateService],
-        ( localStorageService: LocalStorageService,
-            publisherAccountService: PublisherAccountService,
-            localizationService: LocalizationService,
-            translateService: TranslateService) => {
-            underTest = new DetailsTabComponent(
-                localStorageService,
-                publisherAccountService,
-                localizationService,
-                translateService);
-        }
-    )
+            ( localStorageService: LocalStorageService,
+              publisherAccountService: PublisherAccountService,
+              localizationService: LocalizationService,
+              translateService: TranslateService ) => {
+                underTest = new DetailsTabComponent(
+                    localStorageService,
+                    publisherAccountService,
+                    localizationService,
+                    translateService );
+            }
+        )
     );
 
     it('Method ngOnInit SHOULD call correct method WHEN called', () => {
@@ -391,95 +392,56 @@ describe( 'DetailsTabComponent Test', () => {
         expect( actual ).toBe( 'Customer Type1: new - Sales (~2.2%)' );
     });
 
-    it('Method handleHoverItem SHOULD set correct values WHEN showFullCountries is false', () => {
+    it( 'Method handleShowMore SHOULD set correct value WHEN showFullCountries is false', () => {
         // given
-        const index = 0;
-        const prefix = 'REJECTED';
-        const expectedWidth = 100;
-        const mockIcon = document.createElement('div');
-        const mockText = document.createElement('div');
-        mockIcon.setAttribute('id', prefix + '-icon-' + index);
-        mockText.setAttribute('id', prefix + '-text-' + index);
-        mockText.style.width = expectedWidth + 'px';
-        document.body.appendChild(mockIcon);
-        document.body.appendChild(mockText);
-        spyOn(mockText, 'offsetWidth').and.returnValue(expectedWidth);
         underTest.showFullCountries = false;
+        createMockElements();
+        const lines = document.getElementsByClassName('restriction-item');
+        for (let i = lines.length - 1; i >= 5; i++) {
+            spyOn(lines[i].classList, 'add').and.stub();
+        }
 
         // when
-        underTest.handleHoverItem(prefix, index);
+        underTest.handleShowMore();
 
         // then
-        expect(mockText.style.width).toEqual(expectedWidth + 'px');
-        expect(mockIcon.style.position).toEqual('absolute');
-        expect(mockIcon.style.zIndex).toEqual('9999');
-        expect(mockIcon.style.left).toEqual('127.8px');
-        document.body.removeChild(mockIcon);
-        document.body.removeChild(mockText);
-    });
+        for (let i = lines.length - 1; i >= 5; i++) {
+            expect(lines[i].classList.add).toHaveBeenCalled();
+        }
+        removeMockElements();
+    } );
 
-    it('Method handleHoverItem SHOULD set correct values WHEN showFullCountries is false and isBrandBidding is true', () => {
+    it( 'Method handleShowMore SHOULD set correct value WHEN showFullCountries is true', () => {
         // given
-        const index = 0;
-        const expectedWidth = 100;
-        const prefix = 'REJECTED';
-        const mockIcon = document.createElement('div');
-        const mockText = document.createElement('div');
-        mockIcon.setAttribute('id', prefix + '-icon-' + index);
-        mockText.setAttribute('id', prefix + '-text-' + index);
-        mockText.style.width = expectedWidth + 'px';
-        document.body.appendChild(mockIcon);
-        document.body.appendChild(mockText);
-        spyOn(mockText, 'offsetWidth').and.returnValue(expectedWidth);
-        underTest.showFullCountries = false;
-
-        // when
-        underTest.handleHoverItem(prefix, index, true);
-
-        // then
-        expect(mockText.style.width).toEqual(expectedWidth + 'px');
-        expect(mockIcon.style.position).toEqual('absolute');
-        expect(mockIcon.style.zIndex).toEqual('9999');
-        expect(mockIcon.style.left).toEqual('122px');
-        document.body.removeChild(mockIcon);
-        document.body.removeChild(mockText);
-    });
-
-    it('Method handleHoverItem SHOULD not set values WHEN showFullCountries is true', () => {
-        // given
-        const index = 0;
-        const prefix = 'REJECTED';
-        const mockIcon = document.createElement('div');
-        const mockText = document.createElement('div');
-        document.body.appendChild(mockIcon);
-        document.body.appendChild(mockText);
         underTest.showFullCountries = true;
+        createMockElements();
+        const lines = document.getElementsByClassName('restriction-item');
+        for (let i = lines.length - 1; i >= 5; i++) {
+            spyOn(lines[i].classList, 'remove').and.stub();
+        }
 
         // when
-        underTest.handleHoverItem(prefix, index);
+        underTest.handleShowMore();
 
         // then
-        expect(mockText.hasAttribute('style')).toBeFalsy();
-        expect(mockIcon.hasAttribute('style')).toBeFalsy();
-        document.body.removeChild(mockIcon);
-        document.body.removeChild(mockText);
-    });
+        for (let i = lines.length - 1; i >= 5; i++) {
+            expect(lines[i].classList.remove).toHaveBeenCalled();
+        }
+        removeMockElements();
+    } );
 
-    it('Method handleLeaveItem SHOULD remove style attribute WHEN called', () => {
+    it( 'Method showMoreToggle SHOULD set correct value WHEN called', () => {
         // given
-        const index = 0;
-        const prefix = 'REJECTED';
-        const mockIcon = document.createElement('div');
-        mockIcon.setAttribute('id', prefix + '-icon-' + index);
-        document.body.appendChild(mockIcon);
+        underTest.showFullCountries = false;
+        spyOn(underTest, 'handleShowMore').and.stub();
 
         // when
-        underTest.handleLeaveItem(prefix, index);
+        underTest.showMoreToggle();
 
         // then
-        expect(mockIcon.hasAttribute('style')).toBeFalsy();
-        document.body.removeChild(mockIcon);
-    });
+        expect(underTest.showFullCountries).toBeTruthy();
+        expect(underTest.handleShowMore).toHaveBeenCalled();
+    } );
 
     function assertValues( item: Item, name?: string, value?: number | string ) {
         expect( item.name ).toEqual( name );
@@ -490,5 +452,21 @@ describe( 'DetailsTabComponent Test', () => {
         expect( actual ).not.toBeNull();
         expect( actual.length ).toBe( 3 );
         expect( actual ).toEqual( ' - ' );
+    }
+
+    function createMockElements() {
+        const lines = document.createElement('div');
+        for (let i = 0; i < 10; i++) {
+            const line = document.createElement('div');
+            line.classList.add('restriction-item');
+            lines.appendChild(line);
+        }
+    }
+
+    function removeMockElements() {
+        const elements = document.getElementsByClassName('restriction-item');
+        while (elements.length > 0) {
+            elements[0].parentNode.removeChild(elements[0]);
+        }
     }
 });

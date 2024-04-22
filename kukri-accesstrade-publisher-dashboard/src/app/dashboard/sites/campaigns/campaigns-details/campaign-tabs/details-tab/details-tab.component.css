@@ -241,11 +241,6 @@ u {
     height: 120px;
 }
 
-.all-traffic-details {
-    overflow-y: hidden;
-    height: 155px;
-}
-
 .expand {
   overflow: visible;
   height: auto;
@@ -272,6 +267,11 @@ u {
 
 .help.material-symbols-outlined.cursor-pointer::after {
     left: 50px!important;
+}
+
+.help {
+    vertical-align: middle;
+    color: var(--grey-02);
 }
 
 @media screen and (max-width: 768px) {
@@ -323,9 +323,7 @@ u {
     .countries-lable {
         height: 150px;
     }
-    .all-traffic-details {
-        height: 250px;
-    }
+
     .expand {
         height: auto !important;
     }
