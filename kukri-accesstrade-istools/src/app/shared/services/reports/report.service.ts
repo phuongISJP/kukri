@@ -224,6 +224,34 @@ export class ReportService {
     }
 
     /**
+     * Returns site report.
+     * @param {SiteReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return site report
+     */
+    getNewSiteReport( conditions: SiteReportConditions, zoneId: string ): Observable<SiteReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
+        this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
+        this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchants, parameters );
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
+        this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
+        this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
+        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+        this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+        this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters);
+        return this.apiService.getData( `/v1/staff/reports/new-site?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
      * Returns onboarding email report.
      * @param {OnboardingEmailReportConditions} conditions - the report search condition
      * @return onboarding email report
