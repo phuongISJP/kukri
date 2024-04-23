@@ -27,7 +27,7 @@ import {
 @Component( {
     selector: 'app-details-tab',
     templateUrl: './details-tab.component.html',
-    styleUrls: ['./details-tab.component.css']
+    styleUrls: ['./details-tab.component.scss']
 })
 export class DetailsTabComponent implements OnInit, AfterViewChecked {
     @Input() campaign: Campaign;
@@ -119,7 +119,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     }
 
     getDisplayLanguageValue( description: string, englishDescription: string ): string {
-        let displayValue = ( ( description && this.getLocalCountryCode().toLowerCase() ==
+        const displayValue = ( ( description && this.getLocalCountryCode().toLowerCase() ==
             this.localStorageService.getStringItem(
                 localStorageName.locale ) ) || !englishDescription ) ?
             description : englishDescription;

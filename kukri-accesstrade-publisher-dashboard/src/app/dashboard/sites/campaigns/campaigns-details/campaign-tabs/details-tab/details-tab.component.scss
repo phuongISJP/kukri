@@ -97,7 +97,7 @@
 }
 
 .conversion-details-label {
-    height: 20px;
+    min-height: 20px;
 }
 
 .vertical-align {
@@ -266,7 +266,10 @@ u {
 }
 
 .help.material-symbols-outlined.cursor-pointer::after {
-    left: 50px!important;
+    left: 80px!important;
+    @media screen and (max-width: 320px){
+        max-width: 180px;
+    }
 }
 
 .help {
