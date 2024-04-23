@@ -582,7 +582,7 @@
   "POPUP_POP_UNDER_TOOLTIP": "Việc sử dụng popup quảng cáo để tăng lưu lượng truy cập đến trang web của nhà cung cấp.\n\nPop-Up: quảng cáo tự động bật lên các cửa sổ hoặc tab trong trình duyệt khi người dùng truy cập vào một trang web. Người dùng sẽ thấy quảng cáo \"\"Popup\"\" trên cửa sổ duyệt hiện tại (hoặc đôi khi trên một tab mới).\n\nPop-Under: sự khác biệt duy nhất là quảng cáo \"\"Pop Under\"\" ẩn dưới một trang web mà người dùng nhìn thấy vào thời điểm hiện tại và quảng cáo sẽ hiển thị sau khi người dùng đóng trang này.",
   "PUSH_NOTIFICATION_TOOLTIP":  "Việc sử dụng thông báo đẩy trên máy tính hoặc thiết bị di động để tăng lưu lượng truy cập đến trang web của nhà cung cấp.",
   "SEARCH_ENGINE_MARKETING_TOOLTIP" :  "Tiếp thị bằng cách mua quảng cáo có trả tiền để xuất hiện trên tất cả các bảng xếp hạng trên các trang kết quả của công cụ tìm kiếm.",
-  "SELF_CONVERSION_TOOLTIP":  "SELF_CONVERSION_TOOLTIP",
+  "SELF_CONVERSION_TOOLTIP":  "The user making a conversion by using the user's own affiliate link.",
   "SOCIAL_MEDIA_ADS_TOOLTIP":  "Việc sử dụng quảng cáo trả phí trên các trang web truyền thông mạng xã hội, cộng đồng trực tuyến hoặc các cổng xã hội khác như Facebook, Instagram, Youtube, TikTok,.. để tăng lưu lượng truy cập đến trang web của nhà cung cấp.",
   "SOCIAL_MEDIA_PLATFORM_TOOLTIP":  "Việc sử dụng các trang truyền thông xã hội, cộng đồng trực tuyến hoặc các cổng xã hội khác như Facebook, Instagram, Youtube, TikTok,... để tăng lưu lượng truy cập đến trang web của nhà cung cấp mà không cần trả phí quảng cáo.",
   "SOCIAL_MESSAGER_APP_TOOLTIP":  "Việc sử dụng các kênh nhắn tin xã hội như WhatsApp, WeChat, Line, Messager,... để tăng lưu lượng truy cập đến trang web của nhà cung cấp.",
