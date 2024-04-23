@@ -39,6 +39,7 @@ export class BaseUpdateComponent {
     hasPermissionOfPendingToApprovedOrRejected: boolean = false;
 
     campaignsForSelector: Item[] = [];
+    campaignList: Item[] = [];
     closedMonths: ClosureTargetMonth[] = [];
     countries: Country[] = [];
     selectedCountry: Country;

@@ -23,7 +23,16 @@
                     <div class="form-group" >
                         <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
                         <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
-                            <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)" [required]="true" [showId] ="true"> </single-autocomplete>
+                            <ng-select
+                                    name="campaign"
+                                    placeholder="{{'Select Campaign' | translate}}"
+                                    (change)="onCampaignChanged($event)"
+                                    [required]="true"
+                                    [(ngModel)]="selectedCampaign"
+                            >
+                                <ng-option *ngFor="let campaign of campaignsForSelector" [value]="campaign">{{campaign.value}} - {{campaign.name}}</ng-option>
+                            </ng-select>
+                            <p class="text-danger text-right" *ngIf="!selectedCampaign">{{"Required" | translate}}</p>
                         </div>
                     </div>
                 </div>
@@ -58,7 +67,7 @@
                                         <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.endOfTargetMonth}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
                                         <span>{{ lastDayOfClosedTargetMonth | date: dateMediumFormat }}</span>
                                     </label>
-                                    <label class="ui-radio-inline inline-flex" *ngIf="dateRangePicker">
+                                    <label class="ui-radio-inline inline-flex mt10" *ngIf="dateRangePicker">
                                         <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.custom}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
                                         <span>{{"Custom" | translate}}</span>
                                         <input daterangepicker name="dateRangePicker" class="form-control date-picker" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.date" (selected)="onDateSelected($event)" readonly="readonly"/>

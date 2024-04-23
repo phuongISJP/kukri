@@ -83,6 +83,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.setTodayAsDefault();
         this.hasMassActionApproveCsvShowPermission();
         this.setDateRangePicker();
+        console.log(this.campaignsForSelector);
     }
 
     confirmUpdateProcess( isConfirmed: boolean ) {
