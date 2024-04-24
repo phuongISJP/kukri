@@ -142,7 +142,7 @@
       <div class="details-label text-font-normal">{{"Traffic" | translate}}</div>
       <div class="pd20 full-width">
         <div>
-          <div class ="col-lg-4 col-md-6 col-xs-6">
+          <div class ="col-lg-4 col-md-8 col-xs-12">
             <div class="traffic-details-label text-font-bold">{{"Traffic Restrictions" | translate}}</div>
             <div class="all-traffic-details" [class.expand]="showFullCountries">
               <div *ngFor="let invalidTrafficRestriction of campaign.invalidTrafficRestrictions" class="traffic-restriction-options restriction-item">
@@ -186,7 +186,7 @@
               </a>
             </div>
           </div>
-          <div class="col-lg-3 col-md-3 col-xs-6">
+          <div class="col-lg-3 col-md-6 col-xs-6">
             <div>
               <div class="traffic-details-label text-font-bold">{{"Target Devices" | translate}}</div>
               <div class="pd4 text-font-normal">
@@ -198,7 +198,7 @@
               </div>
             </div>
           </div>
-          <div class ="col-lg-5 col-md-3 col-xs-12">
+          <div class ="col-lg-3 col-md-6 col-xs-6">
             <div>
               <div class="traffic-details-label text-font-bold ">{{"Target Countries" | translate}}</div>
               <div class="countries-lable" [class.expand]="showFullCountries">
