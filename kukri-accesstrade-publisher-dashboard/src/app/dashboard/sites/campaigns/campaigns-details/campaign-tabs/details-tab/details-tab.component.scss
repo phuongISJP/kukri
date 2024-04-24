@@ -266,11 +266,12 @@ u {
 }
 
 .help.material-symbols-outlined::after{
+        left: 50px;
         @media screen and (max-width: 768px) {
-            left: -20px;
             max-width: 180px;
         }
         @media screen and (max-width: 380px){
+            left: -10px;
             max-width: 140px;
         }
 }
