@@ -8,6 +8,7 @@ import {OnboardingEmailReportComponent} from './onboarding-email-report/onboardi
 import {NewCampaignReportComponent} from './new-campaign-report/new-campaign-report.component';
 import {BonusRoutes} from './bonus-report/bonus.routers';
 import { NewSiteReportComponent } from './new-site-report/new-site-report.component';
+import { NewDailyReportComponent } from './new-daily-report/new-daily-report.component';
 
 export const ReportRoutes: Routes = [
     {
@@ -33,6 +34,11 @@ export const ReportRoutes: Routes = [
             {
                 path: 'daily',
                 component: DailyReportComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'new-daily',
+                component: NewDailyReportComponent,
                 pathMatch: 'full'
             },
             {
