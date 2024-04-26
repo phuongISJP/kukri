@@ -162,3 +162,27 @@ export const campaignApplications: ItemGroup[] =[
     new ItemGroup('Mobile App only', 'MOBILE_APP_ONLY'),
     new ItemGroup('Web and Mobile App', 'WEB_AND_MOBILE_APP')
 ];
+
+export enum TrafficRestrictionsTooltips {
+    'Adult, Pornographic, & Violence' = 'ADULT_PORNOGRAPHIC_VIOLENCE_TOOLTIP',
+    'Brand Bidding' = 'BRAND_BIDDING_TOOLTIP',
+    'Cashback' = 'CASHBACK_TOOLTIP',
+    'Coupon & Discount Codes' = 'COUPON_DISCOUNT_CODES_TOOLTIP',
+    'Deep Linking' = 'DEEP_LINKING_TOOLTIP',
+    'Direct Linking' = 'DIRECT_LINKING_TOOLTIP',
+    'Display Ads' = 'DISPLAY_ADS_TOOLTIP',
+    'Display Banner' = 'DISPLAY_BANNER_TOOLTIP',
+    'Email Marketing' = 'EMAIL_MARKETING_TOOLTIP',
+    'Gambling' = 'GAMBLING_TOOLTIP',
+    'Incentive Traffic / Loyalty' = 'INCENTIVE_TRAFFIC_LOYALTY_TOOLTIP',
+    'Interstitial' = 'INTERSTITIAL_TOOLTIP',
+    'Native Ads' = 'NATIVE_ADS_TOOLTIP',
+    'Pop-Up & Pop-Under' = 'POPUP_POP_UNDER_TOOLTIP',
+    'Push Notification' = 'PUSH_NOTIFICATION_TOOLTIP',
+    'Search Engine Marketing' = 'SEARCH_ENGINE_MARKETING_TOOLTIP',
+    'Self conversion' = 'SELF_CONVERSION_TOOLTIP',
+    'Social Media Ads' = 'SOCIAL_MEDIA_ADS_TOOLTIP',
+    'Social Media Platform' = 'SOCIAL_MEDIA_PLATFORM_TOOLTIP',
+    'Social Messager App' = 'SOCIAL_MESSAGER_APP_TOOLTIP',
+    'Sub-affiliate Network' = 'SUB_AFFILIATE_NETWORK_TOOLTIP',
+}

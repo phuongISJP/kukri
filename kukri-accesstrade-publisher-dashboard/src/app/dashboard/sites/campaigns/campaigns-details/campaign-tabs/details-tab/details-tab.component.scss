@@ -97,7 +97,7 @@
 }
 
 .conversion-details-label {
-    height: 20px;
+    min-height: 20px;
 }
 
 .vertical-align {
@@ -241,11 +241,6 @@ u {
     height: 120px;
 }
 
-.all-traffic-details {
-    overflow: hidden;
-    height: 155px;
-}
-
 .expand {
   overflow: visible;
   height: auto;
@@ -268,6 +263,22 @@ u {
 
 .pt-10 {
     padding-top: 10px;
+}
+
+.help.material-symbols-outlined::after{
+        left: 50px;
+        @media screen and (max-width: 768px) {
+            max-width: 180px;
+        }
+        @media screen and (max-width: 380px){
+            left: -10px;
+            max-width: 140px;
+        }
+}
+
+.help {
+    vertical-align: middle;
+    color: var(--grey-02);
 }
 
 @media screen and (max-width: 768px) {
@@ -319,10 +330,12 @@ u {
     .countries-lable {
         height: 150px;
     }
-    .all-traffic-details {
-        height: 250px;
-    }
+
     .expand {
         height: auto !important;
+    }
+
+    .add-hover-color:hover {
+        color: var(--at-primary);
     }
 }

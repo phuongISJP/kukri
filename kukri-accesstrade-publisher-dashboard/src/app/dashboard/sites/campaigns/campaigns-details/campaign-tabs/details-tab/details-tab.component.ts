@@ -1,54 +1,51 @@
-import { Component, Input } from '@angular/core';
 import {
+    AfterViewChecked,
+    Component,
+    Input,
+    OnInit,
+} from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import * as moment from 'moment';
+import { env } from '../../../../../../../environments/environment';
+import {
+    Campaign,
     campaignApplications,
     campaignStatus,
     campaignTargetDeviceTypes,
-    localStorageName,
-    rewardType,
-    statusType 
-} from '../../../../../../shared/constants';
-import {
-    BrandBidding,
-    Campaign,
     Item,
     ItemGroup,
-    Reward 
-} from '../../../../../../shared/models';
-import {
     LocalizationService,
+    localStorageName,
     LocalStorageService,
-    PublisherAccountService
-} from '../../../../../../shared/services';
-import { ThousandsSeparatorPipe } from '../../../../../../shared/pipes/common/thousands-separator.pipe';
-import { env } from '../../../../../../../environments/environment';
-import { TranslateService } from '@ngx-translate/core';
-import * as moment from 'moment';
+    PublisherAccountService,
+    Reward,
+    rewardType,
+    ThousandsSeparatorPipe,
+    TrafficRestrictionsTooltips
+} from '../../../../../../shared';
 
 @Component( {
     selector: 'app-details-tab',
     templateUrl: './details-tab.component.html',
-    styleUrls: ['./details-tab.component.css']
+    styleUrls: ['./details-tab.component.scss']
 })
-export class DetailsTabComponent {
-
+export class DetailsTabComponent implements OnInit, AfterViewChecked {
     @Input() campaign: Campaign;
 
     noImagePath = 'assets/images/no-image.png';
     isAffiliated = false;
-    quickLinkUrl: string;
-
+    showFullCountries = false;
+    showFullRewards = false;
+    showFullDescription = false;
     currencyCode: string;
 
-    trafficRestrictions: Item[] = [];
     targetDevices: Item[] = campaignTargetDeviceTypes;
     campaignApplications: Item[] = [];
 
-    brandBiddingDetection = new Item( 'Brand Bidding', 'APPROVED' );
 
     subCategories = [];
 
     isLoading: boolean = false;
-    isShowBrandBiddingDetection: boolean = false;
     defaultValue = ' - ';
     campaignCategories: ItemGroup[] = [];
     validationTerm: string = '';
@@ -59,6 +56,10 @@ export class DetailsTabComponent {
     conversionWindow : string = "conversionWindow {}";
     localizedConversionWindow : string = "";
     allCategoryRewardsCount: number;
+    APPROVED = 'APPROVED';
+    REJECTED = 'REJECTED';
+
+    protected readonly trafficRestrictionsTooltips = TrafficRestrictionsTooltips;
 
     constructor(
         private localStorageService: LocalStorageService,
@@ -67,9 +68,13 @@ export class DetailsTabComponent {
         private translate: TranslateService) { }
 
     ngOnInit() {
-        this.isLoading = true
+        this.isLoading = true;
         this.setValues();
         this.updateOnLanguageChange();
+    }
+
+    ngAfterViewChecked() {
+        this.handleShowMore();
     }
 
     setValues() {
@@ -84,14 +89,13 @@ export class DetailsTabComponent {
         this.setCategories();
         this.countCategoryRewards();
         this.setCampaignApplications();
-        
     }
 
     setCampaignApplications() {
         campaignApplications.forEach(campaignApplication => {
-            const campaignApplicationItem = new Item(campaignApplication.name, 'REJECTED');
+            const campaignApplicationItem = new Item(campaignApplication.name, this.REJECTED);
             if (this.campaign.campaignApplication == campaignApplication.value) {
-                campaignApplicationItem.value = 'APPROVED';
+                campaignApplicationItem.value = this.APPROVED;
             }
             this.campaignApplications.push(campaignApplicationItem);
         });
@@ -101,7 +105,7 @@ export class DetailsTabComponent {
         this.campaign.deviceTypes.forEach( deviceType => {
             this.targetDevices.forEach( targetDevice => {
                 if ( deviceType == targetDevice.name ) {
-                    targetDevice.value = 'APPROVED';
+                    targetDevice.value = this.APPROVED;
                 }
             })
         });
@@ -115,7 +119,7 @@ export class DetailsTabComponent {
     }
 
     getDisplayLanguageValue( description: string, englishDescription: string ): string {
-        let displayValue = ( ( description && this.getLocalCountryCode().toLowerCase() ==
+        const displayValue = ( ( description && this.getLocalCountryCode().toLowerCase() ==
             this.localStorageService.getStringItem(
                 localStorageName.locale ) ) || !englishDescription ) ?
             description : englishDescription;
@@ -160,7 +164,7 @@ export class DetailsTabComponent {
     countCategoryRewards() {
         this.allCategoryRewardsCount = 0;
         this.campaign.categoryRewards.forEach(item =>
-                this.allCategoryRewardsCount += item.allCategoryRewards.length + 1 
+                this.allCategoryRewardsCount += item.allCategoryRewards.length + 1
         );
     }
 
@@ -186,5 +190,17 @@ export class DetailsTabComponent {
             return `${name} (${below}${rewardByPublisherCurrency} ${publisherCurrencyCode})`;
         }
         return `${name} (${below}${rewardAmount} ${merchantCountryCurrencyCode})`;
+    }
+
+    showMoreToggle() {
+        this.showFullCountries = !this.showFullCountries;
+        this.handleShowMore();
+    }
+
+    handleShowMore() {
+        const lines = document.getElementsByClassName( 'restriction-item' );
+        Array.from(lines).forEach((line: HTMLElement, idx: number) => {
+            this.showFullCountries || idx <= 5 ? line.classList.remove('hidden') : line.classList.add('hidden');
+        });
     }
 }
