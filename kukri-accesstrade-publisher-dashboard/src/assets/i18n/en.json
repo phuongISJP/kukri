@@ -1038,7 +1038,7 @@
  "POPUP_POP_UNDER_TOOLTIP": "The use of pop ads to drive traffic to the advertiser's site.\n\nPop-Up: These are windows or tabs that open after a user visits a page. The visitor will see the ad \"\"pops up\"\" over the current browsing window (or sometimes on a new tab).\n\nPop-Under: The only difference is that pop-under appears underneath the page that visitors see at the moment and the ad is visible after the user closes this page.",
  "PUSH_NOTIFICATION_TOOLTIP":  "The use of push notification on desktop or mobile to drive traffic to the advertiser's site.",
   "SEARCH_ENGINE_MARKETING_TOOLTIP" :  "Promoting by buying ad space in the search engine results to appear above all the other rankings.",
-  "SELF_CONVERSION_TOOLTIP":  "The user making a conversion by using the user's own affiliate link.",
+  "SELF_CONVERSION_TOOLTIP":  "Clicking your own affiliate link and making conversions by yourself.",
  "SOCIAL_MEDIA_ADS_TOOLTIP":  "The use of paid ads on social media sites, online communities, or other social portals such as Facebook, Instagram, Youtube, TikTok etc., to drive traffic to the advertiser's site.",
  "SOCIAL_MEDIA_PLATFORM_TOOLTIP":  "The use of social media sites, online communities, or other social portals such as Facebook, Instagram, Youtube, TikTok etc., to drive traffic to the advertiser's site without paid ads.",
  "SOCIAL_MESSAGER_APP_TOOLTIP":  "The use of social messager channels such as WhatsApp, WeChat, Line, Messager etc., to drive traffic to the advertiser's site.",

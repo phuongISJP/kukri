@@ -586,7 +586,7 @@
   "POPUP_POP_UNDER_TOOLTIP": "広告主のサイトへのトラフィックを誘導するためのポップ広告の使用をします。\nポップアップ : ユーザーがページにアクセスした後に開くウィンドウ、それともタブです。 訪問者には、現在の閲覧ウィンドウ (または場合によっては新しいタブ) 上に広告が「ポップアップ」表示されます。\nポップアンダー : 唯一の違いは、訪問者が現在見ているページの下にポップアンダーが表示され、ユーザーがこのページを閉じた後に広告が表示されることです。",
   "PUSH_NOTIFICATION_TOOLTIP":  "広告主のサイトへのトラフィックを誘導するため、デスクトップまたはモバイルでのプッシュ通知の使用です。",
   "SEARCH_ENGINE_MARKETING_TOOLTIP" :  "検索エンジンの結果で他のすべてのランキングよりも上位に表示される広告スペースを購入して宣伝します。",
-  "SELF_CONVERSION_TOOLTIP":  "The user making a conversion by using the user's own affiliate link.",
+  "SELF_CONVERSION_TOOLTIP":  "自分のアフィリエイト リンクをクリックし、自分でコンバージョンを発生させます。",
   "SOCIAL_MEDIA_ADS_TOOLTIP":  "広告主のサイトへのトラフィックを促進するために、ソーシャル メディア サイト（Facebook、Instagram、Youtube、TikTok など）、オンライン コミュニティ、または他のソーシャル ポータル上で有料広告を使用することです。",
   "SOCIAL_MEDIA_PLATFORM_TOOLTIP":  "ソーシャル メディア サイト、オンライン コミュニティ、または Facebook、Instagram、Youtube、TikTok などを使用して、有料広告なしで広告主のサイトへのトラフィックを誘導することです。",
   "SOCIAL_MESSAGER_APP_TOOLTIP":  "広告主のサイトへのトラフィックを誘導するため、ソーシャル メッセージャー チャネル（WhatsApp、WeChat、Line、Messager など）の使用です。",

@@ -584,7 +584,7 @@
   "POPUP_POP_UNDER_TOOLTIP": "Penggunaan pop-ads untuk mengarahkan lalu lintas ke situs pengiklan.\nPop-Up : Ini adalah jendela atau tab yang terbuka setelah pengguna mengunjungi suatu halaman. Pengunjung akan melihat iklan \"\"pop-up\"\" di jendela penjelajahan saat ini (atau terkadang di tab baru).\nPop-Under : Satu-satunya perbedaan adalah pop-under muncul di bawah halaman yang dilihat pengunjung saat ini dan iklan terlihat setelah pengguna menutup halaman ini.",
   "PUSH_NOTIFICATION_TOOLTIP":  "Penggunaan notifikasi push di desktop atau seluler untuk mengarahkan lalu lintas ke situs pengiklan.",
   "SEARCH_ENGINE_MARKETING_TOOLTIP" :  "Mempromosikan dengan membeli ruang iklan di hasil mesin pencari agar muncul di atas semua peringkat lainnya.",
-  "SELF_CONVERSION_TOOLTIP":  "The user making a conversion by using the user's own affiliate link.",
+  "SELF_CONVERSION_TOOLTIP":  "Mengklik link afiliasi kamu sendiri dan melakukan konversi sendiri.",
   "SOCIAL_MEDIA_ADS_TOOLTIP":  "Penggunaan iklan berbayar dari situs media sosial, komunitas online, atau portal sosial lainnya seperti Facebook, Instagram, Youtube, TikTok dll, untuk mengarahkan lalu lintas ke situs pengiklan.",
   "SOCIAL_MEDIA_PLATFORM_TOOLTIP":  "Penggunaan situs media sosial, komunitas online, atau portal sosial lainnya seperti Facebook, Instagram, Youtube, TikTok dll, untuk mengarahkan lalu lintas ke situs pengiklan tanpa iklan berbayar.",
   "SOCIAL_MESSAGER_APP_TOOLTIP":  "Penggunaan saluran pesan sosial seperti WhatsApp, WeChat, Line, Messager, dll., untuk mengarahkan lalu lintas ke situs pengiklan.",

@@ -581,7 +581,7 @@
   "POPUP_POP_UNDER_TOOLTIP": "使用彈出廣告來增加廣告商網站的流量。\n\n彈出視窗：這些是用戶訪問頁面後打開的視窗或選項卡。訪客將在目前瀏覽視窗（或有時在新標籤上）看到「彈出」廣告。\n\n背投式廣告：唯一的區別是背投式廣告出現在訪客目前看到的頁面下方，並且在用戶關閉此頁面後廣告可見。",
   "PUSH_NOTIFICATION_TOOLTIP":  "在桌面或行動裝置上使用推播通知來增加廣告商網站的流量。",
   "SEARCH_ENGINE_MARKETING_TOOLTIP" :  "透過購買廣告空間來促進搜尋引擎結果出現在所有其他排名之上。",
-  "SELF_CONVERSION_TOOLTIP":  "The user making a conversion by using the user's own affiliate link.",
+  "SELF_CONVERSION_TOOLTIP":  "點擊您自己的聯盟連結並自行交易。",
   "SOCIAL_MEDIA_ADS_TOOLTIP":  "在社群媒體網站、線上社群或其他社群入口網站（例如 Facebook、Instagram、Youtube、TikTok 等）上使用付費廣告來吸引廣告主網站的流量。",
   "SOCIAL_MEDIA_PLATFORM_TOOLTIP":  "使用社群媒體網站、線上社群或其他社群入口網站（例如 Facebook、Instagram、Youtube、TikTok 等）在不付費廣告的情況下為廣告主網站帶來流量。",
   "SOCIAL_MESSAGER_APP_TOOLTIP":  "使用 WhatsApp、微信、Line、Messager 等社群訊息管道來吸引廣告主網站的流量。",
