@@ -64,6 +64,7 @@ import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
 import { forkJoin, Observable, Subject } from "rxjs";
 import { CountryService } from "../../shared/services/common/country.service";
+import { map, tap } from "rxjs/operators";
 
 export class BaseReportComponent<M, C extends ReportConditions> {
 
@@ -98,8 +99,11 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     publisherPlaceHolder: string = publisherPlaceHolder;
     campaignPlaceHolder: string = campaignPlaceHolder;
     sitePlaceHolder: string = sitePlaceHolder;
+    dueTime = 1000;
     campaignKeyword$: Subject<string> = new Subject<string>();
     siteKeyword$: Subject<string> = new Subject<string>();
+    publisherKeyword$: Subject<string> = new Subject<string>();
+    merchantKeyword$: Subject<string> = new Subject<string>();
 
     selectedMerchantNames: Item[] = [];
     selectedPublisherNames: Item[] = [];
@@ -132,6 +136,8 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     countriesHasPendingForMerchantPayment: any[];
     campaignLoading: boolean = false;
     siteLoading: boolean = false;
+    publisherNameLoading: boolean = false;
+    merchantNameLoading: boolean = false;
 
     // Google charts table
     reportItems: M[];
@@ -200,28 +206,26 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     }
 
     loadMerchants( inputCondition: string ): void {
-        this.isLoading = true;
         this.merchantAccountService.getMerchantAccounts( inputCondition )
             .subscribe( merchantNames => {
                 this.merchantNames = merchantNames;
-                this.isLoading = false;
+                this.merchantNameLoading = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.merchantNameLoading = false;
             });
     }
 
     loadPublishers( inputCondition: string ): void {
-        this.isLoading = true;
         this.publisherAccountService.getPublisherAccounts( inputCondition )
             .subscribe( publisherNames => {
                 this.publisherNames = publisherNames;
-                this.isLoading = false;
+                this.publisherNameLoading = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.publisherNameLoading = false;
             });
     }
 

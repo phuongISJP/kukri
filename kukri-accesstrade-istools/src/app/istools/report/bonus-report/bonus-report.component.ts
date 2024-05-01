@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
 
 import {MatDialog} from '@angular/material/dialog';
@@ -49,7 +49,7 @@ import {
     templateUrl: './bonus-report.component.html',
     styleUrls: ['./bonus-report.component.scss']
 })
-export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> {
+export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> implements OnInit {
     isFixedBonus: boolean = false;
     isConversionBonus: boolean = false;
     isAllBonusType: boolean = true;
@@ -156,7 +156,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         );
         this.campaignKeyword$.pipe(
             filter(keyword => keyword && keyword.length > 0),
-            debounceTime(1000),
+            debounceTime(this.dueTime),
             distinctUntilChanged(),
             tap(() => this.campaignLoading = true),
         ).subscribe(keyword => {
@@ -164,7 +164,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         });
         this.siteKeyword$.pipe(
             filter(keyword => keyword && keyword.length > 0),
-            debounceTime(1000),
+            debounceTime(this.dueTime),
             distinctUntilChanged(),
             tap(() => this.siteLoading = true),
         ).subscribe(keyword => {
