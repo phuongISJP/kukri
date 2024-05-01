@@ -36,6 +36,13 @@ import {
     SiteService
 } from '../../../shared';
 import {DateBasedReportComponent} from '../date-based-report.component';
+import {
+    debounceTime,
+    distinctUntilChanged,
+    filter,
+    switchMap,
+    tap
+} from 'rxjs/operators';
 
 @Component({
     selector: 'at-bonus-report',
@@ -147,6 +154,22 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
                 this.isLoading = false;
             }
         );
+        this.campaignKeyword$.pipe(
+            filter(keyword => keyword && keyword.length > 0),
+            debounceTime(1000),
+            distinctUntilChanged(),
+            tap(() => this.campaignLoading = true),
+        ).subscribe(keyword => {
+            this.loadCampaigns(keyword);
+        });
+        this.siteKeyword$.pipe(
+            filter(keyword => keyword && keyword.length > 0),
+            debounceTime(1000),
+            distinctUntilChanged(),
+            tap(() => this.siteLoading = true),
+        ).subscribe(keyword => {
+            this.loadSites(keyword);
+        });
     }
 
     showFilterStatuses(): void {

@@ -62,7 +62,7 @@ import {
 } from '../../shared/services';
 import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
-import { forkJoin, Observable } from "rxjs";
+import { forkJoin, Observable, Subject } from "rxjs";
 import { CountryService } from "../../shared/services/common/country.service";
 
 export class BaseReportComponent<M, C extends ReportConditions> {
@@ -98,6 +98,8 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     publisherPlaceHolder: string = publisherPlaceHolder;
     campaignPlaceHolder: string = campaignPlaceHolder;
     sitePlaceHolder: string = sitePlaceHolder;
+    campaignKeyword$: Subject<string> = new Subject<string>();
+    siteKeyword$: Subject<string> = new Subject<string>();
 
     selectedMerchantNames: Item[] = [];
     selectedPublisherNames: Item[] = [];
@@ -128,6 +130,8 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     isPublisherTypeSelectionEnabled: boolean;
     globalCountryCode: string;
     countriesHasPendingForMerchantPayment: any[];
+    campaignLoading: boolean = false;
+    siteLoading: boolean = false;
 
     // Google charts table
     reportItems: M[];
@@ -222,28 +226,26 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     }
 
     loadCampaigns( inputCondition: string ): void {
-        this.isLoading = true;
         this.campaignService.getCampaigns( inputCondition, this.selectedCountryCode )
             .subscribe( campaignNames => {
                 this.campaignNames = campaignNames;
-                this.isLoading = false;
+                this.campaignLoading = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.campaignLoading = false;
             });
     }
 
     loadSites( inputCondition: string ): void {
-        this.isLoading = true;
         this.siteService.getSites( inputCondition )
             .subscribe( siteNames => {
                 this.siteNames = siteNames;
-                this.isLoading = false;
+                this.siteLoading = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.siteLoading = false;
             });
     }
 
