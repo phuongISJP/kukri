@@ -28,12 +28,13 @@ import {
     Item,
     PopupConfiguration,
 } from '../../shared/models';
-import { forkJoin } from "rxjs";
+import { forkJoin, Subject } from "rxjs";
 import { ItemValuesPipe } from 'src/app/shared/pipes/common/item-values.pipe';
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
 import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 import { ValidatingActionComponent } from './validating-action/validating-action.component';
 import { MatDialog } from '@angular/material';
+import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 
 @Component({
     selector: 'app-campaign-closure',
@@ -94,6 +95,10 @@ export class CampaignClosureComponent implements OnInit {
     selectedCampaignIds: string = '';
     selectedFromMonth: string = '';
     selectedToMonth: string = '';
+    campaignKeyword$: Subject<string> = new Subject<string>();
+    campaignLoading: boolean = false;
+    dueTime = 1000;
+
     constructor(
         private countryService: CountryService,
         private momentService: MomentService,
@@ -111,6 +116,13 @@ export class CampaignClosureComponent implements OnInit {
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.setPendingForMerchantPaymentConfigurations();
         this.setStatusToChange();
+
+        this.campaignKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.campaignLoading = true ),
+        ).subscribe( keyword => this.loadCampaigns( keyword ) );
     }
 
     initCountryCode(): void {
@@ -155,15 +167,14 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     loadCampaigns( inputCondition: string ): void {
-        this.isLoading = true;
         this.campaignService.getCampaigns( inputCondition, this.selectedCountryCode )
             .subscribe( campaignNames => {
                 this.campaignNames = campaignNames;
-                this.isLoading = false;
+                this.campaignLoading = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.campaignLoading = false;
             } );
     }
 
