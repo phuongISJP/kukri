@@ -4,6 +4,7 @@ import { BaseModule, PipesModule } from '../../../../../../shared/modules';
 import { DetailsTabComponent } from './details-tab.component';
 import { NgxLoadingModule } from 'ngx-loading';
 import { DirectivesModule } from '../../../../../../shared/modules/directives.module';
+import { UpsizedRewardComponent } from './upsized-reward/upsized-reward.component';
 
 @NgModule( {
     imports: [
@@ -13,8 +14,8 @@ import { DirectivesModule } from '../../../../../../shared/modules/directives.mo
         NgxLoadingModule,
         DirectivesModule
     ],
-    declarations: [DetailsTabComponent],
-    exports: [DetailsTabComponent]
+    declarations: [DetailsTabComponent, UpsizedRewardComponent],
+    exports: [DetailsTabComponent, UpsizedRewardComponent]
 })
 
 export class DetailsTabModule { }
