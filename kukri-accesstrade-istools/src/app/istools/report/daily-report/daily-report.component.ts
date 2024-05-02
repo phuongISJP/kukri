@@ -30,6 +30,7 @@ import {
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 
 @Component( {
     selector: 'app-daily-report',
@@ -71,6 +72,34 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
         this.initConversionStatuses();
+
+        this.publisherKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.publisherNameLoading = true ),
+        ).subscribe( keyword => this.loadPublishers( keyword ) );
+
+        this.siteKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.siteLoading = true ),
+        ).subscribe( keyword => this.loadSites( keyword ) );
+
+        this.merchantKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.merchantNameLoading = true ),
+        ).subscribe( keyword => this.loadMerchants( keyword ) );
+
+        this.campaignKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.campaignLoading = true ),
+        ).subscribe( keyword => this.loadCampaigns( keyword ) );
     }
 
     initConditions(): void {
