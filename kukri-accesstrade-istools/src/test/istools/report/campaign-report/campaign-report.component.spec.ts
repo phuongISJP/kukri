@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import {
     CampaignReport,
     CampaignReportComponent,
@@ -164,6 +164,10 @@ describe('CampaignReportComponent Test', () => {
   const mockCountryService = new MockCountryService();
   const mockEmailService = new MockEmailService();
   const mockPermissionService = new MockPermissionService();
+  const mockPublisherKeyword$: Subject<string> = new Subject();
+  const mockSiteKeyword$: Subject<string> = new Subject();
+  const mockMerchantKeyword$: Subject<string> = new Subject();
+  const mockCampaignKeyword$: Subject<string> = new Subject();
   const accountId = 'accountId';
 
   beforeEach(() => {
@@ -193,11 +197,11 @@ describe('CampaignReportComponent Test', () => {
   });
 
   beforeEach( inject( [DateRangePickerService, MomentService, LocalizationService,
-      FileService, CheckboxService, CheckboxFilterPipe,
-      MerchantAccountService, PublisherAccountService,
-      CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService, ItemValuesPipe, ItemNamesPipe, PublisherAgencyService, CountryService, EmailService, PermissionService ],
-      ( dateRangePickerService: DateRangePickerService,
+            FileService, CheckboxService, CheckboxFilterPipe,
+            MerchantAccountService, PublisherAccountService,
+            CampaignService, SiteService, ReportService, GoogleChartsService,
+            CategoryService, ItemValuesPipe, ItemNamesPipe, PublisherAgencyService, CountryService, EmailService, PermissionService],
+        ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
           fileService: FileService,
@@ -214,13 +218,13 @@ describe('CampaignReportComponent Test', () => {
           itemNamesPipe: ItemNamesPipe,
           publisherAgencyService: PublisherAgencyService,
           countryService: CountryService, emailService: EmailService,
-          permissionService: PermissionService) => {
-              underTest = new CampaignReportComponent( dateRangePickerService, momentService,
-                  localizationService, fileService, checkboxService, checkboxFilterPipe,
-                  merchantAccountService, publisherAccountService, campaignService,
-                  siteService, reportService, googleChartsService, categoryService,
-                  publisherAgencyService, itemValuesPipe, itemNamesPipe, countryService, emailService, permissionService );
-  }));
+          permissionService: PermissionService ) => {
+            underTest = new CampaignReportComponent( dateRangePickerService, momentService,
+                localizationService, fileService, checkboxService, checkboxFilterPipe,
+                merchantAccountService, publisherAccountService, campaignService,
+                siteService, reportService, googleChartsService, categoryService,
+                publisherAgencyService, itemValuesPipe, itemNamesPipe, countryService, emailService, permissionService );
+ } ) );
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
       // given
@@ -262,7 +266,23 @@ describe('CampaignReportComponent Test', () => {
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'enablePublisherType' ).and.stub();
-      spyOn( underTest, 'initConversionStatuses').and.stub();
+      spyOn( underTest, 'initConversionStatuses' ).and.stub();
+      spyOn( underTest, 'loadPublishers' ).and.stub();
+      spyOn( underTest, 'loadSites' ).and.stub();
+      spyOn( underTest, 'loadMerchants' ).and.stub();
+      spyOn( underTest, 'loadCampaigns' ).and.stub();
+      spyOn( underTest.publisherKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockPublisherKeyword$.asObservable();
+      } );
+      spyOn( underTest.siteKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockSiteKeyword$.asObservable();
+      } );
+      spyOn( underTest.merchantKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockMerchantKeyword$.asObservable();
+      } );
+      spyOn( underTest.campaignKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockCampaignKeyword$.asObservable();
+      } );
 
       // when
       underTest.ngOnInit();
@@ -273,7 +293,11 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalledTimes( 1 );
       expect( underTest.enablePublisherType ).toHaveBeenCalled();
       expect( underTest.initConversionStatuses ).toHaveBeenCalled();
-  });
+      expect( underTest.publisherKeyword$.subscribe ).toHaveBeenCalled();
+      expect( underTest.siteKeyword$.subscribe ).toHaveBeenCalled();
+      expect( underTest.merchantKeyword$.subscribe ).toHaveBeenCalled();
+      expect( underTest.campaignKeyword$.subscribe ).toHaveBeenCalled();
+  } );
 
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {
       // given

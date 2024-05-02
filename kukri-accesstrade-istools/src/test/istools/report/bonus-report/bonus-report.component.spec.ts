@@ -3,7 +3,7 @@ import { FormBuilder, FormControl } from "@angular/forms";
 import { Response, ResponseOptions } from "@angular/http";
 import { MatDialog } from "@angular/material";
 import { ActivatedRoute, Router } from "@angular/router";
-import { Observable, of, throwError } from "rxjs";
+import { Observable, of, Subject, throwError } from "rxjs";
 import {
     BonusReportComponent,
     BonusReportConditions,
@@ -168,6 +168,8 @@ describe( "BonusReportComponent Test", () => {
     const mockRouter = jasmine.createSpyObj( "Router", ["navigate"] );
     const mockActivatedRoute = jasmine.createSpyObj( "ActivatedRoute", ["snapshot"] );
     const mockSharedFunctions = new MockSharedFunctions();
+    const mockCampaignKeyword$: Subject<string> = new Subject();
+    const mockSiteKeyword$: Subject<string> = new Subject();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -205,19 +207,19 @@ describe( "BonusReportComponent Test", () => {
             CampaignService, SiteService, ReportService, GoogleChartsService,
             CategoryService, PublisherAgencyService, CountryService, EmailService, PermissionService, MatDialog, FormBuilder, SharedFunctions],
         ( dateRangePickerService: DateRangePickerService,
-            momentService: MomentService,
-            localizationService: LocalizationService, fileService: FileService,
-            checkboxService: CheckboxService, checkboxFilterPipe: CheckboxFilterPipe,
-            itemValuesPipe: ItemValuesPipe,
-            merchantAccountService: MerchantAccountService,
-            publisherAccountService: PublisherAccountService, campaignService: CampaignService,
-            siteService: SiteService, reportService: ReportService,
-            googleChartsService: GoogleChartsService,
-            categoryService: CategoryService,
-            publisherAgencyService: PublisherAgencyService,
-            countryService: CountryService, emailService: EmailService,
-            permissionService: PermissionService,
-            dialog: MatDialog, formBuilder: FormBuilder, fn: SharedFunctions ) => {
+          momentService: MomentService,
+          localizationService: LocalizationService, fileService: FileService,
+          checkboxService: CheckboxService, checkboxFilterPipe: CheckboxFilterPipe,
+          itemValuesPipe: ItemValuesPipe,
+          merchantAccountService: MerchantAccountService,
+          publisherAccountService: PublisherAccountService, campaignService: CampaignService,
+          siteService: SiteService, reportService: ReportService,
+          googleChartsService: GoogleChartsService,
+          categoryService: CategoryService,
+          publisherAgencyService: PublisherAgencyService,
+          countryService: CountryService, emailService: EmailService,
+          permissionService: PermissionService,
+          dialog: MatDialog, formBuilder: FormBuilder, fn: SharedFunctions ) => {
             underTest = new BonusReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe, itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
@@ -236,6 +238,12 @@ describe( "BonusReportComponent Test", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "getActiveCountriesAndSetDefaultSelectedCountryCode" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.returnValues( of( fromDate, toDate, 180 ) );
+        spyOn( underTest.campaignKeyword$, 'subscribe').and.callFake((fn: any) => {
+            return mockCampaignKeyword$.asObservable();
+        });
+        spyOn( underTest.siteKeyword$, 'subscribe').and.callFake((fn: any) => {
+            return mockSiteKeyword$.asObservable();
+        });
 
         // when
         underTest.ngOnInit();
@@ -247,7 +255,8 @@ describe( "BonusReportComponent Test", () => {
         expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
         expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, 180 );
         expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( Permissions.viewBonusReport );
-        
+        expect( underTest.campaignKeyword$.subscribe).toHaveBeenCalled();
+        expect( underTest.siteKeyword$.subscribe).toHaveBeenCalled();
     } );
 
     it( "Method ngOnInit SHOULD call correct methods WHEN staff does not have permission", () => {

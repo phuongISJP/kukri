@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -30,7 +30,6 @@ import {
     SiteService,
     EmailService,
     PermissionService,
-    conversionStatus
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { CountryService } from "../../../../app/shared/services/common/country.service";
@@ -142,6 +141,10 @@ describe('DailyReportComponent Test', () => {
   const mockCountryService = new MockCountryService();
   const mockEmailService = new MockEmailService();
   const mockPermissionService = new MockPermissionService();
+  const mockPublisherKeyword$ = new Subject<string>();
+  const mockSiteKeyword$ = new Subject<string>();
+  const mockMerchantKeyword$ = new Subject<string>();
+  const mockCampaignKeyword$ = new Subject<string>();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -234,6 +237,18 @@ describe('DailyReportComponent Test', () => {
       spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'enablePublisherType' ).and.stub();
       spyOn( underTest, 'initConversionStatuses').and.stub();
+      spyOn( underTest.publisherKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockPublisherKeyword$.asObservable();
+      } );
+      spyOn( underTest.siteKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockSiteKeyword$.asObservable();
+      } );
+      spyOn( underTest.merchantKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockMerchantKeyword$.asObservable();
+      } );
+      spyOn( underTest.campaignKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockCampaignKeyword$.asObservable();
+      } );
 
       // when
       underTest.ngOnInit();
@@ -248,6 +263,10 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
       expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
       expect( underTest.enablePublisherType ).toHaveBeenCalled();
+      expect( underTest.publisherKeyword$.subscribe ).toHaveBeenCalled();
+      expect( underTest.siteKeyword$.subscribe ).toHaveBeenCalled();
+      expect( underTest.merchantKeyword$.subscribe ).toHaveBeenCalled();
+      expect( underTest.campaignKeyword$.subscribe ).toHaveBeenCalled();
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {

@@ -4,7 +4,7 @@ import * as moment from 'moment';
 import {
     calculationType,
     campaignElementId,
-    CampaignService, Checkbox,
+    CampaignService,
     ClosureTargetMonth,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
@@ -39,7 +39,6 @@ export class BaseUpdateComponent {
     hasPermissionOfPendingToApprovedOrRejected: boolean = false;
 
     campaignsForSelector: Item[] = [];
-    campaignList: Item[] = [];
     closedMonths: ClosureTargetMonth[] = [];
     countries: Country[] = [];
     selectedCountry: Country;

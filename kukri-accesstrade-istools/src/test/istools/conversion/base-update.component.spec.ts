@@ -101,21 +101,21 @@ describe('BaseUpdateComponent Test', () => {
         });
     });
 
-    beforeEach( inject( [CampaignService, CountryService, MomentService,
-            MonthlyClosureService, PermissionService, LocalizationService, StaffAccountService],
-        ( campaignService: CampaignService,
-          countryService: CountryService,
-          momentService: MomentService,
-          monthlyClosureService: MonthlyClosureService,
-          permissionService: PermissionService,
-          localizationService: LocalizationService,
-          staffAccountService: StaffAccountService,
-          dateRangePickerService: DateRangePickerService
+    beforeEach(inject([CampaignService, CountryService, MomentService,
+        MonthlyClosureService, PermissionService, LocalizationService, StaffAccountService],
+        (campaignService: CampaignService,
+            countryService: CountryService,
+            momentService: MomentService,
+            monthlyClosureService: MonthlyClosureService,
+            permissionService: PermissionService,
+            localizationService: LocalizationService,
+            staffAccountService: StaffAccountService,
+            dateRangePickerService: DateRangePickerService
         ) => {
-            underTest = new BaseUpdateComponent( campaignService, countryService, momentService,
+            underTest = new BaseUpdateComponent(campaignService, countryService, momentService,
                 monthlyClosureService, permissionService, localizationService,
-                staffAccountService, dateRangePickerService );
-        } ) );
+                staffAccountService, dateRangePickerService);
+        }));
 
     it('Method init SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
         // given
@@ -218,10 +218,9 @@ describe('BaseUpdateComponent Test', () => {
 
     it('Method loadCampaigns SHOULD set campaigns to campaignsForSelector WHEN API call is successful', () => {
         // given
-        const campaigns: Item[] = [new Item('test', 1)];
+        const campaigns: ItemGroup[] = [new ItemGroup('test', 1)];
         const countryCode: string = 'ID';
         underTest.selectedCountryCode = countryCode;
-        const expectedCampaignForSelector = [new Item('1 - test', 1)];
         spyOn(mockCampaignService, 'getCampaigns').and.returnValue(of(campaigns));
 
         // when
@@ -229,8 +228,7 @@ describe('BaseUpdateComponent Test', () => {
 
         // then
         expect(mockCampaignService.getCampaigns).toHaveBeenCalledWith('', countryCode);
-        expect(underTest.campaignsForSelector).toEqual(expectedCampaignForSelector);
-        expect(underTest.campaignList).toEqual(campaigns);
+        expect(underTest.campaignsForSelector).toBe(campaigns);
         expect(underTest.isFailed).toBeFalsy();
         expect(underTest.isCampaignLoading).toBeFalsy();
     });
@@ -248,18 +246,14 @@ describe('BaseUpdateComponent Test', () => {
         // then
         expect(mockCampaignService.getCampaigns).toHaveBeenCalledWith('', countryCode);
         expect(underTest.campaignsForSelector).toEqual([]);
-        expect(underTest.campaignList).toEqual([]);
         expect(underTest.isFailed).toBeTruthy();
         expect(underTest.isCampaignLoading).toBeFalsy();
     });
 
     it('Method onCampaignChanged SHOULD set correct selectedCampaign WHEN selectedCampaign is not null', () => {
         // given
-        const selectedCampaign: Item = new Item('1 - test', 1);
-        underTest.campaignList = [new Item('1 - test', 1)];
-        const campaignName = underTest.campaignList[0].name;
+        const selectedCampaign: Item = new Item('test', 1);
         underTest.conditions = new ConversionMassApprovalConditions();
-        spyOn(underTest.campaignList, 'find').and.returnValue(selectedCampaign);
 
         // when
         underTest.onCampaignChanged(selectedCampaign);
@@ -267,7 +261,7 @@ describe('BaseUpdateComponent Test', () => {
         // then
         expect(underTest.selectedCampaign).toBe(selectedCampaign);
         expect(underTest.conditions.selectedCampaignId).toBe(1);
-        expect(underTest.conditions.selectedCampaignName).toBe(campaignName);
+        expect(underTest.conditions.selectedCampaignName).toBe('test');
     });
 
     it('Method onCampaignChanged SHOULD set null WHEN selectedCampaign is null', () => {

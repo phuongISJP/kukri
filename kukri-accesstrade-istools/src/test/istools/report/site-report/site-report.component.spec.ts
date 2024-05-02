@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -11,7 +11,6 @@ import {
     exportFileLocalizationNames,
     FileService,
     GoogleChartsService,
-    googleChartsTable,
     GoogleTableOptions,
     Item,
     ItemValuesPipe,
@@ -31,7 +30,6 @@ import {
     SiteService,
     EmailService,
     PermissionService,
-    conversionStatus
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
@@ -152,6 +150,10 @@ describe('SiteReportComponent Test', () => {
   const mockCountryService = new MockCountryService();
   const mockEmailService = new MockEmailService();
   const mockPermissionService = new MockPermissionService();
+  const mockPublisherKeyword$ = new Subject<string>();
+  const mockSiteKeyword$ = new Subject<string>();
+  const mockMerchantKeyword$ = new Subject<string>();
+  const mockCampaignKeyword$ = new Subject<string>();
   const zoneId = 'Asia/Jakarta';
 
   beforeEach(() => {
@@ -233,6 +235,18 @@ describe('SiteReportComponent Test', () => {
       spyOn( underTest, 'loadPublisherAgency' ).and.stub();
       spyOn( underTest, 'enablePublisherType' ).and.stub();
       spyOn( underTest, 'initConversionStatuses').and.stub();
+      spyOn( underTest.publisherKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockPublisherKeyword$.asObservable();
+      } );
+      spyOn( underTest.siteKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockSiteKeyword$.asObservable();
+      } );
+      spyOn( underTest.merchantKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockMerchantKeyword$.asObservable();
+      } );
+      spyOn( underTest.campaignKeyword$, 'subscribe' ).and.callFake( () => {
+          return mockCampaignKeyword$.asObservable();
+      } );
 
       // when
       underTest.ngOnInit();
@@ -249,6 +263,10 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.selectedPublisherAgency).toEqual( notSelectedItem );
       expect( underTest.enablePublisherType ).toHaveBeenCalled();
       expect( underTest.initConversionStatuses ).toHaveBeenCalled();
+      expect( underTest.publisherKeyword$.subscribe ).toHaveBeenCalled();
+      expect( underTest.siteKeyword$.subscribe ).toHaveBeenCalled();
+      expect( underTest.merchantKeyword$.subscribe ).toHaveBeenCalled();
+      expect( underTest.campaignKeyword$.subscribe ).toHaveBeenCalled();
   });
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {

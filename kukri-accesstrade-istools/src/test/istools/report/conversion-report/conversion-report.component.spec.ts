@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -8,7 +8,6 @@ import {
     CheckboxService,
     ConversionReport,
     ConversionReportItem,
-    BaseReport,
     ConversionReportComponent,
     ConversionReportConditions,
     CountryService,
@@ -28,7 +27,6 @@ import {
     SiteService,
     fixedExportHeaderLabels,
     EmailService,
-    PopupConfiguration,
     PermissionService,
     conversionStatus
 } from '../../../../app';
@@ -143,6 +141,10 @@ describe( 'ConversionReportComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
+    const mockPublisherKeyword$: Subject<string> = new Subject();
+    const mockSiteKeyword$: Subject<string> = new Subject();
+    const mockMerchantKeyword$: Subject<string> = new Subject();
+    const mockCampaignKeyword$: Subject<string> = new Subject();
     const accountId = 'accountId';
 
     beforeEach(() => {
@@ -231,6 +233,18 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
         spyOn( underTest, 'enablePublisherType' ).and.stub();
         spyOn( underTest, 'initConversionStatuses').and.stub();
+        spyOn( underTest.publisherKeyword$, 'subscribe' ).and.callFake( () => {
+            return mockPublisherKeyword$.asObservable();
+        } );
+        spyOn( underTest.siteKeyword$, 'subscribe' ).and.callFake( () => {
+            return mockSiteKeyword$.asObservable();
+        } );
+        spyOn( underTest.merchantKeyword$, 'subscribe' ).and.callFake( () => {
+            return mockMerchantKeyword$.asObservable();
+        } );
+        spyOn( underTest.campaignKeyword$, 'subscribe' ).and.callFake( () => {
+            return mockCampaignKeyword$.asObservable();
+        } );
 
         // when
         underTest.ngOnInit();
@@ -244,6 +258,10 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
         expect( underTest.enablePublisherType ).toHaveBeenCalled();
         expect( underTest.initConversionStatuses ).toHaveBeenCalled();
+        expect( underTest.publisherKeyword$.subscribe ).toHaveBeenCalled();
+        expect( underTest.siteKeyword$.subscribe ).toHaveBeenCalled();
+        expect( underTest.merchantKeyword$.subscribe ).toHaveBeenCalled();
+        expect( underTest.campaignKeyword$.subscribe ).toHaveBeenCalled();
     } );
 
     it( 'Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
