@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import {
     CampaignService,
     CategoryService,
@@ -33,11 +33,12 @@ import {
     SiteReportItem
 } from "../../../shared/models/";
 import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
+import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 @Component( {
     templateUrl: 'site-report.component.html'
 })
 
-export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem, SiteReportConditions> {
+export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem, SiteReportConditions> implements OnInit {
     periodBase = PERIOD_BASE;
     conversionStatusNames = CONVERSION_STATUS_NAMES;
 
@@ -77,6 +78,38 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         this.loadPublisherAgency();
         this.selectedPublisherAgency = notSelectedItem;
         this.initConversionStatuses();
+
+        this.publisherKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.publisherNameLoading = true ),
+        ).subscribe( keyword =>
+            this.loadPublishers( keyword ) );
+        this.siteKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.siteLoading = true ),
+        ).subscribe( keyword => {
+            this.loadSites( keyword );
+        } );
+        this.merchantKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.merchantNameLoading = true ),
+        ).subscribe( keyword => {
+            this.loadMerchants( keyword );
+        } );
+        this.campaignKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.campaignLoading = true ),
+        ).subscribe( keyword => {
+            this.loadCampaigns( keyword );
+        } );
     }
 
     showReport() {

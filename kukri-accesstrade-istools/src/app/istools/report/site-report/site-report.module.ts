@@ -10,6 +10,7 @@ import {
     MultilineNumberValidatorModule
 } from '../../../shared/modules';
 import { SiteReportComponent } from "./site-report.component";
+import { NgSelectModule } from "@ng-select/ng-select";
 
 @NgModule( {
     imports: [
@@ -20,7 +21,9 @@ import { SiteReportComponent } from "./site-report.component";
         DateRangePickerModule,
         MultiSelectorModule,
         PipesModule,
-        MultilineNumberValidatorModule ],
+        MultilineNumberValidatorModule,
+        NgSelectModule
+    ],
     declarations: [ SiteReportComponent ],
     exports: [ SiteReportComponent ]
 } )

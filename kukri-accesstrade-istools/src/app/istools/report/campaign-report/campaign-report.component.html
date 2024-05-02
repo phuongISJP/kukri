@@ -75,7 +75,9 @@
                                     [typeahead]="siteKeyword$"
                                     [loading]="siteLoading"
                                     [multiple]="true"
-                            ></ng-select>
+                            >
+                                <ng-option *ngFor="let site of siteNames" [value]="site">{{site.value}} - {{site.name}}</ng-option>
+                            </ng-select>
                         </div>
                     </div>
                 </div>
