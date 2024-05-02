@@ -146,7 +146,8 @@
 }
 
 .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-icon:hover {
-    background-color: #d1e8ff
+    background-color: #eee;
+    color: #D0021B;
 }
 
 [dir="rtl"] .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-icon.left {
