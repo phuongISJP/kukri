@@ -45,10 +45,10 @@ import {
     staffAccountSettingPage,
     tablePageSizes
 } from '../../shared';
-import { Response } from "@angular/http";
-import { env } from "../../../environments/environment";
-import { forkJoin, Observable, Subject } from "rxjs";
-import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
+import { Response } from '@angular/http';
+import { env } from '../../../environments/environment';
+import { forkJoin, Observable, Subject } from 'rxjs';
+import { debounceTime, filter, tap } from 'rxjs/operators';
 
 export class BaseReportComponent<M, C extends ReportConditions> {
 
@@ -156,7 +156,6 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         this.campaignKeyword$.pipe(
             filter( keyword => keyword && keyword.length > 0 ),
             debounceTime( this.dueTime ),
-            distinctUntilChanged(),
             tap( () => this.campaignLoading = true ),
         ).subscribe( keyword => this.loadCampaigns( keyword ) );
     }
@@ -165,7 +164,6 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         this.merchantKeyword$.pipe(
             filter( keyword => keyword && keyword.length > 0 ),
             debounceTime( this.dueTime ),
-            distinctUntilChanged(),
             tap( () => this.merchantNameLoading = true ),
         ).subscribe( keyword => this.loadMerchants( keyword ) );
     }
@@ -174,7 +172,6 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         this.siteKeyword$.pipe(
             filter( keyword => keyword && keyword.length > 0 ),
             debounceTime( this.dueTime ),
-            distinctUntilChanged(),
             tap( () => this.siteLoading = true ),
         ).subscribe( keyword => this.loadSites( keyword ) );
     }
@@ -183,7 +180,6 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         this.publisherKeyword$.pipe(
             filter( keyword => keyword && keyword.length > 0 ),
             debounceTime( this.dueTime ),
-            distinctUntilChanged(),
             tap( () => this.publisherNameLoading = true ),
         ).subscribe( keyword => this.loadPublishers( keyword ) );
     }
