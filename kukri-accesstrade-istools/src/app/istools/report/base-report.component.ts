@@ -1,70 +1,54 @@
 import {
-    CampaignReportConditions,
-    Checkbox,
-    ConversionReportConditions,
-    Country,
-    GoogleTableOptions,
-    Item,
-    ItemGroup,
-    PopupConfiguration,
-    Report,
-    ReportConditions,
-    PendingForMerchantPaymentConfiguration, BonusReportConditions
-} from '../../shared/models';
-import {
-    campaignElementId,
+    BonusReportConditions,
     campaignPlaceHolder,
+    CampaignReportConditions,
+    CampaignService,
+    CategoryService,
+    Checkbox,
+    CheckboxService,
+    ConversionReportConditions,
     conversionStatus,
     conversionStatuses,
     conversionStatusNames,
+    Country,
+    CountryService,
     defaultTableOption,
     deviceTypes,
-    fractionalDigitCountInExportedReport,
-    hasCampaignChildren,
-    hasCategoryChildren,
-    hasMerchantChildren,
-    hasPublisherAgencyChildren,
-    hasPublisherChildren,
-    hasSearchCampaignButton,
-    hasSearchMerchantButton,
-    hasSearchPublisherButton,
-    hasSearchSiteButton,
-    hasSiteChildren,
-    hasSiteTypeChildren,
-    merchantElementId,
-    merchantPlaceHolder,
-    notSelectedItem,
-    periodBase,
-    periodExportLocalizationNames,
-    publisherElementId,
-    publisherPlaceHolder,
-    publisherTypes,
-    ResponseStatusCodes,
-    siteElementId,
-    sitePlaceHolder,
-    staffAccountSettingPage,
-    tablePageSizes,
-} from '../../shared/constants';
-import {
-    CampaignService,
-    CategoryService,
-    CheckboxService,
     EmailService,
     FileService,
+    fractionalDigitCountInExportedReport,
     GoogleChartsService,
+    GoogleTableOptions,
+    hasCampaignChildren,
+    hasCategoryChildren,
+    Item,
+    ItemGroup,
     LocalizationService,
     MerchantAccountService,
+    merchantPlaceHolder,
+    notSelectedItem,
+    PendingForMerchantPaymentConfiguration,
+    periodBase,
+    periodExportLocalizationNames,
+    PermissionService,
+    PopupConfiguration,
     PublisherAccountService,
     PublisherAgencyService,
+    publisherPlaceHolder,
+    publisherTypes,
+    Report,
+    ReportConditions,
     ReportService,
+    ResponseStatusCodes,
+    sitePlaceHolder,
     SiteService,
-    PermissionService
-} from '../../shared/services';
+    staffAccountSettingPage,
+    tablePageSizes
+} from '../../shared';
 import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
 import { forkJoin, Observable, Subject } from "rxjs";
-import { CountryService } from "../../shared/services/common/country.service";
-import { map, tap } from "rxjs/operators";
+import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 
 export class BaseReportComponent<M, C extends ReportConditions> {
 
@@ -77,23 +61,8 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     publisherTypes = publisherTypes;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
-    hasMerchantChildren: boolean = hasMerchantChildren;
-    hasPublisherChildren: boolean = hasPublisherChildren;
     hasCampaignChildren: boolean = hasCampaignChildren;
-    hasSiteChildren: boolean = hasSiteChildren;
-    hasSiteTypeChildren: boolean = hasSiteTypeChildren;
     hasCategoryChildren: boolean = hasCategoryChildren;
-    hasPublisherAgencyChildren: boolean = hasPublisherAgencyChildren;
-
-    hasSearchMerchantButton: boolean = hasSearchMerchantButton;
-    hasSearchPublisherButton: boolean = hasSearchPublisherButton;
-    hasSearchCampaignButton: boolean = hasSearchCampaignButton;
-    hasSearchSiteButton: boolean = hasSearchSiteButton;
-
-    merchantElementId: string = merchantElementId;
-    publisherElementId: string = publisherElementId;
-    campaignElementId: string = campaignElementId;
-    siteElementId: string = siteElementId;
 
     merchantPlaceHolder: string = merchantPlaceHolder;
     publisherPlaceHolder: string = publisherPlaceHolder;
@@ -181,6 +150,49 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         protected countryService: CountryService,
         protected emailService: EmailService,
         protected permissionService: PermissionService) {
+    }
+
+    handleCampaignSearch( ) {
+        this.campaignKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.campaignLoading = true ),
+        ).subscribe( keyword => this.loadCampaigns( keyword ) );
+    }
+
+    handleMerchantSearch( ) {
+        this.merchantKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.merchantNameLoading = true ),
+        ).subscribe( keyword => this.loadMerchants( keyword ) );
+    }
+
+    handlePublisherSiteSearch( ) {
+        this.siteKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.siteLoading = true ),
+        ).subscribe( keyword => this.loadSites( keyword ) );
+    }
+
+    handlePublisherNameSearch( ) {
+        this.publisherKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.publisherNameLoading = true ),
+        ).subscribe( keyword => this.loadPublishers( keyword ) );
+    }
+
+    resetSearchedList(): void {
+        this.merchantNames = [];
+        this.publisherNames = [];
+        this.campaignNames = [];
+        this.siteNames = [];
     }
 
     getActiveCountriesAndSetDefaultSelectedCountryCode(): void {
@@ -582,6 +594,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     changeConversionStatusAndPublisherType() {
         this.setPublisherType();
         this.setConversionStatuses();
+        this.resetSearchedList();
     }
 
     initConversionStatuses() {

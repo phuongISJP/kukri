@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, Subject, throwError } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -7,12 +7,15 @@ import {
     CheckboxFilterPipe,
     CheckboxService,
     ConversionReport,
-    ConversionReportItem,
     ConversionReportComponent,
     ConversionReportConditions,
+    ConversionReportItem,
+    conversionStatus,
     CountryService,
     DateRangePickerService,
+    EmailService,
     FileService,
+    fixedExportHeaderLabels,
     fixedExportHeaders,
     GoogleChartsService,
     Item,
@@ -21,17 +24,16 @@ import {
     MerchantAccountService,
     MomentService,
     notSelectedItem,
+    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService,
-    fixedExportHeaderLabels,
-    EmailService,
-    PermissionService,
-    conversionStatus
+    SiteService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
-import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import {
+    PendingForMerchantPaymentConfiguration
+} from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
 };
@@ -141,11 +143,6 @@ describe( 'ConversionReportComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
-    const mockPublisherKeyword$: Subject<string> = new Subject();
-    const mockSiteKeyword$: Subject<string> = new Subject();
-    const mockMerchantKeyword$: Subject<string> = new Subject();
-    const mockCampaignKeyword$: Subject<string> = new Subject();
-    const accountId = 'accountId';
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -233,18 +230,11 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
         spyOn( underTest, 'enablePublisherType' ).and.stub();
         spyOn( underTest, 'initConversionStatuses').and.stub();
-        spyOn( underTest.publisherKeyword$, 'subscribe' ).and.callFake( () => {
-            return mockPublisherKeyword$.asObservable();
-        } );
-        spyOn( underTest.siteKeyword$, 'subscribe' ).and.callFake( () => {
-            return mockSiteKeyword$.asObservable();
-        } );
-        spyOn( underTest.merchantKeyword$, 'subscribe' ).and.callFake( () => {
-            return mockMerchantKeyword$.asObservable();
-        } );
-        spyOn( underTest.campaignKeyword$, 'subscribe' ).and.callFake( () => {
-            return mockCampaignKeyword$.asObservable();
-        } );
+        spyOn( underTest, 'handlePublisherNameSearch' ).and.stub();
+        spyOn( underTest, 'handlePublisherSiteSearch' ).and.stub();
+        spyOn( underTest, 'handleMerchantSearch' ).and.stub();
+        spyOn( underTest, 'handleCampaignSearch' ).and.stub();
+
 
         // when
         underTest.ngOnInit();
@@ -258,10 +248,10 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
         expect( underTest.enablePublisherType ).toHaveBeenCalled();
         expect( underTest.initConversionStatuses ).toHaveBeenCalled();
-        expect( underTest.publisherKeyword$.subscribe ).toHaveBeenCalled();
-        expect( underTest.siteKeyword$.subscribe ).toHaveBeenCalled();
-        expect( underTest.merchantKeyword$.subscribe ).toHaveBeenCalled();
-        expect( underTest.campaignKeyword$.subscribe ).toHaveBeenCalled();
+        expect( underTest.handlePublisherNameSearch ).toHaveBeenCalled();
+        expect( underTest.handlePublisherSiteSearch ).toHaveBeenCalled();
+        expect( underTest.handleMerchantSearch ).toHaveBeenCalled();
+        expect( underTest.handleCampaignSearch ).toHaveBeenCalled();
     } );
 
     it( 'Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {

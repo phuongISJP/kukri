@@ -154,18 +154,8 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
                 this.isLoading = false;
             }
         );
-        this.campaignKeyword$.pipe(
-            filter( keyword => keyword && keyword.length > 0 ),
-            debounceTime( this.dueTime ),
-            distinctUntilChanged(),
-            tap( () => this.campaignLoading = true ),
-        ).subscribe( keyword => this.loadCampaigns( keyword ) );
-        this.siteKeyword$.pipe(
-            filter( keyword => keyword && keyword.length > 0 ),
-            debounceTime( this.dueTime ),
-            distinctUntilChanged(),
-            tap( () => this.siteLoading = true ),
-        ).subscribe( keyword => this.loadSites( keyword ) );
+        this.handlePublisherSiteSearch();
+        this.handleCampaignSearch();
     }
 
     showFilterStatuses(): void {

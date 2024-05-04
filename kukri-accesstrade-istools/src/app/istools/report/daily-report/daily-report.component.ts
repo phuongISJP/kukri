@@ -73,33 +73,10 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         this.loadCampaignStatuses();
         this.initConversionStatuses();
 
-        this.publisherKeyword$.pipe(
-            filter( keyword => keyword && keyword.length > 0 ),
-            debounceTime( this.dueTime ),
-            distinctUntilChanged(),
-            tap( () => this.publisherNameLoading = true ),
-        ).subscribe( keyword => this.loadPublishers( keyword ) );
-
-        this.siteKeyword$.pipe(
-            filter( keyword => keyword && keyword.length > 0 ),
-            debounceTime( this.dueTime ),
-            distinctUntilChanged(),
-            tap( () => this.siteLoading = true ),
-        ).subscribe( keyword => this.loadSites( keyword ) );
-
-        this.merchantKeyword$.pipe(
-            filter( keyword => keyword && keyword.length > 0 ),
-            debounceTime( this.dueTime ),
-            distinctUntilChanged(),
-            tap( () => this.merchantNameLoading = true ),
-        ).subscribe( keyword => this.loadMerchants( keyword ) );
-
-        this.campaignKeyword$.pipe(
-            filter( keyword => keyword && keyword.length > 0 ),
-            debounceTime( this.dueTime ),
-            distinctUntilChanged(),
-            tap( () => this.campaignLoading = true ),
-        ).subscribe( keyword => this.loadCampaigns( keyword ) );
+        this.handlePublisherNameSearch();
+        this.handlePublisherSiteSearch();
+        this.handleMerchantSearch();
+        this.handleCampaignSearch();
     }
 
     initConditions(): void {
