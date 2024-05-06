@@ -15,7 +15,7 @@ import { UpsizedRewardComponent } from './upsized-reward/upsized-reward.componen
         DirectivesModule
     ],
     declarations: [DetailsTabComponent, UpsizedRewardComponent],
-    exports: [DetailsTabComponent, UpsizedRewardComponent]
+    exports: [DetailsTabComponent]
 })
 
 export class DetailsTabModule { }

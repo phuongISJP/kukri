@@ -6,7 +6,23 @@
         <div class="upsized-reward-items">
             <ng-container *ngFor="let item of upsizedRewards; let i = index">
                 <ng-container *ngIf="i < maxRewardsToShow || showFullUpsizedRewards">
-                    <ng-container *ngTemplateOutlet="upsizedRewardItem; context: {$implicit: item}"></ng-container>
+                    <div class="item" *ngIf="!item.endDate || item.endDate >= startOfCurrentMonth">
+                        <div class="item-label-group d-flex justify-content-between">
+                            <div class="item-label">{{item.label}}</div>
+                            <div class="item-percent-group d-flex align-items-center">
+                                <span class="item-icon material-symbols-outlined">arrow_upward</span>
+                                <span class="item-percent">{{item.percentage}}%</span>
+                            </div>
+                        </div>
+                        <div class="item-period-group d-flex justify-content-between">
+                            <div class="item-period">{{ item.startDate | date: longDateTimeFormat }}
+                                <ng-container *ngIf="item.endDate">
+                                    ~ {{ item.endDate | date: longDateTimeFormat }}
+                                </ng-container>
+                            </div>
+                            <div *ngIf="item.endDate && item.endDate < currentDateTime" class="item-status danger">{{ 'Expired' | translate }}</div>
+                        </div>
+                    </div>
                 </ng-container>
             </ng-container>
         </div>
@@ -18,23 +34,3 @@
         </a>
     </div>
 </div>
-
-<ng-template #upsizedRewardItem let-item>
-    <div class="item" *ngIf="!item.endDate || item.endDate >= startOfCurrentMonth">
-        <div class="item-label-group d-flex justify-content-between">
-            <div class="item-label">{{item.label}}</div>
-            <div class="item-percent-group d-flex align-items-center">
-                <span class="item-icon material-symbols-outlined">arrow_upward</span>
-                <span class="item-percent">{{item.percentage}}%</span>
-            </div>
-        </div>
-        <div class="item-period-group d-flex justify-content-between">
-            <div class="item-period">{{ item.startDate | date: longDateTimeFormat }}
-               <ng-container *ngIf="item.endDate">
-                   ~ {{ item.endDate | date: longDateTimeFormat }}
-                </ng-container>
-            </div>
-            <div *ngIf="item.endDate && item.endDate < currentDateTime" class="item-status danger">{{ 'Expired' | translate }}</div>
-        </div>
-    </div>
-</ng-template>
