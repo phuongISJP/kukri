@@ -21,6 +21,8 @@
   "SubIdReport {}": "追蹤標籤報表 {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "是",
   "no-dialog": "否",
+  "Expired": "已到期",
+  "Upsized Reward": "獎勵加倍",
 
   "___VALIDATION___": "",
   "Required": "必須",
