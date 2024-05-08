@@ -9,6 +9,7 @@ import {
     SingleAutocompleteModule
 } from '../../../shared/modules';
 import { MassApprovalComponent } from './mass-approval.component';
+import { NgSelectModule } from "@ng-select/ng-select";
 @NgModule( {
     imports: [
         BaseModule,
@@ -18,7 +19,8 @@ import { MassApprovalComponent } from './mass-approval.component';
         SingleAutocompleteModule,
         DateRangePickerModule,
         MaxLinesValidatorModule,
-        PipesModule
+        PipesModule,
+        NgSelectModule
     ],
     providers: [],
     declarations: [MassApprovalComponent]

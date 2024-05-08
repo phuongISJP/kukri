@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -30,7 +30,6 @@ import {
     SiteService,
     EmailService,
     PermissionService,
-    conversionStatus
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { CountryService } from "../../../../app/shared/services/common/country.service";
@@ -234,6 +233,10 @@ describe('DailyReportComponent Test', () => {
       spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'enablePublisherType' ).and.stub();
       spyOn( underTest, 'initConversionStatuses').and.stub();
+      spyOn(underTest, 'handlePublisherNameSearch').and.stub();
+      spyOn(underTest, 'handlePublisherSiteSearch').and.stub();
+      spyOn(underTest, 'handleMerchantSearch').and.stub();
+      spyOn(underTest, 'handleCampaignSearch').and.stub();
 
       // when
       underTest.ngOnInit();
@@ -248,6 +251,10 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
       expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
       expect( underTest.enablePublisherType ).toHaveBeenCalled();
+      expect( underTest.handlePublisherNameSearch ).toHaveBeenCalled();
+      expect( underTest.handlePublisherSiteSearch ).toHaveBeenCalled();
+      expect( underTest.handleMerchantSearch ).toHaveBeenCalled();
+      expect( underTest.handleCampaignSearch ).toHaveBeenCalled();
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {
