@@ -196,6 +196,45 @@ export class ReportService {
     }
 
     /**
+     * Returns daily report.
+     * @param {DailyReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return daily report
+     */
+    getNewDailyReport( conditions: DailyReportConditions, zoneId: string ): Observable<DailyReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublisherIds, parameters );
+
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchantIds, parameters );
+
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSiteIds, parameters );
+
+        this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
+
+        this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
+
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaignIds, parameters );
+
+        this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
+
+        this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
+
+        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
+
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+
+        this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters);
+
+        return this.apiService.getData( `/v1/staff/reports/new-daily?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
      * Returns site report.
      * @param {SiteReportConditions} conditions - the report search condition
      * @param {zoneId} zoneId - zoneId of the country
@@ -221,6 +260,34 @@ export class ReportService {
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
         this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters);
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * Returns site report.
+     * @param {SiteReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return site report
+     */
+    getNewSiteReport( conditions: SiteReportConditions, zoneId: string ): Observable<SiteReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
+        this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
+        this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchants, parameters );
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
+        this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
+        this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
+        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+        this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+        this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters);
+        return this.apiService.getData( `/v1/staff/reports/new-site?${parameters.join( apiParamSeparator )}` );
     }
 
     /**

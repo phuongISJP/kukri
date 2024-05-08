@@ -414,15 +414,10 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     getEmailCountryCode() {
-        this.isLoading = true;
         forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
             next: ([countryCode, email] ) => {
                 this.emailCountryCode = new EmailCountryCode(email, countryCode);
-                this.isLoading = false;
-            },
-            error: () => {
-                this.isLoading = false;
-            },
+            }
         })
     }
 
