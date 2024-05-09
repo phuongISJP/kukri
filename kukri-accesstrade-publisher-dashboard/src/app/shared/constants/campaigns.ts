@@ -163,7 +163,7 @@ export const campaignApplications: ItemGroup[] =[
     new ItemGroup('Web and Mobile App', 'WEB_AND_MOBILE_APP')
 ];
 
-export const longDateTimeFormat: string = 'MMM, dd yyyy hh:mm';
+export const longDateTimeFormat: string = 'MMM, dd yyyy HH:mm';
 
 export enum TrafficRestrictionsTooltips {
     'Adult, Pornographic, & Violence' = 'ADULT_PORNOGRAPHIC_VIOLENCE_TOOLTIP',

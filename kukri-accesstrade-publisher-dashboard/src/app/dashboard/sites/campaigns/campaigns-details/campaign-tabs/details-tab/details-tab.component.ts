@@ -87,7 +87,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
             {
                 label: 'Upsized Reward 3',
                 startDate: new Date('2024-05-03 9:40'),
-                endDate: new Date('2024-05-31 9:40'),
+                endDate: new Date('2024-05-31 17:40'),
                 percentage: 3.5,
             },
             {
