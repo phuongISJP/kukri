@@ -9,7 +9,7 @@
     <div *ngIf="isDefaultResult || ( currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
         <div *ngIf="!isLoading && currentPageData && currentPageData.length > 0" class="table-action">
             <div class="download">
-                <button type="button" (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;CSV</button>
+                <button [showLoading]="showLoadingBtn" type="button" (click)="exportConversionReportDataToCSV()" class="btn download-btn"><i *ngIf="!showLoadingBtn" class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
             </div>
         </div>
         <div *ngIf="!isLoading" class="panel-body table-responsive">
@@ -17,7 +17,7 @@
                 <thead>
                   <tr>
                     <th class="text-left">
-                        <mat-checkbox [checked]="allComplete" [indeterminate]="someComplete()" (change)="setAll($event.checked)">
+                        <mat-checkbox color="primary" [checked]="allComplete" [indeterminate]="someComplete()" (change)="setAll($event.checked)">
                         </mat-checkbox>
                     </th>
                     <th class="text-left">{{"Campaign Name" | translate}}</th>
@@ -31,14 +31,14 @@
                     <ng-container *ngFor="let campaignSummary of currentPageData; let conversionIndex = index">
                         <tr class="clickable" (click)="redirectTo(campaignSummary.campaignId, campaignSummary.customerType, campaignSummary.campaignName)">
                         <td class="text-left">
-                            <mat-checkbox [(ngModel)]="campaignSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
+                            <mat-checkbox color="primary" [(ngModel)]="campaignSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
                             </mat-checkbox>
                         </td>
                         <td class="text-left">{{campaignSummary.campaignName}}</td>
                         <td class="text-left">{{campaignSummary.conversionCount}}</td>
                         <td class="text-right">{{campaignSummary.totalReward | thousandsSeparator}}</td>
                         <td class="text-left">
-                                <i class="fa fa-arrow-right"></i>
+                                <span class="material-symbols-outlined">arrow_right_alt</span>
                             </td>
                         </tr>
                     </ng-container>
@@ -57,4 +57,3 @@
         </div>
     </div>
 </div>
-<loader [isLoaderVisible]="isDownloading"></loader>

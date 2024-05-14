@@ -71,8 +71,8 @@ export class VouchersComponent implements OnInit {
     }
 
     initConditions() {
-        this.conditions = new VoucherConditions();
         this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
+        this.conditions = new VoucherConditions();
     }
 
     loadConditions( localStorageName: string ) {

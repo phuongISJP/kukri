@@ -8,10 +8,11 @@
     --grey-01: #9E9E9E;
     --grey-02: #757575;
     --grey-03: #616161;
-    --grey-04: #424242;
+    --grey-04: #464646;
     --grey-05: #212121;
     --black: #000;
     --at-alert: #FFB522;
     --at-success: #4CAF50;
     --at-error: #F44336;
+    --font-family: 'Metropolis', 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
 }

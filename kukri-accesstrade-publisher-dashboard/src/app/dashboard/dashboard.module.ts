@@ -37,7 +37,7 @@ import { ReferralModule } from './referral/referral.module';
         LanguageSwitchModule,
         WelcomeMessagesModule,
         QuickQuestionsModule,
-        ReferralModule
+        ReferralModule,
     ],
     providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService, BankAccountService],
     declarations: [DashboardComponent],

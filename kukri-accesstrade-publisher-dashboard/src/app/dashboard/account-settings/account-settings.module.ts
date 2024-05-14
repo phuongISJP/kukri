@@ -16,7 +16,7 @@ import {DirectivesModule} from '../../shared/modules/directives.module';
         PublisherAccountModule,
         BasePropertyModule,
         PipesModule,
-        DirectivesModule,
+        DirectivesModule
     ],
     declarations: [AccountSettingsComponent],
     exports: [AccountSettingsComponent]

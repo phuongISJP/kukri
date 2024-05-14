@@ -1,6 +1,6 @@
-import {Component, DoCheck, HostListener, OnInit} from '@angular/core';
-import {forkJoin} from 'rxjs/observable/forkJoin';
-import {env} from '../../environments/environment';
+import { Component, DoCheck, HostListener, OnInit } from '@angular/core';
+import { forkJoin } from 'rxjs/observable/forkJoin';
+import { env } from '../../environments/environment';
 import {
     AccountTabPath,
     accountTypes,
@@ -11,7 +11,7 @@ import {
     campaignStatus,
     CountryService,
     CryptoService,
-    ErrorLogService, isTutorialActivated,
+    ErrorLogService,
     localStorageName,
     LocalStorageService,
     onboardingStatus,
@@ -19,11 +19,14 @@ import {
     ReferralService,
     Site,
     SiteService,
-    siteStatus, tutorialStep
+    siteStatus,
+    tutorialStep
 } from '../shared';
-import {CustomNavigationExpansion} from '../shared/assets/scripts/customized/custom-navigation-expansion';
-import {Router} from '@angular/router';
-import {TutorialContainingPageBaseComponent} from './tutorial-containing-page-base';
+import {
+    CustomNavigationExpansion
+} from '../shared/assets/scripts/customized/custom-navigation-expansion';
+import { Router } from '@angular/router';
+import { TutorialContainingPageBaseComponent } from './tutorial-containing-page-base';
 
 @Component({
     selector: 'body',
@@ -32,6 +35,22 @@ import {TutorialContainingPageBaseComponent} from './tutorial-containing-page-ba
 })
 
 export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck {
+
+    constructor(
+        private siteService: SiteService,
+        private authService: AuthService,
+        private errorLogService: ErrorLogService,
+        private publisherAccountService: PublisherAccountService,
+        private router: Router,
+        protected localStorageService: LocalStorageService,
+        private referralService: ReferralService,
+        private campaignService: CampaignService,
+        private countryService: CountryService,
+        private cryptoService: CryptoService,
+        private bankAccountService: BankAccountService
+    ) {
+        super(localStorageService);
+    }
 
     private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     private aes256SingleSignOnIV: string = 'iv29V5ziYK3FlV1b';
@@ -62,21 +81,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     shopBonusPageLink: string = '';
     isShopBonusEnabled: boolean = false;
 
-    constructor(
-        private siteService: SiteService,
-        private authService: AuthService,
-        private errorLogService: ErrorLogService,
-        private publisherAccountService: PublisherAccountService,
-        private router: Router,
-        protected localStorageService: LocalStorageService,
-        private referralService: ReferralService,
-        private campaignService: CampaignService,
-        private countryService: CountryService,
-        private cryptoService: CryptoService,
-        private bankAccountService: BankAccountService
-    ) {
-        super(localStorageService);
-    }
+    protected readonly AccountTabPath = AccountTabPath;
 
     ngOnInit() {
         this.checkOnboardingStatus();
@@ -287,27 +292,31 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             this.aes256SingleSignOnIV));
     }
 
+    @HostListener('document:click', ['$event'])
+    onClick(event: PointerEvent) {
+        if (this.isNavigationExpanded && event.target["classList"].contains('show')) {
+            this.isNavigationExpanded = false;
+        }
+        if (this.isNavigationExpanded && window.innerWidth <= 768) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    }
+    @HostListener('window:resize', ['$event'])
+    onResize(event) {
+        if (window.innerWidth > 768) {
+            this.isNavigationExpanded = false;
+            document.body.style.overflow = '';
+        }
+    }
+
+
     private detectCurrentSite() {
         if (this.siteService.getCurrentSiteId()) {
             this.hasApprovedSite = true;
         } else {
             this.setCurrentSite();
-        }
-    }
-
-    @HostListener('document:click', ['$event'])
-    onClick(event: PointerEvent) {
-        if (this.isNavigationExpanded && event.target["classList"].contains('show') && !this.isTutorialActivated()) {
-            this.isNavigationExpanded = false;
-        }
-        this.scrollDisable();
-    }
-
-    @HostListener('window:resize', ['$event'])
-    onResize() {
-        if (window.innerWidth > 768) {
-            this.isNavigationExpanded = false;
-            document.body.style.overflow = '';
         }
     }
 

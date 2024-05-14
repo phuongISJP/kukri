@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {
     campaignApplications,
     campaignStatus,
@@ -11,16 +11,15 @@ import {
     Campaign,
     Item,
     ItemGroup,
-    Reward 
-} from '../../../../../../shared/models';
-import {
     LocalizationService,
+
     LocalStorageService,
-    PublisherAccountService
-} from '../../../../../../shared/services';
-import { ThousandsSeparatorPipe } from '../../../../../../shared/pipes/common/thousands-separator.pipe';
-import { env } from '../../../../../../../environments/environment';
-import { TranslateService } from '@ngx-translate/core';
+    PublisherAccountService,
+    Reward,
+    ThousandsSeparatorPipe
+} from '../../../../../../shared';
+import {env} from '../../../../../../../environments/environment';
+import {TranslateService} from '@ngx-translate/core';
 import * as moment from 'moment';
 
 @Component( {
@@ -34,20 +33,16 @@ export class DetailsTabComponent {
 
     noImagePath = 'assets/images/no-image.png';
     isAffiliated = false;
-    quickLinkUrl: string;
 
     currencyCode: string;
 
-    trafficRestrictions: Item[] = [];
     targetDevices: Item[] = campaignTargetDeviceTypes;
     campaignApplications: Item[] = [];
 
-    brandBiddingDetection = new Item( 'Brand Bidding', 'APPROVED' );
 
     subCategories = [];
 
     isLoading: boolean = false;
-    isShowBrandBiddingDetection: boolean = false;
     defaultValue = ' - ';
     campaignCategories: ItemGroup[] = [];
     validationTerm: string = '';

@@ -1,10 +1,10 @@
 .site-head {
   z-index: 1030;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   background: var(--white);
   -webkit-transition: 0.25s ease-in;
   -o-transition: 0.25s ease-in;
   transition: 0.25s ease-in;
+  border-bottom: 1px solid #eee;
 }
 .site-head ul.left-elems,
 .site-head ul.right-elems {
@@ -31,10 +31,11 @@
 .dropdown-menu[aria-labelledby="lang"] {
   left: auto;
   right: 0;
+  border-radius: 10px;
 }
 @media (max-width: 767px) {
   .site-head {
-    background: var(--at-primary);
+    background: white;
   }
   .site-head ul.left-elems > li > .site-logo {
     position: absolute;

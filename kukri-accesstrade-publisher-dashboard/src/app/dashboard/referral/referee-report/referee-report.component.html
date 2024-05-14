@@ -133,7 +133,7 @@
             </ul>
           </div>
           <div class="download-btn-container">
-            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(report, refereeReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.refereeReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(report, refereeReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.refereeReport)"><i class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
           </div>
         </div>
         <div class="panel-body">
@@ -191,7 +191,7 @@
             </ul>
           </div>
           <div class="download-btn-container">
-            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(campaignReport, campaignReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.campaignReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(campaignReport, campaignReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.campaignReport)"><i class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
           </div>
         </div>
         <div class="panel-body">
