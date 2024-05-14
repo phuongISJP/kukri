@@ -148,16 +148,14 @@ ul li a:hover {
   padding-right: 10px;
 }
 
+:host ::ng-deep >>> .ui-select-multiple.ui-select-bootstrap input.ui-select-search {
+    text-overflow: ellipsis;
+    max-width: 100%;
+    padding: 8px 30px 8px 12px;
+}
+
 @media (min-width: 992px) {
   .col-campaign-type, .col-campaign-application {
     float: left;
-  }
-
-  .col-campaign-type {
-    width: 12%;
-  }
-
-  .col-campaign-application {
-    width: 20%;
   }
 }

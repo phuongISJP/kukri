@@ -11,7 +11,7 @@
         <a (click)="handleToggleNavigation()"
           [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])"
           class="nav-trigger ion visible-xs vertical-center" [class.ion-drag]="!isNavigationExpanded"
-          [class.ion-android-close]="isNavigationExpanded">
+          [class.ion-android-close]="isNavigationExpanded" style="color: #464646;">
           <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"
             [message]="'Tap menu icon'" additionalClass="bottom-custom-size">
           </tutorial-tooltip>
@@ -21,7 +21,7 @@
       <li>
         <div class="site-logo center visible-xs">
           <a href="#/dashboard">
-            <span><img class="logo-image" src="{{logoImage}}" height="auto" width="74"></span>
+            <span><img class="logo-image" src="assets/images/at_logo_new.png" alt="ACCESSTRADE"></span>
           </a>
         </div>
       </li>
@@ -31,7 +31,7 @@
     <ul class="list-unstyled right-elems ng-scope ">
       <li class="floating-sidebar">
         <a href="javascript:;" title="Sign out">
-          <i class="ion ion-android-exit" (click)="signOut()"></i>
+          <i class="ion ion-android-exit" style="color: #464646" (click)="signOut()"></i>
         </a>
       </li>
     </ul>
@@ -43,24 +43,25 @@
   <!--     main-container -->
   <div class="main-container theme-zero clearfix">
     <!--         main-navigation -->
-    <aside class="nav-wrap ps-container nav-expand" [class.nav-offcanvas]="isNavigationExpanded" id="site-nav" data-perfect-scrollbar="">
-      <div class="nav-head">
+      <aside class="nav-wrap ps-container nav-expand " [class.nav-offcanvas]="isNavigationExpanded" id="site-nav" data-perfect-scrollbar="">
+
+        <div class="nav-head">
         <!-- site logo -->
         <a href="#/dashboard" class="site-logo text-uppercase">
-          <span><img src="{{logoImage}}" alt="ACCESSTRADE" height="auto" width="108"></span>
+          <span><img src="assets/images/at_logo_new.png" alt="ACCESSTRADE" height="auto" width="138"></span>
         </a>
       </div>
       <!-- Site nav (vertical) -->
       <nav class="site-nav clearfix" role="navigation">
         <!-- navigation -->
         <ul class="list-unstyled clearfix nav-list mb15 keep-open navigation-menu scrollable" (click)="toggle($event)">
-          <li>
-            <a routerLink="/dashboard">
-              <i class="ion ion-arrow-graph-up-right"></i>
-              <span class="text">{{"Dashboard" | translate}}</span>
+          <li class="menu-item">
+            <a routerLink="/dashboard" class="parent-link">
+              <span class="material-symbols-outlined">grid_view</span>
+              <span class="text-menu">{{"Dashboard" | translate}}</span>
             </a>
           </li>
-          <li>
+          <li class="menu-item">
             <tutorial-tooltip *ngIf="!isSmartPhone()" [switchStatus]="switchTutorial"
                               [step]="tutorialStep[tutorialStep.tapCampaigns]"
                               [message]="'Click CAMPAIGNS'"
@@ -71,202 +72,201 @@
                               [message]="'Tap CAMPAIGNS'"
                               [direction]="'top'">
             </tutorial-tooltip>
-            <a routerLink="/dashboard/sites/campaigns/listing/recommended"
+            <a routerLink="/dashboard/sites/campaigns/listing/recommended" class="parent-link"
                [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])"
                (click)="nextStepTutorial({})" >
-              <i class="ion ion-speakerphone"></i>
-              <span class="text">{{"Campaigns" | translate}}</span>
-
+              <span class="material-symbols-outlined">campaign</span>
+              <span class="text-menu">{{"Campaigns" | translate}}</span>
             </a>
           </li>
-          <li *ngIf="isShopBonusEnabled">
-            <a [href]="shopBonusPageLink" target="_blank">
-              <i class="ion ion-cash"></i>
-              <span class="text">SHOP BONUS</span>
+          <li *ngIf="isShopBonusEnabled" class="menu-item">
+            <a [href]="shopBonusPageLink" target="_blank" class="parent-link">
+              <span class="material-symbols-outlined">payments</span>
+              <span class="text-menu">{{'Shop Bonus' | translate}}</span>
               <span class="badge badge-xs badge-success" style="margin-left:110px">new</span>
             </a>
           </li>
           <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]"></tutorial-overlay>
-          <li *ngIf="hasApprovedSite" class="dropdown">
-            <a href="javascript:;" data-toggle="dropdown">
-              <i class="fa fa-link creatives-icon-link"></i>
-                <span class="text">{{"Creatives Menu" | translate}}</span>
-              <i class="arrow ion-chevron-left"></i>
+          <li *ngIf="hasApprovedSite" class="dropdown menu-item">
+            <a href="javascript:;" data-toggle="dropdown" class="parent-link">
+              <span class="material-symbols-outlined">link</span>
+                <span class="text-menu">{{"Creatives Menu" | translate}}</span>
+              <span class="material-symbols-outlined arrow-right">chevron_right</span>
             </a>
             <ul class="inner-drop list-unstyled">
-              <li>
-                <a routerLink="/dashboard/sites/creatives/vouchers">
-                  <i class="ion ion-ios-pricetag"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/creatives/vouchers" class="sub-link">
+                  <span class="material-symbols-outlined">sell</span>
                   {{"Vouchers" | translate}}
                 </a>
               </li>
-              <li>
-                <a routerLink="/dashboard/sites/custom-creative">
-                  <i class="fa fa-link creatives-icon-link"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/custom-creative" class="sub-link">
+                  <span class="material-symbols-outlined">inbox_customize</span>
                   {{"Custom Creatives" | translate}}
                 </a>
               </li>
             </ul>
           </li>
-          <li class="dropdown">
-            <a href="#" data-toggle="dropdown">
-              <i class="ion ion-wand"></i>
-              <span class="text">{{"TOOLS" | translate}}</span>
-              <i class="arrow ion-chevron-left"></i>
+          <li class="dropdown menu-item">
+            <a href="#" data-toggle="dropdown" class="parent-link">
+              <span class="material-symbols-outlined">handyman</span>
+              <span class="text-menu">{{"Tools" | translate}}</span>
+              <span class="material-symbols-outlined arrow-right">chevron_right</span>
             </a>
             <ul class="inner-drop list-unstyled">
-              <li *ngIf="isSmartLinkTagMenuEnabled">
-                <a routerLink="/dashboard/sites/smart-link-tag">
-                  <i class="ion ion-code"></i>
+              <li *ngIf="isSmartLinkTagMenuEnabled" class="sub-menu-item">
+                <a routerLink="/dashboard/sites/smart-link-tag" class="sub-link">
+                  <span class="material-symbols-outlined">code</span>
                   {{"Smart Link Tag" | translate}}
                 </a>
               </li>
-              <li *ngIf="isToolsMenuEnabled">
-                <a [href]="inpageLink" target="_blank">
-                  <i class="ion ion-link"></i>
+              <li *ngIf="isToolsMenuEnabled" class="sub-menu-item">
+                <a [href]="inpageLink" target="_blank" class="sub-link">
+                  <span class="material-symbols-outlined">link</span>
                   {{"inpage.es" | translate}}
                 </a>
               </li>
             </ul>
           </li>
-          <li *ngIf="hasApprovedSite" class="dropdown">
-            <a href="javascript:;" data-toggle="dropdown">
-              <i class="ion ion-pie-graph"></i>
-              <span class="text">{{"Reports" | translate}}</span>
-              <i class="arrow ion-chevron-left"></i>
+          <li *ngIf="hasApprovedSite" class="dropdown menu-item">
+            <a href="javascript:;" data-toggle="dropdown" class="parent-link">
+              <span class="material-symbols-outlined">pie_chart</span>
+              <span class="text-menu">{{"Reports" | translate}}</span>
+              <span class="material-symbols-outlined arrow-right">chevron_right</span>
             </a>
             <ul class="inner-drop list-unstyled">
-              <li>
-                <a routerLink="/dashboard/sites/reports/conversion">
-                  <i class="ion ion-android-cart"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/reports/conversion" class="sub-link">
+                  <span class="material-symbols-outlined">shopping_cart</span>
                   {{"Conversion" | translate}}
                 </a>
               </li>
-              <li>
-                <a routerLink="/dashboard/sites/reports/daily">
-                  <i class="ion ion-android-alarm-clock"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/reports/daily" class="sub-link">
+                  <span class="material-symbols-outlined">event</span>
                   {{"Daily" | translate}}
                 </a>
               </li>
-              <li>
-                <a routerLink="/dashboard/sites/reports/monthly">
-                  <i class="ion ion-android-calendar"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/reports/monthly" class="sub-link">
+                  <span class="material-symbols-outlined">calendar_month</span>
                   {{"Monthly" | translate}}
                 </a>
               </li>
-              <li>
-                <a routerLink="/dashboard/sites/reports/campaign">
-                  <i class="ion ion-speakerphone"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/reports/campaign" class="sub-link">
+                  <span class="material-symbols-outlined">campaign</span>
                   {{"Campaign" | translate}}
                 </a>
               </li>
-              <li>
-                <a routerLink="/dashboard/sites/reports/creative">
-                  <i class="ion ion-image"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/reports/creative" class="sub-link">
+                  <span class="material-symbols-outlined">emoji_objects</span>
                   {{"Creative" | translate}}
                 </a>
               </li>
-              <li>
-                <a routerLink="/dashboard/sites/reports/sub-id">
-                  <i class="ion ion-stats-bars"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/reports/sub-id" class="sub-link">
+                  <span class="material-symbols-outlined">pin</span>
                   {{"Sub ID" | translate}}
                   <span class="badge badge-xs badge-success" style="margin-left:62px">new</span>
                 </a>
               </li>
-              <li>
-                <a routerLink="/dashboard/sites/reports/device/monthly">
-                  <i class="ion ion-android-phone-portrait"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/reports/device/monthly" class="sub-link">
+                  <span class="material-symbols-outlined">devices</span>
                   {{"Monthly Device" | translate}}
                 </a>
               </li>
-              <li>
-                <a routerLink="/dashboard/sites/reports/device/daily">
-                  <i class="ion ion-android-phone-portrait"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/reports/device/daily" class="sub-link">
+                  <span class="material-symbols-outlined">devices</span>
                   {{"Daily Device" | translate}}
                 </a>
               </li>
-              <li>
-                <a routerLink="/dashboard/sites/reports/custom">
-                  <i class="ion ion-search"></i>
+              <li class="sub-menu-item">
+                <a routerLink="/dashboard/sites/reports/custom" class="sub-link">
+                  <span class="material-symbols-outlined">settings_account_box</span>
                   {{"Custom" | translate}}
                 </a>
               </li>
             </ul>
           </li>
-          <li>
-            <a routerLink="/dashboard/payments">
-              <i class="ion ion-social-usd"></i>
-              <span class="text">{{"Payments" | translate}}</span>
+          <li class="menu-item">
+            <a routerLink="/dashboard/payments" class="parent-link">
+              <span class="material-symbols-outlined">credit_card</span>
+              <span class="text-menu">{{"Payments" | translate}}</span>
             </a>
           </li>
-          <li class="dropdown menu-item" name="account-settings" *ngIf="!isSingleSignOn">
-            <a [routerLink]="accountTabPath.profile">
-              <i class="ion ion-android-settings"></i>
-              <span class="text">{{"Account Settings" | translate}}</span>
+          <li class="dropdown menu-item" *ngIf="!isSingleSignOn">
+            <a [routerLink]="AccountTabPath.profile" class="parent-link">
+              <span class="material-symbols-outlined">settings</span>
+              <span class="text-menu">{{"Account Settings" | translate}}</span>
+                <span *ngIf="bankAccountIsRequired " class="ion ion-android-alert exclamation-mark"></span>
             </a>
-              <span *ngIf="bankAccountIsRequired " class="ion ion-android-alert exclamation-mark"></span>
           </li>
-          <li *ngIf="isReferralMenuEnabled" class="dropdown">
-            <a href="#" data-toggle="dropdown">
-              <i class="ion ion-person-stalker"></i>
-              <span class="text">{{"Referral" | translate}}</span>
-              <i class="arrow ion-chevron-left"></i>
+          <li *ngIf="isReferralMenuEnabled" class="dropdown menu-item">
+            <a href="#" data-toggle="dropdown" class="parent-link">
+              <span class="material-symbols-outlined">group_add</span>
+              <span class="text-menu">{{"Referral" | translate}}</span>
+              <span class="material-symbols-outlined arrow-right">chevron_right</span>
             </a>
             <ul class="inner-drop list-unstyled">
-              <li *ngIf="isReferralUrlEnabled" >
-                 <a routerLink="/dashboard/referral/invitation-url">
-                  <i class="ion ion-link"></i>
+              <li *ngIf="isReferralUrlEnabled" class="sub-menu-item">
+                 <a routerLink="/dashboard/referral/invitation-url" class="sub-link">
+                   <span class="material-symbols-outlined">link</span>
                   {{"Invitation URL" | translate}}
                 </a>
               </li>
-              <li>
-                 <a routerLink="/dashboard/referral/referee-report">
-                  <i class="ion ion-stats-bars"></i>
+              <li class="sub-menu-item">
+                 <a routerLink="/dashboard/referral/referee-report" class="sub-link">
+                   <span class="material-symbols-outlined">avg_pace</span>
                   {{"Referee Performance" | translate}}
                 </a>
               </li>
-              <li>
-                 <a routerLink="/dashboard/sites/reports/conversion/referral">
-                  <i class="ion ion-android-checkmark-circle"></i>
+              <li class="sub-menu-item">
+                 <a routerLink="/dashboard/sites/reports/conversion/referral" class="sub-link">
+                  <span class="material-symbols-outlined">bar_chart</span>
                   {{"Conversion Report" | translate}}
                 </a>
               </li>
             </ul>
           </li>
-          <li *ngIf="isSuperPointEnabled">
-            <a [href]="superPointPageLink" target="_blank">
-              <i class="ion ion-star"></i>
-              <span class="text">SUPER POINT</span>
+          <li *ngIf="isSuperPointEnabled" class="menu-item">
+            <a [href]="superPointPageLink" target="_blank" class="parent-link">
+              <span class="material-symbols-outlined">star</span>
+              <span class="text-menu">Super Point</span>
             </a>
           </li>
-          <li>
-            <a routerLink="/dashboard/support">
-              <i class="ion ion-android-mail"></i>
-              <span class="text">{{"Support" | translate}}</span>
+          <li class="menu-item">
+            <a routerLink="/dashboard/support" class="parent-link">
+              <span class="material-symbols-outlined">mail</span>
+              <span class="text-menu">{{"Support" | translate}}</span>
             </a>
           </li>
-          <li>
-            <a routerLink="/dashboard/faq">
-              <i class="ion ion-chatbubble-working"></i>
-              <span class="text">{{"FAQ" | translate}}</span>
+          <li class="menu-item">
+            <a routerLink="/dashboard/faq" class="parent-link">
+              <span class="material-symbols-outlined">forum</span>
+              <span class="text-menu">{{"FAQ" | translate}}</span>
             </a>
           </li>
-          <li *ngIf="!isSingleSignOn && isInfluencerPublisher">
-            <a [href]="influencerDashboardUrl" target="_blank">
-              <i class="ion ion-pound"></i>
-              <span class="text">{{"INFLUENCER / KOL" | translate}}</span>
+          <li *ngIf="!isSingleSignOn && isInfluencerPublisher" class="menu-item">
+            <a [href]="influencerDashboardUrl" target="_blank" class="parent-link">
+              <span class="material-symbols-outlined">tag</span>
+              <span class="text-menu">{{"Influencer / KOL" | translate}}</span>
             </a>
           </li>
-          <li *ngIf="isShowAcademyMenu">
-            <a [href]="coursesLink" target="_blank">
-              <i class="ion ion-ios-book"></i>
-              <span class="text">ACADEMY</span>
+          <li *ngIf="isShowAcademyMenu" class="menu-item">
+            <a [href]="coursesLink" target="_blank" class="parent-link">
+              <span class="material-symbols-outlined">school</span>
+              <span class="text-menu">{{'Academy' | translate}}</span>
             </a>
           </li>
-          <li>
-            <a routerLink="/dashboard/about-us">
-              <i class="ion ion-social-rss"></i>
-              <span class="text">{{"About Us" | translate}}</span>
+          <li class="menu-item">
+            <a routerLink="/dashboard/about-us" class="parent-link">
+              <span class="material-symbols-outlined">group</span>
+              <span class="text-menu">{{"About Us" | translate}}</span>
             </a>
           </li>
         </ul>

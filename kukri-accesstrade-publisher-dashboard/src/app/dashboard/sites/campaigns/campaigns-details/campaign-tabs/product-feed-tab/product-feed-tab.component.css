@@ -28,8 +28,8 @@
     align-items: flex-start;
     border: 1px solid #E0E0E0;
     box-sizing: border-box;
-    border-radius: 2px;
-    color: #3F51D5;
+    border-radius: 10px;
+    color: var(--grey-04);
     height: 56px;
     width: 100%;
 }

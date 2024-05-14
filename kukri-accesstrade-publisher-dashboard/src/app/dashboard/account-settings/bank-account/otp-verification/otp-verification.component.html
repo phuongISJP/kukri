@@ -30,7 +30,7 @@
                                    required
                                    inputmode="numeric" maxlength="1"/>
                         </div>
-                        <button [disabled]="otpForm.invalid" [showLoading]="isLoading" spinnerSize="md" type="submit" class="btn btn-primary mt15 d-flex w100 justify-content-center">{{'Verify' | translate}}</button>
+                        <button [disabled]="otpForm.invalid" [showLoading]="isLoading" spinnerSize="md" type="submit" class="btn btn-primary mt15 d-flex w100 justify-content-center align-items-center">{{'Verify' | translate}}</button>
                         <p class="mt15">{{'Didn’t receive the code?' | translate}} <a href="javascript:void(0);" [ngClass]="{'disabled': isResentOTPMessage}"
                                                                                       (click)="handleResendOtp()">{{'Resend OTP' | translate}}</a>
                         </p>

@@ -14,6 +14,7 @@ export class BasePaginationComponent<T> {
     isChecked: boolean = false;
     allItemsCount: number;
     allComplete: boolean = false;
+    showLoadingBtn: boolean = false;
 
     constructor() { }
 
