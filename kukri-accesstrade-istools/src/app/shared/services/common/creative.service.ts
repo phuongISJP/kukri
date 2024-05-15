@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService } from "./api.service";
-import {ProductFeed} from '../../models';
+import { ProductFeed } from '../../models';
 
 /**
  * Created by Tetusya Mizutani.
@@ -34,6 +34,6 @@ export class CreativeService {
     }
 
     getProductFeeds(campaignId: number): Observable<ProductFeed[]> {
-        return this.apiService.getData( `/v1/staff/creative/product-feed/${campaignId}` );
+        return this.apiService.getData(`/v1/staff/creative/product-feed/${campaignId}`);
     }
 }

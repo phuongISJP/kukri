@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import {BonusReportItem, ItemGroup, ProductFeed} from '../../../shared/models';
-import {CreativeService, Item, status} from 'src/app/shared';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ItemGroup, ProductFeed } from '../../../shared';
+import { CreativeService, Item, status } from 'src/app/shared';
+
 
 @Component({
     templateUrl: './product-feed-list.component.html',
@@ -14,7 +15,8 @@ export class ProductFeedListComponent implements OnInit {
     constructor(
         protected route: ActivatedRoute,
         private formBuilder: FormBuilder,
-        private creativeService: CreativeService) { }
+        private creativeService: CreativeService,
+    ) { }
 
     get productFeedNameControl() {
         return this.editProductFeedForm.get( 'productFeedName' ) as FormControl;

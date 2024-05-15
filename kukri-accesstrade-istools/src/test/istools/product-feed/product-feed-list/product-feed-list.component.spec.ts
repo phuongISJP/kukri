@@ -1,9 +1,9 @@
-import {inject, TestBed} from '@angular/core/testing';
-import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
-import {ActivatedRoute} from '@angular/router';
-import {from, Observable, of} from 'rxjs';
-import {CreativeService, ItemGroup, ProductFeed, status} from 'src/app';
-import {ProductFeedListComponent} from 'src/app/istools/product-feed/product-feed-list/product-feed-list.component';
+import { inject, TestBed } from '@angular/core/testing';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { from, Observable, of } from 'rxjs';
+import { CreativeService, ItemGroup, ProductFeed, status} from 'src/app';
+import { ProductFeedListComponent } from 'src/app/istools/product-feed/product-feed-list/product-feed-list.component';
 
 class MockActivatedRoute {
     params: Observable<any> = null;
@@ -155,26 +155,26 @@ describe('ProductFeedListComponent Test', () => {
 
     it('Method loadProductFeedList SHOULD set correct values WHEN the product feed is found', () => {
         // given
-        spyOn( mockCreativeService, 'getProductFeeds' ).and.returnValue( of( getProductFeeds() ) );
+        spyOn(mockCreativeService, 'getProductFeeds').and.returnValue(of(getProductFeeds()));
 
         // when
         underTest.loadProductFeedList();
 
         // then
-        expect( underTest.productFeedList.length ).toBe(5);
-        expect( underTest.fileNameForSelector.length ).toBe( 5);
+        expect(underTest.productFeedList.length).toBe(5);
+        expect(underTest.fileNameForSelector.length).toBe( 5);
     });
 
     it('Method loadProductFeedList SHOULD set correct values WHEN the product feed is not found', () => {
         // given
-        spyOn( mockCreativeService, 'getProductFeeds' ).and.returnValue( of( [] ) );
+        spyOn(mockCreativeService, 'getProductFeeds').and.returnValue(of( []));
 
         // when
         underTest.loadProductFeedList();
 
         // then
-        expect( underTest.productFeedList ).toEqual([]);
-        expect( underTest.fileNameForSelector ).toEqual( []);
+        expect(underTest.productFeedList).toEqual([]);
+        expect(underTest.fileNameForSelector).toEqual( []);
     });
 
     function getProductFeeds(): ProductFeed[] {
