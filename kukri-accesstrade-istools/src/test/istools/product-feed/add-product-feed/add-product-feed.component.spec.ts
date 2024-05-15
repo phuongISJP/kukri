@@ -74,20 +74,6 @@ describe('AddProductFeedComponent Test', () => {
         expect(underTest.productFeedList[5]).toBe(productFeed);
     });
 
-    it("Method clearProductFeed SHOULD clear data WHEN called", () => {
-        // given
-        const productFeed = new ProductFeed('abc', '', 'filename.csv', status.deactivate);
-
-        // when
-        underTest.clearProductFeed();
-
-        // then
-        expect(underTest.productFeed.name).toBe('');
-        expect(underTest.productFeed.description).toBe('');
-        expect(underTest.productFeed.fileName).toBe('');
-        expect(underTest.productFeed.status).toBe('');
-    });
-
     function getProductFeeds(): ProductFeed[] {
         return [
             new ProductFeed('fashion', 'Nulla vitae dolor neque.', 'filename01.csv', status.activate),

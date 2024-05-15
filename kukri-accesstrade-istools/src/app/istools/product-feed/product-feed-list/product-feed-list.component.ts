@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from "@angular/router";
-import { ItemGroup, ProductFeed } from '../../../shared/models';
-import { Item, status } from 'src/app/shared';
+import { ActivatedRoute } from '@angular/router';
+import {BonusReportItem, ItemGroup, ProductFeed} from '../../../shared/models';
+import {CreativeService, Item, status} from 'src/app/shared';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Component({
@@ -10,24 +10,11 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 })
 
 export class ProductFeedListComponent implements OnInit {
-    campaignId: number;
-    productFeedList: ProductFeed[];
-    fileNameForSelector: ItemGroup[] = [];
-    selectedFileName = new ItemGroup();
-    editProductFeedForm: FormGroup;
 
-    constructor(protected route: ActivatedRoute, private formBuilder: FormBuilder) { }
-
-    ngOnInit(): void {
-        this.route.params.subscribe(
-            parameter => {
-                this.campaignId = parameter['campaignId'];
-            }
-        );
-        this.loadProductFeedList();
-        this.initFileNames();
-        this.initEditForm();
-    }
+    constructor(
+        protected route: ActivatedRoute,
+        private formBuilder: FormBuilder,
+        private creativeService: CreativeService) { }
 
     get productFeedNameControl() {
         return this.editProductFeedForm.get( 'productFeedName' ) as FormControl;
@@ -38,26 +25,37 @@ export class ProductFeedListComponent implements OnInit {
     get fileNameControl() {
         return this.editProductFeedForm.get( 'fileName' ) as FormControl;
     }
+    campaignId: number;
+    productFeedList: ProductFeed[] = [];
+    fileNameForSelector: ItemGroup[] = [];
+    selectedFileName = new ItemGroup();
+    editProductFeedForm: FormGroup;
+
+    protected readonly status = status;
+
+    ngOnInit(): void {
+        this.route.params.subscribe(
+            parameter => {
+                this.campaignId = parameter.campaignId;
+            }
+        );
+        this.loadProductFeedList();
+        this.initEditForm();
+    }
 
     loadProductFeedList() {
-        this.productFeedList = [
-            new ProductFeed('fashion', 'Nulla vitae dolor neque.', 'filename01.csv', status.activate),
-            new ProductFeed('Hobbies', 'Suspendisse aliquam magna quis posuere scelerisque.', 'filename02.csv', status.activate),
-            new ProductFeed('Gadget', 'Donec eu mollis ex. Aliquam ante velit, consectetur eget odio ac', 'filename03.csv', status.activate),
-            new ProductFeed('Beauty & Health', 'Aenean efficitur hendrerit lectus, vitae convallis sem fermentum sed', 'filename04.csv', status.activate),
-            new ProductFeed('Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate)
-        ];
+        this.creativeService.getProductFeeds(this.campaignId).subscribe(
+            (productFeeds) => {
+                this.productFeedList = productFeeds;
+                this.initFileNames();
+            });
     }
 
     initFileNames() {
-        this.fileNameForSelector = [
-            new ItemGroup('filename01.csv', 'filename01.csv'),
-            new ItemGroup('filename02.csv', 'filename02.csv'),
-            new ItemGroup('filename03.csv', 'filename03.csv'),
-            new ItemGroup('filename04.csv', 'filename04.csv'),
-            new ItemGroup('filename05.csv', 'filename05.csv'),
-            new ItemGroup('filename06.csv', 'filename06.csv')
-        ];
+        this.productFeedList.forEach(productFeed => {
+            this.fileNameForSelector.push(new ItemGroup(
+                productFeed.fileName, productFeed.fileName));
+        });
     }
 
     initEditForm() {
@@ -86,7 +84,7 @@ export class ProductFeedListComponent implements OnInit {
             if (index !== i) {
                 btnAction.classList.remove('hidden');
             }
-        })
+        });
     }
 
     addHiddenClass(i: number) {
@@ -95,7 +93,7 @@ export class ProductFeedListComponent implements OnInit {
             if (index !== i) {
                 btnAction.classList.add('hidden');
             }
-        })
+        });
     }
 
     onChangeStatus(productFeed: ProductFeed) {

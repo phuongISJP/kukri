@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService } from "./api.service";
+import {ProductFeed} from '../../models';
 
 /**
  * Created by Tetusya Mizutani.
@@ -30,5 +31,9 @@ export class CreativeService {
     upsertProductFeedRulesSetting( campaignId: number, urls: string[] ): Observable<any> {
         return this.apiService.putDataAndExtractResult( `/v1/staff/creative/product-feed/rules-setting`,
                 { campaignId: campaignId, urls: urls, });
+    }
+
+    getProductFeeds(campaignId: number): Observable<ProductFeed[]> {
+        return this.apiService.getData( `/v1/staff/creative/product-feed/${campaignId}` );
     }
 }
