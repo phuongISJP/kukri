@@ -65,15 +65,16 @@ describe('ProductFeedListComponent Test', () => {
         // given
         const campaignName = 'campaignName';
         spyOn(underTest, 'loadProductFeedList').and.stub();
-        spyOn(underTest, 'initFileNames').and.stub();
-        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( campaignName ) );
+        spyOn(underTest, 'loadCampaignName').and.stub();
+        spyOn(underTest, 'initEditForm').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.loadProductFeedList).toHaveBeenCalled();
-        expect( mockCampaignService.getCampaignName ).toHaveBeenCalledWith( '1' );
+        expect( underTest.loadProductFeedList ).toHaveBeenCalled();
+        expect( underTest.loadCampaignName ).toHaveBeenCalled();
+        expect( underTest.initEditForm ).toHaveBeenCalled();
     });
 
 
@@ -187,6 +188,29 @@ describe('ProductFeedListComponent Test', () => {
         // then
         expect(underTest.productFeedList).toEqual([]);
         expect(underTest.fileNameForSelector).toEqual( []);
+    });
+
+    it('Method loadCampaignName SHOULD set correct values WHEN the campaign not found', () => {
+        // given
+        spyOn(mockCampaignService, 'getCampaignName').and.returnValue(of(''));
+
+        // when
+        underTest.loadCampaignName();
+
+        // then
+        expect(underTest.campaignName).toEqual('');
+    });
+
+    it('Method loadCampaignName SHOULD set correct values WHEN the campaign is found', () => {
+        // given
+        const expected = 'campaignName';
+        spyOn(mockCampaignService, 'getCampaignName').and.returnValue(of(expected));
+
+        // when
+        underTest.loadCampaignName();
+
+        // then
+        expect(underTest.campaignName).toEqual(expected);
     });
 
     function getProductFeeds(): ProductFeed[] {
