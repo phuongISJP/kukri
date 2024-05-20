@@ -1,10 +1,20 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
-import { DetailsTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
+import {
+    DetailsTabComponent
+} from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
 import { Campaign, CategoryReward, Item, ItemGroup, Reward } from 'src/app/shared/models';
-import { LocalStorageService, PublisherAccountService, LocalizationService } from 'src/app/shared/services';
+import {
+    LocalizationService,
+    LocalStorageService,
+    PublisherAccountService
+} from 'src/app/shared/services';
 import { Assert } from 'src/test/assert';
 import { TranslateService } from '@ngx-translate/core';
+import {
+    campaignGroupTargetDeviceTypes,
+    targetDevicesConfig,
+} from '../../../../../../../app';
 
 class MockSiteService {
     getCurrentSiteId(): number {
@@ -55,20 +65,21 @@ describe( 'DetailsTabComponent Test', () => {
                 { provide: TranslateService, useValue: mockTranslateService }
             ]
         });
+        createMockElements();
     });
 
     beforeEach( inject( [LocalStorageService, PublisherAccountService, LocalizationService, TranslateService],
-        ( localStorageService: LocalStorageService,
-            publisherAccountService: PublisherAccountService,
-            localizationService: LocalizationService,
-            translateService: TranslateService) => {
-            underTest = new DetailsTabComponent(
-                localStorageService,
-                publisherAccountService,
-                localizationService,
-                translateService);
-        }
-    )
+            ( localStorageService: LocalStorageService,
+              publisherAccountService: PublisherAccountService,
+              localizationService: LocalizationService,
+              translateService: TranslateService ) => {
+                underTest = new DetailsTabComponent(
+                    localStorageService,
+                    publisherAccountService,
+                    localizationService,
+                    translateService );
+            }
+        )
     );
 
     it('Method ngOnInit SHOULD call correct method WHEN called', () => {
@@ -166,17 +177,39 @@ describe( 'DetailsTabComponent Test', () => {
         // given
         underTest.campaign = campaign;
         underTest.campaign.deviceTypes = ['Android', 'iPhone'];
+        underTest.availableTypes = 'WEB_ONLY';
+        underTest.targetDeviceGroups = [...campaignGroupTargetDeviceTypes];
+        const groupsToCheck = targetDevicesConfig.WEB_ONLY;
+        spyOn( underTest, 'checkDevice' ).and.stub();
 
         // when
         underTest.setTargetDevices();
 
         // then
-        expect( underTest.targetDevices.length ).toEqual( 5 );
-        assertValues( underTest.targetDevices[0], 'PC', rejected );
-        assertValues( underTest.targetDevices[1], 'Android Tablet', rejected );
-        assertValues( underTest.targetDevices[2], 'iPad', rejected );
-        assertValues( underTest.targetDevices[3], 'Android', approved );
-        assertValues( underTest.targetDevices[4], 'iPhone', approved );
+        expect(underTest.checkDevice).toHaveBeenCalledWith(0, false);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(1, false);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(2, false);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(3, false);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(4, false);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(3, true);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(4, true);
+    });
+
+    it( 'Method checkDevice SHOULD set correct values WHEN called', () => {
+        // given
+        underTest.campaign = campaign;
+        underTest.targetDeviceGroups = [new ItemGroup('Mobile Browser', 'MOBILE_BROWSER', [new Item('Android', 'ANDROID', false),
+            new Item('iPhone', 'IPHONE', false)])];
+        underTest.campaign.deviceTypes = ['Android', 'iPhone'];
+        const groupIndex = 0;
+        const isChecked = true;
+
+        // when
+        underTest.checkDevice(groupIndex, isChecked);
+
+        // then
+        expect(underTest.targetDeviceGroups[groupIndex].items[0].checked).toBe(true);
+        expect(underTest.targetDeviceGroups[groupIndex].items[1].checked).toBe(true);
     });
 
     it( 'Method setCategories SHOULD set correct values WHEN campaign has 1 main category', () => {
@@ -394,6 +427,57 @@ describe( 'DetailsTabComponent Test', () => {
         expect( actual ).toBe( 'Customer Type1: new - Sales (~2.2%)' );
     });
 
+    it( 'Method handleShowMore SHOULD set correct value WHEN showFullCountries is false', () => {
+        // given
+        underTest.showFullCountries = false;
+        createMockElements();
+        const lines = document.getElementsByClassName('restriction-item');
+        for (let i = lines.length - 1; i >= 5; i++) {
+            spyOn(lines[i].classList, 'add').and.stub();
+        }
+
+        // when
+        underTest.handleShowMore();
+
+        // then
+        for (let i = lines.length - 1; i >= 5; i++) {
+            expect(lines[i].classList.add).toHaveBeenCalled();
+        }
+        removeMockElements();
+    } );
+
+    it( 'Method handleShowMore SHOULD set correct value WHEN showFullCountries is true', () => {
+        // given
+        underTest.showFullCountries = true;
+        createMockElements();
+        const lines = document.getElementsByClassName('restriction-item');
+        for (let i = lines.length - 1; i >= 5; i++) {
+            spyOn(lines[i].classList, 'remove').and.stub();
+        }
+
+        // when
+        underTest.handleShowMore();
+
+        // then
+        for (let i = lines.length - 1; i >= 5; i++) {
+            expect(lines[i].classList.remove).toHaveBeenCalled();
+        }
+        removeMockElements();
+    } );
+
+    it( 'Method showMoreToggle SHOULD set correct value WHEN called', () => {
+        // given
+        underTest.showFullCountries = false;
+        spyOn(underTest, 'handleShowMore').and.stub();
+
+        // when
+        underTest.showMoreToggle();
+
+        // then
+        expect(underTest.showFullCountries).toBeTruthy();
+        expect(underTest.handleShowMore).toHaveBeenCalled();
+    } );
+
     function assertValues( item: Item, name?: string, value?: number | string ) {
         expect( item.name ).toEqual( name );
         expect( item.value ).toEqual( value );
@@ -403,5 +487,21 @@ describe( 'DetailsTabComponent Test', () => {
         expect( actual ).not.toBeNull();
         expect( actual.length ).toBe( 3 );
         expect( actual ).toEqual( ' - ' );
+    }
+
+    function createMockElements() {
+        const lines = document.createElement('div');
+        for (let i = 0; i < 10; i++) {
+            const line = document.createElement('div');
+            line.classList.add('restriction-item');
+            lines.appendChild(line);
+        }
+    }
+
+    function removeMockElements() {
+        const elements = document.getElementsByClassName('restriction-item');
+        while (elements.length > 0) {
+            elements[0].parentNode.removeChild(elements[0]);
+        }
     }
 });

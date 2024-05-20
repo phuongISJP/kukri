@@ -1625,6 +1625,14 @@ code {
     overflow: hidden;
 }
 
+.text-decoration-none {
+    text-decoration: none!important;
+}
+
+.help.material-symbols-outlined.cursor-pointer {
+    font-size: 18px;
+}
+
 :root {
     --angle: 45deg;
     --opacity: 0.5;

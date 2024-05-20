@@ -97,7 +97,7 @@
 }
 
 .conversion-details-label {
-    height: 20px;
+    min-height: 20px;
 }
 
 .vertical-align {
@@ -241,11 +241,6 @@ u {
     height: 120px;
 }
 
-.all-traffic-details {
-    overflow: hidden;
-    height: 155px;
-}
-
 .expand {
   overflow: visible;
   height: auto;
@@ -270,13 +265,26 @@ u {
     padding-top: 10px;
 }
 
+.help.material-symbols-outlined::after{
+        left: 85px;
+        @media screen and (max-width: 768px) {
+            left: -10px;
+            max-width: 140px;
+        }
+}
+
+.help {
+    vertical-align: middle;
+    color: var(--grey-02);
+}
+
 @media screen and (max-width: 768px) {
     .campaign-details {
         display: block;
         width: 100%
     }
     .campaign-details-lable-padding {
-        padding: 0px 0px 0px 16px;
+        padding: 20px 0 0 0;
     }
     .campaing-duration {
         width: 100%;
@@ -289,10 +297,10 @@ u {
         flex-wrap: wrap;
     }
     .categories-label {
-        padding: 20px 0px 0px 16px;
+        padding: 20px 0 0 0;
     }
     .campaign-application-label {
-        padding: 20px 0px 0px 0px;
+      padding: 20px 0 0 0;
     }
     .campaign-description {
         width: 100%;
@@ -319,11 +327,13 @@ u {
     .countries-lable {
         height: 150px;
     }
-    .all-traffic-details {
-        height: 250px;
-    }
+
     .expand {
         height: auto !important;
+    }
+
+    .add-hover-color:hover {
+        color: var(--at-primary);
     }
 }
 

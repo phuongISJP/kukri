@@ -49,7 +49,7 @@ export class Campaign {
     isReferralCampaign: boolean;
     validTrafficRestrictions: string;
     invalidTrafficRestrictions: string;
-    campaignApplication: String;
+    campaignApplication: string;
 
     constructor( id: number, name: string ) {
         this.id = id;
