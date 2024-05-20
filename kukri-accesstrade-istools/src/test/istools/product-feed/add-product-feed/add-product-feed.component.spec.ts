@@ -1,44 +1,54 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { ActivatedRoute } from "@angular/router";
-import { Observable, from } from 'rxjs'
-import { ItemGroup, ProductFeed, status } from 'src/app';
+import { ActivatedRoute } from '@angular/router';
+import {Observable, from, of} from 'rxjs';
+import { CampaignService, ItemGroup, ProductFeed, status} from 'src/app';
 import { AddProductFeedComponent } from 'src/app/istools/product-feed/add-product-feed/add-product-feed.component';
-import { ProductFeedListComponent } from 'src/app/istools/product-feed/product-feed-list/product-feed-list.component';
 
 class MockActivatedRoute {
     params: Observable<any> = null;
 }
 
+class MockCampaignService {
+    getCampaignName( campaignId: number ): Observable<string> {
+        return null;
+    }
+}
+
 describe('AddProductFeedComponent Test', () => {
     let underTest: AddProductFeedComponent;
     let mockActivatedRoute = new MockActivatedRoute();
+    const mockCampaignService = new MockCampaignService();
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'params': from([{ 'campaignId': '1' }])
+            params: from([{ campaignId: '1' }])
         };
 
         TestBed.configureTestingModule({
             providers: [
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: CampaignService, useValue: mockCampaignService },
             ]
         });
     });
 
     beforeEach(
-        inject([ActivatedRoute],
+        inject([ActivatedRoute, CampaignService],
             (
                 activatedRoute: ActivatedRoute,
+                campaignService: CampaignService
             ) => {
-                underTest = new AddProductFeedComponent(activatedRoute);
+                underTest = new AddProductFeedComponent(activatedRoute, campaignService);
             })
     );
 
     it('Method ngOnInit SHOULD call methods correctly WHEN called', () => {
         // given
+        const campaignName = 'campaignName';
         spyOn(underTest, 'loadProductFeedList').and.stub();
         spyOn(underTest, 'initFileNames').and.stub();
         spyOn(mockActivatedRoute, 'params').and.stub();
+        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( campaignName ) );
 
         // when
         underTest.ngOnInit();
@@ -46,10 +56,11 @@ describe('AddProductFeedComponent Test', () => {
         // then
         expect(underTest.loadProductFeedList).toHaveBeenCalled();
         expect(underTest.initFileNames).toHaveBeenCalled();
+        expect( mockCampaignService.getCampaignName ).toHaveBeenCalledWith( '1' );
     });
 
 
-    it("Method onFileNameChanged SHOULD set correct values WHEN called", () => {
+    it('Method onFileNameChanged SHOULD set correct values WHEN called', () => {
         // given
         const selectedFileName = new ItemGroup('filenameB.csv');
         const productFeed = new ProductFeed('product', '', 'filenameA.csv', status.deactivate);
@@ -62,7 +73,7 @@ describe('AddProductFeedComponent Test', () => {
         expect(productFeed.fileName).toBe('filenameB.csv');
     });
 
-    it("Method saveProductFeedDetails SHOULD set correct values WHEN called", () => {
+    it('Method saveProductFeedDetails SHOULD set correct values WHEN called', () => {
         // given
         const productFeed = new ProductFeed('product', '', 'filenameA.csv', status.deactivate);
         underTest.productFeedList = getProductFeeds();

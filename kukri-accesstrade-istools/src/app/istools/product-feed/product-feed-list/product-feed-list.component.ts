@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ItemGroup, ProductFeed } from '../../../shared';
-import { CreativeService, Item, status } from 'src/app/shared';
+import { CampaignService, ItemGroup, ProductFeed} from '../../../shared';
+import { CreativeService, Item, status,  } from 'src/app/shared';
 
 
 @Component({
@@ -16,6 +16,7 @@ export class ProductFeedListComponent implements OnInit {
         protected route: ActivatedRoute,
         private formBuilder: FormBuilder,
         private creativeService: CreativeService,
+        private campaignService: CampaignService,
     ) { }
 
     get productFeedNameControl() {
@@ -32,6 +33,7 @@ export class ProductFeedListComponent implements OnInit {
     fileNameForSelector: ItemGroup[] = [];
     selectedFileName = new ItemGroup();
     editProductFeedForm: FormGroup;
+    campaignName: string;
 
     protected readonly status = status;
 
@@ -41,8 +43,17 @@ export class ProductFeedListComponent implements OnInit {
                 this.campaignId = parameter.campaignId;
             }
         );
+        this.loadCampaignName();
         this.loadProductFeedList();
         this.initEditForm();
+    }
+
+    loadCampaignName() {
+        this.campaignService.getCampaignName( this.campaignId ).subscribe(
+            ( campaignName: string ) => {
+                this.campaignName = campaignName;
+            }
+        );
     }
 
     loadProductFeedList() {

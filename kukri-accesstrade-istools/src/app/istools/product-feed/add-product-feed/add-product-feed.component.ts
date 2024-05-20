@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ItemGroup, ProductFeed } from '../../../shared/models';
-import { Item, status } from 'src/app/shared';
+import {CampaignService, Item, status} from 'src/app/shared';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -15,17 +15,27 @@ export class AddProductFeedComponent implements OnInit {
     fileNameForSelector: ItemGroup[] = [];
     selectedFileName = new ItemGroup();
     productFeed = new ProductFeed('', '', '' , status.deactivate);
+    campaignName: string;
 
-    constructor(protected route: ActivatedRoute) { }
+    constructor(protected route: ActivatedRoute, private campaignService: CampaignService) { }
 
     ngOnInit(): void {
         this.route.params.subscribe(
             parameter => {
-                this.campaignId = parameter['campaignId'];
+                this.campaignId = parameter.campaignId;
             }
         );
+        this.loadCampaignName();
         this.loadProductFeedList();
         this.initFileNames();
+    }
+
+    loadCampaignName() {
+        this.campaignService.getCampaignName( this.campaignId ).subscribe(
+            ( campaignName: string ) => {
+                this.campaignName = campaignName;
+            }
+        );
     }
 
     loadProductFeedList() {

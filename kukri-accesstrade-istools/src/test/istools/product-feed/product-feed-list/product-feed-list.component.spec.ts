@@ -2,7 +2,7 @@ import { inject, TestBed } from '@angular/core/testing';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { from, Observable, of } from 'rxjs';
-import { CreativeService, ItemGroup, ProductFeed, status} from 'src/app';
+import { CampaignService, CreativeService, ItemGroup, ProductFeed, status} from 'src/app';
 import { ProductFeedListComponent } from 'src/app/istools/product-feed/product-feed-list/product-feed-list.component';
 
 class MockActivatedRoute {
@@ -19,11 +19,18 @@ class MockCreativeService {
     }
 }
 
+class MockCampaignService {
+    getCampaignName( campaignId: number ): Observable<string> {
+        return null;
+    }
+}
+
 describe('ProductFeedListComponent Test', () => {
     let underTest: ProductFeedListComponent;
     let mockActivatedRoute = new MockActivatedRoute();
     let mockFormBuilder = new MockFormBuilder();
     const mockCreativeService = new MockCreativeService();
+    const mockCampaignService = new MockCampaignService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -37,35 +44,40 @@ describe('ProductFeedListComponent Test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: FormBuilder, useValue: mockFormBuilder },
                 { provide: CreativeService, useValue: mockCreativeService },
+                { provide: CampaignService, useValue: mockCampaignService },
             ]
         });
     });
 
     beforeEach(
-        inject([ActivatedRoute, FormBuilder, CreativeService],
+        inject([ActivatedRoute, FormBuilder, CreativeService, CampaignService],
             (
                 activatedRoute: ActivatedRoute,
                 formBuilder: FormBuilder,
-                creativeService: CreativeService
+                creativeService: CreativeService,
+                campaignService: CampaignService
             ) => {
-                underTest = new ProductFeedListComponent(activatedRoute, formBuilder, creativeService);
+                underTest = new ProductFeedListComponent(activatedRoute, formBuilder, creativeService, campaignService);
             })
     );
 
     it('Method ngOnInit SHOULD call methods correctly WHEN called', () => {
         // given
+        const campaignName = 'campaignName';
         spyOn(underTest, 'loadProductFeedList').and.stub();
         spyOn(underTest, 'initFileNames').and.stub();
+        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( campaignName ) );
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect(underTest.loadProductFeedList).toHaveBeenCalled();
+        expect( underTest.loadProductFeedList).toHaveBeenCalled();
+        expect( mockCampaignService.getCampaignName ).toHaveBeenCalledWith( '1' );
     });
 
 
-    it("Method onFileNameChanged SHOULD set correct values WHEN called", () => {
+    it('Method onFileNameChanged SHOULD set correct values WHEN called', () => {
         // given
         const selectedFileName = new ItemGroup('filenameB.csv');
         const productFeed = new ProductFeed('product', '', 'filenameA.csv', status.deactivate);
