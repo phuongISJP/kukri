@@ -37,7 +37,7 @@
                                 [routerLink]="[PropertyTabPaths.edit, site.id]">
                             <span class="material-symbols-outlined">edit</span>
                         </button>
-                        <button type="button"
+                        <button type="button" *ngIf="sites && sites.length > 1"
                                 class="btn btn-default icon ml5" title="Delete"
                                 (click)="confirmDeletion(site.id)">
                             <span class="material-symbols-outlined">delete</span>
