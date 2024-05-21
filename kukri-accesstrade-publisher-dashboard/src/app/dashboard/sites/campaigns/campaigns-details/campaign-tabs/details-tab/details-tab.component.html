@@ -36,7 +36,7 @@
               <div *ngFor="let targetDeviceGroup of targetDeviceGroups" class="col-md-2 col-xs-12 pd0 mt10">
                   <ng-container *ngIf="targetDeviceGroup.value === 'PC_BROWSER'; then pcButton else otherButton"></ng-container>
                   <ng-template #pcButton>
-                      <button type="button" class="btn ion btn-icon-circle icon ion-checkmark btn-success"></button>
+                      <button type="button" class="btn ion btn-icon-circle icon {{targetDeviceGroup.items[0].checked ? 'ion-checkmark btn-success' : 'ion-close btn-danger'}}"></button>
                       {{targetDeviceGroup.name | translate}}
                   </ng-template>
                   <ng-template #otherButton>
