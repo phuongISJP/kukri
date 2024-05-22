@@ -52,6 +52,6 @@ export module showingItemsText {
 }
 
 export module status {
-    export const activate : string = 'ACTIVATE';
-    export const deactivate : string = 'DEACTIVATE';
+    export const activate : string = 'ACTIVATED';
+    export const deactivate : string = 'DEACTIVATED';
 }

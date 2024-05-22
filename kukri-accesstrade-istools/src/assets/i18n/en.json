@@ -216,6 +216,6 @@
   "Date time": "Date time",
   "Maximum 100 IDs": "Maximum 100 IDs",
   "No rank settings data is available for these criteria at the moment.": "No rank settings is available for these criteria at the moment.",
-  "ACTIVATE": "Activate",
-  "DEACTIVATE": "Deactivate"
+  "ACTIVATED": "Activate",
+  "DEACTIVATED": "Deactivate"
 }

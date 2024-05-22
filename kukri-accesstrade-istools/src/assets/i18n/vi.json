@@ -200,6 +200,6 @@
   "Update Conversion Rank Setting" : "Update Conversion Rank Setting",
   "Date time": "Date time",
   "Maximum 100 IDs": "Maximum 100 IDs",
-  "ACTIVATE": "Activate",
-  "DEACTIVATE": "Deactivate"
+  "ACTIVATED": "Activate",
+  "DEACTIVATED": "Deactivate"
 }
