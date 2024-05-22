@@ -757,6 +757,10 @@ div.pre-wrapped {
     gap: 10px;
 }
 
+.gap5 {
+    gap: 5px;
+}
+
 .pt0 {
   padding-top: 0
 }
@@ -971,8 +975,24 @@ p .pr5 {
   font-weight: 700;
 }
 
+.font-weight-500 {
+  font-weight: 500;
+}
+
+.font-weight-400 {
+    font-weight: 400;
+}
+
 .font-size-12 {
   font-size: 12px;
+}
+
+.font-size-14 {
+  font-size: 14px;
+}
+
+.font-size-16 {
+  font-size: 16px;
 }
 
 .theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a {color: var(--at-primary);}
@@ -1542,8 +1562,7 @@ code {
     content:url(/assets/images/icons/question-mark.svg);
     cursor: pointer;
     position: absolute;
-    left: -3px;
-    top: -3px;
+    top: 2px;
 }
 
 .at-tooltip {
@@ -1658,6 +1677,10 @@ code {
             var(--gr-01) 648deg 720deg
     ) 1 stretch;
     pointer-events: none;
+}
+
+.bg-white {
+    background-color: #ffffff;
 }
 
 @supports (background: conic-gradient(at 50% 50%, #0000 0deg 90deg, #0000 90deg 180deg)) {
