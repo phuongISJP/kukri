@@ -35,7 +35,7 @@
                         </div>
                         <div class="field col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
                             <ng-select name="campaignName" (change)="onCampaignNameChanged($event)" [multiple]="true" [readonly]="isDisablePeriodAndCampaign"
-                                [placeholder]="campaignPlaceHolder | translate" [clearable]="false" class="multi-select-campaign">
+                                [placeholder]="campaignsPlaceHolder | translate" [clearable]="false" class="multi-select-campaign">
                                 <ng-option *ngFor="let campaign of campaignsForSelector" [value]="campaign">{{campaign.name}}</ng-option>
                             </ng-select>
                         </div>

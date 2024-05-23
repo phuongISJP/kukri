@@ -61,7 +61,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
    
-    campaignPlaceHolder = campaignPlaceHolder;
     campaignId: number;
     customerType: string;
     isShowCampaignSummary: boolean= true;

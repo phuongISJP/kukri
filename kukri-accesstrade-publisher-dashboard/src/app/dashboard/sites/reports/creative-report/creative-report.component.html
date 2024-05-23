@@ -26,7 +26,7 @@
           <div class="form-group">
             <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
             <div class="col-md-3">
-              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
+              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)" [placeHolder]="campaignsPlaceHolder | translate"></single-autocomplete>
             </div>
             <label class="col-md-1 control-label">{{"Conversion status" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
