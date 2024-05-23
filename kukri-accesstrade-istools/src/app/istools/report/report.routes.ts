@@ -9,6 +9,7 @@ import {NewCampaignReportComponent} from './new-campaign-report/new-campaign-rep
 import {BonusRoutes} from './bonus-report/bonus.routers';
 import { NewSiteReportComponent } from './new-site-report/new-site-report.component';
 import { NewDailyReportComponent } from './new-daily-report/new-daily-report.component';
+import { NewConversionReportComponent } from './new-conversion-report/new-conversion-report.component';
 
 export const ReportRoutes: Routes = [
     {
@@ -19,6 +20,11 @@ export const ReportRoutes: Routes = [
             {
                 path: 'conversion',
                 component: ConversionReportComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'new-conversion',
+                component: NewConversionReportComponent,
                 pathMatch: 'full'
             },
             {
