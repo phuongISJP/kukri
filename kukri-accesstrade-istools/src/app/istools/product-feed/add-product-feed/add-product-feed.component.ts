@@ -1,13 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { ItemGroup, ProductFeed } from '../../../shared/models';
-import { Item, status } from 'src/app/shared';
 import { ActivatedRoute } from '@angular/router';
+
+import { ItemGroup, ProductFeed, CreativeService, Item, status } from '../../../shared';
 
 @Component({
     templateUrl: './add-product-feed.component.html',
     styleUrls: ['../product-feed.component.scss']
 })
-
 export class AddProductFeedComponent implements OnInit {
 
     campaignId: number;
@@ -16,12 +15,15 @@ export class AddProductFeedComponent implements OnInit {
     selectedFileName = new ItemGroup();
     productFeed = new ProductFeed('', '', '' , status.deactivate);
 
-    constructor(protected route: ActivatedRoute) { }
+    constructor(
+        protected route: ActivatedRoute,
+        private creativeService: CreativeService,
+    ) { }
 
     ngOnInit(): void {
         this.route.params.subscribe(
             parameter => {
-                this.campaignId = parameter['campaignId'];
+                this.campaignId = parameter.campaignId;
             }
         );
         this.loadProductFeedList();
@@ -55,9 +57,12 @@ export class AddProductFeedComponent implements OnInit {
     }
 
     saveProductFeedDetails(productFeed: ProductFeed) {
-        productFeed.status = status.deactivate;
-        this.productFeedList.push(productFeed);
-        this.productFeed = new ProductFeed('', '', '', status.deactivate);
+        this.creativeService.insertProductFeed(this.campaignId, productFeed.name, productFeed.description, productFeed.fileName)
+            .subscribe(() => {
+                productFeed.status = status.deactivate;
+                this.productFeedList.push(productFeed);
+                this.productFeed = new ProductFeed('', '', '', status.deactivate);
+            });
     }
 
     getSelectedFileName(fileName: string): Item {

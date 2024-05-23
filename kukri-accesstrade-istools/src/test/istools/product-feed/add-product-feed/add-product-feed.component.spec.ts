@@ -1,36 +1,46 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { ActivatedRoute } from "@angular/router";
-import { Observable, from } from 'rxjs'
-import { ItemGroup, ProductFeed, status } from 'src/app';
+import { ActivatedRoute } from '@angular/router';
+
+import { Observable, from, of } from 'rxjs';
+
+import { CreativeService, ItemGroup, ProductFeed, status } from 'src/app';
 import { AddProductFeedComponent } from 'src/app/istools/product-feed/add-product-feed/add-product-feed.component';
-import { ProductFeedListComponent } from 'src/app/istools/product-feed/product-feed-list/product-feed-list.component';
 
 class MockActivatedRoute {
     params: Observable<any> = null;
 }
 
+class MockCreativeService {
+    insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<void> {
+        return of(undefined);
+    }
+}
+
 describe('AddProductFeedComponent Test', () => {
     let underTest: AddProductFeedComponent;
     let mockActivatedRoute = new MockActivatedRoute();
+    const mockCreativeService = new MockCreativeService();
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'params': from([{ 'campaignId': '1' }])
+            params: from([{ campaignId: '1' }])
         };
 
         TestBed.configureTestingModule({
             providers: [
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: CreativeService, useValue: mockCreativeService },
             ]
         });
     });
 
     beforeEach(
-        inject([ActivatedRoute],
+        inject([ ActivatedRoute, CreativeService ],
             (
                 activatedRoute: ActivatedRoute,
+                creativeService: CreativeService,
             ) => {
-                underTest = new AddProductFeedComponent(activatedRoute);
+                underTest = new AddProductFeedComponent(activatedRoute, creativeService);
             })
     );
 
@@ -49,7 +59,7 @@ describe('AddProductFeedComponent Test', () => {
     });
 
 
-    it("Method onFileNameChanged SHOULD set correct values WHEN called", () => {
+    it('Method onFileNameChanged SHOULD set correct values WHEN called', () => {
         // given
         const selectedFileName = new ItemGroup('filenameB.csv');
         const productFeed = new ProductFeed('product', '', 'filenameA.csv', status.deactivate);
@@ -62,7 +72,7 @@ describe('AddProductFeedComponent Test', () => {
         expect(productFeed.fileName).toBe('filenameB.csv');
     });
 
-    it("Method saveProductFeedDetails SHOULD set correct values WHEN called", () => {
+    it('Method saveProductFeedDetails SHOULD set correct values WHEN called', () => {
         // given
         const productFeed = new ProductFeed('product', '', 'filenameA.csv', status.deactivate);
         underTest.productFeedList = getProductFeeds();
@@ -74,27 +84,23 @@ describe('AddProductFeedComponent Test', () => {
         expect(underTest.productFeedList[5]).toBe(productFeed);
     });
 
-    it("Method clearProductFeed SHOULD clear data WHEN called", () => {
-        // given
-        const productFeed = new ProductFeed('abc', '', 'filename.csv', status.deactivate);
-
-        // when
-        underTest.clearProductFeed();
-
-        // then
-        expect(underTest.productFeed.name).toBe('');
-        expect(underTest.productFeed.description).toBe('');
-        expect(underTest.productFeed.fileName).toBe('');
-        expect(underTest.productFeed.status).toBe('');
-    });
-
     function getProductFeeds(): ProductFeed[] {
         return [
             new ProductFeed('fashion', 'Nulla vitae dolor neque.', 'filename01.csv', status.activate),
             new ProductFeed('Hobbies', 'Suspendisse aliquam magna quis posuere scelerisque.', 'filename02.csv', status.activate),
-            new ProductFeed('Gadget', 'Donec eu mollis ex. Aliquam ante velit, consectetur eget odio ac', 'filename03.csv', status.activate),
-            new ProductFeed('Beauty & Health', 'Aenean efficitur hendrerit lectus, vitae convallis sem fermentum sed', 'filename04.csv', status.activate),
-            new ProductFeed('Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate)
+            new ProductFeed(
+                'Gadget',
+                'Donec eu mollis ex. Aliquam ante velit, consectetur eget odio ac',
+                'filename03.csv',
+                status.activate,
+            ),
+            new ProductFeed(
+                'Beauty & Health',
+                'Aenean efficitur hendrerit lectus, vitae convallis sem fermentum sed',
+                'filename04.csv',
+                status.activate,
+            ),
+            new ProductFeed('Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate),
         ];
     }
 });

@@ -31,4 +31,21 @@ export class CreativeService {
         return this.apiService.putDataAndExtractResult( `/v1/staff/creative/product-feed/rules-setting`,
                 { campaignId: campaignId, urls: urls, });
     }
+
+    /**
+     * Inserts a product feed.
+     *
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @param {string} name
+     *          the given name
+     * @param {string} description
+     *          the given description
+     * @param {string} fileName
+     *          the given file name
+     * @return void
+     */
+    insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<void> {
+        return this.apiService.postDataAndExtractResult(`/v1/staff/creative/product-feed`, { campaignId, name, description, fileName });
+    }
 }
