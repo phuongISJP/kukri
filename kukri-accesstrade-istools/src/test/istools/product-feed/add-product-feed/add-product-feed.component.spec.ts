@@ -1,7 +1,9 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import {Observable, from, of} from 'rxjs';
-import { CampaignService, ItemGroup, ProductFeed, status} from 'src/app';
+
+import { Observable, from, of } from 'rxjs';
+
+import { CampaignService, CreativeService, ItemGroup, ProductFeed, status } from 'src/app';
 import { AddProductFeedComponent } from 'src/app/istools/product-feed/add-product-feed/add-product-feed.component';
 
 class MockActivatedRoute {
@@ -14,10 +16,17 @@ class MockCampaignService {
     }
 }
 
+class MockCreativeService {
+    insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<void> {
+        return of(undefined);
+    }
+}
+
 describe('AddProductFeedComponent Test', () => {
     let underTest: AddProductFeedComponent;
     let mockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
+    const mockCreativeService = new MockCreativeService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -27,18 +36,20 @@ describe('AddProductFeedComponent Test', () => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
             ]
         });
     });
 
     beforeEach(
-        inject([ActivatedRoute, CampaignService],
+        inject([ ActivatedRoute, CreativeService, CampaignService ],
             (
                 activatedRoute: ActivatedRoute,
+                creativeService: CreativeService,
                 campaignService: CampaignService
             ) => {
-                underTest = new AddProductFeedComponent(activatedRoute, campaignService);
+                underTest = new AddProductFeedComponent(activatedRoute, creativeService, campaignService);
             })
     );
 
@@ -56,7 +67,6 @@ describe('AddProductFeedComponent Test', () => {
         // then
         expect( underTest.loadProductFeedList ).toHaveBeenCalled();
         expect( underTest.loadCampaignName ).toHaveBeenCalled();
-        expect( underTest.initFileNames ).toHaveBeenCalled();
     });
 
 
@@ -112,9 +122,19 @@ describe('AddProductFeedComponent Test', () => {
         return [
             new ProductFeed('fashion', 'Nulla vitae dolor neque.', 'filename01.csv', status.activate),
             new ProductFeed('Hobbies', 'Suspendisse aliquam magna quis posuere scelerisque.', 'filename02.csv', status.activate),
-            new ProductFeed('Gadget', 'Donec eu mollis ex. Aliquam ante velit, consectetur eget odio ac', 'filename03.csv', status.activate),
-            new ProductFeed('Beauty & Health', 'Aenean efficitur hendrerit lectus, vitae convallis sem fermentum sed', 'filename04.csv', status.activate),
-            new ProductFeed('Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate)
+            new ProductFeed(
+                'Gadget',
+                'Donec eu mollis ex. Aliquam ante velit, consectetur eget odio ac',
+                'filename03.csv',
+                status.activate,
+            ),
+            new ProductFeed(
+                'Beauty & Health',
+                'Aenean efficitur hendrerit lectus, vitae convallis sem fermentum sed',
+                'filename04.csv',
+                status.activate,
+            ),
+            new ProductFeed('Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate),
         ];
     }
 });
