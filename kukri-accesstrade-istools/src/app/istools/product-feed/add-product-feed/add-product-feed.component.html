@@ -2,7 +2,7 @@
     <div class="container-fluid">
         <div class="mt30 pl20 pr20">
             <div class="panel pd20">
-                <h5> [111] FlowerAdvisor > Product feed list</h5>
+                <h5> [{{campaignId}}] {{campaignName}} > Product feed list</h5>
             </div>
         </div>
         <div class="col-xs-12 pd20">
@@ -35,7 +35,7 @@
                                         </td>
                                         <td class="col-md-3 table-contents">
                                             <single-selector name="fileName" [selectedItem]="getSelectedFileName(productFeed.fileName)" [itemGroups]="fileNameForSelector"
-                                            (onItemChanged)="onFileNameChanged($event, productFeed)"></single-selector>
+                                                             (onItemChanged)="onFileNameChanged($event, productFeed)"></single-selector>
                                         </td>
                                         <td class="col-md-3 table-contents">
                                             <button type="button" class="btn btn-success" (click)="saveProductFeedDetails(productFeed)" [disabled]="name.invalid || !productFeed.fileName">{{"Save" | translate}}</button>

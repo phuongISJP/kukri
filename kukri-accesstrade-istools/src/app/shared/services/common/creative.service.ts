@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService } from "./api.service";
+import { ProductFeed } from '../../models';
 
 /**
  * Created by Tetusya Mizutani.
@@ -47,5 +48,15 @@ export class CreativeService {
      */
     insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<void> {
         return this.apiService.postDataAndExtractResult(`/v1/staff/creative/product-feed`, { campaignId, name, description, fileName });
+    }
+
+    /**
+     * Gets the product feed from Gurkha API.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @returns {Observable<ProductFeed[]>}
+     */
+    getProductFeeds(campaignId: number): Observable<ProductFeed[]> {
+        return this.apiService.getData(`/v1/staff/creative/product-feed/${campaignId}`);
     }
 }
