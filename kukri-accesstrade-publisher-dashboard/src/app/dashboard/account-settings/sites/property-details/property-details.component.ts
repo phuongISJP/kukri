@@ -1,40 +1,36 @@
-import {Component} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
-import {Site} from '../../../../shared';
-import {SiteService} from '../../../../shared';
-import {TranslateService} from '@ngx-translate/core';
-import {PropertyTabPaths} from "../../../../shared";
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { PropertyTabPaths, Site, SiteService } from '../../../../shared';
 
-@Component({
+@Component( {
     templateUrl: 'property-details.component.html',
     styleUrls: ['property-details.component.scss']
-})
+} )
 
-export class PropertyDetailsComponent {
+export class PropertyDetailsComponent implements OnInit {
 
-    constructor(private route: ActivatedRoute, private siteService: SiteService, private translate: TranslateService) { }
+    constructor( private route: ActivatedRoute, private siteService: SiteService ) {
+    }
 
     site: Site = new Site();
     siteCategories: string[] = [];
-    isLoading: boolean = false;
-    isFailed: boolean = false;
+    isLoading = false;
+    isFailed = false;
 
     protected readonly PropertyTabPaths = PropertyTabPaths;
 
     ngOnInit() {
         this.isLoading = true;
-
-        this.route.params.subscribe(params => {
-            let siteId: number = parseInt(params['siteId']);
-            this.siteService.getSite(siteId).subscribe(
-                (site: Site) => {
+        this.route.params.subscribe( params => {
+            const siteId: number = parseInt( params['siteId'] );
+            this.siteService.getSite( siteId ).subscribe(
+                ( site: Site ) => {
                     this.site = site;
                     this.site.id = siteId;
-
-                    for (let i: number = 0; i < this.site.categories.length; i++) {
-                        this.siteCategories.push(this.site.categories[i].name);
-                    }
-
+                    this.site.categories.forEach( category => {
+                        this.siteCategories.push( category.name );
+                    } );
+                    this.siteService.siteDetails.next( site );
                     this.isLoading = false;
                 },
                 error => {
@@ -42,6 +38,6 @@ export class PropertyDetailsComponent {
                     this.isLoading = false;
                 }
             );
-        });
+        } );
     }
 }
