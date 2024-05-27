@@ -34,12 +34,24 @@ export class BasePropertyComponent implements OnInit {
 
     ngOnInit(): void {
         const currentUrl = this.router.url;
-        const siteId = currentUrl.split('/').pop();
-        this.siteId = Number(siteId);
+        this.siteId = this.transformUrlToSiteId(currentUrl);
+        this.getSiteDetails();
+        this.route.url.subscribe({
+            next: (url) => {
+                this.setCurrentTab(currentUrl);
+            }
+        });
+        this.siteService.siteDetails$.subscribe({
+            next: (site: Site) => {
+                this.siteDetails = site;
+            }
+        });
+    }
+
+    getSiteDetails() {
         this.siteService.getSite(this.siteId).subscribe({
             next: (site: Site) => {
                 this.isLoading = false;
-                this.siteDetails = site;
                 this.siteService.siteDetails.next(site);
             },
             error: (error) => {
@@ -47,11 +59,14 @@ export class BasePropertyComponent implements OnInit {
                 this.isLoading = false;
             }
         });
-        this.route.url.subscribe({
-            next: (url) => {
-                this.setCurrentTab(this.router.url);
-            }
-        });
+    }
+
+    getSites() {
+       this.siteService.listSites().subscribe({
+              next: (sites: Site[]) => {
+                this.siteService.setSites(sites);
+              }
+       });
     }
 
     navigateTo(tab: ItemTab) {
@@ -82,6 +97,12 @@ export class BasePropertyComponent implements OnInit {
     }
 
     goBack() {
-        this.router.navigate([PropertyTabPaths.list], {relativeTo: this.route}).then();
+        this.router.navigate([PropertyTabPaths.list], {relativeTo: this.route});
+        this.getSites();
+    }
+
+    transformUrlToSiteId(url: string): number {
+        const siteId = url.split('/').pop();
+        return Number(siteId);
     }
 }
