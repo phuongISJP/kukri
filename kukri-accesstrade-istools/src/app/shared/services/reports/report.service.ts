@@ -19,9 +19,10 @@ import {
     OnboardingEmailReportConditions,
     SiteReport,
     SiteReportConditions,
-    SiteReportConditionsForDownload
+    SiteReportConditionsForDownload,
+    NewConversionReportConditions
 } from '../../models';
-import { apiParamSeparator, apiParamValueSeparator, conversionStatus, EmailType } from '../../constants';
+import { apiParamSeparator, apiParamValueSeparator, conversionStatus, conversionStatuses, deviceTypes, EmailType } from '../../constants';
 import { CheckboxNamesPipe } from '../../pipes';
 
 @Injectable()
@@ -76,6 +77,52 @@ export class ReportService {
         this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/conversion?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * Returns conversion report.
+     * @param {NewConversionReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return conversion report
+     */
+    getNewConversionReport( conditions: NewConversionReportConditions, zoneId: string ): Observable<ConversionReport> {
+        const parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`,
+            'limit=' + conditions.limit, 'page=' + conditions.page];
+
+        this.createConversionIdsParameter( conditions.conversionIds, parameters );
+
+        this.createNewSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchants, parameters );
+
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
+
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
+
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
+
+        this.createVerificationIdsParameter( conditions.verificationIds, parameters );
+
+        this.createProductIdsParameter( conditions.productIds, parameters );
+
+        this.createCreativeIdsParameter( conditions.creativeIds, parameters );
+
+        this.createResultIdsParameter( conditions.resultIds, parameters );
+
+        this.createRanksParameter( conditions.ranks, parameters );
+
+        this.createNewDeviceTypesParameter( conditions.selectedDeviceTypes, parameters );
+
+        this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
+
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+
+        this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters );
+
+        return this.apiService.getData( `/v1/staff/reports/new-conversion?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
@@ -147,7 +194,7 @@ export class ReportService {
 
         this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
 
-        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+        this.createNewSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
@@ -207,7 +254,7 @@ export class ReportService {
             `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
-        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+        this.createNewSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
         this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublisherIds, parameters );
 
@@ -283,7 +330,7 @@ export class ReportService {
         this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
         this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
         this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
-        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+        this.createNewSelectedStatusesParameter( conditions.selectedStatuses, parameters );
         this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
         this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters);
@@ -410,6 +457,25 @@ export class ReportService {
                 parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
                 parameters.push(`isPendingForMerchantPayment=true`);
             } else {
+                let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(selectedStatuses, apiParamValueSeparator);
+                parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
+            }
+        }
+    }
+
+    /**
+     * Create selected statuses parameter
+     * @param {Checkbox[]} selectedStatuses - the selected statuses
+     * @param {string[]} parameters - the collected parameters
+     */
+    createNewSelectedStatusesParameter(selectedStatuses: Checkbox[], parameters: string[]): void {
+        if (selectedStatuses && selectedStatuses.length > 0) {
+            if (selectedStatuses.some(item => item.name === conversionStatus.pendingForMerchantPayment)) {
+                let conversionStatuses = selectedStatuses.filter(item => item.name !== conversionStatus.pendingForMerchantPayment);
+                let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(conversionStatuses, apiParamValueSeparator);
+                parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (selectedStatuses.length != conversionStatuses.length) {
                 let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(selectedStatuses, apiParamValueSeparator);
                 parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
             }
@@ -731,6 +797,18 @@ export class ReportService {
             parameters.push( `deviceTypes=${formattedDeviceTypes}` );
         }
     }
+
+    /**
+     * Create device types parameter
+     * @param {Checkbox[]} selectedDeviceTypes - the selected device types
+     * @param {string[]} parameters - the collected parameters
+     */
+    createNewDeviceTypesParameter( selectedDeviceTypes: Checkbox[], parameters: string[] ): void {
+        if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 && selectedDeviceTypes.length != deviceTypes.length ) {
+            let formattedDeviceTypes: string = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
+            parameters.push( `deviceTypes=${formattedDeviceTypes}` );
+        }
+    }    
 
     /**
      * Create device types
