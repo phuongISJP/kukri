@@ -1678,3 +1678,7 @@ code {
         }
     }
 }
+
+.email-verification-dialog .popup-content p {
+    text-align: left;
+}

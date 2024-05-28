@@ -10,7 +10,7 @@ import {
 @Component( {
     selector: 'app-similar-category-campaigns',
     templateUrl: './similar-category-campaigns.component.html',
-    styleUrls: ['./similar-category-campaigns.component.css']
+    styleUrls: ['./similar-category-campaigns.component.scss']
 })
 export class SimilarCategoryCampaignsComponent implements OnInit {
 

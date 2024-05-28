@@ -63,29 +63,25 @@
         </div>
         <div class="{{referralLinkClassName}}" *ngIf="isReferralCampaign && campaign.campaignStatus==='RUNNING' && campaign.affiliationStatus == affiliationStatuses.approved">
           <div class="mt3 ft7">{{"Publisher referral campaign" | translate}}</div>
-          <div class="display-flex">
-            <div class="affiliate-link-block">
-              <textarea class="affiliate-link-area">{{publisherInvitationLinkUrl}}</textarea>
-            </div>
-              <div class="align-right">
-                <div class="pd6">
+          <div class="display-flex align-items-center">
+              <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
+                  <code data-toggle="tooltip" [title]="publisherInvitationLinkUrl" class="link text-no-wrap">{{publisherInvitationLinkUrl}}</code>
+              </div>
+              <div class="align-right pdr15 pt5">
                   <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
                       clip="{{publisherInvitationLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyReferralLink($event)"></i>
-                </div>
               </div>
           </div>
         </div>
         <div class="{{referralLinkClassName}} link-area-splitter" *ngIf="isReferralCampaign && campaign.campaignStatus==='RUNNING' && campaign.affiliationStatus == affiliationStatuses.approved && isEnabledInfluencerReferral">
           <div class="mt3 ft7">{{"Influencer referral campaign" | translate}}</div>
-          <div class="display-flex">
-            <div class="affiliate-link-block">
-              <textarea class="affiliate-link-area">{{influencerInvitationLinkUrl}}</textarea>
-            </div>
-            <div class="align-right">
-              <div class="pd6">
+          <div class="display-flex align-items-center">
+              <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
+                  <code data-toggle="tooltip" [title]="influencerInvitationLinkUrl" class="link text-no-wrap">{{influencerInvitationLinkUrl}}</code>
+              </div>
+            <div class="align-right  pdr15 pt5">
                 <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
                     clip="{{influencerInvitationLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyReferralLink($event)"></i>
-              </div>
             </div>
           </div>
         </div>

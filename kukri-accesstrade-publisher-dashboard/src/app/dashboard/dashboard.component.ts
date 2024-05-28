@@ -1,10 +1,15 @@
-import { Component, DoCheck, HostListener, OnInit } from '@angular/core';
+import {
+    AfterViewChecked, AfterViewInit,
+    Component,
+    DoCheck,
+    HostListener,
+    OnInit
+} from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from '../../environments/environment';
 import {
     AccountTabPath,
     accountTypes,
-    AuthService,
     BankAccount,
     BankAccountService,
     CampaignService,
@@ -14,6 +19,8 @@ import {
     ErrorLogService,
     localStorageName,
     LocalStorageService,
+    menuItemIds,
+    menuItemPath,
     onboardingStatus,
     PublisherAccountService,
     ReferralService,
@@ -25,23 +32,23 @@ import {
 import {
     CustomNavigationExpansion
 } from '../shared/assets/scripts/customized/custom-navigation-expansion';
-import { Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from './tutorial-containing-page-base';
 
-@Component({
-    selector: 'body',
+@Component( {
+    selector: 'app-dashboard',
     templateUrl: 'dashboard.component.html',
     styleUrls: ['dashboard.component.scss']
-})
+} )
 
-export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck {
+export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck, AfterViewChecked {
 
     constructor(
         private siteService: SiteService,
-        private authService: AuthService,
         private errorLogService: ErrorLogService,
         private publisherAccountService: PublisherAccountService,
         private router: Router,
+        private route: ActivatedRoute,
         protected localStorageService: LocalStorageService,
         private referralService: ReferralService,
         private campaignService: CampaignService,
@@ -49,7 +56,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         private cryptoService: CryptoService,
         private bankAccountService: BankAccountService
     ) {
-        super(localStorageService);
+        super( localStorageService );
     }
 
     private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
@@ -71,8 +78,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     isInfluencerPublisher: boolean = false;
     influencerDashboardUrl: string = '';
     publisherCountryCode: string = '';
-    logoImage: string = '../../assets/images/accesstrade_logo_white.png';
-    accountTabPath = AccountTabPath;
     bankAccount: BankAccount;
     bankAccountIsRequired: boolean;
     sites: Site[];
@@ -80,13 +85,37 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     isSingleSignOn: boolean = false;
     shopBonusPageLink: string = '';
     isShopBonusEnabled: boolean = false;
+    currentPath: string;
+    menuItemIds = menuItemIds;
+    pathToClassMap = {
+        [menuItemPath.CAMPAIGN_LIST_PATH]: menuItemIds.CAMPAIGNS,
+        [menuItemPath.VOUCHERS_PATH]: menuItemIds.VOUCHERS,
+        [menuItemPath.CUSTOM_CREATIVE_PATH]: menuItemIds.CUSTOM_CREATIVE,
+        [menuItemPath.ACCOUNT_SETTING_PATH]: menuItemIds.ACCOUNT_SETTINGS,
+        [menuItemPath.REPORT_CONVERSION_PATH]: menuItemIds.REPORT_CONVERSION,
+        [menuItemPath.REPORT_DAILY_PATH]: menuItemIds.REPORT_DAILY,
+        [menuItemPath.REPORT_MONTHLY_PATH]: menuItemIds.REPORT_MONTHLY,
+        [menuItemPath.REPORT_MONTHLY_DEVICE_PATH]: menuItemIds.REPORT_MONTHLY_DEVICE,
+        [menuItemPath.REPORT_DAILY_DEVICE_PATH]: menuItemIds.REPORT_DAILY_DEVICE,
+        [menuItemPath.REPORT_CAMPAIGN_PATH]: menuItemIds.REPORT_CAMPAIGN,
+        [menuItemPath.REPORT_CREATIVE_PATH]: menuItemIds.REPORT_CREATIVE,
+        [menuItemPath.REPORT_SUB_ID_PATH]: menuItemIds.REPORT_SUB_ID,
+        [menuItemPath.REPORT_CUSTOM_PATH]: menuItemIds.REPORT_CUSTOM,
+        [menuItemPath.PAYMENT_PATH]: menuItemIds.PAYMENTS,
+        [menuItemPath.INVITATION_URL_PATH]: menuItemIds.INVITATION_URL,
+        [menuItemPath.REFEREE_REPORT_PATH]: menuItemIds.REFEREE_REPORT,
+        [menuItemPath.REFERRER_CONVERSION_REPORT_PATH]: menuItemIds.REFERRER_CONVERSION_REPORT,
+        [menuItemPath.SUPPORT_PATH]: menuItemIds.SUPPORT,
+        [menuItemPath.FAQ_PATH]: menuItemIds.FAQ,
+        [menuItemPath.ABOUT_US_PATH]: menuItemIds.ABOUT_US,
+    };
 
     protected readonly AccountTabPath = AccountTabPath;
 
     ngOnInit() {
         this.checkOnboardingStatus();
         this.initiateCustomNavigationExpansion();
-        localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
+        localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
         this.errorLogService.commitAvailableErrorLog();
         this.getListSite();
         this.endApplyCampaignTutorial();
@@ -94,28 +123,71 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         this.setReferralMenu();
         this.setSuperPointEnabled();
         this.setSmartLinkTagEnabled();
-        this.isSingleSignOn = this.localStorageService.getBooleanItem(localStorageName.isSingleSignOn);
+        this.isSingleSignOn = this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn );
         this.setInfluencePublisher();
         this.accountSettingsChecking();
+        this.currentPath = this.router.url;
+        this.router.events.subscribe( ( event ) => {
+            if ( event instanceof NavigationEnd ) {
+                this.removeActiveClass();
+                this.currentPath = event.url;
+                this.detectCurrentPath();
+            }
+        } );
+
+    }
+
+    ngAfterViewChecked() {
+        this.detectCurrentPath();
+    }
+
+    detectCurrentPath() {
+        if ( this.currentPath === menuItemPath.DASHBOARD_PATH ) {
+            this.addActiveClass( menuItemIds.DASHBOARD );
+        }
+        for ( const [itemPath, elementId] of Object.entries( this.pathToClassMap ) ) {
+            if ( this.currentPath.includes( itemPath ) ) {
+                this.addActiveClass( elementId );
+            }
+        }
+    }
+
+    removeActiveClass() {
+        const menuItems = document.querySelectorAll( '.parent-link' );
+        const subMenuItems = document.querySelectorAll( '.sub-link' );
+        menuItems.forEach( ( item ) => {
+            item.classList.remove( 'active' );
+        } );
+        subMenuItems.forEach( ( item ) => {
+            item.classList.remove( 'active' );
+        } );
+    }
+
+    addActiveClass( id: string ) {
+        this.removeActiveClass();
+        const menuItem = document.getElementById( id );
+        if ( menuItem ) {
+            menuItem.classList.add( 'active' );
+        }
     }
 
     accountSettingsChecking() {
-        this.publisherAccountService.accountSettingsChecking().subscribe({
-            next: (response: any) => {
-                this.bankAccountService.setBankAccountIsRequired(!response.isBankAccountValid);
+        this.publisherAccountService.accountSettingsChecking().subscribe( {
+            next: ( response: any ) => {
+                this.bankAccountService.setBankAccountIsRequired( !response.isBankAccountValid );
                 this.bankAccountService.bankAccountIsRequired$.subscribe(
                     isRequiredItems => this.bankAccountIsRequired = isRequiredItems
                 );
             }
-        });
+        } );
     }
 
     getListSite() {
         this.siteService.listSites().subscribe(
-            (sites: Site[]) => {
-                this.siteService.setSites(sites);
-                this.siteService.sitesIsEmpty$.subscribe(isEmpty => this.sitesIsEmpty = isEmpty);
-                this.siteService.currentSites.subscribe(sites => this.sites = sites);
+            ( sites: Site[] ) => {
+                this.siteService.setSites( sites );
+                this.siteService.sitesIsEmpty$.subscribe( isEmpty => this.sitesIsEmpty = isEmpty );
+                this.siteService.currentSites.subscribe( sites => this.sites = sites );
                 this.detectCurrentSite();
                 this.isLoading = false;
             },
@@ -127,24 +199,24 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     setCurrentSite() {
-        if (this.sites != null) {
-            this.sites.forEach(site => {
-                if (site.status === siteStatus.approved) {
-                    this.siteService.setCurrentSiteId(site.id);
+        if ( this.sites != null ) {
+            this.sites.forEach( site => {
+                if ( site.status === siteStatus.approved ) {
+                    this.siteService.setCurrentSiteId( site.id );
                     this.hasApprovedSite = true;
                     this.isLoading = false;
                 }
-            });
+            } );
         }
     }
 
     signOut() {
-        this.router.navigate(['/sign-in']);
+        this.router.navigate( ['/sign-in'] );
     }
 
-    toggle(event) {
-        if (!event.target.hasAttribute('data-toggle') &&
-            !event.target.parentNode.hasAttribute('data-toggle')) {
+    toggle( event ) {
+        if ( !event.target.hasAttribute( 'data-toggle' ) &&
+            !event.target.parentNode.hasAttribute( 'data-toggle' ) ) {
             this.isNavigationExpanded = !this.isNavigationExpanded;
         }
         this.scrollDisable();
@@ -156,54 +228,54 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
     checkOnboardingStatus() {
         this.publisherAccountService.getOnboardingStatus().subscribe(
-            (currentOnboardingStatus) => {
-                if (currentOnboardingStatus == onboardingStatus.joinUs) {
-                    this.router.navigate(['/dashboard/welcome-messages/join-us']);
-                } else if (currentOnboardingStatus == onboardingStatus.exploreWithUs) {
-                    this.router.navigate(['/dashboard/welcome-messages/explore-with-us']);
+            ( currentOnboardingStatus ) => {
+                if ( currentOnboardingStatus == onboardingStatus.joinUs ) {
+                    this.router.navigate( ['/dashboard/welcome-messages/join-us'] );
+                } else if ( currentOnboardingStatus == onboardingStatus.exploreWithUs ) {
+                    this.router.navigate( ['/dashboard/welcome-messages/explore-with-us'] );
                 }
             }
         );
     }
 
     ngDoCheck() {
-        if (this.isTutorialActivated()) {
+        if ( this.isTutorialActivated() ) {
             this.doSwitchTutorial();
             document.body.style.overflow = 'hidden';
         }
     }
 
-    nextStepTutorial(event: {} = {}) {
+    nextStepTutorial( event: {} = {} ) {
         let step: string;
-        if (this.localStorageService.getBooleanItem('isGetAffiliateLinkTutorial')) {
+        if ( this.localStorageService.getBooleanItem( 'isGetAffiliateLinkTutorial' ) ) {
             step = this.tutorialStep[this.tutorialStep.tapAffiliated];
         } else {
             step = this.tutorialStep[this.tutorialStep.tapRecommended];
         }
-        this.goToStep(step, event);
-        if (this.isTutorialAvailable(step)) {
-            this.localStorageService.removeItem('isGetAffiliateLinkTutorial');
+        this.goToStep( step, event );
+        if ( this.isTutorialAvailable( step ) ) {
+            this.localStorageService.removeItem( 'isGetAffiliateLinkTutorial' );
         }
     }
 
     generateSuperLoginLinks() {
-        forkJoin([this.publisherAccountService.generateSingleSignOnKey(),
-            this.countryService.getPublisherCountryCode()]).subscribe(data => {
+        forkJoin( [this.publisherAccountService.generateSingleSignOnKey(),
+            this.countryService.getPublisherCountryCode()] ).subscribe( data => {
             const aes256Secret = data[0];
             this.publisherCountryCode = data[1].toLowerCase();
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
             this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${this.publisherCountryCode}`;
             this.shopBonusPageLink = this.getShopBonusPageLink() + `${aes256Secret}`;
-            this.setShopBonusEnabled(this.publisherCountryCode);
-        });
+            this.setShopBonusEnabled( this.publisherCountryCode );
+        } );
     }
 
     getSuperPointPageLink() {
         return env.superPointPageLink;
     }
 
-    setShopBonusEnabled(countryCode) {
+    setShopBonusEnabled( countryCode ) {
         this.isShopBonusEnabled = env.isShopBonusEnabled[countryCode.toLowerCase()];
     }
 
@@ -214,21 +286,21 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     setReferralMenu() {
         const defaultReferralCampaignId = 0;
         this.referralService.findReferralCampaignId().subscribe(
-            (referralCampaignId) => {
-                if (referralCampaignId != defaultReferralCampaignId) {
-                    this.setReferralMenuAndInvitationUrlStatus(referralCampaignId);
+            ( referralCampaignId ) => {
+                if ( referralCampaignId != defaultReferralCampaignId ) {
+                    this.setReferralMenuAndInvitationUrlStatus( referralCampaignId );
                 }
             }
         );
     }
 
-    setReferralMenuAndInvitationUrlStatus(campaignId) {
-        this.campaignService.findCampaignStatus(campaignId).subscribe(
-            (currentCampaignStatus) => {
-                if (currentCampaignStatus == campaignStatus.terminated) {
+    setReferralMenuAndInvitationUrlStatus( campaignId ) {
+        this.campaignService.findCampaignStatus( campaignId ).subscribe(
+            ( currentCampaignStatus ) => {
+                if ( currentCampaignStatus == campaignStatus.terminated ) {
                     this.isReferralMenuEnabled = false;
                     this.isReferralUrlEnabled = false;
-                } else if (currentCampaignStatus == campaignStatus.running) {
+                } else if ( currentCampaignStatus == campaignStatus.running ) {
                     this.isReferralMenuEnabled = true;
                     this.isReferralUrlEnabled = true;
                 } else {
@@ -241,7 +313,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
     setSuperPointEnabled() {
         this.countryService.isSuperPointEnabled().subscribe(
-            (isSuperPointEnabled: boolean) => {
+            ( isSuperPointEnabled: boolean ) => {
                 this.isSuperPointEnabled = isSuperPointEnabled;
             }
         );
@@ -249,7 +321,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
     setSmartLinkTagEnabled() {
         this.publisherAccountService.getIsSmartLinkTagIsEnabled().subscribe(
-            (isSmartLinkTagEnabled: boolean) => {
+            ( isSmartLinkTagEnabled: boolean ) => {
                 this.isSmartLinkTagMenuEnabled = isSmartLinkTagEnabled;
             }
         )
@@ -261,9 +333,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             publisherAccount => {
                 this.isLoading = false;
                 const accountType: string = publisherAccount.accountType;
-                this.publisherAccountService.setPublisherAccount(publisherAccount);
+                this.publisherAccountService.setPublisherAccount( publisherAccount );
                 this.isInfluencerPublisher = (accountTypes.INFLUENCER == accountTypes[accountType]);
-                if (this.isInfluencerPublisher) {
+                if ( this.isInfluencerPublisher ) {
                     this.influencerDashboardUrl = this.generateInfluencerLinkUrl();
                 }
             },
@@ -283,29 +355,30 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     generateToken(): string {
-        const userUid = this.localStorageService.getStringItem(localStorageName.userUid) || "";
-        const secretKey = this.localStorageService.getStringItem(localStorageName.secretKey) || "";
+        const userUid = this.localStorageService.getStringItem( localStorageName.userUid ) || "";
+        const secretKey = this.localStorageService.getStringItem( localStorageName.secretKey ) || "";
         const isUserSingleSignIn = true;
-        return encodeURIComponent(this.cryptoService.encryptAES256(
+        return encodeURIComponent( this.cryptoService.encryptAES256(
             `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}:${isUserSingleSignIn}`,
             this.aes256SingleSignOnKey,
-            this.aes256SingleSignOnIV));
+            this.aes256SingleSignOnIV ) );
     }
 
-    @HostListener('document:click', ['$event'])
-    onClick(event: PointerEvent) {
-        if (this.isNavigationExpanded && event.target["classList"].contains('show')) {
+    @HostListener( 'document:click', ['$event'] )
+    onClick( event: PointerEvent ) {
+        if ( this.isNavigationExpanded && event.target["classList"].contains( 'show' ) ) {
             this.isNavigationExpanded = false;
         }
-        if (this.isNavigationExpanded && window.innerWidth <= 768) {
+        if ( this.isNavigationExpanded && window.innerWidth <= 768 ) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = '';
         }
     }
-    @HostListener('window:resize', ['$event'])
-    onResize(event) {
-        if (window.innerWidth > 768) {
+
+    @HostListener( 'window:resize', ['$event'] )
+    onResize( event ) {
+        if ( window.innerWidth > 768 ) {
             this.isNavigationExpanded = false;
             document.body.style.overflow = '';
         }
@@ -313,7 +386,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
 
     private detectCurrentSite() {
-        if (this.siteService.getCurrentSiteId()) {
+        if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
         } else {
             this.setCurrentSite();
@@ -321,24 +394,24 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     handleToggleNavigation() {
-        if (this.isNavigationExpanded && this.isTutorialActivated()) {
+        if ( this.isNavigationExpanded && this.isTutorialActivated() ) {
             this.isNavigationExpanded = true;
         } else {
             this.isNavigationExpanded = !this.isNavigationExpanded;
         }
-        const asideElement = document.querySelector('.navigation-menu');
-        if (asideElement) {
-            if (this.isTutorialActivated()) {
-                asideElement.classList.remove('scrollable');
+        const asideElement = document.querySelector( '.navigation-menu' );
+        if ( asideElement ) {
+            if ( this.isTutorialActivated() ) {
+                asideElement.classList.remove( 'scrollable' );
             } else {
-                asideElement.classList.add('scrollable');
+                asideElement.classList.add( 'scrollable' );
             }
         }
-        this.goToStep(tutorialStep[tutorialStep.tapCampaigns]);
+        this.goToStep( tutorialStep[tutorialStep.tapCampaigns] );
     }
 
     private scrollDisable() {
-        if (this.isNavigationExpanded && window.innerWidth <= 768) {
+        if ( this.isNavigationExpanded && window.innerWidth <= 768 ) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = '';
