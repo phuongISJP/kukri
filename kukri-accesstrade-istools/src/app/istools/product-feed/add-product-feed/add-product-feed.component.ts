@@ -13,8 +13,9 @@ export class AddProductFeedComponent implements OnInit {
     productFeedList: ProductFeed[];
     fileNameForSelector: ItemGroup[] = [];
     selectedFileName = new ItemGroup();
-    productFeed = new ProductFeed('', '', '' , status.deactivate);
+    productFeed = new ProductFeed(0, '', '', '' , status.deactivate);
     campaignName: string;
+    isLoading = false;
 
     constructor(
         protected route: ActivatedRoute,
@@ -49,10 +50,13 @@ export class AddProductFeedComponent implements OnInit {
     }
 
     initFileNames() {
-        this.productFeedList.forEach(productFeed => {
-            this.fileNameForSelector.push(new ItemGroup(
-                productFeed.fileName, productFeed.fileName));
-        });
+        this.creativeService.getProductFeedFileNames(this.campaignId).subscribe(
+            (fileNames) => {
+                fileNames.forEach((fileName) => {
+                    this.fileNameForSelector.push(new ItemGroup(
+                        fileName, fileName));
+                })
+            });
     }
 
     onFileNameChanged(selectedFileName: ItemGroup, productFeed: ProductFeed) {
@@ -61,11 +65,13 @@ export class AddProductFeedComponent implements OnInit {
     }
 
     saveProductFeedDetails(productFeed: ProductFeed) {
+        this.isLoading = true;
         this.creativeService.insertProductFeed(this.campaignId, productFeed.name, productFeed.description, productFeed.fileName)
             .subscribe(() => {
                 productFeed.status = status.deactivate;
                 this.productFeedList.push(productFeed);
-                this.productFeed = new ProductFeed('', '', '', status.deactivate);
+                this.productFeed = new ProductFeed(0, '', '', '', status.deactivate);
+                this.isLoading = false;
             });
     }
 

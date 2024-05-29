@@ -8,8 +8,13 @@ export class MockApiService {
     postDataAndExtractResult(path: string, data: any): Observable<void> {
         return undefined;
     }
+
     getData( path: string ): Observable<any> {
         return of(path);
+    }
+
+    putDataAndGetResponseStatus( path: string, data: any ): Observable<any> {
+        return null;
     }
 }
 
@@ -50,7 +55,7 @@ describe('CreativeService Test', () => {
         });
     });
 
-	    it('Method getProductFeeds SHOULD return correct data WHEN called', () => {
+    it('Method getProductFeeds SHOULD return correct data WHEN called', () => {
         // given
         const campaignId = 1;
         const expected = getProductFeeds();
@@ -65,11 +70,36 @@ describe('CreativeService Test', () => {
         });
     });
 
+    it('Method updateProductFeed SHOULD update successfully WHEN called', () => {
+        // given
+        const productFeed = new ProductFeed(1, 'fashion', 'Nulla vitae dolor neque.', 'filename01update.csv', status.activate);
+        spyOn( mockApiService, 'putDataAndGetResponseStatus' ).and.returnValue(of( true ));
+
+        // when
+        underTest.updateProductFeed(productFeed);
+
+        // then
+        expect( mockApiService.putDataAndGetResponseStatus ).toHaveBeenCalledWith( '/v1/staff/creative/product-feed', {creativeId: 1, name: 'fashion', fileName: 'filename01update.csv', description : 'Nulla vitae dolor neque.'} );
+    });
+
+    it('Method getProductFeedFileNames SHOULD return product feed file names successfully WHEN called', () => {
+        // given
+        const campaignId = 1;
+        const fileNames = ['file1.csv', 'file2.csv'];
+        spyOn( mockApiService, 'getData' ).and.returnValue(of( fileNames ));
+
+        // when
+        underTest.getProductFeedFileNames(campaignId);
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/staff/creative/product-feed/files-name/1');
+    });
+
     function getProductFeeds(): ProductFeed[] {
         return [
-            new ProductFeed('fashion', 'Nulla vitae dolor neque.', 'filename01.csv', status.activate),
-            new ProductFeed('Hobbies', 'Suspendisse aliquam magna quis posuere scelerisque.', 'filename02.csv', status.activate),
-            new ProductFeed('Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate)
+            new ProductFeed(1, 'fashion', 'Nulla vitae dolor neque.', 'filename01.csv', status.activate),
+            new ProductFeed(2, 'Hobbies', 'Suspendisse aliquam magna quis posuere scelerisque.', 'filename02.csv', status.activate),
+            new ProductFeed(3, 'Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate)
         ];
     }
 

@@ -1,7 +1,8 @@
 export class ProductFeed {
     public isEnableEdit: boolean;
 
-    constructor(public name: string, public description: string, public fileName: string, public status: string) {
+    constructor( public creativeId: number, public name: string, public description: string, public fileName: string, public status: string) {
+        this.creativeId = creativeId;
         this.name = name;
         this.description = description;
         this.fileName = fileName;

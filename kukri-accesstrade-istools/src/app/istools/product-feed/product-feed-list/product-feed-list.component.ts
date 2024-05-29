@@ -34,6 +34,7 @@ export class ProductFeedListComponent implements OnInit {
     selectedFileName = new ItemGroup();
     editProductFeedForm: FormGroup;
     campaignName: string;
+    isLoading = false;
 
     protected readonly status = status;
 
@@ -65,10 +66,13 @@ export class ProductFeedListComponent implements OnInit {
     }
 
     initFileNames() {
-        this.productFeedList.forEach(productFeed => {
-            this.fileNameForSelector.push(new ItemGroup(
-                productFeed.fileName, productFeed.fileName));
-        });
+        this.creativeService.getProductFeedFileNames(this.campaignId).subscribe(
+            (fileNames) => {
+                fileNames.forEach((fileName) => {
+                    this.fileNameForSelector.push(new ItemGroup(
+                        fileName, fileName));
+                })
+            });
     }
 
     initEditForm() {
@@ -85,10 +89,13 @@ export class ProductFeedListComponent implements OnInit {
     }
 
     saveProductFeedDetails(i: number) {
-        this.productFeedList[i].fileName = this.selectedFileName.name;
         this.productFeedList[i].isEnableEdit = !this.productFeedList[i].isEnableEdit;
         this.removeHiddenClass(i);
-
+        this.isLoading = true;
+        this.creativeService.updateProductFeed(this.productFeedList[i]).subscribe(
+            () => {
+                this.isLoading = false;
+            }, error => {this.isLoading = false;});
     }
 
     removeHiddenClass(i: number) {

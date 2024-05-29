@@ -51,6 +51,17 @@ export class CreativeService {
     }
 
     /**
+     * Updates a product feed.
+     *
+     * @param {ProductFeed} productFeed
+     *          the given product feed details
+     * @return void
+     */
+    updateProductFeed(productFeed: ProductFeed): Observable<void> {
+        return this.apiService.putDataAndGetResponseStatus(`/v1/staff/creative/product-feed`, { creativeId: productFeed.creativeId, name: productFeed.name, description: productFeed.description, fileName: productFeed.fileName });
+    }
+
+    /**
      * Gets the product feed from Gurkha API.
      * @param {number} campaignId
      *          the ID of the given campaign
@@ -58,5 +69,15 @@ export class CreativeService {
      */
     getProductFeeds(campaignId: number): Observable<ProductFeed[]> {
         return this.apiService.getData(`/v1/staff/creative/product-feed/${campaignId}`);
+    }
+
+    /**
+     * Gets the product feed from Gurkha API.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @returns {Observable<ProductFeed[]>}
+     */
+    getProductFeedFileNames(campaignId: number): Observable<string[]> {
+        return this.apiService.getData(`/v1/staff/creative/product-feed/files-name/${campaignId}`);
     }
 }
