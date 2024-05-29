@@ -1,19 +1,23 @@
 import { Component } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import {
+    CategoryService,
+    CountryService,
     hasCategoryChildren,
-    siteCategoryLimit,
-    siteTypes,
+    hasLeadGenerationChildren,
     hasSiteTypeChildren,
-    facebookUrl,
-    traffics,
     hasTrafficChildren,
+    Item,
+    ItemGroup,
     leadGenerations,
-    hasLeadGenerationChildren, PropertyTabs, PropertyTabIndexes, PropertyTabPaths
-} from '../../../../shared/constants';
-import { ItemGroup, Item, Site } from '../../../../shared/models';
-import { SiteService, CategoryService, CountryService } from '../../../../shared/services';
+    PropertyTabPaths,
+    Site,
+    siteCategoryLimit,
+    SiteService,
+    siteTypes,
+    traffics
+} from '../../../../shared';
 
 @Component( {
     templateUrl: 'update-site.component.html'

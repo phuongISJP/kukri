@@ -1,12 +1,15 @@
-import {Component, OnInit} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
-  siteStatus,
   defaultPopupActionsButtonName,
-  localStorageName, PropertyStatus, PropertyTabs, PropertyTabIndexes, PropertyTabPaths
-
-} from "../../../../shared";
-import { Site, PopupConfiguration } from "../../../../shared/models";
-import { SiteService, LocalizationService } from '../../../../shared/services';
+  LocalizationService,
+  localStorageName,
+  PopupConfiguration,
+  PropertyStatus,
+  PropertyTabPaths,
+  Site,
+  SiteService,
+  siteStatus
+} from '../../../../shared';
 import { TranslateService } from '@ngx-translate/core';
 
 const localizationStringDeleteSite = 'Delete site {}';

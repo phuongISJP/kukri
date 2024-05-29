@@ -21,7 +21,6 @@ import {removeError, setControlError} from '../../../../shared/assets/scripts/cu
 import REQUIRED_ERROR_MESSAGE = ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE;
 import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
 import PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = ADDITIONAL_SUB_ID.PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE;
-import {MatTabChangeEvent} from "@angular/material/tabs";
 
 @Component( {
     templateUrl: 'update-postback.component.html',

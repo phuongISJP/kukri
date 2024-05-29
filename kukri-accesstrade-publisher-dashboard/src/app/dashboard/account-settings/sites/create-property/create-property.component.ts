@@ -1,26 +1,31 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import {
+    AccountTabPath,
+    CategoryService,
+    CountryService,
     hasCategoryChildren,
+    hasLeadGenerationChildren,
     hasSiteTypeChildren,
+    hasTrafficChildren,
+    Item,
+    ItemGroup,
+    leadGenerations,
+    PropertyTabPaths,
+    Site,
     siteCategoryLimit,
+    SiteService,
     siteTypes,
     traffics,
-    hasTrafficChildren,
-    leadGenerations,
-    hasLeadGenerationChildren,
-    PropertyTabPaths, AccountSettingsTabs, AccountTabPath,
-} from '../../../../shared/constants';
-import { Item, ItemGroup, Site } from '../../../../shared/models';
-import { CategoryService, CountryService, SiteService } from '../../../../shared/services';
+} from '../../../../shared';
 
 @Component( {
     templateUrl: 'create-property.component.html',
     styleUrls: ['../../account-settings.component.scss', 'create-property.component.scss']
 })
 
-export class CreatePropertyComponent {
+export class CreatePropertyComponent implements OnInit {
 
     constructor(
         private router: Router,
