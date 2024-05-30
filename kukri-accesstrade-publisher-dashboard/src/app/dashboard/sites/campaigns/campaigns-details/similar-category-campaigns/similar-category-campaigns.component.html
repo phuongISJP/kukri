@@ -1,5 +1,5 @@
 <div *ngIf="!isLoading && isShowsimilarCategoryCampaigns"
-     class="panel">
+     class="similar-category-campaigns-wrapper">
     <div *ngIf="!isLoading && isShowsimilarCategoryCampaigns" class="display-flex">
         <div class="more-in-label text-font-normal">
             <p>{{ "more_in_category" | translate:{ category_name: similarCategory } }}</p>
@@ -9,7 +9,7 @@
         <div class="campaign-card"
              *ngFor="let campaign of similarCategoryCampaigns">
             <div class="similar-campaign-campaign-header">
-                <div class="col-md-4 col-sm-4 campaign-logo vertical-line ">
+                <div class="col-md-4 campaign-logo vertical-line ">
                         <a href="javascript:;" class="campaign-image"
                            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
                            queryParamsHandling="preserve"
@@ -17,7 +17,7 @@
                                 src="{{campaign.imageUrl || noImagePath}}">
                         </a>
                 </div>
-                <div class="col-md-8 col-sm-8 ">
+                <div class="col-md-8 campaign-name-group">
                     <div class="text-font-normal campaign-name">
                             <a class="campaign-name-color" href="javascript:;"
                                [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
@@ -38,17 +38,14 @@
             </div>
         </div>
     </div>
-    <div *ngIf="!isShowSeeAll" class="see-all-group d-flex justify-content-end">
-        <div class="text-font-normal see-all-label">
-            <a href="javascript:;"
+    <div *ngIf="!isShowSeeAll" class="see-all-group ">
+            <a href="javascript:;"  class="d-flex justify-content-end align-items-center"
                [routerLink]="['/dashboard/sites/campaigns/listing/available']"
                [queryParams]="{categories: similarCategoryValue}"
                queryParamsHandling="merge" target="_blank">
-                {{ "See all" | translate }}</a>
-        </div>
-        <div class="right-arrow-icon">
-            <i class="fa fa-arrow-right"></i>
-        </div>
+                {{ "See all" | translate }}
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
     </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>

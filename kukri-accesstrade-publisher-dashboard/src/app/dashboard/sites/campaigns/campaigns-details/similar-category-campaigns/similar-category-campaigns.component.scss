@@ -1,3 +1,18 @@
+.similar-category-campaigns-wrapper {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+    .see-all-group {
+        padding: 8px;
+        a {
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+        .material-symbols-outlined {
+            font-size: 16px;
+        }
+    }
+}
 .pd0 {
     padding: 0px;
 }
@@ -93,21 +108,27 @@
     line-height: 20px;
 }
 
-.campaign-name {
-    height: 40px;
-    left: 0px;
-    top: 0px;
-    font-size: 16px;
-    line-height: 19px;
-    flex: none;
-    align-self: stretch;
-    flex-grow: 0;
-    margin: 16px 16px 16px 0px;
-    word-break: break-all;
-    overflow: hidden;
-    font-weight: 700;
-    color: #464646
+.campaign-name-group {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 4px;
+    .campaign-name {
+        font-size: 16px;
+        line-height: 19px;
+        align-self: stretch;
+        margin: 16px 16px 0 0;
+        word-break: break-all;
+        overflow: hidden;
+        font-weight: 700;
+        color: #464646;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        text-overflow: ellipsis;
+        -webkit-box-orient: vertical;
+    }
 }
+
 
 .campaign-image img {
     border: 1px solid #E7E7E7;
@@ -115,9 +136,9 @@
 }
 
 .reward-details-label {
-    height: 20px;
-    font-size: 12px;
-    margin: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    color:#464646;
 }
 
 .reward-value {
