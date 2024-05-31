@@ -46,3 +46,10 @@
 .table thead th > .th > .icon-down {
   bottom: -8px;
 }
+
+.google-visualization-table-td.google-visualization-table-type-date {
+    text-align: left!important;
+    }
+.google-visualization-table-table td {
+       padding: 2px .35em !important;
+     }
