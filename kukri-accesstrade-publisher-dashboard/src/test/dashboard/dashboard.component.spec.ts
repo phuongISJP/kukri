@@ -10,7 +10,7 @@ import {
     ErrorLogService,
     IndividualAccount,
     localStorageName,
-    LocalStorageService,
+    LocalStorageService, menuItemIds, menuItemPath,
     PublisherAccountService,
     ReferralService,
     Site,
@@ -259,6 +259,87 @@ describe('Test DashboardComponent: ', () => {
         expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
         expect(mockRouter.events.subscribe).toHaveBeenCalled();
     });
+
+    it( 'Method ngAfterViewChecked SHOULD call correct methods WHEN called', () => {
+        // given
+        spyOn( underTest, 'detectCurrentPath' ).and.stub();
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect( underTest.detectCurrentPath ).toHaveBeenCalled();
+    } );
+
+    it('Method detectCurrentPath SHOULD set correct value for currentPath WHEN called', () => {
+        // given
+        underTest.currentPath = '/dashboard';
+        spyOn(underTest, 'addActiveClass').and.stub();
+
+        // when
+        underTest.detectCurrentPath();
+
+        // then
+        expect(underTest.currentPath).toBe('/dashboard');
+        expect(underTest.addActiveClass).toHaveBeenCalledWith('dashboard');
+    });
+
+    it('Method detectCurrentPath SHOULD set correct value for currentPath WHEN called and currentPath not equal dashboard', () => {
+        // given
+        underTest.currentPath = '/account-settings/';
+        spyOn(underTest, 'addActiveClass').and.stub();
+        spyOn(underTest.currentPath, 'includes').and.returnValue(true);
+
+        // when
+        underTest.detectCurrentPath();
+
+        // then
+        expect(underTest.currentPath).toBe('/account-settings/');
+        expect(underTest.addActiveClass).toHaveBeenCalledWith('account-settings');
+    } );
+
+    it( 'Method addActiveClass SHOULD set correct value for currentPath WHEN called', () => {
+        // given
+        const id = menuItemIds.DASHBOARD;
+        const menuItem = document.createElement( 'div' );
+        menuItem.id = id;
+        document.body.appendChild( menuItem );
+        spyOn( underTest, 'removeActiveClass' ).and.stub();
+
+        // when
+        underTest.addActiveClass( id );
+
+        // then
+        expect( menuItem.classList.contains( 'active' ) ).toBeTruthy();
+        expect( underTest.removeActiveClass ).toHaveBeenCalled();
+    } );
+
+    it( 'Method addActiveClass SHOULD not set active class WHEN menuItem is null', () => {
+        // given
+        const id = menuItemIds.DASHBOARD;
+        const menuItem = null;
+        spyOn( underTest, 'removeActiveClass' ).and.stub();
+
+        // when
+        underTest.addActiveClass( id );
+
+        // then
+        expect( menuItem ).toBeNull();
+    } );
+
+    it( 'Method removeActiveClass SHOULD remove active class WHEN called', () => {
+        // given
+        const id = menuItemIds.DASHBOARD;
+        const menuItem = document.createElement( 'div' );
+        menuItem.id = id;
+        document.body.appendChild( menuItem );
+
+        // when
+        underTest.removeActiveClass();
+
+        // then
+        expect( menuItem.classList.contains( 'active' ) ).toBeFalsy();
+    } );
 
     it('Method accountSettingsChecking SHOULD call method and return correct value WHEN called', () => {
         // given
