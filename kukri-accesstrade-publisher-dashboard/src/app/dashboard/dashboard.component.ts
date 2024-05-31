@@ -48,7 +48,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         private errorLogService: ErrorLogService,
         private publisherAccountService: PublisherAccountService,
         private router: Router,
-        private route: ActivatedRoute,
         protected localStorageService: LocalStorageService,
         private referralService: ReferralService,
         private campaignService: CampaignService,

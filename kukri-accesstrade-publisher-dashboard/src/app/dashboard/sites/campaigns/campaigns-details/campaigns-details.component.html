@@ -3,7 +3,7 @@
     <app-campaigns-search [tab]="originTab" [campaignSearchCondition]="campaignSearchCondition" (isExpanded)="activeCampaignSearch($event)"></app-campaigns-search>
   </div>
   <div *ngIf="!isCreativeVisible && originTab" class="visible-xs">
-    <div class="back-to-block display-flex">
+    <div class="back-to-block display-flex border-radius-10">
       <div class="left-arrow-icon">
         <i href="javascript:;"
           [routerLink]="['/dashboard/sites/campaigns/listing', originTab.toLowerCase()]"
@@ -16,7 +16,7 @@
   </div>
 </div>
 
-<div *ngIf="!isLoading && !isFailed" class="col-md-12 campaign-details">
+<div *ngIf="!isLoading && !isFailed" class="campaign-details">
   <div *ngIf="!isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10">
     <div class="campaign-header campaign-header-height {{heightForTwoUrls}} border-radius-10">
       <div class="campaign-logo">

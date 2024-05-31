@@ -38,7 +38,7 @@ export class BasePropertyComponent implements OnInit {
         this.getSiteDetails();
         this.route.url.subscribe({
             next: (url) => {
-                this.setCurrentTab(currentUrl);
+                this.setCurrentTab(this.router.url);
             }
         });
         this.siteService.siteDetails$.subscribe({

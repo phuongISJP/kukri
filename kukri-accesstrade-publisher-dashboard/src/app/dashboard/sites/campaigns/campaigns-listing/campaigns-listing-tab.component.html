@@ -1,4 +1,4 @@
-<div class="col-md-12  panel-campaign-tab">
+<div class="panel-campaign-tab">
     <div class="panel pd10 h60px remove-border-radius-top" *ngIf="!isLoading">
         <div *ngIf="countSelectedCampaign == '0'" class="pd5">{{campaignTabDescription| translate}}</div>
         <div *ngIf="countSelectedCampaign > 0">
@@ -110,7 +110,7 @@
     </div>
 </div>
 <div *ngIf="!hasMultipleCampaignGroup">
-    <div class="col-xs-12 mt10 control-label">
+    <div class="mt10 control-label">
         <div *ngFor="let campaign of campaigns; let first = first">
             <div class="col-md-2 col-xs-6 campaign-card">
                 <div class="campaign-block bg-white">

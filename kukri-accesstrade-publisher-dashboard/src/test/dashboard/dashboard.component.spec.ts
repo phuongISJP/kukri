@@ -3,8 +3,6 @@ import {Router} from '@angular/router';
 import {Observable} from 'rxjs/Observable';
 import {DashboardComponent} from '../../app/dashboard/dashboard.component';
 import {
-    AuthService,
-    BankAccount,
     BankAccountService,
     CampaignService,
     CountryService,
@@ -18,10 +16,7 @@ import {
     Site,
     SiteService, tutorialStep
 } from '../../app';
-import {BehaviorSubject, of} from 'rxjs';
-
-class MockAuthService {
-}
+import { BehaviorSubject, of, Subject } from 'rxjs';
 
 class MockLocalStorageService {
     getStringItem(key: string): string | null {
@@ -43,9 +38,6 @@ class MockSiteService {
     }
 
     setCurrentSiteId() {
-    }
-
-    setSites() {
     }
 }
 
@@ -110,27 +102,16 @@ class MockBankAccountService {
     bankAccountIsRequired: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
     bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
 
-    getBankAccount() {
-    };
-
-    setBankAccount() {
-    };
-
     setBankAccountIsRequired(isRequired: boolean) {
-        return null;
-    };
-
-    checkBankAccountIsRequired(bankAccount: BankAccount) {
         return null;
     };
 }
 
 describe('Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
-    const mockAuthService: MockAuthService = new MockAuthService();
     const mockSiteService: MockSiteService = new MockSiteService();
     const mockErrorLogService: MockErrorLogService = new MockErrorLogService();
-    let mockRouter: { navigate: any; };
+    let mockRouter: { navigate: any; events: any };
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockReferralService: MockReferralService = new MockReferralService();
@@ -142,11 +123,11 @@ describe('Test DashboardComponent: ', () => {
     beforeEach(() => {
         mockRouter = {
             navigate: jasmine.createSpy('navigate'),
+            events: Observable.of(null)
         };
 
         TestBed.configureTestingModule({
             providers: [
-                {provide: AuthService, useValue: mockAuthService},
                 {provide: SiteService, useValue: mockSiteService},
                 {provide: ErrorLogService, useValue: mockErrorLogService},
                 {provide: PublisherAccountService, useValue: mockPublisherAccountService},
@@ -164,7 +145,6 @@ describe('Test DashboardComponent: ', () => {
     beforeEach(
         inject([
                 SiteService,
-                AuthService,
                 ErrorLogService,
                 PublisherAccountService,
                 Router,
@@ -177,7 +157,6 @@ describe('Test DashboardComponent: ', () => {
             ],
             (
                 siteService: SiteService,
-                authService: AuthService,
                 errorLogService: ErrorLogService,
                 publisherAccountService: PublisherAccountService,
                 router: Router,
@@ -190,7 +169,6 @@ describe('Test DashboardComponent: ', () => {
             ) => {
                 underTest = new DashboardComponent(
                     siteService,
-                    authService,
                     errorLogService,
                     publisherAccountService,
                     router,
@@ -218,6 +196,10 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'getListSite').and.stub();
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(isSingleSignOn);
         spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingsChecking));
+        spyOn(mockRouter.events, 'subscribe').and.callFake((callback) => {
+            callback();
+            return of(null);
+        });
 
         // when
         underTest.ngOnInit();
@@ -235,6 +217,7 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.getListSite).toHaveBeenCalled();
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
         expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
+        expect(mockRouter.events.subscribe).toHaveBeenCalled();
     });
 
     it('Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -253,6 +236,10 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'getListSite').and.stub();
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(isSingleSignOn);
         spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingsChecking));
+        spyOn(mockRouter.events, 'subscribe').and.callFake((callback) => {
+            callback();
+            return of(null);
+        });
 
         // when
         underTest.ngOnInit();
@@ -270,6 +257,7 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.getListSite).toHaveBeenCalled();
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
         expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
+        expect(mockRouter.events.subscribe).toHaveBeenCalled();
     });
 
     it('Method accountSettingsChecking SHOULD call method and return correct value WHEN called', () => {

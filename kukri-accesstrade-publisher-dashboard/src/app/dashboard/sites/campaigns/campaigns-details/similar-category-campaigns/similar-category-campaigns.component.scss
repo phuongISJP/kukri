@@ -66,40 +66,24 @@
 .similar-campaign-campaign-header {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
-    padding: 0px;
-    height: 108px;
-    left: 0px;
-    top: 0px;
-    border-radius: 2px;
-    flex: none;
-    align-self: stretch;
-    flex-grow: 0;
-    margin-top: 10px;
+    align-items: center;
+    gap: 16px;
 }
 
 .campaign-logo {
-    height: 76px;
-    left: 0px;
-    top: 0px;
-    flex: none;
-    flex-grow: 0;
-    padding: 16px;
+    height: 60px;
+    width: 104px;
+    padding: 4px;
+    border: 1px solid #E7E7E7;
+    border-radius: 6px;
 }
 
 .campaign-logo img {
-    max-width: 100%;
-    max-height: 100%;
-    width: 120px;
-    height: 76px;
+    width: 100px;
+    height: auto;
     object-fit: contain;
+    aspect-ratio: 2/1;
 }
-
-.vertical-line {
-    height: 108px;
-    border-right: 1px solid #F7F7F7;
-}
-
 
 .text-font-normal {
     font-weight: normal;
@@ -111,13 +95,12 @@
 .campaign-name-group {
     display: flex;
     flex-direction: column;
-    padding: 16px;
     gap: 4px;
+    padding-left: 0;
     .campaign-name {
         font-size: 16px;
         line-height: 19px;
         align-self: stretch;
-        margin: 16px 16px 0 0;
         word-break: break-all;
         overflow: hidden;
         font-weight: 700;
@@ -129,12 +112,6 @@
     }
 }
 
-
-.campaign-image img {
-    border: 1px solid #E7E7E7;
-    border-radius: 6px;
-}
-
 .reward-details-label {
     font-size: 14px;
     line-height: 20px;
@@ -144,14 +121,15 @@
 .reward-value {
     height: 20px;
     margin-left: 4px;
-    color: #4CAF50;
+    color: #1AAA55;
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 400;
 }
 
 .similar-category-campaigns {
     display: flex;
     flex-direction: column;
+    padding: 16px;
 }
 
 .campaign-name-color {
@@ -171,15 +149,9 @@
     max-width: 210px;
 }
 
-.campaign-card {
-    padding: 5px;
-    position: relative;
-}
-
-
 @media screen and (max-width: 768px) {
     .similar-category-campaign-list {
-        padding: 20px 10px 0 10px;
+        padding: 0;
         margin-left: -10px;
         margin-right: -10px;
     }

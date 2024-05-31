@@ -95,11 +95,6 @@
     align-items: flex-start;
 }
 
-.campaign-details {
-    padding-left: 10px;
-    padding-right: 10px;
-}
-
 .similar-category-campaign-list {
     padding: 20px 0px 0px 10px;
 }
@@ -275,7 +270,7 @@
     }
 
     .similar-category-campaign-list {
-        padding: 20px 10px 0 10px;
+        padding: 0 10px 0 10px;
         margin-left: -10px;
         margin-right: -10px;
         display: block;
