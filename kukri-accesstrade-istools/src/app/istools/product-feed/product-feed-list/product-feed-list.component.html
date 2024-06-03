@@ -35,7 +35,7 @@
                                             <td class="col-md-3 table-contents">{{productFeed.fileName}}</td>
                                             <td class="col-md-3 table-contents btn-action">
                                                 <button type="button" class="btn btn-success" (click)="edit(idx)">{{"Edit" | translate}}</button>
-                                                <button type="button" class="btn btn-success ml10" [ngClass]="productFeed.status === status.activate? 'btn-success':'btn-danger'" (click)="onChangeStatus(productFeed)">{{ productFeed.status | translate}}</button>
+                                                <button type="button" class="btn btn-success ml10" [ngClass]="productFeed.status === status.activate? 'btn-danger':'btn-success'" (click)="onChangeStatus(productFeed)">{{ productFeed.status === status.activate? 'Deactivate' : 'Activate' | translate}}</button>
                                             </td>
                                         </ng-container>
                                         <ng-container *ngIf="productFeed.isEnableEdit">
@@ -64,3 +64,4 @@
         </div>
     </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

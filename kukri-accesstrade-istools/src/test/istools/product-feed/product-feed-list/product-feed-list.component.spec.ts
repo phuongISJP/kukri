@@ -17,6 +17,18 @@ class MockCreativeService {
     getProductFeeds(campaignId: number): Observable<ProductFeed[]> {
         return null;
     }
+
+    updateProductFeed(productFeed: ProductFeed): Observable<any> {
+        return null;
+    }
+
+    getProductFeedFileNames(campaignId: number): Observable<string[]> {
+        return null;
+    }
+
+    updateCreativeStatus(creativeIds: number[], campaignId: number, creativeStatus: string): Observable<string[]> {
+        return null;
+    }
 }
 
 class MockCampaignService {
@@ -81,7 +93,7 @@ describe('ProductFeedListComponent Test', () => {
     it('Method onFileNameChanged SHOULD set correct values WHEN called', () => {
         // given
         const selectedFileName = new ItemGroup('filenameB.csv');
-        const productFeed = new ProductFeed('product', '', 'filenameA.csv', status.deactivate);
+        const productFeed = new ProductFeed(12, 'product', '', 'filenameA.csv', status.deactivate);
 
         // when
         underTest.onFileNameChanged(selectedFileName, productFeed);
@@ -93,30 +105,33 @@ describe('ProductFeedListComponent Test', () => {
 
     it('Method saveProductFeedDetails SHOULD set correct values WHEN called', () => {
         // given
-        const selectedFileName = 'fileNameABC.csv';
-        underTest.selectedFileName = new ItemGroup(selectedFileName);
         underTest.productFeedList = getProductFeeds();
         underTest.productFeedList[2].isEnableEdit = true;
         spyOn(underTest, 'removeHiddenClass').and.stub();
+        spyOn(mockCreativeService, 'updateProductFeed').and.returnValue(of( true ) );
 
         // when
         underTest.saveProductFeedDetails(2);
 
         // then
-        expect(underTest.productFeedList[2].fileName).toBe(selectedFileName);
+        expect(underTest.isLoading).toBeFalsy();
         expect(underTest.productFeedList[2].isEnableEdit).toBeFalsy();
         expect(underTest.removeHiddenClass).toHaveBeenCalled();
+        expect(mockCreativeService.updateProductFeed).toHaveBeenCalled();
     });
 
     it('Method onChangeStatus SHOULD change status WHEN called', () => {
         // given
-        const productFeed = new ProductFeed('abc', '', 'filename.csv', status.deactivate);
+        const productFeed = new ProductFeed(12, 'abc', '', 'filename.csv', status.deactivate);
+        spyOn(mockCreativeService, 'updateCreativeStatus').and.returnValue(of( true ) );
 
         // when
         underTest.onChangeStatus(productFeed);
 
         // then
         expect(productFeed.status).toBe(status.activate);
+        expect(underTest.isLoading).toBeFalsy();
+        expect(mockCreativeService.updateCreativeStatus).toHaveBeenCalled();
     });
 
     it('Method undoProductFeed SHOULD undo data correctly WHEN called', () => {
@@ -168,19 +183,22 @@ describe('ProductFeedListComponent Test', () => {
 
     it('Method loadProductFeedList SHOULD set correct values WHEN the product feed is found', () => {
         // given
-        spyOn(mockCreativeService, 'getProductFeeds').and.returnValue(of(getProductFeeds()));
-
+        const productFeeds = getProductFeeds();
+        spyOn(mockCreativeService, 'getProductFeeds').and.returnValue(of(productFeeds));
+        spyOn(underTest, 'initFileNames').and.stub();
+    
         // when
         underTest.loadProductFeedList();
 
         // then
-        expect(underTest.productFeedList.length).toBe(5);
-        expect(underTest.fileNameForSelector.length).toBe( 5);
+        expect(underTest.productFeedList).toEqual(productFeeds);
+        expect(mockCreativeService.getProductFeeds).toHaveBeenCalled();
     });
 
     it('Method loadProductFeedList SHOULD set correct values WHEN the product feed is not found', () => {
         // given
         spyOn(mockCreativeService, 'getProductFeeds').and.returnValue(of( []));
+        spyOn(underTest, 'initFileNames').and.stub();
 
         // when
         underTest.loadProductFeedList();
@@ -188,6 +206,19 @@ describe('ProductFeedListComponent Test', () => {
         // then
         expect(underTest.productFeedList).toEqual([]);
         expect(underTest.fileNameForSelector).toEqual( []);
+    });
+
+    it('Method initFileNames SHOULD set correct values WHEN called', () => {
+        // given
+        const fileNames = ['file1.csv', 'file2.csv'];
+        const expectedFileNamesSelector = [new ItemGroup('file1.csv', 'file1.csv'), new ItemGroup('file2.csv', 'file2.csv')];
+        spyOn(mockCreativeService, 'getProductFeedFileNames').and.returnValue(of( fileNames));
+
+        // when
+        underTest.initFileNames();
+
+        // then
+        expect(underTest.fileNameForSelector).toEqual(expectedFileNamesSelector);
     });
 
     it('Method loadCampaignName SHOULD set correct values WHEN the campaign not found', () => {
@@ -215,11 +246,11 @@ describe('ProductFeedListComponent Test', () => {
 
     function getProductFeeds(): ProductFeed[] {
         return [
-            new ProductFeed('fashion', 'Nulla vitae dolor neque.', 'filename01.csv', status.activate),
-            new ProductFeed('Hobbies', 'Suspendisse aliquam magna quis posuere scelerisque.', 'filename02.csv', status.activate),
-            new ProductFeed('Gadget', 'Donec eu mollis ex. Aliquam ante velit, consectetur eget odio ac', 'filename03.csv', status.activate),
-            new ProductFeed('Beauty & Health', 'Aenean efficitur hendrerit lectus, vitae convallis sem fermentum sed', 'filename04.csv', status.activate),
-            new ProductFeed('Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate)
+            new ProductFeed(12, 'fashion', 'Nulla vitae dolor neque.', 'filename01.csv', status.activate),
+            new ProductFeed(13, 'Hobbies', 'Suspendisse aliquam magna quis posuere scelerisque.', 'filename02.csv', status.activate),
+            new ProductFeed(14, 'Gadget', 'Donec eu mollis ex. Aliquam ante velit, consectetur eget odio ac', 'filename03.csv', status.activate),
+            new ProductFeed(15, 'Beauty & Health', 'Aenean efficitur hendrerit lectus, vitae convallis sem fermentum sed', 'filename04.csv', status.activate),
+            new ProductFeed(16, 'Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate)
         ];
     }
 });

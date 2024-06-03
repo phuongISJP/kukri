@@ -51,6 +51,17 @@ export class CreativeService {
     }
 
     /**
+     * Updates a product feed.
+     *
+     * @param {ProductFeed} productFeed
+     *          the given product feed details
+     * @return void
+     */
+    updateProductFeed(productFeed: ProductFeed): Observable<void> {
+        return this.apiService.putDataAndGetResponseStatus(`/v1/staff/creative/product-feed`, { creativeId: productFeed.creativeId, name: productFeed.name, description: productFeed.description, fileName: productFeed.fileName });
+    }
+
+    /**
      * Gets the product feed from Gurkha API.
      * @param {number} campaignId
      *          the ID of the given campaign
@@ -58,5 +69,31 @@ export class CreativeService {
      */
     getProductFeeds(campaignId: number): Observable<ProductFeed[]> {
         return this.apiService.getData(`/v1/staff/creative/product-feed/${campaignId}`);
+    }
+
+    /**
+     * Gets the product feed from Gurkha API.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @returns {Observable<ProductFeed[]>}
+     */
+    getProductFeedFileNames(campaignId: number): Observable<string[]> {
+        return this.apiService.getData(`/v1/staff/creative/product-feed/files-name/${campaignId}`);
+    }
+
+    /**
+     * Updates a creative status.
+     *
+     * @param {number[]} creativeIds
+     *          the given creative IDs
+     * @param {number} campaignId
+     *          the given campaign ID
+     * @param {string} creativeStatus
+     *           the given creative status
+     * @return void
+     */
+    updateCreativeStatus(creativeIds: number[], campaignId: number, creativeStatus: string): Observable<void> {
+        return this.apiService.putDataAndGetResponseStatus(`/v1/staff/creative/update-status`,
+            { creativeIds, campaignId, creativeStatus });
     }
 }

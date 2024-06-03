@@ -20,6 +20,10 @@ class MockCreativeService {
     insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<void> {
         return of(undefined);
     }
+
+    getProductFeedFileNames(campaignId: number): Observable<string[]> {
+        return null;
+    }
 }
 
 describe('AddProductFeedComponent Test', () => {
@@ -73,7 +77,7 @@ describe('AddProductFeedComponent Test', () => {
     it('Method onFileNameChanged SHOULD set correct values WHEN called', () => {
         // given
         const selectedFileName = new ItemGroup('filenameB.csv');
-        const productFeed = new ProductFeed('product', '', 'filenameA.csv', status.deactivate);
+        const productFeed = new ProductFeed(1, 'product', '', 'filenameA.csv', status.deactivate);
 
         // when
         underTest.onFileNameChanged(selectedFileName, productFeed);
@@ -85,7 +89,7 @@ describe('AddProductFeedComponent Test', () => {
 
     it('Method saveProductFeedDetails SHOULD set correct values WHEN called', () => {
         // given
-        const productFeed = new ProductFeed('product', '', 'filenameA.csv', status.deactivate);
+        const productFeed = new ProductFeed(1, 'product', '', 'filenameA.csv', status.deactivate);
         underTest.productFeedList = getProductFeeds();
 
         // when
@@ -118,23 +122,26 @@ describe('AddProductFeedComponent Test', () => {
         expect(underTest.campaignName).toEqual(expected);
     });
 
+    it('Method initFileNames SHOULD set correct values WHEN called', () => {
+        // given
+        const fileNames = ['file1.csv', 'file2.csv'];
+        const expectedFileNamesSelector = [new ItemGroup('file1.csv', 'file1.csv'), new ItemGroup('file2.csv', 'file2.csv')];
+        spyOn(mockCreativeService, 'getProductFeedFileNames').and.returnValue(of( fileNames));
+
+        // when
+        underTest.initFileNames();
+
+        // then
+        expect(underTest.fileNameForSelector).toEqual(expectedFileNamesSelector);
+    });
+
     function getProductFeeds(): ProductFeed[] {
         return [
-            new ProductFeed('fashion', 'Nulla vitae dolor neque.', 'filename01.csv', status.activate),
-            new ProductFeed('Hobbies', 'Suspendisse aliquam magna quis posuere scelerisque.', 'filename02.csv', status.activate),
-            new ProductFeed(
-                'Gadget',
-                'Donec eu mollis ex. Aliquam ante velit, consectetur eget odio ac',
-                'filename03.csv',
-                status.activate,
-            ),
-            new ProductFeed(
-                'Beauty & Health',
-                'Aenean efficitur hendrerit lectus, vitae convallis sem fermentum sed',
-                'filename04.csv',
-                status.activate,
-            ),
-            new ProductFeed('Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate),
+            new ProductFeed(1, 'fashion', 'Nulla vitae dolor neque.', 'filename01.csv', status.activate),
+            new ProductFeed(2, 'Hobbies', 'Suspendisse aliquam magna quis posuere scelerisque.', 'filename02.csv', status.activate),
+            new ProductFeed(3, 'Gadget', 'Donec eu mollis ex. Aliquam ante velit, consectetur eget odio ac', 'filename03.csv', status.activate,),
+            new ProductFeed(4, 'Beauty & Health', 'Aenean efficitur hendrerit lectus, vitae convallis sem fermentum sed', 'filename04.csv', status.activate),
+            new ProductFeed(5, 'Food', 'Nunc lacinia eget lorem eget gravida', 'filename05.csv', status.activate),
         ];
     }
 });
