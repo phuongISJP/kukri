@@ -1,42 +1,41 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
     apiParamValueSeparator,
+    CampaignReportConditions,
+    CampaignReportItem,
     campaignReportTableColumnNamesByConfirmationDate,
     campaignReportTableColumnNamesByConversionDate,
-    exportFileLocalizationNames,
-    maxOneYearPeriod
-} from '../../../shared/constants';
-import {
     CampaignService,
     CategoryService,
+    CheckboxFilterPipe,
     CheckboxService,
     CountryService,
     DateRangePickerService,
+    EmailService,
+    exportFileLocalizationNames,
     FileService,
     GoogleChartsService,
+    ItemNamesPipe,
+    ItemValuesPipe,
     LocalizationService,
+    maxOneYearPeriod,
     MerchantAccountService,
     MomentService,
+    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService,
-    EmailService,
-    PermissionService
-} from '../../../shared/services';
-import {
-    CampaignReportConditions,
-    CampaignReportItem,
-} from '../../../shared/models';
+    SiteService
+} from '../../../shared';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shared/pipes';
+import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 
 @Component( {
     selector: 'app-campaign-report',
     templateUrl: './campaign-report.component.html'
 })
 
-export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> {
+export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> implements OnInit {
 
     callDrawTable = () => this.drawTable();
 
@@ -73,6 +72,11 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.initConversionStatuses();
+
+        this.handlePublisherNameSearch();
+        this.handlePublisherSiteSearch();
+        this.handleMerchantSearch();
+        this.handleCampaignSearch();
     }
 
     initConditions(): void {

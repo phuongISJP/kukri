@@ -26,6 +26,7 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatTabsModule} from '@angular/material/tabs';
 import {RouterModule} from '@angular/router';
 import {BonusMappingModule} from './bonus-mapping/bonus-mapping.module';
+import { NgSelectModule } from "@ng-select/ng-select";
 
 @NgModule({
     imports: [
@@ -54,6 +55,7 @@ import {BonusMappingModule} from './bonus-mapping/bonus-mapping.module';
         LoaderModule,
         RouterModule,
         BonusMappingModule,
+        NgSelectModule,
     ],
     declarations: [BonusReportComponent],
     exports: [BonusReportComponent],

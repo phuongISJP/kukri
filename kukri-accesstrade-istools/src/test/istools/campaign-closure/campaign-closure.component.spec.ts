@@ -1,6 +1,6 @@
 import { CampaignClosureComponent } from '../../../app/istools/campaign-closure/campaign-closure.component';
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs'
+import { Observable, of, Subject, throwError } from 'rxjs'
 import {
     CountryService,
     MomentService,
@@ -110,6 +110,7 @@ describe( 'CampaignClosureComponent Test', () => {
     const mockItemValuesPipe = new MockItemValuesPipe();
     const mockStaffAccountService = new MockStaffAccountService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockCampaignKeyword$: Subject<string> = new Subject();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -148,6 +149,9 @@ describe( 'CampaignClosureComponent Test', () => {
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'setPendingForMerchantPaymentConfigurations' ).and.stub();
         spyOn( underTest, 'setStatusToChange' ).and.stub();
+        spyOn( underTest.campaignKeyword$, 'subscribe').and.callFake( (callback) => {
+            return mockCampaignKeyword$.asObservable();
+        });
 
         // when
         underTest.ngOnInit();
@@ -158,6 +162,7 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.initMonthRangePicker ).toHaveBeenCalledWith( underTest.conditions.fromMonth, underTest.conditions.toMonth );
         expect( underTest.setPendingForMerchantPaymentConfigurations ).toHaveBeenCalled();
         expect( underTest.setStatusToChange ).toHaveBeenCalled();
+        expect( underTest.campaignKeyword$.subscribe ).toHaveBeenCalled();
     } );
 
     it( 'Method initCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
