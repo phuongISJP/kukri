@@ -6,38 +6,36 @@ import {
     CampaignReportConditions,
     CampaignReportItem,
     campaignReportTableColumnNamesByConfirmationDate,
-    campaignReportTableColumnNamesByConversionDate,
     CampaignService,
     CategoryService,
     Checkbox,
     CheckboxFilterPipe,
     CheckboxService,
     DateRangePickerService,
+    EmailService,
     exportFileLocalizationNames,
     FileService,
     GoogleChartsService,
     googleChartsTable,
     GoogleTableOptions,
     Item,
-    ItemGroup,
-    ItemValuesPipe,
     ItemNamesPipe,
+    ItemValuesPipe,
     LocalizationService,
     MerchantAccountService,
     MomentService,
     periodBase,
+    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
     SiteService,
-    EmailService,
-    PopupConfiguration,
-    PermissionService,
-    conversionStatus
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { CountryService } from "../../../../app/shared/services/common/country.service";
-import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import {
+    PendingForMerchantPaymentConfiguration
+} from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
 };
@@ -164,7 +162,6 @@ describe('CampaignReportComponent Test', () => {
   const mockCountryService = new MockCountryService();
   const mockEmailService = new MockEmailService();
   const mockPermissionService = new MockPermissionService();
-  const accountId = 'accountId';
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -193,11 +190,11 @@ describe('CampaignReportComponent Test', () => {
   });
 
   beforeEach( inject( [DateRangePickerService, MomentService, LocalizationService,
-      FileService, CheckboxService, CheckboxFilterPipe,
-      MerchantAccountService, PublisherAccountService,
-      CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService, ItemValuesPipe, ItemNamesPipe, PublisherAgencyService, CountryService, EmailService, PermissionService ],
-      ( dateRangePickerService: DateRangePickerService,
+            FileService, CheckboxService, CheckboxFilterPipe,
+            MerchantAccountService, PublisherAccountService,
+            CampaignService, SiteService, ReportService, GoogleChartsService,
+            CategoryService, ItemValuesPipe, ItemNamesPipe, PublisherAgencyService, CountryService, EmailService, PermissionService],
+        ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
           fileService: FileService,
@@ -214,13 +211,13 @@ describe('CampaignReportComponent Test', () => {
           itemNamesPipe: ItemNamesPipe,
           publisherAgencyService: PublisherAgencyService,
           countryService: CountryService, emailService: EmailService,
-          permissionService: PermissionService) => {
-              underTest = new CampaignReportComponent( dateRangePickerService, momentService,
-                  localizationService, fileService, checkboxService, checkboxFilterPipe,
-                  merchantAccountService, publisherAccountService, campaignService,
-                  siteService, reportService, googleChartsService, categoryService,
-                  publisherAgencyService, itemValuesPipe, itemNamesPipe, countryService, emailService, permissionService );
-  }));
+          permissionService: PermissionService ) => {
+            underTest = new CampaignReportComponent( dateRangePickerService, momentService,
+                localizationService, fileService, checkboxService, checkboxFilterPipe,
+                merchantAccountService, publisherAccountService, campaignService,
+                siteService, reportService, googleChartsService, categoryService,
+                publisherAgencyService, itemValuesPipe, itemNamesPipe, countryService, emailService, permissionService );
+ } ) );
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
       // given
@@ -262,7 +259,16 @@ describe('CampaignReportComponent Test', () => {
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'enablePublisherType' ).and.stub();
-      spyOn( underTest, 'initConversionStatuses').and.stub();
+      spyOn( underTest, 'initConversionStatuses' ).and.stub();
+      spyOn( underTest, 'loadPublishers' ).and.stub();
+      spyOn( underTest, 'loadSites' ).and.stub();
+      spyOn( underTest, 'loadMerchants' ).and.stub();
+      spyOn( underTest, 'loadCampaigns' ).and.stub();
+
+      spyOn( underTest, 'handlePublisherNameSearch' ).and.stub();
+      spyOn( underTest, 'handlePublisherSiteSearch' ).and.stub();
+      spyOn( underTest, 'handleMerchantSearch' ).and.stub();
+      spyOn( underTest, 'handleCampaignSearch' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -273,7 +279,11 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalledTimes( 1 );
       expect( underTest.enablePublisherType ).toHaveBeenCalled();
       expect( underTest.initConversionStatuses ).toHaveBeenCalled();
-  });
+      expect( underTest.handlePublisherNameSearch ).toHaveBeenCalled();
+      expect( underTest.handlePublisherSiteSearch ).toHaveBeenCalled();
+      expect( underTest.handleMerchantSearch ).toHaveBeenCalled();
+      expect( underTest.handleCampaignSearch ).toHaveBeenCalled();
+  } );
 
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {
       // given

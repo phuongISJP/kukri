@@ -30,6 +30,7 @@ import {
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shared/pipes';
+import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 
 @Component( {
     selector: 'app-campaign-report',
@@ -73,6 +74,11 @@ export class NewCampaignReportComponent extends DateBasedReportComponent<Campaig
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.initConversionStatuses();
+
+        this.handlePublisherNameSearch();
+        this.handlePublisherSiteSearch();
+        this.handleMerchantSearch();
+        this.handleCampaignSearch();
     }
 
     initConditions(): void {

@@ -71,10 +71,17 @@
             </div>
             <label class="col-md-1 control-label">{{"Campaign Name" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <multi-selector name="merchantCampaignName" [hasChildren]="hasCampaignChildren"
-                [selectedItemGroup]="selectedCampaignNames.slice()" [itemGroups]="campaignNames"
-                [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId" [placeHolder]="campaignPlaceHolder"
-                (onSearchItemGroup)="loadCampaigns($event)" (onItemChanged)="onCampaignChanged($event)"></multi-selector>
+             <ng-select
+                        name="merchantCampaignName"
+                        [multiple]="true"
+                        [placeholder]="campaignPlaceHolder"
+                        (change)="onCampaignChanged($event)"
+                        [typeahead]="campaignKeyword$"
+                        [loading]="campaignLoading"
+                >
+                    <ng-option *ngFor="let campaign of campaignNames"
+                               [value]="campaign">{{campaign.value}} - {{campaign.name}}</ng-option>
+                </ng-select>
             </div>
           </div>
         </div>
