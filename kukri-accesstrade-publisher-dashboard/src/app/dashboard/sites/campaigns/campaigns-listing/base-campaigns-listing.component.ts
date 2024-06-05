@@ -67,6 +67,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     campaignType: string = "";
 
     recommendedCampaignsCount : number = 0;
+    isCampaignNotExist: boolean = false;
     promiseLoadingButton: Promise<boolean> = Promise.resolve(false);
     searchComponent: CampaignsSearchComponent;
     campaignTabName = campaignTabName;
@@ -101,12 +102,13 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     };
 
     countCampaignSummary() {
-        this.campaignService.countCampaignSummaries( this.siteId, this.keyword,
+            this.campaignService.countCampaignSummaries( this.siteId, this.keyword,
                 this.selectedCampaignCategories, this.selectedCampaignTypes,
                 this.selectedCampaignApplications, this.selectedCountries )
             .subscribe(
                 ( campaignCount: CampaignCount ) => {
                     this.totalCampaignCount = campaignCount[this.campaignType];
+                    this.isCampaignNotExist = this.totalCampaignCount == 0;
                 },
                 error => {
                     this.isFailed = true;
@@ -180,8 +182,8 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
                     }).then(()=>{
                         this.applyingCampaignIds = [];
                         resolve(true);
-                    })
-                    
+                    });
+
                 },
                 error => {
                     this.isVisibleConfirmPopup = false;
@@ -234,9 +236,10 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     @HostListener( 'window:scroll', [] )
     onScroll() {
-        let currentScrollPosition: number = this.viewportScroller.getScrollPosition()[1] + window.innerHeight;
-        let pageHeight: number = document.getElementsByTagName( 'body' )[0].scrollHeight;
-        if ( this.isCampaignStillAvailable() && this.isScrolledToBottom( currentScrollPosition, pageHeight ) && !this.isFetchingMoreCampaigns ) {
+        const currentScrollPosition: number = this.viewportScroller.getScrollPosition()[1] + window.innerHeight;
+        const pageHeight: number = document.getElementsByTagName( 'body' )[0].scrollHeight;
+        if ( this.isCampaignStillAvailable() && this.isScrolledToBottom( currentScrollPosition, pageHeight )
+            && !this.isFetchingMoreCampaigns ) {
             this.isFetchingMoreCampaigns = true;
             this.loadCampaigns();
         }
