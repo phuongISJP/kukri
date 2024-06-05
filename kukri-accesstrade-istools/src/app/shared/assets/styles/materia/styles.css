@@ -28,6 +28,7 @@
 @import "sections/page.css";
 @import "sections/settings.css";
 @import "sections/themes.css";
+@import "ng-select/default.theme.css";
 
 /* 
 	Import email styles.
