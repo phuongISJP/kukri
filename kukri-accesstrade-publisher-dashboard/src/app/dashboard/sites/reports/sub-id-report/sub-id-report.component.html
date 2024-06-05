@@ -20,7 +20,7 @@
             <label class="col-md-2 control-label">{{"Campaign" | translate}}</label>
             <div class="col-md-4">
               <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign"
-                [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
+                [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)" [placeHolder]="campaignsPlaceHolder | translate"></single-autocomplete>
             </div>
           </div>
         </div>
