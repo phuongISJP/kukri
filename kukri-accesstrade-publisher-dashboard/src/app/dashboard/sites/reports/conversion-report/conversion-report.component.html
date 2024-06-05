@@ -54,7 +54,7 @@
                                    (change)="onCampaignNameChanged($event)"
                                    [multiple]="true"
                                    [readonly]="isDisablePeriodAndCampaign"
-                                   [placeholder]="campaignPlaceHolder | translate"
+                                   [placeholder]="campaignsPlaceHolder | translate"
                                    [clearable]="false" class="multi-select-campaign">
                             <ng-option *ngFor="let campaign of campaignsForSelector"
                                        [value]="campaign">{{ campaign.name }}

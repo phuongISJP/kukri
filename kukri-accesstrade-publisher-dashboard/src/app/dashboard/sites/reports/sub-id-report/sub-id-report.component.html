@@ -27,7 +27,7 @@
                                              [hasChildren]="hasCampaignChildren"
                                              [selectedItem]="selectedCampaign"
                                              [itemGroups]="campaignsForSelector"
-                                             (onItemChanged)="loadCreatives($event)"></single-autocomplete>
+                                             (onItemChanged)="loadCreatives($event)" [placeHolder]="campaignsPlaceHolder | translate"></single-autocomplete>
                     </div>
                 </div>
             </div>

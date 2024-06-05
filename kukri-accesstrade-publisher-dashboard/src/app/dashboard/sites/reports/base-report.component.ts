@@ -57,6 +57,7 @@ export class BaseReportComponent {
     downloadInformationPopupConfiguration = new PopupConfiguration();
 
     showLoadingBtn: boolean = false;
+    campaignsPlaceHolder: string = 'Campaign Name';
 
     constructor(
         protected creativeService: CreativeService,
