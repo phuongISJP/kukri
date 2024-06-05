@@ -26,8 +26,8 @@
             <tbody>
                 <tr *ngFor="let campaignRewardDetail of invoiceDetail.rewards" >
                     <td class="w50 text-left">{{campaignRewardDetail.campaignName}}</td>
-                    <td  class="w25  text-left pdl0">{{campaignRewardDetail.rewardMonth | date: datePipeMonthFormat}}</td>
-                    <td class="w25  text-right pdl0" >{{campaignRewardDetail.amount | thousandsSeparator}}</td>
+                    <td  class="w25 text-left pdl0">{{campaignRewardDetail.rewardMonth | date: datePipeMonthFormat}}</td>
+                    <td class="w25 text-right pdl0" >{{campaignRewardDetail.amount | thousandsSeparator}}</td>
                 </tr>
             </tbody>
         </table>

@@ -48,8 +48,9 @@
 }
 
 .google-visualization-table-td.google-visualization-table-type-date {
-    text-align: left!important;
-    }
-.google-visualization-table-table td {
-       padding: 2px .35em !important;
-     }
+  text-align: left !important;
+}
+
+.google-visualization-table-th, .google-visualization-table-td {
+  padding: 2px 1em !important;
+}

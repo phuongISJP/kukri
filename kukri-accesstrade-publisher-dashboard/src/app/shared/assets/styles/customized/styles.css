@@ -1689,3 +1689,12 @@ code {
 .email-verification-dialog .popup-content p {
     text-align: left;
 }
+
+.recommended-campaigns-tabs {
+    margin-left: -14px;
+    margin-right: -14px;
+}
+.campaigns-tabs {
+    margin-left: -5px;
+    margin-right: -5px;
+}
