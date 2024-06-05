@@ -22,12 +22,12 @@
                             ({{ publisherCurrency }})
                             <span class="at-tooltip"
                                   atTooltip="{{'Total reward paid to you since registration with ACCESSTRADE' | translate}}"
-                                  tooltipPlacement="up">
+                                  tooltipPlacement="down">
                                 <i class="question-mark"></i>
                                     </span>
                         </span>
                         <div><span *ngIf="paymentSummary" class="amount-value"
-                                    >{{ paymentSummary.availableWithdraw | thousandsSeparator }}</span>
+                                    >{{ paymentSummary.lifetimeTotalPaidReward | thousandsSeparator }}</span>
                         </div>
                     </div>
                     <div class=" summary-minimum">
@@ -226,7 +226,7 @@
             </div>
             <br/>
             <ng-container *ngIf="!isSearching">
-                <div class="scrollx-hide-scrollbar">
+                <div class="table-responsive">
                     <table class="table table-striped" style="white-space: nowrap;">
                         <thead>
                         <tr>

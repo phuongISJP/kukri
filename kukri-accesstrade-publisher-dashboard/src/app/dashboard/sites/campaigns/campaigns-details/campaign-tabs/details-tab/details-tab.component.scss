@@ -163,7 +163,7 @@
     text-align: left;
 }
 
-.btn-success.icon, .btn-danger.icon, .btn-default.icon {
+.btn-danger.icon, .btn-success.icon, .btn-warning.icon {
     width: 12px;
     height: 12px;
     font-size: 7px;
@@ -266,11 +266,8 @@ u {
 }
 
 .help.material-symbols-outlined::after{
-        left: 50px;
+        left: 85px;
         @media screen and (max-width: 768px) {
-            max-width: 180px;
-        }
-        @media screen and (max-width: 380px){
             left: -10px;
             max-width: 140px;
         }
@@ -287,7 +284,7 @@ u {
         width: 100%
     }
     .campaign-details-lable-padding {
-        padding: 0px 0px 0px 16px;
+        padding: 20px 0 0 0;
     }
     .campaing-duration {
         width: 100%;
@@ -300,10 +297,10 @@ u {
         flex-wrap: wrap;
     }
     .categories-label {
-        padding: 20px 0px 0px 16px;
+        padding: 20px 0 0 0;
     }
     .campaign-application-label {
-        padding: 20px 0px 0px 0px;
+      padding: 20px 0 0 0;
     }
     .campaign-description {
         width: 100%;
@@ -339,3 +336,5 @@ u {
         color: var(--at-primary);
     }
 }
+
+

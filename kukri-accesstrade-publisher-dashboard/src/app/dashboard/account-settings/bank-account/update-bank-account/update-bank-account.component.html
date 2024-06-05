@@ -37,7 +37,7 @@
                                             (change)="onBankChanged($event)"
                                             [(ngModel)]="selectedBank.value"
                                     ></ng-select>
-                                    <p *ngIf="!selectedBank.value"
+                                    <p *ngIf="!selectedBank.value && editBankAccountForm.getControl('banks')?.touched || editBankAccountForm.getControl('banks')?.dirty"
                                        class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                 </div>
                                 <div class="col-md-6 col-sm-12" [hidden]="!isOtherBank">
@@ -46,7 +46,7 @@
                                         <input type="text" class="form-control" maxlength="256" name="bankName"
                                                [(ngModel)]="bankAccount.bankName" #bankName="ngModel"
                                                [required]="isOtherBank" whitespaceValidator>
-                                        <p *ngIf="bankName.errors?.required || bankName.errors?.whitespaceValidator"
+                                        <p *ngIf="(bankName.errors?.required || bankName.errors?.whitespaceValidator) && (bankName.touched || bankName.dirty)"
                                            class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                     </div>
                                 </div>
@@ -58,7 +58,7 @@
                                 <input type="text" class="form-control" name="branchName"
                                        [(ngModel)]="bankAccount.branchName"
                                        #branchName="ngModel" required whitespaceValidator>
-                                <p *ngIf="branchName.errors?.required || branchName.errors?.whitespaceValidator"
+                                <p *ngIf="(branchName.errors?.required || branchName.errors?.whitespaceValidator) && (branchName.touched || branchName.dirty)"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -69,7 +69,7 @@
                             <div class="">
                                 <input type="text" class="form-control address" maxlength="512" name="address"
                                        [(ngModel)]="bankAccount.address" #address="ngModel" required whitespaceValidator>
-                                <p *ngIf="address.errors?.required || address.errors?.whitespaceValidator"
+                                <p *ngIf="(address.errors?.required || address.errors?.whitespaceValidator) && (address.touched || address.dirty)"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -78,7 +78,7 @@
                             <div class="">
                                 <input type="text" class="form-control" maxlength="10" name="zipCode"
                                        [(ngModel)]="bankAccount.zipCode" #zipCode="ngModel" required whitespaceValidator>
-                                <p *ngIf="zipCode.errors?.required || zipCode.errors?.whitespaceValidator"
+                                <p *ngIf="(zipCode.errors?.required || zipCode.errors?.whitespaceValidator) && (zipCode.touched || zipCode.dirty)"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -87,14 +87,14 @@
                         <div class="col-md-6 col-sm-12 pdr15 padding-mobile">
                             <label class="control-label">{{"SWIFT/BIC Code" | translate}}</label>
                             <div class="">
-                                <input type="text" class="form-control" maxlength="16" name="swiftBicCode" #swiftBicCode="ngModel"
+                                <input type="text" class="form-control" maxlength="16" name="swiftBicCode"
                                        [(ngModel)]="bankAccount.swiftBicCode">
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12 pdl15 padding-mobile">
                             <label class="control-label">{{"IFSC" | translate}}</label>
                             <div class="">
-                                <input type="text" class="form-control" maxlength="11" name="ifsc" #ifsc="ngModel"
+                                <input type="text" class="form-control" maxlength="11" name="ifsc"
                                        [(ngModel)]="bankAccount.ifsc">
                             </div>
                         </div>
@@ -106,7 +106,7 @@
                                 <input type="text" class="form-control" name="accountHolderName"
                                        [(ngModel)]="bankAccount.accountHolderName" #accountHolderName="ngModel"
                                        required whitespaceValidator>
-                                <p *ngIf="accountHolderName.errors?.required || accountHolderName.errors?.whitespaceValidator"
+                                <p *ngIf="(accountHolderName.errors?.required || accountHolderName.errors?.whitespaceValidator) && (accountHolderName.touched || accountHolderName.dirty)"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -116,7 +116,7 @@
                                 <input type="text" class="form-control" name="accountNumber"
                                        [(ngModel)]="bankAccount.accountNumber"
                                        #accountNumber="ngModel" required whitespaceValidator>
-                                <p *ngIf="accountNumber.errors?.required || accountNumber.errors?.whitespaceValidator"
+                                <p *ngIf="(accountNumber.errors?.required || accountNumber.errors?.whitespaceValidator) && (accountNumber.touched || accountNumber.dirty)"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -156,7 +156,7 @@
                                         (change)="onCurrencyChanged($event)"
                                         [(ngModel)]="selectedCurrency.value"
                                 ></ng-select>
-                                <p *ngIf="!selectedCurrency.value"
+                                <p *ngIf="!selectedCurrency.value && editBankAccountForm.getControl('currency')?.touched || editBankAccountForm.getControl('currency')?.dirty"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>

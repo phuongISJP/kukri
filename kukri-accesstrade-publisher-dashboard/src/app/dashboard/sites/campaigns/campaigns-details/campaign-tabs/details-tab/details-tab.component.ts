@@ -1,17 +1,12 @@
-import {
-    AfterViewChecked,
-    Component,
-    Input,
-    OnInit,
-} from '@angular/core';
+import { AfterViewChecked, Component, Input, OnInit, } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import * as moment from 'moment';
 import { env } from '../../../../../../../environments/environment';
+import * as moment from 'moment';
 import {
     Campaign,
     campaignApplications,
+    campaignGroupTargetDeviceTypes,
     campaignStatus,
-    campaignTargetDeviceTypes,
     Item,
     ItemGroup,
     LocalizationService,
@@ -20,6 +15,7 @@ import {
     PublisherAccountService,
     Reward,
     rewardType,
+    targetDevicesConfig,
     ThousandsSeparatorPipe,
     TrafficRestrictionsTooltips
 } from '../../../../../../shared';
@@ -45,7 +41,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     showFullDescription = false;
     currencyCode: string;
 
-    targetDevices: Item[] = campaignTargetDeviceTypes;
+    targetDeviceGroups = campaignGroupTargetDeviceTypes;
     campaignApplications: Item[] = [];
 
 
@@ -57,11 +53,13 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     validationTerm: string = '';
     requiredAction: string = '';
     rejectCondition: string = '';
+    rejectConditions: string[] = [];
     isTerminatedCampaign: boolean = false;
     campaignStatus = campaignStatus;
     conversionWindow : string = "conversionWindow {}";
     localizedConversionWindow : string = "";
     allCategoryRewardsCount: number;
+    availableTypes: string;
     APPROVED = 'APPROVED';
     REJECTED = 'REJECTED';
 
@@ -115,6 +113,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
         this.validationTerm = this.getDisplayLanguageValue( this.campaign.validationTermLocal, this.campaign.validationTermEnglish );
         this.requiredAction = this.getDisplayLanguageValue( this.campaign.requiredActionLocal, this.campaign.requiredActionEnglish );
         this.rejectCondition = this.getDisplayLanguageValue( this.campaign.rejectConditionLocal, this.campaign.rejectConditionEnglish );
+        this.rejectConditions = this.campaign.rejectConditions;
         this.setCurrency();
         this.isTerminatedCampaign = this.campaign.campaignStatus === this.campaignStatus.terminated;
         this.setTargetDevices();
@@ -134,15 +133,18 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     }
 
     setTargetDevices() {
-        this.campaign.deviceTypes.forEach( deviceType => {
-            this.targetDevices.forEach( targetDevice => {
-                if ( deviceType == targetDevice.name ) {
-                    targetDevice.value = this.APPROVED;
-                }
-            })
-        });
-        this.targetDevices.sort((a, b) => b.value.toString().localeCompare(a.value.toString()));
+        this.availableTypes = this.campaign.campaignApplication;
+        const config = targetDevicesConfig;
+        this.targetDeviceGroups.forEach((_, index) => this.checkDevice(index, false));
+        const groupsToCheck = config[this.availableTypes] || config['default'];
+        groupsToCheck.forEach(groupIndex => this.checkDevice(groupIndex, true));
     }
+
+    checkDevice (groupIndex: number, isChecked: boolean) {
+        this.targetDeviceGroups[groupIndex].items.map(device => {
+            device.checked = isChecked && this.campaign.deviceTypes.includes(device.name);
+        });
+    };
 
     setCategories() {
         if ( this.campaign.categories.length == 1 ) {
@@ -190,6 +192,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     updateOnLanguageChange() {
         this.translate.onLangChange.subscribe(() => {
             this.localizeConversionWindow(this.campaign.conversionWindow);
+            this.rejectCondition = this.getDisplayLanguageValue(this.campaign.rejectConditionLocal, this.campaign.rejectConditionEnglish);
         });
     }
 

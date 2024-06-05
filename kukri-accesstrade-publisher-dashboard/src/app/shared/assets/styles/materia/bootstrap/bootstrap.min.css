@@ -269,7 +269,7 @@ html {
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 body {
-  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-family);
   font-size: 14px;
   line-height: 1.57142857;
   color: #464646;
@@ -284,7 +284,7 @@ textarea {
   line-height: inherit;
 }
 a {
-  color: #3f51b5;
+  color: #EF6507;
   text-decoration: none;
 }
 a:hover,
@@ -2176,6 +2176,9 @@ select[multiple].form-group-lg .form-control {
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
+  font-family: Metropolis, sans-serif;
+  font-weight: 500;
+  border-radius: 20px;
 }
 .btn:focus,
 .btn:active:focus,
@@ -2213,7 +2216,7 @@ fieldset[disabled] .btn {
 .btn-default {
   color: #464646;
   background-color: #ffffff;
-  border-color: #e0e0e0;
+  border-color: #AAAAAA;
 }
 .btn-default:hover,
 .btn-default:focus,
@@ -2257,8 +2260,8 @@ fieldset[disabled] .btn-default.active {
 }
 .btn-primary {
   color: #ffffff;
-  background-color: #3f51b5;
-  border-color: #3e4fb1;
+  background-color: #EF6507;
+  border-color: #EF6507;
 }
 .btn-primary:hover,
 .btn-primary:focus,
@@ -2267,8 +2270,8 @@ fieldset[disabled] .btn-default.active {
 .btn-primary.active,
 .open > .dropdown-toggle.btn-primary {
   color: #ffffff;
-  background-color: #32408f;
-  border-color: #2e3b84;
+  background-color: #EF6507;
+  border-color: #EF6507;
 }
 .btn-primary:active,
 .btn-primary.active,
@@ -2293,11 +2296,11 @@ fieldset[disabled] .btn-primary:active,
 .btn-primary.disabled.active,
 .btn-primary[disabled].active,
 fieldset[disabled] .btn-primary.active {
-  background-color: #3f51b5;
-  border-color: #3e4fb1;
+  background-color: #EF6507;
+  border-color: #EF6507;
 }
 .btn-primary .badge {
-  color: #3f51b5;
+  color: #EF6507;
   background-color: #ffffff;
 }
 .btn-success {
@@ -4466,7 +4469,7 @@ a.list-group-item-danger.active:focus {
   margin-bottom: 21px;
   background-color: #ffffff;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: 10px;
   -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
 }
@@ -4499,8 +4502,8 @@ a.list-group-item-danger.active:focus {
   padding: 8px 22px;
   background-color: #f7f9fa;
   border-top: 1px solid #f7f7f7;
-  border-bottom-right-radius: 1px;
-  border-bottom-left-radius: 1px;
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 10px;
 }
 .panel > .list-group,
 .panel > .panel-collapse > .list-group {
@@ -5102,7 +5105,7 @@ button.close {
 }
 .tooltip.bottom .tooltip-arrow {
   top: 0;
-  left: 30%;
+  left: 50%;
   margin-left: -5px;
   border-width: 0 5px 5px;
   border-bottom-color: #333333;

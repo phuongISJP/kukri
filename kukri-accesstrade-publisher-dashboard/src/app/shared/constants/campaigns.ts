@@ -154,6 +154,25 @@ export const campaignTargetDeviceTypes: Item[] = [
     new Item( 'iPad', 'REJECTED' )
 ];
 
+export enum DeviceType {
+    PC = "PC",
+    ANDROID = "Android",
+    IPHONE = "iPhone",
+    ANDROID_TABLET = 'Android Tablet',
+    IPAD = 'iPad'
+}
+
+export const campaignGroupTargetDeviceTypes: ItemGroup[] = [
+    new ItemGroup('PC Browser', 'PC_BROWSER', [new Item(DeviceType.PC)]),
+    new ItemGroup('Mobile Browser', 'MOBILE_BROWSER', [new Item(DeviceType.ANDROID),
+        new Item(DeviceType.IPHONE)]),
+    new ItemGroup('Tablet Browser', 'TABLET_BROWSER', [new Item(DeviceType.ANDROID_TABLET),
+        new Item(DeviceType.IPAD)]),
+    new ItemGroup('Mobile App', 'MOBILE_APP', [new Item(DeviceType.ANDROID),
+        new Item(DeviceType.IPHONE)]),
+    new ItemGroup('Tablet App', 'TABLET_APP', [new Item(DeviceType.ANDROID_TABLET),
+        new Item(DeviceType.IPAD)])];
+
 export const isSiteChange = 'isSiteChange';
 export const allowedImageExtensions: string[] = ['jpeg', 'jpg', 'png', 'svg', 'gif', 'bmp', 'eps'];
 
@@ -165,6 +184,21 @@ export const campaignApplications: ItemGroup[] =[
 
 export const longDateTimeFormat: string = 'MMM, dd yyyy HH:mm';
 
+export const WEB_ONLY = 0;
+export const MOBILE_APP_ONLY = 1;
+export const WEB_AND_MOBILE_APP = 2;
+
+export const PC_BROWSER = 0;
+export const MOBILE_BROWSER = 1;
+export const TABLET_BROWSER = 2;
+export const MOBILE_APP = 3;
+export const TABLET_APP = 4;
+
+export const targetDevicesConfig  = {
+    [campaignApplications[WEB_ONLY].value]: [PC_BROWSER, MOBILE_BROWSER, TABLET_BROWSER],
+    [campaignApplications[MOBILE_APP_ONLY].value]: [MOBILE_APP, TABLET_APP],
+    'default': [PC_BROWSER, MOBILE_BROWSER, TABLET_BROWSER, MOBILE_APP, TABLET_APP]
+};
 export enum TrafficRestrictionsTooltips {
     'Adult, Pornographic, & Violence' = 'ADULT_PORNOGRAPHIC_VIOLENCE_TOOLTIP',
     'Brand Bidding' = 'BRAND_BIDDING_TOOLTIP',

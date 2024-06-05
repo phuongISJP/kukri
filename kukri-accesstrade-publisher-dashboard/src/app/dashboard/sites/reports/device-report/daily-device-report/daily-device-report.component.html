@@ -39,7 +39,7 @@
         </div>
       </form>
     </div>
-      <ng-container *ngIf="!isLoading">
+      <ng-container *ngIf="!isFindingReport">
         <div *ngIf="isDisplaySearchResult" class="panel-body table-responsive scroll-y-auto-xs">
           <div *ngIf="report && report.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
           <label class="control-label dropdown dropdown-legend">
@@ -75,15 +75,16 @@
             </ul>
           </div>
           <div class="download-btn-container">
-            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(report, dailyDeviceReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.dailyDeviceReport, needToBeFlattenedReportPropertyName)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(report, dailyDeviceReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.dailyDeviceReport, needToBeFlattenedReportPropertyName)"><i *ngIf="!showLoadingBtn" class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
           </div>
         </div>
         <div class="panel-body">
           <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
         </div>
       </ng-container>
-      <div class="loading" *ngIf="isLoading">
+      <div class="loading" *ngIf="isFindingReport">
           <ngx-loading [show]="true"></ngx-loading>
       </div>
   </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

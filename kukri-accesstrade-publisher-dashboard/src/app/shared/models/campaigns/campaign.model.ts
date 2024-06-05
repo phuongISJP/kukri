@@ -39,6 +39,7 @@ export class Campaign {
     customerCountries: string[];
     requiredActionLocal: string;
     requiredActionEnglish: string;
+    rejectConditions: string[];
     rejectConditionLocal: string;
     rejectConditionEnglish: string;
     validationTermLocal: string;

@@ -20,8 +20,9 @@
   display: flex;
   padding: 0 8px;
   flex-wrap: nowrap;
-  overflow-x: auto;
+  overflow-x: scroll;
   overflow-y: hidden;
+  height: 50px;
 
   li {
     display: flex;
@@ -74,9 +75,6 @@
     letter-spacing: 0.5px;
     margin-bottom: 0;
   }
-  .badge {
-    border-radius: 2px;
-  }
 }
 
 .summary-minimum{
@@ -98,6 +96,12 @@
   }
 }
 
+.heading-group {
+  .title {
+    margin-bottom: 1.3em;
+  }
+}
+
 .alert-bank-account{
   margin:  0 22px;
   padding: 14px 0;
@@ -112,5 +116,5 @@
   }
 }
 .panel-alert{
-  background-color: f5f0c7;
+  background-color: #f5f0c7;
 }

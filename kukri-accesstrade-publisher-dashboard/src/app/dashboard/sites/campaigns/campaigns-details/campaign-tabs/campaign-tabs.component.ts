@@ -73,5 +73,12 @@ export class CampaignTabsComponent {
 
     tabChanged(event: number) {
         this.router.navigate(['./'], {relativeTo: this.route, queryParams: {tabIndex: event}});
+        this.removeMatTabHeaderAttribute();
+    }
+    private removeMatTabHeaderAttribute() {
+        const matTabList = document.getElementsByClassName('mat-tab-list')[0];
+        if ( matTabList ) {
+            matTabList.removeAttribute('style');
+        }
     }
 }

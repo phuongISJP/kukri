@@ -41,7 +41,7 @@
                                 <mat-tab class="tab-element"
                                          [label]="postbackParameterTypeName.conversionData | translate">
                                     <ng-template matTabContent>
-                                        <div class="sub-id-tabs" formArrayName="conversionDataInput">
+                                        <div class="sub-id-tabs scrollbar-style" formArrayName="conversionDataInput">
                                             <div *ngFor="let item of conversionDataInputControl.controls, index as i"
                                                  class="d-flex pdt15"
                                                  formGroupName="{{i}}">
@@ -65,7 +65,7 @@
                                 </mat-tab>
                                 <mat-tab [label]="postbackParameterTypeName.utm | translate">
                                     <ng-template matTabContent>
-                                        <div class="sub-id-tabs" formArrayName="utmSubIdInput">
+                                        <div class="sub-id-tabs scrollbar-style" formArrayName="utmSubIdInput">
                                             <div *ngFor="let item of utmSubIdInputControl.controls, index as i"
                                                  class="d-flex pdt15"
                                                  formGroupName="{{i}}">
@@ -90,7 +90,7 @@
                                 </mat-tab>
                                 <mat-tab [label]="postbackParameterTypeName.target | translate">
                                     <ng-template matTabContent>
-                                        <div class="sub-id-tabs" formArrayName="targetSubIdInput">
+                                        <div class="sub-id-tabs scrollbar-style" formArrayName="targetSubIdInput">
                                             <div *ngFor="let item of targetSubIdInputControl.controls, index as i"
                                                  class="d-flex pdt15"
                                                  formGroupName="{{i}}">
@@ -115,7 +115,7 @@
                                 </mat-tab>
                                 <mat-tab [label]="postbackParameterTypeName.opt | translate">
                                     <ng-template matTabContent>
-                                        <div class="sub-id-tabs" formArrayName="optSubIdInput">
+                                        <div class="sub-id-tabs scrollbar-style" formArrayName="optSubIdInput">
                                             <div *ngFor="let item of optSubIdInputControl.controls, index as i"
                                                  class="d-flex pdt15"
                                                  formGroupName="{{i}}">
@@ -140,7 +140,7 @@
                                 </mat-tab>
                                 <mat-tab [label]="postbackParameterTypeName.custom | translate">
                                     <ng-template matTabContent>
-                                        <div class="sub-id-tabs" formArrayName="optSubIdInput">
+                                        <div class="sub-id-tabs scrollbar-style" formArrayName="optSubIdInput">
                                             <p class="text-info">{{customSubIdMessage | translate}}</p>
                                         </div>
                                     </ng-template>

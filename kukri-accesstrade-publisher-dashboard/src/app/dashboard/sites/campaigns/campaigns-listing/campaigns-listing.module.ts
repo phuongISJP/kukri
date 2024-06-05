@@ -8,12 +8,12 @@ import { BaseModule, SearchCheckboxModule, CampaignsSearchModule, AffiliationLin
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import { RecommendedCampaignsComponent } from './recommended-campaigns/recommended-campaigns.component';
-import { AvailableCampaignsComponent } from './available-campaigns/available-campaigns.component';
-import { AppliedCampaignsComponent } from './applied-campaigns/applied-campaigns.component';
-import { AffiliatedCampaignsComponent } from './affiliated-campaigns/affiliated-campaigns.component';
+import { RecommendedCampaignsComponent } from './recommended-campaigns';
+import { AvailableCampaignsComponent } from './available-campaigns';
+import { AppliedCampaignsComponent } from './applied-campaigns';
+import { AffiliatedCampaignsComponent } from './affiliated-campaigns';
 import { RejectedCampaignsComponent } from './rejected-campaigns/rejected-campaigns.component';
-import { PausedCampaignsComponent } from './paused-campaigns/paused-campaigns.component';
+import { PausedCampaignsComponent } from './paused-campaigns';
 import { TerminatedCampaignsComponent } from './terminated-campaigns/terminated-campaigns.component';
 import {DirectivesModule} from "../../../../shared/modules/directives.module";
 

@@ -25,52 +25,52 @@
                     }">
                         <div class="row-item row">
                             <div class="col-xs-6">
-                                <label>{{"First Name" | translate}}</label>
+                                <label class="control-label">{{"First Name" | translate}}</label>
                                 <p class="text-left">{{individual.firstName}}</p>
                             </div>
                             <div class="col-xs-6">
-                                <label>{{"Last Name" | translate}}</label>
+                                <label class="control-label">{{"Last Name" | translate}}</label>
                                 <p class="text-left">{{individual.lastName}}</p>
                             </div>
                         </div>
                         <div class="row-item row">
                             <div class="col-xs-6">
-                                <label>{{"Gender" | translate}}</label>
+                                <label class="control-label">{{"Gender" | translate}}</label>
                                 <p class="text-left">{{individual.gender}}</p>
                             </div>
                             <div class="col-xs-6">
-                                <label>{{"Birthday" | translate}}</label>
+                                <label class="control-label">{{"Birthday" | translate}}</label>
                                 <p class="text-left">{{individual.birthday}}</p>
                             </div>
                         </div>
                         <div class="row-item row">
                             <div class="col-xs-6">
-                                <label>{{"Address" | translate}}</label>
+                                <label class="control-label">{{"Address" | translate}}</label>
                                 <p class="text-left">{{individual.address}}</p>
                             </div>
                             <div class="col-xs-6">
-                                <label>{{"Province" | translate}}</label>
+                                <label class="control-label">{{"Province" | translate}}</label>
                                 <p class="text-left">{{individual.province}}</p>
                             </div>
                         </div>
                         <div class="row-item row">
                             <div class="col-xs-6">
-                                <label>{{"City" | translate}}</label>
+                                <label class="control-label">{{"City" | translate}}</label>
                                 <p class="text-left">{{individual.city}}</p>
                             </div>
                             <div class="col-xs-6">
-                                <label>{{"Zip Code" | translate}}</label>
+                                <label class="control-label">{{"Zip Code" | translate}}</label>
                                 <p class="text-left">{{individual.zipCode}}</p>
                             </div>
                         </div>
                         <div class="row-item row">
                             <div class="col-xs-6">
-                                <label>{{"Phone Number" | translate}}</label>
+                                <label class="control-label">{{"Phone Number" | translate}}</label>
                                 <p class="text-left">{{individual.phoneNumber}}</p>
                             </div>
                             <div class="col-xs-6">
-                                <label>{{"Email" | translate}}</label>
-                                <p class="text-left">{{individual.email}}</p>
+                                <label class="control-label">{{"Email" | translate}}</label>
+                                <p class="text-left word-break-all">{{individual.email}}</p>
                             </div>
                         </div>
                     </div>
@@ -97,37 +97,37 @@
                 }">
                     <div class="row-item row" *ngIf="isLegacyPublisherIdentificationDataEnabled">
                         <div class="col-sm-12">
-                            <label>{{"Company Name" | translate}}</label>
+                            <label class="control-label">{{"Company Name" | translate}}</label>
                             <p class="text-left">{{corporate.companyName}}</p>
                         </div>
                     </div>
                     <div class="row-item row">
                         <div class="col-xs-6">
-                            <label>{{"Address" | translate}}</label>
+                            <label class="control-label">{{"Address" | translate}}</label>
                             <p class="text-left">{{corporate.address}}</p>
                         </div>
                         <div class="col-xs-6">
-                            <label>{{"Province" | translate}}</label>
+                            <label class="control-label">{{"Province" | translate}}</label>
                             <p class="text-left">{{corporate.province}}</p>
                         </div>
                     </div>
                     <div class="row-item row">
                         <div class="col-xs-6">
-                            <label>{{"City" | translate}}</label>
+                            <label class="control-label">{{"City" | translate}}</label>
                             <p class="text-left">{{corporate.city}}</p>
                         </div>
                         <div class="col-xs-6">
-                            <label>{{"Zip Code" | translate}}</label>
+                            <label class="control-label">{{"Zip Code" | translate}}</label>
                             <p class="text-left">{{corporate.zipCode}}</p>
                         </div>
                     </div>
                     <div class="row-item row">
                         <div class="col-xs-6" *ngIf="env.isCommercialRegistrationNumberEnabled">
-                            <label>{{"Commercial Registration Number" | translate}}</label>
+                            <label class="control-label">{{"Commercial Registration Number" | translate}}</label>
                             <p class="text-left">{{corporate.commercialRegistrationNumber}}</p>
                         </div>
                         <div class="col-xs-6" *ngIf="env.isVATNumberEnabled">
-                            <label>{{"VAT Number" | translate}}</label>
+                            <label class="control-label">{{"VAT Number" | translate}}</label>
                             <p class="text-left">{{corporate.vatNumber}}</p>
                         </div>
                     </div>
@@ -136,11 +136,11 @@
                     <div class="row-item row">
                         <div class="col-xs-6">
                             <div class="mb15">
-                                <label>{{"NPWP Number" | translate}}</label>
+                                <label class="control-label">{{"NPWP Number" | translate}}</label>
                                 <p class="text-left">{{corporate.npwpNumber}}</p>
                             </div>
                             <div class="mb15">
-                                <label class="mb15">{{"NPWP" | translate}}</label>
+                                <label class="mb15 control-label">{{"NPWP" | translate}}</label>
                                 <span *ngIf="corporate.npwpStatus!==certificateApprovalStatus.approved"
                                       class="{{corporate.npwpStatus}}-label">{{corporate.npwpStatus}}</span>
                                 <div class="mb15">
@@ -155,13 +155,13 @@
                         </div>
                         <div class="col-xs-6">
                             <div>
-                                <label>{{"PKP Number" | translate}}</label>
+                                <label class="control-label">{{"PKP Number" | translate}}</label>
                                 <p class="text-left">{{corporate.pkpNumber}}</p>
                                 <p *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus == certificateApprovalStatus.rejected"
                                    class="alert-warning">{{corporate.pkpRejectionMessage}}</p>
                             </div>
                             <div>
-                                <label class="mb15">{{"PKP" | translate}}</label>
+                                <label class="mb15 control-label">{{"PKP" | translate}}</label>
                                 <span *ngIf="corporate.pkpStatus!==certificateApprovalStatus.approved"
                                       class="{{corporate.pkpStatus}}-label">{{corporate.pkpStatus}}</span>
                                 <div>
@@ -187,32 +187,32 @@
             <form role="form" class="form-horizontal ng-pristine ng-valid col-sm-12">
                 <div class="row-item row">
                     <div class="col-xs-6">
-                        <label>{{"First Name" | translate}}</label>
+                        <label class="control-label">{{"First Name" | translate}}</label>
                         <p class="text-left">{{corporate.contactFirstName}}</p>
                     </div>
                     <div class="col-xs-6">
-                        <label>{{"Last Name" | translate}}</label>
+                        <label class="control-label">{{"Last Name" | translate}}</label>
                         <p class="text-left">{{corporate.contactLastName}}</p>
                     </div>
                 </div>
                 <div class="row-item row">
                     <div class="col-xs-6">
-                        <label>{{"Department" | translate}}</label>
+                        <label class="control-label">{{"Department" | translate}}</label>
                         <p class="text-left">{{corporate.contactDepartment}}</p>
                     </div>
                     <div class="col-xs-6">
-                        <label>{{"Position" | translate}}</label>
+                        <label class="control-label">{{"Position" | translate}}</label>
                         <p class="text-left">{{corporate.contactPosition}}</p>
                     </div>
                 </div>
                 <div class="row-item row">
                     <div class="col-xs-6">
-                        <label>{{"Phone Number" | translate}}</label>
+                        <label class="control-label">{{"Phone Number" | translate}}</label>
                         <p class="text-left">{{corporate.contactPhoneNumber}}</p>
                     </div>
                     <div class="col-xs-6">
-                        <label>{{"Email" | translate}}</label>
-                        <p class="text-left text-wrap">{{corporate.contactEmail}}</p>
+                        <label class="control-label">{{"Email" | translate}}</label>
+                        <p class="text-left word-break-all">{{corporate.contactEmail}}</p>
                     </div>
                 </div>
                 <div class="form-group d-flex text-right justify-content-end">

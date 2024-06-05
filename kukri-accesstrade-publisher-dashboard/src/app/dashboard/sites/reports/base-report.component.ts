@@ -43,6 +43,7 @@ export class BaseReportComponent {
     // Others
     conditions: any;
     isLoading: boolean;
+    isFindingReport: boolean;
     isFailed: boolean;
     zoneId: string;
     email: string;
@@ -50,7 +51,7 @@ export class BaseReportComponent {
 
     isShowDownloadConfirmationPopup: boolean = false;
     isShowDownloadInformationPopup: boolean = false;
-    isSearchingConditionExpanded: boolean;
+    isSearchingConditionExpanded = true;
 
     downloadConfirmationPopupConfiguration = new PopupConfiguration();
     downloadInformationPopupConfiguration = new PopupConfiguration();

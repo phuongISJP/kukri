@@ -1,10 +1,20 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
-import { DetailsTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
+import {
+    DetailsTabComponent
+} from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
 import { Campaign, CategoryReward, Item, ItemGroup, Reward } from 'src/app/shared/models';
-import { LocalStorageService, PublisherAccountService, LocalizationService } from 'src/app/shared/services';
+import {
+    LocalizationService,
+    LocalStorageService,
+    PublisherAccountService
+} from 'src/app/shared/services';
 import { Assert } from 'src/test/assert';
 import { TranslateService } from '@ngx-translate/core';
+import {
+    campaignGroupTargetDeviceTypes,
+    targetDevicesConfig,
+} from '../../../../../../../app';
 
 class MockSiteService {
     getCurrentSiteId(): number {
@@ -95,6 +105,7 @@ describe( 'DetailsTabComponent Test', () => {
         const validationTermEnglish = 'validationTermEnglish';
         const requiredActionLocal = 'requiredActionLocal';
         const requiredActionEnglish = 'requiredActionEnglish';
+        const rejectConditions = ['rejectCondition1', 'rejectCondition2'];
         const rejectConditionLocal = 'rejectConditionLocal';
         const rejectConditionEnglish = 'rejectConditionEnglish';
 
@@ -107,6 +118,7 @@ describe( 'DetailsTabComponent Test', () => {
         campaign.validationTermEnglish = validationTermEnglish;
         campaign.requiredActionLocal = requiredActionLocal;
         campaign.requiredActionEnglish = requiredActionEnglish;
+        campaign.rejectConditions = rejectConditions;
         campaign.rejectConditionLocal = rejectConditionLocal;
         campaign.rejectConditionEnglish = rejectConditionEnglish;
 
@@ -137,6 +149,7 @@ describe( 'DetailsTabComponent Test', () => {
 
         expect(underTest.getDisplayLanguageValue).toHaveBeenCalledWith(rejectConditionLocal, rejectConditionEnglish);
         expect(underTest.rejectCondition).toBe(translatedValue);
+        expect(underTest.rejectConditions).toBe(rejectConditions);
 
         expect(underTest.setCurrency).toHaveBeenCalled();
         expect(underTest.setTargetDevices).toHaveBeenCalled();
@@ -164,17 +177,39 @@ describe( 'DetailsTabComponent Test', () => {
         // given
         underTest.campaign = campaign;
         underTest.campaign.deviceTypes = ['Android', 'iPhone'];
+        underTest.availableTypes = 'WEB_ONLY';
+        underTest.targetDeviceGroups = [...campaignGroupTargetDeviceTypes];
+        const groupsToCheck = targetDevicesConfig.WEB_ONLY;
+        spyOn( underTest, 'checkDevice' ).and.stub();
 
         // when
         underTest.setTargetDevices();
 
         // then
-        expect( underTest.targetDevices.length ).toEqual( 5 );
-        assertValues( underTest.targetDevices[0], 'PC', rejected );
-        assertValues( underTest.targetDevices[1], 'Android Tablet', rejected );
-        assertValues( underTest.targetDevices[2], 'iPad', rejected );
-        assertValues( underTest.targetDevices[3], 'Android', approved );
-        assertValues( underTest.targetDevices[4], 'iPhone', approved );
+        expect(underTest.checkDevice).toHaveBeenCalledWith(0, false);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(1, false);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(2, false);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(3, false);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(4, false);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(3, true);
+        expect(underTest.checkDevice).toHaveBeenCalledWith(4, true);
+    });
+
+    it( 'Method checkDevice SHOULD set correct values WHEN called', () => {
+        // given
+        underTest.campaign = campaign;
+        underTest.targetDeviceGroups = [new ItemGroup('Mobile Browser', 'MOBILE_BROWSER', [new Item('Android', 'ANDROID', false),
+            new Item('iPhone', 'IPHONE', false)])];
+        underTest.campaign.deviceTypes = ['Android', 'iPhone'];
+        const groupIndex = 0;
+        const isChecked = true;
+
+        // when
+        underTest.checkDevice(groupIndex, isChecked);
+
+        // then
+        expect(underTest.targetDeviceGroups[groupIndex].items[0].checked).toBe(true);
+        expect(underTest.targetDeviceGroups[groupIndex].items[1].checked).toBe(true);
     });
 
     it( 'Method setCategories SHOULD set correct values WHEN campaign has 1 main category', () => {

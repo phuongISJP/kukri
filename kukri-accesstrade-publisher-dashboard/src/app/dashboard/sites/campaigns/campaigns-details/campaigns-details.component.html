@@ -18,7 +18,7 @@
 
 <div *ngIf="!isLoading && !isFailed" class="col-md-12 campaign-details">
   <div *ngIf="!isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10">
-    <div class="campaign-header campaign-header-height {{heightForTwoUrls}}">
+    <div class="campaign-header campaign-header-height {{heightForTwoUrls}} border-radius-10">
       <div class="campaign-logo">
         <a class="default-cursor" href="javascript:void(0)">
           <img src="{{campaign.imageUrl || noImagePath}}">
@@ -118,7 +118,7 @@
                     [direction]="'left floated-direction'">
             </tutorial-tooltip>
             <div class="apply-button-tutorial-wrapper" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapApply])">
-              <button class="btn btn-primary apply-now" type="button" (click)="confirmApplication(campaign.id); goToStep(tutorialStep[tutorialStep.tapYes])"
+              <button class="btn btn-primary apply-now border-radius-20" type="button" (click)="confirmApplication(campaign.id); goToStep(tutorialStep[tutorialStep.tapYes])"
                       >{{"Apply Now" | translate}}</button>
             </div>
 
@@ -132,7 +132,7 @@
       </div>
       </div>
     </div>
-    <div class="campaign-tabs">
+    <div class="campaign-tabs border-radius-10">
       <app-campaign-tabs [campaign]="campaign" (showCreativeDetails)="showDetails($event)"></app-campaign-tabs>
   </div>
   </div>
