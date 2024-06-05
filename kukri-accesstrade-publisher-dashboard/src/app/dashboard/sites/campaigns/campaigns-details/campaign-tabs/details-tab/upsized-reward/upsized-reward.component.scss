@@ -1,0 +1,84 @@
+.upsized-reward-details {
+  border: 1.5px dashed var(--at-secondary);
+  border-radius: 10px;
+
+  .upsized-reward-header {
+    .upsized-reward-label {
+      display: inline-block;
+      margin-left: -1.5px;
+      margin-top: -1.5px;
+      background: var(--at-secondary);
+      color: white;
+      padding: 8px;
+      border-radius: 10px 0 10px 0;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+  }
+
+  .upsized-reward-body {
+    padding: 16px;
+
+    .upsized-reward-items {
+      .item {
+        border-bottom: 1px solid var(--grey-06);
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+        &.un-border {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+        .item-label {
+          font-size: 14px;
+          font-weight: 700;
+          line-height: 20px;
+          color: #464646;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          overflow: hidden;
+          max-width: 75%;
+        }
+
+        .item-percent-group {
+          .item-icon {
+            color: #1AAA55;
+            font-size: 14px;
+          }
+          .item-percent {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 20px;
+            color: #464646;
+          }
+        }
+
+        .item-period-group {
+          .item-period {
+            max-width: 80%;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 20px;
+            color: #767676;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+          }
+
+          .item-status.danger {
+            background: #DB3B21;
+            color: white;
+            padding: 4px;
+            height: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            font-size: 12px;
+          }
+        }
+
+      }
+    }
+  }
+}

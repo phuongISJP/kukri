@@ -1,5 +1,4 @@
-import { Item } from '../common/item.model';
-import { ItemGroup } from '../common/item-group.model';
+import { ItemGroup } from '../common';
 import { Reward } from './reward.model';
 import { CategoryReward } from './category-reward.model';
 import { HighestRewardSummaries } from './highest-reward-summaries.model';
@@ -50,9 +49,22 @@ export class Campaign {
     validTrafficRestrictions: string;
     invalidTrafficRestrictions: string;
     campaignApplication: string;
+    upsizedRewards: UpsizedReward[];
 
     constructor( id: number, name: string ) {
         this.id = id;
         this.name = name;
     }
+}
+
+export class UpsizedReward {
+
+    constructor(
+        public label: string,
+        public startDate: Date,
+        public endDate: Date,
+        public percentage: number,
+    ) {
+    }
+
 }

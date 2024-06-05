@@ -21,6 +21,8 @@
   "SubIdReport {}": "Sub ID báo cáo {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "Đồng ý",
   "no-dialog": "Không",
+  "Expired": "Hết hạn",
+  "Upsized Rewards": "UPSIZED REWARDS",
 
   "___VALIDATION___": "",
   "Required": "Bắt buộc",

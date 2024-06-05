@@ -182,6 +182,8 @@ export const campaignApplications: ItemGroup[] =[
     new ItemGroup('Web and Mobile App', 'WEB_AND_MOBILE_APP')
 ];
 
+export const longDateTimeFormat: string = 'MMM, dd yyyy HH:mm';
+
 export const WEB_ONLY = 0;
 export const MOBILE_APP_ONLY = 1;
 export const WEB_AND_MOBILE_APP = 2;

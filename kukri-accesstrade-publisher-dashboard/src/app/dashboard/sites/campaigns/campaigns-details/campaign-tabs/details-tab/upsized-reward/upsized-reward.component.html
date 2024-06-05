@@ -1,0 +1,34 @@
+<div class="upsized-reward-details" *ngIf="upsizedRewards.length > 0">
+    <div class="upsized-reward-header">
+        <div class="upsized-reward-label">{{'Upsized Rewards' | translate | uppercase}}</div>
+    </div>
+    <div class="upsized-reward-body">
+        <div class="upsized-reward-items">
+            <ng-container *ngFor="let item of upsizedRewards; let i = index">
+                <ng-container *ngIf="i < maxRewardsToShow || showFullUpsizedRewards">
+                    <div class="item" *ngIf="item.endDate >= startOfCurrentMonth" [class.un-border]="upsizedRewards.length <= maxRewardsToShow && i == upsizedRewards.length -1">
+                        <div class="item-label-group d-flex justify-content-between">
+                            <div class="item-label">{{item.label}}</div>
+                            <div class="item-percent-group d-flex align-items-center">
+                                <span class="item-icon material-symbols-outlined">arrow_upward</span>
+                                <span class="item-percent">{{item.percentage}}%</span>
+                            </div>
+                        </div>
+                        <div class="item-period-group d-flex justify-content-between">
+                            <div class="item-period">{{ item.startDate | date: longDateTimeFormat }}
+                                <br class="display-mobile-only" /> ~ {{ item.endDate | date: longDateTimeFormat }}
+                            </div>
+                            <div *ngIf="item.endDate < currentDateTime" class="item-status danger">{{ 'Expired' | translate }}</div>
+                        </div>
+                    </div>
+                </ng-container>
+            </ng-container>
+        </div>
+        <a href="javascript:;"
+           *ngIf="upsizedRewards.length > maxRewardsToShow"
+           (click)="showFullUpsizedRewards = !showFullUpsizedRewards">
+            <div *ngIf="showFullUpsizedRewards">{{"Show less" | translate}}</div>
+            <div *ngIf="!showFullUpsizedRewards">{{"Show More" | translate}}</div>
+        </a>
+    </div>
+</div>

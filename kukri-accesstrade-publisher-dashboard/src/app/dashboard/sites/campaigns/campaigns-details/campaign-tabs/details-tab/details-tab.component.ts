@@ -1,7 +1,7 @@
 import { AfterViewChecked, Component, Input, OnInit, } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import * as moment from 'moment';
 import { env } from '../../../../../../../environments/environment';
+import * as moment from 'moment';
 import {
     Campaign,
     campaignApplications,
@@ -27,6 +27,12 @@ import {
 })
 export class DetailsTabComponent implements OnInit, AfterViewChecked {
     @Input() campaign: Campaign;
+
+    constructor(
+        private localStorageService: LocalStorageService,
+        private publisherAccountService: PublisherAccountService,
+        private localizationService: LocalizationService,
+        private translate: TranslateService) { }
 
     noImagePath = 'assets/images/no-image.png';
     isAffiliated = false;
@@ -59,16 +65,42 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
 
     protected readonly trafficRestrictionsTooltips = TrafficRestrictionsTooltips;
 
-    constructor(
-        private localStorageService: LocalStorageService,
-        private publisherAccountService: PublisherAccountService,
-        private localizationService: LocalizationService,
-        private translate: TranslateService) { }
-
     ngOnInit() {
         this.isLoading = true;
         this.setValues();
         this.updateOnLanguageChange();
+        this.campaign.upsizedRewards = [
+            {
+                label: 'Upsized Reward 1',
+                startDate: new Date('2024-03-05 9:40'),
+                endDate: new Date('2024-06-05 9:40'),
+                percentage: 1,
+            },
+            {
+                label: 'Upsized Reward 2',
+                startDate: new Date('2024-03-05 9:40'),
+                endDate: new Date('2024-05-03 9:40'),
+                percentage: 2.1,
+            },
+            {
+                label: 'Upsized Reward 3',
+                startDate: new Date('2024-05-03 9:40'),
+                endDate: new Date('2024-05-31 17:40'),
+                percentage: 3.5,
+            },
+            {
+                label: 'Upsized Reward 5',
+                startDate: new Date('2024-03-03 9:40'),
+                endDate: new Date('2024-04-03 9:40'),
+                percentage: 5.5,
+            },
+            {
+                label: 'Upsized Reward 6',
+                startDate: new Date('2024-05-03 9:40'),
+                endDate: new Date(),
+                percentage: 6.3,
+            }
+        ];
     }
 
     ngAfterViewChecked() {
