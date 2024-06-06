@@ -18,6 +18,7 @@ import { CampaignClosureComponent } from './campaign-closure.component';
 import { ValidatingActionComponent } from './validating-action/validating-action.component';
 import { ValidatingActionModule } from './validating-action/validating-action.module';
 import {NgxSkeletonLoaderModule} from 'ngx-skeleton-loader';
+import { NgSelectModule } from "@ng-select/ng-select";
 @NgModule( {
     imports: [
         BaseModule,
@@ -28,7 +29,9 @@ import {NgxSkeletonLoaderModule} from 'ngx-skeleton-loader';
         PipesModule,
         SingleAutocompleteModule,
         ValidatingActionModule,
-        NgxSkeletonLoaderModule],
+        NgxSkeletonLoaderModule,
+        NgSelectModule
+    ],
     providers: [CountryService, CampaignService, CampaignClosureService],
     declarations: [CampaignClosureComponent],
     entryComponents: [

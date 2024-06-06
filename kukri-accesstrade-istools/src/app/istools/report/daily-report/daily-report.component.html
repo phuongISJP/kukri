@@ -55,11 +55,29 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Publisher Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <multi-selector name="publisherAccountName" [hasChildren]="hasPublisherChildren" [selectedItemGroup]="selectedPublisherNames.slice()" [itemGroups]="publisherNames" [hasSearchButton]="hasSearchPublisherButton" [elementId]="publisherElementId" [placeHolder]="publisherPlaceHolder" (onSearchItemGroup)="loadPublishers($event)" (onItemChanged)="onPublisherChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="publisherAccountName"
+                                    [placeholder]="publisherPlaceHolder"
+                                    (change)="onPublisherChanged($event)"
+                                    [typeahead]="publisherKeyword$"
+                                    [loading]="publisherNameLoading"
+                                    [multiple]="true"
+                            >
+                                <ng-option *ngFor="let publisher of publisherNames" [value]="publisher">{{publisher.value}} - {{publisher.name}}</ng-option>
+                            </ng-select>
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Site Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <multi-selector name="publisherSiteName" [hasChildren]="hasSiteChildren" [selectedItemGroup]="selectedSiteNames.slice()" [itemGroups]="siteNames" [hasSearchButton]="hasSearchSiteButton" [elementId]="siteElementId" [placeHolder]="sitePlaceHolder" (onSearchItemGroup)="loadSites($event)" (onItemChanged)="onSiteChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="publisherSiteName"
+                                    [placeholder]="sitePlaceHolder"
+                                    (change)="onSiteChanged($event)"
+                                    [typeahead]="siteKeyword$"
+                                    [loading]="siteLoading"
+                                    [multiple]="true"
+                            >
+                                <ng-option *ngFor="let site of siteNames" [value]="site">{{site.value}} - {{site.name}}</ng-option>
+                            </ng-select>
                         </div>
                     </div>
                 </div>
@@ -89,7 +107,13 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Publisher Site Type" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                             <multi-selector name="publisherSiteType" [hasChildren]="hasSiteTypeChildren" [selectedItemGroup]="selectedSiteTypes.slice()" [itemGroups]="siteTypes" (onItemChanged)="onSiteTypeChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="publisherSiteType"
+                                    (change)="onSiteTypeChanged($event)"
+                                    [multiple]="true"
+                            >
+                                <ng-option *ngFor="let siteType of siteTypes" [value]="siteType">{{siteType.value}} - {{siteType.name}}</ng-option>
+                            </ng-select>
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Site Category" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
@@ -101,11 +125,30 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Merchant Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <multi-selector name="merchantAccountName" [hasChildren]="hasMerchantChildren" [selectedItemGroup]="selectedMerchantNames.slice()" [itemGroups]="merchantNames" [hasSearchButton]="hasSearchMerchantButton" [elementId]="merchantElementId" [placeHolder]="merchantPlaceHolder" (onSearchItemGroup)="loadMerchants($event)" (onItemChanged)="onMerchantChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="merchantAccountName"
+                                    [placeholder]="merchantPlaceHolder"
+                                    (change)="onMerchantChanged($event)"
+                                    [typeahead]="merchantKeyword$"
+                                    [loading]="merchantNameLoading"
+                                    [multiple]="true"
+                            >
+                                <ng-option *ngFor="let merchant of merchantNames" [value]="merchant">{{merchant.value}} - {{merchant.name}}</ng-option>
+                            </ng-select>
                         </div>
                         <label class="col-md-1 control-label">{{"Campaign Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <multi-selector name="merchantCampaignName" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames.slice()" [itemGroups]="campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event)" (onItemChanged)="onCampaignChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="merchantCampaignName"
+                                    [multiple]="true"
+                                    [placeholder]="campaignPlaceHolder"
+                                    (change)="onCampaignChanged($event)"
+                                    [typeahead]="campaignKeyword$"
+                                    [loading]="campaignLoading"
+                            >
+                                <ng-option *ngFor="let campaign of campaignNames"
+                                           [value]="campaign">{{campaign.value}} - {{campaign.name}}</ng-option>
+                            </ng-select>
                         </div>
                     </div>
                 </div>

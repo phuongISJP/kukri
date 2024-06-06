@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -11,7 +11,6 @@ import {
     exportFileLocalizationNames,
     FileService,
     GoogleChartsService,
-    googleChartsTable,
     GoogleTableOptions,
     Item,
     ItemValuesPipe,
@@ -31,7 +30,6 @@ import {
     SiteService,
     EmailService,
     PermissionService,
-    conversionStatus
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
@@ -233,6 +231,10 @@ describe('SiteReportComponent Test', () => {
       spyOn( underTest, 'loadPublisherAgency' ).and.stub();
       spyOn( underTest, 'enablePublisherType' ).and.stub();
       spyOn( underTest, 'initConversionStatuses').and.stub();
+      spyOn(underTest, 'handlePublisherNameSearch').and.stub();
+      spyOn(underTest, 'handlePublisherSiteSearch').and.stub();
+      spyOn(underTest, 'handleMerchantSearch').and.stub();
+      spyOn(underTest, 'handleCampaignSearch').and.stub();
 
       // when
       underTest.ngOnInit();
@@ -249,6 +251,10 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.selectedPublisherAgency).toEqual( notSelectedItem );
       expect( underTest.enablePublisherType ).toHaveBeenCalled();
       expect( underTest.initConversionStatuses ).toHaveBeenCalled();
+      expect( underTest.handlePublisherNameSearch ).toHaveBeenCalled();
+      expect( underTest.handlePublisherSiteSearch ).toHaveBeenCalled();
+      expect( underTest.handleMerchantSearch ).toHaveBeenCalled();
+      expect( underTest.handleCampaignSearch ).toHaveBeenCalled();
   });
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {

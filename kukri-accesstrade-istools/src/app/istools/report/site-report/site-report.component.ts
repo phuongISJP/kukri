@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import {
     CampaignService,
     CategoryService,
@@ -33,11 +33,12 @@ import {
     SiteReportItem
 } from "../../../shared/models/";
 import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
+import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 @Component( {
     templateUrl: 'site-report.component.html'
 })
 
-export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem, SiteReportConditions> {
+export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem, SiteReportConditions> implements OnInit {
     periodBase = PERIOD_BASE;
     conversionStatusNames = CONVERSION_STATUS_NAMES;
 
@@ -77,6 +78,11 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         this.loadPublisherAgency();
         this.selectedPublisherAgency = notSelectedItem;
         this.initConversionStatuses();
+
+        this.handlePublisherNameSearch();
+        this.handlePublisherSiteSearch();
+        this.handleMerchantSearch();
+        this.handleCampaignSearch();
     }
 
     showReport() {
