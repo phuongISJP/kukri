@@ -117,15 +117,18 @@ export class ProductFeedListComponent implements OnInit {
     }
 
     onChangeStatus(productFeed: ProductFeed) {
+        this.isLoading = true;
+        let statusChanged : string ;
         if (productFeed.status === status.activate) {
-            productFeed.status = status.deactivate;
+            statusChanged = status.deactivate;
         } else {
-            productFeed.status = status.activate;
+            statusChanged = status.activate;
         }
         this.creativeService.updateCreativeStatus([productFeed.creativeId], this.campaignId,
-            productFeed.status).subscribe(
+            statusChanged).subscribe(
             () => {
                 this.isLoading = false;
+                productFeed.status = statusChanged;
             }, error => {this.isLoading = false; }
         );
     }

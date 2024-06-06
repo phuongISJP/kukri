@@ -92,7 +92,7 @@ export class CreativeService {
      *           the given creative status
      * @return void
      */
-    updateCreativeStatus(creativeIds: number[], campaignId: number, creativeStatus: string): Observable<void> {
+    updateCreativeStatus(creativeIds: number[], campaignId: number, creativeStatus: string): Observable<any> {
         return this.apiService.putDataAndGetResponseStatus(`/v1/staff/creative/update-status`,
             { creativeIds, campaignId, creativeStatus });
     }
