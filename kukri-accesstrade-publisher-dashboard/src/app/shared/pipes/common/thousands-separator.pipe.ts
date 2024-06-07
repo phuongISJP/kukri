@@ -3,7 +3,7 @@ import { Pipe, PipeTransform, Injectable } from '@angular/core';
 /**
  * Thousands separator.
  */
-@Pipe({ name: 'thousandsSeparator' })
+@Pipe( { name: 'thousandsSeparator' } )
 @Injectable()
 export class ThousandsSeparatorPipe implements PipeTransform {
 
@@ -11,8 +11,8 @@ export class ThousandsSeparatorPipe implements PipeTransform {
         if ( !num ) {
             return '0';
         }
-        
-        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); 
+
+        return num.toString().replace( /\B(?=(\d{3})+(?!\d))/g, ',' );
     }
 }
 

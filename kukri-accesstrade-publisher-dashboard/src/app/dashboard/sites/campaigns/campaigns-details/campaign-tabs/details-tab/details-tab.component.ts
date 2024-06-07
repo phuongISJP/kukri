@@ -17,14 +17,14 @@ import {
     rewardType,
     targetDevicesConfig,
     ThousandsSeparatorPipe,
-    TrafficRestrictionsTooltips
+    TrafficRestrictionsTooltips,
 } from '../../../../../../shared';
 
 @Component( {
     selector: 'app-details-tab',
     templateUrl: './details-tab.component.html',
     styleUrls: ['./details-tab.component.scss']
-})
+} )
 export class DetailsTabComponent implements OnInit, AfterViewChecked {
     @Input() campaign: Campaign;
 
@@ -32,7 +32,8 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
         private localStorageService: LocalStorageService,
         private publisherAccountService: PublisherAccountService,
         private localizationService: LocalizationService,
-        private translate: TranslateService) { }
+        private translate: TranslateService ) {
+    }
 
     noImagePath = 'assets/images/no-image.png';
     isAffiliated = false;
@@ -47,17 +48,17 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
 
     subCategories = [];
 
-    isLoading: boolean = false;
+    isLoading = false;
     defaultValue = ' - ';
     campaignCategories: ItemGroup[] = [];
-    validationTerm: string = '';
-    requiredAction: string = '';
-    rejectCondition: string = '';
+    validationTerm = '';
+    requiredAction = '';
+    rejectCondition = '';
     rejectConditions: string[] = [];
-    isTerminatedCampaign: boolean = false;
+    isTerminatedCampaign = false;
     campaignStatus = campaignStatus;
-    conversionWindow : string = "conversionWindow {}";
-    localizedConversionWindow : string = "";
+    conversionWindow = 'conversionWindow {}';
+    localizedConversionWindow = '';
     allCategoryRewardsCount: number;
     availableTypes: string;
     APPROVED = 'APPROVED';
@@ -69,46 +70,15 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
         this.isLoading = true;
         this.setValues();
         this.updateOnLanguageChange();
-        this.campaign.upsizedRewards = [
-            {
-                label: 'Upsized Reward 1',
-                startDate: new Date('2024-03-05 9:40'),
-                endDate: new Date('2024-06-05 9:40'),
-                percentage: 1,
-            },
-            {
-                label: 'Upsized Reward 2',
-                startDate: new Date('2024-03-05 9:40'),
-                endDate: new Date('2024-05-03 9:40'),
-                percentage: 2.1,
-            },
-            {
-                label: 'Upsized Reward 3',
-                startDate: new Date('2024-05-03 9:40'),
-                endDate: new Date('2024-05-31 17:40'),
-                percentage: 3.5,
-            },
-            {
-                label: 'Upsized Reward 5',
-                startDate: new Date('2024-03-03 9:40'),
-                endDate: new Date('2024-04-03 9:40'),
-                percentage: 5.5,
-            },
-            {
-                label: 'Upsized Reward 6',
-                startDate: new Date('2024-05-03 9:40'),
-                endDate: new Date(),
-                percentage: 6.3,
-            }
-        ];
     }
 
     ngAfterViewChecked() {
         this.handleShowMore();
     }
 
+
     setValues() {
-        this.localizeConversionWindow(this.campaign.conversionWindow);
+        this.localizeConversionWindow( this.campaign.conversionWindow );
         this.campaign.displayDescription = this.getDisplayLanguageValue( this.campaign.description, this.campaign.englishDescription );
         this.validationTerm = this.getDisplayLanguageValue( this.campaign.validationTermLocal, this.campaign.validationTermEnglish );
         this.requiredAction = this.getDisplayLanguageValue( this.campaign.requiredActionLocal, this.campaign.requiredActionEnglish );
@@ -176,9 +146,8 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     localizeConversionWindow( conversionWindow: string ) {
         if ( !conversionWindow || conversionWindow.length === 0 ) {
             this.localizedConversionWindow = this.defaultValue;
-        }
-        else {
-            let splitedConversionWindow = conversionWindow.split(" ");
+        } else {
+            const splitedConversionWindow = conversionWindow.split( ' ' );
             const localizationParameters: { [key: string]: string } = {};
             localizationParameters["duration"] = splitedConversionWindow[0];
             localizationParameters["units"] =  this.localizationService.localize( splitedConversionWindow[1] );

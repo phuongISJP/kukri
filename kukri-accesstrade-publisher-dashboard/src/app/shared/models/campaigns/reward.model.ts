@@ -1,22 +1,29 @@
-export class Reward {
-    id: string;
-    name: string;
-    reward: number;
-    rewardByPublisherCurrency: number;
-    type: string;
-    customerType: string;
-    customerTypeName: string;
-    isAllSameRewardAmount:boolean;
+import { UpsizedReward } from './upsized-reward.model';
 
-    constructor( id: string, name: string = '', reward: number,
-        rewardByPublisherCurrency: number, type: string, customerType: string, customerTypeName: string, isAllSameRewardAmount:boolean ) {
+export class Reward extends UpsizedReward {
+    public id: string;
+    public isAllSameRewardAmount?: boolean;
+    public customerTypeName?: string;
+    public rewardByPublisherCurrency?: number;
+
+    constructor(
+        id: string,
+        type: string,
+        name: string,
+        reward: number,
+        customerType: string,
+        targetTimeFrom: string,
+        targetTimeTo: string,
+        isExpired: boolean,
+        isAllSameRewardAmount?: boolean,
+        rewardByPublisherCurrency?: number,
+        customerTypeName?: string
+    ) {
+        super( type, name, reward, customerType, targetTimeFrom, targetTimeTo, isExpired );
         this.id = id;
-        this.name = name;
-        this.reward = reward;
         this.rewardByPublisherCurrency = rewardByPublisherCurrency;
-        this.type = type;
         this.customerType = customerType;
         this.customerTypeName = customerTypeName;
-        this.isAllSameRewardAmount = isAllSameRewardAmount
+        this.isAllSameRewardAmount = isAllSameRewardAmount;
     }
 }
