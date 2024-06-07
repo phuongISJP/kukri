@@ -42,16 +42,11 @@
                    [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"
                    (click)="goToStep(tutorialStep[tutorialStep.tapGetAffiliationLinkEnd]); showFinishedAffiliationPopUp()"
                    clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
-                <tutorial-tooltip *ngIf="!isSmartPhone()"
+                <tutorial-tooltip
                         [switchStatus]="switchTutorial"
                         [step]="tutorialStep[tutorialStep.tapCopy]"
-                        [message]="'Click Copy button.'"
-                        [direction]="'bottom'">
-                </tutorial-tooltip>
-                <tutorial-tooltip *ngIf="isSmartPhone()"
-                        [switchStatus]="switchTutorial"
-                        [step]="tutorialStep[tutorialStep.tapCopy]"
-                        [message]="'Tap Copy button.'"
+                        [message]="!isSmartPhone() ? 'Click Copy button.' : 'Tap Copy button.'"
+                        [additionalClass]="'tutorial-tooltip-copy-icon'"
                         [direction]="'bottom'">
                 </tutorial-tooltip>
               </div>
