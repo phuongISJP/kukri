@@ -395,7 +395,7 @@
   "Paid": "จ่าย",
   "Under Processing": "อยู่ระหว่างการดำเนินการ",
   "Payment in Progress": "กำลังดำเนินการชำระเงิน",
-  "PROCESS STAGES":"ขั้นตอนกระบวนการ",
+  "Process Stages":"ขั้นตอนกระบวนการ",
   "Reward Pending for Approval":"ยอดเงินรอการอนุมัติ",
   "Reward Pending for Merchant's Payment":"ยอดเงินรอการชำระจากร้านค้า",
   "Pending for Invoice Confirmation":"รอการยืนยันใบแจ้งหนี้",

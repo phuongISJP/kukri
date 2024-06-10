@@ -1,4 +1,4 @@
-import {ActivatedRoute, Params, Router} from '@angular/router';
+import { ActivatedRoute, Params, Router, UrlTree } from '@angular/router';
 import {ViewportScroller} from "@angular/common";
 import {HostListener} from "@angular/core";
 import {
@@ -41,6 +41,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     popupConfiguration = new PopupConfiguration();
     isVisibleConfirmPopup: boolean = false;
     readonly noImagePath = 'assets/images/no-image.png';
+    secondTabIndex = 1;
 
     keyword: string;
     selectedCampaignCategories: string;
@@ -197,15 +198,15 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         return false;
     }
 
-    getAffiliationLinks( campaignId: number, campaignName :string ) {
+    getAffiliationLinks( campaignId: number, campaignName: string ) {
         this.isLoading = true;
         this.campaignId = campaignId;
         this.campaignName = campaignName;
         this.quickLink = new QuickLink();
+        this.textLinks = [];
         this.creativeService.getQuickLink( this.siteId, campaignId )
             .subscribe((quickLink: QuickLink) => {
                 this.quickLink = quickLink;
-                this.isVisibleAffiliationLinkUrls = true;
                 this.getTextLinks(campaignId);
             }, error => {
                 this.getTextLinks(campaignId);
@@ -217,9 +218,15 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.creativeService.listTextLinks( this.siteId, campaignId )
         .subscribe(( textLinks: TextLink[] ) => {
             this.textLinks = textLinks;
-            this.isVisibleAffiliationLinkUrls = true;
+            this.isVisibleAffiliationLinkUrls = !!(this.quickLink.affiliateLink ||  this.textLinks.length > 0);
             this.disableScrollingForBody();
             this.isLoading = false;
+            if (!this.quickLink.affiliateLink && this.textLinks.length === 0) {
+                const url = this.router.createUrlTree( [`/#/dashboard/sites/campaigns/details/${campaignId}/affiliated`],
+                    { queryParams: { tabIndex: this.secondTabIndex } } );
+                window.open( this.decodeUrlTree( url ), '_blank' );
+                return;
+            }
         }, error => {
             this.isFailed = true;
             this.isLoading = false;
@@ -301,5 +308,8 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
     private enableScrollingForBody() {
         document.body.classList.remove('no-scroll');
+    }
+    private decodeUrlTree( url: UrlTree ) {
+        return decodeURIComponent( url.toString() );
     }
 }
