@@ -47,8 +47,7 @@
                 <div>
                     <p class="align-text">{{"Want to get more links and codes? Please go to " | translate}}
                         <a href="javascript:;"
-                           [routerLink]="['/dashboard/sites/campaigns/details/', campaignId, 'affiliated', 1]"
-                           target="_blank">{{"Affiliate Links" | translate}} </a>
+                           (click)= "handleNavigate()">{{"Affiliate Links" | translate}} </a>
                         {{" tab on detail page." | translate}}
                     </p>
                 </div>

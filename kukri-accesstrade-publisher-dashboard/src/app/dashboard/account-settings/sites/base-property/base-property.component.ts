@@ -33,12 +33,11 @@ export class BasePropertyComponent implements OnInit {
     protected readonly PropertyStatus = PropertyStatus;
 
     ngOnInit(): void {
-        const currentUrl = this.router.url;
-        this.siteId = this.transformUrlToSiteId(currentUrl);
+        this.siteId = this.transformUrlToSiteId(this.router.url);
         this.getSiteDetails();
         this.route.url.subscribe({
             next: (url) => {
-                this.setCurrentTab(currentUrl);
+                this.setCurrentTab(this.router.url);
             }
         });
         this.siteService.siteDetails$.subscribe({

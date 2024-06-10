@@ -38,9 +38,9 @@
         <table class="table table-striped mb0">
             <tbody>
             <tr *ngFor="let campaignReward of campaignRewards">
-                <td class="text-left">{{campaignReward.campaignName}}</td>
-                <td class="text-left">{{convertMonth(campaignReward.rewardMonth.month, campaignReward.rewardMonth.year)}}</td>
-                <td class="text-right">{{campaignReward.reward | thousandsSeparator}}</td>
+                <td class="text-left w50">{{campaignReward.campaignName}}</td>
+                <td class="text-left w25 pdl0">{{convertMonth(campaignReward.rewardMonth.month, campaignReward.rewardMonth.year)}}</td>
+                <td class="text-right w25 pdl0">{{campaignReward.reward | thousandsSeparator}}</td>
             </tr>
             </tbody>
         </table>

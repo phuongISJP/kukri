@@ -243,6 +243,11 @@
 .w30 {
   width: 30%;
 }
+
+.w25 {
+  width: 25%;
+}
+
 .w20 {
   width: 20%;
 }
@@ -252,6 +257,7 @@
 .w15 {
   width: 18%;
 }
+
 .w5 {
   width: 5%;
 }
@@ -322,6 +328,10 @@
 
 .border-radius-10 {
   border-radius: 10px !important;
+}
+
+.border-radius-0 {
+  border-radius: 0px !important;
 }
 
 .border-radius-10-bottom {
