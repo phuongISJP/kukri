@@ -754,3 +754,7 @@ input.disabled-input[disabled] {
     filter: grayscale(100%);
 }
 
+.ng-select-container {
+    border: none;
+    border-bottom: 1px solid #ccc;
+}

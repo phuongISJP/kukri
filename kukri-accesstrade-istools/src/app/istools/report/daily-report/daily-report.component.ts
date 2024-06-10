@@ -30,6 +30,7 @@ import {
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 
 @Component( {
     selector: 'app-daily-report',
@@ -71,6 +72,11 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
         this.initConversionStatuses();
+
+        this.handlePublisherNameSearch();
+        this.handlePublisherSiteSearch();
+        this.handleMerchantSearch();
+        this.handleCampaignSearch();
     }
 
     initConditions(): void {
