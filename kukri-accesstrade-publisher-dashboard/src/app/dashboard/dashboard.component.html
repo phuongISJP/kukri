@@ -4,42 +4,53 @@
       }">
 </div>
 <div id="app" class="app off-canvas theme-zero background " [class.nav-expand]="isNavigationExpanded">
-  <!-- header -->
-  <header class="site-head fixedHeader" id="site-head">
-    <ul class="list-unstyled left-elems visible-xs">
-      <li>
-        <a (click)="handleToggleNavigation()"
-          [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])"
-          class="nav-trigger ion visible-xs vertical-center" [class.ion-drag]="!isNavigationExpanded"
-          [class.ion-android-close]="isNavigationExpanded" style="color: #464646;">
-          <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"
-            [message]="'Tap menu icon'" additionalClass="bottom-custom-size">
-          </tutorial-tooltip>
-        </a>
-      </li>
-      <!-- site-logo for mobile nav -->
-      <li>
-        <div class="site-logo center visible-xs">
-          <a href="#/dashboard">
-            <span><img class="logo-image" src="assets/images/at_logo_new.png" alt="ACCESSTRADE"></span>
-          </a>
-        </div>
-      </li>
-      <!-- #end site-logo -->
-     <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"></tutorial-overlay>
-    </ul>
-    <ul class="list-unstyled right-elems ng-scope ">
-      <li class="floating-sidebar">
-        <a href="javascript:;" title="Sign out">
-          <i class="ion ion-android-exit" style="color: #464646" (click)="signOut()"></i>
-        </a>
-      </li>
-    </ul>
-    <language-switch></language-switch>
-  <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]" [isGlobalCover]="false" ></tutorial-overlay>
-  <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [isGlobalCover]="false" ></tutorial-overlay>
-  </header>
-  <!-- #end header -->
+        <!-- header -->
+    <header class="site-head fixedHeader" id="site-head">
+        <ul class="list-unstyled left-elems visible-xs">
+            <li>
+                <a (click)="handleToggleNavigation()"
+                   [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])"
+                   class="nav-trigger ion visible-xs vertical-center"
+                   [class.ion-drag]="!isNavigationExpanded"
+                   [class.ion-android-close]="isNavigationExpanded"
+                   style="color: #464646;">
+                    <tutorial-tooltip [switchStatus]="switchTutorial"
+                                      [step]="tutorialStep[tutorialStep.tapMenuIcon]"
+                                      [message]="'Tap menu icon'"
+                                      additionalClass="bottom-custom-size">
+                    </tutorial-tooltip>
+                </a>
+            </li>
+            <!-- site-logo for mobile nav -->
+            <li>
+                <div class="site-logo center visible-xs">
+                    <a href="#/dashboard">
+                        <span><img class="logo-image" src="assets/images/at_logo_new.png"
+                                   alt="ACCESSTRADE"></span>
+                    </a>
+                </div>
+            </li>
+            <!-- #end site-logo -->
+            <tutorial-overlay [switchStatus]="switchTutorial"
+                              [step]="tutorialStep[tutorialStep.tapMenuIcon]"></tutorial-overlay>
+        </ul>
+        <ul class="list-unstyled right-elems ng-scope ">
+            <li class="floating-sidebar">
+                <a href="javascript:;" title="Sign out">
+                    <i class="ion ion-android-exit" style="color: #464646"
+                       (click)="signOut()"></i>
+                </a>
+            </li>
+        </ul>
+        <language-switch></language-switch>
+        <tutorial-overlay [switchStatus]="switchTutorial"
+                          [step]="tutorialStep[tutorialStep.tapRecommended]"
+                          [isGlobalCover]="false"></tutorial-overlay>
+        <tutorial-overlay [switchStatus]="switchTutorial"
+                          [step]="tutorialStep[tutorialStep.tapAffiliated]"
+                          [isGlobalCover]="false"></tutorial-overlay>
+    </header>
+    <!-- #end header -->
   <!--     main-container -->
   <div class="main-container theme-zero clearfix">
     <!--         main-navigation -->
@@ -281,7 +292,8 @@
     </aside>
     <!--         #end main-navigation -->
     <!--         content-here -->
-    <div class="content-container fixedHeader nav-expand" id="content">
+    <div class="content-container fixedHeader nav-expand pdt55" id="content">
+      <at-page-title></at-page-title>
       <div class="overlay-container">
         <tutorial-overlay class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]"></tutorial-overlay>
         <tutorial-overlay class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]"></tutorial-overlay>

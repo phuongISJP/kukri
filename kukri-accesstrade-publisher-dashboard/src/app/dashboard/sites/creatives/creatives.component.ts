@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { PagesService } from "../../../shared";
 
 @Component({
   selector: 'app-creatives',
@@ -7,7 +8,9 @@ import { Component, OnInit } from '@angular/core';
 })
 export class CreativesComponent implements OnInit {
 
-  constructor() { }
+  constructor(
+      private pagesService: PagesService,
+  ) { this.pagesService.pageTitle.next('Creatives'); }
 
   ngOnInit() {
   }

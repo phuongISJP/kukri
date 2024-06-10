@@ -25,7 +25,7 @@ import {
     ItemGroup,
     localStorageName,
     LocalStorageService,
-    onboardingStatus,
+    onboardingStatus, PagesService,
     PopupConfiguration,
     PublisherAccountService,
     QuickLink,
@@ -108,12 +108,15 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                  protected localStorageService: LocalStorageService,
                  protected publisherAccountService: PublisherAccountService,
                  protected countryService: CountryService,
-                 protected referralService: ReferralService) {
+                 protected referralService: ReferralService,
+                 protected pagesService: PagesService
+                 ) {
         super( localStorageService );
         if ( this.localStorageService.getStringItem( isSiteChange ) ) {
             this.localStorageService.removeItem( isSiteChange );
             this.router.navigate( [this.router.url.split( '?' )[0]] );
         }
+        this.pagesService.pageTitle.next( 'Campaign Details' );
     }
 
     ngOnInit() {

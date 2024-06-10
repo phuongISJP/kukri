@@ -15,7 +15,7 @@ import {
     MIN_PAYMENT_TOOLTIP_SG,
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
-    MinimumPaymentDetails,
+    MinimumPaymentDetails, PagesService,
     PaymentsService,
     PROFILE_TAB_INDEX,
     PROPERTIES_TAB_INDEX,
@@ -43,7 +43,7 @@ export class AccountSettingsComponent implements OnInit {
     minimumInternalPayment: number;
     minimumInternationalPayment: number;
     isLoading = false;
-    notice: string = 'Fill in your bank account details to ensure prompt payments.';
+    notice = 'Fill in your bank account details to ensure prompt payments.';
 
     constructor(
         protected translate: TranslateService,
@@ -52,8 +52,10 @@ export class AccountSettingsComponent implements OnInit {
         protected bankAccountService: BankAccountService,
         protected siteService: SiteService,
         protected countryService: CountryService,
-        protected paymentService: PaymentsService
+        protected paymentService: PaymentsService,
+        protected pagesService: PagesService,
     ) {
+        this.pagesService.pageTitle.next('Account Settings');
     }
 
     accountSettingsTabs: ItemTab[] = AccountSettingsTabs;

@@ -1,4 +1,4 @@
-  <div class="page page-dashboard ng-scope">
+  <div class="page page-dashboard ng-scope mt55">
     <div *ngIf="this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired" class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
         <div  class="alert-bank-account">
             <span style="color:#785F33; font-size: 12px;">{{"Fill in your bank account details to ensure prompt payments" | translate}}
@@ -12,7 +12,6 @@
         <div class="account-setting-panel border-radius-10">
             <div class="panel-heading" name="account-setting">
                 <div class="heading-group d-flex justify-content-between">
-                    <h4 class="title">{{"Account Settings" | translate}}</h4>
                     <div class="summary-minimum" *ngIf="accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab">
                         <div>
                             <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}}
@@ -37,7 +36,7 @@
                         </div>
                     </div>
                 </div>
-                <hr class="single-line">
+                <hr class="single-line" *ngIf="accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab">
             </div>
             <ul class="settings-tab panel-heading smooth-scroll" appScrollTab>
                 <li *ngFor="let tab of accountSettingsTabs" [ngClass]="{'active': tab.isCurrentTab}" class="tab-item">

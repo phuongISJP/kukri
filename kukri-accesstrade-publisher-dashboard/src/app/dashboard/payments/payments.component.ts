@@ -34,6 +34,7 @@ import {
 } from './process-stage-details/process-stage-details.component';
 import { TranslateService } from '@ngx-translate/core';
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
+import { PagesService } from "../../shared/services/common/pages.service";
 
 const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
@@ -96,7 +97,9 @@ export class PaymentsComponent implements OnInit {
         private publisherAccountService: PublisherAccountService,
         private localizationService: LocalizationService,
         private authService: AuthService,
+        private pagesService: PagesService,
         ) {
+        this.pagesService.setPageTitle('Payments');
     }
 
     ngOnInit() {

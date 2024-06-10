@@ -21,3 +21,4 @@ export * from './accepted-url-format.module';
 export * from './affiliation-link-urls.module';
 export * from './custom-creative-form.module';
 export * from './at-pagination.module';
+export * from './page-title.module';

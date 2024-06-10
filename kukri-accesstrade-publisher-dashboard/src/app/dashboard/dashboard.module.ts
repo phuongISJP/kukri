@@ -17,7 +17,7 @@ import {
     GuardService,
     JwtService,
     MomentService,
-    NumberService
+    NumberService, PagesService
 } from '../shared/services';
 import { BaseModule, LanguageSwitchModule } from '../shared/modules';
 import { WelcomeMessagesModule } from './welcome-messages/welcome-messages.module';
@@ -39,7 +39,7 @@ import { ReferralModule } from './referral/referral.module';
         QuickQuestionsModule,
         ReferralModule,
     ],
-    providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService, BankAccountService],
+    providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService, BankAccountService, PagesService],
     declarations: [DashboardComponent],
     exports: [DashboardComponent]
 })

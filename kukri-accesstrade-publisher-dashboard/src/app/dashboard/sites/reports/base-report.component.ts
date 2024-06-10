@@ -16,7 +16,7 @@ import {
     CreativeService,
     FileService,
     GoogleChartsService,
-    LocalizationService,
+    LocalizationService, PagesService,
     PublisherAccountService,
     ReportService,
     SiteService
@@ -68,8 +68,9 @@ export class BaseReportComponent {
         protected localizationService: LocalizationService,
         protected fileService: FileService,
         protected countryService: CountryService,
-        protected publisherAccountServcie: PublisherAccountService
+        protected publisherAccountServcie: PublisherAccountService,
     ) {
+
     }
 
     saveConditions( localStorageName: string ) {

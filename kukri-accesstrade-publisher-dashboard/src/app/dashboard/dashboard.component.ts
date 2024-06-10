@@ -1,5 +1,5 @@
 import {
-    AfterViewChecked, AfterViewInit,
+    AfterViewChecked,
     Component,
     DoCheck,
     HostListener,
@@ -32,8 +32,9 @@ import {
 import {
     CustomNavigationExpansion
 } from '../shared/assets/scripts/customized/custom-navigation-expansion';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from './tutorial-containing-page-base';
+import { PagesService } from "../shared/services/common/pages.service";
 
 @Component( {
     selector: 'app-dashboard',
@@ -53,7 +54,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         private campaignService: CampaignService,
         private countryService: CountryService,
         private cryptoService: CryptoService,
-        private bankAccountService: BankAccountService
+        private bankAccountService: BankAccountService,
+        protected pagesService: PagesService
     ) {
         super( localStorageService );
     }
@@ -133,7 +135,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
                 this.detectCurrentPath();
             }
         } );
-
     }
 
     ngAfterViewChecked() {
@@ -143,12 +144,17 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     detectCurrentPath() {
         if ( this.currentPath === menuItemPath.DASHBOARD_PATH ) {
             this.addActiveClass( menuItemIds.DASHBOARD );
+            this.setPageTitle( 'Dashboard' );
         }
         for ( const [itemPath, elementId] of Object.entries( this.pathToClassMap ) ) {
             if ( this.currentPath.includes( itemPath ) ) {
                 this.addActiveClass( elementId );
             }
         }
+    }
+
+    setPageTitle( title: string ) {
+        this.pagesService.setPageTitle( title );
     }
 
     removeActiveClass() {

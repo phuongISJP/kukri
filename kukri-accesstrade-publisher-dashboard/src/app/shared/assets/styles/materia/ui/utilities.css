@@ -50,9 +50,19 @@
 .mt30 {
   margin-top: 30px;
 }
+
+.mt55 {
+  margin-top: 55px;
+}
+
 .mt75 {
   margin-top: 75px;
 }
+
+.mt115 {
+  margin-top: 115px;
+}
+
 .ml0 {
   margin-left: 0;
 }
@@ -172,6 +182,10 @@
 }
 .pdt20 {
   padding-top: 20px !important;
+}
+
+.pdt55 {
+  padding-top: 55px !important;
 }
 .pdb0 {
   padding-bottom: 0 !important;
