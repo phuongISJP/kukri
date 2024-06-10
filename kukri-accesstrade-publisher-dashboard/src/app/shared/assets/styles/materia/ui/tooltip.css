@@ -152,3 +152,7 @@
 [tooltip][flow^="right"]:hover::after {
   animation: tooltips-horz 300ms ease-out forwards;
 }
+
+.tutorial-tooltip-copy-icon .tooltip-arrow {
+  left: 20%!important;
+}

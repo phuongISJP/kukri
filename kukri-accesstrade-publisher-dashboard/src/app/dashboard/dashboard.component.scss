@@ -8,6 +8,15 @@
 }
 
 .menu-item {
+  a.sub-link, a.parent-link {
+    border-radius: 50px;
+  }
+  a.sub-link.active,  a.parent-link.active {
+    background: rgba(239, 101, 7, 0.05)!important;
+  }
+  a.parent-link:hover {
+    background: rgba(97, 97, 97, 0.05)!important;
+  }
   .parent-link {
     position: relative;
     display: flex !important;
@@ -28,10 +37,6 @@
       .arrow-right {
         transform: rotate(90deg);
         transition: 0.5s;
-        color: #EF6507;
-      }
-      span {
-        color: #EF6507;
       }
     }
 

@@ -1,5 +1,5 @@
-import {Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
-import {forkJoin} from 'rxjs/observable/forkJoin';
+import { Component, OnInit } from '@angular/core';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     CountryService,
@@ -27,20 +27,20 @@ import {
     yearMonthPipeFormat
 } from '../../shared';
 
-import {MatDialog} from '@angular/material';
-import {InvoiceDetailsComponent} from './invoice-details/invoice-details.component';
+import { MatDialog } from '@angular/material';
+import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
 import {
     ProcessStageComponent as ProcessStageDetailsComponent
 } from './process-stage-details/process-stage-details.component';
-import {TranslateService} from '@ngx-translate/core';
-import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
+import { TranslateService } from '@ngx-translate/core';
+import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
 
 const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
 
 @Component({
     templateUrl: 'payments.component.html',
-    styleUrls: ['payments.component.scss']
+    styleUrls: ['payments.component.scss'],
 })
 
 export class PaymentsComponent implements OnInit {

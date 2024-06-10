@@ -61,6 +61,7 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
                 ];
 
                 this.recommendedCampaignsCount = data[0].length + data[1].length + data[2].length;
+                this.isCampaignNotExist = this.recommendedCampaignsCount == 0;
                 this.isFailed = false;
                 this.isLoading = false;
             },
