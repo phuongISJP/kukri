@@ -1,5 +1,6 @@
 .account-setting-panel {
   background: var(--white);
+  padding-top: 8px;
 }
 
 .panel-heading::-webkit-scrollbar {
@@ -74,19 +75,6 @@
     line-height: normal;
     letter-spacing: 0.5px;
     margin-bottom: 0;
-  }
-}
-
-.summary-minimum{
-  width: 280px;
-}
-
-.progress-bar-animation {
-    animation: progress-bar 2s ease-in-out;
-}
-@media screen and (max-width: 990px) {
-  .summary-minimum{
-    text-align: left;
   }
 }
 

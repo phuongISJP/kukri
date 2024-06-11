@@ -87,7 +87,10 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     shopBonusPageLink: string = '';
     isShopBonusEnabled: boolean = false;
     currentPath: string;
+    AccountTabPath = AccountTabPath;
+    isShowPayment = false;
     menuItemIds = menuItemIds;
+    pageTitle: string;
     pathToClassMap = {
         [menuItemPath.CAMPAIGN_LIST_PATH]: menuItemIds.CAMPAIGNS,
         [menuItemPath.VOUCHERS_PATH]: menuItemIds.VOUCHERS,
@@ -110,8 +113,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         [menuItemPath.FAQ_PATH]: menuItemIds.FAQ,
         [menuItemPath.ABOUT_US_PATH]: menuItemIds.ABOUT_US,
     };
-
-    protected readonly AccountTabPath = AccountTabPath;
 
     ngOnInit() {
         this.checkOnboardingStatus();

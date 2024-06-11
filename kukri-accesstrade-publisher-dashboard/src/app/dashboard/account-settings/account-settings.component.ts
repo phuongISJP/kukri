@@ -160,6 +160,9 @@ export class AccountSettingsComponent implements OnInit {
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
     }
+
+    protected readonly window = window;
+    protected readonly AccountTabPath = AccountTabPath;
 }
 
 

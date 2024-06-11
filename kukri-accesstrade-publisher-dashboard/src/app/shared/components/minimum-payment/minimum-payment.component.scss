@@ -1,0 +1,17 @@
+.summary-minimum{
+  width: 280px;
+}
+
+.amount-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.progress-bar-animation {
+  animation: progress-bar 2s ease-in-out;
+}
+@media screen and (max-width: 990px) {
+  .summary-minimum{
+    text-align: left;
+  }
+}
