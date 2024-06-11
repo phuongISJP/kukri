@@ -1,15 +1,17 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
-import { SingleSignOnComponent } from '../../../app/sign-in/single-sign-on/single-sign-on.component';
-import { localStorageName, socialNetworkType } from '../../../app/shared/constants';
-import { InfluencerUser } from '../../../app/shared/models';
+import {
+    SingleSignOnComponent
+} from '../../../app/sign-in/single-sign-on/single-sign-on.component';
+import { InfluencerUser, localStorageName } from '../../../app';
 import {
     AuthService as AccessTradeAuthService,
     CryptoService,
     JwtService,
+    LocalizationService,
     LocalStorageService,
-    LocalizationService
+    SiteService
 } from '../../../app/shared/services';
 
 export class MockActivatedRoute {
@@ -51,6 +53,10 @@ class MockLocalizationService {
     }
 }
 
+class MockSiteService {
+    setCurrentSiteId( currentSiteId: number ): void { }
+}
+
 describe( 'SingleSignOnComponent Test', () => {
     let underTest: SingleSignOnComponent;
 
@@ -61,6 +67,7 @@ describe( 'SingleSignOnComponent Test', () => {
     const mockCryptoService = new MockCryptoService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockSiteService = new MockSiteService();
 
     const aes256SingleSignOnKey = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     const aes256SingleSignOnIv = 'iv29V5ziYK3FlV1b';
@@ -91,7 +98,8 @@ describe( 'SingleSignOnComponent Test', () => {
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: CryptoService, useValue: mockCryptoService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: SiteService, useValue: mockSiteService }
             ]
         } );
     } );
@@ -104,7 +112,8 @@ describe( 'SingleSignOnComponent Test', () => {
             JwtService,
             CryptoService,
             LocalStorageService,
-            LocalizationService
+            LocalizationService,
+            SiteService
         ],
         (
             route: ActivatedRoute,
@@ -113,9 +122,11 @@ describe( 'SingleSignOnComponent Test', () => {
             jwtService: JwtService,
             cryptoService: CryptoService,
             localStorageService: LocalStorageService,
-            localizationService : LocalizationService) => {
+            localizationService: LocalizationService,
+            siteService: SiteService
+            ) => {
             underTest = new SingleSignOnComponent(route, router, accessTradeAuthService,
-                    jwtService, cryptoService, localStorageService, localizationService);
+                    jwtService, cryptoService, localStorageService, localizationService, siteService);
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN validateToken is success', () => {
@@ -186,5 +197,29 @@ describe( 'SingleSignOnComponent Test', () => {
 
         // then
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isSingleSignOn, true );
+    } );
+
+    it( 'Method saveSiteId SHOULD save site id to localStorage if have site id', () => {
+        // given
+        const siteId = "123";
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.saveSiteId( siteId );
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 123 );
+    } );
+
+    it( 'Method saveSiteId SHOULD not save site id to localStorage if site id not valid', () => {
+        // given
+        const siteId = null;
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.saveSiteId( siteId );
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
     } );
 } );
