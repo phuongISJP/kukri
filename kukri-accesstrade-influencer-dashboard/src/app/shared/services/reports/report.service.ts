@@ -37,6 +37,23 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
     }
 
+    getNewConversionGroupedByTransactionReport( conditions: ConversionReportConditions): Observable<RewardReport[]> {
+        const parameters: string[] = [
+            `limit=${conditions.limit}`,
+            `offset=${conditions.offset}`];
+        if ( conditions.fromDate ) {
+            parameters.push( `fromDate=${this.createNewDateParameterForDays( conditions.fromDate )}` );
+        }
+        if ( conditions.toDate ) {
+            parameters.push( `toDate=${this.createNewDateParameterForDays( conditions.toDate)}` );
+        }
+        if ( conditions.siteId !== '0' ) {
+            parameters.push( `siteId=${conditions.siteId}` );
+        }
+
+        return this.apiService.getData(`/v1/publishers/me/reports/conversion/new-grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
+    }
+
     getMonthlyEngagementReport( conditions: SummaryReportConditions, zoneId: string ): Observable<EngagementSummaryReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameterForMonths( conditions.fromDate, zoneId ),
@@ -59,6 +76,17 @@ export class ReportService {
     createDateParameterForDays( date: string, zoneId: string, numberOfDays: number = 0 ) {
         const dateTime = this.momentService.addDaysWithTimezone( date, zoneId, numberOfDays );
         return this.encodeURIComponent( dateTime.format() );
+    }
+
+    /**
+     * Returns date parameter for day.
+     * @param {string} date - the raw date.
+     * @param {number} numberOfDays - number of days need to be added.
+     * @return encoded date
+     */
+    createNewDateParameterForDays( date: string, numberOfDays: number = 0 ) {
+        const dateTime = this.momentService.addDays( date, numberOfDays );
+        return this.encodeURIComponent( dateTime );
     }
 
     /**

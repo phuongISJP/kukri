@@ -1,0 +1,94 @@
+tbody {
+  display: block;
+  background-color: white;
+}
+
+thead {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-top: none;
+}
+
+thead, tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+th, td {
+  height: 60px;
+  vertical-align: middle !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+thead, th {
+  border-top: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.report-header {
+  margin-bottom: 20px;
+  margin-top: 1rem;
+  background-color: var(--color-light-grey);
+}
+
+.card-body-report {
+  padding: 0 !important;
+}
+
+.report-footer {
+  margin-bottom: 5rem;
+  background-color: var(--color-light-grey);
+}
+
+.widget-cards {
+  border: none;
+}
+
+.report-container {
+  display: flex;
+  background-color: white;
+}
+
+.report-side-form {
+  background-color: var(--color-light-grey);
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.latest-report-pd {
+  padding-bottom: 70px !important;
+}
+
+.detail-report-pd {
+  padding-bottom: 140px !important;
+}
+
+.report-head-line {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.date-column {
+  width: 80px;
+}
+
+.reward-column {
+  width: 115px;
+}
+
+.title-styles {
+  margin-top: 15px !important;
+  margin-left: 15px !important;
+}
+
+.see-more-link {
+  font-size: 14px;
+  font-weight: 400;
+}
