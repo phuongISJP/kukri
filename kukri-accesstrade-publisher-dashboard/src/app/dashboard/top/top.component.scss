@@ -27,6 +27,16 @@
   margin-bottom: 16px;
 }
 
+.sliders-and-notifications {
+  height: 400px;
+  .sliders-group {
+    height: 100%;
+  }
+  .notifications-group {
+    height: 100%;
+  }
+}
+
 .onboarding-progress {
   label {
     font-weight: 400;
@@ -34,6 +44,7 @@
     color: #464646;
     line-height: 24px;
   }
+
   .progress-group {
     display: flex;
     justify-content: space-between;
@@ -42,6 +53,7 @@
     @media screen and (max-width: 768px) {
       max-width: 100%;
     }
+
     .percent {
       font-size: 14px;
       color: #464646;
@@ -67,6 +79,75 @@
   padding: 16px;
 }
 
-.page-dashboard {
-  margin-top: 55px!important;
+.performance-heading {
+  padding: 16px 16px 8px 16px;
+
+  span {
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #464646;
+  }
+}
+
+.payment-summary-wrapper {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.performance-items {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.item-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 16px;
+  border-radius: 10px;
+  border: 1px solid #E7E7E7;
+
+  .info {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 30px;
+    text-align: left;
+    color: #464646;
+
+    .changed-value {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      text-align: left;
+      color: #767676;
+      display: flex;
+
+      .up-value {
+        color: #1AAA55;
+        font-size: 16px;
+      }
+
+      .down-value {
+        color: #DB3B21;
+        font-size: 16px;
+      }
+    }
+  }
+
+  .item-footer {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: #464646;
+    display: flex;
+    flex-direction: column;
+    .tag .badge {
+      text-transform: capitalize!important;
+      display: inline-block;
+    }
+  }
 }

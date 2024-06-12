@@ -1,19 +1,14 @@
 import { Injectable } from '@angular/core';
-import {
-    HttpClient,
-    HttpResponse,
-    HttpHeaders
-} from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
-import { mergeMap, map, catchError } from 'rxjs/operators';
-import {apiRequestHeader, localStorageName} from '../../constants';
+import { catchError, map, mergeMap } from 'rxjs/operators';
+import { apiRequestHeader } from '../../constants';
 import { env } from '../../../../environments/environment';
-import { JwtService } from "./jwt.service";
-import { FileService } from "./file.service";
-import { ErrorLogService } from "../logs/error-log.service";
+import { JwtService } from './jwt.service';
+import { FileService } from './file.service';
+import { ErrorLogService } from "../logs";
 import * as uuid from 'uuid';
-import otpToken = localStorageName.otpToken;
 
 @Injectable()
 export class ApiService {

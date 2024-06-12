@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Component, TemplateRef } from '@angular/core';
+import { Observable, Subject } from 'rxjs';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     Campaign,
-    CampaignService,
+    CampaignService, ChangeReport,
     CountryService,
     DateRangePickerService,
     defaultPopupActionsButtonName,
@@ -137,8 +137,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     publisherCurrency: string;
     minimumInternationalPayment: number;
     minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
-    paymentSummary: PaymentSummary;
-    isNotifications: any;
 
     ngOnInit() {
         this.isFailed = false;
@@ -151,7 +149,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         this.checkSite();
         this.endApplyCampaignTutorial();
         forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
-            this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount(), this.paymentsService.getPaymentSummary(), this.countryService.getMinimumPaymentDetails()]
+            this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
         ).flatMap( data => {
             this.notifications = data[0];
             if ( this.notifications.length > 0 ) {
@@ -178,8 +176,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
             this.zoneId = data[3].toString();
-            this.paymentSummary = data[5];
-            this.availablePayment = data[5].availablePayment;
             return this.reportService.getSummaryReport( this.conditions, this.zoneId );
         } ).subscribe( ( summaryReports: SummaryReports ) => {
             this.summaryReports = summaryReports;
@@ -191,10 +187,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
         this.setCurrency();
         this.getEmailCountryCode();
-    }
-
-    repairData() {
-
     }
 
     initConditions() {
@@ -596,25 +588,5 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
     private enableScrollingForBody() {
         document.body.classList.remove( 'no-scroll' );
-    }
-
-    getProgressBarClass(): any {
-        return {
-            'progress-bar-success': this.availablePayment >= this.paymentMinimumAmount,
-            'progress-bar-warning': this.availablePayment < this.paymentMinimumAmount,
-        };
-    }
-
-    getProgress(): number {
-        if ( this.availablePayment > 0 ) {
-            const percent = this.availablePayment / this.paymentMinimumAmount * 100;
-            if ( percent > 5 ) {
-                return percent;
-            } else {
-                return 5;
-            }
-        } else {
-            return 0;
-        }
     }
 }

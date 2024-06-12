@@ -3,7 +3,7 @@
           class="form-horizontal ng-pristine ng-valid">
         <div class="row pdt55">
             <div class="col-md-12">
-                <div class="panel panel-hovered mb20 explore-content">
+                <div class="panel panel-hovered mb16 explore-content">
                     <div class="panel-body">
                         <div class="head-content">
                             <label>{{ "Explore with us!" | translate }}</label>
@@ -16,8 +16,7 @@
                         <div class="onboarding-progress">
                             <label>{{ "Let's learn how to start step by step together" | translate }}</label>
                             <div class="progress-group">
-                                <label class="percent">{{ onboardingProgress }}
-                                    %</label>
+                                <label class="percent">{{ onboardingProgress }}%</label>
                                 <div class="bar padding-right-zero">
                                     <div class="progress-rounded progress ng-isolate-scope"
                                          type="primary">
@@ -48,137 +47,148 @@
             </div>
         </div>
     </form>
-    <form role="form" class="form-horizontal ng-pristine ng-valid">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="panel panel-hovered mb20">
-                    <div class="panel-body">
-                        <label class="col-md-1 control-label">{{ "Period" | translate }}</label>
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input daterangepicker name="dateRangePicker"
-                                   class="form-control"
-                                   [options]="dateRangePicker.options"
-                                   [ngModel]="dateRangePicker.range"
-                                   (selected)="onDateRangeSelected($event)"
-                                   readonly="readonly"/>
-                        </div>
+    <div class="sliders-and-notifications d-flex mobile-flex-column gap16 mb16">
+        <div class="col-md-8 pdl0 pdr0 sliders-group"
+             *ngIf="carouselNotifications.length > 0">
+            <div id="notificationTopModal" class="carousel slide"
+                 data-ride="carousel">
+                <ol class="carousel-indicators">
+                    <li *ngFor="let notification of carouselNotifications let i = index;"
+                        data-target="#notificationTopModal"
+                        [attr.data-slide-to]="i"
+                        [class.active]="i == carouselNotifications.length">
+                    </li>
+                </ol>
+                <div class="carousel-inner">
+                    <div *ngFor="let notification of carouselNotifications let i = index;"
+                         class="item"
+                         [class.active]="i == carouselNotifications.length - 1">
+                        <div [innerHtml]="notification.description | safeHtml"></div>
                     </div>
                 </div>
+
+                <a class="left carousel-control" href="#notificationTopModal"
+                   data-slide="next">
+                        <span class="glyphicon-chevron-left ion-ios-arrow-back"
+                              aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+
+                <a class="right carousel-control" href="#notificationTopModal"
+                   data-slide="prev">
+                        <span class="glyphicon-chevron-right ion-ios-arrow-forward"
+                              aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
             </div>
         </div>
-    </form>
-    <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-hovered mb20">
-                <div class="panel-body">
-                    <label class="col-md-1 control-label">{{ "Period" | translate }}</label>
-                    <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                        <input daterangepicker name="dateRangePicker"
-                               class="form-control"
-                               [options]="dateRangePicker.options"
-                               [ngModel]="dateRangePicker.range"
-                               (selected)="onDateRangeSelected($event)"
-                               readonly="readonly"/>
+        <div class="col-md-4 pdl0 pdr0 notifications-group">
+            <div class="panel panel-hovered border-radius-10">
+                <div class="col-md-12" *ngIf="defaultNotifications.length>0">
+                    <div class="panel panel-hovered mb20 remove-border-radius-top">
+                        <div class="panel-heading">
+                            <h4 class="mb5 left">{{ "Notifications" | translate }}</h4>
+                        </div>
+                        <div class="panel-body">
+                            <div *ngIf="defaultNotifications" class="list-group">
+                                <div *ngIf="defaultNotifications.length == 0"
+                                     class="list-group-item">
+                                    <h4>{{ "No notifications are available at the moment." | translate }}</h4>
+                                </div>
+                                <div *ngFor="let notification of defaultNotifications"
+                                     class="list-group-item">
+                                    <div class="row">
+                                        <div class="col-md-1 text-center hidden-sm hidden-xs">
+                                            <button *ngIf="notification.type == notificationType.event"
+                                                    type="button"
+                                                    class="btn-xs btn ion btn-icon-circle icon btn-primary ion ion-calendar"></button>
+                                            <button *ngIf="notification.type == notificationType.information"
+                                                    type="button"
+                                                    class="btn-xs btn ion btn-icon-circle icon btn-info ion ion-android-notifications"></button>
+                                        </div>
+                                        <div class="col-md-11">
+                                            <h4 *ngIf="notification.style == notificationStyle.default_style"
+                                                class="list-group-item-heading">
+                                            <span class="badge left visible-sm visible-xs"
+                                                  [class.badge-info]="notification.type == notificationType.information"
+                                                  [class.badge-success]="notification.type == notificationType.event">{{ notification.type }}</span>
+                                                {{ notification.subject }}
+                                            </h4>
+                                            <h4 *ngIf="notification.style == notificationStyle.popup_every_time
+                              || notification.style == notificationStyle.popup_onece"
+                                                class="list-group-item-heading">
+                                            <span class="badge left visible-sm visible-xs"
+                                                  [class.badge-info]="notification.type == notificationType.information"
+                                                  [class.badge-success]="notification.type == notificationType.event">{{ notification.type }}</span>
+                                                <br class="visible-sm visible-xs">
+                                                <br class="visible-sm visible-xs">
+                                                <a href="javascript:void(0);"
+                                                   (click)="openNotifications(notification.id)">{{ notification.subject }}</a>
+                                            </h4>
+                                            <div *ngIf="notification.isShowDescription"
+                                                 class="list-group-item-text"
+                                                 [innerHTML]="notification.description | safeHtml"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-3 payment-summary-group">
+    <div class="payment-summary-wrapper mobile-flex-column mb16">
+        <div class="col-md-3 payment-summary-group pdl0 pdr0">
             <your-lifetime-reward></your-lifetime-reward>
         </div>
-        <div *ngIf="summaryReports" class="row col-md-9 pdr0 summary">
-            <div class="col-md-12 pdr0">
-                <div class="panel panel-hovered mb20">
-                    <div class="panel-heading">
-                        Performance
+        <div *ngIf="summaryReports" class="summary-reports-group col-md-9 pdl0 pdr0">
+            <div class="summary-reports-content">
+                <div class="panel panel-hovered">
+                    <div class="performance-heading d-flex justify-content-between">
+                        <span>Performance</span>
+                        <form role="form" class="form-horizontal ng-pristine ng-valid">
+                            <div class="ng-valid ng-dirty ng-valid-parse">
+                                <input daterangepicker name="dateRangePicker"
+                                       class="form-control"
+                                       [options]="dateRangePicker.options"
+                                       [ngModel]="dateRangePicker.range"
+                                       (selected)="onDateRangeSelected($event)"
+                                       readonly="readonly"/>
+                            </div>
+                        </form>
                     </div>
-                    <div class="panel-body">
-                        <div class="col-md-3 col-sm-6">
-                            <div class="panel panel-default mb20 mini-box panel-hovered">
-                                <div class="panel-body">
-                                    <div class="clearfix">
-                                        <div class="info left absolute-position">
-                                            <h4 class="mt0 text-primary text-bold">
-                                                {{ summaryReports.earnings.current | number: summaryReportDecimalFormat | currency: currencyCode }}
-                                            </h4>
-                                            <h5 class="text-light mb0">{{ "Earnings" | translate }}</h5>
-                                        </div>
-                                        <div class="right ion ion-cash icon icon-primary"></div>
-                                    </div>
-                                </div>
-                                <div class="panel-footer clearfix panel-footer-sm panel-footer-primary">
-                                    <p class="mt0 mb0 left">
-                                        {{ numberService.getSignumOf(summaryReports.earnings.changedValue) }}{{ numberService.getAbsoluteValueOf(summaryReports.earnings.changedValue) | number: summaryReportDecimalFormat }}
-                                        ({{ numberService.getSignumOf(summaryReports.earnings.changedPercentage) }}{{ numberService.getAbsoluteValueOf(summaryReports.earnings.changedPercentage) | percent: summaryReportPercentageFormat }}
-                                        )
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-3 col-sm-6">
-                            <div class="panel panel-default mb20 mini-box panel-hovered">
-                                <div class="panel-body">
-                                    <div class="clearfix">
-                                        <div class="info left absolute-position">
-                                            <h4 class="mt0 text-info text-bold">{{ summaryReports.clicks.current }}</h4>
-                                            <h5 class="text-light mb0">{{ "Clicks" | translate }}</h5>
-                                        </div>
-                                        <div class="right ion ion-mouse icon icon-info"></div>
-                                    </div>
-                                </div>
-                                <div class="panel-footer clearfix panel-footer-sm panel-footer-info">
-                                    <p class="mt0 mb0 left">
-                                        {{ numberService.getSignumOf(summaryReports.clicks.changedValue) }}{{ numberService.getAbsoluteValueOf(summaryReports.clicks.changedValue) }}
-                                        ({{ numberService.getSignumOf(summaryReports.clicks.changedPercentage) }}{{ numberService.getAbsoluteValueOf(summaryReports.clicks.changedPercentage) | percent: summaryReportPercentageFormat }}
-                                        )
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-3 col-sm-6">
-                            <div class="panel panel-default mb20 mini-box panel-hovered">
-                                <div class="panel-body">
-                                    <div class="clearfix">
-                                        <div class="info left absolute-position">
-                                            <h4 class="mt0 text-success text-bold">{{ summaryReports.conversions.current }}</h4>
-                                            <h5 class="text-light mb0">{{ "Conversions" | translate }}</h5>
-                                        </div>
-                                        <div class="right ion ion-android-checkmark-circle icon icon-success"></div>
-                                    </div>
-                                </div>
-                                <div class="panel-footer clearfix panel-footer-sm panel-footer-success">
-                                    <p class="mt0 mb0 left">
-                                        {{ numberService.getSignumOf(summaryReports.conversions.changedValue) }}{{ numberService.getAbsoluteValueOf(summaryReports.conversions.changedValue) }}
-                                        ({{ numberService.getSignumOf(summaryReports.conversions.changedPercentage) }}{{ numberService.getAbsoluteValueOf(summaryReports.conversions.changedPercentage) | percent: summaryReportPercentageFormat }}
-                                        )
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-3 col-sm-6 pdr0">
-                            <div class="panel panel-default mb20 mini-box panel-hovered">
-                                <div class="panel-body">
-                                    <div class="clearfix">
-                                        <div class="info left absolute-position">
-                                            <h4 class="mt0 text-pink text-bold">
-                                                {{ summaryReports.earningsPerClick.current | number: summaryReportDecimalFormat | currency: currencyCode }}
-                                            </h4>
-                                            <h5 class="text-light mb0">{{ "Earnings Per Click" | translate }}</h5>
-                                        </div>
-                                        <div class="right ion ion-social-usd icon icon-pink"></div>
-                                    </div>
-                                </div>
-                                <div class="panel-footer clearfix panel-footer-sm panel-footer-pink">
-                                    <p class="mt0 mb0 left">
-                                        {{ numberService.getSignumOf(summaryReports.earningsPerClick.changedValue) }}{{ numberService.getAbsoluteValueOf(summaryReports.earningsPerClick.changedValue) | number: summaryReportDecimalFormat }}
-                                        ({{ numberService.getSignumOf(summaryReports.earningsPerClick.changedPercentage) }}{{ numberService.getAbsoluteValueOf(summaryReports.earningsPerClick.changedPercentage) | percent: summaryReportPercentageFormat }}
-                                        )
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="performance-items mobile-flex-column">
+                        <ng-container *ngTemplateOutlet="performanceCard; context: {
+                            current: summaryReports.earnings.current,
+                            changedValue: summaryReports.earnings.changedValue,
+                            changedPercentage: summaryReports.earnings.changedPercentage,
+                            label: 'Earnings',
+                            haveCurrency: true,
+                            haveTag: true
+                        }"></ng-container>
+                        <ng-container *ngTemplateOutlet="performanceCard; context: {
+                            current: summaryReports.clicks.current,
+                            changedValue: summaryReports.clicks.changedValue,
+                            changedPercentage: summaryReports.clicks.changedPercentage,
+                            label: 'Clicks'
+                        }"></ng-container>
+                        <ng-container *ngTemplateOutlet="performanceCard; context: {
+                            current: summaryReports.conversions.current,
+                            changedValue: summaryReports.conversions.changedValue,
+                            changedPercentage: summaryReports.conversions.changedPercentage,
+                            label: 'Conversions',
+                            haveCurrency: false,
+                            haveTag: true
+                        }"></ng-container>
+                        <ng-container *ngTemplateOutlet="performanceCard; context: {
+                            current: summaryReports.earningsPerClick.current,
+                            changedValue: summaryReports.earningsPerClick.changedValue,
+                            changedPercentage: summaryReports.earningsPerClick.changedPercentage,
+                            label: 'Earnings per Click',
+                            haveCurrency: true,
+                            haveTag: true
+                        }"></ng-container>
                     </div>
                 </div>
             </div>
@@ -209,93 +219,6 @@
                     <span class="glyphicon-chevron-right ion-ios-arrow-forward"
                           aria-hidden="true"></span>
             </a>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12" *ngIf="carouselNotifications.length > 0">
-            <div id="notificationTopModal" class="carousel slide"
-                 data-ride="carousel">
-                <ol class="carousel-indicators">
-                    <li *ngFor="let notification of carouselNotifications let i = index;"
-                        data-target="#notificationTopModal"
-                        [attr.data-slide-to]="i"
-                        [class.active]="i == carouselNotifications.length">
-                    </li>
-                </ol>
-
-                <div class="carousel-inner">
-                    <div *ngFor="let notification of carouselNotifications let i = index;"
-                         class="item"
-                         [class.active]="i == carouselNotifications.length - 1">
-                        <div [innerHtml]="notification.description | safeHtml"></div>
-                    </div>
-                </div>
-
-                <a class="left carousel-control" href="#notificationTopModal"
-                   data-slide="next">
-                        <span class="glyphicon-chevron-left ion-ios-arrow-back"
-                              aria-hidden="true"></span>
-                    <span class="sr-only">Previous</span>
-                </a>
-
-                <a class="right carousel-control" href="#notificationTopModal"
-                   data-slide="prev">
-                        <span class="glyphicon-chevron-right ion-ios-arrow-forward"
-                              aria-hidden="true"></span>
-                    <span class="sr-only">Next</span>
-                </a>
-            </div>
-        </div>
-        <div class="col-md-12" *ngIf="defaultNotifications.length>0">
-            <div class="panel panel-hovered mb20 remove-border-radius-top">
-                <div class="panel-heading">
-                    <h4 class="mb5 left">{{ "Notifications" | translate }}</h4>
-                </div>
-                <div class="panel-body">
-                    <div *ngIf="defaultNotifications" class="list-group">
-                        <div *ngIf="defaultNotifications.length == 0"
-                             class="list-group-item">
-                            <h4>{{ "No notifications are available at the moment." | translate }}</h4>
-                        </div>
-                        <div *ngFor="let notification of defaultNotifications"
-                             class="list-group-item">
-                            <div class="row">
-                                <div class="col-md-1 text-center hidden-sm hidden-xs">
-                                    <button *ngIf="notification.type == notificationType.event"
-                                            type="button"
-                                            class="btn-xs btn ion btn-icon-circle icon btn-primary ion ion-calendar"></button>
-                                    <button *ngIf="notification.type == notificationType.information"
-                                            type="button"
-                                            class="btn-xs btn ion btn-icon-circle icon btn-info ion ion-android-notifications"></button>
-                                </div>
-                                <div class="col-md-11">
-                                    <h4 *ngIf="notification.style == notificationStyle.default_style"
-                                        class="list-group-item-heading">
-                                            <span class="badge left visible-sm visible-xs"
-                                                  [class.badge-info]="notification.type == notificationType.information"
-                                                  [class.badge-success]="notification.type == notificationType.event">{{ notification.type }}</span>
-                                        {{ notification.subject }}
-                                    </h4>
-                                    <h4 *ngIf="notification.style == notificationStyle.popup_every_time
-                              || notification.style == notificationStyle.popup_onece"
-                                        class="list-group-item-heading">
-                                            <span class="badge left visible-sm visible-xs"
-                                                  [class.badge-info]="notification.type == notificationType.information"
-                                                  [class.badge-success]="notification.type == notificationType.event">{{ notification.type }}</span>
-                                        <br class="visible-sm visible-xs">
-                                        <br class="visible-sm visible-xs">
-                                        <a href="javascript:void(0);"
-                                           (click)="openNotifications(notification.id)">{{ notification.subject }}</a>
-                                    </h4>
-                                    <div *ngIf="notification.isShowDescription"
-                                         class="list-group-item-text"
-                                         [innerHTML]="notification.description | safeHtml"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
     <div class="row" *ngIf="siteService.getCurrentSiteId()">
@@ -354,3 +277,29 @@
            [alertSwitch]="isResendActivationLinkSuccess"
            messages="{{'We have sent the activation link to your email address.' | translate}}"></alert>
 </div>
+<ng-template #performanceCard let-current="current" let-changedValue="changedValue"
+             let-changedPercentage="changedPercentage" let-label="label"
+             let-haveCurrency="haveCurrency" let-haveTag="haveTag">
+    <div class="item-card col-md-3 col-12">
+        <div class="item-body">
+            <div class="info">
+                {{ current | number: summaryReportDecimalFormat }}
+                <p class="changed-value">
+                    <span class="material-symbols-outlined"
+                          [ngClass]="{ 'up-value': changedValue >= 0, 'down-value': changedValue < 0}">
+                        {{ numberService.getSignumOf(changedValue) }}</span>
+                    {{ numberService.getAbsoluteValueOf(changedValue) | number: summaryReportDecimalFormat }}
+                    ({{ numberService.getAbsoluteValueOf(changedPercentage) | percent: summaryReportPercentageFormat }}
+                    )
+                </p>
+            </div>
+        </div>
+        <div class="item-footer">
+                <span class="mb0">{{ label | translate }} <span
+                        *ngIf="haveCurrency">({{ currencyCode }})</span></span>
+            <div class="tag" *ngIf="haveTag">
+                <span class="badge badge-success">{{ "Occurred" | translate }}</span>
+            </div>
+        </div>
+    </div>
+</ng-template>

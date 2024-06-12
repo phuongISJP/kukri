@@ -8,7 +8,8 @@ import {
     MinimumPayment,
     UserCurrencies
 } from '../../constants';
-import { CountryService } from '../../services';
+import { CountryService, PaymentsService } from '../../services';
+import { forkJoin } from "rxjs/observable/forkJoin";
 
 @Component( {
     selector: 'your-lifetime-reward',
@@ -25,13 +26,25 @@ export class YourLifetimeRewardComponent implements OnInit {
     isMobile = false;
 
     constructor(
-        private countryService: CountryService
+        private countryService: CountryService,
+        private paymentsService: PaymentsService
     ) {
         this.isMobile = window.innerWidth <= 768;
     }
 
     ngOnInit(): void {
-        this.getMinimumPaymentDetails();
+        this.initPaymentData();
+    }
+
+    initPaymentData() {
+        forkJoin( [this.paymentsService.getPaymentSummary(), this.countryService.getMinimumPaymentDetails()] ).subscribe(
+            ( [paymentSummary, minimumPayment]: any[] ) => {
+                this.paymentSummary = paymentSummary;
+                this.availablePayment = paymentSummary.availablePayment;
+                this.publisherCurrency = minimumPayment.currency;
+                this.paymentMinimumAmount = Number( minimumPayment.minimumAmount );
+                this.setMinimumPaymentTooltip( this.publisherCurrency );
+            });
     }
 
     getProgressBarClass(): any {
@@ -76,9 +89,7 @@ export class YourLifetimeRewardComponent implements OnInit {
     getMinimumPaymentDetails(): void {
         this.countryService.getMinimumPaymentDetails().subscribe(
             (minimumPaymentDetails) => {
-                this.publisherCurrency = minimumPaymentDetails.currency;
-                this.paymentMinimumAmount = Number(minimumPaymentDetails.minimumAmount);
-                this.setMinimumPaymentTooltip(this.publisherCurrency);
+
             }
         );
     }
