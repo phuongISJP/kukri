@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
+import { MatDialog } from '@angular/material';
 import {
     AuthService,
     CountryService,
@@ -14,6 +15,7 @@ import {
     MinimumPayment,
     MomentService,
     monthlyReportDefaultFromMonthsBefore,
+    PagesService,
     Payment,
     PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION,
     PaymentProcessSummary,
@@ -26,15 +28,12 @@ import {
     UserCurrencies,
     yearMonthPipeFormat
 } from '../../shared';
-
-import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
 import {
     ProcessStageComponent as ProcessStageDetailsComponent
 } from './process-stage-details/process-stage-details.component';
 import { TranslateService } from '@ngx-translate/core';
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
-import { PagesService } from "../../shared/services/common/pages.service";
 
 const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
@@ -52,7 +51,6 @@ export class PaymentsComponent implements OnInit {
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
     publisherCurrency: string;
-    paymentMinimumAmount: number;
     availablePayment: number = 0;
     paymentSummary: PaymentSummary;
     paymentProcessSummary: PaymentProcessSummary;
@@ -103,7 +101,6 @@ export class PaymentsComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.getMinimumPaymentDetails();
         this.initMonthRangePicker();
         this.checkBankAccount();
         this.theMonthBeforeLastMonth = this.momentService.getMonthOfPreviousMonth( this.twoMonthsAgo, 'MMMM' ).toUpperCase();
@@ -208,16 +205,6 @@ export class PaymentsComponent implements OnInit {
         });
     }
 
-    getMinimumPaymentDetails(): void {
-        this.countryService.getMinimumPaymentDetails().subscribe(
-            (minimumPaymentDetails) => {
-                this.publisherCurrency = minimumPaymentDetails.currency;
-                this.paymentMinimumAmount = Number(minimumPaymentDetails.minimumAmount);
-                this.setMinimumPaymentTooltip(this.publisherCurrency);
-            }
-        );
-    }
-
     toggleCheckItem(invoiceNumber: string, event: any): void {
         this.setIsCheckPaymentsByInvoiceId(invoiceNumber, event.target.checked);
         this.isDownloadAllow = this.getCheckedList().some(item => item === true);
@@ -319,26 +306,6 @@ export class PaymentsComponent implements OnInit {
 
     setPaymentProcessStageDetailsTitle( dialogRef: any, type: PaymentProcessType ) {
         dialogRef.componentInstance.title = this.localizationService.localize(this.paymentProcessType[type]);
-    }
-
-    getProgressBarClass(): any {
-        return {
-            'progress-bar-success': this.availablePayment >= this.paymentMinimumAmount,
-            'progress-bar-warning': this.availablePayment < this.paymentMinimumAmount,
-        }
-    }
-
-    getProgress(): number {
-        if (this.availablePayment > 0) {
-            const percent = this.availablePayment / this.paymentMinimumAmount * 100;
-            if (percent > 5)
-                return percent;
-            else {
-                return 5;
-            }
-        } else {
-            return 0;
-        }
     }
 
     checkUncheckAll( event: any ): void {

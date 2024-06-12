@@ -1,0 +1,42 @@
+<div class="summary panel border-radius-10">
+    <div class="available-payments">
+        <div class="d-flex align-items-center gap5"><span *ngIf="paymentSummary"
+                                                          class="amount-value"
+        >{{ paymentSummary.lifetimeTotalPaidReward | thousandsSeparator }}</span>
+        </div>
+        <span class="title-item">{{ "Your Lifetime Reward" | translate }}
+            ({{ publisherCurrency }})
+                    <span class="at-tooltip"
+                          atTooltip="{{'Total reward paid to you since registration with ACCESSTRADE' | translate}}">
+                                    <i class="question-mark"></i>
+                                        </span>
+                            </span>
+    </div>
+    <span class="separate-line"></span>
+    <div class="summary-minimum">
+        <div class="minimum-progress d-flex align-items-center justify-content-between w100">
+            <div class="amount-value"
+                 *ngIf="paymentMinimumAmount > availablePayment">{{ availablePayment | thousandsSeparator }}
+            </div>
+            <div class="progress mb0">
+                <div class="progress-bar progress-bar-success"
+                     [ngClass]="getProgressBarClass()"
+                     role="progressbar" [style.width.%]="getProgress()"
+                     aria-valuenow="getProgress()" aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
+            </div>
+            <div class="amount-value">{{ paymentMinimumAmount | thousandsSeparator }}</div>
+        </div>
+        <span class="title-item">{{ "Minimum Payment Amount" | translate }}
+            ({{ publisherCurrency }})
+                                    <span class="at-tooltip" atTooltip="{{minimumPaymentTooltip | translate : {
+                                       minimumInternalPayment : paymentMinimumAmount | thousandsSeparator,
+                                       minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}">
+                                        <i class="question-mark"></i>
+                                        </span>
+                                </span>
+        <div>
+        </div>
+    </div>
+</div>

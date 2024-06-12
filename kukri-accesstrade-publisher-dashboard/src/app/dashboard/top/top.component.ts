@@ -78,8 +78,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         private router: Router,
         private dialog: MatDialog ) {
         super( localStorageService );
-    }
-    ;
+    };
 
     isLoading: boolean;
     isFailed: boolean;

@@ -4,7 +4,7 @@ import {
     BaseModule,
     DateRangePickerModule,
     NotificationsModule,
-    PipesModule
+    PipesModule, YourLifetimeRewardModule
 } from '../../shared/modules';
 import { NotificationService } from '../../shared';
 import { TopComponent } from './top.component';
@@ -19,7 +19,8 @@ import { DirectivesModule } from '../../shared/modules/directives.module';
         FormsModule,
         NotificationsModule,
         SequenceStepModule,
-        DirectivesModule
+        DirectivesModule,
+        YourLifetimeRewardModule
     ],
     providers: [NotificationService],
     declarations: [TopComponent],
