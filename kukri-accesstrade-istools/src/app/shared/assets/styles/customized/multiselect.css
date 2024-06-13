@@ -154,3 +154,20 @@
 .ui-select-bootstrap.ng-dirty.ng-invalid > button.btn.ui-select-match {
   border-color: #D44950;
 }
+
+.ui-select-match-item.btn.btn-default.btn-xs {
+  box-shadow: none;
+  border-color: #ccc;
+  margin-bottom: 5px;
+}
+
+.ng-value-icon.right:hover {
+  background: #eee;
+  color: #D0021B;
+}
+
+.ng-value-icon.right {
+  display: inline-block;
+  padding: 1px 5px;
+  margin-left: 5px;
+}

@@ -3,7 +3,7 @@ ul {
     margin: 0;
     padding: 13px 0px;
     height: 45px;
-    width: 90%;
+    width: 80%;
     white-space: nowrap;
     overflow-x: auto;
     overflow-y: hidden;
@@ -45,7 +45,7 @@ ul li a {
 }
 
 ul a:hover {
-    border-bottom: 2px solid red;
+    border-bottom: 3px solid var(--at-secondary);
 }
 
 .search-block {
@@ -53,7 +53,7 @@ ul a:hover {
 }
 
 .active {
-    border-bottom: 2px solid red;
+    border-bottom: 3px solid var(--at-secondary);
 }
 
 .search-button {
@@ -63,16 +63,19 @@ ul a:hover {
 .csv-download-button {
     position: absolute;
     top: 23%;
-    right: 30px;
+    right: 2%;
     background: #FFFFFF;
     border: 1px solid #E0E0E0;
-    border-radius: 2px;
+    border-radius: 40px;
 }
 
 img {
     max-height: 250px;
 }
 
+.voucher-categories {
+    position: relative;
+}
 .download-image-button {
     width: 34px;
     height: 34px;

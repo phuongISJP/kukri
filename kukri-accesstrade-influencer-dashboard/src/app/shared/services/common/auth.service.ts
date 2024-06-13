@@ -47,6 +47,9 @@ export class AuthService {
         localStorage.removeItem( localStorageName.currentSiteId );
         localStorage.removeItem( localStorageName.sortBy );
         localStorage.removeItem( localStorageName.sortType );
+        localStorage.removeItem( localStorageName.otpToken );
+        localStorage.removeItem( localStorageName.countDownDate );
+        localStorage.removeItem( localStorageName.resendOtpCountDown );
     }
 
     /**
@@ -87,12 +90,13 @@ export class AuthService {
      * Save user auth information.
      * @param {string} User ID.
      * @param {string} User password.
-     * @param {string} correlationId for tracing log
+     * @param {string} correlationId for tracing log.
+     * @param {string} countryCode given country code
      * @return {Observable<any>}
      */
-    signIn(id: string, password: string, correlationId: string): Observable<any> {
+    signIn(id: string, password: string, correlationId: string, countryCode: string): Observable<any> {
         return this.stringService.hashSha256(id.toLowerCase() + ':' + this.stringService.hashMd5(password)).pipe(
-            mergeMap((authorization: string) => this.influencerAuthenticate(id, authorization, correlationId))
+            mergeMap((authorization: string) => this.influencerAuthenticate(id, authorization, correlationId, countryCode))
         );
     }
 
@@ -100,17 +104,17 @@ export class AuthService {
      * Get user auth information.
      * @param {string} User ID.
      * @param {string} User authorization.
-     * @param {string} correlationId for tracing log
+     * @param {string} correlationId for tracing log.
+     * @param {string} countryCode given country code
      * @return {Observable<any>}
      */
-     influencerAuthenticate(id: string, authorization: string, correlationId: string): Observable<any> {
+     influencerAuthenticate(id: string, authorization: string, correlationId: string, countryCode: string): Observable<any> {
         let headers: HttpHeaders = new HttpHeaders({
             'Authorization': authorization,
             'Content-Type': apiRequestHeader.contentType,
             'X-Correlation-ID': correlationId
         });
-
-        return this.http.get(this.apiService.getBaseApiUrl() + `/influencer/auth/${id}`, { headers: headers }).pipe(
+        return this.http.get(this.apiService.getBaseApiUrl() + `/influencer/auth/${id}?countryCode=${countryCode}`, { headers: headers }).pipe(
             map(this.saveAuthInfo),
             catchError(response => this.handleError(response, correlationId))
         );

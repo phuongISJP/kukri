@@ -175,6 +175,7 @@ describe( 'UpdateSiteComponent Test', () => {
     it( 'Method sendUpdateSiteRequest SHOULD redirect to account setting WHEN update site successfully', () => {
         // given
         const site: Site = new Site();
+        const expectedNavigateLink = '/dashboard/account-settings/property/details';
         site.id = id;
         underTest.site = site;
         setUpData();
@@ -184,8 +185,8 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.sendUpdateSiteRequest();
 
         // then
-        expect( underTest.isLoading ).toBeFalsy;
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account-settings/sites/show', id] );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( [expectedNavigateLink, id] );
         expect( underTest.site.categories.length ).toBe(1);
         expect( underTest.site.categories[0].name ).toBe(itemName);
         expect( underTest.site.categories[0].value ).toBe(itemValue);
@@ -195,6 +196,7 @@ describe( 'UpdateSiteComponent Test', () => {
         // given
         const site: Site = new Site();
         underTest.site = site;
+        const expectedNavigateLink = '/dashboard/account-settings/property/details';
         setUpData();
         spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.of( site ) );
 
@@ -210,6 +212,7 @@ describe( 'UpdateSiteComponent Test', () => {
         // given
         const site: Site = new Site();
         underTest.site = site;
+        const expectedNavigateLink = '/dashboard/account-settings/property/details';
         setUpData();
         spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.throw( new Error( 'error' ) ));
 

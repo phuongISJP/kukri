@@ -25,7 +25,7 @@ import {
     conversionStatus,
     ConversionSummary,
     defaultPeriodForDailyReport,
-    Email,
+    EmailCountryCode,
     ItemValuesPipe,
     localStorageName,
     periodBase,
@@ -38,7 +38,7 @@ class MockCreativeService {
 
 class MockCampaignService {
 
-    listAffiliatedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
+    listAffiliatedRejectedProhibitedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
         return null;
     }
 }
@@ -112,6 +112,9 @@ class MockFileService {
 
 class MockCountryService {
     isPendingFormerchantPayment(){}
+    getPublisherCountryCode() : Observable<string> {
+        return Observable.of( "" );
+    }
 }
 
 class MockSiteService {
@@ -145,7 +148,7 @@ class MockRouter {
 };
 
 class MockAuthService {
-    resendActivationLinkByEmail( email:Email ) : Observable<number> {
+    resendActivationLinkBy( emailCountryCode:EmailCountryCode ) : Observable<number> {
         return Observable.of( null );
     }
 };
@@ -248,8 +251,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'findReportByInvoiceAndPaymentDate' ).and.stub();
         spyOn( underTest, 'initConversionStatus' ).and.stub();
         spyOn( underTest, 'checkAccountActivated' ).and.stub();
-        spyOn( underTest, 'setEmail' ).and.stub();
         spyOn(underTest, 'findReportByInvoiceAndPeriods').and.stub();
+        spyOn(underTest, 'getEmailCountryCode').and.stub();
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.conditions.invoiceNumber = 'ATTH202109-9';
         underTest.invoiceNumber = '';
@@ -267,8 +270,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.findReportByInvoiceAndPaymentDate ).toHaveBeenCalled();
         expect( underTest.initConversionStatus ).toHaveBeenCalled();
         expect( underTest.checkAccountActivated ).toHaveBeenCalled();
-        expect( underTest.setEmail ).toHaveBeenCalled();
-        expect(underTest.invoiceNumber).toEqual('ATTH202109-9');
+        expect( underTest.invoiceNumber).toEqual('ATTH202109-9');
+        expect( underTest.getEmailCountryCode).toHaveBeenCalled();
     } );
     
     it( 'Method showReport SHOULD set campaign summary reports WHEN invoiceNumber is null and selectedPeriodBase is not paidDate', () => {
@@ -478,7 +481,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign WHEN API call is successful and current route is forwarded from referral menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
-        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( of( campaigns ) );
         spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
@@ -486,7 +489,7 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( underTest.setSelectedReferralCampaign ).toHaveBeenCalled();
-        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( mockCampaignService.listAffiliatedRejectedProhibitedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
     } );
@@ -494,14 +497,14 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign WHEN API call is successful and current route is forwarded from report menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
-        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( of( campaigns ) );
         spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
 
         // then
-        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( mockCampaignService.listAffiliatedRejectedProhibitedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
     } );
@@ -509,14 +512,14 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN error occurred and error instance is Error', () => {
         // given
         const error = new Error();
-        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( throwError( error ) );
+        spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( throwError( error ) );
         spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
 
         // then
-        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( mockCampaignService.listAffiliatedRejectedProhibitedCampaignsName ).toHaveBeenCalled();
         expect( underTest.isFailed ).toBeTruthy();
     } );
 
@@ -654,7 +657,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         const toDate = '2020-01-19';
         spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( fromDate );
         spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
-        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.initConditions();
@@ -665,7 +667,6 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( defaultPeriodForDailyReport );
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
-        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     });
 
     it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is not confirmationDate ', () => {
@@ -923,81 +924,50 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.emailToResend = email;
+        underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.of( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isResendActivationLinkSuccess ).toBe( true );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isResendActivationLinkSuccess ).toBeTruthy();
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.emailToResend = email;
+        underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
-        expect( underTest.isIncorrectEmail ).toBe( true );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
+        expect( underTest.isIncorrectEmail ).toBeTruthy();
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.emailToResend = email;
+        underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
-        expect( underTest.isBadRequest ).toBe( true );
-    } );
-
-    it( 'Method setMail SHOULD set correct email WHEN API call is successful', () => {
-        // given
-        const email = 'email';
-        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
-
-        // when
-        underTest.setEmail();
-
-        // then
-        expect( underTest.emailToResend.email ).toEqual( email );
-        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
-    } );
-
-    it( 'Method setMail SHOULD not set email WHEN error in API call', () => {
-        // given
-        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.throwError( '' ) );
-
-        // when
-        underTest.setEmail();
-
-        // then
-        expect( underTest.emailToResend.email ).toBeUndefined();
-        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
+        expect( underTest.isBadRequest ).toBeTruthy();
     } );
 
     it( 'Method onDateTypeChanged SHOULD set correct datas WHEN it called', () => {
@@ -1090,4 +1060,21 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect(underTest.changeStatusToApproved).not.toHaveBeenCalled();
         expect(underTest.findDatePeriodsBy).not.toHaveBeenCalled();
     } );
+
+    it('Method getEmailCountryCode SHOULD set emailCountryCode WHEN called', () => {
+        // given
+        const email = 'test@gmail.com';
+        const countryCode = 'ID';
+        underTest.emailCountryCode = new EmailCountryCode();
+        spyOn ( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
+        spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
+
+        // when
+        underTest.getEmailCountryCode();
+
+        // then
+        expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
+        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
+        expect( underTest.emailCountryCode ).toEqual( new EmailCountryCode(email, countryCode) );
+    })
 } );

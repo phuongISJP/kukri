@@ -6,6 +6,7 @@ import { CreativeTabsComponent } from './creative-tabs.component';
 import { CustomLinksTabComponent } from './custom-links-tab/custom-links-tab.component';
 import { CustomLinksTabModule } from './custom-links-tab/custom-links-tab.module';
 import { BaseModule, PipesModule } from '../../../../../../shared/modules';
+import {DirectivesModule} from "../../../../../../shared/modules/directives.module";
 
 @NgModule({
     imports: [
@@ -13,7 +14,8 @@ import { BaseModule, PipesModule } from '../../../../../../shared/modules';
         BaseModule,
         CustomLinksTabModule,
         PipesModule,
-        MatTabsModule
+        MatTabsModule,
+        DirectivesModule
     ],
     declarations: [CreativeTabsComponent],
     exports: [CreativeTabsComponent, MatTabsModule],

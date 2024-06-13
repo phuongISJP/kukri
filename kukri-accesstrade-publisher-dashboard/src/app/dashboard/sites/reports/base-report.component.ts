@@ -43,6 +43,7 @@ export class BaseReportComponent {
     // Others
     conditions: any;
     isLoading: boolean;
+    isFindingReport: boolean;
     isFailed: boolean;
     zoneId: string;
     email: string;
@@ -50,10 +51,13 @@ export class BaseReportComponent {
 
     isShowDownloadConfirmationPopup: boolean = false;
     isShowDownloadInformationPopup: boolean = false;
-    isSearchingConditionExpanded: boolean;
+    isSearchingConditionExpanded = true;
 
     downloadConfirmationPopupConfiguration = new PopupConfiguration();
     downloadInformationPopupConfiguration = new PopupConfiguration();
+
+    showLoadingBtn: boolean = false;
+    campaignsPlaceHolder: string = 'Campaign Name';
 
     constructor(
         protected creativeService: CreativeService,
@@ -117,7 +121,7 @@ export class BaseReportComponent {
 
     loadCampaigns() {
         this.isLoading = true;
-        this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).flatMap(
+        this.campaignService.listAffiliatedRejectedProhibitedCampaignsName( this.siteService.getCurrentSiteId() ).flatMap(
             ( campaigns: ItemGroup[] ) => {
                 this.campaignsForSelector = campaigns;
                 let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
@@ -199,6 +203,7 @@ export class BaseReportComponent {
     }
 
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, reportPropertyNameToFlatten: string = "" ): void {
+        this.showLoadingBtn = true;
         let reportHeaderClone: string[] = reportHeader.slice();
         let reportToExport: string[][] = [];
         if ( reportPropertyNameToFlatten ) {
@@ -218,7 +223,14 @@ export class BaseReportComponent {
         this.localizationService.localizeWithParameters( exportFileName, localizationParameters ).subscribe(
             fileName => {
                 this.fileService.downloadCSVFile( reportToExport, fileName );
-            } );
+                setTimeout(() => {
+                    this.showLoadingBtn = false;
+                }, 1000);
+            }, error => {
+                setTimeout(() => {
+                    this.showLoadingBtn = false;
+                }, 1000);
+            });
     }
 
     loadZoneId() {

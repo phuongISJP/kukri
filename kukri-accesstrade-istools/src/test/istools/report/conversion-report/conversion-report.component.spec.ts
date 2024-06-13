@@ -7,13 +7,15 @@ import {
     CheckboxFilterPipe,
     CheckboxService,
     ConversionReport,
-    ConversionReportItem,
-    BaseReport,
     ConversionReportComponent,
     ConversionReportConditions,
+    ConversionReportItem,
+    conversionStatus,
     CountryService,
     DateRangePickerService,
+    EmailService,
     FileService,
+    fixedExportHeaderLabels,
     fixedExportHeaders,
     GoogleChartsService,
     Item,
@@ -22,18 +24,16 @@ import {
     MerchantAccountService,
     MomentService,
     notSelectedItem,
+    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService,
-    fixedExportHeaderLabels,
-    EmailService,
-    PopupConfiguration,
-    PermissionService,
-    conversionStatus
+    SiteService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
-import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import {
+    PendingForMerchantPaymentConfiguration
+} from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
 };
@@ -143,7 +143,6 @@ describe( 'ConversionReportComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
-    const accountId = 'accountId';
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -231,6 +230,11 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
         spyOn( underTest, 'enablePublisherType' ).and.stub();
         spyOn( underTest, 'initConversionStatuses').and.stub();
+        spyOn( underTest, 'handlePublisherNameSearch' ).and.stub();
+        spyOn( underTest, 'handlePublisherSiteSearch' ).and.stub();
+        spyOn( underTest, 'handleMerchantSearch' ).and.stub();
+        spyOn( underTest, 'handleCampaignSearch' ).and.stub();
+
 
         // when
         underTest.ngOnInit();
@@ -244,6 +248,10 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
         expect( underTest.enablePublisherType ).toHaveBeenCalled();
         expect( underTest.initConversionStatuses ).toHaveBeenCalled();
+        expect( underTest.handlePublisherNameSearch ).toHaveBeenCalled();
+        expect( underTest.handlePublisherSiteSearch ).toHaveBeenCalled();
+        expect( underTest.handleMerchantSearch ).toHaveBeenCalled();
+        expect( underTest.handleCampaignSearch ).toHaveBeenCalled();
     } );
 
     it( 'Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
@@ -415,9 +423,6 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaders['Postback Url'] ).toBe( 'postbackUrl' );
         expect( exportHeaders['Device Type'] ).toBe( 'deviceType' );
         expect( exportHeaders['Publisher Site User ID'] ).toBe( 'pointbackId' );
-        expect( exportHeaders['Click Referer'] ).toBe( 'clickReferer' );
-        expect( exportHeaders['Click URL'] ).toBe( 'clickUrl' );
-        expect( exportHeaders['Click User Agent'] ).toBe( 'clickUserAgent' );
         expect( exportHeaders['AT Bonus'] ).toBe( 'atBonus' );
         expect( exportHeaders['Publisher Bonus'] ).toBe( 'publisherBonus' );
         expect( exportHeaders['Publisher Agent Bonus'] ).toBe( 'publisherAgentBonus' );
@@ -468,13 +473,10 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[37] ).toBe( 'Postback Url' );
         expect( exportHeaderLabels[38] ).toBe( 'Device Type' );
         expect( exportHeaderLabels[39] ).toBe( 'Publisher Site User ID' );
-        expect( exportHeaderLabels[40] ).toBe( 'Click Referer' );
-        expect( exportHeaderLabels[41] ).toBe( 'Click URL' );
-        expect( exportHeaderLabels[42] ).toBe( 'Click User Agent' );
-        expect( exportHeaderLabels[43] ).toBe( 'c1' );
-        expect( exportHeaderLabels[44] ).toBe( '2' );
-        expect( exportHeaderLabels[45] ).toBe( 'c3-1' );
-        expect( exportHeaderLabels[46] ).toBe( 'c3-2' );
+        expect( exportHeaderLabels[40] ).toBe( 'c1' );
+        expect( exportHeaderLabels[41] ).toBe( '2' );
+        expect( exportHeaderLabels[42] ).toBe( 'c3-1' );
+        expect( exportHeaderLabels[43] ).toBe( 'c3-2' );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {

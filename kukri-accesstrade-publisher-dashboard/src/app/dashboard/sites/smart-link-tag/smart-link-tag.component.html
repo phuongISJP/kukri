@@ -1,31 +1,29 @@
-<div class="col-md-12 ">
-    <div class="panel panel-body">
-        <div class="border-bottom white-bg page-heading">
-            <h4>{{"Smart Link Tag" | translate}}</h4>
-            <hr>
-            <div class="clearfix"></div>
+<div class="panel panel-body">
+    <div class="border-bottom white-bg page-heading">
+        <h4>{{ "Smart Link Tag" | translate }}</h4>
+        <hr>
+        <div class="clearfix"></div>
+    </div>
+    <div class="panel-body">
+        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopySwitch"
+               messages="{{'The script has been copied to clipboard.' | translate}}"></alert>
+        <span *ngIf="!isSmartLinkTagEnabled">{{ "Smart link tag feature is not available." | translate }}</span>
+        <span *ngIf="isSmartLinkTagEnabled && !currentSmartLinkTagKeyDetails.key">{{ "The script is not available, please choose site and click generate button." | translate }}</span>
+        <div *ngIf="isSmartLinkTagEnabled && currentSmartLinkTagKeyDetails.key"
+             class="script-container">
+            <button class="btn btn-info fa fa-copy icon" title="Copy"
+                    type="button" [clip]="generatedScript"
+                    (onClip)="onCopy($event)">
+            </button>
+            <pre class="text-left pre-wrapped">{{ generatedScript }}</pre>
         </div>
-        <div class="panel-body">
-            <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopySwitch"
-                   messages="{{'The script has been copied to clipboard.' | translate}}"></alert>
-            <span *ngIf="!isSmartLinkTagEnabled">{{"Smart link tag feature is not available." | translate }}</span>
-            <span *ngIf="isSmartLinkTagEnabled && !currentSmartLinkTagKeyDetails.key">{{"The script is not available, please choose site and click generate button." | translate }}</span>
-            <div *ngIf="isSmartLinkTagEnabled && currentSmartLinkTagKeyDetails.key"
-                 class="script-container">
-                <button class="btn btn-info fa fa-copy icon" title="Copy"
-                        type="button" [clip]="generatedScript"
-                        (onClip)="onCopy($event)">
-                </button>
-                <pre class="text-left pre-wrapped">{{generatedScript}}</pre>
-            </div>
-            <div *ngIf="isSmartLinkTagEnabled" class="form-group m-top-10">
-                <button class="btn btn-success"
-                        [disabled]="(isSmartLinkTagEnabled && currentSmartLinkTagKeyDetails.key)"
-                        (click)="generateScript()"
-                        type="button">
-                    {{"Generate" | translate}}
-                </button>
-            </div>
+        <div *ngIf="isSmartLinkTagEnabled" class="form-group m-top-10">
+            <button class="btn btn-primary"
+                    [disabled]="(isSmartLinkTagEnabled && currentSmartLinkTagKeyDetails.key)"
+                    (click)="generateScript()"
+                    type="button">
+                {{ "Generate" | translate }}
+            </button>
         </div>
     </div>
 </div>

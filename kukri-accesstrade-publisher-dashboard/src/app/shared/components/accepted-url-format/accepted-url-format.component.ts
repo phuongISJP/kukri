@@ -3,9 +3,9 @@ import { Component, EventEmitter, HostListener, Input, Output } from '@angular/c
 import { AcceptedUrl } from '../../models';
 
 @Component( {
-    selector: "at-accepted-url-format",
-    templateUrl: "accepted-url-format.component.html",
-    styleUrls: ['./accepted-url-format.component.css']
+    selector: 'at-accepted-url-format',
+    templateUrl: 'accepted-url-format.component.html',
+    styleUrls: ['./accepted-url-format.component.scss']
 } )
 
 export class AcceptedUrlFormatComponent {

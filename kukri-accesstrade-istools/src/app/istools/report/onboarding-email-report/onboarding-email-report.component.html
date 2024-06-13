@@ -49,7 +49,13 @@
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Agency" | translate}}</label>
                         <div class="col-md-3  ng-valid ng-dirty ng-valid-parse">
-                            <single-autocomplete name="publisherAgencyId" [hasChildren]="hasPublisherAgencyChildren" [selectedItem]="selectedPublisherAgency" [itemGroups]="publisherAgencyForSelector" (onItemChanged)="onPublisherAgencyChanged($event)"></single-autocomplete>
+                            <ng-select
+                                    name="publisherAgencyId"
+                                    [placeholder]="'Publisher Agency'"
+                                    (change)="onPublisherAgencyChanged($event)"
+                            >
+                                <ng-option *ngFor="let publisherAgency of publisherAgencyForSelector" [value]="publisherAgency">{{publisherAgency.name}}</ng-option>
+                            </ng-select>
                         </div>
                     </div>
                 </div>

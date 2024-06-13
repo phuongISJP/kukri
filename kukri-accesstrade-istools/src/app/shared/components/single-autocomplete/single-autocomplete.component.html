@@ -28,7 +28,7 @@
   </ul>
   <ul *ngIf="!hasChildren && !selectedItem" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
     <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let itemGroup of itemGroups | singleAutocompleteFilter :keyword">
-      <a *ngIf="showId" href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)"> [{{itemGroup.value}}] {{itemGroup.name}} </a>
+      <a *ngIf="showId" href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)"> {{itemGroup.value}} - {{itemGroup.name}} </a>
       <a *ngIf="!showId" href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)"> {{itemGroup.name}} </a>
     </div>
   </ul>

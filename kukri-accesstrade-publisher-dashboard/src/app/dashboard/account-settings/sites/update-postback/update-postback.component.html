@@ -1,10 +1,6 @@
-<div class="col-md-12">
+<div class="col-md-12 reduce-padding-10">
     <div class="panel mb20">
-        <div class="panel-heading">
-            <h4 class="mb5 left">{{"Postback Settings" | translate}} > {{"Edit" | translate}}</h4>
-        </div>
         <div class="panel-body">
-            <hr>
             <form [formGroup]="editPostbackForm" (keydown.enter)="$event.preventDefault()" class="postback-content" (ngSubmit)="update()">
                 <div class="main-group">
                     <div class="col-md-6 col-xs-12 left-group">
@@ -41,11 +37,11 @@
                         </div>
                         <div class="row tabs">
                             <label class="text-left">{{"Parameters" | uppercase | translate}}</label>
-                            <mat-tab-group dynamicHeight animationDuration="0">
+                            <mat-tab-group dynamicHeight animationDuration="0" appScrollTab>
                                 <mat-tab class="tab-element"
                                          [label]="postbackParameterTypeName.conversionData | translate">
                                     <ng-template matTabContent>
-                                        <div class="sub-id-tabs" formArrayName="conversionDataInput">
+                                        <div class="sub-id-tabs scrollbar-style" formArrayName="conversionDataInput">
                                             <div *ngFor="let item of conversionDataInputControl.controls, index as i"
                                                  class="d-flex pdt15"
                                                  formGroupName="{{i}}">
@@ -69,7 +65,7 @@
                                 </mat-tab>
                                 <mat-tab [label]="postbackParameterTypeName.utm | translate">
                                     <ng-template matTabContent>
-                                        <div class="sub-id-tabs" formArrayName="utmSubIdInput">
+                                        <div class="sub-id-tabs scrollbar-style" formArrayName="utmSubIdInput">
                                             <div *ngFor="let item of utmSubIdInputControl.controls, index as i"
                                                  class="d-flex pdt15"
                                                  formGroupName="{{i}}">
@@ -94,7 +90,7 @@
                                 </mat-tab>
                                 <mat-tab [label]="postbackParameterTypeName.target | translate">
                                     <ng-template matTabContent>
-                                        <div class="sub-id-tabs" formArrayName="targetSubIdInput">
+                                        <div class="sub-id-tabs scrollbar-style" formArrayName="targetSubIdInput">
                                             <div *ngFor="let item of targetSubIdInputControl.controls, index as i"
                                                  class="d-flex pdt15"
                                                  formGroupName="{{i}}">
@@ -119,7 +115,7 @@
                                 </mat-tab>
                                 <mat-tab [label]="postbackParameterTypeName.opt | translate">
                                     <ng-template matTabContent>
-                                        <div class="sub-id-tabs" formArrayName="optSubIdInput">
+                                        <div class="sub-id-tabs scrollbar-style" formArrayName="optSubIdInput">
                                             <div *ngFor="let item of optSubIdInputControl.controls, index as i"
                                                  class="d-flex pdt15"
                                                  formGroupName="{{i}}">
@@ -144,7 +140,7 @@
                                 </mat-tab>
                                 <mat-tab [label]="postbackParameterTypeName.custom | translate">
                                     <ng-template matTabContent>
-                                        <div class="sub-id-tabs" formArrayName="optSubIdInput">
+                                        <div class="sub-id-tabs scrollbar-style" formArrayName="optSubIdInput">
                                             <p class="text-info">{{customSubIdMessage | translate}}</p>
                                         </div>
                                     </ng-template>
@@ -259,9 +255,9 @@
                     </div>
                 </div>
                 <div class="action-button">
-                    <button type="button" class="btn btn-danger"
-                            [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">{{"Cancel" | translate}}</button>
-                    <button type="submit" class="btn btn-success ml5"
+                    <button type="button" class="btn btn-default"
+                            [routerLink]="[PropertyTabPaths.showPostback, siteId]">{{"Cancel" | translate}}</button>
+                    <button type="submit" class="btn btn-primary ml5"
                             [disabled]="editPostbackForm.invalid || JSON.stringify(this.postbackParametersControl.value) !== JSON.stringify(this.tempParameters)">{{"Update" | translate}}</button>
                 </div>
             </form>

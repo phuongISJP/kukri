@@ -4,7 +4,7 @@ import * as moment from 'moment';
 import {
     calculationType,
     campaignElementId,
-    CampaignService, Checkbox,
+    CampaignService,
     ClosureTargetMonth,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,

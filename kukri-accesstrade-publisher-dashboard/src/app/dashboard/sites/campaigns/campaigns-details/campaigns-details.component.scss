@@ -25,6 +25,7 @@
 .campaign-logo {
     height: 76px;
     margin: 32px 32px;
+    width: 30%;
 }
 
 .campaign-logo img {
@@ -67,10 +68,14 @@
     -webkit-box-orient: vertical;
     text-overflow: ellipsis;
     display: -webkit-box;
+    font-weight: 500;
 }
 
 .campaign-basic-details {
     margin: 4px 0px 0px 16px;
+    .display-flex {
+        justify-content: space-between;
+    }
 }
 
 .button-float {
@@ -90,13 +95,8 @@
     align-items: flex-start;
 }
 
-.campaign-details {
-    padding-left: 10px;
-    padding-right: 10px;
-}
-
 .similar-category-campaign-list {
-    padding: 10px 0px 0px 10px;
+    padding: 20px 0px 0px 10px;
 }
 
 .date-details {
@@ -206,8 +206,7 @@
 }
 
 .campaign-details-block {
-    width: 100%;
-    overflow: auto;
+    width: 70%;
 }
 
 .copy-icon {
@@ -271,7 +270,9 @@
     }
 
     .similar-category-campaign-list {
-        padding: 20px 0px 0px 16px;
+        padding: 0 10px 0 10px;
+        margin-left: -10px;
+        margin-right: -10px;
         display: block;
     }
 
@@ -349,7 +350,7 @@
         white-space: nowrap!important;
         overflow: hidden;
         text-overflow: ellipsis;
-        color: #3F51B5;
+        color: var(--grey-04);
     }
 
     .sub-id-toggle {

@@ -1,5 +1,5 @@
 <div tabindex="-1" role="dialog" class="modal" [class.center-block]="isVisible">
-    <div class="modal-dialog modal-sm">
+    <div class="modal-dialog modal-sm email-verification-dialog">
         <div class="modal-content width">
             <div class="modal-header border-bottom clearfix">
                 <div class="right"><i class="fa fa-close label-clickable" (click)="closePopup()"></i></div>
@@ -7,7 +7,7 @@
             </div>
             <div class="modal-body">
                 <div class="row form-group">
-                    <div class="col-sm-12 text-left">
+                    <div class="col-sm-12 popup-content">
                         <p *ngIf="popupConfiguration.message">{{popupConfiguration.message | translate}}</p>
                         <div *ngIf="popupConfiguration.messageWithInnerHtml"
                             [innerHTML]="popupConfiguration.messageWithInnerHtml"></div>
@@ -15,7 +15,7 @@
                 </div>
                 <div class="row form-group">
                     <div class="modal-footer text-center" *ngIf="popupConfiguration.actionConfirmationButtonName">
-                        <button class="btn btn-success model.btn-resend"
+                        <button class="w100 btn btn-primary model.btn-resend"
                             (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName |
                             translate }}
                         </button>

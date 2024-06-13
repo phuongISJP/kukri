@@ -1,0 +1,18 @@
+.modern-style {
+  box-shadow: none;
+  border: 1px solid #E0E0E0;
+  border-radius: 20px;
+
+  &:hover {
+    box-shadow: none;
+    border-color: var(--at-secondary)!important;
+  }
+
+  &:focus {
+    border-color: var(--at-secondary)!important;
+  }
+
+    &.active {
+        border-color: var(--at-secondary)!important;
+    }
+}

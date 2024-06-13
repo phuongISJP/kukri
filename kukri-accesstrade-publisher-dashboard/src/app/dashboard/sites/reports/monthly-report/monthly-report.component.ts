@@ -108,7 +108,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
         let toDate: string = this.momentService.getMonthToday();
         this.conditions = new MonthlyReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
@@ -127,7 +126,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     }
 
     showReport() {
-        this.isLoading = true;
+        this.isFindingReport = true;
         this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNamesByConfirmationDate;
@@ -143,7 +142,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                 this.report = monthlyReports.report;
                 this.saveConditions( localStorageName.monthlyReport );
                 if ( !this.report || this.report.length == 0 ) {
-                    this.isLoading = false;
+                    this.isFindingReport = false;
                     return;
                 }
 
@@ -162,11 +161,11 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                 this.drawTable();
                 this.drawComparisonChart();
                 this.setTablePageSize( tablePageSizes[0] );
-                this.isLoading = false;
+                this.isFindingReport = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.isFindingReport = false;
             }
         );
     }

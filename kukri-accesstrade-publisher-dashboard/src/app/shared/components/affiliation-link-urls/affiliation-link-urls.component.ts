@@ -2,6 +2,7 @@ import { Component, EventEmitter, HostListener, Input, OnInit, Output } from '@a
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { QuickLink, SubId, SubIdGroup, TextLink } from '../../models';
 import { SiteService } from "../../services";
+import { Router, UrlTree } from "@angular/router";
 
 @Component( {
     selector: "at-affiliation-link-urls",
@@ -33,10 +34,12 @@ export class AffiliationLinkUrlsComponent implements OnInit {
     isVisibleAffiliationLinkUrls: boolean = false;
     notice = 'Sub IDs will still work even they are hidden in affiliate link URL';
     subIds: SubId[];
+    tabIndex = 1;
 
     constructor(
         private ngNavigatorShareService: NgNavigatorShareService,
-        protected siteService: SiteService
+        protected siteService: SiteService,
+        private router: Router
     ) {
     }
 
@@ -56,6 +59,7 @@ export class AffiliationLinkUrlsComponent implements OnInit {
             this.closeAffiliationLikUrls.emit();
         }
     }
+
     onCopy( event: any ) {
         if ( event.isCopied ) {
             this.copiedLink = event.affiliateLink;
@@ -90,5 +94,14 @@ export class AffiliationLinkUrlsComponent implements OnInit {
             } );
         }
     }
-}
 
+    handleNavigate() {
+        const url = this.router.createUrlTree( [`/#/dashboard/sites/campaigns/details/${this.campaignId}/affiliated`],
+            { queryParams: { tabIndex: this.tabIndex } } );
+        window.open( this.decodeUrlTree( url ), '_blank' );
+    }
+
+    private decodeUrlTree( url: UrlTree ) {
+        return decodeURIComponent( url.toString() );
+    }
+}

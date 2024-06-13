@@ -1,15 +1,16 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
-import { SingleSignOnComponent } from '../../../app/sign-in/single-sign-on/single-sign-on.component';
-import { localStorageName, socialNetworkType } from '../../../app/shared/constants';
-import { InfluencerUser } from '../../../app/shared/models';
+import {
+    SingleSignOnComponent
+} from '../../../app/sign-in/single-sign-on/single-sign-on.component';
+import { InfluencerUser, localStorageName } from '../../../app';
 import {
     AuthService as AccessTradeAuthService,
     CryptoService,
     JwtService,
-    LocalStorageService,
     LocalizationService,
+    LocalStorageService,
     SiteService
 } from '../../../app/shared/services';
 
@@ -53,7 +54,7 @@ class MockLocalizationService {
 }
 
 class MockSiteService {
-    setCurrentSiteId(currentSiteId: number): void { }
+    setCurrentSiteId( currentSiteId: number ): void { }
 }
 
 describe( 'SingleSignOnComponent Test', () => {
@@ -98,7 +99,7 @@ describe( 'SingleSignOnComponent Test', () => {
                 { provide: CryptoService, useValue: mockCryptoService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: SiteService, useValue: mockSiteService}
+                { provide: SiteService, useValue: mockSiteService }
             ]
         } );
     } );
@@ -121,11 +122,11 @@ describe( 'SingleSignOnComponent Test', () => {
             jwtService: JwtService,
             cryptoService: CryptoService,
             localStorageService: LocalStorageService,
-            localizationService : LocalizationService,
-            siteService: SiteService) => {
+            localizationService: LocalizationService,
+            siteService: SiteService
+            ) => {
             underTest = new SingleSignOnComponent(route, router, accessTradeAuthService,
-                    jwtService, cryptoService, localStorageService, localizationService,
-                    siteService);
+                    jwtService, cryptoService, localStorageService, localizationService, siteService);
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN validateToken is success', () => {
@@ -139,7 +140,6 @@ describe( 'SingleSignOnComponent Test', () => {
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
         spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue(decryptedToken);
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
-        spyOn( underTest, 'saveSiteId' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -151,7 +151,6 @@ describe( 'SingleSignOnComponent Test', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [ '/dashboard' ] );
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
-        expect( underTest.saveSiteId ).toHaveBeenCalledWith(siteId);
     } );
 
     it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN an error occurred', () => {
@@ -163,7 +162,6 @@ describe( 'SingleSignOnComponent Test', () => {
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
         spyOn( underTest, 'redirectWithQueryParams' ).and.stub();
         spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue(decryptedToken);
-        spyOn( underTest, 'saveSiteId' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -173,7 +171,6 @@ describe( 'SingleSignOnComponent Test', () => {
         expect( underTest.redirectWithQueryParams ).toHaveBeenCalledWith( '/user-redirection' );
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
-        expect( underTest.saveSiteId ).not.toHaveBeenCalled();
     } );
 
     it( 'Method saveCountryCode SHOULD call correct methods WHEN called', () => {
@@ -202,27 +199,27 @@ describe( 'SingleSignOnComponent Test', () => {
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isSingleSignOn, true );
     } );
 
-    it( 'Method saveSiteId SHOULD not call method WHEN given siteId is null', () => {
-        // given
-        spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
-
-        // when
-        underTest.saveSiteId(null);
-
-        // then
-        expect(mockSiteService.setCurrentSiteId).not.toHaveBeenCalled();
-    });
-
-    it( 'Method saveSiteId SHOULD call method WHEN given siteId is not null', () => {
+    it( 'Method saveSiteId SHOULD save site id to localStorage if have site id', () => {
         // given
         const siteId = "123";
-        const expectedSiteId = 123;
-        spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
 
         // when
-        underTest.saveSiteId(siteId);
+        underTest.saveSiteId( siteId );
 
         // then
-        expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledWith(expectedSiteId);
-    });
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 123 );
+    } );
+
+    it( 'Method saveSiteId SHOULD not save site id to localStorage if site id not valid', () => {
+        // given
+        const siteId = null;
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.saveSiteId( siteId );
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
+    } );
 } );

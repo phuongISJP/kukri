@@ -1,0 +1,18 @@
+:root {
+    --at-primary: #EF6507;
+    --at-primary-light: #FFA500;
+    --at-primary-dark: #f64d04;
+    --at-secondary: #FFB522;
+    --at-primary-opacity: rgba(239, 101, 7, 0.5);
+    --white: #fff;
+    --grey-01: #9E9E9E;
+    --grey-02: #767676;
+    --grey-03: #616161;
+    --grey-04: #464646;
+    --grey-05: #212121;
+    --black: #000;
+    --at-alert: #FFB522;
+    --at-success: #4CAF50;
+    --at-error: #F44336;
+    --font-family: 'Metropolis', 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+}

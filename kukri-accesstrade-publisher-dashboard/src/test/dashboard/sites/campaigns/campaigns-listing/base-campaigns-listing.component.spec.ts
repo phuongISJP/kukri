@@ -26,6 +26,7 @@ class MockSiteService {
 
 class MockRouter {
     navigate(): void { };
+    createUrlTree(): void { };
 }
 
 export class MockActivatedRoute {
@@ -50,7 +51,7 @@ describe('BaseCampaignsListingComponent', () => {
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
     const mockActivatedRoute = new MockActivatedRoute();
-    let mockRouter = new MockRouter();
+    const mockRouter = new MockRouter();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
 
@@ -290,7 +291,6 @@ describe('BaseCampaignsListingComponent', () => {
         underTest.getAffiliationLinks( campaignId, campaignName );
 
         // then
-        expect( underTest.isVisibleAffiliationLinkUrls ).toBeTruthy();
         expect( underTest.campaignId ).toBe( campaignId );
         expect( underTest.campaignName ).toBe( campaignName );
         expect( underTest.quickLink ).toBe( quickLink );
@@ -302,6 +302,7 @@ describe('BaseCampaignsListingComponent', () => {
         // given
         spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( throwError( "" ) );
         spyOn( underTest, 'getTextLinks' ).and.stub();
+        underTest.quickLink = new QuickLink();
 
         // when
         underTest.getAffiliationLinks( campaignId, campaignName );
@@ -310,7 +311,7 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
         expect( underTest.campaignId ).toBe(campaignId);
         expect( underTest.campaignName ).toBe(campaignName);
-        expect( underTest.quickLink ).toBeUndefined();
+        expect( underTest.quickLink ).toEqual(new QuickLink());
         expect( underTest.isLoading ).toBeTruthy();
         expect( underTest.isFailed ).toBeFalsy();
         expect( underTest.getTextLinks ).toHaveBeenCalledWith( campaignId );
@@ -321,6 +322,9 @@ describe('BaseCampaignsListingComponent', () => {
         const affiliateLink = "affiliateLink";
         const textLink: TextLink = new TextLink();
         textLink.affiliateLink = affiliateLink;
+        underTest.textLinks = [textLink];
+        underTest.quickLink = new QuickLink();
+        underTest.quickLink.affiliateLink = affiliateLink;
         const textLinks: TextLink[] = [textLink];
         spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
 
@@ -345,8 +349,29 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
         expect( underTest.textLinks ).toBeUndefined();
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeTruthy()
+        expect( underTest.isFailed ).toBeTruthy();
     });
+
+    it( 'Method getTextLinks SHOULD not open Affiliate Links popup and redirect to campaign details page WHEN called', () => {
+        // given
+        underTest.quickLink = new QuickLink();
+        const textLinks: TextLink[] = [];
+        underTest.textLinks = textLinks;
+        const redirectUrl = '/#/dashboard/sites/campaigns/details/' + campaignId + '/affiliated';
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
+        spyOn( mockRouter, 'createUrlTree' ).and.returnValue( redirectUrl );
+        spyOn( window, 'open' ).and.callThrough();
+
+        // when
+        underTest.getTextLinks( campaignId );
+
+        // then
+        expect( mockRouter.createUrlTree ).toHaveBeenCalledWith( [redirectUrl], { queryParams: { tabIndex: 1 } }  );
+        expect( mockCreativeService.listTextLinks ).toHaveBeenCalledWith( underTest.siteId, campaignId );
+        expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
+        expect( window.open ).toHaveBeenCalledWith( redirectUrl, '_blank' );
+    } );
+
     it('Method deleteSelector SHOULD delete selectedCampaignTypes correctly WHEN given selectedCampaignTypes data', () => {
         // given
         underTest.keyword = 'keyword';

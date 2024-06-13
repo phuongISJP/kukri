@@ -1,12 +1,21 @@
-import { NgModule } from '@angular/core';
-import { OnlyAlphabetNumberDirective, } from '../directives/only-alphanumeric/only-alphabet-number.directive';
+import {NgModule} from '@angular/core';
+import {OnlyAlphabetNumberDirective} from '../directives/only-alphanumeric/only-alphabet-number.directive';
+import {WhitespaceValidatorDirective} from '../directives/whitespace-validator/whitespace-validator.directive';
+import {TooltipDirective} from '../directives/at-tooltip/at-tooltip.directive';
+import {ScrollTabDirective} from '../directives/scroll-tab/scroll-tab.directive';
+import {LoadingButtonDirective} from '../directives/loading-button/loading-button.directive';
 
-@NgModule( {
-    declarations: [OnlyAlphabetNumberDirective],
+
+@NgModule({
+    declarations: [OnlyAlphabetNumberDirective, WhitespaceValidatorDirective, TooltipDirective, ScrollTabDirective, LoadingButtonDirective],
     exports: [
-        OnlyAlphabetNumberDirective
+        OnlyAlphabetNumberDirective,
+        WhitespaceValidatorDirective,
+        TooltipDirective,
+        ScrollTabDirective,
+        LoadingButtonDirective
     ]
-} )
+})
 
 export class DirectivesModule {
 }

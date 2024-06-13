@@ -4,6 +4,7 @@ import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import { SingleAutocompleteModule, BaseModule, DateRangePickerModule, PipesModule } from '../../../shared/modules';
 
 import { OnboardingEmailReportComponent } from './onboarding-email-report.component';
+import { NgSelectModule } from "@ng-select/ng-select";
 
 @NgModule( {
     imports: [
@@ -12,7 +13,8 @@ import { OnboardingEmailReportComponent } from './onboarding-email-report.compon
         SingleAutocompleteModule,
         Ng2GoogleChartsModule,
         DateRangePickerModule,
-        PipesModule
+        PipesModule,
+        NgSelectModule
     ],
     declarations: [OnboardingEmailReportComponent],
     exports: [OnboardingEmailReportComponent]

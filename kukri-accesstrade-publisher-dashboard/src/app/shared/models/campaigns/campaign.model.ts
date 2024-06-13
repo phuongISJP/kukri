@@ -40,6 +40,7 @@ export class Campaign {
     customerCountries: string[];
     requiredActionLocal: string;
     requiredActionEnglish: string;
+    rejectConditions: string[];
     rejectConditionLocal: string;
     rejectConditionEnglish: string;
     validationTermLocal: string;
@@ -48,7 +49,7 @@ export class Campaign {
     isReferralCampaign: boolean;
     validTrafficRestrictions: string;
     invalidTrafficRestrictions: string;
-    campaignApplication: String;
+    campaignApplication: string;
 
     constructor( id: number, name: string ) {
         this.id = id;

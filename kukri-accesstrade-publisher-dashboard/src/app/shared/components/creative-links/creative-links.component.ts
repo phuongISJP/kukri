@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { CustomCreative, SubId } from '../../models';
 
@@ -8,7 +8,7 @@ import { CustomCreative, SubId } from '../../models';
     styleUrls: ['./creative-links.component.css']
 } )
 
-export class CreativeLinksComponent {
+export class CreativeLinksComponent implements  OnChanges {
     @Input() creativeBoxWidth: number = 0;
     @Input() customCreative: CustomCreative;
     @Input() isDisplayCreativeLinks: boolean;
@@ -29,8 +29,11 @@ export class CreativeLinksComponent {
         private ngNavigatorShareService: NgNavigatorShareService,
         ) {
     }
-
-    ngOnInit() {}
+    ngOnChanges(changes: SimpleChanges) {
+        if ( changes.customCreative && changes.customCreative.currentValue ) {
+            this.customCreative = changes.customCreative.currentValue;
+        }
+    }
     onCopy( isCopied: boolean, affiliateLink: string ) {
         if ( isCopied ) {
             this.copiedLink = affiliateLink;
@@ -50,13 +53,6 @@ export class CreativeLinksComponent {
     }
 
     showCopiedSuccessAlert() {
-        const subIdsString = this.subIds.map( subId => {
-            return subId.name + '=' + subId.value;
-        } ).join( '&' );
-        const currentLink = subIdsString && !this.isAffiliateLink ? this.customCreative.affiliateLink + '?' + subIdsString : this.customCreative.affiliateLink;
-        if (currentLink.includes(this.copiedLink)) {
-            this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
-        }
         switch ( this.copiedLink ) {
             case this.customCreative.textLink:
                 this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
@@ -71,6 +67,7 @@ export class CreativeLinksComponent {
                 this.alertFinalUrlCopiedSuccessSwitch = !this.alertFinalUrlCopiedSuccessSwitch;
                 break;
             default:
+                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
                 break;
         }
     }

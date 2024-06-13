@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import { SingleAutocompleteModule, BaseModule, DateRangePickerModule, MultiSelectorModule, PipesModule, MultilineNumberValidatorModule } from '../../../shared/modules';
 import { DailyReportComponent } from './daily-report.component';
+import { NgSelectModule } from "@ng-select/ng-select";
 @NgModule({
     imports: [
         BaseModule,
@@ -12,7 +13,9 @@ import { DailyReportComponent } from './daily-report.component';
         DateRangePickerModule,
         MultiSelectorModule,
         PipesModule,
-        MultilineNumberValidatorModule],
+        MultilineNumberValidatorModule,
+        NgSelectModule
+    ],
     declarations: [ DailyReportComponent ],
     exports: [ DailyReportComponent ]
 })

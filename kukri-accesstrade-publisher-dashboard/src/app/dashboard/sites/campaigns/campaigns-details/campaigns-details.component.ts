@@ -1,7 +1,17 @@
-import {AfterViewInit, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
-import {Response} from '@angular/http';
-import {ActivatedRoute, Router} from '@angular/router';
-import {env} from '../../../../../environments/environment';
+import {
+    AfterViewChecked,
+    AfterViewInit,
+    Component,
+    ElementRef,
+    OnInit,
+    ViewChild
+} from '@angular/core';
+import { Response } from '@angular/http';
+import { ActivatedRoute, Router } from '@angular/router';
+
+import { env } from '../../../../../environments/environment';
+import { NgNavigatorShareService } from 'ng-navigator-share';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     affiliationStatus,
     Campaign,
@@ -21,24 +31,27 @@ import {
     PublisherAccountService,
     QuickLink,
     referralInvitationURLByCountryCode,
+    ReferralService,
     ShowCreative,
     SiteService,
     SubId,
     SubIdGroup
 } from '../../../../shared';
-import {TutorialContainingPageBaseComponent} from '../../../tutorial-containing-page-base';
-import {NgNavigatorShareService} from 'ng-navigator-share';
-import {forkJoin} from 'rxjs/observable/forkJoin';
+import {
+    TutorialContainingPageBaseComponent
+} from '../../../tutorial-containing-page-base';
 
 @Component({
     selector: 'app-campaigns-details',
     templateUrl: './campaigns-details.component.html',
     styleUrls: ['./campaigns-details.component.scss', 'product-feeds-details.scss'],
 })
-export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewInit {
+export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewInit, AfterViewChecked {
     @ViewChild('campaignDetailsContent', {static: false}) campaignDetailsContent: ElementRef;
     @ViewChild('productFeedDetails', {static: false}) productFeedDetails: ElementRef;
     @ViewChild('backToAffiliate', {static: false}) backToAffiliate: ElementRef;
+    @ViewChild('affiliateLinkBlock', {static: false}) affiliateLinkBlock: ElementRef;
+    @ViewChild('linkBlock', {static: false}) linkBlock: ElementRef;
 
     isLoading = false;
     isFailed = false;
@@ -70,6 +83,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     applyingCampaignIds: number[] = [];
     alertCopiedLink: boolean;
+    alertFailCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
     tutorialApplyCampaignDonePopupConfiguration = new PopupConfiguration();
     tutorialAffiliatedDonePopupConfiguration = new PopupConfiguration();
@@ -78,7 +92,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     isVisibleConfirmPopup = false;
 
     similarCategory: string;
-    similarCategoryValue;
+    similarCategoryValue: string;
     campaigns: Campaign[] = [];
     similarCategoryCampaigns: Campaign[] = [];
 
@@ -89,21 +103,24 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     readonly defaultCampaignCount = 18;
     selectedProductFeed: ProductFeed = new ProductFeed();
     alertProductFeedCopiedSwitch: boolean;
+    readonly linkBlockPadding = 32;
+    readonly linkBlockPaddingMobile = 0.7;
+    readonly mobileWidth = 480;
 
-    constructor(protected route: ActivatedRoute,
-                protected campaignService: CampaignService,
-                protected siteService: SiteService,
-                protected creativeService: CreativeService,
-                protected ngNavigatorShareService: NgNavigatorShareService,
-                protected router: Router,
-                protected localStorageService: LocalStorageService,
-                protected publisherAccountService: PublisherAccountService,
-                protected countryService: CountryService,
-    ) {
-        super(localStorageService);
-        if (this.localStorageService.getStringItem(isSiteChange)) {
-            this.localStorageService.removeItem(isSiteChange);
-            this.router.navigate([this.router.url.split('?')[0]]);
+    constructor( protected route: ActivatedRoute,
+                 protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected creativeService: CreativeService,
+                 protected ngNavigatorShareService: NgNavigatorShareService,
+                 protected router: Router,
+                 protected localStorageService: LocalStorageService,
+                 protected publisherAccountService: PublisherAccountService,
+                 protected countryService: CountryService,
+                 protected referralService: ReferralService) {
+        super( localStorageService );
+        if ( this.localStorageService.getStringItem( isSiteChange ) ) {
+            this.localStorageService.removeItem( isSiteChange );
+            this.router.navigate( [this.router.url.split( '?' )[0]] );
         }
     }
 
@@ -164,6 +181,17 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
         });
     }
 
+    ngAfterViewChecked() {
+        if (this.affiliateLinkBlock && this.linkBlock) {
+            const blockWidth = this.affiliateLinkBlock.nativeElement.offsetWidth;
+            const isMobile = window.innerWidth < this.mobileWidth;
+            this.linkBlock.nativeElement.style.width = blockWidth - this.linkBlockPadding + 'px';
+            if (isMobile) {
+                this.linkBlock.nativeElement.style.width = blockWidth * this.linkBlockPaddingMobile + 'px';
+            }
+        }
+    }
+
     ngAfterViewInit() {
         this.creativeService.selectedProductFeed$.subscribe(productFeed => {
             if (productFeed) {
@@ -222,6 +250,16 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     onCopyProductFeedLink($event: boolean) {
         if ($event) {
             this.alertProductFeedCopiedSwitch = !this.alertProductFeedCopiedSwitch;
+        }
+    }
+
+    onCopyReferralLink( isCopied: boolean ) {
+        if ( isCopied ) {
+            this.referralService.upsertReferral().subscribe( () => {
+                this.alertCopiedLink = !this.alertCopiedLink;
+            }, error => {
+                this.alertFailCopiedLink = !this.alertFailCopiedLink;
+            } );
         }
     }
 

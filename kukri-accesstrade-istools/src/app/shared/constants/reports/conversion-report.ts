@@ -38,10 +38,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
     'Postback Time': 'latestPostbackTime',
     'Postback Url': 'postbackUrl',
     'Device Type': 'deviceType',
-    'Publisher Site User ID': 'pointbackId',
-    'Click Referer': 'clickReferer',
-    'Click URL': 'clickUrl',
-    'Click User Agent': 'clickUserAgent'
+    'Publisher Site User ID': 'pointbackId'
 };
 
 export const fixedExportHeaderLabels = Object.keys(fixedExportHeaders);

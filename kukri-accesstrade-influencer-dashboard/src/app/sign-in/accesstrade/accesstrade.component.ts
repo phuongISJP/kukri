@@ -1,21 +1,20 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { SocialUser, SocialAuthService } from '@abacritt/angularx-social-login';
-import { aes256IV, aes256Key, AuthService as AccessTradeAuthService, BaseComponent, CryptoService, InfluencerUser, JwtService, localStorageName, LocalStorageService, publisherDashboardForgetPasswordPage, SiteService, socialNetworkType, utmCampaign, utmContent, utmMedium, utmSource, utmTerm } from 'src/app/shared';
+import { aes256IV, aes256Key, AuthService as AccessTradeAuthService, BaseComponent, CryptoService, InfluencerUser, JwtService, localStorageName, LocalStorageService, CountryService, countryCodes, publisherDashboardForgetPasswordPage, SiteService, socialNetworkType, utmCampaign, utmContent, utmMedium, utmSource, utmTerm } from 'src/app/shared';
 import { ResponseStatusCodes } from 'src/app/shared/constants/response';
 import { SignIn } from 'src/app/shared/models/sign-in/sign-in.model';
 import { env } from 'src/environments/environment';
 import * as uuid from 'uuid';
 import { agencyIdParam } from '../../../../../kukri-accesstrade-publisher-dashboard/src/app/shared/constants/common';
+import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
 
 @Component({
     selector: 'app-accesstrade',
     templateUrl: './accesstrade.component.html',
     styleUrls: ['./accesstrade.component.css']
 })
-export class AccesstradeComponent extends BaseComponent implements OnInit, OnDestroy {
+export class AccesstradeComponent extends BaseComponent implements OnInit {
 
-    socialUser: SocialUser;
     account: SignIn = new SignIn();
     isAccountAuthFailed: boolean = false;
     isSystemError: boolean = false;
@@ -25,50 +24,42 @@ export class AccesstradeComponent extends BaseComponent implements OnInit, OnDes
     systemErrorTime: string = '';
     correlationId: any = '';
     showPassword: boolean = false;
+    countryCode: string = '';
     langAvailable: {};
-    subscribeGoogleLogin;
 
-    constructor(private authService: SocialAuthService,
-        private accessTradeAuthService: AccessTradeAuthService,
+    constructor( private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router,
         private activatedRoute: ActivatedRoute,
         private localStorageService: LocalStorageService,
+        private countryService: CountryService,
         private cryptoService: CryptoService) {
         super();
+        GoogleAuth.initialize();
     }
 
     ngOnInit() {
         this.accessTradeAuthService.signOut();
     }
 
-    ngAfterViewInit() {
-        this.subscribeGoogleLogin?.unsubscribe();
-        this.subscribeGoogleLogin = this.authService.authState.subscribe( ( user ) => {
-            this.signInWithGoogle( user );
-        } );
-    }
-
-    ngOnDestroy() {
-        this.subscribeGoogleLogin?.unsubscribe();
+    async googleSignIn() {
+        let googleUser = await GoogleAuth.signIn();
+        this.signInWithGoogle( googleUser );
     }
 
     signInWithGoogle( user ) {
-        this.socialUser = user;
-        if ( this.socialUser != null ) {
+        if ( user != null ) {
             this.showLoader();
             this.isAccountAuthFailed = false;
             this.isSystemError = false;
             this.isNotInfluencer = false;
             this.isNotActivated = false;
             this.correlationId = this.getCorrelationId();
-            this.accessTradeAuthService.authenticateOauth( this.createUser(), this.correlationId ).subscribe(
+            this.accessTradeAuthService.authenticateOauth( this.createUser( user ), this.correlationId ).subscribe(
                 success => {
-                    if ( this.socialUser != null ) {
-                        this.jwtService.loadAuthInfo();
-                        this.saveSingleSignOn();
-                        this.completeSignInAction();
-                    }
+                    this.jwtService.loadAuthInfo();
+                    this.saveSingleSignOn();
+                    this.completeSignInAction();
                     this.hideLoader();
                 },
                 ( error: Response ) => {
@@ -81,7 +72,6 @@ export class AccesstradeComponent extends BaseComponent implements OnInit, OnDes
                         this.systemErrorTime = this.localStorageService.getStringItem( localStorageName.apiTimestampKey );
                     }
                     this.hideLoader();
-                    this.socialUser = null;
                 }
             );
         }
@@ -93,6 +83,7 @@ export class AccesstradeComponent extends BaseComponent implements OnInit, OnDes
         this.isNotInfluencer = false;
         this.isNotActivated = false;
         this.correlationId = '';
+        this.countryCode = this.getCountryCode();
 
         this.showLoader();
 
@@ -101,7 +92,7 @@ export class AccesstradeComponent extends BaseComponent implements OnInit, OnDes
             return;
         }
         this.correlationId = this.getCorrelationId();
-        this.accessTradeAuthService.signIn(this.account.name, this.account.password, this.correlationId).subscribe(
+        this.accessTradeAuthService.signIn(this.account.name, this.account.password, this.correlationId, this.countryCode).subscribe(
             success => {
                 this.hideLoader();
                 this.jwtService.loadAuthInfo();
@@ -122,17 +113,17 @@ export class AccesstradeComponent extends BaseComponent implements OnInit, OnDes
         );
     }
 
-    createUser(): InfluencerUser {
+    createUser( user ): InfluencerUser {
         const influencerUser: InfluencerUser = new InfluencerUser();
         influencerUser.countryCode = localStorage.getItem(localStorageName.countryCode).toUpperCase();
         influencerUser.socialNetworkType = socialNetworkType.google;
-        influencerUser.socialNetworkId = this.socialUser.id;
-        influencerUser.socialNetworkAuthToken = this.socialUser.authToken;
-        influencerUser.firstName = this.socialUser.firstName;
-        influencerUser.lastName = this.socialUser.lastName;
-        influencerUser.middleName = this.getMiddleNameFromName();
-        influencerUser.email = this.socialUser.email;
-        influencerUser.profilePictureUrl = this.socialUser.photoUrl;
+        influencerUser.socialNetworkId = user.id;
+        influencerUser.socialNetworkAuthToken = user.authentication.accessToken;
+        influencerUser.firstName = user.givenName;
+        influencerUser.lastName = user.familyName;
+        influencerUser.middleName = this.getMiddleNameFromName( user.name, user.familyName, user.givenName );
+        influencerUser.email = user.email;
+        influencerUser.profilePictureUrl = user.imageUrl;
         influencerUser.referralId = this.getReferralId();
         influencerUser.agencyId = this.getParameter(agencyIdParam);
         const utmParameters = this.getUtmParameters();
@@ -144,8 +135,8 @@ export class AccesstradeComponent extends BaseComponent implements OnInit, OnDes
         return influencerUser;
     }
 
-    getMiddleNameFromName(): string {
-        return this.socialUser.name.substring(this.socialUser.firstName.length, this.socialUser.name.length - this.socialUser.lastName.length).trim();
+    getMiddleNameFromName( name, familyName, givenName ): string {
+        return name.substring(givenName.length, name.length - familyName.length).trim();
     }
 
     getReferralId(): number {
@@ -218,5 +209,9 @@ export class AccesstradeComponent extends BaseComponent implements OnInit, OnDes
             queryParams: this.activatedRoute.snapshot.queryParams,
             queryParamsHandling: 'merge',
         } );
+    }
+
+    getCountryCode(): string {
+        return this.countryService.getCountryCode() || countryCodes.malaysia;
     }
 }

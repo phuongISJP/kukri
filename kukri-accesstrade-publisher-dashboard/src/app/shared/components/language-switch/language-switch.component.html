@@ -1,12 +1,12 @@
 <ul class="list-unstyled right-elems ng-scope min-w200px">
     <li class="floating-sidebar dropdown text-right">
         <a href="javascript:;" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="dropdown-toggle" id="lang">
-            <i class="fa fa-globe"></i>
-            <span class="text hidden-xs" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentLanguageName}}</span>
+            <i class="fa fa-globe" style="color: #464646"></i>
+            <span style="color: #464646" class="text hidden-xs" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentLanguageName}}</span>
         </a>
         <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang" *ngIf="availableLanguages">
             <li *ngFor="let index of availableLanguages">
-                <a href="javascript:;" (click)="setLanguage(index.name)">{{index.value}}</a>
+                <a  href="javascript:;" (click)="setLanguage(index.name)">{{index.value}}</a>
             </li>
         </ul>
     </li>

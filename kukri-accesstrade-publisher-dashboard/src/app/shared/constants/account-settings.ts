@@ -1,8 +1,65 @@
-import { Item, ItemGroup, SubId } from '../models';
+import { Item, ItemGroup, SubId, ItemTab } from '../models';
 
+export module AccountTabName {
+    export const profile: string = 'Profile';
+    export const changePassword: string = 'Change Password';
+    export const bankAccount: string = 'Bank Account';
+    export const properties: string = 'Properties';
+};
+
+export enum PropertyTabIndexes {
+    details,
+    subId,
+    postback,
+}
+
+export const PropertyTabNames = {
+    details: 'Details',
+    trackingUrl: 'Tracking URL',
+    postback: 'Postback',
+};
+export const PropertyTabPaths = {
+    base: '/dashboard/account-settings/property',
+    list: '/dashboard/account-settings/properties/list',
+    new: '/dashboard/account-settings/property/new',
+    details: '/dashboard/account-settings/property/details',
+    edit: '/dashboard/account-settings/property/edit',
+    showSubId: '/dashboard/account-settings/property/tracking-url/show',
+    editSubId: '/dashboard/account-settings/property/tracking-url/edit',
+    showPostback: '/dashboard/account-settings/property/postback/show',
+    editPostback: '/dashboard/account-settings/property/postback/edit',
+};
+
+export const PropertyTabs: ItemTab[] = [
+    new ItemTab(PropertyTabNames.details, PropertyTabPaths.details),
+    new ItemTab(PropertyTabNames.trackingUrl, PropertyTabPaths.showSubId),
+    new ItemTab(PropertyTabNames.postback, PropertyTabPaths.showPostback),
+];
+
+export const PropertyStatus = {
+    approved: 'APPROVED',
+    rejected: 'REJECTED',
+};
+
+export module AccountTabPath  {
+    export const profile : string = "/dashboard/account-settings/publisher-account/show";
+    export const bankAccount : string = "/dashboard/account-settings/bank-account/show";
+    export const changePassword : string = "/dashboard/account-settings/publisher-account/update-password";
+    export const properties : string = "/dashboard/account-settings/properties/list";
+    export const bankAccountEdit : string = "/dashboard/account-settings/bank-account/edit";
+    export const profileEdit : string = "/dashboard/account-settings/publisher-account/edit";
+    export const otpVerification : string = "/dashboard/account-settings/bank-account/otp-verification";
+};
+
+export const AccountSettingsTabs: ItemTab[] = [
+    new ItemTab(AccountTabName.profile, AccountTabPath.profile),
+    new ItemTab(AccountTabName.changePassword, AccountTabPath.changePassword),
+    new ItemTab(AccountTabName.bankAccount, AccountTabPath.bankAccount),
+    new ItemTab(AccountTabName.properties, AccountTabPath.properties),
+];
 
 /**
- *  SITE 
+ *  SITE
  */
 export const siteTypes: ItemGroup[] = [
     new ItemGroup("EMPTY", 0),
@@ -34,11 +91,12 @@ export module siteStatusIconClass {
     export const rejected: string = "ion-close btn-danger";
 };
 
-
 /**
  *  SUB ID 
  */
 export const siteSubIdLimit: number = 8;
+export const siteOptSubIdLimit: number = 10;
+export const MAX_SUB_IDS_MESSAGE = 'You can add maximum {} Sub IDs.';
 
 
 /**
@@ -75,7 +133,14 @@ export const bankAccountTypes: ItemGroup[] = [
     new ItemGroup("CURRENT", 1),
     new ItemGroup("SAVINGS", 2)
 ];
-
+export const domesticsBankCode: ItemGroup[] = [
+    new ItemGroup("None", 0),
+    new ItemGroup("ABA", 1),
+    new ItemGroup("BLZ", 2),
+    new ItemGroup("BSB", 3),
+    new ItemGroup("IFSC", 4),
+    new ItemGroup("Sort Code", 5),
+];
 /**
  * PUBLISHER ACCOUNT TYPE
  */
@@ -147,6 +212,12 @@ export module onboardingStatus {
     export const taskCompleted: string = 'TASK_COMPLETED';
 };
 
+export const PROFILE_TAB_INDEX: number = 0;
+export const CHANGE_PASSWORD_TAB_INDEX: number = 1;
+export const BANK_ACCOUNT_TAB_INDEX: number = 2
+export const PROPERTIES_TAB_INDEX: number = 3
+
+
 export const customSubIdMessage: string = 'All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.'
 export const optionalSubIdMessage: string = 'Send postback again if conversion status or any other conversion data is updated.'
 
@@ -158,3 +229,10 @@ export const optionalSubIds = [
     new SubId( 'Sub4', 'sub4', 'sub4' ),
     new SubId( 'Sub5', 'sub5', 'sub5' ),
 ];
+
+export module cancelUpdatePopupConfig {
+    export const title: string = 'Do you want to leave this page?';
+    export const message: string = 'Data you have entered may not be saved';
+    export const confirmButtonText: string = 'Leave';
+    export const cancelButtonText: string = 'Cancel';
+}

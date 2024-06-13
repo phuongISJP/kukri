@@ -8,6 +8,7 @@ export class CorporateAccount {
     public address: string;
     public contactFirstName: string;
     public contactLastName: string;
+    public contactPosition: string;
     public contactEmail: string;
     public contactPhoneNumber: string;
     public contactDepartment: string;

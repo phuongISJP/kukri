@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
-import { Observable } from 'rxjs';
+import {BehaviorSubject, Observable} from 'rxjs';
  
 import { ApiService } from '../common';
 import { Password, IndividualAccount, CorporateAccount } from '../../models';
@@ -9,7 +9,12 @@ import { localStorageName } from '../../constants';
 @Injectable()
 export class PublisherAccountService {
     constructor( private http: Http, private apiService: ApiService) { }
-    
+    publisherAccount: BehaviorSubject<any> = new BehaviorSubject<any>(null);
+    publisherAccount$ = this.publisherAccount.asObservable();
+
+    setPublisherAccount( publisherAccount: any ) {
+        this.publisherAccount.next( publisherAccount );
+    }
     updatePassword(password: Password): Observable<boolean> {
         return this.apiService.putDataAndExtractResult('/v1/publishers/me/password', password);
     }
@@ -38,7 +43,7 @@ export class PublisherAccountService {
         return this.apiService.putDataAndExtractResult( '/v1/publishers/me/account/onboarding-status', onboardingStatus );
     }
 
-    getEmail(): Observable<String> {
+    getEmail(): Observable<string> {
         return this.apiService.getPlainText( '/v1/publishers/me/account/email' );
     }
 
@@ -67,5 +72,9 @@ export class PublisherAccountService {
 
     getIsSmartLinkTagIsEnabled(): Observable<boolean> {
         return this.apiService.getData( '/v1/publishers/me/is-smart-link-tag-enabled' );
+    }
+
+    accountSettingsChecking(): Observable<any> {
+        return this.apiService.getData('/v1/publisher/me/account-setting-checking');
     }
 }

@@ -4,6 +4,7 @@
   padding: 3px 5px;
   font-size: 12px;
   margin-top: 1px;
+  border-radius: 1em;
 }
 .badge.circle {
   border-radius: 100%;
@@ -29,7 +30,7 @@
   font-size: 10px;
 }
 .badge-primary {
-  background-color: #3f51b5;
+  background-color: var(--at-primary);
 }
 .badge-success {
   background-color: #4CAF50;

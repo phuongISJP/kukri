@@ -1,50 +1,44 @@
-import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import {Component} from '@angular/core';
+import {Observable} from 'rxjs';
+import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
+    AuthService,
     Campaign,
-    Notification,
-    OnboardingTaskProgress,
-    PopupConfiguration,
-    Site,
-    SummaryReports,
-    SummaryReportConditions,
-    Email
-} from "../../shared/models";
-import {
     CampaignService,
     CountryService,
-    NotificationService,
-    NumberService,
-    ReportService,
-    SiteService,
-    MomentService,
     DateRangePickerService,
-    LocalizationService,
-    PublisherAccountService,
-    LocalStorageService,
-    AuthService
-} from '../../shared/services';
-import {
     defaultPopupActionsButtonName,
     defaultPopupOptions,
+    EmailCountryCode,
+    LocalizationService,
     localStorageName,
-    notificationType,
+    LocalStorageService,
+    MomentService,
+    Notification,
+    NotificationComponent,
+    NotificationService,
     notificationStyle,
+    notificationType,
+    NumberService,
     onboardingStatus,
-    siteStatus,
+    OnboardingTaskProgress,
+    PopupConfiguration,
+    PublisherAccountService,
+    ReportService,
+    ResponseStatusCodes,
+    Site,
+    SiteService,
+    siteStatus, StepStatus,
+    SummaryReportConditions,
     summaryReportDecimalFormat,
     summaryReportPercentageFormat,
-    supportPage,
-    ResponseStatusCodes
-} from '../../shared/constants';
-import {
-    NotificationComponent
-} from '../../shared/components';
-import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
-import { MatDialog } from '@angular/material/dialog';
-import { map, switchMap } from 'rxjs/operators';
-import { Router } from '@angular/router';
+    SummaryReports,
+    supportPage
+} from "../../shared";
+import {TutorialContainingPageBaseComponent} from "../tutorial-containing-page-base";
+import {MatDialog} from '@angular/material/dialog';
+import {map, switchMap} from 'rxjs/operators';
+import {Router} from "@angular/router";
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -54,7 +48,7 @@ declare let $: any;
 
 @Component({
   templateUrl: 'top.component.html',
-  styleUrls: ['top.component.css']
+  styleUrls: ['top.component.scss']
 })
 
 export class TopComponent extends TutorialContainingPageBaseComponent {
@@ -87,6 +81,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   readonly periodForComparation: number = 1;
   readonly day: any = 'day';
   readonly month: any = 'month';
+  protected readonly stepStatus = StepStatus;
   isShowApplyCampaignTooltip: boolean = true;
   isShowGetAffiliateLinkTooltip: boolean = true;
   onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
@@ -94,10 +89,22 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   currentOnboardingStatus: string = '';
   activePopupNotificationId: number = 0;
   activeNotificationId: number = 0;
-  email: Email = new Email();
   isIncorrectEmail: boolean;
   isResendActivationLinkSuccess: boolean;
   isBadRequest: boolean;
+  emailCountryCode: EmailCountryCode;
+  STEP1: number = 1;
+  STEP2: number = 2;
+  STEP3: number = 3;
+  STEP4: number = 4;
+  step2Status: number = StepStatus.TODO;
+  step3Status: number = StepStatus.NOT_STARTED;
+  step4Status: number = StepStatus.NOT_STARTED;
+  shouldShowStep2Button: boolean = false;
+  shouldShowStep3Button: boolean = false;
+  shouldShowStep4Button: boolean = false;
+  buttonText = 'Try Now';
+
 
   constructor(
     private reportService: ReportService,
@@ -112,6 +119,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private publisherAccountService: PublisherAccountService,
     protected localStorageService: LocalStorageService,
     private authService: AuthService,
+    private router: Router,
     private dialog: MatDialog) {
       super(localStorageService);
   }
@@ -164,7 +172,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         } );
 
         this.setCurrency();
-        this.setEmail();
+        this.getEmailCountryCode();
     }
 
   initConditions() {
@@ -208,10 +216,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   isMonthlyConditions( momentRange: any ): boolean {
       const startDateOfMonth = momentRange.start.clone().startOf( this.month );
       const endDateOfMonth = momentRange.end.clone().endOf( this.month );
-      if ( startDateOfMonth.isSame( momentRange.start, this.day ) && endDateOfMonth.isSame( momentRange.end, this.day ) ) {
-          return true;
-      }
-      return false;
+      return startDateOfMonth.isSame(momentRange.start, this.day) && endDateOfMonth.isSame(momentRange.end, this.day);
   }
 
   setPopupConfiguration() {
@@ -254,6 +259,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           }
           this.setPopupConfiguration();
           this.isShowEmailVerificationPopup = false;
+          this.enableScrollingForBody();
         }
       }
     );
@@ -271,6 +277,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     this.isShowPopupAllow = false;
     this.isShowEmailVerificationPopup = false;
     localStorage[localStorageName.canShowNoActiveSitePopup] = Number(this.isShowPopupAllow);
+    this.enableScrollingForBody();
   }
 
   showReport() {
@@ -312,6 +319,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           map( res => {
               this.isShowEmailVerificationPopup = !res;
               if ( this.isShowEmailVerificationPopup ) {
+                  this.disableScrollingForBody();
                   this.setEmailVerificationPopupConfiguration();
               }
           } )
@@ -324,6 +332,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
               this.onboardingTaskProgress = res;
               this.setOnboardingProgress();
               this.checkOnboardingStatus();
+              this.checkTaskProgress();
           } ) );
   }
 
@@ -351,6 +360,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           ( isAccountActivated: boolean ) => {
               this.isShowEmailVerificationPopup = !isAccountActivated;
               if ( this.isShowEmailVerificationPopup ) {
+                  this.disableScrollingForBody();
                   this.setEmailVerificationPopupConfiguration();
               }
           }
@@ -370,11 +380,12 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   resendActivationLinkEmail() {
     this.isLoading = true;
-    this.authService.resendActivationLinkByEmail( this.email ).subscribe(
+    this.authService.resendActivationLinkBy( this.emailCountryCode ).subscribe(
         success => {
             this.isResendActivationLinkSuccess = true;
             this.isLoading = false;
             this.isShowEmailVerificationPopup = false;
+            this.enableScrollingForBody();
         },
         ( error: Response ) => {
             if ( error.status == ResponseStatusCodes.notFound ) {
@@ -384,6 +395,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             }
             this.isLoading = false;
             this.isShowEmailVerificationPopup = false;
+            this.enableScrollingForBody();
         }
     );
   }
@@ -408,6 +420,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           this.updateOnboardingStatus();
       }
   }
+
+  showQuickQuestionsTutorial() {
+      this.router.navigate(['/dashboard/quick-questions/first-question']);
+  };
 
   showApplyCampaignTutorial() {
       if ( this.isShowApplyCampaignTooltip ) {
@@ -453,26 +469,68 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       });
   }
 
-    onCloseNotifications() {
-        this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
-        const viewedNotificationIds = this.createViewedNotificationIds();
-        if (viewedNotificationIds.length > 0) {
-            this.notificationService.insertViewedNotifications(viewedNotificationIds).subscribe();
-        }
-    }
-
-    createViewedNotificationIds() {
-        return this.popUpNotifications.filter(notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece))
-            .map(notification => notification.id);
-    }
-
-  setEmail() {
-      this.publisherAccountService.getEmail().subscribe(
-        ( email: string ) => {
-            this.email.email = email;
-        },
-        error => {
-        }
-      );
+  onCloseNotifications() {
+      this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
+      const viewedNotificationIds = this.createViewedNotificationIds();
+      if (viewedNotificationIds.length > 0) {
+          this.notificationService.insertViewedNotifications(viewedNotificationIds).subscribe();
+      }
   }
+
+  createViewedNotificationIds() {
+      return this.popUpNotifications.filter(notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece))
+          .map(notification => notification.id);
+  }
+
+  getEmailCountryCode() {
+      this.isLoading = true;
+      forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
+          next: ([countryCode, email] ) => {
+              this.emailCountryCode = new EmailCountryCode(email, countryCode);
+              this.isLoading = false;
+          },
+          error: () => {
+              this.isLoading = false;
+          },
+      })
+  }
+
+    checkTaskProgress() {
+        if ( !this.onboardingTaskProgress.isQuickQuestionsAnswered ) {
+            this.shouldShowStep2Button = true;
+        }
+        if ( this.onboardingTaskProgress.isQuickQuestionsAnswered ) {
+            this.shouldShowStep2Button = false;
+            this.shouldShowStep3Button = true;
+            this.step2Status = StepStatus.COMPLETED;
+            this.step3Status = StepStatus.TODO;
+        }
+        if ( this.onboardingTaskProgress.isCampaignAppliedOrAffiliated ) {
+            this.shouldShowStep3Button = false;
+            this.shouldShowStep4Button = true;
+            this.step3Status = StepStatus.COMPLETED;
+            this.step4Status = StepStatus.TODO;
+        }
+        if ( this.onboardingTaskProgress.isCreativeAccessed ) {
+            this.shouldShowStep4Button = false;
+            this.step4Status = StepStatus.COMPLETED;
+        }
+    }
+
+    doStep(step: number) {
+        switch (step) {
+            case this.STEP2: this.showQuickQuestionsTutorial(); break;
+            case this.STEP3: this.showApplyCampaignTutorial();  break;
+            case this.STEP4: this.showGetAffiliateLinkTutorial(); break;
+            default: break;
+        }
+    }
+
+    private disableScrollingForBody() {
+        document.body.classList.add('no-scroll');
+    }
+
+    private enableScrollingForBody() {
+        document.body.classList.remove('no-scroll');
+    }
 }

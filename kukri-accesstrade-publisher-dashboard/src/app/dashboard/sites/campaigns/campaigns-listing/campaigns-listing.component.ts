@@ -1,33 +1,37 @@
-import { BaseCampaignsListingComponent } from './base-campaigns-listing.component';
-import { AfterViewChecked, Component, ElementRef, HostListener, ViewChild } from '@angular/core';
-import { Item, ItemGroup } from 'src/app';
-import { apiParamValueSeparator, campaignTabName, isSiteChange, localStorageName } from '../../../../shared/constants';
-import { CampaignCount, CampaignSearchCondition } from '../../../../shared/models';
-import { CampaignSearchBaseComponent } from "../campaign-base";
+import {BaseCampaignsListingComponent} from './base-campaigns-listing.component';
+import {AfterViewChecked, Component, ElementRef, HostListener, ViewChild} from '@angular/core';
+import {Item, ItemGroup} from 'src/app';
 import {
+    apiParamValueSeparator,
+    CampaignCount,
+    CampaignSearchCondition,
     CampaignService,
+    campaignTabName,
     CampaignTabService,
     CategoryService,
     GoogleChartsService,
+    isSiteChange,
+    ItemValuesPipe,
+    localStorageName,
     LocalStorageService,
     PublisherAccountService,
     SiteService
-} from '../../../../shared/services';
-import { ActivatedRoute, Router } from '@angular/router';
-import { ItemValuesPipe } from '../../../../shared/pipes';
+} from '../../../../shared';
+import {CampaignSearchBaseComponent} from '../campaign-base';
+import {ActivatedRoute, Router} from '@angular/router';
 
 @Component( {
     selector: 'app-campaigns-listing',
     templateUrl: './campaigns-listing.component.html',
     styleUrls: ['./campaigns-listing.component.css']
 } )
-export class CampaignsListingComponent extends CampaignSearchBaseComponent implements AfterViewChecked{
+export class CampaignsListingComponent extends CampaignSearchBaseComponent implements AfterViewChecked {
     @ViewChild('tabMessage', { static: false }) tabMessage: ElementRef;
-    @ViewChild('search', {static: false}) searchComponent;
+    @ViewChild('search', {static: false}) searchComponent: any;
 
     keyword: string;
     isLoading: boolean;
-    isFailed: boolean = false;
+    isFailed = false;
     isSearchingConditionExpanded: boolean;
     campaignCount: CampaignCount;
 
@@ -216,7 +220,9 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
     activeCampaignSearch(isExpanded: boolean) {
         this.isSearchingConditionExpanded = isExpanded;
         setTimeout(() => {
-            this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
+            if (this.tabMessage) {
+                this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
+            }
         }, 100);
     }
 

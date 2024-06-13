@@ -3,6 +3,7 @@
     padding: 15px;
   }
 }
+
 .postback-content {
   display: flex;
   flex-direction: column;
@@ -59,17 +60,6 @@
     max-height: 290px;
     overflow: auto;
     padding: 15px;
-
-    &::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
-      background-color: #DEDEDE;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      border-radius: 5px;
-      background-color: #EF6507;
-    }
   }
 
 
@@ -90,6 +80,7 @@
     align-items: center;
     cursor: pointer;
     background: #dedede;
+    margin-top: 3px;
   }
 
   .sub-id-value {
@@ -97,7 +88,14 @@
     font-size: 14px;
     color: #464646;
   }
+
   ::ng-deep .mat-tab-label-active {
     opacity: 1;
   }
+
+}
+
+.reduce-padding-10 {
+  padding-left: 0;
+  padding-right: 0;
 }

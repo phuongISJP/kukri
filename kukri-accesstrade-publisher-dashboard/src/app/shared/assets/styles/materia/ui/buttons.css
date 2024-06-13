@@ -133,7 +133,7 @@ fieldset[disabled] .btn-purple.active {
 .btn-line-primary {
   color: #464646;
   background-color: transparent;
-  border-color: #3e4fb1;
+  border-color: var(--at-primary);
 }
 .btn-line-primary:hover,
 .btn-line-primary:focus,
@@ -141,7 +141,7 @@ fieldset[disabled] .btn-purple.active {
 .btn-line-primary.active,
 .open > .dropdown-toggle.btn-line-primary {
   color: #fff;
-  background-color: #3f51b5;
+  background-color: var(--at-primary);
 }
 .btn-line-success {
   color: #464646;
@@ -1231,7 +1231,7 @@ fieldset[disabled] .btn-youtube.active {
 .btn-icon-inline.btn-primary > i,
 .btn-icon-inline.btn-line-primary > span,
 .btn-icon-inline.btn-primary > span {
-  background: #37479e;
+  background: #EF6507;
   color: #fff;
 }
 .btn-icon-inline.btn-line-success > i,
@@ -1329,23 +1329,23 @@ fieldset[disabled] .btn-youtube.active {
 }
 .btn-tag-primary {
   color: #fff;
-  background: #3f51b5;
+  background: var(--at-primary);
 }
 .btn-tag-primary:before {
-  border-left-color: #3f51b5;
+  border-left-color: var(--at-primary);
 }
 .btn-tag-primary:hover,
 .btn-tag-primary:focus,
 .btn-tag-primary:active,
 .btn-tag-primary.active {
   color: #fff;
-  background: #32408f;
+  background: var(--at-primary);
 }
 .btn-tag-primary:hover:before,
 .btn-tag-primary:focus:before,
 .btn-tag-primary:active:before,
 .btn-tag-primary.active:before {
-  border-left-color: #32408f;
+  border-left-color: var(--at-primary);
 }
 .btn-tag-success {
   color: #fff;

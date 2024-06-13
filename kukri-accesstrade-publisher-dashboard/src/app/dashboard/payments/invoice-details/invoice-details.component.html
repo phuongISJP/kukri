@@ -1,14 +1,16 @@
 <mat-dialog-content class="mat-typography" style="color: #464646;" *ngIf="invoiceDetail">
-    <div>
-        <span style="font-size: 18px;">{{invoiceDetail.invoiceId}}</span>
-        <button type="button" class="close"  mat-dialog-close>
-            <span class="ion-android-close"></span>
-        </button>
-    </div>
-    <hr>
-    <p>{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{invoiceDetail.totalReward | thousandsSeparator}}</span></p>
-    <hr style="margin: 0;">
-    <div class="show-scrollbar">
+    <div #paymentDetailHeader>
+        <div>
+            <span style="font-size: 18px;">{{ invoiceDetail.invoiceId }}</span>
+            <button type="button" class="close" mat-dialog-close>
+                <span class="ion-android-close"></span>
+            </button>
+        </div>
+        <hr>
+        <p>{{ "Affiliate marketing program total reward" | translate }}: <span
+                class="text-bold">{{ invoiceDetail.totalReward | thousandsSeparator }}</span>
+        </p>
+        <hr style="margin: 0;">
         <table class="table table-striped mb0">
             <thead>
                 <tr>
@@ -17,11 +19,15 @@
                     <th class="text-right">{{"Reward" | translate}}</th>
                 </tr>
             </thead>
+        </table>
+    </div>
+    <div class="show-scrollbar scrollbar-style" [style.max-height]="tableDetailHeight">
+        <table class="table table-striped mb0">
             <tbody>
-                <tr *ngFor="let campaignRewardDetail of invoiceDetail.rewards">
-                    <td align="left">{{campaignRewardDetail.campaignName}}</td>
-                    <td align="left">{{campaignRewardDetail.rewardMonth | date: datePipeMonthFormat}}</td>
-                    <td align="right">{{campaignRewardDetail.amount | thousandsSeparator}}</td>
+                <tr *ngFor="let campaignRewardDetail of invoiceDetail.rewards" >
+                    <td class="w50 text-left">{{campaignRewardDetail.campaignName}}</td>
+                    <td  class="w25 text-left pdl0">{{campaignRewardDetail.rewardMonth | date: datePipeMonthFormat}}</td>
+                    <td class="w25 text-right pdl0" >{{campaignRewardDetail.amount | thousandsSeparator}}</td>
                 </tr>
             </tbody>
         </table>

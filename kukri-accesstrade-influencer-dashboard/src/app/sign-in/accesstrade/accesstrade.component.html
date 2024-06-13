@@ -38,9 +38,7 @@
                                 <a (click)="forgetPassword()"><span class="orange-theme-color pr5">{{"Forgot your password?" | translate}}</span></a>
                                 <hr />
                                 {{"Don't have an account?" | translate}}
-                                <div class="inline-block">
-                                    <asl-google-signin-button size="medium" width="310" type="standard"></asl-google-signin-button>
-                                </div>
+                                <a (click)="googleSignIn()"><span class="orange-theme-color pr5" >{{"Sign up with" | translate}} Google</span></a>
                             </div>
                             </form>
                         </div>

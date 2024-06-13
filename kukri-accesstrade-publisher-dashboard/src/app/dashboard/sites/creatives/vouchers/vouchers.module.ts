@@ -9,19 +9,21 @@ import { BaseModule, LoaderModule, SingleAutocompleteModule, SingleSelectorModul
 import { MatExpansionModule } from '@angular/material';
 import { VoucherService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import {DirectivesModule} from "../../../../shared/modules/directives.module";
 
 @NgModule({
   declarations: [VouchersComponent],
-  imports: [
-    BaseModule,
-    FormsModule,
-    SingleAutocompleteModule,
-    SingleSelectorModule,
-    MatExpansionModule,
-    PipesModule,
-    ClipModule,
-    InfiniteScrollModule
-  ],
+    imports: [
+        BaseModule,
+        FormsModule,
+        SingleAutocompleteModule,
+        SingleSelectorModule,
+        MatExpansionModule,
+        PipesModule,
+        ClipModule,
+        InfiniteScrollModule,
+        DirectivesModule
+    ],
   exports: [VouchersComponent],
   providers: [VoucherService, NgNavigatorShareService]
 })

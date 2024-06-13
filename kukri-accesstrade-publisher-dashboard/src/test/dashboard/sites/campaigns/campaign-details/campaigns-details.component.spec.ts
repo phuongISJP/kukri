@@ -9,7 +9,7 @@ import {
     CountryService,
     CreativeService,
     LocalStorageService,
-    PublisherAccountService,
+    PublisherAccountService, ReferralService,
     SiteService
 } from 'src/app/shared/services';
 import {NgNavigatorShareService} from 'ng-navigator-share';
@@ -95,6 +95,12 @@ class MockRouter {
     };
 }
 
+class MockReferralService {
+    upsertReferral(): Observable<boolean> {
+        return null;
+    }
+}
+
 describe('CampaignsDetailsComponent Test', () => {
     let underTest: CampaignsDetailsComponent;
     const mockActivatedRoute = new MockActivatedRoute();
@@ -107,6 +113,7 @@ describe('CampaignsDetailsComponent Test', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockCountryService = new MockCountryService();
+    const mockReferralService = new MockReferralService();
 
     const currentSiteId: number = 10;
     const subIds: SubId[] = [
@@ -144,12 +151,13 @@ describe('CampaignsDetailsComponent Test', () => {
                 {provide: Router, useValue: mockRouter},
                 {provide: LocalStorageService, useValue: mockLocalStorageService},
                 {provide: PublisherAccountService, useValue: mockPublisherAccountService},
-                {provide: CountryService, useValue: mockCountryService}
+                {provide: CountryService, useValue: mockCountryService},
+                {provide: ReferralService, useValue: mockReferralService}
             ]
         });
     });
 
-    beforeEach(inject([ActivatedRoute, CampaignService, SiteService, CreativeService, NgNavigatorShareService, Router, LocalStorageService, PublisherAccountService, CountryService],
+    beforeEach(inject([ActivatedRoute, CampaignService, SiteService, CreativeService, NgNavigatorShareService, Router, LocalStorageService, PublisherAccountService, CountryService, ReferralService],
         (activatedRoute: ActivatedRoute,
          campaignService: CampaignService,
          siteService: SiteService,
@@ -158,7 +166,9 @@ describe('CampaignsDetailsComponent Test', () => {
          router: Router,
          localStorageService: LocalStorageService,
          publisherAccountService: PublisherAccountService,
-         countryService: CountryService) => {
+         countryService: CountryService,
+            referralService: ReferralService
+            ) => {
             underTest = new CampaignsDetailsComponent(
                 activatedRoute,
                 campaignService,
@@ -168,7 +178,8 @@ describe('CampaignsDetailsComponent Test', () => {
                 router,
                 localStorageService,
                 publisherAccountService,
-                countryService);
+                countryService,
+                referralService);
             underTest.subIds = subIds;
             underTest.siteId = currentSiteId;
         }));
@@ -415,6 +426,46 @@ describe('CampaignsDetailsComponent Test', () => {
         expect(mockCreativeService.listCreativeAvailabilities).toHaveBeenCalledWith(currentSiteId, campaignId);
         expect(mockCreativeService.getQuickLink).toHaveBeenCalledWith(currentSiteId, campaignId);
         expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
+    });
+
+    it('Method ngAfterviewChecked SHOULD set correct values WHEN called and device is mobile', () => {
+        // given
+        underTest.affiliateLinkBlock = new ElementRef<any>(null);
+        const affiliateLinkBlock = document.createElement('div');
+        affiliateLinkBlock.style.width = '100px';
+        document.body.appendChild(affiliateLinkBlock);
+        const linkBlock = document.createElement('div');
+        document.body.appendChild(linkBlock);
+        underTest.linkBlock = new ElementRef<any>(linkBlock);
+        underTest.affiliateLinkBlock = new ElementRef<any>(affiliateLinkBlock);
+        const blockWidth = underTest.affiliateLinkBlock.nativeElement.offsetWidth;
+        spyOnProperty(window, 'innerWidth').and.returnValue(400);
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect(underTest.linkBlock.nativeElement.style.width).toEqual(blockWidth * 0.7 + 'px');
+    });
+
+    it('Method ngAfterviewChecked SHOULD set correct values WHEN called and device is not mobile', () => {
+        // given
+        underTest.affiliateLinkBlock = new ElementRef<any>(null);
+        const affiliateLinkBlock = document.createElement('div');
+        affiliateLinkBlock.style.width = '500px';
+        document.body.appendChild(affiliateLinkBlock);
+        const linkBlock = document.createElement('div');
+        document.body.appendChild(linkBlock);
+        underTest.linkBlock = new ElementRef<any>(linkBlock);
+        underTest.affiliateLinkBlock = new ElementRef<any>(affiliateLinkBlock);
+        const blockWidth = underTest.affiliateLinkBlock.nativeElement.offsetWidth;
+        spyOnProperty(window, 'innerWidth').and.returnValue(800);
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect(underTest.linkBlock.nativeElement.style.width).toEqual(blockWidth - 32 + 'px');
     });
 
     it('Method findReferralLinks SHOULD set correct data WHEN finding enabled influencer referral is error', () => {
@@ -968,6 +1019,45 @@ describe('CampaignsDetailsComponent Test', () => {
 
         // then
         expect(expected).toEqual(actual);
+    });
+
+    it( 'Method onCopyReferralLink SHOULD call upsertReferral method and set false to alertCopiedLink WHEN given true', () => {
+        // given
+        underTest.alertCopiedLink = true;
+        spyOn(mockReferralService, 'upsertReferral').and.returnValue(Observable.of(true));
+
+        // when
+        underTest.onCopyReferralLink(true);
+
+        // then
+        expect(underTest.alertCopiedLink).toBeFalsy();
+        expect(mockReferralService.upsertReferral).toHaveBeenCalled();
+    });
+
+    it( 'Method onCopyReferralLink SHOULD call upsertReferral method and set false to alertCopiedLink WHEN upsert referral is error', () => {
+        // given
+        underTest.alertFailCopiedLink = true;
+        spyOn(mockReferralService, 'upsertReferral').and.returnValue(Observable.throw(error));
+
+        // when
+        underTest.onCopyReferralLink(true);
+
+        // then
+        expect(underTest.alertFailCopiedLink).toBeFalsy();
+        expect(mockReferralService.upsertReferral).toHaveBeenCalled();
+    });
+
+    it( 'Method onCopyReferralLink SHOULD do nothing WHEN given false', () => {
+        // given
+        underTest.alertCopiedLink = true;
+        spyOn(mockReferralService, 'upsertReferral').and.returnValue(Observable.of(true));
+
+        // when
+        underTest.onCopyReferralLink(false);
+
+        // then
+        expect(underTest.alertCopiedLink).toBeTruthy();
+        expect(mockReferralService.upsertReferral).not.toHaveBeenCalled();
     });
 
     it('Method onCopyProductFeedLink SHOULD set alertProductFeedCopiedSwitch to true WHEN isCopied is true', () => {

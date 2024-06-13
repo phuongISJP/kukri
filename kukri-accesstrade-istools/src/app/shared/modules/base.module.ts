@@ -7,7 +7,7 @@ import { LoaderModule } from './loader.module';
 import { PopupModule } from './popup.module';
 import { PaginationModule } from './pagination.module';
 import { AlertModule } from './alert.module';
-import { SingleSelectorModule } from "./single-selector.module";
+import { SingleSelectorModule } from './single-selector.module';
 
 @NgModule({
     exports: [

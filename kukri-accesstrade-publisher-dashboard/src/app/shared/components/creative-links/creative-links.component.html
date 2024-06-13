@@ -36,7 +36,7 @@
     <div class="col-md-11 col-xs-11">
       <pre class="text-left copy-link"><code class="text-no-wrap-xs" tabindex="0">{{customCreative.textLink}}</code></pre>
     </div>
-    <div class="link-copy-icon">
+    <div class="col-md-1 col-xs-1  link-copy-icon">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.textLink"
         (onClip)="onCopy($event, customCreative.textLink);"></i>
     </div>
@@ -92,7 +92,7 @@
       </mat-step>
     </mat-vertical-stepper>
   </div>
-  <div *ngIf="customCreative.isGoogleAdsUrlsVisible" class="col-xs-12">
+  <div *ngIf="customCreative.isGoogleAdsUrlsVisible" >
     <p>{{"For more information, please visit" | translate}}&nbsp;<a href="https://support.google.com/google-ads/answer/7650215" target="_blank">Google Ads Help</a></p>
   </div>
   <br>

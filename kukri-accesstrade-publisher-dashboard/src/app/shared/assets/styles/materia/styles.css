@@ -8,7 +8,8 @@
 	Import bootstrap styles. 
 */
 @import "bootstrap/bootstrap.min.css";
-
+@import "_variables.css";
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400;1,500;1,700&display=swap");
 /*
 	Import UI Style firstly to override bootstrap.
 	
@@ -29,6 +30,8 @@
 @import "sections/settings.css";
 @import "sections/themes.css";
 @import "fonts.googleapis.css";
+@import "_variables.css";
+@import "plugins/animate.min.css";
 
 /* 
 	Import email styles.
@@ -53,3 +56,4 @@
 	Import material styles.
 */
 @import "material/material.css";
+@import "metropolis/metropolis-fonts.css";

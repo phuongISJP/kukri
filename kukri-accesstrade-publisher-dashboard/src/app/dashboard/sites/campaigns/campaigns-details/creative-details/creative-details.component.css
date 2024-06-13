@@ -141,13 +141,6 @@
     cursor: pointer;
 }
 
-.dropdown-select-button {
-    border: none;
-    border-bottom: 1px solid #E0E0E0;
-    box-shadow: none;
-    text-align: left;
-}
-
 .dropdown-menu{
     margin: 0;
 }

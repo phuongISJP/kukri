@@ -1,81 +1,127 @@
 <ng-container *ngIf="conversionSummary">
-    <div class="col-md-12">
-        <div class="first-panel">
-            <div class="col-md-6 panel-heading">
-                <h4 class="mb5 left">{{"Conversion Report" | translate}}</h4>
+    <div class="first-panel border-radius-10-top">
+        <div class="col-md-6 panel-heading">
+            <h4 class="mb5 left">{{ "Conversion Report" | translate }}</h4>
+        </div>
+        <div class="col-md-3 summary">
+            <div class="conversion-occurred">
+                {{ "Conversions Occurred This Month" | translate }} <i
+                    class="ion-help-circled" hidden></i>
+                <p class="text-right number-conversions">
+                    <strong>{{ conversionSummary.countConversionOccurredThisMonth | thousandsSeparator }}</strong>
+                </p>
             </div>
-            <div class="col-md-3 summary">
-                <div class="conversion-occurred">
-                    {{"Conversions Occurred This Month" | translate}} <i class="ion-help-circled" hidden></i>
-                    <p class="text-right number-conversions"><strong>{{conversionSummary.countConversionOccurredThisMonth | thousandsSeparator}}</strong></p>
-                </div>
-            </div>
-            <div class="col-md-3 summary">
-                <div class="reward">
-                    {{"Reward Approved Last Month" | translate}} ({{ conversionSummary.currencyCode}}) <i class="ion-help-circled" hidden></i>
-                <p class="text-right reward-last-month"><strong>{{conversionSummary.rewardApprovedLastMonth | thousandsSeparator}}</strong></p>
-                </div>
+        </div>
+        <div class="col-md-3 summary">
+            <div class="reward">
+                {{ "Reward Approved Last Month" | translate }}
+                ({{ conversionSummary.currencyCode }}) <i class="ion-help-circled"
+                                                          hidden></i>
+                <p class="text-right reward-last-month">
+                    <strong>{{ conversionSummary.rewardApprovedLastMonth | thousandsSeparator }}</strong>
+                </p>
             </div>
         </div>
     </div>
-    <div class="col-md-12">
-        <div class="dash-head mb10">
-            <form role="form" class="form-horizontal ng-pristine ng-valid">
-                <div class="search-area">
-                    <div>
-                        <button class="btn w100-xs download-all mg10 m-xs-5" type="button" (click)="downloadReport()">{{"Download" | translate}}</button>
-                        <button class="btn btn-success w100-xs mg10 m-xs-5" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
+    <div class="dash-head mb10 border-radius-10-bottom">
+        <form role="form" class="form-horizontal ng-pristine ng-valid">
+            <div class="search-area">
+                <div>
+                    <button class="btn btn-default w100-xs download-all mg10 m-xs-5"
+                            type="button"
+                            (click)="downloadReport()">{{ "Download" | translate }}
+                    </button>
+                    <button class="btn btn-primary w100-xs mg10 m-xs-5" type="button"
+                            (click)="showReport()">{{ "Show Report" | translate }}
+                    </button>
+                </div>
+                <div class="row search-option">
+                    <div class="field col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <single-selector name="dateType" [selectedItem]="selectedDateType"
+                                         [itemGroups]="dateTypes"
+                                         (onItemChanged)="onDateTypeChanged($event)"></single-selector>
                     </div>
-                    <div class="row search-option">
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <single-selector name="dateType" [selectedItem]="selectedDateType" [itemGroups]="dateTypes" (onItemChanged)="onDateTypeChanged($event)"></single-selector>
-                        </div>
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input daterangepicker name="dateRangePicker" class="form-control" [disabled] = "isDisablePeriodAndCampaign" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" (blur)="refreshPickerRangeValue()" readonly="readonly" />
-                        </div>
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
-                            <ng-select name="campaignName" (change)="onCampaignNameChanged($event)" [multiple]="true" [readonly]="isDisablePeriodAndCampaign"
-                                [placeholder]="campaignPlaceHolder | translate" [clearable]="false" class="multi-select-campaign">
-                                <ng-option *ngFor="let campaign of campaignsForSelector" [value]="campaign">{{campaign.name}}</ng-option>
-                            </ng-select>
-                        </div>
-                        <div *ngIf="conditions.selectedPeriodBase != periodBase.paidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
-                        </div>
-                        <div *ngIf="conditions.selectedPeriodBase == periodBase.paidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input type="text" class="form-control" name="invoiceNumber" (input)="onInvoiceChanged($event)" (keyup.enter)="showReport()" [(ngModel)]="conditions.invoiceNumber" placeholder="{{'Invoice Number' | translate}}" >
-                        </div>
+                    <div class="field col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <input daterangepicker name="dateRangePicker" class="form-control"
+                               [disabled]="isDisablePeriodAndCampaign"
+                               [options]="dateRangePicker.options"
+                               [ngModel]="dateRangePicker.range"
+                               (selected)="onDateRangeSelected($event)"
+                               (blur)="refreshPickerRangeValue()" readonly="readonly"/>
+                    </div>
+                    <div class="field col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
+                        <ng-select name="campaignName"
+                                   (change)="onCampaignNameChanged($event)"
+                                   [multiple]="true"
+                                   [readonly]="isDisablePeriodAndCampaign"
+                                   [placeholder]="campaignsPlaceHolder | translate"
+                                   [clearable]="false" class="multi-select-campaign">
+                            <ng-option *ngFor="let campaign of campaignsForSelector"
+                                       [value]="campaign">{{ campaign.name }}
+                            </ng-option>
+                        </ng-select>
+                    </div>
+                    <div *ngIf="conditions.selectedPeriodBase != periodBase.paidDate"
+                         class="field col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <single-selector name="status"
+                                         [selectedItem]="selectedConversionStatus"
+                                         [itemGroups]="conversionStatuses"
+                                         (onItemChanged)="onStatusChanged($event)"></single-selector>
+                    </div>
+                    <div *ngIf="conditions.selectedPeriodBase == periodBase.paidDate"
+                         class="field col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <input type="text" class="form-control" name="invoiceNumber"
+                               (input)="onInvoiceChanged($event)"
+                               (keyup.enter)="showReport()"
+                               [(ngModel)]="conditions.invoiceNumber"
+                               placeholder="{{'Invoice Number' | translate}}">
                     </div>
                 </div>
-            </form>
-        </div>
+            </div>
+        </form>
     </div>
-    <div class="col-md-12">
-        <div class="mb10 conversion-reward">
-            <div class="col-md-6 conversion-area">
-                <p class="text-left number-conversions"><strong>{{totalConversionsCount}}</strong></p>
-                {{"Conversions" | translate}}
-            </div>
-            <div class="col-md-6 reward-area">
-                <p class="text-left reward-last-month"><strong>{{totalReward | thousandsSeparator}}</strong></p>
-                {{"Reward" | translate}} ({{ conversionSummary.currencyCode}})
-            </div>
+    <div class="mb10 row d-flex gap10">
+        <div class="col-md-6 col-xs-12 panel conversion-area">
+            <p class="text-left number-conversions">
+                <strong>{{ totalConversionsCount }}</strong></p>
+            {{ "Conversions" | translate }}
+        </div>
+        <div class="col-md-6 col-xs-12 panel reward-area">
+            <p class="text-left reward-last-month">
+                <strong>{{ totalReward | thousandsSeparator }}</strong></p>
+            {{ "Reward" | translate }} ({{ conversionSummary.currencyCode }})
         </div>
     </div>
 </ng-container>
 <div class="switch-table">
     <div class="campaign-summary" [class.panel-hidden]="!isShowCampaignSummary">
-        <app-campaign-summary  [conditions]="conditions" [isDefaultResult]="isDefaultResult" (onDetails)="redirectTo($event)" (onChangeSummaryCount)="onChangeSummaryCount($event)"></app-campaign-summary>
+        <app-campaign-summary [conditions]="conditions"
+                              [isDefaultResult]="isDefaultResult"
+                              (onDetails)="redirectTo($event)"
+                              (onChangeSummaryCount)="onChangeSummaryCount($event)"></app-campaign-summary>
     </div>
-    <div class="campaign-conversion" [class.panel-show]="isShowCampaignConversion" *ngIf="isShowCampaignConversion">
-        <app-campaign-conversion [conditions]="conditions" [campaignId]="campaignId" [customerType] = "customerType" (backPage) = "back($event)"></app-campaign-conversion>
+    <div class="campaign-conversion" [class.panel-show]="isShowCampaignConversion"
+         *ngIf="isShowCampaignConversion">
+        <app-campaign-conversion [conditions]="conditions" [campaignId]="campaignId"
+                                 [customerType]="customerType"
+                                 (backPage)="back($event)"></app-campaign-conversion>
     </div>
 </div>
 
-<at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)" [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
-<at-popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
-<at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="resendActivationLinkEmail($event)" [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>
-<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest" messages = "{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
-<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isIncorrectEmail" messages = "{{'No account was found for this email address.' | translate}}"></alert>
-<alert [alertClassName]="'alert-success alert-center-top'" [alertSwitch]="isResendActivationLinkSuccess" messages = "{{'We have sent the activation link to your email address.' | translate}}"></alert>
+<at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration"
+          (confirmPopup)="confirmDownloadProcess($event)"
+          [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
+<at-popup [popupConfiguration]="downloadInformationPopupConfiguration"
+          (confirmPopup)="confirmDownloadInformationPopup()"
+          [isVisible]="isShowDownloadInformationPopup"></at-popup>
+<at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration"
+                             (confirmPopup)="resendActivationLinkEmail($event)"
+                             [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>
+<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
+       messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
+<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isIncorrectEmail"
+       messages="{{'No account was found for this email address.' | translate}}"></alert>
+<alert [alertClassName]="'alert-success alert-center-top'"
+       [alertSwitch]="isResendActivationLinkSuccess"
+       messages="{{'We have sent the activation link to your email address.' | translate}}"></alert>
 <loader [isLoaderVisible]="isLoading"></loader>

@@ -1,35 +1,62 @@
-import { Component } from '@angular/core';
+import {
+    AfterViewChecked, AfterViewInit,
+    Component,
+    DoCheck,
+    HostListener,
+    OnInit
+} from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from '../../environments/environment';
 import {
+    AccountTabPath,
     accountTypes,
-    campaignStatus,
-    localStorageName,
-    onboardingStatus,
-    siteStatus
-} from "../shared/constants";
-import { Site } from "../shared/models";
-import {
-    AuthService,
+    BankAccount,
+    BankAccountService,
     CampaignService,
+    campaignStatus,
     CountryService,
     CryptoService,
     ErrorLogService,
+    localStorageName,
     LocalStorageService,
+    menuItemIds,
+    menuItemPath,
+    onboardingStatus,
     PublisherAccountService,
     ReferralService,
-    SiteService
-} from '../shared/services';
-import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
-import { Router } from '@angular/router';
-import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
+    Site,
+    SiteService,
+    siteStatus,
+    tutorialStep
+} from '../shared';
+import {
+    CustomNavigationExpansion
+} from '../shared/assets/scripts/customized/custom-navigation-expansion';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { TutorialContainingPageBaseComponent } from './tutorial-containing-page-base';
 
 @Component( {
-    selector: 'body',
-    templateUrl: 'dashboard.component.html'
-})
+    selector: 'app-dashboard',
+    templateUrl: 'dashboard.component.html',
+    styleUrls: ['dashboard.component.scss']
+} )
 
-export class DashboardComponent extends TutorialContainingPageBaseComponent {
+export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck, AfterViewChecked {
+
+    constructor(
+        private siteService: SiteService,
+        private errorLogService: ErrorLogService,
+        private publisherAccountService: PublisherAccountService,
+        private router: Router,
+        protected localStorageService: LocalStorageService,
+        private referralService: ReferralService,
+        private campaignService: CampaignService,
+        private countryService: CountryService,
+        private cryptoService: CryptoService,
+        private bankAccountService: BankAccountService
+    ) {
+        super( localStorageService );
+    }
 
     private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     private aes256SingleSignOnIV: string = 'iv29V5ziYK3FlV1b';
@@ -40,9 +67,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isReferralUrlEnabled: boolean = false;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
-    isShowAcademyMenu : boolean = env.isShowAcademyMenu;
-    isToolsMenuEnabled : boolean = env.isToolsMenuEnabled;
-    isSmartLinkTagMenuEnabled : boolean = false;
+    isShowAcademyMenu: boolean = env.isShowAcademyMenu;
+    isToolsMenuEnabled: boolean = env.isToolsMenuEnabled;
+    isSmartLinkTagMenuEnabled: boolean = false;
     coursesLink: string = '';
     inpageLink: string = '';
     superPointPageLink: string = '';
@@ -50,57 +77,117 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isInfluencerPublisher: boolean = false;
     influencerDashboardUrl: string = '';
     publisherCountryCode: string = '';
+    bankAccount: BankAccount;
+    bankAccountIsRequired: boolean;
+    sites: Site[];
+    sitesIsEmpty: boolean;
     isSingleSignOn: boolean = false;
     shopBonusPageLink: string = '';
-    isShopBonusEnabled : boolean = false;
+    isShopBonusEnabled: boolean = false;
+    currentPath: string;
+    menuItemIds = menuItemIds;
+    pathToClassMap = {
+        [menuItemPath.CAMPAIGN_LIST_PATH]: menuItemIds.CAMPAIGNS,
+        [menuItemPath.VOUCHERS_PATH]: menuItemIds.VOUCHERS,
+        [menuItemPath.CUSTOM_CREATIVE_PATH]: menuItemIds.CUSTOM_CREATIVE,
+        [menuItemPath.ACCOUNT_SETTING_PATH]: menuItemIds.ACCOUNT_SETTINGS,
+        [menuItemPath.REPORT_CONVERSION_PATH]: menuItemIds.REPORT_CONVERSION,
+        [menuItemPath.REPORT_DAILY_PATH]: menuItemIds.REPORT_DAILY,
+        [menuItemPath.REPORT_MONTHLY_PATH]: menuItemIds.REPORT_MONTHLY,
+        [menuItemPath.REPORT_MONTHLY_DEVICE_PATH]: menuItemIds.REPORT_MONTHLY_DEVICE,
+        [menuItemPath.REPORT_DAILY_DEVICE_PATH]: menuItemIds.REPORT_DAILY_DEVICE,
+        [menuItemPath.REPORT_CAMPAIGN_PATH]: menuItemIds.REPORT_CAMPAIGN,
+        [menuItemPath.REPORT_CREATIVE_PATH]: menuItemIds.REPORT_CREATIVE,
+        [menuItemPath.REPORT_SUB_ID_PATH]: menuItemIds.REPORT_SUB_ID,
+        [menuItemPath.REPORT_CUSTOM_PATH]: menuItemIds.REPORT_CUSTOM,
+        [menuItemPath.PAYMENT_PATH]: menuItemIds.PAYMENTS,
+        [menuItemPath.INVITATION_URL_PATH]: menuItemIds.INVITATION_URL,
+        [menuItemPath.REFEREE_REPORT_PATH]: menuItemIds.REFEREE_REPORT,
+        [menuItemPath.REFERRER_CONVERSION_REPORT_PATH]: menuItemIds.REFERRER_CONVERSION_REPORT,
+        [menuItemPath.SUPPORT_PATH]: menuItemIds.SUPPORT,
+        [menuItemPath.FAQ_PATH]: menuItemIds.FAQ,
+        [menuItemPath.ABOUT_US_PATH]: menuItemIds.ABOUT_US,
+    };
 
-    constructor(
-        private siteService: SiteService,
-        private authService: AuthService,
-        private errorLogService: ErrorLogService,
-        private publisherAccountService: PublisherAccountService,
-        private router: Router,
-        protected localStorageService: LocalStorageService,
-        private referralService: ReferralService,
-        private campaignService: CampaignService,
-        private countryService: CountryService,
-        private cryptoService: CryptoService) {
-        super(localStorageService);
-    }
+    protected readonly AccountTabPath = AccountTabPath;
 
     ngOnInit() {
         this.checkOnboardingStatus();
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
         this.errorLogService.commitAvailableErrorLog();
-        if ( this.siteService.getCurrentSiteId() ) {
-            this.hasApprovedSite = true;
-            this.isLoading = false;
-        } else {
-            this.setCurrentSite();
-        }
+        this.getListSite();
         this.endApplyCampaignTutorial();
         this.generateSuperLoginLinks();
         this.setReferralMenu();
         this.setSuperPointEnabled();
         this.setSmartLinkTagEnabled();
         this.isSingleSignOn = this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn );
-        this.setInfluencerPublisher();
+        this.setInfluencePublisher();
+        this.accountSettingsChecking();
+        this.currentPath = this.router.url;
+        this.router.events.subscribe( ( event ) => {
+            if ( event instanceof NavigationEnd ) {
+                this.removeActiveClass();
+                this.currentPath = event.url;
+                this.detectCurrentPath();
+            }
+        } );
+
     }
 
-    setCurrentSite() {
+    ngAfterViewChecked() {
+        this.detectCurrentPath();
+    }
+
+    detectCurrentPath() {
+        if ( this.currentPath === menuItemPath.DASHBOARD_PATH ) {
+            this.addActiveClass( menuItemIds.DASHBOARD );
+        }
+        for ( const [itemPath, elementId] of Object.entries( this.pathToClassMap ) ) {
+            if ( this.currentPath.includes( itemPath ) ) {
+                this.addActiveClass( elementId );
+            }
+        }
+    }
+
+    removeActiveClass() {
+        const menuItems = document.querySelectorAll( '.parent-link' );
+        const subMenuItems = document.querySelectorAll( '.sub-link' );
+        menuItems.forEach( ( item ) => {
+            item.classList.remove( 'active' );
+        } );
+        subMenuItems.forEach( ( item ) => {
+            item.classList.remove( 'active' );
+        } );
+    }
+
+    addActiveClass( id: string ) {
+        this.removeActiveClass();
+        const menuItem = document.getElementById( id );
+        if ( menuItem ) {
+            menuItem.classList.add( 'active' );
+        }
+    }
+
+    accountSettingsChecking() {
+        this.publisherAccountService.accountSettingsChecking().subscribe( {
+            next: ( response: any ) => {
+                this.bankAccountService.setBankAccountIsRequired( !response.isBankAccountValid );
+                this.bankAccountService.bankAccountIsRequired$.subscribe(
+                    isRequiredItems => this.bankAccountIsRequired = isRequiredItems
+                );
+            }
+        } );
+    }
+
+    getListSite() {
         this.siteService.listSites().subscribe(
             ( sites: Site[] ) => {
-                if ( sites != null ) {
-                    for ( let i: number = 0; i < sites.length; i++ ) {
-                        if ( sites[i].status == siteStatus.approved ) {
-                            this.siteService.setCurrentSiteId( sites[i].id );
-                            this.hasApprovedSite = true;
-                            this.isLoading = false;
-                            return;
-                        }
-                    }
-                }
+                this.siteService.setSites( sites );
+                this.siteService.sitesIsEmpty$.subscribe( isEmpty => this.sitesIsEmpty = isEmpty );
+                this.siteService.currentSites.subscribe( sites => this.sites = sites );
+                this.detectCurrentSite();
                 this.isLoading = false;
             },
             error => {
@@ -108,6 +195,18 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
                 this.isLoading = false;
             }
         );
+    }
+
+    setCurrentSite() {
+        if ( this.sites != null ) {
+            this.sites.forEach( site => {
+                if ( site.status === siteStatus.approved ) {
+                    this.siteService.setCurrentSiteId( site.id );
+                    this.hasApprovedSite = true;
+                    this.isLoading = false;
+                }
+            } );
+        }
     }
 
     signOut() {
@@ -119,6 +218,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             !event.target.parentNode.hasAttribute( 'data-toggle' ) ) {
             this.isNavigationExpanded = !this.isNavigationExpanded;
         }
+        this.scrollDisable();
     }
 
     initiateCustomNavigationExpansion() {
@@ -140,32 +240,33 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     ngDoCheck() {
         if ( this.isTutorialActivated() ) {
             this.doSwitchTutorial();
+            document.body.style.overflow = 'hidden';
         }
     }
 
-    nextStepTutorial(event: {} = {}) {
+    nextStepTutorial( event: {} = {} ) {
         let step: string;
-        if (this.localStorageService.getBooleanItem('isGetAffiliateLinkTutorial')) {
+        if ( this.localStorageService.getBooleanItem( 'isGetAffiliateLinkTutorial' ) ) {
             step = this.tutorialStep[this.tutorialStep.tapAffiliated];
         } else {
             step = this.tutorialStep[this.tutorialStep.tapRecommended];
         }
-        this.goToStep(step, event);
-        if (this.isTutorialAvailable(step)) {
-            this.localStorageService.removeItem('isGetAffiliateLinkTutorial');
+        this.goToStep( step, event );
+        if ( this.isTutorialAvailable( step ) ) {
+            this.localStorageService.removeItem( 'isGetAffiliateLinkTutorial' );
         }
     }
 
     generateSuperLoginLinks() {
-        forkJoin( [ this.publisherAccountService.generateSingleSignOnKey(),
-                    this.countryService.getPublisherCountryCode() ] ).subscribe( data => {
+        forkJoin( [this.publisherAccountService.generateSingleSignOnKey(),
+            this.countryService.getPublisherCountryCode()] ).subscribe( data => {
             const aes256Secret = data[0];
             this.publisherCountryCode = data[1].toLowerCase();
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
             this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${this.publisherCountryCode}`;
             this.shopBonusPageLink = this.getShopBonusPageLink() + `${aes256Secret}`;
-            this.setShopBonusEnabled(this.publisherCountryCode);
+            this.setShopBonusEnabled( this.publisherCountryCode );
         } );
     }
 
@@ -173,7 +274,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         return env.superPointPageLink;
     }
 
-    setShopBonusEnabled(countryCode) {
+    setShopBonusEnabled( countryCode ) {
         this.isShopBonusEnabled = env.isShopBonusEnabled[countryCode.toLowerCase()];
     }
 
@@ -197,13 +298,13 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             ( currentCampaignStatus ) => {
                 if ( currentCampaignStatus == campaignStatus.terminated ) {
                     this.isReferralMenuEnabled = false;
-                    this.isReferralUrlEnabled = false
+                    this.isReferralUrlEnabled = false;
                 } else if ( currentCampaignStatus == campaignStatus.running ) {
                     this.isReferralMenuEnabled = true;
-                    this.isReferralUrlEnabled = true
+                    this.isReferralUrlEnabled = true;
                 } else {
                     this.isReferralMenuEnabled = true;
-                    this.isReferralUrlEnabled = false
+                    this.isReferralUrlEnabled = false;
                 }
             }
         );
@@ -225,13 +326,14 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         )
     }
 
-    setInfluencerPublisher() {
+    setInfluencePublisher() {
         this.isLoading = true;
         this.publisherAccountService.getAccount().subscribe(
             publisherAccount => {
                 this.isLoading = false;
                 const accountType: string = publisherAccount.accountType;
-                this.isInfluencerPublisher = ( accountTypes.INFLUENCER == accountTypes[ accountType ] );
+                this.publisherAccountService.setPublisherAccount( publisherAccount );
+                this.isInfluencerPublisher = (accountTypes.INFLUENCER == accountTypes[accountType]);
                 if ( this.isInfluencerPublisher ) {
                     this.influencerDashboardUrl = this.generateInfluencerLinkUrl();
                 }
@@ -259,5 +361,59 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}:${isUserSingleSignIn}`,
             this.aes256SingleSignOnKey,
             this.aes256SingleSignOnIV ) );
+    }
+
+    @HostListener( 'document:click', ['$event'] )
+    onClick( event: PointerEvent ) {
+        if ( this.isNavigationExpanded && event.target["classList"].contains( 'show' ) ) {
+            this.isNavigationExpanded = false;
+        }
+        if ( this.isNavigationExpanded && window.innerWidth <= 768 ) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    }
+
+    @HostListener( 'window:resize', ['$event'] )
+    onResize( event ) {
+        if ( window.innerWidth > 768 ) {
+            this.isNavigationExpanded = false;
+            document.body.style.overflow = '';
+        }
+    }
+
+
+    private detectCurrentSite() {
+        if ( this.siteService.getCurrentSiteId() ) {
+            this.hasApprovedSite = true;
+        } else {
+            this.setCurrentSite();
+        }
+    }
+
+    handleToggleNavigation() {
+        if ( this.isNavigationExpanded && this.isTutorialActivated() ) {
+            this.isNavigationExpanded = true;
+        } else {
+            this.isNavigationExpanded = !this.isNavigationExpanded;
+        }
+        const asideElement = document.querySelector( '.navigation-menu' );
+        if ( asideElement ) {
+            if ( this.isTutorialActivated() ) {
+                asideElement.classList.remove( 'scrollable' );
+            } else {
+                asideElement.classList.add( 'scrollable' );
+            }
+        }
+        this.goToStep( tutorialStep[tutorialStep.tapCampaigns] );
+    }
+
+    private scrollDisable() {
+        if ( this.isNavigationExpanded && window.innerWidth <= 768 ) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
     }
 }
