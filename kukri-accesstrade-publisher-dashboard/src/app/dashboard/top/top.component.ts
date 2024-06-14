@@ -46,6 +46,7 @@ import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page
 import { MatDialog } from '@angular/material/dialog';
 import { map, switchMap } from 'rxjs/operators';
 import { Router } from "@angular/router";
+import { mockNotifications } from "./mockNotifications";
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -137,6 +138,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     publisherCurrency: string;
     minimumInternationalPayment: number;
     minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
+    mockNotifications: Notification[] = mockNotifications;
 
     ngOnInit() {
         this.isFailed = false;
@@ -151,7 +153,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
             this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
         ).flatMap( data => {
-            this.notifications = data[0];
+            // this.notifications = data[0]; TODO : restore default notifications
+            this.notifications = this.mockNotifications;
             if ( this.notifications.length > 0 ) {
                 this.activeNotificationId = this.notifications[0].id;
             }

@@ -10,6 +10,7 @@ import { NotificationService } from '../../shared';
 import { TopComponent } from './top.component';
 import { SequenceStepModule } from '../../shared/modules/sequence-step.module';
 import { DirectivesModule } from '../../shared/modules/directives.module';
+import { NgbCarouselModule } from "@ng-bootstrap/ng-bootstrap";
 
 @NgModule( {
     imports: [
@@ -20,7 +21,8 @@ import { DirectivesModule } from '../../shared/modules/directives.module';
         NotificationsModule,
         SequenceStepModule,
         DirectivesModule,
-        YourLifetimeRewardModule
+        YourLifetimeRewardModule,
+        NgbCarouselModule,
     ],
     providers: [NotificationService],
     declarations: [TopComponent],
