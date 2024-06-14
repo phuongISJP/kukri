@@ -92,7 +92,7 @@ export class ProductFeedListComponent implements OnInit {
         this.productFeedList[i].isEnableEdit = !this.productFeedList[i].isEnableEdit;
         this.removeHiddenClass(i);
         this.isLoading = true;
-        this.creativeService.updateProductFeed(this.productFeedList[i]).subscribe(
+        this.creativeService.updateProductFeed(this.productFeedList[i], this.campaignId).subscribe(
             () => {
                 this.isLoading = false;
             }, error => {this.isLoading = false;});

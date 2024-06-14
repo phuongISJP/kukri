@@ -55,10 +55,12 @@ export class CreativeService {
      *
      * @param {ProductFeed} productFeed
      *          the given product feed details
+     * @param  campaignId
+     *          ID of the given campaign
      * @return void
      */
-    updateProductFeed(productFeed: ProductFeed): Observable<void> {
-        return this.apiService.putDataAndGetResponseStatus(`/v1/staff/creative/product-feed`, { creativeId: productFeed.creativeId, name: productFeed.name, description: productFeed.description, fileName: productFeed.fileName });
+    updateProductFeed(productFeed: ProductFeed, campaignId: number): Observable<void> {
+        return this.apiService.putDataAndGetResponseStatus(`/v1/staff/creative/product-feed`, { creativeId: productFeed.creativeId, name: productFeed.name, description: productFeed.description, fileName: productFeed.fileName, campaignId: campaignId, creativeStatus: productFeed.status });
     }
 
     /**

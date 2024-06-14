@@ -73,13 +73,14 @@ describe('CreativeService Test', () => {
     it('Method updateProductFeed SHOULD update successfully WHEN called', () => {
         // given
         const productFeed = new ProductFeed(1, 'fashion', 'Nulla vitae dolor neque.', 'filename01update.csv', status.activate);
+        const campaignId = 12;
         spyOn( mockApiService, 'putDataAndGetResponseStatus' ).and.returnValue(of( true ));
 
         // when
-        underTest.updateProductFeed(productFeed);
+        underTest.updateProductFeed(productFeed, campaignId);
 
         // then
-        expect( mockApiService.putDataAndGetResponseStatus ).toHaveBeenCalledWith( '/v1/staff/creative/product-feed', {creativeId: 1, name: 'fashion', fileName: 'filename01update.csv', description : 'Nulla vitae dolor neque.'} );
+        expect( mockApiService.putDataAndGetResponseStatus ).toHaveBeenCalledWith( '/v1/staff/creative/product-feed', {creativeId: 1, name: 'fashion', fileName: 'filename01update.csv', description : 'Nulla vitae dolor neque.', campaignId : 12, creativeStatus: 'ACTIVATED' } );
     });
 
     it('Method getProductFeedFileNames SHOULD return product feed file names successfully WHEN called', () => {
