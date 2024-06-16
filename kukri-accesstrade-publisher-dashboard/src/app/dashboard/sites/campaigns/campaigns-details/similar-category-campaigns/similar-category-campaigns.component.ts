@@ -1,5 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { Campaign } from '../../../../../shared';
+import {
+    mockTopCampaigns
+} from "../../../../../shared/components/recommended-campaign-list/mockTopCampaigns";
 
 @Component( {
     selector: 'app-similar-category-campaigns',
@@ -10,25 +13,20 @@ export class SimilarCategoryCampaignsComponent implements OnInit {
 
     @Input() similarCategory: string;
     @Input() similarCategoryCampaigns: Campaign[];
-    @Input() similarCategoryValue: number;
-
-    isLoading: boolean = false;
+    @Input() similarCategoryValue: string;
+    @Input() maxItems = 5;
 
     isShowsimilarCategoryCampaigns: boolean;
     isShowSeeAll: boolean;
     noImagePath = 'assets/images/no-image.png';
-
-    constructor() {
-    }
+    currencyCode = '';
 
     ngOnInit() {
         if ( this.similarCategory && this.similarCategoryCampaigns && this.similarCategoryCampaigns.length > 0 ) {
-            this.isLoading = true;
             this.isShowsimilarCategoryCampaigns = true;
-            if ( this.similarCategoryCampaigns.length >= 5 ) {
+            if ( this.similarCategoryCampaigns.length > this.maxItems ) {
                 this.isShowSeeAll = true;
             }
-            this.isLoading = false;
         }
     }
 }

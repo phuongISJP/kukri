@@ -10,15 +10,17 @@ import { FaqModule } from './faq/faq.module';
 import { AboutUsModule } from './about-us/about-us.module';
 import {
     ApiService,
-    AuthService, BankAccountService,
+    AuthService,
+    BankAccountService,
     CategoryService,
     DateRangePickerService,
     FileService,
     GuardService,
     JwtService,
     MomentService,
-    NumberService, PagesService
-} from '../shared/services';
+    NumberService,
+    PagesService
+} from '../shared';
 import { BaseModule, LanguageSwitchModule } from '../shared/modules';
 import { WelcomeMessagesModule } from './welcome-messages/welcome-messages.module';
 import { QuickQuestionsModule } from './quick-questions/quick-questions.module';

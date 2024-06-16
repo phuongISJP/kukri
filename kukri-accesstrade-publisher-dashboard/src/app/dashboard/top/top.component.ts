@@ -47,6 +47,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { map, switchMap } from 'rxjs/operators';
 import { Router } from "@angular/router";
 import { mockNotifications } from "./mockNotifications";
+import {
+    mockTopCampaigns
+} from "../../shared/components/recommended-campaign-list/mockTopCampaigns";
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -592,4 +595,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private enableScrollingForBody() {
         document.body.classList.remove( 'no-scroll' );
     }
+
+    protected readonly mockTopCampaigns = mockTopCampaigns;
 }

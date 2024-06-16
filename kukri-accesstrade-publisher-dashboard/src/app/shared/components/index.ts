@@ -22,3 +22,4 @@ export * from './sequence-step-component/sequence-step.component';
 export * from './page-title/page-title.component';
 export * from './minimum-payment/minimum-payment.component';
 export * from './your-lifetime-reward/your-lifetime-reward.component';
+export * from './recommended-campaign-list/recommended-campaign-list.component';

@@ -63,8 +63,10 @@
                     <div *ngFor="let notification of carouselNotifications let i = index;"
                          class="item"
                          [class.active]="i == carouselNotifications.length - 1">
-                        <a class="banner-link" href="{{notification.targetUrl}}" target="_blank">
-                            <div class="image-banner" [style.background-image]="'url(' + notification.featureImage + ')'"></div>
+                        <a class="banner-link" href="{{notification.targetUrl}}"
+                           target="_blank">
+                            <div class="image-banner"
+                                 [style.background-image]="'url(' + notification.featureImage + ')'"></div>
                         </a>
                     </div>
                 </div>
@@ -220,6 +222,20 @@
                     <span class="glyphicon-chevron-right ion-ios-arrow-forward"
                           aria-hidden="true"></span>
             </a>
+        </div>
+    </div>
+    <div class="row d-flex flex-nowrap scrollx-hide-scrollbar">
+        <div class="col-md-4">
+            <recommended-campaign-list [campaigns]="mockTopCampaigns"
+                                       [categoryName]="'Features Campaigns of The Week'"></recommended-campaign-list>
+        </div>
+        <div class="col-md-4">
+            <recommended-campaign-list [campaigns]="mockTopCampaigns"
+                                       [categoryName]="'Fastest Growing Campaigns'"></recommended-campaign-list>
+        </div>
+        <div class="col-md-4">
+            <recommended-campaign-list [campaigns]="mockTopCampaigns"
+                                       [categoryName]="'Top Campaigns'"></recommended-campaign-list>
         </div>
     </div>
     <div class="row" *ngIf="siteService.getCurrentSiteId()">
