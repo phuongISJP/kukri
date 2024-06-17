@@ -27,7 +27,14 @@
             </div>
             <label class="col-md-2 control-label">{{"Referee Registration Date" | translate}}</label>
             <div class="col-md-3">
-              <input daterangepicker name="refereeRegistrationDateRangePicker" class="form-control" [options]="refereeRegistrationDateRangePicker.options" [ngModel]="refereeRegistrationDateRangePicker.range" (selected)="onRefereeRegistrationDateRangeSelected($event)" readonly="readonly" />
+              <input daterangepicker
+                     customDateRangePicker
+                     name="refereeRegistrationDateRangePicker"
+                     class="form-control"
+                     [options]="refereeRegistrationDateRangePicker.options"
+                     [ngModel]="refereeRegistrationDateRangePicker.range"
+                     (selected)="onRefereeRegistrationDateRangeSelected($event)"
+                     readonly="readonly" />
             </div>
           </div>
         </div>
@@ -39,7 +46,14 @@
             </div>
             <label class="col-md-2 control-label">{{"Period" | translate}}</label>
             <div class="col-md-3">
-              <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
+              <input daterangepicker
+                     customDateRangePicker
+                     name="dateRangePicker"
+                     class="form-control"
+                     [options]="dateRangePicker.options"
+                     [ngModel]="dateRangePicker.range"
+                     (selected)="onDateRangeSelected($event)"
+                     readonly="readonly" />
             </div>
           </div>
         </div>
