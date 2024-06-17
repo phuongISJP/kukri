@@ -25,3 +25,5 @@ export * from './page-title.module';
 export * from './minimum-payment.module';
 export * from './your-lifetime-reward.module';
 export * from './mini-campaign-list.module';
+export * from './latest-campaigns.module';
+

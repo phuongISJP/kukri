@@ -1118,6 +1118,25 @@ p .pr5 {
     }
 }
 
+@media screen and (max-width: 992px) {
+  .display-tablet-only {
+    display: inline-block;
+  }
+
+  .tablet-flex-column {
+    flex-direction: column;
+  }
+}
+
+@media screen and (min-width: 993px) {
+  .display-tablet-only {
+    display: none;
+  }
+  .tablet-flex-column {
+    flex-direction: row;
+  }
+}
+
 .alert-center-top{
   position: fixed;
   font-weight: 400;

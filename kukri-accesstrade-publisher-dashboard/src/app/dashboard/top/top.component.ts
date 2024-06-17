@@ -1,10 +1,10 @@
-import { Component, TemplateRef } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { Component } from '@angular/core';
+import { Observable } from 'rxjs';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     Campaign,
-    CampaignService, ChangeReport,
+    CampaignService,
     CountryService,
     DateRangePickerService,
     defaultPopupActionsButtonName,
@@ -13,11 +13,6 @@ import {
     LocalizationService,
     localStorageName,
     LocalStorageService,
-    MIN_PAYMENT_TOOLTIP_ID,
-    MIN_PAYMENT_TOOLTIP_MY,
-    MIN_PAYMENT_TOOLTIP_SG,
-    MIN_PAYMENT_TOOLTIP_TH,
-    MinimumPayment,
     MomentService,
     Notification,
     NotificationComponent,
@@ -26,7 +21,7 @@ import {
     notificationType,
     NumberService,
     onboardingStatus,
-    OnboardingTaskProgress, PaymentsService, PaymentSummary,
+    OnboardingTaskProgress,
     PopupConfiguration,
     PublisherAccountService,
     ReportService,
@@ -40,20 +35,22 @@ import {
     summaryReportPercentageFormat,
     SummaryReports,
     supportPage,
-    UserCurrencies
-} from "../../shared";
-import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base";
+} from '../../shared';
+import { TutorialContainingPageBaseComponent } from '../tutorial-containing-page-base';
 import { MatDialog } from '@angular/material/dialog';
 import { map, switchMap } from 'rxjs/operators';
-import { Router } from "@angular/router";
-import { mockNotifications } from "./mockNotifications";
+import { Router } from '@angular/router';
+import { mockNotifications } from './mockNotifications';
 import {
     mockTopCampaigns
-} from "../../shared/components/recommended-campaign-list/mockTopCampaigns";
+} from '../../shared/components/mini-campaign-list/mockTopCampaigns';
+import {
+    detectDeviceInfo
+} from '../../shared/assets/scripts';
 
-const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
-const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
-const progressForEachTask: number = 25;
+const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
+const localizationEmailVerificationSupportPageParameterName = 'supportPage';
+const progressForEachTask = 25;
 
 declare let $: any;
 
@@ -76,11 +73,11 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         private dateRangePickerService: DateRangePickerService,
         private localizationService: LocalizationService,
         private publisherAccountService: PublisherAccountService,
-        private paymentsService: PaymentsService,
         protected localStorageService: LocalStorageService,
         private authService: AuthService,
         private router: Router,
-        private dialog: MatDialog ) {
+        private dialog: MatDialog,
+        ) {
         super( localStorageService );
     };
 
@@ -90,7 +87,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     summaryReportDecimalFormat: string = summaryReportDecimalFormat;
     summaryReportPercentageFormat: string = summaryReportPercentageFormat;
     promotedCampaigns: Campaign[];
-    latestCampaigns: Campaign[];
+    latestCampaigns: Campaign[] = [];
     notifications: Notification[];
     popUpNotifications: Notification[];
     carouselNotifications: Notification[] = [];
@@ -136,14 +133,12 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     shouldShowStep3Button: boolean = false;
     shouldShowStep4Button: boolean = false;
     buttonText = 'Try Now';
-    paymentMinimumAmount: number;
     availablePayment = 0;
-    publisherCurrency: string;
     minimumInternationalPayment: number;
-    minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
     mockNotifications: Notification[] = mockNotifications;
 
     ngOnInit() {
+        console.log( detectDeviceInfo() );
         this.isFailed = false;
         this.isLoading = true;
         this.popupConfiguration = new PopupConfiguration();
@@ -237,40 +232,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         const startDateOfMonth = momentRange.start.clone().startOf( this.month );
         const endDateOfMonth = momentRange.end.clone().endOf( this.month );
         return startDateOfMonth.isSame( momentRange.start, this.day ) && endDateOfMonth.isSame( momentRange.end, this.day );
-    }
-
-    getMinimumPaymentDetails(): void {
-        this.countryService.getMinimumPaymentDetails().subscribe(
-            ( minimumPaymentDetails ) => {
-                this.publisherCurrency = minimumPaymentDetails.currency;
-                this.paymentMinimumAmount = Number( minimumPaymentDetails.minimumAmount );
-                this.setMinimumPaymentTooltip( this.publisherCurrency );
-            }
-        );
-    }
-
-    setMinimumPaymentTooltip( currency: string ): void {
-        switch ( currency ) {
-            case UserCurrencies.IDR:
-                this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
-                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
-                break;
-            case UserCurrencies.SGD:
-                this.minimumInternationalPayment = MinimumPayment.SG_INTERNATIONAL;
-                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_SG;
-                break;
-            case UserCurrencies.MYR:
-                this.minimumInternationalPayment = MinimumPayment.MY_INTERNATIONAL;
-                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_MY;
-                break;
-            case UserCurrencies.THB:
-                this.minimumInternationalPayment = MinimumPayment.TH_INTERNATIONAL;
-                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_TH;
-                break;
-            default:
-                this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
-                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
-        }
     }
 
     setPopupConfiguration() {
@@ -588,6 +549,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         }
     }
 
+
     private disableScrollingForBody() {
         document.body.classList.add( 'no-scroll' );
     }
@@ -597,4 +559,5 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     }
 
     protected readonly mockTopCampaigns = mockTopCampaigns;
+    protected readonly window = window;
 }

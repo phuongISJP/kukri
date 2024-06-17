@@ -47,7 +47,7 @@
             </div>
         </div>
     </form>
-    <div class="sliders-and-notifications d-flex mobile-flex-column gap16 mb16">
+    <div class="sliders-and-notifications d-flex tablet-flex-column gap16 mb16">
         <div class="col-md-8 col-xs-12 pdl0 pdr0 sliders-group"
              *ngIf="carouselNotifications.length > 0">
             <div id="notificationTopModal" class="carousel slide"
@@ -141,13 +141,13 @@
             </div>
         </div>
     </div>
-    <div class="payment-summary-wrapper mobile-flex-column mb16">
+    <div class="payment-summary-wrapper tablet-flex-column mb16">
         <div class="col-md-3 payment-summary-group pdl0 pdr0">
             <your-lifetime-reward></your-lifetime-reward>
         </div>
         <div *ngIf="summaryReports" class="summary-reports-group col-md-9 pdl0 pdr0">
             <div class="summary-reports-content">
-                <div class="panel panel-hovered">
+                <div class="panel">
                     <div class="performance-heading d-flex justify-content-between">
                         <span>Performance</span>
                         <form role="form" class="form-horizontal ng-pristine ng-valid">
@@ -226,52 +226,21 @@
     </div>
     <div class="row d-flex flex-nowrap scrollx-hide-scrollbar">
         <div class="col-md-4">
-            <recommended-campaign-list [campaigns]="mockTopCampaigns"
-                                       [categoryName]="'Features Campaigns of The Week'"></recommended-campaign-list>
+            <mini-campaign-list [campaigns]="mockTopCampaigns"
+                                       [categoryName]="'Featured Campaigns of the Week'"></mini-campaign-list>
         </div>
         <div class="col-md-4">
-            <recommended-campaign-list [campaigns]="mockTopCampaigns"
-                                       [categoryName]="'Fastest Growing Campaigns'"></recommended-campaign-list>
+            <mini-campaign-list [campaigns]="mockTopCampaigns"
+                                       [categoryName]="'Fastest Growing Campaigns'"></mini-campaign-list>
         </div>
         <div class="col-md-4">
-            <recommended-campaign-list [campaigns]="mockTopCampaigns"
-                                       [categoryName]="'Top Campaigns'"></recommended-campaign-list>
+            <mini-campaign-list [campaigns]="mockTopCampaigns"
+                                       [categoryName]="'Top Campaigns'"></mini-campaign-list>
         </div>
     </div>
     <div class="row" *ngIf="siteService.getCurrentSiteId()">
         <div class="col-md-12">
-            <div class="panel panel-hovered mb20">
-                <div class="panel-heading">
-                    <h4 class="mb5 left">{{ "New campaigns" | translate }}</h4>
-                </div>
-                <div class="panel-body">
-                    <div *ngIf="latestCampaigns" class="list-group">
-                        <div *ngIf="latestCampaigns.length == 0"
-                             class="list-group-item">
-                            <h4>{{ "There are no new campaigns available at the moment." | translate }}</h4>
-                        </div>
-                        <div *ngFor="let latestCampaign of latestCampaigns"
-                             class="list-group-item">
-                            <a routerLink="/dashboard/sites/campaigns/details/{{latestCampaign.id}}/available">
-                                <div class="row">
-                                    <div class="col-md-3 col-lg-2 text-center">
-                      <span class="image-logo">
-                        <img src="{{latestCampaign.imageUrl}}">
-                      </span>
-                                    </div>
-                                    <div class="col-md-9 col-lg-10">
-                                        <h4 class="list-group-item-heading">
-                                            &nbsp;</h4>
-                                        <h4 class="list-group-item-heading">{{ latestCampaign.name }}</h4>
-                                        <p>{{ latestCampaign.startDate | date: 'MMM dd' }}
-                                            ~</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <latest-campaigns [campaigns]="latestCampaigns" [columns]="window.innerWidth < 768 ? 1:2 "></latest-campaigns>
         </div>
     </div>
     <at-popup [popupConfiguration]="popupConfiguration"
@@ -297,7 +266,7 @@
 <ng-template #performanceCard let-current="current" let-changedValue="changedValue"
              let-changedPercentage="changedPercentage" let-label="label"
              let-haveCurrency="haveCurrency" let-haveTag="haveTag">
-    <div class="item-card col-md-3 col-12">
+    <div class="item-card col-lg-3 col-md-6 col-sm-12">
         <div class="item-body">
             <div class="info">
                 {{ current | number: summaryReportDecimalFormat }}

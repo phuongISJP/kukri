@@ -1,8 +1,5 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Campaign } from '../../../../../shared';
-import {
-    mockTopCampaigns
-} from "../../../../../shared/components/recommended-campaign-list/mockTopCampaigns";
 
 @Component( {
     selector: 'app-similar-category-campaigns',

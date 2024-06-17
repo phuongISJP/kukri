@@ -1,13 +1,13 @@
 <div class="category-campaigns-wrapper">
     <div class="display-flex">
-        <div class="more-in-label text-font-normal">
+        <div class="title-heading text-font-normal">
             <p>{{ categoryName | translate }}</p>
         </div>
     </div>
     <div class="category-campaigns">
         <div class="campaign-card"
              *ngFor="let campaign of campaigns, index as idx">
-            <div class="campaign-campaign-header" *ngIf="idx <= maxItems - 1 ">
+            <div class="campaign-wrapper" *ngIf="idx <= maxItems - 1 ">
                 <div class="col-md-4 campaign-logo">
                     <a href="javascript:;" class="campaign-image"
                        [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"

@@ -2,9 +2,12 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
     BaseModule,
-    DateRangePickerModule, MiniCampaignListModule,
+    DateRangePickerModule,
+    LatestCampaignsModule,
+    MiniCampaignListModule,
     NotificationsModule,
-    PipesModule, YourLifetimeRewardModule
+    PipesModule,
+    YourLifetimeRewardModule
 } from '../../shared/modules';
 import { NotificationService } from '../../shared';
 import { TopComponent } from './top.component';
@@ -24,6 +27,7 @@ import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
         YourLifetimeRewardModule,
         MiniCampaignListModule,
         NgbCarouselModule,
+        LatestCampaignsModule
     ],
     providers: [NotificationService],
     declarations: [TopComponent],

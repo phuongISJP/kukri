@@ -5,10 +5,10 @@
             <p>{{ "more_in_category" | translate:{ category_name: similarCategory } }}</p>
         </div>
     </div>
-    <div class="similar-category-campaigns ">
+    <div class="similar-category-campaigns">
         <div class="campaign-card"
              *ngFor="let campaign of similarCategoryCampaigns, index as idx">
-            <div class="similar-campaign-campaign-header" *ngIf="idx  <= maxItems - 1">
+            <div class="campaign-wrapper" *ngIf="idx  <= maxItems - 1">
                 <div class="col-md-4 campaign-logo">
                         <a href="javascript:;" class="campaign-image"
                            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
