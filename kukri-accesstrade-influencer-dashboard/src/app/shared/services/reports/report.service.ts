@@ -137,4 +137,13 @@ export class ReportService {
             `siteId=${siteId}`];
         return this.apiService.getData( `/v1/publishers/me/reports/reward/detail?${parameters.join( apiParamSeparator )}` );
     }
+
+    getRewardDetailNew(transactionId: string, status: string, conversionTime: string, siteId: string, zoneId: string): Observable<ConversionReport> {
+        const parameters: string[] = [
+            `transactionId=${transactionId}`,
+            `status=${status}`,
+            `conversionTime=${this.createFormattedDateTime( conversionTime, zoneId )}`,
+            `siteId=${siteId}`];
+        return this.apiService.getData( `/v1/publishers/me/reports/reward/detail-new?${parameters.join( apiParamSeparator )}` );
+    }
 }
