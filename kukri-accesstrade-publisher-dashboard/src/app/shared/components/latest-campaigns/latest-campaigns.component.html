@@ -1,7 +1,14 @@
 <div class="panel mb20">
+    <div class="heading-group d-flex justify-content-between">
         <div class="title-heading">
             <p>{{ "New campaigns" | translate }}</p>
         </div>
+        <div class="d-flex align-items-center pd16" *ngIf="totalPages > 1">
+        <app-paging-controller [currentPage]="currentPage"
+                               [totalPages]="totalPages"
+                               (pageChange)="onPageChange($event)"></app-paging-controller>
+        </div>
+    </div>
     <div class="panel-body">
         <div *ngIf="campaignsPages.length > 0" class="list-group row campaign-columns">
             <div *ngIf="campaignsPages.length == 0"

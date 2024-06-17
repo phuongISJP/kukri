@@ -14,6 +14,8 @@ export class LatestCampaignsComponent implements OnInit, OnChanges {
     campaignsPages: Campaign[][][] = [];
     currentPageItems: Campaign[][] = [];
     noImagePath = 'assets/images/no-image.png';
+    totalPages: number;
+    currentPage = 1;
 
     ngOnInit(): void {
     }
@@ -29,6 +31,7 @@ export class LatestCampaignsComponent implements OnInit, OnChanges {
             }
             this.campaignsPages[pageIndex][columnIndex].push( item );
         } );
+        this.totalPages = Math.ceil( this.campaigns.length / maxItemsPerPage );
         this.currentPageItems = this.campaignsPages[0];
     }
 
@@ -36,5 +39,9 @@ export class LatestCampaignsComponent implements OnInit, OnChanges {
         if ( (changes.campaigns && changes.campaigns.currentValue) || (changes.columns && changes.columns.currentValue) ) {
             this.splitArrayIntoColumns();
         }
+    }
+
+    onPageChange( $event: number ) {
+        this.currentPageItems = this.campaignsPages[$event];
     }
 }

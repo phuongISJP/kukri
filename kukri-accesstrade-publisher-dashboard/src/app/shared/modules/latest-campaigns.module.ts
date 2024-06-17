@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { PipesModule } from "./pipes.module";
+import { PagingControllerModule } from "./paging-controller.module";
 
 @NgModule({
     declarations: [LatestCampaignsComponent],
@@ -13,7 +14,8 @@ import { PipesModule } from "./pipes.module";
         CommonModule,
         RouterModule,
         TranslateModule,
-        PipesModule
+        PipesModule,
+        PagingControllerModule
     ],
     exports: [LatestCampaignsComponent]
 })

@@ -11,7 +11,7 @@ export const mockTopCampaigns: any[] = [
         affiliationStatus: 'APPROVED',
         appliedDate: '2024-06-05',
         id: 548,
-        name: 'Lazada [Malaysia]',
+        name: 'The first campaign',
         imageUrl: 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/8d34201a5b85900908db6cae92723617/logo_20210121045200.png',
         currency: 'MYR'
     },
@@ -395,7 +395,7 @@ export const mockTopCampaigns: any[] = [
         affiliationStatus: 'APPROVED',
         appliedDate: '2024-06-05',
         id: 959,
-        name: 'Shopee [Malaysia]',
+        name: 'The last campaign',
         imageUrl: 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/0f840be9b8db4d3fbd5ba2ce59211f55/logo_20220717030415.png',
         currency: 'MYR'
     }

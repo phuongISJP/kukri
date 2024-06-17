@@ -44,9 +44,6 @@ import { mockNotifications } from './mockNotifications';
 import {
     mockTopCampaigns
 } from '../../shared/components/mini-campaign-list/mockTopCampaigns';
-import {
-    detectDeviceInfo
-} from '../../shared/assets/scripts';
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';
@@ -77,7 +74,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         private authService: AuthService,
         private router: Router,
         private dialog: MatDialog,
-        ) {
+    ) {
         super( localStorageService );
     };
 
@@ -137,8 +134,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     minimumInternationalPayment: number;
     mockNotifications: Notification[] = mockNotifications;
 
+    protected readonly mockTopCampaigns = mockTopCampaigns;
+    protected readonly window = window;
+
     ngOnInit() {
-        console.log( detectDeviceInfo() );
         this.isFailed = false;
         this.isLoading = true;
         this.popupConfiguration = new PopupConfiguration();
@@ -174,7 +173,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                 }
             }
 
-            this.latestCampaigns = data[1];
+            // this.latestCampaigns = data[1];  TODO : restore correct campaigns
+            this.latestCampaigns = this.mockTopCampaigns;
             this.promotedCampaigns = data[2];
             this.zoneId = data[3].toString();
             return this.reportService.getSummaryReport( this.conditions, this.zoneId );
@@ -557,7 +557,4 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private enableScrollingForBody() {
         document.body.classList.remove( 'no-scroll' );
     }
-
-    protected readonly mockTopCampaigns = mockTopCampaigns;
-    protected readonly window = window;
 }

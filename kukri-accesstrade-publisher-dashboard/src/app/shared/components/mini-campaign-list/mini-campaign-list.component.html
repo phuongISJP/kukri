@@ -1,46 +1,49 @@
 <div class="category-campaigns-wrapper">
-    <div class="display-flex">
+    <div class="display-flex heading">
         <div class="title-heading text-font-normal">
             <p>{{ categoryName | translate }}</p>
         </div>
     </div>
     <div class="category-campaigns">
-        <div class="campaign-card"
-             *ngFor="let campaign of campaigns, index as idx">
-            <div class="campaign-wrapper" *ngIf="idx <= maxItems - 1 ">
-                <div class="col-md-4 campaign-logo">
-                    <a href="javascript:;" class="campaign-image"
-                       [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
-                       queryParamsHandling="preserve"
-                       target="_blank">
-                        <img src="{{campaign.imageUrl || noImagePath}}">
-                    </a>
-                </div>
-                <div class="col-md-8 campaign-name-group">
-                    <div class="text-font-normal campaign-name">
-                        <a class="campaign-name-color" href="javascript:;"
-                           [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
+        <ng-container *ngFor="let campaign of campaigns, index as idx">
+            <div class="campaign-card" *ngIf="idx <= maxItems - 1">
+                <div class="campaign-wrapper">
+                    <div class="col-md-4 campaign-logo">
+                        <a href="javascript:;" class="campaign-image"
+                           [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'recommended']"
                            queryParamsHandling="preserve"
                            target="_blank">
-                            <div>{{ campaign.name }}</div>
+                            <img src="{{campaign.imageUrl || noImagePath}}">
                         </a>
                     </div>
-                    <div class="text-font-normal reward-details-label">
-                        <div class="reward-info">
-                            <div class="text-left reward-label">{{ "Reward" | translate }}:
+                    <div class="col-md-8 campaign-name-group">
+                        <div class="text-font-normal campaign-name">
+                            <a class="campaign-name-color" href="javascript:;"
+                               [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'recommended']"
+                               queryParamsHandling="preserve"
+                               target="_blank">
+                                <div>{{ campaign.name }}</div>
+                            </a>
+                        </div>
+                        <div class="text-font-normal reward-details-label">
+                            <div class="reward-info">
+                                <div class="text-left reward-label">{{ "Reward" | translate }}
+                                    :
+                                </div>
+                                <div class="text-left text-font-normal reward-value ellipsis">
+                                    {{ campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}
+                                </div>
                             </div>
-                            <div class="text-left text-font-normal reward-value ellipsis">
-                                {{ campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
                         </div>
                     </div>
                 </div>
+                <hr *ngIf="idx< maxItems - 1 && idx < campaigns.length - 1"/>
             </div>
-            <hr *ngIf="idx < maxItems -1 && idx < campaigns.length - 1" />
-        </div>
+        </ng-container>
     </div>
     <div *ngIf="isShowSeeAll" class="see-all-group">
-        <a href="javascript:;"  class="d-flex justify-content-end align-items-center"
-           [routerLink]="['/dashboard/sites/campaigns/listing/available']"
+        <a href="javascript:;" class="d-flex justify-content-end align-items-center"
+           [routerLink]="['/dashboard/sites/campaigns/listing/recommended']"
            [queryParams]="{categories: similarCategoryValue}"
            queryParamsHandling="merge" target="_blank">
             {{ "See all" | translate }}

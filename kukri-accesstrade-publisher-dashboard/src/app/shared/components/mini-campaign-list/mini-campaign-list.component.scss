@@ -1,19 +1,25 @@
 .category-campaigns-wrapper {
+  .heading {
+    max-height: 40px;
+  }
   background: #fff;
   border-radius: 10px;
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   .see-all-group {
     padding: 8px;
+
     a {
       padding: 8px 12px;
       font-size: 14px;
     }
+
     .material-symbols-outlined {
       font-size: 16px;
     }
   }
 }
+
 .pd0 {
   padding: 0px;
 }
@@ -32,6 +38,7 @@
 
 .title-heading {
   padding: 16px 16px 0;
+
   p {
     font-size: 20px;
     font-weight: 700;
@@ -97,6 +104,7 @@
   flex-direction: column;
   gap: 4px;
   padding-left: 0;
+
   .campaign-name {
     font-size: 16px;
     line-height: 19px;
@@ -115,7 +123,7 @@
 .reward-details-label {
   font-size: 14px;
   line-height: 20px;
-  color:#464646;
+  color: #464646;
 }
 
 .reward-value {
@@ -136,16 +144,17 @@
   color: #777777;
 }
 
-.category-campaigns .reward-info{
+.category-campaigns .reward-info {
   display: flex;
   gap: 5px;
   flex-wrap: nowrap;
 }
 
-.category-campaigns .reward-info .reward-label{
+.category-campaigns .reward-info .reward-label {
   white-space: nowrap;
 }
-.category-campaigns .reward-info .reward-value{
+
+.category-campaigns .reward-info .reward-value {
   max-width: 210px;
 }
 
@@ -156,7 +165,7 @@
     margin-right: -10px;
   }
 
-  .campaign-logo{
+  .campaign-logo {
     margin: 0;
   }
 }
