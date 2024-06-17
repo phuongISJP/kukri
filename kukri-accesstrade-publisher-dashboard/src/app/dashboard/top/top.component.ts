@@ -165,14 +165,12 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                     ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time)
                         && this.localStorageService.getBooleanItem( localStorageName.isReloaded ));
             } );
-
             if ( this.popUpNotifications.length > 0 ) {
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
                 if ( !this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup ) {
                     this.openNotificationDialog();
                 }
             }
-
             // this.latestCampaigns = data[1];  TODO : restore correct campaigns
             this.latestCampaigns = this.mockTopCampaigns;
             this.promotedCampaigns = data[2];

@@ -10,12 +10,17 @@ export class MiniCampaignListComponent implements OnInit {
     @Input() campaigns: Campaign[];
     @Input() categoryName = 'Featured Campaigns';
     @Input() maxItems = 3;
+    @Input() showMedal = false;
     currencyCode: string;
     isShowSeeAll: any;
     similarCategoryValue: any;
     isLoading = false;
     noImagePath = 'assets/images/no-image.png';
-
+    medalIcons = [
+        'assets/images/icons/gold.svg',
+        'assets/images/icons/silver.svg',
+        'assets/images/icons/bronze.svg'
+    ];
 
     constructor() {
 

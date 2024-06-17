@@ -25,17 +25,8 @@
                                 <div>{{ campaign.name }}</div>
                             </a>
                         </div>
-                        <div class="text-font-normal reward-details-label">
-                            <div class="reward-info">
-                                <div class="text-left reward-label">{{ "Reward" | translate }}
-                                    :
-                                </div>
-                                <div class="text-left text-font-normal reward-value ellipsis">
-                                    {{ campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}
-                                </div>
-                            </div>
-                        </div>
                     </div>
+                    <img *ngIf="showMedal" [src]="medalIcons[idx]"  [alt]="campaign.name">
                 </div>
                 <hr *ngIf="idx< maxItems - 1 && idx < campaigns.length - 1"/>
             </div>

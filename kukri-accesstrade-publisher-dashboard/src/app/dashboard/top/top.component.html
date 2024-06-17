@@ -141,11 +141,11 @@
             </div>
         </div>
     </div>
-    <div class="payment-summary-wrapper tablet-flex-column mb16">
+    <div class="payment-summary-wrapper tablet-flex-column mb16" *ngIf="summaryReports">
         <div class="col-md-3 payment-summary-group pdl0 pdr0">
             <your-lifetime-reward></your-lifetime-reward>
         </div>
-        <div *ngIf="summaryReports" class="summary-reports-group col-md-9 pdl0 pdr0">
+        <div class="summary-reports-group col-md-9 pdl0 pdr0">
             <div class="summary-reports-content">
                 <div class="panel">
                     <div class="performance-heading d-flex justify-content-between">
@@ -226,16 +226,13 @@
     </div>
     <div class="row d-flex flex-nowrap scrollx-hide-scrollbar">
         <div class="col-md-4">
-            <mini-campaign-list [campaigns]="mockTopCampaigns"
-                                       [categoryName]="'Featured Campaigns of the Week'"></mini-campaign-list>
+            <mini-campaign-list [campaigns]="mockTopCampaigns" [categoryName]="'Featured Campaigns of the Week'"></mini-campaign-list>
         </div>
         <div class="col-md-4">
-            <mini-campaign-list [campaigns]="mockTopCampaigns"
-                                       [categoryName]="'Fastest Growing Campaigns'"></mini-campaign-list>
+            <mini-campaign-list [campaigns]="mockTopCampaigns" [categoryName]="'Fastest Growing Campaigns'"></mini-campaign-list>
         </div>
         <div class="col-md-4">
-            <mini-campaign-list [campaigns]="mockTopCampaigns"
-                                       [categoryName]="'Top Campaigns'"></mini-campaign-list>
+            <mini-campaign-list [campaigns]="mockTopCampaigns" [categoryName]="'Top Campaigns'" [showMedal]="true"></mini-campaign-list>
         </div>
     </div>
     <div class="row" *ngIf="siteService.getCurrentSiteId()">
