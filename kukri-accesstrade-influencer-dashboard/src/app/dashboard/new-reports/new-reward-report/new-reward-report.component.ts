@@ -124,7 +124,7 @@ export class NewRewardReportComponent extends BaseComponent implements OnInit {
             `transactionId=${rewardReport.transactionId}`,
             `status=${rewardReport.status}`,
             `conversionTime=${rewardReport.conversionTime}`];
-        return `/#/dashboard/reports/reward-detail?${parameters.join( apiParamSeparator )}`;
+        return `/#/dashboard/new-reports/new-reward-detail?${parameters.join( apiParamSeparator )}`;
     }
 
     moveToDetailPage( rewardReport: RewardReport ) {
