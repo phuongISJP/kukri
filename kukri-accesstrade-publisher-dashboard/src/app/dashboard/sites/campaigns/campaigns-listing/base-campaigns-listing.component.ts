@@ -1,6 +1,6 @@
 import { ActivatedRoute, Params, Router, UrlTree } from '@angular/router';
-import {ViewportScroller} from "@angular/common";
-import {HostListener} from "@angular/core";
+import { ViewportScroller } from '@angular/common';
+import { HostListener, OnInit } from '@angular/core';
 import {
     affiliationStatus,
     Campaign,
@@ -19,11 +19,13 @@ import {
     QuickLink,
     SiteService,
     TextLink
-} from "../../../../shared";
-import {TutorialContainingPageBaseComponent} from "../../../tutorial-containing-page-base";
-import {detectDeviceInfo} from '../../../../shared/assets/scripts/device-detector/device-detector';
+} from '../../../../shared';
+import {
+    TutorialContainingPageBaseComponent
+} from '../../../tutorial-containing-page-base';
+import { detectDeviceInfo } from '../../../../shared/assets/scripts';
 
-export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
+export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent implements OnInit {
 
     isLoading: boolean;
     isFailed: boolean;

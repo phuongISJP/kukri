@@ -1,24 +1,26 @@
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { ClipModule } from 'ng2-clip';
-import { PipesModule } from '../../../../shared/modules/pipes.module';
+import { PipesModule } from '../../../../shared/modules';
 import { NgModule } from '@angular/core';
 import { CampaignsDetailsComponent } from './campaigns-details.component';
 import { FormsModule } from '@angular/forms';
 import {
+    AffiliationLinkUrlsModule,
     BaseModule,
-    SearchCheckboxModule,
     CampaignsSearchModule,
-    AffiliationLinkUrlsModule
+    SearchCheckboxModule
 } from 'src/app/shared/modules';
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import { CampaignTabsComponent } from './campaign-tabs/campaign-tabs.component';
+import { CampaignTabsComponent } from './campaign-tabs';
 import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
-import { SimilarCategoryCampaignsComponent } from './similar-category-campaigns/similar-category-campaigns.component';
-import { SimilarCategoryCampaignsModule} from './similar-category-campaigns/similar-category-campaigns.module';
-import { CreativeDetailsComponent } from './creative-details/creative-details.component';
-import { CreativeDetailsModule} from './creative-details/creative-details.module';
+import { SimilarCategoryCampaignsComponent } from './similar-category-campaigns';
+import {
+    SimilarCategoryCampaignsModule
+} from './similar-category-campaigns/similar-category-campaigns.module';
+import { CreativeDetailsComponent } from './creative-details';
+import { CreativeDetailsModule } from './creative-details/creative-details.module';
 
 @NgModule({
     declarations: [CampaignsDetailsComponent],

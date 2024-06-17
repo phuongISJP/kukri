@@ -1,21 +1,18 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ViewportScroller } from "@angular/common";
+import { ViewportScroller } from '@angular/common';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
+    CampaignGroup,
+    campaignGroupName,
     CampaignService,
+    campaignTabDescription,
+    campaignTabName,
     CreativeService,
     LocalStorageService,
     SiteService
-} from '../../../../../shared/services';
-import {
-    campaignGroupName,
-    campaignTabDescription,
-    campaignTabName
-} from '../../../../../shared/constants';
-import { CampaignGroup } from '../../../../../shared/models';
-import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
-import { CampaignsListingComponent } from '../campaigns-listing.component';
+} from '../../../../../shared';
+import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 
 @Component( {
     selector: 'app-recommended-campaigns',
