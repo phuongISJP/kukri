@@ -23,7 +23,7 @@ import {
     ThousandsSeparatorPipe
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { MatDialog } from '@angular/material';
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
 
@@ -93,12 +93,13 @@ class MockLocalizationService {
 };
 
 class MockAuthService {
-    resendActivationLinkBy( emailCountryCode:EmailCountryCode ) : Observable<number> {
+    resendActivationLinkBy( emailCountryCode: EmailCountryCode ): Observable<number> {
         return Observable.of( null );
     }
 };
 
 class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
 }
 
 describe( 'PaymentsComponent Test', () => {
@@ -144,7 +145,8 @@ describe( 'PaymentsComponent Test', () => {
             MatDialog,
             TranslateService,
             PublisherAccountService,
-            AuthService],
+            AuthService,
+            PagesService],
         (
             paymentsService: PaymentsService,
             momentService: MomentService,
@@ -167,12 +169,13 @@ describe( 'PaymentsComponent Test', () => {
                 publisherAccountService,
                 localizationService,
                 authService,
-                pagesService
-                );
+                pagesService);
+            mockPagesService.pageTitle.next( 'Payments' );
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
         // given
+        spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'checkBankAccount').and.stub();
         spyOn(underTest, 'updateTheMonthBeforeLastMonthOnLanguageChange').and.stub();
@@ -184,6 +187,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
         expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
         expect( underTest.setMonthBeforeLastMonth ).toHaveBeenCalled();

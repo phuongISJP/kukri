@@ -53,7 +53,7 @@ export class AccountSettingsComponent implements OnInit {
         protected siteService: SiteService,
         protected countryService: CountryService,
         protected paymentService: PaymentsService,
-        protected pagesService: PagesService,
+        private pagesService: PagesService,
     ) {
         this.pagesService.pageTitle.next('Account Settings');
     }

@@ -18,7 +18,6 @@ import {
     NumberService,
     onboardingStatus,
     OnboardingTaskProgress,
-    PaymentsService,
     PopupConfiguration,
     PublisherAccountService,
     ReportService,
@@ -117,6 +116,22 @@ class MockMomentService {
 };
 
 class MockDateRangePickerService {
+    generateOptions( startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel: boolean = true ): any {
+        return {
+            options: {
+                startDate: startDate,
+                endDate: endDate,
+                alwaysShowCalendars: alwaysShowCalendars,
+                ranges: {
+                    "This Month": [moment( startDate ).startOf( 'days' ),
+                    moment( startDate ).endOf( 'days' )],
+                    "Last Month": [moment( startDate ).subtract( 1, 'month' ).startOf( 'days' ),
+                    moment( startDate ).subtract( 1, 'month' ).endOf( 'days' )],
+                },
+                showCustomRangeLabel: showCustomRangeLabel
+            }
+        }
+    }
     getDateRanges(): any {
         return "";
     }
@@ -158,11 +173,7 @@ class MockLocalizationService {
 class MockMatDialog { }
 
 class MockRouter {
-
-}
-
-class MockPaymentsService {
-
+    navigate( commands: any[], extras?: any ): void { }
 }
 
 describe( 'Test TopComponent: ', () => {
@@ -177,12 +188,11 @@ describe( 'Test TopComponent: ', () => {
     const mockDateRangePickerService = new MockDateRangePickerService;
     const mockLocalizationService = new MockLocalizationService;
     const mockPublisherAccountService = new MockPublisherAccountService;
-    const canShowNoActiveSitePopup: string = "canShowNoActiveSitePopup";
+    const canShowNoActiveSitePopup = 'canShowNoActiveSitePopup';
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockMatDialog: MockMatDialog = new MockMatDialog();
     const mockRouter: MockRouter = new MockRouter();
-    const mockPaymentsService = new MockPaymentsService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -197,40 +207,61 @@ describe( 'Test TopComponent: ', () => {
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
-                { provide: PaymentsService, useValue: mockPaymentsService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: Router, useValue: mockRouter },
-                { provide: MatDialog, useValue: mockMatDialog },
+                { provide: MatDialog, useValue: mockMatDialog }
             ]
         });
     });
 
-    beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
-        SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
-        PublisherAccountService, LocalStorageService, AuthService, Router, MatDialog], (
-            reportService: ReportService,
-            numberService: NumberService,
-            campaignService: CampaignService,
-            notificationService: NotificationService,
-            siteService: SiteService,
-            countryService: CountryService,
-            momentService: MomentService,
-            dateRangePickerService: DateRangePickerService,
-            localizationService: LocalizationService,
-            publisherAccountService: PublisherAccountService,
-            paymentsService: PaymentsService,
-            localStorageService: LocalStorageService,
-            authService: AuthService,
-            router: Router,
-            matDialog: MatDialog,
-        ) => {
-            underTest = new TopComponent( reportService, numberService, campaignService,
-                notificationService, siteService, countryService, momentService,
-                dateRangePickerService, localizationService, publisherAccountService,
-                paymentsService, localStorageService, authService, router, matDialog);
-            localStorage.clear();
-        }) );
+    beforeEach( inject( [
+        ReportService,
+        NumberService,
+        CampaignService,
+        NotificationService,
+        SiteService,
+        CountryService,
+        MomentService,
+        DateRangePickerService,
+        LocalizationService,
+        PublisherAccountService,
+        LocalStorageService,
+        AuthService,
+        Router,
+        MatDialog
+    ], (
+        reportService: ReportService,
+        numberService: NumberService,
+        campaignService: CampaignService,
+        notificationService: NotificationService,
+        siteService: SiteService,
+        countryService: CountryService,
+        momentService: MomentService,
+        dateRangePickerService: DateRangePickerService,
+        localizationService: LocalizationService,
+        publisherAccountService: PublisherAccountService,
+        localStorageService: LocalStorageService,
+        authService: AuthService,
+        router: Router,
+        dialog: MatDialog
+    ) => {
+        underTest = new TopComponent( reportService,
+            numberService,
+            campaignService,
+            notificationService,
+            siteService,
+            countryService,
+            momentService,
+            dateRangePickerService,
+            localizationService,
+            publisherAccountService,
+            localStorageService,
+            authService,
+            router,
+            dialog );
+        localStorage.clear();
+    } ) );
 
     it( "Method initConditions SHOULD set correct conditions WHEN conditions have not local storage", () => {
         // given
@@ -249,21 +280,21 @@ describe( 'Test TopComponent: ', () => {
         expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalled();
     });
 
-    it( 'Method initConditions SHOULD set correct conditions WHEN conditions have local storage', () => {
+    it( "Method initConditions SHOULD set correct conditions WHEN conditions have local storage", () => {
         // given
         const ranges = {
-            Today: [moment( '2018-04-02' ), moment( '2018-04-02' )],
-            Yesterday: [moment( '2018-04-01' ), moment( '2018-04-01' )]
+            "Today": [moment( "2018-04-02" ), moment( "2018-04-02" )],
+            "Yesterday": [moment( "2018-04-01" ), moment( "2018-04-01" )]
         };
         const momentRange = {
-            start: moment( '2018-04-02' ),
-            end: moment( '2018-04-02' )
-        };
-        localStorage.setItem( localStorageName.summaryReport, 'Today' );
-        spyOn( mockMomentService, 'getDateToday' ).and.stub();
-        spyOn( mockMomentService, 'getDateDaysBefore' ).and.stub();
-        spyOn( mockDateRangePickerService, 'getDateRanges' ).and.returnValue( ranges );
-        spyOn( underTest, 'onDateRangeSelected' ).and.stub();
+            start: moment( "2018-04-02" ),
+            end: moment( "2018-04-02" )
+        }
+        localStorage.setItem( localStorageName.summaryReport, "Today" );
+        spyOn( mockMomentService, "getDateToday" ).and.stub();
+        spyOn( mockMomentService, "getDateDaysBefore" ).and.stub();
+        spyOn( mockDateRangePickerService, "getDateRanges" ).and.returnValue( ranges );
+        spyOn( underTest, "onDateRangeSelected" ).and.stub();
 
         // when
         underTest.initConditions();
@@ -274,24 +305,24 @@ describe( 'Test TopComponent: ', () => {
         expect( mockMomentService.getDateDaysBefore ).not.toHaveBeenCalled();
     });
 
-    it( 'Method initDateRangePicker SHOULD set correct date range picker options WHEN called', () => {
+    it( "Method initDateRangePicker SHOULD set correct date range picker options WHEN called", () => {
         // given
-        const fromDate = '2018-01-03';
-        const toDate = '2018-01-05';
+        const fromDate = "2018-01-03";
+        const toDate = "2018-01-05";
         const expected = {
             options: {
                 startDate: fromDate,
                 endDate: toDate,
                 alwaysShowCalendars: false,
                 ranges: {
-                    'This Month': [moment( fromDate ).startOf( 'days' ),
+                    "This Month": [moment( fromDate ).startOf( 'days' ),
                     moment( fromDate ).endOf( 'days' )],
-                    'Last Month': [moment( fromDate ).subtract( 1, 'month' ).startOf( 'days' ),
+                    "Last Month": [moment( fromDate ).subtract( 1, 'month' ).startOf( 'days' ),
                     moment( fromDate ).subtract( 1, 'month' ).endOf( 'days' )],
                 },
                 showCustomRangeLabel: false
             }
-        };
+        }
 
         // when
         underTest.initDateRangePicker( fromDate, toDate );
@@ -300,7 +331,7 @@ describe( 'Test TopComponent: ', () => {
         expect( underTest.dateRangePicker ).toEqual( expected );
     });
 
-    it( 'Method isMonthlyConditions SHOULD return true WHEN range is month', () => {
+    it( "Method isMonthlyConditions SHOULD return true WHEN range is month", () => {
         // given
         const startDate = moment( '2018-04-01' );
         const endDate = moment( '2018-04-30' );
@@ -310,13 +341,13 @@ describe( 'Test TopComponent: ', () => {
         };
 
         // when
-        const actual = underTest.isMonthlyConditions( momentRange );
+        const actual = underTest.isMonthlyConditions( momentRange )
 
         // then
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method isMonthlyConditions SHOULD return false WHEN end date is not end of month', () => {
+    it( "Method isMonthlyConditions SHOULD return false WHEN end date is not end of month", () => {
         // given
         const startDate = moment( '2018-04-01' );
         const endDate = moment( '2018-04-15' );
@@ -332,7 +363,7 @@ describe( 'Test TopComponent: ', () => {
         expect( actual ).toBeFalsy();
     });
 
-    it( 'Method isMonthlyConditions SHOULD return false WHEN start date is not start of month', () => {
+    it( "Method isMonthlyConditions SHOULD return false WHEN start date is not start of month", () => {
         // given
         const startDate = moment( '2018-04-02' );
         const endDate = moment( '2018-04-30' );
@@ -348,15 +379,15 @@ describe( 'Test TopComponent: ', () => {
         expect( actual ).toBeFalsy();
     });
 
-    it( 'Method onDateRangeSelected SHOULD set correct date range picker options WHEN range is not monthly condition', () => {
+    it( "Method onDateRangeSelected SHOULD set correct date range picker options WHEN range is not monthly condition", () => {
         // given
-        const fromDate = '2018-01-10';
-        const toDate = '2018-01-12';
-        const compareFromDate = '2018-01-07';
-        const compareToDate = '2018-01-09';
+        const fromDate = "2018-01-10";
+        const toDate = "2018-01-12";
+        const compareFromDate = "2018-01-07";
+        const compareToDate = "2018-01-09";
         const momentRange = {
-            start: 'start',
-            end: 'end'
+            start: "start",
+            end: "end"
         };
         const expected = new SummaryReportConditions( fromDate, toDate, compareFromDate, compareToDate );
         underTest.conditions = new SummaryReportConditions( "", "", "", "" );
@@ -408,13 +439,13 @@ describe( 'Test TopComponent: ', () => {
             }
             return toDate;
         });
-        spyOn( mockMomentService, 'addDays' ).and.stub();
-        spyOn( mockMomentService, 'getPeriodOfMonths' ).and.returnValue( 0 );
-        spyOn( mockMomentService, 'getStartDateOfPreviousMonth' ).and.returnValue( compareFromDate );
-        spyOn( mockMomentService, 'getEndDateOfPreviousMonth' ).and.returnValue( compareToDate );
-        spyOn( underTest, 'showReport' ).and.stub();
-        spyOn( underTest, 'setDateKeyToLocalStorage' ).and.stub();
-        spyOn( underTest, 'isMonthlyConditions' ).and.returnValue( true );
+        spyOn( mockMomentService, "addDays" ).and.stub();
+        spyOn( mockMomentService, "getPeriodOfMonths" ).and.returnValue( 0 );
+        spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.returnValue( compareFromDate );
+        spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.returnValue( compareToDate );
+        spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "setDateKeyToLocalStorage" ).and.stub();
+        spyOn( underTest, "isMonthlyConditions" ).and.returnValue( true );
 
         // when
         underTest.onDateRangeSelected( momentRange );
@@ -426,32 +457,32 @@ describe( 'Test TopComponent: ', () => {
         expect( mockMomentService.addDays ).not.toHaveBeenCalled();
     });
 
-    it( 'Method onDateRangeSelected SHOULD set correct date range picker options and not called show report WHEN given show report option is false', () => {
+    it( "Method onDateRangeSelected SHOULD set correct date range picker options and not called show report WHEN given show report option is false", () => {
         // given
-        const fromDate = '2018-04-01';
-        const toDate = '2018-04-30';
-        const compareFromDate = '2018-03-01';
-        const compareToDate = '2018-03-31';
+        const fromDate = "2018-04-01";
+        const toDate = "2018-04-30";
+        const compareFromDate = "2018-03-01";
+        const compareToDate = "2018-03-31";
         const momentRange = {
-            start: 'start',
-            end: 'end'
+            start: "start",
+            end: "end"
         };
         const expected = new SummaryReportConditions( fromDate, toDate, compareFromDate, compareToDate );
-        underTest.conditions = new SummaryReportConditions( '', '', '', '' );
-        spyOn( mockMomentService, 'getPeriodOfDays' ).and.stub();
-        spyOn( mockMomentService, 'formatDate' ).and.callFake( function( date: string ) {
-            if ( date == 'start' ) {
+        underTest.conditions = new SummaryReportConditions( "", "", "", "" );
+        spyOn( mockMomentService, "getPeriodOfDays" ).and.stub();
+        spyOn( mockMomentService, "formatDate" ).and.callFake( function( date: string ) {
+            if ( date == "start" ) {
                 return fromDate;
             }
             return toDate;
         });
-        spyOn( mockMomentService, 'addDays' ).and.stub();
-        spyOn( mockMomentService, 'getPeriodOfMonths' ).and.returnValue( 0 );
-        spyOn( mockMomentService, 'getStartDateOfPreviousMonth' ).and.returnValue( compareFromDate );
-        spyOn( mockMomentService, 'getEndDateOfPreviousMonth' ).and.returnValue( compareToDate );
-        spyOn( underTest, 'showReport' ).and.stub();
-        spyOn( underTest, 'setDateKeyToLocalStorage' ).and.stub();
-        spyOn( underTest, 'isMonthlyConditions' ).and.returnValue( true );
+        spyOn( mockMomentService, "addDays" ).and.stub();
+        spyOn( mockMomentService, "getPeriodOfMonths" ).and.returnValue( 0 );
+        spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.returnValue( compareFromDate );
+        spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.returnValue( compareToDate );
+        spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "setDateKeyToLocalStorage" ).and.stub();
+        spyOn( underTest, "isMonthlyConditions" ).and.returnValue( true );
 
         // when
         underTest.onDateRangeSelected( momentRange, false );
@@ -463,7 +494,7 @@ describe( 'Test TopComponent: ', () => {
         expect( mockMomentService.addDays ).not.toHaveBeenCalled();
     });
 
-    it( 'Method hasValidSites SHOULD return false WHEN no approved site and all sites are rejected', () => {
+    it( "Method hasValidSites SHOULD return false WHEN no approved site and all sites are rejected", () => {
         // given
         underTest.hasApprovedSite = false;
         underTest.allSitesHaveBeenRejected = true;
@@ -475,7 +506,7 @@ describe( 'Test TopComponent: ', () => {
         expect( actual ).toBeFalsy();
     });
 
-    it( 'Method hasValidSites SHOULD return false WHEN approved site and all sites are rejected', () => {
+    it( "Method hasValidSites SHOULD return false WHEN approved site and all sites are rejected", () => {
         // given
         underTest.hasApprovedSite = true;
         underTest.allSitesHaveBeenRejected = true;
@@ -487,7 +518,7 @@ describe( 'Test TopComponent: ', () => {
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method hasValidSites SHOULD return false WHEN no approved site and all sites are not rejected', () => {
+    it( "Method hasValidSites SHOULD return false WHEN no approved site and all sites are not rejected", () => {
         // given
         underTest.hasApprovedSite = false;
         underTest.allSitesHaveBeenRejected = false;
@@ -499,7 +530,7 @@ describe( 'Test TopComponent: ', () => {
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method hasValidSites SHOULD return true WHEN approved site and all sites are not rejected', () => {
+    it( "Method hasValidSites SHOULD return true WHEN approved site and all sites are not rejected", () => {
         // given
         underTest.hasApprovedSite = true;
         underTest.allSitesHaveBeenRejected = false;
@@ -511,10 +542,10 @@ describe( 'Test TopComponent: ', () => {
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method setPopupConfiguration SHOULD not set popup message WHEN given pop status is false and has valid sites', () => {
+    it( "Method setPopupConfiguration SHOULD not set popup message WHEN given pop status is false and has valid sites", () => {
         // given
-        localStorage.setItem( canShowNoActiveSitePopup , '0' );
-        spyOn( underTest, 'hasValidSites' ).and.callFake( function() {
+        localStorage.setItem( canShowNoActiveSitePopup, "0" );
+        spyOn( underTest, "hasValidSites" ).and.callFake( function() {
             return true;
         });
 
@@ -526,10 +557,10 @@ describe( 'Test TopComponent: ', () => {
         expect( underTest.popupConfiguration ).toBeUndefined();
     });
 
-    it( 'Method setPopupConfiguration SHOULD not set popup message WHEN given pop status is true and has valid sites', () => {
+    it( "Method setPopupConfiguration SHOULD not set popup message WHEN given pop status is true and has valid sites", () => {
         // given
-        localStorage.setItem( canShowNoActiveSitePopup, '1' );
-        spyOn( underTest, 'hasValidSites' ).and.returnValue( true );
+        localStorage.setItem( canShowNoActiveSitePopup, "1" );
+        spyOn( underTest, "hasValidSites" ).and.returnValue( true );
 
         // when
         underTest.setPopupConfiguration();
@@ -539,10 +570,10 @@ describe( 'Test TopComponent: ', () => {
         expect( underTest.popupConfiguration ).toBeUndefined();
     });
 
-    it( 'Method setPopupConfiguration SHOULD not set popup message WHEN given pop status is false and has not valid sites', () => {
+    it( "Method setPopupConfiguration SHOULD not set popup message WHEN given pop status is false and has not valid sites", () => {
         // given
-        localStorage.setItem( canShowNoActiveSitePopup, '0' );
-        spyOn( underTest, 'hasValidSites' ).and.returnValue( false );
+        localStorage.setItem( canShowNoActiveSitePopup, "0" );
+        spyOn( underTest, "hasValidSites" ).and.returnValue( false );
 
         // when
         underTest.setPopupConfiguration();
@@ -552,10 +583,10 @@ describe( 'Test TopComponent: ', () => {
         expect( underTest.popupConfiguration ).toBeUndefined();
     });
 
-    it( 'Method setPopupConfiguration SHOULD set correct popup message WHEN given pop status is true and has not valid sites and all sites are not rejected', () => {
+    it( "Method setPopupConfiguration SHOULD set correct popup message WHEN given pop status is true and has not valid sites and all sites are not rejected", () => {
         // given
-        localStorage.setItem( canShowNoActiveSitePopup, '1' );
-        spyOn( underTest, 'hasValidSites' ).and.returnValue( false );
+        localStorage.setItem( canShowNoActiveSitePopup, "1" );
+        spyOn( underTest, "hasValidSites" ).and.returnValue( false );
         underTest.popupConfiguration = new PopupConfiguration;
         underTest.allSitesHaveBeenRejected = false;
 
@@ -886,7 +917,7 @@ describe( 'Test TopComponent: ', () => {
     it( "Method ngOnInit SHOULD set all data WHEN no occurred problem and style is popup every time and isReloaded is true", fakeAsync(() => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
-        const notification2 = createNotification( 1, notificationStyle.carousel_popup_every_time, 'description', notificationType.event, false );
+        const notification2 = createNotification( 2, notificationStyle.carousel_popup_every_time, 'description', notificationType.event, false );
         const carouselNotifications = [notification2];
         const defaultNotifications = [notification];
         const notifications = [notification, notification2];
@@ -1013,7 +1044,7 @@ describe( 'Test TopComponent: ', () => {
         expect( underTest.notifications ).toBeUndefined();
         expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
         expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
-        expect( underTest.latestCampaigns ).toBeUndefined();
+        expect( underTest.latestCampaigns ).toEqual([]);
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
         expect( underTest.summaryReports ).toBeUndefined();
@@ -1160,7 +1191,7 @@ describe( 'Test TopComponent: ', () => {
         expect( underTest.notifications ).toBeUndefined();
         expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
         expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
-        expect( underTest.latestCampaigns ).toBeUndefined();
+        expect( underTest.latestCampaigns ).toEqual([]);
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
         expect( underTest.summaryReports ).toBeUndefined();
@@ -1206,7 +1237,7 @@ describe( 'Test TopComponent: ', () => {
         expect( underTest.notifications ).toBeUndefined();
         expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
         expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
-        expect( underTest.latestCampaigns ).toBeUndefined();
+        expect( underTest.latestCampaigns ).toEqual([]);
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
         expect( underTest.summaryReports ).toBeUndefined();
@@ -1252,7 +1283,7 @@ describe( 'Test TopComponent: ', () => {
         expect( underTest.notifications ).toBeUndefined();
         expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
         expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
-        expect( underTest.latestCampaigns ).toBeUndefined();
+        expect( underTest.latestCampaigns ).toEqual([]);
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
         expect( underTest.summaryReports ).toBeUndefined();

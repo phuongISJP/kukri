@@ -51,6 +51,7 @@ export class PaymentsComponent implements OnInit {
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
     publisherCurrency: string;
+    paymentMinimumAmount: number;
     availablePayment: number = 0;
     paymentSummary: PaymentSummary;
     paymentProcessSummary: PaymentProcessSummary;
@@ -97,10 +98,11 @@ export class PaymentsComponent implements OnInit {
         private authService: AuthService,
         private pagesService: PagesService,
         ) {
-        this.pagesService.setPageTitle('Payments');
+        this.pagesService.pageTitle.next('Payments');
     }
 
     ngOnInit() {
+        this.getMinimumPaymentDetails();
         this.initMonthRangePicker();
         this.checkBankAccount();
         this.theMonthBeforeLastMonth = this.momentService.getMonthOfPreviousMonth( this.twoMonthsAgo, 'MMMM' ).toUpperCase();
@@ -203,6 +205,16 @@ export class PaymentsComponent implements OnInit {
         error => {
             this.isSearching = false;
         });
+    }
+
+    getMinimumPaymentDetails(): void {
+        this.countryService.getMinimumPaymentDetails().subscribe(
+            (minimumPaymentDetails) => {
+                this.publisherCurrency = minimumPaymentDetails.currency;
+                this.paymentMinimumAmount = Number(minimumPaymentDetails.minimumAmount);
+                this.setMinimumPaymentTooltip(this.publisherCurrency);
+            }
+        );
     }
 
     toggleCheckItem(invoiceNumber: string, event: any): void {

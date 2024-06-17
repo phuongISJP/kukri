@@ -1,19 +1,24 @@
 import {
     CountryService,
     CreativeService,
-    CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition,
+    CustomCreative,
+    CustomCreativeData,
+    CustomCreativeLinksSearchCondition,
     LocalizationService,
     LocalStorageService,
     MomentService,
+    PagesService,
     SiteService
 } from '../../../../app';
-import { CustomCreativeComponent } from '../../../../app/dashboard/sites/custom-creative/custom-creative.component';
+import {
+    CustomCreativeComponent
+} from '../../../../app/dashboard/sites/custom-creative/custom-creative.component';
 import { inject, TestBed } from '@angular/core/testing';
 import { HttpEventType } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
-import { Subscription } from "rxjs/Subscription";
-import { Assert } from "../../../assert";
-import { ActivatedRoute, Router } from "@angular/router";
+import { Subscription } from 'rxjs/Subscription';
+import { Assert } from '../../../assert';
+import { ActivatedRoute, Router } from '@angular/router';
 
 class MockSiteService {
     getCurrentSiteId(): number {
@@ -83,6 +88,10 @@ class MockRouter {
 class MockActivatedRoute {
 }
 
+class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
+}
+
 describe( 'CustomCreativeComponent Test', () => {
     let underTest: CustomCreativeComponent;
     const mockSiteService = new MockSiteService();
@@ -94,6 +103,7 @@ describe( 'CustomCreativeComponent Test', () => {
     const mockMomentService = new MockMomentService();
     const mockRouter = new MockRouter();
     const mockActiveRoute = new MockActivatedRoute();
+    const mockPagesService = new MockPagesService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -106,11 +116,20 @@ describe( 'CustomCreativeComponent Test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActiveRoute },
+                { provide: PagesService, useValue: mockPagesService },
             ]
         } );
     } );
 
-    beforeEach( inject( [SiteService, CreativeService, LocalizationService, LocalStorageService, MomentService, CountryService, Router, ActivatedRoute],
+    beforeEach( inject( [SiteService,
+            CreativeService,
+            LocalizationService,
+            LocalStorageService,
+            MomentService,
+            CountryService,
+            Router,
+            ActivatedRoute,
+            PagesService],
         (
             siteService: SiteService,
             creativeService: CreativeService,
@@ -120,8 +139,19 @@ describe( 'CustomCreativeComponent Test', () => {
             countryService: CountryService,
             router: Router,
             activeRoute: ActivatedRoute,
+            pagesService: PagesService
         ) => {
-            underTest = new CustomCreativeComponent( siteService, creativeService, localizationService, localStorageService, momentService, countryService, router, activeRoute );
+            underTest = new CustomCreativeComponent(
+                siteService,
+                creativeService,
+                localizationService,
+                localStorageService,
+                momentService,
+                countryService,
+                router,
+                activeRoute,
+                pagesService );
+            mockPagesService.pageTitle.next( 'Custom Creative' );
         } ) );
 
 

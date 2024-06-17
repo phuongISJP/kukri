@@ -66,7 +66,7 @@
                         <a class="banner-link" href="{{notification.targetUrl}}"
                            target="_blank">
                             <div class="image-banner"
-                                 [style.background-image]="'url(' + notification.featureImage + ')'"></div>
+                                 [style.background-image]="'url(' + (notification.featureImage || noImagePath) + ')'"></div>
                         </a>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
@@ -56,7 +56,7 @@ declare let $: any;
     styleUrls: ['top.component.scss']
 } )
 
-export class TopComponent extends TutorialContainingPageBaseComponent {
+export class TopComponent extends TutorialContainingPageBaseComponent implements OnInit {
 
 
     constructor(
@@ -76,7 +76,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         private dialog: MatDialog,
     ) {
         super( localStorageService );
-    };
+    }
 
     isLoading: boolean;
     isFailed: boolean;
@@ -132,7 +132,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     buttonText = 'Try Now';
     availablePayment = 0;
     minimumInternationalPayment: number;
-    mockNotifications: Notification[] = mockNotifications;
+    noImagePath = 'assets/images/default-img.svg';
 
     protected readonly mockTopCampaigns = mockTopCampaigns;
     protected readonly window = window;
@@ -150,8 +150,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
             this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
         ).flatMap( data => {
-            // this.notifications = data[0]; TODO : restore default notifications
-            this.notifications = this.mockNotifications;
+            this.notifications = data[0];
             if ( this.notifications.length > 0 ) {
                 this.activeNotificationId = this.notifications[0].id;
             }
@@ -165,14 +164,15 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                     ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time)
                         && this.localStorageService.getBooleanItem( localStorageName.isReloaded ));
             } );
+
             if ( this.popUpNotifications.length > 0 ) {
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
                 if ( !this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup ) {
                     this.openNotificationDialog();
                 }
             }
-            // this.latestCampaigns = data[1];  TODO : restore correct campaigns
-            this.latestCampaigns = this.mockTopCampaigns;
+
+            this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
             this.zoneId = data[3].toString();
             return this.reportService.getSummaryReport( this.conditions, this.zoneId );
@@ -188,326 +188,325 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         this.getEmailCountryCode();
     }
 
-    initConditions() {
-        const key = localStorage.getItem( localStorageName.summaryReport );
-        if ( key != null ) {
-            const ranges = this.dateRangePickerService.getDateRanges();
-            const momentRange = {
-                start: ranges[key][0],
-                end: ranges[key][1]
-            };
-            this.onDateRangeSelected( momentRange, false );
-        } else {
-            const date: string = this.momentService.getDateToday();
-            const compareDate: string = this.momentService.getDateDaysBefore( this.periodForComparation );
-            this.conditions = new SummaryReportConditions( date, date, compareDate, compareDate );
-        }
+  initConditions() {
+      const key = localStorage.getItem( localStorageName.summaryReport );
+      if ( key != null ) {
+          const ranges = this.dateRangePickerService.getDateRanges();
+          const momentRange = {
+              start: ranges[key][0],
+              end: ranges[key][1]
+          };
+          this.onDateRangeSelected(momentRange, false);
+      } else {
+          const date: string = this.momentService.getDateToday();
+          const compareDate: string = this.momentService.getDateDaysBefore( this.periodForComparation );
+          this.conditions = new SummaryReportConditions( date, date, compareDate, compareDate );
+      }
+  }
+
+  initDateRangePicker( fromDate: string, toDate: string ) {
+      this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false, false );
+  }
+
+  onDateRangeSelected( momentRange: any, showReport: boolean = true ) {
+      this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
+      this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+      if ( this.isMonthlyConditions( momentRange ) ) {
+          const period: number = this.momentService.getPeriodOfMonths( momentRange.start, momentRange.end );
+          this.conditions.compareFromDate = this.momentService.getStartDateOfPreviousMonth(this.conditions.fromDate, period + this.periodForComparation);
+          this.conditions.compareToDate = this.momentService.getEndDateOfPreviousMonth(this.conditions.fromDate, this.periodForComparation);
+      } else {
+          const period: number = this.momentService.getPeriodOfDays( this.conditions.fromDate, this.conditions.toDate );
+          this.conditions.compareFromDate = this.momentService.addDays( this.conditions.fromDate, -(period + this.periodForComparation) );
+          this.conditions.compareToDate = this.momentService.addDays( this.conditions.fromDate, -this.periodForComparation );
+      }
+      this.setDateKeyToLocalStorage( momentRange );
+      if ( showReport ) {
+          this.showReport();
+      }
+  }
+
+  isMonthlyConditions( momentRange: any ): boolean {
+      const startDateOfMonth = momentRange.start.clone().startOf( this.month );
+      const endDateOfMonth = momentRange.end.clone().endOf( this.month );
+      return startDateOfMonth.isSame(momentRange.start, this.day) && endDateOfMonth.isSame(momentRange.end, this.day);
+  }
+
+  setPopupConfiguration() {
+    let canShowNoActiveSitePopup: boolean = Boolean(Number(localStorage[localStorageName.canShowNoActiveSitePopup]));
+    if (canShowNoActiveSitePopup && !this.hasValidSites()) {
+      this.isShowPopupAllow = true;
+      this.popupConfiguration.title = defaultPopupOptions.infoTitle;
+      this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+      let popupMessage: string = "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.";
+      if (this.allSitesHaveBeenRejected) {
+        popupMessage = "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.";
+      }
+      this.popupConfiguration.message = popupMessage;
+    }
+  }
+
+  hasValidSites() {
+     return this.hasApprovedSite || !this.allSitesHaveBeenRejected;
+  }
+
+  checkSite() {
+    if (this.siteService.getCurrentSiteId()) {
+      this.allSitesHaveBeenRejected = false;
+      this.hasApprovedSite = true;
+      return;
     }
 
-    initDateRangePicker( fromDate: string, toDate: string ) {
-        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false, false );
-    }
-
-    onDateRangeSelected( momentRange: any, showReport: boolean = true ) {
-        this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
-        this.conditions.toDate = this.momentService.formatDate( momentRange.end );
-        if ( this.isMonthlyConditions( momentRange ) ) {
-            const period: number = this.momentService.getPeriodOfMonths( momentRange.start, momentRange.end );
-            this.conditions.compareFromDate = this.momentService.getStartDateOfPreviousMonth( this.conditions.fromDate, period + this.periodForComparation );
-            this.conditions.compareToDate = this.momentService.getEndDateOfPreviousMonth( this.conditions.fromDate, this.periodForComparation );
-        } else {
-            const period: number = this.momentService.getPeriodOfDays( this.conditions.fromDate, this.conditions.toDate );
-            this.conditions.compareFromDate = this.momentService.addDays( this.conditions.fromDate, -(period + this.periodForComparation) );
-            this.conditions.compareToDate = this.momentService.addDays( this.conditions.fromDate, -this.periodForComparation );
-        }
-        this.setDateKeyToLocalStorage( momentRange );
-        if ( showReport ) {
-            this.showReport();
-        }
-    }
-
-    isMonthlyConditions( momentRange: any ): boolean {
-        const startDateOfMonth = momentRange.start.clone().startOf( this.month );
-        const endDateOfMonth = momentRange.end.clone().endOf( this.month );
-        return startDateOfMonth.isSame( momentRange.start, this.day ) && endDateOfMonth.isSame( momentRange.end, this.day );
-    }
-
-    setPopupConfiguration() {
-        let canShowNoActiveSitePopup: boolean = Boolean( Number( localStorage[localStorageName.canShowNoActiveSitePopup] ) );
-        if ( canShowNoActiveSitePopup && !this.hasValidSites() ) {
-            this.isShowPopupAllow = true;
-            this.popupConfiguration.title = defaultPopupOptions.infoTitle;
-            this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
-            let popupMessage: string = "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.";
-            if ( this.allSitesHaveBeenRejected ) {
-                popupMessage = "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.";
+    this.siteService.listSites().subscribe(
+      (sites: Site[]) => {
+        if (sites.length) {
+          for (let i = 0; i < sites.length; i++) {
+            if (sites[i].status != siteStatus.rejected) {
+              this.allSitesHaveBeenRejected = false;
             }
-            this.popupConfiguration.message = popupMessage;
-        }
-    }
-
-    hasValidSites() {
-        return this.hasApprovedSite || !this.allSitesHaveBeenRejected;
-    }
-
-    checkSite() {
-        if ( this.siteService.getCurrentSiteId() ) {
-            this.allSitesHaveBeenRejected = false;
-            this.hasApprovedSite = true;
-            return;
-        }
-
-        this.siteService.listSites().subscribe(
-            ( sites: Site[] ) => {
-                if ( sites.length ) {
-                    for ( let i = 0; i < sites.length; i++ ) {
-                        if ( sites[i].status != siteStatus.rejected ) {
-                            this.allSitesHaveBeenRejected = false;
-                        }
-                        if ( sites[i].status == siteStatus.approved ) {
-                            this.siteService.setCurrentSiteId( sites[i].id );
-                            this.hasApprovedSite = true;
-                            return;
-                        }
-                    }
-                    this.setPopupConfiguration();
-                    this.isShowEmailVerificationPopup = false;
-                    this.enableScrollingForBody();
-                }
+            if (sites[i].status == siteStatus.approved) {
+              this.siteService.setCurrentSiteId(sites[i].id);
+              this.hasApprovedSite = true;
+              return;
             }
-        );
-    }
+          }
+          this.setPopupConfiguration();
+          this.isShowEmailVerificationPopup = false;
+          this.enableScrollingForBody();
+        }
+      }
+    );
+  }
 
-    setCurrency() {
-        this.publisherAccountService.getCurrency().subscribe(
-            ( currency: string ) => {
-                this.currencyCode = currency;
+  setCurrency(){
+      this.publisherAccountService.getCurrency().subscribe(
+          ( currency: string ) => {
+              this.currencyCode = currency;
+          }
+      );
+  }
+
+  closePopup() {
+    this.isShowPopupAllow = false;
+    this.isShowEmailVerificationPopup = false;
+    localStorage[localStorageName.canShowNoActiveSitePopup] = Number(this.isShowPopupAllow);
+    this.enableScrollingForBody();
+  }
+
+  showReport() {
+      this.isLoading = true;
+      this.reportService.getSummaryReport( this.conditions, this.zoneId ).subscribe((summaryReports: SummaryReports) => {
+          this.summaryReports = summaryReports;
+          this.isLoading = false;
+        },
+        error => {
+          this.isFailed = true;
+          this.isLoading = false;
+        });
+  }
+
+  setDateKeyToLocalStorage( momentRange: any ) {
+      const ranges = this.dateRangePickerService.getDateRanges();
+      for (const key in ranges) {
+          const startDate = ranges[key][0];
+          const endDate = ranges[key][1];
+          if (momentRange.start.isSame(startDate, this.day) && momentRange.end.isSame(endDate, this.day)) {
+              localStorage.setItem(localStorageName.summaryReport, key);
+              break;
+          }
+      }
+  }
+
+  checkAccount(): Observable<any> {
+    return this.publisherAccountService.getOnboardingStatus().pipe(
+        switchMap((currentOnboardingStatus) => {
+            this.currentOnboardingStatus = currentOnboardingStatus;
+            const checkState = onboardingStatus.taskCompleted === this.currentOnboardingStatus;
+            return checkState ? this.checkAccountActivated() : this.checkOnboardingTaskProgress();
+        })
+    );
+}
+
+  checkAccountActivated(): Observable<any> {
+      return this.publisherAccountService.isAccountActivated().pipe(
+          map( res => {
+              this.isShowEmailVerificationPopup = !res;
+              if ( this.isShowEmailVerificationPopup ) {
+                  this.disableScrollingForBody();
+                  this.setEmailVerificationPopupConfiguration();
+              }
+          } )
+      );
+  }
+
+  checkOnboardingTaskProgress(): Observable<any> {
+      return this.publisherAccountService.getOnboardingTaskProgress().pipe(
+          map( res => {
+              this.onboardingTaskProgress = res;
+              this.setOnboardingProgress();
+              this.checkOnboardingStatus();
+              this.checkTaskProgress();
+          } ) );
+  }
+
+  setOnboardingProgress() {
+      this.onboardingProgress = progressForEachTask;
+      if ( this.onboardingTaskProgress.isQuickQuestionsAnswered ) {
+          this.onboardingProgress += progressForEachTask;
+      }
+      if ( this.onboardingTaskProgress.isCampaignAppliedOrAffiliated ) {
+          this.onboardingProgress += progressForEachTask;
+      }
+  }
+
+  checkOnboardingStatus() {
+      if ( onboardingStatus.affiliateLinkRetrieved == this.currentOnboardingStatus
+          || this.onboardingTaskProgress.isCreativeAccessed ) {
+          this.updateOnboardingStatus();
+      } else {
+          this.isShowPublisherOnboardingTaskPanel = true;
+      }
+  }
+
+  isAccountActivated() {
+      this.publisherAccountService.isAccountActivated().subscribe(
+          ( isAccountActivated: boolean ) => {
+              this.isShowEmailVerificationPopup = !isAccountActivated;
+              if ( this.isShowEmailVerificationPopup ) {
+                  this.disableScrollingForBody();
+                  this.setEmailVerificationPopupConfiguration();
+              }
+          }
+      );
+  }
+  setEmailVerificationPopupConfiguration() {
+      this.emailVerificationPopupConfiguration.title = 'Please confirm your email';
+      this.emailVerificationPopupConfiguration.actionConfirmationButtonName = 'Resend Activation Link';
+      const message: { [key: string]: string } = {};
+      message[localizationEmailVerificationSupportPageParameterName] = supportPage;
+      this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
+          ( localizedString: string ) => {
+              this.emailVerificationPopupConfiguration.messageWithInnerHtml = localizedString;
+          }
+      );
+  }
+
+  resendActivationLinkEmail() {
+    this.isLoading = true;
+    this.authService.resendActivationLinkBy( this.emailCountryCode ).subscribe(
+        success => {
+            this.isResendActivationLinkSuccess = true;
+            this.isLoading = false;
+            this.isShowEmailVerificationPopup = false;
+            this.enableScrollingForBody();
+        },
+        ( error: Response ) => {
+            if ( error.status == ResponseStatusCodes.notFound ) {
+                this.isIncorrectEmail = true;
+            } else {
+                this.isBadRequest = true;
             }
-        );
-    }
-
-    closePopup() {
-        this.isShowPopupAllow = false;
-        this.isShowEmailVerificationPopup = false;
-        localStorage[localStorageName.canShowNoActiveSitePopup] = Number( this.isShowPopupAllow );
-        this.enableScrollingForBody();
-    }
-
-    showReport() {
-        this.isLoading = true;
-        this.reportService.getSummaryReport( this.conditions, this.zoneId ).subscribe( ( summaryReports: SummaryReports ) => {
-                this.summaryReports = summaryReports;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            } );
-    }
-
-    setDateKeyToLocalStorage( momentRange: any ) {
-        const ranges = this.dateRangePickerService.getDateRanges();
-        for ( const key in ranges ) {
-            const startDate = ranges[key][0];
-            const endDate = ranges[key][1];
-            if ( momentRange.start.isSame( startDate, this.day ) && momentRange.end.isSame( endDate, this.day ) ) {
-                localStorage.setItem( localStorageName.summaryReport, key );
-                break;
-            }
+            this.isLoading = false;
+            this.isShowEmailVerificationPopup = false;
+            this.enableScrollingForBody();
         }
-    }
+    );
+  }
 
-    checkAccount(): Observable<any> {
-        return this.publisherAccountService.getOnboardingStatus().pipe(
-            switchMap( ( currentOnboardingStatus ) => {
-                this.currentOnboardingStatus = currentOnboardingStatus;
-                const checkState = onboardingStatus.taskCompleted === this.currentOnboardingStatus;
-                return checkState ? this.checkAccountActivated() : this.checkOnboardingTaskProgress();
-            } )
-        );
-    }
+  openPublisherOnboardingPopup() {
+      this.isShowPublisherOnboardingPopup = true;
+      this.setPublisherOnboardingPopupConfiguration();
+  }
 
-    checkAccountActivated(): Observable<any> {
-        return this.publisherAccountService.isAccountActivated().pipe(
-            map( res => {
-                this.isShowEmailVerificationPopup = !res;
-                if ( this.isShowEmailVerificationPopup ) {
-                    this.disableScrollingForBody();
-                    this.setEmailVerificationPopupConfiguration();
-                }
-            } )
-        );
-    }
+  setPublisherOnboardingPopupConfiguration() {
+      this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = 'yes-dialog';
+      this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = 'no-dialog';
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
+      this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize('Do you want to skip onboarding guides?');
+  }
 
-    checkOnboardingTaskProgress(): Observable<any> {
-        return this.publisherAccountService.getOnboardingTaskProgress().pipe(
-            map( res => {
-                this.onboardingTaskProgress = res;
-                this.setOnboardingProgress();
-                this.checkOnboardingStatus();
-                this.checkTaskProgress();
-            } ) );
-    }
+  confirmSkippingOfOnboardingGuide( isConfirmed: boolean ) {
+      this.isShowPublisherOnboardingPopup = false;
+      if ( isConfirmed ) {
+          this.isShowPublisherOnboardingTaskPanel = false;
+          this.updateOnboardingStatus();
+      }
+  }
 
-    setOnboardingProgress() {
-        this.onboardingProgress = progressForEachTask;
-        if ( this.onboardingTaskProgress.isQuickQuestionsAnswered ) {
-            this.onboardingProgress += progressForEachTask;
-        }
-        if ( this.onboardingTaskProgress.isCampaignAppliedOrAffiliated ) {
-            this.onboardingProgress += progressForEachTask;
-        }
-    }
+  showQuickQuestionsTutorial() {
+      this.router.navigate(['/dashboard/quick-questions/first-question']);
+  };
 
-    checkOnboardingStatus() {
-        if ( onboardingStatus.affiliateLinkRetrieved == this.currentOnboardingStatus
-            || this.onboardingTaskProgress.isCreativeAccessed ) {
-            this.updateOnboardingStatus();
-        } else {
-            this.isShowPublisherOnboardingTaskPanel = true;
-        }
-    }
+  showApplyCampaignTutorial() {
+      if ( this.isShowApplyCampaignTooltip ) {
+          this.startApplyCampaignTutorial();
+      }
+  }
 
-    isAccountActivated() {
-        this.publisherAccountService.isAccountActivated().subscribe(
-            ( isAccountActivated: boolean ) => {
-                this.isShowEmailVerificationPopup = !isAccountActivated;
-                if ( this.isShowEmailVerificationPopup ) {
-                    this.disableScrollingForBody();
-                    this.setEmailVerificationPopupConfiguration();
-                }
-            }
-        );
-    }
+  showGetAffiliateLinkTutorial() {
+      if ( this.isShowGetAffiliateLinkTooltip) {
+          this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
+          this.startGetAffiliateLinkTutorial();
+      }
+  }
 
-    setEmailVerificationPopupConfiguration() {
-        this.emailVerificationPopupConfiguration.title = 'Please confirm your email';
-        this.emailVerificationPopupConfiguration.actionConfirmationButtonName = 'Resend Activation Link';
-        const message: { [key: string]: string } = {};
-        message[localizationEmailVerificationSupportPageParameterName] = supportPage;
-        this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
-            ( localizedString: string ) => {
-                this.emailVerificationPopupConfiguration.messageWithInnerHtml = localizedString;
-            }
-        );
-    }
+  updateOnboardingStatus() {
+      this.isLoading = true;
+      this.publisherAccountService.updateOnboardingStatus( onboardingStatus.taskCompleted ).subscribe(
+          () => {
+              this.isLoading = false;
+              this.isAccountActivated();
+          }
+      );
+  }
 
-    resendActivationLinkEmail() {
-        this.isLoading = true;
-        this.authService.resendActivationLinkBy( this.emailCountryCode ).subscribe(
-            success => {
-                this.isResendActivationLinkSuccess = true;
-                this.isLoading = false;
-                this.isShowEmailVerificationPopup = false;
-                this.enableScrollingForBody();
-            },
-            ( error: Response ) => {
-                if ( error.status == ResponseStatusCodes.notFound ) {
-                    this.isIncorrectEmail = true;
-                } else {
-                    this.isBadRequest = true;
-                }
-                this.isLoading = false;
-                this.isShowEmailVerificationPopup = false;
-                this.enableScrollingForBody();
-            }
-        );
-    }
+  openNotifications( notificationId: number ) {
+      this.popUpNotifications = this.notifications.filter( notification => {
+          return notification.style != notificationStyle.default_style;
+      });
+      this.activePopupNotificationId = notificationId;
+      this.openNotificationDialog();
+  }
 
-    openPublisherOnboardingPopup() {
-        this.isShowPublisherOnboardingPopup = true;
-        this.setPublisherOnboardingPopupConfiguration();
-    }
+  openNotificationDialog() {
+      const dialogRef = this.dialog.open(NotificationComponent, {
+          data: {
+              notifications: this.popUpNotifications,
+              activePopupNotificationId: this.activePopupNotificationId
+          }
+        });
 
-    setPublisherOnboardingPopupConfiguration() {
-        this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
-        this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = 'yes-dialog';
-        this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = 'no-dialog';
-        this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
-        this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize( 'Do you want to skip onboarding guides?' );
-    }
+      dialogRef.afterClosed().subscribe(result => {
+          this.onCloseNotifications();
+      });
+  }
 
-    confirmSkippingOfOnboardingGuide( isConfirmed: boolean ) {
-        this.isShowPublisherOnboardingPopup = false;
-        if ( isConfirmed ) {
-            this.isShowPublisherOnboardingTaskPanel = false;
-            this.updateOnboardingStatus();
-        }
-    }
+  onCloseNotifications() {
+      this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
+      const viewedNotificationIds = this.createViewedNotificationIds();
+      if (viewedNotificationIds.length > 0) {
+          this.notificationService.insertViewedNotifications(viewedNotificationIds).subscribe();
+      }
+  }
 
-    showQuickQuestionsTutorial() {
-        this.router.navigate( ['/dashboard/quick-questions/first-question'] );
-    }
+  createViewedNotificationIds() {
+      return this.popUpNotifications.filter(notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece))
+          .map(notification => notification.id);
+  }
 
-    showApplyCampaignTutorial() {
-        if ( this.isShowApplyCampaignTooltip ) {
-            this.startApplyCampaignTutorial();
-        }
-    }
-
-    showGetAffiliateLinkTutorial() {
-        if ( this.isShowGetAffiliateLinkTooltip ) {
-            this.localStorageService.setBooleanItem( 'isGetAffiliateLinkTutorial', true );
-            this.startGetAffiliateLinkTutorial();
-        }
-    }
-
-    updateOnboardingStatus() {
-        this.isLoading = true;
-        this.publisherAccountService.updateOnboardingStatus( onboardingStatus.taskCompleted ).subscribe(
-            () => {
-                this.isLoading = false;
-                this.isAccountActivated();
-            }
-        );
-    }
-
-    openNotifications( notificationId: number ) {
-        this.popUpNotifications = this.notifications.filter( notification => {
-            return notification.style != notificationStyle.default_style;
-        } );
-        this.activePopupNotificationId = notificationId;
-        this.openNotificationDialog();
-    }
-
-    openNotificationDialog() {
-        const dialogRef = this.dialog.open( NotificationComponent, {
-            data: {
-                notifications: this.popUpNotifications,
-                activePopupNotificationId: this.activePopupNotificationId
-            }
-        } );
-
-        dialogRef.afterClosed().subscribe( result => {
-            this.onCloseNotifications();
-        } );
-    }
-
-    onCloseNotifications() {
-        this.localStorageService.setBooleanItem( localStorageName.isReloaded, false );
-        const viewedNotificationIds = this.createViewedNotificationIds();
-        if ( viewedNotificationIds.length > 0 ) {
-            this.notificationService.insertViewedNotifications( viewedNotificationIds ).subscribe();
-        }
-    }
-
-    createViewedNotificationIds() {
-        return this.popUpNotifications.filter( notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece) )
-            .map( notification => notification.id );
-    }
-
-    getEmailCountryCode() {
-        this.isLoading = true;
-        forkJoin( [this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()] ).subscribe( {
-            next: ( [countryCode, email] ) => {
-                this.emailCountryCode = new EmailCountryCode( email, countryCode );
-                this.isLoading = false;
-            },
-            error: () => {
-                this.isLoading = false;
-            },
-        } )
-    }
+  getEmailCountryCode() {
+      this.isLoading = true;
+      forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
+          next: ([countryCode, email] ) => {
+              this.emailCountryCode = new EmailCountryCode(email, countryCode);
+              this.isLoading = false;
+          },
+          error: () => {
+              this.isLoading = false;
+          },
+      });
+  }
 
     checkTaskProgress() {
         if ( !this.onboardingTaskProgress.isQuickQuestionsAnswered ) {
@@ -547,12 +546,11 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         }
     }
 
-
     private disableScrollingForBody() {
-        document.body.classList.add( 'no-scroll' );
+        document.body.classList.add('no-scroll');
     }
 
     private enableScrollingForBody() {
-        document.body.classList.remove( 'no-scroll' );
+        document.body.classList.remove('no-scroll');
     }
 }

@@ -57,7 +57,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     readonly maxCampaignBoxWidth = 320;
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.43;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
-    isVisibleAffiliationLinkUrls : boolean;
+    isVisibleAffiliationLinkUrls: boolean;
     campaignId: number;
     campaignName : string;
     quickLink: QuickLink;
@@ -69,7 +69,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     totalCampaignCount: number = 0;
     campaignType: string = "";
 
-    recommendedCampaignsCount : number = 0;
+    recommendedCampaignsCount: number = 0;
     isCampaignNotExist: boolean = false;
     promiseLoadingButton: Promise<boolean> = Promise.resolve(false);
     searchComponent: CampaignsSearchComponent;

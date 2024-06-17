@@ -1,7 +1,7 @@
-import {inject, TestBed} from '@angular/core/testing';
-import {Router} from '@angular/router';
-import {Observable} from 'rxjs/Observable';
-import {DashboardComponent} from '../../app/dashboard/dashboard.component';
+import { inject, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { Observable } from 'rxjs/Observable';
+import { DashboardComponent } from '../../app/dashboard/dashboard.component';
 import {
     BankAccountService,
     CampaignService,
@@ -10,13 +10,15 @@ import {
     ErrorLogService,
     IndividualAccount,
     localStorageName,
-    LocalStorageService, menuItemIds, menuItemPath,
+    LocalStorageService,
+    menuItemIds, PagesService,
     PublisherAccountService,
     ReferralService,
     Site,
-    SiteService, tutorialStep
+    SiteService,
+    tutorialStep
 } from '../../app';
-import { BehaviorSubject, of, Subject } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
 
 class MockLocalStorageService {
     getStringItem(key: string): string | null {
@@ -107,6 +109,10 @@ class MockBankAccountService {
     };
 }
 
+class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
+}
+
 describe('Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
     const mockSiteService: MockSiteService = new MockSiteService();
@@ -120,6 +126,7 @@ describe('Test DashboardComponent: ', () => {
     const mockCryptoService = new MockCryptoService();
     const isSingleSignOn = true;
     const mockBankAccountService: MockBankAccountService = new MockBankAccountService();
+    const mockPagesService = new MockPagesService();
     beforeEach(() => {
         mockRouter = {
             navigate: jasmine.createSpy('navigate'),
@@ -137,7 +144,8 @@ describe('Test DashboardComponent: ', () => {
                 {provide: CampaignService, useValue: mockCampaignService},
                 {provide: CountryService, useValue: mockCountryService},
                 {provide: CryptoService, useValue: mockCryptoService},
-                {provide: BankAccountService, useValue: mockBankAccountService}
+                {provide: BankAccountService, useValue: mockBankAccountService},
+                {provide: PagesService, useValue: mockPagesService}
             ]
         });
     });
@@ -153,7 +161,8 @@ describe('Test DashboardComponent: ', () => {
                 CampaignService,
                 CountryService,
                 CryptoService,
-                BankAccountService
+                BankAccountService,
+                PagesService
             ],
             (
                 siteService: SiteService,
@@ -165,7 +174,8 @@ describe('Test DashboardComponent: ', () => {
                 campaignService: CampaignService,
                 countryService: CountryService,
                 cryptoService: CryptoService,
-                bankAccountService: BankAccountService
+                bankAccountService: BankAccountService,
+                pagesService: PagesService
             ) => {
                 underTest = new DashboardComponent(
                     siteService,
@@ -177,7 +187,9 @@ describe('Test DashboardComponent: ', () => {
                     campaignService,
                     countryService,
                     cryptoService,
-                    bankAccountService);
+                    bankAccountService,
+                    pagesService);
+                mockPagesService.pageTitle.next( { title: 'Dashboard' } );
             }));
 
     it('Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
@@ -275,11 +287,13 @@ describe('Test DashboardComponent: ', () => {
         // given
         underTest.currentPath = '/dashboard';
         spyOn(underTest, 'addActiveClass').and.stub();
+        spyOn(mockPagesService.pageTitle, 'next').and.stub();
 
         // when
         underTest.detectCurrentPath();
 
         // then
+        expect(mockPagesService.pageTitle.next).toHaveBeenCalledWith('Dashboard');
         expect(underTest.currentPath).toBe('/dashboard');
         expect(underTest.addActiveClass).toHaveBeenCalledWith('dashboard');
     });
@@ -310,8 +324,9 @@ describe('Test DashboardComponent: ', () => {
         underTest.addActiveClass( id );
 
         // then
-        expect( menuItem.classList.contains( 'active' ) ).toBeTruthy();
         expect( underTest.removeActiveClass ).toHaveBeenCalled();
+        expect( menuItem.classList.contains( 'active' ) ).toBeTruthy();
+        document.body.removeChild( menuItem );
     } );
 
     it( 'Method addActiveClass SHOULD not set active class WHEN menuItem is null', () => {

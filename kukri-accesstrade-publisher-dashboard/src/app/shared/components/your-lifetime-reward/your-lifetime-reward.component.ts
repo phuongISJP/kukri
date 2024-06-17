@@ -85,13 +85,4 @@ export class YourLifetimeRewardComponent implements OnInit {
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
     }
-
-    getMinimumPaymentDetails(): void {
-        this.countryService.getMinimumPaymentDetails().subscribe(
-            (minimumPaymentDetails) => {
-
-            }
-        );
-    }
-
 }
