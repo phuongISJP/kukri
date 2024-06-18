@@ -48,10 +48,20 @@
         </div>
     </form>
     <div class="sliders-and-notifications d-flex tablet-flex-column gap16 mb16">
-        <div class="col-md-8 col-xs-12 pdl0 pdr0 sliders-group"
-             *ngIf="carouselNotifications.length > 0">
-            <div id="notificationTopModal" class="carousel slide"
-                 data-ride="carousel">
+        <div class="col-md-8 col-xs-12 pdl0 pdr0 sliders-group">
+            <ngx-skeleton-loader
+                    *ngIf="isLoading"
+                    [count]="1"
+                    [appearance]="'line'"
+                    [theme]="{
+                    'width': '100%',
+                    'height': '100%',
+                    'aspect-ratio': '2/0.8',
+                    'z-index': '1'
+                    }"
+            ></ngx-skeleton-loader>
+            <div id="notificationTopModal" class="carousel slide" data-ride="carousel"
+                 *ngIf="carouselNotifications.length > 0 && !isLoading">
                 <ol class="carousel-indicators">
                     <li *ngFor="let notification of carouselNotifications let i = index;"
                         data-target="#notificationTopModal"
@@ -85,66 +95,46 @@
             </div>
         </div>
         <div class="col-md-4 col-xs-12 pdl0 pdr0 notifications-group">
-            <div class="panel panel-hovered border-radius-10"
-                 *ngIf="defaultNotifications.length>0">
-                <div class="panel-hovered mb20 remove-border-radius-top">
-                    <div class="panel-heading">
-                        <h4 class="mb5 left">{{ "Notifications" | translate }}</h4>
-                    </div>
-                    <div class="panel-body">
-                        <div *ngIf="defaultNotifications" class="list-group">
-                            <div *ngIf="defaultNotifications.length == 0"
-                                 class="list-group-item">
-                                <h4>{{ "No notifications are available at the moment." | translate }}</h4>
-                            </div>
-                            <div *ngFor="let notification of defaultNotifications"
-                                 class="list-group-item">
-                                <div class="row">
-                                    <div class="col-md-1 text-center hidden-sm hidden-xs">
-                                        <button *ngIf="notification.type == notificationType.event"
-                                                type="button"
-                                                class="btn-xs btn ion btn-icon-circle icon btn-primary ion ion-calendar"></button>
-                                        <button *ngIf="notification.type == notificationType.information"
-                                                type="button"
-                                                class="btn-xs btn ion btn-icon-circle icon btn-info ion ion-android-notifications"></button>
-                                    </div>
-                                    <div class="col-md-11">
-                                        <h4 *ngIf="notification.style == notificationStyle.default_style"
-                                            class="list-group-item-heading">
-                                            <span class="badge left visible-sm visible-xs"
-                                                  [class.badge-info]="notification.type == notificationType.information"
-                                                  [class.badge-success]="notification.type == notificationType.event">{{ notification.type }}</span>
-                                            {{ notification.subject }}
-                                        </h4>
-                                        <h4 *ngIf="notification.style == notificationStyle.popup_every_time
-                              || notification.style == notificationStyle.popup_onece"
-                                            class="list-group-item-heading">
-                                            <span class="badge left visible-sm visible-xs"
-                                                  [class.badge-info]="notification.type == notificationType.information"
-                                                  [class.badge-success]="notification.type == notificationType.event">{{ notification.type }}</span>
-                                            <br class="visible-sm visible-xs">
-                                            <br class="visible-sm visible-xs">
-                                            <a href="javascript:void(0);"
-                                               (click)="openNotifications(notification.id)">{{ notification.subject }}</a>
-                                        </h4>
-                                        <div *ngIf="notification.isShowDescription"
-                                             class="list-group-item-text"
-                                             [innerHTML]="notification.description | safeHtml"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <ngx-skeleton-loader
+                    *ngIf="isLoading"
+                    [count]="1"
+                    [appearance]="'line'"
+                    [theme]="{
+                        'aspect-ratio': '1/1',
+                        'height': '100%',
+                        'width': '100%',
+                        'z-index': '1'
+                    }"
+            ></ngx-skeleton-loader>
+            <notifications-block *ngIf="!isLoading" [notifications]="mockNotifications"></notifications-block>
         </div>
     </div>
-    <div class="payment-summary-wrapper tablet-flex-column mb16" *ngIf="summaryReports">
+    <div class="payment-summary-wrapper tablet-flex-column mb16">
         <div class="col-md-3 payment-summary-group pdl0 pdr0">
-            <your-lifetime-reward></your-lifetime-reward>
+                <ngx-skeleton-loader
+                        *ngIf="isLoading"
+                        [count]="1"
+                        [appearance]="'line'"
+                        [theme]="{
+                    'width': '100%',
+                    'height': '220px',
+                    'z-index': '1'
+                    }"
+                ></ngx-skeleton-loader>
+            <your-lifetime-reward *ngIf="!isLoading"></your-lifetime-reward>
         </div>
         <div class="summary-reports-group col-md-9 pdl0 pdr0">
-            <div class="summary-reports-content">
+            <ngx-skeleton-loader
+                    *ngIf="!summaryReports"
+                    [count]="1"
+                    [appearance]="'line'"
+                    [theme]="{
+                    'width': '100%',
+                    'height': '220px',
+                    'z-index': '1'
+                    }"
+            ></ngx-skeleton-loader>
+            <div class="summary-reports-content" *ngIf="summaryReports">
                 <div class="panel">
                     <div class="performance-heading d-flex justify-content-between">
                         <span>Performance</span>
@@ -195,8 +185,18 @@
             </div>
         </div>
     </div>
-    <div *ngIf="promotedCampaigns && promotedCampaigns.length > 0" class="row">
-        <div id="promotion" class="carousel slide" data-ride="carousel">
+    <div class="row promotion-wrapper">
+        <ngx-skeleton-loader
+                *ngIf="isLoading"
+                [count]="1"
+                [appearance]="'line'"
+                [theme]="{
+                    'width': '100%',
+                    'min-height': '220px',
+                    'z-index': '1'
+                    }"
+        ></ngx-skeleton-loader>
+        <div id="promotion" class="carousel slide" data-ride="carousel" *ngIf="promotedCampaigns && promotedCampaigns.length > 0" >
             <ol class="carousel-indicators">
                 <li *ngFor="let promotedCampaign of promotedCampaigns; let i = index;"
                     data-target="#promotion" [attr.data-slide-to]="i"
@@ -224,18 +224,28 @@
     </div>
     <div class="row d-flex flex-nowrap scrollx-hide-scrollbar">
         <div class="col-md-4">
-            <mini-campaign-list [campaigns]="featuredCampaigns" [categoryName]="campaignGroupName.featureCampaign"></mini-campaign-list>
+            <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
+                                 [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
+            <mini-campaign-list *ngIf="!isLoading" [campaigns]="featuredCampaigns"
+                                [categoryName]="campaignGroupName.featureCampaign"></mini-campaign-list>
         </div>
         <div class="col-md-4">
-            <mini-campaign-list [campaigns]="fastestCampaigns" [categoryName]="campaignGroupName.fastestCampaign"></mini-campaign-list>
+            <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
+                                 [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
+            <mini-campaign-list *ngIf="!isLoading" [campaigns]="fastestCampaigns" [categoryName]="campaignGroupName.fastestCampaign"></mini-campaign-list>
         </div>
         <div class="col-md-4">
-            <mini-campaign-list [campaigns]="topCampaigns" [categoryName]="campaignGroupName.TopCampaign" [showMedal]="true"></mini-campaign-list>
+            <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
+                                 [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
+            <mini-campaign-list *ngIf="!isLoading" [campaigns]="topCampaigns" [categoryName]="campaignGroupName.TopCampaign" [showMedal]="true"></mini-campaign-list>
         </div>
     </div>
     <div class="row" *ngIf="currentSiteId">
         <div class="col-md-12">
-            <latest-campaigns [campaigns]="latestCampaigns" [columns]="window.innerWidth < 768 ? 1:2 "></latest-campaigns>
+            <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
+                                 [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
+            <latest-campaigns [campaigns]="latestCampaigns" *ngIf="!isLoading"
+                              [columns]="window.innerWidth < 768 ? 1:2 "></latest-campaigns>
         </div>
     </div>
     <at-popup [popupConfiguration]="popupConfiguration"
@@ -248,7 +258,7 @@
     <at-popup [popupConfiguration]="publisherOnboardingPopupConfiguration"
               (confirmPopup)="confirmSkippingOfOnboardingGuide($event)"
               [isVisible]="isShowPublisherOnboardingPopup"></at-popup>
-    <loader [isLoaderVisible]="isLoading"></loader>
+<!--    <loader [isLoaderVisible]="isLoading"></loader>-->
     <alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
            messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
     <alert [alertClassName]="'alert-danger alert-center-top'"
