@@ -1,11 +1,17 @@
-import {Renderer2} from "@angular/core";
-import {inject, TestBed} from "@angular/core/testing";
-import {Router} from '@angular/router';
-import {of} from "rxjs";
-import {DashboardComponent} from "../../app/dashboard/dashboard.component";
-import {localStorageName, OnboardingQuestionProgresses, socialMediaType} from "../../app/shared/constants";
-import {Site} from "../../app/shared/models";
-import {LocalStorageService, PublisherAccountService, SiteService} from "../../app/shared/services";
+import { Renderer2 } from '@angular/core';
+import { inject, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { of } from 'rxjs';
+import { DashboardComponent } from '../../app/dashboard/dashboard.component';
+import {
+    localStorageName,
+    LocalStorageService,
+    OnboardingQuestionProgresses,
+    PublisherAccountService,
+    Site,
+    SiteService,
+    socialMediaType
+} from '../../app';
 
 class MockRouter {
     navigate(...params: any): void {
@@ -189,7 +195,7 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
         expect(underTest.saveSingleSignOn).toHaveBeenCalled();
-        expect(underTest.setCurrentSite).toHaveBeenCalledWith(site);
+        expect(underTest.setCurrentSite).toHaveBeenCalledWith(site, sites);
     });
 
     it('Method checkOnboardingQuestionProgress SHOULD navigate to dashboard page WHEN user is single sign on', () => {
@@ -211,38 +217,62 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
         expect(underTest.saveSingleSignOn).not.toHaveBeenCalled();
-        expect(underTest.setCurrentSite).toHaveBeenCalledWith(site);
+        expect(underTest.setCurrentSite).toHaveBeenCalledWith(site, sites);
     });
 
-    it('Method setCurrentSite SHOULD set correct site number into localStorage WHEN current site ID is not null', () => {
-        //given 
-        const currentSiteId = "123";
+    it( 'Method setCurrentSite SHOULD not to have been called WHEN current site ID in site list', () => {
+        // given
+        const currentSiteId = '1';
         const site1: Site = new Site();
         site1.id = 1;
         site1.name = 'site 1';
         site1.status = 'APPROVED';
-        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
+        const sites = [site1];
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
 
         // when
-        underTest.setCurrentSite(site1);
+        underTest.setCurrentSite( site1, sites );
 
         // then
-        expect(mockSiteService.setCurrentSiteId).not.toHaveBeenCalled();
-    });
+        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
+    } );
 
-    it('Method setCurrentSite SHOULD do nothing WHEN current site ID is null', () => {
-        //given 
-        const site1: Site = new Site();
-        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(null);
-        spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
+    it( 'Method setCurrentSite SHOULD set correct site number into localStorage WHEN current site ID is null', () => {
+        // given
+        const currentSiteId = null;
+        const approvedSite: Site = new Site();
+        approvedSite.id = 1;
+        approvedSite.name = 'site 1';
+        approvedSite.status = 'APPROVED';
+        const sites = [approvedSite];
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
 
         // when
-        underTest.setCurrentSite(site1);
+        underTest.setCurrentSite( approvedSite, sites );
 
         // then
-        expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledTimes(1);
-    });
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 1 );
+    } );
+
+    it( 'Method setCurrentSite SHOULD set correct site number into localStorage WHEN current site ID is not in sites', () => {
+        // given
+        const currentSiteId = '2';
+        const approvedSite: Site = new Site();
+        approvedSite.id = 1;
+        approvedSite.name = 'site 1';
+        approvedSite.status = 'APPROVED';
+        const sites = [approvedSite];
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite( approvedSite, sites );
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( approvedSite.id );
+    } );
 
     it('Method saveSingleSignOn SHOULD call correct method WHEN called', () => {
         // given
