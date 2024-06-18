@@ -1,4 +1,4 @@
-export const mockNotifications = [
+export const notifications = [
     {
         id: 4461,
         subject: 'promote',

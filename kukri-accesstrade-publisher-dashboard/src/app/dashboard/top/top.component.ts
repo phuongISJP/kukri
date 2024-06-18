@@ -131,18 +131,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     minimumInternationalPayment: number;
     noImagePath = 'assets/images/default-img.svg';
     currentSiteId: number;
-    campaignTypes: string[] = [
-        'listFeaturedCampaigns',
-        'listFastestGrowingCampaigns',
-        'listTopCampaigns'
-    ];
-
     featuredCampaigns: Campaign[] = [];
     fastestCampaigns: Campaign[] = [];
     topCampaigns: Campaign[] = [];
-
     protected readonly window = window;
-
     protected readonly campaignGroupName = campaignGroupName;
 
     ngOnInit() {
