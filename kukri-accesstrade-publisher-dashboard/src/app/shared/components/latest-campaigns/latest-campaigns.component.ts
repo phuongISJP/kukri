@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Campaign } from '../../models';
 
 
@@ -7,7 +7,7 @@ import { Campaign } from '../../models';
     templateUrl: './latest-campaigns.component.html',
     styleUrls: ['latest-campaigns.component.scss']
 } )
-export class LatestCampaignsComponent implements OnInit, OnChanges {
+export class LatestCampaignsComponent implements OnChanges {
     @Input() campaigns: Campaign[] = [];
     @Input() columns = 2;
     @Input() maxItemsPerColumn = 3;
@@ -16,9 +16,6 @@ export class LatestCampaignsComponent implements OnInit, OnChanges {
     noImagePath = 'assets/images/no-image.png';
     totalPages: number;
     currentPage = 1;
-
-    ngOnInit(): void {
-    }
 
     splitArrayIntoColumns = () => {
         this.campaignsPages = [];

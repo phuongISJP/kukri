@@ -27,7 +27,8 @@ import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
         YourLifetimeRewardModule,
         MiniCampaignListModule,
         NgbCarouselModule,
-        LatestCampaignsModule
+        LatestCampaignsModule,
+        PipesModule
     ],
     providers: [NotificationService],
     declarations: [TopComponent],

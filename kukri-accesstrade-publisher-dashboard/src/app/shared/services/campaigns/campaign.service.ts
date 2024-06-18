@@ -74,18 +74,27 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/unaffiliated${parameters}` );
     }
 
-    listFastestGrowingCampaigns( siteId: number, keyword: string, selectedCategories: string,
-            selectedCampaignTypes: string, selectedCampaignApplications: string,
-            selectedCountries: string ): Observable<Campaign[]> {
+    listFeaturedCampaigns( siteId: number, keyword?: string, selectedCategories?: string,
+                           selectedCampaignTypes?: string, selectedCampaignApplications?: string,
+                           selectedCountries?: string ): Observable<Campaign[]> {
+        const parameters = this.createListCampaignParameter(keyword, selectedCategories,
+            selectedCampaignTypes, selectedCampaignApplications, selectedCountries,
+            this.separator);
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/featured-summary${parameters}` );
+    }
+
+    listFastestGrowingCampaigns( siteId: number, keyword?: string, selectedCategories?: string,
+                                 selectedCampaignTypes?: string, selectedCampaignApplications?: string,
+                                 selectedCountries?: string ): Observable<Campaign[]> {
         const parameters = this.createListCampaignParameter(keyword, selectedCategories,
                 selectedCampaignTypes, selectedCampaignApplications, selectedCountries,
                 this.separator);
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/fastest-growing-summary${parameters}` );
     }
 
-    listTopCampaigns( siteId: number, keyword: string, selectedCategories: string,
-            selectedCampaignTypes: string, selectedCampaignApplications: string,
-            selectedCountries: string ): Observable<Campaign[]> {
+    listTopCampaigns( siteId: number, keyword?: string, selectedCategories?: string,
+                      selectedCampaignTypes?: string, selectedCampaignApplications?: string,
+                      selectedCountries?: string ): Observable<Campaign[]> {
         const parameters = this.createListCampaignParameter(keyword, selectedCategories,
                 selectedCampaignTypes, selectedCampaignApplications, selectedCountries,
                 this.separator);
@@ -108,15 +117,6 @@ export class CampaignService {
                 selectedCampaignTypes, selectedCampaignApplications, selectedCountries,
                 this.separator, startIndex, size);
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/terminated-summary${parameters}` );
-    }
-
-    listFeaturedCampaigns( siteId: number, keyword: string, selectedCategories: string,
-            selectedCampaignTypes: string, selectedCampaignApplications: string,
-            selectedCountries: string ): Observable<Campaign[]> {
-        const parameters = this.createListCampaignParameter(keyword, selectedCategories,
-                selectedCampaignTypes, selectedCampaignApplications, selectedCountries,
-                this.separator);
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/featured-summary${parameters}` );
     }
 
     applyCampaigns( siteId: number, campaignIds: number[] ): Observable<boolean> {
@@ -194,10 +194,10 @@ export class CampaignService {
     }
 
     createListCampaignParameter( keyword: string, selectedCategories: string,
-            selectedCampaignTypes: string, selectedCampaignApplications: string,
-            selectedCountries: string, targetSeparator: string,
-            startIndex: number = 0, size: number = 0 ): string {
-        let parameters: string[] = [];
+                                 selectedCampaignTypes: string, selectedCampaignApplications: string,
+                                 selectedCountries: string, targetSeparator: string,
+                                 startIndex: number = 0, size: number = 0 ): string {
+        const parameters: string[] = [];
 
         if ( keyword && keyword.length > 0 ) {
             parameters.push( `keyword=${keyword}` );
@@ -233,8 +233,8 @@ export class CampaignService {
     }
 
     countCampaignSummaries( siteId: number, keyword: string, selectedCategories: string,
-            selectedCampaignTypes: string, selectedCampaignApplications: string,
-            selectedCountries: string): Observable<CampaignCount> {
+                            selectedCampaignTypes: string, selectedCampaignApplications: string,
+                            selectedCountries: string): Observable<CampaignCount> {
         const separator = '?';
         const parameters = this.createListCampaignParameter(keyword, selectedCategories,
                 selectedCampaignTypes, selectedCampaignApplications, selectedCountries,

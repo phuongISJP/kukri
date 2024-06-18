@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Campaign } from '../../models';
 
 @Component( {
@@ -6,7 +6,7 @@ import { Campaign } from '../../models';
     templateUrl: './mini-campaign-list.component.html',
     styleUrls: ['./mini-campaign-list.component.scss']
 } )
-export class MiniCampaignListComponent implements OnInit {
+export class MiniCampaignListComponent implements OnChanges {
     @Input() campaigns: Campaign[];
     @Input() categoryName = 'Featured Campaigns';
     @Input() maxItems = 3;
@@ -26,8 +26,8 @@ export class MiniCampaignListComponent implements OnInit {
 
     }
 
-    ngOnInit() {
-        if (this.campaigns && this.campaigns.length > 0) {
+    ngOnChanges( changes: SimpleChanges ) {
+        if (changes.campaigns && changes.campaigns.currentValue) {
             if (this.campaigns.length > this.maxItems) {
                 this.isShowSeeAll = true;
             }

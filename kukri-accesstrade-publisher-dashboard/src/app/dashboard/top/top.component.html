@@ -70,17 +70,15 @@
                         </a>
                     </div>
                 </div>
-
-                <a class="left carousel-control" href="#notificationTopModal"
-                   data-slide="next">
-                        <span class="glyphicon-chevron-left ion-ios-arrow-back"
-                              aria-hidden="true"></span>
-                    <span class="sr-only">Previous</span>
-                </a>
-
                 <a class="right carousel-control" href="#notificationTopModal"
                    data-slide="prev">
                         <span class="glyphicon-chevron-right ion-ios-arrow-forward"
+                              aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="left carousel-control" href="#notificationTopModal"
+                   data-slide="next">
+                        <span class="glyphicon-chevron-left ion-ios-arrow-back"
                               aria-hidden="true"></span>
                     <span class="sr-only">Next</span>
                 </a>
@@ -226,16 +224,16 @@
     </div>
     <div class="row d-flex flex-nowrap scrollx-hide-scrollbar">
         <div class="col-md-4">
-            <mini-campaign-list [campaigns]="mockTopCampaigns" [categoryName]="'Featured Campaigns of the Week'"></mini-campaign-list>
+            <mini-campaign-list [campaigns]="featuredCampaigns" [categoryName]="campaignGroupName.featureCampaign"></mini-campaign-list>
         </div>
         <div class="col-md-4">
-            <mini-campaign-list [campaigns]="mockTopCampaigns" [categoryName]="'Fastest Growing Campaigns'"></mini-campaign-list>
+            <mini-campaign-list [campaigns]="fastestCampaigns" [categoryName]="campaignGroupName.fastestCampaign"></mini-campaign-list>
         </div>
         <div class="col-md-4">
-            <mini-campaign-list [campaigns]="mockTopCampaigns" [categoryName]="'Top Campaigns'" [showMedal]="true"></mini-campaign-list>
+            <mini-campaign-list [campaigns]="topCampaigns" [categoryName]="campaignGroupName.TopCampaign" [showMedal]="true"></mini-campaign-list>
         </div>
     </div>
-    <div class="row" *ngIf="siteService.getCurrentSiteId()">
+    <div class="row" *ngIf="currentSiteId">
         <div class="col-md-12">
             <latest-campaigns [campaigns]="latestCampaigns" [columns]="window.innerWidth < 768 ? 1:2 "></latest-campaigns>
         </div>

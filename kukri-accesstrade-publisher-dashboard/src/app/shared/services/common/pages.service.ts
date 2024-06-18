@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { BehaviorSubject, Subject } from "rxjs";
+import { BehaviorSubject } from "rxjs";
 
 @Injectable()
 export class PagesService {
@@ -9,8 +9,4 @@ export class PagesService {
 
     pageTitle: BehaviorSubject<string> = new BehaviorSubject<string>('');
     pageTitle$ = this.pageTitle.asObservable();
-
-    setPageTitle( title: string ) {
-        this.pageTitle.next( title );
-    }
 }

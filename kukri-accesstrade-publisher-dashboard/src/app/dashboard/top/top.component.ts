@@ -4,6 +4,7 @@ import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     Campaign,
+    campaignGroupName,
     CampaignService,
     CountryService,
     DateRangePickerService,
@@ -40,10 +41,6 @@ import { TutorialContainingPageBaseComponent } from '../tutorial-containing-page
 import { MatDialog } from '@angular/material/dialog';
 import { map, switchMap } from 'rxjs/operators';
 import { Router } from '@angular/router';
-import { mockNotifications } from './mockNotifications';
-import {
-    mockTopCampaigns
-} from '../../shared/components/mini-campaign-list/mockTopCampaigns';
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';
@@ -58,13 +55,12 @@ declare let $: any;
 
 export class TopComponent extends TutorialContainingPageBaseComponent implements OnInit {
 
-
     constructor(
         private reportService: ReportService,
         protected numberService: NumberService,
         private campaignService: CampaignService,
         private notificationService: NotificationService,
-        private siteService: SiteService,
+        protected siteService: SiteService,
         private countryService: CountryService,
         private momentService: MomentService,
         private dateRangePickerService: DateRangePickerService,
@@ -77,6 +73,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     ) {
         super( localStorageService );
     }
+;
 
     isLoading: boolean;
     isFailed: boolean;
@@ -133,13 +130,25 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     availablePayment = 0;
     minimumInternationalPayment: number;
     noImagePath = 'assets/images/default-img.svg';
+    currentSiteId: number;
+    campaignTypes: string[] = [
+        'listFeaturedCampaigns',
+        'listFastestGrowingCampaigns',
+        'listTopCampaigns'
+    ];
 
-    protected readonly mockTopCampaigns = mockTopCampaigns;
+    featuredCampaigns: Campaign[] = [];
+    fastestCampaigns: Campaign[] = [];
+    topCampaigns: Campaign[] = [];
+
     protected readonly window = window;
+
+    protected readonly campaignGroupName = campaignGroupName;
 
     ngOnInit() {
         this.isFailed = false;
         this.isLoading = true;
+        this.currentSiteId = this.siteService.getCurrentSiteId();
         this.popupConfiguration = new PopupConfiguration();
         this.emailVerificationPopupConfiguration = new PopupConfiguration();
         this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
@@ -147,8 +156,16 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.checkSite();
         this.endApplyCampaignTutorial();
-        forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
-            this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
+        forkJoin( [
+                this.notificationService.listNotifications(),
+                this.campaignService.getLatestCampaigns(),
+                this.campaignService.getPromotedCampaigns(),
+                this.countryService.getZoneId(),
+                this.checkAccount(),
+                this.campaignService.listFeaturedCampaigns(this.currentSiteId),
+                this.campaignService.listFastestGrowingCampaigns(this.currentSiteId),
+                this.campaignService.listTopCampaigns( this.currentSiteId )
+            ]
         ).flatMap( data => {
             this.notifications = data[0];
             if ( this.notifications.length > 0 ) {
@@ -175,6 +192,9 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
             this.zoneId = data[3].toString();
+            this.featuredCampaigns = data[5];
+            this.fastestCampaigns = data[6];
+            this.topCampaigns = data[7];
             return this.reportService.getSummaryReport( this.conditions, this.zoneId );
         } ).subscribe( ( summaryReports: SummaryReports ) => {
             this.summaryReports = summaryReports;
@@ -188,7 +208,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
         this.getEmailCountryCode();
     }
 
-  initConditions() {
+    initConditions() {
       const key = localStorage.getItem( localStorageName.summaryReport );
       if ( key != null ) {
           const ranges = this.dateRangePickerService.getDateRanges();
@@ -436,8 +456,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
 
   showQuickQuestionsTutorial() {
       this.router.navigate(['/dashboard/quick-questions/first-question']);
-  };
-
+  }
   showApplyCampaignTutorial() {
       if ( this.isShowApplyCampaignTooltip ) {
           this.startApplyCampaignTutorial();
