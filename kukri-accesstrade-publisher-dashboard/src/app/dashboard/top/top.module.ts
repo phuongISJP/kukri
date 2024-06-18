@@ -24,6 +24,8 @@ import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
         NotificationsModule,
         SequenceStepModule,
         DirectivesModule,
+        SequenceStepModule,
+        DirectivesModule,
         YourLifetimeRewardModule,
         MiniCampaignListModule,
         NgbCarouselModule,
