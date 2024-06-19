@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { PagesService } from '../../shared';
 
 @Component ({
     selector: 'app-notifications-listing',
@@ -6,7 +7,11 @@ import { Component, OnInit } from '@angular/core';
     styleUrls: ['./notification-listing.component.scss']
     })
 export class NotificationListingComponent implements OnInit {
-    constructor() {}
+    constructor(
+        private pagesService: PagesService,
+    ) {
+        this.pagesService.pageTitle.next('Notifications');
+    }
 
     ngOnInit() {}
 }

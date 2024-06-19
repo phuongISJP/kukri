@@ -81,13 +81,13 @@
                     </div>
                 </div>
                 <a class="right carousel-control" href="#notificationTopModal"
-                   data-slide="next">
+                   data-slide="prev">
                         <span class="glyphicon-chevron-right ion-ios-arrow-forward"
                               aria-hidden="true"></span>
                     <span class="sr-only">Next</span>
                 </a>
                 <a class="left carousel-control" href="#notificationTopModal"
-                   data-slide="prev">
+                   data-slide="next">
                         <span class="glyphicon-chevron-left ion-ios-arrow-back"
                               aria-hidden="true"></span>
                     <span class="sr-only">Previous</span>
@@ -138,7 +138,7 @@
                 <div class="panel">
                     <div class="performance-heading d-flex justify-content-between">
                         <span>Performance</span>
-                        <form role="form" class="form-horizontal ng-pristine ng-valid">
+                        <form role="form" class="form-horizontal ng-pristine ng-valid performance-period">
                             <div class="ng-valid ng-dirty ng-valid-parse">
                                 <input daterangepicker name="dateRangePicker"
                                        class="form-control"
@@ -222,19 +222,19 @@
             </a>
         </div>
     </div>
-    <div class="row d-flex flex-nowrap scrollx-hide-scrollbar">
-        <div class="col-md-4">
+    <div class="row recommended-campaigns-column d-flex scrollx-hide-scrollbar">
+        <div class="col-md-4 item-column">
             <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
                                  [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
             <mini-campaign-list *ngIf="!isLoading" [campaigns]="featuredCampaigns"
                                 [categoryName]="campaignGroupName.featureCampaign"></mini-campaign-list>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-4 item-column">
             <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
                                  [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
             <mini-campaign-list *ngIf="!isLoading" [campaigns]="fastestCampaigns" [categoryName]="campaignGroupName.fastestCampaign"></mini-campaign-list>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-4 item-column">
             <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
                                  [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
             <mini-campaign-list *ngIf="!isLoading" [campaigns]="topCampaigns" [categoryName]="campaignGroupName.TopCampaign" [showMedal]="true"></mini-campaign-list>
@@ -258,7 +258,6 @@
     <at-popup [popupConfiguration]="publisherOnboardingPopupConfiguration"
               (confirmPopup)="confirmSkippingOfOnboardingGuide($event)"
               [isVisible]="isShowPublisherOnboardingPopup"></at-popup>
-<!--    <loader [isLoaderVisible]="isLoading"></loader>-->
     <alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
            messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
     <alert [alertClassName]="'alert-danger alert-center-top'"

@@ -1,6 +1,9 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Notification } from '../../models';
-import { notificationStyle, notificationType } from '../../constants';
+import { MatDialog } from "@angular/material/dialog";
+import {
+    NotificationDetailsModalComponent
+} from '../notification-details-modal/notification-details-modal.component';
 
 @Component( {
     selector: 'notifications-block',
@@ -11,14 +14,15 @@ export class NotificationsBlockComponent implements OnChanges {
     @Input() notifications: Notification[] = [];
     @Input() pageSize = 1;
     totalPages = 1;
-    currentPage: number = 1;
+    currentPage = 1;
     itemGroups: Notification[][] = [];
     currentPageItems: Notification[] = [];
-    protected readonly notificationStyle = notificationStyle;
-    protected readonly notificationType = notificationType;
+    noImagePath = 'assets/images/default-img.svg';
 
 
-    constructor() {
+    constructor(
+        private dialog: MatDialog,
+    ) {
     }
 
     ngOnChanges( changes: SimpleChanges ) {
@@ -40,15 +44,16 @@ export class NotificationsBlockComponent implements OnChanges {
             } );
             this.currentPageItems = this.itemGroups[0];
             this.totalPages = this.itemGroups.length;
-            console.log( this.itemGroups );
         }
-    }
-
-    openNotifications( id: number ) {
-
     }
 
     onPageChange( $event: number ) {
         this.currentPageItems = this.itemGroups[$event];
+    }
+
+    openModal( notification: Notification ) {
+        this.dialog.open( NotificationDetailsModalComponent, {
+            data: notification,
+        } );
     }
 }
