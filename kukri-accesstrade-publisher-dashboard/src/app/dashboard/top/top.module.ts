@@ -14,6 +14,8 @@ import { TopComponent } from './top.component';
 import { SequenceStepModule } from '../../shared/modules/sequence-step.module';
 import { DirectivesModule } from '../../shared/modules/directives.module';
 import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
+import { PagingControllerModule } from '../../shared/modules/paging-controller.module';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @NgModule( {
     imports: [
@@ -30,7 +32,9 @@ import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
         MiniCampaignListModule,
         NgbCarouselModule,
         LatestCampaignsModule,
-        PipesModule
+        PipesModule,
+        PagingControllerModule,
+        NgxSkeletonLoaderModule,
     ],
     providers: [NotificationService],
     declarations: [TopComponent],

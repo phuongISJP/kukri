@@ -12,7 +12,6 @@
                                 <div class="ibox float-e-margins" id="faqPage">
                                     <div class="ibox-title"></div>
                                     <div class="ibox-content" id="accordion">
-                                        
                                         <div class="panel panel-default" *ngFor="let faq of FAQ" >
                                             <ng-container *ngIf="(faq | keyvalue)?.length">
                                                 <div class="panel-heading-accordion" data-toggle="collapse" [attr.data-target]="'#'+(faq.question)" >

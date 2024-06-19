@@ -48,10 +48,20 @@
         </div>
     </form>
     <div class="sliders-and-notifications d-flex tablet-flex-column gap16 mb16">
-        <div class="col-md-8 col-xs-12 pdl0 pdr0 sliders-group"
-             *ngIf="carouselNotifications.length > 0">
-            <div id="notificationTopModal" class="carousel slide"
-                 data-ride="carousel">
+        <div class="col-md-8 col-xs-12 pdl0 pdr0 sliders-group">
+            <ngx-skeleton-loader
+                    *ngIf="isLoading"
+                    [count]="1"
+                    [appearance]="'line'"
+                    [theme]="{
+                    'width': '100%',
+                    'height': '100%',
+                    'aspect-ratio': '2/0.8',
+                    'z-index': '1'
+                    }"
+            ></ngx-skeleton-loader>
+            <div id="notificationTopModal" class="carousel slide" data-ride="carousel"
+                 *ngIf="carouselNotifications.length > 0 && !isLoading">
                 <ol class="carousel-indicators">
                     <li *ngFor="let notification of carouselNotifications let i = index;"
                         data-target="#notificationTopModal"
@@ -85,6 +95,17 @@
             </div>
         </div>
         <div class="col-md-4 col-xs-12 pdl0 pdr0 notifications-group">
+            <ngx-skeleton-loader
+                    *ngIf="isLoading"
+                    [count]="1"
+                    [appearance]="'line'"
+                    [theme]="{
+                    'width': '100%',
+                    'height': '100%',
+                    'aspect-ratio': '1/0.8',
+                    'z-index': '1'
+                    }"
+            ></ngx-skeleton-loader>
             <div class="panel panel-hovered border-radius-10"
                  *ngIf="defaultNotifications.length>0">
                 <div class="panel-hovered mb20 remove-border-radius-top">
@@ -141,14 +162,34 @@
     </div>
     <div class="payment-summary-wrapper tablet-flex-column mb16" *ngIf="summaryReports">
         <div class="col-md-3 payment-summary-group pdl0 pdr0">
-            <your-lifetime-reward></your-lifetime-reward>
+                <ngx-skeleton-loader
+                        *ngIf="isLoading"
+                        [count]="1"
+                        [appearance]="'line'"
+                        [theme]="{
+                    'width': '100%',
+                    'height': '220px',
+                    'z-index': '1'
+                    }"
+                ></ngx-skeleton-loader>
+            <your-lifetime-reward *ngIf="!isLoading"></your-lifetime-reward>
         </div>
         <div class="summary-reports-group col-md-9 pdl0 pdr0">
-            <div class="summary-reports-content">
+            <ngx-skeleton-loader
+                    *ngIf="!summaryReports"
+                    [count]="1"
+                    [appearance]="'line'"
+                    [theme]="{
+                    'width': '100%',
+                    'height': '220px',
+                    'z-index': '1'
+                    }"
+            ></ngx-skeleton-loader>
+            <div class="summary-reports-content" *ngIf="summaryReports">
                 <div class="panel">
                     <div class="performance-heading d-flex justify-content-between">
                         <span>Performance</span>
-                        <form role="form" class="form-horizontal ng-pristine ng-valid">
+                        <form role="form" class="form-horizontal ng-pristine ng-valid performance-period">
                             <div class="ng-valid ng-dirty ng-valid-parse">
                                 <input daterangepicker name="dateRangePicker"
                                        class="form-control"
@@ -195,8 +236,18 @@
             </div>
         </div>
     </div>
-    <div *ngIf="promotedCampaigns && promotedCampaigns.length > 0" class="row">
-        <div id="promotion" class="carousel slide" data-ride="carousel">
+    <div class="row promotion-wrapper">
+        <ngx-skeleton-loader
+                *ngIf="isLoading"
+                [count]="1"
+                [appearance]="'line'"
+                [theme]="{
+                    'width': '100%',
+                    'min-height': '220px',
+                    'z-index': '1'
+                    }"
+        ></ngx-skeleton-loader>
+        <div id="promotion" class="carousel slide" data-ride="carousel" *ngIf="promotedCampaigns && promotedCampaigns.length > 0" >
             <ol class="carousel-indicators">
                 <li *ngFor="let promotedCampaign of promotedCampaigns; let i = index;"
                     data-target="#promotion" [attr.data-slide-to]="i"
@@ -222,20 +273,30 @@
             </a>
         </div>
     </div>
-    <div class="row d-flex flex-nowrap scrollx-hide-scrollbar">
-        <div class="col-md-4">
-            <mini-campaign-list [campaigns]="featuredCampaigns" [categoryName]="campaignGroupName.featureCampaign"></mini-campaign-list>
+    <div class="row recommended-campaigns-column d-flex scrollx-hide-scrollbar">
+        <div class="col-md-4 item-column">
+            <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
+                                 [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
+            <mini-campaign-list *ngIf="!isLoading" [campaigns]="featuredCampaigns"
+                                [categoryName]="campaignGroupName.featureCampaign"></mini-campaign-list>
         </div>
-        <div class="col-md-4">
-            <mini-campaign-list [campaigns]="fastestCampaigns" [categoryName]="campaignGroupName.fastestCampaign"></mini-campaign-list>
+        <div class="col-md-4 item-column">
+            <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
+                                 [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
+            <mini-campaign-list *ngIf="!isLoading" [campaigns]="fastestCampaigns" [categoryName]="campaignGroupName.fastestCampaign"></mini-campaign-list>
         </div>
-        <div class="col-md-4">
-            <mini-campaign-list [campaigns]="topCampaigns" [categoryName]="campaignGroupName.TopCampaign" [showMedal]="true"></mini-campaign-list>
+        <div class="col-md-4 item-column">
+            <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
+                                 [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
+            <mini-campaign-list *ngIf="!isLoading" [campaigns]="topCampaigns" [categoryName]="campaignGroupName.TopCampaign" [showMedal]="true"></mini-campaign-list>
         </div>
     </div>
     <div class="row" *ngIf="currentSiteId">
         <div class="col-md-12">
-            <latest-campaigns [campaigns]="latestCampaigns" [columns]="window.innerWidth < 768 ? 1:2 "></latest-campaigns>
+            <ngx-skeleton-loader *ngIf="isLoading" [count]="1" [appearance]="'line'"
+                                 [theme]="{'width': '100%','min-height': '378px','z-index': '1' }"></ngx-skeleton-loader>
+            <latest-campaigns [campaigns]="latestCampaigns" *ngIf="!isLoading"
+                              [columns]="window.innerWidth < 768 ? 1:2 "></latest-campaigns>
         </div>
     </div>
     <at-popup [popupConfiguration]="popupConfiguration"
