@@ -5,7 +5,7 @@ import { PagingControllerModule } from './paging-controller.module';
 import { PipesModule } from './pipes.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
-import { NotificationDetailsModalModule } from "./notification-details-modal.module";
+import { NotificationDetailsModalModule } from './notification-details-modal.module';
 
 @NgModule( {
     declarations: [NotificationsBlockComponent],

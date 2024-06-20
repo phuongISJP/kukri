@@ -106,7 +106,7 @@
                         'z-index': '1'
                     }"
             ></ngx-skeleton-loader>
-            <notifications-block *ngIf="!isLoading" [notifications]="mockNotifications"></notifications-block>
+            <notifications-block *ngIf="!isLoading" [notifications]="defaultNotifications"></notifications-block>
         </div>
     </div>
     <div class="payment-summary-wrapper tablet-flex-column mb16">
@@ -137,7 +137,7 @@
             <div class="summary-reports-content" *ngIf="summaryReports">
                 <div class="panel">
                     <div class="performance-heading d-flex justify-content-between">
-                        <span>Performance</span>
+                        <span>{{'Performance' | translate}}</span>
                         <form role="form" class="form-horizontal ng-pristine ng-valid performance-period">
                             <div class="ng-valid ng-dirty ng-valid-parse">
                                 <input daterangepicker name="dateRangePicker"

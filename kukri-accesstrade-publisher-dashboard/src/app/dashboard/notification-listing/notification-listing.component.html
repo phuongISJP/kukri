@@ -13,6 +13,7 @@
                 </div>
                 <div class="notification-description" (click)="openModal(notification)">
                     <h4>{{ notification.subject }}</h4>
+                    <span>30 minutes ago</span>
                 </div>
             </div>
         </div>
@@ -21,6 +22,6 @@
 </div>
 <ng-template #noNotification>
     <div class="panel-alert" *ngIf="!isLoading">
-        <div class="no-notification">{{ "There are no notifications available at the moment." | translate }}</div>
+        <div class="no-notification">{{ "No notifications are available at the moment." | translate }}</div>
     </div>
 </ng-template>

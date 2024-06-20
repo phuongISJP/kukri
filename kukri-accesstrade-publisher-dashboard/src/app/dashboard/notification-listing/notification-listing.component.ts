@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {
     Notification,
     NotificationDetailsModalComponent,
-    NotificationService,
+    NotificationService, notificationStyle,
     PagesService
 } from '../../shared';
 import { MatDialog } from '@angular/material/dialog';
@@ -33,7 +33,7 @@ export class NotificationListingComponent implements OnInit {
         this.notificationService.listNotifications().subscribe( {
             next: ( data ) => {
                 this.isLoading = false;
-                this.notifications = data;
+                this.notifications = data.filter( notification => !notification.style.startsWith( notificationStyle.carousel ) );
             },
             error: ( error ) => {
                 this.isLoading = false;
