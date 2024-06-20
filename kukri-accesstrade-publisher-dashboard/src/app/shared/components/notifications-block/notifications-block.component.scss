@@ -10,6 +10,7 @@
 }
 
 .notification-item {
+  padding: 16px;
   .notification-subject {
     font-size: 16px;
     font-weight: 700;
@@ -19,6 +20,7 @@
     text-overflow: ellipsis;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    padding-top: 16px;
   }
 
   .feature-image {
@@ -29,5 +31,18 @@
       height: 100%;
       object-fit: cover;
     }
+  }
+}
+
+.see-all-group {
+  padding: 8px;
+
+  a {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .material-symbols-outlined {
+    font-size: 16px;
   }
 }

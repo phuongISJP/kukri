@@ -13,11 +13,13 @@ import {
 export class NotificationsBlockComponent implements OnChanges {
     @Input() notifications: Notification[] = [];
     @Input() pageSize = 1;
+    @Input() maxPages = 3;
     totalPages = 1;
     currentPage = 1;
     itemGroups: Notification[][] = [];
     currentPageItems: Notification[] = [];
     noImagePath = 'assets/images/default-img.svg';
+    isShowSeeAll = false;
 
 
     constructor(
@@ -43,7 +45,8 @@ export class NotificationsBlockComponent implements OnChanges {
                 this.itemGroups[pageIndex].push( item );
             } );
             this.currentPageItems = this.itemGroups[0];
-            this.totalPages = this.itemGroups.length;
+            this.totalPages = this.itemGroups.length > this.maxPages ? this.maxPages : this.itemGroups.length;
+            this.isShowSeeAll = this.itemGroups.length > this.maxPages;
         }
     }
 
@@ -53,6 +56,8 @@ export class NotificationsBlockComponent implements OnChanges {
 
     openModal( notification: Notification ) {
         this.dialog.open( NotificationDetailsModalComponent, {
+            width: '100%',
+            height: '100%',
             data: notification,
         } );
     }

@@ -1,3 +1,21 @@
-<div mat-dialog-content>
-    <p>What's your favorite animal?</p>
+<div class="notification-content">
+    <div class="notification-content-header">
+        <div class="notification-content-header-title">
+            <h3>{{ "Notification Details" | translate }}</h3>
+        </div>
+        <div class="notification-content-header-close">
+            <button class="btn btn-close" (click)="close()">
+                <i class="icon-close"></i>
+            </button>
+        </div>
+    </div>
+    <div class="notification-content-body">
+        <div class="notification-content-body-image">
+            <img [src]="data.featureImage" alt="{{ data.subject }}">
+        </div>
+        <div class="notification-content-body-details">
+            <h4>{{ data.subject }}</h4>
+            <div [innerHTML]="data.description | safeHtml"></div>
+        </div>
+    </div>
 </div>

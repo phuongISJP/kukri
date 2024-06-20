@@ -19,7 +19,6 @@ import {
     NotificationComponent,
     NotificationService,
     notificationStyle,
-    notificationType,
     NumberService,
     onboardingStatus,
     OnboardingTaskProgress,

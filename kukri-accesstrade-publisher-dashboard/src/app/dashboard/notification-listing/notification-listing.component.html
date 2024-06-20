@@ -1,0 +1,9 @@
+<div class="col-md-12">
+
+</div>
+
+<ng-template #notificationItemTemplate let-notification>
+    <div class="notification-item">
+        <a href="javascript:void(0);" (click)="openModal(notification)"  class="notification-subject">{{notification.subject}}</a>
+    </div>
+</ng-template>

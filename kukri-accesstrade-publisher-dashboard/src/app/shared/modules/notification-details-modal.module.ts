@@ -3,9 +3,11 @@ import { CommonModule } from '@angular/common';
 import { PipesModule } from './pipes.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { NotificationDetailsModalComponent } from '../components';
+import { TranslateModule } from "@ngx-translate/core";
+import { RouterModule } from "@angular/router";
 
 @NgModule( {
-    imports: [CommonModule, PipesModule, MatDialogModule],
+    imports: [CommonModule, PipesModule, MatDialogModule, TranslateModule, RouterModule],
     declarations: [NotificationDetailsModalComponent],
     exports: [NotificationDetailsModalComponent]
 } )

@@ -11,7 +11,7 @@
                                        (pageChange)="onPageChange($event)"></app-paging-controller>
             </div>
         </div>
-        <div *ngIf="currentPageItems" class="list-group">
+        <div *ngIf="currentPageItems">
             <div *ngIf="currentPageItems.length == 0"
                  class="list-group-item">
                 <h4>{{ "No notifications are available at the moment." | translate }}</h4>
@@ -22,8 +22,15 @@
                     <img [src]="notification.featureImage || noImagePath"
                          alt="{{ notification.subject }}">
                 </div>
-                <a href="javascript:void(0);" (click)="openModal(notification)"  class="notification-subject pd16">April and May 2024 Update the USD amount of SG df</a>
+                <a href="javascript:void(0);" (click)="openModal(notification)"  class="notification-subject">{{notification.subject}}</a>
             </div>
+        </div>
+        <div *ngIf="isShowSeeAll" class="see-all-group">
+            <a href="javascript:;" class="d-flex justify-content-end align-items-center"
+               [routerLink]="['/dashboard/notifications']" target="_blank">
+                {{ "See all" | translate }}
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
         </div>
     </div>
 </div>
