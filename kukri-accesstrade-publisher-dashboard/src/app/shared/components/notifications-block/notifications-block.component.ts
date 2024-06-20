@@ -20,6 +20,7 @@ export class NotificationsBlockComponent implements OnChanges {
     currentPageItems: Notification[] = [];
     noImagePath = 'assets/images/default-img.svg';
     isShowSeeAll = false;
+    isMobile = window.innerWidth < 768;
 
 
     constructor(
@@ -54,11 +55,20 @@ export class NotificationsBlockComponent implements OnChanges {
         this.currentPageItems = this.itemGroups[$event];
     }
 
-    openModal( notification: Notification ) {
-        this.dialog.open( NotificationDetailsModalComponent, {
-            width: '100%',
-            height: '100%',
+    openModal(notification: Notification) {
+        const isMobile = window.innerWidth < 768;
+        const modalConfig = {
             data: notification,
-        } );
+            width: '50%',
+            maxHeight: '60%',
+            ...(isMobile && {
+                width: '100%',
+                height: '100%',
+                maxWidth: '100%',
+                maxHeight: '100%',
+                borderRadius: 0,
+            })
+        };
+        this.dialog.open(NotificationDetailsModalComponent, modalConfig);
     }
 }

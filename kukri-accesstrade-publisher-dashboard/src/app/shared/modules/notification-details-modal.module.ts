@@ -5,9 +5,10 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { NotificationDetailsModalComponent } from '../components';
 import { TranslateModule } from "@ngx-translate/core";
 import { RouterModule } from "@angular/router";
+import { MatTabsModule } from "@angular/material/tabs";
 
 @NgModule( {
-    imports: [CommonModule, PipesModule, MatDialogModule, TranslateModule, RouterModule],
+    imports: [CommonModule, PipesModule, MatDialogModule, TranslateModule, RouterModule, MatTabsModule],
     declarations: [NotificationDetailsModalComponent],
     exports: [NotificationDetailsModalComponent]
 } )

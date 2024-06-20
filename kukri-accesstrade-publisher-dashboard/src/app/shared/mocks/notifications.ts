@@ -1,7 +1,7 @@
 export const notifications = [
     {
         id: 4461,
-        subject: 'promote',
+        subject: 'Shopee SG 15th Great Mid Month Sale. 50% Off Daily Dining Deals. 15-Day Free Returns, No Questions Asked*',
         description: 'Carousel & popup only once \r\nพิเศษ! ชวนคนมาสมัคร LAZADA รับ 30 บาททันทีเมื่อทำยอดขายเเรกได้\r\n<br>\r\n<br>\r\n<div align="left">\r\n<img  src="https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.in.th/68264bdb65b97eeae6788aa3348e553c/366802_2560x1280_20210905181353419.jpg"></img>\r\n</a>\r\n</div>\r\n<br>\r\nสามารถดูรายละเอียดเพิ่มเติมได้ที่ \r\n<a href="https://publisher.accesstrade.in.th/#/dashboard/sites/campaigns/available/660/ACCESSTRADE%20Thailand%20publisher%20referral%20campaign">คลิกที่นี่</a>',
         type: 'INFORMATION',
         style: 'DEFAULT',
