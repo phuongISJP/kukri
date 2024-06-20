@@ -1,22 +1,11 @@
-import {
-    AfterViewChecked,
-    AfterViewInit,
-    Component,
-    ElementRef,
-    HostListener,
-    Inject,
-    ViewChild
-} from '@angular/core';
-import { LocalStorageService, NotificationService } from '../../services';
+import { AfterViewInit, Component, ElementRef, Inject, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material';
 import { Notification } from '../../models';
-import { MatDialog } from '@angular/material/dialog';
 
 @Component( {
     selector: "notification-details-modal",
     templateUrl: 'notification-details-modal.component.html',
     styleUrls: ['./notification-details-modal.component.scss'],
-    providers: [NotificationService, LocalStorageService]
 } )
 
 export class NotificationDetailsModalComponent implements AfterViewInit {
@@ -26,7 +15,6 @@ export class NotificationDetailsModalComponent implements AfterViewInit {
 
     constructor(
         @Inject( MAT_DIALOG_DATA ) public data: Notification,
-        private dialog: MatDialog
     ) {
     }
 

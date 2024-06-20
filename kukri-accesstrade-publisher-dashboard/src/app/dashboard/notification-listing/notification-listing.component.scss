@@ -1,0 +1,79 @@
+.panel-alert {
+  background-color: #f5f0c7;
+  margin-top: 16px;
+  min-height: 36px;
+  border-radius: 4px;
+
+  .no-notification {
+    margin: 0 22px;
+    padding: 7px 0;
+    justify-content: space-between;
+    display: flex;
+  }
+}
+
+.separator {
+  padding: 0 16px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-direction: column;
+
+  .first-line {
+    border: none !important;
+  }
+
+  .dot {
+    .connect-line {
+      display: flex;
+      width: 10px;
+      height: 10px;
+      aspect-ratio: 1/1;
+      border-radius: 10px;
+      background-color: var(--at-primary);
+      z-index: 999;
+      padding: 0;
+    }
+  }
+
+  .line {
+    width: 1px;
+    border: 1px solid #CACACA;
+
+    &.start-line {
+      height: 34%;
+    }
+
+    &.end-line {
+      height: 67%;
+    }
+  }
+}
+
+.notification-content {
+  max-width: 60%;
+  @media screen and (max-width: 767px) {
+    max-width: 100%;
+  }
+
+  .notification-icon {
+    span {
+      font-size: 18px!important;
+      font-weight: 400;
+    }
+  }
+
+  .notification-description {
+    cursor: pointer;
+    h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

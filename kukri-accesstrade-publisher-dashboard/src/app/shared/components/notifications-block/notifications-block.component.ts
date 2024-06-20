@@ -4,6 +4,7 @@ import { MatDialog } from "@angular/material/dialog";
 import {
     NotificationDetailsModalComponent
 } from '../notification-details-modal/notification-details-modal.component';
+import { NotificationService } from "../../services";
 
 @Component( {
     selector: 'notifications-block',
@@ -24,6 +25,7 @@ export class NotificationsBlockComponent implements OnChanges {
 
 
     constructor(
+        private notificationService: NotificationService,
         private dialog: MatDialog,
     ) {
     }

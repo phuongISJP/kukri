@@ -40,7 +40,6 @@ import { TutorialContainingPageBaseComponent } from '../tutorial-containing-page
 import { MatDialog } from '@angular/material/dialog';
 import { map, switchMap } from 'rxjs/operators';
 import { Router } from '@angular/router';
-import { notifications as mockNotifications } from "../../shared/mocks/notifications";
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';
@@ -135,8 +134,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     protected readonly window = window;
     protected readonly campaignGroupName = campaignGroupName;
 
-    protected readonly mockNotifications = mockNotifications;
-
     ngOnInit() {
         this.isFailed = false;
         this.isLoading = true;
@@ -159,7 +156,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
                 this.campaignService.listTopCampaigns( this.currentSiteId )
             ]
         ).flatMap( data => {
-            this.notifications = mockNotifications;
+            this.notifications = data[0];
             if ( this.notifications.length > 0 ) {
                 this.activeNotificationId = this.notifications[0].id;
             }

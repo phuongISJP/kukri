@@ -1,5 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { NotificationService, PagesService } from '../../shared';
+import {
+    Notification,
+    NotificationDetailsModalComponent,
+    NotificationService,
+    PagesService
+} from '../../shared';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component( {
     selector: 'app-notifications-listing',
@@ -12,7 +18,8 @@ export class NotificationListingComponent implements OnInit {
 
     constructor(
         private pagesService: PagesService,
-        private notificationService: NotificationService
+        private notificationService: NotificationService,
+        private dialog: MatDialog,
     ) {
         this.pagesService.pageTitle.next( 'Notifications' );
     }
@@ -26,12 +33,28 @@ export class NotificationListingComponent implements OnInit {
         this.notificationService.listNotifications().subscribe( {
             next: ( data ) => {
                 this.isLoading = false;
-                console.log( data );
+                this.notifications = data;
             },
             error: ( error ) => {
                 this.isLoading = false;
-                console.log( error );
             }
         } );
+    }
+
+    openModal(notification: Notification) {
+        const isMobile = window.innerWidth < 768;
+        const modalConfig = {
+            data: notification,
+            width: '50%',
+            maxHeight: '60%',
+            ...(isMobile && {
+                width: '100%',
+                height: '100%',
+                maxWidth: '100%',
+                maxHeight: '100%',
+                borderRadius: 0,
+            })
+        };
+        this.dialog.open(NotificationDetailsModalComponent, modalConfig);
     }
 }

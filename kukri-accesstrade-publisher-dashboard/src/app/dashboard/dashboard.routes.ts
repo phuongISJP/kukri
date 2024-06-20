@@ -29,7 +29,7 @@ export const DashboardRoutes: Route[] = [
             ...WelcomeMessagesRoutes,
             ...QuickQuestionsRoutes,
             ...ReferralRoutes,
-            ...NotificationListingRoutes
+            ...NotificationListingRoutes,
         ],
         canActivate: [GuardService]
     }

@@ -1,9 +1,26 @@
-<div class="col-md-12">
-
+<div class="col-md-12 mt55 pdt16">
+    <ng-container *ngIf="notifications.length > 0; else noNotification">
+        <div class="notification-item d-flex"
+             *ngFor="let notification of notifications, index as idx">
+            <div class="separator">
+                <div class="line start-line" [class.first-line]="idx==0"></div>
+                <div class="dot" *ngIf="notifications.length > 1"><span class="connect-line"></span></div>
+                <div class="line end-line" *ngIf="idx!==notifications.length - 1"></div>
+            </div>
+            <div class="panel notification-content d-flex pd16 mb16 gap10 align-items-start">
+                <div class="notification-icon">
+                    <span class="material-symbols-outlined">notifications</span>
+                </div>
+                <div class="notification-description" (click)="openModal(notification)">
+                    <h4>{{ notification.subject }}</h4>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+    <loader [isLoaderVisible]="isLoading"></loader>
 </div>
-
-<ng-template #notificationItemTemplate let-notification>
-    <div class="notification-item">
-        <a href="javascript:void(0);" (click)="openModal(notification)"  class="notification-subject">{{notification.subject}}</a>
+<ng-template #noNotification>
+    <div class="panel-alert" *ngIf="!isLoading">
+        <div class="no-notification">{{ "There are no notifications available at the moment." | translate }}</div>
     </div>
 </ng-template>
