@@ -133,6 +133,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     topCampaigns: Campaign[] = [];
     protected readonly window = window;
     protected readonly campaignGroupName = campaignGroupName;
+    isLoadingReport = false;
 
     ngOnInit() {
         this.isFailed = false;
@@ -303,14 +304,14 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
   }
 
   showReport() {
-      this.isLoading = true;
+      this.isLoadingReport = true;
       this.reportService.getSummaryReport( this.conditions, this.zoneId ).subscribe((summaryReports: SummaryReports) => {
           this.summaryReports = summaryReports;
-          this.isLoading = false;
+          this.isLoadingReport = false;
         },
         error => {
           this.isFailed = true;
-          this.isLoading = false;
+          this.isLoadingReport = false;
         });
   }
 

@@ -258,6 +258,7 @@
     <at-popup [popupConfiguration]="publisherOnboardingPopupConfiguration"
               (confirmPopup)="confirmSkippingOfOnboardingGuide($event)"
               [isVisible]="isShowPublisherOnboardingPopup"></at-popup>
+    <loader [isLoaderVisible]="isLoading"></loader>
     <alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
            messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
     <alert [alertClassName]="'alert-danger alert-center-top'"
