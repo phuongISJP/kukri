@@ -1,4 +1,4 @@
-<div class="panel mb20">
+<div class="panel mb20" *ngIf="campaignsPages.length > 0">
     <div class="heading-group d-flex justify-content-between">
         <div class="title-heading">
             <p>{{ "New campaigns" | translate }}</p>
@@ -10,11 +10,7 @@
         </div>
     </div>
     <div class="panel-body">
-        <div *ngIf="campaignsPages.length > 0" class="list-group row campaign-columns">
-            <div *ngIf="campaignsPages.length == 0"
-                 class="list-group-item">
-                <h4>{{ "There are no new campaigns available at the moment." | translate }}</h4>
-            </div>
+        <div class="list-group row campaign-columns">
             <div *ngFor="let campaigns of currentPageItems" class="col-md-6">
                 <div class="campaign-card"
                      *ngFor="let campaign of campaigns, index as idx">
