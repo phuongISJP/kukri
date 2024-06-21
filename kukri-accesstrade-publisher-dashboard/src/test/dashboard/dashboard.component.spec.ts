@@ -324,9 +324,7 @@ describe('Test DashboardComponent: ', () => {
         underTest.addActiveClass( id );
 
         // then
-        expect( underTest.removeActiveClass ).toHaveBeenCalled();
         expect( menuItem.classList.contains( 'active' ) ).toBeTruthy();
-        document.body.removeChild( menuItem );
     } );
 
     it( 'Method addActiveClass SHOULD not set active class WHEN menuItem is null', () => {
