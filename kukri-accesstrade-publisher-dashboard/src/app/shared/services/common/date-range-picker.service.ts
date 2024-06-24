@@ -1,4 +1,3 @@
-import { minutesIncrement } from './../../constants/ai-optimizer/ai-optimizer';
 import { Injectable } from '@angular/core';
 import {
     reportMinDate,
@@ -44,6 +43,35 @@ export class DateRangePickerService {
                 },
                 alwaysShowCalendars: alwaysShowCalendars,
                 showCustomRangeLabel: showCustomRangeLabel,
+                linkedCalendars: false,
+            },
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
+        };
+    }
+
+    generateOptionsTopPage( startDate: string, endDate: string, alwaysShowCalendars = false, showCustomRangeLabel = true, opens = 'center' ): any {
+        const ranges = this.getDateRanges();
+
+        return {
+            options: {
+                autoApply: true,
+                startDate: this.momentService.getMomentDate( startDate ),
+                endDate: this.momentService.getMomentDate( endDate ),
+                minDate: this.momentService.getMomentDate( reportMinDate ),
+                maxDate: this.momentService.getMomentOfAfterMonths( maximumNumberOfFutureMonths ),
+                dateLimit: {
+                    days: dailyReportMaxDays
+                },
+                ranges,
+                opens,
+                buttonClasses: ['btn'],
+                format: this.momentService.defaultDateFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.longDateFormat
+                },
+                alwaysShowCalendars,
+                showCustomRangeLabel,
                 linkedCalendars: false,
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
