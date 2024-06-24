@@ -17,6 +17,8 @@ import { defaultPopupOptions } from '../../constants/popup';
 export class CampaignService {
     countCampaignSummary: BehaviorSubject<CampaignCount> = new BehaviorSubject<CampaignCount>(new CampaignCount());
     countCampaignSummary$: Observable<CampaignCount> = this.countCampaignSummary.asObservable();
+    latestCampaigns: BehaviorSubject<Campaign[]> = new BehaviorSubject<Campaign[]>([]);
+    latestCampaigns$: Observable<Campaign[]> = this.latestCampaigns.asObservable();
     private applicationConfirmationPopupConfiguration: PopupConfiguration = new PopupConfiguration();
 
     readonly separator = '?';

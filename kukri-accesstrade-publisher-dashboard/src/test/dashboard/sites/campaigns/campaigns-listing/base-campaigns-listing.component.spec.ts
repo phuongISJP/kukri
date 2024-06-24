@@ -1,10 +1,10 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
-import { Observable, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import {
     BaseCampaignsListingComponent,
-    Campaign,
+    Campaign, CampaignCount,
     CampaignService,
     CreativeService,
     Item,
@@ -15,7 +15,13 @@ import {
 } from 'src/app';
 
 class MockCampaignService {
+    latestCampaigns: BehaviorSubject<any> = new BehaviorSubject<any>( [] );
+    latestCampaigns$ = this.latestCampaigns.asObservable();
     applyCampaignsAndGetResponseStatus( siteId: number, campaignIds: number[] ): Observable<number> {
+        return null;
+    }
+
+    countCampaignSummaries( siteId: number, campaignType: string ): Observable<any> {
         return null;
     }
 }
@@ -107,6 +113,7 @@ describe('BaseCampaignsListingComponent', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
         spyOn( underTest, 'loadCampaigns' ).and.stub();
         spyOn( underTest, 'countCampaignSummary' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -124,10 +131,62 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.countSelectedCampaign ).toBe( 0 );
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.countCampaignSummary ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+    });
+
+    it('Method getLatestCampaign SHOULD set correct latest campaigns list WHEN called', () => {
+        // given
+        const campaign1: Campaign = new Campaign(1, 'Campaign 1');
+        const campaign2: Campaign = new Campaign(2, 'Campaign 2');
+        const campaigns: Campaign[] = [campaign1, campaign2];
+        mockCampaignService.latestCampaigns$ = of(campaigns);
+
+        // when
+        underTest.getLatestCampaigns();
+
+        // then
+        expect(underTest.latestCampaigns).toEqual(campaigns)
+    });
+
+    it('Method setLatestCampaigns SHOULD set isLatest correctly for each campaign WHEN called', () => {
+        // given
+        const campaign1: Campaign = new Campaign(1, 'Campaign 1');
+        const campaign2: Campaign = new Campaign(2, 'Campaign 2');
+        const campaign3: Campaign = new Campaign(3, 'Campaign 3');
+        const campaigns: Campaign[] = [campaign1, campaign2, campaign3];
+        underTest.latestCampaigns = [campaign1, campaign3];
+
+        // when
+        underTest.setLatestCampaigns(campaigns);
+
+        // then
+        expect(campaign1.isLatest).toBeTruthy();
+        expect(campaign2.isLatest).toBeFalsy();
+        expect(campaign3.isLatest).toBeTruthy();
     });
 
     it( 'Method countCampaignSummary SHOULD set correct values WHEN no error occur', () => {
-        
+        // given
+        const campaignCount: CampaignCount = new CampaignCount(
+            5
+        );
+        underTest.campaignType = 'featuredCampaignCount';
+        spyOn(mockCampaignService, 'countCampaignSummaries').and.returnValue(of(campaignCount));
+        underTest.totalCampaignCount = campaignCount[underTest.campaignType];
+        // when
+        underTest.countCampaignSummary();
+
+        // then
+        expect(underTest.totalCampaignCount).toEqual(5);
+        expect(underTest.isCampaignNotExist).toEqual(false);
+        expect(mockCampaignService.countCampaignSummaries).toHaveBeenCalledWith(
+            underTest.siteId,
+            underTest.keyword,
+            underTest.selectedCampaignCategories,
+            underTest.selectedCampaignTypes,
+            underTest.selectedCampaignApplications,
+            underTest.selectedCountries
+        );
     });
 
     it( 'Method countSelectedCheckBox SHOULD set correct values WHEN displayCheckbox is true', () => {

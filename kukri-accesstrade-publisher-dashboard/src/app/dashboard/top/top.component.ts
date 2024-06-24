@@ -1,6 +1,6 @@
-import {Component} from '@angular/core';
-import {Observable} from 'rxjs';
-import {forkJoin} from 'rxjs/observable/forkJoin';
+import { Component } from '@angular/core';
+import { Observable } from 'rxjs';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     Campaign,
@@ -28,17 +28,18 @@ import {
     ResponseStatusCodes,
     Site,
     SiteService,
-    siteStatus, StepStatus,
+    siteStatus,
+    StepStatus,
     SummaryReportConditions,
     summaryReportDecimalFormat,
     summaryReportPercentageFormat,
     SummaryReports,
     supportPage
 } from "../../shared";
-import {TutorialContainingPageBaseComponent} from "../tutorial-containing-page-base";
-import {MatDialog} from '@angular/material/dialog';
-import {map, switchMap} from 'rxjs/operators';
-import {Router} from "@angular/router";
+import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base";
+import { MatDialog } from '@angular/material/dialog';
+import { map, switchMap } from 'rxjs/operators';
+import { Router } from "@angular/router";
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -46,10 +47,10 @@ const progressForEachTask: number = 25;
 
 declare let $: any;
 
-@Component({
-  templateUrl: 'top.component.html',
-  styleUrls: ['top.component.scss']
-})
+@Component( {
+    templateUrl: 'top.component.html',
+    styleUrls: ['top.component.scss']
+} )
 
 export class TopComponent extends TutorialContainingPageBaseComponent {
   isLoading: boolean;
@@ -104,6 +105,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   shouldShowStep3Button: boolean = false;
   shouldShowStep4Button: boolean = false;
   buttonText = 'Try Now';
+  publisherCountryCode: string;
 
 
   constructor(
@@ -134,8 +136,11 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.checkSite();
         this.endApplyCampaignTutorial();
-        forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
-            this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
+        this.getLatestCampaigns();
+        this.getPublisherCountryCode();
+        forkJoin( [this.notificationService.listNotifications(),
+            this.campaignService.getPromotedCampaigns(),
+            this.countryService.getZoneId(), this.checkAccount()]
         ).flatMap( data => {
             this.notifications = data[0];
             if ( this.notifications.length > 0 ) {
@@ -159,9 +164,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                 }
             }
 
-            this.latestCampaigns = data[1];
-            this.promotedCampaigns = data[2];
-            this.zoneId = data[3].toString();
+            this.promotedCampaigns = data[1];
+            this.zoneId = data[2].toString();
             return this.reportService.getSummaryReport( this.conditions, this.zoneId );
         } ).subscribe( ( summaryReports: SummaryReports ) => {
             this.summaryReports = summaryReports;
@@ -173,6 +177,22 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
         this.setCurrency();
         this.getEmailCountryCode();
+    }
+
+    getLatestCampaigns() {
+        this.campaignService.latestCampaigns$.subscribe(
+            ( latestCampaigns: Campaign[] ) => {
+                this.latestCampaigns = latestCampaigns;
+            }
+        );
+    }
+
+    getPublisherCountryCode() {
+        this.countryService.publisherCountryCode$.subscribe(
+            ( countryCode: string ) => {
+                this.publisherCountryCode = countryCode;
+            }
+        );
     }
 
   initConditions() {
@@ -484,15 +504,14 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   getEmailCountryCode() {
       this.isLoading = true;
-      forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
-          next: ([countryCode, email] ) => {
-              this.emailCountryCode = new EmailCountryCode(email, countryCode);
-              this.isLoading = false;
-          },
+      this.publisherAccountService.getEmail().subscribe( {
+          next: ( email ) => {
+              this.emailCountryCode = new EmailCountryCode( email, this.publisherCountryCode );
+              this.isLoading = false;},
           error: () => {
               this.isLoading = false;
-          },
-      })
+          }
+      } );
   }
 
     checkTaskProgress() {
