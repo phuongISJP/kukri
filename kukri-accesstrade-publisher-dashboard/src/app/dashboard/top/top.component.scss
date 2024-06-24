@@ -110,14 +110,19 @@
 
 .performance-heading {
   padding: 16px 16px 0;
+  flex-wrap: wrap;
 
   span {
     font-size: 20px;
     font-weight: 700;
   }
 
-  form {
-    min-width: 30%;
+  .top-page-date-range-picker {
+    min-width: 240px;
+    @media screen and (max-width: 768px) {
+      margin-top: 8px;
+      width: 100%;
+    }
 
     input {
       font-size: 14px;

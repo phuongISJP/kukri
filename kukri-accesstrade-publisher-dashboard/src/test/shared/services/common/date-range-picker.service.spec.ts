@@ -1,5 +1,8 @@
 import {TestBed, inject} from '@angular/core/testing';
-import {DateRangePickerService, MomentService} from '../../../../app';
+import {
+    DateRangePickerService,
+    MomentService, reportMinDate,
+} from '../../../../app';
 import * as moment from 'moment';
 
 describe('DateRangePickerService Test', () => {
@@ -29,7 +32,7 @@ describe('DateRangePickerService Test', () => {
         const periodFrom = 30;
         const periodTo = 1;
 
-        spyOn(momentService, 'getMoment').and.callFake(function () {
+        spyOn(momentService, 'getMoment').and.callFake(() => {
             return moment(today);
         });
 
@@ -112,7 +115,7 @@ describe('DateRangePickerService Test', () => {
         // given
         const startDate = '2018-01-01';
         const today = '2018-03-01';
-        spyOn(momentService, 'getMomentDate').and.callFake(date => {
+        spyOn(momentService, 'getMomentDate').and.callFake(( date: moment.MomentInput) => {
             return moment(date);
         });
         spyOn(momentService, 'getMoment').and.callFake(() => {
@@ -143,4 +146,56 @@ describe('DateRangePickerService Test', () => {
         expect(actual['Last Month'][0].format()).toBe(moment('2018-02-01').format());
         expect(actual['Last Month'][1].format()).toBe(moment('2018-02-28T23:59:59').format());
     });
+
+    it('Method generateOptionsTopPage SHOULD return correct options WHEN called', () => {
+        // given
+        const startDate = '2018-01-01';
+        const endDate = '2018-01-31';
+        const alwaysShowCalendars = false;
+        const showCustomRangeLabel = true;
+        const opens = 'center';
+        const momentDateToday = momentService.getMoment();
+        const ranges = {
+            "Today": [momentDateToday, momentDateToday],
+            "Yesterday": [momentService.getMomentDateDaysBefore(1), momentService.getMomentDateDaysBefore(1)],
+            "Last 7 Days": [momentService.getMomentDateDaysBefore(6), momentDateToday],
+            "Last 14 Days": [momentService.getMomentDateDaysBefore(13), momentDateToday],
+            "Last 30 Days": [momentService.getMomentDateDaysBefore(29), momentDateToday],
+            "This Week": [momentService.getMomentStartDateOfThisWeek(), momentService.getMomentEndDateOfThisWeek()],
+            "Last Week": [momentService.getMomentStartDateOfLatestWeeks(1), momentService.getMomentEndDateOfLatestWeeks(1)],
+            "This Month": [momentService.getMomentStartDateOfThisMonth(), momentService.getMomentEndDateOfThisMonth()],
+            "Last Month": [momentService.getMomentStartDateOfLatestMonths(1), momentService.getMomentEndDateOfLatestMonths(1)],
+        };
+        spyOn(underTest, 'getDateRanges').and.returnValue(ranges);
+        spyOn(momentService, 'getMomentDate').and.callFake(date => {
+            return moment(date);
+        });
+        spyOn(momentService, 'getMomentOfAfterMonths').and.returnValue(moment(endDate));
+        spyOn(momentService, 'generateDateRange').and.returnValue('Jan 01, 2018 ~ Jan 31, 2018');
+
+        // when
+        const actual = underTest.generateOptionsTopPage(startDate, endDate, alwaysShowCalendars, showCustomRangeLabel, opens);
+
+        // then
+        expect(actual).not.toBeNull();
+        const actualOptions = actual.options;
+        expect(actualOptions).not.toBeNull();
+        expect(actualOptions.autoApply).toBe(true);
+        expect(actualOptions.startDate.format()).toBe(moment(startDate).format());
+        expect(actualOptions.endDate.format()).toBe(moment(endDate).format());
+        expect(actualOptions.minDate.format()).toBe(moment(reportMinDate).format());
+        expect(actualOptions.maxDate.format()).toBe(moment(endDate).format());
+        expect(actualOptions.dateLimit.days).toBe(180);
+        expect(actualOptions.ranges).toEqual(ranges);
+        expect(actualOptions.opens).toBe(opens);
+        expect(actualOptions.buttonClasses).toEqual(['btn']);
+        expect(actualOptions.format).toBe(momentService.defaultDateFormat);
+        expect(actualOptions.separator).toBe(momentService.dateRangeSeparator);
+        expect(actualOptions.locale.format).toBe(momentService.longDateFormat);
+        expect(actualOptions.alwaysShowCalendars).toBe(alwaysShowCalendars);
+        expect(actualOptions.showCustomRangeLabel).toBe(showCustomRangeLabel);
+        expect(actualOptions.linkedCalendars).toBe(false);
+        expect(actual.range).toBe('Jan 01, 2018 ~ Jan 31, 2018');
+    });
+
 });

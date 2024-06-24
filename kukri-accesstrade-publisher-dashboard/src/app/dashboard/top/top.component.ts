@@ -217,9 +217,11 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
       }
   }
 
-  initDateRangePicker( fromDate: string, toDate: string ) {
-      this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false, false );
-  }
+    initDateRangePicker( fromDate: string, toDate: string ) {
+        const isMobile: boolean = window.innerWidth < 768;
+        this.dateRangePicker = this.dateRangePickerService.generateOptionsTopPage(
+            fromDate, toDate, isMobile, false, isMobile ? 'center' : 'left' );
+    }
 
   onDateRangeSelected( momentRange: any, showReport: boolean = true ) {
       this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
