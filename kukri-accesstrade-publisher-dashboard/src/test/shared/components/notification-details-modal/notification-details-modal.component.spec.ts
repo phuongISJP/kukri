@@ -12,12 +12,12 @@ describe( 'NotificationDetailsModalComponent  Test: ', () => {
         underTest = new NotificationDetailsModalComponent( mockNotification );
     } );
 
-    it( 'Method ngAfterViewInit SHOULD set notification value WHEN called', () => {
+    it( 'Method ngAfterViewChecked SHOULD set notification value WHEN called', () => {
         // given
         spyOn( underTest, 'calculateHeight' ).and.stub();
 
         // when
-        underTest.ngAfterViewInit();
+        underTest.ngAfterViewChecked();
 
         // then
         expect( underTest.calculateHeight ).toHaveBeenCalled();

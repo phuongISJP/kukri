@@ -68,11 +68,13 @@ describe( 'NotificationListingComponent Test', () => {
                 id: 1,
                 subject: 'subject',
                 description: 'description',
+                style: 'DEFAULT',
             },
             {
                 id: 2,
                 subject: 'subject',
                 description: 'description',
+                style: 'DEFAULT',
             }
         ] as Notification[];
         spyOn( mockNotificationService, 'listNotifications' ).and.returnValue( Observable.of( mockNotifications ) );
@@ -82,7 +84,7 @@ describe( 'NotificationListingComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.notifications ).toEqual( mockNotifications );
+        expect( underTest.notifications).toEqual( mockNotifications );
     } );
 
     it( 'Method getNotifications SHOULD not set notifications WHEN error occurred', () => {

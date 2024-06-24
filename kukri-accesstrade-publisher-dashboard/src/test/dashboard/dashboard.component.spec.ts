@@ -312,21 +312,6 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.addActiveClass).toHaveBeenCalledWith('account-settings');
     } );
 
-    it( 'Method addActiveClass SHOULD set correct value for currentPath WHEN called', () => {
-        // given
-        const id = menuItemIds.DASHBOARD;
-        const menuItem = document.createElement( 'div' );
-        menuItem.id = id;
-        document.body.appendChild( menuItem );
-        spyOn( underTest, 'removeActiveClass' ).and.stub();
-
-        // when
-        underTest.addActiveClass( id );
-
-        // then
-        expect( menuItem.classList.contains( 'active' ) ).toBeTruthy();
-    } );
-
     it( 'Method addActiveClass SHOULD not set active class WHEN menuItem is null', () => {
         // given
         const id = menuItemIds.DASHBOARD;

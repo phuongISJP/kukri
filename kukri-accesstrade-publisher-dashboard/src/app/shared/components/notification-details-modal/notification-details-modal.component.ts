@@ -1,4 +1,10 @@
-import { AfterViewInit, Component, ElementRef, Inject, ViewChild } from '@angular/core';
+import {
+    AfterViewChecked,
+    Component,
+    ElementRef,
+    Inject,
+    ViewChild
+} from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material';
 import { Notification } from '../../models';
 
@@ -8,7 +14,7 @@ import { Notification } from '../../models';
     styleUrls: ['./notification-details-modal.component.scss'],
 } )
 
-export class NotificationDetailsModalComponent implements AfterViewInit {
+export class NotificationDetailsModalComponent implements AfterViewChecked {
     @ViewChild( 'wrapper', { static: true } ) wrapper: ElementRef;
     @ViewChild( 'header', { static: true } ) header: ElementRef;
     @ViewChild( 'detail', { static: true } ) detail: ElementRef;
@@ -18,7 +24,7 @@ export class NotificationDetailsModalComponent implements AfterViewInit {
     ) {
     }
 
-    ngAfterViewInit() {
+    ngAfterViewChecked() {
         this.calculateHeight();
     }
 
@@ -32,5 +38,6 @@ export class NotificationDetailsModalComponent implements AfterViewInit {
                 detailElement.style.height = `${contentHeight}px`;
             }
         }
+
     }
 }
