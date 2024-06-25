@@ -1,12 +1,16 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { Observable } from 'rxjs/Observable';
-import { ProductFeedTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/product-feed-tab';
-import { Campaign, ProductFeed } from 'src/app/shared/models';
-import { CreativeService, SiteService } from 'src/app/shared/services';
-import { Assert } from 'src/test/assert';
+import {inject, TestBed} from '@angular/core/testing';
+import {Observable} from 'rxjs/Observable';
+import {
+    ProductFeedTabComponent
+} from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/product-feed-tab';
+import {Campaign, ProductFeed} from 'src/app/shared/models';
+import {CreativeService, SiteService} from 'src/app/shared/services';
 
 class MockCreativeService {
     getProductFeedUrl( siteId: number, campaignId: number ): Observable<ProductFeed> {
+        return null;
+    }
+    getProductFeeds( siteId: number, campaignId: number ): Observable<ProductFeed> {
         return null;
     }
 }
@@ -47,7 +51,7 @@ describe( 'ProductFeedTabComponent Test', () => {
         // given
         underTest.campaign = new Campaign( campaignId, '' );
         const error: Error = new Error();
-        spyOn( mockCreativeService, 'getProductFeedUrl' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockCreativeService, 'getProductFeeds' ).and.returnValue( Observable.throw( error ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
 
         // when
@@ -55,26 +59,23 @@ describe( 'ProductFeedTabComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( mockCreativeService.getProductFeedUrl ).toHaveBeenCalledWith( siteId, campaignId );
+        expect( mockCreativeService.getProductFeeds ).toHaveBeenCalledWith( mockSiteService.getCurrentSiteId(), campaignId );
     } );
 
     it('Method ngOnInit SHOULD set correct data WHEN api call is success', () => {
         // given
-        const productFeed: ProductFeed = new ProductFeed();
-        const productFeedUrl: string = 'product feed url';
-        productFeed.baseUrl = productFeedUrl;
+        const productFeeds: ProductFeed[] = [new ProductFeed(), new ProductFeed()];
         underTest.campaign = new Campaign( campaignId, '' );
-
-        spyOn( mockCreativeService, 'getProductFeedUrl' ).and.returnValue( Observable.of( productFeed ) );
+        spyOn( mockCreativeService, 'getProductFeeds' ).and.returnValue( Observable.of( productFeeds ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.productFeedUrl ).toBe( productFeedUrl );
+        expect( underTest.productFeeds ).toBe( productFeeds );
         expect( underTest.isLoading ).toBeFalsy();
-        expect( mockCreativeService.getProductFeedUrl ).toHaveBeenCalledWith( siteId, campaignId );
+        expect( mockCreativeService.getProductFeeds ).toHaveBeenCalledWith( mockSiteService.getCurrentSiteId(), campaignId );
     } );
 
     it('Method onCopyLink SHOULD set correct data WHEN given true', () => {
