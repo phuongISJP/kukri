@@ -1,0 +1,10 @@
+.table>tbody>tr>td{
+    border-top: none!important;
+}
+.table > thead > tr > th{
+ border-bottom: 1px solid #C4C4C4;
+}
+
+::ng-deep .ui-select-bootstrap .ui-select-toggle {
+    height: 38px;
+}
