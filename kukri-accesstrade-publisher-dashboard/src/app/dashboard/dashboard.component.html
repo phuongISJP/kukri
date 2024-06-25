@@ -72,7 +72,7 @@
                               [message]="'Tap CAMPAIGNS'"
                               [direction]="'top'">
             </tutorial-tooltip>
-            <a [id]="menuItemIds.CAMPAIGNS"  routerLink="/dashboard/sites/campaigns/listing/recommended" class="parent-link" data-toggle="dropdown"
+            <a id="campaigns" routerLink="/dashboard/sites/campaigns/listing/recommended" class="parent-link"
                [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])"
                (click)="nextStepTutorial({})" >
               <span class="material-symbols-outlined">campaign</span>

@@ -1,6 +1,6 @@
 <div  [class.over-hidden-x-wrapper-tutorial]="needReCentralAffiliatedTab()">
     <app-campaigns-search #search [tab]="selectedTabName.toLowerCase()" [campaignSearchCondition]="campaignSearchCondition" (isExpanded)="activeCampaignSearch($event)" (allSelector)="updateAllSelector($event)"></app-campaigns-search>
-    <div class="mt10">
+    <div class="campaign-tab-head mt10">
         <div class="panel remove-border-radius-bottom"  [ngClass]="{'scroll-tabs-to-top': navIsFixed}" #tabMessage *ngIf="!isLoading && !isNotExistingCampaign()">
             <ul class="campaign-tab smooth-scroll" [class.slide-affiliated-tab-to-center-mobile]="needReCentralAffiliatedTab()" ngClass="{{getRightClassBaseOnLocale()}}"  appScrollTab>
 
