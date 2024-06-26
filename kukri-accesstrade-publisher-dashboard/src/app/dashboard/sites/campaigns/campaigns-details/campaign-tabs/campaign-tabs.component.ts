@@ -34,7 +34,6 @@ export class CampaignTabsComponent {
     }
 
     ngOnInit() {
-        this.isLoading = true;
         this.creativeService.listCreativeAvailabilities( this.siteService.getCurrentSiteId(), this.campaign.id )
             .subscribe(( campaign: Campaign ) => {
                 this.isCustomCreativeAvailable = campaign.customCreativesAvailable;
