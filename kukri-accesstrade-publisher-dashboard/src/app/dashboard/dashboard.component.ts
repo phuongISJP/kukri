@@ -91,6 +91,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     isShowPayment = false;
     menuItemIds = menuItemIds;
     pageTitle: string;
+    isMobile: boolean = false;
     pathToClassMap = {
         [menuItemPath.CAMPAIGN_LIST_PATH]: menuItemIds.CAMPAIGNS,
         [menuItemPath.VOUCHERS_PATH]: menuItemIds.VOUCHERS,
@@ -115,6 +116,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     };
 
     ngOnInit() {
+        this.isMobile = window.innerWidth <= 768;
         this.checkOnboardingStatus();
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );

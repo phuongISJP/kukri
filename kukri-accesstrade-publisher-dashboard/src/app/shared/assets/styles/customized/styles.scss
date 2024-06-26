@@ -1118,7 +1118,7 @@ p .pr5 {
     }
 }
 
-@media screen and (max-width: 992px) {
+@media screen and (max-width: 1024px) {
   .display-tablet-only {
     display: inline-block;
   }
@@ -1128,11 +1128,30 @@ p .pr5 {
   }
 }
 
-@media screen and (min-width: 993px) {
+@media screen and (min-width: 1024px) {
   .display-tablet-only {
     display: none;
   }
   .tablet-flex-column {
+    flex-direction: row;
+  }
+}
+
+@media screen and (max-width: 1400px) {
+  .display-desktop-only {
+    display: inline-block;
+  }
+
+  .desktop-flex-column {
+    flex-direction: column;
+  }
+}
+
+@media screen and (min-width: 1401px) {
+  .display-desktop-only {
+    display: none;
+  }
+  .desktop-flex-column {
     flex-direction: row;
   }
 }
@@ -1764,7 +1783,7 @@ code {
         float: none;
     }
 
-    .daterangepicker .ranges ul {
+    .daterangepicker.show-calendar .ranges ul {
         display: flex;
         overflow: auto;
         text-wrap: nowrap;

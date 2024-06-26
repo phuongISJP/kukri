@@ -33,6 +33,18 @@
   }
 
   .sliders-group {
+    .empty-data {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      aspect-ratio: 2/0.8;
+      transition: all 0.5s ease;
+    }
     .carousel-inner {
       border-radius: 10px;
 

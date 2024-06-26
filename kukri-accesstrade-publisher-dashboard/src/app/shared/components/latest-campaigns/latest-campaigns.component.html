@@ -1,7 +1,7 @@
 <div class="panel mb20" *ngIf="campaignsPages.length > 0">
     <div class="heading-group d-flex justify-content-between">
         <div class="title-heading">
-            <p>{{ "New campaigns" | translate }}</p>
+            <p>{{ title | translate | titlecase }}</p>
         </div>
         <div class="d-flex align-items-center pd16" *ngIf="totalPages > 1">
         <app-paging-controller [currentPage]="currentPage"

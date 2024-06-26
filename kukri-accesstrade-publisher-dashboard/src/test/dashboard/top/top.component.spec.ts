@@ -128,7 +128,7 @@ class MockMomentService {
 };
 
 class MockDateRangePickerService {
-    generateOptionsTopPage( startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel: boolean = true ): any {
+    generateOptions( startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel: boolean = true ): any {
         return {
             options: {
                 startDate: startDate,
