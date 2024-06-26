@@ -13,17 +13,24 @@ import {
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import { CampaignTabsComponent } from './campaign-tabs';
-import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
+import { CampaignTabsComponent, ProductFeedTabModule } from './campaign-tabs';
 import { SimilarCategoryCampaignsComponent } from './similar-category-campaigns';
 import {
     SimilarCategoryCampaignsModule
 } from './similar-category-campaigns/similar-category-campaigns.module';
 import { CreativeDetailsComponent } from './creative-details';
 import { CreativeDetailsModule } from './creative-details/creative-details.module';
+import { NgxLoadingModule } from "ngx-loading";
+import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
 
 @NgModule({
     declarations: [CampaignsDetailsComponent],
+    entryComponents: [
+        CampaignTabsComponent,
+        SimilarCategoryCampaignsComponent,
+        CreativeDetailsComponent,
+    ],
+    exports: [CampaignsDetailsComponent],
     imports: [
         BaseModule,
         FormsModule,
@@ -36,14 +43,10 @@ import { CreativeDetailsModule } from './creative-details/creative-details.modul
         CampaignTabsModule,
         SimilarCategoryCampaignsModule,
         CreativeDetailsModule,
-        AffiliationLinkUrlsModule
+        AffiliationLinkUrlsModule,
+        ProductFeedTabModule,
+        NgxLoadingModule,
     ],
-    exports: [CampaignsDetailsComponent],
     providers: [CampaignService, NgNavigatorShareService],
-    entryComponents: [
-        CampaignTabsComponent,
-        SimilarCategoryCampaignsComponent,
-        CreativeDetailsComponent
-    ]
 })
 export class CampaignsDetailsModule { }

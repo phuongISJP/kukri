@@ -14,9 +14,12 @@ class MockFileService {
 };
 
 class MockCreativeService {
+    selectedProductFeed$: Observable<any> = null;
     getImageOfCreative( creativeId: number): Observable<any> {
         return null;
     }
+
+
 };
 
 describe( 'CreativeDetailsComponent Test', () => {
@@ -163,7 +166,6 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.isCreativeDownloading ).toBeFalsy();
         expect( mockCreativeService.getImageOfCreative ).toHaveBeenCalledWith( 1 );
     });
-
     function createShowCreative( campaignId: number, campaignStatus: string, creativeType: number, creative: any ): ShowCreative {
         return new ShowCreative( campaignId, campaignStatus, creativeType, creative );
     }
