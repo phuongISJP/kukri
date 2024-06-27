@@ -53,9 +53,13 @@
                         <div class="form-group col-sm-6">
                             <label class="control-label">{{"Birthday" | translate}}</label>
                             <div class="input-group d-flex mt3">
-                                <input daterangepicker name="datePicker" class="form-control"
+                                <input daterangepicker
+                                       customDateRangePicker
+                                       name="datePicker"
+                                       class="form-control"
                                        [options]="datePicker.options"
-                                       [ngModel]="datePicker.date" (selected)="onDateSelected($event)"/>
+                                       [ngModel]="datePicker.date"
+                                       (selected)="onDateSelected($event)"/>
                             </div>
                         </div>
                     </div>

@@ -21,11 +21,14 @@
                     </div>
                     <label class="col-md-1 control-label">{{ "Period" | translate }}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                        <input daterangepicker name="monthRangePicker"
-                               class="form-control" [options]="monthRangePicker.options"
+                        <input daterangepicker
+                               customDateRangePicker
+                               name="monthRangePicker"
+                               class="form-control"
+                               [options]="monthRangePicker.options"
                                [ngModel]="monthRangePicker.range"
                                (selected)="onMonthRangeSelected($event)"
-                               readonly="readonly"/>
+                               readonly="readonly" />
                     </div>
                 </div>
             </div>

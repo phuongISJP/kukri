@@ -1,9 +1,10 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BaseModule, PipesModule, DateRangePickerModule, NotificationsModule } from '../../shared/modules';
-import {NotificationService, StepStatus} from '../../shared';
+import { NotificationService } from '../../shared';
 import { TopComponent } from './top.component';
 import {SequenceStepModule} from '../../shared/modules/sequence-step.module';
+import { DirectivesModule } from '../../shared/modules/directives.module';
 
 @NgModule( {
     imports: [
@@ -12,7 +13,8 @@ import {SequenceStepModule} from '../../shared/modules/sequence-step.module';
         DateRangePickerModule,
         FormsModule,
         NotificationsModule,
-        SequenceStepModule
+        SequenceStepModule,
+        DirectivesModule,
     ],
     providers: [NotificationService],
     declarations: [TopComponent],
