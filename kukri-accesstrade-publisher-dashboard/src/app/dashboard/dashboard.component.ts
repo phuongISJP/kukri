@@ -416,4 +416,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             document.body.style.overflow = '';
         }
     }
+
+    closeMenu() {
+        this.isNavigationExpanded = false;
+    }
 }
