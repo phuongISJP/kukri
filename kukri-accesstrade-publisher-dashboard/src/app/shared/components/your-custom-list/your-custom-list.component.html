@@ -6,11 +6,11 @@
     }"></ngx-loading>
     </div>
     <div *ngIf="isShowingSearch" class="rm-px">
-        <div class="d-flex align-center justify-content-between mb10 line end-line">
+        <div class="d-flex align-center justify-content-between mb10 line end-line pdr15">
             <div class="custom-list-label pd15 pb0 pt0">
                 {{ "Your Custom List" | translate }}
             </div>
-            <div class="col-xs-1 display-mobile-only mt5 pdr15">
+            <div class="col-xs-1 display-mobile-only mt5">
                 <a (click)="showHideSearchCondition()" class="icon-font24 ion"
                    [class.ion-search]="!isSearchingConditionExpanded"
                    [class.ion-android-close]="isSearchingConditionExpanded"></a>
