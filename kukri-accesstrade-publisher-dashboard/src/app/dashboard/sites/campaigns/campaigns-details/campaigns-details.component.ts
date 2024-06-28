@@ -1,17 +1,17 @@
 import {
     AfterViewChecked,
+    AfterViewInit,
     Component,
     ElementRef,
     OnInit,
     ViewChild
 } from '@angular/core';
-import {Response} from '@angular/http';
-import {ActivatedRoute, Router} from '@angular/router';
+import { Response } from '@angular/http';
+import { ActivatedRoute, Router } from '@angular/router';
 
-import {env} from '../../../../../environments/environment';
-import {NgNavigatorShareService} from 'ng-navigator-share';
-import {forkJoin} from 'rxjs/observable/forkJoin';
-
+import { env } from '../../../../../environments/environment';
+import { NgNavigatorShareService } from 'ng-navigator-share';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     affiliationStatus,
     Campaign,
@@ -27,6 +27,7 @@ import {
     LocalStorageService,
     onboardingStatus,
     PopupConfiguration,
+    ProductFeed,
     PublisherAccountService,
     QuickLink,
     referralInvitationURLByCountryCode,
@@ -36,14 +37,19 @@ import {
     SubId,
     SubIdGroup
 } from '../../../../shared';
-import {TutorialContainingPageBaseComponent} from '../../../tutorial-containing-page-base';
+import {
+    TutorialContainingPageBaseComponent
+} from '../../../tutorial-containing-page-base';
 
 @Component({
     selector: 'app-campaigns-details',
     templateUrl: './campaigns-details.component.html',
-    styleUrls: ['./campaigns-details.component.scss'],
+    styleUrls: ['./campaigns-details.component.scss', 'product-feeds-details.scss'],
 })
-export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewChecked {
+export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewInit, AfterViewChecked {
+    @ViewChild('campaignDetailsContent', {static: false}) campaignDetailsContent: ElementRef;
+    @ViewChild('productFeedDetails', {static: false}) productFeedDetails: ElementRef;
+    @ViewChild('backToAffiliate', {static: false}) backToAffiliate: ElementRef;
     @ViewChild('affiliateLinkBlock', {static: false}) affiliateLinkBlock: ElementRef;
     @ViewChild('linkBlock', {static: false}) linkBlock: ElementRef;
 
@@ -95,6 +101,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
     readonly defaultStartIndex: number = 0;
     readonly defaultCampaignCount = 18;
+    selectedProductFeed: ProductFeed = new ProductFeed();
+    alertProductFeedCopiedSwitch: boolean;
     readonly linkBlockPadding = 32;
     readonly linkBlockPaddingMobile = 0.7;
     readonly mobileWidth = 480;
@@ -119,24 +127,25 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     ngOnInit() {
         this.isLoading = true;
         this.siteId = this.siteService.getCurrentSiteId();
-        this.siteService.listSubIds(this.siteId).subscribe( ( subIdGroup: SubIdGroup ) => {
+        this.siteService.listSubIds(this.siteId).subscribe((subIdGroup: SubIdGroup) => {
             this.subIds = subIdGroup.subIds;
-            this.localStorageService.setItem( localStorageName.subIds, JSON.stringify( this.subIds ) );
-            if ( this.subIds && this.subIds.length > 0 ) {
-                this.subIdsString = this.subIds.map( subId => subId.name + '=' + subId.value ).join( '&' );
+            this.localStorageService.setItem(localStorageName.subIds, JSON.stringify(this.subIds));
+            if (this.subIds && this.subIds.length > 0) {
+                this.subIdsString = this.subIds.map(subId => subId.name + '=' + subId.value).join('&');
             }
-        } );
-        this.route.params.subscribe( params => {
+        });
+
+        this.route.params.subscribe(params => {
             this.campaignId = params['id'];
             let originListTab = params['originListTab'];
             this.originTab = originListTab ? originListTab : 'Recommended';
             let selectedTabIndex = params['tabIndex'];
             this.selectedTab = selectedTabIndex ? selectedTabIndex : 0;
-            if ( this.campaignId ) {
+            if (this.campaignId) {
                 this.setQueryParameters();
                 const currentSiteId = this.siteService.getCurrentSiteId();
-                this.campaignService.getCampaignDetails( currentSiteId, this.campaignId )
-                    .subscribe(( campaign: Campaign ) => {
+                this.campaignService.getCampaignDetails(currentSiteId, this.campaignId)
+                    .subscribe((campaign: Campaign) => {
                         this.campaign = campaign;
                         this.isLoading = false;
                         this.findSimilarCategoryCampaigns(campaign.categories);
@@ -144,14 +153,14 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                         if (this.isReferralCampaign) {
                             this.findReferralLinks();
                         }
-                        if ( campaign.affiliationStatus === affiliationStatus.approved && !this.isReferralCampaign) {
+                        if (campaign.affiliationStatus === affiliationStatus.approved && !this.isReferralCampaign) {
                             this.isLoading = true;
-                            this.creativeService.listCreativeAvailabilities( currentSiteId, this.campaign.id )
-                                .subscribe(( campaign: Campaign ) => {
+                            this.creativeService.listCreativeAvailabilities(currentSiteId, this.campaign.id)
+                                .subscribe((campaign: Campaign) => {
                                     this.isQuickLinkAvailable = campaign.quickLinkAvailable;
-                                    if ( this.isQuickLinkAvailable ) {
-                                        this.creativeService.getQuickLink( currentSiteId, this.campaignId )
-                                            .subscribe(( quickLink: QuickLink ) => {
+                                    if (this.isQuickLinkAvailable) {
+                                        this.creativeService.getQuickLink(currentSiteId, this.campaignId)
+                                            .subscribe((quickLink: QuickLink) => {
                                                 this.quickLink = quickLink;
                                                 this.quickLinkUrl = quickLink.affiliateLink;
                                                 this.isLoading = false;
@@ -183,30 +192,64 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
         }
     }
 
-    findReferralLinks() {
-        forkJoin( [
-            this.countryService.getPublisherCountryCode(),
-            this.publisherAccountService.getHashedPublisherId(),
-            this.campaignService.isEnabledInfluencerReferral(this.campaignId) ] )
-                .subscribe( data => {
-                    this.publisherInvitationLinkUrl = this.generatePublisherInvitationLinkUrl(
-                            data[0].toLowerCase(), encodeURIComponent( data[1] ) );
-                    this.isEnabledInfluencerReferral = data[2];
-                    if (this.isEnabledInfluencerReferral) { 
-                        this.influencerInvitationLinkUrl = this.generateInfluencerInvitationLinkUrl(
-                                data[0].toLowerCase(), encodeURIComponent( data[1] ) );
-                        this.referralLinkClassName = 'referral-links';
-                        this.heightForTwoUrls = 'campaign-header-height-for-Urls';
-                    }
-                    this.isLoading = false;
-                }, error => {
-                    this.isLoading = false;
-                } );
+    ngAfterViewInit() {
+        this.creativeService.selectedProductFeed$.subscribe(productFeed => {
+            if (productFeed) {
+                this.selectedProductFeed = productFeed;
+                this.showProductFeedDetail();
+            }
+        });
     }
 
-    onCopyLink( isCopied: boolean ) {
-        if ( isCopied ) {
+    showProductFeedDetail() {
+        if (!this.campaignDetailsContent || !this.productFeedDetails) return;
+        const campaignDetailElement = this.campaignDetailsContent.nativeElement;
+        const productFeedDetailElement = this.productFeedDetails.nativeElement;
+        if (campaignDetailElement && productFeedDetailElement) {
+            campaignDetailElement.classList.add('hidden');
+            productFeedDetailElement.classList.remove('hidden');
+        }
+    }
+
+    hideProductFeedDetail() {
+        if (!this.campaignDetailsContent || !this.productFeedDetails) return;
+        const campaignDetailElement = this.campaignDetailsContent.nativeElement;
+        const productFeedDetailElement = this.productFeedDetails.nativeElement;
+        if (campaignDetailElement && productFeedDetailElement) {
+            campaignDetailElement.classList.remove('hidden');
+            productFeedDetailElement.classList.add('hidden');
+        }
+    }
+
+    findReferralLinks() {
+        forkJoin([
+            this.countryService.getPublisherCountryCode(),
+            this.publisherAccountService.getHashedPublisherId(),
+            this.campaignService.isEnabledInfluencerReferral(this.campaignId)])
+            .subscribe(data => {
+                this.publisherInvitationLinkUrl = this.generatePublisherInvitationLinkUrl(
+                    data[0].toLowerCase(), encodeURIComponent(data[1]));
+                this.isEnabledInfluencerReferral = data[2];
+                if (this.isEnabledInfluencerReferral) {
+                    this.influencerInvitationLinkUrl = this.generateInfluencerInvitationLinkUrl(
+                        data[0].toLowerCase(), encodeURIComponent(data[1]));
+                    this.referralLinkClassName = 'referral-links';
+                    this.heightForTwoUrls = 'campaign-header-height-for-Urls';
+                }
+                this.isLoading = false;
+            }, error => {
+                this.isLoading = false;
+            });
+    }
+
+    onCopyLink(isCopied: boolean) {
+        if (isCopied) {
             this.alertCopiedLink = !this.alertCopiedLink;
+        }
+    }
+    onCopyProductFeedLink($event: boolean) {
+        if ($event) {
+            this.alertProductFeedCopiedSwitch = !this.alertProductFeedCopiedSwitch;
         }
     }
 
@@ -220,22 +263,22 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
         }
     }
 
-    share( affiliateLink: string ) {
-        this.ngNavigatorShareService.share( {
+    share(affiliateLink: string) {
+        this.ngNavigatorShareService.share({
             title: '',
             url: affiliateLink,
             files: []
         }).then(() => {
             return;
-        }).catch(( error ) => {
-            console.log( 'Error occurs while sharing in: ' + error );
+        }).catch((error) => {
+            console.log('Error occurs while sharing in: ' + error);
         });
 
     }
 
-    confirmApplication( campaignId: number ) {
-        if ( this.applyingCampaignIds.indexOf( campaignId ) === -1 ) {
-            this.applyingCampaignIds.push( campaignId );
+    confirmApplication(campaignId: number) {
+        if (this.applyingCampaignIds.indexOf(campaignId) === -1) {
+            this.applyingCampaignIds.push(campaignId);
         }
         this.setPopupConfiguration();
     }
@@ -249,9 +292,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
         this.isVisibleConfirmPopup = true;
     }
 
-    confirmPopup( isConfirmedApplication: boolean ) {
+    confirmPopup(isConfirmedApplication: boolean) {
         this.isVisibleConfirmPopup = false;
-        if ( isConfirmedApplication ) {
+        if (isConfirmedApplication) {
             this.applyCampaigns();
             this.showApplyCampaignDonePopUp();
         } else {
@@ -263,56 +306,56 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     applyCampaigns() {
         this.isVisibleConfirmPopup = false;
         this.isLoading = true;
-        this.campaignService.applyCampaignsAndGetResponseStatus( this.siteService.getCurrentSiteId(), this.applyingCampaignIds ).subscribe(
-            ( responseStatus: number ) => {
+        this.campaignService.applyCampaignsAndGetResponseStatus(this.siteService.getCurrentSiteId(), this.applyingCampaignIds).subscribe(
+            (responseStatus: number) => {
                 this.isLoading = false;
                 this.ngOnInit();
             },
-            ( error: Response ) => {
+            (error: Response) => {
                 this.isLoading = false;
                 this.isFailed = true;
             }
         );
     }
 
-    findSimilarCategoryCampaigns( categories: ItemGroup[] ) {
-        if ( categories && categories.length > 0 ) {
+    findSimilarCategoryCampaigns(categories: ItemGroup[]) {
+        if (categories && categories.length > 0) {
             this.isLoading = true;
             this.similarCategory = categories[0].name;
             this.similarCategoryValue = categories[0].value.toString();
-            this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(),
-                    '', this.similarCategoryValue, '', '', '', this.defaultStartIndex,
-                    this.defaultCampaignCount )
-                .subscribe( campaigns => {
-                    this.campaigns = this.campaigns.concat( campaigns );
-                    this.campaigns = this.campaigns.filter( campaign => campaign.id !== this.campaign.id );
-                    this.createSimilarCategoryCampaignsBy( this.campaigns );
-                    this.isFailed = false;
-                    this.isLoading = false;
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                });
+            this.campaignService.listUnaffiliatedCampaigns(this.siteService.getCurrentSiteId(),
+                '', this.similarCategoryValue, '', '', '', this.defaultStartIndex,
+                this.defaultCampaignCount)
+                .subscribe(campaigns => {
+                        this.campaigns = this.campaigns.concat(campaigns);
+                        this.campaigns = this.campaigns.filter(campaign => campaign.id !== this.campaign.id);
+                        this.createSimilarCategoryCampaignsBy(this.campaigns);
+                        this.isFailed = false;
+                        this.isLoading = false;
+                    },
+                    error => {
+                        this.isFailed = true;
+                        this.isLoading = false;
+                    });
         }
     }
 
-    createSimilarCategoryCampaignsBy( campaigns: Campaign[] ) {
-        this.similarCategoryCampaigns = campaigns.sort(() => Math.random() - 0.5 ).slice( 0, 5 );
+    createSimilarCategoryCampaignsBy(campaigns: Campaign[]) {
+        this.similarCategoryCampaigns = campaigns.sort(() => Math.random() - 0.5).slice(0, 5);
     }
 
-    showDetails( creative: ShowCreative ) {
+    showDetails(creative: ShowCreative) {
         this.isCreativeVisible = true;
         this.creative = creative;
     }
 
-    hideCreativeDetails( selectedTabIndex: number ) {
+    hideCreativeDetails(selectedTabIndex: number) {
         this.selectedTab = selectedTabIndex;
         this.isCreativeVisible = false;
     }
 
     showFinishedAffiliationPopUp() {
-        if ( this.isTutorialActivated() && this.getCurrentStep() === this.tutorialStep[this.tutorialStep.tapGetAffiliationLinkEnd] ) {
+        if (this.isTutorialActivated() && this.getCurrentStep() === this.tutorialStep[this.tutorialStep.tapGetAffiliationLinkEnd]) {
             this.tutorialAffiliatedDonePopupConfiguration.title = 'Confirmation';
             this.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName = 'Yes';
             this.tutorialAffiliatedDonePopupConfiguration.messages = [];
@@ -328,7 +371,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     }
 
     showApplyCampaignDonePopUp() {
-        if ( this.isTutorialActivated() && this.getCurrentStep() === this.tutorialStep[this.tutorialStep.tapYes] ) {
+        if (this.isTutorialActivated() && this.getCurrentStep() === this.tutorialStep[this.tutorialStep.tapYes]) {
             this.tutorialApplyCampaignDonePopupConfiguration.title = 'Congratulations!';
             this.tutorialApplyCampaignDonePopupConfiguration.actionConfirmationButtonName = 'Yes';
             this.tutorialApplyCampaignDonePopupConfiguration.messages = [];
@@ -339,22 +382,22 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     closeApplyCampaignDonePopUp() {
         this.isVisibleTutorialAppliedCampaignDone = false;
-        this.router.navigate( ['/dashboard'] );
+        this.router.navigate(['/dashboard']);
     }
 
-    handleGetAnAffiliateLinkPopupResult( ): void {
-        this.publisherAccountService.updateOnboardingStatus( onboardingStatus.taskCompleted ).subscribe(() => {
+    handleGetAnAffiliateLinkPopupResult(): void {
+        this.publisherAccountService.updateOnboardingStatus(onboardingStatus.taskCompleted).subscribe(() => {
             this.isLoading = false;
             this.endApplyCampaignTutorial();
-            this.router.navigate( ['/dashboard'] );
+            this.router.navigate(['/dashboard']);
         });
     }
 
     setQueryParameters() {
-        this.route.queryParams.subscribe( params => {
-            this.campaignSearchCondition = new CampaignSearchCondition( params['keyword'],
-                    params['categories'], params['campaignTypes'], params['campaignApplications'],
-                    params['customerCountries'] );
+        this.route.queryParams.subscribe(params => {
+            this.campaignSearchCondition = new CampaignSearchCondition(params['keyword'],
+                params['categories'], params['campaignTypes'], params['campaignApplications'],
+                params['customerCountries']);
         });
     }
 
@@ -381,8 +424,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     generatePublisherInvitationLinkUrl(countryCode: string, encodedHashedPublisherId: string) {
         let referralInvitationURL: string;
-        if ( this.isProductionGlobalDashboard() ) {
-            const countryReferralInvitationURL: Item = referralInvitationURLByCountryCode.find( item => item.name === countryCode );
+        if (this.isProductionGlobalDashboard()) {
+            const countryReferralInvitationURL: Item = referralInvitationURLByCountryCode.find(item => item.name === countryCode);
             referralInvitationURL = countryReferralInvitationURL.value.toString();
         } else {
             referralInvitationURL = this.getCurrentUrl();
@@ -398,7 +441,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
         return 'country=' + countryCode.toLowerCase() + '&' + 'referral_id=' + encodedHashedPublisherId;
     }
 
-    generateInfluencerInvitationLinkUrl( countryCode: string, encodedHashedPublisherId: string ) {
-        return this.getInfluencerDashboardUrl() + '/#/sign-in?' + this.appendParametersForInfluencerReferral( countryCode, encodedHashedPublisherId );
+    generateInfluencerInvitationLinkUrl(countryCode: string, encodedHashedPublisherId: string) {
+        return this.getInfluencerDashboardUrl() + '/#/sign-in?' + this.appendParametersForInfluencerReferral(countryCode, encodedHashedPublisherId);
     }
 }

@@ -1,117 +1,121 @@
 <div *ngIf="!isLoading && !isFailed">
-  <div class="hidden-xs" *ngIf="!isReferralCampaign">
-    <app-campaigns-search [tab]="originTab" [campaignSearchCondition]="campaignSearchCondition" (isExpanded)="activeCampaignSearch($event)"></app-campaigns-search>
-  </div>
-  <div *ngIf="!isCreativeVisible && originTab" class="visible-xs">
-    <div class="back-to-block display-flex border-radius-10">
-      <div class="left-arrow-icon">
-        <i href="javascript:;"
-          [routerLink]="['/dashboard/sites/campaigns/listing', originTab.toLowerCase()]"
-          class="fa fa-arrow-left"></i>
-      </div>
-      <div class="back-to-label text-font-normal">
-        <p>{{"Back to "+ originTab | translate}}</p>
-      </div>
+    <div class="hidden-xs" *ngIf="!isReferralCampaign">
+        <app-campaigns-search [tab]="originTab" [campaignSearchCondition]="campaignSearchCondition"></app-campaigns-search>
     </div>
-  </div>
+    <div *ngIf="!isCreativeVisible && originTab" class="visible-xs">
+        <div class="back-to-block display-flex border-radius-10">
+            <div class="left-arrow-icon">
+                <i href="javascript:;"
+                   [routerLink]="['/dashboard/sites/campaigns/listing', originTab.toLowerCase()]"
+                   class="fa fa-arrow-left"></i>
+            </div>
+            <div class="back-to-label text-font-normal">
+                <p>{{"Back to " + originTab | translate}}</p>
+            </div>
+        </div>
+    </div>
 </div>
 
-<div *ngIf="!isLoading && !isFailed" class="campaign-details">
-  <div *ngIf="!isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10">
-    <div class="campaign-header campaign-header-height {{heightForTwoUrls}} border-radius-10">
-      <div class="campaign-logo">
-        <a class="default-cursor" href="javascript:void(0)">
-          <img src="{{campaign.imageUrl || noImagePath}}">
-        </a>
-      </div>
-      <div class="vertical-line"></div>
-      <div class="campaign-details-block">
-      <div class="campaign-name">
-        <div class="campaign-name-ellipsis">{{campaign.name}}</div>
-      </div>
-      <div class="campaign-basic-details" #affiliateLinkBlock>
-        <div class="head-contain" *ngIf="campaign.campaignStatus==='RUNNING' && campaign.affiliationStatus == affiliationStatuses.approved && isQuickLinkAvailable && !isReferralCampaign">
-          <div class="mt6 ft14">{{"Quick Link" | translate}}</div>
-          <div class="display-flex" #linkBlock>
-              <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
-                <code data-toggle="tooltip" [title]="quickLinkUrl" class="link text-no-wrap">{{quickLinkUrl}}</code>
-              </div>
-            <div class="align-right">
-              <div class="pd6 mt5 copy-icon-wrapper">
-                <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
-                   [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"
-                   (click)="goToStep(tutorialStep[tutorialStep.tapGetAffiliationLinkEnd]); showFinishedAffiliationPopUp()"
-                   clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
-                <tutorial-tooltip
-                        [switchStatus]="switchTutorial"
-                        [step]="tutorialStep[tutorialStep.tapCopy]"
-                        [message]="!isSmartPhone() ? 'Click Copy button.' : 'Tap Copy button.'"
-                        [additionalClass]="'tutorial-tooltip-copy-icon'"
-                        [direction]="'bottom'">
-                </tutorial-tooltip>
-              </div>
-              <div class="pd6 mt5">
-                <i class="ion ion-android-share-alt copy-icon link-copy-icon" (click)="share(quickLinkUrl)" title="{{'Share link' | translate}}"></i>
-              </div>
+<div *ngIf="!isLoading && !isFailed" class=" campaign-details">
+    <div #campaignDetailsContent *ngIf="!isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10 animate__faster animate__animated">
+        <div class="campaign-header campaign-header-height {{heightForTwoUrls}} border-radius-10">
+            <div class="campaign-logo">
+                <a class="default-cursor" href="javascript:void(0)">
+                    <img src="{{campaign.imageUrl || noImagePath}}">
+                </a>
             </div>
-          </div>
-        </div>
-        <div class="{{referralLinkClassName}}" *ngIf="isReferralCampaign && campaign.campaignStatus==='RUNNING' && campaign.affiliationStatus == affiliationStatuses.approved">
-          <div class="mt3 ft7">{{"Publisher referral campaign" | translate}}</div>
-          <div class="display-flex align-items-center">
-              <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
-                  <code data-toggle="tooltip" [title]="publisherInvitationLinkUrl" class="link text-no-wrap">{{publisherInvitationLinkUrl}}</code>
-              </div>
-              <div class="align-right pdr15 pt5">
-                  <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
-                      clip="{{publisherInvitationLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyReferralLink($event)"></i>
-              </div>
-          </div>
-        </div>
-        <div class="{{referralLinkClassName}} link-area-splitter" *ngIf="isReferralCampaign && campaign.campaignStatus==='RUNNING' && campaign.affiliationStatus == affiliationStatuses.approved && isEnabledInfluencerReferral">
-          <div class="mt3 ft7">{{"Influencer referral campaign" | translate}}</div>
-          <div class="display-flex align-items-center">
-              <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
-                  <code data-toggle="tooltip" [title]="influencerInvitationLinkUrl" class="link text-no-wrap">{{influencerInvitationLinkUrl}}</code>
-              </div>
-            <div class="align-right  pdr15 pt5">
-                <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
-                    clip="{{influencerInvitationLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyReferralLink($event)"></i>
-            </div>
-          </div>
-        </div>
-        <div *ngIf="campaign.affiliationStatus !== affiliationStatuses.approved || campaign.campaignStatus!=='RUNNING'">
-          <div *ngIf="campaign.campaignStatus!=='TERMINATED'" class="preview-link">
-            <a href="{{ campaign.url}}" target="_blank">{{"Preview site" | translate}} <i class="fa fa-external-link"></i></a>
-          </div>
-          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.applying && campaign.campaignStatus!=='TERMINATED'">
-            <div class="date-details">
-              <div class="text-font-bold">{{"Applied On" | translate}}:</div>
-              <div>{{campaign.appliedDate| customDate: datePipeDateFormat}}</div>
-            </div>
-          </div>
-          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.rejected && campaign.campaignStatus!=='TERMINATED'">
-            <div class="date-details">
-              <div>
-                <div class="text-font-bold">{{"Rejected On" | translate}}:</div>
-                <div>{{campaign.rejectedDate| customDate: datePipeDateFormat}}</div>
-              </div>
-            </div>
-            <div class="button-float apply-button-tutorial-wrapper">
-              <button class="btn btn-primary apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
-            </div>
-          </div>
-          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && campaign.campaignStatus!=='TERMINATED'" class="button-float float_left">
-            <tutorial-tooltip *ngIf="!isSmartPhone()"
-                    [switchStatus]="switchTutorial"
-                    [step]="tutorialStep[tutorialStep.tapApply]"
-                    [message]="'Confirm campaign details and Click the button to apply'"
-                    [direction]="'left floated-direction'">
-            </tutorial-tooltip>
-            <div class="apply-button-tutorial-wrapper" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapApply])">
-              <button class="btn btn-primary apply-now border-radius-20" type="button" (click)="confirmApplication(campaign.id); goToStep(tutorialStep[tutorialStep.tapYes])"
-                      >{{"Apply Now" | translate}}</button>
-            </div>
+            <div class="vertical-line"></div>
+            <div class="campaign-details-block">
+                <div class="campaign-name">
+                    <div class="campaign-name-ellipsis">{{campaign.name}}</div>
+                </div>
+                <div class="campaign-basic-details"#affiliateLinkBlock>
+                    <div class="head-contain"
+                         *ngIf="campaign.campaignStatus==='RUNNING' && campaign.affiliationStatus == affiliationStatuses.approved && isQuickLinkAvailable && !isReferralCampaign">
+                        <div class="mt6 ft14">{{"Quick Link" | translate}}</div>
+                        <div class="display-flex" #linkBlock>
+                            <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
+                                <code data-toggle="tooltip" [title]="quickLinkUrl"
+                                      class="link text-no-wrap">{{quickLinkUrl}}</code>
+                            </div>
+                            <div class="align-right">
+                                <div class="pd6 mt5 copy-icon-wrapper">
+                                    <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
+                                       [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"
+                                       (click)="goToStep(tutorialStep[tutorialStep.tapGetAffiliationLinkEnd]); showFinishedAffiliationPopUp()"
+                                       clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}"
+                                       (onClip)="onCopyLink($event)"></i>
+                                    <tutorial-tooltip
+                                            [switchStatus]="switchTutorial"
+                                            [step]="tutorialStep[tutorialStep.tapCopy]"
+                                            [message]="!isSmartPhone() ? 'Click Copy button.' : 'Tap Copy button.'"
+                                            [additionalClass]="'tutorial-tooltip-copy-icon'"
+                                            [direction]="'bottom'">
+                                    </tutorial-tooltip>
+                                </div>
+                                <div class="pd6 mt5">
+                                    <i class="ion ion-android-share-alt copy-icon link-copy-icon"
+                                       (click)="share(quickLinkUrl)" title="{{'Share link' | translate}}"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="{{referralLinkClassName}}" *ngIf="isReferralCampaign && campaign.campaignStatus==='RUNNING' && campaign.affiliationStatus == affiliationStatuses.approved">
+                        <div class="mt3 ft7">{{"Publisher referral campaign" | translate}}</div>
+                        <div class="display-flex align-items-center">
+                            <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
+                                <code data-toggle="tooltip" [title]="publisherInvitationLinkUrl" class="link text-no-wrap">{{publisherInvitationLinkUrl}}</code>
+                            </div>
+                            <div class="align-right pdr15 pt5">
+                                <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
+                                   clip="{{publisherInvitationLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyReferralLink($event)"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="{{referralLinkClassName}} link-area-splitter" *ngIf="isReferralCampaign && campaign.campaignStatus==='RUNNING' && campaign.affiliationStatus == affiliationStatuses.approved && isEnabledInfluencerReferral">
+                        <div class="mt3 ft7">{{"Influencer referral campaign" | translate}}</div>
+                        <div class="display-flex align-items-center">
+                            <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
+                                <code data-toggle="tooltip" [title]="influencerInvitationLinkUrl" class="link text-no-wrap">{{influencerInvitationLinkUrl}}</code>
+                            </div>
+                            <div class="align-right pdr15 pt5">
+                                <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
+                                   clip="{{influencerInvitationLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyReferralLink($event)"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="campaign.affiliationStatus !== affiliationStatuses.approved || campaign.campaignStatus!=='RUNNING'">
+                        <div *ngIf="campaign.campaignStatus!=='TERMINATED'" class="preview-link">
+                            <a href="{{ campaign.url}}" target="_blank">{{"Preview site" | translate}} <i class="fa fa-external-link"></i></a>
+                        </div>
+                        <div *ngIf="campaign.affiliationStatus == affiliationStatuses.applying && campaign.campaignStatus!=='TERMINATED'">
+                            <div class="date-details">
+                                <div class="text-font-bold">{{"Applied On" | translate}}:</div>
+                                <div>{{campaign.appliedDate| customDate: datePipeDateFormat}}</div>
+                            </div>
+                        </div>
+                        <div *ngIf="campaign.affiliationStatus == affiliationStatuses.rejected && campaign.campaignStatus!=='TERMINATED'">
+                            <div class="date-details">
+                                <div>
+                                    <div class="text-font-bold">{{"Rejected On" | translate}}:</div>
+                                    <div>{{campaign.rejectedDate| customDate: datePipeDateFormat}}</div>
+                                </div>
+                            </div>
+                            <div class="button-float apply-button-tutorial-wrapper">
+                                <button class="btn btn-primary apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
+                            </div>
+                        </div>
+                        <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && campaign.campaignStatus!=='TERMINATED'" class="button-float float_left">
+                            <tutorial-tooltip *ngIf="!isSmartPhone()"
+                                              [switchStatus]="switchTutorial"
+                                              [step]="tutorialStep[tutorialStep.tapApply]"
+                                              [message]="'Confirm campaign details and Click the button to apply'"
+                                              [direction]="'left floated-direction'">
+                            </tutorial-tooltip>
+                            <div class="apply-button-tutorial-wrapper" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapApply])">
+                                <button class="btn btn-primary apply-now border-radius-20" type="button" (click)="confirmApplication(campaign.id); goToStep(tutorialStep[tutorialStep.tapYes])"
+                                >{{"Apply Now" | translate}}</button>
+                            </div>
 
             <tutorial-tooltip [switchStatus]="switchTutorial" *ngIf="isSmartPhone()"
                     [step]="tutorialStep[tutorialStep.tapApply]"
@@ -127,6 +131,9 @@
       <app-campaign-tabs [campaign]="campaign" (showCreativeDetails)="showDetails($event)"></app-campaign-tabs>
   </div>
   </div>
+  <div #productFeedDetails class="hidden">
+     <ng-container *ngTemplateOutlet="productFeedDetailsTmpl"></ng-container>
+  </div>
   <div *ngIf="isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10 padding-top-xs">
          <app-creative-details [showCreative]="creative" (hideCreativeDetails)="hideCreativeDetails($event)"></app-creative-details>
    </div>
@@ -137,10 +144,50 @@
   </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
-<alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink" messages="{{'Link copied' | translate }}"></alert>
+<alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink"
+       messages="{{'Link copied' | translate }}"></alert>
 <alert [alertClassName]="'alert-danger'" class="voucher-alert" [alertSwitch]="alertFailCopiedLink" messages="{{'Failed to show/copy the invitation URL' | translate}} {{'Please try again.' | translate}}"></alert>
-<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>
-<at-popup [popupConfiguration]="tutorialApplyCampaignDonePopupConfiguration" (confirmPopup)="closeApplyCampaignDonePopUp()" [isVisible]="isVisibleTutorialAppliedCampaignDone" [isPopupOk]="true"></at-popup>
-<at-popup [popupConfiguration]="tutorialAffiliatedDonePopupConfiguration" (confirmPopup)="closeFinishedAffiliationPopUp()" [isVisible]="isVisibleTutorialCopiedAffiliationDone" [isPopupOk]="true"></at-popup>
+<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)"
+          [isVisible]="isVisibleConfirmPopup"></at-popup>
+<at-popup [popupConfiguration]="tutorialApplyCampaignDonePopupConfiguration"
+          (confirmPopup)="closeApplyCampaignDonePopUp()" [isVisible]="isVisibleTutorialAppliedCampaignDone"
+          [isPopupOk]="true"></at-popup>
+<at-popup [popupConfiguration]="tutorialAffiliatedDonePopupConfiguration"
+          (confirmPopup)="closeFinishedAffiliationPopUp()" [isVisible]="isVisibleTutorialCopiedAffiliationDone"
+          [isPopupOk]="true"></at-popup>
 <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]"></tutorial-overlay>
 <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]"></tutorial-overlay>
+
+<ng-template #productFeedDetailsTmpl>
+    <div class="col-md-8 col-xs-12 pd16 pt10 mt10 product-feed-details-block padding-top-xs animate__faster animate__animated animate__fadeInLeft">
+        <div class="product-feed-header">
+            <i class="ion ion-arrow-left-c cursor-pointer" (click)="hideProductFeedDetail()"></i>
+            {{selectedProductFeed.name}}
+        </div>
+            <hr class="break-line">
+        <alert alertClassName="alert-success" [alertSwitch]="alertProductFeedCopiedSwitch"
+               messages="{{'show_product_feed_alert_success' | translate:{show_product_feed_url : selectedProductFeed.baseUrl} }}"></alert>
+        <div class="product-feed-title">{{'Description' | translate}}</div>
+        <p class="detail-txt mb20">{{selectedProductFeed.description}}</p>
+        <div class="product-feed-title">{{'Update Time' | translate}}</div>
+        <p class="detail-txt mb20">{{selectedProductFeed.updatedTime | date: 'yyyy-MM-dd HH:mm:ss'}}</p>
+        <div class="product-feed-title">{{'Product Feed' | translate}}</div>
+        <div class="display-flex product-feed-link">
+            <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
+                <code data-toggle="tooltip" [title]="selectedProductFeed.baseUrl"
+                      class="link text-no-wrap">{{selectedProductFeed.baseUrl}}</code>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="pd6 ">
+                    <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
+                       clip="{{selectedProductFeed.baseUrl}}" title="{{'Copy link' | translate}}"
+                       (onClip)="onCopyProductFeedLink($event)"></i>
+                </div>
+                <div class="pd6 ">
+                    <a href="{{selectedProductFeed.baseUrl}}" target="_blank"><i class="ion ion-archive product-feed-link-icon"
+                                                                 title="{{'Download' | translate}}"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
