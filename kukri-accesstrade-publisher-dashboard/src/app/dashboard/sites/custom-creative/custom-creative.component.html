@@ -17,10 +17,6 @@
             fullScreenBackdrop: false
              }"></ngx-loading>
             </div>
-            <div class="custom-list-label pd15 pb0 pt0">
-                {{ "Your Custom List" | translate }}
-                <hr>
-            </div>
             <div *ngIf="campaignId && !isLoading" class="custom-list">
                 <app-your-custom-list [campaignId]="campaignId"
                                       [autoOpenCreated]="true"></app-your-custom-list>

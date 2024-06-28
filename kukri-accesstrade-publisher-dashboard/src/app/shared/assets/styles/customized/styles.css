@@ -1721,3 +1721,17 @@ code {
     margin-left: -5px;
     margin-right: -5px;
 }
+
+@media screen and (max-width: 767px) {
+    .daterangepicker.show-calendar .drp-calendar.left {
+        padding-right: 8px;
+        float: none;
+    }
+
+    .daterangepicker .ranges ul {
+        display: flex;
+        overflow: auto;
+        text-wrap: nowrap;
+        font-weight: 700;
+    }
+}

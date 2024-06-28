@@ -15,11 +15,14 @@
                 <div class="form-group">
                     <label class="col-md-1 control-label">{{ "Click Period" | translate }}</label>
                     <div class="col-md-3">
-                        <input daterangepicker name="dateRangePicker" class="form-control"
+                        <input daterangepicker
+                               customDateRangePicker
+                               name="dateRangePicker"
+                               class="form-control"
                                [options]="dateRangePicker.options"
                                [ngModel]="dateRangePicker.range"
                                (selected)="onDateRangeSelected($event)"
-                               readonly="readonly"/>
+                               readonly="readonly" />
                     </div>
                     <label class="col-md-2 control-label">{{ "Campaign" | translate }}</label>
                     <div class="col-md-4">
