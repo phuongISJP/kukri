@@ -67,7 +67,7 @@
         <!-- navigation -->
         <ul class="list-unstyled clearfix nav-list mb15 keep-open navigation-menu scrollable" (click)="toggle($event)">
           <li class="menu-item">
-            <a id="{{menuItemIds.DASHBOARD}}" routerLink="/dashboard" class="parent-link" data-toggle="dropdown">
+            <a id="{{menuItemIds.DASHBOARD}}" routerLink="/dashboard" class="parent-link" data-toggle="dropdown" (click)="isNavigationExpanded=false">
               <span class="material-symbols-outlined">grid_view</span>
               <span class="text-menu">{{"Dashboard" | translate}}</span>
             </a>
@@ -83,7 +83,7 @@
                               [message]="'Tap CAMPAIGNS'"
                               [direction]="'top'">
             </tutorial-tooltip>
-            <a [id]="menuItemIds.CAMPAIGNS"  routerLink="/dashboard/sites/campaigns/listing/recommended" class="parent-link" data-toggle="dropdown"
+            <a [id]="menuItemIds.CAMPAIGNS"  routerLink="/dashboard/sites/campaigns/listing/recommended" class="parent-link"
                [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])"
                (click)="nextStepTutorial({})" >
               <span class="material-symbols-outlined">campaign</span>
@@ -205,13 +205,13 @@
             </ul>
           </li>
           <li class="menu-item">
-            <a  [id]="menuItemIds.PAYMENTS" routerLink="/dashboard/payments" class="parent-link" data-toggle="dropdown">
+            <a  [id]="menuItemIds.PAYMENTS" routerLink="/dashboard/payments" class="parent-link">
               <span class="material-symbols-outlined">credit_card</span>
               <span class="text-menu">{{"Payments" | translate}}</span>
             </a>
           </li>
           <li class="dropdown menu-item" *ngIf="!isSingleSignOn">
-            <a  [id]="menuItemIds.ACCOUNT_SETTINGS" [routerLink]="AccountTabPath.profile" class="parent-link" data-toggle="dropdown">
+            <a  [id]="menuItemIds.ACCOUNT_SETTINGS" [routerLink]="AccountTabPath.profile" class="parent-link">
               <span class="material-symbols-outlined">settings</span>
               <span class="text-menu">{{"Account Settings" | translate}}</span>
                 <span *ngIf="bankAccountIsRequired " class="ion ion-android-alert exclamation-mark"></span>
@@ -251,13 +251,13 @@
             </a>
           </li>
           <li class="menu-item">
-            <a [id]="menuItemIds.SUPPORT" routerLink="/dashboard/support" class="parent-link" data-toggle="dropdown">
+            <a [id]="menuItemIds.SUPPORT" routerLink="/dashboard/support" class="parent-link">
               <span class="material-symbols-outlined">mail</span>
               <span class="text-menu">{{"Support" | translate}}</span>
             </a>
           </li>
           <li class="menu-item">
-            <a [id]="menuItemIds.FAQ" routerLink="/dashboard/faq" class="parent-link" data-toggle="dropdown">
+            <a [id]="menuItemIds.FAQ" routerLink="/dashboard/faq" class="parent-link">
               <span class="material-symbols-outlined">forum</span>
               <span class="text-menu">{{"FAQ" | translate}}</span>
             </a>
@@ -275,7 +275,7 @@
             </a>
           </li>
           <li class="menu-item">
-            <a [id]="menuItemIds.ABOUT_US" routerLink="/dashboard/about-us" class="parent-link" data-toggle="dropdown">
+            <a [id]="menuItemIds.ABOUT_US" routerLink="/dashboard/about-us" class="parent-link">
               <span class="material-symbols-outlined">group</span>
               <span class="text-menu">{{"About Us" | translate}}</span>
             </a>
