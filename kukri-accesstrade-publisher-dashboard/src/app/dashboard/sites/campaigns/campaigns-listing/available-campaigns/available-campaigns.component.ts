@@ -43,6 +43,7 @@ export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
                 this.campaigns = this.removeDuplicateData(this.campaigns);
+                this.setLatestCampaigns( this.campaigns );
                 this.isFailed = false;
                 this.isLoading = false;
                 this.isFetchingMoreCampaigns = false;

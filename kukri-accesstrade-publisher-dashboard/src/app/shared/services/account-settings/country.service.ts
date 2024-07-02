@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { mergeMap, map, catchError } from 'rxjs/operators';
 import { Country, CountryDetail } from '../../models';
 import { ApiService } from '../common';
@@ -10,6 +10,8 @@ import { localStorageName } from '../../../shared/constants';
 
 @Injectable()
 export class CountryService {
+    publisherCountryCode: BehaviorSubject<string> = new BehaviorSubject<string>( '' );
+    publisherCountryCode$: Observable<string> = this.publisherCountryCode.asObservable();
     constructor( private apiService: ApiService ) { }
 
     getCountries(): Observable<Country[]> {

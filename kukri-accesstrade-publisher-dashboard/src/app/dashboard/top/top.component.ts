@@ -1,6 +1,6 @@
-import {Component, OnInit} from '@angular/core';
-import {Observable} from 'rxjs';
-import {forkJoin} from 'rxjs/observable/forkJoin';
+import { Component , OnInit} from '@angular/core';
+import { Observable } from 'rxjs';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     Campaign,
@@ -37,10 +37,10 @@ import {
     SummaryReports,
     supportPage,
 } from '../../shared';
-import {TutorialContainingPageBaseComponent} from '../tutorial-containing-page-base';
-import {MatDialog} from '@angular/material/dialog';
-import {map, switchMap} from 'rxjs/operators';
-import {Router} from '@angular/router';
+import { TutorialContainingPageBaseComponent } from '../tutorial-containing-page-base';
+import { MatDialog } from '@angular/material/dialog';
+import { map, switchMap } from 'rxjs/operators';
+import { Router } from '@angular/router';
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';
@@ -124,6 +124,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     shouldShowStep3Button: boolean = false;
     shouldShowStep4Button: boolean = false;
     buttonText = 'Try Now';
+    publisherCountryCode: string;
     availablePayment = 0;
     minimumInternationalPayment: number;
     noImagePath = 'assets/images/default-img.svg';
@@ -148,7 +149,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
         this.endApplyCampaignTutorial();
         forkJoin([
                 this.notificationService.listNotifications(),
-                this.campaignService.getLatestCampaigns(),
                 this.campaignService.getPromotedCampaigns(),
                 this.countryService.getZoneId(),
                 this.checkAccount(),
@@ -179,9 +179,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
                 }
             }
 
-            this.latestCampaigns = data[1];
-            this.promotedCampaigns = data[2];
-            this.zoneId = data[3].toString();
+            this.promotedCampaigns = data[1];
+            this.zoneId = data[2].toString();
             this.featuredCampaigns = data[5];
             this.fastestCampaigns = data[6];
             this.topCampaigns = data[7];
@@ -196,6 +195,22 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
 
         this.setCurrency();
         this.getEmailCountryCode();
+    }
+
+    getLatestCampaigns() {
+        this.campaignService.latestCampaigns$.subscribe(
+            ( latestCampaigns: Campaign[] ) => {
+                this.latestCampaigns = latestCampaigns;
+            }
+        );
+    }
+
+    getPublisherCountryCode() {
+        this.countryService.publisherCountryCode$.subscribe(
+            ( countryCode: string ) => {
+                this.publisherCountryCode = countryCode;
+            }
+        );
     }
 
     initConditions() {
@@ -539,17 +554,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
 
     doStep(step: number) {
         switch (step) {
-            case this.STEP2:
-                this.showQuickQuestionsTutorial();
-                break;
-            case this.STEP3:
-                this.showApplyCampaignTutorial();
-                break;
-            case this.STEP4:
-                this.showGetAffiliateLinkTutorial();
-                break;
-            default:
-                break;
+            case this.STEP2: this.showQuickQuestionsTutorial(); break;
+            case this.STEP3: this.showApplyCampaignTutorial();  break;
+            case this.STEP4: this.showGetAffiliateLinkTutorial(); break;
+            default: break;
         }
     }
 

@@ -122,6 +122,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
         this.errorLogService.commitAvailableErrorLog();
         this.getListSite();
+        this.getLatestCampaign();
         this.endApplyCampaignTutorial();
         this.generateSuperLoginLinks();
         this.setReferralMenu();
@@ -266,7 +267,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         forkJoin( [this.publisherAccountService.generateSingleSignOnKey(),
             this.countryService.getPublisherCountryCode()] ).subscribe( data => {
             const aes256Secret = data[0];
-            this.publisherCountryCode = data[1].toLowerCase();
+            const countryCode = data[1].toLowerCase();
+            this.publisherCountryCode = countryCode;
+            this.countryService.publisherCountryCode.next( countryCode );
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
             this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${this.publisherCountryCode}`;
@@ -313,6 +316,17 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
                 }
             }
         );
+    }
+
+    getLatestCampaign() {
+        this.campaignService.getLatestCampaigns().subscribe({
+            next: (campaigns) => {
+                this.campaignService.latestCampaigns.next( campaigns );
+            },
+            error: (error) => {
+                this.isFailed = true;
+            }
+        });
     }
 
     setSuperPointEnabled() {

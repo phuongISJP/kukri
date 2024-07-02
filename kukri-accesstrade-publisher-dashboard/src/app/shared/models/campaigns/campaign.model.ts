@@ -50,6 +50,7 @@ export class Campaign {
     validTrafficRestrictions: string;
     invalidTrafficRestrictions: string;
     campaignApplication: string;
+    isLatest?: boolean;
 
     constructor( id: number, name: string ) {
         this.id = id;

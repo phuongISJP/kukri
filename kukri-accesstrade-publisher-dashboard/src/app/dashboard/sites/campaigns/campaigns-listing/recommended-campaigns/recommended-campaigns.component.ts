@@ -51,12 +51,17 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
                     this.selectedCampaignApplications, this.selectedCountries ) ]
         ).subscribe(
             data => {
+                const featuredCampaigns = data[0];
+                const fastestCampaigns = data[1];
+                const topCampaigns = data[2];
+                this.setLatestCampaigns( featuredCampaigns);
+                this.setLatestCampaigns( fastestCampaigns);
+                this.setLatestCampaigns( topCampaigns);
                 this.recommendedCampaigns = [
-                    new CampaignGroup( campaignGroupName.featureCampaign, data[0] ),
-                    new CampaignGroup( campaignGroupName.fastestCampaign, data[1] ),
-                    new CampaignGroup( campaignGroupName.TopCampaign, data[2] )
+                    new CampaignGroup( campaignGroupName.featureCampaign, featuredCampaigns ),
+                    new CampaignGroup( campaignGroupName.fastestCampaign, fastestCampaigns ),
+                    new CampaignGroup( campaignGroupName.TopCampaign, topCampaigns )
                 ];
-
                 this.recommendedCampaignsCount = data[0].length + data[1].length + data[2].length;
                 this.isCampaignNotExist = this.recommendedCampaignsCount == 0;
                 this.isFailed = false;
