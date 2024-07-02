@@ -1,15 +1,8 @@
-import {
-    Component,
-    ComponentFactoryResolver,
-    ViewChild,
-    ViewContainerRef,
-    ComponentFactory,
-    OnDestroy, OnInit
-} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { Subscription } from 'rxjs/Subscription';
-import { SiteService, CampaignTabService, PagesService } from '../../../shared/services';
+import { CampaignTabService, PagesService } from '../../../shared';
 import { Router } from '@angular/router';
-import { Item } from "../../../shared";
+import { Item } from '../../../shared';
 
 @Component( {
     templateUrl: 'campaigns.component.html'

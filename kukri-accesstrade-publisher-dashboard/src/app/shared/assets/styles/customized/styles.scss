@@ -1790,3 +1790,8 @@ code {
         font-weight: 700;
     }
 }
+
+.mobile-reward-tooltip::after {
+  left: -3em !important;
+  width: 18em;
+}

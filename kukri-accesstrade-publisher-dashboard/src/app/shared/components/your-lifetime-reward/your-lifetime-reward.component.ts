@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { PaymentProcessSummary, PaymentSummary } from '../../models';
 import {
     MIN_PAYMENT_TOOLTIP_ID,
@@ -85,4 +85,6 @@ export class YourLifetimeRewardComponent implements OnInit {
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
     }
+
+    protected readonly window = window;
 }

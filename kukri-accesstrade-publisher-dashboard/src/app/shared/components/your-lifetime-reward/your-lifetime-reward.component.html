@@ -6,8 +6,9 @@
         </div>
         <span class="title-item">{{ "Your Lifetime Reward" | translate }}
             ({{ publisherCurrency }})
-                    <span class="at-tooltip"
-                          atTooltip="{{'Total reward paid to you since registration with ACCESSTRADE' | translate}}">
+                    <span class="at-tooltip" [class.mobile-reward-tooltip]="isMobile"
+                          atTooltip="{{'Total reward paid to you since registration with ACCESSTRADE' | translate}}"
+                    >
                                     <i class="question-mark"></i>
                                         </span>
                             </span>
@@ -30,7 +31,7 @@
         </div>
         <span class="title-item">{{ "Minimum Payment Amount" | translate }}
             ({{ publisherCurrency }})
-                                    <span class="at-tooltip" atTooltip="{{minimumPaymentTooltip | translate : {
+                                    <span class="at-tooltip" [class.mobile-reward-tooltip]="isMobile" atTooltip="{{minimumPaymentTooltip | translate : {
                                        minimumInternalPayment : paymentMinimumAmount | thousandsSeparator,
                                        minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}">
                                         <i class="question-mark"></i>

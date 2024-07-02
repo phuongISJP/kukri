@@ -114,9 +114,10 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         [menuItemPath.FAQ_PATH]: menuItemIds.FAQ,
         [menuItemPath.ABOUT_US_PATH]: menuItemIds.ABOUT_US,
     };
+    mobileBreakpoint = 768;
 
     ngOnInit() {
-        this.isMobile = window.innerWidth <= 768;
+        this.isMobile = window.innerWidth <= this.mobileBreakpoint;
         this.checkOnboardingStatus();
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
@@ -387,7 +388,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         if ( this.isNavigationExpanded && event.target["classList"].contains( 'show' ) ) {
             this.isNavigationExpanded = false;
         }
-        if ( this.isNavigationExpanded && window.innerWidth <= 768 ) {
+        if ( this.isNavigationExpanded && window.innerWidth <= this.mobileBreakpoint ) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = '';
@@ -396,7 +397,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
     @HostListener( 'window:resize', ['$event'] )
     onResize( event ) {
-        if ( window.innerWidth > 768 ) {
+        if ( window.innerWidth > this.mobileBreakpoint ) {
             this.isNavigationExpanded = false;
             document.body.style.overflow = '';
         }
@@ -429,7 +430,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     private scrollDisable() {
-        if ( this.isNavigationExpanded && window.innerWidth <= 768 ) {
+        if ( this.isNavigationExpanded && window.innerWidth <= this.mobileBreakpoint ) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = '';

@@ -19,6 +19,7 @@ import {
     NotificationComponent,
     NotificationService,
     notificationStyle,
+    notificationType,
     NumberService,
     onboardingStatus,
     OnboardingTaskProgress,
@@ -91,6 +92,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     isShowEmailVerificationPopup: boolean = false;
     isShowPublisherOnboardingTaskPanel: boolean = false;
     isShowPublisherOnboardingPopup: boolean = false;
+    notificationType = notificationType;
+    notificationStyle = notificationStyle;
     currencyCode: string;
     conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
     dateRangePicker: any;
