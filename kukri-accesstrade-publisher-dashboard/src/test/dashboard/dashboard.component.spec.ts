@@ -1,9 +1,9 @@
 import {inject, TestBed} from '@angular/core/testing';
-import {Router} from '@angular/router';
+import {NavigationEnd, Router} from '@angular/router';
 import {Observable} from 'rxjs/Observable';
 import {DashboardComponent} from '../../app/dashboard/dashboard.component';
 import {
-    BankAccountService,
+    BankAccountService, Campaign,
     CampaignService,
     CountryService,
     CryptoService,
@@ -11,7 +11,7 @@ import {
     IndividualAccount,
     localStorageName,
     LocalStorageService,
-    menuItemIds,
+    menuItemIds, PagesService,
     PublisherAccountService,
     ReferralService,
     Site,
@@ -593,7 +593,7 @@ describe('Test DashboardComponent: ', () => {
     it('Method setInfluencePublisher SHOULD set correct influencer dashboard Url WHEN publisher account exist and account type is influencer', () => {
         // given
         const publisherAccount: any = createPublisherAccount('INFLUENCER');
-        const influencerDashboardUrl: string = 'influencerDashboardUrl'
+        const influencerDashboardUrl: string = 'influencerDashboardUrl';
         underTest.isLoading = true;
         spyOn(mockPublisherAccountService, 'getAccount').and.returnValue(Observable.of(publisherAccount));
         spyOn(mockPublisherAccountService, 'setPublisherAccount').withArgs(publisherAccount).and.stub();
