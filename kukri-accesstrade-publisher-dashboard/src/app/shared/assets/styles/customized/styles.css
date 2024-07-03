@@ -1728,7 +1728,7 @@ code {
         float: none;
     }
 
-    .daterangepicker .ranges ul {
+    .daterangepicker.show-calendar .ranges ul {
         display: flex;
         overflow: auto;
         text-wrap: nowrap;
