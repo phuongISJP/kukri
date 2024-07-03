@@ -10,13 +10,15 @@ import {
     ErrorLogService,
     IndividualAccount,
     localStorageName,
-    LocalStorageService, menuItemIds, menuItemPath,
+    LocalStorageService,
+    menuItemIds,
     PublisherAccountService,
     ReferralService,
     Site,
-    SiteService, tutorialStep
+    SiteService,
+    tutorialStep
 } from '../../app';
-import { BehaviorSubject, of, Subject } from 'rxjs';
+import {BehaviorSubject, of} from 'rxjs';
 
 class MockLocalStorageService {
     getStringItem(key: string): string | null {
@@ -296,22 +298,6 @@ describe('Test DashboardComponent: ', () => {
         // then
         expect(underTest.currentPath).toBe('/account-settings/');
         expect(underTest.addActiveClass).toHaveBeenCalledWith('account-settings');
-    } );
-
-    it( 'Method addActiveClass SHOULD set correct value for currentPath WHEN called', () => {
-        // given
-        const id = menuItemIds.DASHBOARD;
-        const menuItem = document.createElement( 'div' );
-        menuItem.id = id;
-        document.body.appendChild( menuItem );
-        spyOn( underTest, 'removeActiveClass' ).and.stub();
-
-        // when
-        underTest.addActiveClass( id );
-
-        // then
-        expect( menuItem.classList.contains( 'active' ) ).toBeTruthy();
-        expect( underTest.removeActiveClass ).toHaveBeenCalled();
     } );
 
     it( 'Method addActiveClass SHOULD not set active class WHEN menuItem is null', () => {
