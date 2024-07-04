@@ -73,6 +73,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     searchComponent: CampaignsSearchComponent;
     campaignTabName = campaignTabName;
     deviceInfo: DeviceInfo;
+    latestCampaigns: Campaign[] = [];
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
@@ -97,10 +98,25 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this.countSelectedCampaign = 0;
             this.startIndex = 0;
             this.campaigns = [];
+            this.getLatestCampaigns();
             this.loadCampaigns();
             this.countCampaignSummary();
         });
     };
+
+    getLatestCampaigns() {
+        this.campaignService.latestCampaigns$.subscribe({
+            next: (campaigns: Campaign[]) => {
+                this.latestCampaigns = campaigns;
+            }
+        });
+    }
+
+    setLatestCampaigns(campaigns: Campaign[]) {
+        campaigns.forEach((campaign: Campaign) => {
+            campaign.isLatest = this.latestCampaigns.some((latestCampaign: Campaign) => latestCampaign.id === campaign.id);
+        });
+    }
 
     countCampaignSummary() {
             this.campaignService.countCampaignSummaries( this.siteId, this.keyword,

@@ -1,6 +1,6 @@
-import {Component} from '@angular/core';
-import {Observable} from 'rxjs';
-import {forkJoin} from 'rxjs/observable/forkJoin';
+import { Component } from '@angular/core';
+import { Observable } from 'rxjs';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     Campaign,
@@ -36,10 +36,10 @@ import {
     SummaryReports,
     supportPage
 } from "../../shared";
-import {TutorialContainingPageBaseComponent} from "../tutorial-containing-page-base";
-import {MatDialog} from '@angular/material/dialog';
-import {map, switchMap} from 'rxjs/operators';
-import {Router} from "@angular/router";
+import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base";
+import { MatDialog } from '@angular/material/dialog';
+import { map, switchMap } from 'rxjs/operators';
+import { Router } from "@angular/router";
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
@@ -47,10 +47,10 @@ const progressForEachTask: number = 25;
 
 declare let $: any;
 
-@Component({
+@Component( {
     templateUrl: 'top.component.html',
     styleUrls: ['top.component.scss']
-})
+} )
 
 export class TopComponent extends TutorialContainingPageBaseComponent {
     isLoading: boolean;
@@ -105,6 +105,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     shouldShowStep3Button: boolean = false;
     shouldShowStep4Button: boolean = false;
     buttonText = 'Try Now';
+  publisherCountryCode: string;
 
 
     constructor(
@@ -135,8 +136,11 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate);
         this.checkSite();
         this.endApplyCampaignTutorial();
-        forkJoin([this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
-            this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
+        this.getLatestCampaigns();
+        this.getPublisherCountryCode();
+        forkJoin([this.notificationService.listNotifications(),
+            this.campaignService.getPromotedCampaigns(),
+            this.countryService.getZoneId(), this.checkAccount()]
         ).flatMap(data => {
             this.notifications = data[0];
             if (this.notifications.length > 0) {
@@ -160,9 +164,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                 }
             }
 
-            this.latestCampaigns = data[1];
-            this.promotedCampaigns = data[2];
-            this.zoneId = data[3].toString();
+            this.promotedCampaigns = data[1];
+            this.zoneId = data[2].toString();
             return this.reportService.getSummaryReport(this.conditions, this.zoneId);
         }).subscribe((summaryReports: SummaryReports) => {
             this.summaryReports = summaryReports;
@@ -176,21 +179,37 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         this.getEmailCountryCode();
     }
 
-    initConditions() {
-        const key = localStorage.getItem(localStorageName.summaryReport);
-        if (key != null) {
-            const ranges = this.dateRangePickerService.getDateRanges();
-            const momentRange = {
-                start: ranges[key][0],
-                end: ranges[key][1]
-            };
-            this.onDateRangeSelected(momentRange, false);
-        } else {
-            const date: string = this.momentService.getDateToday();
-            const compareDate: string = this.momentService.getDateDaysBefore(this.periodForComparation);
-            this.conditions = new SummaryReportConditions(date, date, compareDate, compareDate);
-        }
+    getLatestCampaigns() {
+        this.campaignService.latestCampaigns$.subscribe(
+            ( latestCampaigns: Campaign[] ) => {
+                this.latestCampaigns = latestCampaigns;
+            }
+        );
     }
+
+    getPublisherCountryCode() {
+        this.countryService.publisherCountryCode$.subscribe(
+            ( countryCode: string ) => {
+                this.publisherCountryCode = countryCode;
+            }
+        );
+    }
+
+  initConditions() {
+      const key = localStorage.getItem( localStorageName.summaryReport );
+      if ( key != null ) {
+          const ranges = this.dateRangePickerService.getDateRanges();
+          const momentRange = {
+              start: ranges[key][0],
+              end: ranges[key][1]
+          };
+          this.onDateRangeSelected(momentRange, false);
+      } else {
+          const date: string = this.momentService.getDateToday();
+          const compareDate: string = this.momentService.getDateDaysBefore( this.periodForComparation );
+          this.conditions = new SummaryReportConditions( date, date, compareDate, compareDate );
+      }
+  }
 
     initDateRangePicker(fromDate: string, toDate: string) {
         this.dateRangePicker = this.dateRangePickerService.generateOptions(fromDate, toDate, false, false);
