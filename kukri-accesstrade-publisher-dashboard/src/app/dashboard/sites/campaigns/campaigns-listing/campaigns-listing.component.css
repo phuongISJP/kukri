@@ -1,3 +1,7 @@
+.campaign-tab-head {
+    position: relative;
+}
+
 ul {
     list-style-type: none;
     margin: 0;

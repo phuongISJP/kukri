@@ -358,6 +358,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
         if (this.isTutorialActivated() && this.getCurrentStep() === this.tutorialStep[this.tutorialStep.tapGetAffiliationLinkEnd]) {
             this.tutorialAffiliatedDonePopupConfiguration.title = 'Confirmation';
             this.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName = 'Yes';
+            this.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonClass = 'completed-copy-link';
             this.tutorialAffiliatedDonePopupConfiguration.messages = [];
             this.tutorialAffiliatedDonePopupConfiguration.messages[0] = 'You got the affiliate link to promote the campaign on your website.';
             this.tutorialAffiliatedDonePopupConfiguration.messages[1] = 'Please add it to your site and lead site visitors to click and purchase on merchant site.';

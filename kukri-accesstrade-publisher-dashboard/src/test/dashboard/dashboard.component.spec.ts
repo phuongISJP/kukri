@@ -10,13 +10,15 @@ import {
     ErrorLogService,
     IndividualAccount,
     localStorageName,
-    LocalStorageService, menuItemIds, menuItemPath,
+    LocalStorageService,
+    menuItemIds,
     PublisherAccountService,
     ReferralService,
     Site,
-    SiteService, tutorialStep
+    SiteService,
+    tutorialStep
 } from '../../app';
-import { BehaviorSubject, of, Subject } from 'rxjs';
+import {BehaviorSubject, of} from 'rxjs';
 
 class MockLocalStorageService {
     getStringItem(key: string): string | null {

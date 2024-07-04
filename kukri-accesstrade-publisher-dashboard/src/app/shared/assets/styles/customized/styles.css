@@ -548,6 +548,13 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td,
     visibility: hidden;
     animation: 5s fadeOut;
 }
+
+.alert-message {
+    padding: 10px 15px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
 @keyframes fadeOut {
     0% {
         visibility: visible;
@@ -1728,10 +1735,19 @@ code {
         float: none;
     }
 
-    .daterangepicker .ranges ul {
+    .daterangepicker.show-calendar .ranges ul {
         display: flex;
         overflow: auto;
         text-wrap: nowrap;
         font-weight: 700;
     }
 }
+
+@media screen and (max-width: 480px){
+    .completed-copy-link button {
+        margin: 0;
+        min-width: 200px;
+    }
+}
+
+
