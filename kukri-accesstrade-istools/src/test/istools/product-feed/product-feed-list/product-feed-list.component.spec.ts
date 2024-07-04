@@ -2,7 +2,7 @@ import { inject, TestBed } from '@angular/core/testing';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { from, Observable, of } from 'rxjs';
-import { CampaignService, CreativeService, ItemGroup, ProductFeed, status} from 'src/app';
+import { AlertsService, CampaignService, CreativeService, ItemGroup, ProductFeed, status} from 'src/app';
 import { ProductFeedListComponent } from 'src/app/istools/product-feed/product-feed-list/product-feed-list.component';
 
 class MockActivatedRoute {
@@ -37,12 +37,18 @@ class MockCampaignService {
     }
 }
 
+class MockAlertService {
+    showError() {
+    }
+}
+
 describe('ProductFeedListComponent Test', () => {
     let underTest: ProductFeedListComponent;
     let mockActivatedRoute = new MockActivatedRoute();
     let mockFormBuilder = new MockFormBuilder();
     const mockCreativeService = new MockCreativeService();
     const mockCampaignService = new MockCampaignService();
+    const mockAlertService = new MockAlertService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -57,6 +63,7 @@ describe('ProductFeedListComponent Test', () => {
                 { provide: FormBuilder, useValue: mockFormBuilder },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
+                {provide: AlertsService, useValue: mockAlertService}
             ]
         });
     });
@@ -67,9 +74,10 @@ describe('ProductFeedListComponent Test', () => {
                 activatedRoute: ActivatedRoute,
                 formBuilder: FormBuilder,
                 creativeService: CreativeService,
-                campaignService: CampaignService
+                campaignService: CampaignService,
+                alertsService: AlertsService
             ) => {
-                underTest = new ProductFeedListComponent(activatedRoute, formBuilder, creativeService, campaignService);
+                underTest = new ProductFeedListComponent(activatedRoute, formBuilder, creativeService, campaignService, alertsService);
             })
     );
 
