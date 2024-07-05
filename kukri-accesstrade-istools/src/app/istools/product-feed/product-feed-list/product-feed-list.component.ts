@@ -36,7 +36,8 @@ export class ProductFeedListComponent implements OnInit {
     editProductFeedForm: FormGroup;
     campaignName: string;
     isLoading = false;
-    errorMessage = 'Update failed: Nothing has been updated'
+    errorMessage = 'Update failed: Nothing has been updated';
+    successMessage = 'Update successful';
 
     protected readonly status = status;
 
@@ -97,6 +98,7 @@ export class ProductFeedListComponent implements OnInit {
                 this.productFeedList[i].isEnableEdit = !this.productFeedList[i].isEnableEdit;
                 this.isLoading = false;
                 this.removeHiddenClass(i);
+                this.alertsService.showSuccess(this.successMessage);
             }, error => {
                 this.alertsService.showError(this.errorMessage);
                 this.isLoading = false;
@@ -123,7 +125,7 @@ export class ProductFeedListComponent implements OnInit {
 
     onChangeStatus(productFeed: ProductFeed) {
         this.isLoading = true;
-        let statusChanged : string ;
+        let statusChanged: string ;
         if (productFeed.status === status.activate) {
             statusChanged = status.deactivate;
         } else {
