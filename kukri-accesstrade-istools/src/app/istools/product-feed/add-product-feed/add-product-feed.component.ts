@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { ItemGroup, ProductFeed, CreativeService, Item, status, CampaignService, AlertsService } from '../../../shared';
-import { error } from 'console';
 
 @Component({
     templateUrl: './add-product-feed.component.html',
