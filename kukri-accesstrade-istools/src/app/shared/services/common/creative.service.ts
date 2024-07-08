@@ -46,7 +46,7 @@ export class CreativeService {
      *          the given file name
      * @return void
      */
-    insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<void> {
+    insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<number> {
         return this.apiService.postDataAndExtractResult(`/v1/staff/creative/product-feed`, { campaignId, name, description, fileName });
     }
 

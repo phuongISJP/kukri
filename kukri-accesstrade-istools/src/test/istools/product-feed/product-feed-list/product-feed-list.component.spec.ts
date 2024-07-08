@@ -40,6 +40,10 @@ class MockCampaignService {
 class MockAlertService {
     showError() {
     }
+
+    showSuccess() {
+
+    }
 }
 
 describe('ProductFeedListComponent Test', () => {
@@ -63,13 +67,13 @@ describe('ProductFeedListComponent Test', () => {
                 { provide: FormBuilder, useValue: mockFormBuilder },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
-                {provide: AlertsService, useValue: mockAlertService}
+                { provide: AlertsService, useValue: mockAlertService }
             ]
         });
     });
 
     beforeEach(
-        inject([ActivatedRoute, FormBuilder, CreativeService, CampaignService],
+        inject([ActivatedRoute, FormBuilder, CreativeService, CampaignService, AlertsService],
             (
                 activatedRoute: ActivatedRoute,
                 formBuilder: FormBuilder,
@@ -117,6 +121,7 @@ describe('ProductFeedListComponent Test', () => {
         underTest.productFeedList[2].isEnableEdit = true;
         spyOn(underTest, 'removeHiddenClass').and.stub();
         spyOn(mockCreativeService, 'updateProductFeed').and.returnValue(of( true ) );
+        spyOn(mockAlertService, 'showSuccess').and.stub();
 
         // when
         underTest.saveProductFeedDetails(2);
@@ -126,6 +131,7 @@ describe('ProductFeedListComponent Test', () => {
         expect(underTest.productFeedList[2].isEnableEdit).toBeFalsy();
         expect(underTest.removeHiddenClass).toHaveBeenCalled();
         expect(mockCreativeService.updateProductFeed).toHaveBeenCalled();
+        expect(mockAlertService.showSuccess).toHaveBeenCalled();
     });
 
     it('Method onChangeStatus SHOULD change status WHEN called', () => {
