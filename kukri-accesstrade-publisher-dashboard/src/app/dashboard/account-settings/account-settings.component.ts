@@ -1,6 +1,6 @@
-import {Component, OnInit} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
-import {ActivatedRoute, Router} from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     AccountSettingsTabs,
     AccountTabName,
@@ -9,13 +9,15 @@ import {
     BankAccountService,
     CHANGE_PASSWORD_TAB_INDEX,
     CountryService,
+    deviceBreakPoints,
     ItemTab,
     MIN_PAYMENT_TOOLTIP_ID,
     MIN_PAYMENT_TOOLTIP_MY,
     MIN_PAYMENT_TOOLTIP_SG,
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
-    MinimumPaymentDetails, PagesService,
+    MinimumPaymentDetails,
+    PagesService,
     PaymentsService,
     PROFILE_TAB_INDEX,
     PROPERTIES_TAB_INDEX,
@@ -44,7 +46,12 @@ export class AccountSettingsComponent implements OnInit {
     minimumInternationalPayment: number;
     isLoading = false;
     notice = 'Fill in your bank account details to ensure prompt payments.';
+    accountSettingsTabs: ItemTab[] = AccountSettingsTabs;
 
+    protected readonly BANK_ACCOUNT_TAB_INDEX = BANK_ACCOUNT_TAB_INDEX;
+    protected readonly window = window;
+    protected readonly AccountTabPath = AccountTabPath;
+    protected readonly deviceBreakPoints = deviceBreakPoints;
     constructor(
         protected translate: TranslateService,
         public router: Router,
@@ -57,10 +64,6 @@ export class AccountSettingsComponent implements OnInit {
     ) {
         this.pagesService.pageTitle.next('Account Settings');
     }
-
-    accountSettingsTabs: ItemTab[] = AccountSettingsTabs;
-
-    protected readonly BANK_ACCOUNT_TAB_INDEX = BANK_ACCOUNT_TAB_INDEX;
 
     ngOnInit() {
         this.getMinimumPaymentDetails();
@@ -120,13 +123,6 @@ export class AccountSettingsComponent implements OnInit {
         this.accountSettingsTabs[PROPERTIES_TAB_INDEX].isCurrentTab = currentUrl.indexOf('properties') > -1;
     }
 
-    getProgressBarClass(): any {
-        return {
-            'progress-bar-success': this.availablePayment >= this.paymentMinimumAmount,
-            'progress-bar-warning': this.availablePayment < this.paymentMinimumAmount,
-        };
-    }
-
     getMinimumPaymentDetails(): void {
         this.countryService.getMinimumPaymentDetails().subscribe(
             (minimumPaymentDetails: MinimumPaymentDetails) => {
@@ -160,9 +156,6 @@ export class AccountSettingsComponent implements OnInit {
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
     }
-
-    protected readonly window = window;
-    protected readonly AccountTabPath = AccountTabPath;
 }
 
 

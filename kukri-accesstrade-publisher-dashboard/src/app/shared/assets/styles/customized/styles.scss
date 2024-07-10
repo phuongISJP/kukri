@@ -546,9 +546,9 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td,
     margin-bottom: 10px;
     animation-fill-mode: forwards;
     visibility: hidden;
-    animation: 5s fadeOut;
+    animation: 5s fadeOutAlert;
 }
-@keyframes fadeOut {
+@keyframes fadeOutAlert {
     0% {
         visibility: visible;
     }
