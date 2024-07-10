@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
-import { ItemGroup, ProductFeed, CreativeService, Item, status, CampaignService } from '../../../shared';
+import { ItemGroup, ProductFeed, CreativeService, Item, status, CampaignService, AlertsService } from '../../../shared';
 
 @Component({
     templateUrl: './add-product-feed.component.html',
@@ -16,11 +16,14 @@ export class AddProductFeedComponent implements OnInit {
     productFeed = new ProductFeed(0, '', '', '' , status.deactivate);
     campaignName: string;
     isLoading = false;
+    errorMessage = 'Insert failed: Nothing has been insterted';
+    successMessage = 'Insert successful';
 
     constructor(
         protected route: ActivatedRoute,
         private creativeService: CreativeService,
         private campaignService: CampaignService,
+        private alertsService: AlertsService
     ) { }
 
     ngOnInit(): void {
@@ -72,6 +75,10 @@ export class AddProductFeedComponent implements OnInit {
                 this.productFeedList.push(productFeed);
                 this.productFeed = new ProductFeed(0, '', '', '', status.deactivate);
                 this.isLoading = false;
+                this.alertsService.showSuccess(this.successMessage);
+            }, error => {
+                this.isLoading = false;
+                this.alertsService.showError(this.errorMessage);
             });
     }
 

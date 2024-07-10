@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { CampaignService, ItemGroup, ProductFeed} from '../../../shared';
+import { AlertsService, CampaignService, ItemGroup, ProductFeed} from '../../../shared';
 import { CreativeService, Item, status,  } from 'src/app/shared';
 
 
@@ -17,6 +17,7 @@ export class ProductFeedListComponent implements OnInit {
         private formBuilder: FormBuilder,
         private creativeService: CreativeService,
         private campaignService: CampaignService,
+        private alertsService: AlertsService
     ) { }
 
     get productFeedNameControl() {
@@ -35,6 +36,8 @@ export class ProductFeedListComponent implements OnInit {
     editProductFeedForm: FormGroup;
     campaignName: string;
     isLoading = false;
+    errorMessage = 'Update failed: Nothing has been updated';
+    successMessage = 'Update successful';
 
     protected readonly status = status;
 
@@ -89,13 +92,17 @@ export class ProductFeedListComponent implements OnInit {
     }
 
     saveProductFeedDetails(i: number) {
-        this.productFeedList[i].isEnableEdit = !this.productFeedList[i].isEnableEdit;
-        this.removeHiddenClass(i);
         this.isLoading = true;
         this.creativeService.updateProductFeed(this.productFeedList[i], this.campaignId).subscribe(
             () => {
+                this.productFeedList[i].isEnableEdit = !this.productFeedList[i].isEnableEdit;
                 this.isLoading = false;
-            }, error => {this.isLoading = false;});
+                this.removeHiddenClass(i);
+                this.alertsService.showSuccess(this.successMessage);
+            }, error => {
+                this.alertsService.showError(this.errorMessage);
+                this.isLoading = false;
+            });
     }
 
     removeHiddenClass(i: number) {
@@ -118,7 +125,7 @@ export class ProductFeedListComponent implements OnInit {
 
     onChangeStatus(productFeed: ProductFeed) {
         this.isLoading = true;
-        let statusChanged : string ;
+        let statusChanged: string ;
         if (productFeed.status === status.activate) {
             statusChanged = status.deactivate;
         } else {

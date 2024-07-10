@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { Observable } from "rxjs";
+import { Observable, of } from "rxjs";
 import { ApiService } from "./api.service";
 import { ProductFeed } from '../../models';
 
@@ -46,7 +46,7 @@ export class CreativeService {
      *          the given file name
      * @return void
      */
-    insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<void> {
+    insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<number> {
         return this.apiService.postDataAndExtractResult(`/v1/staff/creative/product-feed`, { campaignId, name, description, fileName });
     }
 
@@ -59,7 +59,7 @@ export class CreativeService {
      *          ID of the given campaign
      * @return void
      */
-    updateProductFeed(productFeed: ProductFeed, campaignId: number): Observable<void> {
+    updateProductFeed(productFeed: ProductFeed, campaignId: number): Observable<any> {
         return this.apiService.putDataAndGetResponseStatus(`/v1/staff/creative/product-feed`, { creativeId: productFeed.creativeId, name: productFeed.name, description: productFeed.description, fileName: productFeed.fileName, campaignId: campaignId, creativeStatus: productFeed.status });
     }
 

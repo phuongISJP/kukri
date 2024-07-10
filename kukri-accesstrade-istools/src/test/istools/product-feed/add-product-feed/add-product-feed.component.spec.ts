@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 
 import { Observable, from, of } from 'rxjs';
 
-import { CampaignService, CreativeService, ItemGroup, ProductFeed, status } from 'src/app';
+import { AlertsService, CampaignService, CreativeService, ItemGroup, ProductFeed, status } from 'src/app';
 import { AddProductFeedComponent } from 'src/app/istools/product-feed/add-product-feed/add-product-feed.component';
 
 class MockActivatedRoute {
@@ -26,11 +26,21 @@ class MockCreativeService {
     }
 }
 
+
+class MockAlertService {
+    showError() {
+    }
+
+    showSuccess(message: string) {
+    }
+}
+
 describe('AddProductFeedComponent Test', () => {
     let underTest: AddProductFeedComponent;
     let mockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
     const mockCreativeService = new MockCreativeService();
+    const mockAlertService = new MockAlertService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -42,18 +52,20 @@ describe('AddProductFeedComponent Test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
+                { provide: AlertsService, useValue: mockAlertService }
             ]
         });
     });
 
     beforeEach(
-        inject([ ActivatedRoute, CreativeService, CampaignService ],
+        inject([ ActivatedRoute, CreativeService, CampaignService, AlertsService ],
             (
                 activatedRoute: ActivatedRoute,
                 creativeService: CreativeService,
-                campaignService: CampaignService
+                campaignService: CampaignService,
+                alertsService: AlertsService
             ) => {
-                underTest = new AddProductFeedComponent(activatedRoute, creativeService, campaignService);
+                underTest = new AddProductFeedComponent(activatedRoute, creativeService, campaignService, alertsService);
             })
     );
 
@@ -64,39 +76,42 @@ describe('AddProductFeedComponent Test', () => {
         spyOn(underTest, 'initFileNames').and.stub();
         spyOn(mockActivatedRoute, 'params').and.stub();
         spyOn(underTest, 'loadCampaignName').and.stub();
-
+        
         // when
         underTest.ngOnInit();
-
+        
         // then
         expect( underTest.loadProductFeedList ).toHaveBeenCalled();
         expect( underTest.loadCampaignName ).toHaveBeenCalled();
     });
-
-
+    
+    
     it('Method onFileNameChanged SHOULD set correct values WHEN called', () => {
         // given
         const selectedFileName = new ItemGroup('filenameB.csv');
         const productFeed = new ProductFeed(1, 'product', '', 'filenameA.csv', status.deactivate);
-
+        
         // when
         underTest.onFileNameChanged(selectedFileName, productFeed);
-
+        
         // then
         expect(underTest.selectedFileName).toBe(selectedFileName);
         expect(productFeed.fileName).toBe('filenameB.csv');
     });
-
+    
     it('Method saveProductFeedDetails SHOULD set correct values WHEN called', () => {
         // given
         const productFeed = new ProductFeed(1, 'product', '', 'filenameA.csv', status.deactivate);
+        spyOn(mockCreativeService, 'insertProductFeed').and.returnValue(of(1));
+        spyOn(mockAlertService, 'showSuccess').and.stub();
         underTest.productFeedList = getProductFeeds();
-
+        
         // when
         underTest.saveProductFeedDetails(productFeed);
 
         // then
         expect(underTest.productFeedList[5]).toBe(productFeed);
+        expect(mockAlertService.showSuccess).toHaveBeenCalled();
     });
 
     it('Method loadCampaignName SHOULD set correct values WHEN the campaign not found', () => {
