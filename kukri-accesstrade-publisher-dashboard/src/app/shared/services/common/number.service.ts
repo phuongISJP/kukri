@@ -11,7 +11,7 @@ export class NumberService {
      * @return {string} The signum of a number.
      */
     getSignumOf( num: number ): string {
-        return num >= 0 ? '+' : '-';
+        return num >= 0 ? `arrow_upward` : `arrow_downward`;
     }
     
     /**

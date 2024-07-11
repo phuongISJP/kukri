@@ -1,10 +1,21 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { BaseModule, PipesModule, DateRangePickerModule, NotificationsModule } from '../../shared/modules';
+import {
+    BaseModule,
+    DateRangePickerModule,
+    LatestCampaignsModule,
+    MiniCampaignListModule,
+    NotificationsModule,
+    PipesModule,
+    YourLifetimeRewardModule
+} from '../../shared/modules';
 import { NotificationService } from '../../shared';
 import { TopComponent } from './top.component';
-import {SequenceStepModule} from '../../shared/modules/sequence-step.module';
+import { SequenceStepModule } from '../../shared/modules/sequence-step.module';
 import { DirectivesModule } from '../../shared/modules/directives.module';
+import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
+import { PagingControllerModule } from '../../shared/modules/paging-controller.module';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 
 @NgModule( {
     imports: [
@@ -15,6 +26,15 @@ import { DirectivesModule } from '../../shared/modules/directives.module';
         NotificationsModule,
         SequenceStepModule,
         DirectivesModule,
+        SequenceStepModule,
+        DirectivesModule,
+        YourLifetimeRewardModule,
+        MiniCampaignListModule,
+        NgbCarouselModule,
+        LatestCampaignsModule,
+        PipesModule,
+        PagingControllerModule,
+        NgxSkeletonLoaderModule,
     ],
     providers: [NotificationService],
     declarations: [TopComponent],

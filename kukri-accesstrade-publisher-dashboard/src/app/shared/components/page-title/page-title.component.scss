@@ -1,0 +1,25 @@
+.heading-text {
+    h4 {
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 24px;
+    }
+}
+
+.title-header {
+    position: fixed;
+    top: 55px;
+    right: 0;
+    left: 220px;
+    padding: 16px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    color: #464646;
+    z-index: 2;
+    justify-content: space-between;
+    @media screen and (max-width: 767px) {
+        left: 0;
+    }
+}

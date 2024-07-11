@@ -5,7 +5,7 @@ import {
     BaseModule,
     DateRangePickerModule,
     PipesModule,
-    SingleSelectorModule
+    SingleSelectorModule, YourLifetimeRewardModule
 } from '../../shared/modules';
 import {PaymentsService, ThousandsSeparatorPipe} from '../../shared';
 import {InvoiceDetailsModule} from 'src/app/dashboard/payments/invoice-details/invoice-details.module';
@@ -26,6 +26,7 @@ import {NgxLoadingModule} from "ngx-loading";
         ProcessStageDetailsModule,
         DirectivesModule,
         NgxLoadingModule,
+        YourLifetimeRewardModule,
     ],
     declarations: [PaymentsComponent],
     entryComponents: [

@@ -11,7 +11,7 @@ import {
     DownloadCreative,
     LocalizationService,
     LocalStorageService,
-    MomentService,
+    MomentService, PagesService,
     SiteService
 } from 'src/app/shared';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
@@ -54,8 +54,10 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
         private momentService: MomentService,
         private countryService: CountryService,
         private router: Router,
-        private activatedRoute: ActivatedRoute
+        private activatedRoute: ActivatedRoute,
+        private pagesService: PagesService,
     ) {
+        this.pagesService.pageTitle.next( 'Custom Creatives' );
     }
 
     ngOnInit() {
@@ -167,6 +169,7 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
             return new DownloadCreative(
                 creative.siteId,
                 creative.campaignName || EMPTY_CELL,
+                creative.id,
                 creative.name || EMPTY_CELL,
                 creative.affiliateLink || EMPTY_CELL,
                 creative.landingUrl || EMPTY_CELL,

@@ -103,3 +103,7 @@ export enum StepStatus {
     TODO = 2,
     NOT_STARTED = 3,
 }
+
+export const deviceBreakPoints = {
+    mobile: 768
+};

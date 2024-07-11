@@ -4,42 +4,53 @@
       }">
 </div>
 <div id="app" class="app off-canvas theme-zero background " [class.nav-expand]="isNavigationExpanded">
-  <!-- header -->
-  <header class="site-head fixedHeader" id="site-head">
-    <ul class="list-unstyled left-elems visible-xs">
-      <li>
-        <a (click)="handleToggleNavigation()"
-          [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])"
-          class="nav-trigger ion visible-xs vertical-center" [class.ion-drag]="!isNavigationExpanded"
-          [class.ion-android-close]="isNavigationExpanded" style="color: #464646;">
-          <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"
-            [message]="'Tap menu icon'" additionalClass="bottom-custom-size">
-          </tutorial-tooltip>
-        </a>
-      </li>
-      <!-- site-logo for mobile nav -->
-      <li>
-        <div class="site-logo center visible-xs">
-          <a href="#/dashboard">
-            <span><img class="logo-image" src="assets/images/at_logo_new.png" alt="ACCESSTRADE"></span>
-          </a>
-        </div>
-      </li>
-      <!-- #end site-logo -->
-     <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"></tutorial-overlay>
-    </ul>
-    <ul class="list-unstyled right-elems ng-scope ">
-      <li class="floating-sidebar">
-        <a href="javascript:;" title="Sign out">
-          <i class="ion ion-android-exit" style="color: #464646" (click)="signOut()"></i>
-        </a>
-      </li>
-    </ul>
-    <language-switch></language-switch>
-  <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]" [isGlobalCover]="false" ></tutorial-overlay>
-  <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [isGlobalCover]="false" ></tutorial-overlay>
-  </header>
-  <!-- #end header -->
+        <!-- header -->
+    <header class="site-head fixedHeader" id="site-head">
+        <ul class="list-unstyled left-elems visible-xs">
+            <li>
+                <a (click)="handleToggleNavigation()"
+                   [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])"
+                   class="nav-trigger ion visible-xs vertical-center"
+                   [class.ion-drag]="!isNavigationExpanded"
+                   [class.ion-android-close]="isNavigationExpanded"
+                   style="color: #464646;">
+                    <tutorial-tooltip [switchStatus]="switchTutorial"
+                                      [step]="tutorialStep[tutorialStep.tapMenuIcon]"
+                                      [message]="'Tap menu icon'"
+                                      additionalClass="bottom-custom-size">
+                    </tutorial-tooltip>
+                </a>
+            </li>
+            <!-- site-logo for mobile nav -->
+            <li>
+                <div class="site-logo center visible-xs">
+                    <a href="#/dashboard">
+                        <span><img class="logo-image" src="assets/images/at_logo_new.png"
+                                   alt="ACCESSTRADE"></span>
+                    </a>
+                </div>
+            </li>
+            <!-- #end site-logo -->
+            <tutorial-overlay [switchStatus]="switchTutorial"
+                              [step]="tutorialStep[tutorialStep.tapMenuIcon]"></tutorial-overlay>
+        </ul>
+        <ul class="list-unstyled right-elems ng-scope ">
+            <li class="floating-sidebar">
+                <a href="javascript:;" title="Sign out">
+                    <i class="ion ion-android-exit" style="color: #464646"
+                       (click)="signOut()"></i>
+                </a>
+            </li>
+        </ul>
+        <language-switch></language-switch>
+        <tutorial-overlay [switchStatus]="switchTutorial"
+                          [step]="tutorialStep[tutorialStep.tapRecommended]"
+                          [isGlobalCover]="false"></tutorial-overlay>
+        <tutorial-overlay [switchStatus]="switchTutorial"
+                          [step]="tutorialStep[tutorialStep.tapAffiliated]"
+                          [isGlobalCover]="false"></tutorial-overlay>
+    </header>
+    <!-- #end header -->
   <!--     main-container -->
   <div class="main-container theme-zero clearfix">
     <!--         main-navigation -->
@@ -56,7 +67,7 @@
         <!-- navigation -->
         <ul class="list-unstyled clearfix nav-list mb15 keep-open navigation-menu scrollable" (click)="toggle($event)">
           <li class="menu-item">
-            <a id="{{menuItemIds.DASHBOARD}}" routerLink="/dashboard" class="parent-link" data-toggle="dropdown">
+            <a id="{{menuItemIds.DASHBOARD}}" routerLink="/dashboard" class="parent-link" data-toggle="dropdown" (click)="isNavigationExpanded=false">
               <span class="material-symbols-outlined">grid_view</span>
               <span class="text-menu">{{"Dashboard" | translate}}</span>
             </a>
@@ -72,7 +83,7 @@
                               [message]="'Tap CAMPAIGNS'"
                               [direction]="'top'">
             </tutorial-tooltip>
-            <a [id]="menuItemIds.CAMPAIGNS"  routerLink="/dashboard/sites/campaigns/listing/recommended" class="parent-link" data-toggle="dropdown"
+            <a [id]="menuItemIds.CAMPAIGNS"  routerLink="/dashboard/sites/campaigns/listing/recommended" class="parent-link"
                [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])"
                (click)="nextStepTutorial({})" >
               <span class="material-symbols-outlined">campaign</span>
@@ -194,13 +205,13 @@
             </ul>
           </li>
           <li class="menu-item">
-            <a  [id]="menuItemIds.PAYMENTS" routerLink="/dashboard/payments" class="parent-link" data-toggle="dropdown">
+            <a  [id]="menuItemIds.PAYMENTS" routerLink="/dashboard/payments" class="parent-link">
               <span class="material-symbols-outlined">credit_card</span>
               <span class="text-menu">{{"Payments" | translate}}</span>
             </a>
           </li>
           <li class="dropdown menu-item" *ngIf="!isSingleSignOn">
-            <a  [id]="menuItemIds.ACCOUNT_SETTINGS" [routerLink]="AccountTabPath.profile" class="parent-link" data-toggle="dropdown">
+            <a  [id]="menuItemIds.ACCOUNT_SETTINGS" [routerLink]="AccountTabPath.profile" class="parent-link">
               <span class="material-symbols-outlined">settings</span>
               <span class="text-menu">{{"Account Settings" | translate}}</span>
                 <span *ngIf="bankAccountIsRequired " class="ion ion-android-alert exclamation-mark"></span>
@@ -240,13 +251,13 @@
             </a>
           </li>
           <li class="menu-item">
-            <a [id]="menuItemIds.SUPPORT" routerLink="/dashboard/support" class="parent-link" data-toggle="dropdown">
+            <a [id]="menuItemIds.SUPPORT" routerLink="/dashboard/support" class="parent-link">
               <span class="material-symbols-outlined">mail</span>
               <span class="text-menu">{{"Support" | translate}}</span>
             </a>
           </li>
           <li class="menu-item">
-            <a [id]="menuItemIds.FAQ" routerLink="/dashboard/faq" class="parent-link" data-toggle="dropdown">
+            <a [id]="menuItemIds.FAQ" routerLink="/dashboard/faq" class="parent-link">
               <span class="material-symbols-outlined">forum</span>
               <span class="text-menu">{{"FAQ" | translate}}</span>
             </a>
@@ -264,7 +275,7 @@
             </a>
           </li>
           <li class="menu-item">
-            <a [id]="menuItemIds.ABOUT_US" routerLink="/dashboard/about-us" class="parent-link" data-toggle="dropdown">
+            <a [id]="menuItemIds.ABOUT_US" routerLink="/dashboard/about-us" class="parent-link">
               <span class="material-symbols-outlined">group</span>
               <span class="text-menu">{{"About Us" | translate}}</span>
             </a>
@@ -281,7 +292,8 @@
     </aside>
     <!--         #end main-navigation -->
     <!--         content-here -->
-    <div class="content-container fixedHeader nav-expand" id="content">
+    <div class="content-container fixedHeader nav-expand pdt55" id="content">
+      <at-page-title></at-page-title>
       <div class="overlay-container">
         <tutorial-overlay class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]"></tutorial-overlay>
         <tutorial-overlay class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]"></tutorial-overlay>

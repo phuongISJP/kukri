@@ -1,16 +1,21 @@
-import { Component, ComponentFactoryResolver, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { Router } from '@angular/router';
-import { campaignStatus } from "../../../shared/constants";
-import { Campaign } from "../../../shared/models";
-import { CampaignService, CampaignTabService, ReferralService, SiteService } from '../../../shared/services';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import {
+    Campaign,
+    CampaignService,
+    campaignStatus,
+    CampaignTabService,
+    PagesService,
+    ReferralService,
+    SiteService
+} from '../../../shared';
 import { Subscription } from 'rxjs/Subscription';
 
 @Component( {
     templateUrl: 'invitation-url.component.html',
 } )
 
-export class InvitationUrlComponent {
+export class InvitationUrlComponent implements OnInit, OnDestroy {
     isLoading: boolean = false;
     isError: boolean = false;
     isAffiliated: boolean;
@@ -23,12 +28,13 @@ export class InvitationUrlComponent {
     subscriptionClosedTabs: Subscription;
 
     constructor( private referralService: ReferralService,
-        private campaignService: CampaignService,
-        private campaignTabService: CampaignTabService,
-        private siteService: SiteService,
-        private componentFactoryResolver: ComponentFactoryResolver,
-        private router: Router,
+                 private campaignService: CampaignService,
+                 private campaignTabService: CampaignTabService,
+                 private siteService: SiteService,
+                 private router: Router,
+                 private pageService: PagesService
     ) {
+        this.pageService.pageTitle.next( 'Invitation URL' );
     }
 
     initSubScription() {
@@ -41,9 +47,21 @@ export class InvitationUrlComponent {
 
         if ( !this.subscriptionSelectedCampaign ) {
             this.subscriptionSelectedCampaign = this.campaignTabService.selectedCampaign.subscribe(
-                ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, anchorText: string }) => {
-                    this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated );
-                });
+                ( selectedCampaign: {
+                    id: number,
+                    name: string,
+                    tab: string,
+                    isAffiliated: boolean,
+                    landingUrl: string,
+                    imageUrl: string,
+                    anchorText: string
+                } ) => {
+                    this.showCampaignTabs(
+                        selectedCampaign.id,
+                        selectedCampaign.name,
+                        selectedCampaign.tab,
+                        selectedCampaign.isAffiliated );
+                } );
         }
     }
 

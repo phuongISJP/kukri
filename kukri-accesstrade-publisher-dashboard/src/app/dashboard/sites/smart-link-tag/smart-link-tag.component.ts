@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { SiteService } from '../../../shared/services';
+import { PagesService, SiteService } from '../../../shared/services';
 import { SmartLinkTagKeyDetailsModel } from "../../../shared/models/smart-link-tag/smart-link-tag.model";
 import { PublisherAccountService } from "../../../shared/services/account-settings/publisher-account.service";
 
@@ -15,7 +15,8 @@ export class SmartLinkTagComponent implements OnInit {
     generatedScript: string;
     currentSiteId: number;
     alertCopySwitch: boolean;
-    constructor( private siteService: SiteService, private publisherAccountService: PublisherAccountService ) {
+    constructor( private siteService: SiteService, private publisherAccountService: PublisherAccountService, private pagesService: PagesService) {
+        this.pagesService.pageTitle.next( 'Smart Link Tag' );
     }
 
     ngOnInit() {

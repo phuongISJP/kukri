@@ -1,0 +1,31 @@
+.paging-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  .control-button {
+    border: 1px solid #AAAAAA;
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 40px;
+    cursor: pointer;
+    color: #AAAAAA;
+    user-select: none;
+    span {
+      font-weight: 300;
+      font-size: 20px;
+    }
+  }
+
+  .page-number {
+    user-select: none;
+    font-size: 14px;
+    color: #464646;
+    font-weight: 400;
+  }
+}

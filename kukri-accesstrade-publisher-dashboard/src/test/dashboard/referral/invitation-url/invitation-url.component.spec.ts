@@ -1,28 +1,24 @@
 import { ComponentFactoryResolver } from '@angular/core';
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import {
     Campaign,
     CampaignService,
     CampaignTabService,
     InvitationUrlComponent,
+    PagesService,
     ReferralService,
     SiteService
 } from '../../../../app';
-import { Observable, throwError, Subject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 class MockReferralService {
-    upsertReferral(): Observable<boolean> {
-        return null;
-    }
     findReferralCampaignId() {};
 };
 
 class MockCampaignService {
     getCampaignDetails() {};
     isAffiliated() {};
-    findCampaignStatus() {};
-    isEnabledInfluencerReferral() {};
 }
 
 class MockCampaignTabService {
@@ -36,10 +32,12 @@ class MockSiteService {
     };
 }
 
-class MockComponentFactoryResolver {
-}
+class MockComponentFactoryResolver {}
 
-class MockRouter {
+class MockRouter {}
+
+class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
 }
 
 describe( 'InvitationUrlComponent Test', () => {
@@ -50,6 +48,7 @@ describe( 'InvitationUrlComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const mockComponentFactoryResolver = new MockComponentFactoryResolver();
     const mockRouter = new MockRouter();
+    const mockPagesService = new MockPagesService();
 
     const currentSiteId = 10;
     const referralCampaignId = 100;
@@ -66,21 +65,36 @@ describe( 'InvitationUrlComponent Test', () => {
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ComponentFactoryResolver, useValue: mockComponentFactoryResolver },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: PagesService, useValue: mockPagesService}
             ]
         } );
     } );
 
-    beforeEach( inject( [ReferralService, CampaignService, CampaignTabService, SiteService, ComponentFactoryResolver, Router],
+    beforeEach( inject( [
+            ReferralService,
+            CampaignService,
+            CampaignTabService,
+            SiteService,
+            Router,
+            PagesService],
         (
             referralService: ReferralService,
             campaignService: CampaignService,
             campaignTabService: CampaignTabService,
             siteService: SiteService,
-            componentFactoryResolver: ComponentFactoryResolver,
-            router: Router) => {
-            underTest = new InvitationUrlComponent( referralService, campaignService, campaignTabService, siteService, componentFactoryResolver, router )
-        }) );
+            router: Router,
+            pagesService: PagesService
+        ) => {
+            underTest = new InvitationUrlComponent(
+                referralService,
+                campaignService,
+                campaignTabService,
+                siteService,
+                router,
+                pagesService );
+            mockPagesService.pageTitle.next( 'Invitation URL' );
+        } ) );
 
     it( 'Method ngOnInit SHOULD set correct values and call correct methods WHEN finding referral campaign id and finding referral campaign is success', () => {
         // given

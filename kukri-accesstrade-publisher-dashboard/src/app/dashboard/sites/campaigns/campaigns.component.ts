@@ -1,30 +1,56 @@
-import { Component, ComponentFactoryResolver, ViewChild, ViewContainerRef, ComponentFactory } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { Subscription } from 'rxjs/Subscription';
-import { SiteService, CampaignTabService } from '../../../shared/services';
+import { CampaignTabService, PagesService } from '../../../shared';
 import { Router } from '@angular/router';
-import { Item } from "../../../shared/models";
+import { Item } from '../../../shared';
 
 @Component( {
     templateUrl: 'campaigns.component.html'
 })
 
-export class CampaignsComponent {
+export class CampaignsComponent implements OnInit, OnDestroy {
     @ViewChild( 'campaignTabs', { static: true, read: ViewContainerRef })
     viewContainerRef: ViewContainerRef;
     subscriptionSelectedCampaign: Subscription;
     subscriptionClosedTabs: Subscription;
 
-    constructor( private componentFactoryResolver: ComponentFactoryResolver, private campaignTabService: CampaignTabService, private router: Router, ) {
+    constructor( private router: Router,
+                 private pagesService: PagesService,
+                 private campaignTabService: CampaignTabService ) {
+        this.pagesService.pageTitle.next( 'Campaigns' );
+    }
 
-        this.subscriptionClosedTabs = campaignTabService.closedTabs.subscribe(
+    ngOnInit() {
+        this.subscriptionClosedTabs = this.campaignTabService.closedTabs.subscribe(
             closed => {
                 this.closeCampaignTabs();
-            });
-        
-        this.subscriptionSelectedCampaign = campaignTabService.selectedCampaign.subscribe(
-                ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, isCjAffiliateCampaign: boolean, landingUrl: string, imageUrl: string, anchorText: string, selectedOriginalCreative: Item, isQuickLink: boolean }) => {
-                    this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated, selectedCampaign.isCjAffiliateCampaign, selectedCampaign.landingUrl, selectedCampaign.imageUrl, selectedCampaign.anchorText, selectedCampaign.selectedOriginalCreative, selectedCampaign.isQuickLink );
-                });
+            } );
+
+        this.subscriptionSelectedCampaign = this.campaignTabService.selectedCampaign.subscribe(
+            ( selectedCampaign: {
+                id: number,
+                name: string,
+                tab: string,
+                isAffiliated: boolean,
+                isCjAffiliateCampaign: boolean,
+                landingUrl: string,
+                imageUrl: string,
+                anchorText: string,
+                selectedOriginalCreative: Item,
+                isQuickLink: boolean
+            } ) => {
+                this.showCampaignTabs(
+                    selectedCampaign.id,
+                    selectedCampaign.name,
+                    selectedCampaign.tab,
+                    selectedCampaign.isAffiliated,
+                    selectedCampaign.isCjAffiliateCampaign,
+                    selectedCampaign.landingUrl,
+                    selectedCampaign.imageUrl,
+                    selectedCampaign.anchorText,
+                    selectedCampaign.selectedOriginalCreative,
+                    selectedCampaign.isQuickLink );
+            } );
     }
 
     showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean, isCjAffiliateCampaign: boolean, landingUrl: string, imageUrl: string, anchorText: string, selectedOriginalCreative: Item, isQuickLink: boolean ) {
