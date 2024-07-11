@@ -5,6 +5,7 @@ import {
     DateRangePickerModule,
     LatestCampaignsModule,
     MiniCampaignListModule,
+    NotificationsBlockModule,
     NotificationsModule,
     PipesModule,
     YourLifetimeRewardModule
@@ -34,6 +35,7 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
         LatestCampaignsModule,
         PipesModule,
         PagingControllerModule,
+        NotificationsBlockModule,
         NgxSkeletonLoaderModule,
     ],
     providers: [NotificationService],

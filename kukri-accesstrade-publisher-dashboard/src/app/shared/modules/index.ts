@@ -26,4 +26,6 @@ export * from './minimum-payment.module';
 export * from './your-lifetime-reward.module';
 export * from './mini-campaign-list.module';
 export * from './latest-campaigns.module';
+export * from './notifications-block.module';
+export * from './notification-details-modal.module';
 

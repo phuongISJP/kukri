@@ -22,7 +22,7 @@ import {
     ScrollService
 } from './shared/services';
 import {
-    NotificationComponent
+    NotificationComponent, NotificationDetailsModalComponent
 } from './shared/components';
 import { AccountActivationModule } from './account-activation/account-activation.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -63,7 +63,7 @@ import {AlertsService} from "./shared/services/alerts/alerts.service";
     declarations: [
         AppComponent
     ],
-    entryComponents: [NotificationComponent],
+    entryComponents: [NotificationComponent, NotificationDetailsModalComponent],
     exports: [AppComponent],
     providers: [
         {

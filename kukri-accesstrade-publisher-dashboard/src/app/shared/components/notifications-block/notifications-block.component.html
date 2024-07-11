@@ -1,0 +1,37 @@
+<div class="panel panel-hovered border-radius-10 notification-wrapper">
+    <div class="heading-group d-flex justify-content-between">
+        <div class="title-heading">
+            <p>{{ "Notifications" | translate }}</p>
+        </div>
+        <div class="d-flex align-items-center pd16" *ngIf="totalPages > 1">
+            <app-paging-controller [currentPage]="currentPage"
+                                   [totalPages]="totalPages"
+                                   (pageChange)="onPageChange($event)"></app-paging-controller>
+        </div>
+    </div>
+    <div class="panel-hovered mb20">
+        <div *ngIf="notifications.length == 0">
+            <div class="pd16 text-center">
+                <span class="material-symbols-outlined no-notification">notifications_off</span>
+                <h4>{{ "No notifications are available at the moment." | translate }}</h4>
+            </div>
+        </div>
+        <div *ngIf="currentPageItems.length>0">
+            <div *ngFor="let notification of currentPageItems"
+                 class="notification-item">
+                <div class="feature-image">
+                    <img [src]="notification.featureImage || noImagePath"
+                         alt="{{ notification.subject }}">
+                </div>
+                <a href="javascript:void(0);" (click)="openModal(notification)"  class="notification-subject">{{notification.subject}}</a>
+            </div>
+        </div>
+        <div *ngIf="isShowSeeAll" class="see-all-group">
+            <a href="javascript:;" class="d-flex justify-content-end align-items-center"
+               [routerLink]="['/dashboard/notifications']" target="_blank">
+                {{ "See all" | translate }}
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+</div>
