@@ -338,6 +338,29 @@ ul li a:hover {
         border: 1px solid var(--at-primary);
         transition: 0.3s ease-in-out;
     }
+    &:disabled {
+        background-color: var(--grey-06);
+        border-color: var(--grey-04);
+        cursor: not-allowed;
+    }
+}
+
+.apply-all-btn {
+    box-shadow: none;
+    .badge {
+        color: var(--white);
+        background-color: var(--at-warning);
+    }
+    &:hover {
+        background: var(--at-primary)!important;
+        color: var(--white);
+        border: 1px solid var(--at-primary);
+        transition: 0.3s ease-in-out;
+        .badge {
+            color: var(--at-primary);
+            background-color: var(--white);
+        }
+    }
 }
 
 .ion-close {

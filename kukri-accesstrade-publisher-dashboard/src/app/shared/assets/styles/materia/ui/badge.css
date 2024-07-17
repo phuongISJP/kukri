@@ -39,7 +39,7 @@
   background-color: #2196F3;
 }
 .badge-warning {
-  background-color: #F7CA18;
+  background-color: var(--at-warning);
 }
 .badge-danger {
   background-color: #F44336;
