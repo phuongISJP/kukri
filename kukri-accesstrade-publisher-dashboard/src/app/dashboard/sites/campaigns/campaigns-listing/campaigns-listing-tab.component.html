@@ -58,22 +58,22 @@
                         </tutorial-tooltip>
                         <div class="visible-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy])">
                             <a href="javascript:;"
-                                            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                                            [routerLink]="[campaignDetailsPage, campaign.id, selectedTabName.toLowerCase()]"
                                             queryParamsHandling="preserve"
                                             target="_blank">
                                 <img src="{{campaign.imageUrl || noImagePath}}">
                             </a>
                         </div>
-                        <div class="hidden-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy])"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
+                        <div class="hidden-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy])"><a href="javascript:;" [routerLink]="[campaignDetailsPage, campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                     </div>
                     <div *ngIf="!isForTutorial(null, first)" class="mt3 campaign-logo">
-                        <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
-                        <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
+                        <div class="visible-xs"><a href="javascript:;" [routerLink]="[campaignDetailsPage, campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
+                        <div class="hidden-xs"><a href="javascript:;" [routerLink]="[campaignDetailsPage, campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                     </div>
                     <div class="text-left category-name ellipsis">{{campaign.categories | itemNames}}</div>
                     <div class="visible-xs">
                         <a class="campaign-name-color" href="javascript:;"
-                           [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                           [routerLink]="[campaignDetailsPage, campaign.id, selectedTabName.toLowerCase()]"
                            queryParamsHandling="preserve">
                             <div class="text-left p0-xs campaign-name">
                                 <div *ngIf="campaign.isLatest"
@@ -85,7 +85,7 @@
                     </div>
                     <div class="hidden-xs">
                         <a class="campaign-name-color" href="javascript:;"
-                           [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                           [routerLink]="[campaignDetailsPage, campaign.id, selectedTabName.toLowerCase()]"
                            queryParamsHandling="preserve" target="_blank">
                             <div class="text-left p0-xs campaign-name">
                                 <div *ngIf="campaign.isLatest"

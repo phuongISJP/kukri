@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 
 import { Campaign, CampaignGroup } from '../../models';
-import { affiliationStatus, campaignDateFormat } from '../../constants';
+import { affiliationStatus, campaignDateFormat, campaignDetailsPage, campaignGroupName } from '../../constants';
 import { TutorialContainingPageBaseComponent } from '../../../dashboard';
 import { LocalStorageService } from '../../services';
 
@@ -34,6 +34,7 @@ export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComp
     : undefined;
   readonly affiliationStatus: any = affiliationStatus;
   readonly datePipeDateFormat: string = campaignDateFormat;
+  readonly campaignDetailsPage: string = campaignDetailsPage;
 
   constructor(protected localStorageService: LocalStorageService) {
     super(localStorageService);
@@ -74,7 +75,7 @@ export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComp
   }
 
   isForTutorial(groupName: string, first: boolean) {
-    return false;
+    return groupName === campaignGroupName.featureCampaign && first;
   }
 
   onGetAffiliationLinks(campaignId: number, campaignName: string) {

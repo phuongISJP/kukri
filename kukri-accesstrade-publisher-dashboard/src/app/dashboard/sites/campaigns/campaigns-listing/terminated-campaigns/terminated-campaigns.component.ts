@@ -7,7 +7,7 @@ import {
     LocalStorageService,
     SiteService
 } from '../../../../../shared/services';
-import { campaignTabDescription, campaignTabName } from '../../../../../shared/constants';
+import { campaignTabDescription, campaignTabName, campaignDetailsPage } from '../../../../../shared/constants';
 import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
 
 @Component( {
@@ -18,6 +18,7 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
 export class TerminatedCampaignsComponent extends BaseCampaignsListingComponent {
 
     campaignType: string = "terminatedCampaignCount";
+    readonly campaignDetailsPage: string = campaignDetailsPage;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

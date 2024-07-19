@@ -10,7 +10,8 @@ import {
     campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
+    SiteService,
+    campaignDetailsPage,
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 
@@ -22,6 +23,7 @@ import { BaseCampaignsListingComponent } from '../base-campaigns-listing.compone
 export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent {
 
     campaignType: string = "unaffiliatedCampaignCount";
+    readonly campaignDetailsPage: string = campaignDetailsPage;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

@@ -23,7 +23,7 @@ describe('CampaignsGroupBlockComponent Test', () => {
       },
     ));
 
-  it('ngOnChanges SHOULD split campaigns into pages WHEN campaignsGroup input changes', () => {
+  it('method ngOnChanges SHOULD split campaigns into pages WHEN campaignsGroup input changes', () => {
     // given
     const campaignsGroup = {
       name: 'Campaigns Group',
@@ -41,7 +41,7 @@ describe('CampaignsGroupBlockComponent Test', () => {
     expect(underTest.itemGroups.length).toBe(2);
   });
 
-  it('ngOnChanges SHOULD NOT split campaigns into pages WHEN campaignsGroup input is not present in changes', () => {
+  it('method ngOnChanges SHOULD not split campaigns into pages WHEN campaignsGroup input is not present in changes', () => {
     // given
     const changes: SimpleChanges = {};
 
