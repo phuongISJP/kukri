@@ -466,7 +466,7 @@
   "Applied Campaigns": "แคมเปญที่รอการตรวจสอบ",
   "Failed to show applied campaigns.": "การแสดงแคมเปญที่สมัครแล้วล้มเหลว",
   "Categories": "ประเภท",
-  "Applied On": "สมัครที่",
+  "Applied on": "สมัครที่",
   "You don't have any campaign applications requiring a review at the moment.": "คุณไม่มีการสมัครแคมเปญที่รอการพิจารณาในขณะนี้",
   "Application": "แอปพลิเคชัน",
 
@@ -613,7 +613,7 @@
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "การแสดง/สมัครแคมเปญที่ถูกปฏิเสธล้มเหลว",
   "Apply Again": "สมัครอีกครั้ง",
-  "Rejected On": "ถูกปฏิเสธบน",
+  "Rejected on": "ถูกปฏิเสธบน",
   "You don't have any rejected campaigns at the moment.": "ท่านไม่มีแคมเปญที่ถูกปฎิเสธในขณะนี้",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",

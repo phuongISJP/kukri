@@ -9,6 +9,9 @@
 }
 
 #your-custom-list {
+  padding-top: 16px;
+  border-radius: 10px;
+  background: white;
   display: flex;
   flex-direction: column;
   input {

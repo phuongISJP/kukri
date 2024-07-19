@@ -470,7 +470,7 @@
   "Applied Campaigns": "Campaign sudah di daftar",
   "Failed to show applied campaigns.": "Tidak berhasil menampilkan campaign yang sudah di daftar",
   "Categories": "Kategori",
-  "Applied On": "Mendaftar ke",
+  "Applied on": "Mendaftar ke",
   "You don't have any campaign applications requiring a review at the moment.": "Saat ini anda belum memiliki aplikasi campaign untuk di review",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
@@ -617,7 +617,7 @@
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "Menampilkan/daftar campaign yang ditolak tidak berhasil",
   "Apply Again": "Daftar kembali",
-  "Rejected On": "Ditolak",
+  "Rejected on": "Ditolak",
   "You don't have any rejected campaigns at the moment.": "Saat ini anda tidak memiliki campaign yang ditolak",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",

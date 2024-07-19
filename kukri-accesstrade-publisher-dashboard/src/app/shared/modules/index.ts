@@ -28,4 +28,5 @@ export * from './mini-campaign-list.module';
 export * from './latest-campaigns.module';
 export * from './notifications-block.module';
 export * from './notification-details-modal.module';
+export * from './accepted-urls.module';
 

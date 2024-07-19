@@ -3,15 +3,19 @@
   padding-right: 0;
 }
 .campaign-custom-creatives {
-  background: #FFFFFF;
+  background: #EFEFEF!important;
   display: flex;
     flex-direction: column;
   .custom-creative-form {
     position: relative;
   }
   .custom-creative-list {
+    margin-top: 8px;
+    margin-bottom: 32px;
+    background: #ffffff;
     position: relative;
     min-height: 250px;
+    border-radius: 10px;
     .loading-refresh {
       position: absolute;
       top: 0;
@@ -22,6 +26,8 @@
     }
   }
 }
+
+
 
 .progress-box {
   display: flex;

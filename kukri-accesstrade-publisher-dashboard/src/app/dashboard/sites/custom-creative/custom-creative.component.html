@@ -10,17 +10,17 @@
                                   (campaignIdChange)="onCampaignIdChange($event)"
             ></custom-creative-form>
         </div>
-        <div class="custom-creative-list">
-            <div class="loading-refresh" *ngIf="isLoading">
-                <ngx-loading [show]="isLoading" [config]="{
+    </div>
+    <div class="custom-creative-list col-md-12 col-xs-12 mt16 p0 mb32">
+        <div class="loading-refresh" *ngIf="isLoading">
+            <ngx-loading [show]="isLoading" [config]="{
             backdropBackgroundColour: 'rgba(255,255,255,0)',
             fullScreenBackdrop: false
              }"></ngx-loading>
-            </div>
-            <div *ngIf="campaignId && !isLoading" class="custom-list">
-                <app-your-custom-list [campaignId]="campaignId"
-                                      [autoOpenCreated]="true"></app-your-custom-list>
-            </div>
+        </div>
+        <div *ngIf="campaignId && !isLoading" class="custom-list">
+            <app-your-custom-list [campaignId]="campaignId"
+                                  [autoOpenCreated]="true"></app-your-custom-list>
         </div>
     </div>
 </div>

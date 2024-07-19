@@ -23,7 +23,6 @@ export class SimilarCategoryCampaignsComponent implements OnInit, OnChanges {
     }
 
     ngOnChanges( changes: { [propKey: string]: SimpleChange } ) {
-        console.log( changes)
         if ( changes.similarCategoryCampaigns && changes.similarCategoryCampaigns.currentValue ) {
             this.similarCategoryCampaigns = changes.similarCategoryCampaigns.currentValue;
             if ( this.similarCategoryCampaigns.length > this.maxItems ) {
