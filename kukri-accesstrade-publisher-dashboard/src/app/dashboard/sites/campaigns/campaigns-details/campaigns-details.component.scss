@@ -6,38 +6,32 @@
     padding-top: 10px;
 }
 
-.campaign-header {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    background: #FFFFFF;
-    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
-    border-radius: 2px;
-    flex: none;
-    align-self: stretch;
-    margin: 0 0 10px;
+.campaign-header-wrapper {
+    background: var(--white);
+    padding: 16px 16px 0 16px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
 }
 
-.campaign-header-height {
-    height: 150px;
+.campaign-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--grey-07);
 }
 
 .campaign-logo {
-    height: 76px;
-    margin: 32px 32px;
-    width: 30%;
-}
+    padding: 16px;
 
-.campaign-logo img {
-    width: 120px;
-    height: 76px;
+    img {
+        height: 60px;
+    }
 }
 
 .vertical-line {
-    height: 140px;
-    left: 184px;
-    top: 140px;
-    border: 1px solid #F7F7F7;
+    height: auto;
+    border: 1px solid var(--grey-07);
     flex: none;
     align-self: stretch;
 }
@@ -47,99 +41,25 @@
     padding-left: 10px;
 }
 
-.campaign-name {
-    font-weight: normal;
+.campaign-name-ellipsis {
     font-size: 16px;
-    letter-spacing: 0.5px;
-    color: #464646;
-    flex: none;
-    align-self: stretch;
-    margin: 16px 16px 0px 16px;
-}
-
-.campaign-name-ellipsis{
-    --font-size:16px;
-    --line-height: 1.2;
-    --lines-to-show: 2;
-    line-height: var(--line-height);
-    height: calc(var(--font-size) * var(--line-height) * var(--lines-to-show));
-    overflow: hidden;
-    -webkit-line-clamp: var(--lines-to-show);
-    -webkit-box-orient: vertical;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    font-weight: 500;
-}
-
-.campaign-basic-details {
-    margin: 4px 0px 0px 16px;
-    .display-flex {
-        justify-content: space-between;
-    }
-}
-
-.button-float {
-    float: right;
-    position: relative;
+    font-weight: 700;
 }
 
 .campaign-tabs {
-    background: #FFFFFF;
-    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
-    border-radius: 2px;
-}
-
-.flex-container {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    background: var(--white);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
 }
 
 .similar-category-campaign-list {
     padding: 0px 0px 0px 10px;
 }
 
-.date-details {
-    height: 40px;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 20px;
-    align-items: center;
-    letter-spacing: 0.5px;
-    color: #464646;
-    margin-top: 8px;
-    float: left;
-}
-
-.display-flex {
-    display: flex;
-}
-
-.mt6 {
-    margin-top: 6px;
-}
-
 .affiliate-link-block {
-    border: 1px solid #E0E0E0;
-    border-radius: 2px;
-    color: #3F51D5;
-    margin-top: 8px;
-    height: 36px;
-    width: 100%;
-    overflow: hidden;
-}
-
-.affiliate-link-area {
-    border: none;
-    width: 100%;
-    height: 20px;
-    resize: none;
-    overflow: hidden;
-    word-break: break-all;
-    font-weight: normal;
-    font-size: 14px;
-    line-height: 20px;
-    margin: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .link-copy-icon {
@@ -188,25 +108,17 @@
     font-size: 14px;
 }
 
-.text-font-bold {
-    font-weight: bold;
-}
-
 .back-to-label {
     height: 20px;
     margin: 16px 0px 16px 8px;
 }
 
-.ft14 {
-    font-size: 14px;
-}
-
-.terminated-campaign {
-    padding-top: 32px;
-}
-
 .campaign-details-block {
-    width: 70%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-grow: 1;
+    padding: 16px;
 }
 
 .copy-icon {
@@ -216,107 +128,16 @@
 
 .apply-button-tutorial-wrapper {
     display: inline-block;
-    padding: 10px;
     background: white;
 }
 
-.default-cursor{
+.default-cursor {
     cursor: default;
 }
 
-.align-right{
-    display : flex;
-    margin-left: auto;
-}
-
-.referral-links {
-    width: 50%;
-    float: left;
-}
-
-@media screen and (max-width: 768px) {
-    .campaign-header {
-        width: 100%;
-    }
-
-    .campaign-header-height {
-        height: 184px;
-    }
-
-    .campaign-header-height-for-Urls {
-        height: 230px!important;
-    }
-
-    .campaign-details {
-        display: block;
-        padding: 0;
-    }
-
-    .campaign-logo {
-        margin: 8px;
-    }
-
-    .vertical-line {
-        height: 184px;
-    }
-
-    .preview-link {
-        font-size: 12px;
-    }
-
-    .flex-container {
-        display: block;
-        width: 100%;
-    }
-
-    .similar-category-campaign-list {
-        padding: 0 10px 0 10px;
-        margin-left: -10px;
-        margin-right: -10px;
-        display: block;
-    }
-
-    .affiliate-link-block {
-        width: 100%;
-    }
-
-    .affiliate-link-area {
-        width: 100%;
-    }
-
-    .terminated-campaign {
-        padding: 16px 0px 16px 0px;
-    }
-
-    .padding-top-xs {
-        padding-top: 0;
-    }
-
-    .float_left{
-        float: left;
-    }
-
-    .link-area-splitter {
-        border-left: 0px;
-        padding-left: 0px;
-    }
-
-    .campaign-name{
-        height: 25%;
-    }
-
-    .campaign-name-ellipsis{
-        --lines-to-show: 3;
-        --font-size:16px;
-        --line-height: 1.2;
-        height: calc(var(--font-size) * var(--line-height) * var(--lines-to-show));
-        -webkit-line-clamp: var(--lines-to-show);
-    }
-
-    .referral-links {
-        width: 100%;
-        float: left;
-    }
+.preview-link {
+    font-size: 20px;
+    color: var(--grey-05) !important;
 }
 
 .link-container {
@@ -368,13 +189,67 @@
     }
 }
 
-.text-500 {
-    font-weight: 500;
-    font-family: 'Roboto', serif;
-    font-style: normal;
-    font-size: 14px;
-    line-height: 20px;
+.apply-now {
+    box-shadow: none;
+    &:hover {
+        background: var(--at-primary)!important;
+        color: white;
+        border: 1px solid var(--at-primary);
+        transition: 0.3s ease-in-out;
+    }
 }
 
+.affiliate-link-right {
+    margin-left: 16px;
+}
 
+@media screen and (max-width: 768px) {
+    .campaign-header-wrapper {
+        padding: 8px 8px 0 8px;
+    }
 
+    .campaign-details {
+        display: block;
+        padding: 0;
+    }
+
+    .campaign-logo {
+        padding: 12px;
+
+        img {
+            max-width: 80px;
+        }
+    }
+
+    .similar-category-campaign-list {
+        padding: 0 10px 0 10px;
+        margin-left: -10px;
+        margin-right: -10px;
+        display: block;
+    }
+
+    .affiliate-link-block {
+        justify-content: flex-start;
+    }
+
+    .padding-top-xs {
+        padding-top: 0;
+    }
+
+    .link-area-splitter {
+        border-left: 0px;
+        padding-left: 0px;
+    }
+
+    .campaign-details-block {
+        display: block;
+        padding: 12px;
+    }
+    .campaign-details-block-right {
+        margin-top: 8px;
+    }
+
+    .link-button.affiliate-link-right {
+        margin-left: 8px;
+    }
+}

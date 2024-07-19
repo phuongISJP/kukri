@@ -8,7 +8,8 @@ import {
     AffiliationLinkUrlsModule,
     BaseModule,
     CampaignsSearchModule,
-    SearchCheckboxModule
+    SearchCheckboxModule,
+    ReferralCampaignLinkUrlsModule,
 } from 'src/app/shared/modules';
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
@@ -46,6 +47,7 @@ import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
         AffiliationLinkUrlsModule,
         ProductFeedTabModule,
         NgxLoadingModule,
+        ReferralCampaignLinkUrlsModule,
     ],
     providers: [CampaignService, NgNavigatorShareService],
 })

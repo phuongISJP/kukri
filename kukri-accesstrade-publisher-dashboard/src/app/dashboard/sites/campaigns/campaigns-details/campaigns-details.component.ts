@@ -2,7 +2,7 @@ import {
     AfterViewChecked,
     AfterViewInit,
     Component,
-    ElementRef,
+    ElementRef, OnDestroy,
     OnInit,
     ViewChild
 } from '@angular/core';
@@ -13,16 +13,16 @@ import { env } from '../../../../../environments/environment';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
-    affiliationStatus,
+    affiliationStatus, AlertsService,
     Campaign,
     CampaignSearchCondition,
-    CampaignService,
+    CampaignService, campaignStatus,
     CountryService,
-    CreativeService,
+    CreativeService, DeviceService,
     EMPTY,
     isSiteChange,
     Item,
-    ItemGroup,
+    ItemGroup, LocalizationService,
     localStorageName,
     LocalStorageService,
     onboardingStatus, PagesService,
@@ -40,13 +40,16 @@ import {
 import {
     TutorialContainingPageBaseComponent
 } from '../../../tutorial-containing-page-base';
+import { Subscription } from 'rxjs/Subscription';
+import { MatDialog } from '@angular/material/dialog';
+import { ReferralCampaignLinkUrlsDialogComponent } from '../../../../shared/components/referral-campaign-link-urls-dialog';
 
 @Component({
     selector: 'app-campaigns-details',
     templateUrl: './campaigns-details.component.html',
     styleUrls: ['./campaigns-details.component.scss', 'product-feeds-details.scss'],
 })
-export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewInit, AfterViewChecked {
+export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewInit, AfterViewChecked, OnDestroy {
     @ViewChild('campaignDetailsContent', {static: false}) campaignDetailsContent: ElementRef;
     @ViewChild('productFeedDetails', {static: false}) productFeedDetails: ElementRef;
     @ViewChild('backToAffiliate', {static: false}) backToAffiliate: ElementRef;
@@ -60,6 +63,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     selectedTab: number;
     affiliationStatuses: any = affiliationStatus;
     datePipeDateFormat = 'MMM DD, YYYY';
+    campaignStatus: any = campaignStatus;
 
     campaign: Campaign;
     quickLink: QuickLink;
@@ -82,8 +86,6 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     heightForTwoUrls = '';
 
     applyingCampaignIds: number[] = [];
-    alertCopiedLink: boolean;
-    alertFailCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
     tutorialApplyCampaignDonePopupConfiguration = new PopupConfiguration();
     tutorialAffiliatedDonePopupConfiguration = new PopupConfiguration();
@@ -107,6 +109,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     readonly linkBlockPaddingMobile = 0.7;
     readonly mobileWidth = 480;
 
+    isMobile = false;
+    private isMobileSubscription: Subscription;
+
     constructor( protected route: ActivatedRoute,
                  protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -117,7 +122,11 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                  protected publisherAccountService: PublisherAccountService,
                  protected countryService: CountryService,
                  protected referralService: ReferralService,
-                 protected pagesService: PagesService
+                 protected pagesService: PagesService,
+                 protected deviceService: DeviceService,
+                 protected alertService: AlertsService,
+                 protected localizationService: LocalizationService,
+                 protected dialog: MatDialog,
                  ) {
         super( localStorageService );
         if ( this.localStorageService.getStringItem( isSiteChange ) ) {
@@ -150,6 +159,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                 this.campaignService.getCampaignDetails(currentSiteId, this.campaignId)
                     .subscribe((campaign: Campaign) => {
                         this.campaign = campaign;
+                        // this.campaign.affiliationStatus = affiliationStatus.rejected;
+                        // this.campaign.rejectedDate = new Date();
                         this.isLoading = false;
                         this.findSimilarCategoryCampaigns(campaign.categories);
                         this.isReferralCampaign = campaign.isReferralCampaign;
@@ -202,6 +213,15 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                 this.showProductFeedDetail();
             }
         });
+        this.isMobileSubscription = this.deviceService.isMobile$.subscribe(isMobile => {
+            this.isMobile = isMobile;
+        });
+    }
+
+    ngOnDestroy() {
+        if (this.isMobileSubscription) {
+            this.isMobileSubscription.unsubscribe();
+        }
     }
 
     showProductFeedDetail() {
@@ -247,7 +267,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     onCopyLink(isCopied: boolean) {
         if (isCopied) {
-            this.alertCopiedLink = !this.alertCopiedLink;
+            this.alertService.showSuccessSimple(this.localizationService.localize('Link copied'));
         }
     }
     onCopyProductFeedLink($event: boolean) {
@@ -259,11 +279,31 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     onCopyReferralLink( isCopied: boolean ) {
         if ( isCopied ) {
             this.referralService.upsertReferral().subscribe( () => {
-                this.alertCopiedLink = !this.alertCopiedLink;
+                this.alertService.showSuccessSimple(this.localizationService.localize('Link copied'));
             }, error => {
-                this.alertFailCopiedLink = !this.alertFailCopiedLink;
+                this.alertService.showErrorSimple(`${this.localizationService.localize('Failed to show/copy the invitation URL')} ${this.localizationService.localize('Please try again.')}`);
             } );
         }
+    }
+
+    onOpenReferralCampaignLinkUrlsDialog() {
+        const dialogConfig = {
+            data: {
+                publisherInvitationLinkUrl: this.publisherInvitationLinkUrl,
+                influencerInvitationLinkUrl: this.influencerInvitationLinkUrl,
+                isEnabledInfluencerReferral: this.isEnabledInfluencerReferral,
+            },
+            width: '50%',
+            maxHeight: '60%',
+            ...(this.isMobile && {
+                width: '100%',
+                height: '100%',
+                maxWidth: '100%',
+                maxHeight: '100%',
+                borderRadius: 0,
+            })
+        };
+        this.dialog.open(ReferralCampaignLinkUrlsDialogComponent, dialogConfig);
     }
 
     share(affiliateLink: string) {

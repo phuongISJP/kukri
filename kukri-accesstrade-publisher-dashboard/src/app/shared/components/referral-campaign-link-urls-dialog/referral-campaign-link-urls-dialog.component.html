@@ -1,0 +1,42 @@
+<div class="referral-campaign-link-urls-wrapper">
+  <div class="referral-campaign-link-urls-header">
+    <div class="title">
+      <span>{{ 'Copy link' | translate }}</span>
+      <button type="button" class="close" mat-dialog-close>
+        <span class="ion-android-close"></span>
+      </button>
+    </div>
+  </div>
+  <div class="referral-campaign-link-urls-content">
+    <div class="content-item pb16">
+      <div class="content-item-title">{{ 'Publisher referral campaign' | translate }}</div>
+      <div class="content-item-detail">
+        <div class="content-item-detail-link-container">
+          <code data-toggle="tooltip" [title]="data?.publisherInvitationLinkUrl"
+                class="link">{{ data?.publisherInvitationLinkUrl }}</code>
+        </div>
+        <div class="circle-icon-button copy-button">
+          <span class="material-symbols-outlined"
+                title="{{ 'Copy link' | translate }}"
+                clip="{{ data?.publisherInvitationLinkUrl }}" title="{{ 'Copy link' | translate }}"
+                (onClip)="onCopyReferralLink($event)">content_copy</span>
+          </div>
+      </div>
+    </div>
+    <div class="content-item" *ngIf="data?.isEnabledInfluencerReferral">
+      <div class="content-item-title">{{ 'Influencer referral campaign' | translate }}</div>
+      <div class="content-item-detail">
+        <div class="content-item-detail-link-container">
+          <code data-toggle="tooltip" [title]="data?.influencerInvitationLinkUrl"
+                class="link">{{ data?.influencerInvitationLinkUrl }}</code>
+        </div>
+        <div class="circle-icon-button copy-button">
+          <span class="material-symbols-outlined"
+                title="{{ 'Copy link' | translate }}"
+                clip="{{ data?.influencerInvitationLinkUrl }}" title="{{ 'Copy link' | translate }}"
+                (onClip)="onCopyReferralLink($event)">content_copy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

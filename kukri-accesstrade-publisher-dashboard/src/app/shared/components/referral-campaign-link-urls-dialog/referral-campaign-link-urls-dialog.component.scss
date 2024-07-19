@@ -1,0 +1,56 @@
+.referral-campaign-link-urls-wrapper {
+  margin: -8px;
+
+  .referral-campaign-link-urls-header {
+    margin-bottom: 12px;
+
+    .title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--grey-04);
+    }
+  }
+
+  .referral-campaign-link-urls-content {
+    .content-item {
+      .content-item-title {
+        font-weight: 500;
+      }
+
+      .content-item-detail {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .content-item-detail-link-container {
+          padding: 8px;
+          border: 1px solid #E0E0E0;
+          text-align: left;
+          border-radius: 8px;
+
+          .link {
+            word-break: break-word;
+            background-color: var(--white);
+          }
+        }
+      }
+
+      .copy-button {
+        margin-left: 16px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .referral-campaign-link-urls-wrapper {
+    margin: -12px;
+  }
+
+  .copy-button {
+    margin-left: 12px;
+  }
+}
