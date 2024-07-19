@@ -221,4 +221,4 @@ export enum TrafficRestrictionsTooltips {
     'Sub-affiliate Network' = 'SUB_AFFILIATE_NETWORK_TOOLTIP',
 }
 
-export const campaignDetailsPage = '/dashboard/sites/campaigns/details/';
+export const campaignDetailsPath = '/dashboard/sites/campaigns/details/';

@@ -8,7 +8,7 @@ import {
     CreativeService,
     LocalStorageService,
     SiteService,
-    campaignDetailsPage,
+    campaignDetailsPath,
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 
@@ -20,7 +20,7 @@ import { BaseCampaignsListingComponent } from '../base-campaigns-listing.compone
 export class RejectedCampaignsComponent extends BaseCampaignsListingComponent {
 
     campaignType: string = "rejectedCampaignCount";
-    readonly campaignDetailsPage: string = campaignDetailsPage;
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

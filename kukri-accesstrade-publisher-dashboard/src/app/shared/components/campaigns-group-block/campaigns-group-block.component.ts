@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 
 import { Campaign, CampaignGroup } from '../../models';
-import { affiliationStatus, campaignDateFormat, campaignDetailsPage, campaignGroupName } from '../../constants';
+import { affiliationStatus, campaignDateFormat, campaignDetailsPath, campaignGroupName } from '../../constants';
 import { TutorialContainingPageBaseComponent } from '../../../dashboard';
 import { LocalStorageService } from '../../services';
 
@@ -34,7 +34,7 @@ export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComp
     : undefined;
   readonly affiliationStatus: any = affiliationStatus;
   readonly datePipeDateFormat: string = campaignDateFormat;
-  readonly campaignDetailsPage: string = campaignDetailsPage;
+  readonly campaignDetailsPath: string = campaignDetailsPath;
 
   constructor(protected localStorageService: LocalStorageService) {
     super(localStorageService);
