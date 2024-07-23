@@ -2,30 +2,34 @@ import {
     AfterViewChecked,
     AfterViewInit,
     Component,
-    ElementRef, OnDestroy,
+    ElementRef,
     OnInit,
-    ViewChild
+    ViewChild,
+    OnDestroy,
 } from '@angular/core';
 import { Response } from '@angular/http';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+
+import { forkJoin } from 'rxjs/observable/forkJoin';
+import { Subscription } from 'rxjs/Subscription';
+import { NgNavigatorShareService } from 'ng-navigator-share';
 
 import { env } from '../../../../../environments/environment';
-import { NgNavigatorShareService } from 'ng-navigator-share';
-import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
-    affiliationStatus, AlertsService,
+    affiliationStatus,
     Campaign,
     CampaignSearchCondition,
-    CampaignService, campaignStatus,
+    CampaignService,
     CountryService,
-    CreativeService, DeviceService,
+    CreativeService,
     EMPTY,
     isSiteChange,
     Item,
-    ItemGroup, LocalizationService,
+    ItemGroup,
     localStorageName,
     LocalStorageService,
-    onboardingStatus, PagesService,
+    onboardingStatus,
     PopupConfiguration,
     ProductFeed,
     PublisherAccountService,
@@ -35,13 +39,16 @@ import {
     ShowCreative,
     SiteService,
     SubId,
-    SubIdGroup
+    SubIdGroup,
+    AlertsService,
+    campaignStatus,
+    DeviceService,
+    LocalizationService,
+    PagesService,
 } from '../../../../shared';
 import {
     TutorialContainingPageBaseComponent
 } from '../../../tutorial-containing-page-base';
-import { Subscription } from 'rxjs/Subscription';
-import { MatDialog } from '@angular/material/dialog';
 import { ReferralCampaignLinkUrlsDialogComponent } from '../../../../shared/components/referral-campaign-link-urls-dialog';
 
 @Component({

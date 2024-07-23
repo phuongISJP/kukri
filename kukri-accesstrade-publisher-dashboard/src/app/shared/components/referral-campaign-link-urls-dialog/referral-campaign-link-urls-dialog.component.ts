@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material';
 import { AlertsService, LocalizationService, ReferralService } from '../../services';
 
@@ -13,7 +13,7 @@ export interface ReferralCampaignLinkUrlsDialogData {
   templateUrl: './referral-campaign-link-urls-dialog.component.html',
   styleUrls: [ './referral-campaign-link-urls-dialog.component.scss' ]
 })
-export class ReferralCampaignLinkUrlsDialogComponent implements OnInit {
+export class ReferralCampaignLinkUrlsDialogComponent {
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: ReferralCampaignLinkUrlsDialogData,
@@ -21,10 +21,6 @@ export class ReferralCampaignLinkUrlsDialogComponent implements OnInit {
     private readonly alertService: AlertsService,
     private readonly localizationService: LocalizationService,
   ) {
-  }
-
-  ngOnInit() {
-    console.log(this.data);
   }
 
   onCopyReferralLink(isCopied: boolean) {

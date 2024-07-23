@@ -8,7 +8,11 @@ import {
     LocalStorageService,
     SiteService,
     PublisherAccountService,
-    ReferralService, PagesService, DeviceService, AlertsService, LocalizationService
+    ReferralService,
+    PagesService,
+    DeviceService,
+    AlertsService,
+    LocalizationService,
 } from '../../../../shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { MatDialog } from '@angular/material/dialog';

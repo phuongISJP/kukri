@@ -8,8 +8,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ClipModule } from 'ng2-clip';
 
 import { AlertModule } from './alert.module';
-import { ReferralCampaignLinkUrlsDialogComponent } from '../components/referral-campaign-link-urls-dialog';
 import { PipesModule } from './pipes.module';
+import { ReferralCampaignLinkUrlsDialogComponent } from '../components/referral-campaign-link-urls-dialog';
 
 @NgModule({
   imports: [

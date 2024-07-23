@@ -2,10 +2,10 @@
   padding: 16px !important;
 }
 
-.referral-campaign-link-urls-wrapper {
+.notification-detail-wrapper {
   overflow: hidden;
 
-  .referral-campaign-link-urls-header {
+  .notification-detail-header {
     .title {
       display: flex;
       justify-content: space-between;
@@ -16,7 +16,7 @@
     }
   }
 
-  .referral-campaign-link-urls-content {
+  .notification-detail-content {
     overflow-y: auto;
     overflow-x: hidden;
 
@@ -31,7 +31,7 @@
       }
     }
 
-    .content-item {
+    .notification-content {
       padding-bottom: 20px;
     }
 
