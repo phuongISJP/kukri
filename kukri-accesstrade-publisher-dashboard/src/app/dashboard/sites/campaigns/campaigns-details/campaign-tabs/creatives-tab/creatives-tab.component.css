@@ -10,11 +10,14 @@
     -webkit-box-pack: center;
     display: -webkit-box;
     width: 100px !important;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--grey-06);
 }
 
 .creative-group-image img {
-    max-width: 100px;
-    max-height: 100px;
+    max-width: 90px;
+    max-height: 90px;
 }
 
 .creative-no-image {

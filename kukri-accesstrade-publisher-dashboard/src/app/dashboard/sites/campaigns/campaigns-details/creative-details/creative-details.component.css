@@ -9,13 +9,13 @@
 
 .creative-group-details {
     margin-right: 10px;
+    margin-left: 10px;
     height: auto;
     overflow: visible;
 }
 
 .creative-group-name-block {
     display: flex;
-    border-bottom: 1px solid rgba(224, 224, 224, 0.5);
 }
 
 .creative-group-name-icon {
@@ -42,6 +42,9 @@
 .creative-details {
     padding-left: 0 !important;
     padding-right: 0 !important;
+    border-radius: 10px;
+    border: 1px solid var(--UI-Elements-Ui-element-outline-default, #E7E7E7);
+    overflow: hidden;
     display: flex;
 }
 

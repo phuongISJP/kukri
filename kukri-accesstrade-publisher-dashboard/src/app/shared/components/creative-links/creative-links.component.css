@@ -9,11 +9,6 @@
     margin-right: 0;
 }
 
-.custom-creative-border {
-    border: 1px solid var(--at-secondary);
-    border-radius: 10px;
-}
-
 .link-name-normal {
     font-weight: 400;
     margin: 8px 0;
