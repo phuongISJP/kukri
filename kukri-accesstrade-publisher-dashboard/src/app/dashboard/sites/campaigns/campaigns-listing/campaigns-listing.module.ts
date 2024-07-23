@@ -21,6 +21,8 @@ import { RejectedCampaignsComponent } from './rejected-campaigns';
 import { PausedCampaignsComponent } from './paused-campaigns';
 import { TerminatedCampaignsComponent } from './terminated-campaigns';
 import { DirectivesModule } from '../../../../shared/modules/directives.module';
+import { PagingControllerModule } from '../../../../shared/modules/paging-controller.module';
+import { CampaignsGroupBlockModule } from '../../../../shared/modules/campaigns-group-block.module';
 
 @NgModule( {
     declarations: [
@@ -37,7 +39,9 @@ import { DirectivesModule } from '../../../../shared/modules/directives.module';
         SearchCheckboxModule,
         CampaignsSearchModule,
         AffiliationLinkUrlsModule,
-        DirectivesModule
+        DirectivesModule,
+        PagingControllerModule,
+        CampaignsGroupBlockModule,
     ],
     exports: [CampaignsListingComponent],
     providers: [CampaignService, NgNavigatorShareService]
