@@ -51,7 +51,6 @@
 .creative-group-name label {
     font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 19px;
     display: flex;
@@ -119,6 +118,10 @@
     line-height: 20px;
     letter-spacing: 0.5px;
     color: #464646;
+}
+
+.col-res {
+    width: 15%;
 }
 
 .creative-sizes {
