@@ -758,3 +758,20 @@ input.disabled-input[disabled] {
     border: none;
     border-bottom: 1px solid #ccc;
 }
+
+.at-tooltip {
+    position: absolute;
+}
+
+.question-mark {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+}
+.question-mark::after {
+    content:url(/assets/images/icons/question-mark.svg);
+    cursor: pointer;
+    position: absolute;
+    top: 2px;
+}
