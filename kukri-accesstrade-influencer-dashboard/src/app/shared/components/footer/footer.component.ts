@@ -30,10 +30,6 @@ export class FooterComponent {
                 this.isActiveHome = true;
                 break;
             }
-            case 'new-report': {
-                this.isActiveNewReport = true;
-                break;
-            }
         }
     }
 }

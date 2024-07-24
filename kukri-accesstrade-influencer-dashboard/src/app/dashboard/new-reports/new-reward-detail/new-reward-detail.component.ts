@@ -38,7 +38,7 @@ export class NewRewardDetailComponent extends BaseComponent {
         const status = this.getParameter( 'status' );
         const conversionTime = this.getParameter( 'conversionTime' );
         const transactionId = this.getParameter( 'transactionId' );
-        this.reportService.getRewardDetailNew(transactionId, status, conversionTime, this.siteService.getCurrentSiteId()).subscribe(
+        this.reportService.getNewRewardDetail(transactionId, status, conversionTime, this.siteService.getCurrentSiteId()).subscribe(
             ( conversionReport: ConversionReport ) => {
                 this.conversionReport = conversionReport;
                 this.hideLoader();
