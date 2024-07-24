@@ -54,9 +54,10 @@
             <ng-container *ngIf="campaign.campaignStatus === campaignStatus.running && campaign.affiliationStatus == affiliationStatuses.approved && isQuickLinkAvailable && !isReferralCampaign">
               <div class="affiliate-link-block">
                 <div class="circle-icon-button">
-                  <span class="material-symbols-outlined"
+                  <span class="material-symbols-outlined tooltip-sm"
                         [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"
-                        clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}"
+                        [atTooltip]="'Copy link' | translate"
+                        clip="{{quickLinkUrl}}"
                         (click)="goToStep(tutorialStep[tutorialStep.tapGetAffiliationLinkEnd]); showFinishedAffiliationPopUp()"
                         (onClip)="onCopyLink($event)">content_copy</span>
                   <tutorial-tooltip
@@ -68,8 +69,8 @@
                   </tutorial-tooltip>
                 </div>
                 <div class="circle-icon-button affiliate-link-right">
-                  <span class="material-symbols-outlined"
-                        title="{{'Share link' | translate}}"
+                  <span class="material-symbols-outlined tooltip-sm"
+                        [atTooltip]="'Share link' | translate"
                         (click)="share(quickLinkUrl)">link</span>
                 </div>
               </div>
@@ -77,8 +78,8 @@
 
             <ng-container *ngIf="isReferralCampaign && campaign.campaignStatus === campaignStatus.running && campaign.affiliationStatus == affiliationStatuses.approved">
               <div class="circle-icon-button">
-                  <span class="material-symbols-outlined"
-                        title="{{'Copy link' | translate}}"
+                  <span class="material-symbols-outlined tooltip-sm"
+                        [atTooltip]="'Copy link' | translate"
                         (click)="onOpenReferralCampaignLinkUrlsDialog()">content_copy</span>
               </div>
             </ng-container>

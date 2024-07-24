@@ -10,6 +10,7 @@ import { ClipModule } from 'ng2-clip';
 import { AlertModule } from './alert.module';
 import { PipesModule } from './pipes.module';
 import { ReferralCampaignLinkUrlsDialogComponent } from '../components/referral-campaign-link-urls-dialog';
+import { DirectivesModule } from './directives.module';
 
 @NgModule({
   imports: [
@@ -20,7 +21,8 @@ import { ReferralCampaignLinkUrlsDialogComponent } from '../components/referral-
     RouterModule,
     MatTooltipModule,
     MatDialogModule,
-    PipesModule
+    PipesModule,
+    DirectivesModule,
   ],
   declarations: [ ReferralCampaignLinkUrlsDialogComponent ],
   entryComponents: [ ReferralCampaignLinkUrlsDialogComponent ],

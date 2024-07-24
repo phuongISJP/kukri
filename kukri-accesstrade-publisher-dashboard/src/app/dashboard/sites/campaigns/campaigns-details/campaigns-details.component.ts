@@ -166,8 +166,6 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                 this.campaignService.getCampaignDetails(currentSiteId, this.campaignId)
                     .subscribe((campaign: Campaign) => {
                         this.campaign = campaign;
-                        // this.campaign.affiliationStatus = affiliationStatus.rejected;
-                        // this.campaign.rejectedDate = new Date();
                         this.isLoading = false;
                         this.findSimilarCategoryCampaigns(campaign.categories);
                         this.isReferralCampaign = campaign.isReferralCampaign;
@@ -303,10 +301,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             width: '50%',
             maxHeight: '60%',
             ...(this.isMobile && {
-                width: '100%',
-                height: '100%',
+                width: '90%',
                 maxWidth: '100%',
-                maxHeight: '100%',
+                maxHeight: '80%',
                 borderRadius: 0,
             })
         };

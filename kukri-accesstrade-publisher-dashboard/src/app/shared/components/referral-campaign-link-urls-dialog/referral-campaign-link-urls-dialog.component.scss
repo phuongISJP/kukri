@@ -1,6 +1,4 @@
 .referral-campaign-link-urls-wrapper {
-  margin: -8px;
-
   .referral-campaign-link-urls-header {
     margin-bottom: 12px;
 
@@ -30,6 +28,7 @@
           border: 1px solid #E0E0E0;
           text-align: left;
           border-radius: 8px;
+          flex-grow: 1;
 
           .link {
             word-break: break-word;
@@ -47,7 +46,7 @@
 
 @media screen and (max-width: 768px) {
   .referral-campaign-link-urls-wrapper {
-    margin: -12px;
+    margin: -8px;
   }
 
   .copy-button {

@@ -32,7 +32,6 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     isAffiliated = false;
     showFullCountries = false;
     showFullRewards = false;
-    showFullDescription = false;
     currencyCode: string;
 
     targetDeviceGroups = campaignGroupTargetDeviceTypes;

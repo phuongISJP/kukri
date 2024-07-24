@@ -58,20 +58,7 @@
         <div class="col-md-12 col-xs-12 pd0">
           <div class="details-sub-label text-font-bold mb10 mt10">{{'Description' | translate}}</div>
         </div>
-        <table>
-          <tr>
-            <td class="col-md-12 col-xs-12 pd0" ><pre class="campaign-description pre-wrapped roboto-font"
-                                                      [class.expand]="showFullDescription"
-                                                      [innerHtml]="campaign.displayDescription"></pre></td>
-          </tr>
-          <tr *ngIf="campaign.displayDescription.length > 500" class="show-more-center text-font-normal">
-            <td><a href="javascript:;"
-                   (click)="showFullDescription = !showFullDescription">
-              <div *ngIf="showFullDescription">{{"Show less" | translate}}</div>
-              <div *ngIf="!showFullDescription">{{"Show More" | translate}}</div>
-            </a></td>
-          </tr>
-        </table>
+        <div class="col-md-12 col-xs-12 pd0 mb10" [innerHtml]="campaign.displayDescription"></div>
       </div>
     </ng-container>
   </app-collapsible-group>

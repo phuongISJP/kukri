@@ -16,9 +16,9 @@
                 class="link">{{ data?.publisherInvitationLinkUrl }}</code>
         </div>
         <div class="circle-icon-button copy-button">
-          <span class="material-symbols-outlined"
-                title="{{ 'Copy link' | translate }}"
-                clip="{{ data?.publisherInvitationLinkUrl }}" title="{{ 'Copy link' | translate }}"
+          <span class="material-symbols-outlined tooltip-sm"
+                [atTooltip]="'Copy link' | translate"
+                clip="{{ data?.publisherInvitationLinkUrl }}"
                 (onClip)="onCopyReferralLink($event)">content_copy</span>
           </div>
       </div>
@@ -31,9 +31,9 @@
                 class="link">{{ data?.influencerInvitationLinkUrl }}</code>
         </div>
         <div class="circle-icon-button copy-button">
-          <span class="material-symbols-outlined"
-                title="{{ 'Copy link' | translate }}"
-                clip="{{ data?.influencerInvitationLinkUrl }}" title="{{ 'Copy link' | translate }}"
+          <span class="material-symbols-outlined tooltip-sm"
+                [atTooltip]="'Copy link' | translate"
+                clip="{{ data?.influencerInvitationLinkUrl }}"
                 (onClip)="onCopyReferralLink($event)">content_copy</span>
         </div>
       </div>
