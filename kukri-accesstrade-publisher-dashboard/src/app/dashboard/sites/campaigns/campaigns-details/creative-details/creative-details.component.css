@@ -43,7 +43,7 @@
     padding-left: 0 !important;
     padding-right: 0 !important;
     border-radius: 10px;
-    border: 1px solid var(--UI-Elements-Ui-element-outline-default, #E7E7E7);
+    border: 1px solid var(--grey-06);
     overflow: hidden;
     display: flex;
 }
@@ -89,10 +89,11 @@
 }
 
 .creative-group-description label {
-    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-family: Metropolis, Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
     font-weight: 400;
-    line-height: 20px;
+    font-size: 16px;
+    line-height: 24px;
     letter-spacing: 0.5px;
     color: #555555;
     display: inline-block !important;
@@ -106,16 +107,15 @@
 }
 
 .creative-sizes-title {
-    margin-top: 16px;
     height: 28px;
 }
 
 .creative-sizes-title label {
-    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-family: Metropolis, Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 20px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
     letter-spacing: 0.5px;
     color: #464646;
 }
@@ -149,7 +149,7 @@
 
 .ui-select-choices {
     width: 100%;
-    padding: 0 5px;
+    padding: 0 2px;
     border-radius: 0 0 2px 2px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
     max-height: 250px;
