@@ -301,9 +301,10 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             width: '50%',
             maxHeight: '60%',
             ...(this.isMobile && {
-                width: '90%',
+                width: '100%',
+                height: '100%',
                 maxWidth: '100%',
-                maxHeight: '80%',
+                maxHeight: '100%',
                 borderRadius: 0,
             })
         };

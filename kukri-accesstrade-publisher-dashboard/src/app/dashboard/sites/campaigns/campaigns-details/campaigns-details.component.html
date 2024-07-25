@@ -28,7 +28,8 @@
 
         <div class="vertical-line"></div>
 
-        <div class="campaign-details-block">
+        <div class="campaign-details-block"
+             [class.referral-block]="isReferralCampaign && campaign.campaignStatus === campaignStatus.running && campaign.affiliationStatus == affiliationStatuses.approved">
           <div class="campaign-details-block-left">
             <div class="campaign-name-ellipsis">
               {{ campaign.name }}

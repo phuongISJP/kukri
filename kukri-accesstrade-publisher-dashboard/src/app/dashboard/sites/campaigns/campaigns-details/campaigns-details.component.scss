@@ -244,9 +244,23 @@
     .campaign-details-block {
         display: block;
         padding: 12px;
+
+        .campaign-details-block-right {
+            margin-top: 8px;
+        }
     }
-    .campaign-details-block-right {
-        margin-top: 8px;
+
+    .campaign-details-block.referral-block {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-grow: 1;
+        padding: 12px;
+
+        .campaign-details-block-right {
+            margin-top: 0;
+            margin-left: 8px;
+        }
     }
 
     .link-button.affiliate-link-right {
