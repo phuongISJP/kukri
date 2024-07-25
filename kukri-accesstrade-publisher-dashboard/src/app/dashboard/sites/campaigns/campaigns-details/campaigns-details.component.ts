@@ -14,7 +14,7 @@ import { NgNavigatorShareService } from 'ng-navigator-share';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     affiliationStatus,
-    Campaign,
+    Campaign, campaignDetailsPath,
     CampaignSearchCondition,
     CampaignService,
     CountryService,
@@ -107,6 +107,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     readonly linkBlockPaddingMobile = 0.7;
     readonly mobileWidth = 480;
 
+    protected readonly campaignDetailsPath = campaignDetailsPath;
+
     constructor( protected route: ActivatedRoute,
                  protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -156,8 +158,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                         if (campaign.affiliationStatus === affiliationStatus.approved && !this.isReferralCampaign) {
                             this.isLoading = true;
                             this.creativeService.listCreativeAvailabilities(currentSiteId, this.campaign.id)
-                                .subscribe((campaign: Campaign) => {
-                                    this.isQuickLinkAvailable = campaign.quickLinkAvailable;
+                                .subscribe((item: Campaign) => {
+                                    this.isQuickLinkAvailable = item.quickLinkAvailable;
                                     if (this.isQuickLinkAvailable) {
                                         this.creativeService.getQuickLink(currentSiteId, this.campaignId)
                                             .subscribe((quickLink: QuickLink) => {
