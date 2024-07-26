@@ -5,3 +5,9 @@ export const SHOW_SUB_ID = 'Show Sub ID';
 export const HIDE_SUB_ID = 'Hide Sub ID';
 
 export const CREATIVE_IDS_KEY = 'creativeIds';
+export const URL_NOT_ACCEPTED_FORMATS = 'Landing URL is not in accepted URL formats';
+export const IMAGE_URL_NOT_ACCEPTED_FORMATS = 'Image URL is not in accepted URL formats';
+export const URL_IS_NOT_CORRECT = 'URL is not correct';
+export const PARAMETER_ALREADY_EXISTS = 'Parameter already exists';
+export const VALUE_IS_REQUIRED = 'Value is required';
+export const NO_CAMPAIGNS_FOUND = 'No campaigns found at the moment.';

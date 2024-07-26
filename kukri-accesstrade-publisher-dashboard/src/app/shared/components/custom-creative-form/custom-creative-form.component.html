@@ -3,10 +3,10 @@
     <div [class.modal-form-advanced]="showOptions">
         <div id="advanced-title" *ngIf="showOptions" class="col-md-12 col-xs-12">{{"Advanced" | translate}}</div>
         <div id="creative-form-content">
-    <div *ngIf="alertAcceptedUrlFormat" class="format-danger">{{"Landing URL is not in accepted URL formats" | translate}}
-    </div>
     <div *ngIf="isMultipleCustomCreative && campaignAcceptLinkRules && campaignAcceptLinkRules.length === 0"
-         class="format-danger">{{"No campaigns found at the moment." | translate}}</div>
+         class="format-danger d-flex align-items-start text-danger">
+        <span class="material-symbols-outlined font-size-20 mr5">info</span>
+        {{NO_CAMPAIGNS_FOUND | translate}}</div>
   <div class="form-group pd10">
     <div *ngIf="isMultipleCustomCreative" class="col-md-12">
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Campaign" | translate}}<i class="text-danger">*</i></label>
@@ -19,16 +19,20 @@
       <div class="custom-creative-label" *ngIf="selectedCampaign">
         <accepted-urls [acceptedUrls]="acceptedUrls"></accepted-urls>
       </div>
-
         <label class="col-md-12 col-xs-12 custom-creative-label pt10">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>
-      <textarea type="url" rows="4" class="multiple-links col-md-12 col-xs-12 form-control" name="urls"
-        placeholder="{{'You can input multiple links here' | translate}}" [(ngModel)]="urls"
-        #landingUrlsValidation="ngModel"
+      <textarea type="url" rows="4" class="multiple-links form-control" name="urls"
+        placeholder="{{'You can input multiple links here' | translate}}" [(ngModel)]="urls" #landingUrlsValidation="ngModel"
         [class.has-error]="validatorMaximumUrls() || isNotAcceptedLandingUrlsFormat"
         (change)="landingUrlsChanged()" required></textarea>
-      <p *ngIf="landingUrlsValidation.errors?.required"></p>
-      <p *ngIf="isNotAcceptedLandingUrlsFormat" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
-      <p *ngIf="validatorMaximumUrls()" class="text-danger text-right medium">{{maximumUrlsErrorMessage | translate}}</p>
+        <p *ngIf="alertAcceptedUrlFormat" class="text-danger d-flex align-items-start mt5">
+            <span class="material-symbols-outlined font-size-20 mr5">info</span>
+            {{URL_NOT_ACCEPTED_FORMATS | translate}}</p>
+      <p *ngIf="isNotAcceptedLandingUrlsFormat" class="text-danger d-flex align-items-start mt5">
+          <span class="material-symbols-outlined font-size-20 mr5">info</span>
+          {{URL_IS_NOT_CORRECT | translate}}</p>
+      <p *ngIf="validatorMaximumUrls()" class="text-danger d-flex align-items-start mt5">
+          <span class="material-symbols-outlined font-size-20 mr5">info</span>
+          {{maximumUrlsErrorMessage | translate}}</p>
     </div>
         <div [hidden]="!isCustomCreativeAvailable" class="col-md-12 col-xs-12">
             <label class="custom-creative-label pt10">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>
@@ -37,10 +41,13 @@
             placeholder="{{'Landing URL' | translate}}"
             [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required
             [pattern]="acceptedLandingUrlsPattern">
-          <p *ngIf="landingUrlValidation.errors?.required"></p>
-          <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+          <p *ngIf="landingUrlValidation.errors?.url" class="text-danger d-flex align-items-start mt5">
+              <span class="material-symbols-outlined font-size-20 mr5">info</span>
+              {{URL_IS_NOT_CORRECT | translate}}</p>
           <p *ngIf="landingUrlValidation.errors?.pattern"
-            class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
+             class="text-danger d-flex align-items-start mt5">
+              <span class="material-symbols-outlined font-size-20 mr5">info</span>
+              {{URL_NOT_ACCEPTED_FORMATS | translate}}</p>
         </div>
     <div [hidden]="isCustomCreativeAvailable || isMultipleCustomCreative">
       <div class="col-md-12 col-xs-12 custom-creative-label pdt0">
@@ -68,9 +75,13 @@
         <input id="image-url" type="url" class="form-control" name="imageUrl"
           [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url
           [pattern]="acceptedImageUrlsPattern">
-        <p *ngIf="imageUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+        <p *ngIf="imageUrlValidation.errors?.url" class="text-danger d-flex align-items-start mt5">
+            <span class="material-symbols-outlined font-size-20 mr5">info</span>
+            {{URL_IS_NOT_CORRECT | translate}}</p>
         <p *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern"
-          class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
+           class="text-danger d-flex align-items-start mt5">
+            <span class="material-symbols-outlined font-size-20 mr5">info</span>
+            {{IMAGE_URL_NOT_ACCEPTED_FORMATS | translate}}</p>
         <label class="col-md-12 col-xs-12 custom-creative-label pd6">{{"Anchor Text" | translate}}</label>
         <input type="text" class="form-control" name="anchorText" [(ngModel)]="newCustomCreative.anchorText">
           <div class="mat-tab-group-sub-id">
@@ -166,12 +177,12 @@
                 <span *ngIf="!subId.name && subId.value" class="text-danger medium">{{"Name is required" | translate}}</span>
                 <span *ngIf="validatorMaxLengthOfSubId(subId.name)" class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
                 <span *ngIf="validatorCharacterOfSubId(subId.name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
-                <span *ngIf="hasDuplicates(subId.name)" class="text-danger medium">{{"Parameter already exists" | translate}}</span>
+                <span *ngIf="hasDuplicates(subId.name)" class="text-danger medium">{{PARAMETER_ALREADY_EXISTS | translate}}</span>
               </div>
               <div class="col-md-5 col-xs-5">
                 <input type="text" placeholder="value" class="form-control" [name]="'value' + i"
                   [(ngModel)]="subId.value" (ngModelChange)="validateCustomSubIds()">
-                <span *ngIf=" subId.name && !subId.value" class="text-danger medium">{{"Value is required" | translate}}!</span>
+                <span *ngIf=" subId.name && !subId.value" class="text-danger medium">{{VALUE_IS_REQUIRED | translate}}!</span>
                 <span *ngIf="validatorMaxLengthOfSubId(subId.value)"
                   class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
                 <span *ngIf="validatorCharacterOfSubId(subId.value)"
@@ -203,13 +214,12 @@
   </div>
     <div id="commons-btn-group" class="col-md-12 custom-creative-label form-group d-flex align-items-center ml0 mr0" [class.extend-for-mobile]="showOptions">
         <div id="advanced-btn pdr10" *ngIf="!showOptions">
-            <a href="javascript:void(0)"  (click)="showHideOptions()" class="show-more"
+            <a href="javascript:void(0)"  (click)="showHideOptions()" class="show-more mr30"
                [class.disabled]="isMultipleCustomCreative && !selectedCampaign">
                 {{ "Advanced" | translate }}
-                <span class="at-tooltip"
-                      atTooltip="{{advancedErrorMessage | translate}}">
-                                    <i class="question-mark"></i>
-                                    </span>
+                <span *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern" class="at-tooltip" atTooltip="{{IMAGE_URL_NOT_ACCEPTED_FORMATS | translate}}">
+                      <span class="material-symbols-outlined font-size-20">info</span>
+                </span>
             </a>
         </div>
         <div class="d-flex gap10 align-items-start">
@@ -217,7 +227,7 @@
                     *ngIf="showOptions"
                     class="btn btn-block btn-default"
                     type="button"
-                    (click)="showHideOptions()">{{ "Cancel" | translate }}
+                    (click)="cancelAdvancedOptions()">{{ "Cancel" | translate }}
             </button>
             <button id="generate-btn"
                     class="btn btn-block btn-primary"

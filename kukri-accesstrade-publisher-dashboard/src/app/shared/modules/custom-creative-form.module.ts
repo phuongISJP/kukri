@@ -34,9 +34,8 @@ import {CustomCreativeFormComponent} from '../components';
         DirectivesModule,
         AcceptedUrlsModule,
         PipesModule,
-        MatButtonModule,
     ],
-    declarations: [ CustomCreativeFormComponent],
+    declarations: [ CustomCreativeFormComponent ],
     exports: [ CustomCreativeFormComponent ],
 } )
 export class CustomCreativeFormModule {

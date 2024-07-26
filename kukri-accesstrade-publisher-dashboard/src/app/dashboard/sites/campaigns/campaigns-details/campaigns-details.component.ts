@@ -49,9 +49,7 @@ import {
 import {
     TutorialContainingPageBaseComponent
 } from '../../../tutorial-containing-page-base';
-import {
-    ReferralCampaignLinkUrlsDialogComponent
-} from '../../../../shared/components/referral-campaign-link-urls-dialog';
+import { ReferralCampaignLinkUrlsDialogComponent } from '../../../../shared/components/referral-campaign-link-urls-dialog';
 
 @Component({
     selector: 'app-campaigns-details',
@@ -168,7 +166,6 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                 this.campaignService.getCampaignDetails(currentSiteId, this.campaignId)
                     .subscribe((campaign: Campaign) => {
                         this.campaign = campaign;
-                        // this.campaign.affiliationStatus = affiliationStatus.rejected;
                         this.isLoading = false;
                         this.findSimilarCategoryCampaigns(campaign.categories);
                         this.isReferralCampaign = campaign.isReferralCampaign;
