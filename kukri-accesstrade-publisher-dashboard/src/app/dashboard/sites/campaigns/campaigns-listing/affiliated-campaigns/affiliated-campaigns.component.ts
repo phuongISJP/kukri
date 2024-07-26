@@ -7,7 +7,8 @@ import {
     campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
+    SiteService,
+    campaignDetailsPath,
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 
@@ -19,6 +20,7 @@ import { BaseCampaignsListingComponent } from '../base-campaigns-listing.compone
 export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent {
 
     campaignType: string = "affiliatedCampaignCount";
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

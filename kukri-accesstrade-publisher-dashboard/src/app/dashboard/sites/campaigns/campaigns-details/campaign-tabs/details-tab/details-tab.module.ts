@@ -13,7 +13,7 @@ import { CollapsibleGroupModule } from '../../../../../../shared/modules/collaps
         ClipModule,
         NgxLoadingModule,
         DirectivesModule,
-        CollapsibleGroupModule
+        CollapsibleGroupModule,
     ],
     declarations: [DetailsTabComponent],
     exports: [DetailsTabComponent]

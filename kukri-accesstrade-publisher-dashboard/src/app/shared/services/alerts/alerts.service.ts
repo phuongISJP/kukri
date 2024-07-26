@@ -15,4 +15,12 @@ export class AlertsService {
             positionClass: 'toast-top-center'
         });
     }
+
+    showErrorSimple(message: string) {
+        this.toastr.error(message, '', {
+            timeOut: 3000,
+            toastClass: 'toast-error',
+            positionClass: 'toast-top-center'
+        });
+    }
 }

@@ -27,4 +27,5 @@ export * from './latest-campaigns/latest-campaigns.component';
 export * from './paging-controller/paging-controller.component';
 export * from './notifications-block/notifications-block.component';
 export * from './notification-details-modal/notification-details-modal.component';
+export * from './campaigns-group-block/campaigns-group-block.component';
 export * from './accepted-urls/accepted-urls.component';

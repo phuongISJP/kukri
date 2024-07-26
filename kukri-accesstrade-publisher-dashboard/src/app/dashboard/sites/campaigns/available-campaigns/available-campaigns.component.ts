@@ -8,9 +8,14 @@ import {
     LocalStorageService,
     SiteService,
     PublisherAccountService,
-    ReferralService, PagesService, DeviceService
+    ReferralService,
+    PagesService,
+    DeviceService,
+    AlertsService,
+    LocalizationService,
 } from '../../../../shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component( {
     selector: 'app-campaigns-details',
@@ -25,8 +30,10 @@ export class AvailableCampaignsComponent extends CampaignsDetailsComponent {
             protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
             protected router: Router, protected localStorageService: LocalStorageService, protected publisherAccountService: PublisherAccountService,
             protected countryService: CountryService, protected referralService: ReferralService, protected pageService: PagesService,
-            protected deviceService: DeviceService) {
-        super(route, campaignService, siteService, creativeService, ngNavigatorShareService, router, localStorageService, publisherAccountService, countryService, referralService, pageService, deviceService);
+            protected deviceService: DeviceService, protected alertService: AlertsService, protected localizationService: LocalizationService,
+            protected dialog: MatDialog) {
+        super(route, campaignService, siteService, creativeService, ngNavigatorShareService, router, localStorageService,
+          publisherAccountService, countryService, referralService, pageService, deviceService, alertService, localizationService, dialog);
     }
 
     ngOnInit() {

@@ -781,6 +781,10 @@ div.pre-wrapped {
   padding-bottom: 0;
 }
 
+.pb16 {
+  padding-bottom: 16px;
+}
+
 .p0 {
   padding: 0 !important;
 }
@@ -1801,4 +1805,22 @@ code {
 .mobile-reward-tooltip::after {
   left: -3em !important;
   width: 18em;
+}
+
+.circle-icon-button {
+  border: 1px solid var(--grey-08);
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 40px;
+  cursor: pointer;
+  color: var(--grey-04);
+  user-select: none;
+  span {
+    font-weight: 300;
+    font-size: 20px;
+  }
 }

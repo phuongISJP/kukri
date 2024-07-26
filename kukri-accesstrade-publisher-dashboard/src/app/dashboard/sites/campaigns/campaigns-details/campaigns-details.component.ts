@@ -2,30 +2,39 @@ import {
     AfterViewChecked,
     AfterViewInit,
     Component,
-    ElementRef, OnDestroy,
+    ElementRef,
+    OnDestroy,
     OnInit,
-    ViewChild
+    ViewChild,
 } from '@angular/core';
 import { Response } from '@angular/http';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+
+import { forkJoin } from 'rxjs/observable/forkJoin';
+import { Subscription } from 'rxjs/Subscription';
+import { NgNavigatorShareService } from 'ng-navigator-share';
 
 import { env } from '../../../../../environments/environment';
-import { NgNavigatorShareService } from 'ng-navigator-share';
-import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     affiliationStatus,
+    AlertsService,
     Campaign,
     CampaignSearchCondition,
-    CampaignService, campaignStatus,
+    CampaignService,
+    campaignStatus,
     CountryService,
-    CreativeService, DeviceService,
+    CreativeService,
+    DeviceService,
     EMPTY,
     isSiteChange,
     Item,
     ItemGroup,
+    LocalizationService,
     localStorageName,
     LocalStorageService,
-    onboardingStatus, PagesService,
+    onboardingStatus,
+    PagesService,
     PopupConfiguration,
     ProductFeed,
     PublisherAccountService,
@@ -35,12 +44,14 @@ import {
     ShowCreative,
     SiteService,
     SubId,
-    SubIdGroup
+    SubIdGroup,
 } from '../../../../shared';
 import {
     TutorialContainingPageBaseComponent
 } from '../../../tutorial-containing-page-base';
-import { Subscription } from 'rxjs/Subscription';
+import {
+    ReferralCampaignLinkUrlsDialogComponent
+} from '../../../../shared/components/referral-campaign-link-urls-dialog';
 
 @Component({
     selector: 'app-campaigns-details',
@@ -84,8 +95,6 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     heightForTwoUrls = '';
 
     applyingCampaignIds: number[] = [];
-    alertCopiedLink: boolean;
-    alertFailCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
     tutorialApplyCampaignDonePopupConfiguration = new PopupConfiguration();
     tutorialAffiliatedDonePopupConfiguration = new PopupConfiguration();
@@ -124,6 +133,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                  protected referralService: ReferralService,
                  protected pagesService: PagesService,
                  protected deviceService: DeviceService,
+                 protected alertService: AlertsService,
+                 protected localizationService: LocalizationService,
+                 protected dialog: MatDialog,
                  ) {
         super( localStorageService );
         if ( this.localStorageService.getStringItem( isSiteChange ) ) {
@@ -263,7 +275,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     onCopyLink(isCopied: boolean) {
         if (isCopied) {
-            this.alertCopiedLink = !this.alertCopiedLink;
+            this.alertService.showSuccessSimple(this.localizationService.localize('Link copied'));
         }
     }
     onCopyProductFeedLink($event: boolean) {
@@ -275,11 +287,31 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     onCopyReferralLink( isCopied: boolean ) {
         if ( isCopied ) {
             this.referralService.upsertReferral().subscribe( () => {
-                this.alertCopiedLink = !this.alertCopiedLink;
+                this.alertService.showSuccessSimple(this.localizationService.localize('Link copied'));
             }, error => {
-                this.alertFailCopiedLink = !this.alertFailCopiedLink;
+                this.alertService.showErrorSimple(`${this.localizationService.localize('Failed to show/copy the invitation URL')} ${this.localizationService.localize('Please try again.')}`);
             } );
         }
+    }
+
+    onOpenReferralCampaignLinkUrlsDialog() {
+        const dialogConfig = {
+            data: {
+                publisherInvitationLinkUrl: this.publisherInvitationLinkUrl,
+                influencerInvitationLinkUrl: this.influencerInvitationLinkUrl,
+                isEnabledInfluencerReferral: this.isEnabledInfluencerReferral,
+            },
+            width: '50%',
+            maxHeight: '60%',
+            ...(this.isMobile && {
+                width: '100%',
+                height: '100%',
+                maxWidth: '100%',
+                maxHeight: '100%',
+                borderRadius: 0,
+            })
+        };
+        this.dialog.open(ReferralCampaignLinkUrlsDialogComponent, dialogConfig);
     }
 
     share(affiliateLink: string) {
