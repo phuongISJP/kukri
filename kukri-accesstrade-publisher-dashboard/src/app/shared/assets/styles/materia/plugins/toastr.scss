@@ -215,3 +215,10 @@ button.toast-close-button {
   border: 1px solid #B0EFDB;
   color: #066B54;
 }
+
+.toast-error {
+  @extend %toast-default;
+  background: linear-gradient(0deg, #fbd6cb, #fbd6cb),linear-gradient(0deg, #fbd6cb, #fbd6cb) !important;
+  border: 1px solid #fbd6cb;
+  color: #BD362F;
+}

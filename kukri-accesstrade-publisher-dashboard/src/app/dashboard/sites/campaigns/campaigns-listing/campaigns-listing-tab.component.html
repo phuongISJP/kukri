@@ -109,7 +109,7 @@
                         <button class="btn btn-default apply-btn w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
                     </div>
                     <div *ngIf="selectedTabName == 'Applied'" class="row">
-                        <div class="text-left field-name">{{"Applied On" | translate}}:</div>
+                        <div class="text-left field-name">{{"Applied on" | translate}}:</div>
                         <div class="text-right field-name">{{campaign.appliedDate | customDate: datePipeDateFormat}}</div>
                     </div>
                     <div *ngIf="selectedTabName == 'Affiliated'" class="text-center affiliated-link padding-top-10px">
@@ -117,7 +117,7 @@
                     </div>
                     <div *ngIf="selectedTabName == 'Rejected'">
                         <div class="row">
-                            <div class="text-left field-name">{{"Rejected On" | translate}}:</div>
+                            <div class="text-left field-name">{{"Rejected on" | translate}}:</div>
                             <div class="text-right field-name">{{campaign.rejectedDate | customDate: datePipeDateFormat}}</div>
                         </div>
                         <button class="btn btn-default apply-btn w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>

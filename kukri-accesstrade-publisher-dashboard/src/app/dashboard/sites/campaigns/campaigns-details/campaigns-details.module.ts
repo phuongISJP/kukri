@@ -8,7 +8,8 @@ import {
     AffiliationLinkUrlsModule,
     BaseModule,
     CampaignsSearchModule,
-    SearchCheckboxModule
+    SearchCheckboxModule,
+    ReferralCampaignLinkUrlsModule,
 } from 'src/app/shared/modules';
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
@@ -22,6 +23,7 @@ import { CreativeDetailsComponent } from './creative-details';
 import { CreativeDetailsModule } from './creative-details/creative-details.module';
 import { NgxLoadingModule } from "ngx-loading";
 import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
+import { DirectivesModule } from '../../../../shared/modules/directives.module';
 
 @NgModule({
     declarations: [CampaignsDetailsComponent],
@@ -46,6 +48,8 @@ import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
         AffiliationLinkUrlsModule,
         ProductFeedTabModule,
         NgxLoadingModule,
+        ReferralCampaignLinkUrlsModule,
+        DirectivesModule,
     ],
     providers: [CampaignService, NgNavigatorShareService],
 })
