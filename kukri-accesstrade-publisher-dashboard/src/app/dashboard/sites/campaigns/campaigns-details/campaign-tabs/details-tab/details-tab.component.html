@@ -63,7 +63,7 @@
     </ng-container>
   </app-collapsible-group>
 
-  <app-collapsible-group [title]="'CONVERSION'">
+  <app-collapsible-group *ngIf="hasConversionGroup" [title]="'CONVERSION'">
     <ng-container content>
       <div class="pd16 full-width">
         <div class="display-flex flex-wrap">
@@ -120,7 +120,7 @@
     </ng-container>
   </app-collapsible-group>
 
-  <app-collapsible-group *ngIf="!isTerminatedCampaign" [title]="'REWARD'">
+  <app-collapsible-group *ngIf="hasRewardGroup && !isTerminatedCampaign" [title]="'REWARD'">
     <ng-container content>
       <div class="pd16 full-width">
         <div>
@@ -159,7 +159,7 @@
     </ng-container>
   </app-collapsible-group>
 
-  <app-collapsible-group *ngIf="!isTerminatedCampaign" [title]="'Traffic'">
+  <app-collapsible-group *ngIf="hasTrafficGroup && !isTerminatedCampaign" [title]="'Traffic'">
     <ng-container content>
       <div class="pd16 full-width">
         <div>
