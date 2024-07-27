@@ -14,6 +14,11 @@ import {ProductFeedTabModule} from './product-feed-tab/product-feed-tab.module';
 import {NgxLoadingModule} from "ngx-loading";
 import {MatTabsModule} from "@angular/material/tabs";
 import {DirectivesModule} from "../../../../../shared/modules/directives.module";
+import {
+    ProductFeedDetailModalComponent
+} from "./product-feed-tab/product-feed-detail-modal/product-feed-detail-modal.component";
+import { MatDialogModule } from "@angular/material/dialog";
+import { ClipModule } from "ng2-clip";
 
 @NgModule({
     imports: [
@@ -27,15 +32,18 @@ import {DirectivesModule} from "../../../../../shared/modules/directives.module"
         NgxLoadingModule,
         MatTabsModule,
         DirectivesModule,
+        MatDialogModule,
+        ClipModule,
     ],
-    declarations: [CampaignTabsComponent],
+    declarations: [CampaignTabsComponent, ProductFeedDetailModalComponent],
     exports: [CampaignTabsComponent],
     entryComponents: [
         AffiliateLinkTabComponent,
         CreativesTabComponent,
         CustomCreativesTabComponent,
         DetailsTabComponent,
-        ProductFeedTabComponent
+        ProductFeedTabComponent,
+        ProductFeedDetailModalComponent
     ]
 })
 
