@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {
     CustomCreative,
@@ -58,12 +58,14 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     zoneId: string;
 
     isSearchingConditionExpanded: boolean;
+    isVisibleCreativeLinks: boolean;
     pickerRangeSwitch = false;
     refreshPickerRangeCharacter = ' ';
     pages = [15, 30, 60];
     mobilePages = [10, 20, 40];
     customCreatives: CustomCreative[] = [];
     groupedCustomCreatives: CustomCreative[][] = [];
+    customCreativeDisplay: CustomCreative = new CustomCreative();
     conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition();
 
     isMobileView: boolean;
@@ -80,6 +82,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     itemPerGroup: number;
     isNoData = true;
     isShowingSearch = false;
+    isShowingDateRangeSearch = false;
     creativeBoxWidth: any;
     lastedCreativeIds: any[] = [];
     customCreativeSubscription: Subscription;
@@ -155,6 +158,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                         creative.isNew = this.lastedCreativeIds.indexOf( creative.id ) > -1;
                     } );
                     }
+                    this.customCreatives = response.content;
                     this.creativeService.currentPageCustomCreatives.next( response );
                     this.fromDateForDownload = this.fromDate;
                     this.toDateForDownload = this.toDate;
@@ -187,14 +191,8 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     }
 
     openOnlySelectedCreative( i: number ) {
-        const targetCreativeStatus = this.customCreatives.find( customCreative => customCreative.id === i ).isDisplayCreativeLinks;
-        this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
-        this.customCreatives.find( customCreative => customCreative.id === i ).isDisplayCreativeLinks = !targetCreativeStatus;
-        if ( this.customCreatives.find( customCreative => customCreative.id === i ).isNew ) {
-            this.customCreatives.find( customCreative => customCreative.id === i ).isNew = false;
-            this.lastedCreativeIds.splice( this.lastedCreativeIds.indexOf( i ), 1 );
-            this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
-        }
+        this.isVisibleCreativeLinks = true;
+        this.customCreativeDisplay = this.customCreatives.find( customCreative => customCreative.id === i );
     }
     createGroup( customCreatives: CustomCreative[], size: number ) {
         this.itemPerGroup = size;
@@ -275,7 +273,16 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     onDateRangeSelected( momentRange: any ) {
         this.fromDate = this.momentService.formatDate( momentRange.start );
         this.toDate = this.momentService.formatDate( momentRange.end );
+        this.isShowingDateRangeSearch = true;
         this.setRangePicker( this.fromDate, this.toDate );
+        this.search();
+    }
+
+    closeDateRangeInput() {
+        this.isShowingDateRangeSearch = false;
+        this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
+        this.toDate = this.momentService.getDateToday();
+        this.search();
     }
 
     initDateRangePickerWithoutShowCalendar( fromDate: string, toDate: string ) {
@@ -365,8 +372,14 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
 
     closePanel() {
         this.newestId = null;
+        this.isVisibleCreativeLinks = false;
         this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
     }
+
+    clearInput(): void {
+        this.conditions.keyword = '';
+    }
+
     private scrollTo( id: number ) {
         setTimeout(() => {
         const element = document.getElementById( id.toString());
