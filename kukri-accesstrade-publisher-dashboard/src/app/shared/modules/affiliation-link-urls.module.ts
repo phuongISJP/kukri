@@ -6,6 +6,11 @@ import { ClipModule } from 'ng2-clip';
 import { AlertModule } from './alert.module';
 import { RouterModule } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { TutorialTooltipModule } from './tutorial-tooltip.module';
+import { DirectivesModule } from './directives.module';
+import {
+    OtherLinkComponent
+} from "../components";
 
 @NgModule( {
     imports: [
@@ -14,10 +19,12 @@ import { MatTooltipModule } from '@angular/material/tooltip';
         ClipModule,
         AlertModule,
         RouterModule,
-        MatTooltipModule
+        MatTooltipModule,
+        TutorialTooltipModule,
+        DirectivesModule
     ],
-    declarations: [AffiliationLinkUrlsComponent, AffiliateLinkComponent, AffiliateNoticeComponent],
-    exports: [AffiliationLinkUrlsComponent, AffiliateLinkComponent, AffiliateNoticeComponent],
+    declarations: [AffiliationLinkUrlsComponent, AffiliateLinkComponent, AffiliateNoticeComponent, OtherLinkComponent],
+    exports: [AffiliationLinkUrlsComponent, OtherLinkComponent, AffiliateNoticeComponent, AffiliateLinkComponent],
 } )
 
 export class AffiliationLinkUrlsModule {

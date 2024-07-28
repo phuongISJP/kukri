@@ -128,11 +128,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
 
         this.siteService.listSubIds( this.siteId ).subscribe( ( subIdGroup: SubIdGroup ) => {
             this.defaultSubIds = subIdGroup.subIds;
-            if (subIdGroup.subIds.length > 0 ) {
-               subIdGroup.subIds.forEach((item) => {
-                   this.subIds.push(new SubId(item.name, item.value, item.name));
-               });
-           }
+            this.setDefaultSubIds();
         } );
         this.generateSubIdAdditional();
     }
@@ -316,6 +312,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
                 break;
             case 3:
                 this.subIds = [];
+                this.setDefaultSubIds();
                 this.isCustomSubIdTabValid = true;
                 break;
             default:
@@ -564,9 +561,14 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
 
     private clearAllSubIds() {
         [...Array( 4 ).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
+    }
+
+    private setDefaultSubIds() {
         if ( this.defaultSubIds.length > 0 ) {
-            this.defaultSubIds.forEach( ( item ) => {
+            this.defaultSubIds.forEach( ( item, index ) => {
                 this.subIds.push( new SubId( item.name, item.value, item.name ) );
+                this.subIds[index].isDefault = true;
+                this.subIds = this.subIds.filter( ( subId, idx, self ) => self.findIndex( t => t.name === subId.name ) === idx );
             } );
         }
     }

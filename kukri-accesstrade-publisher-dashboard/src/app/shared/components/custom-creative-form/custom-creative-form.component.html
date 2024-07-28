@@ -7,7 +7,7 @@
          class="format-danger d-flex align-items-start text-danger">
         <span class="material-symbols-outlined font-size-20 mr5">info</span>
         {{NO_CAMPAIGNS_FOUND | translate}}</div>
-  <div class="form-group pd10">
+  <div class="pd10">
     <div *ngIf="isMultipleCustomCreative" class="col-md-12">
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Campaign" | translate}}<i class="text-danger">*</i></label>
       <single-autocomplete name="campaign" [hasChildren]="false" [selectedItem]="selectedCampaign" [placeHolder]="'Campaign Name' | translate"
@@ -173,7 +173,7 @@
             <div class="col-md-12 col-xs-12 mat-tab-content mt10" *ngFor="let subId of subIds; let i = index;">
               <div class="col-md-6 col-xs-6">
                 <input type="text" placeholder="name" class="form-control" [name]="'name' + i"
-                  [(ngModel)]="subId.name" (ngModelChange)="validateCustomSubIds()">
+                  [(ngModel)]="subId.name" (ngModelChange)="validateCustomSubIds()" [disabled]="subId.isDefault">
                 <span *ngIf="!subId.name && subId.value" class="text-danger medium">{{"Name is required" | translate}}</span>
                 <span *ngIf="validatorMaxLengthOfSubId(subId.name)" class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
                 <span *ngIf="validatorCharacterOfSubId(subId.name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
@@ -181,7 +181,7 @@
               </div>
               <div class="col-md-5 col-xs-5">
                 <input type="text" placeholder="value" class="form-control" [name]="'value' + i"
-                  [(ngModel)]="subId.value" (ngModelChange)="validateCustomSubIds()">
+                  [(ngModel)]="subId.value" (ngModelChange)="validateCustomSubIds()" [disabled]="subId.isDefault">
                 <span *ngIf=" subId.name && !subId.value" class="text-danger medium">{{VALUE_IS_REQUIRED | translate}}!</span>
                 <span *ngIf="validatorMaxLengthOfSubId(subId.value)"
                   class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
@@ -189,7 +189,7 @@
                   class="text-danger medium">{{characterErrorMessage | translate}}</span>
               </div>
               <div class="col-md-1 col-xs-1">
-                <ng-template [ngIf]="i >= 0">
+                <ng-template [ngIf]="i >= 0 && !subId.isDefault">
                   <i class="action-icon remove ion ion-trash-a cursor-pointer" (click)="popCustomSubId(i)"></i>
                 </ng-template>
               </div>
