@@ -1,0 +1,31 @@
+.background-white {
+  background-color: white;
+  margin-left: 15px;
+  margin-right: 15px;
+  margin-bottom: 0px;
+  height: 100%;
+}
+
+thead, th {
+  padding-left: 40px !important;
+  padding-right: 40px !important;
+}
+
+.payment-scroll {
+  overflow: auto;
+}
+
+.border-top-radius {
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+}
+
+.padding-header {
+  border-left: 0.75rem solid var(--color-light-grey);
+  border-right: 0.75rem solid var(--color-light-grey);
+}
+
+.background-gray-header {
+  background-color: var(--color-light-grey);
+  padding: 0.75rem 0.75rem 0 0.75rem;
+}
