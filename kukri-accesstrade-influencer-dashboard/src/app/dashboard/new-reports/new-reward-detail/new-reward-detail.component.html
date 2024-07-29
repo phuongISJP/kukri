@@ -1,0 +1,92 @@
+<header>
+    <page-title [title]="'Reward Detail'"></page-title>
+</header>
+<div class="report-side-form latest-report-pd mt-4rem" *ngIf="conversionReport">
+    <div class="col-md-12 xl-100 background">
+        <div class="card o-hidden widget-cards">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table mb-0 text-left">
+                        <tbody>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Campaign" | translate}}</span> <br>
+                                    {{conversionReport.campaignName | emptyValToDash}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Transaction ID"  | translate}}</span> <br>
+                                    {{conversionReport.verificationId | emptyValToDash}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Brand Name"  | translate}}</span> <br>
+                                    {{conversionReport.brandName}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Customer Type" | translate}}</span> <br>
+                                    {{conversionReport.customerType | emptyValToDash}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Click Time" | translate}}</span> <br>
+                                    {{conversionReport.clickTime | emptyValToDash}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Conversion Time" | translate}}</span> <br>
+                                    {{conversionReport.conversionTime | emptyValToDash}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Confirmation Time" | translate}}</span> <br>
+                                    {{conversionReport.confirmationTime | emptyValToDash}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Reward" | translate}}</span> <br>
+                                    <p [ngClass]="conversionReport.status | rewardColorPipe">
+                                        {{conversionReport.reward | price:countryCode | emptyValToDash}}
+                                    </p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Status" | translate}}</span> <br>
+                                    <p [ngClass]="conversionReport.status | rewardColorPipe">
+                                        {{conversionReport.status | lowercase | emptyValToDash}} </p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="card o-hidden widget-cards" *ngIf="conversionReport.products?.length > 0">
+            <div class="card-body">
+                <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
+                    {{"Product List" | translate}}
+                </h5>
+                <div class="table-responsive show-scroll">
+                    <table class="table table-hover table-single-line min-w1100px">
+                        <thead>
+                            <tr>
+                                <th class="colunm-name text-left">{{"Reward" | translate}}</th>
+                                <th class="colunm-name text-left">{{"Unit Price" | translate}}</th>
+                                <th class="colunm-name text-left">{{"Quantity" | translate}}</th>
+                                <th class="colunm-name text-left">
+                                    {{"Category ID" | translate}}</th>
+                                <th class="colunm-name text-left">{{"Product ID" | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody style="overflow-x: auto;">
+                            <ng-container *ngFor="let product of conversionReport.products">
+                                <tr>
+                                    <td class="text-left" [ngClass]="conversionReport.status | rewardColorPipe">
+                                        {{product.reward | price:countryCode}} </td>
+                                    <td class="text-left">{{product.unitPrice | price:countryCode}}</td>
+                                    <td class="text-left">{{product.quantity}}</td>
+                                    <td class="text-left">{{product.categoryId}}</td>
+                                    <td class="text-left">{{product.id}}</td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

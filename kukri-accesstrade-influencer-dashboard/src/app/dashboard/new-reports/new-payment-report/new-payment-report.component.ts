@@ -1,0 +1,71 @@
+import { slideInOutAnimation } from '../../../shared/animations';
+import { Component } from '@angular/core';
+
+import { BaseComponent } from '../../../shared/components'
+import {
+    MomentService,
+    ReportService,
+    CountryService
+} from '../../../shared/services';
+import { Payment } from '../../../shared/models';
+import {
+    PAYMENT_DATE_FORMAT,
+    MINIMUM_VALID_YEAR
+} from '../../../shared/constants'
+
+@Component( {
+    selector: 'app-payment-report',
+    styleUrls: ['./new-payment-report.component.css', '../new-reports.component.css'],
+    templateUrl: './new-payment-report.component.html',
+})
+export class NewPaymentReportComponent extends BaseComponent {
+
+    readonly countryCode: string = this.countryService.getCountryCode();
+    readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
+    readonly currentYear = this.momentService.getYear( this.momentService.getMoment() );
+    readonly minimumValidYear = MINIMUM_VALID_YEAR;
+    readonly limit: number = 12;
+    selectedYear: number;
+    payments: Payment[];
+
+    constructor(
+        private momentService: MomentService,
+        private reportService: ReportService,
+        private countryService: CountryService ) {
+        super();
+    }
+
+    ngOnInit() {
+        this.selectedYear = this.currentYear;
+        this.loadReport();
+    }
+
+    loadReport(): void {
+        this.showLoader();
+        this.reportService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12`, this.limit ).subscribe(
+            ( reports: Payment[] ) => {
+                const latestMonths = this.momentService.getMonthsOfSelectedYear( this.selectedYear );
+                this.payments = latestMonths.map( month => new Payment( month, this.findPaidAmountBy( reports, month ) ) )
+                this.hideLoader();
+            });
+    }
+
+    findPaidAmountBy( reports: Payment[], month: string ): number {
+        const payment = reports.find( report => report.paidMonth === month );
+        return payment ? payment.paidAmount : 0;
+    }
+
+    changeYear( delta: number ) {
+        this.payments = [];
+        this.selectedYear += delta;
+        this.loadReport();
+    }
+
+    hasPreviousTime(): boolean {
+        return this.selectedYear > this.minimumValidYear;
+    }
+
+    hasNextTime(): boolean {
+        return this.selectedYear < this.currentYear;
+    }
+}
