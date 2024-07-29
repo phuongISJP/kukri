@@ -1,6 +1,6 @@
 import { ActivatedRoute, Params, Router, UrlTree } from '@angular/router';
-import {ViewportScroller} from "@angular/common";
-import {HostListener} from "@angular/core";
+import { ViewportScroller } from '@angular/common';
+import { HostListener, OnInit } from '@angular/core';
 import {
     affiliationStatus,
     Campaign,
@@ -19,11 +19,13 @@ import {
     QuickLink,
     SiteService,
     TextLink
-} from "../../../../shared";
-import {TutorialContainingPageBaseComponent} from "../../../tutorial-containing-page-base";
-import {detectDeviceInfo} from '../../../../shared/assets/scripts/device-detector/device-detector';
+} from '../../../../shared';
+import {
+    TutorialContainingPageBaseComponent
+} from '../../../tutorial-containing-page-base';
+import { detectDeviceInfo } from '../../../../shared/assets/scripts';
 
-export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
+export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent implements OnInit {
 
     isLoading: boolean;
     isFailed: boolean;
@@ -55,7 +57,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     readonly maxCampaignBoxWidth = 320;
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.43;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
-    isVisibleAffiliationLinkUrls : boolean;
+    isVisibleAffiliationLinkUrls: boolean;
     campaignId: number;
     campaignName : string;
     quickLink: QuickLink;
@@ -67,12 +69,13 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     totalCampaignCount: number = 0;
     campaignType: string = "";
 
-    recommendedCampaignsCount : number = 0;
+    recommendedCampaignsCount: number = 0;
     isCampaignNotExist: boolean = false;
     promiseLoadingButton: Promise<boolean> = Promise.resolve(false);
     searchComponent: CampaignsSearchComponent;
     campaignTabName = campaignTabName;
     deviceInfo: DeviceInfo;
+    latestCampaigns: Campaign[] = [];
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
@@ -97,10 +100,25 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this.countSelectedCampaign = 0;
             this.startIndex = 0;
             this.campaigns = [];
+            this.getLatestCampaigns();
             this.loadCampaigns();
             this.countCampaignSummary();
         });
     };
+
+    getLatestCampaigns() {
+        this.campaignService.latestCampaigns$.subscribe({
+            next: (campaigns: Campaign[]) => {
+                this.latestCampaigns = campaigns;
+            }
+        });
+    }
+
+    setLatestCampaigns(campaigns: Campaign[]) {
+        campaigns.forEach((campaign: Campaign) => {
+            campaign.isLatest = this.latestCampaigns.some((latestCampaign: Campaign) => latestCampaign.id === campaign.id);
+        });
+    }
 
     countCampaignSummary() {
             this.campaignService.countCampaignSummaries( this.siteId, this.keyword,

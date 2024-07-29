@@ -12,7 +12,7 @@
     width: 100px !important;
     padding: 4px;
     border-radius: 10px;
-    border: 1px solid var(--grey-06);
+    border: 1px solid var(--grey-07);
 }
 
 .creative-group-image img {
@@ -104,10 +104,6 @@
     align-items: center;
     text-align: center;
     cursor: pointer;
-}
-
-.mb16 {
-    margin-bottom: 16px;
 }
 
 .mt20 {

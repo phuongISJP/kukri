@@ -1,21 +1,19 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ViewportScroller } from "@angular/common";
+import { ViewportScroller } from '@angular/common';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
+    CampaignGroup,
+    campaignGroupName,
     CampaignService,
+    campaignTabDescription,
+    campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
-} from '../../../../../shared/services';
-import {
-    campaignGroupName,
-    campaignTabDescription,
-    campaignTabName
-} from '../../../../../shared/constants';
-import { CampaignGroup } from '../../../../../shared/models';
-import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
-import { CampaignsListingComponent } from '../campaigns-listing.component';
+    SiteService,
+    campaignDetailsPath,
+} from '../../../../../shared';
+import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 
 @Component( {
     selector: 'app-recommended-campaigns',
@@ -25,6 +23,7 @@ import { CampaignsListingComponent } from '../campaigns-listing.component';
 export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent {
 
     campaignType: string = "unaffiliatedCampaignCount";
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -54,12 +53,17 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
                     this.selectedCampaignApplications, this.selectedCountries ) ]
         ).subscribe(
             data => {
+                const featuredCampaigns = data[0];
+                const fastestCampaigns = data[1];
+                const topCampaigns = data[2];
+                this.setLatestCampaigns( featuredCampaigns);
+                this.setLatestCampaigns( fastestCampaigns);
+                this.setLatestCampaigns( topCampaigns);
                 this.recommendedCampaigns = [
-                    new CampaignGroup( campaignGroupName.featureCampaign, data[0] ),
-                    new CampaignGroup( campaignGroupName.fastestCampaign, data[1] ),
-                    new CampaignGroup( campaignGroupName.TopCampaign, data[2] )
+                    new CampaignGroup( campaignGroupName.featureCampaign, featuredCampaigns ),
+                    new CampaignGroup( campaignGroupName.fastestCampaign, fastestCampaigns ),
+                    new CampaignGroup( campaignGroupName.TopCampaign, topCampaigns )
                 ];
-
                 this.recommendedCampaignsCount = data[0].length + data[1].length + data[2].length;
                 this.isCampaignNotExist = this.recommendedCampaignsCount == 0;
                 this.isFailed = false;

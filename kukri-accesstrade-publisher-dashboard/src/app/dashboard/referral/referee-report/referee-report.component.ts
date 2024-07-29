@@ -1,50 +1,45 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
-    exportFileLocalizationNames,
-    defaultPeriodForDailyReport,
-    dateLimit,
-    localStorageName,
-    periodBase,
-    refereeReportTableColumnNames,
-    refereeReportTableColumnNamesByConfirmationDate,
-    reportMaxDate,
-    performanceBy,
-    campaignReportTableColumnNames,
-    campaignReportChartSeriesNames,
-    campaignReportTableColumnNamesByConfirmationDate,
-    reportChartSeriesByConfirmationDate,
-    reportColumnName,
-    reportColumnType,
-    googleChartsBarChart,
-    refereeType,
-    conversionStatus
-} from '../../../shared/constants';
-
-import {
-    GoogleTableOptions,
-    RefereeReport,
-    RefereeReportDetails,
-    RefereeReportConditions,
     CampaignReport,
-    ItemGroup,
-    Item
-} from '../../../shared/models';
-
-import {
+    campaignReportChartSeriesNames,
+    campaignReportTableColumnNames,
+    campaignReportTableColumnNamesByConfirmationDate,
     CampaignService,
     CountryService,
     CreativeService,
+    dateLimit,
     DateRangePickerService,
+    defaultPeriodForDailyReport,
+    exportFileLocalizationNames,
     FileService,
+    googleChartsBarChart,
     GoogleChartsService,
+    GoogleTableOptions,
+    Item,
+    ItemGroup,
     LocalizationService,
-    MomentService,
+    localStorageName,
+    MomentService, PagesService,
+    performanceBy,
+    periodBase,
+    PublisherAccountService,
+    RefereeReport,
+    RefereeReportConditions,
+    RefereeReportDetails,
+    refereeReportTableColumnNames,
+    refereeReportTableColumnNamesByConfirmationDate,
+    refereeType,
+    reportChartSeriesByConfirmationDate,
+    reportColumnName,
+    reportColumnType,
+    reportMaxDate,
     ReportService,
     SiteService,
-    PublisherAccountService
-} from '../../../shared/services';
+} from '../../../shared';
 
-import { DateBasedReportComponent } from '../../sites/reports/date-based-report.component';
+import {
+    DateBasedReportComponent
+} from '../../sites/reports/date-based-report.component';
 
 import { TranslateService } from '@ngx-translate/core';
 
@@ -53,7 +48,7 @@ import { TranslateService } from '@ngx-translate/core';
     styleUrls: ['./referee-report.component.css']
 } )
 
-export class RefereeReportComponent extends DateBasedReportComponent {
+export class RefereeReportComponent extends DateBasedReportComponent implements OnInit {
     conditions: RefereeReportConditions;
     periodBase = periodBase;
     refereeRegistrationDateRangePicker: any;
@@ -97,7 +92,9 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         protected localizationService: LocalizationService,
         protected fileService: FileService,
         protected countryService: CountryService,
-        protected publisherAccountService: PublisherAccountService ) {
+        protected publisherAccountService: PublisherAccountService,
+        protected pagesService: PagesService
+        ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
@@ -108,6 +105,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         ];
         this.selectedDateType = new Item(periodBase.conversionDate);
         this.selectedConversionStatus = new Item(this.conversionStatus.all);
+        this.pagesService.pageTitle.next( 'Referee Report' );
     }
 
     ngOnInit() {

@@ -1,0 +1,10 @@
+<div>
+  <div class="collapsible-group-title d-flex justify-content-between clickable" [class.expanded]="isExpanded" (click)="onToggle()">
+    <div class="details-label text-font-normal">{{ title | translate }}</div>
+    <span class="material-symbols-outlined" [ngClass]="isExpanded ? 'arrow-up' : 'arrow-down'">chevron_right</span>
+  </div>
+
+  <div class="collapsible-group-content animated fadeInLeft" [class.active]="isExpanded">
+    <ng-content select="[content]"></ng-content>
+  </div>
+</div>

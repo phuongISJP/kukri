@@ -466,7 +466,7 @@
   "Applied Campaigns": "審核中的品牌活動",
   "Failed to show applied campaigns.": "無法查看審核中的品牌活動",
   "Categories": "產業類別",
-  "Applied On": "申請日期",
+  "Applied on": "申請日期",
   "You don't have any campaign applications requiring a review at the moment.": "無審核中的品牌活動",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
@@ -613,7 +613,7 @@
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "無法查看或申請推廣審核未過的品牌活動",
   "Apply Again": "再次申請推廣",
-  "Rejected On": "審核否決日期",
+  "Rejected on": "審核否決日期",
   "You don't have any rejected campaigns at the moment.": "無審核未過的品牌活動",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",

@@ -19,6 +19,7 @@ import { RouterModule } from '@angular/router';
 import { CampaignSummaryModule } from './campaign-summary/campaign-summary.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgxLoadingModule } from 'ngx-loading';
+import { DirectivesModule } from '../../../../shared/modules/directives.module';
 
 @NgModule({
     imports: [
@@ -36,7 +37,8 @@ import { NgxLoadingModule } from 'ngx-loading';
         CampaignSummaryModule,
         BrowserModule,
         NgxLoadingModule,
-        AtPaginationModule
+        AtPaginationModule,
+        DirectivesModule,
     ],
     entryComponents: [ConversionDetailsComponent],
     declarations: [ConversionReportComponent, ConversionDetailsComponent, CampaignConversionComponent],

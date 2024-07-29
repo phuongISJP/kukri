@@ -6,4 +6,6 @@ export class Notification {
     style: string;
     isViewed: boolean;
     isShowDescription: boolean;
+    featureImage: string;
+    targetUrl: string;
 }

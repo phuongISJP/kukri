@@ -309,6 +309,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
             return new DownloadCreative(
                 creative.siteId,
                 creative.campaignName || EMPTY_CELL,
+                creative.id,
                 creative.name || EMPTY_CELL,
                 creative.affiliateLink || EMPTY_CELL,
                 creative.landingUrl || EMPTY_CELL,

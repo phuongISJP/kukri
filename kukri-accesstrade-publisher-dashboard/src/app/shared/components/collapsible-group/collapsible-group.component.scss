@@ -1,0 +1,29 @@
+.collapsible-group-title {
+  padding: 16px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  border-top: 1px solid #CACACA;
+}
+
+.collapsible-group-title.expanded {
+  background-color: rgba(239, 101, 7, 0.05);
+}
+
+.collapsible-group-content {
+  display: none;
+}
+
+.collapsible-group-content.active {
+  display: block;
+}
+
+.arrow-up {
+  transform: rotate(-90deg);
+  transition: 0.5s;
+}
+
+.arrow-down {
+  transform: rotate(90deg);
+  transition: 0.5s;
+}

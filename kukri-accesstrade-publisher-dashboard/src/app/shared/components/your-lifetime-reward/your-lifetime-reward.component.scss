@@ -1,0 +1,42 @@
+.summary {
+  padding: 16px;
+  display: flex;
+  gap: 32px;
+  flex-direction: column;
+  height: 100%;
+}
+
+.amount-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.progress-bar-animation {
+  animation: progress-bar 2s ease-in-out;
+}
+
+.inline-process {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  @media screen and (max-width: 767px) {
+    flex-direction: column;
+  }
+}
+
+.progress {
+  margin: 0 7px;
+  width: 80%;
+}
+
+.title-item {
+  padding: 0;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+@media screen and (max-width: 990px) {
+  .summary-minimum{
+    text-align: left;
+  }
+}

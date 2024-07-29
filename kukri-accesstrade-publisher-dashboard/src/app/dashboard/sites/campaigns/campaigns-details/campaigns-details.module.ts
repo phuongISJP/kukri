@@ -1,27 +1,38 @@
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { ClipModule } from 'ng2-clip';
-import { PipesModule } from '../../../../shared/modules/pipes.module';
+import { PipesModule } from '../../../../shared/modules';
 import { NgModule } from '@angular/core';
 import { CampaignsDetailsComponent } from './campaigns-details.component';
 import { FormsModule } from '@angular/forms';
 import {
+    AffiliationLinkUrlsModule,
     BaseModule,
-    SearchCheckboxModule,
     CampaignsSearchModule,
-    AffiliationLinkUrlsModule
+    SearchCheckboxModule,
+    ReferralCampaignLinkUrlsModule,
 } from 'src/app/shared/modules';
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import { CampaignTabsComponent } from './campaign-tabs/campaign-tabs.component';
+import { CampaignTabsComponent, ProductFeedTabModule } from './campaign-tabs';
+import { SimilarCategoryCampaignsComponent } from './similar-category-campaigns';
+import {
+    SimilarCategoryCampaignsModule
+} from './similar-category-campaigns/similar-category-campaigns.module';
+import { CreativeDetailsComponent } from './creative-details';
+import { CreativeDetailsModule } from './creative-details/creative-details.module';
+import { NgxLoadingModule } from "ngx-loading";
 import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
-import { SimilarCategoryCampaignsComponent } from './similar-category-campaigns/similar-category-campaigns.component';
-import { SimilarCategoryCampaignsModule} from './similar-category-campaigns/similar-category-campaigns.module';
-import { CreativeDetailsComponent } from './creative-details/creative-details.component';
-import { CreativeDetailsModule} from './creative-details/creative-details.module';
+import { DirectivesModule } from '../../../../shared/modules/directives.module';
 
 @NgModule({
     declarations: [CampaignsDetailsComponent],
+    entryComponents: [
+        CampaignTabsComponent,
+        SimilarCategoryCampaignsComponent,
+        CreativeDetailsComponent,
+    ],
+    exports: [CampaignsDetailsComponent],
     imports: [
         BaseModule,
         FormsModule,
@@ -34,14 +45,12 @@ import { CreativeDetailsModule} from './creative-details/creative-details.module
         CampaignTabsModule,
         SimilarCategoryCampaignsModule,
         CreativeDetailsModule,
-        AffiliationLinkUrlsModule
+        AffiliationLinkUrlsModule,
+        ProductFeedTabModule,
+        NgxLoadingModule,
+        ReferralCampaignLinkUrlsModule,
+        DirectivesModule,
     ],
-    exports: [CampaignsDetailsComponent],
     providers: [CampaignService, NgNavigatorShareService],
-    entryComponents: [
-        CampaignTabsComponent,
-        SimilarCategoryCampaignsComponent,
-        CreativeDetailsComponent
-    ]
 })
 export class CampaignsDetailsModule { }

@@ -1,0 +1,18 @@
+<mat-dialog-content class="notification-detail-wrapper" #wrapper>
+    <div class="header" #header>
+        <div class="title mb16">
+            <span style="font-size: 18px;">{{data.subject | translate}}</span>
+            <button type="button" class="close" mat-dialog-close>
+                <span class="ion-android-close"></span>
+            </button>
+        </div>
+        <hr style="margin: 0;">
+    </div>
+    <div class="notification-detail" #detail>
+        <div class="feature-image mb16">
+            <img [src]="data.featureImage" alt="{{data.subject}}">
+        </div>
+        <div class="notification-content" [innerHTML]="data.description | safeHtml">
+        </div>
+    </div>
+</mat-dialog-content>
