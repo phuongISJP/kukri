@@ -127,6 +127,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                         this.openOnlySelectedCreative(creativeShouldOpen.id);
                         this.scrollTo(creativeShouldOpen.id);
                     }
+                    this.autoOpenCreated = false;
                 }
                 this.totalCreativeCount = data.totalItems;
                 this.isNoData = this.totalCreativeCount === 0;
@@ -158,6 +159,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                         creative.isNew = this.lastedCreativeIds.indexOf( creative.id ) > -1;
                     } );
                     }
+                    console.log(this.isVisibleCreativeLinks);
                     this.customCreatives = response.content;
                     this.creativeService.currentPageCustomCreatives.next( response );
                     this.fromDateForDownload = this.fromDate;
@@ -202,9 +204,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
             } )
             .filter( x => x );
     }
-    closeAllCreatives() {
-        this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
-    }
 
     localizePaginationMessage() {
         const localizationParameters: { [key: string]: string } = {};
@@ -225,7 +224,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
 
     onChange( value: any ) {
         this.resetIndex();
-        this.closeAllCreatives();
         const limit = Number( value.target.value );
         this.conditions.limit = limit;
         this.updatePaginationDetails(limit);
@@ -264,7 +262,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         const toDate = this.momentService.createDateParameter( this.momentService.addDays( this.toDate, 1 ), this.zoneId );
         this.conditions.fromDate = fromDate;
         this.conditions.toDate = toDate;
-        this.closeAllCreatives();
         this.resetIndex();
         this.isShowingSearch = true;
         this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
