@@ -6,9 +6,9 @@ export class ScrollTabDirective {
     constructor(private el: ElementRef) { }
     @HostListener('click', ['$event'])
     onClick(event: MouseEvent): void {
-        const target = event.target as HTMLElement;
-        if (target.classList.contains('tab-item')) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center'});
+        const tabElement = (event.target as HTMLElement).closest('.tab-item');
+        if (tabElement) {
+            tabElement.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center'});
         }
     }
     @HostListener('selectedIndexChange', ['$event'])
