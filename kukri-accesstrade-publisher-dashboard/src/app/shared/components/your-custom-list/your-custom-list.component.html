@@ -5,12 +5,14 @@
     fullScreenBackdrop: false
     }"></ngx-loading>
     </div>
-    <div *ngIf="isSearchingConditionExpanded">
+    <div>
                 <div class="col-md-12 col-xs-12 p0-xs rm-px">
                     <div class="col-md-7 col-xs-12 p0-xs d-flex justify-content-start mb5">
                         <label>{{"Your Custom List" | translate}}</label>
+                        <span *ngIf="isSearchingConditionExpanded" class="material-symbols-rounded cursor-pointer" (click)="showHideSearchCondition()">close</span>
+                        <span *ngIf="!isSearchingConditionExpanded" class="material-symbols-rounded calendar-icon-pos" (click)="showHideSearchCondition()">search</span>
                     </div>
-                    <div class="col-md-5 col-xs-12 p0-xs d-flex justify-content-between search-field">
+                    <div *ngIf="isSearchingConditionExpanded" class="col-md-5 col-xs-12 p0-xs d-flex justify-content-between search-field">
                         <span class="material-symbols-rounded calendar-icon-pos">search</span>
                         <input type="text" name="keyword" [(ngModel)]="conditions.keyword"
                                placeholder="{{'Keyword' | translate}}"
@@ -39,36 +41,27 @@
             </div>
         </div>
     </div>
-    <div *ngIf="isShowingSearch" class="rm-px">
-        <div class="d-flex align-center justify-content-between mb10">
-            <div class="col-xs-1 display-mobile-only mt5">
-                <a (click)="showHideSearchCondition()" class="icon-font24 ion"
-                   [class.ion-search]="!isSearchingConditionExpanded"
-                   [class.ion-android-close]="isSearchingConditionExpanded"></a>
-            </div>
-        </div>
-    </div>
     <div *ngIf="!isNoData" class="panel-body">
         <table class="google-visualization-table-table custom-list-table">
             <thead>
                 <tr class="google-visualization-table-tr-head">
-                    <th class="google-visualization-table-th gradient unsorted">Creative Name</th>
-                    <th class="google-visualization-table-th gradient unsorted">Landing URL</th>
-                    <th class="google-visualization-table-th gradient unsorted">Affiliate Link</th>
-                    <th class="google-visualization-table-th gradient unsorted">Banner Link Code</th>
-                    <th class="google-visualization-table-th gradient unsorted">Text Link Code</th>
-                    <th class="google-visualization-table-th gradient unsorted">Actions</th>
+                    <th [class.left-large]="isMobileView" class="google-visualization-table-th gradient unsorted">{{"Creative Name" | translate}}</th>
+                    <th *ngIf="!isMobileView" class="google-visualization-table-th gradient unsorted">{{"Landing URL" | translate}}</th>
+                    <th *ngIf="!isMobileView" class="google-visualization-table-th gradient unsorted">{{"Affiliate Link" | translate}}</th>
+                    <th *ngIf="!isMobileView" class="google-visualization-table-th gradient unsorted">{{"Banner Link Code" | translate}}</th>
+                    <th *ngIf="!isMobileView" class="google-visualization-table-th gradient unsorted">{{"Text Link Code" | translate}}</th>
+                    <th class="google-visualization-table-th gradient unsorted">{{"Actions" | translate}}</th>
                 </tr>
             </thead>
             <tbody>
                 <tr *ngFor="let customCreative of customCreatives, index as i"
                     class="google-visualization-table-tr-even custom-row-table">
-                    <td class="google-visualization-table-td">{{customCreative.name}}</td>
-                    <td class="google-visualization-table-td">{{customCreative.landingUrl}}</td>
-                    <td class="google-visualization-table-td">{{customCreative.affiliateLink}}</td>
-                    <td class="google-visualization-table-td">{{customCreative.imageLink || '-'}}</td>
-                    <td class="google-visualization-table-td">{{customCreative.textLink || '-'}}</td>
-                    <td class="google-visualization-table-td"><a class="cursor-pointer" (click)="openOnlySelectedCreative(customCreative.id)">Detail</a></td>
+                    <td [class.left-large]="isMobileView" class="google-visualization-table-td">{{customCreative.name}}</td>
+                    <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.landingUrl}}</td>
+                    <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.affiliateLink}}</td>
+                    <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.imageLink || '-'}}</td>
+                    <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.textLink || '-'}}</td>
+                    <td class="google-visualization-table-td"><a class="cursor-pointer" (click)="openOnlySelectedCreative(customCreative.id)">{{"Details" | translate}}</a></td>
                 </tr>
             </tbody>
         </table>

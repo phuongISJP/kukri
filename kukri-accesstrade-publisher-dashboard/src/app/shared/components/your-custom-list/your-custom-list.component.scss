@@ -213,7 +213,6 @@
   }
 
   .custom-list-table th, .custom-list-table td {
-    width: calc(100% / 3);
     border-bottom: 1px solid #E0E0E0;
   }
   .custom-row-table td {
@@ -231,6 +230,10 @@
 
   .paging-select {
     border-radius: 5px;
+  }
+
+  .left-large {
+    width: 70%;
   }
 
   @media screen and (max-width: 768px) {
