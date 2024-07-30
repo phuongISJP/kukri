@@ -80,9 +80,11 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     paginationMessage = 'PaginationMessage {}';
     localizedPaginationMessage = '';
     itemPerGroup: number;
+    inputWidth = 10;
     isNoData = true;
     isShowingSearch = false;
     isShowingDateRangeSearch = false;
+    isShowingSearchCriteria = false;
     creativeBoxWidth: any;
     lastedCreativeIds: any[] = [];
     customCreativeSubscription: Subscription;
@@ -264,6 +266,12 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.conditions.toDate = toDate;
         this.resetIndex();
         this.isShowingSearch = true;
+        if ( this.isMobileView ) {
+            this.updateWidth(this.conditions.keyword.length);
+            this.isSearchingConditionExpanded = false;
+            this.isShowingSearchCriteria = true;
+        }
+
         this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
     }
 
@@ -375,19 +383,25 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
 
     clearInput(): void {
         this.conditions.keyword = '';
+        this.isShowingSearchCriteria = false;
+        this.search();
+    }
+
+    updateWidth( textLength: number): void {
+        this.inputWidth = textLength * 8; // 20px padding for initial width
     }
 
     private scrollTo( id: number ) {
         setTimeout(() => {
-        const element = document.getElementById( id.toString());
-        if ( element ) {
-            const elementPosition = element.getBoundingClientRect().top;
-            const offsetPosition = elementPosition - 100;
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
-        }
+            const element = document.getElementById( id.toString());
+            if ( element ) {
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition - 100;
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
         }, 100);
     }
 }

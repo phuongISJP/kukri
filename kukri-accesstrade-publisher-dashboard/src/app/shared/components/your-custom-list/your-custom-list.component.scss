@@ -197,6 +197,7 @@
     border: 1px solid #E0E0E0;
     border-radius: 6px !important;
     padding-right: 0 !important;
+    margin-right: 10px;
   }
 
   .date-info {
@@ -234,6 +235,10 @@
 
   .left-large {
     width: 70%;
+  }
+
+  .mt0i {
+    margin-top: 0 !important;
   }
 
   @media screen and (max-width: 768px) {
