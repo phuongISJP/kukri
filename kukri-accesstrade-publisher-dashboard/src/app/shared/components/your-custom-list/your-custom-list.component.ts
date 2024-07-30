@@ -161,7 +161,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                         creative.isNew = this.lastedCreativeIds.indexOf( creative.id ) > -1;
                     } );
                     }
-                    console.log(this.isVisibleCreativeLinks);
                     this.customCreatives = response.content;
                     this.creativeService.currentPageCustomCreatives.next( response );
                     this.fromDateForDownload = this.fromDate;
