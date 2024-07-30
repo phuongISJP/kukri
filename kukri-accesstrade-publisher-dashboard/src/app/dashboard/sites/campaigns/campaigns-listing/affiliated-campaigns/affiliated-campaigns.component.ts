@@ -1,14 +1,16 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ViewportScroller } from "@angular/common";
+import { ViewportScroller } from '@angular/common';
 import {
     CampaignService,
+    campaignTabDescription,
+    campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
-} from '../../../../../shared/services';
-import { campaignTabDescription, campaignTabName } from '../../../../../shared/constants';
-import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
+    SiteService,
+    campaignDetailsPath,
+} from '../../../../../shared';
+import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 
 @Component( {
     selector: 'app-affiliated-campaigns',
@@ -18,6 +20,7 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
 export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent {
 
     campaignType: string = "affiliatedCampaignCount";
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

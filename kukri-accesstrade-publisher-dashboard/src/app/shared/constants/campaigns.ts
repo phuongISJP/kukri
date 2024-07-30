@@ -220,3 +220,5 @@ export enum TrafficRestrictionsTooltips {
     'Social Messager App' = 'SOCIAL_MESSAGER_APP_TOOLTIP',
     'Sub-affiliate Network' = 'SUB_AFFILIATE_NETWORK_TOOLTIP',
 }
+
+export const campaignDetailsPath = '/dashboard/sites/campaigns/details/';

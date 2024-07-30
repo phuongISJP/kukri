@@ -1,7 +1,13 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { FaqComponent, CountryService, FaqDetails, LocalizationService } from '../../../app';
+import { inject, TestBed } from '@angular/core/testing';
+import {
+    CountryService,
+    FaqComponent,
+    FaqDetails,
+    LocalizationService,
+    PagesService
+} from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 class MockTranslateService {
     onLangChange: Observable<any> = null;
@@ -9,10 +15,19 @@ class MockTranslateService {
 
 class MockCountryService {
     getFaqDetails():
-        Observable<FaqDetails> { return null };
+        Observable<FaqDetails> {
+        return null
+    };
 }
+
 class MockLocalizationService {
-    localize( message: string ): string {return null}
+    localize( message: string ): string {
+        return null
+    }
+}
+
+class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
 }
 
 describe( 'FaqComponent Test', () => {
@@ -20,22 +35,27 @@ describe( 'FaqComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockTranslateService = new MockTranslateService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockPagesService = new MockPagesService();
 
-    beforeEach(() => {
+    beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: PagesService, useValue: mockPagesService }
             ]
         } );
     } );
 
-    beforeEach( inject( [TranslateService, CountryService, LocalizationService],
+    beforeEach( inject( [TranslateService, CountryService, LocalizationService, PagesService],
         ( translateService: TranslateService,
-            countryService: CountryService,
-            localizationService: LocalizationService ) => {
-            underTest = new FaqComponent( translateService, countryService, localizationService );
+          countryService: CountryService,
+          localizationService: LocalizationService,
+          pagesService: PagesService
+        ) => {
+            underTest = new FaqComponent( translateService, countryService, localizationService, pagesService );
+            mockPagesService.pageTitle.next( 'FAQ' );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct data of FAQ details WHEN API call is successful', () => {

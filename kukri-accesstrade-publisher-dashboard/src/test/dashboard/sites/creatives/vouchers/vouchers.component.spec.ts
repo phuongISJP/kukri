@@ -1,15 +1,22 @@
-import { Promo, PromoCategory, promoCSVColumnNames, VoucherConditions } from '../../../../../app/shared/models/voucher/voucher.model';
-import { VouchersComponent } from '../../../../../app/dashboard/sites/creatives/vouchers/vouchers.component';
-import { inject, TestBed } from "@angular/core/testing";
-import { ItemGroup } from '../../../../../app/shared/models/common';
-import { Observable, of } from "rxjs";
 import {
     CampaignService,
     FileService,
+    GoogleChartsService,
+    ItemGroup,
+    LocalizationService,
+    localStorageName, PagesService,
+    Promo,
+    PromoCategory,
+    promoCSVColumnNames,
     SiteService,
-    GoogleChartsService
-} from "../../../../../app/shared/services";
-import { LocalizationService, localStorageName, VoucherService } from "../../../../../app/shared";
+    VoucherConditions,
+    VoucherService
+} from '../../../../../app';
+import {
+    VouchersComponent
+} from '../../../../../app/dashboard/sites/creatives/vouchers/vouchers.component';
+import { inject, TestBed } from '@angular/core/testing';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 
 class MockCampaignService {
@@ -58,15 +65,20 @@ class MockGoogleChartsService {
 }
 
 
+class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
+}
+
 describe( 'VouchersComponent Test: ', () => {
     let underTest: VouchersComponent;
-    let mockCampaignService: MockCampaignService = new MockCampaignService();
-    let mockLocalizationService: MockLocalizationService = new MockLocalizationService();
-    let mockFileService: MockFileService = new MockFileService();
-    let mockSiteService: MockSiteService = new MockSiteService();
-    let mockNgNavigatorShareService: MockNgNavigatorShareService = new MockNgNavigatorShareService();
-    let mockVoucherService: MockVoucherService = new MockVoucherService();
-    let mockGoogleChartsService: MockGoogleChartsService = new MockGoogleChartsService();
+    const mockCampaignService: MockCampaignService = new MockCampaignService();
+    const mockLocalizationService: MockLocalizationService = new MockLocalizationService();
+    const mockFileService: MockFileService = new MockFileService();
+    const mockSiteService: MockSiteService = new MockSiteService();
+    const mockNgNavigatorShareService: MockNgNavigatorShareService = new MockNgNavigatorShareService();
+    const mockVoucherService: MockVoucherService = new MockVoucherService();
+    const mockGoogleChartsService: MockGoogleChartsService = new MockGoogleChartsService();
+    const mockPagesService = new MockPagesService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -77,19 +89,21 @@ describe( 'VouchersComponent Test: ', () => {
                 { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
                 { provide: FileService, useValue: mockFileService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: GoogleChartsService, useValue: mockGoogleChartsService }
+                { provide: GoogleChartsService, useValue: mockGoogleChartsService },
+                { provide: PagesService, useValue: mockPagesService}
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignService, SiteService, VoucherService, NgNavigatorShareService, FileService, LocalizationService, GoogleChartsService],
+    beforeEach( inject( [CampaignService, SiteService, VoucherService, NgNavigatorShareService, FileService, LocalizationService, GoogleChartsService, PagesService],
         ( campaignService: CampaignService,
-            siteService: SiteService,
-            voucherService: VoucherService,
-            ngNavigatorShareService: NgNavigatorShareService,
-            fileService: FileService,
-            localizationService: LocalizationService,
-            googleChartsService: GoogleChartsService
+          siteService: SiteService,
+          voucherService: VoucherService,
+          ngNavigatorShareService: NgNavigatorShareService,
+          fileService: FileService,
+          localizationService: LocalizationService,
+          googleChartsService: GoogleChartsService,
+          pagesService: PagesService
         ) => {
             underTest = new VouchersComponent( campaignService,
                 siteService,
@@ -97,7 +111,9 @@ describe( 'VouchersComponent Test: ', () => {
                 ngNavigatorShareService,
                 fileService,
                 localizationService,
-                googleChartsService );
+                googleChartsService,
+                pagesService );
+            mockPagesService.pageTitle.next( 'Vouchers' );
         } ) );
 
     it( 'Method ngOnInit SHOULD load all data WHEN called', () => {

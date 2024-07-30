@@ -118,10 +118,10 @@
   "Your account is activated!": "Your account is activated!",
 
   "__TOP__": "top.component.html",
-  "Earnings": "Earnings (occurred)",
+  "Earnings": "Earnings",
   "Clicks": "Clicks",
-  "Conversions": "Conversions (occurred)",
-  "Earnings Per Click": "Earnings Per Click (occurred)",
+  "Conversions": "Conversions",
+  "Earnings Per Click": "Earnings Per Click",
   "change from last month": "change from last month",
   "Notifications": "Notifications",
   "No notifications are available at the moment.": "No notifications are available at the moment.",
@@ -469,7 +469,7 @@
   "Applied Campaigns": "Applied Campaigns",
   "Failed to show applied campaigns.": "Failed to show applied campaigns.",
   "Categories": "Categories",
-  "Applied On": "Applied On",
+  "Applied on": "Applied on",
   "You don't have any campaign applications requiring a review at the moment.": "You don't have any campaign applications requiring a review at the moment.",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
@@ -595,7 +595,7 @@
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "Failed to show/apply rejected campaigns.",
   "Apply Again": "Apply Again",
-  "Rejected On": "Rejected On",
+  "Rejected on": "Rejected on",
   "You don't have any rejected campaigns at the moment.": "You don't have any rejected campaigns at the moment.",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",

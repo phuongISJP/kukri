@@ -1,42 +1,35 @@
-import {TestBed, inject} from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import {
     ApiService,
     AuthService,
-    BankAccount,
-    BankAccountService,
     CountryService,
-    Currency,
     DateRangePickerService,
     EmailCountryCode,
     LocalizationService,
     LocalStorageService,
-    MinimumPaymentDetails,
-    MomentService,
+    MIN_PAYMENT_TOOLTIP_ID,
+    MIN_PAYMENT_TOOLTIP_MY,
+    MIN_PAYMENT_TOOLTIP_SG,
+    MIN_PAYMENT_TOOLTIP_TH,
+    MinimumPayment,
+    MomentService, PagesService,
     Payment,
     PaymentProcessSummary,
     PaymentsComponent,
     PaymentsService,
     PaymentSummary,
     PopupConfiguration,
-    MIN_PAYMENT_TOOLTIP_ID,
-    MinimumPayment,
-    MIN_PAYMENT_TOOLTIP_TH,
-    MIN_PAYMENT_TOOLTIP_SG,
-    MIN_PAYMENT_TOOLTIP_MY,
     PublisherAccountService,
     ThousandsSeparatorPipe
 } from '../../../app';
-import {TranslateService} from '@ngx-translate/core';
-import {Observable, of} from 'rxjs';
-import {MatDialog} from '@angular/material';
-import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
+import { TranslateService } from '@ngx-translate/core';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { MatDialog } from '@angular/material';
+import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
 
-import {Response, ResponseOptions} from '@angular/http';
+import { Response, ResponseOptions } from '@angular/http';
 
 class MockCountryService {
-    getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
-        return null;
-    }
 
     isPendingFormerchantPayment(): Observable<boolean> {
         return null;
@@ -48,9 +41,6 @@ class MockCountryService {
 }
 
 class MockPaymentsService {
-    downloadInvoice( targetMonths: string[] ): Observable<any> {
-        return null;
-    }
 
     getPayments( fromMonth: string, toMonth: string, invoiceNumber: string ): Observable<Payment[]> {
         return null;
@@ -103,10 +93,15 @@ class MockLocalizationService {
 };
 
 class MockAuthService {
-    resendActivationLinkBy( emailCountryCode:EmailCountryCode ) : Observable<number> {
+    resendActivationLinkBy( emailCountryCode: EmailCountryCode ): Observable<number> {
         return Observable.of( null );
     }
 };
+
+class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
+}
+
 describe( 'PaymentsComponent Test', () => {
     let underTest: PaymentsComponent;
     const mockCountryService = new MockCountryService();
@@ -118,12 +113,7 @@ describe( 'PaymentsComponent Test', () => {
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalizationService = new MockLocalizationService();
     const mockAuthService: MockAuthService = new MockAuthService();
-
-    const fromMonth: string = '2021-03';
-    const toMonth: string = '2021-04';
-    const invoiceNumber: string = 'testInvoiceNumber';
-    const currency = 'USD';
-    const minimumAmount: string = '111';
+    const mockPagesService = new MockPagesService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -141,20 +131,22 @@ describe( 'PaymentsComponent Test', () => {
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService},
                 { provide: LocalizationService, useValue: mockLocalizationService},
                 { provide: AuthService, useValue: mockAuthService },
+                { provide: PagesService, useValue: mockPagesService }
             ]
         } );
     } );
 
     beforeEach( inject( [
-        PaymentsService,
-        MomentService,
-        DateRangePickerService,
-        LocalizationService,
-        CountryService,
-        MatDialog,
-        TranslateService,
-        PublisherAccountService,
-        AuthService],
+            PaymentsService,
+            MomentService,
+            DateRangePickerService,
+            LocalizationService,
+            CountryService,
+            MatDialog,
+            TranslateService,
+            PublisherAccountService,
+            AuthService,
+            PagesService],
         (
             paymentsService: PaymentsService,
             momentService: MomentService,
@@ -164,7 +156,9 @@ describe( 'PaymentsComponent Test', () => {
             dialog: MatDialog,
             translateService: TranslateService,
             publisherAccountService: PublisherAccountService,
-            authService: AuthService) => {
+            authService: AuthService,
+            pagesService: PagesService,
+            ) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
@@ -174,13 +168,15 @@ describe( 'PaymentsComponent Test', () => {
                 translateService,
                 publisherAccountService,
                 localizationService,
-                authService);
+                authService,
+                pagesService);
+            mockPagesService.pageTitle.next( 'Payments' );
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
         // given
-        spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
+        spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'checkBankAccount').and.stub();
         spyOn(underTest, 'updateTheMonthBeforeLastMonthOnLanguageChange').and.stub();
         spyOn(underTest, 'setMonthBeforeLastMonth').and.stub();
@@ -191,8 +187,8 @@ describe( 'PaymentsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
         expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
+        expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
         expect( underTest.setMonthBeforeLastMonth ).toHaveBeenCalled();
         expect( underTest.updateTheMonthBeforeLastMonthOnLanguageChange ).toHaveBeenCalled();

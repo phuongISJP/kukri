@@ -1,5 +1,5 @@
 import {
-    AfterViewChecked, AfterViewInit,
+    AfterViewChecked,
     Component,
     DoCheck,
     HostListener,
@@ -22,6 +22,7 @@ import {
     menuItemIds,
     menuItemPath,
     onboardingStatus,
+    PagesService,
     PublisherAccountService,
     ReferralService,
     Site,
@@ -32,7 +33,7 @@ import {
 import {
     CustomNavigationExpansion
 } from '../shared/assets/scripts/customized/custom-navigation-expansion';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from './tutorial-containing-page-base';
 
 @Component( {
@@ -53,7 +54,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         private campaignService: CampaignService,
         private countryService: CountryService,
         private cryptoService: CryptoService,
-        private bankAccountService: BankAccountService
+        private bankAccountService: BankAccountService,
+        protected pagesService: PagesService
     ) {
         super( localStorageService );
     }
@@ -85,7 +87,11 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     shopBonusPageLink: string = '';
     isShopBonusEnabled: boolean = false;
     currentPath: string;
+    AccountTabPath = AccountTabPath;
+    isShowPayment = false;
     menuItemIds = menuItemIds;
+    pageTitle: string;
+    isMobile: boolean = false;
     pathToClassMap = {
         [menuItemPath.CAMPAIGN_LIST_PATH]: menuItemIds.CAMPAIGNS,
         [menuItemPath.VOUCHERS_PATH]: menuItemIds.VOUCHERS,
@@ -108,15 +114,16 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         [menuItemPath.FAQ_PATH]: menuItemIds.FAQ,
         [menuItemPath.ABOUT_US_PATH]: menuItemIds.ABOUT_US,
     };
-
-    protected readonly AccountTabPath = AccountTabPath;
+    mobileBreakpoint = 768;
 
     ngOnInit() {
+        this.isMobile = window.innerWidth <= this.mobileBreakpoint;
         this.checkOnboardingStatus();
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
         this.errorLogService.commitAvailableErrorLog();
         this.getListSite();
+        this.getLatestCampaign();
         this.endApplyCampaignTutorial();
         this.generateSuperLoginLinks();
         this.setReferralMenu();
@@ -133,7 +140,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
                 this.detectCurrentPath();
             }
         } );
-
     }
 
     ngAfterViewChecked() {
@@ -143,6 +149,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     detectCurrentPath() {
         if ( this.currentPath === menuItemPath.DASHBOARD_PATH ) {
             this.addActiveClass( menuItemIds.DASHBOARD );
+            this.pagesService.pageTitle.next( 'Dashboard' );
         }
         for ( const [itemPath, elementId] of Object.entries( this.pathToClassMap ) ) {
             if ( this.currentPath.includes( itemPath ) ) {
@@ -261,7 +268,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         forkJoin( [this.publisherAccountService.generateSingleSignOnKey(),
             this.countryService.getPublisherCountryCode()] ).subscribe( data => {
             const aes256Secret = data[0];
-            this.publisherCountryCode = data[1].toLowerCase();
+            const countryCode = data[1].toLowerCase();
+            this.publisherCountryCode = countryCode;
+            this.countryService.publisherCountryCode.next( countryCode );
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
             this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${this.publisherCountryCode}`;
@@ -308,6 +317,17 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
                 }
             }
         );
+    }
+
+    getLatestCampaign() {
+        this.campaignService.getLatestCampaigns().subscribe({
+            next: (campaigns) => {
+                this.campaignService.latestCampaigns.next( campaigns );
+            },
+            error: (error) => {
+                this.isFailed = true;
+            }
+        });
     }
 
     setSuperPointEnabled() {
@@ -368,7 +388,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         if ( this.isNavigationExpanded && event.target["classList"].contains( 'show' ) ) {
             this.isNavigationExpanded = false;
         }
-        if ( this.isNavigationExpanded && window.innerWidth <= 768 ) {
+        if ( this.isNavigationExpanded && window.innerWidth <= this.mobileBreakpoint ) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = '';
@@ -377,7 +397,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
     @HostListener( 'window:resize', ['$event'] )
     onResize( event ) {
-        if ( window.innerWidth > 768 ) {
+        if ( window.innerWidth > this.mobileBreakpoint ) {
             this.isNavigationExpanded = false;
             document.body.style.overflow = '';
         }
@@ -410,7 +430,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     private scrollDisable() {
-        if ( this.isNavigationExpanded && window.innerWidth <= 768 ) {
+        if ( this.isNavigationExpanded && window.innerWidth <= this.mobileBreakpoint ) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = '';

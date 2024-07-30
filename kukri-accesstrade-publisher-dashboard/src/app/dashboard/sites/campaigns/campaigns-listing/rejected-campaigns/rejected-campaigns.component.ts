@@ -1,14 +1,16 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ViewportScroller } from "@angular/common";
+import { ViewportScroller } from '@angular/common';
 import {
     CampaignService,
+    campaignTabDescription,
+    campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
-} from '../../../../../shared/services';
-import { campaignTabDescription, campaignTabName } from '../../../../../shared/constants';
-import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
+    SiteService,
+    campaignDetailsPath,
+} from '../../../../../shared';
+import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 
 @Component( {
     selector: 'app-rejected-campaigns',
@@ -18,12 +20,13 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
 export class RejectedCampaignsComponent extends BaseCampaignsListingComponent {
 
     campaignType: string = "rejectedCampaignCount";
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
-                 protected creativeService : CreativeService,
+                 protected creativeService: CreativeService,
                  protected localStorageService: LocalStorageService,
                  protected viewportScroller: ViewportScroller ) {
         super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller );

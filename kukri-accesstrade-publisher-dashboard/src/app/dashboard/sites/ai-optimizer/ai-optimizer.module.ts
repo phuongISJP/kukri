@@ -4,6 +4,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BaseModule, PipesModule, DateRangePickerModule, MultiSelectorModule, SingleAutocompleteModule } from '../../../shared/modules';
 import { DecisionTreeModule } from 'src/app/shared/components/decision-tree/decision-tree.module';
+import { DirectivesModule } from '../../../shared/modules/directives.module';
 
 @NgModule( {
     imports: [
@@ -13,7 +14,8 @@ import { DecisionTreeModule } from 'src/app/shared/components/decision-tree/deci
         DateRangePickerModule,
         MultiSelectorModule,
         SingleAutocompleteModule,
-        DecisionTreeModule
+        DecisionTreeModule,
+        DirectivesModule,
     ],
     providers: [ DecisionTreeService ],
     declarations: [AiOptimizerComponent],

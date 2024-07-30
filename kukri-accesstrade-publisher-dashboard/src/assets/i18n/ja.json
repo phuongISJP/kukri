@@ -469,7 +469,7 @@
   "Applied Campaigns": "申請中",
   "Failed to show applied campaigns.": "提携申請のキャンペーンの参照に失敗しました。",
   "Categories": "カテゴリ",
-  "Applied On": "申請日",
+  "Applied on": "申請日",
   "You don't have any campaign applications requiring a review at the moment.": "申請中のキャンペーンはありません。",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
@@ -618,7 +618,7 @@
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "却下済みのキャンペーンの表示または申請に失敗しました。",
   "Apply Again": "再度提携申請",
-  "Rejected On": "却下日",
+  "Rejected on": "却下日",
   "You don't have any rejected campaigns at the moment.": "却下済みのキャンペーンはありません。",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",

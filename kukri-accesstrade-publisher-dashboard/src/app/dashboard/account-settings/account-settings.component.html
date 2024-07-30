@@ -1,4 +1,4 @@
-  <div class="page page-dashboard ng-scope">
+  <div class="page page-dashboard ng-scope mt55">
     <div *ngIf="this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired" class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
         <div  class="alert-bank-account">
             <span style="color:#785F33; font-size: 12px;">{{"Fill in your bank account details to ensure prompt payments" | translate}}
@@ -10,32 +10,9 @@
     </div>
     <div>
         <div class="account-setting-panel border-radius-10">
-            <div class="panel-heading" name="account-setting">
+            <div class="panel-heading" name="account-setting" *ngIf="window.innerWidth < deviceBreakPoints.mobile && accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab">
                 <div class="heading-group d-flex justify-content-between">
-                    <h4 class="title">{{"Account Settings" | translate}}</h4>
-                    <div class="summary-minimum" *ngIf="accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab">
-                        <div>
-                            <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}}
-                                ({{publisherCurrency}})
-                                <span class="at-tooltip" atTooltip="{{minimumPaymentTooltip | translate : {
-                                   minimumInternalPayment : paymentMinimumAmount | thousandsSeparator,
-                                   minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}" tooltipPlacement="left">
-                                <i class="question-mark"></i>
-                                </span>
-                            </span>
-                            <div>
-                                <div class="inline-process minimum-progress d-flex align-items-center">
-                                    <div class="mr5 available-payment" style="font-size: 14px;" *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
-                                    <div class="progress mb0 w100 mr5">
-                                        <div id='progress-bar' class="progress-bar progress-bar-success" [ngClass]="getProgressBarClass()"
-                                             role="progressbar" [style.width.%]="getProcess()" aria-valuenow="getProcess()" aria-valuemin="0" aria-valuemax="100">
-                                        </div>
-                                    </div>
-                                    <div style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <at-minimum-payment></at-minimum-payment>
                 </div>
                 <hr class="single-line">
             </div>

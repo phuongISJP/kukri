@@ -16,6 +16,7 @@ import { SimilarCategoryCampaignsComponent } from '../campaigns-details/similar-
 import { SimilarCategoryCampaignsModule} from '../campaigns-details/similar-category-campaigns/similar-category-campaigns.module';
 import { CreativeDetailsComponent } from '../campaigns-details/creative-details/creative-details.component';
 import { CreativeDetailsModule} from '../campaigns-details/creative-details/creative-details.module';
+import { DirectivesModule } from '../../../../shared/modules/directives.module';
 
 @NgModule( {
     declarations: [ AvailableCampaignsComponent ],
@@ -30,7 +31,8 @@ import { CreativeDetailsModule} from '../campaigns-details/creative-details/crea
         PipesModule,
         SearchCheckboxModule,
         SimilarCategoryCampaignsModule,
-        CreativeDetailsModule
+        CreativeDetailsModule,
+        DirectivesModule,
     ],
     exports: [ AvailableCampaignsComponent ],
     entryComponents: [ CampaignTabsComponent, SimilarCategoryCampaignsComponent, CreativeDetailsComponent ]

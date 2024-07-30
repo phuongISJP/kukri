@@ -14,12 +14,13 @@ import {
     MIN_PAYMENT_TOOLTIP_SG,
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
+    PagesService,
     PaymentsService,
     PROPERTIES_TAB_INDEX,
     PropertyTabPaths,
     SiteService
 } from "../../../app";
-import {of} from "rxjs";
+import { BehaviorSubject, of } from "rxjs";
 
 export class MockTranslateService {
 
@@ -51,11 +52,15 @@ class MockCountryService {
 
 class MockPaymentsService {
     getPaymentSummary() {
-        return of({availablePayment: 100});
+        return of( { availablePayment: 100 } );
     }
 }
 
-describe('AccountSettingsComponent Test', () => {
+class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
+}
+
+describe( 'AccountSettingsComponent Test', () => {
     let underTest: AccountSettingsComponent;
     const mockTranslateService = new MockTranslateService();
     const mockRouter = new MockRouter();
@@ -64,21 +69,23 @@ describe('AccountSettingsComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const mockCountryService = new MockCountryService();
     const mockPaymentsService = new MockPaymentsService();
-    beforeEach(() => {
-        TestBed.configureTestingModule({
+    const mockPagesService = new MockPagesService();
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
             providers: [
-                {provide: TranslateService, useValue: mockTranslateService},
-                {provide: Router, useValue: mockRouter},
-                {provide: ActivatedRoute, useValue: mockActivatedRoute},
-                {provide: BankAccountService, useValue: mockBankAccountService},
-                {provide: SiteService, useValue: mockSiteService},
-                {provide: CountryService, useValue: mockCountryService},
-                {provide: PaymentsService, useValue: mockPaymentsService}
+                { provide: TranslateService, useValue: mockTranslateService },
+                { provide: Router, useValue: mockRouter },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: BankAccountService, useValue: mockBankAccountService },
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: PaymentsService, useValue: mockPaymentsService },
+                { provide: PagesService, useValue: mockPagesService }
             ]
-        });
-    });
+        } );
+    } );
 
-    beforeEach(inject([TranslateService, Router, ActivatedRoute, BankAccountService, SiteService, CountryService, PaymentsService],
+    beforeEach( inject( [TranslateService, Router, ActivatedRoute, BankAccountService, SiteService, CountryService, PaymentsService, PagesService],
         (
             translateService: TranslateService,
             router: Router,
@@ -86,7 +93,8 @@ describe('AccountSettingsComponent Test', () => {
             bankAccountService: BankAccountService,
             siteService: SiteService,
             countryService: CountryService,
-            paymentsService: PaymentsService) => {
+            paymentsService: PaymentsService,
+            pagesService: PagesService ) => {
             underTest = new AccountSettingsComponent(
                 translateService,
                 router,
@@ -94,8 +102,11 @@ describe('AccountSettingsComponent Test', () => {
                 bankAccountService,
                 siteService,
                 countryService,
-                paymentsService);
-        }));
+                paymentsService,
+                pagesService,
+            );
+            mockPagesService.pageTitle.next( 'Account Settings' );
+        } ) );
 
     it('Method ngOnInit SHOULD initialize component properties WHEN called', () => {
         // given

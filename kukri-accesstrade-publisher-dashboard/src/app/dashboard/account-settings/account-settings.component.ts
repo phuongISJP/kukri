@@ -1,6 +1,6 @@
-import {Component, OnInit} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
-import {ActivatedRoute, Router} from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     AccountSettingsTabs,
     AccountTabName,
@@ -9,6 +9,7 @@ import {
     BankAccountService,
     CHANGE_PASSWORD_TAB_INDEX,
     CountryService,
+    deviceBreakPoints,
     ItemTab,
     MIN_PAYMENT_TOOLTIP_ID,
     MIN_PAYMENT_TOOLTIP_MY,
@@ -16,6 +17,7 @@ import {
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
     MinimumPaymentDetails,
+    PagesService,
     PaymentsService,
     PROFILE_TAB_INDEX,
     PROPERTIES_TAB_INDEX,
@@ -43,8 +45,13 @@ export class AccountSettingsComponent implements OnInit {
     minimumInternalPayment: number;
     minimumInternationalPayment: number;
     isLoading = false;
-    notice: string = 'Fill in your bank account details to ensure prompt payments.';
+    notice = 'Fill in your bank account details to ensure prompt payments.';
+    accountSettingsTabs: ItemTab[] = AccountSettingsTabs;
 
+    protected readonly BANK_ACCOUNT_TAB_INDEX = BANK_ACCOUNT_TAB_INDEX;
+    protected readonly window = window;
+    protected readonly AccountTabPath = AccountTabPath;
+    protected readonly deviceBreakPoints = deviceBreakPoints;
     constructor(
         protected translate: TranslateService,
         public router: Router,
@@ -52,13 +59,11 @@ export class AccountSettingsComponent implements OnInit {
         protected bankAccountService: BankAccountService,
         protected siteService: SiteService,
         protected countryService: CountryService,
-        protected paymentService: PaymentsService
+        protected paymentService: PaymentsService,
+        private pagesService: PagesService,
     ) {
+        this.pagesService.pageTitle.next('Account Settings');
     }
-
-    accountSettingsTabs: ItemTab[] = AccountSettingsTabs;
-
-    protected readonly BANK_ACCOUNT_TAB_INDEX = BANK_ACCOUNT_TAB_INDEX;
 
     ngOnInit() {
         this.getMinimumPaymentDetails();
@@ -116,13 +121,6 @@ export class AccountSettingsComponent implements OnInit {
         this.accountSettingsTabs[CHANGE_PASSWORD_TAB_INDEX].isCurrentTab = currentUrl.indexOf('update-password') > -1;
         this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab = currentUrl.indexOf('bank-account') > -1;
         this.accountSettingsTabs[PROPERTIES_TAB_INDEX].isCurrentTab = currentUrl.indexOf('properties') > -1;
-    }
-
-    getProgressBarClass(): any {
-        return {
-            'progress-bar-success': this.availablePayment >= this.paymentMinimumAmount,
-            'progress-bar-warning': this.availablePayment < this.paymentMinimumAmount,
-        };
     }
 
     getMinimumPaymentDetails(): void {

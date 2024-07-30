@@ -1,14 +1,16 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ViewportScroller } from "@angular/common";
+import { ViewportScroller } from '@angular/common';
 import {
     CampaignService,
+    campaignTabDescription,
+    campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
-} from '../../../../../shared/services';
-import { campaignTabDescription, campaignTabName } from '../../../../../shared/constants';
-import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
+    SiteService,
+    campaignDetailsPath,
+} from '../../../../../shared';
+import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 
 @Component( {
     selector: 'app-available-campaigns',
@@ -18,6 +20,7 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
 export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
 
     campaignType: string = "unaffiliatedCampaignCount";
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -42,6 +45,7 @@ export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
                 this.campaigns = this.removeDuplicateData(this.campaigns);
+                this.setLatestCampaigns( this.campaigns );
                 this.isFailed = false;
                 this.isLoading = false;
                 this.isFetchingMoreCampaigns = false;
