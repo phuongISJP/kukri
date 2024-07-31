@@ -575,6 +575,7 @@
   "Product Feed URL": "Product Feed URL",
   "No product feed is available for this campaign.": "No product feed is available for this campaign.",
   "Download": "Download",
+  "Update time": "Update time",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Failed to show/copy the quick link.": "Failed to show/copy the affiliate Link.",
@@ -1085,6 +1086,6 @@
   "Hide Sub ID" : "Hide Sub ID",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
-  "First": "First"
+  "First": "First",
 
 }

@@ -3,7 +3,7 @@
 <div class="product-feed">
     <alert [alertClassName]="'pre-wrapped word-break-all copy-message'" [alertSwitch]="alertCopiedSwitch"
            messages="{{'show_product_feed_alert_success' | translate:{show_product_feed_url : productFeedUrl} }}"></alert>
-        <div *ngFor="let item of productFeeds" class="product-feed-item cursor-pointer" (click)="openDetail(item)">
+        <div *ngFor="let item of productFeeds, index as index" [class.no-border-bottom]="index === productFeeds.length-1" class="product-feed-item cursor-pointer" (click)="openDetail(item)">
             <div class="product-feed-title">{{item.name}}</div>
             <div class="product-feed-description">{{item.description}}</div>
             <i class="navigate-icon ion ion-chevron-right"></i>
