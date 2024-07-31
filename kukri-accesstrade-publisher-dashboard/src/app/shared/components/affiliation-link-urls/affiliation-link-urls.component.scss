@@ -9,7 +9,7 @@ body {
     background-color: #FFFFFF;
     color: #3F51B5;
     padding: 8px;
-    border-radius: 40px;
+    border-radius: 20px;
 }
 
 .copy-link > code {
@@ -162,6 +162,16 @@ code:focus {
 .align-text{
     text-align: left;
     padding : 8px 20px;
+}
+
+.line-center-wrap {
+  display: flex;
+  align-items: center; /* Vertically center the items */
+  width: 100%;
+}
+
+.text-area-col {
+  flex: 1;
 }
 
 @media screen and (max-width: 768px) {
