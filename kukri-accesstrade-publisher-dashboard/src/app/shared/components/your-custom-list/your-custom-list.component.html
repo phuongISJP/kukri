@@ -39,71 +39,75 @@
             </div>
         </div>
     </div>
-    <div class="rm-px display-mobile-only">
-        <div class="d-flex align-center justify-content-between mb10 line end-line pdr15">
-            <div class="custom-list-label pd15 pb0 pt0 text-bold">
-                {{ "Your Custom List" | translate }}
-            </div>
-            <div class="col-xs-1 mt5 circle-icon-button">
-                <a (click)="showHideSearchCondition()" class="font-size-14 ion mt0i"
-                   [class.ion-search]="!isSearchingConditionExpanded"
-                   [class.ion-android-close]="isSearchingConditionExpanded"></a>
-            </div>
-        </div>
-        <div *ngIf="isShowingSearchCriteria || isShowingDateRangeSearch" class="col-md-12 col-xs-12 p0-xs rm-px d-flex date-info">
-            <div *ngIf="isShowingSearchCriteria && conditions.keyword" class="p0-xs d-flex justify-content-between mb5 custome-date-pick">
-                <input name="search-text"
-                       class="form-control border-radius-6"
-                       [ngModel]="conditions.keyword"
-                       [style.width.px]="inputWidth"
-                       readonly="readonly"/>
-                <span class="material-symbols-rounded cursor-pointer" (click)="clearInput()">close</span>
-            </div>
-            <div *ngIf="isShowingDateRangeSearch" class="col-md-4 col-xs-6 p0-xs d-flex justify-content-between mb5 custome-date-pick">
-                <input name="dateRangePicker"
-                       class="form-control border-radius-6"
-                       [ngModel]="dateRangePicker.range"
-                       readonly="readonly"/>
-                <span class="material-symbols-rounded cursor-pointer" (click)="closeDateRangeInput()">close</span>
-            </div>
-        </div>
-    </div>
-    <div *ngIf="isSearchingConditionExpanded" class="display-mobile-only">
-        <form role="form"
-              class="search-form">
-            <div class="row form-group">
-                <div class="col-md-12 col-xs-12 p0-xs rm-px search-form-fields">
-                    <div class="col-md-8 col-xs-12 p0-xs d-flex-item-xs">
-                        <div class="col-md-5 col-xs-12 mt-20-xs d-flex search-field">
-                            <input type="text" name="keyword" [(ngModel)]="conditions.keyword"
-                                   placeholder="{{'Keyword' | translate}}"
-                                   class="rm-px ui-select-search form-control ng-untouched ng-pristine ng-valid">
-                            <span class="material-symbols-rounded cursor-pointer mr10">search</span>
-                        </div>
-                        <div class="ng-valid ng-dirty ng-valid-parse d-flex col-md-5 col-xs-12 mt-20-xs search-field">
-                            <input daterangepicker
-                                   customDateRangePicker
-                                   name="dateRangePicker"
-                                   class="form-control"
-                                   [options]="dateRangePicker.options"
-                                   [ngModel]="dateRangePicker.range"
-                                   (selected)="onDateRangeSelected($event)"
-                                   (blur)="refreshPickerRangeValue()"
-                                   readonly="readonly" />
-                            <span class="material-symbols-rounded cursor-pointer mr10">calendar_month</span>
-                        </div>
-                        <div class="mt20-xs col-md-2 col-xs-12 mt-20-xs pl-0-desktop">
-                            <button
-                                    class="btn btn-block btn-primary btn-overflow ng-star-inserted ml5 rm-px rm-mx px-0-desktop"
-                                    type="button"
-                                    (click)="search()">{{"Search" | translate}}</button>
-                        </div>
-
-                    </div>
+<!--    ghfgh-->
+    <div class="rm-px display-mobile-only" [class.search-block]="isSearchingConditionExpanded">
+        <div class="rm-px">
+            <div class="d-flex align-center justify-content-between mb10 line end-line pdr15">
+                <div class="custom-list-label pd15 pb0 pt0 text-bold">
+                    {{ "Your Custom List" | translate }}
+                </div>
+                <div class="col-xs-1 mt5 circle-icon-button">
+                    <a (click)="showHideSearchCondition()" class="font-size-14 ion mt0i"
+                       [class.ion-search]="!isSearchingConditionExpanded"
+                       [class.ion-android-close]="isSearchingConditionExpanded"></a>
                 </div>
             </div>
-        </form>
+            <div *ngIf="isShowingSearchCriteria || isShowingDateRangeSearch" class="col-md-12 col-xs-12 p0-xs rm-px d-flex date-info">
+                <div *ngIf="isShowingSearchCriteria && inputSearch.length > 0" class="p0-xs d-flex justify-content-between mb5 custome-date-pick">
+                    <input name="search-text"
+                           class="form-control border-radius-6"
+                           [ngModel]="inputSearch"
+                           [style.width.px]="inputWidth"
+                           readonly="readonly"/>
+                    <span class="material-symbols-rounded cursor-pointer" (click)="clearInput()">close</span>
+                </div>
+                <div *ngIf="isShowingDateRangeSearch" class="col-md-4 col-xs-6 p0-xs d-flex justify-content-between mb5 custome-date-pick">
+                    <input name="dateRangePicker"
+                           class="form-control border-radius-6"
+                           [ngModel]="dateRangePicker.range"
+                           readonly="readonly"/>
+                    <span class="material-symbols-rounded cursor-pointer" (click)="closeDateRangeInput()">close</span>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="isSearchingConditionExpanded">
+            <form role="form"
+                  class="search-form">
+                <div class="row form-group">
+                    <div class="col-md-12 col-xs-12 p0-xs rm-px search-form-fields">
+                        <div class="col-md-8 col-xs-12 p0-xs d-flex-item-xs">
+                            <div class="col-md-5 col-xs-12 mt-20-xs d-flex search-field">
+                                <input type="text" name="keyword" [(ngModel)]="conditions.keyword"
+                                       placeholder="{{'Keyword' | translate}}"
+                                       class="rm-px ui-select-search form-control ng-untouched ng-pristine ng-valid">
+                                <span class="material-symbols-rounded cursor-pointer mr10">search</span>
+                            </div>
+                            <div class="ng-valid ng-dirty ng-valid-parse d-flex col-md-5 col-xs-12 mt-20-xs search-field">
+                                <input daterangepicker
+                                       customDateRangePicker
+                                       name="dateRangePicker"
+                                       class="form-control"
+                                       [options]="dateRangePicker.options"
+                                       [ngModel]="dateRangePicker.range"
+                                       (selected)="onDateRangeSelected($event)"
+                                       (blur)="refreshPickerRangeValue()"
+                                       readonly="readonly" />
+                                <span class="material-symbols-rounded cursor-pointer mr10">calendar_month</span>
+                            </div>
+                            <div class="mt20-xs col-md-2 col-xs-12 mt-20-xs pl-0-desktop">
+                                <button
+                                        class="btn btn-block btn-primary btn-overflow ng-star-inserted ml5 rm-px rm-mx px-0-desktop"
+                                        type="button"
+                                        (click)="search()">{{"Search" | translate}}</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
     </div>
+<!--    ghfghf-->
     <div *ngIf="!isNoData" class="download-btn mb5 ml15 mt5 display-mobile-only">
         <button [showLoading]="showLoadingBtn" [disabled]="groupedCustomCreatives.length===0" class="btn btn-default" type="button"
                 (click)="download()"><i *ngIf="!showLoadingBtn" class="fa fa-download"></i>{{"Download" | translate}}

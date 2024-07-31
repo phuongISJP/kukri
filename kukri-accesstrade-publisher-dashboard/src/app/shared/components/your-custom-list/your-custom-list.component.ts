@@ -80,7 +80,8 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     paginationMessage = 'PaginationMessage {}';
     localizedPaginationMessage = '';
     itemPerGroup: number;
-    inputWidth = 10;
+    inputWidth = 0;
+    inputSearch = '';
     isNoData = true;
     isShowingSearch = false;
     isShowingDateRangeSearch = false;
@@ -264,9 +265,12 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.conditions.fromDate = fromDate;
         this.conditions.toDate = toDate;
         this.resetIndex();
-        this.isShowingSearch = true;
         if ( this.isMobileView ) {
-            this.updateWidth(this.conditions.keyword.length);
+            console.log(this.dateRangePicker.range);
+            this.inputSearch = this.conditions.keyword;
+            if ( this.inputSearch ) {
+                this.updateWidth(this.inputSearch.length);
+            }
             this.isSearchingConditionExpanded = false;
             this.isShowingSearchCriteria = true;
         }
@@ -286,6 +290,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.isShowingDateRangeSearch = false;
         this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
         this.toDate = this.momentService.getDateToday();
+        this.initDateRangePicker( this.fromDate, this.toDate );
         this.search();
     }
 
@@ -383,6 +388,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
 
     clearInput(): void {
         this.conditions.keyword = '';
+        this.inputSearch = '';
         this.isShowingSearchCriteria = false;
         this.search();
     }

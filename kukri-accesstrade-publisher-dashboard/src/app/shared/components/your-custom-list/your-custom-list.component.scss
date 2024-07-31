@@ -241,6 +241,13 @@
     margin-top: 0 !important;
   }
 
+  .search-block {
+    border: 1px solid #E7E7E7;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+  }
+
   @media screen and (max-width: 768px) {
     .rm-px {
       padding-left: 0;
