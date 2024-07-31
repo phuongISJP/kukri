@@ -58,7 +58,12 @@ import {AlertsService} from "./shared/services/alerts/alerts.service";
             tertiaryColour: '#EF6507',
             fullScreenBackdrop: false,
         }),
-        ToastrModule.forRoot()
+        ToastrModule.forRoot({
+            timeOut: 3000,
+            enableHtml: true,
+            positionClass: 'toast-bottom-left',
+            preventDuplicates: true,
+        })
     ],
     declarations: [
         AppComponent

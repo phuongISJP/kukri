@@ -20,8 +20,9 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
     @Input() linkTitle: string;
     @Input() link: string;
     @Input() subIds: SubId[];
-    @Input() hideButton: boolean = false;
-    @Input() isAffiliateLink: boolean = false;
+    @Input() hideSubIdCheckbox = false;
+    @Input() isAffiliateLink = false;
+    @Input() breakLine = true;
     @Output() copyAffiliateLink: EventEmitter<any> = new EventEmitter<any>();
     @Output() shareAffiliateLink: EventEmitter<any> = new EventEmitter<any>();
 
@@ -35,6 +36,8 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
     urlWithSubIds: string;
     defaultParams = '';
     protected readonly decodeURIComponent = decodeURIComponent;
+
+    protected readonly SHOW_SUB_ID = SHOW_SUB_ID;
 
     ngOnInit() {
         this.handleAffiliateLink();
@@ -93,7 +96,6 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
         } else {
             this.resultUrl = this.urlWithoutSubIds;
         }
-        this.toggleSubIdsVisibleText = this.isShowSubIds ? HIDE_SUB_ID : SHOW_SUB_ID;
     }
 }
 

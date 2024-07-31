@@ -272,7 +272,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     onCopyLink(isCopied: boolean) {
         if (isCopied) {
-            this.alertService.showSuccessSimple(this.localizationService.localize('Link copied'));
+            this.alertService.showSuccess(this.localizationService.localize('Link copied'), this.quickLinkUrl);
         }
     }
     onCopyProductFeedLink($event: boolean) {
