@@ -361,6 +361,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
         this.clearAllSubIds();
         this.subIdTabSelected = 0;
         this.landingUrlsChanged();
+        this.enableScrollingForBody();
     }
 
     setOriginalCreative() {
@@ -414,7 +415,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
             modalBody.style.height = (window.innerHeight - this.footerHeight) + 'px';
         }
 
-        if (isMobile && this.showOptions) {
+        if (this.showOptions) {
             this.disableScrollingForBody();
         } else {
             this.enableScrollingForBody();
@@ -426,6 +427,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
         this.enableScrollingForBody();
         this.clearAllSubIds();
         this.newCustomCreative.anchorText = '';
+        this.enableScrollingForBody();
     }
 
     getCustomCreativeAcceptedUrls() {
@@ -448,11 +450,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
                         this.acceptedImageUrlsPattern = defaultAcceptedLandingUrlsPattern;
                     }
                 });
-    }
-
-    openFormatIsNotAcceptedUrl() {
-        this.isVisibleAcceptedUrlFormat = true;
-        this.isDomainRule = false;
     }
 
     validFields( inValidCreativeName: any, invalidLandingUrl: any, invalidImageUrl: any ): boolean {
