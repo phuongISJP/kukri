@@ -20,7 +20,7 @@
                         (click)="share(decodeURIComponent(resultUrl))">share</span>
             </div>
         </div>
-        <div *ngIf="!hideButton" class="col-md-12 col-xs-12 text-500 text-left mb5 sub-id-check">
+        <div *ngIf="!hideButton && subIds.length > 0" class="col-md-12 col-xs-12 text-500 text-left mb5 sub-id-check">
             <div class="ui-checkbox ui-checkbox-primary mr10 sub-ids-checkbox">
                 <label class="d-flex align-items-center">
                         <input type="checkbox" name="showSubId" [(ngModel)]="isShowSubIds" (click)="toggle()">
