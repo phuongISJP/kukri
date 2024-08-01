@@ -277,16 +277,17 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     }
     onCopyProductFeedLink($event: boolean) {
         if ($event) {
-            this.alertProductFeedCopiedSwitch = !this.alertProductFeedCopiedSwitch;
+            const message = this.localizationService.localize('show_product_feed_alert_success');
+            this.alertService.showSuccess(message, this.selectedProductFeed.baseUrl);
         }
     }
 
     onCopyReferralLink( isCopied: boolean ) {
         if ( isCopied ) {
             this.referralService.upsertReferral().subscribe( () => {
-                this.alertService.showSuccessSimple(this.localizationService.localize('Link copied'));
+                this.alertService.showSuccess(this.localizationService.localize('Link copied'));
             }, error => {
-                this.alertService.showErrorSimple(`${this.localizationService.localize('Failed to show/copy the invitation URL')} ${this.localizationService.localize('Please try again.')}`);
+                this.alertService.showError(`${this.localizationService.localize('Failed to show/copy the invitation URL')} ${this.localizationService.localize('Please try again.')}`);
             } );
         }
     }

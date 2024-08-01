@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { CustomCreative, SubId } from '../../models';
+import { AlertsService, LocalizationService } from '../../services';
 
 @Component( {
     selector: 'app-creative-links',
@@ -27,6 +28,8 @@ export class CreativeLinksComponent implements  OnChanges {
 
     constructor(
         private ngNavigatorShareService: NgNavigatorShareService,
+        private alertsService: AlertsService,
+        private localizationService: LocalizationService
         ) {
     }
     ngOnChanges(changes: SimpleChanges) {
@@ -55,25 +58,27 @@ export class CreativeLinksComponent implements  OnChanges {
     showCopiedSuccessAlert() {
         switch ( this.copiedLink ) {
             case this.customCreative.textLink:
-                this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
+                this.alertsService.showSuccess( this.localizationService.localize( 'Text link code is copied.' ) );
                 break;
             case this.customCreative.imageLink:
-                this.alertBannerCopiedSuccessSwitch = !this.alertBannerCopiedSuccessSwitch;
+                this.alertsService.showSuccess( this.localizationService.localize( 'Banner link code is copied.' ) );
                 break;
             case this.customCreative.trackingTemplate:
-                this.alertTrackingTemplateCopiedSuccessSwitch = !this.alertTrackingTemplateCopiedSuccessSwitch;
+                this.alertsService.showSuccess( this.localizationService.localize( 'Tracking Template is copied.' ) );
                 break;
             case this.customCreative.finalUrl:
-                this.alertFinalUrlCopiedSuccessSwitch = !this.alertFinalUrlCopiedSuccessSwitch;
+                this.alertsService.showSuccess( this.localizationService.localize( 'Final URL is copied.' ) );
                 break;
             default:
-                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
+                this.alertsService.showSuccess( this.localizationService.localize( 'Affiliate link is copied.' ) );
                 break;
         }
     }
 
     showCopiedFailedAlert() {
-        this.alertCopiedFailedSwitch = !this.alertCopiedFailedSwitch;
+        this.alertsService.showError( `${
+            this.localizationService.localize( 'Failed to copy the link.' )}
+            ${this.localizationService.localize( 'Please try again.' )}` );
     }
 
     share( affiliateLink: string ) {

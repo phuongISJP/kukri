@@ -7,18 +7,7 @@
     <hr>
   </div>
   <affiliate-notice *ngIf="subIds.length > 0 && !isAffiliateLink" [notice]="notice | translate" className="mb10"></affiliate-notice>
-  <div class="col-md-12 col-xs-12 text-center">
-    <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
-      messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
-    <alert [alertClassName]="'alert-success'" [alertSwitch]="alertAffiliateCopiedSuccessSwitch"
-      messages="{{'Affiliate link is copied.' | translate}}"></alert>
-    <alert [alertClassName]="'alert-success'" [alertSwitch]="alertTextLinkCopiedSuccessSwitch"
-      messages="{{'Text link code is copied.' | translate}}"></alert>
-    <alert [alertClassName]="'alert-success'" [alertSwitch]="alertBannerCopiedSuccessSwitch"
-      messages="{{'Banner link code is copied.' | translate}}"></alert>
-  </div>
-  
-  <div class="row form-group" *ngIf="isNew">
+    <div class="row form-group" *ngIf="isNew">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"creativeName" | translate}}</label>
     <label class="col-md-12 col-xs-12 link-name-normal">{{customCreative.name}}</label>
   </div>

@@ -243,6 +243,6 @@ export class UpdateAccountDetailsComponent implements OnInit {
     }
 
     showSuccessAlert() {
-        this.alertService.showSuccessSimple(this.localizationService.localize('Profile is updated successfully'));
+        this.alertService.showSuccess(this.localizationService.localize('Profile is updated successfully'));
     }
 }
