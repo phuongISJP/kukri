@@ -221,6 +221,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .custom-result-wrap {
+    position: relative;
+    overflow: auto;
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+  }
   .ng-valid, .ng-invalid {
     background-color: inherit !important;
   }
