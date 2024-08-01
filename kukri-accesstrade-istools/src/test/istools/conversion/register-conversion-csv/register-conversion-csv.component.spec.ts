@@ -118,6 +118,17 @@ describe('RegisterConversionCsvComponent Test', () => {
             underTest.uploadFileInput = new MockElementRef()
         }));
 
+    it('Method ngOnInit SHOULD call hasAccess WHEN called', () => {
+        // given
+        spyOn(underTest, 'hasAccess').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.hasAccess).toHaveBeenCalled();
+    });
+
 
     it('Method confirmRegisterProcess SHOULD call setRegisterSuccessPopupConfiguration method WHEN variation is true and success register', () => {
         // given

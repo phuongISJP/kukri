@@ -172,6 +172,21 @@ describe('BaseUpdateComponent Test', () => {
         expect( underTest.hasPermissionOfActionApproveCsv ).toBeTruthy();
     } );
 
+    it( 'Method hasAccess SHOULD set hasPermission and errorMessage correctly when called', () => {
+        // given
+        const permissionName = 'action_approval:campaign_closure';
+        const errorMessage = 'errorMessage';
+        spyOn(mockPermissionService, 'hasPermission').and.returnValue(of(true));
+
+        // when
+        underTest.hasAccess(permissionName, errorMessage);
+
+        // then
+
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:campaign_closure' );
+        expect( underTest.hasPermission ).toBeTruthy();
+    } );
+
     it('Method setLastDayOfClosedMonth SHOULD set lastDayOfClosedTargetMonth WHEN API call is successful', () => {
         // given
         const lastDayOfClosedTargetMonth: string = '2019-01-31';

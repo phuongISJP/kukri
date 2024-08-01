@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, DoCheck } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import {
@@ -15,7 +15,7 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
     templateUrl: './../campaigns-listing-tab.component.html',
     styleUrls: ['./../campaigns-listing.component.css']
 } )
-export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent {
+export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck {
 
     campaignType: string = "affiliatedCampaignCount";
 
@@ -54,7 +54,7 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
     }
 
     ngDoCheck() {
-        this.doSwitchTutorial()
+        this.doSwitchTutorial();
     }
 
     isForTutorial( groupName: string, first: boolean ): boolean {

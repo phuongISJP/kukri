@@ -116,6 +116,7 @@ describe( 'PaymentMassUpdateComponent Test', () => {
     it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is true', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
+        spyOn( underTest, 'hasAccess' ).and.stub();
         spyOn( underTest, 'initCountryCode' ).and.stub();
         spyOn( underTest, 'setDateRangePicker' ).and.stub();
 
@@ -123,6 +124,7 @@ describe( 'PaymentMassUpdateComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        expect( underTest.hasAccess ).toHaveBeenCalled();
         expect( underTest.initCountryCode ).toHaveBeenCalled();
         expect( underTest.setDateRangePicker ).toHaveBeenCalled();
     } );

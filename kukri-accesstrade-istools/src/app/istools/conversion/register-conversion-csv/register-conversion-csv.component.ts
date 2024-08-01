@@ -13,6 +13,7 @@ import {
 } from '../../../shared/services';
 import {
     conversionLocalizationMessages,
+    conversionPermissions,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
     conversionPopupTitleOptions,
@@ -21,6 +22,7 @@ import {
     conversionUpdateFailParamNames,
     conversionUpdateMessages,
     defaultPopupActionsButtonName,
+    Permissions,
 } from '../../../shared/constants';
 import {
     PopupConfiguration
@@ -65,7 +67,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
     }
 
     ngOnInit(): void {
-
+        this.hasAccess(Permissions.registerConversion, conversionPermissions.noPermissions);
     };
 
     confirmRegisterProcess(isConfirmed: boolean) {

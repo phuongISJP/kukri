@@ -5,7 +5,7 @@
     </div>
     <div class="panel-body">
       <hr>
-      <form role="form" class="form-horizontal ng-pristine ng-valid">
+      <form *ngIf="hasPermission" role="form" class="form-horizontal ng-pristine ng-valid">
         <div class="row">
           <div class="form-group control-label"
             *ngIf="isCountrySelectionEnabled">
@@ -113,6 +113,9 @@
           </div>
         </div>
       </form>
+        <div *ngIf="!hasPermission">
+            <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="errorMessage"></alert>
+        </div>
     </div>
     <div class="panel-body">
       <ng-container *ngIf="isSearched">

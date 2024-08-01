@@ -201,6 +201,7 @@ describe('AutoUpdateRankComponent Test', () => {
         spyOn(underTest, 'initDateRangePicker').and.stub();
         spyOn(underTest, 'init').and.stub();
         spyOn(underTest, 'setPermissions').and.stub();
+        spyOn(underTest, 'getHasPermission').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -217,8 +218,36 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(underTest.campaignIds).toEqual(mockProcessedValue);
         expect(underTest.init).toHaveBeenCalled();
         expect(underTest.setPermissions).toHaveBeenCalled();
+        expect(underTest.getHasPermission).toHaveBeenCalled();
     });
 
+    it('Method getHasPermission SHOULD set errorMessage WHEN hasCalculatePermission and hasCreatePermission and hasCalculatePermission is false', () => {
+        // given
+        underTest.hasCalculatePermission = false;
+        underTest.hasCreatePermission = false;
+        underTest.hasViewPermission = false;
+
+        // when
+        underTest.getHasPermission();
+
+        // then
+        expect(underTest.errorMessage).toEqual("You do not have permission to update the conversion.");
+        expect(underTest.hasPermission).toBeFalsy();
+    });
+
+    it('Method getHasPermission SHOULD set errorMessage WHEN hasCalculatePermission is true', () => {
+        // given
+        underTest.hasCalculatePermission = true;
+        underTest.hasCreatePermission = true;
+        underTest.hasViewPermission = false;
+
+        // when
+        underTest.getHasPermission();
+
+        // then
+        expect(underTest.errorMessage).toBeUndefined();
+        expect(underTest.hasPermission).toBeTruthy();
+    });
 
     it('Method processInputValue SHOULD return array of string WHEN input is not empty', () => {
         // given

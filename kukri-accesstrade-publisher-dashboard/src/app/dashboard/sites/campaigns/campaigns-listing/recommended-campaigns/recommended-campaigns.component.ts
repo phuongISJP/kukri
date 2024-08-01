@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, DoCheck, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import { forkJoin } from 'rxjs/observable/forkJoin';
@@ -15,14 +15,13 @@ import {
 } from '../../../../../shared/constants';
 import { CampaignGroup } from '../../../../../shared/models';
 import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
-import { CampaignsListingComponent } from '../campaigns-listing.component';
 
 @Component( {
     selector: 'app-recommended-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
     styleUrls: ['./../campaigns-listing.component.css']
 } )
-export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent {
+export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck{
 
     campaignType: string = "unaffiliatedCampaignCount";
 
@@ -78,7 +77,7 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
     }
 
     ngDoCheck() {
-        this.doSwitchTutorial()
+        this.doSwitchTutorial();
     }
 
     isForTutorial( groupName: string, first: boolean ) {

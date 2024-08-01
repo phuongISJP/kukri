@@ -1815,12 +1815,14 @@ describe( "Test TopComponent: ", () => {
         const countryCode = 'ID';
         underTest.publisherCountryCode = countryCode;
         underTest.emailCountryCode = new EmailCountryCode();
+        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
         spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
 
         // when
         underTest.getEmailCountryCode();
 
         // then
+        expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
         expect( underTest.emailCountryCode ).toEqual( new EmailCountryCode(email, countryCode) );
     });
 

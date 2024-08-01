@@ -545,17 +545,11 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td,
     font-size: 12px;
     margin-bottom: 10px;
     animation-fill-mode: forwards;
-    visibility: hidden;
-    animation: 5s fadeOut;
+    visibility: visible;
+    animation: 5s fadeOutAlert;
 }
 
-.alert-message {
-    padding: 10px 15px;
-    font-size: 12px;
-    margin-bottom: 10px;
-}
-
-@keyframes fadeOut {
+@keyframes fadeOutAlert{
     0% {
         visibility: visible;
     }

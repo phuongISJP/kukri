@@ -12,7 +12,8 @@ import {
     CampaignClosureSummary,
     CampaignClosure,
     StaffAccountService,
-    LocalizationService
+    LocalizationService,
+    PermissionService
 } from '../../../app';
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
 import { campaignClosureStatus, lastMonth, statusToChanges } from 'src/app/shared/constants/campaign-closure';
@@ -99,6 +100,11 @@ class MockLocalizationService {
     }
 };
 
+class MockPermissionService {
+    hasPermission() {
+    }
+};
+
 const countries = [{ code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" }];
 describe( 'CampaignClosureComponent Test', () => {
     let underTest: CampaignClosureComponent;
@@ -110,6 +116,7 @@ describe( 'CampaignClosureComponent Test', () => {
     const mockItemValuesPipe = new MockItemValuesPipe();
     const mockStaffAccountService = new MockStaffAccountService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockPermissionService = new MockPermissionService();
     const mockCampaignKeyword$: Subject<string> = new Subject();
 
     beforeEach(() => {
@@ -122,12 +129,13 @@ describe( 'CampaignClosureComponent Test', () => {
                 { provide: CampaignClosureService, useValue: mockCampaignClosureService },
                 { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
                 { provide: StaffAccountService, useValue: mockStaffAccountService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: PermissionService, useValue: mockPermissionService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CountryService, MomentService, DateRangePickerService, CampaignService, CampaignClosureService, ItemValuesPipe, StaffAccountService, LocalizationService],
+    beforeEach( inject( [CountryService, MomentService, DateRangePickerService, CampaignService, CampaignClosureService, ItemValuesPipe, StaffAccountService, LocalizationService, PermissionService],
         ( countryService: CountryService,
             momentService: MomentService,
             dateRangePickerService: DateRangePickerService,
@@ -136,14 +144,17 @@ describe( 'CampaignClosureComponent Test', () => {
             itemValuesPipe: ItemValuesPipe,
             staffAccountService: StaffAccountService,
             localizationService: LocalizationService,
-            dialog: MatDialog ) => {
-            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService, campaignClosureService, itemValuesPipe, staffAccountService, localizationService, dialog );
+            permissionService: PermissionService,
+            dialog: MatDialog,
+            a) => {
+            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService, campaignClosureService, itemValuesPipe, staffAccountService, localizationService, permissionService, dialog );
         } ) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN called', () => {
         // given
         underTest.conditions = new CampaignClosureConditions( 'fromMonth', 'toMonth' );
         underTest.pendingForMerchantPaymentConfigurations = [];
+        spyOn( underTest, 'hasViewCampaignClosurePermission' ).and.stub();
         spyOn( underTest, 'initCountryCode' ).and.stub();
         spyOn( underTest, 'initDefaultCondition' ).and.stub();
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
@@ -157,6 +168,7 @@ describe( 'CampaignClosureComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        expect( underTest.hasViewCampaignClosurePermission ).toHaveBeenCalled();
         expect( underTest.initCountryCode ).toHaveBeenCalled();
         expect( underTest.initDefaultCondition ).toHaveBeenCalled();
         expect( underTest.initMonthRangePicker ).toHaveBeenCalledWith( underTest.conditions.fromMonth, underTest.conditions.toMonth );
