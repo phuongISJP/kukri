@@ -20,13 +20,12 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
     @Input() linkTitle: string;
     @Input() link: string;
     @Input() subIds: SubId[];
-    @Input() hideSubIdCheckbox = false;
-    @Input() isAffiliateLink = false;
+    @Input() hideSubIdCheckbox: boolean = false;
+    @Input() isAffiliateLink: boolean = false;
     @Input() breakLine = true;
     @Output() copyAffiliateLink: EventEmitter<any> = new EventEmitter<any>();
     @Output() shareAffiliateLink: EventEmitter<any> = new EventEmitter<any>();
 
-    toggleSubIdsVisibleText = SHOW_SUB_ID;
     urlWithoutSubIds: string;
     isShowSubIds = false;
     subIdsString: string;
@@ -72,7 +71,6 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
         this.urlWithoutSubIds = affiliateLink.split( '?' )[0];
         this.urlsShowing = JSON.parse( this.localStorageService.getStringItem( localStorageName.urlsShowing ) ) || [];
         this.isShowSubIds = this.urlsShowing.includes( this.link );
-        this.toggleSubIdsVisibleText = this.isShowSubIds ? HIDE_SUB_ID : SHOW_SUB_ID;
         this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIdsString : '');
         this.urlWithSubIds = this.urlWithoutSubIds + (this.subIdsString ?  '?' + this.subIdsString : '');
     }

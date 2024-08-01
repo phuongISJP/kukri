@@ -16,7 +16,9 @@
 
 .link-name-normal {
     font-weight: 400;
-    margin: 8px 0;
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    line-height: 24px;
 }
 
 .link-name-medium {
@@ -50,61 +52,6 @@
     text-overflow: ellipsis;
 }
 
-.copy-link {
-    border: 1px solid #E0E0E0;
-    background-color: #FFFFFF;
-    color: var(--grey-04);
-    padding: 8px;
-    border-radius: 40px;
-}
-
-.copy-link > code {
-    font-style: normal;
-    font-weight: 400;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    letter-spacing: 0.5px;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
-}
-
-.affiliate-link-area {
-    border: none;
-    width: 100%;
-    width: -moz-available;
-    width: -webkit-fill-available;
-    width: stretch;
-    height: 20px;
-    resize: none;
-    overflow: hidden;
-    word-break: break-all;
-    font-weight: normal;
-    font-size: 14px;
-    line-height: 20px;
-    margin: 8px;
-}
-
-.text-no-wrap {
-    white-space: nowrap;
-    overflow: hidden;
-}
-
-code {
-    -webkit-user-select: all;
-    user-select: all;
-    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
-}
-
-code:focus {
-    animation: select 100ms step-end forwards;
-}
-
-.bold-text{
-    font-weight: bold;
-}
-
 @keyframes select {
     to {
         -webkit-user-select: text;
@@ -117,4 +64,10 @@ code:focus {
         white-space: nowrap;
         overflow: hidden;
     }
+}
+
+.google-ads-tracking {
+    border: 1px solid #e7e7e7;
+    padding: 16px;
+    border-radius: 10px;
 }

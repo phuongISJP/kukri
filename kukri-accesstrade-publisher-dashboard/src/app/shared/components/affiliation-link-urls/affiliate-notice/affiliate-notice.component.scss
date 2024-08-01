@@ -1,37 +1,33 @@
 .notice {
-  background: #C4E3F3;
-  border: 1px solid #BCE3F1;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.075);
-  border-radius: 2px;
-  color: #2A617C;
+  background: #E4F2FF;
+  border-radius: 10px;
+  color: #464646;
   font-style: normal;
   font-weight: 400;
-  font-size: 12px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 24px;
   display: flex;
   align-items: center;
   letter-spacing: 0.5px;
-  padding: 10px 14px;
-  height: 40px;
+  padding: 8px 12px;
   position: relative;
-  z-index: 99;
+  z-index: 1;
 }
 
 .close-icon {
   position: absolute;
-  top: 5px;
+  top: 8px;
   right: 10px;
   cursor: pointer;
-  font-family: 'Ionicons', serif;
   font-style: normal;
-  font-weight: 500;
-  font-size: 24px;
+  font-weight: 400;
+  font-size: 20px;
   display: flex;
   align-items: center;
   text-align: center;
   letter-spacing: 0.5px;
-  color: #2A617C;
-  opacity: 0.2;
+  color: #464646;
+  opacity: 0.5;
 }
 
 .warning {

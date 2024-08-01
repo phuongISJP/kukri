@@ -1,1 +1,241 @@
-<form *ngIf="newCustomCreative" role="form"      class="col-xs-12 form-horizontal ng-pristine ng-valid bg-white border-radius-10" #customCreativeForm="ngForm">    <div [class.modal-form-advanced]="showOptions">        <div id="advanced-title" *ngIf="showOptions" class="col-md-12 col-xs-12">{{"Advanced" | translate}}</div>        <div id="creative-form-content">    <div *ngIf="isMultipleCustomCreative && campaignAcceptLinkRules && campaignAcceptLinkRules.length === 0"         class="format-danger d-flex align-items-start text-danger">        <span class="material-symbols-outlined font-size-20 mr5">info</span>        {{NO_CAMPAIGNS_FOUND | translate}}</div>  <div class="form-group pd10">    <div *ngIf="isMultipleCustomCreative" class="col-md-12">      <label class="col-md-12 col-xs-12 custom-creative-label">{{"Campaign" | translate}}<i class="text-danger">*</i></label>      <single-autocomplete name="campaign" [hasChildren]="false" [selectedItem]="selectedCampaign" [placeHolder]="'Campaign Name' | translate"        [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>        <p *ngIf="!selectedCampaign"></p>    </div>    <div *ngIf="isMultipleCustomCreative" class="col-md-12 col-xs-12">      <div class="custom-creative-label" *ngIf="selectedCampaign">        <accepted-urls [acceptedUrls]="acceptedUrls"></accepted-urls>      </div>        <label class="col-md-12 col-xs-12 custom-creative-label pt10">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>      <textarea type="url" rows="4" class="multiple-links form-control" name="urls"        placeholder="{{'You can input multiple links here' | translate}}" [(ngModel)]="urls" #landingUrlsValidation="ngModel"        [class.has-error]="validatorMaximumUrls() || isNotAcceptedLandingUrlsFormat"        (change)="landingUrlsChanged()" required></textarea>        <p *ngIf="alertAcceptedUrlFormat" class="text-danger d-flex align-items-start mt5">            <span class="material-symbols-outlined font-size-20 mr5">info</span>            {{URL_NOT_ACCEPTED_FORMATS | translate}}</p>      <p *ngIf="isNotAcceptedLandingUrlsFormat" class="text-danger d-flex align-items-start mt5">          <span class="material-symbols-outlined font-size-20 mr5">info</span>          {{URL_IS_NOT_CORRECT | translate}}</p>      <p *ngIf="validatorMaximumUrls()" class="text-danger d-flex align-items-start mt5">          <span class="material-symbols-outlined font-size-20 mr5">info</span>          {{maximumUrlsErrorMessage | translate}}</p>    </div>        <div [hidden]="!isCustomCreativeAvailable" class="col-md-12 col-xs-12">            <accepted-urls *ngIf="!isMultipleCustomCreative" [acceptedUrls]="acceptedUrls"></accepted-urls>            <label class="custom-creative-label pt10">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>          <input type="url" class="form-control pd6" name="landingUrl"            placeholder="{{'Landing URL' | translate}}"            [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required            [pattern]="acceptedLandingUrlsPattern">          <p *ngIf="landingUrlValidation.errors?.url" class="text-danger d-flex align-items-start mt5">              <span class="material-symbols-outlined font-size-20 mr5">info</span>              {{URL_IS_NOT_CORRECT | translate}}</p>          <p *ngIf="landingUrlValidation.errors?.pattern"             class="text-danger d-flex align-items-start mt5">              <span class="material-symbols-outlined font-size-20 mr5">info</span>              {{URL_NOT_ACCEPTED_FORMATS | translate}}</p>        </div>    <div [hidden]="isCustomCreativeAvailable || isMultipleCustomCreative">      <div class="col-md-12 col-xs-12 custom-creative-label pdt0">        <label class="custom-creative-label">{{"Original Creative" | translate}}<i class="text-danger"> * </i></label>      </div>      <div class="col-md-12 col-xs-12 pd0 creative-selector">        <single-selector name="originalCreatives" [hasChildren]="false"          [selectedItem]="selectedOriginalCreative" [itemGroups]="originalCreatives"          (onItemChanged)="onOriginalCreativeChanged($event)"></single-selector>        <p *ngIf="!selectedOriginalCreative"></p>      </div>    </div>      <div class="col-md-12 pd6">      <label class="col-md-12 col-xs-12 custom-creative-label">{{ "creativeName" | translate }}<i class="text-danger">          *</i></label>      </div>      <div class="col-md-12 col-xs-12 creative-name-input">          <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name"                 #creativeNameValidation="ngModel" required>          <p *ngIf="creativeNameValidation.errors?.required"></p>        <div [hidden]="!showOptions">          <accepted-urls *ngIf="!isMultipleCustomCreative" [acceptedUrls]="acceptedUrls"></accepted-urls>          <label class="col-md-12 col-xs-12 custom-creative-label pd6 pdt0 mt10">{{"Image Url" | translate}}</label>        <input id="image-url" type="url" class="form-control" name="imageUrl"          [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url          [pattern]="acceptedImageUrlsPattern">        <p *ngIf="imageUrlValidation.errors?.url" class="text-danger d-flex align-items-start mt5">            <span class="material-symbols-outlined font-size-20 mr5">info</span>            {{URL_IS_NOT_CORRECT | translate}}</p>        <p *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern"           class="text-danger d-flex align-items-start mt5">            <span class="material-symbols-outlined font-size-20 mr5">info</span>            {{IMAGE_URL_NOT_ACCEPTED_FORMATS | translate}}</p>        <label class="col-md-12 col-xs-12 custom-creative-label pd6">{{"Anchor Text" | translate}}</label>        <input type="text" class="form-control" name="anchorText" [(ngModel)]="newCustomCreative.anchorText">          <div class="mat-tab-group-sub-id">      <mat-tab-group animationDuration="0ms" [(selectedIndex)]="subIdTabSelected"        (selectedTabChange)="changeTab()" appScrollTab>        <mat-tab class="mat-tab-sub-id">          <ng-template mat-tab-label>            {{umtsTabLabel}}            <i class="text-danger ion-android-alert" [hidden]="isUtmSubIdTabValid"></i>          </ng-template>          <div class="col-md-12 col-xs-12 mat-tab-content mt10" *ngFor="let utm of utms; let i = index;">            <label class="col-md-3 col-xs-3 custom-creative-sub-label">{{utm.label}}</label>            <div class="col-md-9 col-xs-9">              <input type="text" placeholder={{utm.placeHolder}} class="form-control" [name]="'utm' + i"                     [(ngModel)]="utms[i].value" (ngModelChange)="validateUtmSubIds()">              <span *ngIf="validatorMaxLengthOfSubId(utms[i].value)"                    class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>              <span *ngIf="validatorCharacterOfSubId(utms[i].value)"                    class="text-danger medium">{{characterErrorMessage | translate}}</span>            </div>          </div>        </mat-tab>        <mat-tab class="mat-tab-sub-id">          <ng-template mat-tab-label>            {{targetTabLabel}}            <i class="text-danger ion-android-alert" [hidden]="isTargetSubIdTabValid"></i>          </ng-template>          <div class="col-md-12 col-xs-12 mat-tab-content mt10" *ngFor="let target of targets; let i = index;">            <label class="col-md-4 col-xs-4 custom-creative-sub-label">{{target.label}}</label>            <div class="col-md-8 col-xs-8">              <input type="text" placeholder={{target.placeHolder}} class="form-control" [name]="'target' + i"                [(ngModel)]="target.value" (ngModelChange)="validateTargetSubIds()">              <span *ngIf="validatorMaxLengthOfSubId(target.value)"                class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>              <span *ngIf="validatorCharacterOfSubId(target.value)"                class="text-danger medium">{{characterErrorMessage | translate}}</span>            </div>          </div>        </mat-tab>        <mat-tab class="mat-tab-sub-id">          <ng-template mat-tab-label>{{optTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isOptSubIdTabValid"></i>          </ng-template>          <alert [alertClassName]="'alert-success'" [alertSwitch]="true" *ngIf="this.opts.length >= siteOptSubIdLimit"                 messages="{{MAX_SUB_IDS_MESSAGE | translate : {limit: siteOptSubIdLimit} }}"></alert>          <div class="d-flex col-md-12 col-xs-12 mat-tab-content mb20" *ngIf="opts.length<siteOptSubIdLimit">            <label class="col-md-2 col-xs-2 custom-creative-sub-label opacity-50">opt_{{opts.length + 1}}</label>            <div class="col-md-9 col-xs-9 input-group">              <input type="text" class="form-control mr5" #optionSubIdInput>            </div>            <div class="col-md-1 col-xs-1">              <i class="action-icon ion ion-plus cursor-pointer" (click)="pushOptAdditionSubId(optionSubIdInput.value)">              </i>            </div>          </div>          <ng-container *ngIf="opts.length > 0">            <div class="d-flex col-md-12 col-xs-12 mat-tab-content mt10" *ngFor="let opt of opts; let i = index;">              <label class="col-md-2 col-xs-2 custom-creative-sub-label">{{opt.label}}</label>              <div class="col-md-9 col-xs-9 input-group">                  <input type="text" class="form-control mr5" [name]="'opt' + i" [(ngModel)]="opt.value"                         (ngModelChange)="validateOptSubIds()">                  <span *ngIf="validatorMaxLengthOfSubId(opt.value)"                        class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>                  <span *ngIf="validatorCharacterOfSubId(opt.value)"                        class="text-danger medium">{{characterErrorMessage | translate}}</span>              </div>              <div class="col-md-1 col-xs-1">                <i class="action-icon remove ion ion-trash-a cursor-pointer" (click)="popOptAdditionSubId(i)"></i>              </div>            </div>          </ng-container>        </mat-tab>        <mat-tab class="mat-tab-sub-id">          <ng-template mat-tab-label>{{customTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isCustomSubIdTabValid"></i>          </ng-template>          <alert [alertClassName]="'alert-success'" [alertSwitch]="true" *ngIf="this.subIds.length >= siteSubIdLimit"                 messages="{{MAX_SUB_IDS_MESSAGE | translate : { limit: siteSubIdLimit } }}"></alert>          <div *ngIf="subIds.length<siteSubIdLimit" class="col-md-12 col-xs-12 mat-tab-content mb20">            <div class="col-md-6 col-xs-6">              <input type="text" placeholder="name" class="form-control" #customSubIdName>            </div>            <div class="col-md-5 col-xs-5">              <input type="text" placeholder="value" class="form-control" #customSubIdValue>            </div>            <div class="col-md-1 col-xs-1">              <i class="action-icon ion ion-plus cursor-pointer" (click)="pushCustomSubId(customSubIdName.value, customSubIdValue.value)"></i>            </div>          </div>          <ng-container *ngIf="subIds.length>0">            <div class="col-md-12 col-xs-12 mat-tab-content mt10" *ngFor="let subId of subIds; let i = index;">              <div class="col-md-6 col-xs-6">                <input type="text" placeholder="name" class="form-control" [name]="'name' + i"                  [(ngModel)]="subId.name" (ngModelChange)="validateCustomSubIds()">                <span *ngIf="!subId.name && subId.value" class="text-danger medium">{{"Name is required" | translate}}</span>                <span *ngIf="validatorMaxLengthOfSubId(subId.name)" class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>                <span *ngIf="validatorCharacterOfSubId(subId.name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>                <span *ngIf="hasDuplicates(subId.name)" class="text-danger medium">{{PARAMETER_ALREADY_EXISTS | translate}}</span>              </div>              <div class="col-md-5 col-xs-5">                <input type="text" placeholder="value" class="form-control" [name]="'value' + i"                  [(ngModel)]="subId.value" (ngModelChange)="validateCustomSubIds()">                <span *ngIf=" subId.name && !subId.value" class="text-danger medium">{{VALUE_IS_REQUIRED | translate}}!</span>                <span *ngIf="validatorMaxLengthOfSubId(subId.value)"                  class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>                <span *ngIf="validatorCharacterOfSubId(subId.value)"                  class="text-danger medium">{{characterErrorMessage | translate}}</span>              </div>              <div class="col-md-1 col-xs-1">                <ng-template [ngIf]="i >= 0">                  <i class="action-icon remove ion ion-trash-a cursor-pointer" (click)="popCustomSubId(i)"></i>                </ng-template>              </div>            </div>          </ng-container>        </mat-tab>      </mat-tab-group>      <div class="text-right" >            <div [hidden]="!showOptions" class="pdr20">                 <button id="clear-sub-ids-btn"                              class="btn btn-block btn-default"                              type="button"                              [disabled]="isSelectedSubIdTabEmpty()"                              (click)="cleanUpSubIdFields(subIdTabSelected)">{{ "Clear Sub IDs" | translate }}                 </button>                  </div>              </div>          </div>    </div>      </div>  </div>  </div>    <div id="commons-btn-group" class="col-md-12 custom-creative-label form-group d-flex align-items-center ml0 mr0" [class.extend-for-mobile]="showOptions">        <div id="advanced-btn pdr10" *ngIf="!showOptions">            <a href="javascript:void(0)"  (click)="showHideOptions()" class="show-more mr30"               [class.disabled]="isMultipleCustomCreative && !selectedCampaign">                {{ "Advanced" | translate }}                <span *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern" class="at-tooltip" atTooltip="{{IMAGE_URL_NOT_ACCEPTED_FORMATS | translate}}">                      <span class="material-symbols-outlined font-size-20">info</span>                </span>            </a>        </div>        <div class="d-flex gap10 align-items-start">            <button id="cancel-btn"                    *ngIf="showOptions"                    class="btn btn-block btn-default"                    type="button"                    (click)="cancelAdvancedOptions()">{{ "Cancel" | translate }}            </button>            <button id="generate-btn"                    class="btn btn-block btn-primary"                    type="button"                    [disabled]="!validatorAllCustomSubId() || !validFields(creativeNameValidation.errors, landingUrlValidation.errors, imageUrlValidation.errors)"                    (click)="generate()">{{ "Generate" | translate }}            </button>        </div>    </div>  </div></form><div [class.overlay-container]="showOptions"></div>
+<form *ngIf="newCustomCreative" role="form"
+      class="col-xs-12 form-horizontal ng-pristine ng-valid bg-white border-radius-10" #customCreativeForm="ngForm">
+    <div [class.modal-form-advanced]="showOptions">
+        <div id="advanced-title" *ngIf="showOptions" class="col-md-12 col-xs-12">{{"Advanced" | translate}}</div>
+        <div id="creative-form-content">
+    <div *ngIf="isMultipleCustomCreative && campaignAcceptLinkRules && campaignAcceptLinkRules.length === 0"
+         class="format-danger d-flex align-items-start text-danger">
+        <span class="material-symbols-outlined font-size-20 mr5">info</span>
+        {{NO_CAMPAIGNS_FOUND | translate}}</div>
+  <div class="pd10">
+    <div *ngIf="isMultipleCustomCreative" class="col-md-12">
+      <label class="col-md-12 col-xs-12 custom-creative-label">{{"Campaign" | translate}}<i class="text-danger">*</i></label>
+      <single-autocomplete name="campaign" [hasChildren]="false" [selectedItem]="selectedCampaign" [placeHolder]="'Campaign Name' | translate"
+        [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>
+        <p *ngIf="!selectedCampaign"></p>
+    </div>
+
+    <div *ngIf="isMultipleCustomCreative" class="col-md-12 col-xs-12">
+      <div class="custom-creative-label" *ngIf="selectedCampaign">
+        <accepted-urls [acceptedUrls]="acceptedUrls"></accepted-urls>
+      </div>
+        <label class="col-md-12 col-xs-12 custom-creative-label pt10">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>
+      <textarea type="url" rows="4" class="multiple-links form-control" name="urls"
+        placeholder="{{'You can input multiple links here' | translate}}" [(ngModel)]="urls" #landingUrlsValidation="ngModel"
+        [class.has-error]="validatorMaximumUrls() || isNotAcceptedLandingUrlsFormat"
+        (change)="landingUrlsChanged()" required></textarea>
+        <p *ngIf="alertAcceptedUrlFormat" class="text-danger d-flex align-items-start mt5">
+            <span class="material-symbols-outlined font-size-20 mr5">info</span>
+            {{URL_NOT_ACCEPTED_FORMATS | translate}}</p>
+      <p *ngIf="isNotAcceptedLandingUrlsFormat" class="text-danger d-flex align-items-start mt5">
+          <span class="material-symbols-outlined font-size-20 mr5">info</span>
+          {{URL_IS_NOT_CORRECT | translate}}</p>
+      <p *ngIf="validatorMaximumUrls()" class="text-danger d-flex align-items-start mt5">
+          <span class="material-symbols-outlined font-size-20 mr5">info</span>
+          {{maximumUrlsErrorMessage | translate}}</p>
+    </div>
+        <div [hidden]="!isCustomCreativeAvailable" class="col-md-12 col-xs-12">
+            <accepted-urls *ngIf="!isMultipleCustomCreative" [acceptedUrls]="acceptedUrls"></accepted-urls>
+            <label class="custom-creative-label pt10">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>
+          <input type="url" class="form-control pd6" name="landingUrl"
+            placeholder="{{'Landing URL' | translate}}"
+            [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required
+            [pattern]="acceptedLandingUrlsPattern">
+          <p *ngIf="landingUrlValidation.errors?.url" class="text-danger d-flex align-items-start mt5">
+              <span class="material-symbols-outlined font-size-20 mr5">info</span>
+              {{URL_IS_NOT_CORRECT | translate}}</p>
+          <p *ngIf="landingUrlValidation.errors?.pattern"
+             class="text-danger d-flex align-items-start mt5">
+              <span class="material-symbols-outlined font-size-20 mr5">info</span>
+              {{URL_NOT_ACCEPTED_FORMATS | translate}}</p>
+        </div>
+    <div [hidden]="isCustomCreativeAvailable || isMultipleCustomCreative">
+      <div class="col-md-12 col-xs-12 custom-creative-label pdt0">
+        <label class="custom-creative-label">{{"Original Creative" | translate}}<i class="text-danger"> * </i></label>
+      </div>
+      <div class="col-md-12 col-xs-12 pd0 creative-selector">
+        <single-selector name="originalCreatives" [hasChildren]="false"
+          [selectedItem]="selectedOriginalCreative" [itemGroups]="originalCreatives"
+          (onItemChanged)="onOriginalCreativeChanged($event)"></single-selector>
+        <p *ngIf="!selectedOriginalCreative"></p>
+      </div>
+    </div>
+      <div class="col-md-12 pd6">
+      <label class="col-md-12 col-xs-12 custom-creative-label">{{ "creativeName" | translate }}<i class="text-danger">
+          *</i></label>
+      </div>
+      <div class="col-md-12 col-xs-12 creative-name-input">
+          <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name"
+                 #creativeNameValidation="ngModel" required>
+          <p *ngIf="creativeNameValidation.errors?.required"></p>
+        <div [hidden]="!showOptions">
+          <accepted-urls *ngIf="!isMultipleCustomCreative" [acceptedUrls]="acceptedUrls"></accepted-urls>
+          <label class="col-md-12 col-xs-12 custom-creative-label pd6 pdt0 mt10">{{"Image Url" | translate}}</label>
+        <input id="image-url" type="url" class="form-control" name="imageUrl"
+          [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url
+          [pattern]="acceptedImageUrlsPattern">
+        <p *ngIf="imageUrlValidation.errors?.url" class="text-danger d-flex align-items-start mt5">
+            <span class="material-symbols-outlined font-size-20 mr5">info</span>
+            {{URL_IS_NOT_CORRECT | translate}}</p>
+        <p *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern"
+           class="text-danger d-flex align-items-start mt5">
+            <span class="material-symbols-outlined font-size-20 mr5">info</span>
+            {{IMAGE_URL_NOT_ACCEPTED_FORMATS | translate}}</p>
+        <label class="col-md-12 col-xs-12 custom-creative-label pd6">{{"Anchor Text" | translate}}</label>
+        <input type="text" class="form-control" name="anchorText" [(ngModel)]="newCustomCreative.anchorText">
+          <div class="mat-tab-group-sub-id">
+      <mat-tab-group animationDuration="0ms" [(selectedIndex)]="subIdTabSelected"
+        (selectedTabChange)="changeTab()" appScrollTab>
+        <mat-tab class="mat-tab-sub-id">
+          <ng-template mat-tab-label>
+            {{umtsTabLabel}}
+            <i class="text-danger ion-android-alert" [hidden]="isUtmSubIdTabValid"></i>
+          </ng-template>
+          <div class="col-md-12 col-xs-12 mat-tab-content mt10" *ngFor="let utm of utms; let i = index;">
+            <label class="col-md-3 col-xs-3 custom-creative-sub-label">{{utm.label}}</label>
+            <div class="col-md-9 col-xs-9">
+              <input type="text" placeholder={{utm.placeHolder}} class="form-control" [name]="'utm' + i"
+                     [(ngModel)]="utms[i].value" (ngModelChange)="validateUtmSubIds()">
+              <span *ngIf="validatorMaxLengthOfSubId(utms[i].value)"
+                    class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
+              <span *ngIf="validatorCharacterOfSubId(utms[i].value)"
+                    class="text-danger medium">{{characterErrorMessage | translate}}</span>
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab class="mat-tab-sub-id">
+          <ng-template mat-tab-label>
+            {{targetTabLabel}}
+            <i class="text-danger ion-android-alert" [hidden]="isTargetSubIdTabValid"></i>
+          </ng-template>
+          <div class="col-md-12 col-xs-12 mat-tab-content mt10" *ngFor="let target of targets; let i = index;">
+            <label class="col-md-4 col-xs-4 custom-creative-sub-label">{{target.label}}</label>
+            <div class="col-md-8 col-xs-8">
+              <input type="text" placeholder={{target.placeHolder}} class="form-control" [name]="'target' + i"
+                [(ngModel)]="target.value" (ngModelChange)="validateTargetSubIds()">
+              <span *ngIf="validatorMaxLengthOfSubId(target.value)"
+                class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
+              <span *ngIf="validatorCharacterOfSubId(target.value)"
+                class="text-danger medium">{{characterErrorMessage | translate}}</span>
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab class="mat-tab-sub-id">
+          <ng-template mat-tab-label>{{optTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isOptSubIdTabValid"></i>
+          </ng-template>
+          <alert [alertClassName]="'alert-success'" [alertSwitch]="true" *ngIf="this.opts.length >= siteOptSubIdLimit"
+                 messages="{{MAX_SUB_IDS_MESSAGE | translate : {limit: siteOptSubIdLimit} }}"></alert>
+          <div class="d-flex col-md-12 col-xs-12 mat-tab-content mb20" *ngIf="opts.length<siteOptSubIdLimit">
+            <label class="col-md-2 col-xs-2 custom-creative-sub-label opacity-50">opt_{{opts.length + 1}}</label>
+            <div class="col-md-9 col-xs-9 input-group">
+              <input type="text" class="form-control mr5" #optionSubIdInput>
+            </div>
+            <div class="col-md-1 col-xs-1">
+              <i class="action-icon ion ion-plus cursor-pointer" (click)="pushOptAdditionSubId(optionSubIdInput.value)">
+              </i>
+            </div>
+          </div>
+          <ng-container *ngIf="opts.length > 0">
+            <div class="d-flex col-md-12 col-xs-12 mat-tab-content mt10" *ngFor="let opt of opts; let i = index;">
+              <label class="col-md-2 col-xs-2 custom-creative-sub-label">{{opt.label}}</label>
+              <div class="col-md-9 col-xs-9 input-group">
+                  <input type="text" class="form-control mr5" [name]="'opt' + i" [(ngModel)]="opt.value"
+                         (ngModelChange)="validateOptSubIds()">
+                  <span *ngIf="validatorMaxLengthOfSubId(opt.value)"
+                        class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
+                  <span *ngIf="validatorCharacterOfSubId(opt.value)"
+                        class="text-danger medium">{{characterErrorMessage | translate}}</span>
+              </div>
+              <div class="col-md-1 col-xs-1">
+                <i class="action-icon remove ion ion-trash-a cursor-pointer" (click)="popOptAdditionSubId(i)"></i>
+              </div>
+            </div>
+          </ng-container>
+        </mat-tab>
+        <mat-tab class="mat-tab-sub-id">
+          <ng-template mat-tab-label>{{customTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isCustomSubIdTabValid"></i>
+          </ng-template>
+          <alert [alertClassName]="'alert-success'" [alertSwitch]="true" *ngIf="this.subIds.length >= siteSubIdLimit"
+                 messages="{{MAX_SUB_IDS_MESSAGE | translate : { limit: siteSubIdLimit } }}"></alert>
+          <div *ngIf="subIds.length<siteSubIdLimit" class="col-md-12 col-xs-12 mat-tab-content mb20">
+            <div class="col-md-6 col-xs-6">
+              <input type="text" placeholder="name" class="form-control" #customSubIdName>
+            </div>
+            <div class="col-md-5 col-xs-5">
+              <input type="text" placeholder="value" class="form-control" #customSubIdValue>
+            </div>
+            <div class="col-md-1 col-xs-1">
+              <i class="action-icon ion ion-plus cursor-pointer" (click)="pushCustomSubId(customSubIdName.value, customSubIdValue.value)"></i>
+            </div>
+          </div>
+          <ng-container *ngIf="subIds.length>0">
+            <div class="col-md-12 col-xs-12 mat-tab-content mt10" *ngFor="let subId of subIds; let i = index;">
+              <div class="col-md-6 col-xs-6">
+                <input type="text" placeholder="name" class="form-control" [name]="'name' + i"
+                  [(ngModel)]="subId.name" (ngModelChange)="validateCustomSubIds()" [disabled]="subId.isDefault">
+                <span *ngIf="!subId.name && subId.value" class="text-danger medium">{{"Name is required" | translate}}</span>
+                <span *ngIf="validatorMaxLengthOfSubId(subId.name)" class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
+                <span *ngIf="validatorCharacterOfSubId(subId.name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
+                <span *ngIf="hasDuplicates(subId.name)" class="text-danger medium">{{PARAMETER_ALREADY_EXISTS | translate}}</span>
+              </div>
+              <div class="col-md-5 col-xs-5">
+                <input type="text" placeholder="value" class="form-control" [name]="'value' + i"
+                  [(ngModel)]="subId.value" (ngModelChange)="validateCustomSubIds()" [disabled]="subId.isDefault">
+                <span *ngIf=" subId.name && !subId.value" class="text-danger medium">{{VALUE_IS_REQUIRED | translate}}!</span>
+                <span *ngIf="validatorMaxLengthOfSubId(subId.value)"
+                  class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
+                <span *ngIf="validatorCharacterOfSubId(subId.value)"
+                  class="text-danger medium">{{characterErrorMessage | translate}}</span>
+              </div>
+              <div class="col-md-1 col-xs-1">
+                <ng-template [ngIf]="i >= 0 && !subId.isDefault">
+                  <i class="action-icon remove ion ion-trash-a cursor-pointer" (click)="popCustomSubId(i)"></i>
+                </ng-template>
+              </div>
+            </div>
+          </ng-container>
+        </mat-tab>
+      </mat-tab-group>
+      <div class="text-right" >
+            <div [hidden]="!showOptions" class="pdr20">
+                 <button id="clear-sub-ids-btn"
+                              class="btn btn-block btn-default"
+                              type="button"
+                              [disabled]="isSelectedSubIdTabEmpty()"
+                              (click)="cleanUpSubIdFields(subIdTabSelected)">{{ "Clear Sub IDs" | translate }}
+                 </button>
+                  </div>
+              </div>
+          </div>
+    </div>
+
+      </div>  </div>
+  </div>
+    <div id="commons-btn-group" class="col-md-12 custom-creative-label form-group d-flex align-items-center ml0 mr0" [class.extend-for-mobile]="showOptions">
+        <div id="advanced-btn pdr10" *ngIf="!showOptions">
+            <a href="javascript:void(0)"  (click)="showHideOptions()" class="show-more mr30"
+               [class.disabled]="isMultipleCustomCreative && !selectedCampaign">
+                {{ "Advanced" | translate }}
+                <span *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern" class="at-tooltip" atTooltip="{{IMAGE_URL_NOT_ACCEPTED_FORMATS | translate}}">
+                      <span class="material-symbols-outlined font-size-20">info</span>
+                </span>
+            </a>
+        </div>
+        <div class="d-flex gap10 align-items-start">
+            <button id="cancel-btn"
+                    *ngIf="showOptions"
+                    class="btn btn-block btn-default"
+                    type="button"
+                    (click)="cancelAdvancedOptions()">{{ "Cancel" | translate }}
+            </button>
+            <button id="generate-btn"
+                    class="btn btn-block btn-primary"
+                    type="button"
+                    [disabled]="!validatorAllCustomSubId() || !validFields(creativeNameValidation.errors, landingUrlValidation.errors, imageUrlValidation.errors)"
+                    (click)="generate()">{{ "Generate" | translate }}
+            </button>
+        </div>
+    </div>
+  </div>
+</form>
+<div [class.overlay-container]="showOptions"></div>

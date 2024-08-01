@@ -1,4 +1,4 @@
-<div class="custom-creative-links" [class.custom-creative-border]="isNew || !isAffiliateLink" [hidden]="!isDisplayCreativeLinks" [style.width]="creativeBoxWidth">
+<div class="custom-creative-links" [hidden]="!isDisplayCreativeLinks" [style.width]="creativeBoxWidth">
   <div *ngIf="isNew">
     <div class="row">
       <h4 class="col-md-11 col-xs-11 d-inline-block">{{"Affiliate link is generated successfully!" | translate}}</h4>
@@ -31,27 +31,22 @@
                      (copyAffiliateLink)="onCopyAffiliateLink($event)"
                      (shareAffiliateLink)="share($event)"
   ></at-affiliate-link>
-  <div *ngIf="customCreative.textLink" class="row form-group">
-    <label class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Text Link Code" | translate}}</label>
-    <div class="col-md-11 col-xs-11">
-      <pre class="text-left copy-link"><code class="text-no-wrap-xs" tabindex="0">{{customCreative.textLink}}</code></pre>
-    </div>
-    <div class="col-md-1 col-xs-1  link-copy-icon">
-      <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.textLink"
-        (onClip)="onCopy($event, customCreative.textLink);"></i>
-    </div>
+  <div *ngIf="customCreative.textLink" class="form-group">
+      <other-link
+              [linkTitle]="'Text Link Code' | translate"
+              [link]="customCreative.textLink"
+              (copyLink)="onCopy($event, customCreative.textLink)"
+      ></other-link>
   </div>
-  <div *ngIf="customCreative.imageLink" class="row form-group">
-    <label class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Banner Link Code" | translate}}</label>
-    <div class="col-md-11 col-xs-11">
-      <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.imageLink}}</code></pre>
-    </div>
-    <div class="col-md-1 col-xs-1 link-copy-icon">
-      <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.imageLink"
-        (onClip)="onCopy($event, customCreative.imageLink);"></i>
-    </div>
+  <div *ngIf="customCreative.imageLink" class="form-group">
+      <other-link
+              [linkTitle]="'Banner Link Code' | translate"
+              [link]="customCreative.imageLink"
+              (copyLink)="onCopy($event, customCreative.imageLink)"
+      ></other-link>
   </div>
-  <div *ngIf="customCreative.isGoogleAdsUrlsVisible && !customCreative.isCjAffiliateCampaign">
+  <div *ngIf="customCreative.isGoogleAdsUrlsVisible && !customCreative.isCjAffiliateCampaign" class="google-ads-tracking">
+      <div class="google-ads-tracking-content">
     <label class="link-name-normal">{{"Google Ads parallel tracking setting" | translate | uppercase}}</label>
     <div class="row col-md-12 col-xs-12">
       <alert [alertClassName]="'alert-success'" [alertSwitch]="alertTrackingTemplateCopiedSuccessSwitch"
@@ -63,28 +58,25 @@
       <div *ngIf="customCreative.trackingTemplate">
         <mat-step [completed]="true">
           <ng-template matStepLabel >{{"Copy Tracking Template and add to Google Ads setting" | translate}}</ng-template>
-          <label class="col-md-12 col-xs-12 link-name-normal">{{"Tracking Template" | translate}}</label>
-            <div class="col-md-11 col-xs-11">
-              <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.trackingTemplate}}</code></pre>
-            </div>
-            <div class="col-md-1 col-xs-1 link-copy-icon">
-              <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}"
-                [clip]="customCreative.trackingTemplate"
-                (onClip)="onCopy($event, customCreative.trackingTemplate);"></i>
-            </div>
+            <other-link
+                    [linkTitle]="'Tracking Template' | translate"
+                    [link]="customCreative.trackingTemplate"
+                    [breakLine]="false"
+                    className="google-tracking-template"
+                    (copyLink)="onCopy($event, customCreative.trackingTemplate)"
+            ></other-link>
         </mat-step>
       </div>
       <div *ngIf="customCreative.finalUrl">
         <mat-step [completed]="false">
           <ng-template matStepLabel>{{"Copy Final URL and add to Google Ads setting" | translate}}</ng-template>
-          <label class="col-md-12 col-xs-12 link-name-normal">{{"Final URL" | translate}}</label>
-          <div class="col-md-11 col-xs-11">
-            <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.finalUrl}}</code></pre>
-          </div>
-          <div class="col-md-1 col-xs-1 link-copy-icon">
-            <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.finalUrl"
-              (onClip)="onCopy($event, customCreative.finalUrl);"></i>
-          </div>
+            <other-link
+                    [linkTitle]="'Final URL' | translate"
+                    [link]="customCreative.finalUrl"
+                    [breakLine]="false"
+                    className="google-tracking-template"
+                    (copyLink)="onCopy($event, customCreative.finalUrl)"
+            ></other-link>
         </mat-step>
       </div>
       <mat-step [completed]="false">
@@ -92,8 +84,8 @@
       </mat-step>
     </mat-vertical-stepper>
   </div>
-  <div *ngIf="customCreative.isGoogleAdsUrlsVisible" >
-    <p>{{"For more information, please visit" | translate}}&nbsp;<a href="https://support.google.com/google-ads/answer/7650215" target="_blank">Google Ads Help</a></p>
+  <div *ngIf="customCreative.isGoogleAdsUrlsVisible" class="mt16">
+    <p class="link-name-normal">{{"For more information, please visit" | translate}}&nbsp;<a href="https://support.google.com/google-ads/answer/7650215" target="_blank">Google Ads Help</a></p>
   </div>
-  <br>
+  </div>
 </div>
