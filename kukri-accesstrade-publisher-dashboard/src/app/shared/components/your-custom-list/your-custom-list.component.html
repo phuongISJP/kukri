@@ -130,11 +130,11 @@
                     <tbody>
                     <tr *ngFor="let customCreative of customCreatives, index as i"
                         class="google-visualization-table-tr-even custom-row-table">
-                        <td [class.left-large]="isMobileView" class="google-visualization-table-td">{{customCreative.name}}</td>
-                        <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.landingUrl}}</td>
-                        <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.affiliateLink}}</td>
-                        <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.imageLink || '-'}}</td>
-                        <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.textLink || '-'}}</td>
+                        <td [class.left-large]="isMobileView" data-toggle="tooltip" data-placement="top" [title]="customCreative.name" class="google-visualization-table-td tooltip-sm">{{customCreative.name}}</td>
+                        <td *ngIf="!isMobileView" data-toggle="tooltip" data-placement="top" [title]="customCreative.landingUrl" class="google-visualization-table-td">{{customCreative.landingUrl}}</td>
+                        <td *ngIf="!isMobileView" data-toggle="tooltip" data-placement="top" [title]="customCreative.affiliateLink" class="google-visualization-table-td">{{customCreative.affiliateLink}}</td>
+                        <td *ngIf="!isMobileView" data-toggle="tooltip" data-placement="top" [title]="customCreative.imageLink" class="google-visualization-table-td">{{customCreative.imageLink || '-'}}</td>
+                        <td *ngIf="!isMobileView" data-toggle="tooltip" data-placement="top" [title]="customCreative.textLink" class="google-visualization-table-td">{{customCreative.textLink || '-'}}</td>
                         <td class="google-visualization-table-td"><a class="cursor-pointer" (click)="openOnlySelectedCreative(customCreative.id)">{{"Details" | translate}}</a></td>
                     </tr>
                     </tbody>

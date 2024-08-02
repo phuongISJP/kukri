@@ -266,7 +266,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.conditions.toDate = toDate;
         this.resetIndex();
         if ( this.isMobileView ) {
-            console.log(this.dateRangePicker.range);
             this.inputSearch = this.conditions.keyword;
             if ( this.inputSearch ) {
                 this.updateWidth(this.inputSearch.length);
