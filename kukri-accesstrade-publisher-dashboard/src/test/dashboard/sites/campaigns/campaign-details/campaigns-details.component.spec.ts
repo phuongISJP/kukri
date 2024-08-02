@@ -122,11 +122,11 @@ class MockDeviceService {
 }
 
 class MockAlertService {
-    showSuccessSimple(): void {
+    showSuccess(): void {
         return undefined;
     }
 
-    showErrorSimple(): void {
+    showError(): void {
         return undefined;
     }
 }
@@ -611,26 +611,31 @@ describe('CampaignsDetailsComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
-    it('Method onCopyLink SHOULD call showSuccessSimple WHEN given true', () => {
+    it('Method onCopyLink SHOULD call showSuccess WHEN given true', () => {
         // given
-        spyOn(mockAlertService, 'showSuccessSimple').and.returnValue(undefined);
+        spyOn(mockAlertService, 'showSuccess').and.stub();
+        spyOn(mockLocalizationService, 'localize').and.returnValue('Link copied');
+        underTest.quickLinkUrl = 'quickLinkUrl';
 
         // when
         underTest.onCopyLink( true );
 
         // then
-        expect(mockAlertService.showSuccessSimple).toHaveBeenCalled();
+        expect(mockAlertService.showSuccess).toHaveBeenCalledWith('Link copied', 'quickLinkUrl');
+        expect(mockLocalizationService.localize).toHaveBeenCalledWith('Link copied');
     } );
 
-    it('Method onCopyLink SHOULD not call showSuccessSimple WHEN given false', () => {
+    it('Method onCopyLink SHOULD not call showSuccess WHEN given false', () => {
         // given
-        spyOn(mockAlertService, 'showSuccessSimple').and.returnValue(undefined);
+        spyOn(mockAlertService, 'showSuccess').and.stub();
+        spyOn(mockLocalizationService, 'localize').and.returnValue('Link copied.');
 
         // when
         underTest.onCopyLink( false );
 
         // then
-        expect(mockAlertService.showSuccessSimple).not.toHaveBeenCalled();
+        expect(mockAlertService.showSuccess).not.toHaveBeenCalled();
+        expect(mockLocalizationService.localize).not.toHaveBeenCalled();
     } );
 
     it('Method confirmApplication SHOULD add given campaign ID to applyingCampaignIds WHEN given campaign ID is not including applyingCampaignIds', () => {
@@ -1103,30 +1108,29 @@ describe('CampaignsDetailsComponent Test', () => {
         expect( expected ).toEqual( actual );
     } );
 
-    it( 'Method onCopyReferralLink SHOULD call upsertReferral method and showSuccessSimple WHEN given true and upsertReferral success', () => {
+    it( 'Method onCopyReferralLink SHOULD call upsertReferral method and showSuccess WHEN given true and upsertReferral success', () => {
         // given
         spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( Observable.of( true ) );
-        spyOn(mockAlertService, 'showSuccessSimple').and.returnValue(undefined);
+        spyOn(mockAlertService, 'showSuccess').and.returnValue(undefined);
 
         // when
         underTest.onCopyReferralLink( true );
 
         // then
         expect( mockReferralService.upsertReferral ).toHaveBeenCalled();
-        expect(mockAlertService.showSuccessSimple).toHaveBeenCalled();
+        expect(mockAlertService.showSuccess).toHaveBeenCalled();
     } );
 
     it( 'Method onCopyReferralLink SHOULD call upsertReferral method and showErrorSimple WHEN upsert referral is error', () => {
         // given
         spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( Observable.throw( error ) );
-        spyOn(mockAlertService, 'showErrorSimple').and.returnValue(undefined);
-
+        spyOn(mockAlertService, 'showError').and.stub();
         // when
         underTest.onCopyReferralLink( true );
 
         // then
         expect( mockReferralService.upsertReferral ).toHaveBeenCalled();
-        expect(mockAlertService.showErrorSimple).toHaveBeenCalled();
+        expect(mockAlertService.showError).toHaveBeenCalled();
     } );
 
     it( 'Method onCopyReferralLink SHOULD do nothing WHEN given false', () => {
@@ -1142,13 +1146,16 @@ describe('CampaignsDetailsComponent Test', () => {
 
     it('Method onCopyProductFeedLink SHOULD set alertProductFeedCopiedSwitch to true WHEN isCopied is true', () => {
         // given
-        underTest.alertProductFeedCopiedSwitch = false;
+        const message = 'show_product_feed_alert_success';
+        spyOn(mockLocalizationService, 'localize').and.returnValue(message);
+        spyOn(mockAlertService, 'showSuccess').and.stub();
 
         // when
         underTest.onCopyProductFeedLink(true);
 
         // then
-        expect(underTest.alertProductFeedCopiedSwitch).toBeTruthy();
+        expect(mockLocalizationService.localize).toHaveBeenCalledWith(message);
+        expect(mockAlertService.showSuccess).toHaveBeenCalled();
     });
 
     it('Method ngAfterViewInit SHOULD call correct method WHEN called', () => {
@@ -1198,8 +1205,8 @@ describe('CampaignsDetailsComponent Test', () => {
         underTest.showProductFeedDetail();
 
         // then
-        expect(campaignDetailElement.classList.add).toHaveBeenCalledWith('hidden')
-        expect(productFeedDetailElement.classList.remove).toHaveBeenCalledWith('hidden')
+        expect(campaignDetailElement.classList.add).toHaveBeenCalledWith('hidden');
+        expect(productFeedDetailElement.classList.remove).toHaveBeenCalledWith('hidden');
     });
 
     it('Method showProductFeedDetail SHOULD not assign class to element WHEN campaignDetailsContent or productFeedDetails undefined', () => {
@@ -1232,8 +1239,8 @@ describe('CampaignsDetailsComponent Test', () => {
         underTest.hideProductFeedDetail();
 
         // then
-        expect(campaignDetailElement.classList.remove).toHaveBeenCalledWith('hidden')
-        expect(productFeedDetailElement.classList.add).toHaveBeenCalledWith('hidden')
+        expect(campaignDetailElement.classList.remove).toHaveBeenCalledWith('hidden');
+        expect(productFeedDetailElement.classList.add).toHaveBeenCalledWith('hidden');
     });
 
     it('Method hideProductFeedDetail SHOULD not assign class to element WHEN campaignDetailsContent or productFeedDetails undefined', () => {
