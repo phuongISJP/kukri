@@ -292,12 +292,28 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }
 
+    downloadWithoutPaging() {
+        let customCreatives = [];
+        const conditionsWithoutPaging = this.conditions;
+        conditionsWithoutPaging.page = null;
+        conditionsWithoutPaging.limit = null;
+        this.creativeService.listCustomCreatives( this.siteId, this.campaignId, conditionsWithoutPaging )
+            .subscribe( ( response: CustomCreativeData ) => {
+                    customCreatives = response.content;
+                },
+                error => {
+                    this.isLoading = false;
+                } );
+        return customCreatives;
+    }
+
     download() {
         this.showLoadingBtn = true;
         if ( this.customCreatives.length === 0 ) {
             return;
         }
-        const customCreatives = this.customCreatives;
+        const customCreatives = [];
+
         const fromDate = this.datePipe.transform( this.fromDateForDownload, 'yyyy-MM-dd' );
         const toDate = this.datePipe.transform( this.toDateForDownload, 'yyyy-MM-dd' );
         const fileName = 'CustomCreatives_' + fromDate + '_' + toDate;
