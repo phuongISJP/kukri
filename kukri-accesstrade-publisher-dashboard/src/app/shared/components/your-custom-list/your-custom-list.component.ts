@@ -61,8 +61,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     isVisibleCreativeLinks: boolean;
     pickerRangeSwitch = false;
     refreshPickerRangeCharacter = ' ';
-    pages = [15, 30, 60];
-    mobilePages = [10, 20, 40];
     customCreatives: CustomCreative[] = [];
     groupedCustomCreatives: CustomCreative[][] = [];
     customCreativeDisplay: CustomCreative = new CustomCreative();
