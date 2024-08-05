@@ -598,6 +598,7 @@
   "Product Feed URL": "商品フィードURL",
   "No product feed is available for this campaign.": "このキャンペーンでは商品リンクはありません。",
   "Download": "ダウンロード",
+  "Update time": "更新日時",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "Quick Link",

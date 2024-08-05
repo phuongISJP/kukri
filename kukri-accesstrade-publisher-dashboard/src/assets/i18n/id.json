@@ -597,6 +597,7 @@
   "Product Feed URL": "URL Product Feed",
   "No product feed is available for this campaign.": "Product Feed tidak tersedia di campaign ini",
   "Download": "Download",
+  "Update time": "Waktu perbaharui",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Failed to show/copy the quick link.": "Affiliate Link tidak berhasil ditampilkan/di copy",

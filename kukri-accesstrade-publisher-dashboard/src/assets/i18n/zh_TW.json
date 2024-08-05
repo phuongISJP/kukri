@@ -593,6 +593,7 @@
   "Product Feed URL": "商品檔案網址",
   "No product feed is available for this campaign.": "無商品檔案",
   "Download": "下載",
+  "Update time": "更新時間",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "推廣網址",

@@ -373,6 +373,10 @@
   box-shadow: none!important;
 }
 
+.no-border-bottom {
+  border-bottom: none!important;
+}
+
 .border-color-grey {
   border: 1px solid #E7E7E7!important;
 }

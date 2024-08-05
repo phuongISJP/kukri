@@ -38,6 +38,5 @@ export class NotificationDetailsModalComponent implements AfterViewChecked {
                 detailElement.style.height = `${contentHeight}px`;
             }
         }
-
     }
 }

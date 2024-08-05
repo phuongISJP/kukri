@@ -594,6 +594,7 @@
   "Product Feed URL": "URL danh mục sản phẩm",
   "No product feed is available for this campaign.": "Campaign này không có danh mục sản phẩn nào.",
   "Download": "Download",
+  "Update time": "Thời gian cập nhật",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "Link nhanh",

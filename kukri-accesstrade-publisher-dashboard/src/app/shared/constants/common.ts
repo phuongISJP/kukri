@@ -107,3 +107,5 @@ export enum StepStatus {
 export const deviceBreakPoints = {
     mobile: 768
 };
+
+export const longDateFormat = 'MMM dd, yyyy';
