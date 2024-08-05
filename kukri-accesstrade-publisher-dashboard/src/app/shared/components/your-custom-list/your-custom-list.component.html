@@ -116,7 +116,7 @@
     <div *ngIf="!isNoData" class="panel-body">
         <div class="google-visualization-table">
             <div class="custom-result-wrap">
-                <table class="google-visualization-table-table custom-list-table">
+                <table class="custom-list-table">
                     <thead>
                     <tr class="google-visualization-table-tr-head">
                         <th [class.left-large]="isMobileView" class="google-visualization-table-th gradient unsorted">{{"Creative Name" | translate}}</th>
@@ -153,34 +153,14 @@
         ></app-creative-links>
     </div>
     <div *ngIf="!isNoData" class="row col-md-12 col-xs-12 d-flex align-item-start pagination-group">
-        <div class="left-group p0-xs">
-            <div class="pagination-message">{{"Show" | translate}}
-                <select class="paging-select" *ngIf="!isMobileView" (change)="onChange($event)">
-                    <option *ngFor="let page of pages" [value]="page" [defaultSelected]="page === 15">{{page}}</option>
-                </select>
-                <select class="paging-select" *ngIf="isMobileView" (change)="onChange($event)">
-                    <option *ngFor="let page of mobilePages" [value]="page"
-                            [defaultSelected]="page === 10">{{page}}</option>
-                </select>
-                {{localizedPaginationMessage}}
-            </div>
-        </div>
-        <div class="right-group d-flex justify-content-end">
-            <ngb-pagination
-                    *ngIf="totalCreativeCount > maximumCreativePerPage"
-                    [collectionSize]="totalCreativeCount"
-                    [pageSize]="maximumCreativePerPage"
-                    [maxSize]="5"
-                    [rotate]="true"
-                    [boundaryLinks]="true"
-                    [(page)]="pageIndex"
-                    (pageChange)="pageChanged($event)">
-                <ng-template ngbPaginationFirst><span class="material-symbols-outlined direction-text">first_page</span></ng-template>
-                <ng-template ngbPaginationLast><span class="material-symbols-outlined direction-text">last_page</span></ng-template>
-                <ng-template ngbPaginationPrevious><span class="material-symbols-outlined direction-text">chevron_left</span></ng-template>
-                <ng-template ngbPaginationNext><span class="material-symbols-outlined direction-text">chevron_right</span></ng-template>
-            </ngb-pagination>
-        </div>
+        <at-pagination
+                [allItemsCount]="totalCreativeCount"
+                [currentPageSize]="maximumCreativePerPage"
+                [maxSize]="5"
+                [(currentPage)]="pageIndex"
+                (onPageSizeChange)="onChange($event)"
+                (onPageChange)="pageChanged($event)">
+        </at-pagination>
     </div>
     <div *ngIf="isNoData && !isLoading" class="loading empty-data">
         {{"There is no data available at the moment." | translate}}

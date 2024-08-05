@@ -152,7 +152,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
 
     refreshCustomCreatives( campaignId: number, pageLimit?: number ) {
         this.isLoading = true;
-        this.isMobileView ? this.conditions.limit = 10 : this.conditions.limit = 15;
+        this.conditions.limit = 10;
         if ( pageLimit ) {
             this.conditions.limit = pageLimit;
         }
@@ -226,7 +226,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
 
     onChange( value: any ) {
         this.resetIndex();
-        const limit = Number( value.target.value );
+        const limit = Number( value );
         this.conditions.limit = limit;
         this.updatePaginationDetails(limit);
         this.localizePaginationMessage();
@@ -248,7 +248,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
             }
         );
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
-        this.isMobileView ? this.maximumCreativePerPage = 10 : this.maximumCreativePerPage = 15;
+        this.maximumCreativePerPage = 10;
         this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
         this.toDate = this.momentService.getDateToday();
         this.fromDateForDownload = this.fromDate;
