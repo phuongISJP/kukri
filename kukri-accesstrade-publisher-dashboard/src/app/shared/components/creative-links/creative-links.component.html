@@ -1,4 +1,7 @@
-<div role="dialog" class="custom-creative-links modal affiliate-link-modal-wrapper" [class.center-block-d]="isVisibleCreativeLinks" [style.width]="creativeBoxWidth">
+<div role="dialog"
+     class="custom-creative-links modal affiliate-link-modal-wrapper"
+     [class.center-block-d]="isVisibleCreativeLinks"
+     [style.width]="creativeBoxWidth">
     <div class="modal-dialog affiliate-link-modal">
         <div class="modal-content">
             <div class="modal-style">
@@ -29,23 +32,17 @@
                     </div>
                 </div>
                 <div class="modal-body mb10 scrollbar-style">
-  
+
   <div class="row form-group" *ngIf="isNew">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"creativeName" | translate}}</label>
     <label class="col-md-12 col-xs-12 link-name-normal">{{customCreative.name}}</label>
   </div>
-    <div *ngIf="customCreative.landingUrl" class="row form-group">
-        <label class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Landing URL" | translate}}</label>
-        <div class="line-center-wrap">
-            <div class="col-md-11 col-xs-11 text-area-col">
-                <div contentEditable contentEditable class="text-left copy-link">{{customCreative.landingUrl}}</div>
-            </div>
-            <div class="col-md-1 col-xs-1  circle-icon-button">
-                <span class="material-symbols-outlined" title="{{'Copy link' | translate}}"
-                  [clip]="customCreative.landingUrl" (onClip)="onCopy($event, customCreative.landingUrl);">content_copy</span>
-            </div>
-        </div>
-    </div>
+  <other-link *ngIf="customCreative.landingUrl"
+          className="google-tracking-template pdl0 pdr0"
+          [linkTitle]="'Landing URL' | translate"
+          [link]="customCreative.landingUrl"
+          (copyLink)="onCopy($event, customCreative.landingUrl)"
+  ></other-link>
   <at-affiliate-link *ngIf="customCreative.affiliateLink"
                      [linkTitle]="isAffiliateLink ? 'Affiliate Link' : 'Quick Link'"
                      [link]="customCreative.affiliateLink"
@@ -108,14 +105,16 @@
       </mat-step>
     </mat-vertical-stepper>
   </div>
-  <div *ngIf="customCreative.isGoogleAdsUrlsVisible" class="mt16">
-    <p class="link-name-normal">{{"For more information, please visit" | translate}}&nbsp;<a href="https://support.google.com/google-ads/answer/7650215" target="_blank">Google Ads Help</a></p>
+      <div *ngIf="customCreative.isGoogleAdsUrlsVisible" class="mt16">
+          <p class="link-name-normal">{{ "For more information, please visit" | translate }}&nbsp;<a
+                  href="https://support.google.com/google-ads/answer/7650215"
+                  target="_blank">Google Ads Help</a></p>
+      </div>
+      <br>
   </div>
-  <br>
-                    </div>
                 </div>
+            </div>
         </div>
     </div>
-  </div>
 </div>
 <div class="modal-backdrop in" [hidden]="!isVisibleCreativeLinks"></div>

@@ -559,14 +559,10 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
 
     private clearAllSubIds() {
         [...Array( TOTAL_SUB_ID_TABS ).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
-        this.customSubIdValue.nativeElement.value = '';
-        this.customSubIdName.nativeElement.value = '';
-        this.optionSubIdInput.nativeElement.value = '';
-        if ( this.defaultSubIds.length > 0 ) {
-            this.defaultSubIds.forEach( ( item ) => {
-                this.subIds.push( new SubId( item.name, item.value, item.name ) );
-            } );
-        }
+        if (this.customSubIdValue && this.customSubIdValue.nativeElement) { this.customSubIdValue.nativeElement.value = ''; }
+        if (this.customSubIdName && this.customSubIdName.nativeElement) { this.customSubIdName.nativeElement.value = ''; }
+        if ( this.optionSubIdInput && this.optionSubIdInput.nativeElement ) { this.optionSubIdInput.nativeElement.value = ''; }
+        this.setDefaultSubIds();
     }
     private setDefaultSubIds() {
         if ( this.defaultSubIds.length > 0 ) {
