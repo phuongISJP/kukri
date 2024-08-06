@@ -1,10 +1,11 @@
 .creative-details-block {
     padding-left: 0 !important;
     padding-right: 0 !important;
+    padding-top: 0 !important;
 }
 
 .creative-details-block {
-    background: #FFFFFF;
+    background: #EFEFEF;
 }
 
 .creative-group-details {
@@ -75,6 +76,7 @@
     border-top-left-radius: 10px;
     border-bottom-left-radius: 10px;
     background: #FFFBF4;
+    border-bottom-left-radius: 10px;
 }
 
 .creative-contents {

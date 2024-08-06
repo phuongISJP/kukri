@@ -6,7 +6,6 @@ import {
 import {
     CustomCreative
 } from 'src/app/shared/models';
-import { CreativeLinks } from 'src/app/shared';
 
 @Component({
     selector: 'app-creative-customize-links-tab',

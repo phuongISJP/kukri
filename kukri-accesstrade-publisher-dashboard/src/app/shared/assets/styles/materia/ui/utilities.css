@@ -28,7 +28,7 @@
 }
 
 .mt0 {
-  margin-top: 0;
+  margin-top: 0!important;
 }
 .mt1 {
   margin-top: 1px;
@@ -115,6 +115,10 @@
 
 .no-padding {
   padding: 0 !important;
+}
+
+.pd0 {
+    padding: 0!important;
 }
 
 .pd5 {
@@ -371,6 +375,10 @@
 
 .no-box-shadow {
   box-shadow: none!important;
+}
+
+.no-border-bottom {
+  border-bottom: none!important;
 }
 
 .border-color-grey {

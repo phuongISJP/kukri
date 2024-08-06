@@ -3,9 +3,9 @@ import {
     AfterViewInit,
     Component,
     ElementRef,
+    OnDestroy,
     OnInit,
     ViewChild,
-    OnDestroy,
 } from '@angular/core';
 import { Response } from '@angular/http';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -18,18 +18,23 @@ import { NgNavigatorShareService } from 'ng-navigator-share';
 import { env } from '../../../../../environments/environment';
 import {
     affiliationStatus,
+    AlertsService,
     Campaign,
     CampaignSearchCondition,
     CampaignService,
+    campaignStatus,
     CountryService,
     CreativeService,
+    DeviceService,
     EMPTY,
     isSiteChange,
     Item,
     ItemGroup,
+    LocalizationService,
     localStorageName,
     LocalStorageService,
     onboardingStatus,
+    PagesService,
     PopupConfiguration,
     ProductFeed,
     PublisherAccountService,
@@ -40,11 +45,6 @@ import {
     SiteService,
     SubId,
     SubIdGroup,
-    AlertsService,
-    campaignStatus,
-    DeviceService,
-    LocalizationService,
-    PagesService,
 } from '../../../../shared';
 import {
     TutorialContainingPageBaseComponent
