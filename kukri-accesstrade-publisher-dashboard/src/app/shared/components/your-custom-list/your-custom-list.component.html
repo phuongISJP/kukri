@@ -143,14 +143,14 @@
         </div>
     </div>
     <div class="text-left col-md-12 col-xs-12">
-        <app-creative-links [isVisibleCreativeLinks]="isVisibleCreativeLinks"
+        <app-creative-links-popup [isVisibleCreativeLinks]="isVisibleCreativeLinks"
                             [isDisplayCreativeLinks]="customCreativeDisplay.isDisplayCreativeLinks"
                             [customCreative]="customCreativeDisplay"
                             [subIds]="customCreativeDisplay.subIds"
                             [isNew]="customCreativeDisplay.id === Number(newestId)"
                             [creativeBoxWidth]="creativeBoxWidth"
                             (closePanel)="closePanel()"
-        ></app-creative-links>
+        ></app-creative-links-popup>
     </div>
     <div *ngIf="!isNoData" class="row col-md-12 col-xs-12 d-flex align-item-start pagination-group">
         <at-pagination

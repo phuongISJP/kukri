@@ -12,15 +12,10 @@ export class CreativeLinksComponent implements  OnChanges {
     @Input() creativeBoxWidth: number = 0;
     @Input() customCreative: CustomCreative;
     @Input() isDisplayCreativeLinks: boolean;
-    @Input() isVisibleCreativeLinks: boolean;
     @Input() isNew: boolean = false;
     @Input() isAffiliateLink: boolean = false;
     @Input() subIds: SubId[];
     @Output() closePanel: EventEmitter<boolean> = new EventEmitter();
-    @Input( 'isVisibleCreativeLinks' )
-    set setIsVisibleCreativeLinks( isVisibleCreativeLinks: boolean ) {
-        this.isVisibleCreativeLinks = isVisibleCreativeLinks;
-    };
     alertAffiliateCopiedSuccessSwitch: boolean;
     alertBannerCopiedSuccessSwitch: boolean;
     alertCopiedFailedSwitch: boolean;
@@ -95,12 +90,7 @@ export class CreativeLinksComponent implements  OnChanges {
         }
     }
     onClosePanel() {
-        this.isVisibleCreativeLinks = !this.isVisibleCreativeLinks;
         this.isDisplayCreativeLinks = !this.isDisplayCreativeLinks;
         this.closePanel.emit( this.isDisplayCreativeLinks );
-    }
-
-    onCloseSuccessAlert() {
-        this.isNew = false;
     }
 }
