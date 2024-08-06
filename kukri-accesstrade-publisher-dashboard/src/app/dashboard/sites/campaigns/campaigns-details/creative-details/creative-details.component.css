@@ -9,8 +9,6 @@
 }
 
 .creative-group-details {
-    margin-right: 10px;
-    margin-left: 10px;
     height: auto;
     overflow: visible;
 }
@@ -133,7 +131,6 @@
     align-self: stretch;
     flex-grow: 0;
     margin-top: 10px;
-    margin-right: 10px;
     padding-left: 0 !important;
     padding-right: 0 !important;
 }
