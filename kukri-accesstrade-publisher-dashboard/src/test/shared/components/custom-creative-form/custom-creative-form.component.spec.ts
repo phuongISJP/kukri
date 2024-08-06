@@ -222,22 +222,9 @@ describe("CustomCreativeFormComponent Test", () => {
         expect( underTest.acceptedUrls.imageUrls ).toEqual( [new AcceptedUrl( 'https://facebook.com/' )] );
         expect( underTest.acceptedUrls.landingUrls ).toEqual( [new AcceptedUrl( 'https://facebook.com/' )] );
         expect( underTest.alertAcceptedUrlFormat ).toBe( true );
-        expect( underTest.isNotAcceptedlandingUrlsFormat ).toBe( false );
+        expect( underTest.isNotAcceptedLandingUrlsFormat ).toBe( false );
 
     } );
-
-    it('Method setDefaultLabelCustomSubIds SHOULD call method with correct count WHEN isMobileView is true', () => {
-        // given
-        underTest.defaultSubId = [new SubId(), new SubId()];
-
-        // when
-        underTest.setDefaultLabelCustomSubIds();
-
-        // then
-        expect(underTest.subIds.length).toEqual(2);
-        expect(underTest.subIds[0].label).toEqual('Custom Sub ID 1');
-        expect(underTest.subIds[1].label).toEqual('Custom Sub ID 2');
-    });
 
     it('Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
         // given
@@ -765,27 +752,6 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.acceptedUrls).toEqual(null);
         expect(underTest.getCustomCreativeAcceptedUrls).not.toHaveBeenCalled();
         expect(underTest.landingUrlsChanged).not.toHaveBeenCalled();
-    });
-
-    it('Method closeAcceptedUrlFormat SHOULD return correct WHEN called', () => {
-        // when
-        underTest.closeAcceptedUrlFormat();
-
-        // then
-        expect(underTest.isVisibleAcceptedUrlFormat).toBeFalsy();
-       
-    });
-
-    it('Method openAcceptedUrlFormat SHOULD return correct WHEN called', () => {
-        const expectedUrls = [new AcceptedUrl()];
-        // when
-        underTest.openAcceptedUrlFormat(expectedUrls);
-
-        // then
-        expect(underTest.landingUrls).toEqual(expectedUrls);
-        expect(underTest.isVisibleAcceptedUrlFormat).toBeTruthy();
-        expect(underTest.isDomainRule).toBeTruthy();
-       
     });
 
     it('Method onOriginalCreativeChanged SHOULD return correct WHEN called', () => {
