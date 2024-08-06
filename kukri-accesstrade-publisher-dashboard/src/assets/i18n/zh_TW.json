@@ -513,7 +513,7 @@
   "Generate": "建立",
   "Maximum 100 URLs": "上限是100個網址",
   "My Custom Creatives": "我的訂製素材",
-  "You don't have any custom creatives at the moment.": "無訂製素材",
+  "There is no data available at the moment.": "無訂製素材",
   "The creatives below will be available in 3 minutes.": "此素材在3分鐘後可以使用",
   "Failed to copy.": "無法複製",
   "Failed to copy the link.": "無法複製網址",
@@ -593,6 +593,7 @@
   "Product Feed URL": "商品檔案網址",
   "No product feed is available for this campaign.": "無商品檔案",
   "Download": "下載",
+  "Update time": "更新時間",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "推廣網址",

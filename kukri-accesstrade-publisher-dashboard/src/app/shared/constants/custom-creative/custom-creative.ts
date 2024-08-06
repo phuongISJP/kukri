@@ -11,3 +11,4 @@ export const URL_IS_NOT_CORRECT = 'URL is not correct';
 export const PARAMETER_ALREADY_EXISTS = 'Parameter already exists';
 export const VALUE_IS_REQUIRED = 'Value is required';
 export const NO_CAMPAIGNS_FOUND = 'No campaigns found at the moment.';
+export const TOTAL_SUB_ID_TABS = 4;

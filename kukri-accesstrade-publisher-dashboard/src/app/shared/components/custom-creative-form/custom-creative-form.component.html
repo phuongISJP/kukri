@@ -8,7 +8,7 @@
         <span class="material-symbols-outlined font-size-20 mr5">info</span>
         {{NO_CAMPAIGNS_FOUND | translate}}</div>
   <div class="pd10">
-    <div *ngIf="isMultipleCustomCreative" class="col-md-12">
+    <div *ngIf="isMultipleCustomCreative" class="col-md-12 pd6">
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Campaign" | translate}}<i class="text-danger">*</i></label>
       <single-autocomplete name="campaign" [hasChildren]="false" [selectedItem]="selectedCampaign" [placeHolder]="'Campaign Name' | translate"
         [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>
@@ -35,8 +35,8 @@
           {{maximumUrlsErrorMessage | translate}}</p>
     </div>
         <div [hidden]="!isCustomCreativeAvailable" class="col-md-12 col-xs-12">
-            <label class="custom-creative-label pt10">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>
             <accepted-urls *ngIf="!isMultipleCustomCreative" [acceptedUrls]="acceptedUrls"></accepted-urls>
+            <label class="custom-creative-label pt10">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>
           <input type="url" class="form-control pd6" name="landingUrl"
             placeholder="{{'Landing URL' | translate}}"
             [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required
@@ -68,10 +68,9 @@
           <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name"
                  #creativeNameValidation="ngModel" required>
           <p *ngIf="creativeNameValidation.errors?.required"></p>
-
         <div [hidden]="!showOptions">
-          <label class="col-md-12 col-xs-12 custom-creative-label pd6 pdt0 mt10">{{"Image Url" | translate}}</label>
           <accepted-urls *ngIf="!isMultipleCustomCreative" [acceptedUrls]="acceptedUrls"></accepted-urls>
+          <label class="col-md-12 col-xs-12 custom-creative-label pd6 pdt0 mt10">{{"Image Url" | translate}}</label>
         <input id="image-url" type="url" class="form-control" name="imageUrl"
           [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url
           [pattern]="acceptedImageUrlsPattern">

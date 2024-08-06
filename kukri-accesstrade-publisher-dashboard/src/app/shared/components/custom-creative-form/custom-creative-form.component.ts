@@ -13,6 +13,7 @@ import {
     LANDING_AND_IMAGE_URL,
     NO_CAMPAIGNS_FOUND,
     PARAMETER_ALREADY_EXISTS,
+    TOTAL_SUB_ID_TABS,
     URL_IS_NOT_CORRECT,
     URL_NOT_ACCEPTED_FORMATS,
     VALUE_IS_REQUIRED
@@ -27,7 +28,7 @@ import { NgForm } from '@angular/forms';
     styleUrls: ['./custom-creative-form.component.scss']
 } )
 
-export class CustomCreativeFormComponent implements OnInit, OnDestroy{
+export class CustomCreativeFormComponent implements OnInit, OnDestroy {
 
     @ViewChild('customSubIdName', {static: false}) customSubIdName: ElementRef;
     @ViewChild('customSubIdValue', {static: false}) customSubIdValue: ElementRef;
@@ -358,6 +359,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
         this.clearAllSubIds();
         this.subIdTabSelected = 0;
         this.landingUrlsChanged();
+        this.enableScrollingForBody();
     }
 
     setOriginalCreative() {
@@ -411,7 +413,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
             modalBody.style.height = (window.innerHeight - this.footerHeight) + 'px';
         }
 
-        if (isMobile && this.showOptions) {
+        if (this.showOptions) {
             this.disableScrollingForBody();
         } else {
             this.enableScrollingForBody();
@@ -423,6 +425,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
         this.enableScrollingForBody();
         this.clearAllSubIds();
         this.newCustomCreative.anchorText = '';
+        this.enableScrollingForBody();
     }
 
     getCustomCreativeAcceptedUrls() {
@@ -445,11 +448,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
                         this.acceptedImageUrlsPattern = defaultAcceptedLandingUrlsPattern;
                     }
                 });
-    }
-
-    openFormatIsNotAcceptedUrl() {
-        this.isVisibleAcceptedUrlFormat = true;
-        this.isDomainRule = false;
     }
 
     validFields( inValidCreativeName: any, invalidLandingUrl: any, invalidImageUrl: any ): boolean {
@@ -560,9 +558,16 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
     }
 
     private clearAllSubIds() {
-        [...Array( 4 ).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
+        [...Array( TOTAL_SUB_ID_TABS ).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
+        this.customSubIdValue.nativeElement.value = '';
+        this.customSubIdName.nativeElement.value = '';
+        this.optionSubIdInput.nativeElement.value = '';
+        if ( this.defaultSubIds.length > 0 ) {
+            this.defaultSubIds.forEach( ( item ) => {
+                this.subIds.push( new SubId( item.name, item.value, item.name ) );
+            } );
+        }
     }
-
     private setDefaultSubIds() {
         if ( this.defaultSubIds.length > 0 ) {
             this.defaultSubIds.forEach( ( item, index ) => {
