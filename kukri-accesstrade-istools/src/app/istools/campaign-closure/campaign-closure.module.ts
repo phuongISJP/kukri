@@ -19,6 +19,7 @@ import { ValidatingActionComponent } from './validating-action/validating-action
 import { ValidatingActionModule } from './validating-action/validating-action.module';
 import {NgxSkeletonLoaderModule} from 'ngx-skeleton-loader';
 import { NgSelectModule } from "@ng-select/ng-select";
+import {TooltipDirective} from "../../shared/directives/at-tooltip.directive";
 @NgModule( {
     imports: [
         BaseModule,
@@ -33,7 +34,7 @@ import { NgSelectModule } from "@ng-select/ng-select";
         NgSelectModule
     ],
     providers: [CountryService, CampaignService, CampaignClosureService],
-    declarations: [CampaignClosureComponent],
+    declarations: [CampaignClosureComponent, TooltipDirective],
     entryComponents: [
         ValidatingActionComponent
     ],
