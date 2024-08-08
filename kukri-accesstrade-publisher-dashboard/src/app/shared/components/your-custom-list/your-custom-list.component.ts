@@ -351,7 +351,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                     }, 1000 );
                 },
                 error => {
-                    // this.isLoading = false;
                     this.showLoadingBtn = false;
                 } );
     }
