@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { CustomCreative, SubId } from '../../models';
 import { AlertsService, LocalizationService } from '../../services';
+import { NoticeType } from "../../models/at-notice/at-nottice.model";
 
 @Component( {
     selector: 'app-creative-links',
@@ -98,4 +99,6 @@ export class CreativeLinksComponent implements  OnChanges {
         this.isDisplayCreativeLinks = !this.isDisplayCreativeLinks;
         this.closePanel.emit( this.isDisplayCreativeLinks );
     }
+
+    protected readonly NoticeType = NoticeType;
 }

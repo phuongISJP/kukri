@@ -25,6 +25,7 @@ import {
     SiteService,
     UserCurrencies
 } from '../../shared';
+import { NoticeType } from "../../shared/models/at-notice/at-nottice.model";
 
 /**
  *    This class represents the lazy loaded HomeComponent.
@@ -156,6 +157,8 @@ export class AccountSettingsComponent implements OnInit {
                 this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
         }
     }
+
+    protected readonly NoticeType = NoticeType;
 }
 
 

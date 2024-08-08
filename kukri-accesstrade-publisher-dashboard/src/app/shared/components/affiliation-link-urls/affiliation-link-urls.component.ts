@@ -3,6 +3,7 @@ import { NgNavigatorShareService } from 'ng-navigator-share';
 import { QuickLink, SubId, SubIdGroup, TextLink } from '../../models';
 import { AlertsService, LocalizationService, SiteService } from '../../services';
 import { Router, UrlTree } from "@angular/router";
+import { NoticeType } from "../../models/at-notice/at-nottice.model";
 
 @Component( {
     selector: "at-affiliation-link-urls",
@@ -106,4 +107,6 @@ export class AffiliationLinkUrlsComponent implements OnInit {
     private decodeUrlTree( url: UrlTree ) {
         return decodeURIComponent( url.toString() );
     }
+
+    protected readonly NoticeType = NoticeType;
 }

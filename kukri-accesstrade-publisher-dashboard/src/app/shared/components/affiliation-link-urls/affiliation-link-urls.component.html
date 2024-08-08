@@ -11,8 +11,13 @@
                     <h4 class="modal-title">{{ campaignName }}</h4>
                     <div class="underline"></div>
                     <div class="mb10">
-                        <affiliate-notice *ngIf="subIds.length > 0 && textLinks?.length > 0"
-                                          [notice]="notice | translate"></affiliate-notice>
+                        <at-notice
+                                *ngIf="subIds.length > 0 && textLinks?.length > 0"
+                                [notice]="notice"
+                                hideIcon="true"
+                                [type]="NoticeType.INFO"
+                        >
+                        </at-notice>
                     </div>
                 </div>
                 <div class="modal-body mb10 scrollbar-style">
