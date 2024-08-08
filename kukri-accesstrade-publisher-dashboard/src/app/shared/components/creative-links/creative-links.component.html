@@ -45,10 +45,6 @@
       <div class="google-ads-tracking-content">
     <label class="link-name-normal">{{"Google Ads parallel tracking setting" | translate | uppercase}}</label>
     <div class="row col-md-12 col-xs-12">
-      <alert [alertClassName]="'alert-success'" [alertSwitch]="alertTrackingTemplateCopiedSuccessSwitch"
-        messages="{{'Tracking Template is copied.' | translate}}"></alert>
-      <alert [alertClassName]="'alert-success'" [alertSwitch]="alertFinalUrlCopiedSuccessSwitch"
-        messages="{{'Final URL is copied.' | translate}}"></alert>
     </div>
     <mat-vertical-stepper [linear]="false" #stepper>
       <div *ngIf="customCreative.trackingTemplate">

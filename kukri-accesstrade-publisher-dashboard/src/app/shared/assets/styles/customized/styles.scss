@@ -1896,3 +1896,37 @@ code {
     font-size: 20px;
   }
 }
+
+%alert-style {
+  color: #464646;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.alert-warning {
+  @extend %alert-style;
+  color: #464646;
+  background: #FFE5C1;
+  border-color: #FFE5C1;
+}
+
+.alert-success {
+  @extend %alert-style;
+  background: #DEFFEC;
+  border-color: #DEFFEC;
+}
+
+.alert-danger {
+  @extend %alert-style;
+  background: #FFDDD8;
+  border-color: #FFDDD8;
+}
+
+.alert-info {
+  @extend %alert-style;
+  background: #E4F2FF;
+  border-color: #E4F2FF;
+}

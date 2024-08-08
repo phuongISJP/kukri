@@ -14,6 +14,8 @@ export class AtNoticeComponent implements OnChanges {
     @Input() hideIcon = false;
     @Input() hideCloseIcon = false;
     @Input() type: NoticeType = NoticeType.INFO;
+    @Input() alertSwitch: boolean;
+    @Input() timeOut: number = 3000;
     isVisible = true;
     iconType = {
         [NoticeType.INFO]: 'info',
@@ -39,11 +41,16 @@ export class AtNoticeComponent implements OnChanges {
         if ( changes.title && changes.title.currentValue ) {
             this.title = changes.title.currentValue;
         }
+        if ( changes.alertSwitch && changes.alertSwitch.currentValue !== changes.alertSwitch.previousValue ) {
+            console.log( changes.alertSwitch.currentValue );
+            this.isVisible = true;
+            setTimeout( () => {
+                this.close();
+            }, this.timeOut );
+        }
     }
 
     close() {
         this.isVisible = false;
     }
-
-    protected readonly NoticeType = NoticeType;
 }
