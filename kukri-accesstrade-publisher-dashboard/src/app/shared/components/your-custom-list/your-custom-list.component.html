@@ -135,22 +135,12 @@
                         <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.affiliateLink}}</td>
                         <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.imageLink || '-'}}</td>
                         <td *ngIf="!isMobileView" class="google-visualization-table-td">{{customCreative.textLink || '-'}}</td>
-                        <td class="google-visualization-table-td"><a class="cursor-pointer" (click)="openOnlySelectedCreative(customCreative.id)">{{"Details" | translate}}</a></td>
+                        <td class="google-visualization-table-td"><a class="cursor-pointer" (click)="openOnlySelectedCreative(customCreative)">{{"Details" | translate}}</a></td>
                     </tr>
                     </tbody>
                 </table>
             </div>
         </div>
-    </div>
-    <div class="text-left col-md-12 col-xs-12">
-        <app-creative-links-popup [isVisibleCreativeLinks]="isVisibleCreativeLinks"
-                            [isDisplayCreativeLinks]="customCreativeDisplay.isDisplayCreativeLinks"
-                            [customCreative]="customCreativeDisplay"
-                            [subIds]="customCreativeDisplay.subIds"
-                            [isNew]="customCreativeDisplay.id === Number(newestId)"
-                            [creativeBoxWidth]="creativeBoxWidth"
-                            (closePanel)="closePanel()"
-        ></app-creative-links-popup>
     </div>
     <div *ngIf="!isNoData" class="row col-md-12 col-xs-12 d-flex align-item-start pagination-group">
         <at-pagination

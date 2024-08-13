@@ -1,4 +1,4 @@
-<div class="custom-creative-links" [class.custom-creative-border]="isNew || !isAffiliateLink" [hidden]="!isDisplayCreativeLinks" [style.width]="creativeBoxWidth">
+<div class="custom-creative-links" [hidden]="!isDisplayCreativeLinks" [style.width]="creativeBoxWidth">
   <div *ngIf="isNew">
     <div class="row">
       <h4 class="col-md-11 col-xs-11 d-inline-block">{{"Affiliate link is generated successfully!" | translate}}</h4>
@@ -17,7 +17,7 @@
     <alert [alertClassName]="'alert-success'" [alertSwitch]="alertBannerCopiedSuccessSwitch"
       messages="{{'Banner link code is copied.' | translate}}"></alert>
   </div>
-  
+
   <div class="row form-group" *ngIf="isNew">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"creativeName" | translate}}</label>
     <label class="col-md-12 col-xs-12 link-name-normal">{{customCreative.name}}</label>
@@ -63,15 +63,13 @@
       <div *ngIf="customCreative.trackingTemplate">
         <mat-step [completed]="true">
           <ng-template matStepLabel >{{"Copy Tracking Template and add to Google Ads setting" | translate}}</ng-template>
-          <label class="col-md-12 col-xs-12 link-name-normal">{{"Tracking Template" | translate}}</label>
-            <div class="col-md-11 col-xs-11">
-              <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.trackingTemplate}}</code></pre>
-            </div>
-            <div class="col-md-1 col-xs-1 link-copy-icon">
-              <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}"
-                [clip]="customCreative.trackingTemplate"
-                (onClip)="onCopy($event, customCreative.trackingTemplate);"></i>
-            </div>
+            <other-link
+                    [linkTitle]="'Tracking Template' | translate"
+                    [link]="customCreative.trackingTemplate"
+                    [breakLine]="false"
+                    className="google-tracking-template"
+                    (copyLink)="onCopy($event, customCreative.trackingTemplate)"
+            ></other-link>
         </mat-step>
       </div>
       <div *ngIf="customCreative.finalUrl">
