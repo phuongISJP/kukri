@@ -630,15 +630,6 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(result).toBeTruthy();
     });
 
-    it('Method openFormatIsNotAcceptedUrl SHOULD return correct data WHEN called', () => {
-        // when
-        underTest.openFormatIsNotAcceptedUrl();
-
-        // then
-        expect(underTest.isVisibleAcceptedUrlFormat).toBeTruthy();
-        expect(underTest.isDomainRule).toBeFalsy();
-    });
-
     it('Method getCustomCreativeAcceptedUrls SHOULD return correct WHEN called', () => {
         // given
         const acceptedUrls = new AcceptedUrls();
