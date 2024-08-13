@@ -15,7 +15,8 @@ import {
     PARAMETER_ALREADY_EXISTS,
     URL_IS_NOT_CORRECT,
     URL_NOT_ACCEPTED_FORMATS,
-    VALUE_IS_REQUIRED
+    VALUE_IS_REQUIRED,
+    TOTAL_SUB_ID_TABS
 } from '../../constants/custom-creative/custom-creative';
 import {Subscription} from 'rxjs/Subscription';
 import * as moment from 'moment';
@@ -27,7 +28,7 @@ import { NgForm } from '@angular/forms';
     styleUrls: ['./custom-creative-form.component.scss']
 } )
 
-export class CustomCreativeFormComponent implements OnInit, OnDestroy{
+export class CustomCreativeFormComponent implements OnInit, OnDestroy {
 
     @ViewChild('customSubIdName', {static: false}) customSubIdName: ElementRef;
     @ViewChild('customSubIdValue', {static: false}) customSubIdValue: ElementRef;
@@ -557,7 +558,17 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy{
     }
 
     private clearAllSubIds() {
-        [...Array( 4 ).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
+        [...Array( TOTAL_SUB_ID_TABS ).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
+        this.customSubIdValue.nativeElement.value = '';
+        this.customSubIdName.nativeElement.value = '';
+        this.optionSubIdInput.nativeElement.value = '';
+        if ( this.defaultSubIds.length > 0 ) {
+            this.defaultSubIds.forEach( ( item, index ) => {
+                this.subIds.push( new SubId( item.name, item.value, item.name ) );
+                this.subIds[index].isDefault = true;
+                this.subIds = this.subIds.filter( ( subId, idx, self ) => self.findIndex( t => t.name === subId.name ) === idx );
+            } );
+        }
     }
 
     private setDefaultSubIds() {

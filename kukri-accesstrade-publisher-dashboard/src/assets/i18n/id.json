@@ -517,7 +517,7 @@
   "Generate": "Hasilkan",
   "Maximum 100 URLs": "Maksimum 100 URL",
   "My Custom Creatives": "Kreasi custom saya",
-  "You don't have any custom creatives at the moment.": "Anda belum memiliki kreasi custom untuk saat ini",
+  "There is no data available at the moment": "Anda belum memiliki kreasi custom untuk saat ini",
   "The creatives below will be available in 3 minutes.": "Kreasi dibawah akan tersedia dalam waktu 3 menit",
   "Failed to copy.": "Copy tidak berhasil",
   "Failed to copy the link.": "Copy link tidak berhasil.",
@@ -597,6 +597,7 @@
   "Product Feed URL": "URL Product Feed",
   "No product feed is available for this campaign.": "Product Feed tidak tersedia di campaign ini",
   "Download": "Download",
+  "Update time": "Waktu perbaharui",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Failed to show/copy the quick link.": "Affiliate Link tidak berhasil ditampilkan/di copy",

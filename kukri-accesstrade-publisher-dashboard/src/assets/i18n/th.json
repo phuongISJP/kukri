@@ -593,6 +593,7 @@
   "Product Feed URL": "URL รายชื่อผลิตภัณฑ์",
   "No product feed is available for this campaign.": "ไม่พบรายชื่อผลิตภัณฑ์ที่พร้อมใช้สำหรับแคมเปญนี้",
   "Download": "ดาวน์โหลด",
+  "Update time": "เวลาอัพเดท",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "ลิงก์ด่วน",

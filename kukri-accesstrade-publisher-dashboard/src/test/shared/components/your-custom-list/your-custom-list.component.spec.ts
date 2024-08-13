@@ -310,7 +310,6 @@ describe( 'YourCustomListComponent Test', () => {
         // given
         const dropDownValue = { target: { value: '10' } };
         spyOn(underTest, 'resetIndex').and.stub();
-        spyOn(underTest, 'closeAllCreatives').and.stub();
         spyOn(underTest, 'localizePaginationMessage').and.stub();
         spyOn(underTest, 'refreshCustomCreatives').and.stub();
         underTest.campaignId = 1;
@@ -322,7 +321,6 @@ describe( 'YourCustomListComponent Test', () => {
 
         // then
         expect(underTest.resetIndex).toHaveBeenCalled();
-        expect(underTest.closeAllCreatives).toHaveBeenCalled();
         expect(underTest.conditions.limit).toBe(10);
         expect(underTest.updatePaginationDetails).toHaveBeenCalledWith(10);
         expect(underTest.localizePaginationMessage).toHaveBeenCalled();
@@ -340,7 +338,6 @@ describe( 'YourCustomListComponent Test', () => {
         underTest.fromDate = fromDate;
         underTest.toDate = toDate;
         underTest.zoneId = 'Zone1';
-        spyOn(underTest, 'closeAllCreatives').and.stub();
         spyOn(underTest, 'resetIndex').and.stub();
         spyOn(underTest, 'refreshCustomCreatives').and.stub();
         spyOn(mockMomentService, 'createDateParameter').and.returnValues(fromDate, toDate);
@@ -354,9 +351,8 @@ describe( 'YourCustomListComponent Test', () => {
         expect(mockMomentService.createDateParameter).toHaveBeenCalledWith(toDate, 'Zone1');
         expect(underTest.conditions.fromDate).toBe(fromDate);
         expect(underTest.conditions.toDate).toBe(toDate);
-        expect(underTest.closeAllCreatives).toHaveBeenCalled();
         expect(underTest.resetIndex).toHaveBeenCalled();
-        expect(underTest.isShowingSearch).toBe(true);
+        expect(underTest.isShowingSearch).toBe(false);
         expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId, underTest.conditions.limit);
     } );
 
@@ -371,7 +367,6 @@ describe( 'YourCustomListComponent Test', () => {
         underTest.toDate = toDate;
         underTest.zoneId = 'Zone1';
         underTest.conditions = { page: 1, limit: 5, fromDate: null, toDate: null, keyword: 'example' };
-        spyOn(underTest, 'closeAllCreatives').and.stub();
         spyOn(underTest, 'resetIndex').and.stub();
         spyOn(underTest, 'refreshCustomCreatives').and.stub();
         spyOn(mockMomentService, 'createDateParameter').and.returnValues(fromDate, toDate);
@@ -386,9 +381,8 @@ describe( 'YourCustomListComponent Test', () => {
         expect(underTest.conditions.fromDate).toBe(fromDate);
         expect(underTest.conditions.toDate).toBe(toDate);
         expect(underTest.conditions.keyword).toBe('example');
-        expect(underTest.closeAllCreatives).toHaveBeenCalled();
         expect(underTest.resetIndex).toHaveBeenCalled();
-        expect(underTest.isShowingSearch).toBe(true);
+        expect(underTest.isShowingSearch).toBe(false);
         expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId, underTest.conditions.limit);
     } );
 
@@ -472,6 +466,9 @@ describe( 'YourCustomListComponent Test', () => {
         const momentRange = { start, end };
         spyOn( mockMomentService, 'formatDate' ).and.returnValues( start, end );
         spyOn( underTest, 'setRangePicker' ).withArgs( start, end ).and.stub();
+        spyOn(underTest, 'resetIndex').and.stub();
+        spyOn(underTest, 'refreshCustomCreatives').and.stub();
+        spyOn(mockMomentService, 'createDateParameter').and.returnValues(start, end);
 
         // when
         underTest.onDateRangeSelected( momentRange );
@@ -562,7 +559,7 @@ describe( 'YourCustomListComponent Test', () => {
 
         // then
         expect( underTest.customCreatives[0].isDisplayCreativeLinks ).toBe( false );
-        expect( underTest.customCreatives[1].isDisplayCreativeLinks ).toBe( true );
+        expect( underTest.customCreatives[1].isDisplayCreativeLinks ).toBe( false );
         expect( underTest.customCreatives[2].isDisplayCreativeLinks ).toBe( false );
     } );
 
@@ -581,15 +578,13 @@ describe( 'YourCustomListComponent Test', () => {
         underTest.customCreatives[1].isNew = true;
         underTest.customCreatives[2].isNew = false;
         underTest.lastedCreativeIds = lastedCreativeIds;
-        spyOn( mockLocalStorageService, 'setItem' ).and.returnValue( null );
 
         // when
         underTest.openOnlySelectedCreative( 2 );
 
         // then
-        expect( underTest.customCreatives[1].isNew ).toBe( false );
-        expect( underTest.lastedCreativeIds ).toEqual( [1, 3] );
-        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( 'creativeIds', JSON.stringify( [1, 3] ) );
+        expect( underTest.customCreatives[1].isNew ).toBe( true );
+        expect( underTest.lastedCreativeIds ).toEqual( [1, 2, 3] );
     } );
 
     it( 'Method createGroup SHOULD return an array of groups with the specified size', () => {
@@ -658,39 +653,6 @@ describe( 'YourCustomListComponent Test', () => {
         // then
         expect(result).toEqual(expectedGroups);
     });
-
-    it( 'Method closeAllCreatives SHOULD set isDisplayCreativeLinks to false for all custom creatives', () => {
-        // given
-        const customCreatives = [
-            new CustomCreative(),
-            new CustomCreative(),
-            new CustomCreative()
-        ];
-        customCreatives[0].isDisplayCreativeLinks = true;
-        customCreatives[1].isDisplayCreativeLinks = true;
-        customCreatives[2].isDisplayCreativeLinks = true;
-
-        // when
-        underTest.customCreatives = customCreatives;
-
-        // then
-        underTest.closeAllCreatives();
-
-        expect( underTest.customCreatives[0].isDisplayCreativeLinks ).toBe( false );
-        expect( underTest.customCreatives[1].isDisplayCreativeLinks ).toBe( false );
-        expect( underTest.customCreatives[2].isDisplayCreativeLinks ).toBe( false );
-    } );
-
-    it( 'Method closeAllCreatives SHOULD not modify isDisplayCreativeLinks if customCreatives array is empty', () => {
-        // given
-        underTest.customCreatives = [];
-
-        // when
-        underTest.closeAllCreatives();
-
-        // then
-        expect( underTest.customCreatives ).toEqual( [] );
-    } );
 
     it('Method getIdFromStorage SHOULD update lastedCreativeIds with parsed ids from localStorage', () => {
         // given

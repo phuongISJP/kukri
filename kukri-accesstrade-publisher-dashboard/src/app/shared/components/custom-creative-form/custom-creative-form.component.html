@@ -8,7 +8,7 @@
         <span class="material-symbols-outlined font-size-20 mr5">info</span>
         {{NO_CAMPAIGNS_FOUND | translate}}</div>
   <div class="pd10">
-    <div *ngIf="isMultipleCustomCreative" class="col-md-12">
+    <div *ngIf="isMultipleCustomCreative" class="col-md-12 pd6">
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Campaign" | translate}}<i class="text-danger">*</i></label>
       <single-autocomplete name="campaign" [hasChildren]="false" [selectedItem]="selectedCampaign" [placeHolder]="'Campaign Name' | translate"
         [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>
