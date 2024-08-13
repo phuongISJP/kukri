@@ -2,6 +2,7 @@ import { HttpErrorResponse, HttpEvent, HttpEventType } from '@angular/common/htt
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import {
+    AlertsService,
     CountryService,
     CreativeService,
     CustomCreative,
@@ -56,6 +57,7 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
         private router: Router,
         private activatedRoute: ActivatedRoute,
         private pagesService: PagesService,
+        private alertService: AlertsService
     ) {
         this.pagesService.pageTitle.next( 'Custom Creatives' );
     }
@@ -135,6 +137,7 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
                         this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
                         this.refreshCustomCreatives( this.campaignId );
                         this.isPending = false;
+                        this.alertService.showSuccess( this.localizationService.localize( 'Affiliate link is generated successfully!') );
                         break;
                 }
             },

@@ -30,12 +30,6 @@ export class CreativeLinksComponent implements  OnChanges {
     @Input() isAffiliateLink: boolean = false;
     @Input() subIds: SubId[];
     @Output() closePanel: EventEmitter<boolean> = new EventEmitter();
-    alertAffiliateCopiedSuccessSwitch: boolean;
-    alertBannerCopiedSuccessSwitch: boolean;
-    alertCopiedFailedSwitch: boolean;
-    alertFinalUrlCopiedSuccessSwitch: boolean;
-    alertTextLinkCopiedSuccessSwitch: boolean;
-    alertTrackingTemplateCopiedSuccessSwitch: boolean;
     copiedLink: string;
     notice = 'Sub IDs will still work even they are hidden in affiliate link URL';
 
@@ -106,9 +100,5 @@ export class CreativeLinksComponent implements  OnChanges {
         this.isVisibleCreativeLinks = !this.isVisibleCreativeLinks;
         this.isDisplayCreativeLinks = !this.isDisplayCreativeLinks;
         this.closePanel.emit( this.isDisplayCreativeLinks );
-    }
-
-    onCloseSuccessAlert() {
-        this.isNew = false;
     }
 }

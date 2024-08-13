@@ -56,7 +56,8 @@ import { ReferralCampaignLinkUrlsDialogComponent } from '../../../../shared/comp
     templateUrl: './campaigns-details.component.html',
     styleUrls: ['./campaigns-details.component.scss', 'product-feeds-details.scss'],
 })
-export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewInit, AfterViewChecked, OnDestroy {
+export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent
+    implements OnInit, AfterViewInit, AfterViewChecked, OnDestroy {
     @ViewChild('campaignDetailsContent', {static: false}) campaignDetailsContent: ElementRef;
     @ViewChild('productFeedDetails', {static: false}) productFeedDetails: ElementRef;
     @ViewChild('backToAffiliate', {static: false}) backToAffiliate: ElementRef;
@@ -272,7 +273,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     onCopyLink(isCopied: boolean) {
         if (isCopied) {
-            this.alertService.showSuccess(this.localizationService.localize('Link copied'), this.quickLinkUrl);
+            this.alertService.showSuccess(this.localizationService.localize('Affiliate link is copied'), this.quickLinkUrl);
         }
     }
     onCopyProductFeedLink($event: boolean) {
@@ -285,7 +286,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     onCopyReferralLink( isCopied: boolean ) {
         if ( isCopied ) {
             this.referralService.upsertReferral().subscribe( () => {
-                this.alertService.showSuccess(this.localizationService.localize('Link copied'));
+                this.alertService.showSuccess(this.localizationService.localize('Affiliate link is copied'));
             }, error => {
                 this.alertService.showError(`${this.localizationService.localize('Failed to show/copy the invitation URL')} ${this.localizationService.localize('Please try again.')}`);
             } );

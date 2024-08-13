@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { NoticeType } from "../../models/at-notice/at-nottice.model";
+import { NoticeType } from '../../models/at-notice/at-nottice.model';
 
 @Component( {
     selector: 'at-notice',

@@ -9,24 +9,6 @@
                     </div>
                     <h4 class="modal-title">{{customCreative.name}}</h4>
                     <div class="underline"></div>
-                    <div class="col-md-12 col-xs-12 mb10 notice-area">
-                        <div *ngIf="isNew">
-                            <div class="row">
-                                <h4 class="col-md-11 col-xs-11 d-inline-block">{{"Affiliate link is generated successfully!" | translate}}</h4>
-                                <a (click)="onCloseSuccessAlert()" class="col-md-1 col-xs-1 ion ion-android-close"></a>
-                            </div>
-                            <hr>
-                        </div>
-                        <affiliate-notice *ngIf="subIds.length > 0 && !isAffiliateLink" [notice]="notice | translate" className="mb10"></affiliate-notice>
-                        <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
-                               messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
-                        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertAffiliateCopiedSuccessSwitch"
-                               messages="{{'Affiliate link is copied.' | translate}}"></alert>
-                        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertTextLinkCopiedSuccessSwitch"
-                               messages="{{'Text link code is copied.' | translate}}"></alert>
-                        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertBannerCopiedSuccessSwitch"
-                               messages="{{'Banner link code is copied.' | translate}}"></alert>
-                    </div>
                 </div>
                 <div class="modal-body mb10 scrollbar-style">
   
@@ -38,7 +20,7 @@
         <label class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Landing URL" | translate}}</label>
         <div class="line-center-wrap">
             <div class="col-md-11 col-xs-11 text-area-col">
-                <div contentEditable contentEditable class="text-left copy-link">{{customCreative.landingUrl}}</div>
+                <div contentEditable class="text-left copy-link">{{customCreative.landingUrl}}</div>
             </div>
             <div class="col-md-1 col-xs-1  circle-icon-button">
                 <span class="material-symbols-outlined" title="{{'Copy link' | translate}}"

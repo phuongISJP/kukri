@@ -1,8 +1,10 @@
 import {inject, TestBed} from '@angular/core/testing';
 import {ProductFeed} from 'src/app/shared/models';
 import {AlertsService, LocalizationService} from 'src/app/shared/services';
-import {ProductFeedDetailModalComponent} from '../../../../../../../../app';
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
+import {
+    ProductFeedDetailModalComponent
+} from '../../../../../../../../app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/product-feed-tab/product-feed-detail-modal/product-feed-detail-modal.component';
 
 class MockAlertsService {
     showSuccessSimple(): boolean {

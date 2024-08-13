@@ -614,15 +614,15 @@ describe('CampaignsDetailsComponent Test', () => {
     it('Method onCopyLink SHOULD call showSuccess WHEN given true', () => {
         // given
         spyOn(mockAlertService, 'showSuccess').and.stub();
-        spyOn(mockLocalizationService, 'localize').and.returnValue('Link copied');
+        spyOn(mockLocalizationService, 'localize').and.returnValue('Affiliate link is copied');
         underTest.quickLinkUrl = 'quickLinkUrl';
 
         // when
         underTest.onCopyLink( true );
 
         // then
-        expect(mockAlertService.showSuccess).toHaveBeenCalledWith('Link copied', 'quickLinkUrl');
-        expect(mockLocalizationService.localize).toHaveBeenCalledWith('Link copied');
+        expect(mockAlertService.showSuccess).toHaveBeenCalledWith('Affiliate link is copied', 'quickLinkUrl');
+        expect(mockLocalizationService.localize).toHaveBeenCalledWith('Affiliate link is copied');
     } );
 
     it('Method onCopyLink SHOULD not call showSuccess WHEN given false', () => {
