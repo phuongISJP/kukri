@@ -297,51 +297,62 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         if ( this.customCreatives.length === 0 ) {
             return;
         }
-        const customCreatives = this.customCreatives;
-        const fromDate = this.datePipe.transform( this.fromDateForDownload, 'yyyy-MM-dd' );
-        const toDate = this.datePipe.transform( this.toDateForDownload, 'yyyy-MM-dd' );
-        const fileName = 'CustomCreatives_' + fromDate + '_' + toDate;
-        const csv = customCreatives.map( ( creative ) => {
-            const creativeSubIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
-                return subId.name + '=' + subId.value;
-            } ).join( ',' ) : EMPTY_CELL;
-
-            return new DownloadCreative(
-                creative.siteId,
-                creative.campaignName || EMPTY_CELL,
-                creative.id,
-                creative.name || EMPTY_CELL,
-                creative.affiliateLink || EMPTY_CELL,
-                creative.landingUrl || EMPTY_CELL,
-                creative.imageUrl || EMPTY_CELL,
-                creative.imageLink || EMPTY_CELL,
-                creative.anchorText || EMPTY_CELL,
-                creative.trackingTemplate || EMPTY_CELL,
-                creative.finalUrl || EMPTY_CELL,
-                creativeSubIds
-            );
-        } );
-
-        const headers = Object.keys( csv[0] ).join( ',' );
-        const localizeHeader = headers.split( ',' ).map( ( item ) => {
-            return this.localizationService.localize( item );
-        } );
-
-        const options = {
-            fieldSeparator: ',',
-            quoteStrings: '"',
-            decimalseparator: '.',
-            showLabels: true,
-            showTitle: false,
-            useBom: true,
-            noDownload: false,
-            headers: localizeHeader
+        const conditionsWithoutPaging = {
+            ...this.conditions,
+            page: null,
+            limit: null,
         };
+        this.creativeService.listCustomCreatives( this.siteId, this.campaignId, conditionsWithoutPaging )
+            .subscribe( ( response: CustomCreativeData ) => {
+                    const customCreatives = response.content;
+                    const fromDate = this.datePipe.transform( this.fromDateForDownload, 'yyyy-MM-dd' );
+                    const toDate = this.datePipe.transform( this.toDateForDownload, 'yyyy-MM-dd' );
+                    const fileName = 'CustomCreatives_' + fromDate + '_' + toDate;
+                    const csv = customCreatives.map( ( creative ) => {
+                        const creativeSubIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
+                            return subId.name + '=' + subId.value;
+                        } ).join( ',' ) : EMPTY_CELL;
 
-        new Angular5Csv( csv, fileName, options );
-        setTimeout( () => {
-            this.showLoadingBtn = false;
-        }, 1000 );
+                        return new DownloadCreative(
+                            creative.siteId,
+                            creative.campaignName || EMPTY_CELL,
+                            creative.id,
+                            creative.name || EMPTY_CELL,
+                            creative.affiliateLink || EMPTY_CELL,
+                            creative.landingUrl || EMPTY_CELL,
+                            creative.imageUrl || EMPTY_CELL,
+                            creative.imageLink || EMPTY_CELL,
+                            creative.anchorText || EMPTY_CELL,
+                            creative.trackingTemplate || EMPTY_CELL,
+                            creative.finalUrl || EMPTY_CELL,
+                            creativeSubIds
+                        );
+                    } );
+
+                    const headers = Object.keys( csv[0] ).join( ',' );
+                    const localizeHeader = headers.split( ',' ).map( ( item ) => {
+                        return this.localizationService.localize( item );
+                    } );
+
+                    const options = {
+                        fieldSeparator: ',',
+                        quoteStrings: '"',
+                        decimalseparator: '.',
+                        showLabels: true,
+                        showTitle: false,
+                        useBom: true,
+                        noDownload: false,
+                        headers: localizeHeader
+                    };
+
+                    new Angular5Csv( csv, fileName, options );
+                    setTimeout( () => {
+                        this.showLoadingBtn = false;
+                    }, 1000 );
+                },
+                error => {
+                    this.showLoadingBtn = false;
+                } );
     }
 
     showHideSearchCondition() {

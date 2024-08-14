@@ -308,7 +308,7 @@ describe( 'YourCustomListComponent Test', () => {
 
     it( 'Method onChange SHOULD work correctly data WHEN called ', () => {
         // given
-        const dropDownValue = { target: { value: '10' } };
+        const dropDownValue = 10;
         spyOn(underTest, 'resetIndex').and.stub();
         spyOn(underTest, 'closeAllCreatives').and.stub();
         spyOn(underTest, 'localizePaginationMessage').and.stub();
@@ -407,7 +407,7 @@ describe( 'YourCustomListComponent Test', () => {
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
         expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockFromDate', mockZoneId );
         expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( mockTodate, mockZoneId );
-        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 15, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) );
+        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 10, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) );
     } );
 
     it( 'Method showHideSearchCondition SHOULD emits a event with correct data WHEN called', () => {
