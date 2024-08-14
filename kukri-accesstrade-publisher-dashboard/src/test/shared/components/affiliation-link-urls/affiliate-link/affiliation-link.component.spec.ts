@@ -1,8 +1,5 @@
-import { localStorageName, LocalStorageService, QuickLink, SubId, } from '../../../../../app';
+import { AffiliateLinkComponent, localStorageName, LocalStorageService, } from '../../../../../app';
 import { inject, TestBed } from '@angular/core/testing';
-import {
-    AffiliateLinkComponent
-} from '../../../../../app/shared/components/affiliation-link-urls/affiliate-link/affiliate-link.component';
 
 class MockLocalStorageService {
     setItem( key: string, value: string ) {
@@ -74,7 +71,6 @@ describe( 'AffiliateLinkComponent Test', () => {
         const expectedUrlWithoutSubIds = urlWithoutSubIds;
         const expectedUrlsShowing = [affiliateLink];
         const expectedIsShowSubIds = true;
-        const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
 
         // When
         underTest.ngOnInit();
@@ -85,7 +81,6 @@ describe( 'AffiliateLinkComponent Test', () => {
         expect(underTest.urlWithoutSubIds).toBe(expectedUrlWithoutSubIds);
         expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
         expect(underTest.isShowSubIds).toBe(expectedIsShowSubIds);
-        expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
         expect(underTest.resultUrl).toBe(affiliateLink);
         expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('urlsShowing');
     });
@@ -133,7 +128,6 @@ describe( 'AffiliateLinkComponent Test', () => {
         underTest.urlsShowing = [];
 
         const expectedUrlsShowing = ['example.com'];
-        const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
         spyOn(mockLocalStorageService, 'setItem').and.stub();
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(JSON.stringify(expectedUrlsShowing));
 
@@ -143,7 +137,6 @@ describe( 'AffiliateLinkComponent Test', () => {
         // then
         expect(underTest.isShowSubIds).toBe(true);
         expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
-        expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
         expect(underTest.resultUrl).toBe(underTest.urlWithoutSubIds + '?' + underTest.subIdsString);
         expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith(localStorageName.urlsShowing);
         expect(mockLocalStorageService.setItem).toHaveBeenCalledWith(localStorageName.urlsShowing, JSON.stringify(expectedUrlsShowing));
@@ -158,7 +151,6 @@ describe( 'AffiliateLinkComponent Test', () => {
 
         const expectedUrlsShowing = [];
         const expectedResultUrl = underTest.urlWithoutSubIds;
-        const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
         spyOn(mockLocalStorageService, 'setItem');
 
         // when
@@ -168,7 +160,6 @@ describe( 'AffiliateLinkComponent Test', () => {
         expect(underTest.isShowSubIds).toBe(true);
         expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
         expect(underTest.resultUrl).toBe(expectedResultUrl);
-        expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
         expect(mockLocalStorageService.setItem).not.toHaveBeenCalled();
     });
 });

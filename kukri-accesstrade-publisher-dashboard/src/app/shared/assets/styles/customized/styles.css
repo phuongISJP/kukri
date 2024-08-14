@@ -1723,6 +1723,24 @@ code {
     margin-right: -5px;
 }
 
+.circle-icon-button {
+    border: 1px solid var(--grey-08);
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 40px;
+    cursor: pointer;
+    color: var(--grey-04);
+    user-select: none;
+    span {
+        font-weight: 300;
+        font-size: 20px;
+    }
+}
+
 @media screen and (max-width: 767px) {
     .daterangepicker.show-calendar .drp-calendar.left {
         padding-right: 8px;
@@ -1743,5 +1761,3 @@ code {
         min-width: 200px;
     }
 }
-
-
