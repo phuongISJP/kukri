@@ -59,7 +59,7 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
         private pagesService: PagesService,
         private alertService: AlertsService
     ) {
-        this.pagesService.pageTitle.next( 'Custom Creatives' );
+        this.pagesService.pageTitle.next( 'Custom Creative Generator' );
     }
 
     ngOnInit() {

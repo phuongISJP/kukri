@@ -1,14 +1,14 @@
-<div class="col-md-8 col-xs-12 custom-creative-wrapper">
-    <div class="panel pd10 mb20">
-        <h4>{{ "Custom Creative Generator" | translate | uppercase }}</h4>
-    </div>
-    <div class="campaign-custom-creatives border-radius-10">
-        <div class="custom-creative-form">
-            <custom-creative-form [isMultipleCustomCreative]="isMultipleCustomCreative"
-                                  [newCustomCreative]="newCustomCreative"
-                                  (onGenerate)="generate($event)"
-                                  (campaignIdChange)="onCampaignIdChange($event)"
-            ></custom-creative-form>
+<div class="col-md-12 custom-creative-wrapper">
+    <div class="p0 col-md-12 white-background border-radius-10">
+        <div class="campaign-custom-creatives col-md-6 col-xs-12 p0">
+            <div class="custom-creative-form p0">
+                <custom-creative-form
+                        [isMultipleCustomCreative]="isMultipleCustomCreative"
+                        [newCustomCreative]="newCustomCreative"
+                        (onGenerate)="generate($event)"
+                        (campaignIdChange)="onCampaignIdChange($event)"
+                ></custom-creative-form>
+            </div>
         </div>
     </div>
     <div class="custom-creative-list col-md-12 col-xs-12 mt16 p0 mb32">
