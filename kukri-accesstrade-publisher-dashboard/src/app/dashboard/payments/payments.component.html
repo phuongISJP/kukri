@@ -1,12 +1,15 @@
 <div class="page page-dashboard ng-scope payment-page">
     <div *ngIf="shouldShowUpdateBankAccountAlert"
          class="panel-alert w100" id="alert-bank-account">
-        <div class="alert-bank-account">
-            <span style="color:#785F33; font-size: 12px;">{{ "Fill in your bank account details to ensure prompt payments" | translate }}
-                <a [routerLink]="['/dashboard/account-settings/bank-account/edit']"
-                   class="font-weight-500 font-size-12"
-                   style="text-decoration: underline; color:#806839">{{ "Update details" | translate }}</a>
+        <div class="alert-warning d-flex justify-content-between align-items-center">
+            <div class="text-inner d-flex gap16 align-items-center">
+                <span class="material-symbols-outlined warning-icon">warning</span>
+                <span>{{ "Fill in your bank account details to ensure prompt payments" | translate }}
+                    <a [routerLink]="['/dashboard/account-settings/bank-account/edit']"
+                       class="font-weight-500"
+                       style="text-decoration: underline">{{ "Update details" | translate }}</a>
             </span>
+            </div>
             <button type="button" class="close" data-target="#alert-bank-account"
                     data-dismiss="alert">
                 <span class="ion-android-close"></span>

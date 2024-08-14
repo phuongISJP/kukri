@@ -34,6 +34,7 @@ import {
 } from './process-stage-details/process-stage-details.component';
 import { TranslateService } from '@ngx-translate/core';
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
+import { NoticeType } from '../../shared/models/at-notice/at-nottice.model';
 
 const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
@@ -408,4 +409,5 @@ export class PaymentsComponent implements OnInit {
         document.body.classList.remove('no-scroll');
     }
 
+    protected readonly NoticeType = NoticeType;
 }
