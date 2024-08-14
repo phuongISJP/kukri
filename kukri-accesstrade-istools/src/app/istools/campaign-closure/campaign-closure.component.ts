@@ -1,6 +1,14 @@
 import { CampaignClosureSummary } from './../../shared/models/campaign-closure/campaign-closure-summary.model';
 import { CampaignClosure } from './../../shared/models/campaign-closure/campaign-closure.model';
-import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges, MAX_RETRIES, tablePageSizes } from './../../shared/constants/campaign-closure';
+import {
+    campaignClosureActionType,
+    campaignClosureStatus,
+    lastMonth,
+    statusToChanges,
+    MAX_RETRIES,
+    tablePageSizes,
+    MAX_RETRIES_WITH_CAMPAIGN
+} from './../../shared/constants/campaign-closure';
 import { Component, OnInit } from '@angular/core';
 import { env } from "../../../environments/environment";
 import {
@@ -292,20 +300,25 @@ export class CampaignClosureComponent implements OnInit {
         this.campaignClosureService.requestSummary(this.conditions).subscribe(key => {
             const cacheKey = key;
             let numberOfRetries = 0;
+            let isHasCampaignId = this.conditions.campaignIds.length > 0;
+            const maxRetries = isHasCampaignId ? MAX_RETRIES_WITH_CAMPAIGN : MAX_RETRIES;
             let retryInterval = setInterval(() => {
                 this.campaignClosureService.findSummary(cacheKey).subscribe( data => {
-                    numberOfRetries++;
-                    if(data && data.loadedTime) {
+                        numberOfRetries++;
+                        if(data && data.loadedTime) {
                         clearInterval(retryInterval);
                         this.campaignClosureSummary = data;
                         this.currencyCode = data.currency;
                         this.isCampaignClosureSummaryLoading = false;
                     } else {
-                        if (numberOfRetries > MAX_RETRIES) {
-                            clearInterval(retryInterval);
-                            alert('Something went wrong, please retry');
+                            if (numberOfRetries > maxRetries) {
+                                clearInterval(retryInterval);
+                                this.isCampaignClosureSummaryLoading = false;
+                                if (!isHasCampaignId) {
+                                    alert('Something went wrong, please retry');
+                                }
+                            }
                         }
-                    }
                 },
                 error => {
                     clearInterval(retryInterval);
