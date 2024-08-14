@@ -1,12 +1,19 @@
 .creative-link-popup-wrapper {
     overflow: hidden;
+    padding: 16px!important;
+    margin-top: -24px;
+    @media screen and (max-width: 767px) {
+        max-height: 95vh!important;
+    }
 
     .creative-link-popup-detail {
         overflow-y: auto;
         overflow-x: hidden;
         height: 500px;
         margin-left: -26px;
-
+        @media screen and (max-width: 767px) {
+            height: 95%;
+        }
         &::-webkit-scrollbar {
             width: 5px;
             height: 5px;
@@ -18,5 +25,14 @@
             background-color: var(--at-primary);
             border-radius: 5px;
         }
+    }
+}
+
+.header {
+    h4 {
+        width: 100%;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
     }
 }

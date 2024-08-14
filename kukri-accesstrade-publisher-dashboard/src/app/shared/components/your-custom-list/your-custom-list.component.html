@@ -39,7 +39,6 @@
             </div>
         </div>
     </div>
-<!--    ghfgh-->
     <div class="rm-px display-mobile-only" [class.search-block]="isSearchingConditionExpanded">
         <div class="rm-px">
             <div class="d-flex align-center justify-content-between mb10 line end-line pdr15">
@@ -107,7 +106,6 @@
             </form>
         </div>
     </div>
-<!--    ghfghf-->
     <div *ngIf="!isNoData" class="download-btn mb5 ml15 mt5 display-mobile-only">
         <button [showLoading]="showLoadingBtn" [disabled]="groupedCustomCreatives.length===0" class="btn btn-default" type="button"
                 (click)="download()"><i *ngIf="!showLoadingBtn" class="fa fa-download"></i>{{"Download" | translate}}

@@ -1,5 +1,5 @@
-<mat-dialog-content class="creative-link-popup-wrapper" #wrapper>
-    <div class="header" #header>
+<mat-dialog-content class="creative-link-popup-wrapper">
+    <div class="header">
         <div class="title d-flex justify-content-between">
             <h4 class="modal-title text-bold">{{data.name}}</h4>
             <button type="button" class="close" mat-dialog-close>
@@ -7,7 +7,7 @@
             </button>
         </div>
     </div>
-    <div class="creative-link-popup-detail" #detail>
+    <div class="creative-link-popup-detail">
         <app-creative-links
                 [isDisplayCreativeLinks]="data.isDisplayCreativeLinks"
                 [customCreative]="data"

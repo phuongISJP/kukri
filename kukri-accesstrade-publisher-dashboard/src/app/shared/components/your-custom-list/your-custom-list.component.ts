@@ -201,8 +201,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         const isMobile = window.innerWidth < 768;
         const modalConfig = {
             data: customCreative,
-            width: '40%',
-            maxHeight: '60%',
+            width: '50%',
             ...(isMobile && {
                 width: '100%',
                 height: '100%',
