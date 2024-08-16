@@ -20,6 +20,7 @@ import { DatePipe } from '@angular/common';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { Router } from '@angular/router';
+import {MatDialog} from "@angular/material/dialog";
 
 class MockCreativeService {
     currentPageCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
@@ -117,6 +118,10 @@ class MockRouter {
     }
 }
 
+class MockDialog {
+    open(): void { };
+}
+
 describe( 'YourCustomListComponent Test', () => {
 
     let underTest: YourCustomListComponent;
@@ -130,6 +135,7 @@ describe( 'YourCustomListComponent Test', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCountryService = new MockCountryService();
     const mockRouter = new MockRouter();
+    const mockDialog: MockDialog = new MockDialog();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -146,6 +152,7 @@ describe( 'YourCustomListComponent Test', () => {
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: Router, useValue: mockRouter },
+                { provide: MatDialog, useValue: mockDialog },
             ]
         } );
     } );
@@ -163,6 +170,7 @@ describe( 'YourCustomListComponent Test', () => {
                 MomentService,
                 LocalStorageService,
                 Router,
+                MatDialog
             ],
             ( creativeService: CreativeService,
               countryService: CountryService,
@@ -175,6 +183,7 @@ describe( 'YourCustomListComponent Test', () => {
               momentService: MomentService,
               localStorageService: LocalStorageService,
               router: Router,
+              dialog: MatDialog
             ) => {
                 underTest = new YourCustomListComponent(
                     creativeService,
@@ -188,6 +197,7 @@ describe( 'YourCustomListComponent Test', () => {
                     momentService,
                     localStorageService,
                     router,
+                    dialog
                 );
             }
         )
@@ -554,12 +564,12 @@ describe( 'YourCustomListComponent Test', () => {
         underTest.customCreatives[2].isDisplayCreativeLinks = false;
 
         // when
-        underTest.openOnlySelectedCreative( 2 );
+        underTest.openOnlySelectedCreative( underTest.customCreatives[2] );
 
         // then
         expect( underTest.customCreatives[0].isDisplayCreativeLinks ).toBe( false );
         expect( underTest.customCreatives[1].isDisplayCreativeLinks ).toBe( false );
-        expect( underTest.customCreatives[2].isDisplayCreativeLinks ).toBe( false );
+        expect( underTest.customCreatives[2].isDisplayCreativeLinks ).toBe( true );
     } );
 
     it( 'Method openOnlySelectedCreative SHOULD set isNew to false and update lastedCreativeIds and local storage', () => {
@@ -579,7 +589,7 @@ describe( 'YourCustomListComponent Test', () => {
         underTest.lastedCreativeIds = lastedCreativeIds;
 
         // when
-        underTest.openOnlySelectedCreative( 2 );
+        underTest.openOnlySelectedCreative( underTest.customCreatives[2] );
 
         // then
         expect( underTest.customCreatives[1].isNew ).toBe( true );

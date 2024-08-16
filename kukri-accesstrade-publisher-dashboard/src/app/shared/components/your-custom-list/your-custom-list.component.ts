@@ -23,6 +23,9 @@ import { Subscription } from 'rxjs/Subscription';
 import { defaultPeriodForMonthlyReport, localStorageName } from '../../constants';
 import subIds = localStorageName.subIds;
 import { Router } from '@angular/router';
+import {MatDialog} from "@angular/material/dialog";
+import {CreativeLinksPopupComponent} from "../creative-links-popup";
+import {NotificationDetailsModalComponent} from "../notification-details-modal/notification-details-modal.component";
 
 @Component( {
     selector: 'app-your-custom-list',
@@ -44,6 +47,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         protected momentService: MomentService,
         protected localStorageService: LocalStorageService,
         private router: Router,
+        private dialog: MatDialog,
     ) {
 
     }
@@ -125,7 +129,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                 if (this.newestId && this.autoOpenCreated) {
                     const creativeShouldOpen = this.customCreatives.find( ( creative: CustomCreative ) => creative.id === Number(this.newestId) );
                     if (creativeShouldOpen && creativeShouldOpen.isNew) {
-                        this.openOnlySelectedCreative(creativeShouldOpen.id);
+                        this.openOnlySelectedCreative(creativeShouldOpen);
                         this.scrollTo(creativeShouldOpen.id);
                     }
                     this.autoOpenCreated = false;
@@ -192,9 +196,21 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.localizePaginationMessage();
     }
 
-    openOnlySelectedCreative( i: number ) {
-        this.isVisibleCreativeLinks = true;
-        this.customCreativeDisplay = this.customCreatives.find( customCreative => customCreative.id === i );
+    openOnlySelectedCreative( customCreative: CustomCreative ) {
+        customCreative.isDisplayCreativeLinks = true;
+        const isMobile = window.innerWidth < 768;
+        const modalConfig = {
+            data: customCreative,
+            width: '50%',
+            ...(isMobile && {
+                width: '100%',
+                height: '100%',
+                maxWidth: '100%',
+                maxHeight: '100%',
+                borderRadius: 0,
+            })
+        };
+        this.dialog.open(CreativeLinksPopupComponent, modalConfig);
     }
     createGroup( customCreatives: CustomCreative[], size: number ) {
         this.itemPerGroup = size;

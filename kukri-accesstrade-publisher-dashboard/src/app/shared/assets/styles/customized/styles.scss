@@ -1329,6 +1329,8 @@ p .pr5 {
     padding: 5px;
     font-weight: 400;
     text-transform: inherit;
+    font-size: 16px;
+    color: #767676;
 }
 
 .mat-tab-group-sub-id .mat-tab-label {
@@ -1350,7 +1352,12 @@ p .pr5 {
 }
 
 .mat-tab-group-sub-id .mat-tab-list .mat-tab-label-active {
-    border-bottom: 2px solid var(--at-primary) !important;
+  border-bottom: 2px solid var(--at-primary) !important;
+
+  .mat-tab-label-content {
+    font-weight: 500;
+    color: #464646;
+  }
 }
 
 .mat-tab-label-content > i {

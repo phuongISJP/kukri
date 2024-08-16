@@ -164,6 +164,6 @@ describe( 'AffiliateLinkComponent Test', () => {
         expect( underTest.isShowSubIds ).toBe( true );
         expect( underTest.urlsShowing ).toEqual( expectedUrlsShowing );
         expect( underTest.resultUrl ).toBe( expectedResultUrl );
-        expect( mockLocalStorageService.setItem ).not.toHaveBeenCalled();
-    } );
-} );
+        expect(mockLocalStorageService.setItem).not.toHaveBeenCalled();
+    });
+});
