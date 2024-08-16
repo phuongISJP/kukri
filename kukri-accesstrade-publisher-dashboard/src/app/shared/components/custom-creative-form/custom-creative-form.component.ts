@@ -1,13 +1,31 @@
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import { AcceptedUrl, AcceptedUrls, AdditionalSubId,
-    CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition,
-    Item, ItemGroup, SubId, SubIdGroup } from '../../models';
-import { ADDITIONAL_SUB_ID, commaSeparator, defaultAcceptedLandingUrlsPattern, defaultPeriodForMonthlyReport,
-    INPUT_MAX_URL, MAX_SUB_IDS_MESSAGE, MAX_URL_LENGTH_ERROR_MESSAGE, siteOptSubIdLimit,
-    siteSubIdLimit, TAB_VALUE, } from '../../constants';
-import {CreativeService, GoogleChartsService, MomentService, SiteService} from '../../services';
-import {OriginalCreativeDetails} from '../../models/campaigns/creatives/original-creative-details.model';
-import {CampaignAcceptLinkRule} from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
+import {
+    AcceptedUrl,
+    AcceptedUrls,
+    AdditionalSubId,
+    CustomCreative,
+    CustomCreativeData,
+    CustomCreativeLinksSearchCondition,
+    Item,
+    ItemGroup,
+    SubId,
+    SubIdGroup
+} from '../../models';
+import {
+    ADDITIONAL_SUB_ID,
+    commaSeparator,
+    defaultAcceptedLandingUrlsPattern,
+    defaultPeriodForMonthlyReport,
+    INPUT_MAX_URL,
+    MAX_SUB_IDS_MESSAGE,
+    MAX_URL_LENGTH_ERROR_MESSAGE,
+    siteOptSubIdLimit,
+    siteSubIdLimit,
+    TAB_VALUE,
+} from '../../constants';
+import { CreativeService, GoogleChartsService, MomentService, SiteService } from '../../services';
+import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
+import { CampaignAcceptLinkRule } from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
 import {
     IMAGE_URL_NOT_ACCEPTED_FORMATS,
     LANDING_AND_IMAGE_URL,
@@ -18,7 +36,7 @@ import {
     URL_NOT_ACCEPTED_FORMATS,
     VALUE_IS_REQUIRED
 } from '../../constants/custom-creative/custom-creative';
-import {Subscription} from 'rxjs/Subscription';
+import { Subscription } from 'rxjs/Subscription';
 import * as moment from 'moment';
 import { NgForm } from '@angular/forms';
 
@@ -44,7 +62,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     isTargetSubIdTabValid = true;
     isOptSubIdTabValid = true;
     isCustomSubIdTabValid = true;
-    isVisibleAcceptedUrlFormat = false;
     subIdTabSelected = 0;
     subIds: SubId[] = [];
     defaultSubIds: SubId[] = [];
@@ -76,7 +93,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     maxLengthErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
     characterErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
     maximumUrlsErrorMessage: string = MAX_URL_LENGTH_ERROR_MESSAGE;
-    isDomainRule: boolean;
     isLoading = false;
     customCreativeSubscription: Subscription;
     conditions: CustomCreativeLinksSearchCondition;
@@ -557,7 +573,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
         document.body.classList.remove('no-scroll');
     }
 
-    private clearAllSubIds() {
+   clearAllSubIds() {
         [...Array( TOTAL_SUB_ID_TABS ).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
         if (this.customSubIdValue && this.customSubIdValue.nativeElement) { this.customSubIdValue.nativeElement.value = ''; }
         if (this.customSubIdName && this.customSubIdName.nativeElement) { this.customSubIdName.nativeElement.value = ''; }

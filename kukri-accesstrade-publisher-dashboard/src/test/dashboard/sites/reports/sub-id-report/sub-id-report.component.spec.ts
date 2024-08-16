@@ -117,19 +117,19 @@ describe('Test SubIdReportComponent: ', () => {
         });
     });
 
-    beforeEach(inject([CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, TranslateService],
-        (creativeService: CreativeService,
-            siteService: SiteService,
-            campaignService: CampaignService,
-            dateRangePickerService: DateRangePickerService,
-            momentService: MomentService,
-            googleChartsService: GoogleChartsService,
-            reportService: ReportService,
-            localizationService: LocalizationService,
-            fileService: FileService,
-            countryService: CountryService,
-            publisherAccountService: PublisherAccountService,
-            translateService: TranslateService
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, TranslateService],
+        ( creativeService: CreativeService,
+          siteService: SiteService,
+          campaignService: CampaignService,
+          dateRangePickerService: DateRangePickerService,
+          momentService: MomentService,
+          googleChartsService: GoogleChartsService,
+          reportService: ReportService,
+          localizationService: LocalizationService,
+          fileService: FileService,
+          countryService: CountryService,
+          publisherAccountService: PublisherAccountService,
+          translate: TranslateService
         ) => {
             underTest = new SubIdReportComponent(
                 dateRangePickerService,
@@ -137,15 +137,15 @@ describe('Test SubIdReportComponent: ', () => {
                 siteService,
                 campaignService,
                 creativeService,
-                translateService,
+                translate,
                 googleChartsService,
                 reportService,
                 localizationService,
                 fileService,
                 countryService,
-                publisherAccountService
+                publisherAccountService,
             );
-        }));
+        } ) );
 
     it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
         // given

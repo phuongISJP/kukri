@@ -25,6 +25,7 @@ import {
     SiteService,
     UserCurrencies
 } from '../../shared';
+import { NoticeType } from '../../shared/models/at-notice/at-nottice.model';
 
 /**
  *    This class represents the lazy loaded HomeComponent.
@@ -36,6 +37,18 @@ import {
 })
 
 export class AccountSettingsComponent implements OnInit {
+    constructor(
+        protected translate: TranslateService,
+        public router: Router,
+        protected activatedRoute: ActivatedRoute,
+        protected bankAccountService: BankAccountService,
+        protected siteService: SiteService,
+        protected countryService: CountryService,
+        protected paymentService: PaymentsService,
+        private pagesService: PagesService,
+    ) {
+        this.pagesService.pageTitle.next('Account Settings');
+    }
     availablePayment = 0;
     paymentMinimumAmount = 0;
     percent = 0;
@@ -52,18 +65,8 @@ export class AccountSettingsComponent implements OnInit {
     protected readonly window = window;
     protected readonly AccountTabPath = AccountTabPath;
     protected readonly deviceBreakPoints = deviceBreakPoints;
-    constructor(
-        protected translate: TranslateService,
-        public router: Router,
-        protected activatedRoute: ActivatedRoute,
-        protected bankAccountService: BankAccountService,
-        protected siteService: SiteService,
-        protected countryService: CountryService,
-        protected paymentService: PaymentsService,
-        private pagesService: PagesService,
-    ) {
-        this.pagesService.pageTitle.next('Account Settings');
-    }
+
+    protected readonly NoticeType = NoticeType;
 
     ngOnInit() {
         this.getMinimumPaymentDetails();

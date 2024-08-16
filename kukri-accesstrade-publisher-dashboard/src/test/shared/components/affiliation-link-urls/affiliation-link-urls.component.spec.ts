@@ -1,5 +1,5 @@
 import {
-    AffiliationLinkUrlsComponent,
+    AffiliationLinkUrlsComponent, AlertsService, LocalizationService,
     QuickLink,
     SiteService,
     SubId,
@@ -39,6 +39,8 @@ describe( 'AffiliationLinkUrlsComponent Test', () => {
     const mockSiteService: MockSiteService = new MockSiteService();
     const siteId = 100;
     const mockRouter = new MockRouter();
+    const mockAlertsService = jasmine.createSpyObj( 'AlertsService', [ 'showSuccess', 'showError' ] );
+    const mockLocalizationService = jasmine.createSpyObj( 'LocalizationService', [ 'localize' ] );
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -46,15 +48,17 @@ describe( 'AffiliationLinkUrlsComponent Test', () => {
                 { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: Router, useValue: mockRouter},
+                { provide: AlertsService, useValue: mockAlertsService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
             ]
         } );
     } );
 
-    beforeEach( inject( [NgNavigatorShareService, SiteService, Router],
+    beforeEach( inject( [NgNavigatorShareService, SiteService, Router, AlertsService, LocalizationService],
         ( ngNavigatorShareService: NgNavigatorShareService,
-          siteService: SiteService, router: Router ) => {
+          siteService: SiteService, router: Router, alertsService: AlertsService, localizationService: LocalizationService ) => {
             underTest = new AffiliationLinkUrlsComponent(
-                ngNavigatorShareService, siteService, router );
+                ngNavigatorShareService, siteService, router, alertsService, localizationService );
         }) );
 
     it( 'Method ngOnInit SHOULD call correct method WHEN called', () => {

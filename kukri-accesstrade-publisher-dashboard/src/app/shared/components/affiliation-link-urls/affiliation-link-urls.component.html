@@ -10,13 +10,14 @@
                     </div>
                     <h4 class="modal-title">{{ campaignName }}</h4>
                     <div class="underline"></div>
-                    <div class="col-md-12 col-xs-12 mb10">
-                        <affiliate-notice *ngIf="subIds.length > 0 && textLinks?.length > 0"
-                                          [notice]="notice | translate"></affiliate-notice>
-                        <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
-                               messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
-                        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSuccessSwitch"
-                               messages="{{'Link copied' | translate}}"></alert>
+                    <div class="mb10">
+                        <at-notice
+                                *ngIf="subIds.length > 0 && textLinks?.length > 0"
+                                [notice]="notice"
+                                hideIcon="true"
+                                [type]="NoticeType.INFO"
+                        >
+                        </at-notice>
                     </div>
                 </div>
                 <div class="modal-body mb10 scrollbar-style">

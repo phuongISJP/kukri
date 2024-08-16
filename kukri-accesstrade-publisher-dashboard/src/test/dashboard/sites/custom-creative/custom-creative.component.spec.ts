@@ -1,4 +1,5 @@
 import {
+    AlertsService,
     CountryService,
     CreativeService,
     CustomCreative,
@@ -40,6 +41,9 @@ class MockCreativeService {
 }
 
 class MockLocalizationService {
+    localize( key: string ): string {
+        return '';
+    }
 }
 
 class MockLocalStorageService {
@@ -92,6 +96,12 @@ class MockPagesService {
     pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
 }
 
+class MockAlertsService {
+    showSuccess( message: string ) {
+
+    }
+}
+
 describe( 'CustomCreativeComponent Test', () => {
     let underTest: CustomCreativeComponent;
     const mockSiteService = new MockSiteService();
@@ -104,6 +114,7 @@ describe( 'CustomCreativeComponent Test', () => {
     const mockRouter = new MockRouter();
     const mockActiveRoute = new MockActivatedRoute();
     const mockPagesService = new MockPagesService();
+    const mockAlertsService = new MockAlertsService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -117,6 +128,7 @@ describe( 'CustomCreativeComponent Test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActiveRoute },
                 { provide: PagesService, useValue: mockPagesService },
+                { provide: AlertsService, useValue: mockAlertsService }
             ]
         } );
     } );
@@ -129,7 +141,8 @@ describe( 'CustomCreativeComponent Test', () => {
             CountryService,
             Router,
             ActivatedRoute,
-            PagesService],
+            PagesService,
+            AlertsService],
         (
             siteService: SiteService,
             creativeService: CreativeService,
@@ -139,7 +152,8 @@ describe( 'CustomCreativeComponent Test', () => {
             countryService: CountryService,
             router: Router,
             activeRoute: ActivatedRoute,
-            pagesService: PagesService
+            pagesService: PagesService,
+            alertsService: AlertsService
         ) => {
             underTest = new CustomCreativeComponent(
                 siteService,
@@ -150,7 +164,9 @@ describe( 'CustomCreativeComponent Test', () => {
                 countryService,
                 router,
                 activeRoute,
-                pagesService );
+                pagesService,
+                alertsService
+                );
             mockPagesService.pageTitle.next( 'Custom Creative' );
         } ) );
 
@@ -225,6 +241,8 @@ describe( 'CustomCreativeComponent Test', () => {
         spyOn( mockLocalStorageService, 'setItem' ).and.stub();
         spyOn( mockCreativeService, 'generateCustomCreatives' ).and.returnValue( of( event ) );
         spyOn( mockRouter, 'navigate').and.stub();
+        spyOn( mockAlertsService, 'showSuccess' ).and.stub();
+        spyOn( mockLocalizationService, 'localize' ).and.stub();
 
         // when
         underTest.generate( mockData );
@@ -234,6 +252,8 @@ describe( 'CustomCreativeComponent Test', () => {
         expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( 'creativeIds', JSON.stringify( underTest.lastedCreativeIds ) );
         expect( underTest.refreshCustomCreatives ).toHaveBeenCalledWith( underTest.campaignId );
         expect( mockRouter.navigate).not.toHaveBeenCalled();
+        expect( mockAlertsService.showSuccess ).toHaveBeenCalled();
+        expect( mockLocalizationService.localize ).toHaveBeenCalled();
     } );
 
     it( 'Method initConditions SHOULD work correctly WHEN called', () => {
