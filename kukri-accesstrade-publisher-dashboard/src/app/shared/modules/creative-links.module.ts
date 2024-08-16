@@ -12,6 +12,7 @@ import { TutorialOverlayModule } from "./tutorial-overlay.module";
 import { TutorialTooltipModule } from "./tutorial-tooltip.module";
 import { CreativeLinksComponent } from "../components/creative-links/creative-links.component";
 import { AffiliationLinkUrlsModule } from "./affiliation-link-urls.module";
+import { AtNoticeModule } from "./at-notice.module";
 
 @NgModule( {
     imports: [
@@ -30,6 +31,7 @@ import { AffiliationLinkUrlsModule } from "./affiliation-link-urls.module";
         TutorialOverlayModule,
         TutorialTooltipModule,
         AffiliationLinkUrlsModule,
+        AtNoticeModule,
     ],
     declarations: [ CreativeLinksComponent ],
     exports: [ CreativeLinksComponent ]

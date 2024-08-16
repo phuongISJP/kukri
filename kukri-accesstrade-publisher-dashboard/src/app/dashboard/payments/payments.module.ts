@@ -14,6 +14,7 @@ import {ProcessStageComponent} from './process-stage-details/process-stage-detai
 import {ProcessStageDetailsModule} from './process-stage-details/process-stage-details.module';
 import {DirectivesModule} from '../../shared/modules/directives.module';
 import {NgxLoadingModule} from "ngx-loading";
+import { AtNoticeModule } from '../../shared/modules/at-notice.module';
 
 @NgModule( {
     imports: [
@@ -27,6 +28,7 @@ import {NgxLoadingModule} from "ngx-loading";
         DirectivesModule,
         NgxLoadingModule,
         YourLifetimeRewardModule,
+        AtNoticeModule,
     ],
     declarations: [PaymentsComponent],
     entryComponents: [

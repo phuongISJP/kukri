@@ -19,8 +19,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DatePipe } from '@angular/common';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
-import { ActivatedRoute, Params, Router } from "@angular/router";
-import { query } from "@angular/animations";
+import { Router } from '@angular/router';
 
 class MockCreativeService {
     currentPageCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
@@ -308,23 +307,23 @@ describe( 'YourCustomListComponent Test', () => {
 
     it( 'Method onChange SHOULD work correctly data WHEN called ', () => {
         // given
-        const dropDownValue = { target: { value: '10' } };
+        const limit = 10;
         spyOn(underTest, 'resetIndex').and.stub();
         spyOn(underTest, 'localizePaginationMessage').and.stub();
         spyOn(underTest, 'refreshCustomCreatives').and.stub();
         underTest.campaignId = 1;
-        underTest.conditions = { page: 1, limit: 5 };
+        underTest.conditions = { page: 1, limit };
         underTest.updatePaginationDetails = jasmine.createSpy('updatePaginationDetails');
 
         // when
-        underTest.onChange( dropDownValue );
+        underTest.onChange(limit );
 
         // then
         expect(underTest.resetIndex).toHaveBeenCalled();
-        expect(underTest.conditions.limit).toBe(10);
-        expect(underTest.updatePaginationDetails).toHaveBeenCalledWith(10);
+        expect(underTest.conditions.limit).toBe(limit);
+        expect(underTest.updatePaginationDetails).toHaveBeenCalledWith(limit);
         expect(underTest.localizePaginationMessage).toHaveBeenCalled();
-        expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId, 10);
+        expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId, limit);
     } );
 
     it( 'Method search SHOULD work correctly data WHEN keyword is empty or null ', () => {
@@ -401,7 +400,7 @@ describe( 'YourCustomListComponent Test', () => {
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
         expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockFromDate', mockZoneId );
         expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( mockTodate, mockZoneId );
-        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 15, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) );
+        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 10, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) );
     } );
 
     it( 'Method showHideSearchCondition SHOULD emits a event with correct data WHEN called', () => {

@@ -10,6 +10,7 @@ import {
     LocalStorageService
 } from '../../shared';
 import {env} from 'src/environments/environment';
+import { NoticeType } from "../../shared/models/at-notice/at-nottice.model";
 
 @Component({
     templateUrl: 'forgot-password.component.html'
@@ -75,4 +76,5 @@ export class ForgotPasswordComponent {
 
     protected readonly env = env;
     protected readonly countryCodes = countryCodes;
+    protected readonly NoticeType = NoticeType;
 }

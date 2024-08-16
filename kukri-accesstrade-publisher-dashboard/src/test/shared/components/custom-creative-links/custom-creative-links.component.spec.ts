@@ -1,23 +1,22 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import {
+    AlertsService,
     CampaignService,
     CountryService,
     CreativeService,
-    CustomCreative, CustomCreativeData,
+    CustomCreative,
+    CustomCreativeData,
     CustomCreativeLinksComponent,
     CustomCreativeLinksSearchCondition,
     GoogleChartsService,
     LocalizationService,
     LocalStorageService,
     MomentService,
-    SiteService,
-    SubIdGroup
+    SiteService
 } from '../../../../app';
 import { Assert } from '../../../assert';
-import { DatePipe } from '@angular/common';
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, Router } from '@angular/router';
 
 class MockCreativeService {
     currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>(null);
@@ -58,10 +57,6 @@ class MockSiteService {
     getCurrentSiteId(): number {
         return 0;
     }
-
-    listSubIds( siteId: number ): Observable<SubIdGroup> {
-        return null;
-    }
 }
 
 class MockGoogleChartsService {
@@ -71,16 +66,7 @@ class MockGoogleChartsService {
 }
 
 class MockLocalizationService {
-    localizeWithParameters( localizationString: string, parameters = {} ): Observable<string> {
-        return null;
-    }
-}
-
-class MockTranslateService {
-}
-
-class MockDatePipe {
-    transform( value: any, format?: string, timezone?: string, locale?: string ): string {
+    localize( localizationString: string ): Observable<string> {
         return null;
     }
 }
@@ -110,35 +96,38 @@ class MockActivatedRoute {
     queryParams: Observable<any> = Observable.of( {} );
 }
 
+class MockAlertsService {
+    showSuccess( message: string ): void {
+    }
+}
+
 describe( 'CustomCreativeLinksComponent Test', () => {
     let underTest: CustomCreativeLinksComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
     const mockGoogleChartsService = new MockGoogleChartsService();
-    const mockLocalizationService = new MockLocalizationService();
-    const mockTranslateService = new MockTranslateService();
-    const mockDatePipe = new MockDatePipe();
     const mockMomentService = new MockMomentService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCountryService = new MockCountryService();
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
+    const mockAlertsService = new MockAlertsService();
+    const mockLocalizationService = new MockLocalizationService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
-                { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: TranslateService, useValue: mockTranslateService },
-                { provide: DatePipe, useValue: mockDatePipe },
                 { provide: CampaignService, useValue: mockCreativeService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: AlertsService, useValue: mockAlertsService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
             ]
         } );
     } );
@@ -148,33 +137,36 @@ describe( 'CustomCreativeLinksComponent Test', () => {
                 CreativeService,
                 GoogleChartsService,
                 SiteService,
-                TranslateService,
                 MomentService,
                 CountryService,
                 LocalStorageService,
                 Router,
-                ActivatedRoute
+                ActivatedRoute,
+                AlertsService,
+                LocalizationService
             ],
-            ( creativeService: CreativeService,
-              googleChartsService: GoogleChartsService,
-              siteService: SiteService,
-              translate: TranslateService,
-              momentService: MomentService,
-              countryService: CountryService,
-              localStorageService: LocalStorageService,
-              router: Router,
-              activatedRoute: ActivatedRoute
+            (  creativeService: CreativeService,
+               googleChartsService: GoogleChartsService,
+               siteService: SiteService,
+               momentService: MomentService,
+               countryService: CountryService,
+               localStorageService: LocalStorageService,
+               router: Router,
+               activatedRoute: ActivatedRoute,
+               alertsService: AlertsService,
+               localizationService: LocalizationService
             ) => {
                 underTest = new CustomCreativeLinksComponent(
                     creativeService,
                     googleChartsService,
                     siteService,
-                    translate,
                     momentService,
                     countryService,
                     localStorageService,
                     router,
-                    activatedRoute
+                    activatedRoute,
+                    alertsService,
+                    localizationService
                 );
             }
         )
@@ -212,23 +204,24 @@ describe( 'CustomCreativeLinksComponent Test', () => {
         expect( underTest.isMobileView ).toBeFalsy();
     } );
 
-    it( 'Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
+    it('Method generate SHOULD update createdCustomCreative and call refreshCustomCreatives WHEN response isStatusOk is true', () => {
         // given
         const customCreative: CustomCreative = new CustomCreative();
-        spyOn( mockCreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of( {
-            isStatusOk: true,
-            data: [customCreative]
-        } ) );
-        spyOn( underTest, 'refreshCustomCreatives' ).and.stub();
+        const response = { isStatusOk: true, data: customCreative };
+        spyOn(mockCreativeService, 'generateCustomCreative').and.returnValue(Observable.of(response));
+        spyOn(underTest, 'refreshCustomCreatives').and.stub();
+        spyOn(mockLocalizationService, 'localize').and.returnValue('Creative link is generated successfully!');
+        spyOn(mockAlertsService, 'showSuccess').and.stub();
 
         // when
-        underTest.generate( customCreative );
+        underTest.generate(customCreative);
 
         // then
-        expect( underTest.customCreatives ).not.toBeNull();
-        expect( underTest.refreshCustomCreatives ).toHaveBeenCalled();
-    } );
-
+        expect(underTest.createdCustomCreative).toEqual(customCreative);
+        expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId);
+        expect(mockLocalizationService.localize).toHaveBeenCalledWith('Creative link is generated successfully!');
+        expect(mockAlertsService.showSuccess).toHaveBeenCalledWith('Creative link is generated successfully!');
+    });
 
     it( 'Method initConditions SHOULD work correctly WHEN called', () => {
         const mockZoneId = 'mockZoneId';

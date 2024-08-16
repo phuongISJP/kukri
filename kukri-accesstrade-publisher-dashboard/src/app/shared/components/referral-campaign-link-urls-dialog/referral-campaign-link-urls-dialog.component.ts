@@ -26,9 +26,9 @@ export class ReferralCampaignLinkUrlsDialogComponent {
   onCopyReferralLink(isCopied: boolean) {
     if (isCopied) {
       this.referralService.upsertReferral().subscribe(() => {
-        this.alertService.showSuccessSimple(this.localizationService.localize('Link copied'));
+        this.alertService.showSuccess(this.localizationService.localize('Link copied'));
       }, error => {
-        this.alertService.showErrorSimple(`${ this.localizationService.localize('Failed to show/copy the invitation URL') }.
+        this.alertService.showError(`${ this.localizationService.localize('Failed to show/copy the invitation URL') }.
           ${ this.localizationService.localize('Please try again.') }`);
       });
     }
