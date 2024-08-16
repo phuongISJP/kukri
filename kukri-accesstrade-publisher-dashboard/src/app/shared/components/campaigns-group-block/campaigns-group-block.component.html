@@ -10,9 +10,9 @@
     </div>
   </div>
   <div class="panel-body pt0">
-    <div class="recommended-campaigns-tabs col-md-12 col-xs-12 control-label">
+    <div class="recommended-campaigns-tabs d-flex scrollx-hide-scrollbar">
       <div *ngFor="let campaign of currentPageItems; let first = first"
-           class="col-md-2 col-xs-6 campaign-card"
+           class="col-md-2 col-sm-4 col-xs-6 campaign-card"
            [style.width]="campaignBoxWidthForMobile">
         <div class="campaign-block bg-white">
           <ng-container *ngIf="(campaign.affiliationStatus === affiliationStatus.unaffiliated) || (campaign.affiliationStatus === affiliationStatus.rejected);
