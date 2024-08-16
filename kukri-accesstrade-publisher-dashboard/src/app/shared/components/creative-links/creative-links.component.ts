@@ -13,8 +13,7 @@ import { NoticeType } from '../../models/at-notice/at-nottice.model';
 export class CreativeLinksComponent implements  OnChanges {
     @Input( 'isVisibleCreativeLinks' )
     set setIsVisibleCreativeLinks( isVisibleCreativeLinks: boolean ) {
-        this.isVisibleCreativeLinks = isVisibleCreativeLinks;
-    };
+    }
 
     constructor(
         private ngNavigatorShareService: NgNavigatorShareService,
@@ -31,7 +30,6 @@ export class CreativeLinksComponent implements  OnChanges {
     @Output() closePanel: EventEmitter<boolean> = new EventEmitter();
     copiedLink: string;
     notice = 'Sub IDs will still work even they are hidden in affiliate link URL';
-
     protected readonly NoticeType = NoticeType;
     ngOnChanges(changes: SimpleChanges) {
         if ( changes.customCreative && changes.customCreative.currentValue ) {
