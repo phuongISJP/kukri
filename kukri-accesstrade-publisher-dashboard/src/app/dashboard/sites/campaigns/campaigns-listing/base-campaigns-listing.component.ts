@@ -1,6 +1,6 @@
 import { ActivatedRoute, Params, Router, UrlTree } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
-import { HostListener, OnInit } from '@angular/core';
+import { AfterViewChecked, HostListener, OnInit } from '@angular/core';
 import {
     affiliationStatus,
     Campaign,
@@ -12,6 +12,7 @@ import {
     CampaignsSearchComponent,
     campaignTabName,
     CreativeService,
+    deviceBreakPoints,
     DeviceInfo,
     Item,
     LocalStorageService,
@@ -25,7 +26,7 @@ import {
 } from '../../../tutorial-containing-page-base';
 import { detectDeviceInfo } from '../../../../shared/assets/scripts';
 
-export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent implements OnInit {
+export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewChecked {
 
     isLoading: boolean;
     isFailed: boolean;
@@ -76,6 +77,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     campaignTabName = campaignTabName;
     deviceInfo: DeviceInfo;
     latestCampaigns: Campaign[] = [];
+    isForceLoadCampaign: boolean = true;
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
@@ -105,6 +107,16 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this.countCampaignSummary();
         });
     };
+
+    ngAfterViewChecked() {
+        if ( this.checkForceLoadCampaign() && this.isForceLoadCampaign ) {
+            this.isFetchingMoreCampaigns = true;
+            setTimeout(() => {
+                this.loadCampaigns();
+                this.isForceLoadCampaign = false;
+            }, 1000);
+        }
+    }
 
     getLatestCampaigns() {
         this.campaignService.latestCampaigns$.subscribe({
@@ -319,6 +331,10 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
                 t.id === campaign.id
             ));
         });
+    }
+
+    checkForceLoadCampaign() {
+        return  window.innerWidth > deviceBreakPoints.largePC && this.isCampaignStillAvailable();
     }
 
     private disableScrollingForBody() {

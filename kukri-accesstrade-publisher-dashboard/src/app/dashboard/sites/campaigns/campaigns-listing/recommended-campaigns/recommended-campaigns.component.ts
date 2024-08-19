@@ -1,8 +1,7 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { ViewportScroller } from '@angular/common';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import { Component, DoCheck } from '@angular/core';
+import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 import {
+    campaignDetailsPath,
     CampaignGroup,
     campaignGroupName,
     CampaignService,
@@ -10,17 +9,18 @@ import {
     campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService,
-    campaignDetailsPath,
+    SiteService
 } from '../../../../../shared';
-import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
+import { forkJoin } from 'rxjs/observable/forkJoin';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ViewportScroller } from '@angular/common';
 
 @Component( {
     selector: 'app-recommended-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
     styleUrls: ['./../campaigns-listing.component.css']
 } )
-export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent {
+export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck{
 
     campaignType: string = "unaffiliatedCampaignCount";
     readonly campaignDetailsPath: string = campaignDetailsPath;
@@ -29,7 +29,7 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
-                 protected creativeService : CreativeService,
+                 protected creativeService: CreativeService,
                  protected localStorageService: LocalStorageService,
                  protected viewportScroller: ViewportScroller ) {
         super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller );
@@ -77,7 +77,7 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
     }
 
     ngDoCheck() {
-        this.doSwitchTutorial()
+        this.doSwitchTutorial();
     }
 
     isForTutorial( groupName: string, first: boolean ) {

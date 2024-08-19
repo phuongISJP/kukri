@@ -125,13 +125,13 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     shouldShowStep4Button: boolean = false;
     buttonText = 'Try Now';
     availablePayment = 0;
-    minimumInternationalPayment: number;
-    noImagePath = 'assets/images/default-img.svg';
-    currentSiteId: number;
-    featuredCampaigns: Campaign[] = [];
-    fastestCampaigns: Campaign[] = [];
-    topCampaigns: Campaign[] = [];
-    protected readonly window = window;
+        minimumInternationalPayment: number;
+        noImagePath = 'assets/images/default-img.svg';
+        currentSiteId: number;
+        featuredCampaigns: Campaign[] = [];
+        fastestCampaigns: Campaign[] = [];
+        topCampaigns: Campaign[] = [];
+        protected readonly window = window;
     protected readonly campaignGroupName = campaignGroupName;
     isLoadingReport = false;
 
@@ -539,10 +539,17 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
 
     doStep(step: number) {
         switch (step) {
-            case this.STEP2: this.showQuickQuestionsTutorial(); break;
-            case this.STEP3: this.showApplyCampaignTutorial();  break;
-            case this.STEP4: this.showGetAffiliateLinkTutorial(); break;
-            default: break;
+            case this.STEP2:
+                this.showQuickQuestionsTutorial();
+                break;
+            case this.STEP3:
+                this.showApplyCampaignTutorial();
+                break;
+            case this.STEP4:
+                this.showGetAffiliateLinkTutorial();
+                break;
+            default:
+                break;
         }
     }
 

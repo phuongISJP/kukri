@@ -45,15 +45,21 @@ export class CreativeService {
     }
 
     listCustomCreatives( siteId: number, campaignId: number, conditions?: CustomCreativeLinksSearchCondition ): Observable<CustomCreativeData> {
-        let params = `?page=${ conditions.page }&limit=${ conditions.limit }`;
+        let params = '';
+        if ( conditions.page  && conditions.limit ) {
+            params += `?page=${ conditions.page }&limit=${ conditions.limit }`;
+        }
         if ( conditions.fromDate ) {
-            params += `&fromDate=${ conditions.fromDate }`;
+            params += params ? '&' : '?';
+            params += `fromDate=${ conditions.fromDate }`;
         }
         if ( conditions.toDate ) {
-            params += `&toDate=${ conditions.toDate }`;
+            params += params ? '&' : '?';
+            params += `toDate=${ conditions.toDate }`;
         }
         if ( conditions.keyword ) {
-            params += `&keyword=${ conditions.keyword }`;
+            params += params ? '&' : '?';
+            params += `keyword=${ conditions.keyword }`;
         }
         return this.apiService.getData( `/v1/publishers/me/sites/${ siteId }/campaigns/${ campaignId }/creatives/custom` + params );
     }

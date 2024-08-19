@@ -1942,6 +1942,7 @@ describe( 'Test TopComponent: ', () => {
         const email = 'test@gmail.com';
         const countryCode = 'ID';
         underTest.emailCountryCode = new EmailCountryCode();
+        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
         spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode) );
 

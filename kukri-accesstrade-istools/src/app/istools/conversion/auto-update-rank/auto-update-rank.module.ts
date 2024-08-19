@@ -54,7 +54,7 @@ import {PublisherIdsComponent} from "./publisher-ids/publisher-ids.component";
         PaginationGroupModule,
         MatInputModule,
         RouterModule,
-        UniqueValueValidatorModule,
+        UniqueValueValidatorModule
     ],
     entryComponents: [CreateNewSettingComponent, SettingDetailComponent, UpdateRankSettingComponent, RankHistoryComponent],
     exports: [AutoUpdateRankComponent]

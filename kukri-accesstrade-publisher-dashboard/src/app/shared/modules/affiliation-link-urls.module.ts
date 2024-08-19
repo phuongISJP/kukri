@@ -13,6 +13,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { TutorialTooltipModule } from './tutorial-tooltip.module';
 import { DirectivesModule } from './directives.module';
 import { AtNoticeModule } from "./at-notice.module";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 
 @NgModule( {
     imports: [
@@ -24,7 +25,10 @@ import { AtNoticeModule } from "./at-notice.module";
         MatTooltipModule,
         TutorialTooltipModule,
         DirectivesModule,
-        AtNoticeModule
+        AtNoticeModule,
+        MatTooltipModule,
+        FormsModule,
+        ReactiveFormsModule
     ],
     declarations: [AffiliationLinkUrlsComponent, AffiliateLinkComponent, OtherLinkComponent],
     exports: [AffiliationLinkUrlsComponent, OtherLinkComponent, AffiliateLinkComponent],

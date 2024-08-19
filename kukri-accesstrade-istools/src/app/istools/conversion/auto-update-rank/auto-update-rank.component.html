@@ -1,11 +1,11 @@
 <section id="auto-update-rank">
-    <div *ngIf="hasPermission" class="panel background mb20 table-responsive">
+    <div class="panel background mb20 table-responsive">
         <div class="panel-heading">
             <h4 class="mb5 left">{{"Auto Update Conversion Rank Settings" | translate}}</h4>
         </div>
         <div class="panel-body">
             <hr>
-            <form class="form-horizontal ng-pristine ng-valid" [formGroup]="searchForm"
+            <form *ngIf="hasPermission" class="form-horizontal ng-pristine ng-valid" [formGroup]="searchForm"
                   (ngSubmit)="handleSearch()">
                 <div class="row">
                     <label class="col-md-1 control-label">{{"Conversion Date" | translate}}</label>
@@ -94,6 +94,10 @@
                 </ul>
             </div>
         </div>
+        <div *ngIf="!hasPermission">
+            <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"
+                   [messages]="errorMessage"></alert>
+        </div>
         <div *ngIf="isEmptyData"
              class="panel-body">{{"No data is available for these criteria at the moment." | translate}}</div>
         <div class="panel-body">
@@ -172,10 +176,6 @@
                 ></app-pagination-group>
             </div>
         </div>
-    </div>
-    <div *ngIf="!hasPermission">
-        <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"
-               [messages]="noPermissionMessage"></alert>
     </div>
 </section>
 <loader [isLoaderVisible]="isLoading"></loader>

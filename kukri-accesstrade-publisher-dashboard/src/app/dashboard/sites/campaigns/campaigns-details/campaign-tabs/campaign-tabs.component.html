@@ -1,5 +1,6 @@
-<mat-tab-group *ngIf="selectedTab >= 0"
+<mat-tab-group *ngIf="selectedTab >= 0 && !isLoading"
         animationDuration="0"
+        class="mat-tab-group-wrapper"
         [(selectedIndex)]="selectedTab"
         (selectedIndexChange)="tabChanged($event)"
         dynamicHeight appScrollTab>
@@ -55,4 +56,9 @@
         </ng-container>
     </ng-container>
 </mat-tab-group>
-<loader [isLoaderVisible]="isLoading"></loader>
+<div class="creative-panel loading" *ngIf="isLoading">
+    <ngx-loading [show]="isLoading"
+                    [config]="{  fullScreenBackdrop: false }"
+    ></ngx-loading>
+</div>
+<div class="mb20"></div>

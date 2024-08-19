@@ -1,4 +1,4 @@
-import { inject, TestBed } from '@angular/core/testing';
+import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
@@ -133,6 +133,55 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.countCampaignSummary ).toHaveBeenCalled();
         expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
     });
+
+
+    it('Method ngAfterViewChecked SHOULD set isFetchingMoreCampaigns to true and call loadCampaigns after 1 second if checkForceLoadCampaign and isForceLoadCampaign are true', fakeAsync(() => {
+        // given
+        spyOn(underTest, 'checkForceLoadCampaign').and.returnValue(true);
+        underTest.isForceLoadCampaign = true;
+        spyOn(underTest, 'loadCampaigns').and.stub();
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect(underTest.isFetchingMoreCampaigns).toBeTruthy();
+        tick(1000);
+        expect(underTest.loadCampaigns).toHaveBeenCalled();
+        expect(underTest.isForceLoadCampaign).toBeFalsy();
+    }));
+
+    it('Method ngAfterViewChecked SHOULD not call loadCampaigns if checkForceLoadCampaign is false', fakeAsync(() => {
+        // given
+        spyOn(underTest, 'checkForceLoadCampaign').and.returnValue(false);
+        underTest.isForceLoadCampaign = true;
+        spyOn(underTest, 'loadCampaigns').and.stub();
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect(underTest.isFetchingMoreCampaigns).toBeFalsy();
+        tick(1000);
+        expect(underTest.loadCampaigns).not.toHaveBeenCalled();
+        expect(underTest.isForceLoadCampaign).toBeTruthy();
+    }));
+
+    it('Method ngAfterViewChecked SHOULD not call loadCampaigns if isForceLoadCampaign is false', fakeAsync(() => {
+        // given
+        spyOn(underTest, 'checkForceLoadCampaign').and.returnValue(true);
+        underTest.isForceLoadCampaign = false;
+        spyOn(underTest, 'loadCampaigns').and.stub();
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect(underTest.isFetchingMoreCampaigns).toBeFalsy();
+        tick(1000);
+        expect(underTest.loadCampaigns).not.toHaveBeenCalled();
+        expect(underTest.isForceLoadCampaign).toBeFalsy();
+    }));
 
     it('Method getLatestCampaign SHOULD set correct latest campaigns list WHEN called', () => {
         // given
@@ -519,4 +568,40 @@ describe('BaseCampaignsListingComponent', () => {
         expect( actual.length ).toEqual(1);
         expect( actual).toEqual([campaign]);
     });
+
+    it( 'Method checkForceLoadCampaign SHOULD return true WHEN window.innerWidth is greater than 1920 and campaigns are still available', () => {
+        // given
+        spyOnProperty( window, 'innerWidth', 'get' ).and.returnValue( 1921 );
+        spyOn( underTest, 'isCampaignStillAvailable' ).and.returnValue( true );
+
+        // when
+        const result = underTest.checkForceLoadCampaign();
+
+        // then
+        expect( result ).toBeTruthy();
+    } );
+
+    it('Method checkForceLoadCampaign SHOULD return false WHEN window.innerWidth is less than 1920 and campaigns are still available', () => {
+        // given
+        spyOnProperty(window, 'innerWidth').and.returnValue(1000);
+        spyOn(underTest, 'isCampaignStillAvailable').and.returnValue(true);
+
+        // when
+        const result = underTest.checkForceLoadCampaign();
+
+        // then
+        expect(result).toBeFalsy();
+    });
+
+    it( 'Method checkForceLoadCampaign SHOULD return false WHEN campaigns are not available', () => {
+        // given
+        spyOnProperty(window, 'innerWidth').and.returnValue(1000);
+        spyOn(underTest, 'isCampaignStillAvailable').and.returnValue(true);
+
+        // when
+        const result = underTest.checkForceLoadCampaign();
+
+        // then
+        expect( result ).toBeFalsy();
+    } );
 });

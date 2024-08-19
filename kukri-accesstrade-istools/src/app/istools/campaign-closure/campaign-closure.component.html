@@ -5,7 +5,7 @@
     </div>
     <div class="panel-body">
       <hr>
-      <form role="form" class="form-horizontal ng-pristine ng-valid">
+      <form *ngIf="hasPermission" role="form" class="form-horizontal ng-pristine ng-valid">
         <div class="row">
           <div class="form-group control-label"
             *ngIf="isCountrySelectionEnabled">
@@ -113,18 +113,23 @@
           </div>
         </div>
       </form>
+        <div *ngIf="!hasPermission">
+            <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="errorMessage"></alert>
+        </div>
     </div>
     <div class="panel-body">
       <ng-container *ngIf="isSearched">
-        <div class="row" *ngIf="currencyCode">
+        <div class="row">
           <div class="col-md-2 col-sm-6">
             <div
               class="panel panel-default mb20 mini-box panel-hovered fix-box">
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-info text-bold">{{campaignClosureSummary.totalCampaigns}}</h4>
-                    <h5 class="text-light mb0">{{"Campaigns" | translate}}</h5>
+                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                          <h4 class="mt0 text-info text-bold">{{campaignClosureSummary.totalCampaigns}}</h4>
+                      </ng-container>
+                      <h5 class="text-light mb0">{{"Campaigns" | translate}}</h5>
                   </div>
                 </div>
               </div>
@@ -136,9 +141,11 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-danger text-bold">
-                      {{campaignClosureSummary.totalCommission | number: summaryReportDecimalFormat | currency: currencyCode}}
-                    </h4>
+                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                          <h4 class="mt0 text-danger text-bold">
+                              {{campaignClosureSummary.totalCommission | number: summaryReportDecimalFormat | currency: currencyCode}}
+                          </h4>
+                      </ng-container>
                     <h5 class="text-light mb0">{{"Approved Total Commission" | translate}}</h5>
                   </div>
                 </div>
@@ -151,7 +158,9 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.atCommission | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                          <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.atCommission | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                      </ng-container>
                     <h5 class="text-light mb0">{{"Approved AT Commission" | translate}}</h5>
                   </div>
                 </div>
@@ -164,7 +173,9 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.publisherReward | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                          <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.publisherReward | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                      </ng-container>
                     <h5 class="text-light mb0">{{"Approved Publisher Reward" | translate}}</h5>
                   </div>
                 </div>
@@ -177,7 +188,9 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-success text-bold">{{campaignClosureSummary.conversions}}</h4>
+                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                          <h4 class="mt0 text-success text-bold">{{campaignClosureSummary.conversions}}</h4>
+                      </ng-container>
                     <h5 class="text-light mb0">{{"Approved Conversions" | translate}}</h5>
                   </div>
                 </div>
@@ -190,7 +203,9 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-success text-bold">{{campaignClosureSummary.transactionItems}}</h4>
+                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                          <h4 class="mt0 text-success text-bold">{{campaignClosureSummary.transactionItems}}</h4>
+                      </ng-container>
                     <h5 class="text-light mb0">{{"Approved Transaction Items" | translate}}</h5>
                   </div>
                 </div>
@@ -335,3 +350,11 @@
 <at-popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()"
   [isVisible]="isShowEmailUpdatePopup"></at-popup>
   <loader [isLoaderVisible]="isLoading || isCampaignClosureSummaryLoading"></loader>
+<ng-template #noDataMessage>
+    <div *ngIf="!isCampaignClosureSummaryLoading">
+        No data available
+        <span class="at-tooltip" atTooltip="The data could not be displayed because huge data or the server is busy" tooltipPlacement="up">
+            <i class="question-mark"></i>
+        </span>
+    </div>
+</ng-template>

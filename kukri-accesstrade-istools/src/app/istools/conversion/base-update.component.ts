@@ -159,6 +159,21 @@ export class BaseUpdateComponent {
         });
     }
 
+    hasAccess(permissionName: string, errorMessage: string) {
+        this.permissionService.hasPermission(permissionName).subscribe(
+            res => {
+                if (res) {
+                    this.hasPermission = true;
+                } else {
+                    this.errorMessage = errorMessage;
+                }
+            },
+            error => {
+                this.errorMessage = error.error.errorMessage;
+            }
+        );
+    }
+
     setLastDayOfClosedMonth(): void {
         this.monthlyClosureService.getClosedMonths().subscribe(
             (closedMonth: ClosureTargetMonth[]) => {

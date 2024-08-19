@@ -412,6 +412,10 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         }
     }
 
+    closeMenu() {
+        this.isNavigationExpanded = false;
+    }
+
     accountMenuOpen(event: boolean) {
         this.isAccountMenuExpanded = event;
         document.body.classList.toggle('overflow-hidden', this.isAccountMenuExpanded);

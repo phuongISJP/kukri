@@ -5,7 +5,7 @@
         </div>
         <div class="panel-body">
             <hr>
-            <form role="form" class="form-horizontal ng-pristine ng-valid">
+            <form *ngIf="hasPermission" role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="row file-upload-group">
                     <div class="form-group">
                         <label class="col-lg-1 col-sm-2 control-label title">Conversion CSV File</label>
@@ -25,6 +25,9 @@
                     </div>
                 </div>
             </form>
+            <div *ngIf="!hasPermission">
+                <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="errorMessage"></alert>
+            </div>
         </div>
     </div>
 </div>

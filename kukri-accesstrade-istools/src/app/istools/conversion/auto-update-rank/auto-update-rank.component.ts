@@ -18,7 +18,8 @@ import {
     calculationType,
     AutoUpdateConversionRankSettingDetails,
     ResponseStatusCodes,
-    AutoUpdateRankService, ConversionRankHistories, maxThreeMonthsPeriod, Permissions
+    AutoUpdateRankService, ConversionRankHistories, maxThreeMonthsPeriod, Permissions,
+    conversionPermissions
 } from '../../../shared';
 import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {BaseUpdateComponent} from '../base-update.component';
@@ -51,6 +52,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     isEmptyData = false;
     changedStatusItem: ConversionRank;
     isShowCalculateConfirmPopup = false;
+    hasPermission = false;
     hasViewPermission = false;
     hasCalculatePermission = false;
     hasCreatePermission = false;
@@ -83,7 +85,6 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
 
     ngOnInit(): void {
         this.init();
-        this.hasPermission = true;
         this.initForm();
         this.initConditions();
         this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate, maxThreeMonthsPeriod);
@@ -101,6 +102,15 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
             }
         });
         this.setPermissions();
+        this.getHasPermission();
+    }
+
+    getHasPermission() {
+        if (!this.hasViewPermission && !this.hasCreatePermission && !this.hasCalculatePermission) {
+            this.errorMessage = conversionPermissions.noPermissions;
+            return;
+        }
+        this.hasPermission = true;
     }
 
     initConditions(): void {

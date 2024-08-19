@@ -1,6 +1,5 @@
 import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import { LocalStorageService } from '../../../services';
-import { HIDE_SUB_ID, SHOW_SUB_ID } from '../../../constants/custom-creative/custom-creative';
 import { SubId } from '../../../models';
 import { localStorageName } from '../../../constants';
 

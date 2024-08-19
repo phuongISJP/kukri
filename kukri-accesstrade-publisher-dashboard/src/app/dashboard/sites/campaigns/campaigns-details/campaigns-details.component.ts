@@ -19,7 +19,7 @@ import { env } from '../../../../../environments/environment';
 import {
     affiliationStatus,
     AlertsService,
-    Campaign,
+    Campaign, campaignDetailsPath,
     CampaignSearchCondition,
     CampaignService,
     campaignStatus,
@@ -117,6 +117,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     readonly linkBlockPaddingMobile = 0.7;
     readonly mobileWidth = 480;
 
+    protected readonly campaignDetailsPath = campaignDetailsPath;
+
     isMobile = false;
     private isMobileSubscription: Subscription;
 
@@ -176,8 +178,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                         if (campaign.affiliationStatus === affiliationStatus.approved && !this.isReferralCampaign) {
                             this.isLoading = true;
                             this.creativeService.listCreativeAvailabilities(currentSiteId, this.campaign.id)
-                                .subscribe((campaign: Campaign) => {
-                                    this.isQuickLinkAvailable = campaign.quickLinkAvailable;
+                                .subscribe((item: Campaign) => {
+                                    this.isQuickLinkAvailable = item.quickLinkAvailable;
                                     if (this.isQuickLinkAvailable) {
                                         this.creativeService.getQuickLink(currentSiteId, this.campaignId)
                                             .subscribe((quickLink: QuickLink) => {
@@ -408,6 +410,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
         if (this.isTutorialActivated() && this.getCurrentStep() === this.tutorialStep[this.tutorialStep.tapGetAffiliationLinkEnd]) {
             this.tutorialAffiliatedDonePopupConfiguration.title = 'Confirmation';
             this.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName = 'Yes';
+            this.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonClass = 'completed-copy-link';
             this.tutorialAffiliatedDonePopupConfiguration.messages = [];
             this.tutorialAffiliatedDonePopupConfiguration.messages[0] = 'You got the affiliate link to promote the campaign on your website.';
             this.tutorialAffiliatedDonePopupConfiguration.messages[1] = 'Please add it to your site and lead site visitors to click and purchase on merchant site.';
