@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges
 import { LocalStorageService } from '../../../services';
 import { SubId } from '../../../models';
 import { localStorageName } from '../../../constants';
+import { SHOW_SUB_ID } from 'src/app/shared/constants/custom-creative/custom-creative';
 
 @Component( {
     selector: 'at-affiliate-link',

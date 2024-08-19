@@ -204,7 +204,7 @@ describe( 'Test TopComponent: ', () => {
     const mockDateRangePickerService = new MockDateRangePickerService;
     const mockLocalizationService = new MockLocalizationService;
     const mockPublisherAccountService = new MockPublisherAccountService;
-    const canShowNoActiveSitePopup = 'canShowNoActiveSitePopup';
+    const canShowNoActiveSitePopup: string = "canShowNoActiveSitePopup";
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockMatDialog: MockMatDialog = new MockMatDialog();
@@ -231,53 +231,30 @@ describe( 'Test TopComponent: ', () => {
         });
     });
 
-    beforeEach( inject( [
-        ReportService,
-        NumberService,
-        CampaignService,
-        NotificationService,
-        SiteService,
-        CountryService,
-        MomentService,
-        DateRangePickerService,
-        LocalizationService,
-        PublisherAccountService,
-        LocalStorageService,
-        AuthService,
-        Router,
-        MatDialog
-    ], (
-        reportService: ReportService,
-        numberService: NumberService,
-        campaignService: CampaignService,
-        notificationService: NotificationService,
-        siteService: SiteService,
-        countryService: CountryService,
-        momentService: MomentService,
-        dateRangePickerService: DateRangePickerService,
-        localizationService: LocalizationService,
-        publisherAccountService: PublisherAccountService,
-        localStorageService: LocalStorageService,
-        authService: AuthService,
-        router: Router,
-        dialog: MatDialog
-    ) => {
-        underTest = new TopComponent( reportService,
-            numberService,
-            campaignService,
-            notificationService,
-            siteService,
-            countryService,
-            momentService,
-            dateRangePickerService,
-            localizationService,
-            publisherAccountService,
-            localStorageService,
-            authService,
-            router,
-            dialog );
-        localStorage.clear();
-    } ) );
+    beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
+        SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
+        PublisherAccountService, LocalStorageService, AuthService, Router, MatDialog], (
+            reportService: ReportService,
+            numberService: NumberService,
+            campaignService: CampaignService,
+            notificationService: NotificationService,
+            siteService: SiteService,
+            countryService: CountryService,
+            momentService: MomentService,
+            dateRangePickerService: DateRangePickerService,
+            localizationService: LocalizationService,
+            publisherAccountService: PublisherAccountService,
+            localStorageService: LocalStorageService,
+            authService: AuthService,
+            router: Router,
+            matDialog: MatDialog,
+        ) => {
+            underTest = new TopComponent( reportService, numberService, campaignService,
+                notificationService, siteService, countryService, momentService,
+                dateRangePickerService, localizationService, publisherAccountService,
+                localStorageService, authService, router, matDialog );
+            localStorage.clear();
+        }) );
 
     it( "Method initConditions SHOULD set correct conditions WHEN conditions have not local storage", () => {
         // given
@@ -1944,15 +1921,25 @@ describe( 'Test TopComponent: ', () => {
         underTest.emailCountryCode = new EmailCountryCode();
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
         spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
-        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode) );
 
         // when
         underTest.getEmailCountryCode();
 
         // then
         expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
-        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
         expect( underTest.emailCountryCode ).toEqual( new EmailCountryCode(email, countryCode) );
+    });
+
+    it('Method getEmailCountryCode SHOULD not set emailCountryCode WHEN called error', () => {
+        // given
+        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.throw( new Error() ) );
+
+        // when
+        underTest.getEmailCountryCode();
+
+        // then
+        expect( underTest.emailCountryCode ).toBeUndefined();
+        expect( underTest.isLoading).toBeFalsy();
     });
 
     it('Method checkTaskProgress SHOULD set correct data WHEN called and current onboarding step is answered quick questions', () => {

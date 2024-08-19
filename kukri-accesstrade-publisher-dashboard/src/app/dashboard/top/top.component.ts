@@ -511,7 +511,11 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
         forkJoin([this.countryService.getPublisherCountryCode(), this.publisherAccountService.getEmail()]).subscribe({
             next: ([countryCode, email]) => {
                 this.emailCountryCode = new EmailCountryCode(email, countryCode);
-            }
+                this.isFailed = false;
+            },
+            error: () => {
+                this.isFailed = true;
+            },
         });
     }
 
