@@ -9,6 +9,8 @@ import {
 import { ItemGroup } from '../../../shared/models';
 import { BaseQuickQuestionsComponent } from "../base-quick-questions.component";
 import { PublisherAccountService, SiteService } from "../../../shared/services";
+import { AppState } from '../../../store/app.state';
+import { Store } from '@ngrx/store';
 
 @Component( {
     templateUrl: 'third-question.component.html'
@@ -19,9 +21,9 @@ export class ThirdQuestionComponent extends BaseQuickQuestionsComponent {
     trafficGroups: ItemGroup[] = traffics;
     hasTrafficChildren: boolean = hasTrafficChildren;
 
-    constructor( protected publisherAccountService: PublisherAccountService,
-            protected router: Router, protected siteService: SiteService ) {
-        super( publisherAccountService, router, siteService );
+    constructor(
+            protected router: Router, protected siteService: SiteService, protected store: Store<AppState> ) {
+        super( router, siteService, store );
     }
 
     ngOnInit() {

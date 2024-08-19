@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
+    AccountChecking,
     AccountSettingsTabs,
     AccountTabName,
     AccountTabPath,
     BANK_ACCOUNT_TAB_INDEX,
-    BankAccountService,
     CHANGE_PASSWORD_TAB_INDEX,
     CountryService,
     deviceBreakPoints,
@@ -25,6 +25,9 @@ import {
     SiteService,
     UserCurrencies
 } from '../../shared';
+import { AppState } from '../../store/app.state';
+import { Store } from '@ngrx/store';
+import { selectAccountSettingChecking } from '../../store/selectors/account.selectors';
 import { NoticeType } from '../../shared/models/at-notice/at-nottice.model';
 
 /**
@@ -41,11 +44,11 @@ export class AccountSettingsComponent implements OnInit {
         protected translate: TranslateService,
         public router: Router,
         protected activatedRoute: ActivatedRoute,
-        protected bankAccountService: BankAccountService,
         protected siteService: SiteService,
         protected countryService: CountryService,
         protected paymentService: PaymentsService,
         private pagesService: PagesService,
+        private store: Store<AppState>
     ) {
         this.pagesService.pageTitle.next('Account Settings');
     }
@@ -65,7 +68,6 @@ export class AccountSettingsComponent implements OnInit {
     protected readonly window = window;
     protected readonly AccountTabPath = AccountTabPath;
     protected readonly deviceBreakPoints = deviceBreakPoints;
-
     protected readonly NoticeType = NoticeType;
 
     ngOnInit() {
@@ -80,9 +82,9 @@ export class AccountSettingsComponent implements OnInit {
             },
         });
 
-        this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
-            this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired = isRequired;
-        });
+        this.store.select( selectAccountSettingChecking ).subscribe( ( response: AccountChecking ) => {
+            this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired = !response.isBankAccountValid;
+        } );
 
         this.activatedRoute.url.subscribe((val) => {
             this.setCurrentTab(window.location.href);

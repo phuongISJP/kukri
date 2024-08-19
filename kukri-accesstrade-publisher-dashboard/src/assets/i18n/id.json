@@ -134,6 +134,8 @@
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "Seting Akun",
+  "Sign out": "Keluar",
+
 
   "__SHOW BANK ACCOUNT__": "show-bank-account.component.html",
   "Bank Account": "Akun Bank",

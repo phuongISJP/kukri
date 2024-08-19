@@ -1,19 +1,18 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { Response, ResponseOptions } from "@angular/http";
+import { inject, TestBed } from '@angular/core/testing';
+import { Response, ResponseOptions } from '@angular/http';
 import { Router } from '@angular/router';
 import {
-    SiteService,
+    AccountTabPath,
     CategoryService,
-    Site,
-    ItemGroup,
     CountryService,
+    ItemGroup,
+    PagesService,
     PropertyTabPaths,
-    AccountTabPath
+    Site,
+    SiteService
 } from '../../../../../app';
 import { Observable, throwError } from 'rxjs';
-import {
-    CreatePropertyComponent
-} from '../../../../../app/dashboard/account-settings/sites/create-property/create-property.component';
+import { CreatePropertyComponent } from '../../../../../app/dashboard/account-settings/sites/create-property/create-property.component';
 
 class MockRouter {
     navigate(): void { };
@@ -34,12 +33,19 @@ class MockCountryService {
     isUrlAccessibleValidationEnabled() { };
 }
 
+class MockPagesService {
+    pageTitle = {
+        next: jasmine.createSpy('next')
+    };
+}
+
 describe( 'CreatePropertyComponent Test', () => {
     let underTest: CreatePropertyComponent;
     let mockRouter = new MockRouter();
     const mockSiteService = new MockSiteService();
     const mockCategoryService = new MockCategoryService();
     const mockCountryService = new MockCountryService();
+    const mockPagesService = new MockPagesService();
 
     const id = 123;
     const itemName = "Beauty&Health";
@@ -59,14 +65,16 @@ describe( 'CreatePropertyComponent Test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CategoryService, useValue: mockCategoryService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: PagesService, useValue: mockPagesService },
             ]
         } );
     } );
 
-    beforeEach( inject( [Router, SiteService, CategoryService, CountryService],
-        ( router: Router, siteService: SiteService, categoryService: CategoryService, countryService: CountryService ) => {
-            underTest = new CreatePropertyComponent( router, siteService, categoryService, countryService );
+    beforeEach( inject( [Router, SiteService, CategoryService, CountryService, PagesService],
+        ( router: Router, siteService: SiteService, categoryService: CategoryService, countryService: CountryService, pagesService: PagesService ) => {
+            underTest = new CreatePropertyComponent( router, siteService, categoryService, countryService, pagesService );
+            mockPagesService.pageTitle.next( 'Create Property' );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct values WHEN called', () => {

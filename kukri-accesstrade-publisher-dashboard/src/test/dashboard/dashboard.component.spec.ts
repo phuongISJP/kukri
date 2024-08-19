@@ -1,9 +1,9 @@
-import {inject, TestBed} from '@angular/core/testing';
-import {NavigationEnd, Router} from '@angular/router';
-import {Observable} from 'rxjs/Observable';
-import {DashboardComponent} from '../../app/dashboard/dashboard.component';
+import { inject, TestBed } from '@angular/core/testing';
+import { NavigationEnd, Router } from '@angular/router';
+import { Observable } from 'rxjs/Observable';
+import { DashboardComponent } from '../../app/dashboard/dashboard.component';
 import {
-    BankAccountService, Campaign,
+    Campaign,
     CampaignService,
     CountryService,
     CryptoService,
@@ -11,14 +11,17 @@ import {
     IndividualAccount,
     localStorageName,
     LocalStorageService,
-    menuItemIds, PagesService,
+    menuItemIds,
+    PagesService,
     PublisherAccountService,
     ReferralService,
     Site,
     SiteService,
     tutorialStep
 } from '../../app';
-import {BehaviorSubject, of} from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../app/store/app.state';
 
 class MockLocalStorageService {
     getStringItem(key: string): string | null {
@@ -104,17 +107,14 @@ class MockCryptoService {
     }
 }
 
-class MockBankAccountService {
-    bankAccountIsRequired: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-    bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
-
-    setBankAccountIsRequired(isRequired: boolean) {
-        return null;
-    };
-}
-
 class MockPagesService {
     pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
+}
+
+class MockStore {
+    select() {
+        return of( null );
+    }
 }
 
 describe('Test DashboardComponent: ', () => {
@@ -129,8 +129,8 @@ describe('Test DashboardComponent: ', () => {
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockCryptoService = new MockCryptoService();
     const isSingleSignOn = true;
-    const mockBankAccountService: MockBankAccountService = new MockBankAccountService();
     const mockPagesService = new MockPagesService();
+    const mockStore = new MockStore();
     beforeEach(() => {
         mockRouter = {
             navigate: jasmine.createSpy('navigate'),
@@ -148,8 +148,8 @@ describe('Test DashboardComponent: ', () => {
                 {provide: CampaignService, useValue: mockCampaignService},
                 {provide: CountryService, useValue: mockCountryService},
                 {provide: CryptoService, useValue: mockCryptoService},
-                {provide: BankAccountService, useValue: mockBankAccountService},
-                {provide: PagesService, useValue: mockPagesService}
+                {provide: Store, useValue: mockStore },
+                {provide: PagesService, useValue: mockPagesService},
             ]
         });
     });
@@ -165,8 +165,8 @@ describe('Test DashboardComponent: ', () => {
                 CampaignService,
                 CountryService,
                 CryptoService,
-                BankAccountService,
-                PagesService
+                PagesService,
+                Store
             ],
             (
                 siteService: SiteService,
@@ -178,8 +178,8 @@ describe('Test DashboardComponent: ', () => {
                 campaignService: CampaignService,
                 countryService: CountryService,
                 cryptoService: CryptoService,
-                bankAccountService: BankAccountService,
-                pagesService: PagesService
+                pagesService: PagesService,
+                store: Store<AppState>,
             ) => {
                 underTest = new DashboardComponent(
                     siteService,
@@ -191,14 +191,14 @@ describe('Test DashboardComponent: ', () => {
                     campaignService,
                     countryService,
                     cryptoService,
-                    bankAccountService,
-                    pagesService);
+                    pagesService,
+                    store
+                    );
                 mockPagesService.pageTitle.next( { title: 'Dashboard' } );
             }));
 
     it('Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
         // given
-        const accountSettingsChecking = {'isBankAccountValid': true};
         spyOn(mockErrorLogService, 'commitAvailableErrorLog').and.stub();
         spyOn(underTest, 'initiateCustomNavigationExpansion').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(123);
@@ -212,7 +212,6 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'setInfluencePublisher').and.stub();
         spyOn(underTest, 'getListSite').and.stub();
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(isSingleSignOn);
-        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingsChecking));
         spyOn(mockRouter.events, 'subscribe').and.callFake((callback) => {
             callback();
             return of(null);
@@ -234,13 +233,11 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.setInfluencePublisher).toHaveBeenCalled();
         expect(underTest.getListSite).toHaveBeenCalled();
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
-        expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
         expect(mockRouter.events.subscribe).toHaveBeenCalled();
     });
 
     it('Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
         // given
-        const accountSettingsChecking = {'isBankAccountValid': true};
         const event = new NavigationEnd(1, 'previousUrl', 'currentUrl');
         spyOn(mockErrorLogService, 'commitAvailableErrorLog').and.stub();
         spyOn(underTest, 'initiateCustomNavigationExpansion').and.stub();
@@ -255,7 +252,6 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'setInfluencePublisher').and.stub();
         spyOn(underTest, 'getListSite').and.stub();
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(isSingleSignOn);
-        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingsChecking));
         spyOn(mockRouter.events, 'subscribe').and.callFake((callback) => {
             callback();
             return of(null);
@@ -276,7 +272,6 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.setInfluencePublisher).toHaveBeenCalled();
         expect(underTest.getListSite).toHaveBeenCalled();
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
-        expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
         expect(mockRouter.navigate).not.toHaveBeenCalled();
         expect(underTest.getLatestCampaign).toHaveBeenCalled();
     });
@@ -363,25 +358,6 @@ describe('Test DashboardComponent: ', () => {
         // then
         expect( menuItem.classList.contains( 'active' ) ).toBeFalsy();
     } );
-
-    it('Method accountSettingsChecking SHOULD call method and return correct value WHEN called', () => {
-        // given
-        const accountSettingsChecking = {'isBankAccountValid': false};
-        const isRequired = !accountSettingsChecking.isBankAccountValid;
-        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingsChecking));
-        spyOn(mockBankAccountService, 'setBankAccountIsRequired').withArgs(isRequired).and.stub();
-        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.callFake((callback) => {
-            callback(isRequired);
-        });
-
-        // when
-        underTest.accountSettingsChecking();
-
-        // then
-        expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
-        expect(mockBankAccountService.setBankAccountIsRequired).toHaveBeenCalledWith(isRequired);
-        expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
-    });
 
     it('Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
         // given
@@ -593,11 +569,12 @@ describe('Test DashboardComponent: ', () => {
     it('Method setInfluencePublisher SHOULD set correct influencer dashboard Url WHEN publisher account exist and account type is influencer', () => {
         // given
         const publisherAccount: any = createPublisherAccount('INFLUENCER');
+        publisherAccount.accountType = 'INFLUENCER';
         const influencerDashboardUrl: string = 'influencerDashboardUrl';
         underTest.isLoading = true;
-        spyOn(mockPublisherAccountService, 'getAccount').and.returnValue(Observable.of(publisherAccount));
         spyOn(mockPublisherAccountService, 'setPublisherAccount').withArgs(publisherAccount).and.stub();
         spyOn(underTest, 'generateInfluencerLinkUrl').and.returnValue(influencerDashboardUrl);
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of(publisherAccount));
 
         // when
         underTest.setInfluencePublisher();
@@ -606,20 +583,22 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isInfluencerPublisher).toBeTruthy();
         expect(underTest.influencerDashboardUrl).toBe(influencerDashboardUrl);
-        expect(mockPublisherAccountService.setPublisherAccount).toHaveBeenCalledWith(publisherAccount);
+        expect(mockStore.select).toHaveBeenCalled();
     });
 
     it('Method setInfluencePublisher SHOULD set empty to influencer dashboard Url WHEN publisher account exist and account type is not influencer', () => {
         // given
         const publisherAccount: any = createPublisherAccount('INDIVIDUAL');
+        publisherAccount.accountType = 'INDIVIDUAL';
         underTest.isLoading = true;
-        spyOn(mockPublisherAccountService, 'getAccount').and.returnValue(Observable.of(publisherAccount));
         spyOn(underTest, 'generateInfluencerLinkUrl').and.stub();
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of(publisherAccount));
 
         // when
         underTest.setInfluencePublisher();
 
         // then
+        expect(mockStore.select).toHaveBeenCalled();
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isInfluencerPublisher).toBeFalsy();
         expect(underTest.influencerDashboardUrl).toBe('');
@@ -630,13 +609,14 @@ describe('Test DashboardComponent: ', () => {
         // given
         underTest.isLoading = true;
         underTest.isFailed = false;
-        spyOn(mockPublisherAccountService, 'getAccount').and.returnValue(Observable.throw(new Error));
         spyOn(underTest, 'generateInfluencerLinkUrl').and.stub();
+        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.throw(new Error));
 
         // when
         underTest.setInfluencePublisher();
 
         // then
+        expect(mockStore.select).toHaveBeenCalled();
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isFailed).toBeTruthy();
         expect(underTest.influencerDashboardUrl).toBe('');

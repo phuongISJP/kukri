@@ -1,5 +1,5 @@
-import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
-import {Router} from '@angular/router';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import {
     AccountTabPath,
     accountTypes,
@@ -18,8 +18,12 @@ import {
     PublisherAccountService
 } from '../../../../shared';
 import * as moment from 'moment';
-import {env} from '../../../../../environments/environment';
-import {NgForm} from '@angular/forms';
+import { env } from '../../../../../environments/environment';
+import { NgForm } from '@angular/forms';
+import { AppState } from '../../../../store/app.state';
+import { Store } from '@ngrx/store';
+import { selectAccountDetails } from '../../../../store/selectors/account.selectors';
+import { loadAccountDetails } from '../../../../store/actions/account.actions';
 
 
 @Component({
@@ -65,7 +69,8 @@ export class UpdateAccountDetailsComponent implements OnInit {
                 private momentService: MomentService,
                 private dateRangePickerService: DateRangePickerService,
                 private localizationService: LocalizationService,
-                private alertService: AlertsService
+                private alertService: AlertsService,
+                private store: Store<AppState>
     ) {
     }
 
@@ -74,15 +79,13 @@ export class UpdateAccountDetailsComponent implements OnInit {
         this.idCardImage = new ImageFileModel();
         this.pkpImage = new ImageFileModel();
         this.npwpImage = new ImageFileModel();
-
-        this.publisherAccountService.getAccount().subscribe(
-            account => {
+        this.store.select( selectAccountDetails ).subscribe( ( account  ) => {
                 this.accountType = account.accountType;
                 if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]
                     || accountTypes.OVERSEAS_INDIVIDUAL == accountTypes[this.accountType]
                     || accountTypes.INFLUENCER == accountTypes[this.accountType]
                 ) {
-                    this.individual = account;
+                    this.individual = account as IndividualAccount;
                     this.birthday = this.individual.birthday;
                     this.isIndividual = true;
                     this.initDatePicker();
@@ -93,7 +96,7 @@ export class UpdateAccountDetailsComponent implements OnInit {
                         }
                     }
                 } else {
-                    this.corporate = account;
+                    this.corporate = account as CorporateAccount;
                     this.isIndividual = false;
                     this.countryService.isLegacyPublisherIdentificationDataEnabled().subscribe(
                         (isLegacyPublisherIdentificationDataEnabled: boolean) => {
@@ -145,6 +148,7 @@ export class UpdateAccountDetailsComponent implements OnInit {
                 this.showSuccessAlert();
                 this.router.navigate([AccountTabPath.profile]);
                 this.isUploaded = true;
+                this.store.dispatch(loadAccountDetails());
             }, error => {
                 this.isFailed = true;
                 this.isLoading = false;
@@ -159,6 +163,7 @@ export class UpdateAccountDetailsComponent implements OnInit {
             result => {
                 this.showSuccessAlert();
                 this.router.navigate([AccountTabPath.profile]);
+                this.store.dispatch(loadAccountDetails());
             }, error => {
                 this.isFailed = true;
                 this.isLoading = false;
@@ -192,13 +197,13 @@ export class UpdateAccountDetailsComponent implements OnInit {
         this.uploadIdCardImage.nativeElement.click();
     }
 
-    handleNpwpImageChange() {
+    handleNpwpImageChange(event) {
         event.preventDefault();
         this.uploadNpwpImage.nativeElement.value = '';
         this.uploadNpwpImage.nativeElement.click();
     }
 
-    handlePkpImageChange() {
+    handlePkpImageChange(event) {
         event.preventDefault();
         this.uploadPkpImage.nativeElement.value = '';
         this.uploadPkpImage.nativeElement.click();

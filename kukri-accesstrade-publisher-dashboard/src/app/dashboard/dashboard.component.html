@@ -35,11 +35,13 @@
                               [step]="tutorialStep[tutorialStep.tapMenuIcon]"></tutorial-overlay>
         </ul>
         <ul class="list-unstyled right-elems ng-scope ">
-            <li class="floating-sidebar">
-                <a href="javascript:;" title="Sign out">
-                    <i class="ion ion-android-exit" style="color: #464646"
-                       (click)="signOut()"></i>
-                </a>
+            <li  class="floating-sidebar pdr15">
+                <header-account-menu (openAccountMenu)="accountMenuOpen($event)"></header-account-menu>
+                <div class="account-menu-overlay" [ngClass]="{
+                         'show' : isAccountMenuExpanded,
+                         'hide' : !isAccountMenuExpanded
+                                                  }">
+                </div>
             </li>
         </ul>
         <language-switch></language-switch>
@@ -208,13 +210,6 @@
             <a  [id]="menuItemIds.PAYMENTS" routerLink="/dashboard/payments" class="parent-link">
               <span class="material-symbols-outlined">credit_card</span>
               <span class="text-menu">{{"Payments" | translate}}</span>
-            </a>
-          </li>
-          <li class="dropdown menu-item" *ngIf="!isSingleSignOn">
-            <a  [id]="menuItemIds.ACCOUNT_SETTINGS" [routerLink]="AccountTabPath.profile" class="parent-link">
-              <span class="material-symbols-outlined">settings</span>
-              <span class="text-menu">{{"Account Settings" | translate}}</span>
-                <span *ngIf="bankAccountIsRequired " class="ion ion-android-alert exclamation-mark"></span>
             </a>
           </li>
           <li *ngIf="isReferralMenuEnabled" class="dropdown menu-item">

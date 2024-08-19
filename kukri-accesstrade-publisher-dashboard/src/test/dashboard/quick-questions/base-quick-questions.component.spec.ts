@@ -1,19 +1,9 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { BaseQuickQuestionsComponent,
-    CorporateAccount,
-    IndividualAccount,
-    PublisherAccountService,
-    SiteService,
-    Site,
-    accountTypes } from '../../../app';
+import { inject, TestBed } from '@angular/core/testing';
+import { BaseQuickQuestionsComponent, CorporateAccount, IndividualAccount, Site, SiteService } from '../../../app';
 import { Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
-
-class MockPublisherAccountService {
-    getAccount(): Observable<any> {
-        return of( null );
-    }
-}
+import { AppState } from '../../../app/store/app.state';
+import { Store } from '@ngrx/store';
 
 class MockRouter {
     navigate(): void { }
@@ -33,10 +23,16 @@ class MockSiteService {
     }
 }
 
+class MockStore {
+    select() {
+        return of( null );
+    }
+}
+
 describe( 'BaseQuickQuestionsComponent Test', () => {
     let underTest: BaseQuickQuestionsComponent;
-    const mockPublisherAccountService = new MockPublisherAccountService();
     let mockRouter = new MockRouter();
+    const mockStore = new MockStore();
     const mockSiteService = new MockSiteService();
 
     beforeEach(() => {
@@ -46,30 +42,29 @@ describe( 'BaseQuickQuestionsComponent Test', () => {
 
         TestBed.configureTestingModule( {
             providers: [
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: Router, useValue: mockRouter },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: Store, useValue: mockStore },
             ]
         } );
     } );
 
-    beforeEach( inject( [PublisherAccountService, Router, SiteService],
-        ( publisherAccountService: PublisherAccountService, router: Router, siteService: SiteService ) => {
-            underTest = new BaseQuickQuestionsComponent( publisherAccountService, router, siteService );
+    beforeEach( inject( [ Router, SiteService, Store],
+        (router: Router, siteService: SiteService, store: Store<AppState> ) => {
+            underTest = new BaseQuickQuestionsComponent( router, siteService, store );
         } ) );
 
     it( 'Method getPublisherDetails SHOULD set correct account WHEN account type is individual', () => {
         // given
         let individual: IndividualAccount = new IndividualAccount();
         individual.accountType = "INDIVIDUAL";
-        const individualObservable: Observable<any> = Observable.of( individual );
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( individualObservable );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( individual ) );
 
         // when
         underTest.getPublisherDetails();
 
         // then
-        expect( mockPublisherAccountService.getAccount ).toHaveBeenCalled();
+        expect( mockStore.select ).toHaveBeenCalled();
         expect( underTest.corporate ).toBeUndefined();
         expect( underTest.individual ).toEqual( individual );
         expect( underTest.isLoading ).toBeFalsy();
@@ -80,14 +75,13 @@ describe( 'BaseQuickQuestionsComponent Test', () => {
         // given
         let individual: IndividualAccount = new IndividualAccount();
         individual.accountType = "OVERSEAS_INDIVIDUAL";
-        const individualObservable: Observable<any> = Observable.of( individual );
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( individualObservable );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( individual ) );
 
         // when
         underTest.getPublisherDetails();
 
         // then
-        expect( mockPublisherAccountService.getAccount ).toHaveBeenCalled();
+        expect( mockStore.select ).toHaveBeenCalled();
         expect( underTest.corporate ).toBeUndefined();
         expect( underTest.individual ).toEqual( individual );
         expect( underTest.isLoading ).toBeFalsy();
@@ -98,14 +92,12 @@ describe( 'BaseQuickQuestionsComponent Test', () => {
         // given
         let corporate: CorporateAccount = new CorporateAccount();
         corporate.accountType = "LOCAL_COMPANY";
-        const corporateObservable: Observable<any> = Observable.of( corporate );
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( corporateObservable );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( corporate ) );
 
         // when
         underTest.getPublisherDetails();
 
         // then
-        expect( mockPublisherAccountService.getAccount ).toHaveBeenCalled();
         expect( underTest.corporate ).toEqual( corporate );
         expect( underTest.individual ).toBeUndefined();
         expect( underTest.isLoading ).toBeFalsy();
@@ -114,13 +106,13 @@ describe( 'BaseQuickQuestionsComponent Test', () => {
 
     it( 'Method getPublisherDetails SHOULD set isFailed to true WHEN getAccount failed', () => {
         // given
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
         // when
         underTest.getPublisherDetails();
 
         // then
-        expect( mockPublisherAccountService.getAccount ).toHaveBeenCalled();
+        expect( mockStore.select ).toHaveBeenCalled();
         expect( underTest.corporate ).toBeUndefined();
         expect( underTest.individual ).toBeUndefined();
         expect( underTest.isLoading ).toBeFalsy();

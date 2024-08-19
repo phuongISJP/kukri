@@ -762,6 +762,10 @@ div.pre-wrapped {
     gap: 10px;
 }
 
+.gap8 {
+   gap: 8px;
+ }
+
 .gap5 {
     gap: 5px;
 }
@@ -1936,4 +1940,8 @@ code {
   @extend %alert-style;
   background: #E4F2FF;
   border-color: #E4F2FF;
+}
+
+.overflow-hidden {
+  overflow: hidden!important;
 }

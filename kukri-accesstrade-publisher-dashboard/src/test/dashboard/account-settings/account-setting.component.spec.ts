@@ -1,12 +1,12 @@
-import {inject, TestBed} from '@angular/core/testing';
-import {AccountSettingsComponent} from '../../../app/dashboard/account-settings/account-settings.component';
-import {TranslateService} from "@ngx-translate/core";
-import {ActivatedRoute, Router} from "@angular/router";
+import { inject, TestBed } from '@angular/core/testing';
+import { AccountSettingsComponent } from '../../../app/dashboard/account-settings/account-settings.component';
+import { TranslateService } from '@ngx-translate/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
+    AccountChecking,
     AccountTabName,
     AccountTabPath,
     BANK_ACCOUNT_TAB_INDEX,
-    BankAccountService,
     CountryService,
     ItemTab,
     MIN_PAYMENT_TOOLTIP_ID,
@@ -16,11 +16,12 @@ import {
     MinimumPayment,
     PagesService,
     PaymentsService,
-    PROPERTIES_TAB_INDEX,
     PropertyTabPaths,
     SiteService
-} from "../../../app";
-import { BehaviorSubject, of } from "rxjs";
+} from '../../../app';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../app/store/app.state';
 
 export class MockTranslateService {
 
@@ -34,10 +35,6 @@ class MockRouter {
 
 class MockActivatedRoute {
     url = of('');
-}
-
-class MockBankAccountService {
-    bankAccountIsRequired$ = of(true);
 }
 
 class MockSiteService {
@@ -60,50 +57,57 @@ class MockPagesService {
     pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
 }
 
+class MockStore {
+    select() {
+        return Observable.of(null);
+    }
+}
+
 describe( 'AccountSettingsComponent Test', () => {
     let underTest: AccountSettingsComponent;
     const mockTranslateService = new MockTranslateService();
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
-    const mockBankAccountService = new MockBankAccountService();
     const mockSiteService = new MockSiteService();
     const mockCountryService = new MockCountryService();
     const mockPaymentsService = new MockPaymentsService();
     const mockPagesService = new MockPagesService();
+    const mockStore = new MockStore( );
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: BankAccountService, useValue: mockBankAccountService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: PaymentsService, useValue: mockPaymentsService },
-                { provide: PagesService, useValue: mockPagesService }
+                { provide: PagesService, useValue: mockPagesService },
+                { provide: Store, useValue: mockStore }
             ]
         } );
     } );
 
-    beforeEach( inject( [TranslateService, Router, ActivatedRoute, BankAccountService, SiteService, CountryService, PaymentsService, PagesService],
+    beforeEach( inject( [TranslateService, Router, ActivatedRoute, SiteService, CountryService, PaymentsService, PagesService, Store],
         (
             translateService: TranslateService,
             router: Router,
             activatedRoute: ActivatedRoute,
-            bankAccountService: BankAccountService,
             siteService: SiteService,
             countryService: CountryService,
             paymentsService: PaymentsService,
-            pagesService: PagesService ) => {
+            pagesService: PagesService,
+            store: Store<AppState>
+        ) => {
             underTest = new AccountSettingsComponent(
                 translateService,
                 router,
                 activatedRoute,
-                bankAccountService,
                 siteService,
                 countryService,
                 paymentsService,
                 pagesService,
+                store
             );
             mockPagesService.pageTitle.next( 'Account Settings' );
         } ) );
@@ -116,23 +120,26 @@ describe( 'AccountSettingsComponent Test', () => {
             new ItemTab('Bank Account', 'dashboard/account-settings/bank-account/edit'),
             new ItemTab('Properties', 'dashboard/account-settings/properties'),
         ];
-        underTest.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired = false;
-        underTest.accountSettingsTabs[PROPERTIES_TAB_INDEX].isRequired = false;
+        const accountSettingChecking: AccountChecking = {
+            isBankAccountValid: true,
+            isPropertiesValid: true,
+        };
+        underTest.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired = !accountSettingChecking.isBankAccountValid;
         const currentURL = 'account-settings/bank-account';
         const paymentSummary = {availablePayment: 100};
         spyOn(mockActivatedRoute.url, 'subscribe').and.returnValue(of(currentURL));
         spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(of(paymentSummary));
-        spyOn(mockBankAccountService.bankAccountIsRequired$, 'subscribe').and.returnValue(of(true));
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of(accountSettingChecking));
         spyOn(underTest, 'getMinimumPaymentDetails').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect(mockStore.select).toHaveBeenCalled();
         expect(underTest.getMinimumPaymentDetails).toHaveBeenCalled();
         expect(mockPaymentsService.getPaymentSummary).toHaveBeenCalled();
         expect(underTest.availablePayment).toEqual(paymentSummary.availablePayment);
-        expect(mockBankAccountService.bankAccountIsRequired$.subscribe).toHaveBeenCalled();
         expect(underTest.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired).toBeFalsy();
     });
 

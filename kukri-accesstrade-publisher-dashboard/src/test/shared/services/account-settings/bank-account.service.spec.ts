@@ -92,7 +92,6 @@ describe('BankAccountService Test', () => {
         mockBankAccount.bankId = 1;
         mockBankAccount.bankName = 'bankName';
         spyOn(underTest, 'getBankAccount').and.returnValue(of(mockBankAccount));
-        spyOn(underTest, 'checkBankAccountIsRequired').and.stub();
         spyOn(underTest, 'setBankAccount').and.stub();
 
         // when
@@ -100,7 +99,6 @@ describe('BankAccountService Test', () => {
 
         // then
         expect(underTest.getBankAccount).toHaveBeenCalled();
-        expect(underTest.checkBankAccountIsRequired).toHaveBeenCalled();
         expect(underTest.setBankAccount).toHaveBeenCalledWith(mockBankAccount);
     });
 
@@ -177,67 +175,5 @@ describe('BankAccountService Test', () => {
         // then
         expect(underTest.initBankAccount.next).toHaveBeenCalledWith(mockBankAccountData);
     });
-
-    it('Method setBankAccountIsRequired SHOULD set bank account is required correctly', () => {
-        // given
-        const mockIsRequired = true;
-        underTest.bankAccountIsRequired = new BehaviorSubject<boolean>(false);
-        spyOn(underTest.bankAccountIsRequired, 'next').and.stub();
-
-        // when
-        underTest.setBankAccountIsRequired(mockIsRequired);
-
-        // then
-        expect(underTest.bankAccountIsRequired.next).toHaveBeenCalledWith(mockIsRequired);
-    });
-
-    it('Method checkBankAccountIsRequired SHOULD set correct data WHEN bank account is valid', () => {
-        //given
-        const checkingResult = {
-            isBankAccountValid: true
-        };
-        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(of(checkingResult));
-        spyOn(underTest, 'setBankAccountIsRequired').withArgs(false).and.stub();
-
-        // when
-        underTest.checkBankAccountIsRequired();
-
-        // then
-        expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
-        expect(underTest.setBankAccountIsRequired).toHaveBeenCalledWith(false);
-    });
-
-    it('Method checkBankAccountIsRequired SHOULD set correct data WHEN bank account is invalid', () => {
-        //given
-        const checkingResult = {
-            isBankAccountValid: false
-        };
-        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(of(checkingResult));
-        spyOn(underTest, 'setBankAccountIsRequired').withArgs(true).and.stub();
-
-        // when
-        underTest.checkBankAccountIsRequired();
-
-        // then
-        expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
-        expect(underTest.setBankAccountIsRequired).toHaveBeenCalledWith(true);
-    });
-
-    it('Method checkBankAccountIsRequired SHOULD set correct data WHEN call account setting checking error ', () => {
-        //given
-        const checkingResult = {
-            isBankAccountValid: false
-        };
-        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(throwError('error'));
-        spyOn(underTest, 'setBankAccountIsRequired').withArgs(true).and.stub();
-
-        // when
-        underTest.checkBankAccountIsRequired();
-
-        // then
-        expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
-        expect(underTest.setBankAccountIsRequired).toHaveBeenCalledWith(true);
-    });
-
 
 });

@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {
-    ItemTab,
+    ItemTab, PagesService,
     PropertyStatus,
     PropertyTabIndexes,
     PropertyTabNames,
@@ -21,7 +21,9 @@ export class BasePropertyComponent implements OnInit {
         private router: Router,
         private route: ActivatedRoute,
         private siteService: SiteService,
+        private pageService: PagesService
     ) {
+        this.pageService.pageTitle.next('Account Settings');
     }
 
     propertyTabs = PropertyTabs;

@@ -134,6 +134,7 @@
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "Tài khoản",
+  "Sign out": "Đăng xuất",
 
   "__SHOW BANK ACCOUNT__": "show-bank-account.component.html",
   "Bank Account": "Tài khoản khân hàng",

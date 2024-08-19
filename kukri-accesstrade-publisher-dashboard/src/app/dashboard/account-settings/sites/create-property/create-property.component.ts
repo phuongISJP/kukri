@@ -11,7 +11,7 @@ import {
     hasTrafficChildren,
     Item,
     ItemGroup,
-    leadGenerations,
+    leadGenerations, PagesService,
     PropertyTabPaths,
     Site,
     siteCategoryLimit,
@@ -31,7 +31,10 @@ export class CreatePropertyComponent implements OnInit {
         private router: Router,
         private siteService: SiteService,
         private categoryService: CategoryService,
-        private countryService: CountryService ) {
+        private countryService: CountryService,
+        private pageService: PagesService
+        ) {
+        this.pageService.pageTitle.next('Create Property');
     }
     categoryGroups: ItemGroup[] = [];
     hasCategoryChildren: boolean = hasCategoryChildren;

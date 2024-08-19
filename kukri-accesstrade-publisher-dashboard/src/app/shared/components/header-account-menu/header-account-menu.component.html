@@ -1,0 +1,37 @@
+<div class="header-avatar-container">
+    <div ngbDropdown class="d-inline-block" id="account-menu-wrapper">
+        <button type="button" id="dropdownMenu" class="avatar-btn" ngbDropdownToggle (click)="openMenu()">
+            <div class="character" *ngIf="firstLetter">{{ firstLetter }}</div>
+            <span class="material-symbols-outlined avatar" *ngIf="!firstLetter">account_circle</span>
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownMenu" id="menu-panel" class="menu-list d-flex flex-column">
+            <div class="menu-item user-info-group" ngbDropdownItem>
+                <div class="d-flex align-items-center gap8">
+                    <div class="character" *ngIf="firstLetter">{{ firstLetter }}</div>
+                    <span class="material-symbols-outlined avatar" *ngIf="!firstLetter">account_circle</span>
+                    <div class="right-elems d-flex flex-column">
+                        <span class="font-size-16 font-weight-700 name"
+                              *ngIf="name">{{ name }}</span>
+                        <span class="font-size-14 font-weight-400 email"
+                              *ngIf="email">{{ email }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" ngbDropdownItem>
+                <a [routerLink]="AccountTabPath.profile" class="d-flex align-items-center gap10">
+                    <span class="material-symbols-outlined">settings</span>
+                    <div class=" w100 d-flex align-items-center justify-content-between">
+                        <span class="text-menu">{{"Account Settings" | translate}}</span>
+                        <span *ngIf="isBankAccountRequired" class="material-symbols-outlined text-danger">error</span>
+                    </div>
+                </a>
+            </div>
+            <div class="menu-item" ngbDropdownItem>
+                <a  href="javascript:void(0)" (click)="logout()" class="d-flex align-items-center gap10">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="text-menu">{{"Sign out" | translate | titlecase}}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

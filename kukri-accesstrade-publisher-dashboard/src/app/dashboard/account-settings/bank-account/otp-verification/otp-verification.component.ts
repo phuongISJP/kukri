@@ -1,5 +1,5 @@
-import {Component, ElementRef, HostListener, OnInit, ViewChild} from '@angular/core';
-import {NgForm} from '@angular/forms';
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
+import { NgForm } from '@angular/forms';
 import {
     AccountTabPath,
     BACKSPACE,
@@ -12,12 +12,14 @@ import {
     LocalStorageService,
     otpMessage,
     otpSendSuccessMessage,
-    otpVerificationStep,
-    PublisherAccountService
+    otpVerificationStep
 } from '../../../../shared';
-import {Router} from '@angular/router';
-import {OtpGuard} from '../../../../shared/guards/otp.guard';
-import {tap} from 'rxjs/operators';
+import { Router } from '@angular/router';
+import { OtpGuard } from '../../../../shared/guards/otp.guard';
+import { tap } from 'rxjs/operators';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../../store/app.state';
+import { selectAccountDetails } from '../../../../store/selectors/account.selectors';
 
 
 @Component({
@@ -38,22 +40,22 @@ export class OtpVerificationComponent implements OnInit {
     protected readonly OTP_RESEND_LIMIT_TIME = 0.5;
     protected readonly TARGET_EDIT = 'target=edit';
     protected readonly MERGE = 'merge';
-    errorMessage: string = '';
-    userEmail: string = '';
+    errorMessage = '';
+    userEmail = '';
     otpToken: string;
     isShowCountDown: boolean;
     otpValue: any = [];
-    isInCorrectOTP: boolean = false;
-    isExpiredOTP: boolean = false;
+    isInCorrectOTP = false;
+    isExpiredOTP = false;
     publisherAccount: any = {};
     currentStep = otpVerificationStep[this.STEP1];
 
     constructor(
-        private publisherAccountService: PublisherAccountService,
         private router: Router,
         private otpGuard: OtpGuard,
         private bankAccountService: BankAccountService,
-        private localStorageService: LocalStorageService
+        private localStorageService: LocalStorageService,
+        private store: Store<AppState>
     ) {
 
     }
@@ -75,11 +77,9 @@ export class OtpVerificationComponent implements OnInit {
         } else {
             this.updateStateOnError();
         }
-        this.publisherAccountService.publisherAccount$.subscribe((publisherAccount: any) => {
-            if (publisherAccount) {
-                this.publisherAccount = publisherAccount;
-                this.userEmail = publisherAccount.email || publisherAccount.contactEmail;
-            }
+        this.store.select(selectAccountDetails).subscribe((publisherAccount: any) => {
+            this.publisherAccount = publisherAccount;
+            this.userEmail =  publisherAccount.email || publisherAccount.contactEmail;
         });
         if (this.router.url.includes('step=2')) {
             this.currentStep = otpVerificationStep[this.STEP2];

@@ -58,7 +58,6 @@ class MockGoogleChartsService {
 }
 
 class MockMomentService {}
-
 describe("CustomCreativeFormComponent Test", () => {
     let underTest: CustomCreativeFormComponent;
     const mockCreativeService = new MockCreativeService();

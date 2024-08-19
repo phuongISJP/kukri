@@ -21,7 +21,7 @@ import {
     NumberService,
     PagesService
 } from '../shared';
-import { BaseModule, LanguageSwitchModule } from '../shared/modules';
+import { BaseModule, HeaderAccountMenuModule, LanguageSwitchModule } from '../shared/modules';
 import { WelcomeMessagesModule } from './welcome-messages/welcome-messages.module';
 import { QuickQuestionsModule } from './quick-questions/quick-questions.module';
 import { ReferralModule } from './referral/referral.module';
@@ -43,7 +43,8 @@ import {
         WelcomeMessagesModule,
         QuickQuestionsModule,
         ReferralModule,
-        NotificationListingModule
+        NotificationListingModule,
+        HeaderAccountMenuModule
     ],
     providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService, BankAccountService, PagesService],
     declarations: [DashboardComponent],

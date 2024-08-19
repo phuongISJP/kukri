@@ -9,9 +9,7 @@ import {PublisherAccountService} from './publisher-account.service';
 @Injectable()
 export class BankAccountService {
     initBankAccount = new BehaviorSubject(new BankAccount());
-    bankAccountIsRequired = new BehaviorSubject<boolean>(false);
     bankAccount$ = this.initBankAccount.asObservable();
-    bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
 
     constructor(private apiService: ApiService, private publisherAccountService: PublisherAccountService) {
     }
@@ -24,7 +22,6 @@ export class BankAccountService {
     reloadBankAccountAfterUpdate() {
         this.getBankAccount().subscribe(
             data => {
-                this.checkBankAccountIsRequired();
                 this.setBankAccount(data);
             }
         );
@@ -44,26 +41,6 @@ export class BankAccountService {
      */
     setBankAccount(bankAccount: BankAccount) {
         this.initBankAccount.next(bankAccount);
-    }
-
-    /** Set status bank account requests to share with other components
-     * @param isRequired
-     */
-    setBankAccountIsRequired(isRequired: boolean) {
-        this.bankAccountIsRequired.next(isRequired);
-    }
-
-    checkBankAccountIsRequired() {
-        this.publisherAccountService.accountSettingsChecking().subscribe(
-            {
-                next: (res: any) => {
-                    this.setBankAccountIsRequired(!res.isBankAccountValid);
-                },
-                error: (err) => {
-                    this.setBankAccountIsRequired(true);
-                }
-            }
-        );
     }
 
     requestOtp(): Observable<boolean> {

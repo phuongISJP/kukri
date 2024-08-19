@@ -4,6 +4,8 @@ import { ActivatedRoute, Router, Params } from '@angular/router';
 import { UpdateSiteComponent } from '../../../../../app/dashboard/account-settings/sites/update-site/update-site.component';
 import { SiteService, CategoryService, Site, ItemGroup, CountryService, siteTypes, traffics, leadGenerations } from '../../../../../app';
 import { Observable } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../../../app/store/app.state';
 
 class MockRouter {
     navigate(): void { };
@@ -27,6 +29,13 @@ class MockCountryService {
     isUrlAccessibleValidationEnabled() { };
 }
 
+class MockStore {
+    dispatch() { };
+    select() {
+        return Observable.of( null );
+    }
+}
+
 describe( 'UpdateSiteComponent Test', () => {
     let underTest: UpdateSiteComponent;
     let mockRouter = new MockRouter();
@@ -34,6 +43,7 @@ describe( 'UpdateSiteComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const mockCategoryService = new MockCategoryService();
     const mockCountryService = new MockCountryService();
+    const mockStore = new MockStore();
 
     const id = 123;
     const itemName = "Beauty&Health";
@@ -56,14 +66,15 @@ describe( 'UpdateSiteComponent Test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CategoryService, useValue: mockCategoryService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: Store, useValue: mockStore },
             ]
         } );
     } );
 
-    beforeEach( inject( [Router, ActivatedRoute, SiteService, CategoryService, CountryService],
-        ( router: Router, activatedRoute: ActivatedRoute, siteService: SiteService, categoryService: CategoryService, countryService: CountryService ) => {
-            underTest = new UpdateSiteComponent( router, activatedRoute, siteService, categoryService, countryService );
+    beforeEach( inject( [Router, ActivatedRoute, SiteService, CategoryService, CountryService, Store],
+        ( router: Router, activatedRoute: ActivatedRoute, siteService: SiteService, categoryService: CategoryService, countryService: CountryService, store: Store<AppState> ) => {
+            underTest = new UpdateSiteComponent( router, activatedRoute, siteService, categoryService, countryService, store );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct values WHEN called', () => {
@@ -180,11 +191,13 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.site = site;
         setUpData();
         spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.of( site ) );
+        spyOn(mockStore, 'dispatch').and.stub();
 
         // when
         underTest.sendUpdateSiteRequest();
 
         // then
+        expect( mockStore.dispatch ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [expectedNavigateLink, id] );
         expect( underTest.site.categories.length ).toBe(1);

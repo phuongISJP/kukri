@@ -134,6 +134,7 @@
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "การตั้งค่าบัญชี",
+  "Sign out": "ออกจากระบบ",
 
   "__SHOW BANK ACCOUNT__": "show-bank-account.component.html",
   "Bank Account": "บัญชีธนาคาร",

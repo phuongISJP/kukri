@@ -30,4 +30,5 @@ export * from './notifications-block.module';
 export * from './notification-details-modal.module';
 export * from './referral-campaign-link-urls.module';
 export * from './accepted-urls.module';
+export * from './header-account-menu.module';
 

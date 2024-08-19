@@ -25,14 +25,6 @@ import {MatDialog} from "@angular/material/dialog";
 class MockCreativeService {
     currentPageCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
     currentPageCustomCreatives$: Observable<CustomCreative[]> = this.currentPageCustomCreatives.asObservable();
-
-    listCustomCreatives( siteId: number, campaignId: number ): Observable<any> {
-        return null;
-    }
-
-    generateCustomCreative( siteId: number, campaignId: number, newCustomCreative: CustomCreative ): Observable<any> {
-        return null;
-    }
 }
 
 class MockMomentService {
@@ -40,15 +32,9 @@ class MockMomentService {
     addDays( date: any, days: number ): any {
         return null;
     }
-    getMoment() {
-        return null;
-    }
+
     formatDate( momentDate: any, dateFormat: string ): string {
         return null;
-    }
-
-    compareIsBetweenTwoDates( targetDate: any, fromMomentDate: any, toMomentDate: any ): boolean {
-        return false;
     }
 
     getDateToday(): any {
@@ -98,9 +84,6 @@ class MockDatePipe {
 class MockLocalStorageService {
     getStringItem( key: string ): string | null {
         return null;
-    }
-
-    setItem( name, value ) {
     }
 }
 
@@ -326,7 +309,7 @@ describe( 'YourCustomListComponent Test', () => {
         underTest.updatePaginationDetails = jasmine.createSpy('updatePaginationDetails');
 
         // when
-        underTest.onChange(limit );
+        underTest.onChange(limit);
 
         // then
         expect(underTest.resetIndex).toHaveBeenCalled();

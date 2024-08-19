@@ -22,6 +22,10 @@ import {env} from '../../../../../environments/environment';
 import {NgForm} from "@angular/forms";
 import {CanComponentDeactivate, FormGuard} from "../../../../shared/guards/form.guard";
 import {OtpGuard} from '../../../../shared/guards/otp.guard';
+import { AppState } from '../../../../store/app.state';
+import { Store } from '@ngrx/store';
+import { selectAccountSettingChecking } from '../../../../store/selectors/account.selectors';
+import { loadAccountSettingChecking } from '../../../../store/actions/account.actions';
 
 @Component( {
     templateUrl: 'update-bank-account.component.html',
@@ -32,7 +36,6 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     @ViewChild( 'editBankAccountForm', {static: true} ) editBankAccountForm: NgForm;
     env = env;
     readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? 'Account Number' : 'Account number (or IBAN)';
-    protected readonly BankAccount = BankAccount;
     bankAccount: BankAccount = new BankAccount();
 
     banks: ItemGroup[] = [];
@@ -65,14 +68,15 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         private localizationService: LocalizationService,
         private alertService: AlertsService,
         private formGuard: FormGuard,
-        private otpGuard: OtpGuard
+        private otpGuard: OtpGuard,
+        private store: Store<AppState>
     ) {}
 
     ngOnInit() {
         this.isLoading = true;
-        this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
-            this.bankAccountIsRequired = isRequired;
-        } );
+        this.store.select(selectAccountSettingChecking).subscribe((response) => {
+            this.bankAccountIsRequired = !response.isBankAccountValid;
+        });
         forkJoin( [
         this.bankAccountService.listBank(),
         this.currencyService.getAvailableCurrencies()] ).subscribe( data => {
@@ -158,9 +162,8 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
                 if ( isBankAccountUpdated ) {
                     this.isLoading = false;
                     this.editBankAccountForm.form.markAsPristine();
-                    this.bankAccountService.setBankAccountIsRequired( false)
                     this.router.navigate( [this.accountTabPath.bankAccount] );
-                    this.bankAccountService.reloadBankAccountAfterUpdate();
+                    this.store.dispatch( loadAccountSettingChecking() );
                     this.showSuccessAlert();
                 } else {
                     this.isFailed = true;

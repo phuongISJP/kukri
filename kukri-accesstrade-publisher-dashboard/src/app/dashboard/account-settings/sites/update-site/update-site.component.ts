@@ -18,6 +18,9 @@ import {
     siteTypes,
     traffics
 } from '../../../../shared';
+import { AppState } from '../../../../store/app.state';
+import { Store } from '@ngrx/store';
+import { loadAccountSettingChecking } from '../../../../store/actions/account.actions';
 
 @Component( {
     templateUrl: 'update-site.component.html'
@@ -30,7 +33,9 @@ export class UpdateSiteComponent {
         private route: ActivatedRoute,
         private siteService: SiteService,
         private categoryService: CategoryService,
-        private countryService: CountryService ) {
+        private countryService: CountryService,
+        private store: Store<AppState>
+        ) {
     }
     categoryGroups: ItemGroup[] = [];
     hasCategoryChildren: boolean = hasCategoryChildren;
@@ -150,6 +155,7 @@ export class UpdateSiteComponent {
             ( updatedSite: Site ) => {
                 if ( updatedSite && updatedSite.id > 0 ) {
                     this.router.navigate( [PropertyTabPaths.details, updatedSite.id] );
+                    this.store.dispatch(loadAccountSettingChecking());
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;

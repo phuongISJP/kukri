@@ -183,12 +183,12 @@
                                            placeholder="Upload file"
                                            style="display: none" type="file">
                                     <img *ngIf="!npwpImage.isPdf && !checkFilePdf(corporate.npwpImageUrl)"
-                                         (click)="handleNpwpImageChange()"
+                                         (click)="handleNpwpImageChange($event)"
                                          class="certificate-image"
                                          src="{{npwpImage.imageEncodedData || corporate.npwpImageUrl || defaultImage}}"
                                          style="cursor: pointer" alt="">
                                     <img *ngIf="npwpImage.isPdf || checkFilePdf(corporate.npwpImageUrl)"
-                                         (click)="handleNpwpImageChange()"
+                                         (click)="handleNpwpImageChange($event)"
                                          class="certificate-image"
                                          src="{{pdfImage}}"
                                          style="cursor: pointer" alt="">
@@ -212,12 +212,12 @@
                                            placeholder="Upload file"
                                            style="display: none" type="file">
                                     <img *ngIf="!pkpImage.isPdf && !checkFilePdf(corporate.pkpImageUrl)"
-                                         (click)="handlePkpImageChange()"
+                                         (click)="handlePkpImageChange($event)"
                                          class="certificate-image"
                                          src="{{pkpImage.imageEncodedData || corporate.pkpImageUrl || defaultImage}}"
                                          style="cursor: pointer" alt="">
                                     <img *ngIf="pkpImage.isPdf || checkFilePdf(corporate.pkpImageUrl)"
-                                         (click)="handlePkpImageChange()"
+                                         (click)="handlePkpImageChange($event)"
                                          class="certificate-image"
                                          src="{{pdfImage}}"
                                          style="cursor: pointer" alt="">

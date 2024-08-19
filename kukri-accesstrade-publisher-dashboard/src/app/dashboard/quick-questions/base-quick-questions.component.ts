@@ -1,7 +1,18 @@
-import { PublisherAccountService, SiteService } from "../../shared/services";
-import { accountTypes, leadGenerations, siteTypes, traffics } from '../../shared/constants';
-import { CorporateAccount, IndividualAccount, ItemGroup, Site } from "../../shared/models";
+import {
+    accountTypes,
+    CorporateAccount,
+    IndividualAccount,
+    ItemGroup,
+    leadGenerations,
+    Site,
+    SiteService,
+    siteTypes,
+    traffics
+} from '../../shared';
 import { Router } from '@angular/router';
+import { AppState } from '../../store/app.state';
+import { Store } from '@ngrx/store';
+import { selectAccountDetails } from '../../store/selectors/account.selectors';
 
 export class BaseQuickQuestionsComponent {
     isLoading: boolean;
@@ -15,14 +26,12 @@ export class BaseQuickQuestionsComponent {
     selectedTraffic: ItemGroup = traffics[0];
     selectedLeadGeneration: ItemGroup = leadGenerations[0];
 
-    constructor( protected publisherAccountService: PublisherAccountService, protected router: Router,
-            protected siteService: SiteService ) {
+    constructor( protected router: Router, protected siteService: SiteService, protected store: Store<AppState> ) {
     }
 
     getPublisherDetails() {
         this.isLoading = true;
-        this.publisherAccountService.getAccount().subscribe(
-            account => {
+        this.store.select( selectAccountDetails ).subscribe( ( account ) => {
                 const accountType: string = account.accountType;
                 if ( accountTypes.INDIVIDUAL === accountTypes[accountType]
                     || accountTypes.OVERSEAS_INDIVIDUAL === accountTypes[accountType]

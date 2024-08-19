@@ -1,6 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {
+    AccountChecking,
     AccountTabPath,
     BankAccount,
     BankAccountService,
@@ -10,6 +11,9 @@ import {
 } from '../../../../shared';
 import {env} from '../../../../../environments/environment';
 import {OtpGuard} from '../../../../shared/guards/otp.guard';
+import { AppState } from '../../../../store/app.state';
+import { Store } from '@ngrx/store';
+import { selectAccountSettingChecking } from '../../../../store/selectors/account.selectors';
 
 @Component({
     templateUrl: 'show-bank-account.component.html',
@@ -31,7 +35,8 @@ export class ShowBankAccountComponent implements OnInit {
     constructor(
         public router: Router,
         private bankAccountService: BankAccountService,
-        private otpGuard: OtpGuard
+        private otpGuard: OtpGuard,
+        private store: Store<AppState>
     ) {
     }
 
@@ -51,9 +56,9 @@ export class ShowBankAccountComponent implements OnInit {
                 this.handleErrors();
             }
         });
-        this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
-            if (isRequired) this.router.navigate([this.accountTabPath.bankAccountEdit]);
-        });
+        this.store.select( selectAccountSettingChecking ).subscribe( ( response: AccountChecking ) => {
+            if (!response.isBankAccountValid) this.router.navigate([this.accountTabPath.bankAccountEdit]);
+        } );
     }
 
     setData(bankAccount: BankAccount) {

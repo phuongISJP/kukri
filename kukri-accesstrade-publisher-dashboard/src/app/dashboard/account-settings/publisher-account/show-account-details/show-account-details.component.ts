@@ -7,9 +7,11 @@ import {
     CorporateAccount,
     CountryService,
     IndividualAccount,
-    PublisherAccountService,
 } from '../../../../shared';
 import {env} from '../../../../../environments/environment';
+import { AppState } from '../../../../store/app.state';
+import { Store } from '@ngrx/store';
+import { selectAccountDetails } from '../../../../store/selectors/account.selectors';
 
 @Component({
     templateUrl : "show-account-details.component.html",
@@ -29,12 +31,14 @@ export class ShowAccountDetailsComponent {
     defaultImage : string = "../../assets/images/default-img.svg";
     pdfImage : string = "../../assets/images/pdf.svg";
     accountTabPath = AccountTabPath;
-    constructor( private publisherAccountService: PublisherAccountService, private countryService: CountryService ) {}
+    constructor(
+        private countryService: CountryService,
+        private store: Store<AppState>
+        ) {}
 
     ngOnInit() {
         this.isLoading = true;
-        this.publisherAccountService.getAccount().subscribe(
-            account => {
+        this.store.select( selectAccountDetails ).subscribe( ( account: any ) => {
                 this.isFailed = false;
                 this.accountType = account.accountType;
                 if (accountTypes.INDIVIDUAL === accountTypes[this.accountType]
