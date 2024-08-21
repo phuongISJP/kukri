@@ -308,17 +308,17 @@ describe( 'YourCustomListComponent Test', () => {
 
     it( 'Method onChange SHOULD work correctly data WHEN called ', () => {
         // given
-        const dropDownValue = 10;
+        const dropDownValue = {target: {value: 10}};
         spyOn(underTest, 'resetIndex').and.stub();
         spyOn(underTest, 'closeAllCreatives').and.stub();
         spyOn(underTest, 'localizePaginationMessage').and.stub();
         spyOn(underTest, 'refreshCustomCreatives').and.stub();
         underTest.campaignId = 1;
-        underTest.conditions = { page: 1, limit: 5 };
+        underTest.conditions = { page: 1, limit: 10 };
         underTest.updatePaginationDetails = jasmine.createSpy('updatePaginationDetails');
 
         // when
-        underTest.onChange( dropDownValue );
+        underTest.onChange( dropDownValue);
 
         // then
         expect(underTest.resetIndex).toHaveBeenCalled();
@@ -407,7 +407,7 @@ describe( 'YourCustomListComponent Test', () => {
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
         expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockFromDate', mockZoneId );
         expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( mockTodate, mockZoneId );
-        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 10, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) );
+        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 15, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) );
     } );
 
     it( 'Method showHideSearchCondition SHOULD emits a event with correct data WHEN called', () => {
