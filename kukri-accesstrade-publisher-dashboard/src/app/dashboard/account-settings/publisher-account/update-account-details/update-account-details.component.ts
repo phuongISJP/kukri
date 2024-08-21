@@ -129,7 +129,8 @@ export class UpdateAccountDetailsComponent implements OnInit {
             imageFile.isPdf = fileExtension === 'pdf';
             reader.onload = (event) => {
                 imageFile.imageEncodedData = (<FileReader>event.target).result as string;
-                this.individualForm.form.markAsDirty();
+                if (this.individualForm) this.individualForm.form.markAsDirty();
+                if (this.corporateForm) this.corporateForm.form.markAsDirty();
             };
             reader.readAsDataURL(event.target.files[0]);
         }
