@@ -149,6 +149,10 @@
   padding-right: 0 !important;
 }
 
+.pdr5 {
+  padding-right: 5px !important;
+}
+
 .pdr10 {
   padding-right: 10px !important;
 }
@@ -167,6 +171,14 @@
 
 .pdl0 {
   padding-left: 0 !important;
+}
+
+.pdl5 {
+  padding-left: 5px !important;
+}
+
+.pdl8 {
+  padding-left: 8px !important;
 }
 
 .pdl15 {

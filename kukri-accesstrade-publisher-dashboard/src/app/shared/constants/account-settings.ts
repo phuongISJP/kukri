@@ -25,7 +25,6 @@ export const PropertyTabPaths = {
     details: '/dashboard/account-settings/property/details',
     edit: '/dashboard/account-settings/property/edit',
     showSubId: '/dashboard/account-settings/property/tracking-url/show',
-    editSubId: '/dashboard/account-settings/property/tracking-url/edit',
     showPostback: '/dashboard/account-settings/property/postback/show',
     editPostback: '/dashboard/account-settings/property/postback/edit',
 };
