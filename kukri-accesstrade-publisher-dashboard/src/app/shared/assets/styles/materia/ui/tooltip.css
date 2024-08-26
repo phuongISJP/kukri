@@ -59,6 +59,10 @@
   width: 6em;
 }
 
+.tooltip-md::after {
+  width: 10em;
+}
+
 [tooltip]:hover::before,
 [tooltip]:hover::after {
   display: block;

@@ -226,6 +226,10 @@
   padding-bottom: 15px !important;
 }
 
+.pdb16 {
+  padding-bottom: 16px !important;
+}
+
 .gap-30 {
   gap: 30px;
 }
@@ -261,6 +265,9 @@
 }
 .img-circle {
   border-radius: 100%;
+}
+.w-auto {
+  width: auto;
 }
 .w100 {
   width: 100%;
@@ -395,4 +402,12 @@
 
 .border-color-grey {
   border: 1px solid #E7E7E7!important;
+}
+
+.position-relative {
+  position: relative;
+}
+
+.cursor-pointer {
+  cursor: pointer;
 }
