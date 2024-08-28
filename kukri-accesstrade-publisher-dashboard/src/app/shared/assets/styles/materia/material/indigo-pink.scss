@@ -357,7 +357,7 @@ input.mat-input-element {
 }
 
 .mat-radio-button {
-    font-family: Roboto, "Helvetica Neue", sans-serif
+    font-family: "Metropolis", Roboto, "Helvetica Neue", sans-serif
 }
 
 .mat-select {
@@ -2444,4 +2444,11 @@ mat-footer-row, mat-header-row, mat-row, td.mat-cell, td.mat-footer-cell, th.mat
 
 .mat-simple-snackbar-action {
     color: #ff4081
+}
+
+.custom-text .mat-radio-label {
+    font-weight: 400 !important;
+    .mat-radio-label-content {
+        margin-top: 3px;
+    }
 }

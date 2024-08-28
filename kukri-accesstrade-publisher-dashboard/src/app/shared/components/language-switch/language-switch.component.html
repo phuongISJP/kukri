@@ -1,13 +1,31 @@
-<ul class="list-unstyled right-elems ng-scope min-w200px">
-    <li class="floating-sidebar dropdown text-right">
-        <a href="javascript:;" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="dropdown-toggle" id="lang">
-            <i class="fa fa-globe" style="color: #464646"></i>
-            <span style="color: #464646" class="text hidden-xs" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentLanguageName}}</span>
-        </a>
-        <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang" *ngIf="availableLanguages">
-            <li *ngFor="let index of availableLanguages">
-                <a  href="javascript:;" (click)="setLanguage(index.name)">{{index.value}}</a>
-            </li>
-        </ul>
-    </li>
-</ul>
+<div class="header-language-container">
+    <div ngbDropdown class="d-inline-block cursor-pointer" id="language-menu-wrapper">
+        <div ngbDropdownToggle class="d-flex justify-content-between" (click)="openMenu()">
+            <div class="text-uppercase language-code"> {{currentLanguageCode}}</div>
+            <span class="material-symbols-outlined">stat_minus_1</span>
+        </div>
+        <div ngbDropdownMenu aria-labelledby="dropdownMenu" id="menu-panel" class="language-menu-list d-flex flex-column">
+            <div *ngIf="isMobile" ngbDropdownItem class="menu-item mb10 row">
+                <div class="col-xs-11 text-bold">
+                    {{'Language' | translate}}
+                </div>
+                <div class="col-xs-1 text-bold">
+                    <span class="material-symbols-rounded">close</span>
+                </div>
+            </div>
+
+            <div *ngFor="let index of availableLanguages" class="menu-item row" ngbDropdownItem (click)="setLanguage(index.name)">
+                <div *ngIf="isMobile" class="col-xs-11">
+                    {{index.value}}
+                </div>
+                <div [class.col-xs-1]="isMobile">
+                    <mat-radio-button [value]="true" class="mr10 mb10 custom-text" color="primary"
+                                      [checked]="currentLanguageCode==index.name">{{isMobile ? '' : index.value}}</mat-radio-button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

@@ -36,6 +36,14 @@
         </ul>
         <ul class="list-unstyled right-elems ng-scope ">
             <li  class="floating-sidebar pdr15">
+                <language-switch (openLanguageMenu)="languageMenuOpen($event)"></language-switch>
+                <div class="account-menu-overlay" [ngClass]="{
+                         'show' : isLanguageMenuExpanded,
+                         'hide' : !isLanguageMenuExpanded
+                                                  }">
+                </div>
+            </li>
+            <li  class="floating-sidebar pdr15">
                 <header-account-menu (openAccountMenu)="accountMenuOpen($event)"></header-account-menu>
                 <div class="account-menu-overlay" [ngClass]="{
                          'show' : isAccountMenuExpanded,
@@ -44,7 +52,6 @@
                 </div>
             </li>
         </ul>
-        <language-switch></language-switch>
         <tutorial-overlay [switchStatus]="switchTutorial"
                           [step]="tutorialStep[tutorialStep.tapRecommended]"
                           [isGlobalCover]="false"></tutorial-overlay>

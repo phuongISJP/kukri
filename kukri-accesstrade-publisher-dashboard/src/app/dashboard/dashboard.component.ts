@@ -91,6 +91,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     };
     mobileBreakpoint = 768;
     isAccountMenuExpanded: boolean;
+    isLanguageMenuExpanded: boolean;
 
     constructor(
         private siteService: SiteService,
@@ -419,5 +420,10 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     accountMenuOpen(event: boolean) {
         this.isAccountMenuExpanded = event;
         document.body.classList.toggle('overflow-hidden', this.isAccountMenuExpanded);
+    }
+
+    languageMenuOpen(event: boolean) {
+        this.isLanguageMenuExpanded = event;
+        document.body.classList.toggle('overflow-hidden', this.isLanguageMenuExpanded);
     }
 }

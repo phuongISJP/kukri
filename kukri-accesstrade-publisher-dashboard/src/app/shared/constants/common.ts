@@ -6,12 +6,12 @@ export const datePipeMonthFormat: string = 'MMM y';
 export const datePipeDateFormat: string = 'MMM dd, y';
 export const yearMonthPipeFormat: string = 'MMM YYYY';
 export const availableLanguages: Item[] = [
-    new Item("en", "English"),
-    new Item("id", "Bahasa Indonesia"),
-    new Item("ja", "日本語"),
-    new Item("th", "ภาษาไทย"),
-    new Item("vi", "Tiếng Việt"),
-    new Item("zh_TW", "繁體中文")
+    new Item("en", "English - EN"),
+    new Item("id", "Bahasa Indonesia - ID"),
+    new Item("ja", "日本語 - JA"),
+    new Item("th", "ภาษาไทย - TH"),
+    new Item("vi", "Tiếng Việt - VI"),
+    new Item("zh", "繁體中文 - ZH")
 ];
 
 export const defaultLanguageByCountryCode: Item[] = [
@@ -20,7 +20,7 @@ export const defaultLanguageByCountryCode: Item[] = [
     new Item("id", "id"),
     new Item("sg", "en"),
     new Item("my", "en"),
-    new Item("tw", "zh_TW")
+    new Item("tw", "zh")
 ];
 export const languageCodeSeparator: string = '-';
 export const agencyIdParam: string = 'agency_id';
