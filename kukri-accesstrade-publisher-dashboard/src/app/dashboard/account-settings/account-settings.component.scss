@@ -1,6 +1,9 @@
 .account-setting-panel {
   background: var(--white);
   padding-top: 8px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border-bottom: 1px solid #E4E4E4;
 }
 
 .panel-heading::-webkit-scrollbar {
@@ -24,6 +27,7 @@
   overflow-x: scroll;
   overflow-y: hidden;
   height: 50px;
+  margin-bottom: 0;
 
   li {
     display: flex;
@@ -35,19 +39,20 @@
 
     &.active {
       a {
-        border-bottom: 3px solid var(--at-secondary);
+        border-bottom: 5px solid var(--at-secondary);
       }
     }
 
     a {
       display: flex;
       gap: 5px;
-      padding: 14px;
-      font-size: 12px;
-      font-weight: bold;
+      padding: 14px 14px 9px;
+      font-size: 16px;
       color: var(--grey-04);
-      border-bottom: 3px solid transparent;
+      border-bottom: 5px solid transparent;
       text-align: left;
+      text-transform: capitalize!important;
+      font-weight: 500;
     }
   }
 }

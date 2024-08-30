@@ -621,7 +621,6 @@ input.mat-input-element {
     z-index: 1000;
     pointer-events: auto;
     -webkit-tap-highlight-color: transparent;
-    transition: opacity .4s cubic-bezier(.25, .8, .25, 1);
     opacity: 0
 }
 
@@ -636,7 +635,7 @@ input.mat-input-element {
 }
 
 .cdk-overlay-dark-backdrop {
-    background: rgba(0, 0, 0, .32)
+  background: rgba(0, 0, 0, .5)
 }
 
 .cdk-overlay-transparent-backdrop, .cdk-overlay-transparent-backdrop.cdk-overlay-backdrop-showing {
@@ -2277,7 +2276,7 @@ mat-footer-row, mat-header-row, mat-row, td.mat-cell, td.mat-footer-cell, th.mat
 }
 
 .mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar {
-    background-color: var(--at-primary)
+    background-color: var(--at-secondary)
 }
 
 .mat-tab-group.mat-primary.mat-background-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary.mat-background-primary .mat-ink-bar {
@@ -2450,5 +2449,21 @@ mat-footer-row, mat-header-row, mat-row, td.mat-cell, td.mat-footer-cell, th.mat
     font-weight: 400 !important;
     .mat-radio-label-content {
         margin-top: 3px;
+    }
+}
+
+.mat-tab-labels {
+    .mat-tab-label-content {
+        font-family: "Metropolis", Roboto, "Helvetica Neue", sans-serif;
+        font-size: 16px;
+    }
+}
+
+.sub-id-tabs-wrapper {
+    .mat-tab-labels {
+        .mat-tab-label-content {
+            text-transform: unset!important;
+            font-weight: 500 !important;
+        }
     }
 }

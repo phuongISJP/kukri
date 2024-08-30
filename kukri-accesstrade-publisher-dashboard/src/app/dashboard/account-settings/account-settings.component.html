@@ -6,7 +6,7 @@
               [type]="NoticeType.WARNING">
       </at-notice>
     <div>
-        <div class="account-setting-panel border-radius-10">
+        <div class="account-setting-panel">
             <div class="panel-heading" name="account-setting" *ngIf="window.innerWidth < deviceBreakPoints.mobile && accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab">
                 <div class="heading-group d-flex justify-content-between">
                     <at-minimum-payment></at-minimum-payment>
@@ -15,7 +15,7 @@
             </div>
             <ul class="settings-tab panel-heading smooth-scroll" appScrollTab>
                 <li *ngFor="let tab of accountSettingsTabs" [ngClass]="{'active': tab.isCurrentTab}" class="tab-item">
-                    <a (click)="navigateTo(tab)"><span>{{ tab.label | translate | uppercase}}</span>
+                    <a (click)="navigateTo(tab)"><span>{{ tab.label | translate | titlecase }}</span>
                         <span *ngIf="tab.isRequired" class="ion ion-android-alert exclamation-mark"></span>
                     </a>
                 </li>

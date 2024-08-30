@@ -1,10 +1,9 @@
-import {Routes} from '@angular/router';
-import {BasePropertyComponent} from './base-property.component';
-import {PropertyDetailsComponent} from '../property-details/property-details.component';
-import {UpdateSiteComponent} from '../update-site/update-site.component';
-import {ShowSubIdsComponent} from "../show-sub-ids/show-sub-ids.component";
-import {UpdatePostbackComponent} from "../update-postback/update-postback.component";
-import {ShowPostbackComponent} from "../show-postback/show-postback.component";
+import { Routes } from '@angular/router';
+import { BasePropertyComponent } from './base-property.component';
+import { PropertyDetailsComponent } from '../property-details/property-details.component';
+import { UpdateSiteComponent } from '../update-site/update-site.component';
+import { ShowSubIdsComponent } from '../show-sub-ids/show-sub-ids.component';
+import { ShowPostbackComponent } from '../show-postback/show-postback.component';
 
 export const BasePropertyRoutes: Routes = [
     {
@@ -24,11 +23,6 @@ export const BasePropertyRoutes: Routes = [
             {
                 path: 'tracking-url/show/:siteId',
                 component: ShowSubIdsComponent,
-            },
-            {
-                path: 'postback/edit/:siteId',
-                component: UpdatePostbackComponent,
-                pathMatch: 'full'
             },
             {
                 path: 'postback/show/:siteId',

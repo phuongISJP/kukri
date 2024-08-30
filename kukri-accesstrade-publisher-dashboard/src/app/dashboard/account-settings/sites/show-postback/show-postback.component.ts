@@ -1,31 +1,47 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Postback } from '../../../../shared/models';
-import { SiteService, LocalizationService } from '../../../../shared/services';
+import {
+    LocalizationService,
+    Postback,
+    PostbackParameter,
+    postbackParameterTypeName,
+    PropertyTabPaths,
+    SiteService
+} from '../../../../shared';
 import { TranslateService } from '@ngx-translate/core';
-import {postbackParameterTypeName, PropertyTabPaths} from '../../../../shared/constants/account-settings';
-import { PostbackParameter } from '../../../../shared/models/account-settings/postback.model';
+import { MatDialog } from '@angular/material/dialog';
+import { UpdatePostbackDialogComponent } from '../update-postback-dialog/update-postback-dialog.component';
 
 @Component( {
-    templateUrl: 'show-postback.component.html'
+    templateUrl: 'show-postback.component.html',
+    styleUrls: [ 'show-postback.component.scss' ]
 })
 
-export class ShowPostbackComponent {
+export class ShowPostbackComponent implements OnInit {
 
-    constructor( private route: ActivatedRoute, private siteService: SiteService, private translateService: TranslateService, private localizationService: LocalizationService ) {
+    constructor(
+        private route: ActivatedRoute,
+        private siteService: SiteService,
+        private translateService: TranslateService,
+        private localizationService: LocalizationService,
+        private dialog: MatDialog,
+    ) {
+
     }
+
     siteId: number;
     postback: Postback = new Postback();
-    localizedPostbankParameters: PostbackParameter[] = [];
+    localizedPostbackParameters: PostbackParameter[] = [];
     postbackUrl: string;
-    isLoading: boolean = false;
-    isFailed: boolean = false;
+    isLoading = false;
+    isFailed = false;
+    isMobile = window.innerWidth < 768;
+    groupedParameters: { type: string, parameters: PostbackParameter[] }[] = [];
 
     protected readonly PropertyTabPaths = PropertyTabPaths;
 
     ngOnInit() {
         this.isLoading = true;
-
         this.route.params.subscribe( params => {
             this.siteId = parseInt( params['siteId'] );
             this.siteService.getPostback( this.siteId ).subscribe(
@@ -44,17 +60,55 @@ export class ShowPostbackComponent {
     updatePostbackOnLanguageChange() {
         this.translateService.onLangChange.subscribe( () => {
             this.localizeConversionData();
-            this.postbackUrl = this.siteService.generatePostbackUrl( this.localizedPostbankParameters, this.postback.basePostbackUrl );
+            this.postbackUrl = this.siteService.generatePostbackUrl( this.localizedPostbackParameters, this.postback.basePostbackUrl );
         } );
     }
 
-    private localizeConversionData() {
-        for ( let index in this.postback.postbackParameters ) {
-            this.localizedPostbankParameters[ index ] = JSON.parse( JSON.stringify( this.postback.postbackParameters[ index ] ) );
-            if ( this.localizedPostbankParameters[ index ].type != postbackParameterTypeName.fixed ) {
-                this.localizedPostbankParameters[ index ].value = this.localizationService.localize( this.localizedPostbankParameters[ index ].value );
+    openEditPostbackDialog() {
+        const dialogRef = this.dialog.open( UpdatePostbackDialogComponent, {
+            maxHeight: '90%',
+            width: '60%',
+            panelClass: 'custom-dialog',
+            ...(this.isMobile && {
+                width: '100%',
+                height: '100%',
+                maxWidth: '100%',
+                maxHeight: '100%',
+                borderRadius: 0,
+            }),
+            data: {
+                siteId: this.siteId,
+                postback: this.postback
             }
-            this.localizedPostbankParameters[ index ].type = this.localizationService.localize( this.localizedPostbankParameters[ index ].type );
+        });
+        dialogRef.afterClosed().subscribe( ( data ) => {
+            if ( data ) {
+                this.postback = data;
+                this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
+                this.groupParametersByType( this.postback.postbackParameters );
+            }
+        });
+    }
+
+    groupParametersByType(postbackParameters: PostbackParameter[] = this.postback.postbackParameters) {
+        const grouped = new Map<string, PostbackParameter[]>();
+        postbackParameters.forEach(( item: PostbackParameter) => {
+            if (!grouped.has(item.type)) {
+                grouped.set(item.type, []);
+            }
+            grouped.get(item.type).push(item);
+        });
+        this.groupedParameters = Array.from(grouped, ([type, parameters]) => ({ type, parameters }));
+    }
+
+    localizeConversionData() {
+        for ( const index in this.postback.postbackParameters ) {
+            this.localizedPostbackParameters[ index ] = JSON.parse( JSON.stringify( this.postback.postbackParameters[ index ] ) );
+            if ( this.localizedPostbackParameters[ index ].type != postbackParameterTypeName.fixed ) {
+                this.localizedPostbackParameters[ index ].value = this.localizationService.localize( this.localizedPostbackParameters[ index ].value );
+            }
+            this.localizedPostbackParameters[ index ].type = this.localizationService.localize( this.localizedPostbackParameters[ index ].type );
         }
+        this.groupParametersByType(this.localizedPostbackParameters);
     }
 }

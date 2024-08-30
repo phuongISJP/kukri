@@ -411,3 +411,17 @@
 .cursor-pointer {
   cursor: pointer;
 }
+
+.none-border-radius-top {
+  border-top-left-radius: 0!important;
+  border-top-right-radius: 0!important;
+}
+
+.flip-vertical {
+  transform: rotate(180deg);
+  transition: 0.5s;
+}
+
+.flip-horizontal {
+  transform: scaleX(-1);
+}

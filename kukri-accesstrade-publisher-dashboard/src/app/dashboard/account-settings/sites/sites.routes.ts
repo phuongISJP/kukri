@@ -1,7 +1,7 @@
 import {Routes} from '@angular/router';
 import {SitesComponent} from './sites.component';
 import {ShowSubIdsComponent} from './show-sub-ids/show-sub-ids.component';
-import {UpdatePostbackComponent} from './update-postback/update-postback.component';
+import {UpdatePostbackDialogComponent} from './update-postback-dialog/update-postback-dialog.component';
 import {ShowPostbackComponent} from './show-postback/show-postback.component';
 
 
@@ -22,7 +22,7 @@ export const SitesRoutes: Routes = [
             },
             {
                 path: 'postback/edit/:siteId',
-                component: UpdatePostbackComponent,
+                component: UpdatePostbackDialogComponent,
                 pathMatch: 'full'
             },
             {

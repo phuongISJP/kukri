@@ -982,7 +982,7 @@ p .pr5 {
 
 .mat-tab-group-sub-creative-id .mat-tab-label.mat-tab-label-active {
   background-color: transparent;
-  color:var(--at-primary);
+  color:var(--at-secondary);
 }
 
 .absolute-position {
@@ -1131,22 +1131,34 @@ p .pr5 {
 }
 
 @media screen and (max-width: 767px) {
-    .display-mobile-only {
-        display: inline-block;
-    }
+  .display-mobile-only {
+    display: inline-block;
+  }
 
-    .mobile-flex-column {
-        flex-direction: column;
-    }
+  .mobile-flex-column {
+    flex-direction: column;
+  }
+
+  .mobile-justify-content-start {
+    justify-content: flex-start!important;
+  }
+
+  .mobile-align-items-start {
+    align-items: flex-start!important;
+  }
+
+  .gap10-xs {
+    gap: 10px;
+  }
 }
 
 @media screen and (min-width: 768px) {
   .display-mobile-only {
     display: none;
   }
-    .mobile-flex-column {
-        flex-direction: row;
-    }
+  .mobile-flex-column {
+    flex-direction: row;
+  }
 }
 
 @media screen and (max-width: 1024px) {
@@ -1156,6 +1168,14 @@ p .pr5 {
 
   .tablet-flex-column {
     flex-direction: column;
+  }
+
+  .w100-md {
+    width: 100%;
+  }
+
+  .gap10-md {
+    gap: 10px;
   }
 }
 
@@ -1274,6 +1294,13 @@ p .pr5 {
     display: none;
 }
 
+.sub-ids-tab-group {
+  .mat-tab-label-content {
+    text-transform: capitalize!important;
+    font-weight: 500;
+  }
+}
+
 .scrollbar-style {
     &::-webkit-scrollbar {
         width: 5px;
@@ -1361,7 +1388,7 @@ p .pr5 {
 }
 
 .mat-tab-group-sub-id .mat-tab-list .mat-tab-label-active {
-  border-bottom: 2px solid var(--at-primary) !important;
+  border-bottom: 2px solid var(--at-secondary) !important;
 
   .mat-tab-label-content {
     font-weight: 500;
@@ -1419,12 +1446,7 @@ p .pr5 {
 }
 
 .cdk-overlay-container {
-    background: rgba(0, 0, 0, 0.8) !important;
     z-index: 9999 !important;
-}
-
-.cdk-overlay-dark-backdrop {
-    opacity: 0.8 !important;
 }
 
 .mat-dialog-container {
@@ -2025,3 +2047,29 @@ code {
     border: 1px solid var(--at-primary);
   }
 }
+
+.custom-dialog .mat-dialog-container {
+  padding: 16px!important;
+  overflow: hidden;
+}
+
+
+
+.icon-rounded-bg {
+  border-radius: 10px;
+  min-width: 16px;
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  &.error {
+    background-color: #f44336;
+  }
+  &.success {
+    background-color: #1AAA55;
+  }
+}
+

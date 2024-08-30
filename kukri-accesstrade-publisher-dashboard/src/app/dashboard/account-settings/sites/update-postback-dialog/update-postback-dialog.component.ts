@@ -1,5 +1,4 @@
-import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute, Params, Router} from '@angular/router';
+import { Component, Inject, OnInit } from '@angular/core';
 import {
     ADDITIONAL_SUB_ID,
     customSubIdMessage,
@@ -15,28 +14,30 @@ import {
     PropertyTabPaths,
     SiteService
 } from '../../../../shared';
-import {TranslateService} from '@ngx-translate/core';
-import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
-import {removeError, setControlError} from '../../../../shared/assets/scripts/customized/custom-validate';
+import { TranslateService } from '@ngx-translate/core';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { removeError, setControlError } from '../../../../shared/assets/scripts/customized/custom-validate';
+import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
+import { MatDialogRef } from '@angular/material';
 import REQUIRED_ERROR_MESSAGE = ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE;
 import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
 import PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = ADDITIONAL_SUB_ID.PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE;
 
 @Component( {
-    templateUrl: 'update-postback.component.html',
-    styleUrls: ['update-postback.component.scss']
+    templateUrl: 'update-postback-dialog.component.html',
+    styleUrls: ['update-postback-dialog.component.scss']
 } )
 
-export class UpdatePostbackComponent implements OnInit {
+export class UpdatePostbackDialogComponent implements OnInit {
     constructor(
-        private router: Router,
-        private route: ActivatedRoute,
+        public dialogRef: MatDialogRef<UpdatePostbackDialogComponent>,
+        @Inject(MAT_DIALOG_DATA) public data: any,
         private siteService: SiteService,
         private translateService: TranslateService,
         private localizationService: LocalizationService,
         private formBuilder: FormBuilder,
-    ) {
-    }
+        private dialog: MatDialog,
+    ) {}
 
     get basePostbackUrlControl() {
         return this.editPostbackForm.get( 'basePostbackUrl' ) as FormControl;
@@ -97,6 +98,7 @@ export class UpdatePostbackComponent implements OnInit {
     isLoading = false;
     isFailed = false;
     editPostbackForm: FormGroup;
+    isHiddenForMobile = true;
     protected readonly postbackParameterTypeName = postbackParameterTypeName;
     protected readonly REQUIRED_ERROR_MESSAGE = REQUIRED_ERROR_MESSAGE;
     protected readonly JSON = JSON;
@@ -106,8 +108,9 @@ export class UpdatePostbackComponent implements OnInit {
 
     ngOnInit() {
         this.isLoading = true;
+        this.postback = this.data;
         this.initForm();
-        this.route.params.subscribe( params => this.handlePostback( params ) );
+        this.handlePostback();
         this.basePostbackUrlControl.valueChanges.subscribe( value => {
             this.postback.basePostbackUrl = value;
             this.generatePostbackUrl();
@@ -161,8 +164,8 @@ export class UpdatePostbackComponent implements OnInit {
         } );
     }
 
-    handlePostback( params: Params ) {
-        this.siteId = Number( params.siteId );
+    handlePostback(  ) {
+        this.siteId = this.data.siteId;
         this.customSubIdMessage = customSubIdMessage;
 
         this.siteService.listPostbackConversionDataTypes()
@@ -221,12 +224,11 @@ export class UpdatePostbackComponent implements OnInit {
     update() {
         this.isLoading = true;
         this.isFailed = false;
-
         this.preparePostback();
         this.siteService.updatePostback( this.siteId, this.postback ).subscribe(
             ( isUpdated: boolean ) => {
                 if ( isUpdated ) {
-                    this.router.navigate( [PropertyTabPaths.showPostback, this.siteId] );
+                    this.dialogRef.close( this.postback );
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;
@@ -423,10 +425,12 @@ export class UpdatePostbackComponent implements OnInit {
         this.postbackParametersControl.at( i ).setValue( this.tempParameters[i] );
         this.postbackParametersControl.at( i ).markAsPristine();
     }
-    onTabChange(index: number) {
-        const label = document.getElementsByClassName('mat-tab-label-active');
-        if (label) {
-            label.item(0).scrollIntoView({behavior: 'smooth', block: 'center', inline: 'center'});
-        }
+
+    closeDialog() {
+        this.dialog.closeAll();
+    }
+
+    toggleShowMore( value: boolean ) {
+        this.isHiddenForMobile = !this.isHiddenForMobile;
     }
 }

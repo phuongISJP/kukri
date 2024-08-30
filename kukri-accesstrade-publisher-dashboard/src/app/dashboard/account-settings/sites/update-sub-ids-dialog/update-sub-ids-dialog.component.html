@@ -107,16 +107,15 @@
             </div>
           </div>
         </div>
-
-        <ng-container *ngIf="this.customSubIdsFormArray?.length > 0 && isMobile">
-          <div class="w100 pdt20 d-flex justify-content-center"
-               (click)="onToggleSeeMoreCustomSubIds()">
-          <span class="material-symbols-outlined tooltip-sm"
-                [ngClass]="isSeeMoreCustomSubIds ? 'arrow-up' : 'arrow-down'">chevron_right</span>
+          <div class="control-wrapper" *ngIf="this.customSubIdsFormArray?.length > 0" (click)="onToggleSeeMoreCustomSubIds()">
+              <hr class="full-width-hr">
+          <div class="show-more-control d-flex justify-content-center text-primary align-items-center">
+              <div *ngIf="!isSeeMoreCustomSubIds">{{'Show More' | translate}}</div>
+              <div *ngIf="isSeeMoreCustomSubIds">{{'Show less' | translate}}</div>
+              <span class="material-symbols-outlined cursor-pointer"
+                    [ngClass]="{'arrow-up': isSeeMoreCustomSubIds, 'arrow-down': !isSeeMoreCustomSubIds}">expand_more</span>
           </div>
-
-          <hr class="full-width-hr">
-        </ng-container>
+          </div>
       </div>
     </div>
 

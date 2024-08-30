@@ -2,13 +2,15 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CustomFormsModule } from 'ng2-validation'
 import { SingleSelectorModule, MultiSelectorModule, BaseModule, PipesModule } from '../../../../shared/modules';
-import { UpdatePostbackComponent } from './update-postback.component';
+import { UpdatePostbackDialogComponent } from './update-postback-dialog.component';
 import { MatTabsModule } from "@angular/material/tabs";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { MatInputModule } from "@angular/material/input";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatRadioModule } from "@angular/material/radio";
 import { DirectivesModule } from "../../../../shared/modules/directives.module";
+import { NgxLoadingModule } from "ngx-loading";
+import { MatDialogModule } from "@angular/material/dialog";
 
 @NgModule( {
     imports: [
@@ -24,10 +26,13 @@ import { DirectivesModule } from "../../../../shared/modules/directives.module";
         MatInputModule,
         MatCheckboxModule,
         MatRadioModule,
-        DirectivesModule
+        DirectivesModule,
+        NgxLoadingModule,
+        MatDialogModule
     ],
-    declarations: [UpdatePostbackComponent],
-    exports: [UpdatePostbackComponent]
+    declarations: [UpdatePostbackDialogComponent],
+    exports: [UpdatePostbackDialogComponent],
+    entryComponents: [UpdatePostbackDialogComponent]
 })
 
-export class UpdatePostbackModule { }
+export class UpdatePostbackDialogModule { }
