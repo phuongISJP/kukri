@@ -130,29 +130,15 @@ describe( 'AccountSettingsComponent Test', () => {
         spyOn(mockActivatedRoute.url, 'subscribe').and.returnValue(of(currentURL));
         spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(of(paymentSummary));
         mockStore.select = jasmine.createSpy('select').and.returnValue(of(accountSettingChecking));
-        spyOn(underTest, 'getMinimumPaymentDetails').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect(mockStore.select).toHaveBeenCalled();
-        expect(underTest.getMinimumPaymentDetails).toHaveBeenCalled();
         expect(mockPaymentsService.getPaymentSummary).toHaveBeenCalled();
         expect(underTest.availablePayment).toEqual(paymentSummary.availablePayment);
         expect(underTest.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired).toBeFalsy();
-    });
-
-    it('Method getProcess SHOULD calculate and return the correct process percentage WHEN called', () => {
-        // given
-        underTest.paymentMinimumAmount = 100;
-        underTest.availablePayment = 50;
-
-        // when
-        const actual = underTest.getProcess();
-
-        // then
-        expect(actual).toEqual(50);
     });
 
     it('Method navigateTo SHOULD navigate to list property tab WHEN click Properties Tab', () => {
@@ -256,77 +242,5 @@ describe( 'AccountSettingsComponent Test', () => {
 
         // then
         expect(underTest.accountSettingsTabs[3].isCurrentTab).toBeTruthy();
-    });
-
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Malaysia WHEN publisher currency is MYR', () => {
-        // given
-        underTest.publisherCurrency = 'MYR';
-        underTest.minimumInternationalPayment = 0;
-
-        // when
-        underTest.setMinimumPaymentTooltip('MYR');
-
-        // then
-        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.MY_INTERNATIONAL);
-        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_MY);
-    });
-
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Singapore WHEN publisher currency is SGD', () => {
-        // given
-        underTest.publisherCurrency = 'SGD';
-        underTest.minimumInternationalPayment = 0;
-
-        // when
-        underTest.setMinimumPaymentTooltip('SGD');
-
-        // then
-        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.SG_INTERNATIONAL);
-        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_SG);
-    });
-
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Thailand WHEN publisher currency is THB', () => {
-        // given
-        underTest.publisherCurrency = 'THB';
-        underTest.minimumInternationalPayment = 0;
-
-        // when
-        underTest.setMinimumPaymentTooltip('THB');
-
-        // then
-        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.TH_INTERNATIONAL);
-        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_TH);
-    });
-
-    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Indonesia WHEN publisher currency is IDR', () => {
-        // given
-        underTest.publisherCurrency = 'IDR';
-        underTest.minimumInternationalPayment = 0;
-
-        // when
-        underTest.setMinimumPaymentTooltip('IDR');
-
-        // then
-        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.ID_INTERNATIONAL);
-        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_ID);
-    });
-
-    it('Method getMinimumPaymentDetails SHOULD set publisherCurrency and paymentMinimumAmount WHEN called', () => {
-        // given
-        underTest.minimumInternalPayment = 0;
-        underTest.minimumInternationalPayment = 0;
-        underTest.publisherCurrency = '';
-        underTest.paymentMinimumAmount = 0;
-        const minimumPaymentDetails = {
-            currency: 'IDR',
-            minimumAmount: 100
-        };
-        spyOn(mockCountryService, 'getMinimumPaymentDetails').and.returnValue(of(minimumPaymentDetails));
-
-        // when
-        underTest.getMinimumPaymentDetails();
-
-        // then
-        expect(underTest.publisherCurrency).toEqual(minimumPaymentDetails.currency);
-        expect(underTest.paymentMinimumAmount).toEqual(minimumPaymentDetails.minimumAmount);
     });
 });

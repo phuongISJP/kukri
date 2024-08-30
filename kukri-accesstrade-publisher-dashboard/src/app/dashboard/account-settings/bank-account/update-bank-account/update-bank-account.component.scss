@@ -17,14 +17,17 @@
 }
 
 .padding-mobile {
-  margin-bottom: 30px;
+  margin-bottom: 16px;
   @media screen and (max-width: 991px) {
     padding: 0!important;
   }
 }
 
 .control-label {
-  font-weight: 600;
+  align-items: flex-end;
+  font-weight: 500;
+  font-size: 16px;
+  font-family: "Metropolis", Roboto, "Helvetica Neue", sans-serif;
 }
 
 .address {
@@ -34,4 +37,54 @@
 ::ng-deep .modern-style {
   display: flex;
   justify-content: left;
+}
+
+.icon-input-photo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 225px;
+  height: 150px;
+  border-radius: 10px;
+  border: solid 1px #E0E0E0;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  gap: 16px;
+  .material-symbols-outlined {
+    color: #E7E7E7;
+  }
+}
+
+.form-content {
+  font-size: 16px;
+  font-weight: 400;
+  height: calc(100% - 100px) !important;
+  max-height: unset!important;
+  &::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+    background-color: #DEDEDE;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background-color: #EF6507;
+    width: 5px;
+  }
+}
+
+.upload-photo {
+  align-items: flex-end;
+}
+
+.item-row {
+  display: flex;
+  @media screen and (max-width: 768px) {
+    flex-direction: column;
+  }
+  .item-child {
+    @media screen and (max-width: 768px) {
+      padding-bottom: 16px;
+    }
+  }
 }

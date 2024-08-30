@@ -1,4 +1,4 @@
-import {Component, HostListener, OnInit, ViewChild} from '@angular/core';
+import {Component, HostListener, Inject, OnInit, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
@@ -26,6 +26,7 @@ import { AppState } from '../../../../store/app.state';
 import { Store } from '@ngrx/store';
 import { selectAccountSettingChecking } from '../../../../store/selectors/account.selectors';
 import { loadAccountSettingChecking } from '../../../../store/actions/account.actions';
+import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 
 @Component( {
     templateUrl: 'update-bank-account.component.html',
@@ -36,6 +37,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     @ViewChild( 'editBankAccountForm', {static: true} ) editBankAccountForm: NgForm;
     env = env;
     readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? 'Account Number' : 'Account number (or IBAN)';
+    protected readonly BankAccount = BankAccount;
     bankAccount: BankAccount = new BankAccount();
 
     banks: ItemGroup[] = [];
@@ -60,6 +62,8 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     isShowCancelConfirmationPopup: boolean = false;
     targetUrl: string | null;
     currency: string = "";
+    isMobile: boolean = false;
+    protected readonly window = window;
 
     constructor(
         private router: Router,
@@ -69,11 +73,14 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         private alertService: AlertsService,
         private formGuard: FormGuard,
         private otpGuard: OtpGuard,
-        private store: Store<AppState>
+        private store: Store<AppState>,
+        @Inject(MAT_DIALOG_DATA) public data: BankAccount,
+        public dialogRef: MatDialogRef<UpdateBankAccountComponent>
     ) {}
 
     ngOnInit() {
         this.isLoading = true;
+        this.isMobile = this.window.innerWidth < 768;
         this.store.select(selectAccountSettingChecking).subscribe((response) => {
             this.bankAccountIsRequired = !response.isBankAccountValid;
         });
@@ -162,9 +169,9 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
                 if ( isBankAccountUpdated ) {
                     this.isLoading = false;
                     this.editBankAccountForm.form.markAsPristine();
-                    this.router.navigate( [this.accountTabPath.bankAccount] );
                     this.store.dispatch( loadAccountSettingChecking() );
                     this.showSuccessAlert();
+                    this.dialogRef.close(this.bankAccount);
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;
@@ -201,7 +208,11 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     cancelUpdate() {
-        this.router.navigate([this.accountTabPath.bankAccount]);
+        if (this.editBankAccountForm.dirty) {
+            this.preparePopup();
+        } else {
+            this.dialogRef.close();
+        }
     }
 
     canDeactivate(): boolean {
@@ -214,11 +225,11 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     confirmCancel(isConfirmed: boolean) {
-        this.isShowCancelConfirmationPopup = false;
         if (isConfirmed) {
             this.editBankAccountForm.form.markAsPristine();
-            if (this.targetUrl) this.router.navigate([this.targetUrl]);
+            this.dialogRef.close();
         }
+        this.isShowCancelConfirmationPopup = false;
     }
 
     private preparePopup() {

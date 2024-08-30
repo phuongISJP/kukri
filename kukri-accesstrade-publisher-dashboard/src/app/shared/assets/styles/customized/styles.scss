@@ -84,7 +84,13 @@ h4 {
     font-size: 18px;
 }
 
-
+.header-text {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  padding-bottom: 16px;
+  margin: 0;
+}
 
 /*
   Logo styles.
@@ -757,6 +763,10 @@ div.pre-wrapped {
 
 .gap16 {
     gap: 16px;
+}
+
+.gap15 {
+    gap: 15px;
 }
 
 .gap10 {

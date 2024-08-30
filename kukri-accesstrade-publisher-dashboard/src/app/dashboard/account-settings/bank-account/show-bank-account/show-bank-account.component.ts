@@ -5,15 +5,16 @@ import {
     AccountTabPath,
     BankAccount,
     BankAccountService,
-    DEFAULT_IMAGE,
-    ImageFileModel,
+    localStorageName,
     otherBank
 } from '../../../../shared';
 import {env} from '../../../../../environments/environment';
 import {OtpGuard} from '../../../../shared/guards/otp.guard';
-import { AppState } from '../../../../store/app.state';
-import { Store } from '@ngrx/store';
-import { selectAccountSettingChecking } from '../../../../store/selectors/account.selectors';
+import {AppState} from '../../../../store/app.state';
+import {Store} from '@ngrx/store';
+import {selectAccountSettingChecking} from '../../../../store/selectors/account.selectors';
+import {UpdateBankAccountComponent} from "../update-bank-account/update-bank-account.component";
+import {MatDialog} from "@angular/material/dialog";
 
 @Component({
     templateUrl: 'show-bank-account.component.html',
@@ -28,20 +29,30 @@ export class ShowBankAccountComponent implements OnInit {
     currency: string = "";
     env = env;
     accountTabPath = AccountTabPath;
-    bankPassbookImage = new ImageFileModel;
-    defaultBankPassbookImage = DEFAULT_IMAGE;
+    percent = 0;
+    availablePayment = 0;
+    countryCode: string;
+    minimumInternalPayment: number;
+    minimumInternationalPayment: number;
+    isMobile: boolean = false;
+    protected readonly window = window;
     readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? 'Account Number' : 'Account number (or IBAN)';
 
     constructor(
         public router: Router,
         private bankAccountService: BankAccountService,
         private otpGuard: OtpGuard,
-        private store: Store<AppState>
+        private store: Store<AppState>,
+        private dialog: MatDialog
     ) {
     }
 
     ngOnInit() {
         this.getBankAccountInfo();
+        this.isMobile = this.window.innerWidth < 768;
+        this.bankAccountService.bankAccount$.subscribe(bankAccount => {
+            this.bankAccount = bankAccount;
+        });
     }
 
     getBankAccountInfo() {
@@ -57,7 +68,9 @@ export class ShowBankAccountComponent implements OnInit {
             }
         });
         this.store.select( selectAccountSettingChecking ).subscribe( ( response: AccountChecking ) => {
-            if (!response.isBankAccountValid) this.router.navigate([this.accountTabPath.bankAccountEdit]);
+            const otpToken = localStorage.getItem(localStorageName.otpToken);
+            if (!response.isBankAccountValid && otpToken && otpToken.length)
+                this.openPopupEditBankAccount();
         } );
     }
 
@@ -70,9 +83,23 @@ export class ShowBankAccountComponent implements OnInit {
         this.isOtherBank = this.bankAccount.bankId == otherBank.value;
     }
 
-    edit() {
-        this.router.navigate([this.accountTabPath.bankAccountEdit]);
+    openPopupEditBankAccount() {
+        const mobileConfig = {
+            width: '100%',
+            height: '100%',
+            maxWidth: '100%',
+            maxHeight: '100%',
+            panelClass: 'mobile-dialog-container'
+        };
+        const dialogRef = this.dialog.open(UpdateBankAccountComponent, this.isMobile ? mobileConfig : {
+            width: '40%',
+            height: '90%'
+        });
+        dialogRef.afterClosed().subscribe(result => {
+            this.bankAccountService.reloadBankAccountAfterUpdate();
+        });
     }
+
     handleErrors() {
         this.isFailed = true;
         this.isLoading = false;

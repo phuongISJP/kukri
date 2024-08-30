@@ -22,8 +22,7 @@ import {
     PROFILE_TAB_INDEX,
     PROPERTIES_TAB_INDEX,
     PropertyTabPaths,
-    SiteService,
-    UserCurrencies
+    SiteService
 } from '../../shared';
 import { AppState } from '../../store/app.state';
 import { Store } from '@ngrx/store';
@@ -71,7 +70,6 @@ export class AccountSettingsComponent implements OnInit {
     protected readonly NoticeType = NoticeType;
 
     ngOnInit() {
-        this.getMinimumPaymentDetails();
         this.paymentService.getPaymentSummary().subscribe({
             next: (paymentSummary) => {
                 this.availablePayment = paymentSummary.availablePayment;
@@ -89,13 +87,6 @@ export class AccountSettingsComponent implements OnInit {
         this.activatedRoute.url.subscribe((val) => {
             this.setCurrentTab(window.location.href);
         });
-    }
-
-    getProcess = () => {
-        if (this.availablePayment > 0) {
-            this.percent = this.availablePayment / this.paymentMinimumAmount * 100;
-            return Math.round(this.percent);
-        }
     }
 
     navigateTo(tab: ItemTab) {
@@ -126,40 +117,6 @@ export class AccountSettingsComponent implements OnInit {
         this.accountSettingsTabs[CHANGE_PASSWORD_TAB_INDEX].isCurrentTab = currentUrl.indexOf('update-password') > -1;
         this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab = currentUrl.indexOf('bank-account') > -1;
         this.accountSettingsTabs[PROPERTIES_TAB_INDEX].isCurrentTab = currentUrl.indexOf('properties') > -1;
-    }
-
-    getMinimumPaymentDetails(): void {
-        this.countryService.getMinimumPaymentDetails().subscribe(
-            (minimumPaymentDetails: MinimumPaymentDetails) => {
-                this.publisherCurrency = minimumPaymentDetails.currency;
-                this.paymentMinimumAmount = Number(minimumPaymentDetails.minimumAmount);
-                this.setMinimumPaymentTooltip(this.publisherCurrency);
-            }
-        );
-    }
-
-    setMinimumPaymentTooltip(currency: string): void {
-        switch (currency) {
-            case UserCurrencies.IDR:
-                this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
-                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
-                break;
-            case UserCurrencies.SGD:
-                this.minimumInternationalPayment = MinimumPayment.SG_INTERNATIONAL;
-                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_SG;
-                break;
-            case UserCurrencies.MYR:
-                this.minimumInternationalPayment = MinimumPayment.MY_INTERNATIONAL;
-                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_MY;
-                break;
-            case UserCurrencies.THB:
-                this.minimumInternationalPayment = MinimumPayment.TH_INTERNATIONAL;
-                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_TH;
-                break;
-            default:
-                this.minimumInternationalPayment = MinimumPayment.ID_INTERNATIONAL;
-                this.minimumPaymentTooltip = MIN_PAYMENT_TOOLTIP_ID;
-        }
     }
 }
 
