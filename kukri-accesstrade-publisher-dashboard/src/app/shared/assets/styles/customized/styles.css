@@ -1747,8 +1747,14 @@ code {
         float: none;
     }
 
+    .daterangepicker .ranges ul {
+        display: flex;
+        flex-direction: column;
+    }
+
     .daterangepicker.show-calendar .ranges ul {
         display: flex;
+        flex-direction: row!important;
         overflow: auto;
         text-wrap: nowrap;
         font-weight: 700;
