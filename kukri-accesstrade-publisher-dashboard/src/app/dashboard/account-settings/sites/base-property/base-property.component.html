@@ -2,10 +2,13 @@
     <div>
         <div class="account-setting-panel">
             <div class="property-heading">
-                <span class="material-symbols-outlined cursor-pointer mr5" (click)="goBack()">arrow_left_alt</span>
-                <label class="mr10">{{siteDetails?.name | titlecase}}</label>
-                <div class="badge badge-danger" *ngIf="siteDetails?.status == PropertyStatus.rejected">{{PropertyStatus.rejected | translate}}</div>
-                <div class="badge badge-success" *ngIf="siteDetails?.status == PropertyStatus.approved">{{PropertyStatus.approved | translate}}</div>
+                <span class="material-symbols-outlined cursor-pointer mr5"
+                      (click)="goBack()">arrow_left_alt</span>
+                <div class="name-group">
+                    <div class="mr10">{{ siteDetails?.name | titlecase }}</div>
+                    <div class="badge badge-danger" *ngIf="siteDetails?.status == PropertyStatus.rejected">{{PropertyStatus.rejected | translate}}</div>
+                    <div class="badge badge-success" *ngIf="siteDetails?.status == PropertyStatus.approved">{{PropertyStatus.approved | translate}}</div>
+                </div>
             </div>
             <hr style="margin-bottom: 0">
             <ul class="settings-tab panel-heading">

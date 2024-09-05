@@ -1,53 +1,68 @@
-<div class="panel mb20 table-responsive none-border-radius-top">
-    <div class="panel-heading d-flex justify-content-between">
-        <h4 class="mb5 left">{{"Property List" | translate}}</h4>
-        <button class="btn btn-primary"
-                [routerLink]="PropertyTabPaths.new"
-                type="button"><i class="ion ion-plus"></i> {{"New Property" | translate}}</button>
-    </div>
-        <div class="panel-body">
-            <div *ngIf="isFailed"
-                 class="alert alert-danger">{{"Failed to show sites." | translate}} {{"Please try again." | translate}}</div>
-            <div *ngIf="isDeletionFailed"
-                 class="alert alert-danger">{{"Failed to delete a site." | translate}} {{"Please try again." | translate}}</div>
-            <table class="table table-bordered table-striped table-condensed">
-                <thead>
-                <tr role="row">
-                    <th rowspan="1" colspan="1">{{"Property Name" | translate}}</th>
-                    <th rowspan="1" colspan="1">{{"Status" | translate}}</th>
-                    <th rowspan="1" colspan="1">{{"Actions" | translate}}</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr *ngFor="let site of sites" role="row">
-                    <td colspan="1"><a href="javascript:;"
-                                       [routerLink]="[PropertyTabPaths.details, site.id]">{{site.name}}</a>
-                    </td>
-                    <td colspan="1">
-                        <div class="badge badge-success" *ngIf="site.status == propertyStatus.approved">
-                            {{site.status | translate}}
-                        </div>
-                        <div class="badge badge-danger" *ngIf="site.status == propertyStatus.rejected">
-                            {{site.status | translate}}
-                        </div>
-                    </td>
-                    <td colspan="1">
-                        <button type="button" class="btn btn-default icon"
-                                title="Edit"
-                                [routerLink]="[PropertyTabPaths.edit, site.id]">
-                            <span class="material-symbols-outlined">edit</span>
-                        </button>
-                        <button type="button" *ngIf="sites && sites.length > 1"
-                                class="btn btn-default icon ml5" title="Delete"
-                                (click)="confirmDeletion(site.id)">
-                            <span class="material-symbols-outlined">delete</span>
-                        </button>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
+<div class="panel mb20 pd16 none-border-radius-top">
+    <div class="properties-list-wrapper">
+        <div class="d-flex justify-content-between">
+            <h4 class="header-text">{{"Property List" | translate}}</h4>
+            <div class="circle-icon-button">
+            <span class="material-symbols-outlined tooltip-md"
+                  [atTooltip]="'New Property' | translate"
+                  tooltipPlacement="down"
+                  (click)="openCreateNewDialog()">add</span>
+            </div>
         </div>
+        <div *ngIf="isFailed"
+             class="alert alert-danger">{{"Failed to show sites." | translate}} {{"Please try again." | translate}}</div>
+        <div *ngIf="isDeletionFailed"
+             class="alert alert-danger">{{"Failed to delete a site." | translate}} {{"Please try again." | translate}}</div>
+        <div class="loading" *ngIf="isLoading">
+            <ngx-loading [show]="isLoading"></ngx-loading>
+        </div>
+        <table class="table table-layout-fixed border-bottom" *ngIf="!isLoading">
+            <thead>
+            <tr role="row">
+                <th class="limited-width">{{"Property Name" | translate}}</th>
+                <th class="limited-width w80px">{{"Status" | translate}}</th>
+                <th class="limited-width w80px">{{"Actions" | translate}}</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let site of currentPageItems" role="row">
+                <td class="limited-width">{{site.name}}</td>
+                <td class="limited-width w80px">
+                    <div class="badge badge-success text-capitalize" *ngIf="site.status == propertyStatus.approved">
+                        {{site.status | translate}}
+                    </div>
+                    <div class="badge badge-danger text-capitalize" *ngIf="site.status == propertyStatus.rejected">
+                        {{site.status | translate}}
+                    </div>
+                </td>
+                <td class="d-flex gap5">
+                    <div *ngIf="sites && sites.length > 1"
+                         class="circle-icon-button"
+                         (click)="confirmDeletion(site.id)">
+                        <span class="material-symbols-outlined cursor-pointer">delete</span>
+                    </div>
+                </td>
+                <td>
+                    <a href="javascript:;" class="text-dark"
+                       [routerLink]="[PropertyTabPaths.details, site.id]">
+                        <span class="material-symbols-outlined cursor-pointer">chevron_right</span>
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <at-pagination
+                *ngIf="!isLoading"
+                [allItemsCount]="sites.length"
+                [currentPageSize]="pageSize"
+                [maxSize]="5"
+                [simplePagination]="true"
+                [currentPage]="pageIndex"
+                (onPageSizeChange)="pageSizeChange($event)"
+                (onPageChange)="pageChanged($event)">
+        </at-pagination>
+    </div>
 </div>
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)"
           [isVisible]="isVisible"></at-popup>
-<loader [isLoaderVisible]="isLoading"></loader>

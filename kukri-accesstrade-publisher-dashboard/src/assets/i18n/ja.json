@@ -219,6 +219,7 @@
   "Sites": "WEBサイト",
   "New": "新規",
   "Failed to create a site.": "WEBサイトを作成するのに失敗しました。",
+  "Failed to update a site." : "WEBサイトの更新に失敗しました。",
   "Type": "タイプ",
   "up to": "こちらまで",
   "categories": "カテゴリ",

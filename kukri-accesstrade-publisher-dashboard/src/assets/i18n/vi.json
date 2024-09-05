@@ -219,6 +219,7 @@
   "Sites": "Sites",
   "New": "Tạo mới",
   "Failed to create a site.": "Gặp lỗi khi tạo mới",
+  "Failed to update a site." : "Gặp lỗi khi cập nhật",
   "Type": "Loại",
   "up to": "tới",
   "categories": "Danh mục",

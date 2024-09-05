@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { BasePropertyComponent } from './base-property.component';
 import { PropertyDetailsComponent } from '../property-details/property-details.component';
-import { UpdateSiteComponent } from '../update-site/update-site.component';
 import { ShowSubIdsComponent } from '../show-sub-ids/show-sub-ids.component';
 import { ShowPostbackComponent } from '../show-postback/show-postback.component';
 
@@ -13,11 +12,6 @@ export const BasePropertyRoutes: Routes = [
             {
                 path: 'details/:siteId',
                 component: PropertyDetailsComponent,
-                pathMatch: 'full'
-            },
-            {
-                path: 'edit/:siteId',
-                component: UpdateSiteComponent,
                 pathMatch: 'full'
             },
             {

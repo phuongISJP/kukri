@@ -220,6 +220,7 @@
   "Sites": "Website",
   "New": "Baru",
   "Failed to create a site.": "Membuat site tidak berhasil",
+  "Failed to update a site." : "Update site tidak berhasil",
   "Type": "Tipe",
   "up to": "Sampai dengan",
   "categories": "Kategori",

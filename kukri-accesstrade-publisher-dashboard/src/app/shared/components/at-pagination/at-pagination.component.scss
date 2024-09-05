@@ -97,6 +97,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      .count-page-text {
+        min-width: 200px;
+      }
     }
 
     @media screen and (max-width: 768px) {
@@ -104,4 +107,3 @@
     }
   }
 }
-

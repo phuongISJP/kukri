@@ -219,6 +219,7 @@
   "Sites": "網站",
   "New": "新增",
   "Failed to create a site.": "無法新增網站",
+  "Failed to update a site." : "無法更新網站",
   "Type": "類型",
   "up to": "上限",
   "categories": "產業類別",

@@ -28,21 +28,27 @@ describe( 'NotificationsBlockComponent Test', () => {
     ) );
 
     it( 'Method ngOnChanges SHOULD split notifications into pages WHEN notifications input changes', () => {
+        // given
         const notifications = [{ id: 1 }, { id: 2 }, { id: 3 }];
         const changes: SimpleChanges = {
             notifications: new SimpleChange( null, notifications, true )
         };
 
+        // when
         underTest.ngOnChanges( changes );
 
+        // then
         expect( underTest.itemGroups.length ).toBe( 3 );
     } );
 
     it( 'Method ngOnChanges SHOULD not split notifications into pages WHEN notifications input is not present in changes', () => {
+        // given
         const changes: SimpleChanges = {};
 
+        // when
         underTest.ngOnChanges( changes );
 
+        // then
         expect( underTest.itemGroups.length ).toBe( 0 );
     } );
 

@@ -429,3 +429,22 @@
 .text-left {
   text-align: left!important;
 }
+
+.rotate-infinity {
+    animation: rotate-infinity 1s linear infinite;
+}
+
+@keyframes rotate-infinity {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Transformation */
+.text-lowercase      { text-transform: lowercase!important; }
+.text-uppercase      { text-transform: uppercase!important; }
+.text-capitalize     { text-transform: capitalize!important; }

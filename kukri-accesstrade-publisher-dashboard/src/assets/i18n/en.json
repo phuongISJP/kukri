@@ -227,6 +227,8 @@
   "Sites": "Sites",
   "New": "New",
   "Failed to create a site.": "Failed to create a site.",
+  "Failed to update a site.": "Failed to update a site.",
+
   "Type": "Type",
   "up to": "up to",
   "categories": "categories",

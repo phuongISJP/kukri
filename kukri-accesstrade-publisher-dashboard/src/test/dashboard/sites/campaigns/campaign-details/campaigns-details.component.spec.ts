@@ -166,11 +166,6 @@ describe('CampaignsDetailsComponent Test', () => {
         new SubId( 'name1', 'subId1' ),
         new SubId( 'name2', 'subId2' ),
     ];
-    const subIdGroup: SubIdGroup = {
-        subIds,
-        baseTrackingUrl: 'baseTrackingUrl'
-    };
-    const referralCampaignId: number = 100;
     const campaignId: number = 123;
     const campaignName: string = 'campaignName';
     const categoryName: string = 'categoryName';

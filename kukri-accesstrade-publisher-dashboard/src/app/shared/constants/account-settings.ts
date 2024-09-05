@@ -235,3 +235,5 @@ export module cancelUpdatePopupConfig {
     export const confirmButtonText: string = 'Leave';
     export const cancelButtonText: string = 'Cancel';
 }
+
+export const REQUIRED_KEY = 'required';

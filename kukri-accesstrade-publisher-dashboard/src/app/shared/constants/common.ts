@@ -82,6 +82,7 @@ export const referralInvitationURLByCountryCode: Item[] = [
     new Item("my", "https://pub.accesstrade.global")
 ];
 export const EMPTY: string = '';
+export const NONE_VALUE: string = '-';
 export const otherBank: Item = new Item("Others", -1);
 export const hasCampaignChildren: boolean = false;
 export const facebookDomains: string[] = [
@@ -110,3 +111,4 @@ export const deviceBreakPoints = {
 };
 
 export const longDateFormat = 'MMM dd, yyyy';
+export const regexUrl =  /^(http|https):\/\/[^\s\/$.?#].\S*$/;

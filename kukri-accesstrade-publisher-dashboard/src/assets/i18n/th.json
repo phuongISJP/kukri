@@ -225,6 +225,7 @@
   "Sites": "ไซต์",
   "New": "ใหม่",
   "Failed to create a site.": "การสร้างไซต์ล้มเหลว",
+  "Failed to update a site." : "การอัพเดทไซต์ล้มเหลว",
   "Type": "รูปแบบ",
   "up to": "ขึ้นไป",
   "categories": "ประเภท",

@@ -39,13 +39,14 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
     styleUrls: ['at-pagination.component.scss']
 } )
 export class AtPaginationComponent implements OnInit {
+    @Input() simplePagination = false;
     @Input() allItemsCount: number;
-    @Input() currentPage: number = 1;
-    @Input() currentPageSize: number = 10;
+    @Input() currentPage = 1;
+    @Input() currentPageSize = 10;
     @Input() pageSizeOptions: number[] = [10, 20, 30, 40, 50, 100];
     @Input() pageSizeChangeVisibility: boolean = true;
-    @Input() maxSize: number = 5;
-    @Input() className: string
+    @Input() maxSize = 5;
+    @Input() className: string;
     @Output() onPageChange = new EventEmitter<number>();
     @Output() onPageSizeChange = new EventEmitter<number>();
     @Output() onFirstPage = new EventEmitter<any>();

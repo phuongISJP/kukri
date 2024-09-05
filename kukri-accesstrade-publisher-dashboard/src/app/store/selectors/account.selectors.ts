@@ -12,8 +12,3 @@ export const selectAccountDetails = createSelector(
     selectAccountState,
     (state: AccountState) => state.accountDetails
 );
-
-export const selectAccountError = createSelector(
-    selectAccountState,
-    (state: AccountState) => state.error
-);

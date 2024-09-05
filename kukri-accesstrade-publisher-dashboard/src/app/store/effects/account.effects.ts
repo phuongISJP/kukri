@@ -31,7 +31,7 @@ export class AccountEffects {
     accountDetails$ = createEffect( () => this.actions$.pipe(
         ofType( loadAccountDetails ),
         mergeMap( () => this.publisherAccountService.getAccount().pipe(
-            map( ( data ) =>accountDetailsSuccess( data ) ),
+            map( ( data ) => accountDetailsSuccess( data ) ),
             catchError( ( error: any ) => of( accountSettingsCheckingFailure( { error } ) ) )
         ) )
     ) );

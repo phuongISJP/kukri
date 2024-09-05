@@ -10,10 +10,10 @@
                     [ngModel]="currentPageSize"
             >
             </ng-select>
-            {{fromIndex}} - {{toIndex}} {{"of" | translate}} {{allItemsCount}}
+            <div class="count-page-text">{{fromIndex}} - {{toIndex}} {{"of" | translate}} {{allItemsCount}}</div>
         </div>
     </div>
-    <div class="right-group d-flex justify-content-end">
+    <div class="right-group d-flex justify-content-end" [class.hidden-page-number]="simplePagination">
         <ngb-pagination
                 *ngIf="allItemsCount > currentPageSize"
                 [collectionSize]="allItemsCount"
