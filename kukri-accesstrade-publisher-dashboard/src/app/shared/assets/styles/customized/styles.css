@@ -1735,10 +1735,11 @@ code {
     cursor: pointer;
     color: var(--grey-04);
     user-select: none;
-    span {
-        font-weight: 300;
-        font-size: 20px;
-    }
+}
+
+.circle-icon-button span {
+    font-weight: 300;
+    font-size: 20px;
 }
 
 @media screen and (max-width: 767px) {
