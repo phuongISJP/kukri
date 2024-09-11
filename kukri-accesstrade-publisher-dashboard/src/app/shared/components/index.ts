@@ -9,7 +9,9 @@ export * from './tutorial';
 export * from './notifications/notifications.component';
 export * from './creative-links';
 export * from './search-checkbox/search-checkbox.component';
+export * from './search-checkbox-mobile-dialog/search-checkbox-mobile-dialog.component';
 export * from './campaigns-search/campaigns-search.component';
+export * from './campaigns-search-mobile-dialog/campaigns-search-mobile-dialog.component';
 export * from './custom-creative-links';
 export * from './accepted-url-format/accepted-url-format.component';
 export * from './popup-email-verification/popup-email-verification.component';
@@ -30,3 +32,4 @@ export * from './notification-details-modal/notification-details-modal.component
 export * from './campaigns-group-block/campaigns-group-block.component';
 export * from './accepted-urls/accepted-urls.component';
 export * from './header-account-menu/header-account-menu.component';
+export * from './item-tags/item-tags.component';

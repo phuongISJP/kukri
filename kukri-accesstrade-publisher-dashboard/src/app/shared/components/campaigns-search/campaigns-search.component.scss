@@ -1,0 +1,58 @@
+:host ::ng-deep > > > .ui-select-multiple.ui-select-bootstrap input.ui-select-search {
+  text-overflow: ellipsis;
+  max-width: 100%;
+  padding: 8px 30px 8px 12px;
+}
+
+.menu-list {
+  width: 250px;
+  background-color: #FCFCFF;
+  box-shadow: 0 2px 4px -1px #0000000F;
+  border-radius: 10px;
+  padding: 0;
+  display: none;
+  animation: fadeIn 0.3s;
+  z-index: 9999;
+
+  &.show {
+    display: block;
+  }
+
+  .menu-item {
+    padding: 10px 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 16px;
+    color: #464646;
+
+    a {
+      color: #464646;
+    }
+
+    &:hover {
+      background-color: #f5f5f5;
+    }
+  }
+}
+
+.campaigns-search-menu-wrapper {
+  width: 375px;
+  max-width: 375px;
+
+  .campaigns-search-menu-list {
+    width: 375px;
+    top: 29px !important;
+
+    .campaigns-search-menu-content {
+      width: 375px;
+    }
+  }
+
+  .campaigns-search-menu-list.has-keyword {
+    left: -24px !important;
+  }
+}
+
+.campaigns-search-icon {
+  color: var(--grey-02);
+}

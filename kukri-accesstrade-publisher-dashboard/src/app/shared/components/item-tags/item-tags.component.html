@@ -1,0 +1,14 @@
+<div class="item-tags-wrapper"
+     draggableScroll
+     *ngIf="searchedKeyword || items?.length > 0"
+     [ngClass]="[ isMobile ? 'scrollx-hide-scrollbar' : 'flex-wrap' ]">
+    <div *ngIf="searchedKeyword" class="font-weight-500 white-space-nowrap">
+        {{ "Results from" | translate }} <span
+            class="text-primary font-weight-700">{{ searchedKeyword }}</span>:
+    </div>
+    <div class="item-tag d-flex" *ngFor="let item of items">
+        <span class="item-tag-name ">{{ item.name }}</span>
+        <span class="material-symbols-outlined item-tag-icon"
+              (click)="onRemoveItem(item)">close</span>
+    </div>
+</div>

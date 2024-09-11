@@ -1081,7 +1081,7 @@ p .pr5 {
   max-height: 45vh;
 }
 .scrollx-hide-scrollbar{
-  overflow-x: auto;
+  overflow-x: auto!important;
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
@@ -1298,7 +1298,7 @@ p .pr5 {
   }
 }
 
-.scrollbar-style {
+%scrollbar-style {
     &::-webkit-scrollbar {
         width: 5px;
         height: 5px;
@@ -1310,6 +1310,29 @@ p .pr5 {
         border-radius: 5px;
         background-color: var(--at-primary);
     }
+}
+
+%grey-scrollbar-style {
+  &::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+    background-color: #F5F5F7;
+    border-radius: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background: #CACACA;
+    width: 5px;
+  }
+}
+
+.scrollbar-style {
+    @extend %scrollbar-style;
+}
+
+.grey-scrollbar-style {
+    @extend %grey-scrollbar-style;
 }
 
 @media screen and (max-width: 768px) {
@@ -2105,3 +2128,33 @@ code {
   }
 }
 
+.campaigns-search-input {
+  background-color: var(--white) !important;
+}
+
+.campaigns-search-input:focus {
+  background-color: var(--white) !important;
+}
+
+.categories-search-checkbox {
+  .dropdown-panel {
+    overflow: hidden !important;
+  }
+
+  .select-items-content {
+    height: 300px;
+    overflow-y: auto;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    @extend %grey-scrollbar-style;
+  }
+
+  .item-tags-wrapper {
+    flex-wrap: nowrap!important;
+    overflow-x: auto!important;
+    gap: 8px;
+    .item-tag {
+      cursor: grab!important;
+    }
+  }
+}

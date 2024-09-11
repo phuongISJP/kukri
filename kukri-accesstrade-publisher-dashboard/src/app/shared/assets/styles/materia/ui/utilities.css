@@ -145,6 +145,10 @@
   padding: 16px;
 }
 
+.pd20 {
+  padding: 20px;
+}
+
 .pdr0 {
   padding-right: 0 !important;
 }
@@ -228,6 +232,10 @@
 
 .pdb16 {
   padding-bottom: 16px !important;
+}
+
+.pdb30 {
+  padding-bottom: 30px !important;
 }
 
 .gap-30 {
@@ -321,12 +329,21 @@
 .h0 {
   height: 0;
 }
-.h50 {
+
+.h50px {
   height: 50px;
+}
+
+.h100 {
+  height: 100%;
 }
 
 .min-w200px {
   min-width: 200px;
+}
+
+.min-h100vh {
+  min-height: 100vh!important;
 }
 
 .d-inline-block {
@@ -448,3 +465,23 @@
 .text-lowercase      { text-transform: lowercase!important; }
 .text-uppercase      { text-transform: uppercase!important; }
 .text-capitalize     { text-transform: capitalize!important; }
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.text-primary {
+  color: var(--at-primary);
+}
+
+.white-space-nowrap {
+  white-space: nowrap;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}

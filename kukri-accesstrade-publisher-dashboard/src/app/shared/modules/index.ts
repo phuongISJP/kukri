@@ -15,7 +15,9 @@ export * from './notifications.module';
 export * from './creative-links.module';
 export * from './popup-email-verification.module';
 export * from './search-checkbox.module';
+export * from './search-checkbox-mobile-dialog.module';
 export * from './campaigns-search.module';
+export * from './campaigns-search-mobile-dialog.module';
 export * from './custom-creative-links.module';
 export * from './accepted-url-format.module';
 export * from './affiliation-link-urls.module';
@@ -31,4 +33,5 @@ export * from './notification-details-modal.module';
 export * from './referral-campaign-link-urls.module';
 export * from './accepted-urls.module';
 export * from './header-account-menu.module';
+export * from './item-tags.module';
 

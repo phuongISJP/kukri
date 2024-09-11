@@ -23,6 +23,7 @@ import { TerminatedCampaignsComponent } from './terminated-campaigns';
 import { DirectivesModule } from '../../../../shared/modules/directives.module';
 import { PagingControllerModule } from '../../../../shared/modules/paging-controller.module';
 import { CampaignsGroupBlockModule } from '../../../../shared/modules/campaigns-group-block.module';
+import { ItemTagsModule } from '../../../../shared/modules';
 
 @NgModule( {
     declarations: [
@@ -42,6 +43,7 @@ import { CampaignsGroupBlockModule } from '../../../../shared/modules/campaigns-
         DirectivesModule,
         PagingControllerModule,
         CampaignsGroupBlockModule,
+        ItemTagsModule,
     ],
     exports: [CampaignsListingComponent],
     providers: [CampaignService, NgNavigatorShareService]
