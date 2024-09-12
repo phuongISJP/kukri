@@ -1768,3 +1768,8 @@ code {
         min-width: 200px;
     }
 }
+
+.limit-width {
+    width: 360px;
+    max-width: 100%;
+}
