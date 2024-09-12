@@ -201,7 +201,6 @@ describe('AutoUpdateRankComponent Test', () => {
         spyOn(underTest, 'initDateRangePicker').and.stub();
         spyOn(underTest, 'init').and.stub();
         spyOn(underTest, 'setPermissions').and.stub();
-        spyOn(underTest, 'getHasPermission').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -218,7 +217,6 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(underTest.campaignIds).toEqual(mockProcessedValue);
         expect(underTest.init).toHaveBeenCalled();
         expect(underTest.setPermissions).toHaveBeenCalled();
-        expect(underTest.getHasPermission).toHaveBeenCalled();
     });
 
     it('Method getHasPermission SHOULD set errorMessage WHEN hasCalculatePermission and hasCreatePermission and hasCalculatePermission is false', () => {
@@ -525,6 +523,7 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:view');
         expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:create');
         expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:calculate');
+        expect(underTest.hasPermission).toBeTruthy();
         expect(underTest.hasViewPermission).toBeTruthy();
         expect(underTest.hasCreatePermission).toBeTruthy();
         expect(underTest.hasCalculatePermission).toBeTruthy();
