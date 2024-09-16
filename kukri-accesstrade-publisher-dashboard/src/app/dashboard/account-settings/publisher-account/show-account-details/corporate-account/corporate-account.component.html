@@ -1,0 +1,119 @@
+<div *ngIf="isFailed"
+     class="alert alert-danger">{{ "Failed to show the account details." | translate }} {{ "Please try again." | translate }}
+</div>
+<div class="heading-group">
+    <h4 class="header-text">{{ "Corporate Info" | translate }}</h4>
+    <div class="circle-icon-button" *ngIf="!isLoading">
+          <span class="material-symbols-outlined tooltip-sm"
+                [atTooltip]="'Edit' | translate"
+                tooltipPlacement="down"
+                (click)="openEditAccountDialog()">edit</span>
+    </div>
+</div>
+<div class="details-content d-block">
+    <div class="details-inner">
+        <div class="item-row" *ngIf="isLegacyPublisherIdentificationDataEnabled">
+            <label class="item-label">{{ "Company Name" | translate }}</label>
+            <p class="item-value">{{ corporate.companyName || NONE_VALUE }}</p>
+        </div>
+        <div class="item-row" *ngIf="env.isCommercialRegistrationNumberEnabled">
+            <label class="item-label">{{ "Commercial Registration Number" | translate }}</label>
+            <p class="item-value">{{ corporate.commercialRegistrationNumber || NONE_VALUE }}</p>
+        </div>
+        <div class="item-row" *ngIf="env.isVATNumberEnabled">
+            <label class="item-label">{{ "VAT Number" | translate }}</label>
+            <p class="item-value">{{ corporate.vatNumber || NONE_VALUE }}</p>
+        </div>
+        <div class="item-row">
+            <label class="item-label">{{ "Address" | translate }}</label>
+            <p class="item-value">{{ fullAddress || NONE_VALUE }}</p>
+        </div>
+    </div>
+</div>
+<div class="legacy-publisher-identification"
+     *ngIf="isLegacyPublisherIdentificationDataEnabled">
+    <div class="details-inner col-xs-6 pdl0 pdr0">
+        <div class="item-row mb16">
+            <span class="item-label">{{ "NPWP" | translate }}</span>
+            <span *ngIf="corporate.npwpStatus!==certificateApprovalStatus.approved"
+                  class="{{corporate.npwpStatus}}-label">{{ corporate.npwpStatus | titlecase | translate }}</span>
+            <div class="item-row certificate-image">
+                <img class="none-image" *ngIf="!corporate.npwpImageUrl"
+                     src="{{addPhotoIcon}}" alt="">
+                <ng-container *ngIf="corporate.npwpImageUrl">
+                    <img class="certificate-normal"
+                         *ngIf="!isPdfFile(corporate.npwpImageUrl)"
+                         src="{{corporate.npwpImageUrl}}" alt=""/>
+                    <img class="certificate-pdf"
+                         *ngIf="isPdfFile(corporate.npwpImageUrl)"
+                         src="{{pdfIcon}}" alt=""/>
+                </ng-container>
+            </div>
+        </div>
+        <div class="item-row">
+            <label class="item-label text-ellipsis">{{ "NPWP Number" | translate }}</label>
+            <p class="item-value text-ellipsis">{{ corporate.npwpNumber || NONE_VALUE }}</p>
+        </div>
+    </div>
+    <div class="details-inner col-xs-6 pdl0 pdr0">
+        <div class="item-row mb16">
+            <span class="item-label">{{ "PKP" | translate }}</span>
+            <span *ngIf="corporate.pkpStatus!==certificateApprovalStatus.approved"
+                  class="{{corporate.pkpStatus}}-label">{{ corporate.pkpStatus | titlecase | translate }}</span>
+            <div class="item row certificate-image">
+                <img class="none-image" *ngIf="!corporate.pkpImageUrl"
+                     src="{{addPhotoIcon}}" alt="">
+                <ng-container *ngIf="corporate.pkpImageUrl">
+                    <img class="certificate-normal"
+                         *ngIf="!isPdfFile(corporate.pkpImageUrl)"
+                         src="{{corporate.pkpImageUrl}}" alt=""/>
+                    <img class="certificate-pdf"
+                         *ngIf="isPdfFile(corporate.pkpImageUrl)"
+                         src="{{pdfIcon}}" alt=""/>
+                </ng-container>
+            </div>
+        </div>
+        <div class="item-row">
+            <label class="item-label text-ellipsis">{{ "PKP Number" | translate }}</label>
+            <p class="item-value text-ellipsis">{{ corporate.pkpNumber || NONE_VALUE }}</p>
+        </div>
+    </div>
+</div>
+<div class="item-row"
+     *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus === certificateApprovalStatus.rejected">
+    <p class="alert alert-warning">{{ corporate.pkpRejectionMessage | translate }}</p>
+</div>
+<div class="item-row"
+     *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus === certificateApprovalStatus.rejected">
+    <p class="alert alert-warning">{{ corporate.npwpRejectionMessage | translate }}</p>
+</div>
+<hr>
+<div class="details-content">
+    <div class="details-inner">
+        <div class="heading-group">
+            <h4 class="header-text">{{ "Contact Info" | translate }}</h4>
+        </div>
+        <div *ngIf="isFailed"
+             class="alert alert-danger">{{ "Failed to show the account details." | translate }} {{ "Please try again." | translate }}
+        </div>
+        <div class="item-row">
+            <label class="item-label">{{ "Name" | translate }}</label>
+            <p class="text-left">{{ fullName || NONE_VALUE }}</p>
+        </div>
+        <div class="item-row">
+            <label class="item-label">{{ "Department" | translate }}</label>
+            <p class="item-value">{{ corporate.contactDepartment || NONE_VALUE }}</p>
+        </div>
+        <div class="item-row">
+            <label class="item-label">{{ "Position" | translate }}</label>
+            <p class="item-value">{{ corporate.contactPosition || NONE_VALUE }}</p>
+        </div>
+        <div class="item-row">
+            <label class="item-label">{{ "Phone Number" | translate }}</label>
+            <p class="item-value">{{ corporate.contactPhoneNumber || NONE_VALUE }}</p>
+        </div>
+        <div class="item-row">
+            <label class="item-label">{{ "Email" | translate }}</label>
+            <p class="item-value word-break-all">{{ corporate.contactEmail || NONE_VALUE }}</p>
+        </div>
+    </div>

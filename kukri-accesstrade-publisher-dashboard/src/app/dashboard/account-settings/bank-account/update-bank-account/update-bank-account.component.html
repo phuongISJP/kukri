@@ -7,14 +7,18 @@
             <div class="row">
                 <div class="form-group col-md-12 col-sm-12" *ngIf="env.isBankPassbookEnabled">
                     <div class="align-items-end mt10">
-                        <label class="control-label mb5">{{"Bank Passbook Photo" | translate}}</label>
+                        <div class="d-flex align-items-center gap5 mb8">
+                            <label class="item-label control-label mb0">{{"Bank Passbook Photo" | translate}}</label>
+                            <span *ngIf="bankAccount.bankPassbookImageName"
+                                  class="badge-uploaded rounded-pill bg-success">{{ "Uploaded" | translate }}</span>
+                        </div>
                         <div class="icon-input-photo cursor-pointer d-flex flex-column" (click)="imageInput.click()">
-                            <img [src]="bankPassbookImage.imageEncodedData"
-                                 class="certificate-image" alt="" *ngIf="bankPassbookImage.imageEncodedData"/>
+                            <img  class="cursor-pointer" *ngIf="bankPassbookImage.imageEncodedData" [src]="bankPassbookImage.imageEncodedData" alt=""/>
                             <input type="file" (change)="uploadImage($event, bankPassbookImage)"
                                    accept=".jpg,.jpeg,.png,.gif,.bmp" style="display:none" #imageInput>
-                            <span class="material-symbols-outlined" *ngIf="!bankPassbookImage.imageEncodedData">badge</span>
-                            <div *ngIf="!bankPassbookImage.imageEncodedData">
+                            <img class="place-holder-image" alt="" *ngIf="!bankPassbookImage.imageEncodedData"
+                                 src="{{idCardIcon}}"/>
+                            <div *ngIf="!bankPassbookImage.imageEncodedData" class="font-weight-400 font-size-14 text-grey">
                                 {{"Upload photo" | translate}}
                             </div>
                         </div>

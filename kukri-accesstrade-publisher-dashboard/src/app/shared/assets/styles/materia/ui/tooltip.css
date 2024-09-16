@@ -68,6 +68,7 @@
 }
 
 .tooltip-md::after {
+  text-align: center;
   width: 10em;
 }
 

@@ -3,26 +3,54 @@ import {
     accountDetailsFailure,
     accountDetailsSuccess,
     accountSettingsCheckingFailure,
-    accountSettingsCheckingSuccess
+    accountSettingsCheckingSuccess,
+    loadAccountDetails
 } from '../actions/account.actions';
 import { AccountState, initialState } from '../states/account.state';
+import { accountTypeNames } from '../../shared';
 
 
 const _accountReducer = createReducer(
     initialState,
     on( accountSettingsCheckingSuccess, ( state, accountSettingChecking ) => ({
-        ...state, accountSettingChecking
+        ...state,
+        accountSettingChecking,
+        isLoading: false,
     }) ),
-    on( accountSettingsCheckingFailure, ( state, { error } ) => ({
-        ...state, error
+    on( accountSettingsCheckingFailure, ( state ) => ({
+        ...state,
+        checkingAccountError: true,
+        isLoading: false
     }) ),
-    on( accountDetailsSuccess, ( state, accountDetails ) => ({
-        ...state, accountDetails
+    on( loadAccountDetails, ( state ) => ({
+        ...state,
+        isLoading: true,
+        getAccountError: false
     }) ),
-    on( accountDetailsFailure, ( state, { error } ) => ({
-        ...state, error
+    on( accountDetailsSuccess, ( state, accountDetails ) => {
+        const isIndividualAccount = checkIsIndividualAccount(accountDetails);
+        return {
+            ...state,
+            accountDetails,
+            isIndividualAccount,
+            isLoading: false
+        };
+    } ),
+    on( accountDetailsFailure, ( state ) => ({
+        ...state,
+        getAccountError: true,
+        isLoading: false
     }) )
 );
+
+const checkIsIndividualAccount = (accountDetails: any): boolean => {
+    const individualTypes = [
+        accountTypeNames.individual,
+        accountTypeNames.overseasIndividual,
+        accountTypeNames.influencer
+    ];
+    return individualTypes.includes(accountDetails.accountType);
+}
 
 export function accountReducer( state: AccountState, action: any ) {
     return _accountReducer( state, action );

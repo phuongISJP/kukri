@@ -3,16 +3,22 @@ import { AccountChecking } from '../../shared';
 export const accountFeatureKey = 'account';
 
 export interface AccountState {
+  isLoading: boolean;
   accountSettingChecking: AccountChecking;
   accountDetails: any;
-  error: null;
+  isIndividualAccount: boolean;
+  checkingAccountError: boolean;
+  getAccountError: boolean;
 }
 
 export const initialState: AccountState = {
+  isLoading: false,
   accountSettingChecking: {
     isBankAccountValid: true,
     isPropertiesValid: true,
   },
   accountDetails: {},
-  error: null,
+  isIndividualAccount: true,
+  checkingAccountError: false,
+  getAccountError: false,
 };

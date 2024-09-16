@@ -9,11 +9,6 @@ import {
     BANK_ACCOUNT_TAB_INDEX,
     CountryService,
     ItemTab,
-    MIN_PAYMENT_TOOLTIP_ID,
-    MIN_PAYMENT_TOOLTIP_MY,
-    MIN_PAYMENT_TOOLTIP_SG,
-    MIN_PAYMENT_TOOLTIP_TH,
-    MinimumPayment,
     PagesService,
     PaymentsService,
     PropertyTabPaths,
@@ -28,28 +23,22 @@ export class MockTranslateService {
 }
 
 class MockRouter {
-    navigate(...params: any) {
-        return of(null);
+    navigate( ...params: any ) {
+        return of( null );
     }
 }
 
 class MockActivatedRoute {
-    url = of('');
+    url = of( '' );
 }
 
 class MockSiteService {
-    sitesIsEmpty$ = of(false);
+    sitesIsEmpty$ = of( false );
 }
 
 class MockCountryService {
     getMinimumPaymentDetails() {
-        return of({});
-    }
-}
-
-class MockPaymentsService {
-    getPaymentSummary() {
-        return of( { availablePayment: 100 } );
+        return of( {} );
     }
 }
 
@@ -59,7 +48,7 @@ class MockPagesService {
 
 class MockStore {
     select() {
-        return Observable.of(null);
+        return Observable.of( null );
     }
 }
 
@@ -70,9 +59,8 @@ describe( 'AccountSettingsComponent Test', () => {
     const mockActivatedRoute = new MockActivatedRoute();
     const mockSiteService = new MockSiteService();
     const mockCountryService = new MockCountryService();
-    const mockPaymentsService = new MockPaymentsService();
     const mockPagesService = new MockPagesService();
-    const mockStore = new MockStore( );
+    const mockStore = new MockStore();
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -81,21 +69,19 @@ describe( 'AccountSettingsComponent Test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: PaymentsService, useValue: mockPaymentsService },
                 { provide: PagesService, useValue: mockPagesService },
                 { provide: Store, useValue: mockStore }
             ]
         } );
     } );
 
-    beforeEach( inject( [TranslateService, Router, ActivatedRoute, SiteService, CountryService, PaymentsService, PagesService, Store],
+    beforeEach( inject( [TranslateService, Router, ActivatedRoute, SiteService, CountryService, PagesService, Store],
         (
             translateService: TranslateService,
             router: Router,
             activatedRoute: ActivatedRoute,
             siteService: SiteService,
             countryService: CountryService,
-            paymentsService: PaymentsService,
             pagesService: PagesService,
             store: Store<AppState>
         ) => {
@@ -105,20 +91,18 @@ describe( 'AccountSettingsComponent Test', () => {
                 activatedRoute,
                 siteService,
                 countryService,
-                paymentsService,
                 pagesService,
                 store
             );
             mockPagesService.pageTitle.next( 'Account Settings' );
         } ) );
 
-    it('Method ngOnInit SHOULD initialize component properties WHEN called', () => {
+    it( 'Method ngOnInit SHOULD initialize component properties WHEN called', () => {
         // given
         underTest.accountSettingsTabs = [
-            new ItemTab('Profile', 'dashboard/account-settings/publisher-account/show'),
-            new ItemTab('Change Password', 'dashboard/account-settings/publisher-account/update-password'),
-            new ItemTab('Bank Account', 'dashboard/account-settings/bank-account/edit'),
-            new ItemTab('Properties', 'dashboard/account-settings/properties'),
+            new ItemTab( 'Profile', 'dashboard/account-settings/publisher-account/show' ),
+            new ItemTab( 'Bank Account', 'dashboard/account-settings/bank-account/edit' ),
+            new ItemTab( 'Properties', 'dashboard/account-settings/properties' ),
         ];
         const accountSettingChecking: AccountChecking = {
             isBankAccountValid: true,
@@ -126,121 +110,83 @@ describe( 'AccountSettingsComponent Test', () => {
         };
         underTest.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired = !accountSettingChecking.isBankAccountValid;
         const currentURL = 'account-settings/bank-account';
-        const paymentSummary = {availablePayment: 100};
-        spyOn(mockActivatedRoute.url, 'subscribe').and.returnValue(of(currentURL));
-        spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(of(paymentSummary));
-        mockStore.select = jasmine.createSpy('select').and.returnValue(of(accountSettingChecking));
+        spyOn( mockActivatedRoute.url, 'subscribe' ).and.returnValue( of( currentURL ) );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( of( accountSettingChecking ) );
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect(mockStore.select).toHaveBeenCalled();
-        expect(mockPaymentsService.getPaymentSummary).toHaveBeenCalled();
-        expect(underTest.availablePayment).toEqual(paymentSummary.availablePayment);
-        expect(underTest.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired).toBeFalsy();
-    });
+        expect( mockStore.select ).toHaveBeenCalled();
+        expect( underTest.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired ).toBeFalsy();
+    } );
 
-    it('Method navigateTo SHOULD navigate to list property tab WHEN click Properties Tab', () => {
+    it( 'Method navigateTo SHOULD navigate to list property tab WHEN click Properties Tab', () => {
         // given
-        const tab = new ItemTab(AccountTabName.properties, AccountTabPath.properties);
-        spyOn(mockRouter, 'navigate');
+        const tab = new ItemTab( AccountTabName.properties, AccountTabPath.properties );
+        spyOn( mockRouter, 'navigate' );
 
         // when
-        underTest.navigateTo(tab);
+        underTest.navigateTo( tab );
 
         // then
-        expect(mockRouter.navigate).toHaveBeenCalledWith([PropertyTabPaths.list], {relativeTo: mockActivatedRoute});
-    });
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( [PropertyTabPaths.list], { relativeTo: mockActivatedRoute } );
+    } );
 
-    it('Method navigateTo SHOULD navigate to profile tab WHEN click Profile Tab', () => {
+    it( 'Method navigateTo SHOULD navigate to profile tab WHEN click Profile Tab', () => {
         // given
-        const tab = new ItemTab(AccountTabName.profile, AccountTabPath.profile);
-        spyOn(mockRouter, 'navigate');
+        const tab = new ItemTab( AccountTabName.profile, AccountTabPath.profile );
+        spyOn( mockRouter, 'navigate' );
 
         // when
-        underTest.navigateTo(tab);
+        underTest.navigateTo( tab );
 
         // then
-        expect(mockRouter.navigate).toHaveBeenCalledWith([AccountTabPath.profile], {relativeTo: mockActivatedRoute});
-    });
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( [AccountTabPath.profile], { relativeTo: mockActivatedRoute } );
+    } );
 
-    it('Method navigateTo SHOULD navigate to change password tab WHEN click Change Password Tab', () => {
+    it( 'Method navigateTo SHOULD navigate to bank account tab WHEN click Bank Account Tab', () => {
         // given
-        const tab = new ItemTab(AccountTabName.changePassword, AccountTabPath.changePassword);
-        spyOn(mockRouter, 'navigate');
+        const tab = new ItemTab( AccountTabName.bankAccount, AccountTabPath.bankAccount );
+        spyOn( mockRouter, 'navigate' );
 
         // when
-        underTest.navigateTo(tab);
+        underTest.navigateTo( tab );
 
         // then
-        expect(mockRouter.navigate).toHaveBeenCalledWith([AccountTabPath.changePassword], {relativeTo: mockActivatedRoute});
-    });
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( [AccountTabPath.bankAccount], { relativeTo: mockActivatedRoute } );
+    } );
 
-    it('Method navigateTo SHOULD navigate to bank account tab WHEN click Bank Account Tab', () => {
+    it( 'Method setCurrentTab SHOULD set current tab WHEN current url is publisher-account', () => {
         // given
-        const tab = new ItemTab(AccountTabName.bankAccount, AccountTabPath.bankAccount);
-        spyOn(mockRouter, 'navigate');
+        const currentUrl = 'publisher-account';
 
         // when
-        underTest.navigateTo(tab);
+        underTest.setCurrentTab( currentUrl );
 
         // then
-        expect(mockRouter.navigate).toHaveBeenCalledWith([AccountTabPath.bankAccount], {relativeTo: mockActivatedRoute});
-    });
+        expect( underTest.accountSettingsTabs[0].isCurrentTab ).toBeTruthy();
+    } );
 
-    it('Method setCurrentTab SHOULD set current tab WHEN current url is publisher-account/show', () => {
-        // given
-        const currentUrl = 'publisher-account/show';
-
-        // when
-        underTest.setCurrentTab(currentUrl);
-
-        // then
-        expect(underTest.accountSettingsTabs[0].isCurrentTab).toBeTruthy();
-    });
-
-    it('Method setCurrentTab SHOULD set current tab WHEN current url is publisher-account/edit', () => {
-        // given
-        const currentUrl = 'publisher-account/edit';
-
-        // when
-        underTest.setCurrentTab(currentUrl);
-
-        // then
-        expect(underTest.accountSettingsTabs[0].isCurrentTab).toBeTruthy();
-    });
-
-    it('Method setCurrentTab SHOULD set current tab WHEN current url is update-password', () => {
-        // given
-        const currentUrl = 'update-password';
-
-        // when
-        underTest.setCurrentTab(currentUrl);
-
-        // then
-        expect(underTest.accountSettingsTabs[1].isCurrentTab).toBeTruthy();
-    });
-
-    it('Method setCurrentTab SHOULD set current tab WHEN current url is bank-account', () => {
+    it( 'Method setCurrentTab SHOULD set current tab WHEN current url is bank-account', () => {
         // given
         const currentUrl = 'bank-account';
 
         // when
-        underTest.setCurrentTab(currentUrl);
+        underTest.setCurrentTab( currentUrl );
 
         // then
-        expect(underTest.accountSettingsTabs[2].isCurrentTab).toBeTruthy();
-    });
+        expect( underTest.accountSettingsTabs[1].isCurrentTab ).toBeTruthy();
+    } );
 
-    it('Method setCurrentTab SHOULD set current tab WHEN current url is properties', () => {
+    it( 'Method setCurrentTab SHOULD set current tab WHEN current url is properties', () => {
         // given
         const currentUrl = 'properties';
 
         // when
-        underTest.setCurrentTab(currentUrl);
+        underTest.setCurrentTab( currentUrl );
 
         // then
-        expect(underTest.accountSettingsTabs[3].isCurrentTab).toBeTruthy();
-    });
-});
+        expect( underTest.accountSettingsTabs[2].isCurrentTab ).toBeTruthy();
+    } );
+} );

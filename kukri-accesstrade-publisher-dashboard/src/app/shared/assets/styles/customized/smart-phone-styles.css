@@ -257,4 +257,8 @@
     width: 90px;
     height: 100px;
   }
+
+  .w50-xs {
+    width: 50%;
+  }
 }

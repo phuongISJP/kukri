@@ -1,5 +1,4 @@
 import {
-    accountTypes,
     CorporateAccount,
     IndividualAccount,
     ItemGroup,
@@ -12,7 +11,7 @@ import {
 import { Router } from '@angular/router';
 import { AppState } from '../../store/app.state';
 import { Store } from '@ngrx/store';
-import { selectAccountDetails } from '../../store/selectors/account.selectors';
+import { selectAccountDetails, selectAccountError, selectGetAccountLoading } from '../../store/selectors/account.selectors';
 
 export class BaseQuickQuestionsComponent {
     isLoading: boolean;
@@ -30,24 +29,17 @@ export class BaseQuickQuestionsComponent {
     }
 
     getPublisherDetails() {
-        this.isLoading = true;
-        this.store.select( selectAccountDetails ).subscribe( ( account ) => {
-                const accountType: string = account.accountType;
-                if ( accountTypes.INDIVIDUAL === accountTypes[accountType]
-                    || accountTypes.OVERSEAS_INDIVIDUAL === accountTypes[accountType]
-                    || accountTypes.INFLUENCER === accountTypes[accountType]) {
-                    this.individual = account;
-                } else {
-                    this.corporate = account;
-                }
-                this.isFailed = false;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
+       this.store.select( selectAccountDetails ).subscribe( account => {
+           if ( account && account.accountDetails ) {
+               if ( account.isIndividualAccount ) {
+                   this.individual = account.accountDetails;
+               } else {
+                   this.corporate = account.accountDetails;
+               }
+           }
+        } );
+       this.store.select( selectAccountError ).subscribe( isFailed => this.isFailed = isFailed );
+       this.store.select( selectGetAccountLoading ).subscribe( isLoading => this.isLoading = isLoading );
     }
 
     getSiteDetails() {

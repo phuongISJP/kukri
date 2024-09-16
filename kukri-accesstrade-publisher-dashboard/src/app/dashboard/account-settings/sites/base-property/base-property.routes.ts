@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { BasePropertyComponent } from './base-property.component';
 import { PropertyDetailsComponent } from '../property-details/property-details.component';
-import { ShowSubIdsComponent } from '../show-sub-ids/show-sub-ids.component';
+import {  ShowSubIdsComponent } from '../show-sub-ids/show-sub-ids.component';
 import { ShowPostbackComponent } from '../show-postback/show-postback.component';
 
 export const BasePropertyRoutes: Routes = [

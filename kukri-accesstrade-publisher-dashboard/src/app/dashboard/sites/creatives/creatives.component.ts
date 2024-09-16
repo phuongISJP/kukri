@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { PagesService } from "../../../shared";
+import { PagesService } from '../../../shared';
 
 @Component({
   selector: 'app-creatives',

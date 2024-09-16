@@ -1,23 +1,23 @@
 import { Component, ViewChild } from '@angular/core';
 import {
+    AlertsService,
     CURRENT_PASSWORD,
+    LocalizationService,
     NEW_PASSWORD,
     NEW_PASSWORD_CONFIRMATION,
     Password,
     PublisherAccountService,
     StringService
-} from '../../../../shared';
+} from '../../../../../shared';
+import { MatDialogRef } from '@angular/material';
 
 @Component( {
-    templateUrl: 'update-password.component.html',
-    styleUrls: ['update-password.component.scss']
+    selector: 'app-update-password-dialog',
+    templateUrl: 'update-password-dialog.component.html',
+    styleUrls: ['update-password-dialog.component.scss']
 } )
 
-export class UpdatePasswordComponent {
-
-    constructor( private stringService: StringService, public publisherAccountService: PublisherAccountService ) {
-    }
-
+export class UpdatePasswordDialogComponent {
     @ViewChild( 'currentPasswordInput', { static: true } ) currentPasswordInput: any;
     @ViewChild( 'newPasswordInput', { static: true } ) newPasswordInput: any;
     @ViewChild( 'newPasswordConfirmationInput', { static: true } ) newPasswordConfirmationInput: any;
@@ -37,6 +37,15 @@ export class UpdatePasswordComponent {
     protected readonly NEW_PASSWORD = NEW_PASSWORD;
     protected readonly NEW_PASSWORD_CONFIRMATION = NEW_PASSWORD_CONFIRMATION;
 
+    constructor(
+        private stringService: StringService,
+        private publisherAccountService: PublisherAccountService,
+        private localizationService: LocalizationService,
+        private alertsService: AlertsService,
+        private dialogRef: MatDialogRef<UpdatePasswordDialogComponent>
+    ) {
+    }
+
     update() {
         this.isLoading = true;
         this.isFailed = false;
@@ -50,6 +59,10 @@ export class UpdatePasswordComponent {
             ( isPasswordUpdated: boolean ) => {
                 this.isUpdated = isPasswordUpdated;
                 this.isFailed = !isPasswordUpdated;
+                if ( isPasswordUpdated ) {
+                    this.alertsService.showSuccess( this.localizationService.localize( 'Password is updated successfully.' ) );
+                }
+                this.dialogRef.close();
                 this.isLoading = false;
             },
             error => {
@@ -60,7 +73,6 @@ export class UpdatePasswordComponent {
     }
 
     togglePasswordVisibility( type: string ) {
-
         switch ( type ) {
             case CURRENT_PASSWORD:
                 this.isCurrentPasswordVisible = !this.isCurrentPasswordVisible;
@@ -78,7 +90,9 @@ export class UpdatePasswordComponent {
                     = (this.newPasswordConfirmationInput.nativeElement.type === 'password') ? 'text' : 'password';
                 break;
         }
-
     }
 
+    handleCancelUpdate() {
+        this.dialogRef.close();
+    }
 }

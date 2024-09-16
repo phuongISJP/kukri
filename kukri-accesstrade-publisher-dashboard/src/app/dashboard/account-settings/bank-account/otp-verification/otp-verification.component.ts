@@ -1,4 +1,11 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
+import {
+    Component,
+    ElementRef,
+    HostListener,
+    OnDestroy,
+    OnInit,
+    ViewChild
+} from '@angular/core';
 import { NgForm } from '@angular/forms';
 import {
     AccountTabPath,
@@ -20,6 +27,7 @@ import { tap } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../store/app.state';
 import { selectAccountDetails } from '../../../../store/selectors/account.selectors';
+import { Subscription } from 'rxjs/Subscription';
 
 
 @Component({
@@ -27,7 +35,7 @@ import { selectAccountDetails } from '../../../../store/selectors/account.select
     templateUrl: './otp-verification.component.html',
     styleUrls: ['./otp-verification.component.scss']
 })
-export class OtpVerificationComponent implements OnInit {
+export class OtpVerificationComponent implements OnInit, OnDestroy {
     @ViewChild('inputs', {static: false}) inputs: ElementRef;
     @ViewChild('otpForm', {static: false}) otpForm: NgForm;
     protected readonly otpVerificationStep = otpVerificationStep;
@@ -49,15 +57,16 @@ export class OtpVerificationComponent implements OnInit {
     isExpiredOTP = false;
     publisherAccount: any = {};
     currentStep = otpVerificationStep[this.STEP1];
+    isMobile = false;
 
     constructor(
         private router: Router,
         private otpGuard: OtpGuard,
         private bankAccountService: BankAccountService,
         private localStorageService: LocalStorageService,
-        private store: Store<AppState>
+        private store: Store<AppState>,
     ) {
-
+        this.detectMobile();
     }
 
     account: any = {};
@@ -68,19 +77,22 @@ export class OtpVerificationComponent implements OnInit {
     isResentOTPMessage: boolean = false;
     isResentOTP: boolean;
     isLoading: boolean;
-    isVerifingOtp: boolean;
+    isVerifyingOtp: boolean;
+    subscriptions: Subscription[] = [];
 
     ngOnInit(): void {
-        this.isVerifingOtp = true;
+        this.isVerifyingOtp = true;
         if (this.isOtpTokenExist()) {
             this.getBankAccount();
         } else {
             this.updateStateOnError();
         }
-        this.store.select(selectAccountDetails).subscribe((publisherAccount: any) => {
-            this.publisherAccount = publisherAccount;
-            this.userEmail =  publisherAccount.email || publisherAccount.contactEmail;
-        });
+        this.subscriptions.push(this.store.select(selectAccountDetails).subscribe((account) => {
+            if (account && account.accountDetails) {
+                this.publisherAccount = account.accountDetails;
+                this.userEmail = this.publisherAccount.email || this.publisherAccount.contactEmail;
+            }
+        }));
         if (this.router.url.includes('step=2')) {
             this.currentStep = otpVerificationStep[this.STEP2];
         } else {
@@ -88,6 +100,10 @@ export class OtpVerificationComponent implements OnInit {
         }
         this.setCountdownTimer(this.OTP_LIMIT_TIME);
         this.setCountdownResendOtp();
+    }
+
+    ngOnDestroy() {
+        this.subscriptions.forEach(subscription => subscription.unsubscribe());
     }
 
     @HostListener('window:keyup', ['$event'])
@@ -154,6 +170,10 @@ export class OtpVerificationComponent implements OnInit {
                 event.preventDefault();
             }
         }
+    }
+    @HostListener('window:resize', ['$event'])
+    onResize() {
+        this.detectMobile();
     }
 
     focusFistInput() {
@@ -232,11 +252,11 @@ export class OtpVerificationComponent implements OnInit {
                 this.updateStateOnSuccess();
                 this.bankAccountService.setBankAccount(response);
                 this.handleNavigate();
-                this.isVerifingOtp = false;
+                this.isVerifyingOtp = false;
             },
             error: (error) => {
                 this.isFailed = true;
-                this.isVerifingOtp = false;
+                this.isVerifyingOtp = false;
                 this.router.navigate([AccountTabPath.otpVerification], {
                     queryParams: {step: otpVerificationStep[this.STEP1]},
                     queryParamsHandling: this.MERGE
@@ -258,7 +278,7 @@ export class OtpVerificationComponent implements OnInit {
     updateStateOnError() {
         this.otpGuard.isValidOtp = false;
         this.otpGuard.canActivate();
-        this.isVerifingOtp = false;
+        this.isVerifyingOtp = false;
     }
 
     private handleNavigate() {
@@ -344,6 +364,10 @@ export class OtpVerificationComponent implements OnInit {
         inputs.forEach((input: any) => {
             input.value = '';
         });
+    }
+
+    private detectMobile() {
+        this.isMobile = window.innerWidth < 768;
     }
 
     isOtpTokenExist() {

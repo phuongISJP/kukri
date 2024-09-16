@@ -2,10 +2,11 @@ import { Component, EventEmitter, HostListener, OnInit, Output } from '@angular/
 import { Store } from '@ngrx/store';
 import { AccountTabPath } from '../../constants';
 import { selectAccountDetails, selectAccountSettingChecking } from '../../../store/selectors/account.selectors';
-import { AccountState } from '../../../store/states/account.state';
 import { loadAccountDetails, loadAccountSettingChecking } from '../../../store/actions/account.actions';
 import { Router } from '@angular/router';
-import { CorporateAccount, IndividualAccount } from '../../models';
+import { AppState } from '../../../store/app.state';
+import { checkIsLegacyPublisherIdentificationDataEnabled } from '../../../store/actions/country.actions';
+import { detectDeviceType } from '../../../store/actions/devices.actions';
 
 @Component( {
     selector: 'header-account-menu',
@@ -15,32 +16,38 @@ import { CorporateAccount, IndividualAccount } from '../../models';
 export class HeaderAccountMenuComponent implements OnInit {
     @Output() openAccountMenu: EventEmitter<any> = new EventEmitter();
     isBankAccountRequired: boolean = false;
-    account: IndividualAccount | CorporateAccount;
     email: string;
     name: string;
     firstLetter: string;
+    account: any;
     protected readonly AccountTabPath = AccountTabPath;
 
     constructor(
-        private store: Store<AccountState>,
+        private store: Store<AppState>,
         private router: Router
     ) {
     }
 
     ngOnInit(): void {
-        this.store.dispatch(loadAccountSettingChecking());
-        this.store.dispatch(loadAccountDetails());
+        this.store.dispatch( loadAccountSettingChecking() );
+        this.store.dispatch( loadAccountDetails() );
+        this.store.dispatch( checkIsLegacyPublisherIdentificationDataEnabled() );
+        this.store.dispatch( detectDeviceType() );
 
-        this.store.select(selectAccountSettingChecking).subscribe(response => {
-            this.isBankAccountRequired = !response.isBankAccountValid;
-        });
+        this.store.select( selectAccountSettingChecking ).subscribe( response => {
+            if (response) {
+                this.isBankAccountRequired = !response.isBankAccountValid;
+            }
+        } );
 
-        this.store.select(selectAccountDetails).subscribe(account => {
-            this.account = account;
-            this.email = account.email || account.contactEmail;
-            this.name = account.firstName || account.companyName;
-            this.firstLetter = this.name && this.name.trim().charAt(0);
-        });
+        this.store.select( selectAccountDetails ).subscribe( account => {
+            if ( account && account.accountDetails ) {
+                this.account = account.accountDetails;
+                this.email = this.account.email || this.account.contactEmail;
+                this.name = this.account.firstName || this.account.companyName || this.account.contactFirstName;
+                this.firstLetter = this.name && this.name.trim().charAt( 0 );
+            }
+        } );
     }
 
     openMenu() {

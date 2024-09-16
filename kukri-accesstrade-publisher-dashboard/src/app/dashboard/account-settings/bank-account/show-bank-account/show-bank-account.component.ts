@@ -4,8 +4,8 @@ import {
     AccountChecking,
     AccountTabPath,
     BankAccount,
-    BankAccountService,
-    localStorageName,
+    BankAccountService, idCardIcon,
+    localStorageName, NONE_VALUE,
     otherBank
 } from '../../../../shared';
 import {env} from '../../../../../environments/environment';
@@ -22,6 +22,15 @@ import {MatDialog} from "@angular/material/dialog";
 })
 
 export class ShowBankAccountComponent implements OnInit {
+
+    constructor(
+        public router: Router,
+        private bankAccountService: BankAccountService,
+        private otpGuard: OtpGuard,
+        private store: Store<AppState>,
+        private dialog: MatDialog
+    ) {
+    }
     bankAccount = new BankAccount;
     isLoading: boolean = false;
     isFailed: boolean = false;
@@ -37,15 +46,8 @@ export class ShowBankAccountComponent implements OnInit {
     isMobile: boolean = false;
     protected readonly window = window;
     readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? 'Account Number' : 'Account number (or IBAN)';
-
-    constructor(
-        public router: Router,
-        private bankAccountService: BankAccountService,
-        private otpGuard: OtpGuard,
-        private store: Store<AppState>,
-        private dialog: MatDialog
-    ) {
-    }
+    protected readonly NONE_VALUE = NONE_VALUE;
+    protected readonly idCardIcon = idCardIcon;
 
     ngOnInit() {
         this.getBankAccountInfo();
@@ -84,17 +86,12 @@ export class ShowBankAccountComponent implements OnInit {
     }
 
     openPopupEditBankAccount() {
-        const mobileConfig = {
-            width: '100%',
-            height: '100%',
-            maxWidth: '100%',
-            maxHeight: '100%',
-            panelClass: 'mobile-dialog-container'
+        const config = {
+            width:  '640px',
+            disableClose: true,
+            panelClass: 'flexible-screen-dialog'
         };
-        const dialogRef = this.dialog.open(UpdateBankAccountComponent, this.isMobile ? mobileConfig : {
-            width: '40%',
-            height: '90%'
-        });
+        const dialogRef = this.dialog.open(UpdateBankAccountComponent, config);
         dialogRef.afterClosed().subscribe(result => {
             this.bankAccountService.reloadBankAccountAfterUpdate();
         });
@@ -107,5 +104,4 @@ export class ShowBankAccountComponent implements OnInit {
         this.otpGuard.canActivate();
         this.router.navigate([this.accountTabPath.otpVerification]);
     }
-
 }

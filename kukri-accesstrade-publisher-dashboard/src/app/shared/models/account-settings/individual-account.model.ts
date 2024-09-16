@@ -13,5 +13,6 @@ export class IndividualAccount {
     public address: string;
     public idCardNumber: string;
     public idCardImageName: string;
+    public idCardPhoto: string;
     public socialNetworkAccountId: string;
 }

@@ -16,7 +16,8 @@ import {
     ItemGroup,
     LocalizationService,
     otherBank,
-    PopupConfiguration
+    PopupConfiguration,
+    idCardIcon
 } from '../../../../shared';
 import {env} from '../../../../../environments/environment';
 import {NgForm} from "@angular/forms";
@@ -63,6 +64,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     targetUrl: string | null;
     currency: string = "";
     isMobile: boolean = false;
+    idCardIcon = idCardIcon;
     protected readonly window = window;
 
     constructor(

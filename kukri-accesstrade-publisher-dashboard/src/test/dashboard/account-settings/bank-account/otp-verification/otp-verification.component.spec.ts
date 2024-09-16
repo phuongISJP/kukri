@@ -1,7 +1,7 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { BankAccountService, IndividualAccount, LocalStorageService, otpVerificationStep } from '../../../../../app';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import {
     OtpVerificationComponent
 } from '../../../../../app/dashboard/account-settings/bank-account/otp-verification/otp-verification.component';
@@ -85,11 +85,12 @@ describe('OtpVerificationComponent Test', () => {
     it('Method ngOnInit SHOULD call method correctly WHEN initial component', () => {
         // given
         const publisherAccount = new IndividualAccount();
-        publisherAccount.email = 'test@gmail.com'
+        const response = {accountDetails: publisherAccount};
+        publisherAccount.email = 'test@gmail.com';
         underTest.userEmail = publisherAccount.email;
         mockRouter.url = 'otp-verification?step=1';
         underTest.currentStep = otpVerificationStep[0];
-        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(publisherAccount));
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of(response));
 
         // when
         underTest.ngOnInit();
@@ -179,14 +180,14 @@ describe('OtpVerificationComponent Test', () => {
     it('Method updateStateOnError SHOULD update state correctly WHEN called', () => {
         // given
         mockOtpGuard.isValidOtp = false;
-        underTest.isVerifingOtp = false;
+        underTest.isVerifyingOtp = false;
         spyOn(mockOtpGuard, 'canActivate').and.stub();
 
         // when
         underTest.updateStateOnError();
 
         // then
-        expect(underTest.isVerifingOtp).toBeFalsy();
+        expect(underTest.isVerifyingOtp).toBeFalsy();
         expect(mockOtpGuard.isValidOtp).toBeFalsy();
         expect(mockOtpGuard.canActivate).toHaveBeenCalled();
     });
@@ -208,7 +209,7 @@ describe('OtpVerificationComponent Test', () => {
         const bankAccount = {
             bankId: '123456'
         };
-        underTest.isVerifingOtp = true;
+        underTest.isVerifyingOtp = true;
         const url = '/dashboard/account-settings/bank-account/show';
         spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
         spyOn(underTest, 'updateStateOnSuccess').and.stub();
@@ -222,7 +223,7 @@ describe('OtpVerificationComponent Test', () => {
         expect(mockRouter.navigate).toHaveBeenCalledWith([url]);
         expect(underTest.updateStateOnSuccess).toHaveBeenCalled();
         expect(mockBankAccountService.setBankAccount).toHaveBeenCalledWith(bankAccount);
-        expect(underTest.isVerifingOtp).toBeFalsy();
+        expect(underTest.isVerifyingOtp).toBeFalsy();
     });
 
     it('Method handleSendOtp SHOULD call method correctly WHEN called success', () => {

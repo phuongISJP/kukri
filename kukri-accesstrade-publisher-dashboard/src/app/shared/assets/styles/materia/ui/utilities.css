@@ -11,6 +11,9 @@
 .mb5 {
   margin-bottom: 5px;
 }
+.mb8 {
+  margin-bottom: 8px!important;
+}
 .mb10 {
   margin-bottom: 10px;
 }
@@ -441,6 +444,12 @@
 
 .flip-horizontal {
   transform: scaleX(-1);
+}
+
+.border-round {
+    border-radius: 10px;
+    border: 1px solid #E7E7E7;
+    padding: 16px;
 }
 
 .text-left {

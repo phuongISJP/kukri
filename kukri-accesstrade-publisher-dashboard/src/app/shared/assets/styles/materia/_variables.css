@@ -20,5 +20,6 @@
     --at-success: #4CAF50;
     --at-error: #F44336;
     --at-warning: #F7CA18;
+    --at-pending: #FC9403;
     --font-family: 'Metropolis', 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
 }

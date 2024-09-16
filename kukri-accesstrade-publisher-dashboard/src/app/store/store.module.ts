@@ -4,6 +4,12 @@ import { EffectsModule } from '@ngrx/effects';
 import { AccountEffects } from './effects/account.effects';
 import { accountReducer } from './reducers/account.reducer';
 import { accountFeatureKey } from './states/account.state';
+import { CountryEffects } from './effects/country.effects';
+import { countryFeatureKey } from './states/country.state';
+import { countryReducer } from './reducers/country.reducer';
+import { DevicesEffects } from './effects/devices.effects';
+import { devicesReducer } from './reducers/devices.reducer';
+import { devicesFeatureKey } from './states/devices.state';
 import { PropertiesEffects } from './effects/properties.effects';
 import { propertiesFeatureKey } from './states/properties.state';
 import { propertiesReducer } from './reducers/properties.reducer';
@@ -12,8 +18,11 @@ import { propertiesReducer } from './reducers/properties.reducer';
     declarations: [],
     imports: [
         NgRxStoreModule.forFeature( accountFeatureKey, accountReducer ),
+        NgRxStoreModule.forFeature( countryFeatureKey, countryReducer ),
+        NgRxStoreModule.forFeature( devicesFeatureKey, devicesReducer ),
         NgRxStoreModule.forFeature( propertiesFeatureKey, propertiesReducer ),
-        EffectsModule.forFeature([AccountEffects, PropertiesEffects]),
+        EffectsModule.forFeature( [AccountEffects, CountryEffects, DevicesEffects, PropertiesEffects] ),
     ]
 } )
-export class StoreModule {}
+export class StoreModule {
+}

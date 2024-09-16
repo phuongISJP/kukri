@@ -1,4 +1,4 @@
-<div class="panel">
+<div class="panel none-border-radius-top">
     <div class="panel-body pt5-xs">
         <div class="form-horizontal ng-valid">
             <div *ngIf="isFailed"
@@ -10,19 +10,23 @@
                     }">
                     <div class="d-flex justify-content-between">
                         <label class="header-text"> {{"Bank Account" | translate}}</label>
-                        <div class="edit-icon cursor-pointer" (click)="openPopupEditBankAccount()">
-                            <span class="material-symbols-outlined">edit</span>
+                        <div class="circle-icon-button">
+                            <span class="material-symbols-outlined tooltip-sm"
+                                  [atTooltip]="'Edit' | translate"
+                                  tooltipPlacement="down"
+                                  (click)="openPopupEditBankAccount()">edit</span>
                         </div>
                     </div>
                     <div class="col-md-12 col-sm-12 pdl0 pdr0">
                         <div *ngIf="env.isBankPassbookEnabled" class="col-md-6 col-sm-12 pdl0 pdr0">
-                            <label class="control-label text-left">{{"Bank Passbook Photo" | translate}}</label>
-                            <div *ngIf="!bankAccount.bankPassbookImageName" class="border-empty-photo">
-                                <span class="material-symbols-outlined">badge</span>
+                            <div class="d-flex align-items-center gap5 mb8">
+                                <label class="item-label mb0">{{"Bank Passbook Photo" | translate}}</label>
+                                <span *ngIf="bankAccount.bankPassbookImageName"
+                                      class="badge-uploaded rounded-pill bg-success">{{ "Uploaded" | translate }}</span>
                             </div>
-                            <span *ngIf="bankAccount.bankPassbookImageName" class="badge-uploaded rounded-pill bg-success">
-                                {{"Uploaded" | translate}}
-                             </span>
+                            <div class="border-empty-photo">
+                                <img class="place-holder-image" alt="" src="{{idCardIcon}}"/>
+                            </div>
                         </div>
                         <div class="right-group pdl0 col-sm-12" [ngClass]="{
                             'col-md-6': env.isBankPassbookEnabled ,
@@ -30,39 +34,39 @@
                         }">
                             <label class="control-label">{{"Bank Name" | translate}}</label>
                             <div class="item-value">
-                                {{bankAccount.bankName}}
+                                {{ bankAccount.bankName || NONE_VALUE }}
                             </div>
                             <label class="control-label">{{"Branch Name" | translate}}</label>
                             <div class="item-value">
-                                {{bankAccount.branchName}}
+                                {{ bankAccount.branchName || NONE_VALUE }}
                             </div>
                             <label class="control-label">{{"Branch Address" | translate}}</label>
                             <div class="item-value">
-                                {{bankAccount.address}}
+                                {{ bankAccount.address || NONE_VALUE }}
                             </div>
                             <label class="control-label">{{"Branch Zip Code" | translate}}</label>
                             <div class="item-value">
-                                {{bankAccount.zipCode}}
+                                {{ bankAccount.zipCode || NONE_VALUE }}
                             </div>
                             <label class="control-label">{{"SWIFT/BIC Code" | translate}}</label>
                             <div class="item-value">
-                                {{bankAccount.swiftBicCode}}
+                                {{ bankAccount.swiftBicCode || NONE_VALUE }}
                             </div>
                             <label class="control-label">{{"IFSC" | translate}}</label>
                             <div class="item-value">
-                                {{bankAccount.ifsc}}
+                                {{ bankAccount.ifsc || NONE_VALUE }}
                             </div>
                             <label class="control-label">{{"Account Name" | translate}}</label>
                             <div class="item-value">
-                                {{bankAccount.accountHolderName}}
+                                {{ bankAccount.accountHolderName || NONE_VALUE }}
                             </div>
                             <label class="control-label">{{ACCOUNT_NUMBER_LABEL | translate}}</label>
                             <div class="item-value">
-                                {{bankAccount.accountNumber}}
+                                {{ bankAccount.accountNumber || NONE_VALUE }}
                             </div>
                             <label class="control-label">{{"Account Type" | translate}}</label>
                             <div class="item-value">
-                                {{bankAccount.accountType}}
+                                {{ bankAccount.accountType }}
                             </div>
                             <label class="control-label">{{"Currency" | translate}}</label>
                             <div class="item-value">

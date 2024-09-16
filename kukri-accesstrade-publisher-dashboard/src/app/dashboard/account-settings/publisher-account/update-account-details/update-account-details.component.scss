@@ -1,37 +1,89 @@
 .update-account-details {
-  .column-2.left-border {
-    border-left: 1px solid #EEEEEE;
-    padding-left: 20px;
-    @media screen and (max-width: 767px) {
-      border-left: none;
-      padding-left: 0;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .column-2 {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.corporate-info-group {
+  .corporate-info-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.contact-info-group {
+  .contact-info-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.upload-image-group {
+  display: block;
+}
+
+.upload-button {
+  display: flex;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  color: #464646;
+  height: 32px;
+  align-items: center;
+}
+
+.account-mat-dialog-content {
+  @media screen and (max-width: 768px) {
+    max-height: calc(100% - 120px) !important;
+  }
+}
+
+.corporate-account-mat-dialog-content {
+  @media screen and (max-width: 768px) {
+    max-height: calc(100% - 60px) !important;
+  }
+}
+
+.identity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .identity-card-image {
+    width: 296px;
+    height: 197px;
+    border: 1px solid #e7e7e7;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      object-fit: cover;
     }
 
-  }
-
-  .upload-image-group {
-    display: block;
-  }
-
-  .upload-button {
-    display: flex;
-    background: #FFFFFF;
-    border: 1px solid #E0E0E0;
-    border-radius: 2px;
-    padding: 4px 10px;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 12px;
-    text-align: center;
-    letter-spacing: 0.5px;
-    color: #464646;
-    height: 32px;
-    align-items: center;
-  }
-
-  .certificate-image {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
+    img.place-holder-image {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
   }
 }

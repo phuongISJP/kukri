@@ -1,8 +1,12 @@
 import { combineReducers } from '@ngrx/store';
 import { accountReducer } from './reducers/account.reducer';
+import { countryReducer } from './reducers/country.reducer';
+import { devicesReducer } from './reducers/devices.reducer';
 import { propertiesReducer } from './reducers/properties.reducer';
 
 export const appReducer = combineReducers({
+    devices: devicesReducer,
     account: accountReducer,
-    properties: propertiesReducer
+    country: countryReducer,
+    properties: propertiesReducer,
 });
