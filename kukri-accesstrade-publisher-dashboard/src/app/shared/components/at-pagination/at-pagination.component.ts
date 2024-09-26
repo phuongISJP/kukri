@@ -31,14 +31,14 @@
  */
 
 
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 
 @Component( {
     selector: 'at-pagination',
     templateUrl: 'at-pagination.component.html',
     styleUrls: ['at-pagination.component.scss']
 } )
-export class AtPaginationComponent implements OnInit {
+export class AtPaginationComponent implements OnInit, OnChanges {
     @Input() allItemsCount: number;
     @Input() currentPage: number = 1;
     @Input() currentPageSize: number = 10;
@@ -56,9 +56,13 @@ export class AtPaginationComponent implements OnInit {
     toIndex: number;
 
     constructor() {
-
     }
 
+    ngOnChanges( change: SimpleChanges): void {
+        if ( change.currentPage && !change.currentPage.firstChange ) {
+            this.updatePaginationDetails( this.currentPageSize );
+        }
+    }
     pageChanged( event: number ): void {
         this.currentPage = event;
         this.updatePaginationDetails( this.currentPageSize );

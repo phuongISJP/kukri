@@ -242,18 +242,19 @@ describe( 'ReportService Test', () => {
         const status = conversionStatus.approved;
         const campaignId = 123;
         const confirmationTime = new Date('2021-09-27 00:00:00');
+        const conversionTime = new Date('2021-09-27 00:00:00');
         const expected: ConversionProduct[] = createConversionProducts();
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2021-09-27' );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getConversionProducts( transactionId, status, campaignId, confirmationTime, zoneId );
+        const actual = underTest.getConversionProducts( transactionId, status, campaignId, confirmationTime, conversionTime, zoneId );
 
         // then
         actual.subscribe( value => {
             expect( value ).toBe( expected );
         });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion/product-detail?transactionId=dddfhhghhy&status=APPROVED&campaignId=123&confirmationTime=2021-09-27' );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion/product-detail?transactionId=dddfhhghhy&status=APPROVED&campaignId=123&conversionTime=2021-09-27&confirmationTime=2021-09-27' );
     });
 
     it( 'Method requestConversionReportForAsyncExport SHOULD not add invoice to request data WHEN period base is not paid date', () => {

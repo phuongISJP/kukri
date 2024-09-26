@@ -549,6 +549,12 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td,
     animation: 5s fadeOutAlert;
 }
 
+.alert-message {
+    padding: 10px 15px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
 @keyframes fadeOutAlert{
     0% {
         visibility: visible;
@@ -1721,6 +1727,33 @@ code {
 .campaigns-tabs {
     margin-left: -5px;
     margin-right: -5px;
+}
+
+.report-table .google-visualization-table-div-page.gradient {
+    display: none!important;
+}
+
+.custom-sorting-asending:after {
+  content: '' !important;
+  background-image: url("/assets/images/icons/arrow_upward.svg");
+  /* transform: rotate(180deg); */
+  background-size: 14px 14px;
+  display: inline-flex;
+  background-position-y: 2px;
+  width: 14px;
+  height: 14px;
+  top: 0;
+}
+
+.custom-sorting-desending:after {
+  content: '' !important;
+  background-image: url("/assets/images/icons/arrow_downward.svg");
+  background-size: 14px 14px;
+  display: inline-flex;
+  background-position-y: 2px;
+  width: 14px;
+  height: 14px;
+  top: 0;
 }
 
 .circle-icon-button {

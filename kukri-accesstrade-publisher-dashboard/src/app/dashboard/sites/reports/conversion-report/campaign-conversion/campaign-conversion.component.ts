@@ -82,8 +82,8 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   showConversionDetails(campaignName: string, conversionReport: ConversionReport,
                         campaignId: number) {
     this.reportService.getConversionProducts(conversionReport.verificationId,
-        conversionReport.status, campaignId,
-        conversionReport.confirmationTime, this.zoneId)
+        conversionReport.status, campaignId, conversionReport.confirmationTime,
+        conversionReport.conversionTime, this.zoneId)
       .subscribe((conversionProducts: ConversionProduct[]) => {
         this.dialog.open(ConversionDetailsComponent, {
           data: {
