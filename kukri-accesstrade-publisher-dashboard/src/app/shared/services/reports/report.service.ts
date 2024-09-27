@@ -215,7 +215,7 @@ export class ReportService {
                           zoneId: string): Observable<ConversionProduct[]> {
         const conversionTimeDate = this.createDateParameterForDays(conversionTime, zoneId);
         const parameters: string[] = [
-            `transactionId=${verificationId}`,
+            `transactionId=${encodeURIComponent(verificationId)}`,
             `status=${status}`,
             `campaignId=${campaignId}`,
             `conversionTime=${conversionTimeDate}`
