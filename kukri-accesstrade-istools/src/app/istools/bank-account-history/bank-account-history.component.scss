@@ -1,0 +1,29 @@
+.date-range-picker-content {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  i {
+    position: relative;
+    top: 2px;
+    right: 16px;
+    font-size: 18px;
+    color: #757575;
+  }
+}
+
+.operation-label {
+  padding: 5px;
+  border-radius: 5px;
+  text-transform: capitalize!important;
+  &.update {
+    background: #2196F3;
+  }
+
+  &.create {
+    background: #4caf50;
+  }
+
+}

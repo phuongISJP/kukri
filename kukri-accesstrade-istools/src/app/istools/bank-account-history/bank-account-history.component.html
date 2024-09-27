@@ -1,0 +1,57 @@
+<div class="col-md-12">
+    <div class="panel background mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{ "Bank Account History" | translate }}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <div class="d-flex justify-content-end align-items-center w100">
+                <label class="control-label">{{ "Period" | translate }}</label>
+                <div class="col-md-3 col-xs-12 ng-valid ng-dirty ng-valid-parse date-range-picker-content">
+                    <input daterangepicker name="dateRangePicker" class="form-control"
+                           [options]="dateRangePicker.options"
+                           [ngModel]="dateRangePicker.range"
+                           (selected)="onDateRangeSelected($event)"/>
+                    <i class="fa fa-calendar"></i>
+                </div>
+            </div>
+            <div class="table-responsive w100">
+                <table class="table table-hover table-single-line">
+                    <thead class="">
+                    <tr>
+                        <th class="text-left">{{ "Publisher ID" | translate }}</th>
+                        <th class="text-left">{{ "Action" | translate }}</th>
+                        <th class="text-left">{{ "Time" | translate }}</th>
+                        <th class="text-left">{{ "Details" | translate }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let item of currentPageData">
+                        <td class="text-left">{{ item.publisherId }}</td>
+                        <td class="text-left">
+                            <p class="badge operation-label {{item.operation | lowercase}}">
+                            {{ item.operation | titlecase }}
+                            </p>
+                        </td>
+                        <td class="text-left">{{ item.updatedOn }}</td>
+                        <td class="text-left">
+                            <a class="label-clickable cursor-pointer" (click)="getBankAccountHistoryDetails(item.publisherId)">
+                                Details
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <app-pagination-group *ngIf="totalPages > 1"
+                    [currentPageData]="currentPageData"
+                    [fromItem]="fromItem"
+                    [toItem]="toItem"
+                    [totalItems]="totalItems"
+                    [pageSize]="pageSize"
+                    (pageChanged)="pageChanged($event)"
+            ></app-pagination-group>
+        </div>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

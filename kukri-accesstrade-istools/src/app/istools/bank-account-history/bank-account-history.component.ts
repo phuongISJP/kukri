@@ -1,0 +1,143 @@
+import { Component, OnInit } from '@angular/core';
+import {
+    AlertsService,
+    BankAccountHistory,
+    BankAccountHistoryConditions,
+    BankAccountHistoryDetails,
+    Country,
+    DateRangePickerService,
+    MomentService
+} from '../../shared';
+import { BankAccountService } from '../../shared/services/bank-account';
+import { MatDialog } from '@angular/material/dialog';
+import {
+    BankAccountHistoryDetailsModalComponent
+} from './bank-account-history-details-modal/bank-account-history-details-modal.component';
+import { Subscription } from 'rxjs';
+
+@Component( {
+    selector: 'app-bank-account-history',
+    templateUrl: './bank-account-history.component.html',
+    styleUrls: ['./bank-account-history.component.scss']
+} )
+export class BankAccountHistoryComponent implements OnInit {
+    isLoading = false;
+    isFailed = false;
+    currentPageData: BankAccountHistory[] = [];
+    bankAccountHistories: BankAccountHistory[] = [];
+    dateRangePicker: any;
+    fromDate: string;
+    toDate: string;
+    conditions: BankAccountHistoryConditions;
+    selectedCountryCode: string;
+    countries: Country[] = [];
+    itemGroups: BankAccountHistory[][] = [];
+    pageSize = 10;
+    totalPages = 0;
+    totalItems = 0;
+    fromItem = 1;
+    toItem = 10;
+    currentBankAccountHistoryDetails: BankAccountHistoryDetails;
+    subscription: Subscription;
+
+    constructor(
+        private dateRangePickerService: DateRangePickerService,
+        private momentService: MomentService,
+        private bankAccountService: BankAccountService,
+        private dialog: MatDialog,
+        private alertsService: AlertsService
+    ) {
+    }
+
+    ngOnInit() {
+        this.initDateRangePicker();
+        this.initConditions();
+        this.getBankAccountHistory();
+    }
+
+    getBankAccountHistory() {
+        this.isLoading = true;
+        this.bankAccountService.getBankAccountHistory( this.conditions ).subscribe(
+            ( res: BankAccountHistory[] ) => {
+                this.bankAccountHistories = res;
+                this.totalItems = this.bankAccountHistories.length;
+                this.splitArrayIntoPages();
+                this.isLoading = false;
+            },
+            ( err ) => {
+                this.isLoading = false;
+                this.isFailed = true;
+            } );
+    }
+
+    getBankAccountHistoryDetails( publisherId: number ) {
+        this.isLoading = true;
+        this.subscription = this.bankAccountService.getBankAccountHistoryDetails( publisherId ).subscribe({
+            next: ( bankAccount: any ) => {
+                this.currentBankAccountHistoryDetails = bankAccount;
+                this.openDialog( this.currentBankAccountHistoryDetails );
+                this.isLoading = false;
+            },
+            error: ( err ) => {
+                this.isFailed = true;
+                this.alertsService.showError('Unable to load publisher bank account!');
+                this.isLoading = false;
+            }
+        });
+    }
+
+    initDateRangePicker(): void {
+        const today = this.momentService.getDateToday();
+        const last30Days = this.momentService.getMomentDateDaysBefore( 29 );
+        this.dateRangePicker = this.dateRangePickerService.generateBankHistoryPeriodOptions( last30Days, today );
+    }
+
+    onDateRangeSelected( momentRange: any ): void {
+        this.fromDate = this.momentService.formatDate( momentRange.start, this.momentService.defaultDateTimeFormat );
+        this.toDate = this.momentService.formatDate( momentRange.end, this.momentService.defaultDateTimeFormat );
+        this.conditions.fromDate = this.fromDate;
+        this.conditions.toDate = this.toDate;
+        this.getBankAccountHistory();
+    }
+
+    initConditions(): void {
+        const fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
+        const toDate: string = this.momentService.getDateToday();
+        this.conditions = new BankAccountHistoryConditions( fromDate, toDate );
+    }
+
+    private splitArrayIntoPages() {
+        this.itemGroups = [];
+        if ( this.bankAccountHistories && this.bankAccountHistories.length > 0 ) {
+            this.bankAccountHistories.forEach( ( item, index ) => {
+                const pageIndex = Math.floor( index / this.pageSize );
+                if ( !this.itemGroups[pageIndex] ) {
+                    this.itemGroups[pageIndex] = [];
+                }
+                this.itemGroups[pageIndex].push( item );
+            } );
+            this.currentPageData = this.itemGroups[0];
+            this.totalPages = this.itemGroups.length;
+            this.fromItem = 1;
+            this.toItem = this.pageSize;
+        }
+    }
+
+    openDialog( bankAccount: BankAccountHistoryDetails ) {
+        this.dialog.open( BankAccountHistoryDetailsModalComponent, {
+            width: '800px',
+            maxHeight: '90vh',
+            maxWidth: '90vw',
+            data: bankAccount
+        } );
+    }
+
+    pageChanged( $event: any ) {
+        this.currentPageData = this.itemGroups[$event.currentPage - 1];
+        this.fromItem = ( $event.currentPage - 1 ) * this.pageSize + 1;
+        this.toItem = $event.currentPage * this.pageSize;
+        if ( this.toItem > this.totalItems ) {
+            this.toItem = this.totalItems;
+        }
+    }
+}
