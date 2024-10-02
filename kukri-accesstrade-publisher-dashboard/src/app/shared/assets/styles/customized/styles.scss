@@ -2043,6 +2043,26 @@ code {
   background-color: var(--grey-09);
 }
 
+@media screen and (max-width: 767px) {
+  .daterangepicker.show-calendar .drp-calendar.left {
+    padding-right: 8px;
+    float: none;
+  }
+
+  .daterangepicker .ranges ul {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .daterangepicker.show-calendar .ranges ul {
+    display: flex;
+    flex-direction: row!important;
+    overflow: auto;
+    text-wrap: nowrap;
+    font-weight: 700;
+  }
+}
+
 %alert-style {
   color: #464646;
   padding: 12px 16px;
@@ -2082,18 +2102,6 @@ code {
   overflow: hidden !important;
 }
 
-.daterangepicker .ranges ul {
-  display: flex;
-  flex-direction: column;
-}
-
-.daterangepicker.show-calendar .ranges ul {
-  display: flex;
-  flex-direction: row !important;
-  overflow: auto;
-  text-wrap: nowrap;
-  font-weight: 700;
-}
 @media screen and (max-width: 480px) {
   .completed-copy-link button {
     margin: 0;

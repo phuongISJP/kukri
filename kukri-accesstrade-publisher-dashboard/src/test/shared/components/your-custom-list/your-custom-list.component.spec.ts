@@ -393,7 +393,7 @@ describe( 'YourCustomListComponent Test', () => {
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
         expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockFromDate', mockZoneId );
         expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( mockTodate, mockZoneId );
-        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 15, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) );
+        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 10, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) );
     } );
 
     it( 'Method showHideSearchCondition SHOULD emits a event with correct data WHEN called', () => {
