@@ -230,10 +230,6 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
         spyOn( underTest, 'enablePublisherType' ).and.stub();
         spyOn( underTest, 'initConversionStatuses').and.stub();
-        spyOn( underTest, 'handlePublisherNameSearch' ).and.stub();
-        spyOn( underTest, 'handlePublisherSiteSearch' ).and.stub();
-        spyOn( underTest, 'handleMerchantSearch' ).and.stub();
-        spyOn( underTest, 'handleCampaignSearch' ).and.stub();
 
 
         // when
@@ -248,10 +244,6 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
         expect( underTest.enablePublisherType ).toHaveBeenCalled();
         expect( underTest.initConversionStatuses ).toHaveBeenCalled();
-        expect( underTest.handlePublisherNameSearch ).toHaveBeenCalled();
-        expect( underTest.handlePublisherSiteSearch ).toHaveBeenCalled();
-        expect( underTest.handleMerchantSearch ).toHaveBeenCalled();
-        expect( underTest.handleCampaignSearch ).toHaveBeenCalled();
     } );
 
     it( 'Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
@@ -281,7 +273,9 @@ describe( 'ConversionReportComponent Test', () => {
     it( 'Method setTablePageSize SHOULD set correct data WHEN called', () => {
         // given
         const expected = 15;
+        underTest.conditions = new ConversionReportConditions( '', '' );
         spyOn( underTest, 'setPage' ).and.stub();
+        spyOn( underTest, 'loadData' ).and.stub();
 
         // when
         underTest.setTablePageSize( expected );
@@ -289,55 +283,22 @@ describe( 'ConversionReportComponent Test', () => {
         // then
         expect( underTest.currentPageSize ).toBe( expected );
         expect( underTest.setPage ).toHaveBeenCalledWith( 1 );
-    } );
-
-    it( 'Method setPage SHOULD set correct data WHEN called', () => {
-        // given
-        const expected = 15;
-        spyOn( underTest, 'setCurrentPageData' ).and.stub();
-
-        // when
-        underTest.setPage( expected );
-
-        // then
-        expect( underTest.currentPage ).toBe( expected );
-        expect( underTest.setCurrentPageData ).toHaveBeenCalledTimes( 1 );
-    } );
-
-    it( 'Method setCurrentPageData SHOULD set correct current page data WHEN called', () => {
-        // given
-        underTest.currentPage = 2;
-        underTest.currentPageSize = 2;
-        const conversion1 = new ConversionReportItem();
-        conversion1.conversionId = 1;
-        const conversion2 = new ConversionReportItem();
-        conversion2.conversionId = 2;
-        const conversion3 = new ConversionReportItem();
-        conversion3.conversionId = 3;
-        const conversion4 = new ConversionReportItem();
-        conversion4.conversionId = 4;
-        const conversion5 = new ConversionReportItem();
-        conversion5.conversionId = 5;
-        underTest.reportItems = [conversion1, conversion2, conversion3, conversion4,
-            conversion5];
-
-        // when
-        underTest.setCurrentPageData();
-
-        // then
-        expect( underTest.currentPageData ).toEqual( [conversion3, conversion4] );
+        expect( underTest.loadData ).toHaveBeenCalled();
     } );
 
     it( 'Method pageChanged SHOULD call set page WHEN called', () => {
         // given
         const event = { currentPage: 10 };
+        underTest.conditions = new ConversionReportConditions( '', '' );
         spyOn( underTest, 'setPage' ).and.stub();
+        spyOn( underTest, 'loadData' ).and.stub();
 
         // when
         underTest.pageChanged( event )
 
         // then
         expect( underTest.setPage ).toHaveBeenCalledWith( 10 );
+        expect( underTest.loadData ).toHaveBeenCalled();
     } );
 
     it( 'Method exportConversionReportDataToCSV SHOULD call downloadCSVFile WHEN called', () => {
@@ -578,6 +539,7 @@ describe( 'ConversionReportComponent Test', () => {
         const currencyCode = 'IDR';
         const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
         const conversionReportSummary: ConversionReportItem = new ConversionReportItem();
+        conversionReportSummary.rows = 2;
         const conversionReport: ConversionReport = new ConversionReport();
         conversionReport.reportItems = reportItems;
         conversionReport.summary = conversionReportSummary;

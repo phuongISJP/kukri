@@ -102,7 +102,6 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
             }
         });
         this.setPermissions();
-        this.getHasPermission();
     }
 
     getHasPermission() {
@@ -417,6 +416,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
                 this.hasCreatePermission = hasPermissionOfCreate;
                 this.hasCalculatePermission = hasPermissionOfCalculate;
                 this.isLoading = false;
+                this.getHasPermission();
             }
         );
     }

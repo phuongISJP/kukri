@@ -25,6 +25,12 @@
                   <span>{{"Account" | translate}}</span>
               </a>
           </li>
+          <li class="nav-item" [class.active]="isActiveNewReport" >
+              <a [routerLink]="['/dashboard/new-reports']" class="py-2">
+                  <i class="fa fa-bar-chart mb-1"></i>
+                  <span>{{"New Report" | translate}}</span>
+              </a>
+          </li>
       </ul>
   </div>
 </div>

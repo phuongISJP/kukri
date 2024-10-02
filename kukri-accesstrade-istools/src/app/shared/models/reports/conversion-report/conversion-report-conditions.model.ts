@@ -31,6 +31,8 @@ export class ConversionReportConditions {
     public conversionStatuses: string;
     public selectedPublisherType: string;
     public countryCode: string;
+    public page: number;
+    public limit: number;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;
@@ -38,5 +40,7 @@ export class ConversionReportConditions {
         this.selectedPeriodBase = periodBase.conversionDate;
         this.publisherAgencyId = Number( notSelectedItem.value );
         this.selectedPublisherType = publisherTypes[0].value;
+        this.page = 1;
+        this.limit = 10;
     }
 }

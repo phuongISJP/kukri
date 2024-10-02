@@ -4,6 +4,7 @@ import {
     Component,
     ElementRef,
     OnDestroy,
+    HostListener,
     OnInit,
     ViewChild,
 } from '@angular/core';
@@ -201,6 +202,15 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                     });
             }
         });
+    }
+
+    @HostListener('copy', ['$event'])
+    onCopy(event: ClipboardEvent) {
+        const clipboardData = event.target as HTMLElement;
+        const isLinkCopied = (clipboardData.title === this.publisherInvitationLinkUrl || clipboardData.title === this.influencerInvitationLinkUrl);
+        if (isLinkCopied) {
+            this.onCopyReferralLink(true);
+        }
     }
 
     ngAfterViewChecked() {

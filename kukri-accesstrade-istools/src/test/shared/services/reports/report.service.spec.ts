@@ -1344,8 +1344,12 @@ describe('ReportService Test', () => {
       const toDate = '2018-07-31';
       const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
       const toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
+      const limit = 20;
+      const page = 2;
       const conditions: ConversionReportConditions =
           new ConversionReportConditions( fromDate, toDate );
+      conditions.limit = limit;
+      conditions.page = page;
       const selectedMerchants = '';
       conditions.selectedMerchants = selectedMerchants;
       const selectedPublishers = '';
@@ -1361,10 +1365,12 @@ describe('ReportService Test', () => {
       conditions.selectedCountryCode = 'SG';
       const zoneId = "Asia/Singapore";
       const expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE&limit=20&page=2';
       const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
-                                  'periodBase=CONVERSION_DATE'
+                                  'periodBase=CONVERSION_DATE',
+                                  'limit=20',
+                                  'page=2'
                                   ];
 
       spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
@@ -1422,8 +1428,12 @@ describe('ReportService Test', () => {
       const toDate = '2018-07-31';
       const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
       const toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
+      const limit = 20;
+      const page = 2;
       const conditions: ConversionReportConditions =
           new ConversionReportConditions( fromDate, toDate );
+      conditions.limit = limit;
+      conditions.page = page;
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
       const selectedMerchants = '';
       conditions.selectedMerchants = selectedMerchants;
@@ -1440,10 +1450,12 @@ describe('ReportService Test', () => {
       conditions.selectedCountryCode = 'SG';
       const zoneId = 'Asia/Singapore';
       const expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE&limit=20&page=2';
       const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
-                                  'periodBase=CONFIRMATION_DATE'];
+                                  'periodBase=CONFIRMATION_DATE',
+                                  'limit=20',
+                                  'page=2'];
 
       spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
           if ( arg === fromDate ) {

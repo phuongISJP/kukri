@@ -112,3 +112,6 @@ export const deviceBreakPoints = {
 
 export const longDateFormat = 'MMM dd, yyyy';
 export const regexUrl =  /^(http|https):\/\/[^\s\/$.?#].\S*$/;
+
+export const CUSTOM_SORTING_ASC = 'custom-sorting-asending';
+export const CUSTOM_SORTING_DESC = 'custom-sorting-desending';
