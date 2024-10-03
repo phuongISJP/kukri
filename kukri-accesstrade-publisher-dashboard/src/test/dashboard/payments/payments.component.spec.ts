@@ -1,33 +1,37 @@
-import { TestBed, inject } from '@angular/core/testing';
+import {TestBed, inject} from '@angular/core/testing';
 import {
     ApiService,
+    AuthService,
+    BankAccount,
+    BankAccountService,
     CountryService,
+    Currency,
     DateRangePickerService,
+    EmailCountryCode,
     LocalizationService,
     LocalStorageService,
     MinimumPaymentDetails,
     MomentService,
     Payment,
+    PaymentProcessSummary,
     PaymentsComponent,
     PaymentsService,
-    ThousandsSeparatorPipe,
     PaymentSummary,
-    PaymentProcessSummary,
-    CampaignReward,
-    BankAccountService,
-    BankAccount,
-    Currency,
-    PublisherAccountService,
     PopupConfiguration,
-    Email,
-    AuthService
+    MIN_PAYMENT_TOOLTIP_ID,
+    MinimumPayment,
+    MIN_PAYMENT_TOOLTIP_TH,
+    MIN_PAYMENT_TOOLTIP_SG,
+    MIN_PAYMENT_TOOLTIP_MY,
+    PublisherAccountService,
+    ThousandsSeparatorPipe
 } from '../../../app';
-import { TranslateService } from '@ngx-translate/core';
-import { Observable, of } from "rxjs"
-import { MatDialog } from '@angular/material';
-import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
-import { Router } from '@angular/router';
-import { Response, ResponseOptions } from '@angular/http';
+import {TranslateService} from '@ngx-translate/core';
+import {Observable, of} from 'rxjs';
+import {MatDialog} from '@angular/material';
+import {PaymentProcessType} from 'src/app/shared/models/payments/payment-process.model';
+
+import {Response, ResponseOptions} from '@angular/http';
 
 class MockCountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
@@ -35,6 +39,10 @@ class MockCountryService {
     }
 
     isPendingFormerchantPayment(): Observable<boolean> {
+        return null;
+    }
+
+    getPublisherCountryCode(): Observable<string> {
         return null;
     }
 }
@@ -71,12 +79,6 @@ class MockTranslateService {
 class MockLocalStorageService {
 }
 
-class MockBankAccountService {
-    getBankAccount(): Observable<BankAccount>{
-        return null;
-    }
-}
-
 class MockMatDialog {
 }
 
@@ -88,6 +90,10 @@ class MockPublisherAccountService {
     getEmail(): Observable<String> {
         return Observable.of( "" );
     }
+
+    accountSettingsChecking(): Observable<any> {
+        return Observable.of( {} );
+    }
 }
 
 class MockLocalizationService {
@@ -96,12 +102,8 @@ class MockLocalizationService {
     }
 };
 
-class MockRouter {
-    
-}
-
 class MockAuthService {
-    resendActivationLinkByEmail( email:Email ) : Observable<number> {
+    resendActivationLinkBy( emailCountryCode:EmailCountryCode ) : Observable<number> {
         return Observable.of( null );
     }
 };
@@ -112,12 +114,10 @@ describe( 'PaymentsComponent Test', () => {
     const mockApiService = new MockApiService();
     const mockTranslateService = new MockTranslateService();
     const mockLocalStorageService = new MockLocalStorageService();
-    const mockBankAccountService = new MockBankAccountService();
     const mockMatDialog = new MockMatDialog();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalizationService = new MockLocalizationService();
     const mockAuthService: MockAuthService = new MockAuthService();
-    const mockRouter = new MockRouter();
 
     const fromMonth: string = '2021-03';
     const toMonth: string = '2021-04';
@@ -136,13 +136,11 @@ describe( 'PaymentsComponent Test', () => {
                 { provide: PaymentsService, useValue: mockPaymentsService },
                 { provide: ApiService, useValue: mockApiService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: BankAccountService, useValue: mockBankAccountService },
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: MatDialog, useValue: mockMatDialog},
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService},
                 { provide: LocalizationService, useValue: mockLocalizationService},
                 { provide: AuthService, useValue: mockAuthService },
-                { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
@@ -153,37 +151,30 @@ describe( 'PaymentsComponent Test', () => {
         DateRangePickerService,
         LocalizationService,
         CountryService,
-        BankAccountService,
         MatDialog,
         TranslateService,
         PublisherAccountService,
-        AuthService,
-        Router
-        ],
+        AuthService],
         (
             paymentsService: PaymentsService,
             momentService: MomentService,
             dateRangePickerService: DateRangePickerService,
             localizationService: LocalizationService,
             countryService: CountryService,
-            bankAccountService: BankAccountService,
             dialog: MatDialog,
             translateService: TranslateService,
             publisherAccountService: PublisherAccountService,
-            authService: AuthService,
-            router: Router) => {
+            authService: AuthService) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
                 dateRangePickerService,
                 countryService,
-                bankAccountService,
                 dialog,
                 translateService,
                 publisherAccountService,
                 localizationService,
-                authService,
-                router);
+                authService);
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
@@ -194,7 +185,7 @@ describe( 'PaymentsComponent Test', () => {
         spyOn(underTest, 'updateTheMonthBeforeLastMonthOnLanguageChange').and.stub();
         spyOn(underTest, 'setMonthBeforeLastMonth').and.stub();
         spyOn(underTest, 'isAccountActivated').and.stub();
-        spyOn(underTest, 'setEmail').and.stub();
+        spyOn(underTest, 'getEmailCountryCode').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -203,10 +194,10 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
         expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
-        expect(underTest.setMonthBeforeLastMonth).toHaveBeenCalled();
-        expect(underTest.updateTheMonthBeforeLastMonthOnLanguageChange).toHaveBeenCalled();
+        expect( underTest.setMonthBeforeLastMonth ).toHaveBeenCalled();
+        expect( underTest.updateTheMonthBeforeLastMonthOnLanguageChange ).toHaveBeenCalled();
         expect( underTest.isAccountActivated ).toHaveBeenCalled();
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
     });
 
     it( 'Method updateTheMonthBeforeLastMonthOnLanguageChange SHOULD call correct method WHEN called', () => {
@@ -268,40 +259,34 @@ describe( 'PaymentsComponent Test', () => {
 
     it('Method initPaymentData SHOULD set correct data WHEN called', () => {
         // given
-        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
-        spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(paymentSummary));
-        const paymentProcessSummary = new PaymentProcessSummary(100, [new CampaignReward("test1", 40)]);
-        spyOn(mockPaymentsService, 'getProcessStageDetails').and.returnValue(Observable.of(paymentProcessSummary));
+        underTest.fromMonth = '2019-01';
+        underTest.toMonth = '2019-02';
+        underTest.invoiceNumber = '123';
+        underTest.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0);
+        const expectedPaymentSummary = new PaymentSummary(1, 2, 3, 4, 5);
+        spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(expectedPaymentSummary));
         spyOn(mockCountryService, 'isPendingFormerchantPayment').and.returnValue(Observable.of(true));
-        const paymentDetails = [new Payment(true, 'InvoiceNumber1', null, 100, 100, 100, 100, "2021-10-04")];
-        spyOn(mockPaymentsService, 'getPayments').and.returnValue(Observable.of(paymentDetails));
+        spyOn(mockPaymentsService, 'getPayments').and.returnValue(Observable.of([]));
 
         // when
         underTest.initPaymentData();
 
         // then
-        expect(underTest.paymentSummary).toBe(paymentSummary);
-        expect(underTest.paymentProcessSummary).toBe(paymentProcessSummary);
-        expect(underTest.availablePayment).toBe(paymentSummary.availablePayment);
-        expect(underTest.isPendingForMerchantPayment).toBeTruthy();
-        expect(underTest.payments).toBe(paymentDetails);
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.isChecked).toBeFalsy();
+        expect(underTest.isDownloadAllow).toBeFalsy();
+        expect(underTest.paymentSummary).toEqual(expectedPaymentSummary);
+        expect(mockCountryService.isPendingFormerchantPayment).toHaveBeenCalled();
+        expect(mockPaymentsService.getPayments).toHaveBeenCalledWith(underTest.fromMonth, underTest.toMonth, underTest.invoiceNumber);
     });
+
 
     it('Method checkBankAccount SHOULD alert update bank account WHEN bank account information is missed', () => {
         // given
-        const bankAccount = new BankAccount();
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
-
-        // when
-        underTest.checkBankAccount();
-
-        // then
-        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
-    });
-
-    it('Method checkBankAccount SHOULD alert update bank account WHEN get bank account occurred error', () => {
-        // given
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.throwError(""));
+        const accountSettingCheck = {
+            isBankAccountValid: false,
+        }
+        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingCheck));
 
         // when
         underTest.checkBankAccount();
@@ -312,49 +297,16 @@ describe( 'PaymentsComponent Test', () => {
 
     it('Method checkBankAccount SHOULD do not alert update bank account WHEN  bank account information is full', () => {
         // given
-        const bankAccount: BankAccount = new BankAccount();
-        bankAccount.accountType = "CURRENT";
-        const currency = new Currency("code1", "name1");
-        bankAccount.currency = currency;
-        bankAccount.bankId = 1;
-        bankAccount.accountNumber = '345432536';
-        bankAccount.address = 'A';
-        bankAccount.bankName = "BII";
-        bankAccount.branchName = "cipulir";
-        bankAccount.accountType = "SAVING";
-        bankAccount.accountHolderName = "iqbal mukmin";
-        bankAccount.accountNumber = "47605962945";
-        bankAccount.zipCode = "70000";
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+        const accountSettingCheck = {
+            isBankAccountValid: true,
+        }
+        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingCheck));
 
         // when
         underTest.checkBankAccount();
 
         // then
         expect(underTest.shouldShowUpdateBankAccountAlert).toBeFalsy();
-    });
-
-    it('Method checkBankAccount SHOULD alert update bank account WHEN  one of the bank account information is missed', () => {
-        // given
-        const bankAccount: BankAccount = new BankAccount();
-        bankAccount.accountType = "CURRENT";
-        const currency = new Currency("code1", "name1");
-        bankAccount.currency = currency;
-        bankAccount.bankId = 1;
-        bankAccount.accountNumber = '345432536';
-        bankAccount.address = 'A';
-        bankAccount.bankName = "BII";
-        bankAccount.branchName = "cipulir";
-        bankAccount.accountType = "SAVING";
-        bankAccount.accountHolderName = "iqbal mukmin";
-        bankAccount.accountNumber = "47605962945";
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
-
-        // when
-        underTest.checkBankAccount();
-
-        // then
-        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
     });
 
     it('Method checkAndUnCheckAll SHOULD set isChecked equals false WHEN existing item in payments has ischeck equals false', () => {
@@ -412,10 +364,10 @@ describe( 'PaymentsComponent Test', () => {
         spyOn( underTest, 'openProcessStageDetails' ).and.stub();
 
         // when
-        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING, 100);
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT, 100);
 
         // then
-        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(1, PaymentProcessType.REWARD_PENDING);
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(1, PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT);
     });
 
     it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN reward is zero', () => {
@@ -424,7 +376,7 @@ describe( 'PaymentsComponent Test', () => {
         spyOn( underTest, 'openProcessStageDetails' ).and.stub();
 
         // when
-        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING, 0);
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT, 0);
 
         // then
         expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
@@ -478,12 +430,10 @@ describe( 'PaymentsComponent Test', () => {
 
     it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.email = email;
+        underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.of( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -491,55 +441,107 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isResendActivationLinkSuccess ).toBe( true );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.email = email;
+        underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
         expect( underTest.isIncorrectEmail ).toBe( true );
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.email = email;
+        underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
-        expect( underTest.isBadRequest ).toBe( true );
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
+        expect( underTest.isBadRequest ).toBeTruthy();
     } );
 
-    it( 'Method setMail SHOULD set correct email WHEN API call is successful', () => {
+    it('Method getEmailCountryCode SHOULD set emailCountryCode WHEN called', () => {
         // given
-        const email = 'email';
-        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
+        const email = 'test@gmail.com';
+        const countryCode = 'ID';
+        underTest.emailCountryCode = new EmailCountryCode();
+        spyOn ( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
+        spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
 
         // when
-        underTest.setEmail();
+        underTest.getEmailCountryCode();
 
         // then
-        expect( underTest.email.email ).toEqual( email );
+        expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
+        expect( underTest.emailCountryCode ).toEqual( new EmailCountryCode(email, countryCode) );
     } );
+
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Malaysia WHEN publisher currency is MYR', () => {
+        // given
+        underTest.publisherCurrency = 'MYR';
+        underTest.minimumInternationalPayment = 0;
+
+        // when
+        underTest.setMinimumPaymentTooltip('MYR');
+
+        // then
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.MY_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_MY);
+    });
+
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Singapore WHEN publisher currency is SGD', () => {
+        // given
+        underTest.publisherCurrency = 'SGD';
+        underTest.minimumInternationalPayment = 0;
+
+        // when
+        underTest.setMinimumPaymentTooltip('SGD');
+
+        // then
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.SG_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_SG);
+    });
+
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Thailand WHEN publisher currency is THB', () => {
+        // given
+        underTest.publisherCurrency = 'THB';
+        underTest.minimumInternationalPayment = 0;
+
+        // when
+        underTest.setMinimumPaymentTooltip('THB');
+
+        // then
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.TH_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_TH);
+    });
+
+    it('Method setMinimumPaymentTooltip SHOULD set minimum payment values for Indonesia WHEN publisher currency is IDR', () => {
+        // given
+        underTest.publisherCurrency = 'IDR';
+        underTest.minimumInternationalPayment = 0;
+
+        // when
+        underTest.setMinimumPaymentTooltip('IDR');
+
+        // then
+        expect(underTest.minimumInternationalPayment).toEqual(MinimumPayment.ID_INTERNATIONAL);
+        expect(underTest.minimumPaymentTooltip).toEqual(MIN_PAYMENT_TOOLTIP_ID);
+    });
 });

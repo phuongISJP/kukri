@@ -195,7 +195,6 @@ describe( 'Test RefereeReportComponent: ', () => {
         const toDate = '2020-01-19';
         spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( fromDate );
         spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
-        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.initConditions();
@@ -206,7 +205,6 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( defaultPeriodForDailyReport );
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
-        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     });
 
     it( 'Method initRefereeRegistrationDateRangePicker SHOULD set range picker by calling generateOptions method and set date limit and max date WHEN called', () => {
@@ -706,7 +704,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
     function createCampaignReportData() {
         let campaignReport = new CampaignReport();
-        campaignReport.campaignId = "1";
+        campaignReport.campaignId = 1;
         campaignReport.campaignName = "campaignName";
         campaignReport.campaignDisplayedName = "campaignDisplayedName";
         return campaignReport;
@@ -715,7 +713,7 @@ describe( 'Test RefereeReportComponent: ', () => {
     function createCampaignReportDataList() {
         let reportItems: CampaignReport[] = [];
         let campaignReport = new CampaignReport();
-        campaignReport.campaignId = "1";
+        campaignReport.campaignId = 1;
         campaignReport.campaignName = "campaignName";
         campaignReport.campaignDisplayedName = "campaignDisplayedName";
         for ( let index = 0; index < 12; index++ ) {

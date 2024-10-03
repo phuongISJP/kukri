@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, DoCheck } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import {
@@ -15,7 +15,7 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
     templateUrl: './../campaigns-listing-tab.component.html',
     styleUrls: ['./../campaigns-listing.component.css']
 } )
-export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent {
+export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck {
 
     campaignType: string = "affiliatedCampaignCount";
 
@@ -34,11 +34,13 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
         this.hasMultipleCampaignGroup = false;
         this.selectedTabName = campaignTabName.affiliated;
         this.campaignTabDescription = campaignTabDescription.affiliated;
-
-        this.campaignService.listAffiliatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
+        this.campaignService.listAffiliatedCampaigns( this.siteId, this.keyword,
+                this.selectedCampaignCategories, this.selectedCampaignTypes,
+                this.selectedCampaignApplications, this.selectedCountries,
+                this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
-
+                this.campaigns = this.removeDuplicateData(this.campaigns);
                 this.isFailed = false;
                 this.isLoading = false;
                 this.isFetchingMoreCampaigns = false;
@@ -52,7 +54,7 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
     }
 
     ngDoCheck() {
-        this.doSwitchTutorial()
+        this.doSwitchTutorial();
     }
 
     isForTutorial( groupName: string, first: boolean ): boolean {

@@ -28,6 +28,9 @@ import { AccountActivationModule } from './account-activation/account-activation
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialogModule } from '@angular/material';
 import { BrandBiddingKeywordsModule } from './brand-bidding-keywords/brand-bidding-keywords.module';
+import { NgxLoadingModule } from "ngx-loading";
+import {ToastrModule} from "ngx-toastr";
+import {AlertsService} from "./shared/services/alerts/alerts.service";
 
 @NgModule({
     imports: [
@@ -47,7 +50,15 @@ import { BrandBiddingKeywordsModule } from './brand-bidding-keywords/brand-biddi
             }
         }),
         BrowserAnimationsModule,
-        MatDialogModule
+        MatDialogModule,
+        NgxLoadingModule.forRoot({
+            backdropBackgroundColour: 'rgba(255,255,255,0.5)',
+            primaryColour: '#EF6507',
+            secondaryColour: '#EF6507',
+            tertiaryColour: '#EF6507',
+            fullScreenBackdrop: false,
+        }),
+        ToastrModule.forRoot()
     ],
     declarations: [
         AppComponent
@@ -66,6 +77,7 @@ import { BrandBiddingKeywordsModule } from './brand-bidding-keywords/brand-biddi
         ErrorLogService,
         ScrollService,
         TranslateService,
+        AlertsService,
         LocalizationService,
         LocalStorageService],
     bootstrap: [AppComponent]

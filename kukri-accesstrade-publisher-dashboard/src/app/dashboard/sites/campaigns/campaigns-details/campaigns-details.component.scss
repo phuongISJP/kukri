@@ -25,6 +25,7 @@
 .campaign-logo {
     height: 76px;
     margin: 32px 32px;
+    width: 30%;
 }
 
 .campaign-logo img {
@@ -67,10 +68,14 @@
     -webkit-box-orient: vertical;
     text-overflow: ellipsis;
     display: -webkit-box;
+    font-weight: 500;
 }
 
 .campaign-basic-details {
     margin: 4px 0px 0px 16px;
+    .display-flex {
+        justify-content: space-between;
+    }
 }
 
 .button-float {
@@ -90,13 +95,8 @@
     align-items: flex-start;
 }
 
-.campaign-details {
-    padding-left: 10px;
-    padding-right: 10px;
-}
-
 .similar-category-campaign-list {
-    padding: 10px 0px 0px 10px;
+    padding: 20px 0px 0px 10px;
 }
 
 .date-details {
@@ -140,6 +140,10 @@
     font-size: 14px;
     line-height: 20px;
     margin: 8px;
+}
+
+.copy-icon-wrapper {
+    position: relative;
 }
 
 .link-copy-icon {
@@ -206,7 +210,7 @@
 }
 
 .campaign-details-block {
-    width: 100%;
+    width: 70%;
 }
 
 .copy-icon {
@@ -270,7 +274,9 @@
     }
 
     .similar-category-campaign-list {
-        padding: 20px 0px 0px 16px;
+        padding: 0 10px 0 10px;
+        margin-left: -10px;
+        margin-right: -10px;
         display: block;
     }
 
@@ -316,4 +322,63 @@
         float: left;
     }
 }
+
+.link-container {
+    max-width: 100%;
+    position: relative;
+    padding: 8px;
+    border: 1px solid #E0E0E0;
+    text-align: left;
+    margin-top: 8px;
+    left: 0;
+    border-radius: 2px;
+    display: flex;
+    justify-content: space-between;
+
+    code {
+        -webkit-user-select: all;
+        user-select: all;
+        background-color: white;
+        font-size: 14px;
+        font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+    }
+
+    code:focus {
+        animation: select 100ms step-end forwards;
+        color: #0b74c7;
+        outline: none;
+        font-weight: 400;
+    }
+
+    .link {
+        white-space: nowrap!important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--grey-04);
+    }
+
+    .sub-id-toggle {
+        border-left: 1px solid #E0E0E0;
+        padding-left: 8px;
+        white-space: nowrap;
+        color: #F29339;
+        font-weight: 400;
+        line-height: 2;
+
+        &:hover {
+            cursor: pointer;
+            color: #F29339;
+        }
+    }
+}
+
+.text-500 {
+    font-weight: 500;
+    font-family: 'Roboto', serif;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+
 

@@ -46,12 +46,17 @@
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Campaign Name" | translate}}</label>
                         <div class="col-md-9 ng-valid ng-dirty ng-valid-parse select-multiple">
-                            <multi-selector name="merchantCampaignName" [hasChildren]="hasCampaignChildren"
-                                            [selectedItemGroup]="selectedCampaignNames.slice()"
-                                            [itemGroups]="campaignNames" [hasSearchButton]="hasSearchCampaignButton"
-                                            [elementId]="campaignElementId" [placeHolder]="campaignPlaceHolder"
-                                            (onSearchItemGroup)="loadCampaigns($event)"
-                                            (onItemChanged)="onCampaignChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="merchantCampaignName"
+                                    [multiple]="true"
+                                    [placeholder]="campaignPlaceHolder"
+                                    (change)="onCampaignChanged($event)"
+                                    [typeahead]="campaignKeyword$"
+                                    [loading]="campaignLoading"
+                            >
+                                <ng-option *ngFor="let campaign of campaignNames"
+                                           [value]="campaign">{{campaign.value}} - {{campaign.name}}</ng-option>
+                            </ng-select>
                         </div>
                     </div>
                     <div class="element-group">
@@ -99,11 +104,17 @@
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Site Name" | translate}}</label>
                         <div class="col-md-9 ng-valid ng-dirty ng-valid-parse select-multiple">
-                            <multi-selector name="publisherSiteName" [hasChildren]="hasSiteChildren"
-                                            [selectedItemGroup]="selectedSiteNames.slice()" [itemGroups]="siteNames"
-                                            [hasSearchButton]="hasSearchSiteButton" [elementId]="siteElementId"
-                                            [placeHolder]="sitePlaceHolder" (onSearchItemGroup)="loadSites($event)"
-                                            (onItemChanged)="onSiteChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="publisherSiteName"
+                                    [multiple]="true"
+                                    [placeholder]="sitePlaceHolder"
+                                    (change)="onSiteChanged($event)"
+                                    [typeahead]="siteKeyword$"
+                                    [loading]="siteLoading"
+                            >
+                                <ng-option *ngFor="let site of siteNames"
+                                           [value]="site">{{site.value}} - {{site.name}}</ng-option>
+                            </ng-select>
                         </div>
                     </div>
                     <div class="element-group">

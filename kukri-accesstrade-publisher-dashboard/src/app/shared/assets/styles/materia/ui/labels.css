@@ -12,3 +12,7 @@
 .label-purple[href]:focus {
   background-color: #512e90;
 }
+
+label {
+  font-size: 14px;
+}

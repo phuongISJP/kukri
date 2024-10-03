@@ -136,7 +136,7 @@
 }
 .ui-toggle-primary label > input + span,
 .ui-toggle-primary label > input + i {
-  background-color: #3f51b5;
+  background-color: var(--at-primary);
 }
 .ui-toggle-success label > input + span,
 .ui-toggle-success label > input + i {

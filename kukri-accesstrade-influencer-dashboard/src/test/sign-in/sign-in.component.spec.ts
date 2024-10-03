@@ -1,8 +1,7 @@
 import { MatDialog } from '@angular/material/dialog';
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { SignInComponent } from '../../app/sign-in/sign-in.component';
-import { Router, ActivatedRoute, Params } from '@angular/router';
-import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
+import { Router, ActivatedRoute } from '@angular/router';
 import {
     socialNetworkType,
     InfluencerUser,
@@ -20,13 +19,6 @@ import { Observable, of, throwError } from 'rxjs';
 
 export class MockRouter {
     navigate(...params : any): void { }
-}
-
-class MockAuthService {
-    authState: Observable<SocialUser> = null;
-    signOut(): any {
-        return null;
-    }
 }
 
 class MockAccessTradeAuthService {
@@ -90,7 +82,6 @@ describe( 'SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter: MockRouter;
     const mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
-    const mockAuthService: MockAuthService = new MockAuthService();
     const mockAccessTradeAuthService: MockAccessTradeAuthService = new MockAccessTradeAuthService();
     const mockJwtService: MockJwtService = new MockJwtService();
     const mockCryptoService = new MockCryptoService();
@@ -105,12 +96,11 @@ describe( 'SignInComponent Test', () => {
     const country3: Country = new Country( 'MY', 'Malaysia' );
     const activeCountries: Country[] = [country1, country2, country3];
     const agencyId = "9";
-    const language = 'en';
     const utmSource: string = 'utm_source';
-    const utmMedium = 'utm_medium';
-    const utmContent = 'utm_content';
-    const utmCampaign = 'utm_campaign';
-    const utmTerm = 'utm_term';
+    const utmMedium: string = 'utm_medium';
+    const utmContent: string = 'utm_content';
+    const utmCampaign: string = 'utm_campaign';
+    const utmTerm: string = 'utm_term';
 
     beforeEach(() => {
         mockRouter = {
@@ -118,7 +108,6 @@ describe( 'SignInComponent Test', () => {
         };
         TestBed.configureTestingModule( {
             providers: [
-                { provide: SocialAuthService, useValue: mockAuthService },
                 { provide: AccessTradeAuthService, useValue: mockAccessTradeAuthService },
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Router, useValue: mockRouter },
@@ -131,10 +120,10 @@ describe( 'SignInComponent Test', () => {
         } );
     } );
 
-    beforeEach( inject( [SocialAuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, CryptoService, CountryService, LocalizationService, LocalStorageService],
-        ( authService: SocialAuthService, accessTradeAuthService: AccessTradeAuthService,
+    beforeEach( inject( [AccessTradeAuthService, JwtService, Router, ActivatedRoute, CryptoService, CountryService, LocalizationService, LocalStorageService],
+        ( accessTradeAuthService: AccessTradeAuthService,
             jwtService: JwtService, router: Router, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog, localizationService: LocalizationService, localStorageService: LocalStorageService ) => {
-            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, route, cryptoService, countryService, dialog, localizationService, localStorageService );
+            underTest = new SignInComponent( accessTradeAuthService, jwtService, router, route, cryptoService, countryService, dialog, localizationService, localStorageService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
@@ -155,9 +144,8 @@ describe( 'SignInComponent Test', () => {
 
     it( 'Method signIn SHOULD call with google base information and move page WHEN google and accesstrade singIn success', fakeAsync(() => {
         // given
-        const socialUser = new SocialUser();
-        const photoUrl = 'photoUrl';
-        socialUser.photoUrl = photoUrl;
+        const imageUrl = 'imageUrl';
+        const user = { name : "name", imageUrl : imageUrl };
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn( underTest, 'showLoader' ).and.stub();
@@ -170,15 +158,14 @@ describe( 'SignInComponent Test', () => {
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
-        underTest.signIn(socialUser);
+        underTest.signIn( user );
 
         // then
         tick();
         expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
-        expect( underTest.socialUser ).toEqual( socialUser );
         expect( underTest.isLoggedIn ).toBeTruthy();
-        expect( underTest.photoUrl ).toEqual( photoUrl );
+        expect( underTest.photoUrl ).toEqual( imageUrl );
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.completeSignInAction ).toHaveBeenCalled();
@@ -200,7 +187,6 @@ describe( 'SignInComponent Test', () => {
         // then
         tick();
         expect( underTest.showLoader ).not.toHaveBeenCalled();
-        expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( mockAccessTradeAuthService.authenticateOauth ).not.toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
@@ -210,7 +196,7 @@ describe( 'SignInComponent Test', () => {
 
     it( 'Method signIn SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
         // given
-        const socialUser = new SocialUser();
+        const user = { name : "name" };
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn( underTest, 'showLoader' ).and.stub();
@@ -222,12 +208,11 @@ describe( 'SignInComponent Test', () => {
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
-        underTest.signIn(socialUser);
+        underTest.signIn(user);
 
         // then
         tick();
         expect( underTest.showLoader ).toHaveBeenCalled();
-        expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalled();
@@ -237,14 +222,69 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
     }) );
 
+    it( 'Method signIn SHOULD not move page in WHEN account type is not influencer', fakeAsync(() => {
+        // given
+        const user = { name : "name" };
+        const influencerUser = new InfluencerUser();
+        const correlationId = 'correlationId';
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
+        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( throwError( { status: 406 }) );
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
+
+        // when
+        underTest.signIn(user);
+
+        // then
+        tick();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.isLoggedIn ).toBeFalsy();
+        expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalled();
+        expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
+        expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
+        expect( underTest.isNotInfluencer ).toBeTruthy();
+        expect( underTest.isDeniedInfluencer ).toBeFalsy();
+    }) );
+
+    it( 'Method signIn SHOULD not move page in WHEN account is denied', fakeAsync(() => {
+        // given
+        const user = { name : "name" };
+        const influencerUser = new InfluencerUser();
+        const correlationId = 'correlationId';
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
+        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( throwError( { status: 404 }) );
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
+
+        // when
+        underTest.signIn(user);
+
+        // then
+        tick();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.isLoggedIn ).toBeFalsy();
+        expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalled();
+        expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
+        expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
+        expect( underTest.isNotInfluencer ).toBeFalsy();
+        expect( underTest.isDeniedInfluencer ).toBeTruthy();
+    }) );
+
     it( 'Method signOut SHOULD remove user and call social network sign-out method WHEN called', () => {
         // given
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockAuthService, 'signOut' ).and.callFake(function (): { finally: (callback: any) => any; } {
-            return ({
-                finally: callback => callback()
-            });
-        } );
         spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
@@ -253,23 +293,17 @@ describe( 'SignInComponent Test', () => {
 
         // then
         expect( underTest.isLoggedIn ).toBeFalsy();
-        expect( underTest.socialUser ).toEqual( new SocialUser );
-        expect( mockAuthService.signOut ).toHaveBeenCalled();
         expect( mockAccessTradeAuthService.signOut ).toHaveBeenCalled();
-        expect( underTest.showLoader ).toHaveBeenCalled();
-        expect( underTest.hideLoader ).toHaveBeenCalled();
     } );
 
     it( 'Method createUser SHOULD return correct influencer user WHEN called', () => {
         // given
-        underTest.socialUser = new SocialUser();
-        underTest.socialUser.id = "socialNetworkId";
-        underTest.socialUser.authToken = "authToken";
-        underTest.socialUser.firstName = "firstName";
-        underTest.socialUser.lastName = "LastName";
-        underTest.socialUser.email = "test@test.com";
-        underTest.socialUser.photoUrl = "profilePictureUrl";
-        underTest.socialUser.name = "firstName MiddleName LastName";
+        const user = {
+            id: "socialNetworkId", familyName: "LastName", givenName: "firstName",
+            email: "test@test.com", imageUrl: "profilePictureUrl", name: "firstName MiddleName LastName",
+            authentication: { accessToken: "authToken" }
+        };
+        localStorage.setItem('countryCode', 'MY');
         const middleName = "MiddleName";
         let utmParameters = new Map<string, string>();
         utmParameters.set(utmSource, utmSource);
@@ -283,17 +317,17 @@ describe( 'SignInComponent Test', () => {
         spyOn( underTest, 'getParameter' ).and.returnValue( agencyId );
 
         // when
-        const actual = underTest.createUser();
+        const actual = underTest.createUser(user);
 
         // then
-        expect( actual.countryCode ).toEqual( underTest.selectedCountry.code );
+        expect( actual.countryCode ).toEqual( 'MY' );
         expect( actual.socialNetworkType ).toEqual( socialNetworkType.google );
-        expect( actual.socialNetworkId ).toEqual( underTest.socialUser.id );
-        expect( actual.socialNetworkAuthToken ).toEqual( underTest.socialUser.authToken );
-        expect( actual.firstName ).toEqual( underTest.socialUser.firstName );
-        expect( actual.lastName ).toEqual( underTest.socialUser.lastName );
-        expect( actual.email ).toEqual( underTest.socialUser.email );
-        expect( actual.profilePictureUrl ).toEqual( underTest.socialUser.photoUrl );
+        expect( actual.socialNetworkId ).toEqual( user.id );
+        expect( actual.socialNetworkAuthToken ).toEqual( user.authentication.accessToken );
+        expect( actual.firstName ).toEqual( user.givenName );
+        expect( actual.lastName ).toEqual( user.familyName );
+        expect( actual.email ).toEqual( user.email );
+        expect( actual.profilePictureUrl ).toEqual( user.imageUrl );
         expect( actual.middleName ).toEqual( middleName );
         expect( actual.referralId ).toEqual( referralId );
         expect( actual.agencyId ).toEqual( agencyId );
@@ -312,7 +346,7 @@ describe( 'SignInComponent Test', () => {
         const actual = underTest.termsOfServiceUrl;
 
         // then
-        expect( actual ).toBe( 'https://accesstrade.global/tos/ACCESSTRADE_MY_TOS_FOR_PUBLISHER.pdf' );
+        expect( actual ).toBe( '/assets/tos/ACCESSTRADE_MY_TOS_FOR_PUBLISHER.pdf' );
     } );
 
     it( 'Method privacyPolicyUrl SHOULD return correct URL WHEN called', () => {
@@ -323,7 +357,7 @@ describe( 'SignInComponent Test', () => {
         const actual = underTest.privacyPolicyUrl;
 
         // then
-        expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_MY_PRIVACY_POLICY.pdf' );
+        expect( actual ).toBe( '/assets/pp/ACCESSTRADE_MY_PRIVACY_POLICY.pdf' );
     } );
 
     it( 'Method completeSignInAction SHOULD call complete sign-in methods WHEN called', () => {
@@ -352,35 +386,33 @@ describe( 'SignInComponent Test', () => {
         expect( localStorage.getItem( localStorageName.countryCode ) ).toBe( 'ID' );
     } );
 
-    it( 'Method getMiddleNameFromName SHOULD return middle name WHEN middle name exist', () => {
+    it('Method getMiddleNameFromName SHOULD return middle name WHEN middle name exist', () => {
         // given
-        underTest.socialUser = new SocialUser();
-        underTest.socialUser.firstName = "firstName";
-        underTest.socialUser.lastName = "lastName";
-        underTest.socialUser.name = "firstName middle name lastName";
+        const givenName = "firstName";
+        const familyName = "lastName";
+        const name = "firstName middle name lastName";
         const middleName = "middle name";
 
         // when
-        const actual = underTest.getMiddleNameFromName();
+        const actual = underTest.getMiddleNameFromName( name, familyName, givenName );
 
         // then
-        expect( actual ).toBe( middleName );
-    } );
+        expect(actual).toBe(middleName);
+    });
 
-    it( 'Method getMiddleNameFromName SHOULD return empty string WHEN middle name does not exist', () => {
+    it('Method getMiddleNameFromName SHOULD return empty string WHEN middle name does not exist', () => {
         // given
-        underTest.socialUser = new SocialUser();
-        underTest.socialUser.firstName = "firstName";
-        underTest.socialUser.lastName = "lastName";
-        underTest.socialUser.name = "firstName lastName";
+        const givenName = "firstName";
+        const familyName = "lastName";
+        const name = "firstName lastName";
         const middleName = "";
 
         // when
-        const actual = underTest.getMiddleNameFromName();
+        const actual = underTest.getMiddleNameFromName( name, familyName, givenName );
 
         // then
-        expect( actual ).toBe( middleName );
-    } );
+        expect(actual).toBe(middleName);
+    });
 
     it( 'Method getReferralId SHOULD return correct value when decrypted value is number', () => {
         // given

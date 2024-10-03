@@ -5,6 +5,8 @@ import {
     cancel,
     conversionLocalizationMessages,
     conversionStatus,
+    CUSTOM_SORTING_ASC,
+    CUSTOM_SORTING_DESC,
     fractionalDigitCountInExportedReport,
     periodExportLocalizationNames,
     ResponseStatusCodes,
@@ -24,7 +26,6 @@ import {
 
 export class BaseReportComponent {
 
-    // Select
     conversionStatus = conversionStatus;
     deviceTypeForSelector: ItemGroup[] = [];
     selectedSubIdType: Item;
@@ -35,7 +36,6 @@ export class BaseReportComponent {
     selectedDateType: Item;
     selectedDeviceType: Item;
     selectedCampaigns: ItemGroup[] = [];
-    // Autocomplete inputs
     campaignsForSelector: ItemGroup[] = [];
     hasCampaignChildren: boolean = false;
     selectedCampaign: Item;
@@ -45,6 +45,7 @@ export class BaseReportComponent {
     // Others
     conditions: any;
     isLoading: boolean;
+    isFindingReport: boolean;
     isFailed: boolean;
     zoneId: string;
     email: string;
@@ -52,11 +53,19 @@ export class BaseReportComponent {
 
     isShowDownloadConfirmationPopup: boolean = false;
     isShowDownloadInformationPopup: boolean = false;
-    isSearchingConditionExpanded: boolean;
+    isSearchingConditionExpanded = true;
 
     downloadConfirmationPopupConfiguration = new PopupConfiguration();
     downloadInformationPopupConfiguration = new PopupConfiguration();
 
+    showLoadingBtn: boolean = false;
+    campaignsPlaceHolder: string = 'Campaign Name';
+
+    allItemsCount: number;
+    currentPageSize: number;
+    currentPage: number;
+    sortDirection = CUSTOM_SORTING_ASC;
+    sortColumnIndex = 0;
     constructor(
         protected creativeService: CreativeService,
         protected siteService: SiteService,
@@ -86,6 +95,12 @@ export class BaseReportComponent {
             this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
         }
 
+        if ( this.conditions.selectedCampaignIds && this.conditions.selectedCampaignNames.length > 0 ) { 
+            const campaignIds = this.conditions.selectedCampaignIds.split('&');
+            const campaignNames = this.conditions.selectedCampaignNames;
+            this.selectedCampaigns = [new ItemGroup(campaignNames[0], campaignIds[0])];
+        }
+
         if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {
             this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );
         }
@@ -113,7 +128,7 @@ export class BaseReportComponent {
 
     loadCampaigns() {
         this.isLoading = true;
-        this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).flatMap(
+        this.campaignService.listAffiliatedRejectedProhibitedCampaignsName( this.siteService.getCurrentSiteId() ).flatMap(
             ( campaigns: ItemGroup[] ) => {
                 this.campaignsForSelector = campaigns;
                 let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
@@ -195,6 +210,7 @@ export class BaseReportComponent {
     }
 
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, reportPropertyNameToFlatten: string = "" ): void {
+        this.showLoadingBtn = true;
         let reportHeaderClone: string[] = reportHeader.slice();
         let reportToExport: string[][] = [];
         if ( reportPropertyNameToFlatten ) {
@@ -214,7 +230,14 @@ export class BaseReportComponent {
         this.localizationService.localizeWithParameters( exportFileName, localizationParameters ).subscribe(
             fileName => {
                 this.fileService.downloadCSVFile( reportToExport, fileName );
-            } );
+                setTimeout(() => {
+                    this.showLoadingBtn = false;
+                }, 1000);
+            }, error => {
+                setTimeout(() => {
+                    this.showLoadingBtn = false;
+                }, 1000);
+            });
     }
 
     loadZoneId() {
@@ -321,5 +344,31 @@ export class BaseReportComponent {
     changeConversionStatusSelectorForPaidDate(){
         this.conversionStatuses = [];
         this.conversionStatuses.push(new ItemGroup(conversionStatus.approved));
+    }
+
+    
+    sortByColumnTable( data: any[], columnNames: any[], columnIndex: number){
+        if (this.sortColumnIndex === columnIndex) {
+            this.sortDirection = this.sortDirection === CUSTOM_SORTING_ASC ? CUSTOM_SORTING_DESC : CUSTOM_SORTING_ASC;
+            
+        } else {
+            this.sortColumnIndex = columnIndex;
+            this.sortDirection = CUSTOM_SORTING_ASC;
+        }
+        data.sort((a, b) => {
+            let valueA = a[columnNames[columnIndex]];
+            let valueB = b[columnNames[columnIndex]];
+            if (typeof valueA === "string") {
+                valueA = valueA.toUpperCase();
+                valueB = valueB.toUpperCase();
+            }
+            let comparison = 0;
+            if (valueA > valueB) {
+            comparison = 1;
+            } else if (valueA < valueB) {
+            comparison = -1;
+            }
+            return this.sortDirection === CUSTOM_SORTING_ASC ? comparison : -comparison;
+        });
     }
 }

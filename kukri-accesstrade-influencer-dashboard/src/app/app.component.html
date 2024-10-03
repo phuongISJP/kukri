@@ -5,6 +5,8 @@
 </noscript>
 <meta *ngIf="metaTagDescription" name="description" [content]="metaTagDescription">
 <meta *ngIf="metaTagDescription" name="og:description" [content]="metaTagDescription">
+<meta name="google-signin-client_id" [content]="loginGoogleClientId" />
+<meta name="google-signin-scope" content="profile email" />
 <!-- End Google Tag Manager (noscript) -->
 <app-loader></app-loader>
 <router-outlet></router-outlet>

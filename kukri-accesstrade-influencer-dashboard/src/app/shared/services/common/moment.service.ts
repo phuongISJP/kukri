@@ -404,4 +404,15 @@ export class MomentService {
     getFormattedUtcDateWithZoneId( date: string, format: string, zoneId: string ): string{
         return moment( moment.tz( date, format, 'utc' ) ).tz( zoneId ).format();
     }
+
+    /**
+     * Returns the formatted date by given format without zone.
+     * Get for date by given format without zone.
+     * @param {date} the given date.
+     * @param {format} the given date format.
+     * @return The formatted date by given format without zone
+     */
+    getFormattedDateWithoutZone(date: string, format: string): string {
+        return moment(date).format(format);
+    }
 }

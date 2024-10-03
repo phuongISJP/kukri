@@ -1,0 +1,61 @@
+thead, th {
+  padding-left: 15px !important;
+  padding-right: 15px !important;
+}
+
+.background-white {
+    height: 100%;
+    background-color: white;
+    padding: 0px;
+}
+
+.border-top-radius {
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+}
+
+.padding-header {
+    border-left: 0.75rem solid var(--color-light-grey);
+    border-right: 0.75rem solid var(--color-light-grey);
+}
+
+.background-gray-header {
+    background-color: var(--color-light-grey);
+    padding: 0.75rem 0.75rem 0 0.75rem;
+}
+
+.card-body-reward {
+    padding-bottom: 10rem !important;
+    padding: 1.25rem 0;
+}
+
+.overlay {
+    background: white !important;
+}
+
+.reward-report .back-btn {
+    font-size: 24px;
+    padding-left: 15px;
+    margin-top: 0.8rem;
+}
+
+.reward-report .title-styles {
+    padding-left: 35px;
+}
+
+.custom-search-cont {
+  margin-top: 0.5rem;
+  margin-right: 0.5rem;
+}
+
+.social-media-selector-reward .dropdown-menu {
+  padding-top: 3px !important;
+}
+
+.social-media-selector-reward .inner{
+  margin-top: 19px;
+}
+
+.table td {
+    padding: 15px !important;
+}

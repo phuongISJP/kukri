@@ -3,10 +3,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, mergeMap } from 'rxjs/operators';
-import { apiRequestHeader, localStorageName } from '../../constants';
+import {apiRequestHeader, countryCodes, localStorageName} from '../../constants';
 import {
     ActivatedAccount,
-    Email,
+    EmailCountryCode,
     Recovery,
     SignUpCorporation,
     SignUpIndividual
@@ -14,7 +14,6 @@ import {
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
 import { env } from '../../../../environments/environment';
-import * as uuid from 'uuid';
 
 @Injectable()
 export class AuthService {
@@ -37,27 +36,32 @@ export class AuthService {
      * @param {string} correlationId for tracing log
      * @return {Observable<any>}
      */
-    signIn( id: string, password: string, correlationId: string ): Observable<any> {
+    signIn( id: string, password: string, correlationId: string, countryCode?: string, isGlobal?: boolean ): Observable<any> {
         return this.stringService.hashSha256( id.toLowerCase() + ':' + this.stringService.hashMd5( password ) ).pipe(
-            mergeMap( ( authorization: string ) => this.authenticate(id, authorization, correlationId) )
+            mergeMap((authorization: string) => this.authenticate(id, authorization, correlationId, countryCode || null, isGlobal || false))
         );
     }
 
     /**
      * Get user auth info.
-     * @param {string} User id.
-     * @param {string} User authorization.
+     * @param id
+     * @param authorization
      * @param {string} correlationId for tracing log
+     * @param {string} countryCode
      * @return {Observable<any>}
      */
-    authenticate( id: string, authorization: string, correlationId: string ): Observable<any> {
+    authenticate( id: string, authorization: string, correlationId: string, countryCode?: string, isGlobal?: boolean ): Observable<any> {
         let headers: HttpHeaders = new HttpHeaders({
             'Authorization': authorization,
             'Content-Type': apiRequestHeader.contentType,
             'X-Correlation-ID': correlationId
         });
+        let params = `/auth/${id}`;
+        params += `?isGlobal=${isGlobal}`;
+        if (countryCode) params += `&countryCode=${countryCode}`;
 
-        return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headers }).pipe(
+
+        return this.http.get( env.apiUrl + params, { headers: headers }).pipe(
             map( this.saveAuthInfo ),
             catchError( response => this.handleError( response, correlationId ) )
         );
@@ -110,6 +114,8 @@ export class AuthService {
         localStorage.removeItem( localStorageName.dailyDeviceReport );
         localStorage.removeItem( localStorageName.summaryReport );
         localStorage.removeItem( localStorageName.refereeReport );
+        localStorage.removeItem( localStorageName.urlsShowing );
+        localStorage.removeItem( localStorageName.otpToken);
     }
 
     /**
@@ -122,12 +128,12 @@ export class AuthService {
             && localStorage.getItem( localStorageName.secretKey ) != null;
     }
 
-    sendRecoveryCodeByEmail( email:Email ) : Observable<any> {
-        return this.apiService.postDataAndExtractResultWithoutJwt('/passwordrecovery', email);
+    sendRecoveryCodeBy( emailCountryCode: EmailCountryCode ) : Observable<any> {
+        return this.apiService.postDataAndExtractResultWithoutJwt('/passwordrecovery', emailCountryCode);
     }
 
-    resendActivationLinkByEmail( email:Email ) : Observable<number> {
-        return this.apiService.postDataAndGetResponseStatusWithoutJwt('/resendActivationLink', email);
+    resendActivationLinkBy( emailCountryCode: EmailCountryCode ) : Observable<number> {
+            return this.apiService.postDataAndGetResponseStatusWithoutJwt('/resendActivationLink', emailCountryCode);
     }
 
     resetPassword( recoveryCode:Recovery) : Observable<any> {

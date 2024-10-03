@@ -1,26 +1,27 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { TextLink, QuickLink } from '../../models';
+import { QuickLink, SubId, SubIdGroup, TextLink } from '../../models';
+import { SiteService } from "../../services";
+import { Router, UrlTree } from "@angular/router";
 
 @Component( {
     selector: "at-affiliation-link-urls",
-    templateUrl: "affiliation-link-urls.component.html",
-    styleUrls: ['./affiliation-link-urls.component.css']
+    templateUrl: 'affiliation-link-urls.component.html',
+    styleUrls: ['./affiliation-link-urls.component.scss']
 } )
 
-export class AffiliationLinkUrlsComponent {
-
+export class AffiliationLinkUrlsComponent implements OnInit {
     @Input() campaignName: string;
     @Input() campaignId: number;
     @Input() quickLink: QuickLink;
     @Input() textLinks: TextLink[];
+    @Input() siteId: number;
 
     @Input( 'isVisibleAffiliationLinkUrls' )
     set setIsVisibleAffiliationLinkUrls( isVisibleAffiliationLinkUrls: boolean ) {
         this.isVisibleAffiliationLinkUrls = isVisibleAffiliationLinkUrls;
-        this.alertCopiedSuccessSwitch= undefined;
-        this.alertCopiedFailedSwitch= undefined;
+        this.alertCopiedSuccessSwitch = undefined;
+        this.alertCopiedFailedSwitch = undefined;
     };
 
     @Output() closeAffiliationLikUrls = new EventEmitter<boolean>();
@@ -31,13 +32,37 @@ export class AffiliationLinkUrlsComponent {
     alertCopiedFailedSwitch: boolean;
     alertCopiedSuccessSwitch: boolean;
     isVisibleAffiliationLinkUrls: boolean = false;
+    notice = 'Sub IDs will still work even they are hidden in affiliate link URL';
+    subIds: SubId[];
+    tabIndex = 1;
 
-    constructor(private ngNavigatorShareService: NgNavigatorShareService) {
+    constructor(
+        private ngNavigatorShareService: NgNavigatorShareService,
+        protected siteService: SiteService,
+        private router: Router
+    ) {
     }
 
-    onCopy( isCopied: boolean, copiedLink: string ) {
-        if ( isCopied ) {
-            this.copiedLink = copiedLink;
+    ngOnInit() {
+        this.siteId = this.siteService.getCurrentSiteId();
+        this.siteService.listSubIds( this.siteId ).subscribe( ( subIdGroup: SubIdGroup ) => {
+            this.subIds = subIdGroup.subIds;
+        } );
+    }
+
+    @HostListener( 'document:click', ['$event'] )
+    clickOutsidePopup( event ) {
+        const element = document.getElementById( 'affiliateLinksModal' );
+        if ( event.target !== element ) {
+            return;
+        } else {
+            this.closeAffiliationLikUrls.emit();
+        }
+    }
+
+    onCopy( event: any ) {
+        if ( event.isCopied ) {
+            this.copiedLink = event.affiliateLink;
             this.showCopiedSuccessAlert();
         } else {
             this.showCopiedFailedAlert();
@@ -45,7 +70,7 @@ export class AffiliationLinkUrlsComponent {
     }
 
     confirmDialog() {
-        this.closeAffiliationLikUrls.emit( );
+        this.closeAffiliationLikUrls.emit();
     }
 
     showCopiedSuccessAlert() {
@@ -64,10 +89,19 @@ export class AffiliationLinkUrlsComponent {
                 files: []
             } ).then( () => {
                 return;
-            } ).catch(( error ) => {
+            } ).catch( ( error ) => {
                 console.log( 'Error occurs while sharing in: ' + error );
-            });
+            } );
         }
     }
-}
 
+    handleNavigate() {
+        const url = this.router.createUrlTree( [`/#/dashboard/sites/campaigns/details/${this.campaignId}/affiliated`],
+            { queryParams: { tabIndex: this.tabIndex } } );
+        window.open( this.decodeUrlTree( url ), '_blank' );
+    }
+
+    private decodeUrlTree( url: UrlTree ) {
+        return decodeURIComponent( url.toString() );
+    }
+}

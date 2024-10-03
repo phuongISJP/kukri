@@ -1,11 +1,24 @@
 import { CampaignClosureSummary } from './../../shared/models/campaign-closure/campaign-closure-summary.model';
 import { CampaignClosure } from './../../shared/models/campaign-closure/campaign-closure.model';
-import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges, MAX_RETRIES, tablePageSizes } from './../../shared/constants/campaign-closure';
+import {
+    campaignClosureActionType,
+    campaignClosureStatus,
+    lastMonth,
+    statusToChanges,
+    MAX_RETRIES,
+    tablePageSizes,
+    MAX_RETRIES_WITH_CAMPAIGN
+} from './../../shared/constants/campaign-closure';
 import { Component, OnInit } from '@angular/core';
 import { env } from "../../../environments/environment";
 import {
     CampaignService,
-    CountryService, DateRangePickerService, LocalizationService, MomentService, StaffAccountService,
+    CountryService,
+    DateRangePickerService,
+    LocalizationService,
+    MomentService,
+    PermissionService,
+    StaffAccountService
 } from '../../shared/services';
 import {
     hasCampaignChildren,
@@ -20,7 +33,9 @@ import {
     conversionUpdateEmailParamNames,
     conversionLocalizationMessages,
     ResponseStatusCodes,
-    staffAccountSettingPage
+    staffAccountSettingPage,
+    Permissions,
+    conversionPermissions
 } from '../../shared/constants';
 import {
     CampaignClosureConditions,
@@ -28,12 +43,13 @@ import {
     Item,
     PopupConfiguration,
 } from '../../shared/models';
-import { forkJoin } from "rxjs";
+import { forkJoin, Subject } from "rxjs";
 import { ItemValuesPipe } from 'src/app/shared/pipes/common/item-values.pipe';
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
 import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 import { ValidatingActionComponent } from './validating-action/validating-action.component';
 import { MatDialog } from '@angular/material';
+import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 
 @Component({
     selector: 'app-campaign-closure',
@@ -94,6 +110,12 @@ export class CampaignClosureComponent implements OnInit {
     selectedCampaignIds: string = '';
     selectedFromMonth: string = '';
     selectedToMonth: string = '';
+    campaignKeyword$: Subject<string> = new Subject<string>();
+    campaignLoading: boolean = false;
+    dueTime = 1000;
+    hasPermission: boolean = false;
+    errorMessage: string = '';
+
     constructor(
         private countryService: CountryService,
         private momentService: MomentService,
@@ -103,14 +125,38 @@ export class CampaignClosureComponent implements OnInit {
         protected itemValuesPipe: ItemValuesPipe,
         protected staffAccountService: StaffAccountService,
         protected localizationService: LocalizationService,
+        protected permissionService: PermissionService,
         private dialog: MatDialog) { }
 
     ngOnInit(): void {
+        this.hasViewCampaignClosurePermission();
         this.initCountryCode();
         this.initDefaultCondition();
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.setPendingForMerchantPaymentConfigurations();
         this.setStatusToChange();
+
+        this.campaignKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            distinctUntilChanged(),
+            tap( () => this.campaignLoading = true ),
+        ).subscribe( keyword => this.loadCampaigns( keyword ) );
+    }
+
+    hasViewCampaignClosurePermission() {
+        this.permissionService.hasPermission(Permissions.viewCampaignClosure).subscribe(
+            res => {
+                if (res) {
+                    this.hasPermission = true;
+                } else {
+                    this.errorMessage = conversionPermissions.noPermissions;
+                }
+            },
+            error => {
+                this.errorMessage = error.error.errorMessage;
+            }
+        );
     }
 
     initCountryCode(): void {
@@ -155,15 +201,14 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     loadCampaigns( inputCondition: string ): void {
-        this.isLoading = true;
         this.campaignService.getCampaigns( inputCondition, this.selectedCountryCode )
             .subscribe( campaignNames => {
                 this.campaignNames = campaignNames;
-                this.isLoading = false;
+                this.campaignLoading = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.campaignLoading = false;
             } );
     }
 
@@ -255,20 +300,25 @@ export class CampaignClosureComponent implements OnInit {
         this.campaignClosureService.requestSummary(this.conditions).subscribe(key => {
             const cacheKey = key;
             let numberOfRetries = 0;
+            let isHasCampaignId = this.conditions.campaignIds.length > 0;
+            const maxRetries = isHasCampaignId ? MAX_RETRIES_WITH_CAMPAIGN : MAX_RETRIES;
             let retryInterval = setInterval(() => {
                 this.campaignClosureService.findSummary(cacheKey).subscribe( data => {
-                    numberOfRetries++;
-                    if(data && data.loadedTime) {
+                        numberOfRetries++;
+                        if(data && data.loadedTime) {
                         clearInterval(retryInterval);
                         this.campaignClosureSummary = data;
                         this.currencyCode = data.currency;
                         this.isCampaignClosureSummaryLoading = false;
                     } else {
-                        if (numberOfRetries > MAX_RETRIES) {
-                            clearInterval(retryInterval);
-                            alert('Something went wrong, please retry');
+                            if (numberOfRetries > maxRetries) {
+                                clearInterval(retryInterval);
+                                this.isCampaignClosureSummaryLoading = false;
+                                if (!isHasCampaignId) {
+                                    alert('Something went wrong, please retry');
+                                }
+                            }
                         }
-                    }
                 },
                 error => {
                     clearInterval(retryInterval);

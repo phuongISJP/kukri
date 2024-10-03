@@ -10,8 +10,15 @@ export module Permissions {
     export const campaignReferralSettingShow: string = "referral:view_campaign_setting";
     export const campaignReferralSettingEdit: string = "referral:edit_campaign_setting";
     export const paymentTaxMassUpdatePermission: string = "payment:payment_tax_mass_update";
+    export const paymentMassUpdatePermission: string = "payment:payment_mass_update";
     export const approvedToPendingOrRejected: string = "developer:approved_to_pending_or_rejected";
     export const rejectedToPendingOrApproved: string = "developer:rejected_to_pending_or_approved";
     export const pendingToApprovedOrRejected: string = "action_approval:mass_action_approve_csv";
     export const viewBonusReport: string = "report:view_bonus_report";
+    export const viewConversionRankSettings: string = "automatic_update_conversion_rank_setting:view";
+    export const createConversionRankSettings: string = "automatic_update_conversion_rank_setting:create";
+    export const calculateConversionRankSettings: string = "automatic_update_conversion_rank_setting:calculate";
+    export const viewCampaignClosure: string = "action_approval:monthly_closing";
+    export const totalPriceUpdateCsv: string = "action_approval:total_price_update_csv";
+    export const registerConversion: string = "developer:register_conversion";
 }

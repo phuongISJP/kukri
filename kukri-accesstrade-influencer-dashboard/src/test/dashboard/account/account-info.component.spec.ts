@@ -1,49 +1,65 @@
-import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
-import { Account, AccountInfoComponent, BankAccount } from '../../../app';
+import {inject, TestBed} from '@angular/core/testing';
+import {Observable, of} from 'rxjs';
 import {
+    Account,
+    AccountInfoComponent,
+    BankAccount,
     BankAccountService,
     CountryService,
+    CryptoService,
     LocalStorageService,
     PublisherAccountService,
-    ReferralService,
-    CryptoService
-} from '../../../app/shared/services';
+    ReferralService
+} from '../../../app';
 
 export class MockLocation {
-    back(): void { }
+    back(): void {
+    }
 };
 
 class MockPublisherAccountService {
-    getAccount(): Observable<any> { return null };
-    getSsoToken(): Observable<string> { return null };
+    getAccount(): Observable<any> {
+        return null
+    };
+
+    getSsoToken(): Observable<string> {
+        return null
+    };
+
     generateSingleSignOnKey(): Observable<String> {
+        return null;
+    };
+
+    accountSettingsChecking(): Observable<any> {
         return null;
     }
 };
 
 class MockBankAccountService {
-    getBankAccount(): Observable<BankAccount> { return null };
+    getBankAccount(): Observable<BankAccount> {
+        return null
+    };
 };
 
 class MockCountryService {
-    getPublisherCountryCode() : any {}
+    getPublisherCountryCode(): any {
+    }
 }
 
 class MockLocalStorageService {
-    getBooleanItem( key: string ): boolean {
+    getBooleanItem(key: string): boolean {
         return true;
     }
 }
 
 class MockReferralService {
-    isReferralAvailable( ): Observable<boolean> {
+    isReferralAvailable(): Observable<boolean> {
         return of(false);
     }
 }
 
 class MockCryptoService {
-    decryptAES256( encryptedMessage: string, key: string, iv: string ): string {
+    decryptAES256(encryptedMessage: string, key: string, iv: string): string {
         return null;
     }
 }
@@ -71,7 +87,7 @@ describe('AccountInfoComponent', () => {
            ]
          });
     });
- 
+
     beforeEach(
         inject(
             [
@@ -88,12 +104,12 @@ describe('AccountInfoComponent', () => {
                 countryService: CountryService,
                 localStorageService: LocalStorageService,
                 referralService: ReferralService,
-                cryptoService: CryptoService
+                cryptoService: CryptoService,
             ) => {
         underTest = new AccountInfoComponent(
-                bankAccountService, 
-                publisherAccountService, 
-                countryService, 
+                bankAccountService,
+                publisherAccountService,
+                countryService,
                 localStorageService,
                 referralService,
                 cryptoService);
@@ -104,11 +120,15 @@ describe('AccountInfoComponent', () => {
         const expectedAccount = initAccount();
         const expectedBankAccount = initBankAccount();
         const ssoToken = 'token';
+        const mockCheckingAccount = {
+            isBankAccountValid: true,
+        };
         const decryptedToken = 'email:authorization:false';
         const newGeneratedToken = 'newGeneratedToken';
+        underTest.isBankAccountFullFilled = mockCheckingAccount.isBankAccountValid;
         spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( of( expectedAccount ) );
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( of( expectedBankAccount ) );
         spyOn( mockPublisherAccountService, 'getSsoToken' ).and.returnValue( of( ssoToken ) );
+        spyOn( mockPublisherAccountService, 'accountSettingsChecking' ).and.returnValue( of( mockCheckingAccount ) );
         spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
@@ -122,10 +142,10 @@ describe('AccountInfoComponent', () => {
 
         // then
         expect( mockPublisherAccountService.getAccount ).toHaveBeenCalled();
-        expect( mockBankAccountService.getBankAccount ).toHaveBeenCalled();
         expect( mockPublisherAccountService.getSsoToken ).toHaveBeenCalled();
+        expect( mockPublisherAccountService.accountSettingsChecking ).toHaveBeenCalled();
+        expect( underTest.isBankAccountFullFilled ).toBeTruthy();
         expect( underTest.account ).toEqual( expectedAccount );
-        expect( underTest.bankAccount ).toEqual( expectedBankAccount );
         expect( underTest.isSingleSignOn ).toBeTruthy();
         expect ( underTest.hideLoader ).toHaveBeenCalled();
         expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
@@ -152,20 +172,20 @@ describe('AccountInfoComponent', () => {
 
     function initAccount(): any {
         const individual = new Account();
-        individual.firstName = "first";
-        individual.lastName = "last";
-        individual.email = "email@gmail.com";
-        
+        individual.firstName = 'first';
+        individual.lastName = 'last';
+        individual.email = 'email@gmail.com';
+
         return individual;
     }
-    
+
     function initBankAccount(): BankAccount {
         const bankAccount = new BankAccount();
-        bankAccount.bankName = "BII";
-        bankAccount.branchName = "cipulir";
-        bankAccount.accountType = "SAVING";
-        bankAccount.accountHolderName = "iqbal mukmin";
-        bankAccount.accountNumber = "47605962945";
+        bankAccount.bankName = 'BII';
+        bankAccount.branchName = 'cipulir';
+        bankAccount.accountType = 'SAVING';
+        bankAccount.accountHolderName = 'iqbal mukmin';
+        bankAccount.accountNumber = '47605962945';
         return bankAccount;
     }
 

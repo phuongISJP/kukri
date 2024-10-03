@@ -5,4 +5,5 @@ export * from './alert.module';
 export * from './popup.module';
 export * from './notifications.module';
 
-export * from './affiliate-links-panel.module'
+export * from './affiliate-links-panel.module';
+export * from './search-modal.module';

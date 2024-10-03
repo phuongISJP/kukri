@@ -1,0 +1,19 @@
+<div class="panel">
+    <div class="panel-heading d-flex pb0">
+        <div class="w100 pt5 word-wrap-break">
+            <h4 class="w95 mt0 mb0">GOOGLE SEARCH RESULT MONITORING</h4>
+            <hr style="margin-top: 12px">
+        </div>
+    </div>
+    <div class="panel-body pt0">
+        <mat-tab-group *ngIf="isAllCountryDataAccessPermitted" (selectedIndexChange)="navigateTo($event)" [selectedIndex]="selectedTabIndex">
+            <mat-tab *ngFor="let country of activeCountries" label="{{country.name | uppercase}}">
+                <app-serp-tab-content [countryCode]="country.code"></app-serp-tab-content>
+            </mat-tab>
+        </mat-tab-group>
+        <div *ngIf="!isAllCountryDataAccessPermitted">
+            <app-serp-tab-content [countryCode]="activeCountryCode"></app-serp-tab-content>
+        </div>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

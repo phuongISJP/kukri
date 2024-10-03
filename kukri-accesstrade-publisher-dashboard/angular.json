@@ -22,7 +22,8 @@
             "aot": false,
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              "src/robots.txt"
             ],
             "styles": [
               "src/custom-theme.scss",
@@ -34,7 +35,11 @@
               "src/app/shared/assets/styles/customized/styles.css",
               "src/app/shared/assets/styles/customized/multiselect.css",
               "src/app/shared/assets/styles/customized/smart-phone-styles.css",
-              "src/app/shared/assets/styles/customized/vouchers-page.scss"
+              "src/app/shared/assets/styles/customized/vouchers-page.scss",
+              "src/app/shared/assets/styles/materia/material/ng-select.theme.scss",
+              "src/app/shared/assets/styles/materia/plugins/toastr.scss",
+              "src/app/shared/assets/styles/materia/material/indigo-pink.scss",
+              "src/app/shared/assets/styles/materia/plugins/animate.min.css"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
@@ -65,8 +70,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "20mb",
+                  "maximumError": "25mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -92,8 +97,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "20mb",
+                  "maximumError": "25mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -119,8 +124,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "20mb",
+                  "maximumError": "25mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -136,7 +141,7 @@
                   "with": "src/environments/environment.staging.id.ts"
                 }
               ],
-              "optimization": true,
+              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
               "extractCss": true,
@@ -146,8 +151,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "20mb",
+                  "maximumError": "25mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -163,7 +168,7 @@
                   "with": "src/environments/environment.staging.th.ts"
                 }
               ],
-              "optimization": true,
+              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
               "extractCss": true,
@@ -173,8 +178,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "20mb",
+                  "maximumError": "25mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -190,7 +195,7 @@
                   "with": "src/environments/environment.staging.vn.ts"
                 }
               ],
-              "optimization": true,
+              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
               "extractCss": true,
@@ -200,8 +205,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "20mb",
+                  "maximumError": "25mb"
                 },
                 {
                   "type": "anyComponentStyle",

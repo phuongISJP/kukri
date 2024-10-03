@@ -1,47 +1,43 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 import * as moment from 'moment';
 import {
     CampaignService,
-    CountryService,
-    LocalizationService,
-    MassApprovalService,
-    MomentService,
-    MonthlyClosureService,
-    PermissionService,
-    StaffAccountService,
-    DateRangePickerService
-} from '../../../shared/services';
-import {
-    conversionStatus,
+    ClosureTargetMonth,
+    conversionConfirmationTimeType,
     conversionLocalizationMessages,
+    ConversionMassApprovalConditions,
+    conversionPermissions,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
     conversionPopupTitleOptions,
+    conversionStatus,
     conversionUpdateConfirmParamNames,
     conversionUpdateEmailParamNames,
     conversionUpdateFailParamNames,
     conversionUpdateMessages,
+    CountryService,
+    DateRangePickerService,
     defaultPopupActionsButtonName,
-    updateIdType,
-    conversionConfirmationTimeType,
-    conversionPermissions,
-    Permissions
-} from '../../../shared/constants';
-import {
-    ClosureTargetMonth,
-    ConversionMassApprovalConditions,
-    PopupConfiguration
-} from '../../../shared/models';
-import { BaseUpdateComponent } from '../base-update.component';
-import { env } from "../../../../environments/environment";
-import { forkJoin } from "rxjs";
+    LocalizationService,
+    MassApprovalService,
+    MomentService,
+    MonthlyClosureService,
+    Permissions,
+    PermissionService,
+    PopupConfiguration,
+    StaffAccountService,
+    updateIdType
+} from '../../../shared';
+import {BaseUpdateComponent} from '../base-update.component';
+import {env} from '../../../../environments/environment';
+import {forkJoin} from 'rxjs';
 
-@Component( {
+@Component({
     templateUrl: './mass-approval.component.html',
     styleUrls: [
         './mass-approval.component.css'
     ]
-} )
+})
 
 export class MassApprovalComponent extends BaseUpdateComponent {
     readonly nextDateAvailable: number = -90;
@@ -63,7 +59,8 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     updateFailPopupConfiguration = new PopupConfiguration();
     updateSuccessPopupConfiguration = new PopupConfiguration();
     errorMessage: string;
-   
+    maxLines = 100000;
+
 
     constructor( protected campaignService: CampaignService,
         protected countryService: CountryService,
@@ -74,7 +71,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         private massApprovalService: MassApprovalService,
         protected localizationService: LocalizationService,
         protected dateRangePickerService: DateRangePickerService
-    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService ); }
+    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService ); }
 
     ngOnInit(): void {
         if ( this.isCountrySelectionEnabled ) {

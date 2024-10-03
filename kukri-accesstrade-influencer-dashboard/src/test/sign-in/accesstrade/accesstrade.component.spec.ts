@@ -1,22 +1,11 @@
-import { fakeAsync, flush, flushMicrotasks, inject, TestBed, tick } from '@angular/core/testing';
+import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
-import { stringify } from 'querystring';
-import { Observable, of, throwError } from 'rxjs';
-import {
-    AuthService as AccessTradeAuthService, CryptoService, InfluencerUser, JwtService, LocalStorageService
-} from '../../../app/shared';
+import { of, throwError } from 'rxjs';
+import {AuthService as AccessTradeAuthService, CryptoService, InfluencerUser, JwtService, LocalStorageService, CountryService, socialNetworkType} from '../../../app/shared';
 import { AccesstradeComponent } from '../../../app/sign-in/accesstrade/accesstrade.component';
 
 export class MockRouter {
     navigate( ...params : any): void { }
-}
-
-class MockAuthService {
-    authState: Observable<SocialUser> = null;
-    signOut(): Promise<any> {
-        return null;
-    }
 }
 
 class MockAccessTradeAuthService {
@@ -25,7 +14,7 @@ class MockAccessTradeAuthService {
     }
     signOut(): void {
     }
-    signIn(id: string, password: string, correlationId: string) : any {
+    signIn(id: string, password: string, correlationId: string, countryCode: string) : any {
     }
 }
 
@@ -59,15 +48,27 @@ class MockCryptoService {
     }
 }
 
+class MockCountryService {
+    getCountryCode(): any {}
+}
+
 describe('AccesstradeComponent Test', () => {
     let underTest: AccesstradeComponent;
     let mockRouter: MockRouter;
-    const mockAuthService: MockAuthService = new MockAuthService();
     const mockAccessTradeAuthService: MockAccessTradeAuthService = new MockAccessTradeAuthService();
     const mockJwtService: MockJwtService = new MockJwtService();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockCountryService = new MockCountryService();
     const mockCryptoService = new MockCryptoService();
     const mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
+    const utmSource: string = 'utm_source';
+    const utmMedium: string = 'utm_medium';
+    const utmContent: string = 'utm_content';
+    const utmCampaign: string = 'utm_campaign';
+    const utmTerm: string = 'utm_term';
+    const referralId = 15;
+    const agencyId = "9";
+    const countryCode = 'ID';
 
     beforeEach(() => {
         mockRouter = {
@@ -75,21 +76,21 @@ describe('AccesstradeComponent Test', () => {
         };
         TestBed.configureTestingModule({
             providers: [
-                { provide: SocialAuthService, useValue: mockAuthService },
                 { provide: AccessTradeAuthService, useValue: mockAccessTradeAuthService },
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Router, useValue: mockRouter },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: CountryService, useValue: mockCountryService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: CryptoService, useValue: mockCryptoService },
+                { provide: CryptoService, useValue: mockCryptoService }
             ]
         });
     });
 
-    beforeEach(inject([SocialAuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, LocalStorageService, CryptoService],
-        (authService: SocialAuthService, accessTradeAuthService: AccessTradeAuthService,
-            jwtService: JwtService, router: Router, activatedRoute: ActivatedRoute, localStorageService: LocalStorageService, cryptoService: CryptoService) => {
-            underTest = new AccesstradeComponent(authService, accessTradeAuthService, jwtService, router, activatedRoute, localStorageService, cryptoService);
+    beforeEach(inject([AccessTradeAuthService, JwtService, Router, ActivatedRoute, LocalStorageService, CountryService, CryptoService],
+        (accessTradeAuthService: AccessTradeAuthService,
+            jwtService: JwtService, router: Router, activatedRoute: ActivatedRoute, localStorageService: LocalStorageService, countryService: CountryService, cryptoService: CryptoService) => {
+            underTest = new AccesstradeComponent(accessTradeAuthService, jwtService, router, activatedRoute, localStorageService, countryService, cryptoService);
         }));
 
     it('Method ngOnInit SHOULD call sign out method WHEN called', () => {
@@ -105,14 +106,13 @@ describe('AccesstradeComponent Test', () => {
 
     it('Method getMiddleNameFromName SHOULD return middle name WHEN middle name exist', () => {
         // given
-        underTest.socialUser = new SocialUser();
-        underTest.socialUser.firstName = "firstName";
-        underTest.socialUser.lastName = "lastName";
-        underTest.socialUser.name = "firstName middle name lastName";
+        const givenName = "firstName";
+        const familyName = "lastName";
+        const name = "firstName middle name lastName";
         const middleName = "middle name";
 
         // when
-        const actual = underTest.getMiddleNameFromName();
+        const actual = underTest.getMiddleNameFromName( name, familyName, givenName );
 
         // then
         expect(actual).toBe(middleName);
@@ -120,14 +120,13 @@ describe('AccesstradeComponent Test', () => {
 
     it('Method getMiddleNameFromName SHOULD return empty string WHEN middle name does not exist', () => {
         // given
-        underTest.socialUser = new SocialUser();
-        underTest.socialUser.firstName = "firstName";
-        underTest.socialUser.lastName = "lastName";
-        underTest.socialUser.name = "firstName lastName";
+        const givenName = "firstName";
+        const familyName = "lastName";
+        const name = "firstName lastName";
         const middleName = "";
 
         // when
-        const actual = underTest.getMiddleNameFromName();
+        const actual = underTest.getMiddleNameFromName( name, familyName, givenName );
 
         // then
         expect(actual).toBe(middleName);
@@ -146,9 +145,7 @@ describe('AccesstradeComponent Test', () => {
 
     it('Method signInWithGoogle SHOULD call with google base information and move page WHEN google and accesstrade singIn success', fakeAsync(() => {
         // given
-        const socialUser = new SocialUser();
-        const photoUrl = 'photoUrl';
-        socialUser.photoUrl = photoUrl;
+        const user = { name : "name" };
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn(underTest, 'showLoader').and.stub();
@@ -160,12 +157,11 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
 
         // when
-        underTest.signInWithGoogle(socialUser);
+        underTest.signInWithGoogle(user);
 
         // then
         tick();
         expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.socialUser).toEqual(socialUser);
         expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).toHaveBeenCalled();
         expect(underTest.completeSignInAction).toHaveBeenCalled();
@@ -173,7 +169,7 @@ describe('AccesstradeComponent Test', () => {
 
     it('Method signInWithGoogle SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
         // given
-        const socialUser = new SocialUser();
+        const user = { name : "name" };
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn(underTest, 'showLoader').and.stub();
@@ -185,12 +181,11 @@ describe('AccesstradeComponent Test', () => {
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue('time');
 
         // when
-        underTest.signInWithGoogle(socialUser);
+        underTest.signInWithGoogle( user );
 
         // then
         tick();
         expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.socialUser).toEqual(null);
         expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
@@ -202,7 +197,7 @@ describe('AccesstradeComponent Test', () => {
 
     it('Method signInWithGoogle SHOULD not activeted is true WHEN response 400 error', fakeAsync(() => {
         // given
-        const socialUser = new SocialUser();
+        const user = { name : "name" };
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn(underTest, 'showLoader').and.stub();
@@ -213,12 +208,11 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
 
         // when
-        underTest.signInWithGoogle(socialUser);
+        underTest.signInWithGoogle( user );
 
         // then
         tick();
         expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.socialUser).toEqual(null);
         expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
@@ -228,7 +222,7 @@ describe('AccesstradeComponent Test', () => {
 
     it('Method signInWithGoogle SHOULD not activeted is true WHEN response 406 error', fakeAsync(() => {
         // given
-        const socialUser = new SocialUser();
+        const user = { name : "name" };
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn(underTest, 'showLoader').and.stub();
@@ -239,12 +233,11 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
 
         // when
-        underTest.signInWithGoogle(socialUser);
+        underTest.signInWithGoogle( user );
 
         // then
         tick();
         expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.socialUser).toEqual(null);
         expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
@@ -258,6 +251,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'correlationId').and.returnValue(correlationId);
+        
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
         spyOn(mockAccessTradeAuthService, 'signIn').and.stub();
 
@@ -277,6 +271,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
+        spyOn(underTest, 'getCountryCode').and.returnValue(countryCode);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
@@ -288,7 +283,7 @@ describe('AccesstradeComponent Test', () => {
         // then
         tick();
         expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId);
+        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId, countryCode);
         expect(mockJwtService.loadAuthInfo).toHaveBeenCalled();
         expect(underTest.saveSingleSignOn).toHaveBeenCalled();
         expect(underTest.completeSignInAction).toHaveBeenCalled();
@@ -302,6 +297,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
+        spyOn(underTest, 'getCountryCode').and.returnValue(countryCode);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
@@ -313,7 +309,7 @@ describe('AccesstradeComponent Test', () => {
         // then
         tick();
         expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId);
+        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId, countryCode);
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.saveSingleSignOn).not.toHaveBeenCalled();
         expect(underTest.completeSignInAction).not.toHaveBeenCalled();
@@ -328,6 +324,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
+        spyOn(underTest, 'getCountryCode').and.returnValue(countryCode);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
@@ -339,7 +336,7 @@ describe('AccesstradeComponent Test', () => {
         // then
         tick();
         expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId);
+        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId, countryCode);
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.saveSingleSignOn).not.toHaveBeenCalled();
         expect(underTest.completeSignInAction).not.toHaveBeenCalled();
@@ -354,6 +351,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
+        spyOn(underTest, 'getCountryCode').and.returnValue(countryCode);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
@@ -366,7 +364,7 @@ describe('AccesstradeComponent Test', () => {
         // then
         tick();
         expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId);
+        expect(mockAccessTradeAuthService.signIn).toHaveBeenCalledWith('name', 'password', correlationId, countryCode);
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.saveSingleSignOn).not.toHaveBeenCalled();
         expect(underTest.completeSignInAction).not.toHaveBeenCalled();
@@ -411,6 +409,39 @@ describe('AccesstradeComponent Test', () => {
         expect(actual).toBeNull();
     });
 
+    it('Method getCountryCode SHOULD return Malaysia country when countryCode is empty', () => {
+        // given
+        spyOn(mockCountryService, 'getCountryCode').and.returnValue("");
+
+        // when
+        const actual = underTest.getCountryCode();
+
+        // then
+        expect(actual).toEqual('MY');
+    });
+
+    it('Method getCountryCode SHOULD return Malaysia country when countryCode is undefined', () => {
+        // given
+        spyOn(mockCountryService, 'getCountryCode').and.returnValue(undefined);
+
+        // when
+        const actual = underTest.getCountryCode();
+
+        // then
+        expect(actual).toEqual('MY');
+    });
+
+    it('Method getCountryCode SHOULD return correct country when countryCode is not empty', () => {
+        // given
+        spyOn(mockCountryService, 'getCountryCode').and.returnValue(countryCode);
+
+        // when
+        const actual = underTest.getCountryCode();
+
+        // then
+        expect(actual).toEqual(countryCode);
+    });
+
     it('Method forgetPassword SHOULD call open new window method WHEN called', () => {
         // given
         const url = 'https://url';
@@ -437,6 +468,48 @@ describe('AccesstradeComponent Test', () => {
         expect(actual.get('utm_campaign')).toEqual('test14');
         expect(actual.get('utm_term')).toEqual('test15');
     });
+
+    it( 'Method createUser SHOULD return correct influencer user WHEN called', () => {
+        // given
+        const user = {
+            id: "socialNetworkId", familyName: "LastName", givenName: "firstName",
+            email: "test@test.com", imageUrl: "profilePictureUrl", name: "firstName MiddleName LastName",
+            authentication: { accessToken: "authToken" }
+        };
+        localStorage.setItem('countryCode', 'MY');
+        const middleName = "MiddleName";
+        let utmParameters = new Map<string, string>();
+        utmParameters.set(utmSource, utmSource);
+        utmParameters.set(utmMedium, utmMedium);
+        utmParameters.set(utmContent, utmContent);
+        utmParameters.set(utmCampaign, utmCampaign);
+        utmParameters.set(utmTerm, utmTerm);
+        spyOn( underTest, 'getUtmParameters' ).and.returnValue( utmParameters );
+        spyOn( underTest, 'getMiddleNameFromName' ).and.returnValue( middleName );
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
+        spyOn( underTest, 'getParameter' ).and.returnValue( agencyId );
+
+        // when
+        const actual = underTest.createUser(user);
+
+        // then
+        expect( actual.countryCode ).toEqual( 'MY' );
+        expect( actual.socialNetworkType ).toEqual( socialNetworkType.google );
+        expect( actual.socialNetworkId ).toEqual( user.id );
+        expect( actual.socialNetworkAuthToken ).toEqual( user.authentication.accessToken );
+        expect( actual.firstName ).toEqual( user.givenName );
+        expect( actual.lastName ).toEqual( user.familyName );
+        expect( actual.email ).toEqual( user.email );
+        expect( actual.profilePictureUrl ).toEqual( user.imageUrl );
+        expect( actual.middleName ).toEqual( middleName );
+        expect( actual.referralId ).toEqual( referralId );
+        expect( actual.agencyId ).toEqual( agencyId );
+        expect( actual.utmSource ).toEqual( utmSource );
+        expect( actual.utmMedium ).toEqual( utmMedium );
+        expect( actual.utmContent ).toEqual( utmContent );
+        expect( actual.utmCampaign ).toEqual( utmCampaign );
+        expect( actual.utmTerm ).toEqual( utmTerm );
+    } );
 
     afterEach(() => {
         TestBed.resetTestingModule();

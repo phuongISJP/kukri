@@ -1,44 +1,42 @@
-import { Component, Renderer2 } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import {Component, Renderer2} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
 import {
     aes256IV,
     aes256Key,
     agencyIdParam,
+    AuthService,
+    CampaignService,
+    countryCodes,
+    CountryDetail,
+    CountryService,
+    CryptoService,
+    defaultLanguageByCountryCode,
+    facebookDomains,
     facebookUrl,
+    globalSignInCountries,
+    Item,
+    JwtService,
+    LocalizationService,
+    localStorageName,
+    LocalStorageService,
     publisherRegistrationCampaign,
     reCaptchaScriptId,
     SCHEME_HTTP,
     SCHEME_HTTPS,
-    termsOfServiceUrl,
-    utmSource,
-    utmMedium,
-    utmContent,
-    utmCampaign,
-    utmTerm,
-    facebookDomains,
-} from '../shared/constants';
-import {
-    CountryDetail,
     SignUpCorporation,
     SignUpIndividual,
-    TrackingDetails
-} from '../shared/models';
-import {
-    AuthService,
-    CampaignService,
-    CountryService,
-    CryptoService,
-    JwtService,
-    LocalizationService,
-    LocalStorageService,
     SiteService,
     StringService,
-} from '../shared/services';
-import { env } from '../../environments/environment';
-import { localStorageName } from "../shared/constants/local-storage";
-import { defaultLanguageByCountryCode } from "../shared/constants/common";
-import { Item } from "../shared/models/common/item.model";
-import { Observable } from 'rxjs';
+    termsOfServicePath,
+    TrackingDetails,
+    utmCampaign,
+    utmContent,
+    utmMedium,
+    utmSource,
+    utmTerm
+} from '../shared';
+import {env} from '../../environments/environment';
+import {Observable} from 'rxjs';
 import * as uuid from 'uuid';
 
 @Component( {
@@ -215,7 +213,7 @@ export class SignUpComponent {
     }
 
     get publisherTermsOfServiceUrl(): string {
-        return `${termsOfServiceUrl}ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
+        return `${termsOfServicePath}ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
     }
 
     setCountryCodeByParameter() {
@@ -327,10 +325,12 @@ export class SignUpComponent {
 
     signIn( accountName: string, password: string ) {
         const correlationId = uuid.v4();
-        this.authService.signIn( accountName, password, correlationId ).subscribe(
+        this.authService.signIn( accountName, password, correlationId, this.selectedCountryCode ).subscribe(
             success => {
                 this.jwtService.loadAuthInfo();
                 this.saveSingleSignOn();
+                const selectedCountry = globalSignInCountries.find(item => item.value === this.selectedCountryCode);
+                if (env.countryCode === countryCodes.indonesia) this.localStorageService.setItem( localStorageName.selectedCountry, selectedCountry.name );
                 this.router.navigate( ['/dashboard'] );
             }
         );

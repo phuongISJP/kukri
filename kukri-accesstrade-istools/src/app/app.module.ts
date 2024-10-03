@@ -10,7 +10,12 @@ import { APP_BASE_HREF, CommonModule } from '@angular/common';
 
 import { TranslateService, TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { ScrollService, LocalizationService, LocalStorageService } from './shared/services';
+import {
+  ScrollService,
+  LocalizationService,
+  LocalStorageService,
+  AlertsService
+} from './shared/services';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
 import { MatDialogModule } from '@angular/material';
@@ -41,7 +46,7 @@ import {ngxLoadingAnimationTypes, NgxLoadingModule} from "ngx-loading";
     CommonModule,
     ToastrModule.forRoot({
       timeOut: 1000,
-      positionClass: "toast-top-center",
+      positionClass: 'toast-top-center',
       preventDuplicates: true,
     }),
     TranslateModule.forRoot({
@@ -62,7 +67,8 @@ import {ngxLoadingAnimationTypes, NgxLoadingModule} from "ngx-loading";
     TranslateService,
     LocalizationService,
     LocalStorageService,
-    HttpCancelService
+    HttpCancelService,
+    AlertsService
   ],
   bootstrap: [AppComponent],
 })

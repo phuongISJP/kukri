@@ -11,7 +11,9 @@ import {
   PermissionService,
   StaffAccountService,
   updateTotalPriceMessages,
-  HttpCancelService
+  HttpCancelService, DateRangePickerService,
+  Permissions,
+  conversionPermissions
 } from "../../../shared";
 import { BaseUpdateComponent } from "../base-update.component";
 @Component({
@@ -37,6 +39,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
     protected localizationService: LocalizationService,
     private toaster: ToastrService,
     private httpCancelService: HttpCancelService,
+    protected dateRangePickerService: DateRangePickerService,
   ) {
     super(
       campaignService,
@@ -45,7 +48,8 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
       monthlyClosureService,
       permissionService,
       localizationService,
-      staffAccountService
+      staffAccountService,
+      dateRangePickerService
     );
   }
   @ViewChild('fileInput', { static: false })
@@ -124,6 +128,8 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
     );
   }
 
-  ngOnInit() { }
+  ngOnInit() {
+    this.hasAccess(Permissions.totalPriceUpdateCsv, conversionPermissions.noPermissions);
+  }
 
 }

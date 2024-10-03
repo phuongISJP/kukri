@@ -1,0 +1,58 @@
+
+    <ng-container>
+        <div *ngIf="isLoading" class="loading">
+            <ngx-loading [show]="isLoading" ></ngx-loading>
+        </div>
+    </ng-container>
+    <div *ngIf="!isLoading && !isDefaultResult && !isFailed && currentPageData && currentPageData.length == 0" class="no-data">{{"No report data is available for these criteria at the moment." | translate}}</div>
+    <div *ngIf="isFailed" class="alert alert-danger no-data">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
+    <div *ngIf="isDefaultResult || ( currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
+        <div *ngIf="!isLoading && currentPageData && currentPageData.length > 0" class="table-action">
+            <div class="download">
+                <button [showLoading]="showLoadingBtn" type="button" (click)="exportConversionReportDataToCSV()" class="btn download-btn"><i *ngIf="!showLoadingBtn" class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
+            </div>
+        </div>
+        <div *ngIf="!isLoading" class="panel-body table-responsive">
+            <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th class="text-left">
+                        <mat-checkbox color="primary" [checked]="allComplete" [indeterminate]="someComplete()" (change)="setAll($event.checked)">
+                        </mat-checkbox>
+                    </th>
+                    <th class="text-left">{{"Campaign Name" | translate}}</th>
+                    <th class="text-left">{{"conversions" | translate}}</th>
+                    <th class="text-right">{{"Reward" | translate}}</th>
+                    <th class="text-right"></th>
+                  </tr>
+                </thead>
+                <ng-container *ngIf="currentPageData && currentPageData.length > 0">
+                    <tbody>
+                    <ng-container *ngFor="let campaignSummary of currentPageData; let conversionIndex = index">
+                        <tr class="clickable" (click)="redirectTo(campaignSummary.campaignId, campaignSummary.customerType, campaignSummary.campaignName)">
+                        <td class="text-left">
+                            <mat-checkbox color="primary" [(ngModel)]="campaignSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
+                            </mat-checkbox>
+                        </td>
+                        <td class="text-left">{{campaignSummary.campaignName}}</td>
+                        <td class="text-left">{{campaignSummary.conversionCount}}</td>
+                        <td class="text-right">{{campaignSummary.totalReward | thousandsSeparator}}</td>
+                        <td class="text-left">
+                                <span class="material-symbols-outlined">arrow_right_alt</span>
+                            </td>
+                        </tr>
+                    </ng-container>
+                    </tbody>
+                </ng-container>
+            </table>
+        </div>
+        <div class="report-bottom" *ngIf="currentPageData && currentPageData.length > 0">
+            <at-pagination
+                    [allItemsCount]="allItemsCount"
+                    [currentPage]="currentPage"
+                    [currentPageSize]="currentPageSize"
+                    (onPageSizeChange)="onPageSizeChanged($event)"
+                    (onPageChange)="pageChanged($event)"
+            ></at-pagination>
+        </div>
+    </div>

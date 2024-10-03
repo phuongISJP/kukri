@@ -1,6 +1,6 @@
-import { Component, Input } from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { CustomCreative } from '../../models';
+import { CustomCreative, SubId } from '../../models';
 
 @Component( {
     selector: 'app-creative-links',
@@ -8,7 +8,14 @@ import { CustomCreative } from '../../models';
     styleUrls: ['./creative-links.component.css']
 } )
 
-export class CreativeLinksComponent {
+export class CreativeLinksComponent implements  OnChanges {
+    @Input() creativeBoxWidth: number = 0;
+    @Input() customCreative: CustomCreative;
+    @Input() isDisplayCreativeLinks: boolean;
+    @Input() isNew: boolean = false;
+    @Input() isAffiliateLink: boolean = false;
+    @Input() subIds: SubId[];
+    @Output() closePanel: EventEmitter<boolean> = new EventEmitter();
     alertAffiliateCopiedSuccessSwitch: boolean;
     alertBannerCopiedSuccessSwitch: boolean;
     alertCopiedFailedSwitch: boolean;
@@ -16,24 +23,29 @@ export class CreativeLinksComponent {
     alertTextLinkCopiedSuccessSwitch: boolean;
     alertTrackingTemplateCopiedSuccessSwitch: boolean;
     copiedLink: string;
+    notice = 'Sub IDs will still work even they are hidden in affiliate link URL';
 
-    @Input() creativeBoxWidth: number = 0;
-    @Input() customCreative: CustomCreative;
-    @Input() isDisplayCreativeLinks: boolean;
-    @Input() isNew: boolean = false;
-    @Input() isAffiliateLink: boolean = false;
-
-    constructor(private ngNavigatorShareService: NgNavigatorShareService) { }
-
-    ngOnInit() {
+    constructor(
+        private ngNavigatorShareService: NgNavigatorShareService,
+        ) {
     }
-
-    ngOnChanges() {
+    ngOnChanges(changes: SimpleChanges) {
+        if ( changes.customCreative && changes.customCreative.currentValue ) {
+            this.customCreative = changes.customCreative.currentValue;
+        }
     }
-
-    onCopy( isCopied: boolean, copiedLink: string ) {
+    onCopy( isCopied: boolean, affiliateLink: string ) {
         if ( isCopied ) {
-            this.copiedLink = copiedLink;
+            this.copiedLink = affiliateLink;
+            this.showCopiedSuccessAlert();
+        } else {
+            this.showCopiedFailedAlert();
+        }
+    }
+
+    onCopyAffiliateLink( $event ) {
+        if ( $event.isCopied ) {
+            this.copiedLink = $event.affiliateLink;
             this.showCopiedSuccessAlert();
         } else {
             this.showCopiedFailedAlert();
@@ -42,9 +54,6 @@ export class CreativeLinksComponent {
 
     showCopiedSuccessAlert() {
         switch ( this.copiedLink ) {
-            case this.customCreative.affiliateLink:
-                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
-                break;
             case this.customCreative.textLink:
                 this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
                 break;
@@ -58,6 +67,7 @@ export class CreativeLinksComponent {
                 this.alertFinalUrlCopiedSuccessSwitch = !this.alertFinalUrlCopiedSuccessSwitch;
                 break;
             default:
+                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
                 break;
         }
     }
@@ -78,5 +88,9 @@ export class CreativeLinksComponent {
                 console.log( 'Error occurs while sharing in: ' + error );
             });
         }
+    }
+    onClosePanel() {
+        this.isDisplayCreativeLinks = !this.isDisplayCreativeLinks;
+        this.closePanel.emit( this.isDisplayCreativeLinks );
     }
 }

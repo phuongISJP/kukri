@@ -34,6 +34,7 @@ import {
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+import { Observable } from 'rxjs';
 
 @Component( {
     selector: 'app-conversion-report',
@@ -90,6 +91,11 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.loadPublisherAgency();
         this.selectedPublisherAgency = this.defaultItem;
         this.initConversionStatuses();
+
+        this.handlePublisherNameSearch();
+        this.handlePublisherSiteSearch();
+        this.handleMerchantSearch();
+        this.handleCampaignSearch();
     }
 
     initConditions(): void {
@@ -101,7 +107,13 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     showReport(): void {
         this.isFailed = false;
         this.prepareReportConditions();
-        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.doNext );
+        this.conditions.page = 1;
+        this.setPage( 1 );
+        this.loadData( this.doNext );
+    }
+
+    loadData( doNext ) {
+        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), doNext );
     }
 
     toggleConversion( targetConversionIndex: string ): void {
@@ -113,22 +125,25 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     setTablePageSize( size: number ): void {
+        this.conditions.page = 1;
+        this.conditions.limit = size;
         this.currentPageSize = size;
         this.setPage( 1 );
+        this.loadData( () => {} );
     }
 
     setPage( pageNo: number ): void {
         this.currentPage = pageNo;
-        this.setCurrentPageData();
-    }
-
-    setCurrentPageData(): void {
-        let endPoint: number = this.currentPage * this.currentPageSize;
-        this.currentPageData = this.reportItems.slice( endPoint - this.currentPageSize, endPoint );
     }
 
     pageChanged( event: any ): void {
-        this.setPage( event.currentPage );
+        if ( this.currentPage != event.currentPage ) {
+            this.conditions.page = event.currentPage;
+            this.conditions.limit = this.currentPageSize;
+            event.itemsPerPage = this.currentPageSize;
+            this.setPage(event.currentPage);
+            this.loadData( () => {} );
+        }
     }
 
     exportConversionReportDataToCSV(): void {
@@ -201,7 +216,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     doNext = () => {
-        this.totalItems = this.reportItems.length;
+        this.totalItems = this.summary.rows;
         this.setPage( 1 );
     };
 

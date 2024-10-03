@@ -27,7 +27,14 @@
             </div>
             <label class="col-md-2 control-label">{{"Referee Registration Date" | translate}}</label>
             <div class="col-md-3">
-              <input daterangepicker name="refereeRegistrationDateRangePicker" class="form-control" [options]="refereeRegistrationDateRangePicker.options" [ngModel]="refereeRegistrationDateRangePicker.range" (selected)="onRefereeRegistrationDateRangeSelected($event)" readonly="readonly" />
+              <input daterangepicker
+                     customDateRangePicker
+                     name="refereeRegistrationDateRangePicker"
+                     class="form-control"
+                     [options]="refereeRegistrationDateRangePicker.options"
+                     [ngModel]="refereeRegistrationDateRangePicker.range"
+                     (selected)="onRefereeRegistrationDateRangeSelected($event)"
+                     readonly="readonly" />
             </div>
           </div>
         </div>
@@ -39,7 +46,14 @@
             </div>
             <label class="col-md-2 control-label">{{"Period" | translate}}</label>
             <div class="col-md-3">
-              <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
+              <input daterangepicker
+                     customDateRangePicker
+                     name="dateRangePicker"
+                     class="form-control"
+                     [options]="dateRangePicker.options"
+                     [ngModel]="dateRangePicker.range"
+                     (selected)="onDateRangeSelected($event)"
+                     readonly="readonly" />
             </div>
           </div>
         </div>
@@ -67,7 +81,7 @@
               <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
             </div>
             <div class="col-md-1 control-label mt20-xs">
-              <button class="btn btn-success w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
+              <button class="btn btn-primary w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
             </div>
           </div>
         </div>
@@ -133,7 +147,7 @@
             </ul>
           </div>
           <div class="download-btn-container">
-            <button class="btn" type="button" (click)="exportTableToCSV(report, refereeReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.refereeReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(report, refereeReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.refereeReport)"><i class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
           </div>
         </div>
         <div class="panel-body">
@@ -147,7 +161,7 @@
         <div class="panel-body table-responsive scroll-y-auto-xs">
           <label class="control-label dropdown dropdown-legend">
             <div *ngIf="chartOptions && barNumberOption">
-              <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+              <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-default]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
                 {{isFullChartShown ? barNumberOption.all : barNumberOption.top}}
                 <span class="caret"></span>
               </button>
@@ -160,7 +174,7 @@
           <label *ngIf="chartOptions && !isInDateRangeComparison" class="ml5 mr5">{{"campaigns sorted by" | translate}}</label>
           <label class="control-label dropdown dropdown-legend">
             <div *ngIf="chartOptions && chartSeriesNames">
-              <button *ngIf="chartSeriesName" class="btn btn-legend btn-danger" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+              <button *ngIf="chartSeriesName" class="btn btn-legend btn-default" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
                 {{chartSeriesName | translate}}
                 <span class="caret"></span>
               </button>
@@ -191,7 +205,7 @@
             </ul>
           </div>
           <div class="download-btn-container">
-            <button class="btn" type="button" (click)="exportTableToCSV(campaignReport, campaignReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.campaignReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(campaignReport, campaignReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.campaignReport)"><i class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
           </div>
         </div>
         <div class="panel-body">

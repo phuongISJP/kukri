@@ -1,67 +1,65 @@
-import { Component, Input } from '@angular/core';
-import {
-    campaignStatus,
-    campaignTargetDeviceTypes,
-    localStorageName,
-    rewardType,
-    statusType 
-} from '../../../../../../shared/constants';
-import {
-    BrandBidding,
-    Campaign,
-    Item,
-    ItemGroup,
-    Reward 
-} from '../../../../../../shared/models';
-import {
-    CampaignService,
-    LocalizationService,
-    LocalStorageService,
-    PublisherAccountService
-} from '../../../../../../shared/services';
-import { ThousandsSeparatorPipe } from '../../../../../../shared/pipes/common/thousands-separator.pipe';
-import { env } from '../../../../../../../environments/environment';
+import { AfterViewChecked, Component, Input, OnInit, } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import * as moment from 'moment';
+import { env } from '../../../../../../../environments/environment';
+import {
+    Campaign,
+    campaignApplications,
+    campaignGroupTargetDeviceTypes,
+    campaignStatus,
+    Item,
+    ItemGroup,
+    LocalizationService,
+    localStorageName,
+    LocalStorageService,
+    PublisherAccountService,
+    Reward,
+    rewardType,
+    targetDevicesConfig,
+    ThousandsSeparatorPipe,
+    TrafficRestrictionsTooltips
+} from '../../../../../../shared';
 
 @Component( {
     selector: 'app-details-tab',
     templateUrl: './details-tab.component.html',
-    styleUrls: ['./details-tab.component.css']
+    styleUrls: ['./details-tab.component.scss']
 })
-export class DetailsTabComponent {
-
+export class DetailsTabComponent implements OnInit, AfterViewChecked {
     @Input() campaign: Campaign;
 
     noImagePath = 'assets/images/no-image.png';
     isAffiliated = false;
-    quickLinkUrl: string;
-
+    showFullCountries = false;
+    showFullRewards = false;
+    showFullDescription = false;
     currencyCode: string;
 
-    trafficRestrictions: Item[] = [];
-    targetDevices: Item[] = campaignTargetDeviceTypes;
+    targetDeviceGroups = campaignGroupTargetDeviceTypes;
+    campaignApplications: Item[] = [];
 
-    brandBiddingDetection = new Item( 'Brand Bidding', 'APPROVED' );
 
     subCategories = [];
 
     isLoading: boolean = false;
-    isFailed: boolean = false;
-    isShowBrandBiddingDetection: boolean = false;
     defaultValue = ' - ';
     campaignCategories: ItemGroup[] = [];
     validationTerm: string = '';
     requiredAction: string = '';
     rejectCondition: string = '';
+    rejectConditions: string[] = [];
     isTerminatedCampaign: boolean = false;
     campaignStatus = campaignStatus;
     conversionWindow : string = "conversionWindow {}";
     localizedConversionWindow : string = "";
     allCategoryRewardsCount: number;
+    availableTypes: string;
+    APPROVED = 'APPROVED';
+    REJECTED = 'REJECTED';
+
+    protected readonly trafficRestrictionsTooltips = TrafficRestrictionsTooltips;
 
     constructor(
-        private campaignService: CampaignService,
         private localStorageService: LocalStorageService,
         private publisherAccountService: PublisherAccountService,
         private localizationService: LocalizationService,
@@ -73,36 +71,48 @@ export class DetailsTabComponent {
         this.updateOnLanguageChange();
     }
 
+    ngAfterViewChecked() {
+        this.handleShowMore();
+    }
+
     setValues() {
         this.localizeConversionWindow(this.campaign.conversionWindow);
-        this.setTrafficRestriction();
         this.campaign.displayDescription = this.getDisplayLanguageValue( this.campaign.description, this.campaign.englishDescription );
         this.validationTerm = this.getDisplayLanguageValue( this.campaign.validationTermLocal, this.campaign.validationTermEnglish );
         this.requiredAction = this.getDisplayLanguageValue( this.campaign.requiredActionLocal, this.campaign.requiredActionEnglish );
         this.rejectCondition = this.getDisplayLanguageValue( this.campaign.rejectConditionLocal, this.campaign.rejectConditionEnglish );
+        this.rejectConditions = this.campaign.rejectConditions;
         this.setCurrency();
         this.isTerminatedCampaign = this.campaign.campaignStatus === this.campaignStatus.terminated;
         this.setTargetDevices();
         this.setCategories();
-        this.setBrandBiddingDetection();
         this.countCategoryRewards();
+        this.setCampaignApplications();
     }
 
-    setTrafficRestriction() {
-        const name = this.campaign.selfConversion === 'ALLOWED_ONCE' ? 'Self Conversion (only once)' : 'Self Conversion' ;
-        this.trafficRestrictions.push( new Item( name, this.campaign.selfConversion === 'NOT_ALLOWED' ? statusType.rejected : statusType.approved ) );
-        this.trafficRestrictions.push( new Item( 'Incentive Traffic', this.campaign.pointBack ? statusType.approved : statusType.rejected ) );
+    setCampaignApplications() {
+        campaignApplications.forEach(campaignApplication => {
+            const campaignApplicationItem = new Item(campaignApplication.name, this.REJECTED);
+            if (this.campaign.campaignApplication == campaignApplication.value) {
+                campaignApplicationItem.value = this.APPROVED;
+            }
+            this.campaignApplications.push(campaignApplicationItem);
+        });
     }
 
     setTargetDevices() {
-        this.campaign.deviceTypes.forEach( deviceType => {
-            this.targetDevices.forEach( targetDevice => {
-                if ( deviceType == targetDevice.name ) {
-                    targetDevice.value = 'APPROVED';
-                }
-            })
-        });
+        this.availableTypes = this.campaign.campaignApplication;
+        const config = targetDevicesConfig;
+        this.targetDeviceGroups.forEach((_, index) => this.checkDevice(index, false));
+        const groupsToCheck = config[this.availableTypes] || config['default'];
+        groupsToCheck.forEach(groupIndex => this.checkDevice(groupIndex, true));
     }
+
+    checkDevice (groupIndex: number, isChecked: boolean) {
+        this.targetDeviceGroups[groupIndex].items.map(device => {
+            device.checked = isChecked && this.campaign.deviceTypes.includes(device.name);
+        });
+    };
 
     setCategories() {
         if ( this.campaign.categories.length == 1 ) {
@@ -110,28 +120,8 @@ export class DetailsTabComponent {
         }
     }
 
-    setBrandBiddingDetection() {
-        this.isLoading = true;
-        if ( this.campaign.campaignStatus !== campaignStatus.terminated ) {
-            this.campaignService.isBrandBiddingKeywordsAllowedBy( this.campaign.id )
-                .subscribe(( isBrandBiddingKeywordsAllowed: boolean ) => {
-                    if(isBrandBiddingKeywordsAllowed){
-                        this.isShowBrandBiddingDetection = true;
-                        this.brandBiddingDetection = new Item( 'Brand Bidding', 'REJECTED' );
-                    }
-                    this.isLoading = false;
-                }, error => {
-                    this.isLoading = false;
-                    this.isFailed = true;
-                });
-        }
-        else {
-            this.isLoading = false;
-        }
-    }
-
     getDisplayLanguageValue( description: string, englishDescription: string ): string {
-        let displayValue = ( ( description && this.getLocalCountryCode().toLowerCase() ==
+        const displayValue = ( ( description && this.getLocalCountryCode().toLowerCase() ==
             this.localStorageService.getStringItem(
                 localStorageName.locale ) ) || !englishDescription ) ?
             description : englishDescription;
@@ -146,6 +136,7 @@ export class DetailsTabComponent {
         this.publisherAccountService.getCurrency().subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
+                this.isLoading = false;
             }
         );
     }
@@ -169,13 +160,14 @@ export class DetailsTabComponent {
     updateOnLanguageChange() {
         this.translate.onLangChange.subscribe(() => {
             this.localizeConversionWindow(this.campaign.conversionWindow);
+            this.rejectCondition = this.getDisplayLanguageValue(this.campaign.rejectConditionLocal, this.campaign.rejectConditionEnglish);
         });
     }
 
     countCategoryRewards() {
         this.allCategoryRewardsCount = 0;
         this.campaign.categoryRewards.forEach(item =>
-                this.allCategoryRewardsCount += item.allCategoryRewards.length + 1 
+                this.allCategoryRewardsCount += item.allCategoryRewards.length + 1
         );
     }
 
@@ -201,5 +193,17 @@ export class DetailsTabComponent {
             return `${name} (${below}${rewardByPublisherCurrency} ${publisherCurrencyCode})`;
         }
         return `${name} (${below}${rewardAmount} ${merchantCountryCurrencyCode})`;
+    }
+
+    showMoreToggle() {
+        this.showFullCountries = !this.showFullCountries;
+        this.handleShowMore();
+    }
+
+    handleShowMore() {
+        const lines = document.getElementsByClassName( 'restriction-item' );
+        Array.from(lines).forEach((line: HTMLElement, idx: number) => {
+            this.showFullCountries || idx <= 5 ? line.classList.remove('hidden') : line.classList.add('hidden');
+        });
     }
 }

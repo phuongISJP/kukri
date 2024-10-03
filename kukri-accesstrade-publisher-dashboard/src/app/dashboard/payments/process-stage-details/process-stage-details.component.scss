@@ -1,0 +1,22 @@
+.payment-detail-content {
+    overflow-x: hidden ;
+    color: #464646;
+}
+
+.table-content-wrapper {
+    overflow-x: hidden ;
+    overflow-y: auto ;
+}
+
+:host {
+    ::ng-deep {
+        .mat-dialog-content {
+            max-height: unset;
+            overflow: hidden!important;
+        }
+
+        .mat-tab-label-container {
+            max-width: 100%;
+        }
+    }
+}

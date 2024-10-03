@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
 
 import {MatDialog} from '@angular/material/dialog';
@@ -36,18 +36,20 @@ import {
     SiteService
 } from '../../../shared';
 import {DateBasedReportComponent} from '../date-based-report.component';
-import {BonusTableComponent} from "./bonus-table/bonus-table.component";
+import {
+    debounceTime,
+    distinctUntilChanged,
+    filter,
+    switchMap,
+    tap
+} from 'rxjs/operators';
 
 @Component({
     selector: 'at-bonus-report',
     templateUrl: './bonus-report.component.html',
     styleUrls: ['./bonus-report.component.scss']
 })
-export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> {
-    @ViewChild('bonusTable1', {static: false}) bonusTable1: BonusTableComponent;
-    @ViewChild('bonusTable2', {static: false}) bonusTable2: BonusTableComponent;
-    @ViewChild('bonusTable3', {static: false}) bonusTable3: BonusTableComponent;
-    @ViewChild('bonusTable4', {static: false}) bonusTable4: BonusTableComponent;
+export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> implements OnInit {
     isFixedBonus: boolean = false;
     isConversionBonus: boolean = false;
     isAllBonusType: boolean = true;
@@ -152,6 +154,8 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
                 this.isLoading = false;
             }
         );
+        this.handlePublisherSiteSearch();
+        this.handleCampaignSearch();
     }
 
     showFilterStatuses(): void {

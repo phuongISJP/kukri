@@ -1,0 +1,31 @@
+
+    <div class="row mb10 justify-content-start aff-link">
+        <div class="col-md-12 col-xs-12 text-500 text-left mb5">
+            {{linkTitle | translate}}
+        </div>
+        <div class="line-center-wrap">
+            <div class="col-md-10 col-xs-10 text-area-col">
+                <div class="text-left copy-link word-wrap-break" [title]="hideButton ? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)">
+                    {{hideButton ? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)}}
+                </div>
+            </div>
+            <div class="col-md-1 col-xs-1  circle-icon-button">
+                    <span class="material-symbols-outlined" title="{{'Copy link' | translate}}"
+                          [clip]="hideButton? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)"
+                          (onClip)="onCopy($event, decodeURIComponent(resultUrl))">content_copy</span>
+            </div>
+            <div class="col-md-1 col-xs-1 circle-icon-button">
+                  <span class="material-symbols-outlined"
+                        title="{{'Share link' | translate}}"
+                        (click)="share(decodeURIComponent(resultUrl))">share</span>
+            </div>
+        </div>
+        <div *ngIf="!hideButton && subIds.length > 0" class="col-md-12 col-xs-12 text-500 text-left mb5 sub-id-check">
+            <div class="ui-checkbox ui-checkbox-primary mr10 sub-ids-checkbox">
+                <label class="d-flex align-items-center">
+                        <input type="checkbox" name="showSubId" [(ngModel)]="isShowSubIds" (click)="toggle()">
+                        <span >{{"Show Sub ID" | translate}}</span>
+                </label>
+            </div>
+        </div>
+    </div>

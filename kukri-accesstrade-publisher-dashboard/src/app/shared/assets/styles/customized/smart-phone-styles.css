@@ -42,6 +42,10 @@
     width: 100%;
   }
 
+  .w160-px {
+    width: 160px;
+  }
+
   tbody.table-pt0-pb0-mt3-mb3-xs > tr > td {
     padding-top: 0px;
     padding-bottom: 0px;

@@ -5,3 +5,9 @@ export class CreativeDetails {
     imageUrl: string;
     brandLogoUrl: string;
 }
+
+export class CampaignsByBrand {
+    id: number;
+    name: string;
+    imageUrl: string;
+}

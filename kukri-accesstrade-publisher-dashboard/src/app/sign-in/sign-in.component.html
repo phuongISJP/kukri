@@ -3,7 +3,7 @@
     <a routerLink="/sign-in"><img src="assets/images/at_logo_new.png" alt="accesstrade" style="width: 250px; height: auto;"></a>
   </div>
   <div class="page page-auth">
-    <div class="auth-container">
+    <div class="auth-container border-radius-10">
       <language-switch></language-switch>
 
       <div class="form-head mb20">
@@ -12,7 +12,11 @@
           <form class="form-horizontal">
             <div class="form-group form-group-lg">
               <div *ngIf="isAccountAuthFailed" class="alert alert-danger">{{"Email or password is not correct." | translate}}</div>
-              <div *ngIf="isSystemError" class="alert alert-danger">{{"Internal server error" | translate}} [{{systemErrorTime}}] [{{correlationId}}]. {{"Please contact our system administrator" | translate}}</div>
+              <div *ngIf="isSystemError" class="alert-message alert-danger">{{"Internal server error" | translate}} [{{systemErrorTime}}] [{{correlationId}}]. {{"Please contact our system administrator" | translate}}</div>
+              <ng-container *ngIf="env.countryCode == countryCodes.indonesia">
+                <label class="control-label medium">{{"Country" | translate}}</label>
+                <single-selector name="country" [selectedItem]="selectedCountry" [itemGroups]="countries" (onItemChanged)="onCountryChanged($event)"></single-selector>
+              </ng-container>
               <label class="control-label medium" >{{"Email" | translate}}</label>
               <input type="text" class="form-control" name="name" [(ngModel)]="account.name" required>
               <label class="control-label medium" >{{"Password" | translate}}</label>
@@ -37,7 +41,7 @@
                 <a routerLink="/sign-up">{{"Sign up now" | translate}}</a>
               </p>
               <p>
-                <span class="text-danger pr5">{{"Forgot your password?" | translate}}</span>
+                <span class="pr5">{{"Forgot your password?" | translate}}</span>
                 <a routerLink="/sign-in/forgot-password" >{{"Reset now" | translate}}</a>
               </p>
 

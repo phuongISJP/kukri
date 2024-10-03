@@ -2,10 +2,10 @@
   #app.off-canvas .site-head {
     width: 100%;
     margin-left: 0;
-    z-index: 1040;
+    z-index: 10;
   }
   #app.off-canvas .main-container .nav-wrap {
-    width: 220px;
+    width: 75%;
     -webkit-transform: translate(-100%, 0);
     -ms-transform: translate(-100%, 0);
     -o-transform: translate(-100%, 0);

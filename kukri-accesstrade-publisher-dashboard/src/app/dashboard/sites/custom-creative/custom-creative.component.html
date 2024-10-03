@@ -1,0 +1,72 @@
+<div class="col-md-8 col-xs-12 custom-creative-wrapper">
+    <div class="panel pd10 mb20">
+        <h4>{{ "Custom Creative Generator" | translate | uppercase }}</h4>
+    </div>
+    <div class="campaign-custom-creatives border-radius-10">
+        <div class="custom-creative-form">
+            <custom-creative-form [isMultipleCustomCreative]="isMultipleCustomCreative"
+                                  [newCustomCreative]="newCustomCreative"
+                                  (onGenerate)="generate($event)"
+                                  (campaignIdChange)="onCampaignIdChange($event)"
+            ></custom-creative-form>
+        </div>
+        <div class="custom-creative-list">
+            <div class="loading-refresh" *ngIf="isLoading">
+                <ngx-loading [show]="isLoading" [config]="{
+            backdropBackgroundColour: 'rgba(255,255,255,0)',
+            fullScreenBackdrop: false
+             }"></ngx-loading>
+            </div>
+            <div *ngIf="campaignId && !isLoading" class="custom-list">
+                <app-your-custom-list [campaignId]="campaignId"
+                                      [autoOpenCreated]="true"></app-your-custom-list>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="isVisibleGenerator" tabindex="-1" role="dialog" class="modal generator-popup"
+     [class.center-block]="isVisibleGenerator">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-style">
+                <div class="modal-header clearfix">
+                    <div class="right">
+                        <i class="fa fa-close label-clickable"
+                           (click)="confirmDialog()"></i>
+                    </div>
+                    <h4 class="modal-title">{{ "Custom Creative Generator" | translate }}</h4>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div *ngIf="isGenerateFailed" class="format-danger w100 mt10 text-left">
+                    {{ 'Failed to generate affiliate link'| translate }}
+                </div>
+                <div *ngIf="!isGenerateFailed" class="format-success w100 mt10 text-left">
+                    {{ 'Affiliate link is generated successfully!'| translate }}
+                </div>
+                <div class="progress-box">
+                    <img class="file-icon" src="/assets/images/file.svg" alt=""/>
+                    <div class="progress-info">
+                        <div class="file-name">{{ fileName }}</div>
+                        <mat-progress-bar mode="determinate"
+                                          [value]="progress"></mat-progress-bar>
+                    </div>
+                    <span *ngIf="isUploading" class="percent">{{ progress }}%</span>
+                </div>
+                <div *ngIf="!isPending" class="button-download">
+                    <button *ngIf="progress == 100 && !isGenerateFailed && customCreatives?.length > 1"
+                            type="button"
+                            class="btn btn-primary download-csv"
+                            (click)="download()">{{ "Download" | translate }}
+                    </button>
+                    <button *ngIf="isPending" type="button" disabled
+                            class="btn btn-primary download-csv">
+                        <i class="fa fa-spinner fa-spin"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop in" [hidden]="!isVisibleGenerator"></div>

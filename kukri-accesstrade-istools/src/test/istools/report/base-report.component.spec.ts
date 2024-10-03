@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import {
     BaseReportComponent,
     CampaignReportConditions,
@@ -129,6 +129,10 @@ describe( 'CampaignReportComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
+    const mockPublisherKeyword$: Subject<string> = new Subject();
+    const mockSiteKeyword$: Subject<string> = new Subject();
+    const mockMerchantKeyword$: Subject<string> = new Subject();
+    const mockCampaignKeyword$: Subject<string> = new Subject();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -677,6 +681,7 @@ describe( 'CampaignReportComponent Test', () => {
         // Given
         spyOn(underTest, 'setPublisherType').and.stub;
         spyOn(underTest, 'setConversionStatuses').and.stub;
+        spyOn(underTest, 'resetSearchedList').and.stub;
 
         // when
         underTest.changeConversionStatusAndPublisherType();
@@ -684,7 +689,81 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.setPublisherType ).toHaveBeenCalled();
         expect( underTest.setConversionStatuses ).toHaveBeenCalled();
+        expect( underTest.resetSearchedList ).toHaveBeenCalled();
     });
+
+    it('Method handlePublisherNameSearch SHOULD return correct data WHEN called', () => {
+        // Given
+        spyOn( underTest, 'loadPublishers' ).and.stub();
+        spyOn( underTest.publisherKeyword$, 'subscribe' ).and.callFake( () => {
+            return mockPublisherKeyword$.asObservable();
+        } );
+
+        // when
+        underTest.handlePublisherNameSearch();
+
+        // then
+        expect( underTest.publisherKeyword$.subscribe ).toHaveBeenCalled();
+    } );
+
+    it('Method handlePublisherSiteSearch SHOULD return correct data WHEN called', () => {
+        // Given
+        spyOn( underTest, 'loadSites' ).and.stub();
+        spyOn( underTest.siteKeyword$, 'subscribe' ).and.callFake( () => {
+            return mockSiteKeyword$.asObservable();
+        } );
+
+        // when
+        underTest.handlePublisherSiteSearch();
+
+        // then
+        expect( underTest.siteKeyword$.subscribe ).toHaveBeenCalled();
+    } );
+
+    it('Method handleMerchantSearch SHOULD return correct data WHEN called', () => {
+        // Given
+        spyOn( underTest, 'loadMerchants' ).and.stub();
+        spyOn( underTest.merchantKeyword$, 'subscribe' ).and.callFake( () => {
+            return mockMerchantKeyword$.asObservable();
+        } );
+
+        // when
+        underTest.handleMerchantSearch();
+
+        // then
+        expect( underTest.merchantKeyword$.subscribe ).toHaveBeenCalled();
+    } );
+
+    it('Method handleCampaignSearch SHOULD return correct data WHEN called', () => {
+        // Given
+        spyOn( underTest, 'loadCampaigns' ).and.stub();
+        spyOn( underTest.campaignKeyword$, 'subscribe' ).and.callFake( () => {
+            return mockCampaignKeyword$.asObservable();
+        } );
+
+        // when
+        underTest.handleCampaignSearch();
+
+        // then
+        expect( underTest.campaignKeyword$.subscribe ).toHaveBeenCalled();
+    } );
+
+    it('Method resetSearchedList SHOULD return correct data WHEN called', () => {
+        // Given
+        underTest.publisherNames = [new ItemGroup('test', 1)];
+        underTest.siteNames = [new ItemGroup('test', 1)];
+        underTest.merchantNames = [new ItemGroup('test', 1)];
+        underTest.campaignNames = [new ItemGroup('test', 1)];
+
+        // when
+        underTest.resetSearchedList();
+
+        // then
+        expect( underTest.publisherNames ).toEqual( [] );
+        expect( underTest.siteNames ).toEqual( [] );
+        expect( underTest.merchantNames ).toEqual( [] );
+        expect( underTest.campaignNames ).toEqual( [] );
+    } );
 
     function createConversionReportConditions(): ConversionReportConditions {
         const conditions = new ConversionReportConditions( '2018-01-01', '2018-01-01' );

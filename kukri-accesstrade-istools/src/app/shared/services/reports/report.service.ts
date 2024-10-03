@@ -21,7 +21,7 @@ import {
     SiteReportConditions,
     SiteReportConditionsForDownload
 } from '../../models';
-import { apiParamSeparator, apiParamValueSeparator, conversionStatus, EmailType } from '../../constants';
+import { apiParamSeparator, apiParamValueSeparator, conversionStatus, conversionStatuses, deviceTypes, EmailType } from '../../constants';
 import { CheckboxNamesPipe } from '../../pipes';
 
 @Injectable()
@@ -43,7 +43,8 @@ export class ReportService {
         const parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
             `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
-            `periodBase=${conditions.selectedPeriodBase}`];
+            `periodBase=${conditions.selectedPeriodBase}`,
+            'limit=' + conditions.limit, 'page=' + conditions.page];
 
         this.createConversionIdsParameter( conditions.conversionIds, parameters );
 
@@ -303,7 +304,7 @@ export class ReportService {
                 let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(conversionStatuses, apiParamValueSeparator);
                 parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else {
+            } else if (selectedStatuses.filter(status => status.value).length != conversionStatuses.length) {
                 let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(selectedStatuses, apiParamValueSeparator);
                 parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
             }
@@ -620,11 +621,11 @@ export class ReportService {
      * @param {string[]} parameters - the collected parameters
      */
     createDeviceTypesParameter( selectedDeviceTypes: Checkbox[], parameters: string[] ): void {
-        if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 ) {
+        if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 && selectedDeviceTypes.length != deviceTypes.length ) {
             let formattedDeviceTypes: string = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
             parameters.push( `deviceTypes=${formattedDeviceTypes}` );
         }
-    }
+    }    
 
     /**
      * Create device types

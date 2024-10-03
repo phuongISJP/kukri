@@ -1,4 +1,4 @@
-import { Observable, of } from "rxjs";
+import { BehaviorSubject, Observable, of } from "rxjs";
 import { inject, TestBed, fakeAsync, async } from "@angular/core/testing";
 import {
     Campaign,
@@ -25,15 +25,15 @@ import {
     onboardingStatus,
     OnboardingTaskProgress,
     AuthService,
-    Email
+    EmailCountryCode, StepStatus
 } from "../../../app";
 import * as moment from "moment";
 import { MatDialog } from '@angular/material/dialog';
-import { Router } from "@angular/router";
 import {
     Response,
     ResponseOptions,
 } from '@angular/http'
+import {Router} from "@angular/router";
 
 class MockReportService {
     getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
@@ -53,6 +53,8 @@ class MockLocalStorageService {
 class MockNumberService { };
 
 class MockCampaignService {
+    latestCampaigns: BehaviorSubject<any> = new BehaviorSubject( [] );
+    latestCampaigns$: Observable<any> = this.latestCampaigns.asObservable();
     getLatestCampaigns(): Observable<Campaign[]> {
         return Observable.of( [] );
     }
@@ -82,7 +84,12 @@ class MockSiteService {
 };
 
 class MockCountryService {
+    publisherCountryCode: BehaviorSubject<any> = new BehaviorSubject( "" );
+    publisherCountryCode$: Observable<any> = this.publisherCountryCode.asObservable();
     getZoneId(): Observable<String> {
+        return Observable.of( "" );
+    }
+    getPublisherCountryCode(): Observable<string> {
         return Observable.of( "" );
     }
 };
@@ -137,7 +144,7 @@ class MockDateRangePickerService {
 };
 
 class MockAuthService {
-    resendActivationLinkByEmail( email:Email ) : Observable<number> {
+    resendActivationLinkBy( emailCountryCode:EmailCountryCode ) : Observable<number> {
         return Observable.of( -123 );
     }
 };
@@ -172,8 +179,9 @@ class MockLocalizationService {
 class MockMatDialog { };
 
 class MockRouter {
-    
+    navigate( commands: any[], extras?: any ): void { }
 }
+
 describe( "Test TopComponent: ", () => {
     let underTest: TopComponent;
     const mockReportService = new MockReportService;
@@ -190,7 +198,7 @@ describe( "Test TopComponent: ", () => {
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockMatDialog: MockMatDialog = new MockMatDialog();
-    const mockRouter = new MockRouter();
+    const mockRouter: MockRouter = new MockRouter();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -207,15 +215,15 @@ describe( "Test TopComponent: ", () => {
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: AuthService, useValue: mockAuthService },
+                { provide: Router, useValue: mockRouter },
                 { provide: MatDialog, useValue: mockMatDialog },
-                { provide: Router, useValue: mockRouter }
             ]
         });
     });
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
         SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
-        PublisherAccountService, LocalStorageService, AuthService, MatDialog, Router], (
+        PublisherAccountService, LocalStorageService, AuthService, Router, MatDialog], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -228,13 +236,13 @@ describe( "Test TopComponent: ", () => {
             publisherAccountService: PublisherAccountService,
             localStorageService: LocalStorageService,
             authService: AuthService,
-            matDialog: MatDialog,
             router: Router,
+            matDialog: MatDialog,
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
                 dateRangePickerService, localizationService, publisherAccountService,
-                localStorageService, authService, matDialog, router );
+                localStorageService, authService, router, matDialog );
             localStorage.clear();
         }) );
 
@@ -750,6 +758,8 @@ describe( "Test TopComponent: ", () => {
         // given
         const notification = createNotification( 1, notificationStyle.default_style, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -769,14 +779,17 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of(undefined) );
-        spyOn( underTest, "setEmail" ).and.stub();
+        spyOn( underTest, 'getEmailCountryCode' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
         
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
-        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.notifications ).toEqual( notifications );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
         expect( underTest.summaryReports ).toBe( summaryReports );
@@ -787,13 +800,17 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( popupNotifications );
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set all data WHEN no occurred problem and style is popup once and not viewed before", fakeAsync(() => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_onece, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
@@ -812,14 +829,17 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
-        spyOn( underTest, "setEmail" ).and.stub();
+        spyOn( underTest, 'getEmailCountryCode' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
-        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.notifications ).toEqual( notifications );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
         expect( underTest.summaryReports ).toBe( summaryReports );
@@ -830,15 +850,18 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( notifications );
         expect( underTest.openNotificationDialog ).toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.hasCarouselStyle ).toBeFalsy();
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set all data WHEN no occurred problem and style is popup once and viewed before", fakeAsync(() => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_onece, 'description', notificationType.event, true );
         const notification2 = createNotification( 1, notificationStyle.carousel_popup_onece, 'description', notificationType.event, true );
+        const carouselNotifications = [notification2];
         const notifications = [notification, notification2];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -858,14 +881,16 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
-        spyOn( underTest, "setEmail" ).and.stub();
+        spyOn( underTest, 'getEmailCountryCode' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
-        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
         expect( underTest.summaryReports ).toBe( summaryReports );
@@ -876,14 +901,17 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( popupNotifications );
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.hasCarouselStyle ).toBeTruthy();
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set all data WHEN no occurred problem and style is popup every time and isReloaded is true", fakeAsync(() => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
         const notification2 = createNotification( 1, notificationStyle.carousel_popup_every_time, 'description', notificationType.event, false );
+        const carouselNotifications = [notification2];
+        const defaultNotifications = [notification];
         const notifications = [notification, notification2];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -905,14 +933,16 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( Observable.of( isReloaded ) );
         spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
-        spyOn( underTest, "setEmail" ).and.stub();
+        spyOn( underTest, 'getEmailCountryCode' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
-        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
         expect( underTest.summaryReports ).toBe( summaryReports );
@@ -923,14 +953,17 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( notifications );
         expect( underTest.openNotificationDialog ).toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.hasCarouselStyle ).toBeTruthy();
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set all data WHEN no occurred problem and style is popup every time and isReloaded is false", fakeAsync(() => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -952,14 +985,16 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( isReloaded );
         spyOn( underTest, "checkAccount" ).and.returnValue(Observable.of(  undefined ));
-        spyOn( underTest, "setEmail" ).and.stub();
+        spyOn( underTest, 'getEmailCountryCode' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
-        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
         expect( underTest.summaryReports ).toBe( summaryReports );
@@ -970,13 +1005,16 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( popupNotifications );
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.hasCarouselStyle ).toBeFalsy();
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get notifications", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
+        const carouselNotifications = [];
+        const defaultNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
@@ -995,13 +1033,17 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
-        spyOn( underTest, "setEmail" ).and.stub();
+        spyOn( underTest, 'getEmailCountryCode' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
         
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.notifications ).toBeUndefined();
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBeUndefined();
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
@@ -1013,13 +1055,17 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toBeUndefined();
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set all data and don't show popup notification WHEN is show publisher onboarding task panel", fakeAsync(() => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -1042,14 +1088,16 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( isReloaded );
         spyOn( underTest, "checkAccount" ).and.returnValue(Observable.of(  undefined ));
-        spyOn( underTest, "setEmail" ).and.stub();
+        spyOn( underTest, 'getEmailCountryCode' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
-        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
         expect( underTest.summaryReports ).toBe( summaryReports );
@@ -1060,13 +1108,17 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( popupNotifications );
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set all data and don't show popup notification WHEN don't show publisher onboarding task panel and show email verification popup", fakeAsync(() => {
         // given
         const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -1090,14 +1142,16 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( isReloaded );
         spyOn( underTest, "checkAccount" ).and.returnValue(Observable.of(  undefined ));
-        spyOn( underTest, "setEmail" ).and.stub();
+        spyOn( underTest, 'getEmailCountryCode' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
         
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
-        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
         expect( underTest.summaryReports ).toBe( summaryReports );
@@ -1108,54 +1162,16 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( popupNotifications );
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.setEmail ).toHaveBeenCalled();
-    }) );
-
-    it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get latest campaigns", fakeAsync(() => {
-        // given
-        const notifications = [new Notification()];
-        const latestCampaigns = [new Campaign( 0, "" )];
-        const promotedCampaigns = [new Campaign( 1, "" )];
-        const zoneId = "Asia/Jakarta";
-        const summaryReports = new SummaryReports();
-        const activePopupNotificationId = 0;
-        underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
-        spyOn( underTest, "initConditions" ).and.stub();
-        spyOn( underTest, "initDateRangePicker" ).and.stub();
-        spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "setCurrency" ).and.stub();
-        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( underTest, 'openNotificationDialog' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.throw( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
-        spyOn( underTest, "setEmail" ).and.stub();
-        
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.notifications ).toBeUndefined();
-        expect( underTest.latestCampaigns ).toBeUndefined();
-        expect( underTest.promotedCampaigns ).toBeUndefined();
-        expect( underTest.zoneId ).toBeUndefined();
-        expect( underTest.summaryReports ).toBeUndefined();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeTruthy();
-        expect( underTest.setCurrency ).toHaveBeenCalled();
-        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
-        expect( underTest.popUpNotifications ).toBeUndefined();
-        expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
-        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get promoted campaigns", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
+        const carouselNotifications = [];
+        const defaultNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
@@ -1174,13 +1190,17 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
-        spyOn( underTest, "setEmail" ).and.stub();
+        spyOn( underTest,  'getEmailCountryCode' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
         
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.notifications ).toBeUndefined();
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBeUndefined();
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
@@ -1192,12 +1212,16 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toBeUndefined();
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get zone ID", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
+        const carouselNotifications = [];
+        const defaultNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
@@ -1216,13 +1240,17 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.throw( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
-        spyOn( underTest, "setEmail" ).and.stub();
+        spyOn(underTest, 'getEmailCountryCode').and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
         
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.notifications ).toBeUndefined();
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.latestCampaigns ).toBeUndefined();
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
@@ -1234,13 +1262,17 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toBeUndefined();
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set data without summary reports WHEN occurred problem to get summary report data", fakeAsync(() => {
         // given
         const notification = createNotification( 1, notificationStyle.default_style, 'description', notificationType.event, false );
         const notifications = [notification];
+        const carouselNotifications = [];
+        const defaultNotifications = [notification];
         const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
@@ -1260,14 +1292,16 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.throw( summaryReports ) );
         spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of(undefined) );
-        spyOn( underTest, "setEmail" ).and.stub();
-        
+        spyOn(underTest, 'getEmailCountryCode').and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'getPublisherCountryCode').and.stub();
+
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
-        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.carouselNotifications ).toEqual( carouselNotifications );
+        expect( underTest.defaultNotifications ).toEqual( defaultNotifications );
         expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
         expect( underTest.zoneId ).toBe( zoneId );
         expect( underTest.summaryReports ).toBeUndefined();
@@ -1278,8 +1312,34 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( popupNotifications );
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.setEmail ).toHaveBeenCalled();
+        expect( underTest.getEmailCountryCode ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+        expect( underTest.getPublisherCountryCode).toHaveBeenCalled();
     }) );
+
+    it('Method getLatestCampaigns SHOULD return latest campaigns WHEN called', fakeAsync(() => {
+        // given
+        const campaigns = [new Campaign( 0, "" )];
+        mockCampaignService.latestCampaigns$ = of(campaigns)
+
+        // when
+        underTest.getLatestCampaigns();
+
+        // then
+        expect( underTest.latestCampaigns ).toEqual( campaigns );
+    }));
+
+    it('Method getPublisherCountryCode SHOULD return country code WHEN called', fakeAsync(() => {
+        // given
+        const countryCode = "ID";
+        mockCountryService.publisherCountryCode$ = of(countryCode);
+
+        // when
+        underTest.getPublisherCountryCode();
+
+        // then
+        expect( underTest.publisherCountryCode ).toEqual( countryCode );
+    }));
 
     it( "Method setDateKeyToLocalStorage SHOULD set correct local storage data WHEN given date is same range", fakeAsync(() => {
         // given
@@ -1589,11 +1649,13 @@ describe( "Test TopComponent: ", () => {
         const expectedViewedNotificationIds = [2];
         spyOn( mockNotificationService, "insertViewedNotifications" ).and.returnValue( Observable.of( 1 ) );
         spyOn( mockLocalStorageService, "setBooleanItem" ).and.stub();
+        spyOn( underTest, 'createViewedNotificationIds').and.returnValue( expectedViewedNotificationIds );
 
         // when
         underTest.onCloseNotifications();
 
         // then
+        expect( mockNotificationService.insertViewedNotifications ).toHaveBeenCalledWith( expectedViewedNotificationIds );
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isReloaded, false );
     } );
 
@@ -1601,6 +1663,7 @@ describe( "Test TopComponent: ", () => {
         // given
         underTest.notifications = createNotifications( true );
         const expectedViewedNotificationIds = [];
+        spyOn( underTest, 'createViewedNotificationIds').and.returnValue( expectedViewedNotificationIds );
         spyOn( mockNotificationService, "insertViewedNotifications" ).and.stub();
         spyOn( mockLocalStorageService, "setBooleanItem" ).and.stub();
 
@@ -1609,7 +1672,6 @@ describe( "Test TopComponent: ", () => {
 
         // then
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isReloaded, false );
-        expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalled();
         expect( mockNotificationService.insertViewedNotifications ).not.toHaveBeenCalled();
     } );
 
@@ -1626,6 +1688,7 @@ describe( "Test TopComponent: ", () => {
                 notificationType.event,
                 false );
         underTest.notifications = [notification1, notification2];
+        underTest.popUpNotifications = [notification1, notification2];
         const expectedViewedNotificationIds = [2];
 
         // when
@@ -1635,74 +1698,75 @@ describe( "Test TopComponent: ", () => {
         expect( actual ).toEqual( expectedViewedNotificationIds );
     } );
 
-    it( "Method createViewedNotificationIds SHOULD return expected WHEN there is no unviewed popup once notifications", () => {
+    it("Method createViewedNotificationIds SHOULD return expected WHEN there is no unviewed popup once notifications", () => {
         // given
-        underTest.notifications = createNotifications( true );
+        underTest.notifications = createNotifications(true);
+        underTest.popUpNotifications = underTest.notifications.filter(notification => notification.style === notificationStyle.popup_onece)
         const expectedViewedNotificationIds = [];
 
         // when
         const actual = underTest.createViewedNotificationIds();
 
         // then
-        expect( actual ).toEqual( expectedViewedNotificationIds );
-    } );
+        expect(actual).toEqual(expectedViewedNotificationIds);
+    });
 
-    it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated",  async(() => {
-            // given
-            spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( of( false ) );
-            spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
-    
-            // when
-            const actual = underTest.checkAccountActivated();
-    
-            // then
-            actual.subscribe(()=>{
-                expect( underTest.isShowEmailVerificationPopup ).toBeTruthy();
-                expect( underTest.setEmailVerificationPopupConfiguration ).toHaveBeenCalled();
-            })
-        }));
-
-    it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
+    it("Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated", async(() => {
         // given
-        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( of( true ) );
-        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+        spyOn(mockPublisherAccountService, "isAccountActivated").and.returnValue(of(false));
+        spyOn(underTest, "setEmailVerificationPopupConfiguration").and.stub();
 
         // when
         const actual = underTest.checkAccountActivated();
 
         // then
-        actual.subscribe(()=>{
-            expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
-            expect( underTest.setEmailVerificationPopupConfiguration ).not.toHaveBeenCalled();
-        })
+        actual.subscribe(() => {
+            expect(underTest.isShowEmailVerificationPopup).toBeTruthy();
+            expect(underTest.setEmailVerificationPopupConfiguration).toHaveBeenCalled();
+        });
+    }));
+
+    it("Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
+        // given
+        spyOn(mockPublisherAccountService, "isAccountActivated").and.returnValue(of(true));
+        spyOn(underTest, "setEmailVerificationPopupConfiguration").and.stub();
+
+        // when
+        const actual = underTest.checkAccountActivated();
+
+        // then
+        actual.subscribe(() => {
+            expect(underTest.isShowEmailVerificationPopup).toBeFalsy();
+            expect(underTest.setEmailVerificationPopupConfiguration).not.toHaveBeenCalled();
+        });
     });
 
-    it( "Method checkOnboardingTaskProgress SHOULD call setOnboardingProgress and checkOnboardingStatus method and set onboardingTaskProgress WHEN called", () => {
+    it("Method checkOnboardingTaskProgress SHOULD call setOnboardingProgress and checkOnboardingStatus method and set onboardingTaskProgress WHEN called", () => {
         // given
         const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
-        spyOn( mockPublisherAccountService, 'getOnboardingTaskProgress' ).and.returnValue(of(onboardingTaskProgress));
-        spyOn( underTest, 'setOnboardingProgress' ).and.stub();
-        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
+        spyOn(mockPublisherAccountService, 'getOnboardingTaskProgress').and.returnValue(of(onboardingTaskProgress));
+        spyOn(underTest, 'setOnboardingProgress').and.stub();
+        spyOn(underTest, 'checkOnboardingStatus').and.stub();
+        spyOn(underTest, 'checkTaskProgress').and.stub();
 
         // when
         const actual = underTest.checkOnboardingTaskProgress();
 
         // then
-        actual.subscribe(()=>{
-            expect( underTest.setOnboardingProgress ).toHaveBeenCalled();
-            expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
-            expect( underTest.onboardingTaskProgress ).toEqual( onboardingTaskProgress );
-        })
+        actual.subscribe(() => {
+            expect(underTest.setOnboardingProgress).toHaveBeenCalled();
+            expect(underTest.checkOnboardingStatus).toHaveBeenCalled();
+            expect(underTest.checkTaskProgress).toHaveBeenCalled();
+            expect(underTest.onboardingTaskProgress).toEqual(onboardingTaskProgress);
+        });
     });
 
     it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.email = email;
+        underTest.emailCountryCode = new EmailCountryCode('ID', 'Indonesia')
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.of( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -1710,57 +1774,174 @@ describe( "Test TopComponent: ", () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isResendActivationLinkSuccess ).toBe( true );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.email = email;
+        underTest.emailCountryCode = new EmailCountryCode('ID', 'Indonesia')
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
-        expect( underTest.isIncorrectEmail ).toBe( true );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith( underTest.emailCountryCode );
+        expect( underTest.isIncorrectEmail ).toBeTruthy();
     } );
 
     it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
         // given
-        const email = new Email();
-        email.email = "email";
-        underTest.email = email;
+        underTest.emailCountryCode = new EmailCountryCode('ID', 'Indonesia')
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
-        expect( underTest.isBadRequest ).toBe( true );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockAuthService.resendActivationLinkBy ).toHaveBeenCalledWith(underTest.emailCountryCode );
+        expect( underTest.isBadRequest ).toBeTruthy();
     } );
 
-    it( 'Method setMail SHOULD set correct email WHEN API call is successful', () => {
+    it('Method getEmailCountryCode SHOULD set emailCountryCode WHEN called', () => {
         // given
-        const email = 'email';
-        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
+        const email = 'test@gmail.com';
+        const countryCode = 'ID';
+        underTest.publisherCountryCode = countryCode;
+        underTest.emailCountryCode = new EmailCountryCode();
+        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
+        spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
 
         // when
-        underTest.setEmail();
+        underTest.getEmailCountryCode();
 
         // then
-        expect( underTest.email.email ).toEqual( email );
-        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
-    } );
+        expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
+        expect( underTest.emailCountryCode ).toEqual( new EmailCountryCode(email, countryCode) );
+    });
+
+    it('Method getEmailCountryCode SHOULD not set emailCountryCode WHEN called error', () => {
+        // given
+        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.throw( new Error() ) );
+
+        // when
+        underTest.getEmailCountryCode();
+
+        // then
+        expect( underTest.emailCountryCode ).toBeUndefined();
+        expect( underTest.isLoading).toBeFalsy();
+    });
+
+    it('Method checkTaskProgress SHOULD set correct data WHEN called and current onboarding step is answered quick questions', () => {
+        // given
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isQuickQuestionsAnswered = false;
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = false;
+        onboardingTaskProgress.isCreativeAccessed = false;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+
+        // when
+        underTest.checkTaskProgress();
+
+        // then
+        expect(underTest.shouldShowStep2Button).toBeTruthy();
+    });
+
+    it('Method checkTaskProgress SHOULD set correct data WHEN called and current onboarding step is applied campaign or affiliated', () => {
+        // given
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        underTest.step2Status = StepStatus.NOT_STARTED;
+        underTest.step3Status = StepStatus.NOT_STARTED;
+        onboardingTaskProgress.isQuickQuestionsAnswered = true;
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = false;
+        onboardingTaskProgress.isCreativeAccessed = false;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+
+        // when
+        underTest.checkTaskProgress();
+
+        // then
+        expect(underTest.shouldShowStep3Button).toBeTruthy();
+        expect(underTest.shouldShowStep2Button).toBeFalsy();
+        expect(underTest.step2Status).toBe(StepStatus.COMPLETED);
+        expect(underTest.step3Status).toBe(StepStatus.TODO);
+    });
+
+    it('Method checkTaskProgress SHOULD set correct data WHEN called and current onboarding step is creative accessed', () => {
+        // given
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        underTest.step3Status = StepStatus.NOT_STARTED;
+        underTest.step4Status = StepStatus.NOT_STARTED;
+        onboardingTaskProgress.isQuickQuestionsAnswered = true;
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = true;
+        onboardingTaskProgress.isCreativeAccessed = false;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+
+        // when
+        underTest.checkTaskProgress();
+
+        // then
+        expect(underTest.shouldShowStep3Button).toBeFalsy();
+        expect(underTest.shouldShowStep4Button).toBeTruthy();
+        expect(underTest.step3Status).toBe(StepStatus.COMPLETED);
+        expect(underTest.step4Status).toBe(StepStatus.TODO);
+    });
+
+    it('Method checkTaskProgress SHOULD set correct data WHEN called and all onboarding steps are completed', () => {
+        // given
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        underTest.step4Status = StepStatus.NOT_STARTED;
+        onboardingTaskProgress.isQuickQuestionsAnswered = true;
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = true;
+        onboardingTaskProgress.isCreativeAccessed = true;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+
+        // when
+        underTest.checkTaskProgress();
+
+        // then
+        expect(underTest.shouldShowStep4Button).toBeFalsy();
+        expect(underTest.step4Status).toBe(StepStatus.COMPLETED);
+    });
+
+    it('Method doStep SHOULD call correct methods WHEN called and step is 2', () => {
+        // given
+        spyOn(underTest, 'showQuickQuestionsTutorial').and.stub();
+
+        // when
+        underTest.doStep(2);
+
+        // then
+        expect(underTest.showQuickQuestionsTutorial).toHaveBeenCalled();
+    });
+
+    it('Method doStep SHOULD call correct methods WHEN called and step is 3', () => {
+        // given
+        spyOn(underTest, 'showApplyCampaignTutorial').and.stub();
+
+        // when
+        underTest.doStep(3);
+
+        // then
+        expect(underTest.showApplyCampaignTutorial).toHaveBeenCalled();
+    });
+
+    it('Method doStep SHOULD call correct methods WHEN called and step is 4', () => {
+        // given
+        spyOn(underTest, 'showGetAffiliateLinkTutorial').and.stub();
+
+        // when
+        underTest.doStep(4);
+
+        // then
+        expect(underTest.showGetAffiliateLinkTutorial).toHaveBeenCalled();
+    });
 });
 
 function createNotification( id: number,

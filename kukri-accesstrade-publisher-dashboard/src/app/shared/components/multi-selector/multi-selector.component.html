@@ -1,41 +1,50 @@
-<div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown form-control" multiple="multiple" tabindex="0" aria-invalid="false">
-  <span class="ui-select-match">
-    <span *ngFor="let selectedItem of selectedItemGroup">
-      <span style="margin-right: 3px;" class="ui-select-match-item btn btn-default btn-xs" tabindex="-1" type="button" role="button">
-        <span class="close ui-select-match-close" role="button" tabindex="0" (click)="remove(selectedItem)">&nbsp;x</span>
-        <span>
-          <span>{{selectedItem.name}}</span>
+<div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown" multiple="multiple" tabindex="0"
+     aria-invalid="false">
+    <input type="text" autocomplete="off" spellcheck="false" class="ui-select-search form-control"
+           data-toggle="dropdown" tabindex="0" readonly placeholder="{{placeHolder}}">
+    <span class="ui-select-match">
+      <span *ngFor="let selectedItem of selectedItemGroup">
+        <span style="margin-right: 3px;" class="ellipsis ui-select-match-item btn btn-default btn-xs w160-px"
+              tabindex="-1" type="button" role="button">
+          <span class="close ui-select-match-close" role="button" tabindex="0" (click)="remove(selectedItem)">
+              <svg xmlns="http://www.w3.org/2000/svg" height="16" viewBox="0 -960 960 960" width="16" fill="#fff"><path
+                      d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>
+          </span>
+          <span>
+            <span>{{ selectedItem.name }}</span>
+          </span>
         </span>
       </span>
     </span>
-  </span>
-  <input type="text" autocomplete="off" spellcheck="false" class="ui-select-search" data-toggle="dropdown" tabindex="0" readonly>
-  <ul *ngIf="hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
-    <div *ngFor="let itemGroup of itemGroups">
-      <li class="ui-select-choices-group">
-        <div class="divider"></div>
-        <div class="ui-select-choices-group-label dropdown-header">
-          <a *ngIf="selectedItemGroup.length < maxItemNumber" href="javascript:void(0)" (click)="select(itemGroup)">
-            {{itemGroup.name}}
-          </a>
-          <a *ngIf="selectedItemGroup.length >= maxItemNumber">
-            {{itemGroup.name}}
-          </a>
+    <ul *ngIf="hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
+        <div *ngFor="let itemGroup of itemGroups">
+            <li class="ui-select-choices-group">
+                <div class="divider"></div>
+                <div class="ui-select-choices-group-label dropdown-header">
+                    <a *ngIf="selectedItemGroup.length < maxItemNumber" href="javascript:void(0)"
+                       (click)="select(itemGroup)">
+                        {{ itemGroup.name }}
+                    </a>
+                    <a *ngIf="selectedItemGroup.length >= maxItemNumber">
+                        {{ itemGroup.name }}
+                    </a>
+                </div>
+            </li>
+            <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let item of itemGroup.items">
+                <a *ngIf="selectedItemGroup.length < maxItemNumber" href="javascript:void(0)"
+                   class="ui-select-choices-row-inner" (click)="select(item)">
+                    <div>{{ item.name }}</div>
+                </a>
+                <a *ngIf="selectedItemGroup.length >= maxItemNumber" class="ui-select-choices-row-inner">
+                    <div>{{ item.name }}</div>
+                </a>
+            </div>
         </div>
-      </li>
-      <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let item of itemGroup.items">
-        <a *ngIf="selectedItemGroup.length < maxItemNumber" href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(item)">
-          <div>{{item.name}}</div>
-        </a>
-        <a *ngIf="selectedItemGroup.length >= maxItemNumber" class="ui-select-choices-row-inner" >
-          <div>{{item.name}}</div>
-        </a>
-      </div>
-    </div>
-  </ul>
-  <ul *ngIf="!hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
-    <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let itemGroup of itemGroups">
-      <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)"> {{itemGroup.name}} </a>
-    </div>
-  </ul>
+    </ul>
+    <ul *ngIf="!hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
+        <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let itemGroup of itemGroups">
+            <a href="javascript:void(0)" class="ui-select-choices-row-inner"
+               (click)="select(itemGroup)"> {{ itemGroup.name }} </a>
+        </div>
+    </ul>
 </div>

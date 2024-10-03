@@ -35,10 +35,13 @@ export class AppliedCampaignsComponent extends BaseCampaignsListingComponent {
         this.selectedTabName = campaignTabName.applied;
         this.campaignTabDescription = campaignTabDescription.applied;
 
-        this.campaignService.listAppliedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
+        this.campaignService.listAppliedCampaigns( this.siteId, this.keyword,
+                this.selectedCampaignCategories, this.selectedCampaignTypes,
+                this.selectedCampaignApplications, this.selectedCountries,
+                this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
-
+                this.campaigns = this.removeDuplicateData(this.campaigns);
                 this.isFailed = false;
                 this.isLoading = false;
                 this.isFetchingMoreCampaigns = false;

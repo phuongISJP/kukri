@@ -11,7 +11,7 @@ export class BonusService {
     registerFixedBonus(conditions: RegisterFixedBonusCsvConditions): Observable<any> {
         let formData = new FormData();
         formData.append('file', conditions.uploadedFile);
-        return this.apiService.postFormDataAndExtractResult('/v1/staff/bonus/fixed-bonus/register-csv', formData);
+    return this.apiService.postFormDataAndExtractResult('/v1/staff/bonus/fixed-bonus/register-csv', formData);
     }
 
   getBonusSettingData(conditions : any): Observable<any> {

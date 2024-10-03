@@ -5,7 +5,8 @@ import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
     selector: 'tutorial-tooltip',
-    templateUrl: 'tutorial-tooltip.component.html'
+    templateUrl: 'tutorial-tooltip.component.html',
+    styleUrls: [ 'tutorial-tooltip.component.scss' ]
 } )
 
 export class TutorialTooltipComponent extends TutorialElementBaseComponent {

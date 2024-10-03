@@ -1,0 +1,95 @@
+.text-menu {
+  font-family: inherit;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+  color: #464646;
+}
+
+.menu-item {
+  a.sub-link, a.parent-link {
+    border-radius: 50px;
+  }
+  a.sub-link.active,  a.parent-link.active {
+    background: rgba(239, 101, 7, 0.05)!important;
+  }
+  a.parent-link:hover {
+    background: rgba(97, 97, 97, 0.05)!important;
+  }
+  .parent-link {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+
+    .arrow-right {
+      position: absolute;
+      right: 12px;
+    }
+
+    .badge {
+      position: absolute;
+      right: 15px;
+    }
+
+    &[aria-expanded="true"] {
+      .arrow-right {
+        transform: rotate(90deg);
+        transition: 0.5s;
+      }
+    }
+
+    &[aria-expanded="false"] {
+      .arrow-right {
+        transition: 0.5s;
+      }
+    }
+  }
+
+  .sub-menu-item {
+    .sub-link {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      gap: 10px;
+      .material-symbols-outlined {
+        font-size: 20px;
+      }
+      .badge {
+        position: absolute;
+        right: 15px;
+      }
+    }
+  }
+}
+
+.nav-overlay {
+  display: none;
+}
+
+.scrollable {
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: 90%;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 767px) {
+  .nav-overlay {
+    display: block;
+    position: fixed;
+    background: rgba(54, 51, 51, 0.84);
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    animation: fadeIn 0.5s;
+  }
+}
+

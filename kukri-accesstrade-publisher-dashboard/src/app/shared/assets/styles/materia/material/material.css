@@ -718,3 +718,11 @@ button.md-no-style {
   -ms-transform: translate(0, 0);
   opacity: .8;
 }
+
+.mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar {
+    background: #EF6507!important;
+}
+
+.mat-tab-label-active{
+  opacity: 1.0!important;
+}

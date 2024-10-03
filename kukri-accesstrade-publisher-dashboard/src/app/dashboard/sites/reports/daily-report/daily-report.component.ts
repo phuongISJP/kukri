@@ -107,7 +107,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
@@ -126,7 +125,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     }
 
     showReport() {
-        this.isLoading = true;
+        this.isFindingReport = true;
         this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
@@ -143,7 +142,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
                 this.report = dailyReports.report;
                 this.saveConditions( localStorageName.dailyReport );
                 if ( !this.report || this.report.length == 0 ) {
-                    this.isLoading = false;
+                    this.isFindingReport = false;
                     return;
                 }
 
@@ -161,11 +160,11 @@ export class DailyReportComponent extends DateBasedReportComponent {
                 this.drawComparisonChart();
                 this.drawTable();
                 this.setTablePageSize( tablePageSizes[0] );
-                this.isLoading = false;
+                this.isFindingReport = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.isFindingReport = false;
             }
         );
     }

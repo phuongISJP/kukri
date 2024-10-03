@@ -24,8 +24,9 @@ export class BaseQuickQuestionsComponent {
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 const accountType: string = account.accountType;
-                if ( accountTypes.INDIVIDUAL == accountTypes[accountType]
-                    || accountTypes.OVERSEAS_INDIVIDUAL == accountTypes[accountType] ) {
+                if ( accountTypes.INDIVIDUAL === accountTypes[accountType]
+                    || accountTypes.OVERSEAS_INDIVIDUAL === accountTypes[accountType]
+                    || accountTypes.INFLUENCER === accountTypes[accountType]) {
                     this.individual = account;
                 } else {
                     this.corporate = account;
@@ -44,18 +45,23 @@ export class BaseQuickQuestionsComponent {
         this.isLoading = true;
         this.siteService.listSites().subscribe(
             ( sites: Site[] ) => {
-                const siteId = sites[0].id;
-                this.siteService.getSite( sites[0].id ).subscribe(
-                    ( site: Site ) => {
-                        this.site = site;
-                        this.site.id = siteId;
-                        this.selectedType = siteTypes.find( type => type.name == this.site.type );
-                        this.selectedTraffic = traffics.find( traffic => traffic.name == this.site.traffic );
-                        this.selectedLeadGeneration = leadGenerations.find( leadGeneration => leadGeneration.name == this.site.leadGeneration );
-                        this.isFailed = false;
-                        this.isLoading = false;
-                    }
-                );
+                if ( sites.length > 0) {
+                    const siteId = sites[0].id;
+                    this.siteService.getSite( sites[0].id ).subscribe(
+                        ( site: Site ) => {
+                            this.site = site;
+                            this.site.id = siteId;
+                            this.selectedType = siteTypes.find( type => type.name == this.site.type );
+                            this.selectedTraffic = traffics.find( traffic => traffic.name == this.site.traffic );
+                            this.selectedLeadGeneration = leadGenerations.find( leadGeneration => leadGeneration.name == this.site.leadGeneration );
+                            this.isFailed = false;
+                            this.isLoading = false;
+                        }
+                    );
+                } else {
+                    this.isFailed = false;
+                    this.isLoading = false;
+                }
             },
             error => {
                 this.isFailed = true;

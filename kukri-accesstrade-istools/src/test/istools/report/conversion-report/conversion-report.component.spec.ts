@@ -7,13 +7,15 @@ import {
     CheckboxFilterPipe,
     CheckboxService,
     ConversionReport,
-    ConversionReportItem,
-    BaseReport,
     ConversionReportComponent,
     ConversionReportConditions,
+    ConversionReportItem,
+    conversionStatus,
     CountryService,
     DateRangePickerService,
+    EmailService,
     FileService,
+    fixedExportHeaderLabels,
     fixedExportHeaders,
     GoogleChartsService,
     Item,
@@ -22,18 +24,16 @@ import {
     MerchantAccountService,
     MomentService,
     notSelectedItem,
+    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService,
-    fixedExportHeaderLabels,
-    EmailService,
-    PopupConfiguration,
-    PermissionService,
-    conversionStatus
+    SiteService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
-import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import {
+    PendingForMerchantPaymentConfiguration
+} from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
 };
@@ -143,7 +143,6 @@ describe( 'ConversionReportComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
-    const accountId = 'accountId';
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -232,6 +231,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'enablePublisherType' ).and.stub();
         spyOn( underTest, 'initConversionStatuses').and.stub();
 
+
         // when
         underTest.ngOnInit();
 
@@ -273,7 +273,9 @@ describe( 'ConversionReportComponent Test', () => {
     it( 'Method setTablePageSize SHOULD set correct data WHEN called', () => {
         // given
         const expected = 15;
+        underTest.conditions = new ConversionReportConditions( '', '' );
         spyOn( underTest, 'setPage' ).and.stub();
+        spyOn( underTest, 'loadData' ).and.stub();
 
         // when
         underTest.setTablePageSize( expected );
@@ -281,55 +283,22 @@ describe( 'ConversionReportComponent Test', () => {
         // then
         expect( underTest.currentPageSize ).toBe( expected );
         expect( underTest.setPage ).toHaveBeenCalledWith( 1 );
-    } );
-
-    it( 'Method setPage SHOULD set correct data WHEN called', () => {
-        // given
-        const expected = 15;
-        spyOn( underTest, 'setCurrentPageData' ).and.stub();
-
-        // when
-        underTest.setPage( expected );
-
-        // then
-        expect( underTest.currentPage ).toBe( expected );
-        expect( underTest.setCurrentPageData ).toHaveBeenCalledTimes( 1 );
-    } );
-
-    it( 'Method setCurrentPageData SHOULD set correct current page data WHEN called', () => {
-        // given
-        underTest.currentPage = 2;
-        underTest.currentPageSize = 2;
-        const conversion1 = new ConversionReportItem();
-        conversion1.conversionId = 1;
-        const conversion2 = new ConversionReportItem();
-        conversion2.conversionId = 2;
-        const conversion3 = new ConversionReportItem();
-        conversion3.conversionId = 3;
-        const conversion4 = new ConversionReportItem();
-        conversion4.conversionId = 4;
-        const conversion5 = new ConversionReportItem();
-        conversion5.conversionId = 5;
-        underTest.reportItems = [conversion1, conversion2, conversion3, conversion4,
-            conversion5];
-
-        // when
-        underTest.setCurrentPageData();
-
-        // then
-        expect( underTest.currentPageData ).toEqual( [conversion3, conversion4] );
+        expect( underTest.loadData ).toHaveBeenCalled();
     } );
 
     it( 'Method pageChanged SHOULD call set page WHEN called', () => {
         // given
         const event = { currentPage: 10 };
+        underTest.conditions = new ConversionReportConditions( '', '' );
         spyOn( underTest, 'setPage' ).and.stub();
+        spyOn( underTest, 'loadData' ).and.stub();
 
         // when
         underTest.pageChanged( event )
 
         // then
         expect( underTest.setPage ).toHaveBeenCalledWith( 10 );
+        expect( underTest.loadData ).toHaveBeenCalled();
     } );
 
     it( 'Method exportConversionReportDataToCSV SHOULD call downloadCSVFile WHEN called', () => {
@@ -415,9 +384,6 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaders['Postback Url'] ).toBe( 'postbackUrl' );
         expect( exportHeaders['Device Type'] ).toBe( 'deviceType' );
         expect( exportHeaders['Publisher Site User ID'] ).toBe( 'pointbackId' );
-        expect( exportHeaders['Click Referer'] ).toBe( 'clickReferer' );
-        expect( exportHeaders['Click URL'] ).toBe( 'clickUrl' );
-        expect( exportHeaders['Click User Agent'] ).toBe( 'clickUserAgent' );
         expect( exportHeaders['AT Bonus'] ).toBe( 'atBonus' );
         expect( exportHeaders['Publisher Bonus'] ).toBe( 'publisherBonus' );
         expect( exportHeaders['Publisher Agent Bonus'] ).toBe( 'publisherAgentBonus' );
@@ -468,13 +434,10 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[37] ).toBe( 'Postback Url' );
         expect( exportHeaderLabels[38] ).toBe( 'Device Type' );
         expect( exportHeaderLabels[39] ).toBe( 'Publisher Site User ID' );
-        expect( exportHeaderLabels[40] ).toBe( 'Click Referer' );
-        expect( exportHeaderLabels[41] ).toBe( 'Click URL' );
-        expect( exportHeaderLabels[42] ).toBe( 'Click User Agent' );
-        expect( exportHeaderLabels[43] ).toBe( 'c1' );
-        expect( exportHeaderLabels[44] ).toBe( '2' );
-        expect( exportHeaderLabels[45] ).toBe( 'c3-1' );
-        expect( exportHeaderLabels[46] ).toBe( 'c3-2' );
+        expect( exportHeaderLabels[40] ).toBe( 'c1' );
+        expect( exportHeaderLabels[41] ).toBe( '2' );
+        expect( exportHeaderLabels[42] ).toBe( 'c3-1' );
+        expect( exportHeaderLabels[43] ).toBe( 'c3-2' );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {
@@ -576,6 +539,7 @@ describe( 'ConversionReportComponent Test', () => {
         const currencyCode = 'IDR';
         const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
         const conversionReportSummary: ConversionReportItem = new ConversionReportItem();
+        conversionReportSummary.rows = 2;
         const conversionReport: ConversionReport = new ConversionReport();
         conversionReport.reportItems = reportItems;
         conversionReport.summary = conversionReportSummary;

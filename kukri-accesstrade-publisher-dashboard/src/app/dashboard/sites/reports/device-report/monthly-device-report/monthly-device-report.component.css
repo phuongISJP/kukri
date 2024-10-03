@@ -16,3 +16,9 @@
     width: 100%;
     display: inline-block;
 }
+:host >>>{
+    .ui-select-container.ui-select-multiple.ui-select-bootstrap.dropdown > div {
+        border-radius: 20px !important;
+        border: 1px solid #E0E0E0 !important;
+        padding: 2px;
+    }}

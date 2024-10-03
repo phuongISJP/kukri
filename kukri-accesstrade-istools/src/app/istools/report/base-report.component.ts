@@ -1,69 +1,54 @@
 import {
-    CampaignReportConditions,
-    Checkbox,
-    ConversionReportConditions,
-    Country,
-    GoogleTableOptions,
-    Item,
-    ItemGroup,
-    PopupConfiguration,
-    Report,
-    ReportConditions,
-    PendingForMerchantPaymentConfiguration, BonusReportConditions
-} from '../../shared/models';
-import {
-    campaignElementId,
+    BonusReportConditions,
     campaignPlaceHolder,
+    CampaignReportConditions,
+    CampaignService,
+    CategoryService,
+    Checkbox,
+    CheckboxService,
+    ConversionReportConditions,
     conversionStatus,
     conversionStatuses,
     conversionStatusNames,
+    Country,
+    CountryService,
     defaultTableOption,
     deviceTypes,
-    fractionalDigitCountInExportedReport,
-    hasCampaignChildren,
-    hasCategoryChildren,
-    hasMerchantChildren,
-    hasPublisherAgencyChildren,
-    hasPublisherChildren,
-    hasSearchCampaignButton,
-    hasSearchMerchantButton,
-    hasSearchPublisherButton,
-    hasSearchSiteButton,
-    hasSiteChildren,
-    hasSiteTypeChildren,
-    merchantElementId,
-    merchantPlaceHolder,
-    notSelectedItem,
-    periodBase,
-    periodExportLocalizationNames,
-    publisherElementId,
-    publisherPlaceHolder,
-    publisherTypes,
-    ResponseStatusCodes,
-    siteElementId,
-    sitePlaceHolder,
-    staffAccountSettingPage,
-    tablePageSizes,
-} from '../../shared/constants';
-import {
-    CampaignService,
-    CategoryService,
-    CheckboxService,
     EmailService,
     FileService,
+    fractionalDigitCountInExportedReport,
     GoogleChartsService,
+    GoogleTableOptions,
+    hasCampaignChildren,
+    hasCategoryChildren,
+    Item,
+    ItemGroup,
     LocalizationService,
     MerchantAccountService,
+    merchantPlaceHolder,
+    notSelectedItem,
+    PendingForMerchantPaymentConfiguration,
+    periodBase,
+    periodExportLocalizationNames,
+    PermissionService,
+    PopupConfiguration,
     PublisherAccountService,
     PublisherAgencyService,
+    publisherPlaceHolder,
+    publisherTypes,
+    Report,
+    ReportConditions,
     ReportService,
+    ResponseStatusCodes,
+    sitePlaceHolder,
     SiteService,
-    PermissionService
-} from '../../shared/services';
-import { Response } from "@angular/http";
-import { env } from "../../../environments/environment";
-import { forkJoin, Observable } from "rxjs";
-import { CountryService } from "../../shared/services/common/country.service";
+    staffAccountSettingPage,
+    tablePageSizes
+} from '../../shared';
+import { Response } from '@angular/http';
+import { env } from '../../../environments/environment';
+import { forkJoin, Observable, Subject } from 'rxjs';
+import { debounceTime, filter, tap } from 'rxjs/operators';
 
 export class BaseReportComponent<M, C extends ReportConditions> {
 
@@ -76,28 +61,18 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     publisherTypes = publisherTypes;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
-    hasMerchantChildren: boolean = hasMerchantChildren;
-    hasPublisherChildren: boolean = hasPublisherChildren;
     hasCampaignChildren: boolean = hasCampaignChildren;
-    hasSiteChildren: boolean = hasSiteChildren;
-    hasSiteTypeChildren: boolean = hasSiteTypeChildren;
     hasCategoryChildren: boolean = hasCategoryChildren;
-    hasPublisherAgencyChildren: boolean = hasPublisherAgencyChildren;
-
-    hasSearchMerchantButton: boolean = hasSearchMerchantButton;
-    hasSearchPublisherButton: boolean = hasSearchPublisherButton;
-    hasSearchCampaignButton: boolean = hasSearchCampaignButton;
-    hasSearchSiteButton: boolean = hasSearchSiteButton;
-
-    merchantElementId: string = merchantElementId;
-    publisherElementId: string = publisherElementId;
-    campaignElementId: string = campaignElementId;
-    siteElementId: string = siteElementId;
 
     merchantPlaceHolder: string = merchantPlaceHolder;
     publisherPlaceHolder: string = publisherPlaceHolder;
     campaignPlaceHolder: string = campaignPlaceHolder;
     sitePlaceHolder: string = sitePlaceHolder;
+    dueTime = 1000;
+    campaignKeyword$: Subject<string> = new Subject<string>();
+    siteKeyword$: Subject<string> = new Subject<string>();
+    publisherKeyword$: Subject<string> = new Subject<string>();
+    merchantKeyword$: Subject<string> = new Subject<string>();
 
     selectedMerchantNames: Item[] = [];
     selectedPublisherNames: Item[] = [];
@@ -128,6 +103,10 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     isPublisherTypeSelectionEnabled: boolean;
     globalCountryCode: string;
     countriesHasPendingForMerchantPayment: any[];
+    campaignLoading: boolean = false;
+    siteLoading: boolean = false;
+    publisherNameLoading: boolean = false;
+    merchantNameLoading: boolean = false;
 
     // Google charts table
     reportItems: M[];
@@ -173,6 +152,45 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         protected permissionService: PermissionService) {
     }
 
+    handleCampaignSearch( ) {
+        this.campaignKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            tap( () => this.campaignLoading = true ),
+        ).subscribe( keyword => this.loadCampaigns( keyword ) );
+    }
+
+    handleMerchantSearch( ) {
+        this.merchantKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            tap( () => this.merchantNameLoading = true ),
+        ).subscribe( keyword => this.loadMerchants( keyword ) );
+    }
+
+    handlePublisherSiteSearch( ) {
+        this.siteKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            tap( () => this.siteLoading = true ),
+        ).subscribe( keyword => this.loadSites( keyword ) );
+    }
+
+    handlePublisherNameSearch( ) {
+        this.publisherKeyword$.pipe(
+            filter( keyword => keyword && keyword.length > 0 ),
+            debounceTime( this.dueTime ),
+            tap( () => this.publisherNameLoading = true ),
+        ).subscribe( keyword => this.loadPublishers( keyword ) );
+    }
+
+    resetSearchedList(): void {
+        this.merchantNames = [];
+        this.publisherNames = [];
+        this.campaignNames = [];
+        this.siteNames = [];
+    }
+
     getActiveCountriesAndSetDefaultSelectedCountryCode(): void {
         this.isLoading = true;
         const countriesIndex: number = 0;
@@ -196,54 +214,50 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     }
 
     loadMerchants( inputCondition: string ): void {
-        this.isLoading = true;
         this.merchantAccountService.getMerchantAccounts( inputCondition )
             .subscribe( merchantNames => {
                 this.merchantNames = merchantNames;
-                this.isLoading = false;
+                this.merchantNameLoading = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.merchantNameLoading = false;
             });
     }
 
     loadPublishers( inputCondition: string ): void {
-        this.isLoading = true;
         this.publisherAccountService.getPublisherAccounts( inputCondition )
             .subscribe( publisherNames => {
                 this.publisherNames = publisherNames;
-                this.isLoading = false;
+                this.publisherNameLoading = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.publisherNameLoading = false;
             });
     }
 
     loadCampaigns( inputCondition: string ): void {
-        this.isLoading = true;
         this.campaignService.getCampaigns( inputCondition, this.selectedCountryCode )
             .subscribe( campaignNames => {
                 this.campaignNames = campaignNames;
-                this.isLoading = false;
+                this.campaignLoading = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.campaignLoading = false;
             });
     }
 
     loadSites( inputCondition: string ): void {
-        this.isLoading = true;
         this.siteService.getSites( inputCondition )
             .subscribe( siteNames => {
                 this.siteNames = siteNames;
-                this.isLoading = false;
+                this.siteLoading = false;
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.siteLoading = false;
             });
     }
 
@@ -375,7 +389,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.tableColumnNames );
         this.tableOptions.options['frozenColumns'] = this.tableOption;
         this.currentPageSize = this.tableOptions.options.pageSize;
-    } 
+    }
     
     loadReportItems<R extends Report<M>>( reportDetail: Observable<R>, doNext ): void {
         this.isLoading = true;
@@ -576,6 +590,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     changeConversionStatusAndPublisherType() {
         this.setPublisherType();
         this.setConversionStatuses();
+        this.resetSearchedList();
     }
 
     initConversionStatuses() {

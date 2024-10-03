@@ -1,5 +1,4 @@
-<div class="col-md-12">
-    <div class="panel pd15 search-block">
+<div class="panel pd15 search-block">
         <div>
             <h4 class="col-xs-11 mb10">
                 {{"VOUCHERS AND " | translate | uppercase}}
@@ -24,18 +23,17 @@
                             <single-selector name="type" [selectedItem]="selectedType" [itemGroups]="types" (onItemChanged)="onTypeChanged($event)"></single-selector>
                         </div>
                         <div class="col-md-1">
-                            <button class="btn btn-success w100-xs search-button" type="button" (click)="search()">{{"Search" | translate}}</button>
+                            <button class="btn btn-primary w100-xs search-button" type="button" (click)="search()">{{"Search" | translate}}</button>
                         </div>
                 </div>
             </form>
         </div>
     </div>
-</div>
-<div class="col-md-12 mt10">
+<div class="mt10 voucher-categories">
     <div class="panel">
-        <ul>
-            <li *ngFor="let promoCategory of promoCategories; let last = last" [ngClass]="{'last-category-tab': last}"><a [ngClass]="{'active': promoCategory.categoryId === selectedPromoCategory}" (click)="changeTab(promoCategory.categoryId)">{{promoCategory.categoryId | translate | uppercase}}<span class="promo-number">&nbsp;({{promoCategory.numberOfPromos}})</span></a></li>
-            <button class="csv-download-button" title="{{'Download All' | translate}}" (click)="exportCSVFile()"><i class="ion ion-archive"></i>&nbsp;&nbsp;CSV</button>
+        <ul appScrollTab>
+            <li *ngFor="let promoCategory of promoCategories; let last = last" [ngClass]="{'last-category-tab': last}"><a [ngClass]="{'active': promoCategory.categoryId === selectedPromoCategory}" (click)="changeTab(promoCategory.categoryId)">{{promoCategory.categoryId | translate | uppercase}}<span class="promo-number tab-item">&nbsp;({{promoCategory.numberOfPromos}})</span></a></li>
+            <button [showLoading]="showLoadingBtn" class="csv-download-button" title="{{'Download All' | translate}}" (click)="exportCSVFile()"><i *ngIf="!showLoadingBtn" class="ion ion-archive"></i>&nbsp;&nbsp;{{'Download' | translate}}</button>
         </ul>
     </div>
 </div>

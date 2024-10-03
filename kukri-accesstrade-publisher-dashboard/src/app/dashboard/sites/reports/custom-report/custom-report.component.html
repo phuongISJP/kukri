@@ -1,4 +1,3 @@
-<div class="col-md-12">
   <div class="panel background mb20 table-responsive">
     <div class="panel-heading">
       <h4 class="col-xs-11 d-inline-block mb5 left">{{"Custom Report" | translate}}</h4>
@@ -22,7 +21,14 @@
           <div class="form-group">
             <label class="col-md-1 control-label">{{"Period" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
+              <input daterangepicker
+                     customDateRangePicker
+                     name="dateRangePicker"
+                     class="form-control"
+                     [options]="dateRangePicker.options"
+                     [ngModel]="dateRangePicker.range"
+                     (selected)="onDateRangeSelected($event)"
+                     readonly="readonly" />
             </div>
             <label class="col-md-2 control-label mt5-xs pt0-sm mt5-sm">
               <span class="ui-checkbox ui-checkbox-success">
@@ -33,7 +39,14 @@
               </span>
             </label>
             <div [hidden]="!conditions.isDateRangeComparison" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <input daterangepicker name="compareDateRangePicker" class="form-control" [options]="compareDateRangePicker.options" [ngModel]="compareDateRangePicker.range" (selected)="onCompareDateRangeSelected($event)" readonly="readonly" />
+              <input daterangepicker
+                     customDateRangePicker
+                     name="compareDateRangePicker"
+                     class="form-control"
+                     [options]="compareDateRangePicker.options"
+                     [ngModel]="compareDateRangePicker.range"
+                     (selected)="onCompareDateRangeSelected($event)"
+                     readonly="readonly" />
             </div>
           </div>
         </div>
@@ -41,7 +54,7 @@
           <div class="form-group">
             <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
             <div class="col-md-3">
-              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
+              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)" [placeHolder]="campaignsPlaceHolder | translate"></single-autocomplete>
             </div>
             <label class="col-md-2 control-label">{{"Conversion status" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
@@ -60,68 +73,72 @@
               <single-selector [selectedItem]="selectedDeviceType" [itemGroups]="deviceTypeForSelector" (onItemChanged)="onDeviceTypeChanged($event)"></single-selector>
             </div>
             <div class="col-md-1 control-label mt20-xs">
-              <button class="btn btn-success w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
+              <button class="btn btn-primary w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
             </div>
           </div>
         </div>
         <div>&nbsp;</div>
       </form>
     </div>
-    <div *ngIf="isDisplaySearchResult" class="panel-body table-responsive scroll-y-auto-xs">
-      <div *ngIf="customReport && customReport.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
-      <label class="control-label dropdown dropdown-legend">
-        <div *ngIf="chartOptions && chartSeriesNames">
-          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-            {{chartSeriesName | translate}}
-            <span class="caret"></span>
-          </button>
-          <ul class="dropdown-menu">
-            <li *ngFor="let name of chartSeriesNames">
-              <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name | translate}}</a>
-            </li>
-          </ul>
-        </div>
-      </label>
-      <label *ngIf="chartOptions && !isInDateRangeComparison" class="ml5 mr5">VS</label>
-      <label *ngIf="!isInDateRangeComparison" class="control-label dropdown dropdown-legend">
-        <div *ngIf="chartOptions && chartSeriesNames">
-          <button *ngIf="comparisonChartSeriesName" class="btn btn-info btn-legend" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-            {{comparisonChartSeriesName | translate}}
-            <span class="caret"></span>
-          </button>
-          <ul class="dropdown-menu">
-            <li *ngFor="let comparisonName of chartSeriesNames">
-              <a href="javascript:;" (click)="onComparisonChartSeriesChanged(comparisonName)">{{comparisonName | translate}}</a>
-            </li>
-          </ul>
-        </div>
-      </label>
-      <div class="w500px-xs">
-        <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawComparisonChart()"></google-chart>
+      <ng-container *ngIf="!isFindingReport">
+            <div *ngIf="isDisplaySearchResult" class="panel-body table-responsive scroll-y-auto-xs">
+              <div *ngIf="customReport && customReport.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
+              <label class="control-label dropdown dropdown-legend">
+                <div *ngIf="chartOptions && chartSeriesNames">
+                  <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-default]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+                    {{chartSeriesName | translate}}
+                    <span class="caret"></span>
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li *ngFor="let name of chartSeriesNames">
+                      <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name | translate}}</a>
+                    </li>
+                  </ul>
+                </div>
+              </label>
+              <label *ngIf="chartOptions && !isInDateRangeComparison" class="ml5 mr5">VS</label>
+              <label *ngIf="!isInDateRangeComparison" class="control-label dropdown dropdown-legend">
+                <div *ngIf="chartOptions && chartSeriesNames">
+                  <button *ngIf="comparisonChartSeriesName" class="btn btn-info btn-legend" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+                    {{comparisonChartSeriesName | translate}}
+                    <span class="caret"></span>
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li *ngFor="let comparisonName of chartSeriesNames">
+                      <a href="javascript:;" (click)="onComparisonChartSeriesChanged(comparisonName)">{{comparisonName | translate}}</a>
+                    </li>
+                  </ul>
+                </div>
+              </label>
+              <div class="w500px-xs">
+                <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawComparisonChart()"></google-chart>
+              </div>
+            </div>
+            <div class="report-controller-container" *ngIf="tableOptions">
+              <div class="page-size-controller">
+                <ul class="list-unstyled right-elems ng-scope label-inline-block ">
+                  <li  class="floating-sidebar dropdown">
+                    <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
+                      {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
+                    </button>
+                    <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
+                      <li>
+                        <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+              <div class="download-btn-container">
+                <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(reportForDownloading, customReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.customReport)"><i *ngIf="!showLoadingBtn" class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
+            </div>
+          </ng-container>
+      <div class="loading" *ngIf="isFindingReport">
+          <ngx-loading [show]="true"></ngx-loading>
       </div>
-    </div>
-    <div class="report-controller-container" *ngIf="tableOptions">
-      <div class="page-size-controller">
-        <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-          <li  class="floating-sidebar dropdown">
-            <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
-              {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
-            </button>
-            <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
-              <li>
-                <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-      <div class="download-btn-container">
-        <button class="btn" type="button" (click)="exportTableToCSV(reportForDownloading, customReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.customReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
-      </div>
-    </div>
-    <div class="panel-body">
-      <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
-    </div>
   </div>
-</div>
 <loader [isLoaderVisible]="isLoading"></loader>

@@ -49,6 +49,8 @@ export class VouchersComponent implements OnInit {
     alertCopiedLink: boolean;
     alertCopiedPromoCode: boolean;
     isSearchingConditionExpanded: boolean;
+    lastScrollTop = 0;
+    showLoadingBtn: boolean;
 
     constructor( private campaignService: CampaignService,
         private siteService: SiteService,
@@ -69,8 +71,8 @@ export class VouchersComponent implements OnInit {
     }
 
     initConditions() {
-        this.conditions = new VoucherConditions();
         this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
+        this.conditions = new VoucherConditions();
     }
 
     loadConditions( localStorageName: string ) {
@@ -151,7 +153,7 @@ export class VouchersComponent implements OnInit {
 
     onCampaignChanged( selectedCampaign: Item ) {
         this.selectedCampaign = selectedCampaign;
-        
+
     }
 
     onTypeChanged( selectedType: Item ) {
@@ -177,6 +179,7 @@ export class VouchersComponent implements OnInit {
     }
 
     exportCSVFile() {
+        this.showLoadingBtn = true;
         this.voucherService.getPromos( this.siteService.getCurrentSiteId(), new VoucherConditions(), "All", null, null ).subscribe(( promos: Promo[] ) => {
             let exportData: string[][] = [];
             exportData.push( promoCSVColumnNames.map( columnName => this.localizationService.localize( columnName ) ) );
@@ -196,19 +199,20 @@ export class VouchersComponent implements OnInit {
                     } else {
                         promosTemp.push("");
                     }
-                    
+
                 } );
                 return promosTemp;
             } ) );
             this.fileService.downloadCSVFile( exportData, "Promo_List_" + this.getCurrentDate() );
+            setTimeout(() => {
+                this.showLoadingBtn = false;
+            }, 1000);
         } );
     }
 
     getCurrentDate() {
         return new Date().toISOString().split( 'T' )[0];
     }
-
-    lastScrollTop = 0;
     @HostListener( 'window:scroll', [] )
     onScroll() {
         this.showBackToTop();
@@ -244,7 +248,7 @@ export class VouchersComponent implements OnInit {
     getCategoriesName(categoriesName: string[]): string {
         return categoriesName.map(categoryName => this.localizationService.localize(categoryName)).join(", ");
     }
-    
+
     decodeMessege(message: string) {
         return new UnescapePipe().transform(message);
     }
@@ -256,7 +260,7 @@ export class VouchersComponent implements OnInit {
     onCopyLink( ) {
         this.alertCopiedLink = !this.alertCopiedLink;
     }
-    
+
     getHasCodeClass(code: string): any {
         return {
             'has-code': code !== '',

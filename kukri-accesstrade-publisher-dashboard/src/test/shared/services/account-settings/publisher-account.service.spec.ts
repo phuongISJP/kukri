@@ -67,4 +67,23 @@ describe( 'PublisherAccountService Test', () => {
             Assert.assertSame( expected, value );
         } );
     } );
+
+    it('Method accountSettingsChecking SHOULD return correct statuses WHEN called', () => {
+        // given
+        const url: string = '/v1/publisher/me/account-setting-checking';
+        const expected = {
+            isBankAccountValid: true,
+            isBankPassbookValid: true,
+        }
+        spyOn(mockApiService, 'getData').and.returnValue(of(expected));
+
+        // when
+        const actual = underTest.accountSettingsChecking();
+
+        // then
+        expect(mockApiService.getData).toHaveBeenCalledWith(url);
+        actual.subscribe(value => {
+            Assert.assertSame(expected, value);
+        });
+    });
 } );

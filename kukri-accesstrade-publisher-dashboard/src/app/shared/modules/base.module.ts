@@ -7,8 +7,8 @@ import { LoaderModule } from './loader.module';
 import { PopupModule } from './popup.module';
 import { PaginationModule } from './pagination.module';
 import { AlertModule } from './alert.module';
-import { TutorialOverlayModule } from "./tutorial-overlay.module";
-import { TutorialTooltipModule } from "./tutorial-tooltip.module";
+import { TutorialOverlayModule } from './tutorial-overlay.module';
+import { TutorialTooltipModule } from './tutorial-tooltip.module';
 import { CreativeLinksModule } from './creative-links.module';
 import { PopupEmailVerificationModule } from './popup-email-verification.module';
 
@@ -25,7 +25,7 @@ import { PopupEmailVerificationModule } from './popup-email-verification.module'
         TutorialOverlayModule,
         TutorialTooltipModule,
         CreativeLinksModule,
-        PopupEmailVerificationModule
+        PopupEmailVerificationModule,
     ]
 })
 

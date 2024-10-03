@@ -1,16 +1,18 @@
-import { Component, OnInit, Renderer2} from '@angular/core';
-import {Router} from '@angular/router';
-import {forkJoin} from 'rxjs';
-import {BaseComponent} from '../shared/components';
+import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
 import {
+    BaseComponent,
     chatWidgetScriptId,
     countryCodes,
     localStorageName,
+    LocalStorageService,
     OnboardingQuestionProgresses,
+    PublisherAccountService,
+    Site,
+    SiteService,
     siteStatus
-} from '../shared/constants';
-import {Site} from '../shared/models';
-import {LocalStorageService, PublisherAccountService, SiteService} from '../shared/services';
+} from '../shared';
 
 @Component({
     selector: 'app-dashboard',
@@ -67,7 +69,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
                         break;
                     }
                     default: {
-                        this.setCurrentSite(approvedSite);
+                        this.setCurrentSite(approvedSite, sites);
                         break;
                     }
                 }
@@ -75,8 +77,11 @@ export class DashboardComponent extends BaseComponent implements OnInit {
             });
     }
 
-    setCurrentSite(approvedSite: Site) {
-        this.siteService.setCurrentSiteId(approvedSite ? approvedSite.id : null);
+    setCurrentSite(approvedSite: Site, sites: Site[]) {
+        const currentSiteId = this.siteService.getCurrentSiteId();
+        if (!currentSiteId || sites.every(site => site.id !== Number(currentSiteId))) {
+            this.siteService.setCurrentSiteId(approvedSite?.id || null);
+        }
     }
 
     saveSingleSignOn() {

@@ -1,0 +1,48 @@
+.form-fields {
+
+}
+
+.actions-btn {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+#add-setting-rank {
+  table {
+    border-collapse: collapse;
+  }
+
+  td {
+    padding: 5px;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.close-icon {
+  top: 0;
+  right: 0;
+}
+
+.rank-setting-input {
+  margin-top: 10px;
+}
+
+.rank {
+  position: relative;
+}
+.error-input{
+  position: absolute;
+  z-index: 99;
+}

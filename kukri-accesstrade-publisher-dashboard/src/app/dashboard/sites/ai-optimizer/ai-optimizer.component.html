@@ -8,7 +8,14 @@
         <div class="form-group">
           <label class="col-md-1 control-label">{{"Click Period" | translate}}</label>
           <div class="col-md-3  ng-valid ng-dirty ng-valid-parse">
-            <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
+            <input daterangepicker
+                   customDateRangePicker
+                   name="dateRangePicker"
+                   class="form-control"
+                   [options]="dateRangePicker.options"
+                   [ngModel]="dateRangePicker.range"
+                   (selected)="onDateRangeSelected($event)"
+                   readonly="readonly" />
           </div>
           <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
           <div class="col-md-3">
@@ -29,7 +36,7 @@
         </div>
         <div class="row">
           <div class="col-xs-12 col-md-8 control-label mt20-xs text-right">
-            <button class="btn btn-success w100-xs" type="button" (click)="analyze()" [disabled]="!isCampaignSelected()">{{"Analyze" | translate}}</button>
+            <button class="btn btn-primary w100-xs" type="button" (click)="analyze()" [disabled]="!isCampaignSelected()">{{"Analyze" | translate}}</button>
           </div>
         </div>
       </form>

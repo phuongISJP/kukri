@@ -43,7 +43,45 @@ export class DateRangePickerService {
                     format: this.momentService.longDateFormat
                 },
                 alwaysShowCalendars: alwaysShowCalendars,
-                showCustomRangeLabel: showCustomRangeLabel
+                showCustomRangeLabel: showCustomRangeLabel,
+                linkedCalendars: false,
+            },
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
+        };
+    }
+
+    /**
+     * Generate the date range picker options for custom creative search.
+     * @param startDate date in format 'YYYY-MM-DD'.
+     * @param endDate date in format 'YYYY-MM-DD'.
+     * @param alwaysShowCalendars (Optional) show calendar condition
+     * @param showCustomRangeLabel (Optional) show calendar condition
+     * @return Date range picker settings
+     */
+    generateOptionsForCustomCreativeSearch( startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel: boolean = true ): any {
+        const ranges = this.generateDateRangePickerForCustomCreativeSearch(startDate);
+
+        return {
+            options: {
+                autoApply: true,
+                startDate: this.momentService.getMomentDate( startDate ),
+                endDate: this.momentService.getMomentDate( endDate ),
+                minDate: this.momentService.getMomentDate( reportMinDate ),
+                maxDate: this.momentService.getMomentOfAfterMonths( maximumNumberOfFutureMonths ),
+                dateLimit: {
+                    days: dailyReportMaxDays
+                },
+                ranges: ranges,
+                opens: "center",
+                buttonClasses: ["btn"],
+                format: this.momentService.defaultDateFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.longDateFormat
+                },
+                alwaysShowCalendars: alwaysShowCalendars,
+                showCustomRangeLabel: showCustomRangeLabel,
+                linkedCalendars: false,
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };
@@ -66,6 +104,25 @@ export class DateRangePickerService {
             "This Month": [this.momentService.getMomentStartDateOfThisMonth(), this.momentService.getMomentEndDateOfThisMonth()],
             "Last Month": [this.momentService.getMomentStartDateOfLatestMonths( 1 ), this.momentService.getMomentEndDateOfLatestMonths( 1 )],
         }
+    }
+
+    /**
+     * Returns the ranges for date conditions for custom creative search.
+     * @return the ranges for date conditions
+     */
+    generateDateRangePickerForCustomCreativeSearch(startDate: string): any {
+        const momentDateToday: any = this.momentService.getMoment();
+        const momentCustomDate: any = this.momentService.getMomentDate(startDate);
+        return {
+            'Any Time': [momentCustomDate, momentDateToday],
+            'This Week': [this.momentService.getMomentStartDateOfThisWeek(), this.momentService.getMomentEndDateOfThisWeek()],
+            'Last Week': [this.momentService.getMomentStartDateOfLatestWeeks( 1 ),
+                this.momentService.getMomentEndDateOfLatestWeeks( 1 )],
+            'This Month': [this.momentService.getMomentStartDateOfThisMonth(),
+                this.momentService.getMomentEndDateOfThisMonth()],
+            'Last Month': [this.momentService.getMomentStartDateOfLatestMonths( 1 ),
+                this.momentService.getMomentEndDateOfLatestMonths( 1 )],
+        };
     }
 
     /**
@@ -99,7 +156,8 @@ export class DateRangePickerService {
                 locale: {
                     format: this.momentService.longMonthFormat
                 },
-                alwaysShowCalendars: true
+                alwaysShowCalendars: true,
+                linkedCalendars: false,
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longMonthFormat )
         };
@@ -118,7 +176,8 @@ export class DateRangePickerService {
                 endDate: this.momentService.getMomentDate( date ),
                 locale: {
                     format: this.momentService.defaultDateFormat
-                }
+                },
+                linkedCalendars: false,
             },
             date: date
         };
@@ -160,7 +219,8 @@ export class DateRangePickerService {
                 locale: {
                     format: this.momentService.longDateFormat
                 },
-                alwaysShowCalendars: true
+                alwaysShowCalendars: true,
+                linkedCalendars: false,
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };
@@ -195,7 +255,8 @@ export class DateRangePickerService {
                 locale: {
                     format: this.momentService.longDateFormat
                 },
-                alwaysShowCalendars: true
+                alwaysShowCalendars: true,
+                linkedCalendars: false,
             },
             range: this.momentService.generateDateRange(startDate, endDate, this.momentService.longDateFormat)
         };

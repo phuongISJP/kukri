@@ -1,12 +1,12 @@
 <div  [class.over-hidden-x-wrapper-tutorial]="needReCentralAffiliatedTab()">
     <app-campaigns-search #search [tab]="selectedTabName.toLowerCase()" [campaignSearchCondition]="campaignSearchCondition" (isExpanded)="activeCampaignSearch($event)" (allSelector)="updateAllSelector($event)"></app-campaigns-search>
-    <div class="col-md-12 mt10">
-        <div class="panel"  [ngClass]="{'scroll-tabs-to-top': navIsFixed}" #tabMessage>
-            <ul class="campaign-tab" [class.slide-affiliated-tab-to-center-mobile]="needReCentralAffiliatedTab()" ngClass="{{getRightClassBaseOnLocale()}}">
+    <div class="campaign-tab-head mt10">
+        <div class="panel remove-border-radius-bottom"  [ngClass]="{'scroll-tabs-to-top': navIsFixed}" #tabMessage *ngIf="!isLoading && !isNotExistingCampaign()">
+            <ul class="campaign-tab smooth-scroll" [class.slide-affiliated-tab-to-center-mobile]="needReCentralAffiliatedTab()" ngClass="{{getRightClassBaseOnLocale()}}"  appScrollTab>
 
-                <li *ngFor="let tab of campaignTabs" >
+                <li *ngFor="let tab of campaignTabs" class="tab-item">
                     <a href="javascript:void(0)"
-                       *ngIf="tab.name == campaignTabName.recommended"
+                       *ngIf="tab.name == campaignTabName.recommended && tab.value > 0"
                        [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapRecommended])"
                        [ngClass]="{'active': tab.name === selectedTabName}"
                        (click)="changeTab(tab.name); goToStep(tutorialStep[tutorialStep.tapLogo])">{{ tab.name | translate | uppercase}}
@@ -23,9 +23,8 @@
                                       [message]="'Tap Recommended'"
                                       [direction]="'top'">
                     </tutorial-tooltip>
-
                     <a href="javascript:void(0)"
-                       *ngIf="tab.name == campaignTabName.affiliated"
+                       *ngIf="tab.name == campaignTabName.affiliated && tab.value > 0"
                        [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapAffiliated])"
                        [ngClass]="{'active': tab.name === selectedTabName}"
                        (click)="changeTab(tab.name); goToStep(tutorialStep[tutorialStep.tapAffiliatedCampaignLogo])">{{ tab.name | translate | uppercase}}
@@ -42,18 +41,13 @@
                                       [message]="'Tap Affiliated'"
                                       [direction]="'top'">
                     </tutorial-tooltip>
-                    <a href="javascript:void(0)" *ngIf="tab.name != campaignTabName.recommended && tab.name != campaignTabName.affiliated" [ngClass]="{'active': tab.name === selectedTabName}" (click)="changeTab(tab.name)">{{ tab.name | translate | uppercase}}<span class="campaign-number">&nbsp;({{tab.value}})</span></a>
+                    <a href="javascript:void(0)" *ngIf="tab.name != campaignTabName.recommended && tab.name != campaignTabName.affiliated && tab.value > 0" [ngClass]="{'active': tab.name === selectedTabName}" (click)="changeTab(tab.name)">{{ tab.name | translate | uppercase}}<span class="campaign-number">&nbsp;({{tab.value}})</span></a>
                 </li>
             </ul>
         </div>
     </div>
 </div>
 <router-outlet (activate)="shareSelectedSelectors($event)"></router-outlet>
-<div *ngIf="!isLoading && selectedTabCount == '0' && selectedTabName != campaignTabName.recommended" class="col-md-12 mt10">
-    <div class="panel pd10 mh-100px">
-        {{"No campaigns found at the moment." | translate}}
-    </div>
-</div>
 <loader [isLoaderVisible]="isLoading"></loader>
 <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]"></tutorial-overlay>
 <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]"></tutorial-overlay>

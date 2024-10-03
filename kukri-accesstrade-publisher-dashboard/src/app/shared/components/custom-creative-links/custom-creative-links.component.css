@@ -1,75 +1,3 @@
-.campaign-custom-creatives {
-    align-items: flex-start;
-    align-self: stretch;
-    background: #FFFFFF;
-    padding: 16px;
-    display: block;
-    flex-direction: column;
-    flex: none;
-    text-overflow: ellipsis;
-}
-
-.custom-creative-label {
-    text-align: left;
-    font-weight: 500;
-    font-style: normal;
-    line-height: 20px;
-    padding-top: 20px;
-}
-
-.btn-overflow {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.btn-clear-sub-id {
-    background: #FFFFFF;
-    border: 1px solid #4CAF50;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.075);
-    border-radius: 2px;
-}
-
-.btn-creative-name {
-    margin: 9px 6px;
-    background: #FFFFFF;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.075);
-    border-radius: 2px;
-    text-align: left;
-}
-
-.btn-creative-name.active {
-    background: #4CAF50;
-    color: #FFFFFF;
-}
-
-.display-flex {
-    display: flex;
-}
-
-.flex-wrap {
-    flex-wrap: wrap;
-}
-
-.pagination {
-    height: 24px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 22px 0px 22px 0px;
-    cursor: default;
-}
-
-.pagination-arrow {
-    height: 16px;
-    width: 16px;
-}
-
-.pagination-message {
-    margin: 0px 16px 0px 16px;
-    width: 216px;
-}
 
 .enable-arrow-color {
     color: #464646;
@@ -92,6 +20,10 @@
 
 .pt-20 {
     padding-top: 20px;
+}
+
+.pr-10 {
+    padding-right: 10px!important;
 }
 
 .pl-10 {

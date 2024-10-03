@@ -77,11 +77,29 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Merchant Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <multi-selector name="merchantAccountName" [hasChildren]="hasMerchantChildren" [selectedItemGroup]="selectedMerchantNames.slice()" [itemGroups]="merchantNames" [hasSearchButton]="hasSearchMerchantButton" [elementId]="merchantElementId" [placeHolder]="merchantPlaceHolder" (onSearchItemGroup)="loadMerchants($event)" (onItemChanged)="onMerchantChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="merchantAccountName"
+                                    [placeholder]="merchantPlaceHolder"
+                                    (change)="onMerchantChanged($event)"
+                                    [typeahead]="merchantKeyword$"
+                                    [loading]="merchantNameLoading"
+                                    [multiple]="true"
+                            >
+                                <ng-option *ngFor="let merchant of merchantNames" [value]="merchant">{{merchant.value}} - {{merchant.name}}</ng-option>
+                            </ng-select>
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <multi-selector name="publisherAccountName" [hasChildren]="hasPublisherChildren" [selectedItemGroup]="selectedPublisherNames.slice()" [itemGroups]="publisherNames" [hasSearchButton]="hasSearchPublisherButton" [elementId]="publisherElementId" [placeHolder]="publisherPlaceHolder" (onSearchItemGroup)="loadPublishers($event)" (onItemChanged)="onPublisherChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="publisherAccountName"
+                                    [placeholder]="publisherPlaceHolder"
+                                    (change)="onPublisherChanged($event)"
+                                    [typeahead]="publisherKeyword$"
+                                    [loading]="publisherNameLoading"
+                                    [multiple]="true"
+                            >
+                                <ng-option *ngFor="let publisher of publisherNames" [value]="publisher">{{publisher.value}} - {{publisher.name}}</ng-option>
+                            </ng-select>
                         </div>
                     </div>
                 </div>
@@ -111,11 +129,30 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Campaign Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <multi-selector name="merchantCampaignName" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames.slice()" [itemGroups]="campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event)" (onItemChanged)="onCampaignChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="merchantCampaignName"
+                                    [multiple]="true"
+                                    [placeholder]="campaignPlaceHolder"
+                                    (change)="onCampaignChanged($event)"
+                                    [typeahead]="campaignKeyword$"
+                                    [loading]="campaignLoading"
+                            >
+                                <ng-option *ngFor="let campaign of campaignNames"
+                                           [value]="campaign">{{campaign.value}} - {{campaign.name}}</ng-option>
+                            </ng-select>
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Site Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <multi-selector name="publisherSiteName" [hasChildren]="hasSiteChildren" [selectedItemGroup]="selectedSiteNames.slice()" [itemGroups]="siteNames" [hasSearchButton]="hasSearchSiteButton" [elementId]="siteElementId" [placeHolder]="sitePlaceHolder" (onSearchItemGroup)="loadSites($event)" (onItemChanged)="onSiteChanged($event)"></multi-selector>
+                            <ng-select
+                                    name="publisherSiteName"
+                                    [placeholder]="sitePlaceHolder"
+                                    (change)="onSiteChanged($event)"
+                                    [typeahead]="siteKeyword$"
+                                    [loading]="siteLoading"
+                                    [multiple]="true"
+                            >
+                                <ng-option *ngFor="let site of siteNames" [value]="site">{{site.value}} - {{site.name}}</ng-option>
+                            </ng-select>
                         </div>
                     </div>
                 </div>
@@ -188,7 +225,13 @@
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Agency" | translate}}</label>
                         <div class="col-md-3  ng-valid ng-dirty ng-valid-parse">
-                            <single-autocomplete name="publisherAgencyId" [hasChildren]="hasPublisherAgencyChildren" [selectedItem]="selectedPublisherAgency" [itemGroups]="publisherAgencyForSelector" [defaultItem]="defaultItem" (onItemChanged)="onPublisherAgencyChanged($event)"></single-autocomplete>
+                            <ng-select
+                                    name="publisherAgencyId"
+                                    [placeholder]="'Publisher Agency'"
+                                    (change)="onPublisherAgencyChanged($event)"
+                            >
+                                <ng-option *ngFor="let publisherAgency of publisherAgencyForSelector" [value]="publisherAgency">{{publisherAgency.name}}</ng-option>
+                            </ng-select>
                         </div>
                     </div>
                 </div>
@@ -219,7 +262,7 @@
                 </div>
             </form>
         </div>
-        <div class="report-controller-container" *ngIf="currentPageData && currentPageData.length > 0" >
+        <div class="report-controller-container" *ngIf="reportItems && reportItems.length > 0" >
             <div class="page-size-controller">
                 <ul class="list-unstyled right-elems ng-scope label-inline-block ">
                     <li  class="floating-sidebar dropdown">
@@ -234,14 +277,11 @@
                     </li>
                 </ul>
             </div>
-            <div class="download-btn-container">
-                <button class="btn" type="button" (click)="exportConversionReportDataToCSV()">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
-            </div>
         </div>
         <div class="panel-body">
-            <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
+            <div *ngIf="!isFailed && reportItems && reportItems.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
             <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-            <div *ngIf="currentPageData && currentPageData.length > 0">
+            <div *ngIf="reportItems && reportItems.length > 0">
                <div class="row ten-columns" class="conversion-total-result">
                   <div class="col-md-2 col-sm-6">
                     <div class="panel panel-default mb20 mini-box panel-hovered">
@@ -360,14 +400,11 @@
                               <th class="text-left">{{"Postback URL" | translate}}</th>
                               <th class="text-left">{{"Device Type" | translate}}</th>
                               <th class="text-left">{{"Publisher Site User ID" | translate}}</th>
-                              <th class="text-left">{{"Click Referer" | translate}}</th>
-                              <th class="text-left">{{"Click URL" | translate}}</th>
-                              <th class="text-left">{{"Click User Agent" | translate}}</th>
                               <th class="text-left">{{"Publisher Sub IDs" | translate}}</th>
                           </tr>
                       </thead>
                       <tbody style="overflow-y: auto;">
-                          <ng-container *ngFor="let conversionReport of currentPageData; let conversionIndex = index">
+                          <ng-container *ngFor="let conversionReport of reportItems; let conversionIndex = index">
                               <tr>
                                   <td class="text-left">{{conversionReport.conversionId}}</td>
                                   <td class="text-left">{{conversionStatusNames[conversionReport.status]}}</td>
@@ -411,9 +448,6 @@
                                   <td class="text-left">{{conversionReport.postbackUrl | truncatePipe : 40}}</td>
                                   <td class="text-left">{{deviceTypeNames[conversionReport.deviceType]}}</td>
                                   <td class="text-left">{{conversionReport.pointbackId}}</td>
-                                  <td class="text-left">{{conversionReport.clickReferer}}</td>
-                                  <td class="text-left">{{conversionReport.clickUrl}}</td>
-                                  <td class="text-left">{{conversionReport.clickUserAgent}}</td>
                                   <td class="text-left">
                                       <span *ngFor="let parameter of conversionReport.parameters; let i = index"><ng-container *ngIf="i > 0">&</ng-container>{{parameter.name}}={{parameter.value}}</span>
                                   </td>
@@ -424,6 +458,7 @@
                           <td colspan="37">
                               <ng-pagination [totalItems]="totalItems"
                                              [maxSize]="currentPageSize"
+                                             [currentPage]="currentPage"
                                              (pageChanged)="pageChanged($event)"
                                              first-text="{{ firstText | translate }}"
                                              last-text="{{ lastText | translate }}">

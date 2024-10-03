@@ -5,7 +5,7 @@
         </div>
         <div class="panel-body">
             <hr>
-            <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="hasPermission">
+            <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="hasPermission" #massApprovedForm="ngForm">
                 <div class="row">
                     <div class="form-group" *ngIf="isCountrySelectionEnabled">
                         <label class="col-sm-1 control-label">{{"Country" | translate}}</label>
@@ -23,7 +23,16 @@
                     <div class="form-group" >
                         <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
                         <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
-                            <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)" [required]="true" [showId] ="true"> </single-autocomplete>
+                            <ng-select
+                                    name="campaign"
+                                    placeholder="{{'Select Campaign' | translate}}"
+                                    (change)="onCampaignChanged($event)"
+                                    [required]="true"
+                                    [(ngModel)]="selectedCampaign"
+                            >
+                                <ng-option *ngFor="let campaign of campaignsForSelector" [value]="campaign">{{campaign.value}} - {{campaign.name}}</ng-option>
+                            </ng-select>
+                            <p class="text-danger text-right" *ngIf="!selectedCampaign">{{"Required" | translate}}</p>
                         </div>
                     </div>
                 </div>
@@ -58,7 +67,7 @@
                                         <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.endOfTargetMonth}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
                                         <span>{{ lastDayOfClosedTargetMonth | date: dateMediumFormat }}</span>
                                     </label>
-                                    <label class="ui-radio-inline inline-flex" *ngIf="dateRangePicker">
+                                    <label class="ui-radio-inline inline-flex mt10" *ngIf="dateRangePicker">
                                         <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.custom}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
                                         <span>{{"Custom" | translate}}</span>
                                         <input daterangepicker name="dateRangePicker" class="form-control date-picker" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.date" (selected)="onDateSelected($event)" readonly="readonly"/>
@@ -85,14 +94,15 @@
                         </div>
                         <label class="col-md-1 control-label">{{"ID List" | translate}}</label>
                         <div class="col-md-3 control-label">
-                            <textarea name="ids" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.ids" (change)="idsFormatter()" multilineNumberValidator #idsValidation="ngModel" [required]="true" wrap="hard"></textarea>
+                            <textarea name="ids" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.ids" (change)="idsFormatter()" multilineNumberValidator [maxLinesValidator]="maxLines" #idsValidation="ngModel" [required]="true" wrap="hard"></textarea>
                             <p *ngIf="idsValidation?.errors?.required " class="text-danger text-right xmedium">{{"Required" | translate}}</p> 
-                            <div *ngIf="idsValidation.invalid && (idsValidation.dirty || idsValidation.touched) && conditions.selectedConversionIdType == updateIdType.conversionId">
-                                <p *ngIf="idsValidation?.errors.numericalInvalid" class="text-danger text-right xmedium">{{"Not valid numbers." | translate}}</p> 
+                            <div *ngIf="idsValidation.invalid && (idsValidation.dirty || idsValidation.touched) && (conditions.selectedConversionIdType == updateIdType.conversionId || conditions.selectedConversionIdType == updateIdType.transactionId)">
+                                <p *ngIf="idsValidation?.errors.numericalInvalid" class="text-danger text-right xmedium">{{"Not valid numbers." | translate}}</p>
+                                <p *ngIf="idsValidation?.errors.maxLinesExceed" class="text-danger text-right xmedium">{{"The maximum number of records should not exceed {} items" | translate : {maxLines: maxLines | thousandsSeparator} }}</p>
                             </div>
                         </div>
                         <div class="col-md-1 control-label">
-                            <button class="btn btn-success" type="button" (click)="update()" [disabled]="(conditions.selectedConversionIdType == updateIdType.conversionId && idsValidation.invalid) || !conditions.ids || !conditions.selectedCampaignName">
+                            <button class="btn btn-success" type="button" (click)="update()" [disabled]="((conditions.selectedConversionIdType == updateIdType.conversionId || conditions.selectedConversionIdType == updateIdType.transactionId) && idsValidation.invalid) || !conditions.ids || !conditions.selectedCampaignName">
                                 {{"Update" | translate}}</button>
                         </div>
                     </div>

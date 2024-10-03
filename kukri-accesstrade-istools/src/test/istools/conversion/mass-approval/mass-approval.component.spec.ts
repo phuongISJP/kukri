@@ -42,6 +42,9 @@ class MockLocalizationService {
     localizeWithParameters( localizationString: string, parameters = {} ): Observable<string> {
         return of( "" );
     }
+    localize( localizationString: string ): Observable<string> {
+        return of( "" );
+    }
 };
 
 class MockMomentService {

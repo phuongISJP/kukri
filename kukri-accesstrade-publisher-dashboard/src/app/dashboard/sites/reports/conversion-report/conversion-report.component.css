@@ -48,7 +48,6 @@
 }
 
 .download-all {
-    border-color: #4aab4e;
     margin: 10px 20px;
     background-color: #ffffff;
 }
@@ -77,10 +76,6 @@
     margin-top: 10px;
 }
 
-.campaign-option {
-    margin-top: 6px;
-}
-
 .conversion-reward {
     overflow: auto;
     padding: 0;
@@ -88,40 +83,18 @@
 }
 
 .conversion-area {
-    border-right: 5px solid #efefef;
     padding: 22px;
 }
 
 .reward-area {
-    border-left: 5px solid #efefef;
     padding: 22px;
-}
-
-.table-action {
-    display: flex;
-    justify-content: space-between;
-    padding: 22px 22px 0px;
-}
-
-.show-option {
-    display: flex;
-    align-items: baseline;
-    font-weight: bold;
-}
-
-.page-size-selector {
-    width: 75px;
 }
 
 td[colspan="8"] {
     text-align: right;
 }
 
-.pagination {
-    display: flex;
-    justify-content: flex-end;
-    padding-top: 20px;
-}
+
 
 .table-responsive {
     padding-bottom: 0;
@@ -135,18 +108,15 @@ td[colspan="8"] {
     background-color: #4caf50 !important;
 }
 
-.btn-status {
-    color: white;
-    border: none;
-    border-radius: 2px;
-    width: 80px;
-}
 
 .no-data {
     background-color: #eef2fa;
     color: #2e5aac;
     padding: 10px 14px;
 }
+
+
+
 :host >>> .dropdown-menu .ui-select-choices-row .ui-select-choices-row-inner{
     white-space: normal;
 }
@@ -156,4 +126,59 @@ td[colspan="8"] {
     white-space: nowrap;
     width: 100%;
     display: inline-block;
+}
+
+:host >>> .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    display: inline-block;
+    max-width: 190px;
+}
+.switch-table{
+    position: relative;
+    width: 100%;
+    float: left;
+}
+
+.switch-table .campaign-conversion.panel-show{
+    position: relative;
+}
+.switch-table .campaign-summary.panel-hidden{
+    display: none;
+}
+
+input.form-control[disabled]{
+    cursor: not-allowed;
+    background-color: #eeeeee;
+}
+
+:host ::ng-deep {
+    .ui-select-multiple.ui-select-bootstrap {
+        padding: 0;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .search-area {
+        flex-direction: column-reverse;
+    }
+
+    :host >>> .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
+        max-width: 250px;
+    }
+
+    :host >>> .ng-select .ng-arrow-wrapper {
+        right: 5px;
+    }
+
+    .m-xs-5 {
+        margin: 5px 5px 5px 0;
+    }
+
+}
+
+.field {
+    margin-bottom: 6px;
 }

@@ -2,11 +2,12 @@
   <div *ngIf="isNew">
     <div class="row">
       <h4 class="col-md-11 col-xs-11 d-inline-block">{{"Affiliate link is generated successfully!" | translate}}</h4>
-      <a (click)="isDisplayCreativeLinks = !isDisplayCreativeLinks;" class="col-md-1 col-xs-1 ion ion-android-close"></a>
+      <a (click)="onClosePanel()" class="col-md-1 col-xs-1 ion ion-android-close"></a>
     </div>
     <hr>
   </div>
-  <div class="col-md-12 col-xs-12">
+  <affiliate-notice *ngIf="subIds.length > 0 && !isAffiliateLink" [notice]="notice | translate" className="mb10"></affiliate-notice>
+  <div class="col-md-12 col-xs-12 text-center">
     <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
       messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
     <alert [alertClassName]="'alert-success'" [alertSwitch]="alertAffiliateCopiedSuccessSwitch"
@@ -21,27 +22,21 @@
     <label class="col-md-12 col-xs-12 link-name-medium">{{"creativeName" | translate}}</label>
     <label class="col-md-12 col-xs-12 link-name-normal">{{customCreative.name}}</label>
   </div>
-  <div *ngIf="customCreative.affiliateLink" class="form-group clearfix">
-    <label *ngIf="isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium bold-text pdl0">{{"Affiliate Link" | translate}}</label>
-    <label *ngIf="!isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium bold-text pdl0">{{"Quick Link" | translate}}</label>
-    <div class="link-copy-wrapper">
-      <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.affiliateLink}}</code></pre>
-    </div>
-    <div class="link-copy-icon">
-      <i class="ion ion-android-share-alt copy-icon" (click)="share(customCreative.affiliateLink)"></i>
-    </div>
-    <div class="link-copy-icon">
-      <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.affiliateLink"
-         (onClip)="onCopy($event, customCreative.affiliateLink);"></i>
-    </div>
-  </div>
-
+  <at-affiliate-link *ngIf="customCreative.affiliateLink"
+                     [linkTitle]="isAffiliateLink ? 'Affiliate Link' : 'Quick Link'"
+                     [link]="customCreative.affiliateLink"
+                     [subIds]="subIds"
+                     [isAffiliateLink]="isAffiliateLink"
+                     [hideButton]="isAffiliateLink"
+                     (copyAffiliateLink)="onCopyAffiliateLink($event)"
+                     (shareAffiliateLink)="share($event)"
+  ></at-affiliate-link>
   <div *ngIf="customCreative.textLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Text Link Code" | translate}}</label>
     <div class="col-md-11 col-xs-11">
       <pre class="text-left copy-link"><code class="text-no-wrap-xs" tabindex="0">{{customCreative.textLink}}</code></pre>
     </div>
-    <div class="col-md-1 col-xs-1 link-copy-icon">
+    <div class="col-md-1 col-xs-1  link-copy-icon">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.textLink"
         (onClip)="onCopy($event, customCreative.textLink);"></i>
     </div>
@@ -97,7 +92,7 @@
       </mat-step>
     </mat-vertical-stepper>
   </div>
-  <div *ngIf="customCreative.isGoogleAdsUrlsVisible" class="col-xs-12">
+  <div *ngIf="customCreative.isGoogleAdsUrlsVisible" >
     <p>{{"For more information, please visit" | translate}}&nbsp;<a href="https://support.google.com/google-ads/answer/7650215" target="_blank">Google Ads Help</a></p>
   </div>
   <br>

@@ -1,5 +1,5 @@
-<div *ngIf="!isLoading && !isFailed">
-  <div class="col-xs-12 creative-details-block">
+<div *ngIf="!isLoading && !isFailed" >
+  <div class="col-xs-12 creative-details-block border-radius-10">
     <div *ngIf="isImageCreative" class="creative-group-details creative-group-details-xs">
       <div class="creative-group-name-block">
         <div class="creative-group-name-icon">
@@ -13,7 +13,7 @@
       </div>
       <div class="creative-details creative-details-xs">
         <div class="creative-image creative-image-xs">
-          <img #creativeElement src="{{creative.imageUrl}}">
+          <img #creativeElement src="{{creative.imageUrl}}" alt="">
         </div>
         <div class="creative-contents creative-contents-xs">
           <div class="creative-group-description">
@@ -42,14 +42,14 @@
                 </div>
               </div>
               <div class="col-xs-12 col-lg-6">
-                    <button class="btn btn-success download" type="button" (click)="downloadImage()" >{{"Download Image" | translate}}</button>
+                    <button class="btn btn-primary download" type="button" (click)="downloadImage()" >{{"Download Image" | translate}}</button>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="creative-links-tab creative-links-tab-xs">
+    <div class="creative-links-tab creative-links-tab-xs border-radius-10">
       <div *ngIf="!isImageCreative" class="creative-group-name-block">
         <div class="creative-group-name-icon">
           <a   (click)="hideDetails(1)">

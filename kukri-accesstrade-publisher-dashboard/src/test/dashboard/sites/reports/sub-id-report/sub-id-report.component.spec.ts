@@ -24,7 +24,7 @@ class MockCreativeService {
 }
 class MockCampaignService {
 
-    listAffiliatedCampaignsName(siteId: number): Observable<ItemGroup[]> {
+    listRunningAffiliatedCampaignsName(siteId: number): Observable<ItemGroup[]> {
         return null;
     }
 }
@@ -157,7 +157,6 @@ describe('Test SubIdReportComponent: ', () => {
         getDateDaysBeforeBySpyOn.withArgs( prieodFromDate ).and.returnValue( fromDate );
         getDateDaysBeforeBySpyOn.withArgs( prieodToDate ).and.returnValue( toDate );
         const conditions = new SubIdReportConditions(fromDate, toDate);
-        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.initConditions();
@@ -168,7 +167,6 @@ describe('Test SubIdReportComponent: ', () => {
 
         expect(mockMomentService.getDateDaysBefore).toHaveBeenCalled();
         expect(underTest.conditions).toEqual(conditions);
-        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     });
 
     it('Method ngOnInit SHOULD set report items WHEN called', () => {

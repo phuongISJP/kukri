@@ -1,13 +1,53 @@
-<div class="page page-dashboard ng-scope">
-	<div class="row">
-		<!-- dashboard header -->
-		<div class="col-md-12">
-			<div class="dash-head clearfix mt15 mb20">
-				<div class="left">
-					<h5 class="mb5">{{"Account Settings" | translate}}</h5>
-				</div>
-			</div>
-		</div>
-		<router-outlet></router-outlet>
-	</div>
+  <div class="page page-dashboard ng-scope">
+    <div *ngIf="this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired" class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
+        <div  class="alert-bank-account">
+            <span style="color:#785F33; font-size: 12px;">{{"Fill in your bank account details to ensure prompt payments" | translate}}
+            </span>
+            <button type="button" class="close" data-target="#alert-bank-account" data-dismiss="alert">
+                <span class="ion-android-close"></span>
+            </button>
+        </div>
+    </div>
+    <div>
+        <div class="account-setting-panel border-radius-10">
+            <div class="panel-heading" name="account-setting">
+                <div class="heading-group d-flex justify-content-between">
+                    <h4 class="title">{{"Account Settings" | translate}}</h4>
+                    <div class="summary-minimum" *ngIf="accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab">
+                        <div>
+                            <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}}
+                                ({{publisherCurrency}})
+                                <span class="at-tooltip" atTooltip="{{minimumPaymentTooltip | translate : {
+                                   minimumInternalPayment : paymentMinimumAmount | thousandsSeparator,
+                                   minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}" tooltipPlacement="left">
+                                <i class="question-mark"></i>
+                                </span>
+                            </span>
+                            <div>
+                                <div class="inline-process minimum-progress d-flex align-items-center">
+                                    <div class="mr5 available-payment" style="font-size: 14px;" *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
+                                    <div class="progress mb0 w100 mr5">
+                                        <div id='progress-bar' class="progress-bar progress-bar-success" [ngClass]="getProgressBarClass()"
+                                             role="progressbar" [style.width.%]="getProcess()" aria-valuenow="getProcess()" aria-valuemin="0" aria-valuemax="100">
+                                        </div>
+                                    </div>
+                                    <div style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="single-line">
+            </div>
+            <ul class="settings-tab panel-heading smooth-scroll" appScrollTab>
+                <li *ngFor="let tab of accountSettingsTabs" [ngClass]="{'active': tab.isCurrentTab}" class="tab-item">
+                    <a (click)="navigateTo(tab)"><span>{{ tab.label | translate | uppercase}}</span>
+                        <span *ngIf="tab.isRequired" class="ion ion-android-alert exclamation-mark"></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <router-outlet></router-outlet>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>
