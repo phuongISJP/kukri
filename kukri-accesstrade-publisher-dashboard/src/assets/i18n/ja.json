@@ -209,6 +209,7 @@
   "Change Password": "パスワード変更",
   "Current password is not correct.": "現在のパスワードが正しくありません。",
   "Password is updated successfully.": "パスワードを編集しました。",
+  "Failed to update the password.": "パスワードの編集に失敗しました。",
   "Current Password": "現在のパスワード",
   "Password length should be between 6 and 32": "6文字から32文字でご入力下さい",
   "New Password": "新しいパスワード",

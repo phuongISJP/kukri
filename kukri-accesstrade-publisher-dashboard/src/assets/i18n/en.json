@@ -217,6 +217,7 @@
   "Change Password": "Change Password",
   "Current password is not correct.": "Current password is not correct.",
   "Password is updated successfully.": "Password is updated successfully.",
+  "Failed to update the password.": "Failed to update password.",
   "Current Password": "Current Password",
   "Password length should be between 6 and 32": "Password length should be between 6 and 32",
   "New Password": "New Password",

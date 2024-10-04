@@ -7,7 +7,7 @@ import {
     accountSettingsCheckingFailure,
     accountSettingsCheckingSuccess,
     loadAccountDetails,
-    loadAccountSettingChecking
+    loadAccountSettingChecking,
 } from '../actions/account.actions';
 import { of } from 'rxjs';
 

@@ -61,13 +61,15 @@ export class UpdatePasswordDialogComponent {
                 this.isFailed = !isPasswordUpdated;
                 if ( isPasswordUpdated ) {
                     this.alertsService.showSuccess( this.localizationService.localize( 'Password is updated successfully.' ) );
+                    this.dialogRef.close(isPasswordUpdated);
                 }
-                this.dialogRef.close();
                 this.isLoading = false;
             },
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
+                this.alertsService.showError( this.localizationService.localize( 'Failed to update the password.' ) );
+                this.dialogRef.close(false);
             }
         );
     }

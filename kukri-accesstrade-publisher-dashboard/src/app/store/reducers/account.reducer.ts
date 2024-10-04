@@ -4,7 +4,8 @@ import {
     accountDetailsSuccess,
     accountSettingsCheckingFailure,
     accountSettingsCheckingSuccess,
-    loadAccountDetails
+    loadAccountDetails,
+    updatePasswordSuccess
 } from '../actions/account.actions';
 import { AccountState, initialState } from '../states/account.state';
 import { accountTypeNames } from '../../shared';
@@ -40,7 +41,16 @@ const _accountReducer = createReducer(
         ...state,
         getAccountError: true,
         isLoading: false
-    }) )
+    }) ),
+
+    /* Update Password */
+    on( updatePasswordSuccess, ( state ) => ({
+        ...state,
+        accountDetails: {
+            ...state.accountDetails,
+            updatedPasswordOn: new Date().toISOString()
+        },
+    })),
 );
 
 const checkIsIndividualAccount = (accountDetails: any): boolean => {

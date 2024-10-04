@@ -8,11 +8,6 @@ export const selectAccountSettingChecking = createSelector(
     (state: AccountState) => state.accountSettingChecking
 );
 
-export const selectAccountSettingCheckingError = createSelector(
-    selectAccountState,
-    (state: AccountState) => state.checkingAccountError
-);
-
 export const selectAccountDetails = createSelector(
     selectAccountState,
     ({ accountDetails, isIndividualAccount }: AccountState) => ({

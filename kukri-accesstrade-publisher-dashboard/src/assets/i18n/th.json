@@ -215,6 +215,7 @@
   "Change Password": "เปลี่ยนรหัสผ่าน",
   "Current password is not correct.": "รหัสผ่านปัจจุุบันไม่ถูกต้อง",
   "Password is updated successfully.": "อัพเดทรหัสผ่านสำเร็จ",
+  "Failed to update the password.": "การอัพเดทรหัสผ่านล้มเหลว",
   "Current Password": "รหัสผ่านปัจจุบัน",
   "Password length should be between 6 and 32": "รหัสผ่านควรมีความยาวระหว่าง 6-32 ตัวอักษร",
   "New Password": "รหัสผ่านใหม่",

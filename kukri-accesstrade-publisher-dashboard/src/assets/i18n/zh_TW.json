@@ -209,6 +209,7 @@
   "Change Password": "修改密碼",
   "Current password is not correct.": "目前的密碼無效",
   "Password is updated successfully.": "成功更新密碼",
+  "Failed to update the password.": "無法更新密碼",
   "Current Password": "目前的密碼",
   "Password length should be between 6 and 32": "請輸入6個字元以上32個字元以下的密碼",
   "New Password": "新密碼",

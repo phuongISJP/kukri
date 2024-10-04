@@ -209,6 +209,7 @@
   "Change Password": "Thay đổi mật khẩu",
   "Current password is not correct.": "Mật khẩu hiện tại không chính xác.",
   "Password is updated successfully.": "Thay đổi mật khẩu thành công",
+  "Failed to update the password.": "Phát sinh lỗi khi cập nhật mật khẩu",
   "Current Password": "Mật khẩu hiện tại",
   "Password length should be between 6 and 32": "Độ dài của mật khẩu phải từ 6 đến 32 ký tự",
   "New Password": "Mật khẩu mới",

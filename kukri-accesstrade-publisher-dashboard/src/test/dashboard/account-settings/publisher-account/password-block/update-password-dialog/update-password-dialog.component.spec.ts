@@ -1,7 +1,7 @@
 import { AlertsService, LocalizationService, Password, PublisherAccountService, StringService } from '../../../../../../app';
 import {
     UpdatePasswordDialogComponent
-} from '../../../../../../app/dashboard/account-settings/publisher-account/password-block/update-password-dialog/update-password-dialog.component';
+} from '../../../../../../app/dashboard/account-settings';
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { ElementRef } from '@angular/core';

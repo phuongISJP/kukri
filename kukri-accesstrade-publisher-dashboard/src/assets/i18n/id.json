@@ -210,6 +210,7 @@
   "Change Password": "Ubah Password",
   "Current password is not correct.": "Password yang dimasukan salah",
   "Password is updated successfully.": "Password telah diperbaharui",
+  "Failed to update the password.": "Update password tidak berhasil",
   "Current Password": "Password yang sekarang",
   "Password length should be between 6 and 32": "Panjang password harus diantara 6 sampai 32 karakter",
   "New Password": "Password baru",
