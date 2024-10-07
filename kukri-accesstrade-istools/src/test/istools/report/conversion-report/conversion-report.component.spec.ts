@@ -600,7 +600,7 @@ describe( 'ConversionReportComponent Test', () => {
         underTest.showReport();
 
         // then
-        expect( underTest.isFailed ).toBe( false );
+        expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.prepareReportConditions ).toHaveBeenCalled();
         expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );

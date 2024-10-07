@@ -404,6 +404,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
             error => {
                 this.resetReportData();
                 this.processError( error );
+                this.isFailed = true;
             });
     }
 

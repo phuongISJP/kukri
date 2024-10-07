@@ -455,7 +455,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.loadReport( doNext );
 
       // then
-      expect( underTest.isFailed ).toBe( false );
+      expect( underTest.isFailed ).toBeTruthy();
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
