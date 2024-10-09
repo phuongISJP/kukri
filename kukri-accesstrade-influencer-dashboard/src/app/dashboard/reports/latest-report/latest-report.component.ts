@@ -37,9 +37,9 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
         this.loadPayments();
     }
 
-    loadReportData( zoneId: string ) {
+    loadReportData() {
         const conditions = new ConversionReportConditions( null, null, this.siteId, this.numberOfLatestTransactionReward, 0 );
-        this.reportService.getConversionGroupedByTransactionReport( conditions, zoneId ).subscribe(
+        this.reportService.getConversionGroupedByTransactionReport( conditions ).subscribe(
             ( rewardReports: RewardReport[] ) => {
                 this.rewardReports = rewardReports;
                 this.hideLoader();
@@ -52,7 +52,7 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
-                this.loadReportData( zoneId );
+                this.loadReportData();
             }
         );
     }
@@ -77,9 +77,9 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
         window.location.href = this.getRewardDetailUrl( rewardReport );
     }
 
-    onSocialMediaChanged(site : Site) {
+    onSocialMediaChanged(site: Site) {
         this.siteId = site.id.toString();
         this.showLoader();
-        this.loadReportData( this.zoneId );
+        this.loadReportData();
     }
 }

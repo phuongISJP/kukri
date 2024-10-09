@@ -13,7 +13,6 @@ import {AccountRoutes} from './account/account.routes';
 import {OnboardingQuestionRoutes} from './onboarding-question/onboarding-question.routes';
 import {CampaignDetailsRoutes} from './campaign-details/campaign-details.routes';
 import {LinkRoutes} from './links/link.routes';
-import {NewReportsRoutes} from './new-reports/new-reports.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -31,7 +30,6 @@ export const DashboardRoutes: Route[] = [
             ...OnboardingQuestionRoutes,
             ...CampaignDetailsRoutes,
             ...LinkRoutes,
-            ...NewReportsRoutes,
             {
                 path: 'tbd',
                 component: ToBeDoneComponent
