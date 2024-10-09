@@ -152,7 +152,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     setDownloadExceedsPopupConfiguration() {
         this.downloadExceedsConfirmationPopupConfiguration.title = 'Download';
         this.downloadExceedsConfirmationPopupConfiguration.message = 'The number of conversions exceeds 100.000 ' +
-            'so it cannot be downloaded. Please use download via email feature.';
+            'so it cannot be downloaded. Please change the search criteria or use the download via email feature.';
         this.downloadExceedsConfirmationPopupConfiguration.actionConfirmationButtonName = 'OK';
         this.downloadExceedsConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
