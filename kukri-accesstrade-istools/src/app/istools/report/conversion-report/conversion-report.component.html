@@ -277,6 +277,9 @@
                     </li>
                 </ul>
             </div>
+            <div class="download-btn-container">
+                <button class="btn" type="button" (click)="exportConversionReportDataToCSV()">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+            </div>
         </div>
         <div class="panel-body">
             <div *ngIf="!isFailed && reportItems && reportItems.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
@@ -475,4 +478,5 @@
 <at-popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
 <at-popup [popupConfiguration]="downloadFailPopupConfiguration" (confirmPopup)="confirmDownloadFailPopup()" [isVisible]="isShowDownloadFailPopup"></at-popup>
 <at-popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()" [isVisible]="isShowEmailUpdatePopup"></at-popup>
+<at-popup [popupConfiguration]="downloadExceedsConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadExceeds()" [isVisible]="isShowDownloadExceedPopup"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>
