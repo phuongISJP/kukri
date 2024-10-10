@@ -1,0 +1,42 @@
+<div class="d-flex flex-column gap5 {{ customClass }}">
+  <div class="font-size-16 font-weight-500">{{ selectorName | translate }}</div>
+  <div [id]="elementId" class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown" multiple="multiple" tabindex="0" aria-invalid="false">
+    <mat-form-field class="w100" appearance="outline" data-toggle="dropdown">
+      <input type="text"
+             autocomplete="off"
+             spellcheck="false"
+             matInput
+             [(ngModel)]="selectedName"
+             [placeholder]="selectedName"
+             [readonly]="true">
+      <span class="material-symbols-outlined campaigns-search-icon cursor-pointer arrow-down"
+            matSuffix>chevron_right</span>
+    </mat-form-field>
+    <ul class="ui-select-choices ui-select-choices-content dropdown-menu dropdown-panel scrollbar-style" role="menu" style="top: 0;" (click)="stopPropagation($event)">
+      <div class="d-flex flex-column gap10 pdt10 pdb10">
+        <div [hidden]="isHiddenSearchBox">
+          <mat-form-field class="w100" appearance="outline">
+            <input type="text"
+                   matInput
+                   [(ngModel)]="keyword"
+                   placeholder="{{ 'Search' | translate }}"
+                   class="advanced-search-input"
+                   (keyup)="search($event)">
+          </mat-form-field>
+        </div>
+        <div class="select-items-content">
+          <div class="d-flex flex-column gap10">
+            <mat-radio-group [(ngModel)]="selectedValue" (change)="change($event)">
+              <div class="d-flex justify-content-between align-items-center" *ngFor="let itemGroup of searchedItemGroups">
+                <div class="ui-radio-item-title">{{ itemGroup.name | translate }}</div>
+                <mat-radio-button name="selectedItemGroup"
+                                  color="primary"
+                                  [value]="itemGroup.value"></mat-radio-button>
+              </div>
+            </mat-radio-group>
+          </div>
+        </div>
+      </div>
+    </ul>
+  </div>
+</div>

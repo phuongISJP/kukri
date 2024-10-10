@@ -17,13 +17,3 @@
 .collapsible-group-content.active {
   display: block;
 }
-
-.arrow-up {
-  transform: rotate(-90deg);
-  transition: 0.5s;
-}
-
-.arrow-down {
-  transform: rotate(90deg);
-  transition: 0.5s;
-}

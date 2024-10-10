@@ -2253,11 +2253,23 @@ code {
   }
 }
 
-.campaigns-search-input {
+.advanced-search-input {
   background-color: var(--white) !important;
 }
 
-.campaigns-search-input:focus {
+.advanced-search-input:focus {
+  background-color: var(--white) !important;
+}
+
+.advanced-search-icon {
+  color: var(--grey-02);
+}
+
+.invoice-number-input {
+  background-color: var(--white) !important;
+}
+
+.invoice-number-input:focus {
   background-color: var(--white) !important;
 }
 
@@ -2344,4 +2356,14 @@ code {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.arrow-up {
+  transform: rotate(-90deg);
+  transition: 0.5s;
+}
+
+.arrow-down {
+  transform: rotate(90deg);
+  transition: 0.5s;
 }

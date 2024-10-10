@@ -64,11 +64,6 @@
     padding: 0;
 }
 
-.arrow-down {
-    transform: rotate(90deg);
-    transition: 0.5s;
-}
-
 .nested-checkbox .ui-checkbox label > span:before, .ui-checkbox label > i:before, .ui-radio label > span:before, .ui-radio label > i:before {
     top: -1px!important;
 }

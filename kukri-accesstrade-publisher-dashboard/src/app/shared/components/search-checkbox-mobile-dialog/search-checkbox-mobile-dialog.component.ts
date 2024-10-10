@@ -9,6 +9,7 @@ export interface SearchCheckboxMobileDialogData {
   itemGroups: ItemGroup[];
   isShowSearchBox: boolean;
   isShowSelectedItemGroup: boolean;
+  placeholder: string;
 }
 
 @Component({
@@ -19,6 +20,7 @@ export interface SearchCheckboxMobileDialogData {
 export class SearchCheckboxMobileDialogComponent implements OnInit {
 
   searchCheckboxForm: FormGroup;
+  selectedItemGroups: ItemGroup[];
 
   get keywordFormControl(): FormControl {
     return this.searchCheckboxForm && this.searchCheckboxForm.controls['keyword'] as FormControl;
@@ -26,24 +28,6 @@ export class SearchCheckboxMobileDialogComponent implements OnInit {
 
   get itemGroupsFormArray(): FormArray {
     return this.searchCheckboxForm && this.searchCheckboxForm.controls['itemGroups'] as FormArray;
-  }
-
-  get selectedItemGroups(): ItemGroup[] {
-    if (!this.itemGroupsFormArray || !this.itemGroupsFormArray.value) {
-      return [];
-    }
-    const flattenItems = this.itemGroupsFormArray.value.reduce((flattenArray, item) => {
-      flattenArray.push(item);
-      if (item.items && Array.isArray(item.items)) {
-        flattenArray.push(...item.items);
-      }
-      return flattenArray;
-    }, []);
-    return flattenItems.filter(i => i.checked).map(i => ({
-      name: i.name,
-      value: i.value,
-      checked: i.checked,
-    }));
   }
 
   get isDisabledClearAllButton() {
@@ -68,7 +52,29 @@ export class SearchCheckboxMobileDialogComponent implements OnInit {
 
   ngOnInit() {
     this._buildForm();
+    this.updateSelectedItemGroups();
+    this.itemGroupsFormArray.valueChanges.subscribe(() => {
+      this.updateSelectedItemGroups();
+    });
     this.dialogRef.beforeClosed().subscribe(() => this.onClose());
+  }
+
+  updateSelectedItemGroups() {
+    if (!this.itemGroupsFormArray || !this.itemGroupsFormArray.value) {
+      this.selectedItemGroups = [];
+    }
+    const flattenItems = this.itemGroupsFormArray.value.reduce((flattenArray, item) => {
+      flattenArray.push(item);
+      if (item.items && Array.isArray(item.items)) {
+        flattenArray.push(...item.items);
+      }
+      return flattenArray;
+    }, []);
+    this.selectedItemGroups = flattenItems.filter(i => i.checked).map(i => ({
+      name: i.name,
+      value: i.value,
+      checked: i.checked,
+    }));
   }
 
   onReset() {
@@ -95,6 +101,7 @@ export class SearchCheckboxMobileDialogComponent implements OnInit {
       keyword: '',
       itemGroups: itemGroupsFormArrayValue,
     }, { emitEvent: false });
+    this.updateSelectedItemGroups();
   }
 
   onClose() {
@@ -125,6 +132,7 @@ export class SearchCheckboxMobileDialogComponent implements OnInit {
       keyword: this.keywordFormControl.value,
       itemGroups: itemGroupsFormArrayValue,
     }, { emitEvent: false });
+    this.updateSelectedItemGroups();
   }
 
   isShowItemGroup(formGroup: FormGroup): boolean {

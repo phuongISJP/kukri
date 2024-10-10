@@ -1,20 +1,29 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core';
 
 import { Subscription } from 'rxjs/Subscription';
 
-import { Item } from '../../models';
+import { Item, ItemGroup } from '../../models';
 import { DeviceService } from '../../services';
 
 @Component({
   selector: 'app-item-tags',
   templateUrl: './item-tags.component.html',
   styleUrls: [ './item-tags.component.scss' ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ItemTagsComponent implements OnInit, AfterViewInit, OnDestroy {
-  @Input() items: Item[] = [];
+  @Input() items: Item[] | ItemGroup[] = [];
   @Input() searchedKeyword = '';
-  @Output() removeItem = new EventEmitter<Item>();
+  @Input() isScrollXHideScrollbar = false;
+  @Input() isShowRemoveItem = true;
+  @Output() removeItem = new EventEmitter<Item | ItemGroup>();
 
   isMobile = false;
   private isMobileSubscription: Subscription;
@@ -37,7 +46,7 @@ export class ItemTagsComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   }
 
-  onRemoveItem(item: Item) {
+  onRemoveItem(item: Item | ItemGroup) {
     this.removeItem.emit(item);
   }
 }

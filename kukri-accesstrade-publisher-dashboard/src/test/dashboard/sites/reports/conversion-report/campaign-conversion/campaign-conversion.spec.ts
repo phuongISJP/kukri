@@ -124,7 +124,8 @@ describe('Test CampaignConversionComponent: ', () => {
                 transactionId: mockConversionReport.verificationId,
                 conversionProducts: mockConversionProducts,
             },
-            width:  '640px',
+            width: '930px',
+            height: '80%',
             disableClose: false,
             panelClass: 'flexible-screen-dialog'
         });

@@ -14,9 +14,9 @@
       <mat-form-field class="w100" appearance="outline" *ngIf="data.isShowSearchBox">
         <input type="text"
                matInput
-               placeholder="{{ 'Search' | translate }}"
+               placeholder="{{ data?.placeholder || 'Search' | translate }}"
                formControlName="keyword"
-               class="campaigns-search-input">
+               class="advanced-search-input">
       </mat-form-field>
     </div>
     <div class="flex-1 overflow-y-auto grey-scrollbar-style">

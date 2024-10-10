@@ -260,7 +260,6 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
       maxHeight: '100%',
     };
     this.dialog.open(CampaignsSearchMobileDialogComponent, dialogConfig).afterClosed().subscribe(data => {
-      console.log(data);
       if (data) {
         this.keyword = data.keyword;
         this.selectedCampaignCategories = data.selectedCampaignCategories;

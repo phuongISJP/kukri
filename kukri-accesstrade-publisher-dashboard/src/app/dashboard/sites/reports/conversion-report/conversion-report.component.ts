@@ -1,4 +1,9 @@
-import {Component, OnInit} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { DatePipe } from '@angular/common';
+
+import {forkJoin} from 'rxjs/observable/forkJoin';
+
 import {
     apiParamValueSeparator,
     AuthService,
@@ -25,15 +30,14 @@ import {
     ReportService,
     ResponseStatusCodes,
     SiteService,
-    supportPage
+    supportPage,
+    ItemValuesPipe,
 } from '../../../../shared';
-import {ActivatedRoute} from '@angular/router';
-import {DateBasedReportComponent} from '../date-based-report.component';
-import {ItemValuesPipe} from 'src/app/shared';
-import {forkJoin} from "rxjs/observable/forkJoin";
+import { DateBasedReportComponent } from '../date-based-report.component';
 
-const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
-const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
+const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
+const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
+const datePipeDateFormat = 'MMM dd, yyyy';
 
 @Component({
     templateUrl: 'conversion-report.component.html',
@@ -45,26 +49,24 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     conditions: ConversionReportConditions;
     periodBase = periodBase;
     conversionSummary: ConversionSummary;
-    totalConversionsCount: number = 0;
-    totalReward: number = 0;
+    totalConversionsCount = 0;
+    totalReward = 0;
 
-    currencyCode: string = '';
-    pickerRangeSwitch: boolean = false;
-    refreshPickerRangeCharacter: string = ' ';
-    paymentDate: string = '';
-    paramValue: string = '';
+    currencyCode = '';
+    paymentDate = '';
+    paramValue = '';
 
     emailVerificationPopupConfiguration: PopupConfiguration;
-    isShowEmailVerificationPopup: boolean = false;
+    isShowEmailVerificationPopup = false;
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
-   
+
     campaignId: number;
     customerType: string;
-    isShowCampaignSummary: boolean= true;
-    isShowCampaignConversion: boolean = false;
-    isDisablePeriodAndCampaign: boolean = false;
+    isShowCampaignSummary = true;
+    isShowCampaignConversion = false;
+    isDisablePeriodAndCampaign = false;
     readonly dateTypes: ItemGroup[] = [
         new ItemGroup(periodBase.conversionDate),
         new ItemGroup(periodBase.confirmationDate),
@@ -78,6 +80,9 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     isNoData = false;
     invoiceNumber = '';
     emailCountryCode: EmailCountryCode;
+
+    selectedSelectors: Item[] = [];
+
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,
@@ -94,8 +99,10 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         private authService: AuthService,
         private route: ActivatedRoute,
         private itemValuesPipe: ItemValuesPipe,
+        private datePipe: DatePipe,
     ) {
-        super(creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService);
+        super(creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService,
+          localizationService, fileService, countryService, publisherAccountService);
         this.selectedConversionStatus = new Item(this.conversionStatus.approved);
     }
 
@@ -128,11 +135,11 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             }
         );
     }
-  
+
     setEmailVerificationPopupConfiguration() {
-        this.emailVerificationPopupConfiguration.title = "Please confirm your email";
-        this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
-        let message: { [key: string]: string } = {};
+        this.emailVerificationPopupConfiguration.title = 'Please confirm your email';
+        this.emailVerificationPopupConfiguration.actionConfirmationButtonName = 'Resend Activation Link';
+        const message: { [key: string]: string } = {};
         message[localizationEmailVerificationSupportPageParameterName] = supportPage;
         this.localizationService.localizeWithParameters(localizationStringEmailVerificationMessage, message).subscribe(
             (localizedString: string) => {
@@ -164,8 +171,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     initConditions() {
-        let fromDate: string = this.momentService.getDateDaysBefore(defaultPeriodForDailyReport);
-        let toDate: string = this.momentService.getDateToday();
+        const fromDate: string = this.momentService.getDateDaysBefore(defaultPeriodForDailyReport);
+        const toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions(fromDate, toDate);
     }
 
@@ -183,12 +190,48 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         }
         this.isShowCampaignSummary = true;
         this.isShowCampaignConversion = false;
+        this.updateSelectedSelectors();
+    }
+
+    updateSelectedSelectors() {
+        this.selectedSelectors = [];
+        if (this.conditions.selectedCampaignNames) {
+            for (const campaignName of this.conditions.selectedCampaignNames) {
+                this.selectedSelectors.push(new ItemGroup(campaignName, campaignName));
+            }
+        }
+        if (this.conditions.selectedPeriodBase) {
+            this.selectedSelectors.push(
+                new ItemGroup(this.localizationService.localize(this.conditions.selectedPeriodBase), this.conditions.selectedPeriodBase),
+            );
+        }
+        if (this.conditions.fromDate && this.conditions.toDate) {
+            const formattedFromDate = this.datePipe.transform(this.conditions.fromDate, datePipeDateFormat);
+            const formattedToDate = this.datePipe.transform(this.conditions.toDate, datePipeDateFormat);
+            const period = `${formattedFromDate} - ${formattedToDate}`;
+            this.selectedSelectors.push(new ItemGroup(period, period));
+        }
+        if (this.conditions.selectedPeriodBase !== periodBase.paidDate) {
+            if (this.conditions.selectedConversionStatus) {
+                this.selectedSelectors.push(
+                    new ItemGroup(
+                        this.localizationService.localize(this.conditions.selectedConversionStatus),
+                        this.conditions.selectedConversionStatus,
+                    ),
+                );
+            }
+        }
+        if (this.conditions.selectedPeriodBase === periodBase.paidDate) {
+            if (this.conditions.invoiceNumber) {
+                this.selectedSelectors.push(new ItemGroup(this.conditions.invoiceNumber, this.conditions.invoiceNumber));
+            }
+        }
     }
 
     changePendingStatusToAll() {
         if (this.conditions.selectedConversionStatus == conversionStatus.pending) {
             this.conditions.selectedConversionStatus = conversionStatus.all;
-            this.selectedConversionStatus = new Item(conversionStatus.all);
+            this.selectedConversionStatus = new Item(conversionStatus.all, conversionStatus.all);
         }
     }
 
@@ -207,32 +250,11 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     changeStatusToApproved() {
         this.conditions.selectedConversionStatus = conversionStatus.approved;
-        this.selectedConversionStatus = new Item(conversionStatus.approved);
+        this.selectedConversionStatus = new Item(conversionStatus.approved, conversionStatus.approved);
     }
 
     setRangePicker() {
         this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate);
-    }
-
-    onDateRangeSelected(momentRange: any) {
-        this.conditions.fromDate = this.momentService.formatDate(momentRange.start);
-        this.conditions.toDate = this.momentService.formatDate(momentRange.end);
-        this.setRangePicker();
-    }
-
-    /**
-     * Background: When mixing date and month picker in the same Directory, sometimes it will not display the range as we expected.
-     * So we need to change the picker range value a little bit every time we touch the date time picker.
-     * that make Directory will display the correct range.
-     */
-    refreshPickerRangeValue() {
-        this.dateRangePicker.range = this.dateRangePicker.range.replace('-', '~').trim();
-        if (this.pickerRangeSwitch) {
-            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter + this.refreshPickerRangeCharacter;
-        } else {
-            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter;
-        }
-        this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }
 
     setCurrency() {
@@ -245,8 +267,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     getInvoiceNumberAndPaymentDate() {
         this.route.params.subscribe(params => {
-            this.conditions.invoiceNumber = params['invoiceNumber'];
-            this.paymentDate = params['paymentDate'];
+            this.conditions.invoiceNumber = params.invoiceNumber;
+            this.paymentDate = params.paymentDate;
         });
     }
     findDatePeriodsBy(invoiceId: string): void {
@@ -304,8 +326,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             (campaigns: ItemGroup[]) => {
                 this.campaignsForSelector = campaigns;
                 this.route.params.subscribe(params => {
-                    this.paramValue = params['target'];
-                    if (this.paramValue === "referral") {
+                    this.paramValue = params.target;
+                    if (this.paramValue === 'referral') {
                         this.setSelectedReferralCampaign();
                     }
                 });
@@ -357,24 +379,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         }
     }
 
-    onCampaignNameChanged(selectedCampaigns: ItemGroup[]) {
-        this.selectedCampaigns = selectedCampaigns;
-        this.conditions.selectedCampaignIds = this.itemValuesPipe.transform(this.selectedCampaigns, apiParamValueSeparator);
-        this.conditions.selectedCampaignNames = selectedCampaigns.map(campaign => campaign.name);
-    }
-
-    onDateTypeChanged(selectedDateType: Item) {
-        this.selectedDateType = selectedDateType;
-        this.conditions.selectedPeriodBase = selectedDateType.name;
-        this.isDisablePeriodAndCampaign = false;
-        this.changeConversionStatusSelector();
-    }
-
-    onStatusChanged(selectedStatus: Item) {
-        this.selectedConversionStatus = selectedStatus;
-        this.conditions.selectedConversionStatus = selectedStatus.name;
-    }
-
     initConversionData() {
         this.isLoading = true;
         this.reportService.getConversionSummary(this.siteService.getCurrentSiteId()).subscribe(
@@ -394,21 +398,14 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.isShowCampaignSummary = false;
     }
 
-    back($event: any){
+    back($event: any) {
         this.isShowCampaignConversion = $event;
         this.isShowCampaignSummary = true;
     }
 
-    onChangeSummaryCount($event: any){
+    onChangeSummaryCount($event: any) {
         this.totalConversionsCount = $event.totalConversionsCount;
         this.totalReward = $event.totalReward;
-    }
-
-    onInvoiceChanged($event: any): void {
-        this.invoiceNumber = $event.target.value;
-        if (!$event.target.value) {
-            this.isDisablePeriodAndCampaign = false;
-        }
     }
 
     getEmailCountryCode() {
@@ -416,7 +413,12 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             next: ([countryCode, email] ) => {
                 this.emailCountryCode = new EmailCountryCode(email, countryCode);
             }
-        })
+        });
+    }
+    onUpdateConditions(conditions: ConversionReportConditions) {
+        this.conditions = conditions;
+        this.invoiceNumber = this.conditions.invoiceNumber;
+        this.changeConversionStatusSelector();
     }
 
     isEmptyData(event: boolean) {

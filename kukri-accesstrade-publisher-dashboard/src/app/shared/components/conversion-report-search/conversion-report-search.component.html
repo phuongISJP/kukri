@@ -1,0 +1,143 @@
+  <ng-container *ngIf="isMobile; else desktopConversionReportSearch">
+    <div class="circle-icon-button">
+      <span class="material-symbols-outlined tooltip-sm"
+            [atTooltip]="'Search' | translate"
+            (click)="onOpenConversionReportSearchMobileDialog()">search</span>
+    </div>
+  </ng-container>
+  <ng-template #desktopConversionReportSearch>
+    <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown" multiple="multiple" tabindex="0" aria-invalid="false">
+      <mat-form-field class="conversion-report-search-menu-wrapper"
+                      appearance="outline"
+                      id="conversion-report-search-menu-wrapper">
+        <span class="material-symbols-outlined advanced-search-icon" matPrefix>search</span>
+        <input type="text"
+               autocomplete="off"
+               spellcheck="false"
+               data-toggle="dropdown"
+               matInput
+               [(ngModel)]="keyword"
+               [placeholder]="placeHolder"
+               class="advanced-search-input"
+               id="conversion-report-campaign-search-input"
+               (keyup)="searchCampaign()"
+               (click)="onConversionReportCampaignSearchInputClicked()">
+        <ul class="ui-select-choices ui-select-choices-content dropdown-menu dropdown-panel conversion-report-campaign-select-choices"
+            id="conversion-report-campaign-select-choices"
+            role="menu"
+            [style.min-width]="getConversionReportCampaignSelectChoicesMinWidth()"
+            (click)="stopPropagation($event)">
+          <div class="d-flex flex-column conversion-report-campaign-list-wrapper">
+            <div class="d-flex flex-column gap10 flex-shrink-0 pdt5 pdl16 pdr16 pdb16">
+              <ng-container *ngIf="selectedCampaigns?.length > 0">
+                <app-item-tags [items]="selectedCampaigns"
+                               [isScrollXHideScrollbar]="true"
+                               (removeItem)="onRemoveSelectedItem($event)"></app-item-tags>
+              </ng-container>
+            </div>
+            <div class="d-flex flex-column gap10 flex-grow-1 overflow-y-auto pdl16 grey-scrollbar-style">
+              <div *ngFor="let itemGroup of searchedCampaigns">
+                <li class="ui-select-choices-group">
+                  <div class="ui-select-choices-group-label dropdown-header">
+                    <div class="ui-checkbox ui-checkbox-success d-flex justify-content-between align-items-center">
+                      <span class="ui-checkbox-item-title text-wrap">{{ itemGroup.name | translate }}</span>
+                      <label class="ui-checkbox-inline">
+                        <input type="checkbox"
+                               class="checkbox"
+                               [(ngModel)]="itemGroup.checked"
+                               (change)="change(itemGroup)">
+                        <span></span>
+                      </label>
+                    </div>
+                  </div>
+                </li>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end gap10 flex-shrink-0 pdt5 pdl16 pdr16 pdb16">
+              <button class="btn btn-default"
+                      [class.disabled]="isDisabledClearAllCampaignsButton"
+                      type="button"
+                      (click)="onClearAllCampaigns()">{{ "Clear All" | translate }}
+              </button>
+              <button class="btn btn-primary disabled"
+                      [class.disabled]="isDisabledSearchCampaignButton"
+                      type="button"
+                      (click)="search()">{{ "Search" | translate }}
+              </button>
+            </div>
+          </div>
+        </ul>
+        <div matSuffix ngbDropdown>
+          <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+                *ngIf="!!keyword"
+                (click)="stopPropagation($event); onClearKeyword()">close</span>
+          <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+                ngbDropdownToggle
+                id="dropdownMenu"
+                (click)="stopPropagation($event);">page_info</span>
+          <div ngbDropdownMenu
+               aria-labelledby="dropdownMenu"
+               id="conversion-report-search-menu-panel"
+               class="menu-list conversion-report-search-menu-list d-flex flex-column"
+               [class.has-keyword]="!!keyword">
+            <div class="conversion-report-search-menu-content d-flex flex-column gap10 pd16">
+              <app-search-radio name="dateTypes"
+                                [selectedItemGroup]="selectedDateType"
+                                [elementId]="'dateTypes'"
+                                [selectorName]="'Date Type'"
+                                [itemGroups]="dateTypes"
+                                customClass="date-types-search-radio"
+                                [isHiddenSearchBox]="true"
+                                (onItemChanged)="onDateTypeChanged($event)"></app-search-radio>
+              <app-search-period [fromDate]="conditions.fromDate"
+                                 [toDate]="conditions.toDate"
+                                 [elementId]="'period'"
+                                 [selectorName]="'Period'"
+                                 customClass="search-period"
+                                 (changePeriod)="onPeriodChanged($event)"></app-search-period>
+              <ng-container *ngIf="conditions.selectedPeriodBase != periodBase.paidDate">
+                <app-search-radio name="conversionStatuses"
+                                  [selectedItemGroup]="selectedConversionStatus"
+                                  [elementId]="'conversionStatuses'"
+                                  [selectorName]="'Status'"
+                                  [itemGroups]="conversionStatuses"
+                                  customClass="conversion-statuses-search-radio"
+                                  [isHiddenSearchBox]="true"
+                                  (onItemChanged)="onConversionStatusChanged($event)"></app-search-radio>
+              </ng-container>
+              <ng-container *ngIf="conditions.selectedPeriodBase == periodBase.paidDate">
+                <div class="d-flex flex-column gap5">
+                  <div class="font-size-16 font-weight-500">{{ 'Invoice Number' | translate }}</div>
+                  <mat-form-field class="w100" appearance="outline">
+                    <input type="text"
+                           autocomplete="off"
+                           spellcheck="false"
+                           matInput
+                           class="invoice-number-input"
+                           (input)="onInvoiceChanged($event?.target?.value)"
+                           (click)="stopPropagation($event)"
+                           [(ngModel)]="invoiceNumber"
+                           placeholder="{{'Invoice Number' | translate}}">
+                  </mat-form-field>
+                </div>
+              </ng-container>
+              <div class="d-flex justify-content-end gap10">
+                <button class="btn btn-default"
+                        [class.disabled]="isDisabledClearAllAdvancedFormButton"
+                        type="button"
+                        (click)="onClearAllAdvancedForm()">{{ "Clear All" | translate }}
+                </button>
+                <div ngbDropdownItem>
+                  <button class="btn btn-primary disabled"
+                          [class.disabled]="isDisabledSearchButton"
+                          type="button"
+                          (click)="search()">{{ "Search" | translate }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-form-field>
+    </div>
+  </ng-template>

@@ -2,10 +2,10 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatFormFieldModule, MatInputModule } from '@angular/material';
 
 import { CheckboxService } from '../services';
 import { SearchCheckboxMobileDialogComponent } from '../components';
-import { MatFormFieldModule, MatInputModule } from '@angular/material';
 import { ItemTagsModule } from './item-tags.module';
 
 @NgModule({

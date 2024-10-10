@@ -1,0 +1,114 @@
+<form [formGroup]="conversionReportSearchForm"
+      (keydown.enter)="$event.preventDefault()"
+      (reset)="onReset()"
+      (submit)="onSubmit()">
+  <div class="d-flex flex-column justify-content-between h100">
+    <div>
+      <span class="material-symbols-outlined advanced-search-icon cursor-pointer mb10" (click)="onClose()">arrow_back</span>
+
+      <div class="d-flex flex-column gap10 mt10">
+        <ng-container [ngTemplateOutlet]="searchCheckboxTemplate"
+                      [ngTemplateOutletContext]="{
+                        selectorName: 'Campaign',
+                        placeholder: campaignsPlaceholder,
+                        formArray: campaignsFormArray,
+                        isShowSearchBox: true,
+                        isShowSelectedItemGroup: true
+                      }"></ng-container>
+        <ng-container [ngTemplateOutlet]="searchRadioTemplate"
+                      [ngTemplateOutletContext]="{
+                        selectorName: 'Date Type',
+                        placeholder: dateTypePlaceholder,
+                        itemGroups: data?.dateTypes,
+                        formControl: dateTypeFormControl,
+                        isShowSearchBox: false
+                      }"></ng-container>
+        <app-search-period [fromDate]="fromDate"
+                           [toDate]="toDate"
+                           [elementId]="'period'"
+                           [selectorName]="'Period'"
+                           customClass="search-period"
+                           (changePeriod)="onPeriodChanged($event)"></app-search-period>
+        <ng-container *ngIf="dateTypeFormControl.value != periodBase.paidDate">
+          <ng-container [ngTemplateOutlet]="searchRadioTemplate"
+                        [ngTemplateOutletContext]="{
+                          selectorName: 'Status',
+                          placeholder: conversionStatusPlaceholder,
+                          itemGroups: data?.conversionStatuses,
+                          formControl: conversionStatusFormControl,
+                          isShowSearchBox: false
+                        }"></ng-container>
+        </ng-container>
+        <ng-container *ngIf="dateTypeFormControl.value == periodBase.paidDate">
+          <div class="d-flex flex-column gap5">
+            <div class="font-size-16 font-weight-500">{{ 'Invoice Number' | translate }}</div>
+            <mat-form-field class="w100" appearance="outline">
+              <input type="text"
+                     autocomplete="off"
+                     spellcheck="false"
+                     matInput
+                     class="invoice-number-input"
+                     formControlName="invoiceNumber"
+                     placeholder="{{ 'Invoice Number' | translate }}">
+            </mat-form-field>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="d-flex gap20">
+      <button class="btn btn-default flex-1"
+              [class.disabled]="isDisabledClearAllButton"
+              type="reset">{{ "Clear All" | translate }}
+      </button>
+      <button class="btn btn-primary flex-1"
+              [class.disabled]="isDisabledSearchButton"
+              type="submit">{{ "Search" | translate }}
+      </button>
+    </div>
+  </div>
+</form>
+
+<ng-template #searchCheckboxTemplate
+             let-selectorName="selectorName"
+             let-placeholder="placeholder"
+             let-formArray="formArray"
+             let-isShowSearchBox="isShowSearchBox"
+             let-isShowSelectedItemGroup="isShowSelectedItemGroup">
+  <div class="d-flex flex-column gap5">
+    <div class="font-size-16 font-weight-500">{{ selectorName | translate }}</div>
+    <mat-form-field class="w100" appearance="outline">
+      <input type="text"
+             autocomplete="off"
+             spellcheck="false"
+             matInput
+             [placeholder]="placeholder"
+             [readonly]="true"
+             (click)="onOpenCheckboxSearchBoxMobileDialog(selectorName, formArray, isShowSearchBox, isShowSelectedItemGroup)">
+      <span class="material-symbols-outlined advanced-search-icon cursor-pointer arrow-down"
+            matSuffix>chevron_right</span>
+    </mat-form-field>
+  </div>
+</ng-template>
+
+<ng-template #searchRadioTemplate
+             let-selectorName="selectorName"
+             let-placeholder="placeholder"
+             let-itemGroups="itemGroups"
+             let-formControl="formControl"
+             let-isShowSearchBox="isShowSearchBox">
+  <div class="d-flex flex-column gap5">
+    <div class="font-size-16 font-weight-500">{{ selectorName | translate }}</div>
+    <mat-form-field class="w100" appearance="outline">
+      <input type="text"
+             autocomplete="off"
+             spellcheck="false"
+             matInput
+             [placeholder]="placeholder"
+             [readonly]="true"
+             (click)="onOpenRadioSearchBoxMobileDialog(selectorName, itemGroups, formControl, isShowSearchBox)">
+      <span class="material-symbols-outlined advanced-search-icon cursor-pointer arrow-down"
+            matSuffix>chevron_right</span>
+    </mat-form-field>
+  </div>
+</ng-template>

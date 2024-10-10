@@ -168,6 +168,10 @@
   padding-right: 15px !important;
 }
 
+.pdr16 {
+  padding-right: 16px !important;
+}
+
 .pdr20 {
   padding-right: 20px !important;
 }
@@ -190,6 +194,10 @@
 
 .pdl15 {
   padding-left: 15px !important;
+}
+
+.pdl16 {
+  padding-left: 16px !important;
 }
 
 .pdl15 {
@@ -483,6 +491,10 @@
   flex-shrink: 0;
 }
 
+.flex-grow-1 {
+  flex-grow: 1;
+}
+
 .text-primary {
   color: var(--at-primary);
 }
@@ -493,4 +505,12 @@
 
 .overflow-y-auto {
   overflow-y: auto;
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden;
+}
+
+.line-height-0 {
+  line-height: 0 !important;
 }

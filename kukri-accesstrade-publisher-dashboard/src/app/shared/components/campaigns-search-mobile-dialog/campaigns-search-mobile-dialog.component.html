@@ -5,15 +5,15 @@
   <div class="d-flex flex-column justify-content-between h100">
     <div>
       <mat-form-field class="w100" appearance="outline">
-        <span class="material-symbols-outlined campaigns-search-icon cursor-pointer" matPrefix (click)="onClose()">arrow_back</span>
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer pdr10" matPrefix (click)="onClose()">arrow_back</span>
         <input type="text"
                autocomplete="off"
                name="keyword"
                placeholder="{{ 'Keyword' | translate }}"
                matInput
                formControlName="keyword"
-               class="campaigns-search-input">
-        <span class="material-symbols-outlined campaigns-search-icon cursor-pointer"
+               class="advanced-search-input">
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
               matSuffix
               *ngIf="keywordFormControl?.value"
               (click)="onClearKeyword()">close</span>
@@ -84,7 +84,7 @@
              [placeholder]="placeholder"
              [readonly]="true"
              (click)="onOpenSearchBoxMobileDialog(selectorName, formArray, isShowSearchBox, isShowSelectedItemGroup)">
-      <span class="material-symbols-outlined campaigns-search-icon cursor-pointer arrow-down"
+      <span class="material-symbols-outlined advanced-search-icon cursor-pointer arrow-down"
             matSuffix>chevron_right</span>
     </mat-form-field>
   </div>

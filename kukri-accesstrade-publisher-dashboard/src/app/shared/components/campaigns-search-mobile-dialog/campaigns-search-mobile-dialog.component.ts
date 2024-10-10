@@ -67,10 +67,10 @@ export class CampaignsSearchMobileDialogComponent implements OnInit {
   get isEmptyForm() {
     const localizedAll = this.localizationService.localize('All');
     return !this.keywordFormControl.value
+      && (this.campaignCategoriesPlaceholder === localizedAll)
+      && (this.campaignTypesPlaceholder === localizedAll)
       && (this.campaignApplicationsPlaceholder === localizedAll)
-      && (this.campaignApplicationsPlaceholder === localizedAll)
-      && (this.campaignApplicationsPlaceholder === localizedAll)
-      && (this.campaignApplicationsPlaceholder === localizedAll);
+      && (this.countriesPlaceholder === localizedAll);
   }
 
   get isDisabledClearAllButton() {
@@ -78,7 +78,7 @@ export class CampaignsSearchMobileDialogComponent implements OnInit {
   }
 
   get isDisabledSearchButton() {
-    return (!this.isFormChanged) || this.isEmptyForm && !this.isFormChanged;
+    return !this.isFormChanged || (this.isEmptyForm && !this.isFormChanged);
   }
 
   constructor(

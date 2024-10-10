@@ -1,0 +1,16 @@
+<div class="d-flex flex-column gap5 {{ customClass }}">
+  <div class="font-size-16 font-weight-500">{{ selectorName | translate }}</div>
+  <div [id]="elementId" class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown" multiple="multiple" tabindex="0" aria-invalid="false">
+    <mat-form-field class="w100" appearance="outline" data-toggle="dropdown">
+      <input matInput
+             daterangepicker
+             customDateRangePicker
+             name="dateRangePicker"
+             [options]="dateRangePicker.options"
+             [ngModel]="dateRangePicker.range"
+             (selected)="onDateRangeSelected($event)"
+             (blur)="refreshPickerRangeValue()"
+             readonly="readonly">
+    </mat-form-field>
+  </div>
+</div>

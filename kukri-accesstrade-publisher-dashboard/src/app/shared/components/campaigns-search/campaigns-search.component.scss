@@ -41,7 +41,8 @@
 
   .campaigns-search-menu-list {
     width: 375px;
-    top: 29px !important;
+    top: 9px !important;
+    left: 12px !important;
 
     .campaigns-search-menu-content {
       width: 375px;
@@ -51,8 +52,4 @@
   .campaigns-search-menu-list.has-keyword {
     left: -24px !important;
   }
-}
-
-.campaigns-search-icon {
-  color: var(--grey-02);
 }

@@ -10,22 +10,21 @@
   <ng-template #desktopCampaignsSearch>
     <mat-form-field class="campaigns-search-menu-wrapper"
                     appearance="outline"
-                    ngbDropdown
                     id="campaigns-search-menu-wrapper">
-      <span class="material-symbols-outlined campaigns-search-icon" matPrefix>search</span>
+      <span class="material-symbols-outlined advanced-search-icon" matPrefix>search</span>
       <input type="text"
              autocomplete="off"
              name="keyword"
              [(ngModel)]="keyword"
              placeholder="{{'Keyword' | translate}}"
              matInput
-             class="campaigns-search-input"
+             class="advanced-search-input"
              (keyup.enter)="search()">
-      <div matSuffix>
-        <span class="material-symbols-outlined campaigns-search-icon cursor-pointer"
+      <div matSuffix ngbDropdown>
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
               *ngIf="!!keyword"
               (click)="onClearKeyword()">close</span>
-        <span class="material-symbols-outlined campaigns-search-icon cursor-pointer"
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
               ngbDropdownToggle
               id="dropdownMenu">page_info</span>
         <div ngbDropdownMenu

@@ -1,0 +1,32 @@
+<form class="mb0"
+      [formGroup]="searchRadioForm"
+      (keydown.enter)="$event.preventDefault()"
+      (reset)="onReset()">
+  <div class="d-flex flex-column h100">
+    <div class="flex-shrink-0 d-flex flex-column gap10 categories-search-checkbox">
+      <div class="d-flex justify-content-between">
+        <div class="font-size-16 font-weight-700">{{ data.selectorName | translate }}</div>
+        <span class="material-symbols-outlined campaigns-search-icon cursor-pointer" (click)="onClose()">close</span>
+      </div>
+      <mat-form-field class="w100" appearance="outline" *ngIf="data.isShowSearchBox">
+        <input type="text"
+               matInput
+               placeholder="{{ data?.placeholder || 'Search' | translate }}"
+               formControlName="keyword"
+               class="advanced-search-input">
+      </mat-form-field>
+    </div>
+    <div class="flex-1 pdt16 pdb16 overflow-y-auto overflow-x-hidden grey-scrollbar-style">
+      <mat-radio-group formControlName="itemGroup">
+        <ng-container *ngFor="let itemGroup of data.itemGroups">
+          <div class="d-flex justify-content-between align-items-center" *ngIf="isShowItemGroup(itemGroup)">
+            <div class="ui-radio-item-title">{{ itemGroup.name | translate }}</div>
+            <mat-radio-button name="selectedItemGroup"
+                              color="primary"
+                              [value]="itemGroup.value"></mat-radio-button>
+          </div>
+        </ng-container>
+      </mat-radio-group>
+    </div>
+  </div>
+</form>
