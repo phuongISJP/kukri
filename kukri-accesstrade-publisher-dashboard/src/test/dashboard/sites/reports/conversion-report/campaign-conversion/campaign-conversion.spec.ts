@@ -124,6 +124,9 @@ describe('Test CampaignConversionComponent: ', () => {
                 transactionId: mockConversionReport.verificationId,
                 conversionProducts: mockConversionProducts,
             },
+            width:  '640px',
+            disableClose: false,
+            panelClass: 'flexible-screen-dialog'
         });
     });
 

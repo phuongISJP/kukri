@@ -32,6 +32,7 @@
 
 
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import {DropdownPosition} from "@ng-select/ng-select";
 
 @Component( {
     selector: 'at-pagination',
@@ -47,6 +48,7 @@ export class AtPaginationComponent implements OnInit, OnChanges {
     @Input() pageSizeChangeVisibility: boolean = true;
     @Input() maxSize = 5;
     @Input() className: string;
+    @Input() dropdownPosition: DropdownPosition = 'auto';
     @Output() onPageChange = new EventEmitter<number>();
     @Output() onPageSizeChange = new EventEmitter<number>();
     @Output() onFirstPage = new EventEmitter<any>();

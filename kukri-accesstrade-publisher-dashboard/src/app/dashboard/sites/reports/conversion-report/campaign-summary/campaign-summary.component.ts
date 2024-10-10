@@ -13,6 +13,7 @@ import {
   SiteService
 } from 'src/app/shared';
 import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
+import {DropdownPosition} from "@ng-select/ng-select";
 
 @Component({
   selector: 'app-campaign-summary',
@@ -25,11 +26,13 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   @Input() isDefaultResult: boolean;
   @Output() onChangeSummaryCount = new EventEmitter<any>();
   @Output() onDetails = new EventEmitter<any>();
+  @Output() isEmptyData = new EventEmitter<boolean>();
   currentPageData: CampaignSummary[];
   isPostbackEnabled: boolean = false;
   isLoading: boolean;
   isFailed: boolean;
   zoneId: string;
+  dropdownPosition: DropdownPosition = 'top';
   constructor(private reportService: ReportService,
     private siteService: SiteService,
     private countryService: CountryService,
@@ -54,6 +57,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
         localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
         this.data = conversionReportDetails.campaignSummaries;
         this.currentPageData = this.data;
+        this.isEmptyData.emit(this.data.length == 0);
         this.onChangeSummaryCount.emit({ totalConversionsCount: conversionReportDetails.conversionCount, totalReward: conversionReportDetails.totalReward });
         this.allItemsCount = conversionReportDetails.campaignCount;
         this.isPostbackEnabled = conversionReportDetails.isPostbackEnabled;

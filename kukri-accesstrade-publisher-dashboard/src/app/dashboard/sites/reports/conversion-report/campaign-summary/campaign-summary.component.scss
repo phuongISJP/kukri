@@ -6,7 +6,7 @@
 .table-action {
     display: flex;
     justify-content: space-between;
-    padding: 22px 22px 0px;
+    padding-top: 16px;
 }
 
 .report-bottom {
@@ -15,12 +15,39 @@
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    padding: 0 22px;
     min-height: 200px;
 }
 
 .no-data {
-    background-color: #eef2fa;
-    color: #2e5aac;
     padding: 10px 14px;
+    font-size: 18px;
+    color: #767676;
+    align-self: center;
+    margin: 0 auto;
+    flex-grow: 1;
+}
+
+@media screen and (max-width: 767px) {
+    .sticky-column-mobile {
+        position: sticky;
+        right: -30;
+        background-color: white;
+        z-index: 1;
+    }
+}
+
+.empty-data {
+    font-size: 18px;
+    color: #767676;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    text-align: center;
+}
+
+.report-content {
+}
+
+.height-content {
+    min-height: calc(100vh - 280px) !important;
 }

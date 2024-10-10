@@ -843,6 +843,10 @@ div.pre-wrapped {
   padding-bottom: 0;
 }
 
+.pb8 {
+  padding-bottom: 8px !important;
+}
+
 .pb16 {
   padding-bottom: 16px;
 }
@@ -873,6 +877,10 @@ form.form-horizontal {
 
 .border-top-0 {
   border-top: 0 !important;
+}
+
+.border-0 {
+  border: 0 !important;
 }
 
 input.form-control{
@@ -1628,6 +1636,17 @@ p .pr5 {
 .table-overflow::-webkit-scrollbar-thumb {
     border-radius: 5px;
     background-color: #EF6507;
+}
+
+.table-overflow-hidden-thumb::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+  background-color: #DEDEDE;
+}
+
+.table-overflow-hidden-thumb::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  background-color: #BCB4B4;
 }
 
 .text-500 {

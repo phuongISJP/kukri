@@ -8,6 +8,7 @@
                     [searchable]="false"
                     (change)="pageSizeChanged($event)"
                     [ngModel]="currentPageSize"
+                    [dropdownPosition]="dropdownPosition"
             >
             </ng-select>
             <div class="count-page-text">{{fromIndex}} - {{toIndex}} {{"of" | translate}} {{allItemsCount}}</div>

@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {
     apiParamValueSeparator,
     AuthService,
-    campaignPlaceHolder,
     CampaignService,
     ConversionReportConditions,
     conversionStatus,
@@ -76,6 +75,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     campaignNames: Item[] = [];
     selectedCampaigns: ItemGroup[] = [];
     isDefaultResult = true;
+    isNoData = false;
     invoiceNumber = '';
     emailCountryCode: EmailCountryCode;
     constructor(
@@ -392,7 +392,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.customerType = $event.customerType;
         this.isShowCampaignConversion = true;
         this.isShowCampaignSummary = false;
-
     }
 
     back($event: any){
@@ -418,6 +417,10 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 this.emailCountryCode = new EmailCountryCode(email, countryCode);
             }
         })
+    }
+
+    isEmptyData(event: boolean) {
+        this.isNoData = event;
     }
 
     private disableScrollingForBody() {

@@ -20,6 +20,7 @@ import { CampaignSummaryModule } from './campaign-summary/campaign-summary.modul
 import { BrowserModule } from '@angular/platform-browser';
 import { NgxLoadingModule } from 'ngx-loading';
 import { DirectivesModule } from '../../../../shared/modules/directives.module';
+import {TranslateModule} from "@ngx-translate/core";
 
 @NgModule({
     imports: [
@@ -39,6 +40,7 @@ import { DirectivesModule } from '../../../../shared/modules/directives.module';
         NgxLoadingModule,
         AtPaginationModule,
         DirectivesModule,
+        TranslateModule
     ],
     entryComponents: [ConversionDetailsComponent],
     declarations: [ConversionReportComponent, ConversionDetailsComponent, CampaignConversionComponent],
