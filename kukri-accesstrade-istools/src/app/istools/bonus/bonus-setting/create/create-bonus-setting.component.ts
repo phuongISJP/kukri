@@ -47,7 +47,6 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
         protected dateRangePickerService: DateRangePickerService,
         public dialogRef: MatDialogRef<CreateBonusSettingComponent>,
         protected alertService: AlertService,
-        public renderer: Renderer2,
         @Inject( MAT_DIALOG_DATA ) public data: any,
     ) {
         super( bonusService, fileService, countryService, localizationService, momentService, permissionService, staffAccountService, dateRangePickerService );

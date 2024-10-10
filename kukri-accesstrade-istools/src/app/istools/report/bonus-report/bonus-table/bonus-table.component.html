@@ -52,6 +52,7 @@
             <th *ngIf="isFixedBonus" class="text-left">{{"Bonus ID" | translate}}</th>
             <th *ngIf="!isFixedBonus" class="text-left">{{"Conversion ID" | translate}}</th>
             <th class="text-left">{{"Campaign ID" | translate}}</th>
+            <th class="text-left">{{"Conversion Date" | translate}}</th>
             <th class="text-left">{{"Confirmation Date" | translate}}</th>
             <th class="text-left">{{"Publisher Bonus" | translate}}</th>
             <th class="text-left">{{"AT Bonus" | translate}}</th>
@@ -77,6 +78,7 @@
             </td>
             <td class="text-left">{{item.id}}</td>
             <td class="text-left">{{item.campaignId}}</td>
+            <td class="text-left">{{item.conversionTime}}</td>
             <td class="text-left">{{item.confirmationTime}}</td>
             <td class="text-left">{{item.publisherBonus}}</td>
             <td class="text-left">{{item.atBonus}}</td>

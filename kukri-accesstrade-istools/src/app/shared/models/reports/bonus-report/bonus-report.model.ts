@@ -21,6 +21,7 @@ export class BonusReportItem extends BaseReport {
     public parameters: Item[] = [];
     public createdOn: Date;
     public createdBy: string;
+    public conversionTime: Date;
 }
 
     export class BonusProps {

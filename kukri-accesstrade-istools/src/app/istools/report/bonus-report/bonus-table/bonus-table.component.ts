@@ -241,6 +241,7 @@ export class BonusTableComponent implements OnChanges, OnInit {
                 [this.isFixedBonus ? bonusTableColumnNames.bonusId : bonusTableColumnNames.conversionId]: exportHeader.id || emptyCell,
                 [bonusTableColumnNames.status]: exportHeader.status || emptyCell,
                 [bonusTableColumnNames.campaignId]: exportHeader.campaignId || emptyCell,
+                [bonusTableColumnNames.conversionTime]: exportHeader.conversionTime || emptyCell,
                 [bonusTableColumnNames.confirmationTime]: exportHeader.confirmationTime || emptyCell,
                 [bonusTableColumnNames.publisherBonus]: exportHeader.publisherBonus || emptyCell,
                 [bonusTableColumnNames.atBonus]: exportHeader.atBonus || emptyCell,
