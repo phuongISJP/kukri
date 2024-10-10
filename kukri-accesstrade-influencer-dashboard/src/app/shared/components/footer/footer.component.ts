@@ -7,7 +7,6 @@ import { Component, Input } from '@angular/core';
 export class FooterComponent {
     isActiveHome = false;
     isActiveReport = false;
-    isActiveNewReport = false;
     isActiveAccount = false;
     isActiveLink = false;
     @Input() selectedPage = 'home';
@@ -28,10 +27,6 @@ export class FooterComponent {
             }
             default: {
                 this.isActiveHome = true;
-                break;
-            }
-            case 'new-report': {
-                this.isActiveNewReport = true;
                 break;
             }
         }
