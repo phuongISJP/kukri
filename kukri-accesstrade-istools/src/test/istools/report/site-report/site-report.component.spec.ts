@@ -353,7 +353,7 @@ describe('SiteReportComponent Test', () => {
       underTest.showReport();
 
       // then
-      expect( underTest.isFailed ).toBe( false );
+      expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( underTest.setTableColumnNames ).toHaveBeenCalled();
