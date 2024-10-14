@@ -33,10 +33,10 @@ class MockDialog {
 }
 describe('Test CampaignConversionComponent: ', () => {
     let underTest: CampaignConversionComponent;
-    let mockReportService: MockReportService = new MockReportService();
-    let mockCountryService: MockCountryService = new MockCountryService();
-    let mockSiteService: MockSiteService = new MockSiteService();
-    let mockDialog = new MockDialog();
+    const mockReportService: MockReportService = new MockReportService();
+    const mockCountryService: MockCountryService = new MockCountryService();
+    const mockSiteService: MockSiteService = new MockSiteService();
+    const mockDialog = new MockDialog();
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
@@ -80,14 +80,14 @@ describe('Test CampaignConversionComponent: ', () => {
     it('Method setCurrentPageData SHOULD set correct campaign conversion reports and call method setPagination WHEN get conversions report successfully', () => {
         // given
         underTest.isLoading = true;
-        const siteId: number = 123;
+        const siteId = 123;
         const conversion1: ConversionReport = createConversion(123);
         const conversion2: ConversionReport = createConversion(412);
         const expected = {
             content: [conversion1, conversion2],
             totalItems: 2
         };
-        const conversionCount: number = 2;
+        const conversionCount = 2;
 
         spyOn(mockReportService, 'getConversionReportDetails').and.returnValue(of(expected));
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
@@ -132,7 +132,7 @@ describe('Test CampaignConversionComponent: ', () => {
     });
 
     function createConversion(reward: number): ConversionReport {
-        let conversion: ConversionReport = new ConversionReport();
+        const conversion: ConversionReport = new ConversionReport();
         conversion.reward = reward;
         conversion.campaignName = 'campaignName';
         return conversion;
