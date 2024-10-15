@@ -191,9 +191,3 @@ input.ui-select-search:focus {
   white-space: nowrap;
   max-width: 100%;
 }
-
-@media screen and (max-width: 480px){
-  .ui-select-multiple.ui-select-bootstrap .ui-select-match-item {
-    max-width: 100px;
-  }
-}
