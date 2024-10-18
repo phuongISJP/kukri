@@ -38,3 +38,4 @@ export * from './search-period/search-period.component';
 export * from './conversion-report-search/conversion-report-search.component';
 export * from './conversion-report-search-mobile-dialog/conversion-report-search-mobile-dialog.component';
 export * from './search-radio-mobile-dialog/search-radio-mobile-dialog.component';
+export * from './confirm-dialog/confirm-dialog.component';

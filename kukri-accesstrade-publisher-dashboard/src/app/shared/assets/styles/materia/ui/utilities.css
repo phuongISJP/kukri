@@ -514,3 +514,7 @@
 .line-height-0 {
   line-height: 0 !important;
 }
+
+.text-align-center {
+  text-align: center !important;
+}

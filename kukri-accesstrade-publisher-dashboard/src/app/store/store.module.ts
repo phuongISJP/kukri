@@ -13,6 +13,8 @@ import { devicesFeatureKey } from './states/devices.state';
 import { PropertiesEffects } from './effects/properties.effects';
 import { propertiesFeatureKey } from './states/properties.state';
 import { propertiesReducer } from './reducers/properties.reducer';
+import { reportFeatureKey } from './states/report.state';
+import { reportReducer } from './reducers/report.reducer';
 
 @NgModule( {
     declarations: [],
@@ -21,6 +23,7 @@ import { propertiesReducer } from './reducers/properties.reducer';
         NgRxStoreModule.forFeature( countryFeatureKey, countryReducer ),
         NgRxStoreModule.forFeature( devicesFeatureKey, devicesReducer ),
         NgRxStoreModule.forFeature( propertiesFeatureKey, propertiesReducer ),
+        NgRxStoreModule.forFeature(reportFeatureKey, reportReducer),
         EffectsModule.forFeature( [AccountEffects, CountryEffects, DevicesEffects, PropertiesEffects] ),
     ]
 } )

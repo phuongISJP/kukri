@@ -517,6 +517,7 @@
   "Generate": "Generate",
   "Maximum 100 URLs": "สูงสุด 100 URLs",
   "My Custom Creatives": "Custom Creatives ของฉัน",
+  "There is no data available at the moment.": "ขณะนี้ไม่มีข้อมูลที่สามารถให้บริการได้",
   "The creatives below will be available in 3 minutes.": "ครีเอทีฟข้างล่างจะพน้อมใช้ภายใน 3 นาที",
   "Failed to copy.": "การคัดลอกลิงค์ล้มเหลว",
   "Failed to copy the link.": "การคัดลอกลิงค์ล้มเหลว.",
@@ -1070,5 +1071,14 @@
   "Hide Sub ID" : "ซ่อน Sub ID",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
-  "First": "First"
+  "First": "First",
+
+  "Download all {}": "ดาวน์โหลดทั้งหมด {{number}} รายการ",
+  "Download all {} highlight": "ดาวน์โหลดทั้งหมด <span class=\"font-weight-700\">{{number}}</span> รายการ",
+  "Download all {} description": "ลิงก์สำหรับดาวน์โหลดจะถูกส่งไปที่อีเมล์ของคุณ <span class=\"font-weight-700\">{{email}}</span> เมื่อรายงานถูกสร้างเรียบร้อยแล้ว",
+  "It seems like the report is very large and may take awhile for the system to generate it...": "ดูเหมือนว่ารายงานจะมีขนาดใหญ่ และอาจใช้เวลาสักครู่สำหรับระบบในการสร้างรายงานนี้",
+  "Send Link": "ส่งลิงก์",
+  "Your report will not be saved.": "รายงานของคุณจะไม่ถูกบันทึก",
+  "This month": "เดือนนี้",
+  "Last month": "เดือนที่แล้ว"
 }

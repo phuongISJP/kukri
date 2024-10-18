@@ -1090,6 +1090,14 @@
   "Hide Sub ID" : "Hide Sub ID",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
-  "First": "First"
+  "First": "First",
 
+  "Download all {}": "Download all {{number}} campaigns",
+  "Download all {} highlight": "Download all <span class=\"font-weight-700\">{{number}}</span> campaigns",
+  "Download all {} description": "A download link will be sent to your email address <span class=\"font-weight-700\">{{email}}</span> when the report is ready.",
+  "It seems like the report is very large and may take awhile for the system to generate it...": "It seems like the report is very large and may take awhile for the system to generate it...",
+  "Send Link": "Send Link",
+  "Your report will not be saved.": "Your report will not be saved.",
+  "This month": "This month",
+  "Last month": "Last month"
 }

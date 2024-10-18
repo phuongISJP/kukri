@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
+    AlertsService,
     CampaignService,
     CountryService,
     CreativeService,
@@ -16,12 +17,13 @@ import {
     ReferralService,
     ReportService,
     SiteService
-} from "../../../../../app/shared/services";
+} from '../../../../../app/shared/services';
 import {
     ConversionReportConditions,
 } from "../../../../../app/shared/models/reports";
 import {
-    AuthService,
+    accepted,
+    AuthService, cancel, ConfirmDialogComponent,
     conversionStatus,
     ConversionSummary,
     defaultPeriodForDailyReport,
@@ -29,10 +31,13 @@ import {
     ItemValuesPipe,
     localStorageName,
     periodBase,
-    PopupConfiguration
-} from "../../../../../app/shared/";
+    PopupConfiguration, reportLeave
+} from '../../../../../app/shared/';
 import { Response, ResponseOptions } from "@angular/http";
 import { DatePipe } from '@angular/common';
+import { Store } from '@ngrx/store';
+import { MatDialog } from '@angular/material';
+import { AppState } from '../../../../../app/store/app.state';
 
 class MockCreativeService {
 
@@ -176,6 +181,31 @@ class MockDatePipe {
     }
 }
 
+class MockAlertsService {
+    showSuccess( param: any ) {
+        return;
+    }
+
+    showError() {
+    }
+
+    showInfo() {
+    }
+}
+
+class MockStore {
+    dispatch() {
+    }
+
+    select() {
+        return of( null );
+    }
+}
+
+class MockDialog {
+    open(): void { }
+}
+
 describe( 'Test ConversionReportComponent: ', () => {
     let underTest: ConversionReportComponent;
     const mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -195,6 +225,9 @@ describe( 'Test ConversionReportComponent: ', () => {
     const mockItemValuesPipe = new MockItemValuesPipe();
     const mockActivatedRoute = new MockActivatedRoute();
     const mockDatePipe = new MockDatePipe();
+    const mockAlertsService = new MockAlertsService();
+    const mockStore = new MockStore();
+    const mockDialog = new MockDialog();
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -215,45 +248,77 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
                 { provide: DatePipe, useValue: mockDatePipe },
+                { provide: AlertsService, useValue: mockAlertsService },
+                { provide: Store, useValue: mockStore },
+                { provide: MatDialog, useValue: mockDialog },
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, AuthService, ActivatedRoute, ItemValuesPipe, DatePipe],
-        ( creativeService: CreativeService,
-          siteService: SiteService,
-          campaignService: CampaignService,
-          dateRangePickerService: DateRangePickerService,
-          momentService: MomentService,
-          googleChartsService: GoogleChartsService,
-          referralService: ReferralService,
-          reportService: ReportService,
-          localizationService: LocalizationService,
-          fileService: FileService,
-          countryService: CountryService,
-          publisherAccountService: PublisherAccountService,
-          authService: AuthService,
-          activatedRoute: ActivatedRoute,
-          itemValuesPipe: ItemValuesPipe,
-          datePipe: DatePipe,
-          ) => {
-            underTest = new ConversionReportComponent( creativeService,
-                siteService,
-                campaignService,
-                dateRangePickerService,
-                momentService,
-                googleChartsService,
-                referralService,
-                reportService,
-                localizationService,
-                fileService,
-                countryService,
-                publisherAccountService,
-                authService,
-                activatedRoute,
-                itemValuesPipe,
-                datePipe);
-        } ) );
+    beforeEach(inject([
+          CreativeService,
+          SiteService,
+          CampaignService,
+          DateRangePickerService,
+          MomentService,
+          GoogleChartsService,
+          ReferralService,
+          ReportService,
+          LocalizationService,
+          FileService,
+          CountryService,
+          PublisherAccountService,
+          AuthService,
+          ActivatedRoute,
+          ItemValuesPipe,
+          DatePipe,
+          AlertsService,
+          Store,
+          MatDialog,
+      ], (
+        creativeService: CreativeService,
+        siteService: SiteService,
+        campaignService: CampaignService,
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService,
+        googleChartsService: GoogleChartsService,
+        referralService: ReferralService,
+        reportService: ReportService,
+        localizationService: LocalizationService,
+        fileService: FileService,
+        countryService: CountryService,
+        publisherAccountService: PublisherAccountService,
+        authService: AuthService,
+        activatedRoute: ActivatedRoute,
+        itemValuesPipe: ItemValuesPipe,
+        datePipe: DatePipe,
+        alertService: AlertsService,
+        store: Store<AppState>,
+        dialog: MatDialog,
+      ) => {
+          underTest = new ConversionReportComponent(
+            creativeService,
+            siteService,
+            campaignService,
+            dateRangePickerService,
+            momentService,
+            googleChartsService,
+            referralService,
+            reportService,
+            localizationService,
+            fileService,
+            countryService,
+            publisherAccountService,
+            authService,
+            activatedRoute,
+            itemValuesPipe,
+            datePipe,
+            alertService,
+            store,
+            dialog,
+          );
+      })
+    );
 
     it( 'Method ngOnInit SHOULD set correct conversion reports WHEN called', () => {
         // given
@@ -288,7 +353,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.invoiceNumber).toEqual('ATTH202109-9');
         expect( underTest.getEmailCountryCode).toHaveBeenCalled();
     } );
-    
+
     it( 'Method showReport SHOULD set campaign summary reports WHEN invoiceNumber is null and selectedPeriodBase is not paidDate', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
@@ -1018,5 +1083,86 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
         expect( underTest.emailCountryCode ).toEqual( new EmailCountryCode(email, countryCode) );
-    })
+    });
+
+    it('Method onShowReport SHOULD set open ConfirmDialogComponent and call showReport WHEN confirmed', () => {
+        // given
+        underTest.isLoadingLargeReport = true;
+        const dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        spyOn(underTest, 'showReport').and.stub();
+        spyOn(mockDialog, 'open').and.returnValue(dialogRef);
+        dialogRef.afterClosed.and.returnValue(of(true));
+
+        // when
+        underTest.onShowReport();
+
+        // then
+        expect(mockDialog.open).toHaveBeenCalledWith(ConfirmDialogComponent, {
+            data: {
+                title: reportLeave.title,
+                description: reportLeave.description,
+                cancelText: cancel,
+                confirmText: reportLeave.leave,
+            },
+            width: '450px',
+        });
+        expect(underTest.showReport).toHaveBeenCalled();
+    });
+
+    it('Method onShowReport SHOULD set open ConfirmDialogComponent and not call showReport WHEN canceled', () => {
+        // given
+        underTest.isLoadingLargeReport = true;
+        const dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        spyOn(underTest, 'showReport').and.stub();
+        spyOn(mockDialog, 'open').and.returnValue(dialogRef);
+        dialogRef.afterClosed.and.returnValue(of(false));
+
+        // when
+        underTest.onShowReport();
+
+        // then
+        expect(mockDialog.open).toHaveBeenCalledWith(ConfirmDialogComponent, {
+            data: {
+                title: reportLeave.title,
+                description: reportLeave.description,
+                cancelText: cancel,
+                confirmText: reportLeave.leave,
+            },
+            width: '450px',
+        });
+        expect(underTest.showReport).not.toHaveBeenCalled();
+    });
+
+    it('Method downloadAllReport SHOULD set dispatch updateIsLoadingLargeReport and showInfo WHEN request success', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions('', '');
+        underTest.zoneId = 'Asia/Jakarta';
+        const result = 'OK';
+        spyOn(mockReportService, 'requestConversionReportForAsyncExport').and.returnValue(of(result));
+        spyOn(mockAlertsService, 'showInfo').and.stub();
+
+        // when
+        underTest.downloadAllReport();
+
+        // then
+        expect(underTest.isLoading).toBeFalsy();
+        expect(mockReportService.requestConversionReportForAsyncExport).toHaveBeenCalled();
+        expect(mockAlertsService.showInfo).toHaveBeenCalled();
+    });
+
+    it('Method downloadAllReport SHOULD set dispatch updateIsLoadingLargeReport and showInfo WHEN request false', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions('', '');
+        underTest.zoneId = 'Asia/Jakarta';
+        spyOn(mockReportService, 'requestConversionReportForAsyncExport').and.returnValue(throwError('error'));
+        spyOn(mockAlertsService, 'showInfo').and.stub();
+
+        // when
+        underTest.downloadAllReport();
+
+        // then
+        expect(underTest.isLoading).toBeFalsy();
+        expect(mockReportService.requestConversionReportForAsyncExport).toHaveBeenCalled();
+        expect(mockAlertsService.showInfo).not.toHaveBeenCalled();
+    });
 } );

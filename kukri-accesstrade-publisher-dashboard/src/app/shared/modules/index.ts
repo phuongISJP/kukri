@@ -34,4 +34,5 @@ export * from './referral-campaign-link-urls.module';
 export * from './accepted-urls.module';
 export * from './header-account-menu.module';
 export * from './item-tags.module';
+export * from './confirm-dialog.module';
 

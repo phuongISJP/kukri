@@ -1,8 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
+import { MatDialog } from '@angular/material';
 
-import {forkJoin} from 'rxjs/observable/forkJoin';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 
 import {
     apiParamValueSeparator,
@@ -32,24 +36,36 @@ import {
     SiteService,
     supportPage,
     ItemValuesPipe,
+    AlertsService,
+    conversionLocalizationMessages,
+    reportLeave,
+    cancel,
+    ConfirmDialogComponent,
 } from '../../../../shared';
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { AppState } from '../../../../store/app.state';
+import { selectIsLoadingLargeReport } from '../../../../store/selectors/report.selectors';
+import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../store/actions/report.actions';
+import { CanComponentDeactivate } from '../../../../shared/guards/large-report.guard';
+import { TakeUntilDestroy } from '../../../../shared/decorators';
 
 const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
 const datePipeDateFormat = 'MMM dd, yyyy';
+const LARGE_REPORT_TIME_OUT = 15000;
 
 @Component({
     templateUrl: 'conversion-report.component.html',
     styleUrls: ['./conversion-report.component.css'],
 })
-
-export class ConversionReportComponent extends DateBasedReportComponent implements OnInit {
+@TakeUntilDestroy
+export class ConversionReportComponent extends DateBasedReportComponent implements OnInit, OnDestroy, CanComponentDeactivate {
 
     conditions: ConversionReportConditions;
     periodBase = periodBase;
     conversionSummary: ConversionSummary;
     totalConversionsCount = 0;
+    campaignCount = 0;
     totalReward = 0;
 
     currencyCode = '';
@@ -83,6 +99,10 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     selectedSelectors: Item[] = [];
 
+    isLoadingLargeReport = false;
+
+    private componentDestroy: () => Observable<unknown>;
+
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,
@@ -100,6 +120,9 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         private route: ActivatedRoute,
         private itemValuesPipe: ItemValuesPipe,
         private datePipe: DatePipe,
+        private alertService: AlertsService,
+        private store: Store<AppState>,
+        private dialog: MatDialog,
     ) {
         super(creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService,
           localizationService, fileService, countryService, publisherAccountService);
@@ -119,6 +142,13 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.checkAccountActivated();
         this.invoiceNumber = this.conditions.invoiceNumber;
         this.getEmailCountryCode();
+
+        this.store.select(selectIsLoadingLargeReport).pipe(takeUntil(this.componentDestroy())).subscribe(isLoadingLargeReport => {
+            this.isLoadingLargeReport = isLoadingLargeReport;
+        });
+    }
+
+    ngOnDestroy() {
     }
 
     checkAccountActivated() {
@@ -176,6 +206,27 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.conditions = new ConversionReportConditions(fromDate, toDate);
     }
 
+    onShowReport() {
+        if (this.isLoadingLargeReport) {
+            const dialogConfig = {
+                data: {
+                    title: this.localizationService.localize(reportLeave.title),
+                    description: this.localizationService.localize(reportLeave.description),
+                    cancelText: this.localizationService.localize(cancel),
+                    confirmText: this.localizationService.localize(reportLeave.leave),
+                },
+                width: '450px',
+            };
+            this.dialog.open(ConfirmDialogComponent, dialogConfig).afterClosed().subscribe(data => {
+                if (data) {
+                    this.showReport();
+                }
+            });
+        } else {
+            this.showReport();
+        }
+    }
+
     showReport() {
         this.isDefaultResult = false;
         if (this.conditions.invoiceNumber
@@ -191,6 +242,12 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.isShowCampaignSummary = true;
         this.isShowCampaignConversion = false;
         this.updateSelectedSelectors();
+
+        this.store.dispatch(updateIsLoadedReport({ isLoadedReport: false }));
+        this.store.dispatch(updateIsLoadingLargeReport({ isLoadingLargeReport: false }));
+        setTimeout(() => {
+            this.store.dispatch(updateIsLoadingLargeReport({ isLoadingLargeReport: true }));
+        }, LARGE_REPORT_TIME_OUT);
     }
 
     updateSelectedSelectors() {
@@ -360,6 +417,28 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.showDownloadConfirmationPopup(this.conditions);
     }
 
+    downloadAllReport(): void {
+        this.isLoading = true;
+        this.reportService.requestConversionReportForAsyncExport(
+          this.siteService.getCurrentSiteId(),
+          this.conditions,
+          this.zoneId,
+          localStorage.getItem(localStorageName.locale),
+        ).subscribe(
+          success => {
+              this.store.dispatch(updateIsLoadedReport({ isLoadedReport: false }));
+              this.store.dispatch(updateIsLoadingLargeReport({ isLoadingLargeReport: false }));
+              this.isLoading = false;
+              this.alertService.showInfo(
+                this.localizationService.localize(conversionLocalizationMessages.informationPopupTitle),
+                this.localizationService.localize(conversionLocalizationMessages.informationPopupMessage),
+              );
+          },
+          error => {
+              this.isLoading = false;
+          });
+    }
+
     confirmDownloadProcess(isConfirmed: boolean) {
         this.isLoading = true;
         if (isConfirmed) {
@@ -406,6 +485,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     onChangeSummaryCount($event: any) {
         this.totalConversionsCount = $event.totalConversionsCount;
         this.totalReward = $event.totalReward;
+        this.campaignCount = $event.campaignCount;
     }
 
     getEmailCountryCode() {
@@ -423,6 +503,10 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     isEmptyData(event: boolean) {
         this.isNoData = event;
+    }
+
+    canDeactivate(): boolean {
+        return true;
     }
 
     private disableScrollingForBody() {

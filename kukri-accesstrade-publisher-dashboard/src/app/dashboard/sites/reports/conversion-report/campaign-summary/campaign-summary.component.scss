@@ -51,3 +51,28 @@
 .height-content {
     min-height: calc(100vh - 280px) !important;
 }
+
+.large-report-wrapper {
+    width: 100%;
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+
+    .large-report-message {
+        max-width: 346px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .large-report-download {
+        max-width: 419px;
+        border: 1px solid var(--grey-07);
+        padding: 16px;
+        border-radius: 10px;
+    }
+}

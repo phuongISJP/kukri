@@ -516,7 +516,7 @@
   "Generate": "建立",
   "Maximum 100 URLs": "上限是100個網址",
   "My Custom Creatives": "我的訂製素材",
-  "There is no data available at the moment.": "無訂製素材",
+  "There is no data available at the moment.": "目前沒有可用數據",
   "The creatives below will be available in 3 minutes.": "此素材在3分鐘後可以使用",
   "Failed to copy.": "無法複製",
   "Failed to copy the link.": "無法複製網址.",
@@ -1065,5 +1065,14 @@
   "Hide Sub ID" : "隱藏追蹤標籤",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
-  "First": "First"
+  "First": "First",
+
+  "Download all {}": "下載所有 {{number}} 個單子",
+  "Download all {} highlight": "下載所有 <span class=\"font-weight-700\">{{number}}</span> 個單子",
+  "Download all {} description": "在系統製作完報表後，報表的下載連結將會自動寄送至您的電子信箱<span class=\"font-weight-700\">{{email}}</span>",
+  "It seems like the report is very large and may take awhile for the system to generate it...": "這份報告格式較大，系統可能需要一段時間才能生成",
+  "Send Link": "發送連結",
+  "Your report will not be saved.": "您的報告將不會被儲存",
+  "This month": "本月",
+  "Last month": "上個月"
 }

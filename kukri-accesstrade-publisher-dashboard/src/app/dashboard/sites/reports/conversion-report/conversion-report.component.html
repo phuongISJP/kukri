@@ -2,23 +2,17 @@
     <div class="d-flex mobile-flex-column gap16 border-radius-10">
         <div class="first-panel col-md-9 border-radius-10">
             <div class="d-flex justify-content-between align-items-center">
-                <h4 class="mb5 left">{{ "Conversion Report" | translate }}</h4>
-                <div class="d-flex justify-content-between align-items-center gap5">
-                    <button class="btn btn-default w100-xs download-all mg10 m-xs-5"
-                            type="button"
-                            (click)="downloadReport()">{{ "Download" | translate }}
-                    </button>
-                    <app-conversion-report-search [conditions]="conditions"
-                                                  [campaignsForSelector]="campaignsForSelector"
-                                                  [conversionStatuses]="conversionStatuses"
-                                                  (updateConditions)="onUpdateConditions($event)"
-                                                  (showReport)="showReport()"></app-conversion-report-search>
-                </div>
+                <h4 class="header-text pdb0">{{ "Conversion Report" | translate }}</h4>
+                <app-conversion-report-search [conditions]="conditions"
+                                              [campaignsForSelector]="campaignsForSelector"
+                                              [conversionStatuses]="conversionStatuses"
+                                              (updateConditions)="onUpdateConditions($event)"
+                                              (showReport)="onShowReport()"></app-conversion-report-search>
             </div>
             <div class="mt10 mb16">
                 <app-item-tags [items]="selectedSelectors" [isShowRemoveItem]="false"></app-item-tags>
             </div>
-            <div *ngIf="!isNoData" class="d-flex justify-content-center gap16">
+            <div *ngIf="!isNoData && !isLoadingLargeReport" class="d-flex justify-content-center gap16">
                 <div class="panel conversion-area col-xs-12">
                     <p class="text-left number-conversions pb16">
                         {{ totalConversionsCount }}</p>
@@ -44,9 +38,11 @@
                 <div class="campaign-summary" [class.panel-hidden]="!isShowCampaignSummary">
                     <app-campaign-summary [conditions]="conditions"
                                           [isDefaultResult]="isDefaultResult"
+                                          [campaignCount]="campaignCount"
                                           (onDetails)="redirectTo($event)"
                                           (isEmptyData)="isEmptyData($event)"
-                                          (onChangeSummaryCount)="onChangeSummaryCount($event)"></app-campaign-summary>
+                                          (onChangeSummaryCount)="onChangeSummaryCount($event)"
+                                          (downloadAllReport)="downloadAllReport()"></app-campaign-summary>
                 </div>
                 <div class="campaign-conversion" [class.panel-show]="isShowCampaignConversion"
                      *ngIf="isShowCampaignConversion">

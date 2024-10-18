@@ -516,7 +516,7 @@
   "Generate": "Tạo ra",
   "Maximum 100 URLs": "Tối đa 100 URL",
   "My Custom Creatives": "Tùy chỉnh Creatives của tôi",
-  "There is no data available at the moment.": "Hiện tại bạn không có tùy chỉnh Creatives nào",
+  "There is no data available at the moment.": "Không có dữ liệu nào ở thời điểm này.",
   "The creatives below will be available in 3 minutes.": "Những Creatives dưới đây sẽ sử dụng được trong vòng 3 phút nữa",
   "Failed to copy.": "Lỗi! sao chép thất bại",
   "Failed to copy the link.": "Lỗi! sao chép thất bại.",
@@ -1070,5 +1070,14 @@
   "Hide Sub ID" : "Ẩn Sub ID",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
-  "First": "First"
+  "First": "First",
+
+  "Download all {}": "Tải xuống tất cả {{number}} chiến dịch",
+  "Download all {} highlight": "Tải xuống tất cả <span class=\"font-weight-700\">{{number}}</span> chiến dịch",
+  "Download all {} description": "Một đường dẫn tải về sẽ gửi đến địa chỉ <span class=\"font-weight-700\">{{email}}</span> của bạn khi báo cáo đã sẵn sàng.",
+  "It seems like the report is very large and may take awhile for the system to generate it...": "Có vẻ như bảng báo cáo rất lớn và có thể sẽ mất một khoảng thời gian để hệ thống tạo ra nó...",
+  "Send Link": "Gửi đường dẫn",
+  "Your report will not be saved.": "Báo cáo của bạn sẽ không được lưu lại.",
+  "This month": "Tháng này",
+  "Last month": "Tháng trước"
 }

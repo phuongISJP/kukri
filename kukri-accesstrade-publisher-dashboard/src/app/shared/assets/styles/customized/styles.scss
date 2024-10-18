@@ -2367,3 +2367,20 @@ code {
   transform: rotate(90deg);
   transition: 0.5s;
 }
+
+.large-report-progress-bar.mat-progress-bar {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.large-report-progress-bar .mat-progress-bar-fill::after {
+  background-color: var(--at-secondary) !important;
+}
+
+.large-report-progress-bar .mat-progress-bar-background {
+  fill: transparent !important;
+}
+
+.large-report-progress-bar .mat-progress-bar-buffer {
+  background-color: rgba(255, 181, 34, 0.3) !important;
+}
