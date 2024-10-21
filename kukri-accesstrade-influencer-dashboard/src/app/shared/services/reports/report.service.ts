@@ -19,39 +19,22 @@ export class ReportService {
             private apiService: ApiService,
             private localizationService: LocalizationService,
             private momentService: MomentService) { }
-    
-    getConversionGroupedByTransactionReport( conditions: ConversionReportConditions, zoneId: string): Observable<RewardReport[]> {
+
+    getConversionGroupedByTransactionReport( conditions: ConversionReportConditions): Observable<RewardReport[]> {
         const parameters: string[] = [
             `limit=${conditions.limit}`,
             `offset=${conditions.offset}`];
         if ( conditions.fromDate ) {
-            parameters.push( `fromDate=${this.createDateParameterForDays( conditions.fromDate, zoneId )}` );
+            parameters.push( `fromDate=${this.createDateParameterForDays( conditions.fromDate )}` );
         }
         if ( conditions.toDate ) {
-            parameters.push( `toDate=${this.createDateParameterForDays( conditions.toDate, zoneId)}` );
-        }
-        if ( conditions.siteId != '0' ) {
-            parameters.push( `siteId=${conditions.siteId}` );
-        }
-
-        return this.apiService.getData(`/v1/publishers/me/reports/conversion/grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
-    }
-
-    getNewConversionGroupedByTransactionReport( conditions: ConversionReportConditions): Observable<RewardReport[]> {
-        const parameters: string[] = [
-            `limit=${conditions.limit}`,
-            `offset=${conditions.offset}`];
-        if ( conditions.fromDate ) {
-            parameters.push( `fromDate=${this.createNewDateParameterForDays( conditions.fromDate )}` );
-        }
-        if ( conditions.toDate ) {
-            parameters.push( `toDate=${this.createNewDateParameterForDays( conditions.toDate)}` );
+            parameters.push( `toDate=${this.createDateParameterForDays( conditions.toDate)}` );
         }
         if ( conditions.siteId !== '0' ) {
             parameters.push( `siteId=${conditions.siteId}` );
         }
 
-        return this.apiService.getData(`/v1/publishers/me/reports/conversion/new-grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
+        return this.apiService.getData(`/v1/publishers/me/reports/conversion/grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
     }
 
     getMonthlyEngagementReport( conditions: SummaryReportConditions, zoneId: string ): Observable<EngagementSummaryReport> {
@@ -69,22 +52,10 @@ export class ReportService {
     /**
      * Returns date parameter for day.
      * @param {string} date - the raw date.
-     * @param {string} zoneId of publisher's country.
-     * @param {number} numberOfDays - number of days need to be added.
-     * @return encoded date with timezone
-     */
-    createDateParameterForDays( date: string, zoneId: string, numberOfDays: number = 0 ) {
-        const dateTime = this.momentService.addDaysWithTimezone( date, zoneId, numberOfDays );
-        return this.encodeURIComponent( dateTime.format() );
-    }
-
-    /**
-     * Returns date parameter for day.
-     * @param {string} date - the raw date.
      * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date
      */
-    createNewDateParameterForDays( date: string, numberOfDays: number = 0 ) {
+    createDateParameterForDays( date: string, numberOfDays: number = 0 ) {
         const dateTime = this.momentService.addDays( date, numberOfDays );
         return this.encodeURIComponent( dateTime );
     }
@@ -139,22 +110,13 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/payment/paid?${parameters.join( apiParamSeparator )}` );
     }
 
-    getRewardDetail( transactionId: string, status: string, conversionTime:string, siteId:string , zoneId: string ): Observable<ConversionReport> {
-        let parameters: string[] = [
-            `transactionId=${transactionId}`,
-            `status=${status}`,
-            `conversionTime=${this.createFormattedDateTime( conversionTime, zoneId )}`,
-            `siteId=${siteId}`];
-        return this.apiService.getData( `/v1/publishers/me/reports/reward/detail?${parameters.join( apiParamSeparator )}` );
-    }
-
-    getNewRewardDetail(transactionId: string, status: string, conversionTime: string, siteId: string): Observable<ConversionReport> {
+    getRewardDetail(transactionId: string, status: string, conversionTime: string, siteId: string): Observable<ConversionReport> {
         const parameters: string[] = [
             `transactionId=${transactionId}`,
             `status=${status}`,
             `conversionTime=${this.createFormattedDateTimeWithoutZone(conversionTime)}`,
             `siteId=${siteId}`,
         ];
-        return this.apiService.getData(`/v1/publishers/me/reports/reward/new-detail?${parameters.join( apiParamSeparator )}`);
+        return this.apiService.getData(`/v1/publishers/me/reports/reward/detail?${parameters.join( apiParamSeparator )}`);
     }
 }

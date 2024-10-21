@@ -108,3 +108,6 @@ export const deviceBreakPoints = {
     mobile: 768,
     largePC: 1920
 };
+
+export const CUSTOM_SORTING_ASC = 'custom-sorting-asending';
+export const CUSTOM_SORTING_DESC = 'custom-sorting-desending';

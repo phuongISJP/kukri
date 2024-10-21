@@ -5,6 +5,8 @@ import {
     cancel,
     conversionLocalizationMessages,
     conversionStatus,
+    CUSTOM_SORTING_ASC,
+    CUSTOM_SORTING_DESC,
     fractionalDigitCountInExportedReport,
     periodExportLocalizationNames,
     ResponseStatusCodes,
@@ -59,6 +61,11 @@ export class BaseReportComponent {
     showLoadingBtn: boolean = false;
     campaignsPlaceHolder: string = 'Campaign Name';
 
+    allItemsCount: number;
+    currentPageSize: number;
+    currentPage: number;
+    sortDirection = CUSTOM_SORTING_ASC;
+    sortColumnIndex = 0;
     constructor(
         protected creativeService: CreativeService,
         protected siteService: SiteService,
@@ -337,5 +344,31 @@ export class BaseReportComponent {
     changeConversionStatusSelectorForPaidDate(){
         this.conversionStatuses = [];
         this.conversionStatuses.push(new ItemGroup(conversionStatus.approved));
+    }
+
+    
+    sortByColumnTable( data: any[], columnNames: any[], columnIndex: number){
+        if (this.sortColumnIndex === columnIndex) {
+            this.sortDirection = this.sortDirection === CUSTOM_SORTING_ASC ? CUSTOM_SORTING_DESC : CUSTOM_SORTING_ASC;
+            
+        } else {
+            this.sortColumnIndex = columnIndex;
+            this.sortDirection = CUSTOM_SORTING_ASC;
+        }
+        data.sort((a, b) => {
+            let valueA = a[columnNames[columnIndex]];
+            let valueB = b[columnNames[columnIndex]];
+            if (typeof valueA === "string") {
+                valueA = valueA.toUpperCase();
+                valueB = valueB.toUpperCase();
+            }
+            let comparison = 0;
+            if (valueA > valueB) {
+            comparison = 1;
+            } else if (valueA < valueB) {
+            comparison = -1;
+            }
+            return this.sortDirection === CUSTOM_SORTING_ASC ? comparison : -comparison;
+        });
     }
 }

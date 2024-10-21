@@ -262,7 +262,7 @@
                 </div>
             </form>
         </div>
-        <div class="report-controller-container" *ngIf="currentPageData && currentPageData.length > 0" >
+        <div class="report-controller-container" *ngIf="reportItems && reportItems.length > 0" >
             <div class="page-size-controller">
                 <ul class="list-unstyled right-elems ng-scope label-inline-block ">
                     <li  class="floating-sidebar dropdown">
@@ -282,9 +282,9 @@
             </div>
         </div>
         <div class="panel-body">
-            <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
-            <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-            <div *ngIf="currentPageData && currentPageData.length > 0">
+            <div *ngIf="!isFailed && reportItems && reportItems.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
+            <div *ngIf="isFailed" class="text-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
+            <div *ngIf="reportItems && reportItems.length > 0">
                <div class="row ten-columns" class="conversion-total-result">
                   <div class="col-md-2 col-sm-6">
                     <div class="panel panel-default mb20 mini-box panel-hovered">
@@ -407,7 +407,7 @@
                           </tr>
                       </thead>
                       <tbody style="overflow-y: auto;">
-                          <ng-container *ngFor="let conversionReport of currentPageData; let conversionIndex = index">
+                          <ng-container *ngFor="let conversionReport of reportItems; let conversionIndex = index">
                               <tr>
                                   <td class="text-left">{{conversionReport.conversionId}}</td>
                                   <td class="text-left">{{conversionStatusNames[conversionReport.status]}}</td>
@@ -461,6 +461,7 @@
                           <td colspan="37">
                               <ng-pagination [totalItems]="totalItems"
                                              [maxSize]="currentPageSize"
+                                             [currentPage]="currentPage"
                                              (pageChanged)="pageChanged($event)"
                                              first-text="{{ firstText | translate }}"
                                              last-text="{{ lastText | translate }}">
@@ -477,4 +478,5 @@
 <at-popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
 <at-popup [popupConfiguration]="downloadFailPopupConfiguration" (confirmPopup)="confirmDownloadFailPopup()" [isVisible]="isShowDownloadFailPopup"></at-popup>
 <at-popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()" [isVisible]="isShowEmailUpdatePopup"></at-popup>
+<at-popup [popupConfiguration]="downloadExceedsConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadExceeds()" [isVisible]="isShowDownloadExceedPopup"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>

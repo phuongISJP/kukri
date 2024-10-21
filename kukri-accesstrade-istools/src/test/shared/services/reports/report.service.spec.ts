@@ -1344,8 +1344,12 @@ describe('ReportService Test', () => {
       const toDate = '2018-07-31';
       const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
       const toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
+      const limit = 20;
+      const page = 2;
       const conditions: ConversionReportConditions =
           new ConversionReportConditions( fromDate, toDate );
+      conditions.limit = limit;
+      conditions.page = page;
       const selectedMerchants = '';
       conditions.selectedMerchants = selectedMerchants;
       const selectedPublishers = '';
@@ -1361,10 +1365,12 @@ describe('ReportService Test', () => {
       conditions.selectedCountryCode = 'SG';
       const zoneId = "Asia/Singapore";
       const expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE&limit=20&page=2';
       const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
-                                  'periodBase=CONVERSION_DATE'
+                                  'periodBase=CONVERSION_DATE',
+                                  'limit=20',
+                                  'page=2'
                                   ];
 
       spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
@@ -1422,8 +1428,12 @@ describe('ReportService Test', () => {
       const toDate = '2018-07-31';
       const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
       const toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
+      const limit = 20;
+      const page = 2;
       const conditions: ConversionReportConditions =
           new ConversionReportConditions( fromDate, toDate );
+      conditions.limit = limit;
+      conditions.page = page;
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
       const selectedMerchants = '';
       conditions.selectedMerchants = selectedMerchants;
@@ -1440,10 +1450,12 @@ describe('ReportService Test', () => {
       conditions.selectedCountryCode = 'SG';
       const zoneId = 'Asia/Singapore';
       const expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE&limit=20&page=2';
       const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
-                                  'periodBase=CONFIRMATION_DATE'];
+                                  'periodBase=CONFIRMATION_DATE',
+                                  'limit=20',
+                                  'page=2'];
 
       spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
           if ( arg === fromDate ) {
@@ -1492,6 +1504,89 @@ describe('ReportService Test', () => {
       expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
       expect( underTest.createPublisherTypeParameter ).toHaveBeenCalledWith( conditions.selectedPublisherType, parameters );
   });
+
+    it('Method getAllConversion SHOULD return correct uri WHEN called', () => {
+        // given
+        const fromDate = '2018-07-01';
+        const toDate = '2018-07-31';
+        const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+        const toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
+        const limit = 20;
+        const page = 2;
+        const conditions: ConversionReportConditions =
+            new ConversionReportConditions( fromDate, toDate );
+        conditions.limit = limit;
+        conditions.page = page;
+        conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
+        const selectedMerchants = '';
+        conditions.selectedMerchants = selectedMerchants;
+        const selectedPublishers = '';
+        conditions.selectedPublishers = selectedPublishers;
+        const selectedCampaigns = '';
+        conditions.selectedCampaigns = selectedCampaigns;
+        const selectedSites = '';
+        conditions.selectedSites = selectedSites;
+        const selectedStatuses = [];
+        conditions.selectedStatuses = selectedStatuses;
+        const selectedDeviceTypes = [];
+        conditions.selectedDeviceTypes = selectedDeviceTypes;
+        conditions.selectedCountryCode = 'SG';
+        const zoneId = 'Asia/Singapore';
+        const expected = '/v1/staff/reports/conversion/download-report?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE&limit=20&page=2';
+        const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+            'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
+            'periodBase=CONFIRMATION_DATE',
+            'limit=20',
+            'page=2'];
+
+        spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+            if ( arg === fromDate ) {
+                return fromDateParameter;
+            } else if ( arg === toDate ) {
+                return toDateParameter;
+            }
+        });
+        spyOn( underTest, 'createConversionIdsParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createVerificationIdsParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createProductIdsParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createCreativeIdsParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createPublisherTypeParameter' ).and.returnValue( parameters );
+
+        // when
+        const actual = underTest.getAllConversion( conditions, zoneId );
+
+        // then
+        actual.subscribe( value => {
+            Assert.assertSame( expected, value );
+        });
+
+        expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
+        expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+        expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants, parameters );
+        expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers, parameters );
+        expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns, parameters );
+        expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, selectedSites, parameters );
+        expect( underTest.createVerificationIdsParameter ).toHaveBeenCalledWith( conditions.verificationIds, parameters );
+        expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
+        expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
+        expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
+        expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
+        expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
+        expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
+        expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
+        expect( underTest.createPublisherTypeParameter ).toHaveBeenCalledWith( conditions.selectedPublisherType, parameters );
+    });
 
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
