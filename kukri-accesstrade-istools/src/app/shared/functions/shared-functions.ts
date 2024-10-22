@@ -1,9 +1,9 @@
-import { MatSnackBar, MatSnackBarHorizontalPosition, MatSnackBarVerticalPosition } from "@angular/material/snack-bar";
+import { MatSnackBar, MatSnackBarHorizontalPosition, MatSnackBarVerticalPosition } from '@angular/material/snack-bar';
 
 export class SharedFunctions {
     constructor(
-        public horizontalPosition: MatSnackBarHorizontalPosition = "center",
-        public verticalPosition: MatSnackBarVerticalPosition = "top",
+        public horizontalPosition: MatSnackBarHorizontalPosition = 'center',
+        public verticalPosition: MatSnackBarVerticalPosition = 'top',
         public snackBar: MatSnackBar
     ) {}
 
@@ -14,7 +14,7 @@ export class SharedFunctions {
      */
     public transformTextToTitleCase = ( text: string ): string => {
         return text.charAt( 0 ).toUpperCase() + text.substr( 1 ).toLowerCase();
-    };
+    }
 
     /**
      * Function to show error message from response
@@ -24,24 +24,43 @@ export class SharedFunctions {
      * @param {string} action - Button name for action of popup
      * @return {string} - Error message
      * */
-    public processError = ( error: any, duration: number = 0, alertClass: string[] = [], action: string = "" ) => {
-        let message = "";
+    public processError = ( error: any, duration: number = 0, alertClass: string[] = [], action: string = '' ) => {
+        let message = '';
         if ( duration === 0 ) {
             duration = undefined;
         }
-        let alertConfig = {
+        const alertConfig = {
             duration: duration * 1000,
             horizontalPosition: this.horizontalPosition,
             verticalPosition: this.verticalPosition,
-            panelClass: ["alert-danger"].concat( alertClass )
+            panelClass: ['alert-danger'].concat( alertClass )
         };
         if ( error.error && error.error.statusCode ) {
             message = error.error.errorMessage;
             this.snackBar.open( message, action, alertConfig );
         }
         if ( !error.error || error.status === 0 ) {
-            message = "Something went wrong!";
+            message = 'Something went wrong!';
             this.snackBar.open( message, action, alertConfig );
         }
-    };
+    }
+
+    transformTextToNumberList = (text: string): number[] => {
+        if (!text) { return []; }
+        return Array.from(new Set(text.split('\n').map(Number).filter(Boolean).filter(value => value > 0)));
+    }
+
+    splitArrayIntoChunks = <T>(array: T[], chunkSize: number = 10): T[][] => {
+        const itemGroups: T[][] = [];
+        if (array && array.length > 0) {
+            array.forEach((item, index) => {
+                const pageIndex = Math.floor(index / chunkSize);
+                if (!itemGroups[pageIndex]) {
+                    itemGroups[pageIndex] = [];
+                }
+                itemGroups[pageIndex].push(item);
+            });
+        }
+        return itemGroups;
+    }
 }

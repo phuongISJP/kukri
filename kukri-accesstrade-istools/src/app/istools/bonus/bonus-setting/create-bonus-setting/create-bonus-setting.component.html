@@ -1,22 +1,22 @@
 <div class="col-md-12">
-    <form [formGroup]="createBonusSettingForm" (ngSubmit)="onSubmit()" class="form-horizontal ng-pristine ng-valid ">
+    <form [formGroup]="createBonusSettingForm" (ngSubmit)="onSubmit()" class="form-horizontal ng-pristine ng-valid">
         <div class="dialog-header">
             <h4>Create Bonus Setting</h4>
             <i class="close-btn fa fa-close" (click)="closePopup()"></i>
         </div>
-        <div class="dialog-container max-height-80" #dialogContent>
+        <div class="dialog-container" #dialogContent>
             <div class="row">
                 <div class="form-group flex align-items-center flex-wrap">
                     <label class="col-md-2 control-label required">{{"Reward Target Month From" | translate}}</label>
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse text-left">
-                        <input daterangepicker formControlName="reward_target_month_from" class="form-control "
-                               [options]="dateRangePicker.options" [ngModel]="dateRangePicker.date"
+                        <input daterangepicker readonly="readonly" formControlName="rewardTargetMonthFrom" class="form-control cursor-pointer"
+                               [options]="dateRangePicker.options"
                                (selected)="onRewardTargetMonthFromSelected($event)"/>
                     </div>
                     <label class="col-md-2 control-label required">{{"Reward Target Month To" | translate}}</label>
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse text-left">
-                        <input daterangepicker formControlName="reward_target_month_to" class="form-control "
-                               [options]="dateRangePicker.options" [ngModel]="dateRangePicker.date"
+                        <input daterangepicker readonly="readonly" formControlName="rewardTargetMonthTo" class="form-control cursor-pointer"
+                               [options]="dateRangePicker.options"
                                (selected)="onRewardTargetMonthToSelected($event)"/>
                     </div>
                 </div>
@@ -26,7 +26,7 @@
                     <label class="col-md-2 control-label">{{"Bonus Type" | translate}}</label>
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse text-left">
                         <mat-radio-group
-                                formControlName="bonus_type">
+                                formControlName="bonusType">
                             <mat-radio-button class="bonus-radio-button"
                                               *ngFor="let bonusType of bonusTypes"
                                               [value]="bonusType.value"
@@ -38,7 +38,7 @@
                     <label class="col-md-2 control-label">{{"Payment By" | translate}}</label>
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse text-left">
                         <mat-radio-group
-                                formControlName="payment_by">
+                                formControlName="paymentBy">
                             <mat-radio-button class="bonus-radio-button"
                                               *ngFor="let by of paymentBy"
                                               [value]="by.value">
@@ -54,11 +54,11 @@
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse text-left">
                         <mat-form-field appearance="fill">
                             <mat-select
-                                    formControlName="bonus_on">
+                                    formControlName="bonusOn">
                                 <mat-option
                                         *ngFor="let bonusOn of bonusOns"
-                                        [value]="bonusOn">
-                                    {{bonusOn | translate}}
+                                        [value]="bonusOn.value">
+                                    {{bonusOn.name | translate}}
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
@@ -66,7 +66,7 @@
                     <label class="col-md-2 control-label">{{"Calculation Type" | translate}}</label>
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse text-left">
                         <mat-radio-group
-                                formControlName="calculation_type">
+                                formControlName="calculationType">
                             <mat-radio-button class="bonus-radio-button"
                                               *ngFor="let calculateType of calculateTypes"
                                               [value]="calculateType.value">
@@ -78,29 +78,36 @@
             </div>
             <div class="row">
                 <div class="form-group">
-                    <label class="col-md-2 control-label">{{"Budget Cap" | translate}}</label>
+                    <label class="col-md-2 control-label required">{{"Budget Cap" | translate}}</label>
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
-                        <input multilineNumberValidator formControlName="budget_cap"
+                        <input multilineNumberValidator formControlName="budgetCap"
                                [placeholder]="'Budget Cap' | translate"
                                class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"/>
-
+                        <mat-error *ngIf="createBonusSettingForm.get('budgetCap').hasError('numericalInvalid')">
+                            {{'Not valid numbers' | translate}}
+                        </mat-error>
                     </div>
-                    <label class="col-md-2 control-label">{{"Site IDs" | translate}}</label>
+                    <label class="col-md-2 control-label required">{{"Site IDs" | translate}}</label>
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
-                        <textarea multilineNumberValidator formControlName="site_ids"
+                        <textarea multilineNumberValidator formControlName="siteIds" name="siteIds"
                                   class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"
                                   [placeholder]="'Site IDs'| translate"></textarea>
+                        <mat-error *ngIf="createBonusSettingForm.get('siteIds').hasError('numericalInvalid')">
+                            {{'Not valid numbers' | translate}}
+                        </mat-error>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="form-group">
-                    <label class="col-md-2 control-label">{{"Campaign ID" | translate}}</label>
+                    <label class="col-md-2 control-label required">{{"Campaign ID" | translate}}</label>
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
-                        <input multilineNumberValidator formControlName="campaign_id"
+                        <input multilineNumberValidator formControlName="campaignId"
                                [placeholder]="'Campaign ID' | translate"
                                class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"/>
-
+                        <mat-error *ngIf="createBonusSettingForm.get('campaignId').hasError('numericalInvalid')">
+                            {{'Not valid numbers' | translate}}
+                        </mat-error>
                     </div>
                     <ng-container *ngIf="isShowDurations">
                         <label class="col-md-2 control-label">{{"Duration" | translate}}</label>
@@ -120,12 +127,15 @@
             <at-amount-setting
                     (settingConfig)="getSettingConfig($event)"
                     (scrollToBottom)="scrollToBottom()"
+                    (formInvalid)="settingFormInvalid($event)"
             >
             </at-amount-setting>
         </div>
         <div class="dialog-footer flex justify-content-end mt20">
             <button type="button" class="btn btn-default mr10" (click)="closePopup()">Cancel</button>
-            <button type="submit" class="btn btn-success">Save</button>
+            <button disabled type="submit" class="hidden"></button>
+            <button [disabled]="createBonusSettingForm.invalid" type="submit" class="btn btn-success" aria-hidden="true">Save</button>
         </div>
     </form>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

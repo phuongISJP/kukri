@@ -1,6 +1,6 @@
-import {NgModule} from '@angular/core';
-import {BaseBonusComponent} from './base-bonus.component';
-import {RouterModule} from '@angular/router';
+import { NgModule } from '@angular/core';
+import { BaseBonusComponent } from './base-bonus.component';
+import { RouterModule } from '@angular/router';
 import {
     BonusService,
     CountryService,
@@ -10,8 +10,8 @@ import {
     PermissionService,
     StaffAccountService
 } from '../../shared';
-import {BonusSettingModule} from "./bonus-setting/bonus-setting.module";
-import {FixedBonusModule} from "./fixed-bonus/fixed-bonus.module";
+import { BonusSettingModule } from './bonus-setting/bonus-setting.module';
+import { FixedBonusModule } from './fixed-bonus/fixed-bonus.module';
 
 
 @NgModule({

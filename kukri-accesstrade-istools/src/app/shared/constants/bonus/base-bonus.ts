@@ -1,66 +1,68 @@
-export module bonusLocalizationMessages {
-    export const registerFixedBonusConfirmMessageCsv = 'registerFixedBonusConfirmMessageCsv';
-    export const invalidFileFormat = 'invalidFileFormat';
+import { Item } from '../../models';
+
+export const bonusLocalizationMessages = {
+    registerFixedBonusConfirmMessageCsv: 'registerFixedBonusConfirmMessageCsv',
+    invalidFileFormat: 'invalidFileFormat'
+};
+
+export const bonusUpdateMessages = {
+    updateSuccessMessage: 'It may take several minutes for the system to register the fixed bonus. Please kindly wait for the email. Thank you.',
+    updateFailMessage: 'Sorry!Your request failed',
+    updateStaffEmailUrl: '/s/account-setting',
+    registerSuccessMessage: 'It may take several minutes for the system to register the fixed bonus. Please kindly wait for the email. Thank you.'
 }
 
-export module bonusUpdateMessages {
-    export const updateSuccessMessage: string = "It may take several minutes for the system to register the fixed bonus. Please kindly wait for the email. Thank you.";
-    export const updateFailMessage: string = "Sorry!Your request failed";
-    export const updateStaffEmailUrl: string = "/s/account-setting";
-    export const registerSuccessMessage: string = "It may take several minutes for the system to register the fixed bonus. Please kindly wait for the email. Thank you.";
-}
+export const bonusSettingStatus = {
+    active: 'ACTIVE',
+    deactive: 'DEACTIVE',
+    activeText: 'Active',
+    deactiveText: 'Deactive'
+};
 
-export module bonusSettingStatus {
-    export const active: string = "ACTIVE";
-    export const deactive: string = "DEACTIVE";
-    export const activeText: string = "Active";
-    export const deactiveText: string = "Deactive";
-}
+export const addBonusSettingTableHeader = {
+    amountGreaterThanEqualTo: 'Amount Greater Than or Equal To',
+    amountLessThan: 'Amount Less Than',
+    publisherBonus: 'Publisher Bonus',
+    atBonus: 'AT Bonus',
+    merchantAgentBonus: 'Merchant Agent Bonus',
+    publisherAgentBonus: 'Publisher Agent Bonus',
+    actions: 'Actions'
+};
 
-export module addBonusSettingTableHeader {
-    export const amountGreaterThanEqualTo: string = "Amount Greater Than or Equal To";
-    export const amountLessThan: string = "Amount Less Than";
-    export const publisherBonus: string = "Publisher Bonus";
-    export const atBonus: string = "AT Bonus";
-    export const merchantAgentBonus: string = "Merchant Agent Bonus";
-    export const publisherAgentBonus: string = "Publisher Agent Bonus";
-    export const actions: string = "Actions";
-}
+export const bonusSettingFormControlName = {
+    amountLevels: 'amountLevels',
+    greaterThanEqual: 'greaterThanEqual',
+    lessThan: 'lessThan',
+    publisherBonus: 'publisherBonus',
+    atBonus: 'atBonus',
+    merchantAgentBonus: 'merchantAgentBonus',
+    publisherAgentBonus: 'publisherAgentBonus'
+};
 
-export module bonusSettingFormControlName {
-    export const amountLevels: string = "amountLevels";
-    export const greaterThanEqual: string = "greaterThanEqual";
-    export const lessThan: string = "lessThan";
-    export const publisherBonus: string = "publisherBonus";
-    export const atBonus: string = "atBonus";
-    export const merchantAgentBonus: string = "merchantAgentBonus";
-    export const publisherAgentBonus: string = "publisherAgentBonus";
-}
+export const paymentBy = {
+    at: 'AT',
+    merchant: 'MERCHANT',
+    atText: 'AT',
+    merchantText: 'Merchant'
+};
 
-export module paymentBy {
-    export const at: string = "AT";
-    export const merchant: string = "MERCHANT";
-    export const atText: string = "AT";
-    export const merchantText: string = "Merchant";
-}
+export const calculateType = {
+    fixed: 'FIXED',
+    percentage: 'PERCENTAGE',
+    fixedText: 'Fixed',
+    percentageText: 'Percentage'
+};
 
-export module calculateType {
-    export const fixed: string = "FIXED";
-    export const percentage: string = "PERCENTAGE";
-    export const fixedText: string = "Fixed";
-    export const percentageText: string = "Percentage";
-}
+export const bonusOn = [
+    new Item( 'Publisher Reward (Approved)' , 'PUBLISHER_REWARD_APPROVED'),
+    new Item('Conversion Count (Approved)', 'CONVERSION_COUNT_APPROVED'),
+    new Item('(GMV)Total transaction amount', 'TOTAL_TRANSACTION_AMOUNT'),
+    new Item('Multiple conversion Publisher Reward (Approved)', 'MULTIPLE_CONVERSION_PUBLISHER_REWARD_APPROVED')
+];
 
-export module bonusOn {
-    export const publisherRewardApproved : string = "Publisher Reward (Approved)";
-    export const conversionCountApproved : string = "Conversion Count (Approved)";
-    export const totalTransactionAmount : string = "(GMV)Total transaction amount";
-    export const multipleConversionPublisherRewardApproved: string = "Multiple conversion Publisher Reward (Approved)";
-}
-
-export module bonusDuration {
-    export const daily: string = "DAILY";
-    export const monthly: string = "MONTHLY";
-    export const dailyText: string = "Daily";
-    export const monthlyText: string = "Monthly";
-}
+export const bonusDuration = {
+    daily: 'DAILY',
+    monthly: 'MONTHLY',
+    dailyText: 'Daily',
+    monthlyText: 'Monthly'
+};

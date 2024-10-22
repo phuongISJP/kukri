@@ -1,62 +1,72 @@
-import {Component, Inject, OnInit} from "@angular/core";
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
-import {FormGroup} from "@angular/forms";
-import {AlertService, BonusService, BonusSettingData, BonusSettingDetails} from "../../../../shared";
+import { Component, Inject, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { FormGroup } from '@angular/forms';
+import { AlertService, bonusOn, BonusService, BonusSettingDetails, Settings, UpdateBonusSettingRequest } from '../../../../shared';
 
-@Component({
+@Component( {
     selector: 'app-bonus-details',
     templateUrl: './add-bonus-setting-details.component.html',
     styleUrls: ['../bonus-setting.component.scss']
-})
+} )
 export class AddBonusSettingDetailsComponent implements OnInit {
-    randomDate: any = '2023/01/01';
-    bonusSettingDataDetails: BonusSettingDetails;
+
     isLoading: boolean;
-    settings: any[] = [];
+    settings: Settings[] = [];
     message: string;
+    bonusOnList = {
+        [bonusOn[0].value]: bonusOn[0].name,
+        [bonusOn[1].value]: bonusOn[1].name,
+        [bonusOn[2].value]: bonusOn[2].name,
+        [bonusOn[3].value]: bonusOn[3].name
+    };
+
+    form = new FormGroup( {} );
 
     constructor(
         public dialogRef: MatDialogRef<AddBonusSettingDetailsComponent>,
         private bonusService: BonusService,
         private alertService: AlertService,
-        @Inject(MAT_DIALOG_DATA) public data: BonusSettingData,
+        @Inject( MAT_DIALOG_DATA ) public data: BonusSettingDetails,
     ) {
-        this.randomDate = new Date(`2022-${Math.floor(Math.random() * 12) + 2}-${Math.floor(Math.random() * 31) + 1}`);
     }
 
     ngOnInit(): void {
-        this.getBonusSettingDataDetails(this.data.bonusSettingId)
+        this.settings = this.data.settings;
     }
-
-    form = new FormGroup({})
 
     closePopup() {
-        this.dialogRef.close(false);
+        this.dialogRef.close( false );
     }
 
-    getBonusSettingDataDetails(bonusSettingId: number) {
-        this.isLoading = true;
-        this.bonusService.getBonusSettingDetails(bonusSettingId).subscribe({
-            next: (response) => {
-                this.bonusSettingDataDetails = response;
-                this.isLoading = false;
-            },
-            error: (err) => {
-            }
-        });
-    }
-
-    getSettingConfig($event: any) {
+    getSettingConfig( $event: any ) {
         this.settings = $event;
     }
 
     handleSave() {
-        this.dialogRef.close();
-        let data = {
-            ...this.bonusSettingDataDetails,
-            settings: this.settings
-        }
-        this.message = 'Bonus Setting Details Updated Successfully';
-        this.alertService.showSuccess(this.message);
+        const payload = new UpdateBonusSettingRequest(
+            this.data.bonusSettingId,
+            this.data.bonusType,
+            this.data.campaignId,
+            this.data.siteIds,
+            this.data.fromDate,
+            this.data.toDate,
+            this.data.durationType,
+            this.data.status,
+            this.data.paymentBy,
+            this.data.bonusOn,
+            this.data.budgetCap,
+            this.data.calculationType,
+            this.settings
+        );
+        this.bonusService.updateBonusSettingDetails( payload ).subscribe( {
+            next: () => {
+                this.message = 'Bonus Setting Details Updated Successfully';
+                this.alertService.showSuccess( this.message );
+                this.dialogRef.close();
+            },
+            error: ( err ) => {
+                this.alertService.showError( err.error.errorMessage );
+            }
+        } );
     }
 }

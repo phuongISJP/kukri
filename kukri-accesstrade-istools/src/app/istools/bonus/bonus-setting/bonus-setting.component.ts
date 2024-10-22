@@ -1,9 +1,12 @@
-import {Component, OnInit} from '@angular/core';
+import { AfterViewChecked, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
+    AlertService,
     BonusService,
     BonusSettingConditions,
     BonusSettingData,
+    BonusSettingDetails,
     bonusSettingStatus,
+    BonusStatus,
     bonusType,
     CountryService,
     dailyReportMaxDays,
@@ -12,34 +15,48 @@ import {
     LocalizationService,
     MomentService,
     PermissionService,
+    SharedFunctions,
     StaffAccountService
-} from "../../../shared";
-import {FormControl, FormGroup} from "@angular/forms";
-import {BaseBonusComponent} from "../base-bonus.component";
-import {MatCheckboxChange} from "@angular/material/checkbox";
-import {MatDialog} from "@angular/material/dialog";
-import {AddBonusSettingDetailsComponent} from "./add-bonus-setting-details/add-bonus-setting-details.component";
-import {CreateBonusSettingComponent} from "./create/create-bonus-setting.component";
-import {BonusDetailsComponent} from "./bonus-details/bonus-details.component";
+} from '../../../shared';
+import { FormControl, FormGroup } from '@angular/forms';
+import { BaseBonusComponent } from '../base-bonus.component';
+import { MatCheckboxChange } from '@angular/material/checkbox';
+import { MatDialog } from '@angular/material/dialog';
+import { AddBonusSettingDetailsComponent } from './add-bonus-setting-details/add-bonus-setting-details.component';
+import { CreateBonusSettingComponent } from './create-bonus-setting/create-bonus-setting.component';
+import { BonusDetailsComponent } from './bonus-details/bonus-details.component';
 
-@Component({
+@Component( {
     selector: 'app-bonus-setting',
     templateUrl: './bonus-setting.component.html',
     styleUrls: ['./bonus-setting.component.scss']
-})
-export class BonusSettingComponent extends BaseBonusComponent<BonusSettingConditions> implements OnInit {
-    statuses: any[] = [
-        {name: bonusSettingStatus.activeText, value: bonusSettingStatus.active, checked: true},
-        {name: bonusSettingStatus.deactiveText, value: bonusSettingStatus.deactive, checked: true}
+} )
+export class BonusSettingComponent extends BaseBonusComponent<BonusSettingConditions> implements OnInit, AfterViewChecked {
+    isNoData = false;
+    totalItems = 0;
+    fromItem = 1;
+    toItem = 10;
+    pageSize = 10;
+    bonusSettingPages: BonusSettingData[][] = [];
+    currentPageData: BonusSettingData[] = [];
+    statuses: BonusStatus[] = [
+        {
+            name: bonusSettingStatus.activeText,
+            value: bonusSettingStatus.active,
+            checked: true
+        },
+        {
+            name: bonusSettingStatus.deactiveText,
+            value: bonusSettingStatus.deactive,
+            checked: true
+        }
     ];
 
     selectedStatuses: string[] = [];
-    isFixedBonus: boolean = false;
+    isFixedBonus = false;
 
     filterForm: FormGroup;
     bonusSettingData: BonusSettingData[] = [];
-    randomDate: any;
-
     ACTIVE = bonusSettingStatus.active;
     DEACTIVE = bonusSettingStatus.deactive;
 
@@ -52,102 +69,180 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
         protected permissionService: PermissionService,
         protected staffAccountService: StaffAccountService,
         protected dateRangePickerService: DateRangePickerService,
-        public dialog: MatDialog
+        public dialog: MatDialog,
+        protected alertService: AlertService,
+        protected fn: SharedFunctions,
+        protected cdr: ChangeDetectorRef
     ) {
-        super(bonusService, fileService, countryService, localizationService, momentService, permissionService, staffAccountService, dateRangePickerService);
-        this.randomDate = new Date(`2022-${Math.floor(Math.random() * 12) + 2}-${Math.floor(Math.random() * 31) + 1}`);
+        super( bonusService,
+            fileService,
+            countryService,
+            localizationService,
+            momentService,
+            permissionService,
+            staffAccountService,
+            dateRangePickerService );
     }
 
     ngOnInit() {
         this.initForm();
         this.initStatuses();
         this.initConditions();
-        this.initDateRangePicker(this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays);
-
+        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
     }
 
-    initForm() {
-        this.filterForm = new FormGroup({
-            period: new FormControl(''),
-            bonus_type: new FormControl(this.bonusTypes[0].value),
-            bonus_setting_ids: new FormControl(''),
-            statuses: new FormControl([]),
-            campaign_ids: new FormControl(''),
-            site_ids: new FormControl(''),
-        });
-    }
-
-    onDateRangeSelected(momentRange: any): void {
-        this.conditions.fromDate = this.momentService.formatDate(momentRange.start);
-        this.conditions.toDate = this.momentService.formatDate(momentRange.end);
+    ngAfterViewChecked() {
+        this.cdr.detectChanges();
     }
 
     initConditions(): void {
-        let fromDate: string = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
-        let toDate: string = this.momentService.getDateToday();
-        this.conditions = new BonusSettingConditions(fromDate, toDate);
-        this.conditions.statuses = this.selectedStatuses;
-    };
+        const fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
+        const toDate: string = this.momentService.getDateToday();
+        this.conditions = new BonusSettingConditions( fromDate, toDate );
+    }
+
+    initStatuses() {
+        this.selectedStatuses = this.statuses.filter( ( status: any ) => status.checked ).map( ( status: any ) => status.value );
+        this.filterForm.get( 'statuses' ).setValue( this.selectedStatuses );
+    }
+
+    onDateRangeSelected( momentRange: any ): void {
+        this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
+        this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+    }
 
     handleSearch() {
+        this.isFixedBonus = this.filterForm.value.bonusType === bonusType.fixed;
+        this.conditions.bonusType = this.filterForm.value.bonusType;
+        this.conditions.campaignId = this.filterForm.value.campaignId;
+        this.conditions.siteIds = this.fn.transformTextToNumberList( this.filterForm.value.siteIds );
+        this.conditions.bonusSettingId = this.filterForm.value.bonusSettingId;
         this.conditions.statuses = this.selectedStatuses;
-        this.isFixedBonus = this.filterForm.value.bonus_type === bonusType.fixed;
         this.getBonusSettingData();
     }
 
     getBonusSettingData() {
-        this.bonusService.getBonusSettingData(this.conditions).subscribe({
-            next: (response: any) => {
-                this.bonusSettingData = response.data;
+        this.isLoading = true;
+        this.bonusService.getBonusSettingData( this.conditions ).subscribe( {
+            next: ( response: BonusSettingData[] ) => {
+                this.totalItems = response.length;
+                this.isNoData = response.length == 0;
+                this.bonusSettingPages = this.fn.splitArrayIntoChunks( response, this.pageSize );
+                if ( this.bonusSettingPages.length > 0 ) {
+                    this.currentPageData = this.bonusSettingPages[0];
+                    this.fromItem = 1;
+                    this.toItem = this.pageSize;
+                } else {
+                    this.currentPageData = [];
+                }
+                this.isNoData = this.bonusSettingData.length === 0;
+                this.isLoading = false;
                 this.isFailed = false;
             },
-            error: (error: any) => {
-                this.isFailed = true
+            error: ( error: any ) => {
+                this.isFailed = true;
+                this.isLoading = false;
+                this.alertService.showError( error.error.errorMessage );
             }
-        })
+        } );
     }
 
-    handleCheck($event: MatCheckboxChange) {
-        if ($event.checked) {
-            this.selectedStatuses.push($event.source.name);
+    handleCheck( $event: MatCheckboxChange ) {
+        if ( $event.checked ) {
+            this.selectedStatuses.push( $event.source.value );
         } else {
-            this.selectedStatuses = this.selectedStatuses.filter(item => item !== $event.source.name);
+            this.selectedStatuses = this.selectedStatuses.filter( ( status: any ) => status !== $event.source.value );
         }
-        this.filterForm.value.statuses = this.selectedStatuses;
+        this.filterForm.get( 'statuses' ).setValue( this.selectedStatuses );
     }
 
-    initStatuses() {
-        this.selectedStatuses = this.statuses.filter((status: any) => status.checked).map((status: any) => status.value);
-        this.filterForm.get('statuses').setValue(this.selectedStatuses);
+    handleAddBonusSetting( bonusSettingId: number, campaignName: string ) {
+        this.bonusService.getBonusSettingDetails( bonusSettingId ).subscribe( {
+            next: ( response: BonusSettingDetails ) => {
+                this.isLoading = false;
+                response.campaignName = campaignName;
+                response.bonusSettingId = bonusSettingId;
+                this.openAddBonusSettingDetails( response );
+            },
+            error: ( error: any ) => {
+                this.isLoading = false;
+                this.alertService.showError( error.error.errorMessage );
+            }
+        } );
     }
 
-    handleAddBonusSetting(item: BonusSettingData) {
-        this.dialog.open(AddBonusSettingDetailsComponent, {
-            width: '920px',
-            data: item,
-            disableClose: true
-        });
-    }
-
-    pageChanged($event: any) {
-
+    pageChanged( $event: any ) {
+        this.currentPageData = this.bonusSettingPages[$event.currentPage - 1];
+        this.fromItem = this.pageSize * ($event.currentPage - 1) + 1;
+        this.toItem = this.pageSize * $event.currentPage;
+        if ( this.toItem > this.totalItems ) {
+            this.toItem = this.totalItems;
+        }
     }
 
     handleCreate() {
-        this.dialog.open(CreateBonusSettingComponent, {
+        const dialogRef = this.dialog.open( CreateBonusSettingComponent, {
             autoFocus: false,
             width: '920px',
+            panelClass: 'flexible-screen-dialog',
             data: null,
             disableClose: true
-        });
+        } );
+        dialogRef.afterClosed().subscribe( ( result ) => {
+            if ( result ) {
+                this.dialog.open( BonusDetailsComponent, {
+                    autoFocus: false,
+                    width: '920px',
+                    data: result,
+                    disableClose: true
+                } );
+            }
+        } );
     }
 
-    openBonusSettingDetail(campaignId: number) {
-        this.dialog.open(BonusDetailsComponent, {
+    openBonusSettingDetails( bonusSettingDetails: BonusSettingDetails ) {
+        this.dialog.open( BonusDetailsComponent, {
             autoFocus: false,
             width: '920px',
-            data: campaignId,
+            data: bonusSettingDetails,
             disableClose: true
-        })
+        } );
+    }
+
+    openAddBonusSettingDetails( bonusSettingDetails: BonusSettingDetails ) {
+        this.dialog.open( AddBonusSettingDetailsComponent, {
+            autoFocus: false,
+            width: '920px',
+            panelClass: 'flexible-screen-dialog',
+            data: bonusSettingDetails,
+            disableClose: true
+        } );
+    }
+
+    getBonusSettingDataDetails( bonusSettingId: number, campaignName: string ) {
+        this.isLoading = true;
+        this.bonusService.getBonusSettingDetails( bonusSettingId ).subscribe( {
+            next: ( response: BonusSettingDetails ) => {
+                this.isLoading = false;
+                response.campaignName = campaignName;
+                response.bonusSettingId = bonusSettingId;
+                this.openBonusSettingDetails( response );
+            },
+            error: ( error: any ) => {
+                this.isLoading = false;
+                this.alertService.showError( error.error.errorMessage );
+            }
+        } );
+    }
+
+    private initForm() {
+        this.filterForm = new FormGroup( {
+            period: new FormControl( '' ),
+            bonusType: new FormControl( this.bonusTypes[0].value ),
+            bonusSettingId: new FormControl( null ),
+            statuses: new FormControl( [] ),
+            campaignId: new FormControl( null ),
+            siteIds: new FormControl( null ),
+        } );
     }
 }

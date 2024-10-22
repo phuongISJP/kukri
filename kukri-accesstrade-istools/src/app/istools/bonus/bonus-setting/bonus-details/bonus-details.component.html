@@ -1,63 +1,65 @@
 <div class="dialog-header">
-    <h3>Lazada Big Sale Promotion 11.11</h3>
+    <h3>{{ data.campaignName }}</h3>
     <i class="close-btn fa fa-close" (click)="closePopup()"></i>
 </div>
-<ng-container *ngIf="data">
-    <div class="dialog-container mt5">
-        <div class="row flex flex-wrap">
-            <div class="col-md-3 col-sm-6 col-xs-12 text-bold flex-wrap">{{"Reward Target Month From" | translate}}</div>
-            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{'2022/10/07' | date: "yyyy/MM/dd"}}</div>
-            <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{"Campaign ID" | translate}}</div>
-            <div class="col-md-3 col-sm-6 col-xs-12 text-left">900</div>
-        </div>
-        <div class="row flex flex-wrap">
-            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Reward Target Month To" | translate}}</div>
-            <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{'2022/11/11' | date: "yyyy/MM/dd"}}</div>
-            <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{"Payment By" | translate}}</div>
-            <div class="col-md-3 col-sm-6 col-xs-12 text-left">AT</div>
-        </div>
-        <div class="row flex flex-wrap">
-            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Bonus Type" | translate}}</div>
-            <div class="col-md-3 col-sm-6 col-xs-12 text-left">Conversion</div>
-            <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{"Budget Cap" | translate}}</div>
-            <div class="col-md-3 col-sm-6 col-xs-12 text-left">500</div>
-        </div>
-        <div class="row flex flex-wrap">
-            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Bonus On" | translate}}</div>
-            <div class="col-md-3 col-sm-6 col-xs-12 text-left">Publisher Rewared (Approved)</div>
-            <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{"Calculation Type" | translate}}</div>
-            <div class="col-md-3 col-sm-6 col-xs-12 text-left">Fixed</div>
-        </div>
-        <div class="row flex flex-wrap">
-            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Site ID" | translate}}</div>
-            <div class="col-md-3 col-sm-6 col-xs-12 text-left cursor-pointer"><a (click)="handleNavigate(data)">1000
-                entries</a></div>
-        </div>
-        <div class="table-responsive">
-            <table style="width: 100%; margin-top: 15px">
-                <thead>
-                <ng-container>
-                    <tr class="top-border-grey">
-                        <th *ngFor="let header of displayColumns"
-                            style="width: 40px; padding: 10px">{{ header }}</th>
-                    </tr>
-                </ng-container>
-                </thead>
-                <tbody>
-                <tr *ngFor="let item of settingDetails">
-                    <td>{{item.greaterThanEqual | thousandsSeparator}}</td>
-                    <td>{{item.lessThan | thousandsSeparator}}</td>
-                    <td>{{item.publisherBonus | thousandsSeparator}}</td>
-                    <td>{{item.atBonus | thousandsSeparator}}</td>
-                    <td>{{item.merchantAgentBonus | thousandsSeparator}}</td>
-                    <td>{{item.publisherBonus  | thousandsSeparator}}</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
+<div class="dialog-container mt5">
+    <div class="row flex flex-wrap">
+        <div class="col-md-3 col-sm-6 col-xs-12 text-bold flex-wrap">{{ "Reward Target Month From" | translate }}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{ data.fromDate | date: "yyyy/MM/dd" }}</div>
+        <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{ "Campaign ID" | translate }}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{ data.campaignId }}</div>
     </div>
-</ng-container>
-<div class="dialog-footer flex justify-content-center mt20">
-    <button class="btn btn-default mr10" (click)="closePopup()">{{'Copy' | translate}}</button>
-    <button class="btn btn-default" (click)="handleCalculate()">{{'Calculate' | translate}}</button>
+    <div class="row flex flex-wrap">
+        <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{ "Reward Target Month To" | translate }}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{ data.toDate | date: "yyyy/MM/dd" }}</div>
+        <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{ "Payment By" | translate }}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{ data.paymentBy }}</div>
+    </div>
+    <div class="row flex flex-wrap">
+        <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{ "Bonus Type" | translate }}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{ data.bonusType | titlecase }}</div>
+        <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{ "Budget Cap" | translate }}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{ data.budgetCap | thousandsSeparator }}</div>
+    </div>
+    <div class="row flex flex-wrap">
+        <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{ "Bonus On" | translate }}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{ bonusOnList[data.bonusOn] }}</div>
+        <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{ "Calculation Type" | translate }}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{ data.calculationType | titlecase }}</div>
+    </div>
+    <div class="row flex flex-wrap">
+        <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{ "Site ID" | translate }}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left cursor-pointer"><a [href]="siteIdsPagePath" target="_blank">{{ data.siteIds.length }} entries</a></div>
+    </div>
+    <div class="table-responsive">
+        <table style="width: 100%; margin-top: 15px">
+            <thead>
+            <ng-container>
+                <tr class="top-border-grey">
+                    <th *ngFor="let header of displayColumns"
+                        style="width: 40px; padding: 10px">{{ header }}
+                    </th>
+                </tr>
+            </ng-container>
+            </thead>
+            <tbody>
+            <tr *ngFor="let item of settingDetails">
+                <td>{{ item.greaterThanEqual | thousandsSeparator }}</td>
+                <td>{{ item.lessThan | thousandsSeparator }}</td>
+                <td>{{ item.publisherBonus | thousandsSeparator }}</td>
+                <td>{{ item.atBonus | thousandsSeparator }}</td>
+                <td>{{ item.merchantAgentBonus | thousandsSeparator }}</td>
+                <td>{{ item.publisherAgentBonus  | thousandsSeparator }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
+<div class="dialog-footer flex justify-content-center mt20">
+    <button class="btn btn-default mr10" (click)="handleCopy()">{{ 'Copy' | translate }}
+    </button>
+    <button [disabled]="!data.bonusSettingId" class="btn btn-default"
+            (click)="handleCalculate()">{{ 'Calculate' | translate }}
+    </button>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

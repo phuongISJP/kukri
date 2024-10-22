@@ -1,10 +1,7 @@
-import {TestBed, inject} from '@angular/core/testing';
-import {
-    ApiService, BonusService, RegisterFixedBonusCsvConditions,
-} from '../../../../app';
-import {of, Observable} from 'rxjs';
-import {Assert} from 'src/test/assert';
-import {HttpClient} from "@angular/common/http";
+import { inject, TestBed } from '@angular/core/testing';
+import { ApiService, BonusService, MomentService, RegisterFixedBonusCsvConditions, } from '../../../../app';
+import { Observable, of } from 'rxjs';
+import { Assert } from 'src/test/assert';
 
 export class MockApiService {
     postFormDataAndExtractResult(path: string, data: any): Observable<any> {
@@ -12,10 +9,16 @@ export class MockApiService {
     }
 }
 
+class MockMomentService {
+    getToday(): string {
+        return '2020-01-01';
+    }
+}
+
 describe('BonusService Test', () => {
     let underTest: BonusService;
     const mockApiService = new MockApiService();
-    const mockHttpClient = new HttpClient(null);
+    const mockMomentService = new MockMomentService();
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], {type: 'text/html'});
         blob['lastModifiedDate'] = '';
@@ -25,16 +28,18 @@ describe('BonusService Test', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            providers: [BonusService,
+            providers: [
                 {provide: ApiService, useValue: mockApiService},
-                {provide: HttpClient, useValue: mockHttpClient}
+                {provide: MomentService, useValue: mockMomentService},
             ]
         });
     });
 
-    beforeEach(inject([BonusService], (
-        bonusService: BonusService) => {
-        underTest = bonusService;
+    beforeEach(inject([ApiService, MomentService], (
+        apiService: ApiService,
+        momentService: MomentService,
+    ) => {
+        underTest = new BonusService(apiService, momentService);
     }));
 
     it('Method registerFixedBonus SHOULD send correct conditions WHEN called', () => {

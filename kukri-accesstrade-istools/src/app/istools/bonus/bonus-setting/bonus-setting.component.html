@@ -1,75 +1,84 @@
 <div class="col-md-12">
     <div class="panel background mb20">
         <div class="panel-heading">
-            <h4 class="mb5 left">{{"Bonus Setting" | translate}}</h4>
+            <h4 class="mb5 left">{{ "Bonus Setting" | translate }}</h4>
         </div>
         <div class="panel-body">
             <hr>
-            <form [formGroup]="filterForm" class="form-horizontal ng-pristine ng-valid" (ngSubmit)="handleSearch()">
+            <form [formGroup]="filterForm" class="form-horizontal ng-pristine ng-valid"
+                  (ngSubmit)="handleSearch()">
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Period" | translate}}</label>
+                        <label class="col-md-1 control-label">{{ "Period" | translate }}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input formControlName="period" daterangepicker name="dateRangePicker"
-                                   class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"
+                            <input formControlName="period" daterangepicker
+                                   name="dateRangePicker"
+                                   readonly="readonly"
+                                   class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid cursor-pointer"
                                    [options]="dateRangePicker.options"
                                    (selected)="onDateRangeSelected($event)"/>
                             <span matSuffix class="icon-calendar"></span>
                         </div>
-                        <label class="col-md-1 control-label">{{"Status" | translate}}</label>
+                        <label class="col-md-1 control-label">{{ "Status" | translate }}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse check-box-style text-left">
                             <mat-checkbox
                                     class="bonus-checkbox"
-                                    formControlName="statuses"
                                     *ngFor="let item of statuses"
-                                    [name]="item.value"
+                                    [value]="item.value"
+                                    [checked]="item.checked"
                                     (change)="handleCheck($event)"
-                            > {{item.name | translate}}
+                            > {{ item.name | translate }}
                             </mat-checkbox>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Bonus Type" | translate}}</label>
+                        <label class="col-md-1 control-label">{{ "Bonus Type" | translate }}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse text-left">
                             <mat-radio-group
-                                    formControlName="bonus_type">
+                                    formControlName="bonusType">
                                 <mat-radio-button class="bonus-radio-button"
                                                   *ngFor="let bonusType of bonusTypes"
                                                   [value]="bonusType.value">
-                                    {{bonusType.name | translate}}
+                                    {{ bonusType.name | translate }}
                                 </mat-radio-button>
                             </mat-radio-group>
                         </div>
-                        <label class="col-md-1 control-label">{{"Campaign ID" | translate}}</label>
+                        <label class="col-md-1 control-label">{{ "Campaign ID" | translate }}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input multilineNumberValidator formControlName="campaign_ids"
-                                      [placeholder]="'Campaign ID' | translate"
-                                      class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"/>
-                            <mat-error *ngIf="filterForm.get('campaign_ids').hasError('numericalInvalid')">
-                                {{'Not valid numbers' | translate}}
+                            <input multilineNumberValidator formControlName="campaignId"
+                                   [placeholder]="'Campaign ID' | translate"
+                                   class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"/>
+                            <mat-error
+                                    *ngIf="filterForm.get('campaignId').hasError('numericalInvalid')">
+                                {{ 'Not valid numbers' | translate }}
                             </mat-error>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Bonus Setting ID" | translate}}</label>
+                        <label class="col-md-1 control-label">{{ "Bonus Setting ID" | translate }}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input multilineNumberValidator formControlName="bonus_setting_ids"
+                            <input multilineNumberValidator
+                                   formControlName="bonusSettingId"
                                    [placeholder]="'Bonus Setting ID' | translate"
                                    class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"/>
-                            <mat-error *ngIf="filterForm.get('bonus_setting_ids').hasError('numericalInvalid')">
-                                {{'Not valid numbers' | translate}}</mat-error>
+                            <mat-error
+                                    *ngIf="filterForm.get('bonusSettingId').hasError('numericalInvalid')">
+                                {{ 'Not valid numbers' | translate }}
+                            </mat-error>
                         </div>
-                        <label class="col-md-1 control-label">{{"Site IDs" | translate}}</label>
+                        <label class="col-md-1 control-label">{{ "Site IDs" | translate }}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                         <textarea multilineNumberValidator name="siteIds"
                                   class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"
-                                  [placeholder]="'Site IDs'| translate" formControlName="site_ids"></textarea>
-                            <mat-error *ngIf="filterForm.get('site_ids').hasError('numericalInvalid')">
-                                {{'Not valid numbers' | translate}}
+                                  [placeholder]="'Site IDs'| translate"
+                                  formControlName="siteIds"></textarea>
+                            <mat-error
+                                    *ngIf="filterForm.get('siteIds').hasError('numericalInvalid')">
+                                {{ 'Not valid numbers' | translate }}
                             </mat-error>
                         </div>
                     </div>
@@ -77,8 +86,10 @@
                 <div class="row">
                     <div class="form-group">
                         <div class="col-md-8 control-label action-buttons">
-                            <button mat-flat-button type="submit" color="primary" [disabled]="filterForm.invalid"
-                               >{{"Search" | translate}}</button>
+                            <button mat-flat-button type="submit" color="primary"
+                                    [disabled]="filterForm.invalid"
+                            >{{ "Search" | translate }}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -88,71 +99,75 @@
                 <div class="form-group">
                     <div class="col-md-8 control-label action-buttons">
                         <a mat-flat-button color="primary"
-                           (click)="handleCreate()">{{"Create" | translate}}</a>
+                           (click)="handleCreate()">{{ "Create" | translate }}</a>
                     </div>
                 </div>
             </div>
-            <ng-container *ngIf="bonusSettingData.length === 0 && isFailed">
-                {{'No data is available for these criteria at the moment' | translate}}
-            </ng-container>
-            <ng-container *ngIf="bonusSettingData.length > 0">
-                <div class="table-responsive">
-                    <table class="table table-hover table-single-line">
-                        <thead>
-                        <tr class="top-border-grey">
-                            <th class="text-left">{{"Bonus Setting ID" | translate}}</th>
-                            <th class="text-left">{{"Campaign ID" | translate}}</th>
-                            <th class="text-left">{{"Campaign Name" | translate}}</th>
-                            <th class="text-left">{{"Reward Target Month From" | translate}}</th>
-                            <th class="text-left">{{"Reward Target Month To" | translate}}</th>
-                            <th *ngIf="isFixedBonus" class="text-left">{{'Duration Type' | translate}}</th>
-                            <th class="text-left">{{"Payment By" | translate}}</th>
-                            <th class="text-left">{{"Budget Cap" | translate}}</th>
-                            <th class="text-left">{{"Status" | translate}}</th>
-                            <th class="text-left">{{"Action" | translate}}</th>
-                        </tr>
-                        </thead>
-                        <tbody style="overflow-y: auto;">
-                        <tr *ngFor="let item of bonusSettingData; let index = index">
-                            <td class="text-left cursor-pointer"><a (click)="openBonusSettingDetail(item.campaignId)">{{item.bonusSettingId}}</a></td>
-                            <td class="text-left">{{item.campaignId}}</td>
-                            <td class="text-left cursor-pointer"><a (click)="openBonusSettingDetail(item.campaignId)">{{item.campaignName}}</a></td>
-                            <td class="text-left">{{item.rewardTargetFrom | date : 'yyyy/MM/dd'}}</td>
-                            <td class="text-left">{{item.rewardTargetTo | date : 'yyyy/MM/dd'}}</td>
-                            <td *ngIf="isFixedBonus" class="text-left">{{item.durationType}}</td>
-                            <td class="text-left">{{item.paymentBy}}</td>
-                            <td class="text-left">{{item.budgetCap | thousandsSeparator}}</td>
-                            <td class="text-left">
-                                <div class="badge" [ngClass]="{
-                            'status__active': item.status === ACTIVE,
-                            'status__deactive': item.status === DEACTIVE
-                            }">{{item.status}}</div>
-                            </td>
-                            <td class="text-left">
-                                <button type="button" [disabled]="item.status === DEACTIVE" mat-flat-button color="primary" (click)="handleAddBonusSetting(item)"><i
-                                        class="fa fa-plus"></i></button>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="pagination-group">
-                    <div class="total-entries-text">Showing 1 to {{bonusSettingData.length}}
-                        of {{bonusSettingData.length}} entries
-                    </div>
-                    <i *ngIf="bonusSettingData.length==0"
-                       class="mt15 total-entries-text">{{ 'No report data is available for these criteria at the moment.' | translate }}</i>
-                    <div>
-                        <ng-pagination [totalItems]="bonusSettingData.length"
-                                       [maxSize]="bonusSettingData.length"
-                                       (pageChanged)="pageChanged($event)"
-                                       first-text="{{'First' | translate}}"
-                                       last-text="{{'Last' | translate}}">
-                        </ng-pagination>
-                    </div>
-                </div>
-            </ng-container>
-
+            <div *ngIf="isNoData && totalItems == 0">
+                {{ 'No data is available for these criteria at the moment' | translate }}
+            </div>
+            <div class="table-responsive" *ngIf="totalItems > 0">
+                <table class="table table-hover table-single-line">
+                    <thead>
+                    <tr class="top-border-grey">
+                        <th class="text-left">{{ "Bonus Setting ID" | translate }}</th>
+                        <th class="text-left">{{ "Campaign ID" | translate }}</th>
+                        <th class="text-left">{{ "Campaign Name" | translate }}</th>
+                        <th class="text-left">{{ "Reward Target Month From" | translate }}</th>
+                        <th class="text-left">{{ "Reward Target Month To" | translate }}</th>
+                        <th *ngIf="isFixedBonus"
+                            class="text-left">{{ 'Duration Type' | translate }}
+                        </th>
+                        <th class="text-left">{{ "Payment By" | translate }}</th>
+                        <th class="text-left">{{ "Budget Cap" | translate }}</th>
+                        <th class="text-left">{{ "Status" | translate }}</th>
+                        <th class="text-left">{{ "Action" | translate }}</th>
+                    </tr>
+                    </thead>
+                    <tbody style="overflow-y: auto;">
+                    <tr *ngFor="let item of currentPageData; let index = index">
+                        <td class="text-left cursor-pointer"><a
+                                (click)="getBonusSettingDataDetails(item.bonusSettingId, item.campaignName)">{{ item.bonusSettingId }}</a>
+                        </td>
+                        <td class="text-left">{{ item.campaignId }}</td>
+                        <td class="text-left cursor-pointer"><a
+                                (click)="getBonusSettingDataDetails(item.bonusSettingId, item.campaignName)">{{ item.campaignName }}</a>
+                        </td>
+                        <td class="text-left">{{ item.rewardTargetFrom | date : 'yyyy/MM/dd' }}</td>
+                        <td class="text-left">{{ item.rewardTargetTo | date : 'yyyy/MM/dd' }}</td>
+                        <td *ngIf="isFixedBonus"
+                            class="text-left">{{ item.durationType }}
+                        </td>
+                        <td class="text-left">{{ item.paymentBy }}</td>
+                        <td class="text-left">{{ item.budgetCap | thousandsSeparator }}</td>
+                        <td class="text-left">
+                            <div class="badge" [ngClass]="{
+                            'status__active': item.status,
+                            'status__deactive': !item.status
+                            }">{{ item.status ? ACTIVE : DEACTIVE | titlecase }}
+                            </div>
+                        </td>
+                        <td class="text-left">
+                            <button type="button" [disabled]="!item.status"
+                                    mat-flat-button color="primary"
+                                    (click)="handleAddBonusSetting(item.bonusSettingId, item.campaignName)"><i
+                                    class="fa fa-plus"></i></button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <app-pagination-group
+                    *ngIf="currentPageData.length > 0"
+                    [currentPageData]="currentPageData"
+                    [fromItem]="fromItem"
+                    [toItem]="toItem"
+                    [totalItems]="totalItems"
+                    [pageSize]="pageSize"
+                    [isShowEmptyMessage]="false"
+                    (pageChanged)="pageChanged($event)"
+            ></app-pagination-group>
         </div>
     </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

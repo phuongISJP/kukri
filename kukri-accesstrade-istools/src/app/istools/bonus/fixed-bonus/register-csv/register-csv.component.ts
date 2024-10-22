@@ -1,8 +1,9 @@
-import {Component} from '@angular/core';
-import {BaseBonusComponent} from '../../base-bonus.component';
+import { Component } from '@angular/core';
+import { BaseBonusComponent } from '../../base-bonus.component';
 import {
     bonusLocalizationMessages,
-    BonusService, bonusUpdateMessages,
+    BonusService,
+    bonusUpdateMessages,
     conversionLocalizationMessages,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
@@ -11,16 +12,18 @@ import {
     conversionUpdateEmailParamNames,
     conversionUpdateFailParamNames,
     conversionUpdateMessages,
-    CountryService, DateRangePickerService,
+    CountryService,
+    DateRangePickerService,
     defaultPopupActionsButtonName,
     FileService,
     LocalizationService,
     MomentService,
     PermissionService,
-    RegisterFixedBonusCsvConditions, SingleUploadComponent,
+    RegisterFixedBonusCsvConditions,
+    SingleUploadComponent,
     StaffAccountService
 } from '../../../../shared';
-import {env} from '../../../../../environments/environment';
+import { env } from '../../../../../environments/environment';
 
 @Component({
     selector: 'app-register-csv',

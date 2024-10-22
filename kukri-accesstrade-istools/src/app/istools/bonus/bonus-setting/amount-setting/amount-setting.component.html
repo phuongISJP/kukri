@@ -15,8 +15,9 @@
                     <ng-container *ngFor="let field of formControlNames">
                         <td *ngIf="i < maxItems">
                             <input formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
-                                   (input)="onInputChange($event, i)"
+                                   (change)="onInputChange(i)"
                                    class="form-control ng-untouched ng-pristine ng-valid"/>
+                            <mat-error *ngIf="control.get(field).invalid && !control.get(field).errors?.lessThanInvalid && control.get(field).touched">Invalid!</mat-error>
                         </td>
                     </ng-container>
                     <td>
@@ -31,7 +32,7 @@
                                class="fa fa-trash cursor-pointer" *ngIf="i > -1 && i !== amountLevels.controls.length-1"
                                (click)="removeControl(i)"></i>
                         </ng-container>
-                        <button mat-stroked-button color="primary" type="submit"
+                        <button mat-stroked-button color="primary" type="submit" [disabled]="control.invalid"
                                 *ngIf="(i >= amountLevels.controls.length - 1) && i < maxItems "><i
                                 class="ion ion-plus"></i>
                         </button>
@@ -40,5 +41,6 @@
             </ng-container>
             </tbody>
         </table>
+        <mat-error *ngIf="bonusesForm.errors?.lessThanInvalid"><b>Amount Less Than</b> must be greater than <b>Amount Greater Than or Equal To</b></mat-error>
     </div>
 </form>

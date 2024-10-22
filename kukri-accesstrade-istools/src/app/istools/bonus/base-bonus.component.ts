@@ -6,6 +6,7 @@ import {
     CountryService,
     DateRangePickerService,
     FileService,
+    Item,
     LocalizationService,
     MomentService,
     paymentBy,
@@ -13,28 +14,29 @@ import {
     PopupConfiguration,
     StaffAccountService
 } from '../../shared';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 @Component( {
     selector: 'app-base-bonus',
     template: '<router-outlet></router-outlet>'
 } )
-export class BaseBonusComponent<C> {
+export class BaseBonusComponent<C> implements OnInit {
     dateRangePicker: any;
     conditions: C;
-    email: string = '';
-    isShowEmailCheckPopup: boolean = false;
+    email = '';
+    isShowEmailCheckPopup = false;
     files: File[] = [];
-    isFailed: boolean = false;
+    isFailed = false;
+    isLoading = false;
     emailCheckPopupConfiguration = new PopupConfiguration();
-    totalItems: number = 0;
-    currentPageSize: number = 0;
-    message: string = '';
+    totalItems = 0;
+    currentPageSize = 0;
+    message = '';
 
-    isShowRegisterConfirmPopup: boolean = false;
-    isShowRegisterFailPopup: boolean = false;
-    isShowRegisterSuccessPopup: boolean = false;
-    bonusCount: number = 0;
+    isShowRegisterConfirmPopup = false;
+    isShowRegisterFailPopup = false;
+    isShowRegisterSuccessPopup = false;
+    bonusCount = 0;
     registerConfirmPopupConfiguration = new PopupConfiguration();
     registerFailPopupConfiguration = new PopupConfiguration();
     registerSuccessPopupConfiguration = new PopupConfiguration();
@@ -51,28 +53,26 @@ export class BaseBonusComponent<C> {
     ) {
     }
 
-    bonusTypes: any[] = [
+    bonusTypes: Item[] = [
         { name: bonusType.conversionBonusText, value: bonusType.conversion },
         { name: bonusType.fixedBonusText, value: bonusType.fixed },
     ];
 
-    paymentBy: any[] = [
+    paymentBy: Item[] = [
         { name: paymentBy.atText, value: paymentBy.at },
         { name: paymentBy.merchantText, value: paymentBy.merchant },
     ];
 
-    calculateTypes: any[] = [
+    calculateTypes: Item[] = [
         { name: calculateType.fixedText, value: calculateType.fixed },
         { name: calculateType.percentageText, value: calculateType.percentage },
     ];
 
-    conversionBonusOns: any[] = [bonusOn.publisherRewardApproved];
-
-    fixedBonusOns: any[] = [bonusOn.conversionCountApproved,
-        bonusOn.totalTransactionAmount,
-        bonusOn.multipleConversionPublisherRewardApproved]
+    conversionBonusOns: Item[] = [bonusOn[0]];
+    fixedBonusOns: Item[] = [bonusOn[1], bonusOn[2], bonusOn[3]];
 
     ngOnInit() {
+
     }
 
     initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {
@@ -81,5 +81,5 @@ export class BaseBonusComponent<C> {
 
     getConditions(): C {
         return this.conditions;
-    };
+    }
 }

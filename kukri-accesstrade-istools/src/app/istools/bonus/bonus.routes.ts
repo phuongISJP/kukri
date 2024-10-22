@@ -1,8 +1,8 @@
-import {BaseBonusComponent} from './base-bonus.component';
-import {Routes} from '@angular/router';
-import {BonusSettingComponent} from "./bonus-setting/bonus-setting.component";
-import {SiteIdsComponent} from "./bonus-setting/site-ids/site-ids.component";
-import {RegisterCsvComponent} from './fixed-bonus';
+import { BaseBonusComponent } from './base-bonus.component';
+import { Routes } from '@angular/router';
+import { BonusSettingComponent } from './bonus-setting/bonus-setting.component';
+import { SiteIdsComponent } from './bonus-setting/site-ids/site-ids.component';
+import { RegisterCsvComponent } from './fixed-bonus';
 
 export const BonusRouters: Routes = [
     {
@@ -15,7 +15,7 @@ export const BonusRouters: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'setting/bonus-details/:id/site-ids',
+                path: 'setting/bonus-details/site-ids',
                 component: SiteIdsComponent,
                 pathMatch: 'full'
             },

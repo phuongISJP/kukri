@@ -1,7 +1,11 @@
 export class BonusSettingConditions {
     fromDate: string;
     toDate: string;
-    statuses: string[];
+    bonusType: string;
+    campaignId?: number;
+    siteIds?: number[];
+    bonusSettingId?: number;
+    statuses?: string[];
 
     constructor(fromDate: string, toDate: string) {
         this.fromDate = fromDate;
@@ -16,31 +20,66 @@ export class BonusSettingData {
         public campaignName: string,
         public rewardTargetFrom: string,
         public rewardTargetTo: string,
-        public durationType: string | null,
         public paymentBy: string,
         public budgetCap: number,
-        public status: string
+        public status: boolean,
+        public durationType?: string | null
     ) {
     }
 }
 
-export interface BonusSettingDetails  {
+export class BonusSettingDetails  {
+    bonusSettingId: number;
     bonusType: string;
     campaignId: number;
-    siteIds?: (number)[] | null;
     fromDate: string;
     toDate: string;
     paymentBy: string;
     bonusOn: string;
+    status: boolean;
     budgetCap: number;
     calculationType: string;
-    campaignName?: string | null;
-    rewardTargetTo?: string | null;
-    rewardTargetFrom?: string | null;
-    durationType?: string | null;
-    bonusSettingId?: number | null;
-    settings?: (Settings)[] | null;
+    settings: Settings[];
+    siteIds: number[];
+    campaignName?: string;
+    durationType?: string;
 }
+
+export class CreateBonusSettingRequest {
+    constructor(
+        public bonusType: string,
+        public campaignId: number,
+        public siteIds: number[],
+        public fromDate: string,
+        public toDate: string,
+        public paymentBy: string,
+        public bonusOn: string,
+        public budgetCap: number,
+        public calculationType: string,
+        public settings: Settings[],
+    ) {
+    }
+}
+
+export class UpdateBonusSettingRequest {
+    constructor(
+        public bonusSettingId: number,
+        public bonusType: string,
+        public campaignId: number,
+        public siteIds: number[],
+        public fromDate: string,
+        public toDate: string,
+        public durationType: string,
+        public status: boolean,
+        public paymentBy: string,
+        public bonusOn: string,
+        public budgetCap: number,
+        public calculationType: string,
+        public settings: Settings[],
+    ) {
+    }
+}
+
 export interface Settings {
     greaterThanEqual: number;
     lessThan: number;
@@ -50,7 +89,11 @@ export interface Settings {
     publisherAgentBonus: number;
 }
 
-export class CreateBonusSettingConditions {
-    rewardTargetMonthFrom: string;
-    rewardTargetMonthTo: string;
+export class BonusStatus {
+    constructor(
+        public value: string,
+        public name: string,
+        public checked: boolean
+    ) {
+    }
 }
