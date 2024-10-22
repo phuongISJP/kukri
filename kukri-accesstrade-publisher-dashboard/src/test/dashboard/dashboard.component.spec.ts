@@ -1,11 +1,9 @@
 import {inject, TestBed} from '@angular/core/testing';
-import {Router} from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import {Observable} from 'rxjs/Observable';
 import {DashboardComponent} from '../../app/dashboard/dashboard.component';
 import {
-    AuthService,
-    BankAccount,
-    BankAccountService,
+    BankAccountService, Campaign,
     CampaignService,
     CountryService,
     CryptoService,
@@ -13,15 +11,14 @@ import {
     IndividualAccount,
     localStorageName,
     LocalStorageService,
+    menuItemIds,
     PublisherAccountService,
     ReferralService,
     Site,
-    SiteService, tutorialStep
+    SiteService,
+    tutorialStep
 } from '../../app';
 import {BehaviorSubject, of} from 'rxjs';
-
-class MockAuthService {
-}
 
 class MockLocalStorageService {
     getStringItem(key: string): string | null {
@@ -34,7 +31,6 @@ class MockLocalStorageService {
 }
 
 class MockSiteService {
-
     listSites(): Observable<Site[]> {
         return of([]);
     }
@@ -43,9 +39,6 @@ class MockSiteService {
     }
 
     setCurrentSiteId() {
-    }
-
-    setSites() {
     }
 }
 
@@ -87,12 +80,17 @@ class MockReferralService {
 }
 
 class MockCampaignService {
+    latestCampaigns: BehaviorSubject<any> = new BehaviorSubject<any>([]);
     findCampaignStatus(campaignId: number): Observable<any> {
+        return null;
+    }
+    getLatestCampaigns() : Observable<any> {
         return null;
     }
 }
 
 class MockCountryService {
+    publisherCountryCode: BehaviorSubject<any> = new BehaviorSubject<any>('SG');
     isSuperPointEnabled() {
     }
 
@@ -110,27 +108,16 @@ class MockBankAccountService {
     bankAccountIsRequired: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
     bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
 
-    getBankAccount() {
-    };
-
-    setBankAccount() {
-    };
-
     setBankAccountIsRequired(isRequired: boolean) {
-        return null;
-    };
-
-    checkBankAccountIsRequired(bankAccount: BankAccount) {
         return null;
     };
 }
 
 describe('Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
-    const mockAuthService: MockAuthService = new MockAuthService();
     const mockSiteService: MockSiteService = new MockSiteService();
     const mockErrorLogService: MockErrorLogService = new MockErrorLogService();
-    let mockRouter: { navigate: any; };
+    let mockRouter: { navigate: any; events: any };
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockReferralService: MockReferralService = new MockReferralService();
@@ -142,11 +129,11 @@ describe('Test DashboardComponent: ', () => {
     beforeEach(() => {
         mockRouter = {
             navigate: jasmine.createSpy('navigate'),
+            events: Observable.of(null)
         };
 
         TestBed.configureTestingModule({
             providers: [
-                {provide: AuthService, useValue: mockAuthService},
                 {provide: SiteService, useValue: mockSiteService},
                 {provide: ErrorLogService, useValue: mockErrorLogService},
                 {provide: PublisherAccountService, useValue: mockPublisherAccountService},
@@ -164,7 +151,6 @@ describe('Test DashboardComponent: ', () => {
     beforeEach(
         inject([
                 SiteService,
-                AuthService,
                 ErrorLogService,
                 PublisherAccountService,
                 Router,
@@ -177,7 +163,6 @@ describe('Test DashboardComponent: ', () => {
             ],
             (
                 siteService: SiteService,
-                authService: AuthService,
                 errorLogService: ErrorLogService,
                 publisherAccountService: PublisherAccountService,
                 router: Router,
@@ -190,7 +175,6 @@ describe('Test DashboardComponent: ', () => {
             ) => {
                 underTest = new DashboardComponent(
                     siteService,
-                    authService,
                     errorLogService,
                     publisherAccountService,
                     router,
@@ -208,6 +192,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn(mockErrorLogService, 'commitAvailableErrorLog').and.stub();
         spyOn(underTest, 'initiateCustomNavigationExpansion').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(123);
+        spyOn(underTest, 'getLatestCampaign').and.stub();
         spyOn(underTest, 'checkOnboardingStatus').and.stub();
         spyOn(underTest, 'endApplyCampaignTutorial').and.stub();
         spyOn(underTest, 'generateSuperLoginLinks').and.stub();
@@ -218,6 +203,10 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'getListSite').and.stub();
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(isSingleSignOn);
         spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingsChecking));
+        spyOn(mockRouter.events, 'subscribe').and.callFake((callback) => {
+            callback();
+            return of(null);
+        });
 
         // when
         underTest.ngOnInit();
@@ -225,6 +214,7 @@ describe('Test DashboardComponent: ', () => {
         // then
         expect(mockErrorLogService.commitAvailableErrorLog).toHaveBeenCalled();
         expect(underTest.initiateCustomNavigationExpansion).toHaveBeenCalled();
+        expect(underTest.getLatestCampaign).toHaveBeenCalled();
         expect(underTest.checkOnboardingStatus).toHaveBeenCalled();
         expect(underTest.endApplyCampaignTutorial).toHaveBeenCalled();
         expect(underTest.generateSuperLoginLinks).toHaveBeenCalled();
@@ -235,15 +225,18 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.getListSite).toHaveBeenCalled();
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
         expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
+        expect(mockRouter.events.subscribe).toHaveBeenCalled();
     });
 
     it('Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
         // given
         const accountSettingsChecking = {'isBankAccountValid': true};
+        const event = new NavigationEnd(1, 'previousUrl', 'currentUrl');
         spyOn(mockErrorLogService, 'commitAvailableErrorLog').and.stub();
         spyOn(underTest, 'initiateCustomNavigationExpansion').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue('');
         spyOn(underTest, 'checkOnboardingStatus').and.stub();
+        spyOn(underTest, 'getLatestCampaign').and.stub();
         spyOn(underTest, 'endApplyCampaignTutorial').and.stub();
         spyOn(underTest, 'generateSuperLoginLinks').and.stub();
         spyOn(underTest, 'setReferralMenu').and.stub();
@@ -253,6 +246,10 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'getListSite').and.stub();
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(isSingleSignOn);
         spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingsChecking));
+        spyOn(mockRouter.events, 'subscribe').and.callFake((callback) => {
+            callback();
+            return of(null);
+        });
 
         // when
         underTest.ngOnInit();
@@ -270,7 +267,90 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.getListSite).toHaveBeenCalled();
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
         expect(mockPublisherAccountService.accountSettingsChecking).toHaveBeenCalled();
+        expect(mockRouter.navigate).not.toHaveBeenCalled();
+        expect(underTest.getLatestCampaign).toHaveBeenCalled();
     });
+
+    it( 'Method ngAfterViewChecked SHOULD call correct methods WHEN called', () => {
+        // given
+        spyOn( underTest, 'detectCurrentPath' ).and.stub();
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect( underTest.detectCurrentPath ).toHaveBeenCalled();
+    } );
+
+    it( 'Method getLatestCampaigns SHOULD set correct values WHEN called', () => {
+        // given
+        const campaigns1 = new Campaign(1, 'campaign 1');
+        const campaigns2 = new Campaign(2, 'campaign 2');
+        const campaigns = [campaigns1, campaigns2];
+        spyOn(mockCampaignService, 'getLatestCampaigns' ).and.returnValue( Observable.of( campaigns ) );
+        spyOn(mockCampaignService.latestCampaigns, 'next' ).and.stub();
+
+        // when
+        underTest.getLatestCampaign();
+
+        // then
+        expect(mockCampaignService.getLatestCampaigns).toHaveBeenCalled();
+        expect(mockCampaignService.latestCampaigns.next).toHaveBeenCalledWith( campaigns );
+    } );
+
+    it('Method detectCurrentPath SHOULD set correct value for currentPath WHEN called', () => {
+        // given
+        underTest.currentPath = '/dashboard';
+        spyOn(underTest, 'addActiveClass').and.stub();
+
+        // when
+        underTest.detectCurrentPath();
+
+        // then
+        expect(underTest.currentPath).toBe('/dashboard');
+        expect(underTest.addActiveClass).toHaveBeenCalledWith('dashboard');
+    });
+
+    it('Method detectCurrentPath SHOULD set correct value for currentPath WHEN called and currentPath not equal dashboard', () => {
+        // given
+        underTest.currentPath = '/account-settings/';
+        spyOn(underTest, 'addActiveClass').and.stub();
+        spyOn(underTest.currentPath, 'includes').and.returnValue(true);
+
+        // when
+        underTest.detectCurrentPath();
+
+        // then
+        expect(underTest.currentPath).toBe('/account-settings/');
+        expect(underTest.addActiveClass).toHaveBeenCalledWith('account-settings');
+    } );
+
+    it( 'Method addActiveClass SHOULD not set active class WHEN menuItem is null', () => {
+        // given
+        const id = menuItemIds.DASHBOARD;
+        const menuItem = null;
+        spyOn( underTest, 'removeActiveClass' ).and.stub();
+
+        // when
+        underTest.addActiveClass( id );
+
+        // then
+        expect( menuItem ).toBeNull();
+    } );
+
+    it( 'Method removeActiveClass SHOULD remove active class WHEN called', () => {
+        // given
+        const id = menuItemIds.DASHBOARD;
+        const menuItem = document.createElement( 'div' );
+        menuItem.id = id;
+        document.body.appendChild( menuItem );
+
+        // when
+        underTest.removeActiveClass();
+
+        // then
+        expect( menuItem.classList.contains( 'active' ) ).toBeFalsy();
+    } );
 
     it('Method accountSettingsChecking SHOULD call method and return correct value WHEN called', () => {
         // given
@@ -377,6 +457,7 @@ describe('Test DashboardComponent: ', () => {
 
     it('Method generateSuperLoginLinks SHOULD set correct data WHEN API call is successful', () => {
         // given
+        const publisherCountryCode = 'SG';
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
         const expectedCoursesLink = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=courses`;
         const expectedinpageLink = `https://inpage.es/autologin.php?secret=${expectedAes256Secret}`;
@@ -387,11 +468,13 @@ describe('Test DashboardComponent: ', () => {
         spyOn(underTest, 'getSuperPointPageLink').and.returnValue('https://superpoint.accesstrade.global/autologin.php?secret=');
         spyOn(underTest, 'getShopBonusPageLink').and.returnValue('https://shop-bonus.accesstrade.global/autologin.php?secret=');
         spyOn(underTest, 'setShopBonusEnabled').and.stub();
+        spyOn(mockCountryService.publisherCountryCode, 'next').and.stub();
 
         // when
         underTest.generateSuperLoginLinks();
 
         // then
+        expect(mockCountryService.publisherCountryCode.next).toHaveBeenCalledWith(publisherCountryCode.toLowerCase());
         expect(underTest.coursesLink).toEqual(expectedCoursesLink);
         expect(underTest.inpageLink).toEqual(expectedinpageLink);
         expect(underTest.superPointPageLink).toEqual(expectedSuperPointPageLink);

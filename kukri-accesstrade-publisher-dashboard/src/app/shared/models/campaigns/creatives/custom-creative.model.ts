@@ -54,6 +54,7 @@ export class DownloadCreative {
     constructor(
         public property?: number,
         public campaignName?: string,
+        public creativeId?: number,
         public creativeName?: string,
         public affiliateLink?: string,
         public landingUrl?: string,

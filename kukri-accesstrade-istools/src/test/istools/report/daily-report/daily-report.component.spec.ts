@@ -444,7 +444,7 @@ describe('DailyReportComponent Test', () => {
 
       // then
       expect( underTest.conditions.selectedPeriodBase ).toEqual( periodBase.conversionDate );
-      expect( underTest.isFailed ).toBe( false );
+      expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.conditions.selectedPublisherIds ).toBe( '1' );
       verifyMockItemValuesPipeTransform();

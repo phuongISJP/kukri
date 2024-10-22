@@ -95,13 +95,8 @@
     align-items: flex-start;
 }
 
-.campaign-details {
-    padding-left: 10px;
-    padding-right: 10px;
-}
-
 .similar-category-campaign-list {
-    padding: 10px 0px 0px 10px;
+    padding: 20px 0px 0px 10px;
 }
 
 .date-details {
@@ -145,6 +140,10 @@
     font-size: 14px;
     line-height: 20px;
     margin: 8px;
+}
+
+.copy-icon-wrapper {
+    position: relative;
 }
 
 .link-copy-icon {
@@ -275,7 +274,9 @@
     }
 
     .similar-category-campaign-list {
-        padding: 20px 0px 0px 16px;
+        padding: 0 10px 0 10px;
+        margin-left: -10px;
+        margin-right: -10px;
         display: block;
     }
 

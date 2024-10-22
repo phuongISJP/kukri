@@ -5,7 +5,7 @@
         </div>
         <div class="panel-body">
             <hr>
-            <form>
+            <form *ngIf="hasPermission">
                 <div (fileDropped)="getFileInfo($event)" appDragDropFileUpload class="drag-drop-area">
                     <img *ngIf="!uploading" class="icon-upload" src="/assets/images/icon_upload.svg" alt="upload icon" />
                     <img *ngIf="uploading" class="icon-upload" src="/assets/images/icon_uploading.svg" alt="upload icon" />
@@ -34,6 +34,9 @@
                     <button type="button" class="btn btn-primary upload-csv" [disabled]="!file" (click)="upload()">Upload CSV</button>
                 </div>
             </form>
+            <div *ngIf="!hasPermission">
+                <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="errorMessage"></alert>
+            </div>
         </div>
     </div>
 </div>

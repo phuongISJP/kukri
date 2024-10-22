@@ -11,7 +11,6 @@ import { TutorialOverlayModule } from './tutorial-overlay.module';
 import { TutorialTooltipModule } from './tutorial-tooltip.module';
 import { CreativeLinksModule } from './creative-links.module';
 import { PopupEmailVerificationModule } from './popup-email-verification.module';
-import { AtPaginationModule } from "./at-pagination.module";
 
 @NgModule({
     exports: [

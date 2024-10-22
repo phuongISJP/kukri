@@ -4,6 +4,7 @@ import {MatIconModule, MatProgressBarModule} from '@angular/material';
 import { UpdateTotalPriceComponent } from './update-total-price.component';
 import { DragDropFileUploadDirective } from '../../../shared';
 import { FormsModule } from '@angular/forms';
+import {AlertModule} from "../../../shared/modules/alert.module";
 
 
 @NgModule({
@@ -12,6 +13,7 @@ import { FormsModule } from '@angular/forms';
     MatProgressBarModule,
     FormsModule,
     MatIconModule,
+    AlertModule,
   ],
   providers: [],
   declarations: [UpdateTotalPriceComponent, DragDropFileUploadDirective],

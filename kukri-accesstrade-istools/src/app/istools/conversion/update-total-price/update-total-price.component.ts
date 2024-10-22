@@ -11,7 +11,9 @@ import {
   PermissionService,
   StaffAccountService,
   updateTotalPriceMessages,
-  HttpCancelService, DateRangePickerService
+  HttpCancelService, DateRangePickerService,
+  Permissions,
+  conversionPermissions
 } from "../../../shared";
 import { BaseUpdateComponent } from "../base-update.component";
 @Component({
@@ -126,6 +128,8 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
     );
   }
 
-  ngOnInit() { }
+  ngOnInit() {
+    this.hasAccess(Permissions.totalPriceUpdateCsv, conversionPermissions.noPermissions);
+  }
 
 }

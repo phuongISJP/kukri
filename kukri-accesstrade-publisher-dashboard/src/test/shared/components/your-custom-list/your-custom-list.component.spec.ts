@@ -308,17 +308,17 @@ describe( 'YourCustomListComponent Test', () => {
 
     it( 'Method onChange SHOULD work correctly data WHEN called ', () => {
         // given
-        const dropDownValue = { target: { value: '10' } };
+        const dropDownValue = {target: {value: 10}};
         spyOn(underTest, 'resetIndex').and.stub();
         spyOn(underTest, 'closeAllCreatives').and.stub();
         spyOn(underTest, 'localizePaginationMessage').and.stub();
         spyOn(underTest, 'refreshCustomCreatives').and.stub();
         underTest.campaignId = 1;
-        underTest.conditions = { page: 1, limit: 5 };
+        underTest.conditions = { page: 1, limit: 10 };
         underTest.updatePaginationDetails = jasmine.createSpy('updatePaginationDetails');
 
         // when
-        underTest.onChange( dropDownValue );
+        underTest.onChange( dropDownValue);
 
         // then
         expect(underTest.resetIndex).toHaveBeenCalled();

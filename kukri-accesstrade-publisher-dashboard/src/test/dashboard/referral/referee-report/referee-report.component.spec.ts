@@ -704,7 +704,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
     function createCampaignReportData() {
         let campaignReport = new CampaignReport();
-        campaignReport.campaignId = "1";
+        campaignReport.campaignId = 1;
         campaignReport.campaignName = "campaignName";
         campaignReport.campaignDisplayedName = "campaignDisplayedName";
         return campaignReport;
@@ -713,7 +713,7 @@ describe( 'Test RefereeReportComponent: ', () => {
     function createCampaignReportDataList() {
         let reportItems: CampaignReport[] = [];
         let campaignReport = new CampaignReport();
-        campaignReport.campaignId = "1";
+        campaignReport.campaignId = 1;
         campaignReport.campaignName = "campaignName";
         campaignReport.campaignDisplayedName = "campaignDisplayedName";
         for ( let index = 0; index < 12; index++ ) {

@@ -23,7 +23,7 @@
             <a href="#tab-vertical-corporation" data-toggle="tab">{{"Corporation" | translate}}</a>
           </li>
         </ul>
-        <div class="tab-content">
+        <div class="tab-content limit-width">
           <input type="hidden" name="fullSiteUrl" value="https://www.interspace.ne.jp" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url required>
           <input type="hidden" name="siteUrl" value="dummy" [(ngModel)]="siteUrl" #siteUrlValidation="ngModel" required>
           <input type="hidden" name="siteName" value="dummy" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>

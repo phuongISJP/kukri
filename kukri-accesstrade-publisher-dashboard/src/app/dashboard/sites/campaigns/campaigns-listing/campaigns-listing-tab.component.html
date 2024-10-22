@@ -1,4 +1,4 @@
-<div class="col-md-12  panel-campaign-tab">
+<div class="panel-campaign-tab">
     <div class="panel pd10 h60px remove-border-radius-top" *ngIf="!isLoading">
         <div *ngIf="countSelectedCampaign == '0'" class="pd5">{{campaignTabDescription| translate}}</div>
         <div *ngIf="countSelectedCampaign > 0">
@@ -20,8 +20,8 @@
 </div>
 <div *ngIf="hasMultipleCampaignGroup">
     <div *ngFor="let campaignsGroup of recommendedCampaigns">
-        <div *ngIf="campaignsGroup.campaigns.length > 0" class="col-md-12 col-xs-12 mt10 control-label">
-            <h4 class="mb5">{{campaignsGroup.name | translate}}</h4>
+        <div *ngIf="campaignsGroup.campaigns.length > 0" class="recommended-campaigns-tabs col-md-12 col-xs-12 mt10 control-label">
+            <h4 class="ml5 mb5">{{campaignsGroup.name | translate}}</h4>
             <div>
                 <div class="horizontal-scroll" [class.lockScroll]="isSmartPhone() && isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
                     <div *ngFor="let campaign of campaignsGroup.campaigns; let first = first">
@@ -79,8 +79,30 @@
                                     <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                                 </div>
                                 <div class="text-left p0-xs category-name campaign-category-name ellipsis">{{campaign.categories | itemNames}}</div>
-                                <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"><div class="text-left p0-xs campaign-name">{{campaign.name}}</div> </a></div>
-                                <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name}}</div> </a></div>
+                                <div class="visible-xs">
+                                    <a class="campaign-name-color" href="javascript:;"
+                                       [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                                       queryParamsHandling="preserve">
+                                        <div class="text-left p0-xs campaign-name">
+                                            <div *ngIf="campaign.isLatest"
+                                                 class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
+                                            </div>
+                                            {{ campaign.name }}
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="hidden-xs">
+                                    <a class="campaign-name-color" href="javascript:;"
+                                       [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                                       queryParamsHandling="preserve" target="_blank">
+                                        <div class="text-left p0-xs campaign-name">
+                                            <div *ngIf="campaign.isLatest"
+                                                 class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
+                                            </div>
+                                            {{ campaign.name }}
+                                        </div>
+                                    </a>
+                                </div>
                                 <div class="row">
                                     <div class="col-xs-12 visible-xs text-left field-name">{{"Reward" | translate}}:</div>
                                     <div class="col-xs-12 visible-xs text-left reward-value ellipsis">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
@@ -110,7 +132,7 @@
     </div>
 </div>
 <div *ngIf="!hasMultipleCampaignGroup">
-    <div class="col-xs-12 mt10 control-label">
+    <div class="campaigns-tabs mt10 control-label">
         <div *ngFor="let campaign of campaigns; let first = first">
             <div class="col-md-2 col-xs-6 campaign-card">
                 <div class="campaign-block bg-white">
@@ -149,8 +171,30 @@
                         <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                     </div>
                     <div class="text-left category-name ellipsis">{{campaign.categories | itemNames}}</div>
-                    <div class="visible-xs "><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"><div class="text-left p0-xs campaign-name">{{campaign.name }}</div> </a></div>
-                    <div class="hidden-xs "><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name }}</div> </a></div>
+                    <div class="visible-xs">
+                        <a class="campaign-name-color" href="javascript:;"
+                           [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                           queryParamsHandling="preserve">
+                            <div class="text-left p0-xs campaign-name">
+                                <div *ngIf="campaign.isLatest"
+                                     class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
+                                </div>
+                                {{ campaign.name }}
+                            </div>
+                        </a>
+                    </div>
+                    <div class="hidden-xs">
+                        <a class="campaign-name-color" href="javascript:;"
+                           [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                           queryParamsHandling="preserve" target="_blank">
+                            <div class="text-left p0-xs campaign-name">
+                                <div *ngIf="campaign.isLatest"
+                                     class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
+                                </div>
+                                {{ campaign.name }}
+                            </div>
+                        </a>
+                    </div>
                     <div class="row">
                         <div *ngIf="selectedTabName != 'Paused' && selectedTabName != 'Terminated'">
                             <div class="col-xs-12 visible-xs text-left field-name">{{"Reward" | translate}}:</div>
@@ -191,10 +235,7 @@
 <div *ngIf="!isCampaignStillAvailable() && startIndex > loadMoreCampaignCount" class="pd15">
     {{"No more campaign to load!" | translate}}
 </div>
-<div *ngIf="!isLoading && (
-    (totalCampaignCount == 0 && selectedTabName !== campaignTabName.recommended) ||
-    (recommendedCampaignsCount == 0 && selectedTabName === campaignTabName.recommended)
-)" class="col-md-12 mt10">
+<div *ngIf="isCampaignNotExist" class="col-md-12 mt10">
     <div class="panel pd10 mh-100px">
         {{ "No campaigns found at the moment." | translate }}
     </div>

@@ -19,18 +19,18 @@ export class ReportService {
             private apiService: ApiService,
             private localizationService: LocalizationService,
             private momentService: MomentService) { }
-    
-    getConversionGroupedByTransactionReport( conditions: ConversionReportConditions, zoneId: string): Observable<RewardReport[]> {
+
+    getConversionGroupedByTransactionReport( conditions: ConversionReportConditions): Observable<RewardReport[]> {
         const parameters: string[] = [
             `limit=${conditions.limit}`,
             `offset=${conditions.offset}`];
         if ( conditions.fromDate ) {
-            parameters.push( `fromDate=${this.createDateParameterForDays( conditions.fromDate, zoneId )}` );
+            parameters.push( `fromDate=${this.createDateParameterForDays( conditions.fromDate )}` );
         }
         if ( conditions.toDate ) {
-            parameters.push( `toDate=${this.createDateParameterForDays( conditions.toDate, zoneId)}` );
+            parameters.push( `toDate=${this.createDateParameterForDays( conditions.toDate)}` );
         }
-        if ( conditions.siteId != '0' ) {
+        if ( conditions.siteId !== '0' ) {
             parameters.push( `siteId=${conditions.siteId}` );
         }
 
@@ -52,13 +52,12 @@ export class ReportService {
     /**
      * Returns date parameter for day.
      * @param {string} date - the raw date.
-     * @param {string} zoneId of publisher's country.
      * @param {number} numberOfDays - number of days need to be added.
-     * @return encoded date with timezone
+     * @return encoded date
      */
-    createDateParameterForDays( date: string, zoneId: string, numberOfDays: number = 0 ) {
-        const dateTime = this.momentService.addDaysWithTimezone( date, zoneId, numberOfDays );
-        return this.encodeURIComponent( dateTime.format() );
+    createDateParameterForDays( date: string, numberOfDays: number = 0 ) {
+        const dateTime = this.momentService.addDays( date, numberOfDays );
+        return this.encodeURIComponent( dateTime );
     }
 
     /**
@@ -85,6 +84,16 @@ export class ReportService {
     }
 
     /**
+     * Returns formatted dateTime parameter.
+     * @param {string} date - the raw date.
+     * @return encoded formatted dateTime parameter without timezone
+     */
+    createFormattedDateTimeWithoutZone(date: string) {
+        const dateTime = this.momentService.getFormattedDateWithoutZone(date, 'YYYY-MM-DDTHH:mm:ss');
+        return this.encodeURIComponent(dateTime);
+    }
+
+    /**
      * Returns encoded string.
      * @param {string} str - the string to encode
      * @return encoded string
@@ -101,12 +110,13 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/payment/paid?${parameters.join( apiParamSeparator )}` );
     }
 
-    getRewardDetail( transactionId: string, status: string, conversionTime:string, siteId:string , zoneId: string ): Observable<ConversionReport> {
-        let parameters: string[] = [
+    getRewardDetail(transactionId: string, status: string, conversionTime: string, siteId: string): Observable<ConversionReport> {
+        const parameters: string[] = [
             `transactionId=${transactionId}`,
             `status=${status}`,
-            `conversionTime=${this.createFormattedDateTime( conversionTime, zoneId )}`,
-            `siteId=${siteId}`];
-        return this.apiService.getData( `/v1/publishers/me/reports/reward/detail?${parameters.join( apiParamSeparator )}` );
+            `conversionTime=${this.createFormattedDateTimeWithoutZone(conversionTime)}`,
+            `siteId=${siteId}`,
+        ];
+        return this.apiService.getData(`/v1/publishers/me/reports/reward/detail?${parameters.join( apiParamSeparator )}`);
     }
 }

@@ -12,9 +12,11 @@ import {
     DateRangePickerService
 } from '../../../shared/services';
 import {
+    conversionPermissions,
     paymentLocalizationMessages,
     paymentMassUpdateConfirmParamNames,
-    paymentUpdateMessages
+    paymentUpdateMessages,
+    Permissions
 } from '../../../shared/constants';
 import {
     PaymentMassUpdateConditions
@@ -51,6 +53,7 @@ export class PaymentMassUpdateComponent extends BaseUpdateComponent {
     ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService ); }
 
     ngOnInit(): void {
+        this.hasAccess(Permissions.paymentMassUpdatePermission, conversionPermissions.noPermissions);
         this.initCountryCode();
         this.setDateRangePicker();
     }

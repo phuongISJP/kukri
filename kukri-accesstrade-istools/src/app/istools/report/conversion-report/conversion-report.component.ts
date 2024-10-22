@@ -30,11 +30,12 @@ import {
     Checkbox,
     ConversionReportConditions,
     ConversionReportItem,
-    PendingForMerchantPaymentConfiguration
+    PendingForMerchantPaymentConfiguration,
+    PopupConfiguration
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
-import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
+import { Observable } from 'rxjs';
 
 @Component( {
     selector: 'app-conversion-report',
@@ -54,6 +55,8 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     deviceTypeNames = deviceTypeNames;
     deviceTypes: Checkbox[] = [];
     email: string;
+    isShowDownloadExceedPopup: boolean = false;
+    downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -107,7 +110,13 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     showReport(): void {
         this.isFailed = false;
         this.prepareReportConditions();
-        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.doNext );
+        this.conditions.page = 1;
+        this.setPage( 1 );
+        this.loadData( this.doNext );
+    }
+
+    loadData( doNext ) {
+        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), doNext );
     }
 
     toggleConversion( targetConversionIndex: string ): void {
@@ -119,32 +128,64 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     setTablePageSize( size: number ): void {
+        this.conditions.page = 1;
+        this.conditions.limit = size;
         this.currentPageSize = size;
         this.setPage( 1 );
+        this.loadData( () => {} );
     }
 
     setPage( pageNo: number ): void {
         this.currentPage = pageNo;
-        this.setCurrentPageData();
-    }
-
-    setCurrentPageData(): void {
-        let endPoint: number = this.currentPage * this.currentPageSize;
-        this.currentPageData = this.reportItems.slice( endPoint - this.currentPageSize, endPoint );
     }
 
     pageChanged( event: any ): void {
-        this.setPage( event.currentPage );
+        if ( this.currentPage != event.currentPage ) {
+            this.conditions.page = event.currentPage;
+            this.conditions.limit = this.currentPageSize;
+            event.itemsPerPage = this.currentPageSize;
+            this.setPage(event.currentPage);
+            this.loadData( () => {} );
+        }
+    }
+
+    setDownloadExceedsPopupConfiguration() {
+        this.downloadExceedsConfirmationPopupConfiguration.title = 'Download';
+        this.downloadExceedsConfirmationPopupConfiguration.message = 'The number of conversions exceeds 100.000 ' +
+            'so it cannot be downloaded. Please change the search criteria or use the download via email feature.';
+        this.downloadExceedsConfirmationPopupConfiguration.actionConfirmationButtonName = 'OK';
+        this.downloadExceedsConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center';
+    }
+
+    confirmDownloadExceeds() {
+        this.isShowDownloadExceedPopup = false;
     }
 
     exportConversionReportDataToCSV(): void {
-        const dataWithFlattenedParameters: Object[] = this.flattenParametersOf( this.reportItems );
-        const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( this.reportItems );
-        const dataForExport: Object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
-        const periodFrom = this.getConditions().fromDate;
-        const periodTo = this.getConditions().toDate;
-        const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
-        this.fileService.downloadCSVFile( dataForExport, fileName );
+        const downloadLimit = 100000;
+        if ( this.summary.conversions > downloadLimit ) {
+            this.setDownloadExceedsPopupConfiguration();
+            this.isShowDownloadExceedPopup = true;
+            return;
+        }
+        this.isLoading = true;
+        this.reportService.getAllConversion( this.conditions, this.findZoneId() ).subscribe(
+            ( conversionItems: ConversionReportItem[] ) => {
+                const dataWithFlattenedParameters: Object[] = this.flattenParametersOf( conversionItems );
+                const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( conversionItems );
+                const dataForExport: Object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
+                const periodFrom = this.getConditions().fromDate;
+                const periodTo = this.getConditions().toDate;
+                const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
+                this.fileService.downloadCSVFile( dataForExport, fileName );
+                this.isLoading = false;
+            },
+            error => {
+                this.resetReportData();
+                this.processError( error );
+                this.isLoading = false;
+            }
+        );
     }
 
     addAllParametersNameToHeader( conversionReport: ConversionReportItem[] ): any[] {
@@ -207,7 +248,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     doNext = () => {
-        this.totalItems = this.reportItems.length;
+        this.totalItems = this.summary.rows;
         this.setPage( 1 );
     };
 

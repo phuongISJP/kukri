@@ -36,7 +36,11 @@ class MockMomentService { }
 
 class MockMonthlyClosureService { }
 
-class MockPermissionService { }
+class MockPermissionService {
+    hasPermission(params: string): Observable<any> {
+        return of(null);
+    }
+}
 
 class MockStaffAccountService { }
 class MockElementRef implements ElementRef { 
@@ -246,4 +250,15 @@ describe('UpdateTotalPriceComponent Test', () => {
         //Then
         expect(mockHttpCancelService.cancelPendingRequests).toHaveBeenCalled();
     })
+
+    it('Method ngOnInit SHOULD call hasAccess WHEN called', () => {
+        // given
+        spyOn(underTest, 'hasAccess').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.hasAccess).toHaveBeenCalled();
+    });
 });

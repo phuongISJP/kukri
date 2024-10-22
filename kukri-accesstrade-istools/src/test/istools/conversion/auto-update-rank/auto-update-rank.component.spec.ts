@@ -219,6 +219,33 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(underTest.setPermissions).toHaveBeenCalled();
     });
 
+    it('Method getHasPermission SHOULD set errorMessage WHEN hasCalculatePermission and hasCreatePermission and hasCalculatePermission is false', () => {
+        // given
+        underTest.hasCalculatePermission = false;
+        underTest.hasCreatePermission = false;
+        underTest.hasViewPermission = false;
+
+        // when
+        underTest.getHasPermission();
+
+        // then
+        expect(underTest.errorMessage).toEqual("You do not have permission to update the conversion.");
+        expect(underTest.hasPermission).toBeFalsy();
+    });
+
+    it('Method getHasPermission SHOULD set errorMessage WHEN hasCalculatePermission is true', () => {
+        // given
+        underTest.hasCalculatePermission = true;
+        underTest.hasCreatePermission = true;
+        underTest.hasViewPermission = false;
+
+        // when
+        underTest.getHasPermission();
+
+        // then
+        expect(underTest.errorMessage).toBeUndefined();
+        expect(underTest.hasPermission).toBeTruthy();
+    });
 
     it('Method processInputValue SHOULD return array of string WHEN input is not empty', () => {
         // given
@@ -496,6 +523,7 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:view');
         expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:create');
         expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('automatic_update_conversion_rank_setting:calculate');
+        expect(underTest.hasPermission).toBeTruthy();
         expect(underTest.hasViewPermission).toBeTruthy();
         expect(underTest.hasCreatePermission).toBeTruthy();
         expect(underTest.hasCalculatePermission).toBeTruthy();

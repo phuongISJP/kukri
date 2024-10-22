@@ -1,7 +1,14 @@
-import { AffiliationLinkUrlsComponent, SiteService, SubId, SubIdGroup, } from '../../../../app';
+import {
+    AffiliationLinkUrlsComponent,
+    QuickLink,
+    SiteService,
+    SubId,
+    SubIdGroup, TextLink,
+} from '../../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of } from "rxjs";
+import { Router } from "@angular/router";
 
 class MockNgNavigatorShareService {
     canShare(): boolean { return false };
@@ -19,28 +26,35 @@ class MockSiteService {
     }
 }
 
+class MockRouter {
+    createUrlTree(): any {
+        return null;
+    }
+}
+
 describe( 'AffiliationLinkUrlsComponent Test', () => {
 
     let underTest: AffiliationLinkUrlsComponent;
     const mockNgNavigatorShareService: MockNgNavigatorShareService = new MockNgNavigatorShareService();
     const mockSiteService: MockSiteService = new MockSiteService();
-    const siteId:number = 100;
+    const siteId = 100;
+    const mockRouter = new MockRouter();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: Router, useValue: mockRouter},
             ]
         } );
     } );
 
-    beforeEach( inject( [NgNavigatorShareService, SiteService],
+    beforeEach( inject( [NgNavigatorShareService, SiteService, Router],
         ( ngNavigatorShareService: NgNavigatorShareService,
-          siteService: SiteService
-        ) => {
+          siteService: SiteService, router: Router ) => {
             underTest = new AffiliationLinkUrlsComponent(
-                ngNavigatorShareService, siteService );
+                ngNavigatorShareService, siteService, router );
         }) );
 
     it( 'Method ngOnInit SHOULD call correct method WHEN called', () => {
@@ -107,5 +121,23 @@ describe( 'AffiliationLinkUrlsComponent Test', () => {
             url: 'shorterUrl',
             files: []
         } );
+    } );
+
+    it( 'Method handleNavigation SHOULD redirect to correct tab WHEN called', () => {
+        // given
+        underTest.quickLink = new QuickLink();
+        const textLinks: TextLink[] = [];
+        underTest.textLinks = textLinks;
+        underTest.campaignId = 100;
+        const expectedUrl = '/#/dashboard/sites/campaigns/details/' + underTest.campaignId + '/affiliated';
+        spyOn( mockRouter, 'createUrlTree' ).and.returnValue(  expectedUrl );
+        spyOn( window, 'open' ).and.callThrough();
+
+        // when
+        underTest.handleNavigate();
+
+        // then
+        expect( mockRouter.createUrlTree ).toHaveBeenCalledWith( [ expectedUrl], { queryParams: { tabIndex: 1 } }  );
+        expect( window.open ).toHaveBeenCalledWith(  expectedUrl, '_blank' );
     } );
 });

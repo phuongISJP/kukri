@@ -19,6 +19,12 @@ import { OriginalCreativeDetails } from '../../models/campaigns/creatives/origin
 @Injectable()
 export class CreativeService {
     constructor( private http: Http, private apiService: ApiService ) { }
+    selectedProductFeed: BehaviorSubject<ProductFeed> = new BehaviorSubject<ProductFeed>( null );
+    selectedProductFeed$: Observable<ProductFeed> = this.selectedProductFeed.asObservable();
+
+    setProductFeed( productFeed: ProductFeed ) {
+        this.selectedProductFeed.next( productFeed );
+    }
 
     currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>( {
         totalItems: 0,
@@ -39,15 +45,21 @@ export class CreativeService {
     }
 
     listCustomCreatives( siteId: number, campaignId: number, conditions?: CustomCreativeLinksSearchCondition ): Observable<CustomCreativeData> {
-        let params = `?page=${ conditions.page }&limit=${ conditions.limit }`;
+        let params = '';
+        if ( conditions.page  && conditions.limit ) {
+            params += `?page=${ conditions.page }&limit=${ conditions.limit }`;
+        }
         if ( conditions.fromDate ) {
-            params += `&fromDate=${ conditions.fromDate }`;
+            params += params ? '&' : '?';
+            params += `fromDate=${ conditions.fromDate }`;
         }
         if ( conditions.toDate ) {
-            params += `&toDate=${ conditions.toDate }`;
+            params += params ? '&' : '?';
+            params += `toDate=${ conditions.toDate }`;
         }
         if ( conditions.keyword ) {
-            params += `&keyword=${ conditions.keyword }`;
+            params += params ? '&' : '?';
+            params += `keyword=${ conditions.keyword }`;
         }
         return this.apiService.getData( `/v1/publishers/me/sites/${ siteId }/campaigns/${ campaignId }/creatives/custom` + params );
     }
@@ -83,10 +95,10 @@ export class CreativeService {
         return this.apiService.getData( `/v1/campaigns/${campaignId}/creatives/special/availability?siteId=${siteId}` );
     }
 
-    getProductFeedUrl( siteId: number, campaignId: number ): Observable<ProductFeed> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/productfeed/url` );
+    getProductFeeds( siteId: number, campaignId: number ): Observable<ProductFeed[]> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/productfeed/urls` );
     }
-    
+
     getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/quicklink` );
     }

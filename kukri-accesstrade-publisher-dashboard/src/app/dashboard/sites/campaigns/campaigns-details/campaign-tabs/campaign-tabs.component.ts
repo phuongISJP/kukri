@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import {affiliationStatus, Campaign, customCreativeTabName, ShowCreative} from '../../../../../shared';
 import {CreativeService, SiteService} from 'src/app/shared';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -8,8 +8,8 @@ import {ActivatedRoute, Router} from '@angular/router';
     templateUrl: './campaign-tabs.component.html',
     styleUrls: ['./campaign-tabs.component.scss']
 })
-export class CampaignTabsComponent {
-    @Input() selectedTab : number;
+export class CampaignTabsComponent implements OnInit {
+    @Input() selectedTab: number;
     @Input() campaign: Campaign;
     @Output() showCreativeDetails = new EventEmitter();
 
@@ -35,21 +35,21 @@ export class CampaignTabsComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        this.creativeService.listCreativeAvailabilities( this.siteService.getCurrentSiteId(), this.campaign.id )
-            .subscribe(( campaign: Campaign ) => {
-                this.isCustomCreativeAvailable = campaign.customCreativesAvailable;
-                this.isSeoContentAvailable = campaign.seoContentAvailable;
-                this.isProductFeedAvailable = campaign.productFeedAvailable;
-                this.isImageCreativeGroupAvailable = campaign.imageCreativeGroupAvailable;
-                this.isTextLinksAvailable = campaign.textLinksAvailable;
-                this.isQuickLinkAvailable = campaign.quickLinkAvailable;
-                this.setCustomCreativeTabName();
-                this.isAffiliatedCampaign = this.campaign.affiliationStatus === this.affiliationStatuses.approved;
-                this.setSelectedTabIndex();
-                this.isLoading = false;
-            }, error => {
-                this.isLoading = false;
-            });
+            this.creativeService.listCreativeAvailabilities( this.siteService.getCurrentSiteId(), this.campaign.id )
+                .subscribe(( campaign: Campaign ) => {
+                    this.isCustomCreativeAvailable = campaign.customCreativesAvailable;
+                    this.isSeoContentAvailable = campaign.seoContentAvailable;
+                    this.isProductFeedAvailable = campaign.productFeedAvailable;
+                    this.isImageCreativeGroupAvailable = campaign.imageCreativeGroupAvailable;
+                    this.isTextLinksAvailable = campaign.textLinksAvailable;
+                    this.isQuickLinkAvailable = campaign.quickLinkAvailable;
+                    this.setCustomCreativeTabName();
+                    this.isAffiliatedCampaign = this.campaign.affiliationStatus === this.affiliationStatuses.approved;
+                    this.setSelectedTabIndex();
+                    this.isLoading = false;
+                }, error => {
+                    this.isLoading = false;
+                });
     }
 
     setSelectedTabIndex() {

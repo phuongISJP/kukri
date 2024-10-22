@@ -131,7 +131,8 @@ export class CampaignReportComponent extends DateBasedReportComponent {
                 this.setCampaignNamesForReport( this.report );
                 this.saveConditions( localStorageName.campaignReport );
                 if ( !this.report || this.report.length == 0 ) {
-                   this.isFindingReport = false;
+                    this.tableOptions = null;
+                    this.isFindingReport = false;
                    return;
                 }
 

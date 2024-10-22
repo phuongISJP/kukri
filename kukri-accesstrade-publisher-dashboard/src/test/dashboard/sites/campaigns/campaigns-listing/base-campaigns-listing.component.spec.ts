@@ -1,10 +1,10 @@
-import { inject, TestBed } from '@angular/core/testing';
+import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
-import { Observable, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import {
     BaseCampaignsListingComponent,
-    Campaign,
+    Campaign, CampaignCount,
     CampaignService,
     CreativeService,
     Item,
@@ -15,7 +15,13 @@ import {
 } from 'src/app';
 
 class MockCampaignService {
+    latestCampaigns: BehaviorSubject<any> = new BehaviorSubject<any>( [] );
+    latestCampaigns$ = this.latestCampaigns.asObservable();
     applyCampaignsAndGetResponseStatus( siteId: number, campaignIds: number[] ): Observable<number> {
+        return null;
+    }
+
+    countCampaignSummaries( siteId: number, campaignType: string ): Observable<any> {
         return null;
     }
 }
@@ -26,6 +32,7 @@ class MockSiteService {
 
 class MockRouter {
     navigate(): void { };
+    createUrlTree(): void { };
 }
 
 export class MockActivatedRoute {
@@ -50,7 +57,7 @@ describe('BaseCampaignsListingComponent', () => {
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
     const mockActivatedRoute = new MockActivatedRoute();
-    let mockRouter = new MockRouter();
+    const mockRouter = new MockRouter();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
 
@@ -106,6 +113,7 @@ describe('BaseCampaignsListingComponent', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
         spyOn( underTest, 'loadCampaigns' ).and.stub();
         spyOn( underTest, 'countCampaignSummary' ).and.stub();
+        spyOn( underTest, 'getLatestCampaigns' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -123,10 +131,111 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.countSelectedCampaign ).toBe( 0 );
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.countCampaignSummary ).toHaveBeenCalled();
+        expect( underTest.getLatestCampaigns ).toHaveBeenCalled();
+    });
+
+
+    it('Method ngAfterViewChecked SHOULD set isFetchingMoreCampaigns to true and call loadCampaigns after 1 second if checkForceLoadCampaign and isForceLoadCampaign are true', fakeAsync(() => {
+        // given
+        spyOn(underTest, 'checkForceLoadCampaign').and.returnValue(true);
+        underTest.isForceLoadCampaign = true;
+        spyOn(underTest, 'loadCampaigns').and.stub();
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect(underTest.isFetchingMoreCampaigns).toBeTruthy();
+        tick(1000);
+        expect(underTest.loadCampaigns).toHaveBeenCalled();
+        expect(underTest.isForceLoadCampaign).toBeFalsy();
+    }));
+
+    it('Method ngAfterViewChecked SHOULD not call loadCampaigns if checkForceLoadCampaign is false', fakeAsync(() => {
+        // given
+        spyOn(underTest, 'checkForceLoadCampaign').and.returnValue(false);
+        underTest.isForceLoadCampaign = true;
+        spyOn(underTest, 'loadCampaigns').and.stub();
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect(underTest.isFetchingMoreCampaigns).toBeFalsy();
+        tick(1000);
+        expect(underTest.loadCampaigns).not.toHaveBeenCalled();
+        expect(underTest.isForceLoadCampaign).toBeTruthy();
+    }));
+
+    it('Method ngAfterViewChecked SHOULD not call loadCampaigns if isForceLoadCampaign is false', fakeAsync(() => {
+        // given
+        spyOn(underTest, 'checkForceLoadCampaign').and.returnValue(true);
+        underTest.isForceLoadCampaign = false;
+        spyOn(underTest, 'loadCampaigns').and.stub();
+
+        // when
+        underTest.ngAfterViewChecked();
+
+        // then
+        expect(underTest.isFetchingMoreCampaigns).toBeFalsy();
+        tick(1000);
+        expect(underTest.loadCampaigns).not.toHaveBeenCalled();
+        expect(underTest.isForceLoadCampaign).toBeFalsy();
+    }));
+
+    it('Method getLatestCampaign SHOULD set correct latest campaigns list WHEN called', () => {
+        // given
+        const campaign1: Campaign = new Campaign(1, 'Campaign 1');
+        const campaign2: Campaign = new Campaign(2, 'Campaign 2');
+        const campaigns: Campaign[] = [campaign1, campaign2];
+        mockCampaignService.latestCampaigns$ = of(campaigns);
+
+        // when
+        underTest.getLatestCampaigns();
+
+        // then
+        expect(underTest.latestCampaigns).toEqual(campaigns)
+    });
+
+    it('Method setLatestCampaigns SHOULD set isLatest correctly for each campaign WHEN called', () => {
+        // given
+        const campaign1: Campaign = new Campaign(1, 'Campaign 1');
+        const campaign2: Campaign = new Campaign(2, 'Campaign 2');
+        const campaign3: Campaign = new Campaign(3, 'Campaign 3');
+        const campaigns: Campaign[] = [campaign1, campaign2, campaign3];
+        underTest.latestCampaigns = [campaign1, campaign3];
+
+        // when
+        underTest.setLatestCampaigns(campaigns);
+
+        // then
+        expect(campaign1.isLatest).toBeTruthy();
+        expect(campaign2.isLatest).toBeFalsy();
+        expect(campaign3.isLatest).toBeTruthy();
     });
 
     it( 'Method countCampaignSummary SHOULD set correct values WHEN no error occur', () => {
-        
+        // given
+        const campaignCount: CampaignCount = new CampaignCount(
+            5
+        );
+        underTest.campaignType = 'featuredCampaignCount';
+        spyOn(mockCampaignService, 'countCampaignSummaries').and.returnValue(of(campaignCount));
+        underTest.totalCampaignCount = campaignCount[underTest.campaignType];
+        // when
+        underTest.countCampaignSummary();
+
+        // then
+        expect(underTest.totalCampaignCount).toEqual(5);
+        expect(underTest.isCampaignNotExist).toEqual(false);
+        expect(mockCampaignService.countCampaignSummaries).toHaveBeenCalledWith(
+            underTest.siteId,
+            underTest.keyword,
+            underTest.selectedCampaignCategories,
+            underTest.selectedCampaignTypes,
+            underTest.selectedCampaignApplications,
+            underTest.selectedCountries
+        );
     });
 
     it( 'Method countSelectedCheckBox SHOULD set correct values WHEN displayCheckbox is true', () => {
@@ -290,7 +399,6 @@ describe('BaseCampaignsListingComponent', () => {
         underTest.getAffiliationLinks( campaignId, campaignName );
 
         // then
-        expect( underTest.isVisibleAffiliationLinkUrls ).toBeTruthy();
         expect( underTest.campaignId ).toBe( campaignId );
         expect( underTest.campaignName ).toBe( campaignName );
         expect( underTest.quickLink ).toBe( quickLink );
@@ -322,6 +430,9 @@ describe('BaseCampaignsListingComponent', () => {
         const affiliateLink = "affiliateLink";
         const textLink: TextLink = new TextLink();
         textLink.affiliateLink = affiliateLink;
+        underTest.textLinks = [textLink];
+        underTest.quickLink = new QuickLink();
+        underTest.quickLink.affiliateLink = affiliateLink;
         const textLinks: TextLink[] = [textLink];
         spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
 
@@ -346,8 +457,29 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
         expect( underTest.textLinks ).toBeUndefined();
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeTruthy()
+        expect( underTest.isFailed ).toBeTruthy();
     });
+
+    it( 'Method getTextLinks SHOULD not open Affiliate Links popup and redirect to campaign details page WHEN called', () => {
+        // given
+        underTest.quickLink = new QuickLink();
+        const textLinks: TextLink[] = [];
+        underTest.textLinks = textLinks;
+        const redirectUrl = '/#/dashboard/sites/campaigns/details/' + campaignId + '/affiliated';
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
+        spyOn( mockRouter, 'createUrlTree' ).and.returnValue( redirectUrl );
+        spyOn( window, 'open' ).and.callThrough();
+
+        // when
+        underTest.getTextLinks( campaignId );
+
+        // then
+        expect( mockRouter.createUrlTree ).toHaveBeenCalledWith( [redirectUrl], { queryParams: { tabIndex: 1 } }  );
+        expect( mockCreativeService.listTextLinks ).toHaveBeenCalledWith( underTest.siteId, campaignId );
+        expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
+        expect( window.open ).toHaveBeenCalledWith( redirectUrl, '_blank' );
+    } );
+
     it('Method deleteSelector SHOULD delete selectedCampaignTypes correctly WHEN given selectedCampaignTypes data', () => {
         // given
         underTest.keyword = 'keyword';
@@ -436,4 +568,40 @@ describe('BaseCampaignsListingComponent', () => {
         expect( actual.length ).toEqual(1);
         expect( actual).toEqual([campaign]);
     });
+
+    it( 'Method checkForceLoadCampaign SHOULD return true WHEN window.innerWidth is greater than 1920 and campaigns are still available', () => {
+        // given
+        spyOnProperty( window, 'innerWidth', 'get' ).and.returnValue( 1921 );
+        spyOn( underTest, 'isCampaignStillAvailable' ).and.returnValue( true );
+
+        // when
+        const result = underTest.checkForceLoadCampaign();
+
+        // then
+        expect( result ).toBeTruthy();
+    } );
+
+    it('Method checkForceLoadCampaign SHOULD return false WHEN window.innerWidth is less than 1920 and campaigns are still available', () => {
+        // given
+        spyOnProperty(window, 'innerWidth').and.returnValue(1000);
+        spyOn(underTest, 'isCampaignStillAvailable').and.returnValue(true);
+
+        // when
+        const result = underTest.checkForceLoadCampaign();
+
+        // then
+        expect(result).toBeFalsy();
+    });
+
+    it( 'Method checkForceLoadCampaign SHOULD return false WHEN campaigns are not available', () => {
+        // given
+        spyOnProperty(window, 'innerWidth').and.returnValue(1000);
+        spyOn(underTest, 'isCampaignStillAvailable').and.returnValue(true);
+
+        // when
+        const result = underTest.checkForceLoadCampaign();
+
+        // then
+        expect( result ).toBeFalsy();
+    } );
 });

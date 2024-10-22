@@ -1,5 +1,7 @@
 export class ProductFeed {
     baseUrl: string;
-    
-    constructor() {}
+    name: string;
+    description: string;
+    updatedTime: string;
+    creativeId: number;
 }

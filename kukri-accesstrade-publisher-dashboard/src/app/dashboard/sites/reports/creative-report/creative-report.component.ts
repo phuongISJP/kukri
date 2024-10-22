@@ -131,7 +131,8 @@ export class CreativeReportComponent extends DateBasedReportComponent {
                 this.setCreativeNamesForReport( this.report );
                 this.saveConditions( localStorageName.creativeReport );
                 if ( !this.report || this.report.length == 0 ) {
-                   this.isFindingReport = false;
+                    this.tableOptions = null;
+                    this.isFindingReport = false;
                     return;
                 }
 
