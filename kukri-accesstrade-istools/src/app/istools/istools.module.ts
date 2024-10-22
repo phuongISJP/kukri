@@ -19,7 +19,7 @@ import {BaseBonusModule} from './bonus/base-bonus.module';
 import {PartnerSiteModule} from './partner-site';
 import {
     BankAccountHistoryModule
-} from './bank-account-history';
+} from './report/bank-account-history';
 
 @NgModule({
     imports: [

@@ -7,9 +7,7 @@ import { OnboardingEmailRoutes } from './onboarding-email/onboarding-email.route
 import { IntegrationRoutes } from './integration/integration.routes';
 import { ConversionRoutes } from './conversion/conversion.routes';
 import { ReferralRoutes } from './referral/referral.routes';
-import {
-    AffiliationMassRestrictionRoutes
-} from './affiliation-mass-restriction/affiliation-mass-restriction.routes';
+import { AffiliationMassRestrictionRoutes } from './affiliation-mass-restriction/affiliation-mass-restriction.routes';
 import { brandBiddingDetectionRoutes } from './brand-bidding-detection/';
 import { ProductFeedRoutes } from './product-feed/product-feed.routes';
 import { CampaignClosureRoutes } from './campaign-closure/campaign-closure.routes';
@@ -17,9 +15,6 @@ import { CampaignBudgetRoutes } from './campaign-budget';
 import { FeaturedCampaignRoutes } from './featured-campaign';
 import { BonusRouters } from './bonus/bonus.routes';
 import { PartnerSiteRoutes } from './partner-site/partner-site.routes';
-import {
-    BankAccountHistoryRoutes
-} from './bank-account-history/bank-account-history.router';
 
 export const IsToolsRoute: Routes = [
     {
@@ -40,7 +35,6 @@ export const IsToolsRoute: Routes = [
             ...FeaturedCampaignRoutes,
             ...BonusRouters,
             ...PartnerSiteRoutes,
-            ...BankAccountHistoryRoutes
         ]
     }
 ];

@@ -3,7 +3,7 @@
         <div class="panel-heading">
             <h4 class="mb5 left">{{ "Bank Account History" | translate }}</h4>
         </div>
-        <div class="panel-body">
+        <div class="panel-body" *ngIf="hasPermission && !isLoading">
             <hr>
             <div class="d-flex justify-content-end align-items-center w100">
                 <label class="control-label">{{ "Period" | translate }}</label>
@@ -51,6 +51,12 @@
                     [pageSize]="pageSize"
                     (pageChanged)="pageChanged($event)"
             ></app-pagination-group>
+        </div>
+        <div class="panel-body" *ngIf="!hasPermission && !isLoading">
+            <hr>
+            <div class="pd10 alert-danger">
+                 {{ "You do not have permission." | translate }}
+            </div>
         </div>
     </div>
 </div>

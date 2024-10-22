@@ -6,14 +6,15 @@ import {
     BankAccountHistoryDetails,
     Country,
     DateRangePickerService,
-    MomentService
-} from '../../shared';
-import { BankAccountService } from '../../shared/services/bank-account';
+    MomentService,
+    Permissions,
+    PermissionService
+} from '../../../shared';
+import { BankAccountService } from '../../../shared/services/bank-account';
 import { MatDialog } from '@angular/material/dialog';
-import {
-    BankAccountHistoryDetailsModalComponent
-} from './bank-account-history-details-modal/bank-account-history-details-modal.component';
-import { Subscription } from 'rxjs';
+import { BankAccountHistoryDetailsModalComponent } from './bank-account-history-details-modal/bank-account-history-details-modal.component';
+import { of, Subscription } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
 
 @Component( {
     selector: 'app-bank-account-history',
@@ -39,20 +40,47 @@ export class BankAccountHistoryComponent implements OnInit {
     toItem = 10;
     currentBankAccountHistoryDetails: BankAccountHistoryDetails;
     subscription: Subscription;
+    hasPermission = false;
 
     constructor(
         private dateRangePickerService: DateRangePickerService,
         private momentService: MomentService,
         private bankAccountService: BankAccountService,
         private dialog: MatDialog,
-        private alertsService: AlertsService
+        private alertsService: AlertsService,
+        private permissionService: PermissionService
     ) {
     }
 
     ngOnInit() {
         this.initDateRangePicker();
         this.initConditions();
-        this.getBankAccountHistory();
+        this.getBankHistoryData();
+    }
+
+    getBankHistoryData() {
+        this.isLoading = true;
+        this.permissionService.hasPermission( Permissions.viewBankAccountHistory ).pipe(
+            switchMap( ( permissions: boolean ) => {
+                this.hasPermission = permissions;
+                if ( this.hasPermission ) {
+                    return this.bankAccountService.getBankAccountHistory( this.conditions );
+                } else {
+                    return of( [] );
+                }
+            } )
+        ).subscribe( ( response: BankAccountHistory[] ) => {
+                this.bankAccountHistories = response;
+                this.totalItems = this.bankAccountHistories.length;
+                if ( this.totalItems > 0 ) {
+                    this.splitArrayIntoPages();
+                }
+                this.isLoading = false;
+            },
+            ( err ) => {
+                this.isLoading = false;
+                this.alertsService.showError( err.error.errorMessage );
+            } );
     }
 
     getBankAccountHistory() {

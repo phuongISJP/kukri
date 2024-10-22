@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { BankAccountHistoryDetails, NONE_VALUE } from '../../../shared';
+import { BankAccountHistoryDetails, NONE_VALUE } from '../../../../shared';
 
 @Component( {
     selector: 'app-bank-account-history-details-modal',

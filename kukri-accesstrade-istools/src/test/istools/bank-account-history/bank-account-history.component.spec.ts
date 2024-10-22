@@ -1,21 +1,19 @@
-import { RegisterCsvComponent } from '../../../app/istools/bonus/fixed-bonus';
 import { inject, TestBed } from '@angular/core/testing';
 import {
-    AlertsService, BankAccountHistory, BankAccountHistoryDetails,
-    BonusService,
-    CountryService, DateRangePickerService,
-    FileService,
-    LocalizationService,
-    MomentService, PermissionService, StaffAccountService
+    AlertsService,
+    BankAccountHistory,
+    BankAccountHistoryDetails,
+    DateRangePickerService,
+    MomentService,
+    PermissionService
 } from '../../../app';
-import { BankAccountHistoryComponent } from '../../../app/istools/bank-account-history';
+import { BankAccountHistoryComponent } from '../../../app/istools/report/bank-account-history';
 import { BankAccountService } from '../../../app/shared/services/bank-account';
 import { MatDialog } from '@angular/material/dialog';
-import { valueOf } from 'crypto-js';
 import { Observable, of, throwError } from 'rxjs';
 import {
     BankAccountHistoryDetailsModalComponent
-} from "../../../app/istools/bank-account-history/bank-account-history-details-modal/bank-account-history-details-modal.component";
+} from '../../../app/istools/report/bank-account-history/bank-account-history-details-modal/bank-account-history-details-modal.component';
 
 class MockDateRangePickerService {
     generateBankHistoryPeriodOptions( fromDate: string, toDate: string ): any {
@@ -61,6 +59,12 @@ class MockAlertsService {
     }
 }
 
+class MockPermissionService {
+    hasPermission(): Observable<any> {
+        return null;
+    }
+}
+
 describe( 'BankAccountHistoryComponent Test', () => {
     let underTest: BankAccountHistoryComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -68,6 +72,7 @@ describe( 'BankAccountHistoryComponent Test', () => {
     const mockBankAccountService = new MockBankAccountService();
     const mockDialog = new MockMatDialog();
     const mockAlertsService = new MockAlertsService();
+    const mockPermissionService = new MockPermissionService();
     const mockBankAccountHistory: BankAccountHistory[] = [
         {
             publisherId: 4,
@@ -103,27 +108,75 @@ describe( 'BankAccountHistoryComponent Test', () => {
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: BankAccountService, useValue: mockBankAccountService },
                 { provide: MatDialog, useValue: mockDialog },
-                { provide: AlertsService, useValue: mockAlertsService }
+                { provide: AlertsService, useValue: mockAlertsService },
+                { provide: PermissionService, useValue: mockPermissionService }
             ]
         } );
     } );
 
-    beforeEach( inject( [DateRangePickerService, MomentService, BankAccountService, MatDialog, AlertsService],
+    beforeEach( inject( [DateRangePickerService, MomentService, BankAccountService, MatDialog, AlertsService, PermissionService],
         (
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
             bankAccountService: BankAccountService,
             dialog: MatDialog,
-            alertsService: AlertsService
+            alertsService: AlertsService,
+            permissionService: PermissionService
         ) => {
             underTest = new BankAccountHistoryComponent(
                 dateRangePickerService,
                 momentService,
                 bankAccountService,
                 dialog,
-                alertsService
+                alertsService,
+                permissionService
             );
         } ) );
+
+    it( 'Method getBankHistoryData SHOULD return Bank Account History List WHEN user has permission', () => {
+        // given
+        const mockResponse: BankAccountHistory[] = mockBankAccountHistory;
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
+        spyOn( mockBankAccountService, 'getBankAccountHistory' ).and.returnValue( of( mockResponse ) );
+
+        // when
+        underTest.getBankHistoryData();
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.bankAccountHistories ).toEqual( mockResponse );
+        expect( underTest.totalItems ).toBe( mockResponse.length );
+    } );
+
+    it( 'Method getBankHistoryData SHOULD return empty list WHEN user does not have permission', () => {
+        // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
+
+        // when
+        underTest.getBankHistoryData();
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.bankAccountHistories ).toEqual( [] );
+        expect( underTest.totalItems ).toBe( 0 );
+    } );
+
+    it( 'Method getBankHistoryData SHOULD handle error WHEN fetching bank account history fails', () => {
+        // given
+        underTest.conditions = { fromDate: '2020-01-01', toDate: '2020-01-01' };
+        const err = { error: { errorMessage: 'error' } };
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
+        spyOn( mockBankAccountService, 'getBankAccountHistory' ).and.returnValue( throwError( err ) );
+        spyOn( mockAlertsService, 'showError' ).and.stub();
+
+        // when
+        underTest.getBankHistoryData();
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockAlertsService.showError ).toHaveBeenCalledWith( err.error.errorMessage );
+    } );
+
     it( 'Method getBankAccountHistory SHOULD return Bank Account History List WHEN called successfully', () => {
         // given
         const mockResponse: BankAccountHistory[] = mockBankAccountHistory;
