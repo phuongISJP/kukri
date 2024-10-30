@@ -8,6 +8,7 @@ export class ConversionReportAsyncExport {
     public invoiceNumber: string;
     public locale: string;
     public isPendingForMerchantPayment: boolean;
+    public isMerchantPaymentApproved: boolean;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

@@ -70,8 +70,10 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
             }
         }
 
@@ -97,6 +99,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
             }
@@ -124,6 +128,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
             }
@@ -169,6 +175,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
             }
@@ -198,6 +206,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
             }
@@ -236,6 +246,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 conditionsForDownload.isPendingForMerchantPayment = true;
+            } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                conditionsForDownload.isMerchantPaymentApproved = true;
             } else {
                 conditionsForDownload.conversionStatuses.push(conditions.selectedConversionStatus);
             }
@@ -262,6 +274,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            }  else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
             }
@@ -283,6 +297,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            }  else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
             }
@@ -305,6 +321,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            }  else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
             }
@@ -323,6 +341,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            }  else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
             }
@@ -345,6 +365,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            }  else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
             }
@@ -366,6 +388,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            }  else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
             }
@@ -398,6 +422,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            }  else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
             }
@@ -424,6 +450,8 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
+            }  else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+                parameters.push(`isMerchantPaymentApproved=true`);
             } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
             }
