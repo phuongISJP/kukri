@@ -267,6 +267,7 @@ describe( 'BankAccountHistoryComponent Test', () => {
         underTest.conditions = { fromDate: '', toDate: '' };
         spyOn( mockMomentService, 'formatDate' ).and.returnValues( formattedStartDate, formattedEndDate );
         spyOn( underTest, 'getBankAccountHistory' ).and.stub();
+        spyOn( underTest, 'initDateRangePicker' ).and.stub();
 
         // when
         underTest.onDateRangeSelected( mockMomentRange );
@@ -277,6 +278,7 @@ describe( 'BankAccountHistoryComponent Test', () => {
         expect( underTest.conditions.fromDate ).toBe( formattedStartDate );
         expect( underTest.conditions.toDate ).toBe( formattedEndDate );
         expect( underTest.getBankAccountHistory ).toHaveBeenCalled();
+        expect( underTest.initDateRangePicker ).toHaveBeenCalled();
     } );
 
     it( 'Method initConditions SHOULD initialize conditions with the start date of this month and today\'s date', () => {

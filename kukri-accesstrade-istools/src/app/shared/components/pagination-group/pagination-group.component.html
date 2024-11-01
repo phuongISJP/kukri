@@ -1,7 +1,7 @@
 <div class="pagination-group">
-    <i *ngIf="currentPageData && currentPageData.length==0"
+    <i *ngIf="currentPageData?.length==0"
        class="mt15 total-entries-text">{{ emptyDataMessage | translate }}</i>
-    <ng-container *ngIf="currentPageData.length > 0">
+    <ng-container *ngIf="currentPageData?.length > 0">
         <div class="total-entries-text">
             {{showingItemsTextLocalization(fromItem, toItem, totalItems) | async}}
         </div>
