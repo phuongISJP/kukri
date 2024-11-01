@@ -2,11 +2,9 @@
     <div class="properties-list-wrapper">
         <div class="d-flex justify-content-between">
             <h4 class="header-text">{{"Property List" | translate}}</h4>
-            <div class="circle-icon-button">
-            <span class="material-symbols-outlined tooltip-md"
-                  [atTooltip]="'New Property' | translate"
-                  tooltipPlacement="down"
-                  (click)="openCreateNewDialog()">add</span>
+            <div class="circle-icon-button tooltip-md" (click)="openCreateNewDialog()"
+                 [atTooltip]="'New Property' | translate">
+            <span class="material-symbols-outlined">add</span>
             </div>
         </div>
         <div *ngIf="isFailed"

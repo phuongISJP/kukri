@@ -2,11 +2,10 @@
     <div class="properties-details-wrapper">
         <div class="d-flex justify-content-between">
             <h4 class="header-text">{{ "Details" | translate }}</h4>
-            <div class="circle-icon-button">
-            <span class="material-symbols-outlined tooltip-sm"
-                  [atTooltip]="'Edit' | translate"
-                  tooltipPlacement="down"
-                  (click)="openUpdatePropertyDialog()">edit</span>
+            <div class="circle-icon-button tooltip-sm"
+                 [atTooltip]="'Edit' | translate"
+                 (click)="openUpdatePropertyDialog()">
+            <span class="material-symbols-outlined">edit</span>
             </div>
         </div>
         <div class="details-content">

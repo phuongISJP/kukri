@@ -67,11 +67,6 @@
   font-weight: 400;
 }
 
-.tooltip-md::after {
-  text-align: center;
-  width: 10em;
-}
-
 [tooltip]:hover::before,
 [tooltip]:hover::after {
   display: block;

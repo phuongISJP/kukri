@@ -7,10 +7,9 @@
 
       <div *ngIf="!isFailed" class="d-flex justify-content-between align-items-center mb16">
         <div class="font-size-20 font-weight-700">{{ "Tracking URL" | translate }}</div>
-        <div class="circle-icon-button" *ngIf="!isLoading">
-          <span class="material-symbols-outlined tooltip-sm"
-                [atTooltip]="'Edit' | translate"
-                (click)="onOpenUpdateSubIdsDialog()">edit</span>
+        <div class="circle-icon-button tooltip-sm" *ngIf="!isLoading" [atTooltip]="'Edit' | translate"
+             (click)="onOpenUpdateSubIdsDialog()">
+          <span class="material-symbols-outlined">edit</span>
         </div>
       </div>
 

@@ -4,7 +4,7 @@ import { CategoryService, CountryService, ItemGroup, PropertyStatus, Site, SiteS
 import { Observable, of } from 'rxjs';
 import {
     SavePropertyDialogComponent
-} from '../../../../../app/dashboard/account-settings/sites/save-property-dialog/save-property-dialog.component';
+} from '../../../../../app/dashboard/account-settings';
 import { Store } from '@ngrx/store';
 import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
 import { MatDialogRef } from '@angular/material';

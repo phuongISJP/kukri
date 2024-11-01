@@ -122,6 +122,7 @@ export class SavePropertyDialogComponent implements OnInit, OnDestroy {
         } );
         this.subscriptions.push( this.store.select( selectPropertyUpsert ).subscribe( ( upsertPropertyId ) => {
             if ( upsertPropertyId ) {
+                this.site.id = upsertPropertyId;
                 this.dialogRef.close( this.site );
                 this.store.dispatch( resetUpsertPropertyId() );
             }

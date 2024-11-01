@@ -186,6 +186,7 @@ export class PropertyListComponent implements OnInit, AfterViewInit, OnDestroy {
             height: 'auto',
             maxWidth: '60%',
             maxHeight: 'auto',
+            disableClose: true,
             panelClass: 'desktop-dialog-container'
         };
         this.dialog.open( SavePropertyDialogComponent, this.isMobile ? mobileConfig : config );
