@@ -8,8 +8,15 @@
             <div class="d-flex justify-content-end align-items-center w100">
                 <label class="control-label">{{ "Period" | translate }}</label>
                 <div class="col-md-3 col-xs-12 ng-valid ng-dirty ng-valid-parse date-range-picker-content">
-                    <input daterangepicker name="dateRangePicker" class="form-control"
+                    <div class="form-control cursor-pointer" (click)="dateRangeInput.click()">
+                        <span class="date-range">{{ dateRangePicker.range }}</span>
+                    </div>
+                    <input daterangepicker
+                           #dateRangeInput
+                           name="dateRangePicker"
+                           class="form-control date-range-input"
                            [options]="dateRangePicker.options"
+                           readonly="readonly"
                            [ngModel]="dateRangePicker.range"
                            (selected)="onDateRangeSelected($event)"/>
                     <i class="fa fa-calendar"></i>

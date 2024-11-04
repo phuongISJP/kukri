@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterContentChecked, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
     AlertsService,
     BankAccountHistory,
@@ -12,7 +12,9 @@ import {
 } from '../../../shared';
 import { BankAccountService } from '../../../shared/services/bank-account';
 import { MatDialog } from '@angular/material/dialog';
-import { BankAccountHistoryDetailsModalComponent } from './bank-account-history-details-modal/bank-account-history-details-modal.component';
+import {
+    BankAccountHistoryDetailsModalComponent
+} from './bank-account-history-details-modal/bank-account-history-details-modal.component';
 import { of, Subscription } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 
@@ -21,7 +23,18 @@ import { switchMap } from 'rxjs/operators';
     templateUrl: './bank-account-history.component.html',
     styleUrls: ['./bank-account-history.component.scss']
 } )
-export class BankAccountHistoryComponent implements OnInit {
+export class BankAccountHistoryComponent implements OnInit, AfterContentChecked {
+
+    constructor(
+        private dateRangePickerService: DateRangePickerService,
+        private momentService: MomentService,
+        private bankAccountService: BankAccountService,
+        private dialog: MatDialog,
+        private alertsService: AlertsService,
+        private permissionService: PermissionService,
+        private cdr: ChangeDetectorRef
+    ) {
+    }
     isLoading = false;
     isFailed = false;
     currentPageData: BankAccountHistory[] = [];
@@ -42,20 +55,14 @@ export class BankAccountHistoryComponent implements OnInit {
     subscription: Subscription;
     hasPermission = false;
 
-    constructor(
-        private dateRangePickerService: DateRangePickerService,
-        private momentService: MomentService,
-        private bankAccountService: BankAccountService,
-        private dialog: MatDialog,
-        private alertsService: AlertsService,
-        private permissionService: PermissionService
-    ) {
-    }
-
     ngOnInit() {
         this.initDateRangePicker();
         this.initConditions();
         this.getBankHistoryData();
+    }
+
+    ngAfterContentChecked(): void {
+        this.cdr.detectChanges();
     }
 
     getBankHistoryData() {
@@ -114,10 +121,10 @@ export class BankAccountHistoryComponent implements OnInit {
         });
     }
 
-    initDateRangePicker(): void {
-        const today = this.momentService.getDateToday();
-        const last30Days = this.momentService.getMomentDateDaysBefore( 29 );
-        this.dateRangePicker = this.dateRangePickerService.generateBankHistoryPeriodOptions( last30Days, today );
+    initDateRangePicker( startDate?: string, endDate?: string ): void {
+        const fromDate = startDate || this.momentService.getMomentDateDaysBefore( 29 );
+        const toDate = endDate || this.momentService.getDateToday();
+        this.dateRangePicker = this.dateRangePickerService.generateBankHistoryPeriodOptions( fromDate, toDate );
     }
 
     onDateRangeSelected( momentRange: any ): void {
@@ -125,6 +132,7 @@ export class BankAccountHistoryComponent implements OnInit {
         this.toDate = this.momentService.formatDate( momentRange.end, this.momentService.defaultDateTimeFormat );
         this.conditions.fromDate = this.fromDate;
         this.conditions.toDate = this.toDate;
+        this.initDateRangePicker( this.fromDate, this.toDate );
         this.getBankAccountHistory();
     }
 
