@@ -1,4 +1,4 @@
-import { AfterContentChecked, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
     AlertsService,
     BankAccountHistory,
@@ -23,7 +23,7 @@ import { switchMap } from 'rxjs/operators';
     templateUrl: './bank-account-history.component.html',
     styleUrls: ['./bank-account-history.component.scss']
 } )
-export class BankAccountHistoryComponent implements OnInit, AfterContentChecked {
+export class BankAccountHistoryComponent implements OnInit {
 
     constructor(
         private dateRangePickerService: DateRangePickerService,
@@ -61,10 +61,6 @@ export class BankAccountHistoryComponent implements OnInit, AfterContentChecked 
         this.getBankHistoryData();
     }
 
-    ngAfterContentChecked(): void {
-        this.cdr.detectChanges();
-    }
-
     getBankHistoryData() {
         this.isLoading = true;
         this.permissionService.hasPermission( Permissions.viewBankAccountHistory ).pipe(
@@ -83,10 +79,12 @@ export class BankAccountHistoryComponent implements OnInit, AfterContentChecked 
                     this.splitArrayIntoPages();
                 }
                 this.isLoading = false;
+                this.cdr.detectChanges();
             },
             ( err ) => {
                 this.isLoading = false;
                 this.alertsService.showError( err.error.errorMessage );
+                this.cdr.detectChanges();
             } );
     }
 
@@ -98,10 +96,12 @@ export class BankAccountHistoryComponent implements OnInit, AfterContentChecked 
                 this.totalItems = this.bankAccountHistories.length;
                 this.splitArrayIntoPages();
                 this.isLoading = false;
+                this.cdr.detectChanges();
             },
             ( err ) => {
                 this.isLoading = false;
                 this.isFailed = true;
+                this.cdr.detectChanges();
             } );
     }
 
@@ -112,11 +112,13 @@ export class BankAccountHistoryComponent implements OnInit, AfterContentChecked 
                 this.currentBankAccountHistoryDetails = bankAccount;
                 this.openDialog( this.currentBankAccountHistoryDetails );
                 this.isLoading = false;
+                this.cdr.detectChanges();
             },
             error: ( err ) => {
                 this.isFailed = true;
                 this.alertsService.showError('Unable to load publisher bank account!');
                 this.isLoading = false;
+                this.cdr.detectChanges();
             }
         });
     }

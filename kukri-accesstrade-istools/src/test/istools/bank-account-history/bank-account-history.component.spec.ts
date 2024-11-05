@@ -14,6 +14,7 @@ import { Observable, of, throwError } from 'rxjs';
 import {
     BankAccountHistoryDetailsModalComponent
 } from '../../../app/istools/report/bank-account-history/bank-account-history-details-modal/bank-account-history-details-modal.component';
+import { ChangeDetectorRef } from '@angular/core';
 
 class MockDateRangePickerService {
     generateBankHistoryPeriodOptions( fromDate: string, toDate: string ): any {
@@ -65,6 +66,11 @@ class MockPermissionService {
     }
 }
 
+class MockChangeDetectorRef {
+    detectChanges() {
+    }
+}
+
 describe( 'BankAccountHistoryComponent Test', () => {
     let underTest: BankAccountHistoryComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -73,6 +79,7 @@ describe( 'BankAccountHistoryComponent Test', () => {
     const mockDialog = new MockMatDialog();
     const mockAlertsService = new MockAlertsService();
     const mockPermissionService = new MockPermissionService();
+    const mockChangeDetectorRef = new MockChangeDetectorRef();
     const mockBankAccountHistory: BankAccountHistory[] = [
         {
             publisherId: 4,
@@ -109,19 +116,21 @@ describe( 'BankAccountHistoryComponent Test', () => {
                 { provide: BankAccountService, useValue: mockBankAccountService },
                 { provide: MatDialog, useValue: mockDialog },
                 { provide: AlertsService, useValue: mockAlertsService },
-                { provide: PermissionService, useValue: mockPermissionService }
+                { provide: PermissionService, useValue: mockPermissionService },
+                { provide: ChangeDetectorRef, useValue: mockChangeDetectorRef }
             ]
         } );
     } );
 
-    beforeEach( inject( [DateRangePickerService, MomentService, BankAccountService, MatDialog, AlertsService, PermissionService],
+    beforeEach( inject( [DateRangePickerService, MomentService, BankAccountService, MatDialog, AlertsService, PermissionService, ChangeDetectorRef],
         (
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
             bankAccountService: BankAccountService,
             dialog: MatDialog,
             alertsService: AlertsService,
-            permissionService: PermissionService
+            permissionService: PermissionService,
+            cdr: ChangeDetectorRef
         ) => {
             underTest = new BankAccountHistoryComponent(
                 dateRangePickerService,
@@ -129,7 +138,8 @@ describe( 'BankAccountHistoryComponent Test', () => {
                 bankAccountService,
                 dialog,
                 alertsService,
-                permissionService
+                permissionService,
+                cdr
             );
         } ) );
 
