@@ -1,8 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import {
     Campaign,
+    CampaignService,
+    dateRangeLabels,
     longDateTimeFormat,
     rewardType,
+    StringService,
     UpsizedReward
 } from '../../../../../../../shared';
 
@@ -15,35 +18,31 @@ export class UpsizedRewardComponent implements OnInit {
     @Input() campaign: Campaign;
     @Input() currencyCode: string;
 
-    showFullUpsizedRewards = false;
     protected readonly longDateTimeFormat = longDateTimeFormat;
     maxRewardsToShow = 3;
     upsizedRewards: UpsizedReward[] = [];
 
-    constructor() {
+    constructor(
+        private campaignService: CampaignService,
+        private stringService: StringService,
+    ) {
     }
 
     ngOnInit() {
-        this.detectUpsizedRewards( this.campaign );
+        this.upsizedRewards = this.campaignService.detectUpsizedRewards( this.campaign );
     }
-
-    detectUpsizedRewards( value: Campaign ) {
-        if ( value.defaultRewards.length > 0 || value.categoryRewards.length > 0 ) {
-            this.upsizedRewards = value.defaultRewards.slice();
-
-            if ( value.categoryRewards.length > 0 ) {
-                const rewards = value.categoryRewards.reduce( ( acc, categoryReward ) => {
-                    return acc.concat( categoryReward.allCategoryRewards );
-                }, [] );
-                this.upsizedRewards = this.upsizedRewards.concat( rewards );
-            }
-        } else {
-            this.upsizedRewards = [];
-        }
-    }
-
 
     getUnit( type: string ) {
         return type === rewardType.cpaSales ? '%' : ` ${this.currencyCode}`;
+    }
+
+    generateUpsizedRewardsPath( campaignId: number ) {
+        const thisMonthParam = this.stringService.trimAndLower( dateRangeLabels.THIS_MONTH );
+        const lastSixMonthsParam = this.stringService.trimAndLower( dateRangeLabels.LAST_6_MONTHS );
+        if ( !this.upsizedRewards.length ) {
+            return `/#${this.campaignService.buildCampaignUpsizedRewardsPath( campaignId, lastSixMonthsParam )}`;
+        }
+
+        return `/#${this.campaignService.buildCampaignUpsizedRewardsPath( campaignId, thisMonthParam )}`;
     }
 }

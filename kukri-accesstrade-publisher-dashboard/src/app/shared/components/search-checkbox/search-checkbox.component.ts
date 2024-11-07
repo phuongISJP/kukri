@@ -1,11 +1,11 @@
-import { Component, Input, Output, EventEmitter } from "@angular/core";
-import { ItemGroup, Item } from "../../models"
-import { LocalizationService } from '../../services/common/localization.service';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { ItemGroup, Item } from '../../models'
+import { LocalizationService } from '../../services';
 
 @Component({
     selector: "search-checkbox",
     templateUrl: 'search-checkbox.component.html',
-    styleUrls: ['./search-checkbox.component.css']
+    styleUrls: ['./search-checkbox.component.scss']
 })
 
 export class SearchCheckboxComponent {
@@ -13,9 +13,12 @@ export class SearchCheckboxComponent {
     @Input() elementId: string = '';
     @Input() placeHolder: string = '';
     @Input() selectorName: string = '';
+    @Input() customClass: string = '';
+    @Input() isShowSelectedItemGroup = false;
+    @Input() isHiddenSearchBox: boolean = true;
+    @Input() isShowLabel = false;
     @Output() onItemChanged: EventEmitter<Item[]> = new EventEmitter<Item[]>();
     searchedItemGroups: ItemGroup[];
-    isHiddenSearchBox: boolean = true;
     keyword: string = '';
     selectedValue: string = '';
     selectedItemGroup: Item[];
@@ -33,10 +36,28 @@ export class SearchCheckboxComponent {
     @Input( 'selectedItemGroup' )
     set setSelectedItemGroup( selectedItemGroup: Item[] ) {
         this.selectedItemGroup = selectedItemGroup;
+        if (selectedItemGroup && selectedItemGroup.length === 0) {
+            for (const itemGroup of this.originalItemGroups) {
+                if (itemGroup.items !== undefined && itemGroup.items.length > 0) {
+                    for (const item of itemGroup.items) {
+                        item.checked = false;
+                    }
+                }
+                itemGroup.checked = false;
+            }
+            for (const itemGroup of this.searchedItemGroups) {
+                if (itemGroup.items !== undefined && itemGroup.items.length > 0) {
+                    for (const item of itemGroup.items) {
+                        item.checked = false;
+                    }
+                }
+                itemGroup.checked = false;
+            }
+        }
         this.updatePlaceHolder();
     }
 
-    search(event: Event) {
+    search() {
         if (this.keyword.length > 0) {
             this.searchedItemGroups = [];
             for (const itemGroup of this.originalItemGroups) {
@@ -99,18 +120,27 @@ export class SearchCheckboxComponent {
         }
     }
 
-    checkDropdownMenuSize() {
-        setTimeout(() => {
-            const dropdownMenu: Element = document.getElementById(this.elementId).getElementsByClassName('dropdown-menu')[0];
-            if (dropdownMenu.scrollHeight > dropdownMenu.clientHeight) {
-                this.isHiddenSearchBox = false;
+    onRemoveSelectedItem(selectedItem: Item) {
+        this.change(selectedItem);
+        for (const itemGroup of this.searchedItemGroups) {
+            if (itemGroup.name === selectedItem.name) {
+                itemGroup.checked = false;
+                break;
             }
-        }, 100);
+            if (itemGroup.items !== undefined && itemGroup.items.length > 0) {
+                for (const item of itemGroup.items) {
+                    if (item.name === selectedItem.name) {
+                        item.checked = false;
+                        break;
+                    }
+                }
+            }
+        }
     }
 
     private updatePlaceHolder(): void {
         if ( this.selectedItemGroup.length == 0 ) {
-            this.placeHolder = this.localizationService.localize('All ' + this.selectorName);
+            this.placeHolder = this.localizationService.localize(this.isShowLabel ? 'All' : this.placeHolder);
             this.selectedValue = '';
         } else if ( this.selectedItemGroup.length == 1 ) {
             const key = this.selectedItemGroup[0].name || this.selectedItemGroup[0].value.toString();

@@ -11,10 +11,10 @@
         <div *ngIf="isSearchingConditionExpanded">
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="form-group">
-                    <div class="d-flex pdl10 pdr10 flex-wrap">
+                    <div class="d-flex pdl10 pdr10 gap5 mobile-flex-column">
                             <div class="w15 w100-xs">
                                 <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown">
-                                    <div class="input-group" style="width: 100%">
+                                    <div class="input-group keyword-search-input-group" style="width: 100%">
                                         <input type="text" name="keyword" [(ngModel)]="keyword" (keyup.enter)="clickButton.click()" placeholder="{{'Keyword' | translate}}" class="ui-select-search ng-untouched ng-pristine ng-valid border-radius-20" style="padding-left: 10px; min-height: 35px;">
                                     </div>
                                 </div>

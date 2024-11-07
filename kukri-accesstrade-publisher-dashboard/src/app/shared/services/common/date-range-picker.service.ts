@@ -1,20 +1,58 @@
 import { Injectable } from '@angular/core';
 import {
     dailyReportMaxDays,
+    dateRangeLabels,
     maximumNumberOfFutureMonths,
     monthlyReportMaxDays,
     reportMinDate
 } from '../../constants';
 import { aiOptimizerMinDays } from '../../constants/ai-optimizer/ai-optimizer';
 import { MomentService } from './moment.service';
+import { DateRange } from '../../models';
 
 @Injectable()
 export class DateRangePickerService {
-    isMobile = window.innerWidth <= 768;
 
     constructor(
         private momentService: MomentService
     ) { }
+    isMobile = window.innerWidth <= 768;
+
+    /**
+     * Quick range items for date range picker. Can add more items if needed.
+     */
+    quickRangeItems = {
+        [dateRangeLabels.TODAY]: new DateRange(
+            this.momentService.getStartDateTimeOfGivenDate( this.momentService.getMoment() ),
+            this.momentService.getEndDateTimeOfGivenDate( this.momentService.getMoment() ) ),
+        [dateRangeLabels.YESTERDAY]: new DateRange(
+            this.momentService.getStartDateTimeOfGivenDate( this.momentService.getMomentDateDaysBefore( 1 ) ),
+            this.momentService.getEndDateTimeOfGivenDate( this.momentService.getMomentDateDaysBefore( 1 ) ) ),
+        [dateRangeLabels.THIS_WEEK]: new DateRange(
+            this.momentService.getMomentStartDateOfThisWeek(),
+            this.momentService.getMomentEndDateOfThisWeek() ),
+        [dateRangeLabels.LAST_WEEK]: new DateRange(
+            this.momentService.getMomentStartDateOfLatestWeeks( 1 ),
+            this.momentService.getMomentEndDateOfLatestWeeks( 1 ) ),
+        [dateRangeLabels.THIS_MONTH]: new DateRange(
+            this.momentService.getMomentStartDateOfThisMonth(),
+            this.momentService.getMomentEndDateOfThisMonth() ),
+        [dateRangeLabels.LAST_MONTH]: new DateRange(
+            this.momentService.getMomentStartDateOfLatestMonths( 1 ),
+            this.momentService.getMomentEndDateOfLatestMonths( 1 ) ),
+        [dateRangeLabels.LAST_6_MONTHS]: new DateRange(
+            this.momentService.getMomentStartDateOfLatestMonths( 6 ),
+            this.momentService.getMomentEndDateOfLatestMonths( 1 ) ),
+        [dateRangeLabels.LAST_3_MONTHS]: new DateRange(
+            this.momentService.getMomentStartDateOfLatestMonths( 3 ),
+            this.momentService.getMomentEndDateOfLatestMonths( 1 ) ),
+        [dateRangeLabels.NEXT_3_MONTHS]: new DateRange(
+            this.momentService.getMomentStartDateOfThisMonth(),
+            this.momentService.getMomentEndDateOfNextMonths( 2 ) ),
+        [dateRangeLabels.NEXT_6_MONTHS]: new DateRange(
+            this.momentService.getMomentStartDateOfThisMonth(),
+            this.momentService.getMomentEndDateOfNextMonths( 5 ) ),
+    };
 
     /**
      * Generate the date range picker options.
@@ -245,7 +283,7 @@ export class DateRangePickerService {
                 dateLimit: {
                     days: maxPeriodDays
                 },
-                ranges: ranges,
+                ranges,
                 opens: "center",
                 buttonClasses: ["btn"],
                 format: this.momentService.defaultDateFormat,
@@ -258,5 +296,18 @@ export class DateRangePickerService {
             },
             range: this.momentService.generateDateRange(startDate, endDate, this.momentService.longDateFormat)
         };
+    }
+
+    generateDateRanges( labels: string[] ): any {
+        return labels.reduce( ( acc: DateRange, label: string ) => {
+            acc[label] = this.convertToArray(this.quickRangeItems[label]);
+            return acc;
+        }, {} );
+    }
+
+    private convertToArray( dateRange: DateRange): string[] {
+        const fromDate = this.momentService.formatDate(dateRange.fromDate, this.momentService.defaultDateFormat);
+        const toDate = this.momentService.formatDate(dateRange.toDate, this.momentService.defaultDateFormat);
+        return [fromDate, toDate];
     }
 }

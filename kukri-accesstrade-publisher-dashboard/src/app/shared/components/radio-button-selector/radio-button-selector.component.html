@@ -1,0 +1,20 @@
+<div class="d-flex flex-column list-wrapper {{customClass}}">
+    <div class="ui-select-choices-group">
+        <div class="ui-select-choices-group-label dropdown-header d-flex">
+            <mat-radio-group
+                    class="items-panel gap10 ui-checkbox d-flex flex-column justify-content-between align-items-start grey-scrollbar-style"
+                    [(ngModel)]="selectedItem"
+                    (change)="change($event)">
+                <mat-radio-button
+                        *ngFor="let item of items"
+                        class="campaign-radio-button"
+                        labelPosition="before"
+                        color="primary"
+                        [checked]="item.checked"
+                        [value]="item">
+                    {{ item.name }}
+                </mat-radio-button>
+            </mat-radio-group>
+        </div>
+    </div>
+</div>

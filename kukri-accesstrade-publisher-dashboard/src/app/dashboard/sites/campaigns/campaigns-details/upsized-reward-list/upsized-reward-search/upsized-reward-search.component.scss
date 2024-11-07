@@ -1,0 +1,103 @@
+:host ::ng-deep > > > .ui-select-multiple.ui-select-bootstrap input.ui-select-search {
+  text-overflow: ellipsis;
+  max-width: 100%;
+  padding: 8px 30px 8px 12px;
+}
+
+.menu-list {
+  width: 250px;
+  background-color: #FCFCFF;
+  box-shadow: 0 2px 4px -1px #0000000F;
+  border-radius: 10px;
+  padding: 0;
+  display: none;
+  animation: fadeIn 0.3s;
+  z-index: 9999;
+
+  &.show {
+    display: block;
+  }
+
+  .menu-item {
+    padding: 10px 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 16px;
+    color: #464646;
+
+    a {
+      color: #464646;
+    }
+
+    &:hover {
+      background-color: #f5f5f5;
+    }
+  }
+}
+
+.upsized-reward-search-menu-wrapper {
+  width: 375px;
+  max-width: 375px;
+
+  .upsized-reward-search-menu-list {
+    width: 375px;
+    top: 8px !important;
+    left: -340px !important;
+    z-index: 99;
+
+    .upsized-reward-search-menu-content {
+      width: 375px;
+    }
+  }
+
+  .menu-list.has-keyword {
+    left: -24px !important;
+  }
+}
+
+.ui-checkbox {
+  margin-bottom: 0;
+}
+
+.ui-select-bootstrap .ui-select-choices-group .ui-select-choices-group-label {
+  font-weight: 800;
+  color: #333;
+  padding: 3px 0;
+}
+
+.dropdown-panel {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.ui-checkbox-item-title {
+  font-family: Metropolis, Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: normal;
+  cursor: pointer;
+  margin-bottom: 5px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  position: static;
+}
+
+.ui-select-multiple.ui-select-bootstrap {
+  height: auto;
+  padding: 0;
+}
+
+.campaign-select-choices {
+  padding: 0 !important;
+  top: 41px !important;
+  left: -36px !important;
+  min-width: 375px !important;
+  min-height: 300px;
+  z-index: 88;
+}
+
+.advanced-search-input {
+  -webkit-user-select: all;
+  user-select: all;
+}

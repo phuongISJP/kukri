@@ -570,6 +570,8 @@
   "Apply Now": "Apply Now",
   "Expired": "Expired",
   "Upsized Rewards": "Upsized Rewards",
+  "Upsized Reward": "Upsized Reward",
+  "No data available at the moment.": "No data available at the moment.",
 
   "__SHOW PRODUCT FEED__": "show-product-feed.component.html",
   "Failed to show/copy the product feed.": "Failed to show/copy the product feed.",

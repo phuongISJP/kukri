@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { UpsizedRewardComponent } from './upsized-reward.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
-import { PipesModule } from "../../../../../../../shared/modules";
+import { PipesModule } from '../../../../../../../shared/modules';
 
 @NgModule( {
     imports: [

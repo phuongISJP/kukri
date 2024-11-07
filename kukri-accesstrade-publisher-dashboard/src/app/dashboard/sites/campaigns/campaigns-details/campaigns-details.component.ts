@@ -15,12 +15,14 @@ import { NgNavigatorShareService } from 'ng-navigator-share';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     affiliationStatus,
-    Campaign, campaignDetailsPath,
+    Campaign,
+    campaignDetailsPath,
     CampaignSearchCondition,
     CampaignService,
     CountryService,
     CreativeService,
     EMPTY,
+    FindCampaignDetailsRequest,
     isSiteChange,
     Item,
     ItemGroup,
@@ -72,6 +74,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     originTab = '';
     campaignId: number;
+    conditions: FindCampaignDetailsRequest;
 
     isQuickLinkAvailable: boolean;
 
@@ -147,7 +150,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             if (this.campaignId) {
                 this.setQueryParameters();
                 const currentSiteId = this.siteService.getCurrentSiteId();
-                this.campaignService.getCampaignDetails(currentSiteId, this.campaignId)
+                this.conditions = new FindCampaignDetailsRequest(this.campaignId, currentSiteId);
+                this.campaignService.getCampaignDetails(this.conditions)
                     .subscribe((campaign: Campaign) => {
                         this.campaign = campaign;
                         this.isLoading = false;

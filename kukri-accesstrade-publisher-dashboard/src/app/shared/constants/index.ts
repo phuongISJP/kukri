@@ -20,3 +20,4 @@ export * from './account-setting/account-setting';
 export * from './keycodes';
 export * from './account-setting/bank-accout';
 export * from './dashboard';
+export * from './date-range-picker';

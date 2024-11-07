@@ -46,9 +46,20 @@ export class Campaign {
     invalidTrafficRestrictions: string;
     campaignApplication: string;
     isLatest?: boolean;
+    haveUpsizedRewards?: boolean;
 
     constructor( id: number, name: string ) {
         this.id = id;
         this.name = name;
+    }
+}
+
+export class FindCampaignDetailsRequest {
+    constructor(
+        public campaignId: number,
+        public siteId: number,
+        public fromDate?: string,
+        public toDate?: string,
+    ) {
     }
 }

@@ -2,152 +2,58 @@ import {
     UpsizedRewardComponent
 } from '../../../../../../../../app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
 import { inject, TestBed } from '@angular/core/testing';
-import { Campaign, Reward, rewardType } from '../../../../../../../../app';
+import {
+    CampaignService,
+    dateRangeLabels,
+    rewardType,
+    StringService,
+    UpsizedReward
+} from '../../../../../../../../app';
+
+class MockCampaignService {
+    detectUpsizedRewards() {
+    }
+
+    buildCampaignUpsizedRewardsPath() {
+    }
+}
+
+class MockStringService {
+    trimAndLower() {
+    }
+}
 
 describe( 'UpsizedRewardComponent Test', () => {
     let underTest: UpsizedRewardComponent;
+    const mockCampaignService = new MockCampaignService();
+    const mockStringService = new MockStringService();
     beforeEach( () => {
         TestBed.configureTestingModule( {
-            providers: []
+            providers: [
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: StringService, useValue: mockStringService }
+            ]
         } );
     } );
-    beforeEach( inject( [],
-            () => {
-                underTest = new UpsizedRewardComponent();
+    beforeEach( inject( [CampaignService, StringService],
+            (
+                campaignService: CampaignService,
+                stringService: StringService
+            ) => {
+                underTest = new UpsizedRewardComponent( campaignService, stringService );
             }
         )
     );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN initials', () => {
         // given
-        spyOn( underTest, 'detectUpsizedRewards' ).and.stub();
+        spyOn( mockCampaignService, 'detectUpsizedRewards' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.detectUpsizedRewards ).toHaveBeenCalled();
-    } );
-
-    it( 'Method detectUpsizedRewards SHOULD set upsizedRewards WHEN campaign has defaultRewards', () => {
-        // given
-        underTest.upsizedRewards = [];
-        const campaign = new Campaign(
-            1111,
-            'campaign',
-        );
-
-        campaign.defaultRewards = [
-            new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
-                '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                true, null, null ),
-            new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
-                '2024-05-01 00:00:00', '2024-05-31 23:59:59',
-                false, true, null, null )
-        ];
-        campaign.categoryRewards = [];
-        underTest.campaign = campaign;
-
-        // when
-        underTest.detectUpsizedRewards( campaign );
-
-        // then
-        expect( underTest.upsizedRewards ).toEqual( campaign.defaultRewards );
-    } );
-
-    it( 'Method detectUpsizedRewards SHOULD set upsizedRewards WHEN campaign has categoryRewards', () => {
-        // given
-        underTest.upsizedRewards = [];
-        const campaign = new Campaign(
-            1111,
-            'campaign',
-        );
-
-        campaign.defaultRewards = [];
-        campaign.categoryRewards = [
-            {
-                maxReward: new Reward(
-                    'rw1', rewardType.cpaSales, 'type', 1, null,
-                    '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                    true, null, null
-                ),
-                allCategoryRewards: [
-                    new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
-                        '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                        true, null, null ),
-                    new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
-                        '2024-05-01 00:00:00', '2024-05-31 23:59:59',
-                        false, true, null, null )
-                ]
-            }
-        ];
-        underTest.campaign = campaign;
-
-        // when
-        underTest.detectUpsizedRewards( campaign );
-
-        // then
-        expect( underTest.upsizedRewards ).toEqual( campaign.categoryRewards[0].allCategoryRewards );
-    } );
-
-    it( 'Method detectUpsizedRewards SHOULD set upsizedRewards WHEN campaign has defaultRewards and categoryRewards', () => {
-        // given
-        underTest.upsizedRewards = [];
-        const campaign = new Campaign(
-            1111,
-            'campaign',
-        );
-        campaign.categoryRewards = [
-            {
-                maxReward: new Reward(
-                    'rw1', rewardType.cpaSales, 'type', 1, null,
-                    '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                    true, null, null
-                ),
-                allCategoryRewards: [
-                    new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
-                        '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                        true, null, null ),
-                    new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
-                        '2024-05-01 00:00:00', '2024-05-31 23:59:59',
-                        false, true, null, null )
-                ]
-            }
-        ];
-        campaign.defaultRewards = [
-            new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
-                '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                true, null, null ),
-            new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
-                '2024-05-01 00:00:00', '2024-05-31 23:59:59',
-                false, true, null, null )
-        ];
-        underTest.campaign = campaign;
-
-        // when
-        underTest.detectUpsizedRewards( campaign );
-
-        // then
-        expect( underTest.upsizedRewards ).toEqual( campaign.defaultRewards.concat( campaign.categoryRewards[0].allCategoryRewards ) );
-    } );
-
-    it( 'Method detectUpsizedRewards SHOULD set upsizedRewards WHEN value has no defaultRewards and categoryRewards', () => {
-        // given
-        underTest.upsizedRewards = [];
-        const campaign = new Campaign(
-            1111,
-            'campaign',
-        );
-
-        campaign.defaultRewards = [];
-        campaign.categoryRewards = [];
-        underTest.campaign = campaign;
-
-        // when
-        underTest.detectUpsizedRewards( campaign );
-
-        // then
-        expect( underTest.upsizedRewards ).toEqual( [] );
+        expect( mockCampaignService.detectUpsizedRewards ).toHaveBeenCalled();
     } );
 
     it( 'Method getUnit SHOULD return correct value WHEN type is cpaSales', () => {
@@ -171,5 +77,46 @@ describe( 'UpsizedRewardComponent Test', () => {
 
         // then
         expect( result ).toEqual( ' IDR' );
+    } );
+
+    it( 'Method generateUpsizedRewardsPath SHOULD return path with lastSixMonthsParam WHEN upsizedRewards is empty', () => {
+        // given
+        const campaignId = 123;
+        const lastSixMonthsParam = 'last_6_months';
+        spyOn( mockStringService, 'trimAndLower' ).and.returnValues( 'this_month', lastSixMonthsParam );
+        spyOn( mockCampaignService, 'buildCampaignUpsizedRewardsPath' ).and.returnValue( 'path' );
+        underTest.upsizedRewards = [];
+
+        // when
+        const result = underTest.generateUpsizedRewardsPath( campaignId );
+
+        // then
+        expect( result ).toEqual( '/#path' );
+        expect( mockStringService.trimAndLower ).toHaveBeenCalledWith( dateRangeLabels.LAST_6_MONTHS );
+        expect( mockCampaignService.buildCampaignUpsizedRewardsPath ).toHaveBeenCalledWith( campaignId, lastSixMonthsParam );
+    } );
+
+    it( 'Method generateUpsizedRewardsPath SHOULD return path with thisMonthParam WHEN upsizedRewards is not empty', () => {
+        // given
+        const campaignId = 123;
+        const thisMonthParam = 'this_month';
+        spyOn( mockStringService, 'trimAndLower' ).and.returnValues( thisMonthParam, 'last_6_months' );
+        spyOn( mockCampaignService, 'buildCampaignUpsizedRewardsPath' ).and.returnValue( 'path' );
+        underTest.upsizedRewards = [new UpsizedReward(
+            'sales',
+            'testUpsized',
+            10,
+            'customerType',
+            '2024-10-01 00:00:00',
+            '2024-10-31 23:59:59',
+            false )];
+
+        // when
+        const result = underTest.generateUpsizedRewardsPath( campaignId );
+
+        // then
+        expect( result ).toEqual( '/#path' );
+        expect( mockStringService.trimAndLower ).toHaveBeenCalledWith( dateRangeLabels.THIS_MONTH );
+        expect( mockCampaignService.buildCampaignUpsizedRewardsPath ).toHaveBeenCalledWith( campaignId, thisMonthParam );
     } );
 } );

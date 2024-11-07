@@ -1,7 +1,7 @@
 import { Component, ComponentFactoryResolver, ViewChild, ViewContainerRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { campaignStatus } from "../../../shared/constants";
-import { Campaign } from "../../../shared/models";
+import { Campaign, FindCampaignDetailsRequest } from '../../../shared/models';
 import { CampaignService, CampaignTabService, ReferralService, SiteService } from '../../../shared/services';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { Subscription } from 'rxjs/Subscription';
@@ -53,7 +53,8 @@ export class InvitationUrlComponent {
         this.initSubScription();
         const currentSiteId = this.siteService.getCurrentSiteId();
         this.referralService.findReferralCampaignId().subscribe(referralCampaignId => {
-            this.campaignService.getCampaignDetails(currentSiteId, referralCampaignId).subscribe(
+            const conditions = new FindCampaignDetailsRequest(referralCampaignId, currentSiteId);
+            this.campaignService.getCampaignDetails(conditions).subscribe(
                 campaign => {
                     if (campaign.campaignStatus == campaignStatus.running) {
                         this.campaign = campaign;

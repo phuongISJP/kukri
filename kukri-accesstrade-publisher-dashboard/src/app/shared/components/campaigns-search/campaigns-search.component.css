@@ -148,6 +148,11 @@ ul li a:hover {
   padding-right: 10px;
 }
 
+.keyword-search-input-group input {
+    height: 45px;
+    border-radius: 50px!important;
+}
+
 :host ::ng-deep >>> .ui-select-multiple.ui-select-bootstrap input.ui-select-search {
     text-overflow: ellipsis;
     max-width: 100%;

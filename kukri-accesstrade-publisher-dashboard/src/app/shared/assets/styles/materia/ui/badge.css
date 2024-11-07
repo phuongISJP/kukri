@@ -32,6 +32,9 @@
 .badge-primary {
   background-color: var(--at-primary);
 }
+.badge-secondary {
+  background-color: var(--at-secondary);
+}
 .badge-success {
   background-color: #4CAF50;
 }

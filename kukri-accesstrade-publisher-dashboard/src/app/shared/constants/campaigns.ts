@@ -1,5 +1,5 @@
-import { countryCodes } from './common';
-import { ItemGroup, Item} from '../models';
+import { Item, ItemGroup } from '../models';
+
 /**
  *  Reward types
  */
@@ -182,7 +182,7 @@ export const campaignApplications: ItemGroup[] =[
     new ItemGroup('Web and Mobile App', 'WEB_AND_MOBILE_APP')
 ];
 
-export const longDateTimeFormat: string = 'MMM, dd yyyy HH:mm';
+export const longDateTimeFormat: string = 'MMM dd, yyyy HH:mm';
 
 export const WEB_ONLY = 0;
 export const MOBILE_APP_ONLY = 1;

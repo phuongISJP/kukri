@@ -1,0 +1,29 @@
+<form (keydown.enter)="$event.preventDefault()">
+    <div class="d-flex flex-column h100 justify-content-between">
+        <div class="main-wrapper flex-grow-1">
+            <div class="flex-shrink-0 d-flex flex-column gap10 pdb16 categories-search-checkbox">
+                <div class="d-flex justify-content-between">
+                    <div class="font-size-16 font-weight-700">{{ data.label | translate }}</div>
+                    <span class="material-symbols-outlined campaigns-search-icon cursor-pointer"
+                          (click)="onClose()">close</span>
+                </div>
+                <mat-form-field class="w100" appearance="outline"
+                                *ngIf="data.isShowSearchBox">
+                    <input type="text"
+                           matInput
+                           name="keyword"
+                           (keyup)="keywordSearch()"
+                           placeholder="{{ data?.placeHolder || 'Search' | translate }}"
+                           [(ngModel)]="keyword"
+                           class="advanced-search-input">
+                </mat-form-field>
+            </div>
+            <app-radio-button-selector
+                    customClass="mobile-campaign-search"
+                    [selectedItem]="selectedItem"
+                    [items]="filteredItems"
+                    (itemChange)="change($event)"
+            ></app-radio-button-selector>
+        </div>
+    </div>
+</form>

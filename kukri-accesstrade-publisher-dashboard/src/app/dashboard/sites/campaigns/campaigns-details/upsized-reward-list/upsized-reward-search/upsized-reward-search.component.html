@@ -1,0 +1,60 @@
+<ng-container *ngIf="isMobile; else desktopUpsizedRewardFilter">
+    <div class="circle-icon-button circle-white">
+      <span class="material-symbols-outlined tooltip-sm"
+            [atTooltip]="'Search' | translate"
+            (click)="openUpsizedRewardSearchMobileDialog()">search</span>
+    </div>
+</ng-container>
+<ng-template #desktopUpsizedRewardFilter>
+    <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown"
+         multiple="multiple" tabindex="0" aria-invalid="false">
+        <mat-form-field class="upsized-reward-search-menu-wrapper"
+                        appearance="outline"
+                        id="upsized-reward-search-menu-wrapper">
+            <span class="material-symbols-outlined advanced-search-icon"
+                  matPrefix>search</span>
+            <input type="text"
+                   autocomplete="off"
+                   spellcheck="false"
+                   data-toggle="dropdown"
+                   matInput
+                   [value]="selectedCampaign?.name"
+                   [(ngModel)]="keyword"
+                   [placeholder]=" 'Campaign Name' | translate"
+                   class="advanced-search-input"
+                   id="campaign-search-input"
+                   (keyup)="searchCampaign()">
+            <ul class="ui-select-choices ui-select-choices-content dropdown-menu dropdown-panel campaign-select-choices"
+                id="campaign-select-choices"
+                role="menu"
+                (click)="stopPropagation($event)">
+                <div class="d-flex flex-column upsized-reward-campaign-list-wrapper gap10">
+                    <app-radio-button-selector
+                            customClass="campaign-list-selector"
+                            [items]="searchedCampaigns"
+                            [selectedItem]="selectedCampaign"
+                            (itemChange)="campaignChange($event)">
+                    </app-radio-button-selector>
+                    <quick-date-range-selector
+                            [rangeLabels]="rangeLabels"
+                            [initPeriod]="initPeriod"
+                            [dropdownPosition]="dropdownPosition"
+                            (periodChange)="onPeriodChanged($event)">
+                    </quick-date-range-selector>
+                    <div class="d-flex justify-content-end gap10 flex-shrink-0 pdt5 pd16">
+                        <button class="btn btn-primary disabled"
+                                [class.disabled]="!selectedCampaign"
+                                type="button"
+                                (click)="search()">{{ "Search" | translate }}
+                        </button>
+                    </div>
+                </div>
+            </ul>
+            <div matSuffix ngbDropdown>
+          <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+                *ngIf="!!keyword"
+                (click)="stopPropagation($event); onClearKeyword()">close</span>
+            </div>
+        </mat-form-field>
+    </div>
+</ng-template>

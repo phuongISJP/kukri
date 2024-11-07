@@ -1,0 +1,69 @@
+.ui-checkbox {
+    margin-bottom: 0px;
+}
+
+.nested-checkbox {
+    margin-left: 16px;
+    padding: 3px 0;
+}
+
+.dropdown-menu {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.clear-button {
+    font-family: Metropolis, Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    color: var(--at-primary);
+    margin-top: 8px;
+}
+
+.ui-select-bootstrap .ui-select-choices-group .ui-select-choices-group-label {
+    font-weight: 800;
+    color: #333;
+    padding: 3px 0;
+}
+
+.dropdown-input {
+    cursor: pointer;
+    padding-left: 10px;
+    min-height: 35px;
+    background: transparent;
+}
+
+.caret-toggle::after {
+    top: 38% !important;
+}
+
+.dropdown-panel {
+    max-height: calc(100vh /2);
+    overflow-y: auto;
+}
+
+.ui-checkbox-item-title {
+    font-family: Metropolis, Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    cursor: pointer;
+    margin-bottom: 5px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    position: static;
+}
+
+.ui-select-multiple.ui-select-bootstrap {
+    height: auto;
+    padding: 0;
+}
+
+.nested-checkbox .ui-checkbox label > span:before, .ui-checkbox label > i:before, .ui-radio label > span:before, .ui-radio label > i:before {
+    top: -1px!important;
+}

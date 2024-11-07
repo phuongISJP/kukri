@@ -1,7 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { BrandBidding, Campaign, Item, ItemGroup } from '../../../../app/shared/models';
-import { CheckboxNamesPipe, ItemValuesPipe } from '../../../../app/shared/pipes';
-import { ApiService, CampaignService } from '../../../../app/shared/services';
+import { ApiService, BrandBidding, Campaign, CampaignService, ItemGroup, MomentService, Reward, rewardType } from '../../../../app';
 import { Assert } from '../../../assert';
 import { Observable, of } from 'rxjs';
 
@@ -11,17 +9,14 @@ export class MockApiService {
     }
 }
 
-export class MockItemValuesPipe {
-    transform( items: Item[], separator: string ): string {
-        return "";
-    }
-};
+export class MockMomentService {
+
+}
 
 describe( 'CampaignService Test', () => {
     let underTest: CampaignService;
     const mockApiService = new MockApiService();
-    const mockCheckboxNamesPipe = new CheckboxNamesPipe();
-    const mockItemValuesPipe = new ItemValuesPipe();
+    const mockMomentService = new MockMomentService();
 
     const siteId = 1;
     const keyword = '';
@@ -35,21 +30,16 @@ describe( 'CampaignService Test', () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: ApiService, useValue: mockApiService },
-                { provide: CheckboxNamesPipe, useValue: mockCheckboxNamesPipe },
-                { provide: ItemValuesPipe, useValue: mockItemValuesPipe }
+                { provide: MomentService, useValue: mockMomentService },
             ]
         });
     });
 
     beforeEach(
-        inject( [ApiService, CheckboxNamesPipe, ItemValuesPipe], (
-            apiService: ApiService,
-            checkboxNamesPipe: CheckboxNamesPipe,
-            itemValuesPipe: ItemValuesPipe) => {
+        inject( [ApiService, MomentService], (
+            apiService: ApiService, momentService: MomentService) => {
                 underTest = new CampaignService(
-                        apiService,
-                        checkboxNamesPipe,
-                        itemValuesPipe);
+                        apiService, momentService);
             }
     ));
 
@@ -408,6 +398,121 @@ describe( 'CampaignService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
         Assert.assertSame( expected, actual );
     });
+
+    it( 'Method detectUpsizedRewards SHOULD return upsizedRewards WHEN campaign has defaultRewards', () => {
+        // given
+        const campaign = new Campaign(
+            1111,
+            'campaign',
+        );
+
+        campaign.defaultRewards = [
+            new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
+                '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
+                true, null, null ),
+            new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
+                '2024-05-01 00:00:00', '2024-05-31 23:59:59',
+                false, true, null, null )
+        ];
+        campaign.categoryRewards = [];
+        const expected = campaign.defaultRewards;
+
+        // when
+        const actual = underTest.detectUpsizedRewards( campaign );
+
+        // then
+        expect( actual ).toEqual( expected );
+    } );
+
+    it( 'Method detectUpsizedRewards SHOULD set upsizedRewards WHEN campaign has categoryRewards', () => {
+        // given
+        const campaign = new Campaign(
+            1111,
+            'campaign',
+        );
+        campaign.defaultRewards = [];
+        campaign.categoryRewards = [
+            {
+                maxReward: new Reward(
+                    'rw1', rewardType.cpaSales, 'type', 1, null,
+                    '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
+                    true, null, null
+                ),
+                allCategoryRewards: [
+                    new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
+                        '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
+                        true, null, null ),
+                    new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
+                        '2024-05-01 00:00:00', '2024-05-31 23:59:59',
+                        false, true, null, null )
+                ]
+            }
+        ];
+        const expected = campaign.categoryRewards[0].allCategoryRewards;
+
+        // when
+        const actual = underTest.detectUpsizedRewards( campaign );
+
+        // then
+        expect( actual ).toEqual( expected );
+    } );
+
+    it( 'Method detectUpsizedRewards SHOULD set upsizedRewards WHEN campaign has defaultRewards and categoryRewards', () => {
+        // given
+        const campaign = new Campaign(
+            1111,
+            'campaign',
+        );
+        campaign.categoryRewards = [
+            {
+                maxReward: new Reward(
+                    'rw1', rewardType.cpaSales, 'type', 1, null,
+                    '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
+                    true, null, null
+                ),
+                allCategoryRewards: [
+                    new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
+                        '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
+                        true, null, null ),
+                    new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
+                        '2024-05-01 00:00:00', '2024-05-31 23:59:59',
+                        false, true, null, null )
+                ]
+            }
+        ];
+        campaign.defaultRewards = [
+            new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
+                '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
+                true, null, null ),
+            new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
+                '2024-05-01 00:00:00', '2024-05-31 23:59:59',
+                false, true, null, null )
+        ];
+        const expected = campaign.defaultRewards.concat( campaign.categoryRewards[0].allCategoryRewards );
+
+        // when
+        const actual = underTest.detectUpsizedRewards( campaign );
+
+        // then
+        expect( actual ).toEqual( expected );
+    } );
+
+    it( 'Method detectUpsizedRewards SHOULD set upsizedRewards WHEN value has no defaultRewards and categoryRewards', () => {
+        // given
+        const campaign = new Campaign(
+            1111,
+            'campaign',
+        );
+        campaign.defaultRewards = [];
+        campaign.categoryRewards = [];
+        const expected: Reward[] = [];
+
+        // when
+        const actual = underTest.detectUpsizedRewards( campaign );
+
+        // then
+        expect( actual ).toEqual( expected );
+    } );
 
     function createCampaign(): Campaign {
         const campaign: Campaign = new Campaign( 1, 'test campaign name' );
