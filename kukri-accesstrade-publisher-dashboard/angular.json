@@ -32,7 +32,7 @@
               "node_modules/bootstrap-daterangepicker/daterangepicker.css",
               "node_modules/perfect-scrollbar/src/perfect-scrollbar.css",
               "src/app/shared/assets/styles/materia/styles.css",
-              "src/app/shared/assets/styles/customized/styles.css",
+              "src/app/shared/assets/styles/customized/styles.scss",
               "src/app/shared/assets/styles/customized/multiselect.css",
               "src/app/shared/assets/styles/customized/smart-phone-styles.css",
               "src/app/shared/assets/styles/customized/vouchers-page.scss",

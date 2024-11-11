@@ -19,12 +19,12 @@
     {{"Results from" | translate}} "<b>{{keyword}}</b>"
 </div>
 <div *ngIf="hasMultipleCampaignGroup">
-    <div *ngFor="let campaignsGroup of recommendedCampaigns">
+    <ng-container *ngFor="let campaignsGroup of recommendedCampaigns">
         <div *ngIf="campaignsGroup.campaigns.length > 0" class="recommended-campaigns-tabs col-md-12 col-xs-12 mt10 control-label">
             <h4 class="ml5 mb5">{{campaignsGroup.name | translate}}</h4>
             <div>
-                <div class="horizontal-scroll" [class.lockScroll]="isSmartPhone() && isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
-                    <div *ngFor="let campaign of campaignsGroup.campaigns; let first = first">
+                <div class="horizontal-scroll d-flex flex-wrap" [class.lockScroll]="isSmartPhone() && isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
+                    <ng-container *ngFor="let campaign of campaignsGroup.campaigns; let first = first">
                         <div class="col-md-2 col-xs-6 campaign-card" [style.width]="campaignBoxWidthForMobile">
                             <div class="campaign-block bg-white">
                                 <ng-container *ngIf="(campaign.affiliationStatus == 'NEW') || (campaign.affiliationStatus == 'REJECTED'); then displayCheckbox; else hiddenCheckbox">
@@ -125,15 +125,15 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </ng-container>
                 </div>
             </div>
         </div>
-    </div>
+    </ng-container>
 </div>
 <div *ngIf="!hasMultipleCampaignGroup">
     <div class="campaigns-tabs mt10 control-label">
-        <div *ngFor="let campaign of campaigns; let first = first">
+        <ng-container *ngFor="let campaign of campaigns; let first = first">
             <div class="col-md-2 col-xs-6 campaign-card">
                 <div class="campaign-block bg-white">
                     <div *ngIf="(selectedTabName == 'Available') || (selectedTabName == 'Rejected')" class="ui-checkbox ui-checkbox-success text-right">
@@ -224,7 +224,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </ng-container>
     </div>
 </div>
 <div class="row">

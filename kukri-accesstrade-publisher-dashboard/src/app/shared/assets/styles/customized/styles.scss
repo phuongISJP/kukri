@@ -598,7 +598,6 @@ table.table-fixed-header tbody.tbody-sm {
     overflow-y: scroll;
 }
 table.table-fixed-header thead {
-    width: 97%;
     width: calc(100% - 17px);
 }
 table.table-fixed-header tbody td,
@@ -947,10 +946,7 @@ p .pr5 {
 }
 
 .fb-url {
-  padding-top: 10 !important;
-  padding-right: 0 !important;
-  padding-left: 0 !important;
-  padding-bottom: 0 !important;
+  padding: 10 0 0 !important;
   font-size: 15px;
 }
 
@@ -977,7 +973,6 @@ p .pr5 {
     width: 141px;
     object-fit: contain;
     height: auto;
-    object-fit: contain;
 }
 
 .th-success-activated-banner {
@@ -1030,7 +1025,6 @@ p .pr5 {
   position: fixed;
   top: 65px;
   width: 83.5%;
-  margin-left: 10px;
   margin-left: 10px;
   border-radius: 2px;
 }
