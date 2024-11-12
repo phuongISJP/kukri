@@ -1,11 +1,12 @@
-import {Routes} from '@angular/router';
-import {ReportComponent} from './report.component';
-import {ConversionReportComponent} from './conversion-report/conversion-report.component';
-import {CampaignReportComponent} from './campaign-report/campaign-report.component';
-import {SiteReportComponent} from './site-report/site-report.component';
-import {DailyReportComponent} from './daily-report/daily-report.component';
-import {OnboardingEmailReportComponent} from './onboarding-email-report/onboarding-email-report.component';
-import {BonusRoutes} from './bonus-report/bonus.routers';
+import { Routes } from '@angular/router';
+import { ReportComponent } from './report.component';
+import { ConversionReportComponent } from './conversion-report/conversion-report.component';
+import { CampaignReportComponent } from './campaign-report/campaign-report.component';
+import { SiteReportComponent } from './site-report/site-report.component';
+import { DailyReportComponent } from './daily-report/daily-report.component';
+import { OnboardingEmailReportComponent } from './onboarding-email-report/onboarding-email-report.component';
+import { BonusRoutes } from './bonus-report/bonus.routers';
+import { BankAccountHistoryRoutes } from './bank-account-history/bank-account-history.router';
 
 export const ReportRoutes: Routes = [
     {
@@ -13,6 +14,7 @@ export const ReportRoutes: Routes = [
         component: ReportComponent,
         children: [
             ...BonusRoutes,
+            ...BankAccountHistoryRoutes,
             {
                 path: 'conversion',
                 component: ConversionReportComponent,

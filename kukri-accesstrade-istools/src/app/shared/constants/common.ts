@@ -55,3 +55,5 @@ export module status {
     export const activate : string = 'ACTIVATED';
     export const deactivate : string = 'DEACTIVATED';
 }
+
+export const NONE_VALUE = '-';
