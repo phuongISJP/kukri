@@ -218,4 +218,31 @@ export class DateRangePickerService {
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };
     }
+
+    generateBankHistoryPeriodOptions( startDate: string, endDate: string): any {
+        const momentDateToday: any = this.momentService.getMoment();
+        return {
+            options: {
+                autoApply: true,
+                startDate: this.momentService.getMomentDate( startDate ),
+                endDate: this.momentService.getMomentDate( endDate ),
+                ranges: {
+                    "Last 30 Days": [this.momentService.getMomentDateDaysBefore( 29 ), momentDateToday],
+                    "Last 2 Months": [this.momentService.getMomentStartDateOfLatestMonths( 1 ), momentDateToday],
+                    "Last 3 Months": [this.momentService.getMomentStartDateOfLatestMonths( 2 ), momentDateToday],
+                    "Last 6 Months": [this.momentService.getMomentStartDateOfLatestMonths( 5 ), momentDateToday],
+                },
+                opens: "center",
+                buttonClasses: ["btn"],
+                format: this.momentService.defaultDateFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.longDateFormat
+                },
+                alwaysShowCalendars: false,
+                showCustomRangeLabel: false
+            },
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
+        };
+    }
 }

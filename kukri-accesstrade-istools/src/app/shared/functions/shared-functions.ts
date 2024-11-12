@@ -44,4 +44,15 @@ export class SharedFunctions {
             this.snackBar.open( message, action, alertConfig );
         }
     };
+
+    /**
+     * Returns encoded string.
+     * @param {string} str - the string to encode
+     * @return encoded string
+     */
+    public encodeURIComponent( str: string ): string {
+        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function( c ) {
+            return '%' + c.charCodeAt( 0 ).toString( 16 );
+        });
+    }
 }

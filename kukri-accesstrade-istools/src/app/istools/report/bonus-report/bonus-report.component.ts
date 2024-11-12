@@ -36,13 +36,6 @@ import {
     SiteService
 } from '../../../shared';
 import {DateBasedReportComponent} from '../date-based-report.component';
-import {
-    debounceTime,
-    distinctUntilChanged,
-    filter,
-    switchMap,
-    tap
-} from 'rxjs/operators';
 
 @Component({
     selector: 'at-bonus-report',
