@@ -19,7 +19,10 @@ export interface BankAccountHistoryDetails {
     accountNumber: string;
     accountHolderName: string;
     accountType: string;
-    currency: string;
+    currency: {
+        code: string;
+        name: string;
+    };
     zipCode: string;
     address: string;
     domesticBankCode: string;
