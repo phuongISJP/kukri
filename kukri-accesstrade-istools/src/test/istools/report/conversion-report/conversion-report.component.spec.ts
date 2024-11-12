@@ -34,6 +34,9 @@ import { Response, ResponseOptions } from "@angular/http";
 import {
     PendingForMerchantPaymentConfiguration
 } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import { 
+    MerchantPaymentApprovedEnableConfiguration
+} from 'src/app/shared/models/campaign-closure/merchant-payment-approved-ennable-configurations.model';
 
 class MockDateRangePickerService {
 };
@@ -113,6 +116,9 @@ class MockPublisherAgencyService {
 
 class MockCountryService {
     getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
+        return null;
+    }
+    getMerchantPaymentApprovedEnableConfiguration(): Observable<MerchantPaymentApprovedEnableConfiguration[]>{
         return null;
     }
 };
@@ -721,6 +727,7 @@ describe( 'ConversionReportComponent Test', () => {
         new PendingForMerchantPaymentConfiguration('SG', true)
         ]
         underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.merchantPaymentApprovedEnableConfiguration = [];
         underTest.selectedCountryCode = 'SG';
         const expected = createConversionStatusesContainPendingForMerchantPayment();
         spyOn(mockCheckboxService, 'initCheckboxesAllChecked').and.returnValue(expected);
@@ -739,6 +746,7 @@ describe( 'ConversionReportComponent Test', () => {
         new PendingForMerchantPaymentConfiguration('SG', false)
         ]
         underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.merchantPaymentApprovedEnableConfiguration = [];
         underTest.selectedCountryCode = 'SG';
         const expected = createConversionStatusesDoNotContainPendingForMerchantPayment();
         spyOn(mockCheckboxService, 'initCheckboxesAllChecked').and.returnValue(expected);

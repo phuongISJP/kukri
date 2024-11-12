@@ -346,11 +346,16 @@ export class ReportService {
      */
     createSelectedStatusesParameter(selectedStatuses: Checkbox[], parameters: string[]): void {
         if (selectedStatuses && selectedStatuses.length > 0) {
-            if (selectedStatuses.some(item => item.name === conversionStatus.pendingForMerchantPayment)) {
-                let conversionStatuses = selectedStatuses.filter(item => item.name !== conversionStatus.pendingForMerchantPayment);
+            if (selectedStatuses.some(item => (item.name === conversionStatus.pendingForMerchantPayment || item.name === conversionStatus.merchantPaymentApproved))) {
+                let conversionStatuses = selectedStatuses.filter(item => (item.name !== conversionStatus.pendingForMerchantPayment && item.name !== conversionStatus.merchantPaymentApproved));
                 let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(conversionStatuses, apiParamValueSeparator);
                 parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
-                parameters.push(`isPendingForMerchantPayment=true`);
+                if(selectedStatuses.some(item => (item.name === conversionStatus.pendingForMerchantPayment))){
+                    parameters.push(`isPendingForMerchantPayment=true`);
+                }
+                if(selectedStatuses.some(item => (item.name === conversionStatus.merchantPaymentApproved))){
+                    parameters.push(`isMerchantPaymentApproved=true`);
+                }
             } else if (selectedStatuses.filter(status => status.value).length != conversionStatuses.length) {
                 let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(selectedStatuses, apiParamValueSeparator);
                 parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
@@ -959,6 +964,8 @@ export class ReportService {
         conversionReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
 
         conversionReportConditionsForDownload.isPendingForMerchantPayment = conditions.selectedStatuses.some(item => item.name == conversionStatus.pendingForMerchantPayment);
+        
+        conversionReportConditionsForDownload.isMerchantPaymentApproved = conditions.selectedStatuses.some(item => item.name == conversionStatus.merchantPaymentApproved);
 
         conversionReportConditionsForDownload.merchantIds = this.createMerchantIds( conditions.merchantIds, conditions.selectedMerchants );
 
@@ -1024,6 +1031,7 @@ export class ReportService {
 
         campaignReportConditionsForDownload.isPendingForMerchantPayment = conditions.selectedStatuses.some(item => item.name == conversionStatus.pendingForMerchantPayment);
 
+        campaignReportConditionsForDownload.isMerchantPaymentApproved = conditions.selectedStatuses.some(item => item.name == conversionStatus.merchantPaymentApproved);
 
         campaignReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
 
@@ -1059,7 +1067,8 @@ export class ReportService {
         siteReportConditionsForDownload.campaignStatuses = this.createSelectedCampaignStatuses( conditions.selectedCampaignStatuses );
         siteReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
         siteReportConditionsForDownload.isPendingForMerchantPayment = conditions.selectedStatuses.some(item => item.name == conversionStatus.pendingForMerchantPayment);
-
+        siteReportConditionsForDownload.isMerchantPaymentApproved = conditions.selectedStatuses.some(item => item.name == conversionStatus.merchantPaymentApproved);
+        
         siteReportConditionsForDownload.publisherAgencyId = this.createSelectedPublisherAgencyId( conditions.publisherAgencyId );
         siteReportConditionsForDownload.publisherType = conditions.selectedPublisherType;
         return this.apiService.putDataAndExtractResult( '/v1/staff/reports/site/async-export', siteReportConditionsForDownload );

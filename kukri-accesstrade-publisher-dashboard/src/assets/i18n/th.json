@@ -639,6 +639,7 @@
   "Conversion Status": "สถานะ conversion",
   "APPROVED": "อนุมัติ",
   "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "ยอดจ่ายที่อนุมัติ และ ยังไม่ได้รับการอนุมัติ จากเจ้าของแคมเปญ",
+  "MERCHANT'S PAYMENT APPROVED":"ผู้ขายอนุม้ติเงินแล้ว",
   "PENDING": "รอการอนุมัติ",
   "REJECTED": "ปฎิเสธ",
   "Conversion": "Conversion",

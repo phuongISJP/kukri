@@ -54,6 +54,10 @@ export class CountryService {
         return this.apiService.getData( '/v1/countries/is-pending-for-merchant-payment' );
     }
 
+    isMerchantPaymentApprovedEnable(): Observable<boolean> {
+        return this.apiService.getData( '/v1/countries/is-merchant-payment-approved-enabled' );
+    }
+
     getZoneId(): Observable<String> {
         let localStorageZoneId: string = localStorage.getItem( localStorageName.zoneId );
         if ( localStorageZoneId ) {
