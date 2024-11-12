@@ -640,6 +640,7 @@
   "Conversion Status": "Trạng thái Conversion",
   "APPROVED": "Đã chấp nhận",
   "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Được duyệt và đang chờ Merchant thanh toán",
+  "MERCHANT'S PAYMENT APPROVED":"Nhà cung cấp đã duyệt thanh toán",
   "PENDING": "Đang chờ",
   "REJECTED": "Bị từ chối",
   "Conversion": "Conversion",

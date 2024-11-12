@@ -278,6 +278,10 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
                 statuses.push(conversionStatus.pendingForMerchantPayment);
             }
         });
+        this.merchantPaymentApprovedEnableConfiguration.some( item => {
+            if ( item.countryCode == this.selectedCountryCode && item.isMerchantPaymentApprovedEnabled )
+                return true;
+        }) ? statuses.push( conversionStatus.merchantPaymentApproved ) : statuses;
         this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked(statuses);
     }
 }

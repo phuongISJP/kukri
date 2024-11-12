@@ -23,6 +23,7 @@ import {
     SiteService,
     PermissionService,
     PendingForMerchantPaymentConfiguration,
+    MerchantPaymentApprovedEnableConfiguration,
     conversionStatus,
     Checkbox
 } from '../../../app';
@@ -105,6 +106,10 @@ class MockCountryService {
     }
 
     getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
+        return null;
+    }
+    
+    getMerchantPaymentApprovedEnableConfiguration() : Observable<MerchantPaymentApprovedEnableConfiguration[]>{
         return null;
     }
 }
@@ -630,7 +635,12 @@ describe( 'CampaignReportComponent Test', () => {
         new PendingForMerchantPaymentConfiguration('MY', true),
         new PendingForMerchantPaymentConfiguration('SG', true)
         ]
+        const merchantPaymentApprovedEnableConfiguration = [new MerchantPaymentApprovedEnableConfiguration('ID', false),
+                                                  new MerchantPaymentApprovedEnableConfiguration('MY', true),
+                                                  new MerchantPaymentApprovedEnableConfiguration('SG', true)
+                                                  ]
         spyOn(mockCountryService, 'getPendingForMerchantPayment').and.returnValue(of(pendingForMerchantConfigurations));
+        spyOn(mockCountryService, 'getMerchantPaymentApprovedEnableConfiguration').and.returnValue(of(merchantPaymentApprovedEnableConfiguration));
         spyOn(underTest, 'setConversionStatuses').and.stub();
 
         // when
@@ -647,7 +657,9 @@ describe( 'CampaignReportComponent Test', () => {
         new PendingForMerchantPaymentConfiguration('MY', true),
         new PendingForMerchantPaymentConfiguration('SG', true)
         ]
+        
         underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.merchantPaymentApprovedEnableConfiguration = [];
         underTest.selectedCountryCode = 'SG';
         const expected = createConversionStatusesContainPendingForMerchantPayment();
         spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(expected);
@@ -666,6 +678,7 @@ describe( 'CampaignReportComponent Test', () => {
         new PendingForMerchantPaymentConfiguration('SG', false)
         ]
         underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.merchantPaymentApprovedEnableConfiguration = [];
         underTest.selectedCountryCode = 'SG';
         const expected = createConversionStatusesDoNotContainPendingForMerchantPayment();
         spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(expected);

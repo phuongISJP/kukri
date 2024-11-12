@@ -140,6 +140,7 @@ td[colspan="8"] {
     position: relative;
     width: 100%;
     float: left;
+    min-height : 100px;
 }
 
 .switch-table .campaign-conversion.panel-show{
