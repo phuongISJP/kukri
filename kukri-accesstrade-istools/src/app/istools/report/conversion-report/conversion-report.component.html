@@ -262,7 +262,7 @@
                 </div>
             </form>
         </div>
-        <div class="report-controller-container" *ngIf="reportItems && reportItems.length > 0" >
+        <div class="report-controller-container" *ngIf="!isLoading && reportItems && reportItems.length > 0" >
             <div class="page-size-controller">
                 <ul class="list-unstyled right-elems ng-scope label-inline-block ">
                     <li  class="floating-sidebar dropdown">
@@ -284,7 +284,7 @@
         <div class="panel-body">
             <div *ngIf="!isFailed && reportItems && reportItems.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
             <div *ngIf="isFailed" class="text-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-            <div *ngIf="reportItems && reportItems.length > 0">
+            <div *ngIf="!isLoading && reportItems && reportItems.length > 0">
                <div class="row ten-columns" class="conversion-total-result">
                   <div class="col-md-2 col-sm-6">
                     <div class="panel panel-default mb20 mini-box panel-hovered">
