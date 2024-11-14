@@ -17,61 +17,50 @@
 
 <div class="main-content active" role="main">
     <div class="container max-mob-size bg-medium-light px-0 h-100 pb-5 ">
-        <section class="dashboard p-3 pt-6">
-            <div class="row text-white mxm-2" *ngIf="engagementSummaryReport">
-                <div class="col-12 mb-2 px-1">
-                    <div class="bg-info border border-primary card align-items-center py-3 flex-row d-flex">
-                        <div class="list flex-fill border-right">
-                            <label class="mb-1 mb-md-0 d-flex">
-                                <i class="ico fa fa-send fa-inverse fa-fw"></i>
-                                <span>{{ 'Clicks' | translate }}</span>
-                            </label>
-                            <div class="h4 limit-text-1">{{engagementSummaryReport.clicks}}</div>
-                        </div>
-                        <div class="list flex-fill">
-                            <label class="mb-1 mb-md-0 d-flex">
-                                <i class="ico fas fa-chart-line fa-inverse fa-fw"></i>
-                                <span>{{ 'Sales' | translate }}</span>
-                            </label>
-                            <div class="h4 limit-text-1">{{engagementSummaryReport.sales}}</div>
-                        </div>
+        <section class="overview p-3 pt-6 bg-white">
+            <div class="d-flex flex-column gap-8">
+                <div class="d-flex gap-8">
+                    <div class="flex-1-1-50">
+                        <span class="overview-title">{{ 'Approved' | translate }}</span>:&nbsp;
+                        <span class="text-success">{{ rewardSummaryReport?.approved || 0 | price:countryCode }}</span>
+                    </div>
+                    <div class="flex-1-1-50">
+                        <span class="overview-title">{{ 'Clicks' | translate }}</span>:&nbsp;
+                        <span class="text-info">{{ engagementSummaryReport?.clicks || 0 }}</span>
                     </div>
                 </div>
-                <div class="col-6 px-1">
-                    <div class="bg-warning card relative py-3 h-120px">
-                        <div class="list">
-                            <label class="align-items-center mb-1 mb-md-0 d-flex">
-                                <i class="ico fas fa-clock fa-inverse fa-fw"></i>
-                                <span>{{ 'Pending' | translate }}</span></label>
-                            <div class="h4 d-block">{{rewardSummaryReport.pending| price:countryCode}}</div>
-                        </div>
+                <div class="d-flex gap-8">
+                    <div class="flex-1-1-50">
+                        <span class="overview-title">{{ 'Pending' | translate }}</span>:&nbsp;
+                        <span class="text-warning">{{ rewardSummaryReport?.pending || 0 | price:countryCode }}</span>
                     </div>
-                </div>
-                <div class="col-6 px-1">
-                    <div class="bg-success card relative py-3 h-120px">
-                        <div class="list">
-                            <label class="align-items-center mb-1 mb-md-0 d-flex">
-                                <i class="ico fas fa-check-circle fa-inverse fa-fw"></i>
-                                <span>{{ 'Approved' | translate }}</span>
-                            </label>
-                            <div class="h4 d-block">{{rewardSummaryReport.approved | price:countryCode}}</div>
-                        </div>
+                    <div class="flex-1-1-50">
+                        <span class="overview-title">{{ 'Sales' | translate }}</span>::&nbsp;
+                        <span class="text-purple">{{ engagementSummaryReport?.sales || 0 }}</span>
                     </div>
                 </div>
             </div>
         </section>
         <section class="ecommerce" *ngIf="ecommerceBrands.length > 0">
             <div class="slide-padding py-3">
-                <h3 class="heading text-center mb-3">{{categoryTypeValue.ECOMMERCE | translate}}</h3>
-                <a *ngIf="ecommerceBrands.length === 1 && theFirstEcommerceCampaigns && theFirstEcommerceCampaigns.length > 0"
-                   (click)="redirectTo(theFirstEcommerceCampaigns[0].documentId, theFirstEcommerceCampaigns, ecommerceBrands)"
-                   class="card h-100 d-block mb-10">
-                    <div class="imgCont rounded mb-3"><img src="{{theFirstEcommerceCampaigns[0].imageUrl}}" alt=""
-                                                           class="card-img"></div>
-                    <div class="card-body py-0">
-                        <h5 class="card-title limit-text-2 pr-2">{{theFirstEcommerceCampaigns[0].groupName}}</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h3 class="heading text-center mb-0 font-size-20">{{categoryTypeValue.ECOMMERCE | translate}}</h3>
+                        <a *ngIf="ecommerceBrands.length === 1 && theFirstEcommerceCampaigns && theFirstEcommerceCampaigns.length > 0"
+                           (click)="redirectTo(theFirstEcommerceCampaigns[0].documentId, theFirstEcommerceCampaigns, ecommerceBrands)"
+                           class="card h-100 d-block mb-10">
+                            <div class="imgCont rounded mb-3"><img src="{{theFirstEcommerceCampaigns[0].imageUrl}}" alt=""
+                                                                   class="card-img"></div>
+                            <div class="card-body py-0">
+                                <h5 class="card-title limit-text-2 pr-2">{{theFirstEcommerceCampaigns[0].groupName}}</h5>
+                            </div>
+                        </a>
                     </div>
-                </a>
+                    <a class="text-primary" href="#/dashboard/e-commerce">
+                        {{ "Explore all" | translate }}
+                        <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
                 <div *ngIf="ecommerceBrands.length > 1" id="ecommerce" class="my-list-slider text-center">
                         <div class="list" *ngFor="let brand of ecommerceBrands">
                             <a (click)="redirectBrand(categoryTypeValue.ecommerce, brand.name)" class="card p-2 d-block">
@@ -80,24 +69,29 @@
                             </a>
                         </div>
                 </div>
-                <div class="text-center">
-                    <a href="#/dashboard/e-commerce" class="btn btn-block btn-primary rounded-circle">{{"Explore all" | translate}} <i class="fas fa-arrow-right ml-2"></i></a>
-                </div>
             </div>
         </section>
 
         <section class="finance" *ngIf="financialBrands.length > 0">
             <div class="slide-small-grid slide-padding py-3">
-                <h3 class="heading text-center mb-3">{{categoryTypeValue.FINANCIAL | translate}}</h3>
-                <a *ngIf="financialBrands.length === 1 && theFirstFinancialCampaigns && theFirstFinancialCampaigns.length > 0"
-                   (click)="redirectTo(theFirstFinancialCampaigns[0].documentId, theFirstFinancialCampaigns, financialBrands)"
-                   class="card h-100 d-block mb-10">
-                    <div class="imgCont rounded mb-3"><img src="{{theFirstFinancialCampaigns[0].imageUrl}}" alt=""
-                                                           class="card-img"></div>
-                    <div class="card-body py-0">
-                        <h5 class="card-title limit-text-2 pr-2">{{theFirstFinancialCampaigns[0].groupName}}</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h3 class="heading text-center mb-0 font-size-20">{{categoryTypeValue.FINANCIAL | translate}}</h3>
+                        <a *ngIf="financialBrands.length === 1 && theFirstFinancialCampaigns && theFirstFinancialCampaigns.length > 0"
+                           (click)="redirectTo(theFirstFinancialCampaigns[0].documentId, theFirstFinancialCampaigns, financialBrands)"
+                           class="card h-100 d-block mb-10">
+                            <div class="imgCont rounded mb-3"><img src="{{theFirstFinancialCampaigns[0].imageUrl}}" alt=""
+                                                                   class="card-img"></div>
+                            <div class="card-body py-0">
+                                <h5 class="card-title limit-text-2 pr-2">{{theFirstFinancialCampaigns[0].groupName}}</h5>
+                            </div>
+                        </a>
                     </div>
-                </a>
+                    <a class="text-primary" href="#/dashboard/financial">
+                        {{ "Explore all" | translate }}
+                        <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
                 <div *ngIf="financialBrands.length > 1" id="finance" class="my-list-slider text-center">
                     <div class="list" *ngFor="let brand of financialBrands">
                         <a (click)="redirectBrand(categoryTypeValue.financial, brand.name)" class="card p-2 d-block">
@@ -106,24 +100,29 @@
                         </a>
                     </div>
                 </div>
-                <div class="text-center">
-                    <a href="#/dashboard/financial" class="btn btn-block btn-primary rounded-circle">{{"Explore all" | translate}} <i class="fas fa-arrow-right ml-2"></i></a>
-                </div>
             </div>
         </section>
 
         <section class="home-other" *ngIf="othersBrands.length > 0" >
             <div class="slide-small-grid slide-padding py-3">
-                <h3 class="heading text-center mb-3">{{categoryTypeValue.OTHERS | translate}}</h3>
-                <a *ngIf="othersBrands.length === 1 && theFirstOthersCampaigns && theFirstOthersCampaigns.length > 0"
-                   (click)="redirectTo(theFirstOthersCampaigns[0].documentId, theFirstOthersCampaigns, othersBrands)"
-                   class="card h-100 d-block mb-10">
-                    <div class="imgCont rounded mb-3"><img src="{{theFirstOthersCampaigns[0].imageUrl}}" alt=""
-                                                           class="card-img"></div>
-                    <div class="card-body py-0">
-                        <h5 class="card-title limit-text-2 pr-2">{{theFirstOthersCampaigns[0].groupName}}</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h3 class="heading text-center mb-0 font-size-20">{{categoryTypeValue.OTHERS | translate}}</h3>
+                        <a *ngIf="othersBrands.length === 1 && theFirstOthersCampaigns && theFirstOthersCampaigns.length > 0"
+                           (click)="redirectTo(theFirstOthersCampaigns[0].documentId, theFirstOthersCampaigns, othersBrands)"
+                           class="card h-100 d-block mb-10">
+                            <div class="imgCont rounded mb-3"><img src="{{theFirstOthersCampaigns[0].imageUrl}}" alt=""
+                                                                   class="card-img"></div>
+                            <div class="card-body py-0">
+                                <h5 class="card-title limit-text-2 pr-2">{{theFirstOthersCampaigns[0].groupName}}</h5>
+                            </div>
+                        </a>
                     </div>
-                </a>
+                    <a class="text-primary" href="#/dashboard/others">
+                        {{ "Explore all" | translate }}
+                        <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
                 <div *ngIf="othersBrands.length > 1" id="financeOthers" class="my-list-slider text-center">
                         <div class="list" *ngFor="let brand of othersBrands">
                             <a (click)="redirectBrand(categoryTypeValue.others, brand.name)" class="card p-2 d-block">
@@ -131,9 +130,6 @@
                                 <h6 class="font-sm card-title limit-text-1 mb-1">{{brand.name}}</h6>
                             </a>
                         </div>
-                </div>
-                <div class="text-center">
-                    <a href="#/dashboard/others" class="btn btn-block btn-primary rounded-circle">{{"Explore all" | translate}} <i class="fas fa-arrow-right ml-2"></i></a>
                 </div>
             </div>
         </section>
