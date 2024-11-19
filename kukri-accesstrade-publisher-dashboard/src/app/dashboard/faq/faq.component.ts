@@ -6,7 +6,8 @@ import { CountryService, LocalizationService, PagesService } from '../../shared/
 import { countryCodes, faqAnswer, faqNewbie, faqQuestion } from 'src/app/shared';
 
 @Component( {
-    templateUrl: 'faq.component.html'
+    templateUrl: 'faq.component.html',
+    styleUrls: ['./faq.component.scss']
 })
 
 export class FaqComponent {
@@ -38,7 +39,7 @@ export class FaqComponent {
                 this.isLoading = false;
                 this.isFailed = true;
             }
-        )
+        );
     }
 
     updateFAQTemplateKeysOnLanguageChange() {

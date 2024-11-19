@@ -1,7 +1,7 @@
 <div>
-  <div class="collapsible-group-title d-flex justify-content-between clickable" [class.expanded]="isExpanded" (click)="onToggle()">
+  <div class="collapsible-group-title d-flex justify-content-between gap10 clickable" [class.expanded]="isExpanded" (click)="onToggle()">
     <div class="details-label text-font-normal">{{ title | translate }}</div>
-    <span class="material-symbols-outlined" [ngClass]="isExpanded ? 'arrow-up' : 'arrow-down'">chevron_right</span>
+    <span class="material-symbols-outlined">{{isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}}</span>
   </div>
 
   <div class="collapsible-group-content animated fadeInLeft" [class.active]="isExpanded">
