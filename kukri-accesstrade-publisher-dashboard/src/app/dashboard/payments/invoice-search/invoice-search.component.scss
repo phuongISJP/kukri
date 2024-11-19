@@ -1,0 +1,22 @@
+.invoice-search-main {
+  min-width: 275px;
+  max-width: 100%;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e0e0e0;
+  padding: 6px 10px;
+  border-radius: 40px;
+  .invoice-advanced-search-input {
+    border: none;
+    width: 100%;
+  }
+  @media screen and (max-width: 767px) {
+    width: 100%;
+  }
+}
+
+#invoice-calendar .daterangepicker.ltr.auto-apply.show-ranges.show-calendar.openscenter {
+  top: 20px !important;
+  left: -350px !important;
+}
