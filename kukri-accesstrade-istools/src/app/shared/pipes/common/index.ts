@@ -9,3 +9,4 @@ export * from './key-value.pipe';
 export * from './sanitize-html.pipe';
 export * from './truncate.pipe';
 export * from './custom-date.pipe';
+export * from './currency-code-name.pipe';
