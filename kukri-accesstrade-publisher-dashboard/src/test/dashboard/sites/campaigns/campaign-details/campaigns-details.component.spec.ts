@@ -3,7 +3,16 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {
     CampaignsDetailsComponent
 } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaigns-details.component';
-import {Campaign, ItemGroup, ProductFeed, QuickLink, ShowCreative, SubId, SubIdGroup} from 'src/app/shared/models';
+import {
+    Campaign,
+    FindCampaignListRequest,
+    ItemGroup,
+    ProductFeed,
+    QuickLink,
+    ShowCreative,
+    SubId,
+    SubIdGroup
+} from 'src/app/shared/models';
 import {
     CampaignService,
     CountryService,
@@ -694,6 +703,7 @@ describe('CampaignsDetailsComponent Test', () => {
         // given
         spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.returnValue(Observable.throw(error));
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
+        const conditions = new FindCampaignListRequest( currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
 
         // when
         underTest.findSimilarCategoryCampaigns(campaignCategories);
@@ -703,8 +713,7 @@ describe('CampaignsDetailsComponent Test', () => {
         expect(underTest.similarCategoryValue).toEqual('11');
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isFailed).toBeTruthy();
-        expect(mockCampaignService.listUnaffiliatedCampaigns).toHaveBeenCalledWith(
-            currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
+        expect(mockCampaignService.listUnaffiliatedCampaigns).toHaveBeenCalledWith(conditions);
     });
 
     it('Method findSimilarCategoryCampaigns SHOULD set correct data WHEN given categories is not null and categories size is not zero and finding unaffiliated campaigns is success', () => {
@@ -717,6 +726,8 @@ describe('CampaignsDetailsComponent Test', () => {
         spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.returnValue(Observable.of(unAffiliatedCampaigns));
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
         spyOn(underTest, 'createSimilarCategoryCampaignsBy').and.stub();
+        const conditions = new FindCampaignListRequest(
+            currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
 
         // when
         underTest.findSimilarCategoryCampaigns(campaignCategories);
@@ -729,8 +740,7 @@ describe('CampaignsDetailsComponent Test', () => {
         expect(underTest.campaigns[0]).toEqual(unAffiliatedCampaign2);
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isFailed).toBeFalsy();
-        expect(mockCampaignService.listUnaffiliatedCampaigns).toHaveBeenCalledWith(
-            currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
+        expect(mockCampaignService.listUnaffiliatedCampaigns).toHaveBeenCalledWith(conditions);
         expect(underTest.createSimilarCategoryCampaignsBy).toHaveBeenCalledWith([unAffiliatedCampaign2]);
     });
 

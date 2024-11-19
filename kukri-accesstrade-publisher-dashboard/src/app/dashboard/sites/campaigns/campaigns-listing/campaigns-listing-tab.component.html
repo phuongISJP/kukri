@@ -1,4 +1,5 @@
 <div class="panel-campaign-tab">
+    <ngx-skeleton-loader *ngIf="isLoading" [theme]="{height: '50px', borderBottomLeftRadius: '10px', borderBottomRightRadius: '10px' }"></ngx-skeleton-loader>
     <div class="panel pd10 h60px remove-border-radius-top" *ngIf="!isLoading">
         <div *ngIf="countSelectedCampaign == '0'" class="pd5">{{campaignTabDescription| translate}}</div>
         <div *ngIf="countSelectedCampaign > 0">
@@ -20,113 +21,131 @@
 </div>
 <div *ngIf="hasMultipleCampaignGroup">
     <ng-container *ngFor="let campaignsGroup of recommendedCampaigns">
-        <div *ngIf="campaignsGroup.campaigns.length > 0" class="recommended-campaigns-tabs col-md-12 col-xs-12 mt10 control-label">
-            <h4 class="ml5 mb5">{{campaignsGroup.name | translate}}</h4>
-            <div>
-                <div class="horizontal-scroll d-flex flex-wrap" [class.lockScroll]="isSmartPhone() && isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
-                    <ng-container *ngFor="let campaign of campaignsGroup.campaigns; let first = first">
-                        <div class="col-md-2 col-xs-6 campaign-card" [style.width]="campaignBoxWidthForMobile">
-                            <div class="campaign-block bg-white">
-                                <ng-container *ngIf="(campaign.affiliationStatus == 'NEW') || (campaign.affiliationStatus == 'REJECTED'); then displayCheckbox; else hiddenCheckbox">
-                                </ng-container>
-                                <ng-template #displayCheckbox>
-                                    <div class="ui-checkbox ui-checkbox-success text-right">
-                                        <label>
-                                            <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign)">
-                                            <span></span>
-                                        </label>
-                                    </div>
-                                </ng-template>
-                                <ng-template #hiddenCheckbox>
-                                    <label><br></label>
-                                </ng-template>
-                                <div *ngIf="isForTutorial(campaignsGroup.name, first)" class="mt3 campaign-logo"
-                                     [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
-                                    <tutorial-tooltip *ngIf="!isSmartPhone() && isForTutorial(campaignsGroup.name, first)"
-                                            [switchStatus]="switchTutorial"
-                                            [step]="tutorialStep[tutorialStep.tapLogo]"
-                                            [message]="'Click the logo of a campaign'"
-                                            [direction]="'top'">
-                                    </tutorial-tooltip>
-                                    <tutorial-tooltip *ngIf="isSmartPhone() && isForTutorial(campaignsGroup.name, first)"
-                                            [switchStatus]="switchTutorial"
-                                            [step]="tutorialStep[tutorialStep.tapLogo]"
-                                            [message]="'Tap the logo of a campaign'"
-                                            [direction]="'right'"
-                                            additionalClass="right-custom-size">
-                                    </tutorial-tooltip>
-                                    <div class="visible-xs"
-                                         (click)="goToStep(tutorialStep[tutorialStep.tapApply])">
-                                         <a href="javascript:;"
-                                            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
-                                            queryParamsHandling="preserve"
-                                            target="_blank">
-                                            <img src="{{campaign.imageUrl || noImagePath}}">
-                                        </a>
-                                    </div>
-                                    <div class="hidden-xs"
-                                         (click)="goToStep(tutorialStep[tutorialStep.tapApply])">
-                                        <a href="javascript:;"
-                                           [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
-                                           queryParamsHandling="preserve"
-                                           target="_blank">
-                                            <img src="{{campaign.imageUrl || noImagePath}}">
-                                        </a>
-                                    </div>
+        <div *ngIf="campaignsGroup.campaigns.length > 0"
+             class="recommended-campaigns-tabs col-md-12 col-xs-12 mt10 control-label">
+            <h4 class="ml5 mb5">{{ campaignsGroup.name | translate }}</h4>
+            <div class="horizontal-scroll d-flex flex-wrap"
+                 [class.lockScroll]="isSmartPhone() && isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
+                <ng-container
+                        *ngFor="let campaign of campaignsGroup.campaigns; let first = first">
+                    <div class="col-md-2 col-xs-6 campaign-card"
+                         [style.width]="campaignBoxWidthForMobile">
+                        <div class="campaign-block bg-white">
+                            <ng-container
+                                    *ngIf="(campaign.affiliationStatus == 'NEW') || (campaign.affiliationStatus == 'REJECTED'); then displayCheckbox; else hiddenCheckbox">
+                            </ng-container>
+                            <ng-template #displayCheckbox>
+                                <div class="ui-checkbox ui-checkbox-success text-right">
+                                    <label>
+                                        <input type="checkbox"
+                                               [(ngModel)]="selectedCampaigns[campaign.id]"
+                                               (click)="countSelectedCheckBox(campaign)">
+                                        <span></span>
+                                    </label>
                                 </div>
-                                <div *ngIf="!isForTutorial(campaignsGroup.name, first)" class="mt3 campaign-logo">
-                                    <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
-                                    <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
-                                </div>
-                                <div class="text-left p0-xs category-name campaign-category-name ellipsis">{{campaign.categories | itemNames}}</div>
-                                <div class="visible-xs">
-                                    <a class="campaign-name-color" href="javascript:;"
+                            </ng-template>
+                            <ng-template #hiddenCheckbox>
+                                <label><br></label>
+                            </ng-template>
+                            <div *ngIf="isForTutorial(campaignsGroup.name, first)"
+                                 class="mt3 campaign-logo"
+                                 [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
+                                <tutorial-tooltip
+                                        *ngIf="!isSmartPhone() && isForTutorial(campaignsGroup.name, first)"
+                                        [switchStatus]="switchTutorial"
+                                        [step]="tutorialStep[tutorialStep.tapLogo]"
+                                        [message]="'Click the logo of a campaign'"
+                                        [direction]="'top'">
+                                </tutorial-tooltip>
+                                <tutorial-tooltip
+                                        *ngIf="isSmartPhone() && isForTutorial(campaignsGroup.name, first)"
+                                        [switchStatus]="switchTutorial"
+                                        [step]="tutorialStep[tutorialStep.tapLogo]"
+                                        [message]="'Tap the logo of a campaign'"
+                                        [direction]="'right'"
+                                        additionalClass="right-custom-size">
+                                </tutorial-tooltip>
+                                <div class="visible-xs"
+                                     (click)="goToStep(tutorialStep[tutorialStep.tapApply])">
+                                    <a href="javascript:;"
                                        [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
-                                       queryParamsHandling="preserve">
-                                        <div class="text-left p0-xs campaign-name">
-                                            <div *ngIf="campaign.isLatest"
-                                                 class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
-                                            </div>
-                                            {{ campaign.name }}
-                                        </div>
+                                       queryParamsHandling="preserve"
+                                       target="_blank">
+                                        <img src="{{campaign.imageUrl || noImagePath}}">
                                     </a>
                                 </div>
-                                <div class="hidden-xs">
-                                    <a class="campaign-name-color" href="javascript:;"
+                                <div class="hidden-xs"
+                                     (click)="goToStep(tutorialStep[tutorialStep.tapApply])">
+                                    <a href="javascript:;"
                                        [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
-                                       queryParamsHandling="preserve" target="_blank">
-                                        <div class="text-left p0-xs campaign-name">
-                                            <div *ngIf="campaign.isLatest"
-                                                 class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
-                                            </div>
-                                            {{ campaign.name }}
-                                        </div>
+                                       queryParamsHandling="preserve"
+                                       target="_blank">
+                                        <img src="{{campaign.imageUrl || noImagePath}}">
                                     </a>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xs-12 visible-xs text-left field-name">{{"Reward" | translate}}:</div>
-                                    <div class="col-xs-12 visible-xs text-left reward-value ellipsis">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
-                                    <div class="hidden-xs reward-info">
-                                        <div class="text-left field-name">{{"Reward" | translate}}:</div>
-                                        <div class="text-right reward-value ellipsis">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
-                                    </div>
-                                </div>
-                                <div *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated">
-                                    <button class="btn btn-default apply-btn my2 w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
-                                </div>
-                                <div *ngIf="campaign.affiliationStatus == affiliationStatus.applying">
-                                    <div class="row padding-top-13px">
-                                        <div class="text-left field-name">{{"Applied On" | translate}}:</div>
-                                        <div class="text-right field-name">{{campaign.appliedDate | customDate: datePipeDateFormat}}</div>
-                                    </div>
-                                </div>
-                                <div *ngIf="campaign.affiliationStatus == affiliationStatus.approved" class="text-center affiliated-link padding-top-13px">
-                                    <a href="javascript:;" (click)="getAffiliationLinks(campaign.id, campaign.name)">{{"Get Affiliate Link" | translate}}</a>
                                 </div>
                             </div>
+                            <div *ngIf="!isForTutorial(campaignsGroup.name, first)"
+                                 class="mt3 campaign-logo">
+                                <div class="visible-xs"><a href="javascript:;"
+                                                           [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                                                           queryParamsHandling="preserve">
+                                    <img src="{{campaign.imageUrl || noImagePath}}"> </a>
+                                </div>
+                                <div class="hidden-xs"><a href="javascript:;"
+                                                          [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                                                          queryParamsHandling="preserve"
+                                                          target="_blank"> <img
+                                        src="{{campaign.imageUrl || noImagePath}}"> </a>
+                                </div>
+                            </div>
+                            <div class="text-left p0-xs category-name campaign-category-name ellipsis">{{ campaign.categories | itemNames }}</div>
+                            <div class="visible-xs">
+                                <a class="campaign-name-color" href="javascript:;"
+                                   [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                                   queryParamsHandling="preserve">
+                                    <div class="text-left p0-xs campaign-name">
+                                        <div *ngIf="campaign.isLatest" class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}</div>
+                                        {{ campaign.name }}
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="hidden-xs">
+                                <a class="campaign-name-color" href="javascript:;"
+                                   [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                                   queryParamsHandling="preserve" target="_blank">
+                                    <div class="text-left p0-xs campaign-name">
+                                        <div *ngIf="campaign.isLatest" class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}</div>
+                                        {{ campaign.name }}
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 visible-xs text-left field-name">{{ "Reward" | translate }}:</div>
+                                <div class="col-xs-12 visible-xs text-left reward-value ellipsis">{{ campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
+                                <div class="hidden-xs reward-info">
+                                    <div class="text-left field-name">{{ "Reward" | translate }}:</div>
+                                    <div class="text-right reward-value ellipsis">{{ campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
+                                </div>
+                            </div>
+                            <div *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated">
+                                <button class="btn btn-default apply-btn my2 w100" type="button"
+                                        (click)="confirmApplication(campaign.id)">{{ "Apply Now" | translate }}
+                                </button>
+                            </div>
+                            <div *ngIf="campaign.affiliationStatus == affiliationStatus.applying">
+                                <div class="row padding-top-13px">
+                                    <div class="text-left field-name">{{ "Applied On" | translate }}:</div>
+                                    <div class="text-right field-name">{{ campaign.appliedDate | customDate: datePipeDateFormat }}</div>
+                                </div>
+                            </div>
+                            <div *ngIf="campaign.affiliationStatus == affiliationStatus.approved"
+                                 class="text-center affiliated-link padding-top-13px">
+                                <a href="javascript:;"
+                                   (click)="getAffiliationLinks(campaign.id, campaign.name)">{{ "Get Affiliate Link" | translate }}</a>
+                            </div>
                         </div>
-                    </ng-container>
-                </div>
+                    </div>
+                </ng-container>
             </div>
         </div>
     </ng-container>
@@ -176,9 +195,7 @@
                            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
                            queryParamsHandling="preserve">
                             <div class="text-left p0-xs campaign-name">
-                                <div *ngIf="campaign.isLatest"
-                                     class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
-                                </div>
+                                <div *ngIf="campaign.isLatest" class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}</div>
                                 {{ campaign.name }}
                             </div>
                         </a>
@@ -188,9 +205,7 @@
                            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
                            queryParamsHandling="preserve" target="_blank">
                             <div class="text-left p0-xs campaign-name">
-                                <div *ngIf="campaign.isLatest"
-                                     class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
-                                </div>
+                                <div *ngIf="campaign.isLatest" class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}</div>
                                 {{ campaign.name }}
                             </div>
                         </a>
@@ -229,19 +244,19 @@
 </div>
 <div class="row">
     <div class="col-xs-12">
-        <loader [isLoaderVisible]="isLoading" [relativePosition]="isFetchingMoreCampaigns" ></loader>
+        <loader [isLoaderVisible]="isLoadingMore" [relativePosition]="isFetchingMoreCampaigns" ></loader>
     </div>
 </div>
-<div *ngIf="!isCampaignStillAvailable() && startIndex > loadMoreCampaignCount" class="pd15">
+<div *ngIf="!isCampaignStillAvailable() && !isLoadingMore && !isLoading && getCurrentTab() !== recommendTab && conditions.startIndex > 1" class="pd15">
     {{"No more campaign to load!" | translate}}
 </div>
-<div *ngIf="isCampaignNotExist" class="col-md-12 mt10">
+<div *ngIf="isCampaignNotExist && !isLoading" class="col-md-12 mt10">
     <div class="panel pd10 mh-100px">
         {{ "No campaigns found at the moment." | translate }}
     </div>
 </div>
 <div *ngIf="deviceInfo.isMobile" class="mh-100px"></div>
-<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup" [promiseLoading]="promiseLoadingButton"></at-popup>
+<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup" [showLoadingIcon]="isApplyCampaignLoading"></at-popup>
 <at-affiliation-link-urls [quickLink]="quickLink" [textLinks]="textLinks" [campaignId]="campaignId" [campaignName]="campaignName" [isVisibleAffiliationLinkUrls]="isVisibleAffiliationLinkUrls" (closeAffiliationLikUrls)="closeAffiliationLikUrls()"></at-affiliation-link-urls>
 <tutorial-overlay id="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]"></tutorial-overlay>
 <tutorial-overlay id="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]"></tutorial-overlay>

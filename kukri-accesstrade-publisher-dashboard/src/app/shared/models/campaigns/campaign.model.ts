@@ -1,5 +1,4 @@
-import { Item } from '../common/item.model';
-import { ItemGroup } from '../common/item-group.model';
+import { Item, ItemGroup } from '../common';
 import { Reward } from './reward.model';
 import { CategoryReward } from './category-reward.model';
 import { HighestRewardSummaries } from './highest-reward-summaries.model';
@@ -28,7 +27,7 @@ export class Campaign {
     productFeedAvailable: boolean;
     imageCreativeGroupAvailable: boolean;
     textLinksAvailable: boolean;
-    isSelected: boolean = false;
+    isSelected = false;
     currency: string;
     quickLinkAvailable: boolean;
     isRewardsByCategoriesVisible: boolean;
@@ -55,5 +54,72 @@ export class Campaign {
     constructor( id: number, name: string ) {
         this.id = id;
         this.name = name;
+    }
+}
+
+export class ApplyCampaignRequest {
+    constructor(
+        public siteId: number,
+        public campaignIds: number[]
+    ) {
+    }
+}
+
+export class CountCampaignSummariesRequest {
+    constructor(
+        public siteId: number,
+        public keyword: string,
+        public selectedCategories: string,
+        public selectedCampaignTypes: string,
+        public selectedCampaignApplications: string,
+        public selectedCountries: string
+    ) {
+    }
+}
+
+export class FindCampaignListRequest {
+    constructor(
+        public siteId: number,
+        public keyword: string,
+        public selectedCategories: string,
+        public selectedCampaignTypes: string,
+        public selectedCampaignApplications: string,
+        public selectedCountries: string,
+        public startIndex?: number,
+        public size?: number
+    ) {
+    }
+}
+
+export class CampaignListPayload {
+    constructor(
+        public conditions: FindCampaignListRequest,
+        public isLoadingMore?: boolean,
+    ) {
+    }
+};
+
+export class SelectedCampaign {
+    constructor(
+        public id: number,
+        public name: string,
+        public tab: string,
+        public isAffiliated: boolean = false,
+        public isCjAffiliateCampaign: boolean = false,
+        public landingUrl: string = '',
+        public imageUrl: string = '',
+        public anchorText: string = '',
+        public selectedOriginalCreative: Item = null,
+        public isQuickLink: boolean = false
+    ) {
+    }
+}
+
+export class RecommendedCampaigns {
+    constructor(
+        public featuredCampaigns: Campaign[],
+        public topCampaigns: Campaign[],
+        public fastestGrowingCampaigns: Campaign[]
+    ) {
     }
 }

@@ -154,6 +154,16 @@ export enum accountTypes {
     INFLUENCER
 }
 
+export const accountTypeNames = {
+    individual: 'INDIVIDUAL',
+    localCompany: 'LOCAL_COMPANY',
+    overseasCompany: 'OVERSEAS_COMPANY',
+    overseasCompanyCod: 'OVERSEAS_COMPANY_COD',
+    companyVat: 'COMPANY_VAT',
+    overseasIndividual: 'OVERSEAS_INDIVIDUAL',
+    influencer: 'INFLUENCER'
+}
+
 export module CertificateApprovalStatus {
     export const approved: string = 'APPROVED';
     export const checking: string = 'CHECKING';

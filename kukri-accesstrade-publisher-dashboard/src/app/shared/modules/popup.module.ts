@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PopupComponent } from '../components';
-import { TranslateModule } from "@ngx-translate/core";
-import { TutorialOverlayModule } from "./tutorial-overlay.module";
-import { TutorialTooltipModule } from "./tutorial-tooltip.module";
-import { Angular2PromiseButtonModule } from 'angular2-promise-buttons';
+import { TranslateModule } from '@ngx-translate/core';
+import { TutorialOverlayModule } from './tutorial-overlay.module';
+import { TutorialTooltipModule } from './tutorial-tooltip.module';
+import { DirectivesModule } from './directives.module';
 
 @NgModule( {
     imports: [
@@ -12,7 +12,7 @@ import { Angular2PromiseButtonModule } from 'angular2-promise-buttons';
         TranslateModule.forRoot(),
         TutorialOverlayModule,
         TutorialTooltipModule,
-        Angular2PromiseButtonModule.forRoot()
+        DirectivesModule
     ],
     declarations: [PopupComponent],
     exports: [PopupComponent],
