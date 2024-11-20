@@ -741,27 +741,29 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country do not has approved and pending for merchant payment', () => {
+    it('Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country do not has approved and pending for merchant payment', () => {
         // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions = new ConversionReportConditions('', '');
+        underTest.isMerchantPaymentApproved = false;
+        underTest.isPendingAndApprovedForMerchantPayment = false;
         const result = false;
         const conversionStatuses = [
-            new ItemGroup(conversionStatus.all, conversionStatus.all),
-            new ItemGroup(conversionStatus.approved, conversionStatus.approved),
-            new ItemGroup(conversionStatus.pending, conversionStatus.pending),
-            new ItemGroup(conversionStatus.rejected, conversionStatus.rejected),
+            new ItemGroup(conversionStatus.all),
+            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.pending),
+            new ItemGroup(conversionStatus.rejected),
         ];
-        spyOn( mockCountryService, 'isPendingFormerchantPayment' ).and.returnValue( of(result) );
-        spyOn( mockCountryService, 'isMerchantPaymentApprovedEnable' ).and.returnValue( of(result) );
+        spyOn(mockCountryService, 'isPendingFormerchantPayment').and.returnValue(of(false));
+        spyOn(mockCountryService, 'isMerchantPaymentApprovedEnable').and.returnValue(of(false));
 
         // when
         underTest.initConversionStatus();
 
         // then
-        expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
-        expect( mockCountryService.isPendingFormerchantPayment ).toHaveBeenCalled();
-        expect( mockCountryService.isMerchantPaymentApprovedEnable ).toHaveBeenCalled();
-        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+        expect(underTest.isPendingAndApprovedForMerchantPayment).toBe(result);
+        expect(mockCountryService.isPendingFormerchantPayment).toHaveBeenCalled();
+        expect(mockCountryService.isMerchantPaymentApprovedEnable).toHaveBeenCalled();
+        expect(underTest.conversionStatuses).toEqual(conversionStatuses);
     });
 
     it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set conversion status selector value WHEN conversion date is selected and publisher country has approved and pending for merchant payment', () => {
@@ -783,39 +785,55 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it( 'Method changeConversionStatusSelectorForConfirmationDate SHOULD set conversion status selector value WHEN confirmation date is selected and publisher country has approved and pending for merchant payment', () => {
-        // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
+    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set all conversion statuses WHEN both conditions are true', () => {
+        // given
         underTest.isPendingAndApprovedForMerchantPayment = true;
-        const conversionStatuses = [
+        underTest.isMerchantPaymentApproved = true;
+
+        // when
+        underTest.changeConversionStatusSelectorForConfirmationDate();
+
+        // then
+        expect(underTest.conversionStatuses).toEqual([
             new ItemGroup(conversionStatus.all, conversionStatus.all),
             new ItemGroup(conversionStatus.approved, conversionStatus.approved),
             new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
-            new ItemGroup(conversionStatus.rejected, conversionStatus.rejected)
-        ];
-
-        // when
-        underTest.changeConversionStatusSelectorForConfirmationDate();
-
-        // then
-        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+            new ItemGroup(conversionStatus.merchantPaymentApproved),
+            new ItemGroup(conversionStatus.rejected)
+        ]);
     });
 
-    it( 'Method changeConversionStatusSelectorForConfirmationDate SHOULD set conversion status selector value WHEN conversion date is selected and publisher country do not has approved and pending for merchant payment', () => {
-        // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
+    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set limited conversion statuses WHEN both conditions are false', () => {
+        // given
         underTest.isPendingAndApprovedForMerchantPayment = false;
-        const conversionStatuses = [
-            new ItemGroup(conversionStatus.all, conversionStatus.all),
-            new ItemGroup(conversionStatus.approved, conversionStatus.approved),
-            new ItemGroup(conversionStatus.rejected, conversionStatus.rejected)
-        ];
+        underTest.isMerchantPaymentApproved = false;
 
         // when
         underTest.changeConversionStatusSelectorForConfirmationDate();
 
         // then
-        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+        expect(underTest.conversionStatuses).toEqual([
+            new ItemGroup(conversionStatus.all, conversionStatus.all),
+            new ItemGroup(conversionStatus.approved, conversionStatus.approved),
+            new ItemGroup(conversionStatus.rejected)
+        ]);
+    });
+
+    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set conversion statuses WHEN one condition is true and the other is false', () => {
+        // given
+        underTest.isPendingAndApprovedForMerchantPayment = true;
+        underTest.isMerchantPaymentApproved = false;
+
+        // when
+        underTest.changeConversionStatusSelectorForConfirmationDate();
+
+        // then
+        expect(underTest.conversionStatuses).toEqual([
+            new ItemGroup(conversionStatus.all, conversionStatus.all),
+            new ItemGroup(conversionStatus.approved, conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
+            new ItemGroup(conversionStatus.rejected)
+        ]);
     });
 
     it( 'Method changeConversionStatusSelectorForPaidDate SHOULD set conversion status selector value WHEN paid date is selected', () => {

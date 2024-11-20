@@ -89,13 +89,17 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
         conversionReport.status, campaignId, conversionReport.confirmationTime,
         conversionReport.conversionTime, this.zoneId )
         .subscribe( ( conversionProducts: ConversionProduct[] ) => {
-          this.dialog.open( ConversionDetailsComponent, {
+          this.dialog.open(ConversionDetailsComponent, {
             data: {
               campaignName,
               transactionId: conversionReport.verificationId,
               conversionProducts
-            }
-          } );
+            },
+            width: '930px',
+            height: '80%',
+            disableClose: false,
+            panelClass: 'flexible-screen-dialog'
+          });
           this.isLoadingPopup = false;
         }, error => {
           this.isLoadingPopup = false;

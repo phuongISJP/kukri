@@ -341,25 +341,26 @@ describe( 'PropertyListComponent Test', () => {
         } );
     } );
 
-    it( 'Method openCreateNewDialog SHOULD configure dialog correctly WHEN screen width is desktop', () => {
+    it('Method openCreateNewDialog SHOULD configure dialog correctly WHEN screen width is desktop', () => {
         // given
-        spyOnProperty( window, 'innerWidth' ).and.returnValue( 1024 );
-        spyOn( mockDialog, 'open' ).and.returnValue( {
-            afterClosed: () => Observable.of( null )
-        } );
+        spyOnProperty(window, 'innerWidth').and.returnValue(1024);
+        spyOn(mockDialog, 'open').and.returnValue({
+            afterClosed: () => Observable.of(null)
+        });
 
         // when
         underTest.openCreateNewDialog();
 
         // then
-        expect( mockDialog.open ).toHaveBeenCalledWith( SavePropertyDialogComponent, {
+        expect(mockDialog.open).toHaveBeenCalledWith(SavePropertyDialogComponent, {
             width: '60%',
             height: 'auto',
             maxWidth: '60%',
             maxHeight: 'auto',
+            disableClose: true,
             panelClass: 'desktop-dialog-container',
-        } );
-    } );
+        });
+    });
 
     it( 'Method pageSizeChange SHOULD update pageSize and split sites into pages correctly', () => {
         // given
