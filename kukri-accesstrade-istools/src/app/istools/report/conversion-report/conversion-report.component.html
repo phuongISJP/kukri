@@ -55,7 +55,7 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Conversion ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="conversionIds" class="form-control resize-v overflow-auto" placeholder="Conversion ID" [(ngModel)]="conditions.conversionIds" multilineNumberValidator #conversionIds="ngModel"></textarea>
+                            <textarea name="conversionIds" class="form-control resize-v overflow-auto" placeholder="Conversion ID" [(ngModel)]="conditions.conversionIds" multilineNumberValidator noSpace #conversionIds="ngModel"></textarea>
                             <div *ngIf="conversionIds.invalid && (conversionIds.dirty || conversionIds.touched)" class="alert alert-danger">
                               <div *ngIf="conversionIds.errors.numericalInvalid">
                                 Not valid numbers.
