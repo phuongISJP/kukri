@@ -4,7 +4,8 @@ import { CompanyDetails, CountryService, PagesService } from '../../shared';
 import { Address } from '../../shared/models/about-us/address-details.model';
 
 @Component( {
-    templateUrl: 'about-us.component.html'
+    templateUrl: 'about-us.component.html',
+    styleUrls: ['about-us.component.scss']
 } )
 
 export class AboutUsComponent implements OnInit {
