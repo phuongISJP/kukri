@@ -80,8 +80,6 @@ describe( "RewardDetailComponent", () => {
 
     it( 'Method loadRewardDetail SHOULD set correct reward detail WHEN not occurred error', () => {
         // given
-        const zonedId: string = 'Asia/Kuala_Lumpur';
-        underTest.zoneId = zonedId;
         const param = 'param';
         const siteId = '2';
 
@@ -100,14 +98,12 @@ describe( "RewardDetailComponent", () => {
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( underTest.getParameter ).toHaveBeenCalled();
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockReportService.getRewardDetail ).toHaveBeenCalledWith( param, param, param, siteId, zonedId );
+        expect( mockReportService.getRewardDetail ).toHaveBeenCalledWith( param, param, param, siteId );
         expect( underTest.navigatePageNotFound ).toHaveBeenCalled();
     } );
 
     it( 'Method loadRewardDetail SHOULD call navigatePageNotFound WHEN occurred error', () => {
         // given
-        const zonedId: string = 'Asia/Kuala_Lumpur';
-        underTest.zoneId = zonedId;
         const param = 'param';
         const siteId = '2';
         const expectedRewardDetail = new ConversionReport();
@@ -127,7 +123,7 @@ describe( "RewardDetailComponent", () => {
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( underTest.getParameter ).toHaveBeenCalled();
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockReportService.getRewardDetail ).toHaveBeenCalledWith( param, param, param, siteId, zonedId );
+        expect( mockReportService.getRewardDetail ).toHaveBeenCalledWith( param, param, param, siteId );
     } );
 
 } );

@@ -44,7 +44,7 @@ class MockLocalizationService {
 
 class MockCountryService {
     isPendingFormerchantPayment() { }
-
+    isMerchantPaymentApprovedEnable() { }
     loadZoneId() { }
 }
 

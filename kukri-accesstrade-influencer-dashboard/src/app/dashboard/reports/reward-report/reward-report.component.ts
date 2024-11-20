@@ -75,7 +75,7 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
 
     loadRewardData() {
         const conditions = new ConversionReportConditions( this.currentTime, this.getNextTime(), this.siteId ? this.siteId : '0', this.limit, this.rewardReports.length );
-        this.reportService.getConversionGroupedByTransactionReport( conditions, this.zoneId ).subscribe(
+        this.reportService.getConversionGroupedByTransactionReport( conditions ).subscribe(
             ( rewardReports: RewardReport[] ) => {
                 this.rewardReports = this.rewardReports.concat( rewardReports );
                 this.hideLoader();

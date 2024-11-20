@@ -25,6 +25,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   @Input() customerType: string;
   @Input() campaignId: number;
   isLoading: boolean;
+  isLoadingPopup: boolean;
   isFailed: boolean;
   zoneId: string;
   currentPage: number;
@@ -81,24 +82,24 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
       });
   }
 
-  showConversionDetails(campaignName: string, conversionReport: ConversionReport,
-                        campaignId: number) {
-    this.reportService.getConversionProducts(conversionReport.verificationId,
+  showConversionDetails( campaignName: string, conversionReport: ConversionReport,
+                         campaignId: number ) {
+    this.isLoadingPopup = true;
+    this.reportService.getConversionProducts( conversionReport.verificationId,
         conversionReport.status, campaignId, conversionReport.confirmationTime,
-        conversionReport.conversionTime, this.zoneId)
-      .subscribe((conversionProducts: ConversionProduct[]) => {
-        this.dialog.open(ConversionDetailsComponent, {
-          data: {
-            campaignName,
-            transactionId: conversionReport.verificationId,
-            conversionProducts
-          },
-          width: '930px',
-          height: '80%',
-          disableClose: false,
-          panelClass: 'flexible-screen-dialog'
-        });
-      });
+        conversionReport.conversionTime, this.zoneId )
+        .subscribe( ( conversionProducts: ConversionProduct[] ) => {
+          this.dialog.open( ConversionDetailsComponent, {
+            data: {
+              campaignName,
+              transactionId: conversionReport.verificationId,
+              conversionProducts
+            }
+          } );
+          this.isLoadingPopup = false;
+        }, error => {
+          this.isLoadingPopup = false;
+        } );
   }
 
   pageChanged($event: number) {

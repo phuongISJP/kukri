@@ -125,6 +125,7 @@ class MockCountryService {
     getPublisherCountryCode() : Observable<string> {
         return Observable.of( "" );
     }
+    isMerchantPaymentApprovedEnable(){}
 }
 
 class MockSiteService {
@@ -694,13 +695,15 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.conditions = new ConversionReportConditions( '', '' );
         const result = true;
         const conversionStatuses = [
-            new ItemGroup(conversionStatus.all, conversionStatus.all),
-            new ItemGroup(conversionStatus.approved, conversionStatus.approved),
-            new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
-            new ItemGroup(conversionStatus.pending, conversionStatus.pending),
-            new ItemGroup(conversionStatus.rejected, conversionStatus.rejected),
+            new ItemGroup(conversionStatus.all),
+            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
+            new ItemGroup(conversionStatus.merchantPaymentApproved),
+            new ItemGroup(conversionStatus.pending),
+            new ItemGroup(conversionStatus.rejected)
         ];
         spyOn( mockCountryService, 'isPendingFormerchantPayment' ).and.returnValue( of(result) );
+        spyOn( mockCountryService, 'isMerchantPaymentApprovedEnable' ).and.returnValue( of(result) );
 
         // when
         underTest.initConversionStatus();
@@ -708,6 +711,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
         expect( mockCountryService.isPendingFormerchantPayment ).toHaveBeenCalled();
+        expect( mockCountryService.isMerchantPaymentApprovedEnable ).toHaveBeenCalled();
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
@@ -717,13 +721,15 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
         const result = true;
         const conversionStatuses = [
-            new ItemGroup(conversionStatus.all, conversionStatus.all),
-            new ItemGroup(conversionStatus.approved, conversionStatus.approved),
-            new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
-            new ItemGroup(conversionStatus.pending, conversionStatus.pending),
-            new ItemGroup(conversionStatus.rejected, conversionStatus.rejected),
+            new ItemGroup(conversionStatus.all),
+            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
+            new ItemGroup(conversionStatus.merchantPaymentApproved),
+            new ItemGroup(conversionStatus.pending),
+            new ItemGroup(conversionStatus.rejected)
         ];
         spyOn( mockCountryService, 'isPendingFormerchantPayment' ).and.returnValue( of(result) );
+        spyOn( mockCountryService, 'isMerchantPaymentApprovedEnable' ).and.returnValue( of(result) );
 
         // when
         underTest.initConversionStatus();
@@ -731,6 +737,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
         expect( mockCountryService.isPendingFormerchantPayment ).toHaveBeenCalled();
+        expect( mockCountryService.isMerchantPaymentApprovedEnable ).toHaveBeenCalled();
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
@@ -745,6 +752,7 @@ describe( 'Test ConversionReportComponent: ', () => {
             new ItemGroup(conversionStatus.rejected, conversionStatus.rejected),
         ];
         spyOn( mockCountryService, 'isPendingFormerchantPayment' ).and.returnValue( of(result) );
+        spyOn( mockCountryService, 'isMerchantPaymentApprovedEnable' ).and.returnValue( of(result) );
 
         // when
         underTest.initConversionStatus();
@@ -752,6 +760,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
         expect( mockCountryService.isPendingFormerchantPayment ).toHaveBeenCalled();
+        expect( mockCountryService.isMerchantPaymentApprovedEnable ).toHaveBeenCalled();
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 

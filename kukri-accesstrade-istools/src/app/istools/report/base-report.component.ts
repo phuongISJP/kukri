@@ -43,7 +43,8 @@ import {
     sitePlaceHolder,
     SiteService,
     staffAccountSettingPage,
-    tablePageSizes
+    tablePageSizes,
+    MerchantPaymentApprovedEnableConfiguration
 } from '../../shared';
 import { Response } from '@angular/http';
 import { env } from '../../../environments/environment';
@@ -103,6 +104,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     isPublisherTypeSelectionEnabled: boolean;
     globalCountryCode: string;
     countriesHasPendingForMerchantPayment: any[];
+    merchantPaymentApprovedEnableConfiguration :any[];
     campaignLoading: boolean = false;
     siteLoading: boolean = false;
     publisherNameLoading: boolean = false;
@@ -404,6 +406,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
             error => {
                 this.resetReportData();
                 this.processError( error );
+                this.isFailed = true;
             });
     }
 
@@ -584,6 +587,12 @@ export class BaseReportComponent<M, C extends ReportConditions> {
             if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment)
                 return true;
         }) ? statuses.push(conversionStatus.pendingForMerchantPayment) : statuses;
+
+        this.merchantPaymentApprovedEnableConfiguration.some( item => {
+            if ( item.countryCode == this.selectedCountryCode && item.isMerchantPaymentApprovedEnabled )
+                return true;
+        }) ? statuses.push( conversionStatus.merchantPaymentApproved ) : statuses;
+
         this.conversionStatuses = this.checkboxService.initCheckboxes(statuses);
     }
 
@@ -594,9 +603,14 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     }
 
     initConversionStatuses() {
-        this.countryService.getPendingForMerchantPayment().subscribe((response: PendingForMerchantPaymentConfiguration[]) => {
-            this.countriesHasPendingForMerchantPayment = response;
-            this.setConversionStatuses();
-        });
+        forkJoin(
+                [ this.countryService.getPendingForMerchantPayment(),
+                  this.countryService.getMerchantPaymentApprovedEnableConfiguration()] ).subscribe(
+                ( data: any[] ) => {
+                    this.countriesHasPendingForMerchantPayment = data[0];
+                    this.merchantPaymentApprovedEnableConfiguration = data[1];
+                    this.setConversionStatuses();
+                });
+
     }
 }

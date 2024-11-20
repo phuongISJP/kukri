@@ -59,6 +59,7 @@ ul li a:hover {
 .campaign-card {
     padding: 5px;
     position: relative;
+    min-width: 165px;
 }
 
 .campaign-card .layout-upper-relative {

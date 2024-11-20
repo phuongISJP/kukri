@@ -672,6 +672,7 @@
   "All Status": "所有狀態",
   "Showing {} to {} of {} entries": "共{{allItemsCount}}項　顯示第{{showFrom}}至{{showTo}}項結果",
   "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "已確認 / 等待廣告商發款",
+  "MERCHANT'S PAYMENT APPROVED":"商戶款項已批准",
 
    "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "素材報表",

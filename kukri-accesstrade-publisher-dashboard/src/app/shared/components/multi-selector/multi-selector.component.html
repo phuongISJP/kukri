@@ -1,10 +1,10 @@
 <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown" multiple="multiple" tabindex="0"
      aria-invalid="false">
-    <input type="text" autocomplete="off" spellcheck="false" class="ui-select-search form-control"
+    <input type="text" autocomplete="off" spellcheck="false" class="ui-select-search form-control" id="ui-select-search-input"
            data-toggle="dropdown" tabindex="0" readonly placeholder="{{placeHolder}}">
-    <span class="ui-select-match">
+    <span id="selected-items" class="ui-select-match">
       <span *ngFor="let selectedItem of selectedItemGroup">
-        <span style="margin-right: 3px;" class="ellipsis ui-select-match-item btn btn-default btn-xs w160-px"
+        <span style="margin: 2px; " class="ellipsis ui-select-match-item btn btn-default btn-xs"
               tabindex="-1" type="button" role="button">
           <span class="close ui-select-match-close" role="button" tabindex="0" (click)="remove(selectedItem)">
               <svg xmlns="http://www.w3.org/2000/svg" height="16" viewBox="0 -960 960 960" width="16" fill="#fff"><path

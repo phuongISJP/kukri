@@ -27,7 +27,7 @@
 </div>
 <div *ngIf="!hasMultipleCampaignGroup">
     <div class="campaigns-tabs mt10 control-label">
-        <div *ngFor="let campaign of campaigns; let first = first">
+        <ng-container *ngFor="let campaign of campaigns; let first = first">
             <div class="col-md-2 col-xs-6 campaign-card">
                 <div class="campaign-block bg-white">
                     <div *ngIf="(selectedTabName == 'Available') || (selectedTabName == 'Rejected')" class="ui-checkbox ui-checkbox-success text-right">
@@ -118,7 +118,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </ng-container>
     </div>
 </div>
 <div class="row">

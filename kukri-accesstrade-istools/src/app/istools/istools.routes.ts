@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import {IstoolsComponent} from '.';
+import { IstoolsComponent } from '.';
 import { TopRoutes } from './top/top.routes';
 import { ReportRoutes } from './report/report.routes';
 import { OnboardingEmailRoutes } from './onboarding-email/onboarding-email.routes';
@@ -13,8 +13,8 @@ import { ProductFeedRoutes } from './product-feed/product-feed.routes';
 import { CampaignClosureRoutes } from './campaign-closure/campaign-closure.routes';
 import { CampaignBudgetRoutes } from './campaign-budget';
 import { FeaturedCampaignRoutes } from './featured-campaign';
-import {BonusRouters} from './bonus/bonus.routes';
-import {PartnerSiteRoutes} from './partner-site/partner-site.routes';
+import { BonusRouters } from './bonus/bonus.routes';
+import { PartnerSiteRoutes } from './partner-site/partner-site.routes';
 
 export const IsToolsRoute: Routes = [
     {
@@ -34,7 +34,7 @@ export const IsToolsRoute: Routes = [
             ...CampaignBudgetRoutes,
             ...FeaturedCampaignRoutes,
             ...BonusRouters,
-            ...PartnerSiteRoutes
+            ...PartnerSiteRoutes,
         ]
     }
 ];
