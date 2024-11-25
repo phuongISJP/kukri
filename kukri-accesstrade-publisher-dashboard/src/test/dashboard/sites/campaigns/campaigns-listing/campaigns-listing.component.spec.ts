@@ -19,6 +19,7 @@ import { Store } from '@ngrx/store';
 import {
     countCampaignSummaries
 } from '../../../../../app/store/actions/campaigns.actions';
+import { ChangeDetectorRef } from '@angular/core';
 
 class MockPublisherAccountService {
 }
@@ -59,6 +60,10 @@ class MockStore {
     }
 }
 
+class MockChangeDetectorRef {
+    detectChanges() {}
+}
+
 describe( 'CampaignsListingComponent', () => {
     let underTest: CampaignsListingComponent;
 
@@ -78,6 +83,7 @@ describe( 'CampaignsListingComponent', () => {
     const campaignCount: CampaignCount = new CampaignCount( 4, 5, 6, 7, 8, 9 );
     const searchedCampaignApplications = 'WEB_ONLY|MOBILE_APP_ONLY';
     const mockComponent = new MockComponent();
+    const mockChangeDetectorRef = new MockChangeDetectorRef();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -89,6 +95,7 @@ describe( 'CampaignsListingComponent', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Store, useValue: mockStore },
+                { provide: ChangeDetectorRef, useValue: mockChangeDetectorRef }
             ]
         } );
     } );
@@ -99,7 +106,9 @@ describe( 'CampaignsListingComponent', () => {
             PublisherAccountService,
             Router,
             ActivatedRoute,
-            Store],
+            Store,
+            ChangeDetectorRef
+        ],
         (
             siteService: SiteService,
             campaignTabService: CampaignTabService,
@@ -107,7 +116,9 @@ describe( 'CampaignsListingComponent', () => {
             publisherAccountService: PublisherAccountService,
             router: Router,
             activatedRoute: ActivatedRoute,
-            store: Store<AppState> ) => {
+            store: Store<AppState>,
+            cdr: ChangeDetectorRef
+            ) => {
             underTest = new CampaignsListingComponent(
                 siteService,
                 campaignTabService,
@@ -115,7 +126,9 @@ describe( 'CampaignsListingComponent', () => {
                 publisherAccountService,
                 router,
                 activatedRoute,
-                store );
+                store,
+                cdr
+                );
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN component initialize', () => {
@@ -139,7 +152,7 @@ describe( 'CampaignsListingComponent', () => {
         expect( underTest.handleStatuses ).toHaveBeenCalled();
     } );
 
-    it('SHOULD update campaignCount and create campaign tab items WHEN campaign summaries are received', () => {
+    it('Method handleCountAfterCalledSuccess SHOULD update campaignCount and create campaign tab items WHEN campaign summaries are received', () => {
         const router = TestBed.get(Router);
         router.url = '/dashboard/sites/campaigns/listing/recommended';
         underTest.routeQueryParams$ = Observable.from([{
