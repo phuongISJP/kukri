@@ -8,3 +8,8 @@ export class ItemTab {
         this.itemPath = itemPath;
     }
 }
+
+export interface AccountChecking {
+    isBankAccountValid: boolean;
+    isPropertiesValid: boolean;
+}

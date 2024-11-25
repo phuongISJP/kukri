@@ -14,13 +14,13 @@ import { env } from '../../../../../environments/environment';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
-    affiliationStatus,
+    affiliationStatus, ApplyCampaignRequest,
     Campaign, campaignDetailsPath,
     CampaignSearchCondition,
     CampaignService,
     CountryService,
     CreativeService,
-    EMPTY,
+    EMPTY, FindCampaignListRequest,
     isSiteChange,
     Item,
     ItemGroup,
@@ -318,37 +318,42 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     applyCampaigns() {
         this.isVisibleConfirmPopup = false;
         this.isLoading = true;
-        this.campaignService.applyCampaignsAndGetResponseStatus(this.siteService.getCurrentSiteId(), this.applyingCampaignIds).subscribe(
-            (responseStatus: number) => {
+        this.campaignService.applyCampaignsAndGetResponseStatus(
+            new ApplyCampaignRequest( this.siteService.getCurrentSiteId(),
+                this.applyingCampaignIds ) ).subscribe(
+            ( responseStatus: number ) => {
                 this.isLoading = false;
                 this.ngOnInit();
             },
-            (error: Response) => {
+            ( error: Response ) => {
                 this.isLoading = false;
                 this.isFailed = true;
             }
         );
     }
 
-    findSimilarCategoryCampaigns(categories: ItemGroup[]) {
-        if (categories && categories.length > 0) {
+    findSimilarCategoryCampaigns( categories: ItemGroup[] ) {
+        if ( categories && categories.length > 0 ) {
             this.isLoading = true;
             this.similarCategory = categories[0].name;
             this.similarCategoryValue = categories[0].value.toString();
-            this.campaignService.listUnaffiliatedCampaigns(this.siteService.getCurrentSiteId(),
+            const conditions = new FindCampaignListRequest(
+                this.siteService.getCurrentSiteId(),
                 '', this.similarCategoryValue, '', '', '', this.defaultStartIndex,
-                this.defaultCampaignCount)
-                .subscribe(campaigns => {
-                        this.campaigns = this.campaigns.concat(campaigns);
-                        this.campaigns = this.campaigns.filter(campaign => campaign.id !== this.campaign.id);
-                        this.createSimilarCategoryCampaignsBy(this.campaigns);
+                this.defaultCampaignCount
+            );
+            this.campaignService.listUnaffiliatedCampaigns( conditions )
+                .subscribe( campaigns => {
+                        this.campaigns = this.campaigns.concat( campaigns );
+                        this.campaigns = this.campaigns.filter( campaign => campaign.id !== this.campaign.id );
+                        this.createSimilarCategoryCampaignsBy( this.campaigns );
                         this.isFailed = false;
                         this.isLoading = false;
                     },
                     error => {
                         this.isFailed = true;
                         this.isLoading = false;
-                    });
+                    } );
         }
     }
 

@@ -41,7 +41,7 @@
     </div>
     <div class="col-md-6 col-xs-12">
         <label class="item-label">Currency</label>
-        <p class="item-value">{{ bankAccount.currency || NONE_VALUE }}</p>
+        <p class="item-value">{{ bankAccount.currency | currencyCodeName }}</p>
     </div>
 </div>
 <div class="row d-flex">

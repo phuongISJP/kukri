@@ -1,0 +1,23 @@
+<form class="invoice-search-main" id="invoice-search-form"
+      [formGroup]="invoiceSearchForm">
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+              [class.disabled]="invoiceSearchForm.invalid || !invoiceSearchForm.dirty"
+              matPrefix (click)="submitSearchData()">search</span>
+    <input type="text"
+           autocomplete="off"
+           spellcheck="false"
+           matInput
+           formControlName="invoiceNumber"
+           [placeholder]=" 'Invoice Number' | translate"
+           class="invoice-advanced-search-input"
+           id="invoice-search-input">
+    <div id="invoice-calendar" class="position-rel">
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+              (click)="showDatePicker();" matSuffix>calendar_month</span>
+        <input daterangepicker
+               #dateRangePickerInput
+               class="hidden"
+               [options]="monthRangePicker.options"
+               (selected)="onMonthRangeSelected($event)"/>
+    </div>
+</form>

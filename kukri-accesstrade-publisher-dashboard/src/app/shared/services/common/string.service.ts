@@ -134,4 +134,15 @@ export class StringService {
     endsWith(str: string, suffix: string): boolean  {
         return str.indexOf(suffix, str.length - suffix.length) >= 0;
     };
+
+    /**
+     * Remove text whitespace and convert to lowercase.
+     * @param str A string.
+     */
+    trimAndLower(str: string): string {
+        if ( !str ) {
+            return '';
+        }
+        return str.toLowerCase().replace(/\s/g, '-');
+    }
 }

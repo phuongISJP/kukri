@@ -11,12 +11,14 @@ import {
     SiteStatusIconClassPipe,
     ThousandsSeparatorPipe,
     TruncatePipe,
-    CustomDatePipe
+    CustomDatePipe,
+    CurrencyCodeNamePipe
 } from '../pipes';
 
 @NgModule( {
     declarations: [
         CurrencyPipe,
+        CurrencyCodeNamePipe,
         ItemNamesPipe,
         ItemValuesPipe,
         SiteStatusIconClassPipe,
@@ -30,6 +32,7 @@ import {
     ],
     exports: [
         CurrencyPipe,
+        CurrencyCodeNamePipe,
         ItemNamesPipe,
         ItemValuesPipe,
         SiteStatusIconClassPipe,
@@ -41,6 +44,7 @@ import {
         TruncatePipe,
         CustomDatePipe
     ]
-})
+} )
 
-export class PipesModule { }
+export class PipesModule {
+}

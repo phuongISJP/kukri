@@ -1,33 +1,21 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Item, ItemGroup } from 'src/app';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { CountCampaignSummariesRequest, Item, ItemGroup, SiteService } from 'src/app';
 import { forkJoin } from 'rxjs/observable/forkJoin';
-import {
-    apiParamValueSeparator,
-    campaignApplications,
-    campaignTabName,
-    campaignTypes
-} from '../../constants';
-import {
-    CampaignCount,
-    CampaignSearchCondition
-} from '../../models';
-import {
-    CampaignService,
-    CampaignTabService,
-    CategoryService,
-    GoogleChartsService,
-    LocalStorageService,
-    PublisherAccountService
-} from '../../services';
-import { ActivatedRoute, Router } from '@angular/router';
+import { apiParamValueSeparator, campaignApplications, campaignTypes } from '../../constants';
+import { CampaignCount, CampaignSearchCondition } from '../../models';
+import { CampaignService, CategoryService, GoogleChartsService, LocalStorageService, PublisherAccountService } from '../../services';
+import { Router } from '@angular/router';
 import { ItemValuesPipe } from '../../pipes';
+import { AppState } from '../../../store/app.state';
+import { Store } from '@ngrx/store';
+import { countCampaignSummaries } from '../../../store/actions/campaigns.actions';
 
 @Component({
   selector: 'app-campaigns-search',
   templateUrl: './campaigns-search.component.html',
   styleUrls: ['./campaigns-search.component.css']
 })
-export class CampaignsSearchComponent {
+export class CampaignsSearchComponent implements OnInit {
 
     @Input() tab: string;
     @Input() campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
@@ -36,7 +24,7 @@ export class CampaignsSearchComponent {
 
     keyword: string;
     isLoading: boolean;
-    isFailed: boolean = false;
+    isFailed = false;
     isSearchingConditionExpanded: boolean;
     campaignCount: CampaignCount;
 
@@ -50,36 +38,28 @@ export class CampaignsSearchComponent {
     selectedCampaignTypes: Item[] = [];
     selectedCountries: Item[] = [];
     selectedCampaignApplications: Item[] = [];
-
-    campaignTabs: Item[];
-
-    readonly maxCampaignBoxWidth = 320;
-    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
-    campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
-
     siteId: number;
-
     searchedKeyword: string = '';
     searchedCampaignCategories: string = '';
     searchedCampaignTypes: string = '';
     searchedCountries: string = '';
     searchedCampaignApplications: string = '';
 
-    selectedTabCount: number | string = '0'
-
     constructor(
         private campaignService: CampaignService,
         private googleChartsService: GoogleChartsService,
-        protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
         protected publisherAccountService: PublisherAccountService,
         private categoryService: CategoryService,
         private router: Router,
-        private route: ActivatedRoute,
-        private itemValuesPipe: ItemValuesPipe ) {
+        private itemValuesPipe: ItemValuesPipe,
+        private siteService: SiteService,
+        private store: Store<AppState>
+        ) {
         }
 
     ngOnInit() {
+        this.siteId = this.siteService.getCurrentSiteId();
         this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
         this.campaignTypes = [];
         this.campaignApplications = [];
@@ -123,7 +103,7 @@ export class CampaignsSearchComponent {
                     campaignApplication.checked = true;
                     selectedCampaignApplication.name = campaignApplication.name;
                 }
-            })
+            });
         });
 
         forkJoin([this.categoryService.getCategories(), this.campaignService.findCustomerCountries()]).subscribe(data => {
@@ -156,7 +136,7 @@ export class CampaignsSearchComponent {
                         country.checked = true;
                         selectedCountry.name = country.name;
                     }
-                })
+                });
             });
             this.allSelector.emit( this.selector );
             this.isLoading = false;
@@ -190,6 +170,14 @@ export class CampaignsSearchComponent {
         this.searchedCampaignApplications = this.itemValuesPipe.transform( this.selectedCampaignApplications, apiParamValueSeparator );
         this.searchedCountries = this.itemValuesPipe.transform( this.selectedCountries, apiParamValueSeparator );
         this.allSelector.emit( this.selector );
+        const condition = new CountCampaignSummariesRequest(
+            this.siteId,
+            this.searchedKeyword,
+            this.searchedCampaignCategories,
+            this.searchedCampaignTypes,
+            this.searchedCampaignApplications,
+            this.searchedCountries );
+        this.store.dispatch( countCampaignSummaries( condition ) );
         this.navigateCampaignTab( ['dashboard/sites/campaigns/listing', this.tab] );
     }
 

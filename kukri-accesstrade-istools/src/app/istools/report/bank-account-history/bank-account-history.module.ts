@@ -1,7 +1,12 @@
 import { NgModule } from '@angular/core';
 import { BankAccountHistoryComponent } from './bank-account-history.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { DateRangePickerModule, LoaderModule, PaginationGroupModule } from '../../../shared';
+import {
+    DateRangePickerModule,
+    LoaderModule,
+    PaginationGroupModule,
+    PipesModule
+} from '../../../shared';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BankAccountService } from '../../../shared/services/bank-account';
@@ -22,6 +27,7 @@ import { NgxLoadingModule } from 'ngx-loading';
         PaginationGroupModule,
         MatDialogModule,
         NgxLoadingModule,
+        PipesModule,
     ],
     exports: [BankAccountHistoryComponent],
     providers: [BankAccountService],

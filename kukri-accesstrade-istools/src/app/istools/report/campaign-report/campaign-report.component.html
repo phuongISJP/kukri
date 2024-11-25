@@ -231,7 +231,7 @@
         </div>
         <div *ngIf="!isFailed && reportItems && reportItems.length == 0" class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
         <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show campaign report." | translate}} {{"Please try again." | translate}}</div>
-        <div *ngIf="reportItems && reportItems.length > 0" class="panel-body">
+        <div *ngIf="!isLoading && reportItems && reportItems.length > 0" class="panel-body">
             <div class="row">
                 <div class="col-md-2 col-sm-6">
                     <div class="panel panel-default mb20 mini-box panel-hovered">

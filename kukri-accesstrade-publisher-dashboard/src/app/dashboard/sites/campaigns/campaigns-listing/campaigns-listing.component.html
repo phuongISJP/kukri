@@ -1,9 +1,8 @@
 <div  [class.over-hidden-x-wrapper-tutorial]="needReCentralAffiliatedTab()">
     <app-campaigns-search #search [tab]="selectedTabName.toLowerCase()" [campaignSearchCondition]="campaignSearchCondition" (isExpanded)="activeCampaignSearch($event)" (allSelector)="updateAllSelector($event)"></app-campaigns-search>
     <div class="campaign-tab-head mt10">
-        <div class="panel remove-border-radius-bottom"  [ngClass]="{'scroll-tabs-to-top': navIsFixed}" #tabMessage *ngIf="!isLoading && !isNotExistingCampaign()">
+        <div class="panel remove-border-radius-bottom" [ngClass]="{'scroll-tabs-to-top': navIsFixed}" #tabMessage *ngIf="!isNotExistingCampaign()">
             <ul class="campaign-tab smooth-scroll" [class.slide-affiliated-tab-to-center-mobile]="needReCentralAffiliatedTab()" ngClass="{{getRightClassBaseOnLocale()}}"  appScrollTab>
-
                 <li *ngFor="let tab of campaignTabs" class="tab-item">
                     <a href="javascript:void(0)"
                        *ngIf="tab.name == campaignTabName.recommended && tab.value > 0"
@@ -44,7 +43,7 @@
                     <a href="javascript:void(0)" *ngIf="tab.name != campaignTabName.recommended && tab.name != campaignTabName.affiliated && tab.value > 0" [ngClass]="{'active': tab.name === selectedTabName}" (click)="changeTab(tab.name)">{{ tab.name | translate | uppercase}}<span class="campaign-number">&nbsp;({{tab.value}})</span></a>
                 </li>
             </ul>
-        </div>
+        </div >
     </div>
 </div>
 <router-outlet (activate)="shareSelectedSelectors($event)"></router-outlet>
