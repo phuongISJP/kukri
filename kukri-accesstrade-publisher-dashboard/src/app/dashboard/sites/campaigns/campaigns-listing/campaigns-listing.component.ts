@@ -1,6 +1,7 @@
 import { BaseCampaignsListingComponent } from './base-campaigns-listing.component';
 import {
     AfterViewChecked,
+    ChangeDetectorRef,
     Component,
     ElementRef,
     HostListener,
@@ -26,7 +27,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AppState } from '../../../../store/app.state';
 import { Store } from '@ngrx/store';
 import {
-    selectCountCampaignSummaries,
+    selectCountCampaignSummaries, selectIsFailed,
     selectIsLoading
 } from '../../../../store/selectors/campaigns.selectors';
 import { countCampaignSummaries } from '../../../../store/actions/campaigns.actions';
@@ -75,7 +76,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
     childComponent;
     selectCountCampaignSummaries$ = this.store.select( selectCountCampaignSummaries );
     selectIsLoading$ = this.store.select( selectIsLoading );
-    selectIsFailed$ = this.store.select( selectIsLoading );
+    selectIsFailed$ = this.store.select( selectIsFailed );
     routeQueryParams$ = this.route.queryParams;
     subscriptions: Subscription[] = [];
 
@@ -86,7 +87,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
         protected publisherAccountService: PublisherAccountService,
         private router: Router,
         private route: ActivatedRoute,
-        private store: Store<AppState>
+        private store: Store<AppState>,
+        private cdr: ChangeDetectorRef
     ) {
         super( campaignTabService, localStorageService, publisherAccountService );
         if ( this.localStorageService.getStringItem( isSiteChange ) ) {
@@ -127,8 +129,14 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
     }
 
     handleStatuses( ) {
-        this.subscriptions.push(this.selectIsLoading$.subscribe( ( isLoading: boolean ) => this.isLoading = isLoading ),
-        this.selectIsFailed$.subscribe( ( isFailed: boolean ) => this.isFailed = isFailed ));
+        this.subscriptions.push(this.selectIsLoading$.subscribe( ( isLoading: boolean ) => {
+            this.isLoading = isLoading
+            this.cdr.detectChanges();
+        } ));
+        this.subscriptions.push(this.selectIsFailed$.subscribe( ( isFailed: boolean ) => {
+            this.isFailed = isFailed
+            this.cdr.detectChanges();
+        } ) );
     }
 
     handleQueryParams() {
