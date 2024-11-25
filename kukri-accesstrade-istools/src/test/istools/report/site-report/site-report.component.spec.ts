@@ -110,6 +110,12 @@ class MockItemValuesPipe {
             return item.value.toString();
         }).join( separator );
     }
+
+    transformName(items: Item[], separator: string): string {
+        return items.map( function( item: Item ) {
+            return item.name.toString();
+        }).join( separator );
+    }
 };
 
 class MockPublisherAgencyService {
@@ -395,11 +401,12 @@ describe('SiteReportComponent Test', () => {
       // given
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      spyOn( mockItemValuesPipe, 'transformName' ).and.callThrough();
       underTest.conditions = createSiteReportConditions();
       underTest.selectedCountryCode = 'MY';
       underTest.selectedPublisherNames = [new Item( '', '1' )];
       underTest.selectedSiteNames = [new Item( '', '2' )];
-      underTest.selectedSiteTypes = [new Item( '', 'PORTAL' )];
+      underTest.selectedSiteTypes = [new Item( 'PORTAL', '1' )];
       underTest.selectedSiteCategories = [new Item( '', '3' )];
       underTest.selectedMerchantNames = [new Item( '', '4' )];
       underTest.selectedCampaignNames = [new Item( '', '5' )];
@@ -417,7 +424,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.conditions.selectedPublishers ).toBe( '1' );
       expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteNames, '|' );
       expect( underTest.conditions.selectedSites ).toBe( '2' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteTypes, '|' );
+      expect( mockItemValuesPipe.transformName ).toHaveBeenCalledWith( underTest.selectedSiteTypes, '|' );
       expect( underTest.conditions.selectedSiteTypes ).toBe( 'PORTAL' );
       expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteCategories, '|' );
       expect( underTest.conditions.selectedSiteCategories ).toBe( '3' );

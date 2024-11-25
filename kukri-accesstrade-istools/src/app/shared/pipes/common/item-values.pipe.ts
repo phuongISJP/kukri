@@ -13,4 +13,10 @@ export class ItemValuesPipe implements PipeTransform {
             return item.value.toString();
         }).join( separator );
     }
+
+    transformName(items: Item[], separator: string): string {
+        return items.map( function( item: Item ) {
+            return item.name.toString();
+        }).join( separator );
+    }
 }
