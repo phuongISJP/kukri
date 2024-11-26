@@ -56,3 +56,5 @@ export enum UserCurrencies {
     MYR = 'MYR',
     THB = 'THB'
 }
+
+export const CUSTOM_RANGE = 'Custom Range';

@@ -1,17 +1,17 @@
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
-import { Item } from '../../models';
+import { SelectedCampaign } from '../../models';
 
 @Injectable()
 export class CampaignTabService {
-    private selectedCampaignSource = new Subject<{ id: number, name: string, tab: string, isAffiliated: boolean, isCjAffiliateCampaign: boolean, landingUrl: string, imageUrl: string, anchorText: string, selectedOriginalCreative: Item, isQuickLink: boolean}>();
+    private selectedCampaignSource = new Subject<SelectedCampaign>();
     selectedCampaign = this.selectedCampaignSource.asObservable();
 
     private closedTabsSource = new Subject();
     closedTabs = this.closedTabsSource.asObservable();
 
-    selectCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false, isCjAffiliateCampaign: boolean = false, landingUrl: string = '', imageUrl: string = '', anchorText: string = '', selectedOriginalCreative: Item  = null, isQuickLink: boolean = false) {
-        this.selectedCampaignSource.next( { id, name, tab, isAffiliated, isCjAffiliateCampaign, landingUrl, imageUrl, anchorText, selectedOriginalCreative, isQuickLink});
+    selectCampaign( selectedCampaign: SelectedCampaign ) {
+        this.selectedCampaignSource.next( selectedCampaign );
     }
 
     closeTabs() {

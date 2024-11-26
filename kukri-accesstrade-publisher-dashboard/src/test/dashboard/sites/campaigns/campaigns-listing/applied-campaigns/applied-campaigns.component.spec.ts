@@ -1,25 +1,27 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { ViewportScroller } from "@angular/common";
+import { ViewportScroller } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable } from 'rxjs';
 import {
-    Campaign,
+    CampaignCount,
+    CampaignListPayload,
     CampaignService,
     campaignTabDescription,
     campaignTabName,
     CreativeService,
-    Item,
+    FindCampaignListRequest,
     LocalStorageService,
     SiteService
 } from 'src/app';
 import { AppliedCampaignsComponent } from '../../../../../../app';
+import {
+    loadListAppliedCampaigns
+} from '../../../../../../app/store/actions/campaigns.actions';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../../../../app/store/app.state';
+import { of } from "rxjs";
 
 class MockCampaignService {
-    listAppliedCampaigns( siteId: number, keyword: string, selectedCategories: string,
-        selectedCampaignTypes: string, selectedCampaignApplications: string,
-        selectedCountries: string ): Observable<Campaign[]> {
-        return null;
-    }
+
 }
 
 class MockSiteService {
@@ -37,7 +39,15 @@ export class MockLocalStorageService {
 export class MockCreativeService {
 }
 
-describe('AppliedCampaignsComponent', () => {
+export class MockStore {
+    dispatch() {
+    }
+
+    select() {
+    }
+}
+
+describe( 'AppliedCampaignsComponent', () => {
     let underTest: AppliedCampaignsComponent;
 
     const mockCampaignService = new MockCampaignService();
@@ -46,13 +56,10 @@ describe('AppliedCampaignsComponent', () => {
     const mockRouter = new MockRouter();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
+    const mockStore = new MockStore();
 
-    const campaignId = 15;
-    const campaignName = "Test campaign";
-    const expectedCampaigns: Campaign[] = [ new Campaign( campaignId, campaignName ) ];
-
-    beforeEach(() => {
-        TestBed.configureTestingModule({
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
@@ -60,58 +67,42 @@ describe('AppliedCampaignsComponent', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: Store, useValue: mockStore },
             ]
-        });
-    });
+        } );
+    } );
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller, Store],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
           router: Router, creativeService: CreativeService, localStorageService: LocalStorageService,
-          viewportScroller: ViewportScroller ) => {
+          viewportScroller: ViewportScroller, store: Store<AppState> ) => {
             underTest = new AppliedCampaignsComponent(
                 campaignService,
                 siteService,
                 activatedRoute,
                 router,
-                creativeService, localStorageService, viewportScroller );
+                creativeService,
+                localStorageService,
+                viewportScroller,
+                store );
         }
     ) );
 
-    it( 'Method loadCampaigns SHOULD call correct methods and set values WHEN API call is successful', () => {
+    it( 'Method loadCampaigns SHOULD call correct methods WHEN component initial', () => {
         // given
-        spyOn( mockCampaignService, 'listAppliedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+        underTest.conditions = new FindCampaignListRequest( 105, 'test', '25', 'sales', 'name', 'ID' );
+        spyOn( mockStore, 'dispatch' ).and.stub();
 
         // when
-        underTest.loadCampaigns();
+        underTest.loadCampaigns(false);
 
         // then
-        expect( underTest.startIndex).toBe(1);
-        expect( underTest.campaigns ).toEqual( expectedCampaigns );
         expect( underTest.hasMultipleCampaignGroup ).toBeFalsy();
         expect( underTest.selectedTabName ).toBe( campaignTabName.applied );
         expect( underTest.campaignTabDescription ).toBe( campaignTabDescription.applied );
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeFalsy();
-    });
-
-    it( 'Method loadCampaigns SHOULD set true on failed WHEN error occurred', () => {
-        // given
-        const error = new Error();
-
-        spyOn( mockCampaignService, 'listAppliedCampaigns' ).and.returnValue( Observable.throw( error ) );
-
-        // when
-        underTest.loadCampaigns();
-
-        // then
-        expect( underTest.startIndex).toBe(0);
-        expect( underTest.campaigns.length).toBe(0);
-        expect( underTest.hasMultipleCampaignGroup ).toBeFalsy();
-        expect( underTest.selectedTabName ).toBe( campaignTabName.applied );
-        expect( underTest.campaignTabDescription ).toBe( campaignTabDescription.applied );
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeTruthy();
-    });
-});
+        expect( mockStore.dispatch ).toHaveBeenCalledWith(
+            loadListAppliedCampaigns( new CampaignListPayload( underTest.conditions, false ) ) );
+    } );
+} );

@@ -1,36 +1,36 @@
-import { NgModule, ErrorHandler } from '@angular/core';
+import { ErrorHandler, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
-import {
-    TranslateLoader,
-    TranslateModule,
-    TranslateService
-} from '@ngx-translate/core';
+import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import {
+    AlertsService,
     CustomErrorHandler,
     ErrorLogService,
     LocalizationService,
     LocalStorageService,
+    NotificationComponent,
     ScrollService
-} from './shared/services';
-import {
-    NotificationComponent
-} from './shared/components';
+} from './shared';
 import { AccountActivationModule } from './account-activation/account-activation.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialogModule } from '@angular/material';
-import { BrandBiddingKeywordsModule } from './brand-bidding-keywords/brand-bidding-keywords.module';
-import { NgxLoadingModule } from "ngx-loading";
-import {ToastrModule} from "ngx-toastr";
-import {AlertsService} from "./shared/services/alerts/alerts.service";
+import {
+    BrandBiddingKeywordsModule
+} from './brand-bidding-keywords/brand-bidding-keywords.module';
+import { NgxLoadingModule } from 'ngx-loading';
+import { ToastrModule } from 'ngx-toastr';
+import { EffectsModule } from '@ngrx/effects';
+import { appReducer } from './store/app.reducer';
+import { StoreModule } from './store/store.module';
+import { StoreModule as NgRxStoreModule } from '@ngrx/store';
 
 @NgModule({
     imports: [
@@ -58,7 +58,10 @@ import {AlertsService} from "./shared/services/alerts/alerts.service";
             tertiaryColour: '#EF6507',
             fullScreenBackdrop: false,
         }),
-        ToastrModule.forRoot()
+        ToastrModule.forRoot(),
+        NgRxStoreModule.forRoot(appReducer),
+        EffectsModule.forRoot( []),
+        StoreModule,
     ],
     declarations: [
         AppComponent

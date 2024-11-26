@@ -1,18 +1,28 @@
-import { Component, ComponentFactoryResolver, ViewChild, ViewContainerRef } from '@angular/core';
+import {
+    Component,
+    ComponentFactoryResolver, OnDestroy, OnInit,
+    ViewChild,
+    ViewContainerRef
+} from '@angular/core';
 import { Router } from '@angular/router';
-import { campaignStatus } from "../../../shared/constants";
-import { Campaign } from "../../../shared/models";
-import { CampaignService, CampaignTabService, ReferralService, SiteService } from '../../../shared/services';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import {
+    Campaign,
+    CampaignService,
+    campaignStatus,
+    CampaignTabService,
+    ReferralService,
+    SelectedCampaign,
+    SiteService
+} from '../../../shared';
 import { Subscription } from 'rxjs/Subscription';
 
 @Component( {
     templateUrl: 'invitation-url.component.html',
 } )
 
-export class InvitationUrlComponent {
-    isLoading: boolean = false;
-    isError: boolean = false;
+export class InvitationUrlComponent implements OnInit, OnDestroy {
+    isLoading = false;
+    isError = false;
     isAffiliated: boolean;
     campaign: Campaign;
     noImagePath = 'assets/images/no-image.png';
@@ -23,11 +33,11 @@ export class InvitationUrlComponent {
     subscriptionClosedTabs: Subscription;
 
     constructor( private referralService: ReferralService,
-        private campaignService: CampaignService,
-        private campaignTabService: CampaignTabService,
-        private siteService: SiteService,
-        private componentFactoryResolver: ComponentFactoryResolver,
-        private router: Router,
+                 private campaignService: CampaignService,
+                 private campaignTabService: CampaignTabService,
+                 private siteService: SiteService,
+                 private componentFactoryResolver: ComponentFactoryResolver,
+                 private router: Router,
     ) {
     }
 
@@ -41,8 +51,8 @@ export class InvitationUrlComponent {
 
         if ( !this.subscriptionSelectedCampaign ) {
             this.subscriptionSelectedCampaign = this.campaignTabService.selectedCampaign.subscribe(
-                ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, anchorText: string }) => {
-                    this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated );
+                ( selectedCampaign: SelectedCampaign ) => {
+                    this.showCampaignTabs( selectedCampaign );
                 });
         }
     }
@@ -72,9 +82,9 @@ export class InvitationUrlComponent {
         } );
     }
 
-    showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean ) {
-        const selectedTab = isAffiliated ? 'affiliated' : 'available';
-        this.router.navigate( ['/dashboard/sites/campaigns/details/', id, selectedTab] );
+    showCampaignTabs( selectedCampaign: SelectedCampaign ) {
+        const selectedTab = selectedCampaign.isAffiliated ? 'affiliated' : 'available';
+        this.router.navigate( ['/dashboard/sites/campaigns/details/', selectedCampaign.id, selectedTab] );
     }
 
     closeCampaignTabs() {
@@ -87,6 +97,7 @@ export class InvitationUrlComponent {
     }
 
     showCampaign( id: number, name: string, tab: string = 'details', isAffiliated: boolean = false, isReferralCampaign: boolean = true ): void {
-        this.campaignTabService.selectCampaign( id, name, tab, isAffiliated, isReferralCampaign );
+        const selectedCampaign = new SelectedCampaign( id, name, tab, isAffiliated, isReferralCampaign );
+        this.campaignTabService.selectCampaign( selectedCampaign );
     }
 }

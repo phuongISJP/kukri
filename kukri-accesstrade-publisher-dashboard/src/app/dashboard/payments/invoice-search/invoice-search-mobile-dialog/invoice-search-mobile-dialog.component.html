@@ -1,0 +1,43 @@
+<form class="form-group" [formGroup]="invoiceSearchForm" (keydown.enter)="$event.preventDefault()">
+    <div class="d-flex flex-column h100 justify-content-between">
+        <div class="main-wrapper flex-grow-1">
+            <div class="flex-shrink-0 d-flex flex-column gap10 pdb16 categories-search-checkbox">
+                <div class="d-flex justify-content-between">
+                    <div class="font-size-16 font-weight-700">{{ 'Period' | translate }}</div>
+                    <span class="material-symbols-outlined campaigns-search-icon cursor-pointer"
+                          (click)="onClose()">close</span>
+                </div>
+            </div>
+            <div class="d-flex flex-column list-wrapper">
+                <div class="ui-select-choices-group">
+                    <div class="ui-select-choices-group-label">
+                        <mat-radio-group
+                                class="w100 items-panel gap10 ui-checkbox d-flex flex-column justify-content-between align-items-start grey-scrollbar-style"
+                                formControlName="period"
+                                (change)="onPeriodChanged($event)">
+                            <mat-radio-button
+                                    *ngFor="let item of itemsForSelector"
+                                    class="date-range-radio-button"
+                                    labelPosition="before"
+                                    color="primary"
+                                    [checked]="item.checked"
+                                    [value]="item">
+                                {{ item.name }}
+                            </mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div id="mobile-single-calendar"  *ngIf="customPeriodItem.checked" >
+                        <input daterangepicker
+                               class="form-control mb10"
+                               [options]="dateRangePicker.options"
+                               (selected)="onDateRangeSelected($event)"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="btn btn-primary w100"
+            (click)="handleSearch()"
+            [disabled]="!selectedItem">{{ 'Search' | translate }}
+    </button>
+</form>

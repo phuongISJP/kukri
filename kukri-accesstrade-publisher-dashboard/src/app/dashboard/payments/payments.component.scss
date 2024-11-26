@@ -104,10 +104,6 @@ ul li {
   opacity: 0.6;
 }
 
-.search-button {
-  padding: 6px 12px;
-}
-
 .table .ui-checkbox {
   margin: 0;
 }
@@ -206,10 +202,6 @@ ul li.sum-amount {
     height: 1px;
     background-color: #E7E7E7;
   }
-
-  .search-form-group {
-    padding: 16px;
-  }
 }
 
 .caret-toggle::after {
@@ -242,9 +234,6 @@ ul li.sum-amount {
 @media screen and (max-width: 767px) {
   .sum-amount {
     min-height: 138px;
-  }
-  .search-button {
-    margin-top: 15px;
   }
 
   .at-tooltip::after {
@@ -302,4 +291,19 @@ ul li.sum-amount {
       }
     }
   }
+}
+
+.invoice-search-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  @media screen and (max-width: 767px) {
+    display: block;
+    margin-bottom: 16px;
+  }
+}
+
+.invoices-table-group {
+  min-height: 450px;
+  padding: 16px;
 }

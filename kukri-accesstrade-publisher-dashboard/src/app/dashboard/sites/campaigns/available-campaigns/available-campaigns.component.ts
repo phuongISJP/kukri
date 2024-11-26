@@ -6,9 +6,9 @@ import {
     CountryService,
     CreativeService,
     LocalStorageService,
-    SiteService,
     PublisherAccountService,
-    ReferralService
+    ReferralService,
+    SiteService
 } from '../../../../shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 
