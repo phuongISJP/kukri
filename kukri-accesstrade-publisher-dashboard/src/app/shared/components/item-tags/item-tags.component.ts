@@ -1,4 +1,13 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output, } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core';
 
 import { Subscription } from 'rxjs/Subscription';
 
@@ -9,6 +18,7 @@ import { DeviceService } from '../../services';
   selector: 'app-item-tags',
   templateUrl: './item-tags.component.html',
   styleUrls: [ './item-tags.component.scss' ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemTagsComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input() items: Item[] | ItemGroup[] = [];
