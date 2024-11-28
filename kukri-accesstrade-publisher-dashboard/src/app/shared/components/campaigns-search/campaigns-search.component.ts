@@ -1,16 +1,29 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { CountCampaignSummariesRequest, DeviceService, Item, ItemGroup, SiteService } from 'src/app';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material';
-
 import { forkJoin } from 'rxjs/observable/forkJoin';
-import { Subscription } from 'rxjs/Subscription';
-
-import { DeviceService, Item, ItemGroup } from 'src/app';
-import { apiParamValueSeparator, campaignApplications, campaignTypes } from '../../constants';
+import {
+    apiParamValueSeparator,
+    campaignApplications,
+    campaignTypes
+} from '../../constants';
 import { CampaignSearchCondition } from '../../models';
-import { CampaignService, CategoryService, GoogleChartsService, LocalStorageService, PublisherAccountService } from '../../services';
+import {
+    CampaignService,
+    CategoryService,
+    GoogleChartsService,
+    LocalStorageService,
+    PublisherAccountService
+} from '../../services';
+import { Subscription } from 'rxjs/Subscription';
 import { ItemValuesPipe } from '../../pipes';
-import { CampaignsSearchMobileDialogComponent } from '../campaigns-search-mobile-dialog/campaigns-search-mobile-dialog.component';
+import { AppState } from '../../../store/app.state';
+import { Store } from '@ngrx/store';
+import { countCampaignSummaries } from '../../../store/actions/campaigns.actions';
+import {
+    CampaignsSearchMobileDialogComponent
+} from '../campaigns-search-mobile-dialog/campaigns-search-mobile-dialog.component';
 
 @Component({
   selector: 'app-campaigns-search',
@@ -77,13 +90,15 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
     private categoryService: CategoryService,
     private router: Router,
     private itemValuesPipe: ItemValuesPipe,
+    private siteService: SiteService,
+    private store: Store<AppState>,
     private readonly deviceService: DeviceService,
     private readonly dialog: MatDialog,
   ) {
   }
 
   ngOnInit() {
-    this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
+    this.siteId = this.siteService.getCurrentSiteId();this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     this.campaignTypes = [];
     this.campaignApplications = [];
     campaignTypes.forEach(campaignType => {
@@ -100,13 +115,13 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
     this.searchedCountries = this.campaignSearchCondition.countries;
     this.searchedCampaignApplications = this.campaignSearchCondition.campaignApplications;
 
-    this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
-    this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform(this.searchedCampaignCategories) : [];
-    this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform(this.searchedCampaignTypes) : [];
-    this.selectedCountries = this.searchedCountries ? this.transform(this.searchedCountries) : [];
-    this.selectedCampaignApplications = this.searchedCampaignApplications ? this.transform(this.searchedCampaignApplications) : [];
-    this.updateValues();
-  }
+        this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
+        this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
+        this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
+        this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
+        this.selectedCampaignApplications = this.searchedCampaignApplications ? this.transform( this.searchedCampaignApplications ) : [];
+        this.updateValues();
+    }
 
   ngAfterViewInit() {
     this.isMobileSubscription = this.deviceService.isMobile$.subscribe(isMobile => {
@@ -209,7 +224,14 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
     this.searchedCampaignApplications = this.itemValuesPipe.transform(this.selectedCampaignApplications, apiParamValueSeparator);
     this.searchedCountries = this.itemValuesPipe.transform(this.selectedCountries, apiParamValueSeparator);
     this.allSelector.emit(this.selector);
-    this.navigateCampaignTab([ 'dashboard/sites/campaigns/listing', this.tab ]);
+    const condition = new CountCampaignSummariesRequest(
+            this.siteId,
+            this.searchedKeyword,
+            this.searchedCampaignCategories,
+            this.searchedCampaignTypes,
+            this.searchedCampaignApplications,
+            this.searchedCountries );
+        this.store.dispatch( countCampaignSummaries( condition ) );this.navigateCampaignTab([ 'dashboard/sites/campaigns/listing', this.tab ]);
   }
 
   navigateCampaignTab(path: string[]) {

@@ -11,19 +11,19 @@ import { ThousandsSeparatorPipe } from './thousands-separator.pipe';
 @Injectable()
 export class RewardsPipe implements PipeTransform {
 
-    transform( rewards: Reward[], merchantCountryCurrencyCode: string, publisherCurrencyCode: string, customerTypeLabel: string): string {
+    transform( rewards: Reward[], merchantCountryCurrencyCode: string, publisherCurrencyCode: string, customerTypeLabel: string, maxRewardLabel: string): string {
         if ( !rewards ) {
             return '';
         }
-        const sortedRewards = rewards.map(( reward: Reward ) => {
+        const sortedRewards = rewards.map( ( reward: Reward ) => {
             let name = reward.name ? reward.name : 'empty';
             if ( reward.customerTypeName ) {
                 name = `${reward.customerTypeName} - ${reward.name}`;
             }
-            return new Reward( reward.id, name, reward.reward,
+            return new Reward( reward.id, name, reward.reward, reward.maxPublisherReward,
                 reward.rewardByPublisherCurrency, reward.type, reward.customerType, reward.customerTypeName, reward.isAllSameRewardAmount );
-        }).sort(( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
-        return sortedRewards.map(( reward: Reward ) => {
+        } ).sort( ( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
+        return sortedRewards.map( ( reward: Reward ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
             const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
             let name = reward.name;
@@ -35,7 +35,12 @@ export class RewardsPipe implements PipeTransform {
                 below = '';
             }
             if ( reward.type === rewardType.cpaSales ) {
-                return `${name} (${below}${rewardAmount}%)`;
+                let maxPublisherReward: string;
+                if ( reward.maxPublisherReward > 0 ) {
+                    maxPublisherReward = thousandsSeparatorPipe.transform( reward.maxPublisherReward );
+                    return `${name} : ${below}${rewardAmount}% (${maxRewardLabel}: ${maxPublisherReward} ${merchantCountryCurrencyCode})`;
+                }
+                return `${name} : ${below}${rewardAmount}%`;
             }
             if ( reward.rewardByPublisherCurrency != null ) {
                 const now = moment().format( 'MMM YYYY' );
@@ -43,7 +48,7 @@ export class RewardsPipe implements PipeTransform {
                 return `${name} (${below}${rewardByPublisherCurrency} ${publisherCurrencyCode})`;
             }
             return `${name} (${below}${rewardAmount} ${merchantCountryCurrencyCode})`;
-        }).map(item => `<li>${item}</li>`).join('');
+        } ).map( item => `<li>${item}</li>` ).join( '' );
     }
 
 }

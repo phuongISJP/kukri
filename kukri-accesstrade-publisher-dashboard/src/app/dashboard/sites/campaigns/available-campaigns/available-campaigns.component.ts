@@ -1,19 +1,19 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CampaignsDetailsComponent } from '../campaigns-details/campaigns-details.component';
+import { CampaignsDetailsComponent } from '../campaigns-details';
 import {
+    AlertsService,
     CampaignService,
     CountryService,
     CreativeService,
+    DeviceService,
+    LocalizationService,
     LocalStorageService,
-    SiteService,
+    PagesService,
     PublisherAccountService,
     ReferralService,
-    PagesService,
-    DeviceService,
-    AlertsService,
-    LocalizationService,
-} from '../../../../shared/services';
+    SiteService,
+} from '../../../../shared';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { MatDialog } from '@angular/material/dialog';
 

@@ -1,6 +1,10 @@
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { ClipModule } from 'ng2-clip';
-import { PipesModule } from '../../../../shared/modules';
+import {
+    DirectivesModule,
+    ItemTagsModule,
+    PipesModule
+} from '../../../../shared/modules';
 import { NgModule } from '@angular/core';
 import { CampaignsListingComponent } from './campaigns-listing.component';
 import { FormsModule } from '@angular/forms';
@@ -16,14 +20,17 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { RecommendedCampaignsComponent } from './recommended-campaigns';
 import { AvailableCampaignsComponent } from './available-campaigns';
 import { AppliedCampaignsComponent } from './applied-campaigns';
-import { AffiliatedCampaignsComponent } from './affiliated-campaigns';
 import { RejectedCampaignsComponent } from './rejected-campaigns';
 import { PausedCampaignsComponent } from './paused-campaigns';
 import { TerminatedCampaignsComponent } from './terminated-campaigns';
-import { DirectivesModule } from '../../../../shared/modules/directives.module';
-import { PagingControllerModule } from '../../../../shared/modules/paging-controller.module';
-import { CampaignsGroupBlockModule } from '../../../../shared/modules/campaigns-group-block.module';
-import { ItemTagsModule } from '../../../../shared/modules';
+import { AffiliatedCampaignsComponent } from './affiliated-campaigns';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import {
+    PagingControllerModule
+} from '../../../../shared/modules/paging-controller.module';
+import {
+    CampaignsGroupBlockModule
+} from '../../../../shared/modules/campaigns-group-block.module';
 
 @NgModule( {
     declarations: [
@@ -44,6 +51,8 @@ import { ItemTagsModule } from '../../../../shared/modules';
         PagingControllerModule,
         CampaignsGroupBlockModule,
         ItemTagsModule,
+        DirectivesModule,
+        NgxSkeletonLoaderModule,
     ],
     exports: [CampaignsListingComponent],
     providers: [CampaignService, NgNavigatorShareService]

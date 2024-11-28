@@ -57,6 +57,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     REJECTED = 'REJECTED';
 
     protected readonly trafficRestrictionsTooltips = TrafficRestrictionsTooltips;
+    maxRewardLabel = 'Max reward';
 
     get hasConversionGroup() {
         return this.campaign && (
@@ -196,7 +197,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     }
 
     getMaxCategoryReward( reward: Reward, merchantCountryCurrencyCode: string,
-                          publisherCurrencyCode: string, customerTypeLabel: string ): string {
+                          publisherCurrencyCode: string, customerTypeLabel: string, maxRewardLabel: string ): string {
         const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
         const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
         let name = `${customerTypeLabel}: Default`;
@@ -209,7 +210,12 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
             below = '';
         }
         if ( reward.type === rewardType.cpaSales ) {
-            return `${name} (${below}${rewardAmount}%)`;
+            let maxPublisherReward: string;
+            if ( reward.maxPublisherReward > 0 ) {
+                maxPublisherReward = thousandsSeparatorPipe.transform( reward.maxPublisherReward );
+                return `${name} : ${below}${rewardAmount}% (${maxRewardLabel}: ${maxPublisherReward} ${merchantCountryCurrencyCode})`;
+            }
+            return `${name} : ${below}${rewardAmount}%`;
         }
         if ( reward.rewardByPublisherCurrency != null ) {
             const now = moment().format( 'MMM YYYY' );

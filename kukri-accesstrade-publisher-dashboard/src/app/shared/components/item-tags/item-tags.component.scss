@@ -4,15 +4,14 @@
   gap: 5px;
 
   .item-tag {
-    border: 1px solid var(--grey-07);
+    border: 1px solid var(--grey-06);
     text-wrap: nowrap;
     background-color: var(--white);
-    padding: 2px 2px 2px 8px;
+    padding: 2px 8px 2px 8px;
     border-radius: 6px;
     color: var(--grey-02);
     display: flex;
     align-items: center;
-    cursor: pointer;
     user-select: none;
 
     .item-tag-icon {

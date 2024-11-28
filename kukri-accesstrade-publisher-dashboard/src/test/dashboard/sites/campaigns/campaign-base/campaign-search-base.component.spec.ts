@@ -1,24 +1,25 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import {
     CampaignSearchBaseComponent,
-    CampaignService,
-    SiteService,
     CampaignTabService,
     LocalStorageService,
-    PublisherAccountService
+    PublisherAccountService, SelectedCampaign
 } from '../../../../../app';
 import { Observable } from 'rxjs/Observable';
 
 class MockLocalStorageService {
 }
 
-class MockCampaignTabService { 
-    selectCampaign(): void { };
-};
+class MockCampaignTabService {
+    selectCampaign(): void {
+    }
+}
 
 class MockPublisherAccountService {
-    getCurrency(): Observable<String> { return null };
-};
+    getCurrency(): Observable<string> {
+        return null;
+    }
+}
 
 describe( 'CampaignSearchBaseComponent Test', () => {
     let underTest: CampaignSearchBaseComponent;
@@ -26,26 +27,29 @@ describe( 'CampaignSearchBaseComponent Test', () => {
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService = new MockPublisherAccountService();
 
-    beforeEach(() => {
+    beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                {
+                    provide: PublisherAccountService,
+                    useValue: mockPublisherAccountService
+                }
             ]
         } );
     } );
 
     beforeEach( inject( [CampaignTabService, LocalStorageService, PublisherAccountService],
         ( campaignTabService: CampaignTabService,
-            localStorageService: LocalStorageService,
-            publisherAccountService: PublisherAccountService) => {
-            underTest = new CampaignSearchBaseComponent( campaignTabService, localStorageService, publisherAccountService);
+          localStorageService: LocalStorageService,
+          publisherAccountService: PublisherAccountService ) => {
+            underTest = new CampaignSearchBaseComponent( campaignTabService, localStorageService, publisherAccountService );
         } ) );
 
     it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
-        //given
-        const expectedCurrencyCode = "THB";
+        // given
+        const expectedCurrencyCode = 'THB';
         spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
 
         // when
@@ -57,18 +61,18 @@ describe( 'CampaignSearchBaseComponent Test', () => {
     } );
 
     it( 'Method showCampaign SHOULD call campaignTabService`s selectCampaign WHEN called', () => {
-        //given
+        // given
         const id = 1;
-        const name = "test name";
-        const tab = "tab";
+        const name = 'test name';
+        const tab = 'tab';
         const isAffiliated = false;
-        const isCjAffiliateCampaign = false;
+        const selectedCampaign = new SelectedCampaign( id, name, tab, isAffiliated, false );
         spyOn( mockCampaignTabService, 'selectCampaign' ).and.stub();
 
         // when
         underTest.showCampaign( id, name, tab, isAffiliated, false );
 
         // then
-        expect( mockCampaignTabService.selectCampaign ).toHaveBeenCalledWith( id, name, tab, isAffiliated, false );
+        expect( mockCampaignTabService.selectCampaign ).toHaveBeenCalledWith( selectedCampaign );
     } );
 } );

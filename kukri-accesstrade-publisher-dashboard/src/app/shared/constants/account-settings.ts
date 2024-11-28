@@ -157,7 +157,7 @@ export const accountTypeNames = {
     companyVat: 'COMPANY_VAT',
     overseasIndividual: 'OVERSEAS_INDIVIDUAL',
     influencer: 'INFLUENCER'
-};
+}
 
 export module CertificateApprovalStatus {
     export const approved: string = 'APPROVED';

@@ -23,6 +23,8 @@ export * from './accepted-url-format.module';
 export * from './affiliation-link-urls.module';
 export * from './custom-creative-form.module';
 export * from './at-pagination.module';
+export * from './item-tags.module';
+export * from './directives.module';
 export * from './page-title.module';
 export * from './minimum-payment.module';
 export * from './your-lifetime-reward.module';
@@ -33,6 +35,5 @@ export * from './notification-details-modal.module';
 export * from './referral-campaign-link-urls.module';
 export * from './accepted-urls.module';
 export * from './header-account-menu.module';
-export * from './item-tags.module';
 export * from './confirm-dialog.module';
 

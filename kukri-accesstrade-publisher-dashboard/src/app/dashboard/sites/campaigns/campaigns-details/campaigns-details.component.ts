@@ -1,41 +1,26 @@
-import {
-    AfterViewChecked,
-    AfterViewInit,
-    Component,
-    ElementRef,
-    OnDestroy,
-    HostListener,
-    OnInit,
-    ViewChild,
-} from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Response } from '@angular/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
-
 import { forkJoin } from 'rxjs/observable/forkJoin';
-import { Subscription } from 'rxjs/Subscription';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-
 import { env } from '../../../../../environments/environment';
 import {
     affiliationStatus,
-    AlertsService,
-    Campaign, campaignDetailsPath,
+    ApplyCampaignRequest,
+    Campaign,
+    campaignDetailsPath,
     CampaignSearchCondition,
     CampaignService,
-    campaignStatus,
     CountryService,
     CreativeService,
-    DeviceService,
     EMPTY,
+    FindCampaignListRequest,
     isSiteChange,
     Item,
     ItemGroup,
-    LocalizationService,
     localStorageName,
     LocalStorageService,
     onboardingStatus,
-    PagesService,
     PopupConfiguration,
     ProductFeed,
     PublisherAccountService,
@@ -46,19 +31,23 @@ import {
     SiteService,
     SubId,
     SubIdGroup,
+    campaignStatus, PagesService, DeviceService, AlertsService, LocalizationService
 } from '../../../../shared';
 import {
     TutorialContainingPageBaseComponent
-} from '../../../tutorial-containing-page-base';
-import { ReferralCampaignLinkUrlsDialogComponent } from '../../../../shared/components/referral-campaign-link-urls-dialog';
+} from "../../../tutorial-containing-page-base";
+import { Subscription } from "rxjs/Subscription";
+import { MatDialog } from "@angular/material/dialog";
+import {
+    ReferralCampaignLinkUrlsDialogComponent
+} from "../../../../shared/components/referral-campaign-link-urls-dialog";
 
 @Component({
     selector: 'app-campaigns-details',
     templateUrl: './campaigns-details.component.html',
     styleUrls: ['./campaigns-details.component.scss', 'product-feeds-details.scss'],
 })
-export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent
-    implements OnInit, AfterViewInit, AfterViewChecked, OnDestroy {
+export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewInit, AfterViewChecked, OnDestroy {
     @ViewChild('campaignDetailsContent', {static: false}) campaignDetailsContent: ElementRef;
     @ViewChild('productFeedDetails', {static: false}) productFeedDetails: ElementRef;
     @ViewChild('backToAffiliate', {static: false}) backToAffiliate: ElementRef;
@@ -368,37 +357,42 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     applyCampaigns() {
         this.isVisibleConfirmPopup = false;
         this.isLoading = true;
-        this.campaignService.applyCampaignsAndGetResponseStatus(this.siteService.getCurrentSiteId(), this.applyingCampaignIds).subscribe(
-            (responseStatus: number) => {
+        this.campaignService.applyCampaignsAndGetResponseStatus(
+            new ApplyCampaignRequest( this.siteService.getCurrentSiteId(),
+                this.applyingCampaignIds ) ).subscribe(
+            ( responseStatus: number ) => {
                 this.isLoading = false;
                 this.ngOnInit();
             },
-            (error: Response) => {
+            ( error: Response ) => {
                 this.isLoading = false;
                 this.isFailed = true;
             }
         );
     }
 
-    findSimilarCategoryCampaigns(categories: ItemGroup[]) {
-        if (categories && categories.length > 0) {
+    findSimilarCategoryCampaigns( categories: ItemGroup[] ) {
+        if ( categories && categories.length > 0 ) {
             this.isLoading = true;
             this.similarCategory = categories[0].name;
             this.similarCategoryValue = categories[0].value.toString();
-            this.campaignService.listUnaffiliatedCampaigns(this.siteService.getCurrentSiteId(),
+            const conditions = new FindCampaignListRequest(
+                this.siteService.getCurrentSiteId(),
                 '', this.similarCategoryValue, '', '', '', this.defaultStartIndex,
-                this.defaultCampaignCount)
-                .subscribe(campaigns => {
-                        this.campaigns = this.campaigns.concat(campaigns);
-                        this.campaigns = this.campaigns.filter(campaign => campaign.id !== this.campaign.id);
-                        this.createSimilarCategoryCampaignsBy(this.campaigns);
+                this.defaultCampaignCount
+            );
+            this.campaignService.listUnaffiliatedCampaigns( conditions )
+                .subscribe( campaigns => {
+                        this.campaigns = this.campaigns.concat( campaigns );
+                        this.campaigns = this.campaigns.filter( campaign => campaign.id !== this.campaign.id );
+                        this.createSimilarCategoryCampaignsBy( this.campaigns );
                         this.isFailed = false;
                         this.isLoading = false;
                     },
                     error => {
                         this.isFailed = true;
                         this.isLoading = false;
-                    });
+                    } );
         }
     }
 

@@ -1,25 +1,31 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import {
+    campaignDetailsPath,
+    CampaignListPayload,
     CampaignService,
     campaignTabDescription,
     campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService,
-    campaignDetailsPath,
+    SiteService
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../../../store/app.state';
+import {
+    loadListRejectedCampaigns
+} from '../../../../../store/actions/campaigns.actions';
 
 @Component( {
     selector: 'app-rejected-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
     styleUrls: ['./../campaigns-listing.component.css']
 } )
-export class RejectedCampaignsComponent extends BaseCampaignsListingComponent {
+export class RejectedCampaignsComponent extends BaseCampaignsListingComponent implements OnDestroy {
 
-    campaignType: string = "rejectedCampaignCount";
+    campaignType = 'rejectedCampaignCount';
     readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
@@ -28,32 +34,21 @@ export class RejectedCampaignsComponent extends BaseCampaignsListingComponent {
                  protected router: Router,
                  protected creativeService: CreativeService,
                  protected localStorageService: LocalStorageService,
-                 protected viewportScroller: ViewportScroller ) {
-        super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller );
+                 protected viewportScroller: ViewportScroller,
+                 protected store: Store<AppState>
+    ) {
+        super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller, store );
     }
 
-    loadCampaigns() {
-        this.isLoading = true;
+    ngOnDestroy() {
+        this.subscriptions.forEach( subscription => subscription.unsubscribe() );
+    }
+
+    loadCampaigns( isLoadingMore?: boolean ) {
         this.hasMultipleCampaignGroup = false;
         this.selectedTabName = campaignTabName.rejected;
         this.campaignTabDescription = campaignTabDescription.rejected;
-
-        this.campaignService.listRejectedCampaigns( this.siteId, this.keyword,
-                this.selectedCampaignCategories, this.selectedCampaignTypes,
-                this.selectedCampaignApplications, this.selectedCountries,
-                this.startIndex, this.loadMoreCampaignCount )
-            .subscribe( campaigns => {
-                this.campaigns = this.campaigns.concat( campaigns );
-                this.campaigns = this.removeDuplicateData(this.campaigns);
-                this.isFailed = false;
-                this.isLoading = false;
-                this.isFetchingMoreCampaigns = false;
-                this.startIndex += campaigns.length;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-                this.isFetchingMoreCampaigns = false;
-            } );
+        this.store.dispatch( loadListRejectedCampaigns(
+            new CampaignListPayload( this.conditions, isLoadingMore ) ) );
     }
 }

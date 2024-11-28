@@ -25,11 +25,14 @@ import {
 import { AccountActivationModule } from './account-activation/account-activation.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialogModule } from '@angular/material';
-import { BrandBiddingKeywordsModule } from './brand-bidding-keywords/brand-bidding-keywords.module';
-import { appReducer } from './store/app.reducer';
+import {
+    BrandBiddingKeywordsModule
+} from './brand-bidding-keywords/brand-bidding-keywords.module';
 import { EffectsModule } from '@ngrx/effects';
-import { StoreModule as NgRxStoreModule } from '@ngrx/store';
+import { appReducer } from './store/app.reducer';
 import { StoreModule } from './store/store.module';
+import { StoreModule as NgRxStoreModule } from '@ngrx/store';
+
 @NgModule({
     imports: [
         HttpClientModule,

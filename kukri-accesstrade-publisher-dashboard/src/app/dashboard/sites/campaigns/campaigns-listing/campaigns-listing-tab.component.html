@@ -1,4 +1,5 @@
 <div class="panel-campaign-tab">
+    <ngx-skeleton-loader *ngIf="isLoading" [theme]="{height: '50px', borderBottomLeftRadius: '10px', borderBottomRightRadius: '10px' }"></ngx-skeleton-loader>
     <div class="panel pd10 h60px remove-border-radius-top" *ngIf="!isLoading">
         <div *ngIf="countSelectedCampaign == '0'" class="pd5">{{campaignTabDescription| translate}}</div>
         <div *ngIf="countSelectedCampaign > 0">
@@ -15,15 +16,16 @@
                  (removeItem)="deleteSelector($event)"></app-item-tags>
 </div>
 <div *ngIf="hasMultipleCampaignGroup">
-    <div *ngFor="let campaignsGroup of recommendedCampaigns" class="mt10 mb10">
+    <ng-container *ngFor="let campaignsGroup of recommendedCampaigns">
         <app-campaigns-group-block [campaignsGroup]="campaignsGroup"
                                    [selectedCampaigns]="selectedCampaigns"
                                    [countSelectedCampaign]="countSelectedCampaign"
                                    [selectedTabName]="selectedTabName"
                                    (countSelectedCheckBox)="countSelectedCheckBox($event)"
                                    (confirmApplication)="confirmApplication($event)"
-                                   (getAffiliationLinks)="getAffiliationLinks($event.campaignId, $event.campaignName)"></app-campaigns-group-block>
-    </div>
+                                   (getAffiliationLinks)="getAffiliationLinks($event.campaignId, $event.campaignName)">
+        </app-campaigns-group-block>
+    </ng-container>
 </div>
 <div *ngIf="!hasMultipleCampaignGroup">
     <div class="campaigns-tabs mt10 control-label">
@@ -70,9 +72,7 @@
                            [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]"
                            queryParamsHandling="preserve">
                             <div class="text-left p0-xs campaign-name">
-                                <div *ngIf="campaign.isLatest"
-                                     class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
-                                </div>
+                                <div *ngIf="campaign.isLatest" class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}</div>
                                 {{ campaign.name }}
                             </div>
                         </a>
@@ -82,9 +82,7 @@
                            [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]"
                            queryParamsHandling="preserve" target="_blank">
                             <div class="text-left p0-xs campaign-name">
-                                <div *ngIf="campaign.isLatest"
-                                     class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
-                                </div>
+                                <div *ngIf="campaign.isLatest" class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}</div>
                                 {{ campaign.name }}
                             </div>
                         </a>
@@ -123,19 +121,19 @@
 </div>
 <div class="row">
     <div class="col-xs-12">
-        <loader [isLoaderVisible]="isLoading" [relativePosition]="isFetchingMoreCampaigns" ></loader>
+        <loader [isLoaderVisible]="isLoadingMore" [relativePosition]="isFetchingMoreCampaigns" ></loader>
     </div>
 </div>
-<div *ngIf="!isCampaignStillAvailable() && startIndex > loadMoreCampaignCount" class="pd15">
+<div *ngIf="!isCampaignStillAvailable() && !isLoadingMore && !isLoading && getCurrentTab() !== recommendTab && conditions.startIndex > 1" class="pd15">
     {{"No more campaign to load!" | translate}}
 </div>
-<div *ngIf="isCampaignNotExist" class="col-md-12 mt10 p0">
+<div *ngIf="isCampaignNotExist && !isLoading" class="col-md-12 mt10 p0">
     <div class="panel pd10 mh-100px">
         {{ "No campaigns found at the moment." | translate }}
     </div>
 </div>
 <div *ngIf="deviceInfo.isMobile" class="mh-100px"></div>
-<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup" [promiseLoading]="promiseLoadingButton"></at-popup>
+<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup" [showLoadingIcon]="isApplyCampaignLoading"></at-popup>
 <at-affiliation-link-urls [quickLink]="quickLink" [textLinks]="textLinks" [campaignId]="campaignId" [campaignName]="campaignName" [isVisibleAffiliationLinkUrls]="isVisibleAffiliationLinkUrls" (closeAffiliationLikUrls)="closeAffiliationLikUrls()"></at-affiliation-link-urls>
 <tutorial-overlay id="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]"></tutorial-overlay>
 <tutorial-overlay id="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]"></tutorial-overlay>

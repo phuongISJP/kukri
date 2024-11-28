@@ -108,47 +108,25 @@
                 </ul>
             </div>
         </div>
-        <div class="col-md-12 col-xs-12 search-form-group panel border-radius-10">
+        <div class="col-md-12 col-xs-12 invoices-table-group panel border-radius-10">
             <div class="heading-text">
                 <h4>{{ "Invoice" | translate }}</h4>
             </div>
-            <div class="mb20 mini-box panel-report">
-                <form role="form" class="form-horizontal ng-pristine ng-valid">
-                    <div class="row form-group">
-                        <div class="col-md-5 caret-toggle mb10">
-                            <input daterangepicker
-                                   customDateRangePicker
-                                   name="monthRangePicker"
-                                   class="form-control dropdown"
-                                   [options]="monthRangePicker.options"
-                                   [ngModel]="monthRangePicker.range"
-                                   (selected)="onMonthRangeSelected($event)"/>
-                        </div>
-                        <div class="col-md-5">
-                            <input type="text" class="form-control"
-                                   name="invoiceNumber"
-                                   [(ngModel)]="invoiceNumber"
-                                   placeholder="{{'Invoice Number' | translate}}">
-                        </div>
-                        <div class="col-md-2">
-                            <button class="btn btn-primary w100-xs search-button right"
-                                    type="button"
-                                    (click)="searchPayments()">{{ "Show Report" | translate }}
-                            </button>
-                        </div>
-                    </div>
-                </form>
+            <div class="invoice-search-group">
+                <app-item-tags [items]="selectedDateTags" *ngIf="!isMobile"
+                               [isShowRemoveItem]="false"></app-item-tags>
+                <app-invoice-search
+                        (submitSearchCondition)="searchPayments($event)"></app-invoice-search>
+                <app-item-tags [items]="selectedDateTags" *ngIf="isMobile"
+                               [isShowRemoveItem]="false"></app-item-tags>
             </div>
-            <div class="">
-                <div>
+            <div class="invoices-table">
                     <button [showLoading]="showLoadingBtn"
-                            class="csv-download-button btn-sm"
+                            class="csv-download-button btn-sm mb15"
                             [disabled]="!isDownloadAllow" (click)="download()">
                         <i *ngIf="!showLoadingBtn" class="fa fa-download"
                            aria-hidden="true"></i> {{ "Download" | translate }}
                     </button>
-                </div>
-                <br/>
                 <ng-container *ngIf="!isSearching">
                     <div class="table-responsive">
                         <table class="table table-striped"

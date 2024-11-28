@@ -1,15 +1,13 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { TranslateModule } from '@ngx-translate/core';
-
-import { ItemTagsComponent } from '../components';
 import { DirectivesModule } from './directives.module';
+import { ItemTagsComponent } from '../components';
 
 @NgModule({
     imports: [CommonModule, TranslateModule, DirectivesModule],
-  declarations: [ ItemTagsComponent ],
-  exports: [ ItemTagsComponent ]
+    declarations: [ ItemTagsComponent ],
+    exports: [ ItemTagsComponent ]
 })
 export class ItemTagsModule {
 }

@@ -7,6 +7,7 @@ import {
     CampaignTabService,
     PagesService,
     ReferralService,
+    SelectedCampaign,
     SiteService
 } from '../../../shared';
 import { Subscription } from 'rxjs/Subscription';
@@ -16,8 +17,8 @@ import { Subscription } from 'rxjs/Subscription';
 } )
 
 export class InvitationUrlComponent implements OnInit, OnDestroy {
-    isLoading: boolean = false;
-    isError: boolean = false;
+    isLoading = false;
+    isError = false;
     isAffiliated: boolean;
     campaign: Campaign;
     noImagePath = 'assets/images/no-image.png';
@@ -47,21 +48,9 @@ export class InvitationUrlComponent implements OnInit, OnDestroy {
 
         if ( !this.subscriptionSelectedCampaign ) {
             this.subscriptionSelectedCampaign = this.campaignTabService.selectedCampaign.subscribe(
-                ( selectedCampaign: {
-                    id: number,
-                    name: string,
-                    tab: string,
-                    isAffiliated: boolean,
-                    landingUrl: string,
-                    imageUrl: string,
-                    anchorText: string
-                } ) => {
-                    this.showCampaignTabs(
-                        selectedCampaign.id,
-                        selectedCampaign.name,
-                        selectedCampaign.tab,
-                        selectedCampaign.isAffiliated );
-                } );
+                ( selectedCampaign: SelectedCampaign ) => {
+                    this.showCampaignTabs( selectedCampaign );
+                });
         }
     }
 
@@ -90,9 +79,9 @@ export class InvitationUrlComponent implements OnInit, OnDestroy {
         } );
     }
 
-    showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean ) {
-        const selectedTab = isAffiliated ? 'affiliated' : 'available';
-        this.router.navigate( ['/dashboard/sites/campaigns/details/', id, selectedTab] );
+    showCampaignTabs( selectedCampaign: SelectedCampaign ) {
+        const selectedTab = selectedCampaign.isAffiliated ? 'affiliated' : 'available';
+        this.router.navigate( ['/dashboard/sites/campaigns/details/', selectedCampaign.id, selectedTab] );
     }
 
     closeCampaignTabs() {
@@ -105,6 +94,7 @@ export class InvitationUrlComponent implements OnInit, OnDestroy {
     }
 
     showCampaign( id: number, name: string, tab: string = 'details', isAffiliated: boolean = false, isReferralCampaign: boolean = true ): void {
-        this.campaignTabService.selectCampaign( id, name, tab, isAffiliated, isReferralCampaign );
+        const selectedCampaign = new SelectedCampaign( id, name, tab, isAffiliated, isReferralCampaign );
+        this.campaignTabService.selectCampaign( selectedCampaign );
     }
 }

@@ -572,6 +572,7 @@
   "Budget Type": "Budget Type",
   "Budget Cap": "Budget Cap",
   "Apply Now": "Apply Now",
+  "Max reward": "Max reward",
 
   "__SHOW PRODUCT FEED__": "show-product-feed.component.html",
   "Failed to show/copy the product feed.": "Failed to show/copy the product feed.",

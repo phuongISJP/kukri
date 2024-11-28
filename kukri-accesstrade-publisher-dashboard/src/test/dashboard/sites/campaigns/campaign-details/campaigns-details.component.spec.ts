@@ -5,7 +5,7 @@ import {
 } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaigns-details.component';
 import {
     Campaign,
-    ItemGroup,
+   FindCampaignListRequest, ItemGroup,
    ProductFeed, QuickLink,
     ShowCreative,
     SubId,
@@ -279,332 +279,332 @@ describe('CampaignsDetailsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.campaignId ).toEqual( campaignId );
-        expect( underTest.originTab ).toEqual( 'Recommended' );
-        expect( underTest.selectedTab ).toEqual( 0 );
-        expect( underTest.isFailed ).toBeTruthy();
-        expect( underTest.isLoading ).toBeFalsy();
+        expect(underTest.campaignId).toEqual(campaignId);
+        expect(underTest.originTab).toEqual('Recommended');
+        expect(underTest.selectedTab).toEqual(0);
+        expect(underTest.isFailed).toBeTruthy();
+        expect(underTest.isLoading).toBeFalsy();
 
-        expect( underTest.setQueryParameters ).toHaveBeenCalled();
-        expect( underTest.findSimilarCategoryCampaigns ).not.toHaveBeenCalled();
-        expect( underTest.findReferralLinks ).not.toHaveBeenCalled();
-        expect( mockCreativeService.listCreativeAvailabilities ).not.toHaveBeenCalled();
-        expect( mockCreativeService.getQuickLink ).not.toHaveBeenCalled();
-        expect( mockSiteService.listSubIds ).toHaveBeenCalledWith( currentSiteId );
-    } );
+        expect(underTest.setQueryParameters).toHaveBeenCalled();
+        expect(underTest.findSimilarCategoryCampaigns).not.toHaveBeenCalled();
+        expect(underTest.findReferralLinks).not.toHaveBeenCalled();
+        expect(mockCreativeService.listCreativeAvailabilities).not.toHaveBeenCalled();
+        expect(mockCreativeService.getQuickLink).not.toHaveBeenCalled();
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
+    });
 
-    it( 'Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is referral campaign', () => {
+    it('Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is referral campaign', () => {
         // given
         campaign.categories = campaignCategories;
         campaign.isReferralCampaign = true;
-        mockActivatedRoute.params = Observable.of( {
+        mockActivatedRoute.params = Observable.of({
             'id': campaignId,
             'originListTab': originListTab,
             'tabIndex': selectedTabIndex
-        } );
-        spyOn( underTest, 'setQueryParameters' ).and.stub();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
-        spyOn( underTest, 'findSimilarCategoryCampaigns' ).and.stub();
-        spyOn( underTest, 'findReferralLinks' ).and.stub();
+        });
+        spyOn(underTest, 'setQueryParameters').and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(underTest, 'findSimilarCategoryCampaigns').and.stub();
+        spyOn(underTest, 'findReferralLinks').and.stub();
 
-        spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.stub();
-        spyOn( mockCreativeService, 'getQuickLink' ).and.stub();
-        spyOn( mockSiteService, 'listSubIds' ).and.returnValue( Observable.of( subIdGroups ) );
+        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.stub();
+        spyOn(mockCreativeService, 'getQuickLink').and.stub();
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.campaignId ).toEqual( campaignId );
-        expect( underTest.originTab ).toEqual( originListTab );
-        expect( underTest.selectedTab ).toEqual( selectedTabIndex );
-        expect( underTest.campaign ).toEqual( campaign );
-        expect( underTest.isReferralCampaign ).toBeTruthy();
-        expect( underTest.isFailed ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy();
+        expect(underTest.campaignId).toEqual(campaignId);
+        expect(underTest.originTab).toEqual(originListTab);
+        expect(underTest.selectedTab).toEqual(selectedTabIndex);
+        expect(underTest.campaign).toEqual(campaign);
+        expect(underTest.isReferralCampaign).toBeTruthy();
+        expect(underTest.isFailed).toBeFalsy();
+        expect(underTest.isLoading).toBeFalsy();
 
-        expect( underTest.setQueryParameters ).toHaveBeenCalled();
-        expect( underTest.findSimilarCategoryCampaigns ).toHaveBeenCalledWith( campaignCategories );
-        expect( underTest.findReferralLinks ).toHaveBeenCalled();
-        expect( mockCreativeService.listCreativeAvailabilities ).not.toHaveBeenCalled();
-        expect( mockCreativeService.getQuickLink ).not.toHaveBeenCalled();
-        expect( mockSiteService.listSubIds ).toHaveBeenCalledWith( currentSiteId );
-    } );
+        expect(underTest.setQueryParameters).toHaveBeenCalled();
+        expect(underTest.findSimilarCategoryCampaigns).toHaveBeenCalledWith(campaignCategories);
+        expect(underTest.findReferralLinks).toHaveBeenCalled();
+        expect(mockCreativeService.listCreativeAvailabilities).not.toHaveBeenCalled();
+        expect(mockCreativeService.getQuickLink).not.toHaveBeenCalled();
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
+    });
 
-    it( 'Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is not approved', () => {
+    it('Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is not approved', () => {
         // given
         campaign.categories = campaignCategories;
         campaign.isReferralCampaign = false;
         campaign.affiliationStatus = 'APPLYING';
-        mockActivatedRoute.params = Observable.of( {
+        mockActivatedRoute.params = Observable.of({
             'id': campaignId,
             'originListTab': originListTab,
             'tabIndex': selectedTabIndex
-        } );
-        spyOn( underTest, 'setQueryParameters' ).and.stub();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
-        spyOn( underTest, 'findSimilarCategoryCampaigns' ).and.stub();
-        spyOn( underTest, 'findReferralLinks' ).and.stub();
-        spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.stub();
-        spyOn( mockCreativeService, 'getQuickLink' ).and.stub();
-        spyOn( mockSiteService, 'listSubIds' ).and.returnValue( Observable.of( subIdGroups ) );
+        });
+        spyOn(underTest, 'setQueryParameters').and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(underTest, 'findSimilarCategoryCampaigns').and.stub();
+        spyOn(underTest, 'findReferralLinks').and.stub();
+        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.stub();
+        spyOn(mockCreativeService, 'getQuickLink').and.stub();
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.campaignId ).toEqual( campaignId );
-        expect( underTest.originTab ).toEqual( originListTab );
-        expect( underTest.selectedTab ).toEqual( selectedTabIndex );
-        expect( underTest.campaign ).toEqual( campaign );
-        expect( underTest.isReferralCampaign ).toBeFalsy();
-        expect( underTest.isFailed ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy();
+        expect(underTest.campaignId).toEqual(campaignId);
+        expect(underTest.originTab).toEqual(originListTab);
+        expect(underTest.selectedTab).toEqual(selectedTabIndex);
+        expect(underTest.campaign).toEqual(campaign);
+        expect(underTest.isReferralCampaign).toBeFalsy();
+        expect(underTest.isFailed).toBeFalsy();
+        expect(underTest.isLoading).toBeFalsy();
 
-        expect( underTest.setQueryParameters ).toHaveBeenCalled();
-        expect( underTest.findSimilarCategoryCampaigns ).toHaveBeenCalledWith( campaignCategories );
-        expect( underTest.findReferralLinks ).not.toHaveBeenCalled();
-        expect( mockCreativeService.listCreativeAvailabilities ).not.toHaveBeenCalled();
-        expect( mockCreativeService.getQuickLink ).not.toHaveBeenCalled();
-        expect( mockSiteService.listSubIds ).toHaveBeenCalledWith( currentSiteId );
-    } );
+        expect(underTest.setQueryParameters).toHaveBeenCalled();
+        expect(underTest.findSimilarCategoryCampaigns).toHaveBeenCalledWith(campaignCategories);
+        expect(underTest.findReferralLinks).not.toHaveBeenCalled();
+        expect(mockCreativeService.listCreativeAvailabilities).not.toHaveBeenCalled();
+        expect(mockCreativeService.getQuickLink).not.toHaveBeenCalled();
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
+    });
 
-    it( 'Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is approved quick link available is false', () => {
+    it('Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is approved quick link available is false', () => {
         // given
         campaign.categories = campaignCategories;
         campaign.isReferralCampaign = false;
         campaign.affiliationStatus = 'APPROVED';
-        mockActivatedRoute.params = Observable.of( {
+        mockActivatedRoute.params = Observable.of({
             'id': campaignId,
             'originListTab': originListTab,
             'tabIndex': selectedTabIndex
-        } );
-        const creativeAvailabilityFlags: Campaign = new Campaign( campaignId, campaignName );
+        });
+        const creativeAvailabilityFlags: Campaign = new Campaign(campaignId, campaignName);
         creativeAvailabilityFlags.quickLinkAvailable = false;
 
-        spyOn( underTest, 'setQueryParameters' ).and.stub();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
-        spyOn( underTest, 'findSimilarCategoryCampaigns' ).and.stub();
-        spyOn( underTest, 'findReferralLinks' ).and.stub();
-        spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( Observable.of( creativeAvailabilityFlags ) );
-        spyOn( mockCreativeService, 'getQuickLink' ).and.stub();
-        spyOn( mockSiteService, 'listSubIds' ).and.returnValue( Observable.of( subIdGroups ) );
+        spyOn(underTest, 'setQueryParameters').and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(underTest, 'findSimilarCategoryCampaigns').and.stub();
+        spyOn(underTest, 'findReferralLinks').and.stub();
+        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(Observable.of(creativeAvailabilityFlags));
+        spyOn(mockCreativeService, 'getQuickLink').and.stub();
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.campaignId ).toEqual( campaignId );
-        expect( underTest.originTab ).toEqual( originListTab );
-        expect( underTest.selectedTab ).toEqual( selectedTabIndex );
-        expect( underTest.campaign ).toEqual( campaign );
-        expect( underTest.isReferralCampaign ).toBeFalsy();
-        expect( underTest.isQuickLinkAvailable ).toBeFalsy();
-        expect( underTest.isFailed ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy();
+        expect(underTest.campaignId).toEqual(campaignId);
+        expect(underTest.originTab).toEqual(originListTab);
+        expect(underTest.selectedTab).toEqual(selectedTabIndex);
+        expect(underTest.campaign).toEqual(campaign);
+        expect(underTest.isReferralCampaign).toBeFalsy();
+        expect(underTest.isQuickLinkAvailable).toBeFalsy();
+        expect(underTest.isFailed).toBeFalsy();
+        expect(underTest.isLoading).toBeFalsy();
 
-        expect( underTest.setQueryParameters ).toHaveBeenCalled();
-        expect( underTest.findSimilarCategoryCampaigns ).toHaveBeenCalledWith( campaignCategories );
-        expect( underTest.findReferralLinks ).not.toHaveBeenCalled();
-        expect( mockCreativeService.listCreativeAvailabilities ).toHaveBeenCalledWith( currentSiteId, campaignId );
-        expect( mockCreativeService.getQuickLink ).not.toHaveBeenCalled();
-        expect( mockSiteService.listSubIds ).toHaveBeenCalledWith( currentSiteId );
-    } );
+        expect(underTest.setQueryParameters).toHaveBeenCalled();
+        expect(underTest.findSimilarCategoryCampaigns).toHaveBeenCalledWith(campaignCategories);
+        expect(underTest.findReferralLinks).not.toHaveBeenCalled();
+        expect(mockCreativeService.listCreativeAvailabilities).toHaveBeenCalledWith(currentSiteId, campaignId);
+        expect(mockCreativeService.getQuickLink).not.toHaveBeenCalled();
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
+    });
 
-    it( 'Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is approved quick link available is true and finding quick link is error ', () => {
+    it('Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is approved quick link available is true and finding quick link is error ', () => {
         // given
         campaign.categories = campaignCategories;
         campaign.isReferralCampaign = false;
         campaign.affiliationStatus = 'APPROVED';
-        mockActivatedRoute.params = Observable.of( {
+        mockActivatedRoute.params = Observable.of({
             'id': campaignId,
             'originListTab': originListTab,
             'tabIndex': selectedTabIndex
-        } );
-        const creativeAvailabilityFlags: Campaign = new Campaign( campaignId, campaignName );
+        });
+        const creativeAvailabilityFlags: Campaign = new Campaign(campaignId, campaignName);
         creativeAvailabilityFlags.quickLinkAvailable = true;
 
-        spyOn( underTest, 'setQueryParameters' ).and.stub();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
-        spyOn( underTest, 'findSimilarCategoryCampaigns' ).and.stub();
-        spyOn( underTest, 'findReferralLinks' ).and.stub();
-        spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( Observable.of( creativeAvailabilityFlags ) );
-        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( Observable.throw( error ) );
-        spyOn( mockSiteService, 'listSubIds' ).and.returnValue( Observable.of( subIdGroups ) );
+        spyOn(underTest, 'setQueryParameters').and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(underTest, 'findSimilarCategoryCampaigns').and.stub();
+        spyOn(underTest, 'findReferralLinks').and.stub();
+        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(Observable.of(creativeAvailabilityFlags));
+        spyOn(mockCreativeService, 'getQuickLink').and.returnValue(Observable.throw(error));
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.campaignId ).toEqual( campaignId );
-        expect( underTest.originTab ).toEqual( originListTab );
-        expect( underTest.selectedTab ).toEqual( selectedTabIndex );
-        expect( underTest.campaign ).toEqual( campaign );
-        expect( underTest.isReferralCampaign ).toBeFalsy();
-        expect( underTest.isQuickLinkAvailable ).toBeTruthy();
-        expect( underTest.isFailed ).toBeTruthy();
-        expect( underTest.isLoading ).toBeFalsy();
+        expect(underTest.campaignId).toEqual(campaignId);
+        expect(underTest.originTab).toEqual(originListTab);
+        expect(underTest.selectedTab).toEqual(selectedTabIndex);
+        expect(underTest.campaign).toEqual(campaign);
+        expect(underTest.isReferralCampaign).toBeFalsy();
+        expect(underTest.isQuickLinkAvailable).toBeTruthy();
+        expect(underTest.isFailed).toBeTruthy();
+        expect(underTest.isLoading).toBeFalsy();
 
-        expect( underTest.setQueryParameters ).toHaveBeenCalled();
-        expect( underTest.findSimilarCategoryCampaigns ).toHaveBeenCalledWith( campaignCategories );
-        expect( underTest.findReferralLinks ).not.toHaveBeenCalled();
-        expect( mockCreativeService.listCreativeAvailabilities ).toHaveBeenCalledWith( currentSiteId, campaignId );
-        expect( mockCreativeService.getQuickLink ).toHaveBeenCalledWith( currentSiteId, campaignId );
-        expect( mockSiteService.listSubIds ).toHaveBeenCalledWith( currentSiteId );
-    } );
+        expect(underTest.setQueryParameters).toHaveBeenCalled();
+        expect(underTest.findSimilarCategoryCampaigns).toHaveBeenCalledWith(campaignCategories);
+        expect(underTest.findReferralLinks).not.toHaveBeenCalled();
+        expect(mockCreativeService.listCreativeAvailabilities).toHaveBeenCalledWith(currentSiteId, campaignId);
+        expect(mockCreativeService.getQuickLink).toHaveBeenCalledWith(currentSiteId, campaignId);
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
+    });
 
-    it( 'Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is approved quick link available is true and finding quick link is not error ', () => {
+    it('Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is approved quick link available is true and finding quick link is not error ', () => {
         // given
         campaign.categories = campaignCategories;
         campaign.isReferralCampaign = false;
         campaign.affiliationStatus = 'APPROVED';
-        mockActivatedRoute.params = Observable.of( {
+        mockActivatedRoute.params = Observable.of({
             'id': campaignId,
             'originListTab': originListTab,
             'tabIndex': selectedTabIndex
-        } );
-        const creativeAvailabilityFlags: Campaign = new Campaign( campaignId, campaignName );
+        });
+        const creativeAvailabilityFlags: Campaign = new Campaign(campaignId, campaignName);
         creativeAvailabilityFlags.quickLinkAvailable = true;
         const quickLink: QuickLink = new QuickLink();
         const affiliateLink: string = 'affiliateLink';
         quickLink.affiliateLink = affiliateLink;
 
-        spyOn( underTest, 'setQueryParameters' ).and.stub();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
-        spyOn( underTest, 'findSimilarCategoryCampaigns' ).and.stub();
-        spyOn( underTest, 'findReferralLinks' ).and.stub();
-        spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( Observable.of( creativeAvailabilityFlags ) );
-        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( Observable.of( quickLink ) );
-        spyOn( mockSiteService, 'listSubIds' ).and.returnValue( Observable.of( subIdGroups ) );
+        spyOn(underTest, 'setQueryParameters').and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(underTest, 'findSimilarCategoryCampaigns').and.stub();
+        spyOn(underTest, 'findReferralLinks').and.stub();
+        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(Observable.of(creativeAvailabilityFlags));
+        spyOn(mockCreativeService, 'getQuickLink').and.returnValue(Observable.of(quickLink));
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.campaignId ).toEqual( campaignId );
-        expect( underTest.originTab ).toEqual( originListTab );
-        expect( underTest.selectedTab ).toEqual( selectedTabIndex );
-        expect( underTest.campaign ).toEqual( campaign );
-        expect( underTest.quickLink ).toEqual( quickLink );
-        expect( underTest.quickLinkUrl ).toEqual( affiliateLink );
+        expect(underTest.campaignId).toEqual(campaignId);
+        expect(underTest.originTab).toEqual(originListTab);
+        expect(underTest.selectedTab).toEqual(selectedTabIndex);
+        expect(underTest.campaign).toEqual(campaign);
+        expect(underTest.quickLink).toEqual(quickLink);
+        expect(underTest.quickLinkUrl).toEqual(affiliateLink);
 
-        expect( underTest.isReferralCampaign ).toBeFalsy();
-        expect( underTest.isQuickLinkAvailable ).toBeTruthy();
-        expect( underTest.isFailed ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.setQueryParameters ).toHaveBeenCalled();
-        expect( underTest.findSimilarCategoryCampaigns ).toHaveBeenCalledWith( campaignCategories );
-        expect( underTest.findReferralLinks ).not.toHaveBeenCalled();
-        expect( mockCreativeService.listCreativeAvailabilities ).toHaveBeenCalledWith( currentSiteId, campaignId );
-        expect( mockCreativeService.getQuickLink ).toHaveBeenCalledWith( currentSiteId, campaignId );
-        expect( mockSiteService.listSubIds ).toHaveBeenCalledWith( currentSiteId );
-    } );
+        expect(underTest.isReferralCampaign).toBeFalsy();
+        expect(underTest.isQuickLinkAvailable).toBeTruthy();
+        expect(underTest.isFailed).toBeFalsy();
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.setQueryParameters).toHaveBeenCalled();
+        expect(underTest.findSimilarCategoryCampaigns).toHaveBeenCalledWith(campaignCategories);
+        expect(underTest.findReferralLinks).not.toHaveBeenCalled();
+        expect(mockCreativeService.listCreativeAvailabilities).toHaveBeenCalledWith(currentSiteId, campaignId);
+        expect(mockCreativeService.getQuickLink).toHaveBeenCalledWith(currentSiteId, campaignId);
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
+    });
 
-    it( 'Method ngAfterviewChecked SHOULD set correct values WHEN called and device is mobile', () => {
+    it('Method ngAfterviewChecked SHOULD set correct values WHEN called and device is mobile', () => {
         // given
-        underTest.affiliateLinkBlock = new ElementRef<any>( null );
-        const affiliateLinkBlock = document.createElement( 'div' );
+        underTest.affiliateLinkBlock = new ElementRef<any>(null);
+        const affiliateLinkBlock = document.createElement('div');
         affiliateLinkBlock.style.width = '100px';
-        document.body.appendChild( affiliateLinkBlock );
-        const linkBlock = document.createElement( 'div' );
-        document.body.appendChild( linkBlock );
-        underTest.linkBlock = new ElementRef<any>( linkBlock );
-        underTest.affiliateLinkBlock = new ElementRef<any>( affiliateLinkBlock );
+        document.body.appendChild(affiliateLinkBlock);
+        const linkBlock = document.createElement('div');
+        document.body.appendChild(linkBlock);
+        underTest.linkBlock = new ElementRef<any>(linkBlock);
+        underTest.affiliateLinkBlock = new ElementRef<any>(affiliateLinkBlock);
         const blockWidth = underTest.affiliateLinkBlock.nativeElement.offsetWidth;
-        spyOnProperty( window, 'innerWidth' ).and.returnValue( 400 );
+        spyOnProperty(window, 'innerWidth').and.returnValue(400);
 
         // when
         underTest.ngAfterViewChecked();
 
         // then
-        expect( underTest.linkBlock.nativeElement.style.width ).toEqual( blockWidth * 0.7 + 'px' );
-    } );
+        expect(underTest.linkBlock.nativeElement.style.width).toEqual(blockWidth * 0.7 + 'px');
+    });
 
-    it( 'Method ngAfterviewChecked SHOULD set correct values WHEN called and device is not mobile', () => {
+    it('Method ngAfterviewChecked SHOULD set correct values WHEN called and device is not mobile', () => {
         // given
-        underTest.affiliateLinkBlock = new ElementRef<any>( null );
-        const affiliateLinkBlock = document.createElement( 'div' );
+        underTest.affiliateLinkBlock = new ElementRef<any>(null);
+        const affiliateLinkBlock = document.createElement('div');
         affiliateLinkBlock.style.width = '500px';
-        document.body.appendChild( affiliateLinkBlock );
-        const linkBlock = document.createElement( 'div' );
-        document.body.appendChild( linkBlock );
-        underTest.linkBlock = new ElementRef<any>( linkBlock );
-        underTest.affiliateLinkBlock = new ElementRef<any>( affiliateLinkBlock );
+        document.body.appendChild(affiliateLinkBlock);
+        const linkBlock = document.createElement('div');
+        document.body.appendChild(linkBlock);
+        underTest.linkBlock = new ElementRef<any>(linkBlock);
+        underTest.affiliateLinkBlock = new ElementRef<any>(affiliateLinkBlock);
         const blockWidth = underTest.affiliateLinkBlock.nativeElement.offsetWidth;
-        spyOnProperty( window, 'innerWidth' ).and.returnValue( 800 );
+        spyOnProperty(window, 'innerWidth').and.returnValue(800);
 
         // when
         underTest.ngAfterViewChecked();
 
         // then
-        expect( underTest.linkBlock.nativeElement.style.width ).toEqual( blockWidth - 32 + 'px' );
-    } );
+        expect(underTest.linkBlock.nativeElement.style.width).toEqual(blockWidth - 32 + 'px');
+    });
 
-    it( 'Method findReferralLinks SHOULD set correct data WHEN finding enabled influencer referral is error', () => {
+    it('Method findReferralLinks SHOULD set correct data WHEN finding enabled influencer referral is error', () => {
         // given
         underTest.isLoading = true;
-        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
-        spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.of( hashedPublisherId ) );
-        spyOn( mockCampaignService, 'isEnabledInfluencerReferral' ).and.returnValue( Observable.throw( error ) );
-        spyOn( underTest, 'generatePublisherInvitationLinkUrl' ).and.stub();
-        spyOn( underTest, 'generateInfluencerInvitationLinkUrl' ).and.stub();
+        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(Observable.of(countryCode));
+        spyOn(mockPublisherAccountService, 'getHashedPublisherId').and.returnValue(Observable.of(hashedPublisherId));
+        spyOn(mockCampaignService, 'isEnabledInfluencerReferral').and.returnValue(Observable.throw(error));
+        spyOn(underTest, 'generatePublisherInvitationLinkUrl').and.stub();
+        spyOn(underTest, 'generateInfluencerInvitationLinkUrl').and.stub();
 
         // when
         underTest.findReferralLinks();
 
         // then
-        expect( underTest.referralLinkClassName ).toBe( '' );
-        expect( underTest.heightForTwoUrls ).toBe( '' );
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.generatePublisherInvitationLinkUrl ).not.toHaveBeenCalled();
-        expect( underTest.generateInfluencerInvitationLinkUrl ).not.toHaveBeenCalled();
-    } );
+        expect(underTest.referralLinkClassName).toBe('');
+        expect(underTest.heightForTwoUrls).toBe('');
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.generatePublisherInvitationLinkUrl).not.toHaveBeenCalled();
+        expect(underTest.generateInfluencerInvitationLinkUrl).not.toHaveBeenCalled();
+    });
 
-    it( 'Method findReferralLinks SHOULD set correct data WHEN isEnabledInfluencerReferral is false', () => {
+    it('Method findReferralLinks SHOULD set correct data WHEN isEnabledInfluencerReferral is false', () => {
         // given
         underTest.isLoading = true;
-        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
-        spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.of( hashedPublisherId ) );
-        spyOn( mockCampaignService, 'isEnabledInfluencerReferral' ).and.returnValue( Observable.of( false ) );
-        spyOn( underTest, 'generatePublisherInvitationLinkUrl' ).and.returnValue( publisherInvitationLinkUrl );
-        spyOn( underTest, 'generateInfluencerInvitationLinkUrl' ).and.stub();
+        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(Observable.of(countryCode));
+        spyOn(mockPublisherAccountService, 'getHashedPublisherId').and.returnValue(Observable.of(hashedPublisherId));
+        spyOn(mockCampaignService, 'isEnabledInfluencerReferral').and.returnValue(Observable.of(false));
+        spyOn(underTest, 'generatePublisherInvitationLinkUrl').and.returnValue(publisherInvitationLinkUrl);
+        spyOn(underTest, 'generateInfluencerInvitationLinkUrl').and.stub();
 
         // when
         underTest.findReferralLinks();
 
         // then
-        expect( underTest.referralLinkClassName ).toBe( '' );
-        expect( underTest.heightForTwoUrls ).toBe( '' );
-        expect( underTest.publisherInvitationLinkUrl ).toBe( publisherInvitationLinkUrl );
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.generateInfluencerInvitationLinkUrl ).not.toHaveBeenCalled();
-    } );
+        expect(underTest.referralLinkClassName).toBe('');
+        expect(underTest.heightForTwoUrls).toBe('');
+        expect(underTest.publisherInvitationLinkUrl).toBe(publisherInvitationLinkUrl);
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.generateInfluencerInvitationLinkUrl).not.toHaveBeenCalled();
+    });
 
-    it( 'Method findReferralLinks SHOULD set correct data WHEN isEnabledInfluencerReferral is true', () => {
+    it('Method findReferralLinks SHOULD set correct data WHEN isEnabledInfluencerReferral is true', () => {
         // given
         underTest.isLoading = true;
         const influencerInvitationLinkUrl = "influencerInvitationLinkUrl";
-        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
-        spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.of( hashedPublisherId ) );
-        spyOn( mockCampaignService, 'isEnabledInfluencerReferral' ).and.returnValue( Observable.of( true ) );
-        spyOn( underTest, 'generatePublisherInvitationLinkUrl' ).and.returnValue( publisherInvitationLinkUrl );
-        spyOn( underTest, 'generateInfluencerInvitationLinkUrl' ).and.returnValue( influencerInvitationLinkUrl );
+        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(Observable.of(countryCode));
+        spyOn(mockPublisherAccountService, 'getHashedPublisherId').and.returnValue(Observable.of(hashedPublisherId));
+        spyOn(mockCampaignService, 'isEnabledInfluencerReferral').and.returnValue(Observable.of(true));
+        spyOn(underTest, 'generatePublisherInvitationLinkUrl').and.returnValue(publisherInvitationLinkUrl);
+        spyOn(underTest, 'generateInfluencerInvitationLinkUrl').and.returnValue(influencerInvitationLinkUrl);
 
         // when
         underTest.findReferralLinks();
 
         // then
-        expect( underTest.referralLinkClassName ).toBe( 'referral-links' );
-        expect( underTest.heightForTwoUrls ).toBe( 'campaign-header-height-for-Urls' );
-        expect( underTest.publisherInvitationLinkUrl ).toBe( publisherInvitationLinkUrl );
-        expect( underTest.influencerInvitationLinkUrl ).toBe( influencerInvitationLinkUrl );
-        expect( underTest.isLoading ).toBeFalsy();
-    } );
+        expect(underTest.referralLinkClassName).toBe('referral-links');
+        expect(underTest.heightForTwoUrls).toBe('campaign-header-height-for-Urls');
+        expect(underTest.publisherInvitationLinkUrl).toBe(publisherInvitationLinkUrl);
+        expect(underTest.influencerInvitationLinkUrl).toBe(influencerInvitationLinkUrl);
+        expect(underTest.isLoading).toBeFalsy();
+    });
 
     it('Method onCopyLink SHOULD call showSuccess WHEN given true', () => {
         // given
@@ -666,31 +666,31 @@ describe('CampaignsDetailsComponent Test', () => {
         underTest.setPopupConfiguration();
 
         // then
-        expect( underTest.popupConfiguration.title ).toEqual( 'Confirmation' );
-        expect( underTest.popupConfiguration.actionCancellationButtonName ).toEqual( 'No' );
-        expect( underTest.popupConfiguration.actionConfirmationButtonName ).toEqual( 'Yes, I accept' );
-        expect( underTest.popupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
-        expect( underTest.popupConfiguration.message ).toEqual( 'Do you accept all terms and conditions for the promotion of selected campaigns?' );
-        expect( underTest.isVisibleConfirmPopup ).toBeTruthy();
-    } );
+        expect(underTest.popupConfiguration.title).toEqual('Confirmation');
+        expect(underTest.popupConfiguration.actionCancellationButtonName).toEqual('No');
+        expect(underTest.popupConfiguration.actionConfirmationButtonName).toEqual('Yes, I accept');
+        expect(underTest.popupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
+        expect(underTest.popupConfiguration.message).toEqual('Do you accept all terms and conditions for the promotion of selected campaigns?');
+        expect(underTest.isVisibleConfirmPopup).toBeTruthy();
+    });
 
     it('Method confirmPopup SHOULD call correct methods WHEN given true', () => {
         // given
         const applyingCampaignIds = [campaignId];
         underTest.applyingCampaignIds = applyingCampaignIds;
         underTest.isVisibleConfirmPopup = true;
-        spyOn( underTest, 'applyCampaigns' ).and.stub();
-        spyOn( underTest, 'showApplyCampaignDonePopUp' ).and.stub();
+        spyOn(underTest, 'applyCampaigns').and.stub();
+        spyOn(underTest, 'showApplyCampaignDonePopUp').and.stub();
 
         // when
-        underTest.confirmPopup( true );
+        underTest.confirmPopup(true);
 
         // then
-        expect( underTest.applyingCampaignIds ).toEqual( applyingCampaignIds );
-        expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
-        expect( underTest.applyCampaigns ).toHaveBeenCalled();
-        expect( underTest.showApplyCampaignDonePopUp ).toHaveBeenCalled();
-    } );
+        expect(underTest.applyingCampaignIds).toEqual(applyingCampaignIds);
+        expect(underTest.isVisibleConfirmPopup).toBeFalsy();
+        expect(underTest.applyCampaigns).toHaveBeenCalled();
+        expect(underTest.showApplyCampaignDonePopUp).toHaveBeenCalled();
+    });
 
     it('Method confirmPopup SHOULD call correct methods WHEN given false', () => {
         // given
@@ -704,27 +704,27 @@ describe('CampaignsDetailsComponent Test', () => {
         underTest.confirmPopup( false );
 
         // then
-        expect( underTest.applyingCampaignIds.length ).toEqual( 0 );
-        expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
-        expect( underTest.applyCampaigns ).not.toHaveBeenCalled();
-        expect( underTest.showApplyCampaignDonePopUp ).not.toHaveBeenCalled();
-    } );
+        expect(underTest.applyingCampaignIds.length).toEqual(0);
+        expect(underTest.isVisibleConfirmPopup).toBeFalsy();
+        expect(underTest.applyCampaigns).not.toHaveBeenCalled();
+        expect(underTest.showApplyCampaignDonePopUp).not.toHaveBeenCalled();
+    });
 
     it('Method applyCampaigns SHOULD call correct methods WHEN updating affiliation status is error', () => {
         // given
         underTest.isVisibleConfirmPopup = true;
-        spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( Observable.throw( error ) );
-        spyOn( underTest, 'ngOnInit' ).and.stub();
+        spyOn(mockCampaignService, 'applyCampaignsAndGetResponseStatus').and.returnValue(Observable.throw(error));
+        spyOn(underTest, 'ngOnInit').and.stub();
 
         // when
         underTest.applyCampaigns();
 
         // then
-        expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeTruthy();
-        expect( underTest.ngOnInit ).not.toHaveBeenCalled();
-    } );
+        expect(underTest.isVisibleConfirmPopup).toBeFalsy();
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.isFailed).toBeTruthy();
+        expect(underTest.ngOnInit).not.toHaveBeenCalled();
+    });
 
     it('Method applyCampaigns SHOULD call correct methods WHEN updating affiliation status is error', () => {
         // given
@@ -732,50 +732,51 @@ describe('CampaignsDetailsComponent Test', () => {
         const applyingCampaignIds = [campaignId];
         underTest.applyingCampaignIds = applyingCampaignIds;
         underTest.isVisibleConfirmPopup = true;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-        spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( Observable.of( updatedCount ) );
-        spyOn( underTest, 'ngOnInit' ).and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
+        spyOn(mockCampaignService, 'applyCampaignsAndGetResponseStatus').and.returnValue(Observable.of(updatedCount));
+        spyOn(underTest, 'ngOnInit').and.stub();
 
         // when
         underTest.applyCampaigns();
 
         // then
-        expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeFalsy();
-        expect( underTest.ngOnInit ).toHaveBeenCalled();
-    } );
+        expect(underTest.isVisibleConfirmPopup).toBeFalsy();
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.isFailed).toBeFalsy();
+        expect(underTest.ngOnInit).toHaveBeenCalled();
+    });
 
     it('Method findSimilarCategoryCampaigns SHOULD do nothing WHEN given categories is null', () => {
         // given
         underTest.isLoading = true;
-        spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.stub();
+        spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.stub();
 
         // when
-        underTest.findSimilarCategoryCampaigns( null );
+        underTest.findSimilarCategoryCampaigns(null);
 
         // then
-        expect( underTest.isLoading ).toBeTruthy();
-        expect( mockCampaignService.listUnaffiliatedCampaigns ).not.toHaveBeenCalled();
-    } );
+        expect(underTest.isLoading).toBeTruthy();
+        expect(mockCampaignService.listUnaffiliatedCampaigns).not.toHaveBeenCalled();
+    });
 
     it('Method findSimilarCategoryCampaigns SHOULD do nothing WHEN given categories is null', () => {
         // given
         underTest.isLoading = true;
-        spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.stub();
+        spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.stub();
 
         // when
-        underTest.findSimilarCategoryCampaigns( [] );
+        underTest.findSimilarCategoryCampaigns([]);
 
         // then
-        expect( underTest.isLoading ).toBeTruthy();
-        expect( mockCampaignService.listUnaffiliatedCampaigns ).not.toHaveBeenCalled();
-    } );
+        expect(underTest.isLoading).toBeTruthy();
+        expect(mockCampaignService.listUnaffiliatedCampaigns).not.toHaveBeenCalled();
+    });
 
     it('Method findSimilarCategoryCampaigns SHOULD set correct data WHEN given categories is not null and categories size is not zero and finding unaffiliated campaigns is error', () => {
         // given
-        spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.throw( error ) );
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.returnValue(Observable.throw(error));
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
+        const conditions = new FindCampaignListRequest( currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
 
         // when
         underTest.findSimilarCategoryCampaigns( campaignCategories );
@@ -786,7 +787,7 @@ describe('CampaignsDetailsComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith(
-            currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18 );
+            conditions );
     } );
 
     it('Method findSimilarCategoryCampaigns SHOULD set correct data WHEN given categories is not null and categories size is not zero and finding unaffiliated campaigns is success', () => {
@@ -799,6 +800,8 @@ describe('CampaignsDetailsComponent Test', () => {
         spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( unAffiliatedCampaigns ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
         spyOn( underTest, 'createSimilarCategoryCampaignsBy' ).and.stub();
+        const conditions = new FindCampaignListRequest(
+            currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
 
         // when
         underTest.findSimilarCategoryCampaigns( campaignCategories );
@@ -812,23 +815,23 @@ describe('CampaignsDetailsComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeFalsy();
         expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith(
-            currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18 );
+            conditions );
         expect( underTest.createSimilarCategoryCampaignsBy ).toHaveBeenCalledWith( [unAffiliatedCampaign2] );
     } );
 
     it('Method showDetails SHOULD set correct data WHEN called', () => {
         // given
         const creativeType: number = 1;
-        const creative: ShowCreative = new ShowCreative( campaignId, 'RUNNING', creativeType, null );
+        const creative: ShowCreative = new ShowCreative(campaignId, 'RUNNING', creativeType, null);
         underTest.isCreativeVisible = false;
 
         // when
-        underTest.showDetails( creative );
+        underTest.showDetails(creative);
 
         // then
-        expect( underTest.isCreativeVisible ).toBeTruthy();
-        expect( underTest.creative ).toEqual( creative );
-    } );
+        expect(underTest.isCreativeVisible).toBeTruthy();
+        expect(underTest.creative).toEqual(creative);
+    });
 
     it('Method hideCreativeDetails SHOULD set correct data WHEN called', () => {
         // given
@@ -836,153 +839,153 @@ describe('CampaignsDetailsComponent Test', () => {
         underTest.isCreativeVisible = true;
 
         // when
-        underTest.hideCreativeDetails( tabIndex );
+        underTest.hideCreativeDetails(tabIndex);
 
         // then
-        expect( underTest.selectedTab ).toEqual( tabIndex );
-        expect( underTest.isCreativeVisible ).toBeFalsy();
-    } );
+        expect(underTest.selectedTab).toEqual(tabIndex);
+        expect(underTest.isCreativeVisible).toBeFalsy();
+    });
 
     it('Method showFinishedAffiliationPopUp SHOULD do nothing WHEN isTutorialActivated is false', () => {
         // given
         underTest.isVisibleTutorialCopiedAffiliationDone = false;
-        spyOn( underTest, 'isTutorialActivated' ).and.returnValue( false );
+        spyOn(underTest, 'isTutorialActivated').and.returnValue(false);
 
         // when
         underTest.showFinishedAffiliationPopUp();
 
         // then
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.title ).toEqual( '' );
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName ).toEqual( '' );
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.messages ).toEqual( undefined );
-        expect( underTest.isVisibleTutorialCopiedAffiliationDone ).toBeFalsy();
-    } );
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.title).toEqual('');
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName).toEqual('');
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.messages).toEqual(undefined);
+        expect(underTest.isVisibleTutorialCopiedAffiliationDone).toBeFalsy();
+    });
 
     it('Method hideCreativeDetails SHOULD do nothing WHEN isTutorialActivated is true and current step is not tapGetAffiliationLinkEnd', () => {
         // given
         underTest.isVisibleTutorialCopiedAffiliationDone = false;
-        spyOn( underTest, 'isTutorialActivated' ).and.returnValue( true );
-        spyOn( underTest, 'getCurrentStep' ).and.returnValue( 'tapCopy' );
+        spyOn(underTest, 'isTutorialActivated').and.returnValue(true);
+        spyOn(underTest, 'getCurrentStep').and.returnValue('tapCopy');
 
         // when
         underTest.showFinishedAffiliationPopUp();
 
         // then
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.title ).toEqual( '' );
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName ).toEqual( '' );
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.messages ).toEqual( undefined );
-        expect( underTest.isVisibleTutorialCopiedAffiliationDone ).toBeFalsy();
-    } );
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.title).toEqual('');
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName).toEqual('');
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.messages).toEqual(undefined);
+        expect(underTest.isVisibleTutorialCopiedAffiliationDone).toBeFalsy();
+    });
 
     it('Method hideCreativeDetails SHOULD set correct data WHEN isTutorialActivated is true and current step is tapGetAffiliationLinkEnd', () => {
         // given
         underTest.isVisibleTutorialCopiedAffiliationDone = false;
-        spyOn( underTest, 'isTutorialActivated' ).and.returnValue( true );
-        spyOn( underTest, 'getCurrentStep' ).and.returnValue( 'tapGetAffiliationLinkEnd' );
+        spyOn(underTest, 'isTutorialActivated').and.returnValue(true);
+        spyOn(underTest, 'getCurrentStep').and.returnValue('tapGetAffiliationLinkEnd');
 
         // when
         underTest.showFinishedAffiliationPopUp();
 
         // then
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.title ).toEqual( 'Confirmation' );
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName ).toEqual( 'Yes' );
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.messages.length ).toEqual( 2 );
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.messages[0] ).toEqual( 'You got the affiliate link to promote the campaign on your website.' );
-        expect( underTest.tutorialAffiliatedDonePopupConfiguration.messages[1] ).toEqual( 'Please add it to your site and lead site visitors to click and purchase on merchant site.' );
-        expect( underTest.isVisibleTutorialCopiedAffiliationDone ).toBeTruthy();
-    } );
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.title).toEqual('Confirmation');
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName).toEqual('Yes');
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.messages.length).toEqual(2);
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.messages[0]).toEqual('You got the affiliate link to promote the campaign on your website.');
+        expect(underTest.tutorialAffiliatedDonePopupConfiguration.messages[1]).toEqual('Please add it to your site and lead site visitors to click and purchase on merchant site.');
+        expect(underTest.isVisibleTutorialCopiedAffiliationDone).toBeTruthy();
+    });
 
     it('Method closeFinishedAffiliationPopUp SHOULD set correct data and call correct method WHEN called', () => {
         // given
         underTest.isVisibleTutorialCopiedAffiliationDone = true;
-        spyOn( underTest, 'handleGetAnAffiliateLinkPopupResult' ).and.stub();
+        spyOn(underTest, 'handleGetAnAffiliateLinkPopupResult').and.stub();
 
         // when
         underTest.closeFinishedAffiliationPopUp();
 
         // then
-        expect( underTest.isVisibleTutorialCopiedAffiliationDone ).toBeFalsy();
-        expect( underTest.handleGetAnAffiliateLinkPopupResult ).toHaveBeenCalled();
-    } );
+        expect(underTest.isVisibleTutorialCopiedAffiliationDone).toBeFalsy();
+        expect(underTest.handleGetAnAffiliateLinkPopupResult).toHaveBeenCalled();
+    });
 
     it('Method showApplyCampaignDonePopUp SHOULD do nothing WHEN isTutorialActivated is false', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = false;
-        spyOn( underTest, 'isTutorialActivated' ).and.returnValue( false );
+        spyOn(underTest, 'isTutorialActivated').and.returnValue(false);
 
         // when
         underTest.showApplyCampaignDonePopUp();
 
         // then
-        expect( underTest.tutorialApplyCampaignDonePopupConfiguration.title ).toEqual( '' );
-        expect( underTest.tutorialApplyCampaignDonePopupConfiguration.actionConfirmationButtonName ).toEqual( '' );
-        expect( underTest.tutorialApplyCampaignDonePopupConfiguration.messages ).toEqual( undefined );
-        expect( underTest.isVisibleTutorialAppliedCampaignDone ).toBeFalsy();
-    } );
+        expect(underTest.tutorialApplyCampaignDonePopupConfiguration.title).toEqual('');
+        expect(underTest.tutorialApplyCampaignDonePopupConfiguration.actionConfirmationButtonName).toEqual('');
+        expect(underTest.tutorialApplyCampaignDonePopupConfiguration.messages).toEqual(undefined);
+        expect(underTest.isVisibleTutorialAppliedCampaignDone).toBeFalsy();
+    });
 
     it('Method showApplyCampaignDonePopUp SHOULD do nothing WHEN isTutorialActivated is true and current step is not tapYes', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = false;
-        spyOn( underTest, 'isTutorialActivated' ).and.returnValue( true );
-        spyOn( underTest, 'getCurrentStep' ).and.returnValue( 'tapGetAffiliationLinkEnd' );
+        spyOn(underTest, 'isTutorialActivated').and.returnValue(true);
+        spyOn(underTest, 'getCurrentStep').and.returnValue('tapGetAffiliationLinkEnd');
 
         // when
         underTest.showApplyCampaignDonePopUp();
 
         // then
-        expect( underTest.tutorialApplyCampaignDonePopupConfiguration.title ).toEqual( '' );
-        expect( underTest.tutorialApplyCampaignDonePopupConfiguration.actionConfirmationButtonName ).toEqual( '' );
-        expect( underTest.tutorialApplyCampaignDonePopupConfiguration.messages ).toEqual( undefined );
-        expect( underTest.isVisibleTutorialAppliedCampaignDone ).toBeFalsy();
-    } );
+        expect(underTest.tutorialApplyCampaignDonePopupConfiguration.title).toEqual('');
+        expect(underTest.tutorialApplyCampaignDonePopupConfiguration.actionConfirmationButtonName).toEqual('');
+        expect(underTest.tutorialApplyCampaignDonePopupConfiguration.messages).toEqual(undefined);
+        expect(underTest.isVisibleTutorialAppliedCampaignDone).toBeFalsy();
+    });
 
     it('Method showApplyCampaignDonePopUp SHOULD set correct data WHEN isTutorialActivated is true and current step is tapYes', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = false;
-        spyOn( underTest, 'isTutorialActivated' ).and.returnValue( true );
-        spyOn( underTest, 'getCurrentStep' ).and.returnValue( 'tapYes' );
+        spyOn(underTest, 'isTutorialActivated').and.returnValue(true);
+        spyOn(underTest, 'getCurrentStep').and.returnValue('tapYes');
 
         // when
         underTest.showApplyCampaignDonePopUp();
 
         // then
-        expect( underTest.tutorialApplyCampaignDonePopupConfiguration.title ).toEqual( 'Congratulations!' );
-        expect( underTest.tutorialApplyCampaignDonePopupConfiguration.actionConfirmationButtonName ).toEqual( 'Yes' );
-        expect( underTest.tutorialApplyCampaignDonePopupConfiguration.messages.length ).toEqual( 1 );
-        expect( underTest.tutorialApplyCampaignDonePopupConfiguration.messages[0] ).toEqual( 'You have been affiliated with your first campaign' );
-        expect( underTest.isVisibleTutorialAppliedCampaignDone ).toBeTruthy();
-    } );
+        expect(underTest.tutorialApplyCampaignDonePopupConfiguration.title).toEqual('Congratulations!');
+        expect(underTest.tutorialApplyCampaignDonePopupConfiguration.actionConfirmationButtonName).toEqual('Yes');
+        expect(underTest.tutorialApplyCampaignDonePopupConfiguration.messages.length).toEqual(1);
+        expect(underTest.tutorialApplyCampaignDonePopupConfiguration.messages[0]).toEqual('You have been affiliated with your first campaign');
+        expect(underTest.isVisibleTutorialAppliedCampaignDone).toBeTruthy();
+    });
 
     it('Method closeFinishedAffiliationPopUp SHOULD set correct data and call correct method WHEN called', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = true;
-        spyOn( mockRouter, 'navigate' ).and.stub();
+        spyOn(mockRouter, 'navigate').and.stub();
 
         // when
         underTest.closeApplyCampaignDonePopUp();
 
         // then
-        expect( underTest.isVisibleTutorialAppliedCampaignDone ).toBeFalsy();
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
-    } );
+        expect(underTest.isVisibleTutorialAppliedCampaignDone).toBeFalsy();
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard']);
+    });
 
     it('Method handleGetAnAffiliateLinkPopupResult SHOULD set correct data and call correct method WHEN called', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = true;
         underTest.isLoading = true;
-        spyOn( mockPublisherAccountService, 'updateOnboardingStatus' ).and.returnValue( Observable.of( false ) );
-        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockRouter, 'navigate' ).and.stub();
+        spyOn(mockPublisherAccountService, 'updateOnboardingStatus').and.returnValue(Observable.of(false));
+        spyOn(underTest, 'endApplyCampaignTutorial').and.stub();
+        spyOn(mockRouter, 'navigate').and.stub();
 
         // when
         underTest.handleGetAnAffiliateLinkPopupResult();
 
         // then
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
-        expect( mockPublisherAccountService.updateOnboardingStatus ).toHaveBeenCalledWith( 'TASK_COMPLETED' );
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
-    } );
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.endApplyCampaignTutorial).toHaveBeenCalled();
+        expect(mockPublisherAccountService.updateOnboardingStatus).toHaveBeenCalledWith('TASK_COMPLETED');
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard']);
+    });
 
     it('Method setQueryParameters SHOULD set correct data method WHEN called', () => {
         // given
@@ -991,24 +994,24 @@ describe('CampaignsDetailsComponent Test', () => {
         const campaignTypes: string = 'campaignTypes';
         const customerCountries: string = 'customerCountries';
         const campaignApplications: string = 'campaignApplications';
-        mockActivatedRoute.queryParams = Observable.of( {
+        mockActivatedRoute.queryParams = Observable.of({
             'keyword': keyword,
             'categories': categories, 'campaignTypes': campaignTypes,
             'campaignApplications': campaignApplications,
             'customerCountries': customerCountries
-        } );
+        });
 
         // when
         underTest.setQueryParameters();
 
         // then
-        expect( underTest.campaignSearchCondition ).not.toBeNull();
-        expect( underTest.campaignSearchCondition.keyword ).toEqual( keyword );
-        expect( underTest.campaignSearchCondition.campaignCategories ).toEqual( categories );
-        expect( underTest.campaignSearchCondition.campaignTypes ).toEqual( campaignTypes );
-        expect( underTest.campaignSearchCondition.campaignApplications ).toEqual( campaignApplications );
-        expect( underTest.campaignSearchCondition.countries ).toEqual( customerCountries );
-    } );
+        expect(underTest.campaignSearchCondition).not.toBeNull();
+        expect(underTest.campaignSearchCondition.keyword).toEqual(keyword);
+        expect(underTest.campaignSearchCondition.campaignCategories).toEqual(categories);
+        expect(underTest.campaignSearchCondition.campaignTypes).toEqual(campaignTypes);
+        expect(underTest.campaignSearchCondition.campaignApplications).toEqual(campaignApplications);
+        expect(underTest.campaignSearchCondition.countries).toEqual(customerCountries);
+    });
 
     it('Method generatePublisherInvitationLinkUrl SHOULD return correct url WHEN isProductionGlobalDashboard is true', () => {
         // given
@@ -1054,42 +1057,42 @@ describe('CampaignsDetailsComponent Test', () => {
         const appendParameterUrl = 'country=sg&referral_id=hashedPublisherId';
         const influencerDashboardUrl = 'https://localhost:5202';
         const expected = 'https://localhost:5202/#/sign-in?country=sg&referral_id=hashedPublisherId';
-        spyOn( underTest, 'getInfluencerDashboardUrl' ).and.returnValue( influencerDashboardUrl );
-        spyOn( underTest, 'appendParametersForInfluencerReferral' ).and.returnValue( appendParameterUrl );
+        spyOn(underTest, 'getInfluencerDashboardUrl').and.returnValue(influencerDashboardUrl);
+        spyOn(underTest, 'appendParametersForInfluencerReferral').and.returnValue(appendParameterUrl);
 
         // when
-        const actual = underTest.generateInfluencerInvitationLinkUrl( countryCode, hashedPublisherId );
+        const actual = underTest.generateInfluencerInvitationLinkUrl(countryCode, hashedPublisherId);
 
         // then
-        expect( expected ).toEqual( actual );
-        expect( underTest.appendParametersForInfluencerReferral ).toHaveBeenCalledWith( countryCode, hashedPublisherId );
-    } );
+        expect(expected).toEqual(actual);
+        expect(underTest.appendParametersForInfluencerReferral).toHaveBeenCalledWith(countryCode, hashedPublisherId);
+    });
 
     it('Method appendParameters SHOULD return parameter with country code WHEN isCountrySelectionEnabled is true', () => {
         // given
         const countryCode = 'SG';
         const expected = 'country=sg&referral_id=hashedPublisherId';
-        spyOn( underTest, 'isCountrySelectionEnabled' ).and.returnValue( true );
+        spyOn(underTest, 'isCountrySelectionEnabled').and.returnValue(true);
 
         // when
-        const actual = underTest.appendParameters( countryCode, hashedPublisherId );
+        const actual = underTest.appendParameters(countryCode, hashedPublisherId);
 
         // then
-        expect( expected ).toEqual( actual );
-    } );
+        expect(expected).toEqual(actual);
+    });
 
     it('Method appendParameters SHOULD return parameter without country code WHEN isCountrySelectionEnabled is false', () => {
         // given
         const countryCode = 'TH';
         const expected = 'referral_id=hashedPublisherId';
-        spyOn( underTest, 'isCountrySelectionEnabled' ).and.returnValue( false );
+        spyOn(underTest, 'isCountrySelectionEnabled').and.returnValue(false);
 
         // when
-        const actual = underTest.appendParameters( countryCode, hashedPublisherId );
+        const actual = underTest.appendParameters(countryCode, hashedPublisherId);
 
         // then
-        expect( expected ).toEqual( actual );
-    } );
+        expect(expected).toEqual(actual);
+    });
 
     it('Method appendParametersForInfluencerReferral SHOULD return correct data WHEN called', () => {
         // given
@@ -1097,13 +1100,13 @@ describe('CampaignsDetailsComponent Test', () => {
         const expected = 'country=sg&referral_id=hashedPublisherId';
 
         // when
-        const actual = underTest.appendParametersForInfluencerReferral( countryCode, hashedPublisherId );
+        const actual = underTest.appendParametersForInfluencerReferral(countryCode, hashedPublisherId);
 
         // then
-        expect( expected ).toEqual( actual );
-    } );
+        expect(expected).toEqual(actual);
+    });
 
-    it( 'Method onCopyReferralLink SHOULD call upsertReferral method and showSuccess WHEN given true and upsertReferral success', () => {
+    it( 'Method onCopyReferralLink SHOULD call upsertReferral method and set false to alertCopiedLink WHEN given true', () => {
         // given
         spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( Observable.of( true ) );
         spyOn(mockAlertService, 'showSuccess').and.returnValue(undefined);

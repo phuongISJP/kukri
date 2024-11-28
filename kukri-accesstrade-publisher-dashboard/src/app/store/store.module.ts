@@ -1,6 +1,9 @@
 import { NgModule } from '@angular/core';
 import { StoreModule as NgRxStoreModule } from '@ngrx/store';
 import { EffectsModule } from '@ngrx/effects';
+import { campaignsFeatureKey } from './states/campaigns.state';
+import { campaignsReducer } from './reducers/campaigns.reducer';
+import { CampaignsEffects } from './effects/campaigns.effects';
 import { AccountEffects } from './effects/account.effects';
 import { accountReducer } from './reducers/account.reducer';
 import { accountFeatureKey } from './states/account.state';
@@ -24,7 +27,8 @@ import { reportReducer } from './reducers/report.reducer';
         NgRxStoreModule.forFeature( devicesFeatureKey, devicesReducer ),
         NgRxStoreModule.forFeature( propertiesFeatureKey, propertiesReducer ),
         NgRxStoreModule.forFeature(reportFeatureKey, reportReducer),
-        EffectsModule.forFeature( [AccountEffects, CountryEffects, DevicesEffects, PropertiesEffects] ),
+        NgRxStoreModule.forFeature( campaignsFeatureKey, campaignsReducer ),
+        EffectsModule.forFeature( [AccountEffects, CountryEffects, DevicesEffects, PropertiesEffects, CampaignsEffects] ),
     ]
 } )
 export class StoreModule {

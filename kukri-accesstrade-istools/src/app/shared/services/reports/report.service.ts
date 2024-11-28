@@ -321,7 +321,7 @@ export class ReportService {
      */
     createConversionIdsParameter( conversionIds: string, parameters: string[] ): void {
         if ( conversionIds && conversionIds.length > 0 ) {
-            let formattedConversionIds: string = conversionIds.replace( /\n/gi, apiParamValueSeparator );
+            let formattedConversionIds: string = this.formatRequestIds(conversionIds, apiParamValueSeparator);
             parameters.push( `conversionIds=${formattedConversionIds}` );
         }
     }
@@ -333,7 +333,7 @@ export class ReportService {
      */
     createConversionIds( conversionIds: string ): string[] {
         if ( conversionIds && conversionIds.length > 0 ) {
-            let formattedConversionIds: string = conversionIds.replace( /\n/gi, apiParamValueSeparator );
+            let formattedConversionIds: string = this.formatRequestIds(conversionIds, apiParamValueSeparator);
             return formattedConversionIds.split( apiParamValueSeparator );
         }
         return [];
@@ -386,7 +386,7 @@ export class ReportService {
     createMerchantIdsParameter( merchantIds: string, selectedMerchants: string, parameters: string[] ): void {
         let formattedMerchantIds: string = '';
         if ( merchantIds && merchantIds.length > 0 ) {
-            formattedMerchantIds += merchantIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedMerchantIds += this.formatRequestIds(merchantIds, apiParamValueSeparator);
         }
         if ( selectedMerchants && selectedMerchants.length > 0 ) {
             formattedMerchantIds += formattedMerchantIds.length > 0 ?
@@ -406,7 +406,7 @@ export class ReportService {
     createMerchantIds( merchantIds: string, selectedMerchants: string ): string[] {
         let formattedMerchantIds: string = '';
         if ( merchantIds && merchantIds.length > 0 ) {
-            formattedMerchantIds += merchantIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedMerchantIds += this.formatRequestIds(merchantIds, apiParamValueSeparator);
         }
         if ( selectedMerchants && selectedMerchants.length > 0 ) {
             formattedMerchantIds += formattedMerchantIds.length > 0 ?
@@ -427,7 +427,7 @@ export class ReportService {
     createPublisherIdsParameter( publisherIds: string, selectedPublishers: string, parameters: string[] ): void {
         let formattedPublisherIds: string = '';
         if ( publisherIds && publisherIds.length > 0 ) {
-            formattedPublisherIds += publisherIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedPublisherIds += this.formatRequestIds(publisherIds, apiParamValueSeparator);
         }
         if ( selectedPublishers && selectedPublishers.length > 0 ) {
             formattedPublisherIds += formattedPublisherIds.length > 0 ?
@@ -447,7 +447,7 @@ export class ReportService {
     createPublisherIds( publisherIds: string, selectedPublishers: string ): string[] {
         let formattedPublisherIds: string = '';
         if ( publisherIds && publisherIds.length > 0 ) {
-            formattedPublisherIds += publisherIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedPublisherIds += this.formatRequestIds(publisherIds, apiParamValueSeparator);
         }
         if ( selectedPublishers && selectedPublishers.length > 0 ) {
             formattedPublisherIds += formattedPublisherIds.length > 0 ?
@@ -468,7 +468,7 @@ export class ReportService {
     createCampaignIdsParameter( campaignIds: string, selectedCampaigns: string, parameters: string[] ): void {
         let formattedCampaignIds: string = '';
         if ( campaignIds && campaignIds.length > 0 ) {
-            formattedCampaignIds += campaignIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedCampaignIds += this.formatRequestIds(campaignIds, apiParamValueSeparator);
         }
         if ( selectedCampaigns && selectedCampaigns.length > 0 ) {
             formattedCampaignIds += formattedCampaignIds.length > 0 ?
@@ -488,7 +488,7 @@ export class ReportService {
     createCampaignIds( campaignIds: string, selectedCampaigns: string ): string[] {
         let formattedCampaignIds: string = '';
         if ( campaignIds && campaignIds.length > 0 ) {
-            formattedCampaignIds += campaignIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedCampaignIds += this.formatRequestIds(campaignIds, apiParamValueSeparator);
         }
         if ( selectedCampaigns && selectedCampaigns.length > 0 ) {
             formattedCampaignIds += formattedCampaignIds.length > 0 ?
@@ -509,7 +509,7 @@ export class ReportService {
     createSiteIdsParameter( siteIds: string, selectedSites: string, parameters: string[] ): void {
         let formattedSiteIds: string = '';
         if ( siteIds && siteIds.length > 0 ) {
-            formattedSiteIds += siteIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedSiteIds += this.formatRequestIds(siteIds, apiParamValueSeparator);
         }
         if ( selectedSites && selectedSites.length > 0 ) {
             formattedSiteIds += formattedSiteIds.length > 0 ? apiParamValueSeparator + selectedSites : selectedSites;
@@ -528,7 +528,7 @@ export class ReportService {
     createSiteIds( siteIds: string, selectedSites: string ): string[] {
         let formattedSiteIds: string = '';
         if ( siteIds && siteIds.length > 0 ) {
-            formattedSiteIds = siteIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedSiteIds = this.formatRequestIds(siteIds, apiParamValueSeparator);
         }
         if ( selectedSites && selectedSites.length > 0 ) {
             formattedSiteIds += formattedSiteIds.length > 0 ? apiParamValueSeparator + selectedSites : selectedSites;
@@ -546,7 +546,7 @@ export class ReportService {
      */
     createVerificationIdsParameter( verificationIds: string, parameters: string[] ): void {
         if ( verificationIds && verificationIds.length > 0 ) {
-            let formattedVerificationIds = verificationIds.replace( /\n/gi, apiParamValueSeparator );
+            let formattedVerificationIds = this.formatRequestIds(verificationIds, apiParamValueSeparator);
             parameters.push( `verificationIds=${formattedVerificationIds}` );
         }
     }
@@ -558,7 +558,7 @@ export class ReportService {
      */
     createVerificationIds( verificationIds: string ): string[] {
         if ( verificationIds && verificationIds.length > 0 ) {
-            let formattedVerificationIds = verificationIds.replace( /\n/gi, apiParamValueSeparator );
+            let formattedVerificationIds = this.formatRequestIds(verificationIds, apiParamValueSeparator);
              return formattedVerificationIds.split( apiParamValueSeparator );
         }
         return [];
@@ -571,7 +571,7 @@ export class ReportService {
      */
     createProductIdsParameter( productIds: string, parameters: string[] ): void {
         if ( productIds && productIds.length > 0 ) {
-            let formattedProductIds = productIds.replace( /\n/gi, apiParamValueSeparator );
+            let formattedProductIds = this.formatRequestIds(productIds, apiParamValueSeparator);
             parameters.push( `productIds=${formattedProductIds}` );
         }
     }
@@ -583,7 +583,7 @@ export class ReportService {
      */
     createProductIds( productIds: string ): string[] {
         if ( productIds && productIds.length > 0 ) {
-            let formattedProductIds = productIds.replace( /\n/gi, apiParamValueSeparator );
+            let formattedProductIds = this.formatRequestIds(productIds, apiParamValueSeparator);
             return formattedProductIds.split( apiParamValueSeparator );
         }
         return [];
@@ -596,7 +596,7 @@ export class ReportService {
      */
     createCreativeIdsParameter( creativeIds: string, parameters: string[] ): void {
         if ( creativeIds && creativeIds.length > 0 ) {
-            let formattedCreativeIds = creativeIds.replace( /\n/gi, apiParamValueSeparator );
+            let formattedCreativeIds = this.formatRequestIds(creativeIds, apiParamValueSeparator);
             parameters.push( `creativeIds=${formattedCreativeIds}` );
         }
     }
@@ -609,7 +609,7 @@ export class ReportService {
     createCreativeIds( creativeIds: string ): string[] {
         let formattedCreativeIds: string = '';
         if ( creativeIds && creativeIds.length > 0 ) {
-            formattedCreativeIds = creativeIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedCreativeIds = this.formatRequestIds(creativeIds, apiParamValueSeparator);
             return formattedCreativeIds.split( apiParamValueSeparator );
         }
         return [];
@@ -622,7 +622,7 @@ export class ReportService {
      */
     createResultIdsParameter( resultIds: string, parameters: string[] ): void {
         if ( resultIds && resultIds.length > 0 ) {
-            let formattedResultIds = resultIds.replace( /\n/gi, apiParamValueSeparator );
+            let formattedResultIds = this.formatRequestIds(resultIds, apiParamValueSeparator);
             parameters.push( `resultIds=${formattedResultIds}` );
         }
     }
@@ -635,7 +635,7 @@ export class ReportService {
     createResultIds( resultIds: string ): string[] {
         let formattedResultIds: string = '';
         if ( resultIds && resultIds.length > 0 ) {
-            formattedResultIds = resultIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedResultIds = this.formatRequestIds(resultIds, apiParamValueSeparator);
             return formattedResultIds.split( apiParamValueSeparator );
         }
         return [];
@@ -891,7 +891,7 @@ export class ReportService {
      */
     createBonusSettingIds( bonusSettingIds: string ): string[] {
         if ( bonusSettingIds && bonusSettingIds.length > 0 ) {
-            let formattedBonusSettingIds: string = bonusSettingIds.replace( /\n/gi, apiParamValueSeparator );
+            let formattedBonusSettingIds: string = this.formatRequestIds(bonusSettingIds, apiParamValueSeparator);
             return formattedBonusSettingIds.split( apiParamValueSeparator );
         }
         return [];
@@ -904,7 +904,7 @@ export class ReportService {
      */
     createBonusSettingIdsParameter( bonusSettingIds: string, parameters: string[] ): void {
         if ( bonusSettingIds && bonusSettingIds.length > 0 ) {
-            let formattedBonusSettingIds: string = bonusSettingIds.replace( /\n/gi, apiParamValueSeparator );
+            let formattedBonusSettingIds: string = this.formatRequestIds(bonusSettingIds, apiParamValueSeparator);
             parameters.push( `bonusSettingIds=${ formattedBonusSettingIds }` );
         }
     }
@@ -1100,6 +1100,13 @@ export class ReportService {
         bonusReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
 
         return this.apiService.putDataAndExtractResult( '/v1/staff/reports/bonus/async-export', bonusReportConditionsForDownload );
+    }
+
+    private formatRequestIds(requestIds: string, separator: string): string {
+        return requestIds
+            .replace(/\n/gi, separator)
+            .replace(/^\|+|\|+$/g, '')
+            .replace(/\|+/g, separator);
     }
 
 }

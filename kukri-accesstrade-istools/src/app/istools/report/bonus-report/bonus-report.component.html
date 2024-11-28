@@ -141,7 +141,7 @@
              class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
         <div *ngIf="isFailed"
              class="panel-body alert alert-danger">{{"Failed to show bonus report. Please try again." | translate}}</div>
-        <div *ngIf="isAllBonusType && (fixedBonusTotalCount > 0 || conversionBonusTotalCount > 0)"
+        <div *ngIf="!isLoading && isAllBonusType && (fixedBonusTotalCount > 0 || conversionBonusTotalCount > 0)"
              class="panel-body">
             <mat-tab-group class="w100 tab-group">
                 <mat-tab>

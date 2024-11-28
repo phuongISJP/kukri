@@ -1,25 +1,25 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { ViewportScroller } from "@angular/common";
+import { ViewportScroller } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable } from 'rxjs';
 import {
-    Campaign,
+    CampaignListPayload,
     CampaignService,
     campaignTabDescription,
     campaignTabName,
     CreativeService,
-    Item,
+    FindCampaignListRequest,
     LocalStorageService,
     SiteService
 } from 'src/app';
 import { TerminatedCampaignsComponent } from '../../../../../../app';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../../../../app/store/app.state';
+import {
+    loadListTerminatedCampaigns
+} from '../../../../../../app/store/actions/campaigns.actions';
+import { MockStore } from '../base-campaigns-listing.component.spec';
 
 class MockCampaignService {
-    listTerminatedCampaigns(siteId: number, keyword: string, selectedCategories: string,
-        selectedCampaignTypes: string, selectedCampaignApplications: string,
-        selectedCountries: string): Observable<any> {
-        return null;
-    }
 }
 
 class MockSiteService {
@@ -28,16 +28,16 @@ class MockSiteService {
 class MockRouter {
 }
 
-export class MockActivatedRoute {
+class MockActivatedRoute {
 }
 
-export class MockLocalStorageService {
+class MockLocalStorageService {
 }
 
 class MockCreativeService {
 }
 
-describe('TerminatedCampaignsComponent', () => {
+describe( 'TerminatedCampaignsComponent Test', () => {
     let underTest: TerminatedCampaignsComponent;
 
     const mockCampaignService = new MockCampaignService();
@@ -46,13 +46,10 @@ describe('TerminatedCampaignsComponent', () => {
     const mockRouter = new MockRouter();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
+    const mockStore = new MockStore();
 
-    const campaignId = 15;
-    const campaignName = "Test campaign";
-    const expectedCampaigns: Campaign[] = [ new Campaign( campaignId, campaignName ) ];
-
-    beforeEach(() => {
-        TestBed.configureTestingModule({
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
@@ -60,57 +57,45 @@ describe('TerminatedCampaignsComponent', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: Store, useValue: mockStore },
             ]
-        });
-    });
+        } );
+    } );
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller],
+    beforeEach( inject( [CampaignService,
+            SiteService,
+            ActivatedRoute,
+            Router,
+            CreativeService,
+            LocalStorageService,
+            ViewportScroller, Store],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
           router: Router, creativeService: CreativeService, localStorageService: LocalStorageService,
-          viewportScroller: ViewportScroller ) => {
+          viewportScroller: ViewportScroller, store: Store<AppState> ) => {
             underTest = new TerminatedCampaignsComponent(
                 campaignService,
                 siteService,
                 activatedRoute,
                 router,
-                creativeService, localStorageService, viewportScroller );
+                creativeService, localStorageService, viewportScroller, store );
         }
     ) );
 
     it( 'Method loadCampaigns SHOULD call correct methods and set values WHEN API call is successful', () => {
         // given
-        spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+        underTest.conditions = new FindCampaignListRequest( 104, 'test', '25', 'sales', 'name', 'ID' );
+        spyOn( mockStore, 'dispatch' ).and.stub();
 
         // when
-        underTest.loadCampaigns();
+        underTest.loadCampaigns(undefined);
 
         // then
-        expect( underTest.startIndex).toBe(1);
-        expect( underTest.campaigns ).toEqual( expectedCampaigns );
         expect( underTest.hasMultipleCampaignGroup ).toBeFalsy();
         expect( underTest.selectedTabName ).toBe( campaignTabName.terminated );
         expect( underTest.campaignTabDescription ).toBe( campaignTabDescription.terminated );
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeFalsy();
-    });
-
-    it( 'Method loadCampaigns SHOULD set true on failed WHEN error occurred', () => {
-        // given
-        const error = new Error();
-
-        spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.throw( error ) );
-
-        // when
-        underTest.loadCampaigns();
-
-        // then
-        expect( underTest.startIndex).toBe(0);
-        expect( underTest.hasMultipleCampaignGroup ).toBeFalsy();
-        expect( underTest.selectedTabName ).toBe( campaignTabName.terminated );
-        expect( underTest.campaignTabDescription ).toBe( campaignTabDescription.terminated );
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeTruthy();
-    });
-});
+        expect( mockStore.dispatch ).toHaveBeenCalledWith(
+            loadListTerminatedCampaigns( new CampaignListPayload( underTest.conditions, undefined ) ) );
+    } );
+} );

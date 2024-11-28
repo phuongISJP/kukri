@@ -6,7 +6,7 @@
         {{ "Results from" | translate }} <span
             class="text-primary font-weight-700">{{ searchedKeyword }}</span>:
     </div>
-    <div class="item-tag d-flex" *ngFor="let item of items">
+    <div class="item-tag d-flex" *ngFor="let item of items" [class.cursor-pointer]="isShowRemoveItem">
         <span [class.line-height-0]="isShowRemoveItem">{{ item.name }}</span>
         <span class="material-symbols-outlined item-tag-icon"
               *ngIf="isShowRemoveItem"
