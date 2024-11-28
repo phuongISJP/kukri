@@ -8,7 +8,8 @@ import {
     campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
+    SiteService,
+    campaignDetailsPath
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 import { Store } from "@ngrx/store";

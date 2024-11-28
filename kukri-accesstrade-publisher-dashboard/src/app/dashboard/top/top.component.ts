@@ -10,7 +10,7 @@ import {
     DateRangePickerService,
     defaultPopupActionsButtonName,
     defaultPopupOptions,
-    EmailCountryCode,
+    EmailCountryCode, FindCampaignListRequest,
     LocalizationService,
     localStorageName,
     LocalStorageService,
@@ -134,11 +134,14 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
         protected readonly window = window;
     protected readonly campaignGroupName = campaignGroupName;
     isLoadingReport = false;
+    publisherCountryCode: string;
+    findCampaignListConditions: FindCampaignListRequest = new FindCampaignListRequest(null, null, null, null, null, null)
 
     ngOnInit() {
         this.isFailed = false;
         this.isLoading = true;
         this.currentSiteId = this.siteService.getCurrentSiteId();
+        this.findCampaignListConditions.siteId = this.currentSiteId
         this.popupConfiguration = new PopupConfiguration();
         this.emailVerificationPopupConfiguration = new PopupConfiguration();
         this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
@@ -146,15 +149,16 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
         this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate);
         this.checkSite();
         this.endApplyCampaignTutorial();
+        this.getPublisherCountryCode();
         forkJoin([
                 this.notificationService.listNotifications(),
                 this.campaignService.getLatestCampaigns(),
                 this.campaignService.getPromotedCampaigns(),
                 this.countryService.getZoneId(),
                 this.checkAccount(),
-                this.campaignService.listFeaturedCampaigns(this.currentSiteId),
-                this.campaignService.listFastestGrowingCampaigns(this.currentSiteId),
-                this.campaignService.listTopCampaigns(this.currentSiteId)
+                this.campaignService.listFeaturedCampaigns(this.findCampaignListConditions),
+                this.campaignService.listFastestGrowingCampaigns(this.findCampaignListConditions),
+                this.campaignService.listTopCampaigns(this.findCampaignListConditions)
             ]
         ).flatMap(data => {
             this.notifications = data[0];
@@ -196,6 +200,14 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
 
         this.setCurrency();
         this.getEmailCountryCode();
+    }
+
+    getPublisherCountryCode() {
+        this.countryService.publisherCountryCode$.subscribe(
+            ( countryCode: string ) => {
+                this.publisherCountryCode = countryCode;
+            }
+        );
     }
 
     initConditions() {
