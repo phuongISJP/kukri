@@ -109,6 +109,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
 
     showReport(): void {
         this.isFailed = false;
+        this.isHide = true;
         this.prepareReportConditions();
         this.conditions.page = 1;
         this.setPage( 1 );
