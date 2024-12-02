@@ -369,7 +369,8 @@ export class ReportService {
      * @return formattedConversionStatues
      */
     createSelectedStatuses( selectedStatuses: Checkbox[] ): string[] {
-        let conversionStatuses = selectedStatuses.filter(item => item.name !== conversionStatus.pendingForMerchantPayment);
+        let conversionStatuses = selectedStatuses.filter(item => (item.name !== conversionStatus.pendingForMerchantPayment
+                && item.name !== conversionStatus.merchantPaymentApproved));
         if ( conversionStatuses && conversionStatuses.length > 0 ) {
             let formattedConversionStatuses: string = this.checkboxNamesPipe.transform( conversionStatuses, apiParamValueSeparator );
             return formattedConversionStatuses.split( apiParamValueSeparator );
@@ -927,7 +928,8 @@ export class ReportService {
      * @return formattedBonusStatuses
      */
     createSelectedBonusStatuses( selectedStatuses: Checkbox[] ): string[] {
-        let bonusStatuses = selectedStatuses.filter( item => item.name !== conversionStatus.pendingForMerchantPayment );
+        let bonusStatuses = selectedStatuses.filter( item => ( item.name !== conversionStatus.pendingForMerchantPayment
+                && item.name !== conversionStatus.merchantPaymentApproved ));
         if ( bonusStatuses && bonusStatuses.length > 0 ) {
             let formattedBonusStatuses: string = this.checkboxNamesPipe.transform( bonusStatuses, apiParamValueSeparator );
             return formattedBonusStatuses.split( apiParamValueSeparator );
