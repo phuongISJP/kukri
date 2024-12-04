@@ -99,6 +99,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     conditions: C;
     isLoading: boolean;
     isFailed: boolean;
+    isHide: boolean;
     selectedCountryCode: string = "";
     staffCountryCode: string;
     isPublisherTypeSelectionEnabled: boolean;
@@ -401,6 +402,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
                 this.summary = report.summary;
                 this.currencyCode = report.currency;
                 this.isLoading = false;
+                this.isHide = false;
                 doNext();
             },
             error => {
