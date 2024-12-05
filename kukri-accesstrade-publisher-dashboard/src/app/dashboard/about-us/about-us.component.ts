@@ -16,6 +16,7 @@ export class AboutUsComponent implements OnInit {
     companyDetails: CompanyDetails = new CompanyDetails();
     firstAddress: Address;
     secondAddress: Address;
+    protected readonly window = window;
 
     constructor(
         public sanitizer: DomSanitizer,

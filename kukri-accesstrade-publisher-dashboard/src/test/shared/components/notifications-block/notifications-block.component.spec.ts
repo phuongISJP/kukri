@@ -1,29 +1,39 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import {
+    DeviceService,
     Notification,
     NotificationDetailsModalComponent,
     NotificationsBlockComponent
 } from '../../../../app';
 import { SimpleChange, SimpleChanges } from '@angular/core';
+import { of } from "rxjs";
+
+class MockDeviceService {
+    isMobile$ = of(false);
+}
 
 describe( 'NotificationsBlockComponent Test', () => {
     let underTest: NotificationsBlockComponent;
     const mockDialog = jasmine.createSpyObj( 'MatDialog', ['open'] );
+    const mockDeviceService = new MockDeviceService()
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
+                { provide: DeviceService, useValue: mockDeviceService },
                 { provide: MatDialog, useValue: mockDialog }
             ]
         } );
     } );
     beforeEach( inject( [
-            MatDialog
+            MatDialog,
+            DeviceService
         ],
         (
             dialog: MatDialog,
+            deviceService: DeviceService
         ) => {
-            underTest = new NotificationsBlockComponent( dialog );
+            underTest = new NotificationsBlockComponent( dialog, deviceService );
         }
     ) );
 
@@ -59,7 +69,7 @@ describe( 'NotificationsBlockComponent Test', () => {
             subject: 'subject',
             description: 'description'
         } as Notification;
-        spyOnProperty( window, 'innerWidth' ).and.returnValue( 767 );
+        underTest.isMobile = true
         const expectedModalConfig = {
             data: mockNotification,
             width: '100%',

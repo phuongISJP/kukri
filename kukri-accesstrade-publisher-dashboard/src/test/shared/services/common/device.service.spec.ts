@@ -34,7 +34,7 @@ describe('DeviceService Test False', () => {
             breakpointObserver = breakpointObserverInjection;
         }));
 
-    it('should return false when viewport width is > 768px', () => {
+    it('isMobile$ SHOULD return false WHEN viewport width is > 768px', () => {
         // given
         spyOn(breakpointObserver, 'observe').and.returnValue(of({ matches: false } as BreakpointState));
 
@@ -43,7 +43,7 @@ describe('DeviceService Test False', () => {
 
         // then
         actual.subscribe(isMobile => {
-            expect(isMobile).toBe(false);
+            expect(isMobile).toBeFalsy();
         });
     });
 });
@@ -67,7 +67,7 @@ describe('DeviceService Test True', () => {
             breakpointObserver = breakpointObserverInjection;
         }));
 
-    it('should return true when viewport width is <= 768px', () => {
+    it('isMobile$ SHOULD return true WHEN viewport width is <= 768px', () => {
         // given
         spyOn(breakpointObserver, 'observe').and.returnValue(of({ matches: true } as BreakpointState));
 
@@ -76,7 +76,7 @@ describe('DeviceService Test True', () => {
 
         // then
         actual.subscribe(isMobile => {
-            expect(isMobile).toBe(true);
+            expect(isMobile).toBeTruthy();
         });
     });
 });

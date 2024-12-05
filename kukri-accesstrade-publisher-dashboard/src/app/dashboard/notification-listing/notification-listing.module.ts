@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { TranslateModule } from "@ngx-translate/core";
-import { LoaderModule } from "../../shared/modules";
+import { LoaderModule, PipesModule } from "../../shared/modules";
 import { NotificationListingComponent } from "./notification-listing.component";
 
 @NgModule( {
@@ -9,7 +9,8 @@ import { NotificationListingComponent } from "./notification-listing.component";
     imports: [
         CommonModule,
         TranslateModule.forRoot(),
-        LoaderModule
+        LoaderModule,
+        PipesModule
     ],
     exports: [NotificationListingComponent],
 } )

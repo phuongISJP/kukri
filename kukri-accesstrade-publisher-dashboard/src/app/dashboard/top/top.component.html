@@ -66,13 +66,19 @@
                     </li>
                 </ol>
                 <div class="carousel-inner">
-                    <div *ngFor="let notification of carouselNotifications let i = index;"
+                    <div *ngFor="let notification of carouselNotifications; let i = index"
                          class="item"
-                         [class.active]="i == carouselNotifications.length - 1">
-                        <a class="banner-link" href="{{notification.targetUrl}}"
-                           target="_blank">
-                            <div class="image-banner"
-                                 [style.background-image]="'url(' + (notification.featureImage || noImagePath) + ')'"></div>
+                         [class.active]="i === carouselNotifications.length - 1">
+                        <a class="banner-link"
+                           [href]="notification?.targetUrl || 'javascript:void(0)'"
+                           [attr.target]="notification?.targetUrl ? '_blank' : null"
+                           rel="noopener noreferrer">
+                            <div class="image-banner" *ngIf="!isMobile"
+                                 [style.background-image]="'url(' + (notification?.featureImage || noImagePath) + ')'">
+                            </div>
+                            <div class="image-banner-mobile" *ngIf="isMobile"
+                                 [style.background-image]="'url(' + (notification?.featureImageMobile || noImagePath) + ')'">
+                            </div>
                         </a>
                     </div>
                 </div>
@@ -179,7 +185,7 @@
         </div>
         <div class="col-xs-12 item-column" *ngIf="topCampaigns.length > 0">
             <mini-campaign-list [campaigns]="topCampaigns"
-                                [categoryName]="campaignGroupName.TopCampaign"
+                                [categoryName]="campaignGroupName.topCampaign"
                                 [showMedal]="true"></mini-campaign-list>
         </div>
     </div>
@@ -201,11 +207,11 @@
         </div>
     </div>
     <at-popup [popupConfiguration]="popupConfiguration"
-              (confirmPopup)="closePopup($event)"
+              (confirmPopup)="closePopup()"
               [isVisible]="isShowPopupAllow"></at-popup>
     <at-popup-email-verification
             [popupConfiguration]="emailVerificationPopupConfiguration"
-            (confirmPopup)="resendActivationLinkEmail($event)"
+            (confirmPopup)="resendActivationLinkEmail()"
             [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>
     <at-popup [popupConfiguration]="publisherOnboardingPopupConfiguration"
               (confirmPopup)="confirmSkippingOfOnboardingGuide($event)"

@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import {
+    DeviceService,
     Notification,
     NotificationDetailsModalComponent,
     NotificationService, notificationStyle,
     PagesService
 } from '../../shared';
 import { MatDialog } from '@angular/material/dialog';
+import { Subscription } from 'rxjs/Subscription';
 
 @Component( {
     selector: 'app-notifications-listing',
@@ -15,13 +17,17 @@ import { MatDialog } from '@angular/material/dialog';
 export class NotificationListingComponent implements OnInit {
     isLoading: boolean;
     notifications: Notification[] = [];
+    isMobileSubscription: Subscription;
+    isMobile: boolean;
 
     constructor(
         private pagesService: PagesService,
         private notificationService: NotificationService,
         private dialog: MatDialog,
+        private deviceService: DeviceService,
     ) {
         this.pagesService.pageTitle.next( 'Notifications' );
+        this.isMobileSubscription = this.deviceService.isMobile$.subscribe(isMobile => this.isMobile = isMobile );
     }
 
     ngOnInit() {
@@ -42,12 +48,11 @@ export class NotificationListingComponent implements OnInit {
     }
 
     openModal(notification: Notification) {
-        const isMobile = window.innerWidth < 768;
         const modalConfig = {
             data: notification,
             width: '50%',
             maxHeight: '60%',
-            ...(isMobile && {
+            ...(this.isMobile && {
                 width: '100%',
                 height: '100%',
                 maxWidth: '100%',

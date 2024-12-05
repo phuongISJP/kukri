@@ -1,11 +1,11 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { LanguageSwitchComponent } from "../../../../app/shared/components/";
+import { LanguageSwitchComponent } from "../../../../app";
 import {
     AuthService,
     CountryService,
     LocalizationService
-} from "../../../../app/shared/services";
-import { availableLanguages } from "../../../../app/shared/constants/";
+} from "../../../../app";
+import { availableLanguages } from "../../../../app";
 import { Observable } from "rxjs/Observable";
 
 class MockLocalizationService {

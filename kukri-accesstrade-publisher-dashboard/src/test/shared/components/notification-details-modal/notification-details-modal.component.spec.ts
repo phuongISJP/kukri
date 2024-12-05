@@ -1,16 +1,41 @@
-import { Notification, NotificationDetailsModalComponent } from '../../../../app';
+import {
+    DeviceService,
+    Notification,
+    NotificationDetailsModalComponent
+} from '../../../../app';
+import { inject, TestBed } from "@angular/core/testing";
+import { MAT_DIALOG_DATA } from "@angular/material/dialog";
+
+class MockDeviceService {
+}
 
 describe( 'NotificationDetailsModalComponent  Test: ', () => {
     let underTest: NotificationDetailsModalComponent;
-    const mockNotification = {
+    const mockDeviceService = new MockDeviceService()
+    const mockData = {
         id: 1,
         subject: 'subject',
         description: 'description',
     } as Notification;
 
     beforeEach( () => {
-        underTest = new NotificationDetailsModalComponent( mockNotification );
+        TestBed.configureTestingModule( {
+            providers: [
+                { provide: MAT_DIALOG_DATA, useValue: mockData },
+                { provide: DeviceService, useValue:mockDeviceService }
+            ]
+        } );
     } );
+    beforeEach( inject( [
+            MAT_DIALOG_DATA, DeviceService
+        ],
+        (
+            data: any,
+            deviceService: DeviceService,
+        ) => {
+            underTest = new NotificationDetailsModalComponent(data, deviceService );
+        }
+    ) );
 
     it( 'Method ngAfterViewChecked SHOULD set notification value WHEN called', () => {
         // given

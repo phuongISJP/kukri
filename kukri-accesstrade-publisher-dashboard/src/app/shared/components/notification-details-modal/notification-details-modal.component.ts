@@ -2,11 +2,13 @@ import {
     AfterViewChecked,
     Component,
     ElementRef,
-    Inject,
+    Inject, OnDestroy, OnInit,
     ViewChild
 } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material';
 import { Notification } from '../../models';
+import { DeviceService } from "../../services";
+import { Subscription } from "rxjs/Subscription";
 
 @Component( {
     selector: "notification-details-modal",
@@ -14,18 +16,32 @@ import { Notification } from '../../models';
     styleUrls: ['./notification-details-modal.component.scss'],
 } )
 
-export class NotificationDetailsModalComponent implements AfterViewChecked {
+export class NotificationDetailsModalComponent implements OnInit, AfterViewChecked, OnDestroy {
     @ViewChild( 'wrapper', { static: true } ) wrapper: ElementRef;
     @ViewChild( 'header', { static: true } ) header: ElementRef;
     @ViewChild( 'detail', { static: true } ) detail: ElementRef;
 
+    isMobileSubscription: Subscription
+    isMobile = false;
+
     constructor(
         @Inject( MAT_DIALOG_DATA ) public data: Notification,
+        private readonly deviceService: DeviceService
     ) {
+    }
+
+    ngOnInit() {
+        this.isMobileSubscription = this.deviceService.isMobile$.subscribe(isMobile => {this.isMobile = isMobile});
     }
 
     ngAfterViewChecked() {
         this.calculateHeight();
+    }
+
+    ngOnDestroy() {
+        if (this.isMobileSubscription) {
+            this.isMobileSubscription.unsubscribe();
+        }
     }
 
     calculateHeight() {

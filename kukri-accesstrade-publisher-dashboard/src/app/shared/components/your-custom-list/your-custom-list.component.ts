@@ -5,6 +5,7 @@ import {
     CustomCreativeData,
     CustomCreativeLinksSearchCondition,
     DownloadCreative,
+    Item,
 } from '../../models';
 import {
     CountryService,
@@ -17,15 +18,17 @@ import {
     SiteService
 } from '../../services';
 import { DatePipe } from '@angular/common';
-import { CREATIVE_IDS_KEY, EMPTY_CELL } from '../../constants/custom-creative/custom-creative';
+import {
+    CREATIVE_IDS_KEY,
+    EMPTY_CELL
+} from '../../constants/custom-creative/custom-creative';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { Subscription } from 'rxjs/Subscription';
 import { defaultPeriodForMonthlyReport, localStorageName } from '../../constants';
-import subIds = localStorageName.subIds;
 import { Router } from '@angular/router';
-import {MatDialog} from "@angular/material/dialog";
-import {CreativeLinksPopupComponent} from "../creative-links-popup";
-import {NotificationDetailsModalComponent} from "../notification-details-modal/notification-details-modal.component";
+import { MatDialog } from '@angular/material/dialog';
+import { CreativeLinksPopupComponent } from '../creative-links-popup';
+import subIds = localStorageName.subIds;
 
 @Component( {
     selector: 'app-your-custom-list',
@@ -34,24 +37,6 @@ import {NotificationDetailsModalComponent} from "../notification-details-modal/n
 } )
 
 export class YourCustomListComponent implements OnInit, OnDestroy {
-
-    constructor(
-        protected creativeService: CreativeService,
-        protected countryService: CountryService,
-        protected googleChartsService: GoogleChartsService,
-        protected localizationService: LocalizationService,
-        protected siteService: SiteService,
-        private translate: TranslateService,
-        private datePipe: DatePipe,
-        protected dateRangePickerService: DateRangePickerService,
-        protected momentService: MomentService,
-        protected localStorageService: LocalStorageService,
-        private router: Router,
-        private dialog: MatDialog,
-    ) {
-
-    }
-    dateRangePicker: any;
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
@@ -60,6 +45,8 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     siteId: number;
     isCustomCreativeAvailable = false;
     zoneId: string;
+    itemTags: Item[] = [];
+    dateRangePicker: any;
 
     isSearchingConditionExpanded: boolean;
     isVisibleCreativeLinks: boolean;
@@ -102,6 +89,21 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
 
     protected readonly Number = Number;
     showLoadingBtn: boolean;
+
+    constructor(
+        protected creativeService: CreativeService,
+        protected countryService: CountryService,
+        protected googleChartsService: GoogleChartsService,
+        protected localizationService: LocalizationService,
+        protected siteService: SiteService,
+        private translate: TranslateService,
+        private datePipe: DatePipe,
+        protected dateRangePickerService: DateRangePickerService,
+        protected momentService: MomentService,
+        protected localStorageService: LocalStorageService,
+        private router: Router,
+        private dialog: MatDialog,
+    ) { }
 
     ngOnInit(): void {
         this.getIdFromStorage();
@@ -155,6 +157,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     refreshCustomCreatives( campaignId: number, pageLimit?: number ) {
         this.isLoading = true;
         this.conditions.limit = 10;
+        this.itemTags = [];
         if ( pageLimit ) {
             this.conditions.limit = pageLimit;
         }
@@ -168,6 +171,9 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                     this.creativeService.currentPageCustomCreatives.next( response );
                     this.fromDateForDownload = this.fromDate;
                     this.toDateForDownload = this.toDate;
+                    if ( this.dateRangePicker.range ) {
+                        this.itemTags.push(new Item(this.dateRangePicker.range));
+                    }
                     this.isLoading = false;
                 },
                 error => {

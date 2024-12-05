@@ -1,6 +1,6 @@
-import {Component, OnInit} from '@angular/core';
-import {Observable} from 'rxjs';
-import {forkJoin} from 'rxjs/observable/forkJoin';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     Campaign,
@@ -10,16 +10,16 @@ import {
     DateRangePickerService,
     defaultPopupActionsButtonName,
     defaultPopupOptions,
-    EmailCountryCode, FindCampaignListRequest,
+    DeviceService,
+    EmailCountryCode,
+    FindCampaignListRequest,
     LocalizationService,
     localStorageName,
     LocalStorageService,
     MomentService,
     Notification,
-    NotificationComponent,
     NotificationService,
     notificationStyle,
-    notificationType,
     NumberService,
     onboardingStatus,
     OnboardingTaskProgress,
@@ -37,10 +37,10 @@ import {
     SummaryReports,
     supportPage,
 } from '../../shared';
-import {TutorialContainingPageBaseComponent} from '../tutorial-containing-page-base';
-import {MatDialog} from '@angular/material/dialog';
-import {map, switchMap} from 'rxjs/operators';
-import {Router} from '@angular/router';
+import { TutorialContainingPageBaseComponent } from '../tutorial-containing-page-base';
+import { flatMap, map, switchMap } from 'rxjs/operators';
+import { Router } from '@angular/router';
+import { Subscription } from 'rxjs/Subscription';
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';
@@ -51,26 +51,7 @@ const progressForEachTask = 25;
     styleUrls: ['top.component.scss']
 })
 
-export class TopComponent extends TutorialContainingPageBaseComponent implements OnInit {
-
-    constructor(
-        private reportService: ReportService,
-        protected numberService: NumberService,
-        private campaignService: CampaignService,
-        private notificationService: NotificationService,
-        protected siteService: SiteService,
-        private countryService: CountryService,
-        private momentService: MomentService,
-        private dateRangePickerService: DateRangePickerService,
-        private localizationService: LocalizationService,
-        private publisherAccountService: PublisherAccountService,
-        protected localStorageService: LocalStorageService,
-        private authService: AuthService,
-        private router: Router,
-        private dialog: MatDialog,
-    ) {
-        super(localStorageService);
-    }
+export class TopComponent extends TutorialContainingPageBaseComponent implements OnInit, OnDestroy {
 
     isLoading: boolean;
     isFailed: boolean;
@@ -80,7 +61,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     promotedCampaigns: Campaign[];
     latestCampaigns: Campaign[] = [];
     notifications: Notification[];
-    popUpNotifications: Notification[];
     carouselNotifications: Notification[] = [];
     defaultNotifications: Notification[] = [];
     popupConfiguration: PopupConfiguration;
@@ -92,10 +72,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     isShowEmailVerificationPopup: boolean = false;
     isShowPublisherOnboardingTaskPanel: boolean = false;
     isShowPublisherOnboardingPopup: boolean = false;
-    notificationType = notificationType;
-    notificationStyle = notificationStyle;
     currencyCode: string;
-    conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
+    conditions: SummaryReportConditions = new SummaryReportConditions( "", "", "", "" );
     dateRangePicker: any;
     zoneId: string;
     readonly periodForComparation: number = 1;
@@ -107,7 +85,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
     onboardingProgress: number = 0;
     currentOnboardingStatus: string = '';
-    activePopupNotificationId: number = 0;
     activeNotificationId: number = 0;
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
@@ -125,63 +102,69 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     shouldShowStep4Button: boolean = false;
     buttonText = 'Try Now';
     availablePayment = 0;
-        minimumInternationalPayment: number;
-        noImagePath = 'assets/images/default-img.svg';
-        currentSiteId: number;
-        featuredCampaigns: Campaign[] = [];
-        fastestCampaigns: Campaign[] = [];
-        topCampaigns: Campaign[] = [];
-        protected readonly window = window;
+    minimumInternationalPayment: number;
+    noImagePath = 'assets/images/default-img.svg';
+    currentSiteId: number;
+    featuredCampaigns: Campaign[] = [];
+    fastestCampaigns: Campaign[] = [];
+    topCampaigns: Campaign[] = [];
+    protected readonly window = window;
     protected readonly campaignGroupName = campaignGroupName;
     isLoadingReport = false;
     publisherCountryCode: string;
-    findCampaignListConditions: FindCampaignListRequest = new FindCampaignListRequest(null, null, null, null, null, null)
+    findCampaignListConditions: FindCampaignListRequest = new FindCampaignListRequest(null, null, null, null, null, null);
+    isMobile: boolean;
+    isMobileSubscription: Subscription;
+
+    constructor(
+        private reportService: ReportService,
+        protected numberService: NumberService,
+        private campaignService: CampaignService,
+        private notificationService: NotificationService,
+        protected siteService: SiteService,
+        private countryService: CountryService,
+        private momentService: MomentService,
+        private dateRangePickerService: DateRangePickerService,
+        private localizationService: LocalizationService,
+        private publisherAccountService: PublisherAccountService,
+        protected localStorageService: LocalStorageService,
+        private authService: AuthService,
+        private router: Router,
+        private deviceService: DeviceService,
+    ) {
+        super(localStorageService);
+        this.isMobileSubscription = this.deviceService.isMobile$.subscribe( isMobile => this.isMobile = isMobile );
+    }
 
     ngOnInit() {
         this.isFailed = false;
         this.isLoading = true;
         this.currentSiteId = this.siteService.getCurrentSiteId();
-        this.findCampaignListConditions.siteId = this.currentSiteId
+        this.findCampaignListConditions.siteId = this.currentSiteId;
         this.popupConfiguration = new PopupConfiguration();
         this.emailVerificationPopupConfiguration = new PopupConfiguration();
         this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
         this.initConditions();
-        this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate);
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.checkSite();
         this.endApplyCampaignTutorial();
         this.getPublisherCountryCode();
-        forkJoin([
-                this.notificationService.listNotifications(),
-                this.campaignService.getLatestCampaigns(),
-                this.campaignService.getPromotedCampaigns(),
-                this.countryService.getZoneId(),
-                this.checkAccount(),
-                this.campaignService.listFeaturedCampaigns(this.findCampaignListConditions),
-                this.campaignService.listFastestGrowingCampaigns(this.findCampaignListConditions),
-                this.campaignService.listTopCampaigns(this.findCampaignListConditions)
-            ]
-        ).flatMap(data => {
+        forkJoin( [
+            this.notificationService.listNotifications(),
+            this.campaignService.getLatestCampaigns(),
+            this.campaignService.getPromotedCampaigns(),
+            this.countryService.getZoneId(),
+            this.checkAccount(),
+            this.campaignService.listFeaturedCampaigns( this.findCampaignListConditions ),
+            this.campaignService.listFastestGrowingCampaigns( this.findCampaignListConditions ),
+            this.campaignService.listTopCampaigns( this.findCampaignListConditions )]
+        ).pipe( flatMap( data => {
             this.notifications = data[0];
-            if (this.notifications.length > 0) {
+            if ( this.notifications.length > 0 ) {
                 this.activeNotificationId = this.notifications[0].id;
             }
-            this.carouselNotifications = this.notifications.filter(notification => notification.style.startsWith(notificationStyle.carousel));
-            this.defaultNotifications = this.notifications.filter(notification => !notification.style.startsWith(notificationStyle.carousel));
-            this.notifications = this.notifications.filter(notification => !notification.style.startsWith(notificationStyle.carousel));
-            this.popUpNotifications = data[0];
-            this.popUpNotifications = this.popUpNotifications.filter(notification => {
-                return ((notification.style == notificationStyle.popup_onece || notification.style == notificationStyle.carousel_popup_onece)
-                        && !notification.isViewed) ||
-                    ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time)
-                        && this.localStorageService.getBooleanItem(localStorageName.isReloaded));
-            });
-
-            if (this.popUpNotifications.length > 0) {
-                this.activePopupNotificationId = this.popUpNotifications[0].id;
-                if (!this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup) {
-                    this.openNotificationDialog();
-                }
-            }
+            this.defaultNotifications = this.notifications.filter( notification =>  notification.style.startsWith(notificationStyle.default_style) );
+            this.carouselNotifications = this.notifications.filter( notification =>  !this.defaultNotifications.includes( notification ) );
 
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
@@ -189,17 +172,23 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
             this.featuredCampaigns = data[5];
             this.fastestCampaigns = data[6];
             this.topCampaigns = data[7];
-            return this.reportService.getSummaryReport(this.conditions, this.zoneId);
-        }).subscribe((summaryReports: SummaryReports) => {
+            return this.reportService.getSummaryReport( this.conditions, this.zoneId );
+        } ) ).subscribe( ( summaryReports: SummaryReports ) => {
             this.summaryReports = summaryReports;
             this.isLoading = false;
         }, error => {
             this.isFailed = true;
             this.isLoading = false;
-        });
+        } );
 
         this.setCurrency();
         this.getEmailCountryCode();
+    }
+
+    ngOnDestroy() {
+        if (this.isMobileSubscription ) {
+            this.isMobileSubscription.unsubscribe();
+        }
     }
 
     getPublisherCountryCode() {
@@ -483,40 +472,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
                 this.isAccountActivated();
             }
         );
-    }
-
-    openNotifications(notificationId: number) {
-        this.popUpNotifications = this.notifications.filter(notification => {
-            return notification.style != notificationStyle.default_style;
-        });
-        this.activePopupNotificationId = notificationId;
-        this.openNotificationDialog();
-    }
-
-    openNotificationDialog() {
-        const dialogRef = this.dialog.open(NotificationComponent, {
-            data: {
-                notifications: this.popUpNotifications,
-                activePopupNotificationId: this.activePopupNotificationId
-            }
-        });
-
-        dialogRef.afterClosed().subscribe(result => {
-            this.onCloseNotifications();
-        });
-    }
-
-    onCloseNotifications() {
-        this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
-        const viewedNotificationIds = this.createViewedNotificationIds();
-        if (viewedNotificationIds.length > 0) {
-            this.notificationService.insertViewedNotifications(viewedNotificationIds).subscribe();
-        }
-    }
-
-    createViewedNotificationIds() {
-        return this.popUpNotifications.filter(notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece))
-            .map(notification => notification.id);
     }
 
     getEmailCountryCode() {

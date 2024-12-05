@@ -1,5 +1,7 @@
 import {
-    Notification, NotificationDetailsModalComponent,
+    DeviceService,
+    Notification,
+    NotificationDetailsModalComponent,
     NotificationListingComponent,
     NotificationService,
     PagesService
@@ -18,17 +20,23 @@ class MockPagesService {
     pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
 }
 
+class MockDeviceService {
+    isMobile$ = Observable.of( true );
+}
+
 describe( 'NotificationListingComponent Test', () => {
     let underTest: NotificationListingComponent;
     const mockNotificationService = new MockNotificationService();
     const mockPagesService = new MockPagesService();
     const mockDialog = jasmine.createSpyObj( 'MatDialog', ['open'] );
+    const mockDeviceService = new MockDeviceService();
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: PagesService, useValue: mockPagesService },
                 { provide: NotificationService, useValue: mockNotificationService },
-                { provide: MatDialog, useValue: mockDialog }
+                { provide: MatDialog, useValue: mockDialog },
+                { provide: DeviceService, useValue: mockDeviceService}
             ]
         } );
     } );
@@ -36,19 +44,24 @@ describe( 'NotificationListingComponent Test', () => {
             PagesService,
             NotificationService,
             MatDialog,
+            DeviceService
         ],
         (
             pagesService: PagesService,
             notificationService: NotificationService,
             dialog: MatDialog,
+            deviceService: DeviceService,
         ) => {
             underTest = new NotificationListingComponent(
                 pagesService,
                 notificationService,
-                dialog );
+                dialog, deviceService );
             mockPagesService.pageTitle.next( 'Notifications' );
         }
     ) );
+    afterEach( () => {
+        underTest.isMobileSubscription.unsubscribe();
+    } );
 
     it( 'Method ngOnInit SHOULD call correct other methods WHEN component initialize', () => {
         // given
@@ -102,7 +115,7 @@ describe( 'NotificationListingComponent Test', () => {
     it('Method openModal SHOULD set modalConfig with mobile configuration WHEN window width is less than 768', () => {
         // given
         const mockNotification = { id: 1, subject: 'subject', description: 'description' } as Notification;
-        spyOnProperty(window, 'innerWidth').and.returnValue(767);
+        underTest.isMobile = true;
         const expectedModalConfig = {
             data: mockNotification,
             width: '100%',
@@ -122,7 +135,7 @@ describe( 'NotificationListingComponent Test', () => {
     it('Method openModal SHOULD set modalConfig with desktop configuration WHEN window width is greater than or equal to 768', () => {
         // given
         const mockNotification = { id: 1, subject: 'subject', description: 'description' } as Notification;
-        spyOnProperty(window, 'innerWidth').and.returnValue(768);
+        underTest.isMobile = false;
         const expectedModalConfig = {
             data: mockNotification,
             width: '50%',

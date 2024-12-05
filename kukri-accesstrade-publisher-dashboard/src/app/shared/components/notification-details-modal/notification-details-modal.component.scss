@@ -21,7 +21,10 @@
     overflow-x: hidden;
 
     .feature-image {
-      aspect-ratio: 2/1;
+      aspect-ratio: 2/0.8;
+     @media screen and (max-width: 768px) {
+        aspect-ratio: 16/9;
+      }
 
       img {
         border-radius: 4px;

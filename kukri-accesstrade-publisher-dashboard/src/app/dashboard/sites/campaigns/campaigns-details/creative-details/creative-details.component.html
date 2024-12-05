@@ -1,13 +1,13 @@
 <ng-container *ngIf="!isLoading && !isFailed">
   <div class="bg-white border-radius-10">
-    <div class="d-flex justify-content-start align-items-center gap10 pd16 font-size-20">
+    <div class="d-flex justify-content-start align-items-center gap10 pd16 font-size-20" *ngIf="creativeGroup?.name">
       <span class="material-symbols-outlined tooltip-sm cursor-pointer"
             [atTooltip]="'Back to creatives' | translate"
             (click)="hideDetails(2)">arrow_back</span>
-      <div class="creative-group-name font-size-16 font-weight-700">{{ creativeGroup.name }}</div>
+      <div class="creative-group-name font-size-16 font-weight-700" >{{ creativeGroup.name }}</div>
     </div>
 
-    <div class="creative-details-content pd16 pdt0">
+    <div class="creative-details-content pd16" [class.pt0]="creativeGroup?.name">
       <div *ngIf="isImageCreative"
            class="creative-details-content-item creative-group-details bg-white border-radius-10">
         <div class="creative-group-details-header">

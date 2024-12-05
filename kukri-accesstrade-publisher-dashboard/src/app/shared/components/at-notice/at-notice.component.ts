@@ -42,7 +42,6 @@ export class AtNoticeComponent implements OnChanges {
             this.title = changes.title.currentValue;
         }
         if ( changes.alertSwitch && changes.alertSwitch.currentValue !== changes.alertSwitch.previousValue ) {
-            console.log( changes.alertSwitch.currentValue );
             this.isVisible = true;
             setTimeout( () => {
                 this.close();

@@ -15,8 +15,17 @@ import {
     SiteService
 } from '../../../../shared';
 import { TranslateService } from '@ngx-translate/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { removeError, setControlError } from '../../../../shared/assets/scripts/customized/custom-validate';
+import {
+    FormArray,
+    FormBuilder,
+    FormControl,
+    FormGroup,
+    Validators
+} from '@angular/forms';
+import {
+    removeError,
+    setControlError
+} from '../../../../shared/assets/scripts/customized/custom-validate';
 import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
 import { MatDialogRef } from '@angular/material';
 import REQUIRED_ERROR_MESSAGE = ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE;
@@ -108,7 +117,7 @@ export class UpdatePostbackDialogComponent implements OnInit {
 
     ngOnInit() {
         this.isLoading = true;
-        this.postback = this.data;
+        this.postback = this.data.postback;
         this.initForm();
         this.handlePostback();
         this.basePostbackUrlControl.valueChanges.subscribe( value => {

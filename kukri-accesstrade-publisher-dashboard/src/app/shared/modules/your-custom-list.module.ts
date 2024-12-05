@@ -10,6 +10,7 @@ import {NgbPaginationModule} from "@ng-bootstrap/ng-bootstrap";
 import {DirectivesModule} from "./directives.module";
 import {AtPaginationModule} from "./at-pagination.module";
 import {CreativeLinksPopupModule} from "./creative-links-popup.module";
+import { ItemTagsModule } from "./item-tags.module";
 
 
 @NgModule( {
@@ -23,7 +24,8 @@ import {CreativeLinksPopupModule} from "./creative-links-popup.module";
         NgbPaginationModule,
         DirectivesModule,
         AtPaginationModule,
-        CreativeLinksPopupModule
+        CreativeLinksPopupModule,
+        ItemTagsModule
     ],
     declarations: [YourCustomListComponent],
     exports: [YourCustomListComponent],

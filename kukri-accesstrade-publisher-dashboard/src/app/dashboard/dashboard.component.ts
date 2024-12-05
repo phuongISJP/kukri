@@ -1,4 +1,10 @@
-import { AfterViewChecked, Component, DoCheck, HostListener, OnInit } from '@angular/core';
+import {
+    AfterViewChecked,
+    Component,
+    DoCheck,
+    HostListener,
+    OnInit
+} from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from '../../environments/environment';
 import {

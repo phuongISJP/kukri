@@ -13,7 +13,7 @@
                 </div>
                 <div class="notification-description" (click)="openModal(notification)">
                     <h4>{{ notification.subject }}</h4>
-                    <span>30 minutes ago</span>
+                    <span>{{notification.createdAt | timelineTransform}}</span>
                 </div>
             </div>
         </div>

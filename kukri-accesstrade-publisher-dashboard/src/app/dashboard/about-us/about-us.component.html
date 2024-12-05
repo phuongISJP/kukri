@@ -9,7 +9,7 @@
                         </div>
                         <div class="contact-items" [ngClass]="{
                         'grid-3-col': companyDetails.facebook || companyDetails.twitterLink,
-                        'grid-2-col': !companyDetails.facebook && !companyDetails.twitterLink
+                        'grid-2-col': !companyDetails.facebook && !companyDetails.twitterLink || window.innerWidth < 1024
                         }">
                             <ng-container [ngTemplateOutlet]="contactItemTmpl"
                                           [ngTemplateOutletContext]="{ icon: 'assets/images/icons/global.svg',

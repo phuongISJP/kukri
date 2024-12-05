@@ -23,13 +23,7 @@
             </div>
         </div>
         <div *ngIf="isShowingDateRangeSearch" class="col-md-12 col-xs-12 p0-xs rm-px date-info">
-            <div class="col-md-4 col-xs-6 p0-xs d-flex justify-content-between mb5 custome-date-pick">
-                <input name="dateRangePicker"
-                       class="form-control border-radius-6"
-                       [ngModel]="dateRangePicker.range"
-                       readonly="readonly"/>
-                <span class="material-symbols-rounded cursor-pointer" (click)="closeDateRangeInput()">close</span>
-            </div>
+            <app-item-tags [items]="itemTags" (removeItem)="closeDateRangeInput()"></app-item-tags>
         </div>
         <div *ngIf="!isNoData" class="col-md-12 col-xs-12 p0-xs rm-px padding-top-10px">
             <div class="col-md-3 col-xs-12 p0-xs d-flex justify-content-start mb5 pdxs5">

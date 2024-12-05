@@ -7,5 +7,7 @@ export class Notification {
     isViewed: boolean;
     isShowDescription: boolean;
     featureImage: string;
+    featureImageMobile: string;
     targetUrl: string;
+    createdAt: string
 }
