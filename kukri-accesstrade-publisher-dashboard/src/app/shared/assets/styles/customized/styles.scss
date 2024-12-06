@@ -83,7 +83,14 @@ h4 {
     font-size: 18px;
 }
 
-
+.header-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #464646;
+  text-transform: capitalize;
+  padding-bottom: 16px;
+  margin: 0;
+}
 
 /*
   Logo styles.
@@ -1802,6 +1809,9 @@ code {
 }
 
 #invoice-calendar {
+  @media screen and (min-width: 767px) {
+    width: 100%;
+  }
  .invoice-date-picker {
     top: 24px !important;
     left: -600px !important;
@@ -1844,4 +1854,24 @@ code {
     align-items: center;
     justify-content: space-between !important;
   }
+}
+
+.desktop-invoice-calendar .daterangepicker {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  border: none;
+  margin: 0 !important;
+}
+
+.desktop-invoice-calendar .daterangepicker .drp-calendar.left .calendar-table {
+  padding-left: 5px;
+}
+
+.desktop-invoice-calendar .daterangepicker::before, .daterangepicker::after {
+  content: none !important;
+}
+
+.desktop-invoice-calendar .daterangepicker .right {
+  display: none;
 }
