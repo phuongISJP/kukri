@@ -177,9 +177,10 @@ export class DateRangePickerService {
 
     /**
      * Generate the month range picker options.
-     * @param {string} Start date in format 'YYYY-MM-DD'.
-     * @param {string} End date in format 'YYYY-MM-DD'.
-     * @return {any} Date range picker settings
+     * @param {string} startDate Start date in format 'YYYY-MM-DD'.
+     * @param {string} endDate End date in format 'YYYY-MM-DD'.
+     * @param {string} parentElement Parent element of date picker.
+     * @return {any} Month range picker settings
      */
     generateMobileDateRangePickerOptions( startDate: string, endDate: string, parentElement?: string  ): any {
         return {
@@ -197,6 +198,41 @@ export class DateRangePickerService {
                 opens: 'center',
                 buttonClasses: ['btn'],
                 format: this.momentService.defaultMonthFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.longMonthFormat
+                },
+                alwaysShowCalendars: true,
+                linkedCalendars: false
+            },
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat)
+        };
+    }
+
+    /**
+     * Generate the date range picker options for invoice search.
+     * @param {string} startDate Start date in format 'YYYY-MM-DD'.
+     * @param {string} endDate End date in format 'YYYY-MM-DD'.
+     * @param {string} parentElement Parent element of date picker.
+     * @return {any} Date range picker settings
+     */
+    generateInvoiceSearchDateRangePickerOptions( startDate: string, endDate: string, parentElement?: string  ): any {
+        return {
+            options: {
+                parentEl: '#' + parentElement,
+                autoApply: true,
+                startDate: this.momentService.getMomentDate( startDate ),
+                endDate: this.momentService.getMomentDate( endDate ),
+                minDate: this.momentService.getMomentDate( reportMinDate ),
+                maxDate: this.momentService.getMomentOfAfterMonths( maximumNumberOfFutureMonths ),
+                showDropdowns: true,
+                dateLimit: {
+                    days: dailyReportMaxDays
+                },
+                ranges: this.reportRanges,
+                opens: 'center',
+                buttonClasses: ['btn'],
+                format: this.momentService.defaultDateFormat,
                 separator: this.momentService.dateRangeSeparator,
                 locale: {
                     format: this.momentService.longMonthFormat

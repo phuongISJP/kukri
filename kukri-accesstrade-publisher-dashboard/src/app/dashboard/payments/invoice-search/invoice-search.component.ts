@@ -1,7 +1,7 @@
 import {
     Component,
     ElementRef,
-    EventEmitter,
+    EventEmitter, HostListener,
     Input,
     OnDestroy,
     OnInit,
@@ -38,12 +38,13 @@ export class InvoiceSearchComponent implements OnInit, OnDestroy {
     @Input() fromDate?: string;
     @Input() toDate?: string;
     invoiceNumber: string | number;
-    monthRangePicker: any;
     invoiceSearchForm: FormGroup;
+    isDisabledSearchButton = true;
     isMobile = false;
     isMobileSubscription: Subscription;
     selectedRange: RadioButtonItem = new RadioButtonItem( CUSTOM_RANGE, null, false );
     dateRangeValues = this.dateRangePickerService.reportRanges;
+    dateRangePicker: any;
 
     get invoiceNumberControl() {
         return this.invoiceSearchForm.get( 'invoiceNumber' );
@@ -96,7 +97,8 @@ export class InvoiceSearchComponent implements OnInit, OnDestroy {
         }
         this.selectedRange = new RadioButtonItem( reportRangeLabels[0], { fromDate, toDate }, true);
         this.invoiceSearchForm.patchValue( { fromDate, toDate } );
-        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( fromDate, toDate, 'invoice-calendar', 'left' );
+        this.dateRangePicker = this.dateRangePickerService.generateInvoiceSearchDateRangePickerOptions(
+            fromDate, toDate, 'single-calendar' );
     }
 
     onMonthRangeSelected( momentRange: any ) {
@@ -113,17 +115,32 @@ export class InvoiceSearchComponent implements OnInit, OnDestroy {
         this.selectedRange.name = selectedRange || CUSTOM_RANGE;
         this.selectedRange.checked = true;
         this.invoiceSearchForm.markAsDirty();
+        this.isDisabledSearchButton = false;
     }
 
-    showDatePicker() {
+    showDatePicker(dropdown: any) {
         if ( this.isMobile ) {
             this.openMobileDatePicker();
         } else {
-            this.dateRangePickerInput.nativeElement.click();
-            const dateRangePickerParent = document.getElementById( 'invoice-calendar' );
-            const dateRangePicker = dateRangePickerParent.getElementsByClassName( 'daterangepicker' )[0];
-            dateRangePicker.classList.add( 'invoice-date-picker' );
+            setTimeout(() => {
+                if (!dropdown.isOpen()) {
+                    dropdown.open();
+                }
+            }, 0);
         }
+    }
+
+    preventDoubleClick(dropdown: any) {
+        setTimeout(() => {
+            if (!dropdown.isOpen()) {
+                dropdown.close();
+            }
+        }, 0);
+    }
+
+    onInvoiceSearchKeyup(dropdown: any) {
+        this.showDatePicker(dropdown);
+        this.isDisabledSearchButton = false;
     }
 
     openMobileDatePicker() {
@@ -150,6 +167,11 @@ export class InvoiceSearchComponent implements OnInit, OnDestroy {
     }
 
     submitSearchData() {
+        if ( !this.isMobile ) {
+            const invoiceSearchBlock = document.getElementById('invoice-drop-down');
+            invoiceSearchBlock.classList.remove('show');
+            this.isDisabledSearchButton = true;
+        }
         const searchCondition = new SearchInvoiceEvent(
             this.invoiceNumberControl.value,
             this.momentService.formatMonth(this.selectedRange.value.fromDate),
