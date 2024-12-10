@@ -14,7 +14,8 @@ import {
     MomentService,
     PermissionService,
     RegisterFixedBonusCsvConditions,
-    StaffAccountService
+    StaffAccountService,
+    bonusPermissions
 } from '../../../../../app';
 import {RegisterCsvComponent} from '../../../../../app/istools/bonus/fixed-bonus';
 import {Response, ResponseOptions} from '@angular/http';
@@ -35,6 +36,9 @@ class MockMomentService {
 }
 
 class MockPermissionService {
+    hasPermission( permissionName: string ): Observable<any> {
+        return of( null );
+    }
 }
 
 class MockStaffAccountService {
@@ -99,6 +103,18 @@ describe('RegisterCsvComponent', () => {
             underTest = new RegisterCsvComponent(bonusService, fileService, countryService, localizationService, momentService,
                 permissionService, staffAccountService, dateRangePickerService);
         }));
+
+
+    it( 'Method ngOnInit SHOULD not call other methods WHEN staff does not has permission', () => {
+        // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.errorMessage).toEqual(bonusPermissions.noPermission);
+    } );
 
     it('Method confirmRegisterProcess SHOULD not call any methods WHEN isConfirmed is false', () => {
         // given

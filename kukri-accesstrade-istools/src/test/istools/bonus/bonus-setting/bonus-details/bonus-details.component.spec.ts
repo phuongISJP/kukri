@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { AlertService, BonusDetailsComponent, BonusService, CreateBonusSettingRequest } from '../../../../../app';
+import { AlertService, BonusDetailsComponent, BonusService, CreateBonusSettingRequest, PermissionService } from '../../../../../app';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
@@ -33,6 +33,12 @@ class MockMatDialogRef {
 class MockMatDialogData {
 }
 
+class MockPermissionService {
+    hasPermission( permissionName: string ): Observable<any> {
+        return of( null );
+    }
+}
+
 const mockPayload = {
     bonusType: 'FIXED',
     campaignId: 342,
@@ -64,6 +70,7 @@ describe( 'BonusDetailsComponent Test', () => {
     const mockAlertService = new MockAlertService();
     const mockMatDialogRef = new MockMatDialogRef();
     const mockMatDialogData = new MockMatDialogData();
+    const mockPermissionService = new MockPermissionService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -72,19 +79,21 @@ describe( 'BonusDetailsComponent Test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: AlertService, useValue: mockAlertService },
                 { provide: MatDialogRef, useValue: mockMatDialogRef },
-                { provide: MAT_DIALOG_DATA, useValue: mockMatDialogData }
+                { provide: MAT_DIALOG_DATA, useValue: mockMatDialogData },
+                { provide: PermissionService, useValue: mockPermissionService }
             ]
         } );
     } );
 
-    beforeEach( inject( [BonusService, Router, AlertService, MatDialogRef, MAT_DIALOG_DATA],
+    beforeEach( inject( [BonusService, Router, AlertService, MatDialogRef, MAT_DIALOG_DATA, PermissionService],
         ( bonusService: BonusService,
           router: Router,
           alertService: AlertService,
           dialogRef: MatDialogRef<BonusDetailsComponent>,
-          data: any
+          data: any,
+          permissionService : PermissionService
         ) => {
-            underTest = new BonusDetailsComponent( bonusService, router, alertService, dialogRef, data );
+            underTest = new BonusDetailsComponent( bonusService, router, alertService, dialogRef, data, permissionService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set settingDetails to data.settings', () => {
@@ -106,12 +115,16 @@ describe( 'BonusDetailsComponent Test', () => {
             publisherAgentBonus: 200,
         };
         underTest.data.settings = [setting1, setting2];
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValues(of(true), of(true));
+
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.settingDetails ).toEqual( [setting1, setting2] );
+        expect( underTest.hasUpsertBonusPermission ).toBeTruthy();
+        expect( underTest.hasDeleteBonusPermission ).toBeTruthy();
     } );
 
     it( 'Method closePopup SHOULD close the dialog with false', () => {

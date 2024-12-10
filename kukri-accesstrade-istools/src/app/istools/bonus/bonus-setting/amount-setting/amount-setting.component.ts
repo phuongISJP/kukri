@@ -4,13 +4,14 @@ import {
     addBonusSettingTableHeader, AlertService,
     BonusSettingDetails,
     bonusSettingFormControlName,
-    Settings
+    Settings, PermissionService, Permissions
 } from '../../../../shared';
 import { TAB } from '@angular/cdk/keycodes';
 import {
     lessThanInvalidKey,
     LessThanValidator
 } from '../../../../shared/custom-validators/less-than.validator';
+import {forkJoin} from 'rxjs';
 
 @Component( {
     selector: 'at-amount-setting',
@@ -25,7 +26,8 @@ export class AmountSettingComponent implements OnInit {
     }
 
     constructor(
-        private alertService: AlertService
+        private alertService: AlertService,
+        protected permissionService: PermissionService
     ) {
         this.initForm();
     }
@@ -54,6 +56,8 @@ export class AmountSettingComponent implements OnInit {
         bonusSettingFormControlName.publisherAgentBonus
     ];
     tempValues: Settings[] = [];
+    hasDeleteBonusPermission: boolean = false;
+    hasUpsertBonusPermission: boolean = false;
 
     AMOUNT_LEVELS: string = bonusSettingFormControlName.amountLevels;
 
@@ -75,6 +79,13 @@ export class AmountSettingComponent implements OnInit {
                 } );
             }
         } );
+        
+        forkJoin([this.permissionService.hasPermission( Permissions.upsertBonus ),
+                  this.permissionService.hasPermission( Permissions.deleteBonus )
+              ]).subscribe(([hasUpsertBonusPermission, hasDeleteBonusPermission]) =>{
+                  this.hasUpsertBonusPermission = hasUpsertBonusPermission;
+                  this.hasDeleteBonusPermission = hasDeleteBonusPermission;
+              });
     }
 
     initControl() {

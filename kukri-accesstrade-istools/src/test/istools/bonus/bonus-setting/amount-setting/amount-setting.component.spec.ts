@@ -1,29 +1,38 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { AlertService, AmountSettingComponent, bonusSettingFormControlName } from '../../../../../app';
+import { AlertService, AmountSettingComponent, bonusSettingFormControlName, PermissionService } from '../../../../../app';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { TAB } from '@angular/cdk/keycodes';
 import { lessThanInvalidKey } from '../../../../../app/shared/custom-validators/less-than.validator';
+import { Observable, of } from 'rxjs';
 
 class MockAlertService {
     showError() {
     }
 }
 
+class MockPermissionService {
+    hasPermission( permissionName: string ): Observable<any> {
+        return of( null );
+    }
+}
+
 describe( 'AmountSettingComponent Test', () => {
     let underTest: AmountSettingComponent;
     const mockAlertService = new MockAlertService();
+    const mockPermissionService = new MockPermissionService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
-                {provide: AlertService, useValue: mockAlertService}
+                {provide: AlertService, useValue: mockAlertService},
+                {provide: PermissionService, useValue: mockPermissionService}
             ]
         } );
     } );
 
-    beforeEach( inject( [AlertService],
-        ( alertService: AlertService ) => {
-            underTest = new AmountSettingComponent( alertService );
+    beforeEach( inject( [AlertService, PermissionService],
+        ( alertService: AlertService, permissionService: PermissionService ) => {
+            underTest = new AmountSettingComponent( alertService, permissionService );
             underTest.bonusesForm = new FormGroup( {
                 amountLevels: new FormArray( [
                     new FormGroup( {
@@ -43,6 +52,7 @@ describe( 'AmountSettingComponent Test', () => {
         const index = 0;
         const amountLevels = underTest.bonusesForm.get( 'amountLevels' ) as FormArray;
         amountLevels.at( index ).get( bonusSettingFormControlName.lessThan ).setErrors( { [lessThanInvalidKey]: true } );
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValues(of(true), of(true));
 
         // when
         underTest.ngOnInit();
@@ -50,6 +60,8 @@ describe( 'AmountSettingComponent Test', () => {
 
         // then
         expect( underTest.bonusesForm.hasError( lessThanInvalidKey ) ).toBeTruthy();
+        expect( underTest.hasUpsertBonusPermission ).toBeTruthy();
+        expect( underTest.hasDeleteBonusPermission ).toBeTruthy();
     } );
 
     it( 'Method ngOnInit SHOULD remove form errors WHEN lessThan control does not have lessThanInvalidKey error', () => {

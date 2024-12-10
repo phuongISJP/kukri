@@ -66,3 +66,7 @@ export const bonusDuration = {
     dailyText: 'Daily',
     monthlyText: 'Monthly'
 };
+
+export module bonusPermissions {
+    export const noPermission: string = "You do not have permission.";
+}

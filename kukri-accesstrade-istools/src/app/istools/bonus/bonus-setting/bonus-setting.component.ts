@@ -14,9 +14,11 @@ import {
     FileService,
     LocalizationService,
     MomentService,
+    Permissions,
     PermissionService,
     SharedFunctions,
-    StaffAccountService
+    StaffAccountService,
+    bonusPermissions
 } from '../../../shared';
 import { FormControl, FormGroup } from '@angular/forms';
 import { BaseBonusComponent } from '../base-bonus.component';
@@ -25,6 +27,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { AddBonusSettingDetailsComponent } from './add-bonus-setting-details/add-bonus-setting-details.component';
 import { CreateBonusSettingComponent } from './create-bonus-setting/create-bonus-setting.component';
 import { BonusDetailsComponent } from './bonus-details/bonus-details.component';
+import {forkJoin} from 'rxjs';
 
 @Component( {
     selector: 'app-bonus-setting',
@@ -59,6 +62,11 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
     bonusSettingData: BonusSettingData[] = [];
     ACTIVE = bonusSettingStatus.active;
     DEACTIVE = bonusSettingStatus.deactive;
+    hasPermission: boolean = false;
+    hasViewBonusPermission: boolean = false;
+    hasUpsertBonusPermission: boolean = false;
+    hasDeleteBonusPermission: boolean = false;
+    errorMessage: string = '';
 
     constructor(
         protected bonusService: BonusService,
@@ -85,10 +93,26 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
     }
 
     ngOnInit() {
-        this.initForm();
-        this.initStatuses();
-        this.initConditions();
-        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
+        forkJoin([this.permissionService.hasPermission( Permissions.viewBonus ),
+                  this.permissionService.hasPermission( Permissions.upsertBonus ),
+                  this.permissionService.hasPermission( Permissions.deleteBonus )
+              ]).subscribe(([hasViewBonusPermission, hasUpsertBonusPermission, hasDeleteBonusPermission]) =>{
+                  this.hasViewBonusPermission = hasViewBonusPermission;
+                  this.hasUpsertBonusPermission = hasUpsertBonusPermission;
+                  this.hasDeleteBonusPermission = hasDeleteBonusPermission;
+                  if (this.hasViewBonusPermission || this.hasUpsertBonusPermission || this.hasDeleteBonusPermission){
+                      this.hasPermission = true;
+                      this.initForm();
+                      this.initStatuses();
+                      this.initConditions();
+                      this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
+                  }else {
+                      this.errorMessage = bonusPermissions.noPermission;
+                      this.hasPermission = false;
+                  }
+              }, error => {
+                  this.errorMessage = error.error.errorMessage;
+              });
     }
 
     ngAfterViewChecked() {

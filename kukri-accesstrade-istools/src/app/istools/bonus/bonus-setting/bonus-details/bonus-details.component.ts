@@ -1,7 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { AlertService, bonusOn, BonusService, BonusSettingDetails, CreateBonusSettingRequest, Settings } from '../../../../shared';
+import { AlertService, bonusOn, BonusService, BonusSettingDetails, CreateBonusSettingRequest, Settings, PermissionService, Permissions } from '../../../../shared';
 import { Router } from '@angular/router';
+import {forkJoin} from 'rxjs';
 
 @Component( {
     selector: 'app-bonus-details',
@@ -26,18 +27,28 @@ export class BonusDetailsComponent implements OnInit {
     };
     isLoading = false;
     siteIdsPagePath = `#/istools/bonus/setting/bonus-details/site-ids?bonusSettingId=${this.data.bonusSettingId}`;
+    hasUpsertBonusPermission: boolean = false;
+    hasDeleteBonusPermission: boolean = false;
 
     constructor(
         protected bonusService: BonusService,
         protected router: Router,
         protected alertService: AlertService,
         public dialogRef: MatDialogRef<BonusDetailsComponent>,
-        @Inject( MAT_DIALOG_DATA ) public data: BonusSettingDetails
+        @Inject( MAT_DIALOG_DATA ) public data: BonusSettingDetails,
+        protected permissionService: PermissionService
     ) {
     }
 
     ngOnInit(): void {
         this.settingDetails = this.data.settings;
+        forkJoin([this.permissionService.hasPermission( Permissions.upsertBonus ),
+                  this.permissionService.hasPermission( Permissions.deleteBonus )
+              ]).subscribe(([hasUpsertBonusPermission, hasDeleteBonusPermission]) =>{
+                  this.hasUpsertBonusPermission = hasUpsertBonusPermission;
+                  this.hasDeleteBonusPermission = hasDeleteBonusPermission;
+              });
+        
     }
 
     closePopup() {

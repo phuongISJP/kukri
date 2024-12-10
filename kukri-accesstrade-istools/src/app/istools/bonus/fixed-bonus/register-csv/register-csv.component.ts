@@ -18,10 +18,12 @@ import {
     FileService,
     LocalizationService,
     MomentService,
+    Permissions,
     PermissionService,
     RegisterFixedBonusCsvConditions,
     SingleUploadComponent,
-    StaffAccountService
+    StaffAccountService,
+    bonusPermissions
 } from '../../../../shared';
 import { env } from '../../../../../environments/environment';
 
@@ -38,6 +40,9 @@ export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusC
     errorMessages: string;
     files: File[] = [];
     singleUploadComponent: SingleUploadComponent;
+    hasPermission: boolean = false;
+    errorMessage: string = '';
+
     constructor(
         public bonusService: BonusService,
         public fileService: FileService,
@@ -52,7 +57,18 @@ export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusC
     }
 
     ngOnInit() {
-
+        this.permissionService.hasPermission( Permissions.upsertBonus ).subscribe(
+                res => {
+                    if ( res ) {
+                        this.hasPermission = true;
+                    } else {
+                        this.errorMessage = bonusPermissions.noPermission;
+                    }
+                },
+                error => {
+                    this.errorMessage = error.error.errorMessage;
+                }
+            );
     }
 
     onFileChange(event: File[]) {

@@ -3,7 +3,7 @@
         <div class="panel-heading">
             <h4 class="mb5 left">{{ "Bonus Setting" | translate }}</h4>
         </div>
-        <div class="panel-body">
+        <div *ngIf="hasPermission" class="panel-body">
             <hr>
             <form [formGroup]="filterForm" class="form-horizontal ng-pristine ng-valid"
                   (ngSubmit)="handleSearch()">
@@ -95,7 +95,7 @@
                 </div>
             </form>
             <hr>
-            <div class="row mb20">
+            <div *ngIf="hasUpsertBonusPermission" class="row mb20">
                 <div class="form-group">
                     <div class="col-md-8 control-label action-buttons">
                         <a mat-flat-button color="primary"
@@ -148,7 +148,7 @@
                             </div>
                         </td>
                         <td class="text-left">
-                            <button type="button" [disabled]="!item.status"
+                            <button *ngIf="hasUpsertBonusPermission" type="button" [disabled]="!item.status"
                                     mat-flat-button color="primary"
                                     (click)="handleAddBonusSetting(item.bonusSettingId, item.campaignName)"><i
                                     class="fa fa-plus"></i></button>
@@ -167,6 +167,10 @@
                     [isShowEmptyMessage]="false"
                     (pageChanged)="pageChanged($event)"
             ></app-pagination-group>
+        </div>
+        <div *ngIf="!hasPermission">
+            <br>
+            <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="errorMessage"></alert>
         </div>
     </div>
 </div>

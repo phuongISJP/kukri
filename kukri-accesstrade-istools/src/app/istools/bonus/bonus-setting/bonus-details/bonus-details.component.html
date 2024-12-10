@@ -56,9 +56,9 @@
     </div>
 </div>
 <div class="dialog-footer flex justify-content-center mt20">
-    <button class="btn btn-default mr10" (click)="handleCopy()">{{ 'Copy' | translate }}
+    <button *ngIf="hasUpsertBonusPermission" class="btn btn-default mr10" (click)="handleCopy()">{{ 'Copy' | translate }}
     </button>
-    <button [disabled]="!data.bonusSettingId" class="btn btn-default"
+    <button *ngIf="hasUpsertBonusPermission" [disabled]="!data.bonusSettingId" class="btn btn-default"
             (click)="handleCalculate()">{{ 'Calculate' | translate }}
     </button>
 </div>

@@ -17,7 +17,8 @@ import {
     MomentService,
     PermissionService,
     SharedFunctions,
-    StaffAccountService
+    StaffAccountService,
+    bonusPermissions
 } from '../../../../app';
 import { inject, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
@@ -57,6 +58,9 @@ class MockFileService {
 }
 
 class MockPermissionService {
+    hasPermission( permissionName: string ): Observable<any> {
+        return of( null );
+    }
 }
 
 class MockStaffAccountService {
@@ -261,9 +265,27 @@ describe( 'BonusSettingComponent Test', () => {
             );
         } ) );
 
+    it( 'Method ngOnInit SHOULD not call other methods WHEN staff does not has permission', () => {
+        // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValues(of(false), of(false), of(false));
+        spyOn( underTest, 'initStatuses' ).and.stub();
+        spyOn( underTest, 'initConditions' ).and.stub();
+        spyOn( underTest, 'initDateRangePicker' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.initStatuses ).not.toHaveBeenCalled();
+        expect( underTest.initConditions ).not.toHaveBeenCalled();
+        expect( underTest.initDateRangePicker ).not.toHaveBeenCalled();
+        expect(underTest.errorMessage).toEqual(bonusPermissions.noPermission);
+    } );
+
     it( 'Method ngOninit SHOULD initialize correct date range WHEN init', () => {
         // given
         spyOn( underTest, 'initDateRangePicker' );
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
 
         // when
         underTest.ngOnInit();
