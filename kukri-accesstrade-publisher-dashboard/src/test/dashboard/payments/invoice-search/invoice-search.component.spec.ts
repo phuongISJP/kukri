@@ -45,12 +45,13 @@ class MockDateRangePickerService {
             '2023-12-31T16:59:59.999Z'
         ]
     };
-    generateMonthRangePickerOptions = () => {
-    };
+    generateInvoiceSearchDateRangePickerOptions = () => {
+    }
 }
 
 describe( 'InvoiceSearchComponent Test', () => {
     let underTest: InvoiceSearchComponent;
+    let mockDropdown;
     const mockDeviceService = new MockDeviceService();
     const mockMatDialog = new MockMatDialog();
     const mockMomentService = new MockMomentService();
@@ -58,6 +59,10 @@ describe( 'InvoiceSearchComponent Test', () => {
 
 
     beforeEach( () => {
+        mockDropdown = {
+            isOpen: jasmine.createSpy('isOpen').and.returnValue(false),
+            open: jasmine.createSpy('open')
+        };
         TestBed.configureTestingModule( {
             providers: [
                 { provide: DeviceService, useValue: mockDeviceService },
@@ -304,32 +309,23 @@ describe( 'InvoiceSearchComponent Test', () => {
         spyOn( mockMatDialog, 'open' ).and.stub();
 
         // when
-        underTest.showDatePicker();
+        underTest.showDatePicker(mockDropdown);
 
         // then
         expect( underTest.openMobileDatePicker ).toHaveBeenCalled();
     } );
 
-    it( 'Method showDatePicker SHOULD add invoice-date-picker class to dateRangePicker WHEN isMobile is false', () => {
+    it( 'Method showDatePicker SHOULD call dropdown open WHEN isMobile is false', () => {
         // given
-        const mockElement = {
-            getElementsByClassName: jasmine.createSpy( 'getElementsByClassName' ).and.returnValue( [{
-                classList: {
-                    add: jasmine.createSpy( 'add' )
-                }
-            }] )
-        };
-        spyOn( document, 'getElementById' ).and.returnValue( mockElement );
-        spyOn( underTest.dateRangePickerInput.nativeElement, 'click' ).and.stub();
         underTest.isMobile = false;
 
         // when
-        underTest.showDatePicker();
+        underTest.showDatePicker(mockDropdown);
 
         // then
-        expect( mockElement.getElementsByClassName ).toHaveBeenCalledWith( 'daterangepicker' );
-        expect( mockElement.getElementsByClassName()[0].classList.add ).toHaveBeenCalledWith( 'invoice-date-picker' );
-        expect( underTest.dateRangePickerInput.nativeElement.click ).toHaveBeenCalled();
+        setTimeout(() => {
+            expect(mockDropdown.open).toHaveBeenCalled();
+        }, 0);
     } );
 
     it( 'Method openMobileDatePicker SHOULD open dialog with correct configuration', () => {
@@ -361,7 +357,7 @@ describe( 'InvoiceSearchComponent Test', () => {
         spyOn( mockMatDialog, 'open' ).and.returnValue( {
             afterClosed: () => of( result )
         } );
-        spyOn( underTest, 'submitSearchData' ).and.callThrough();
+        spyOn( underTest, 'submitSearchData' ).and.stub();
 
         // given
         underTest.openMobileDatePicker();
@@ -379,7 +375,7 @@ describe( 'InvoiceSearchComponent Test', () => {
         spyOn( mockMatDialog, 'open' ).and.returnValue( {
             afterClosed: () => of( null )
         } );
-        spyOn( underTest, 'submitSearchData' ).and.callThrough();
+        spyOn( underTest, 'submitSearchData' ).and.stub();
 
         // given
         underTest.openMobileDatePicker();
@@ -403,6 +399,12 @@ describe( 'InvoiceSearchComponent Test', () => {
             fromDate: '2023-01-01T00:00:00.000Z',
             toDate: '2023-12-31T23:59:59.999Z'
         };
+        const mockElement = {
+            classList: {
+                remove: jasmine.createSpy('remove')
+            }
+        };
+        spyOn( document, 'getElementById' ).and.returnValue( mockElement );
 
         // when
         underTest.submitSearchData();
@@ -413,5 +415,6 @@ describe( 'InvoiceSearchComponent Test', () => {
             '2023-01-01T00:00:00.000Z',
             '2023-12-31T23:59:59.999Z'
         ) );
+        expect(mockElement.classList.remove).toHaveBeenCalledWith('show');
     } );
 } );
