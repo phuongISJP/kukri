@@ -14,6 +14,7 @@ import {
     fractionalDigitCountInExportedReport,
     GoogleChartsService,
     LocalizationService,
+    periodBase,
     periodExportLocalizationNames,
     PublisherAccountService,
     ReportService,
@@ -310,11 +311,18 @@ export class BaseReportComponent {
                 this.isMerchantPaymentApproved = isMerchantPaymentApproved;
                 this.conversionStatuses.push( new ItemGroup( this.conversionStatus.all ) );
                 this.conversionStatuses.push( new ItemGroup( this.conversionStatus.approved ) );
-                if ( this.isPendingAndApprovedForMerchantPayment ) {
-                    this.conversionStatuses.push( new ItemGroup( this.conversionStatus.approvedAndPendingForMerchant ) );
+                if (this.conditions && this.conditions.selectedPeriodBase == periodBase.conversionDate) {
+                    if (this.isPendingAndApprovedForMerchantPayment) {
+                        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+                    }
                 }
-                if ( this.isMerchantPaymentApproved ) {
-                    this.conversionStatuses.push( new ItemGroup( this.conversionStatus.merchantPaymentApproved ) );
+                if (this.conditions && this.conditions.selectedPeriodBase == periodBase.confirmationDate) {
+                    if (this.isPendingAndApprovedForMerchantPayment) {
+                        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+                    }
+                    if ( this.isMerchantPaymentApproved ) {
+                        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.merchantPaymentApproved));
+                    }
                 }
                 this.conversionStatuses.push( new ItemGroup( this.conversionStatus.pending ) );
                 this.conversionStatuses.push( new ItemGroup( this.conversionStatus.rejected ) );

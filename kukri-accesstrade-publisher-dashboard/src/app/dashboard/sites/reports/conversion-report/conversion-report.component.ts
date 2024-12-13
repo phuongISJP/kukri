@@ -495,10 +495,25 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             }
         });
     }
+
     onUpdateConditions(conditions: ConversionReportConditions) {
+        const oldSelectedPeriodBase = this.conditions.selectedPeriodBase;
         this.conditions = conditions;
+        if (oldSelectedPeriodBase !== this.conditions.selectedPeriodBase) {
+            this.resetConversionStatusSelector();
+        }
         this.invoiceNumber = this.conditions.invoiceNumber;
         this.changeConversionStatusSelector();
+    }
+
+    resetConversionStatusSelector() {
+        if ( this.conditions.selectedPeriodBase ==  periodBase.paidDate ) {
+            this.conditions.selectedConversionStatus = null;
+            this.selectedConversionStatus = null;
+        } else {
+            this.conditions.selectedConversionStatus = this.conversionStatus.all;
+            this.selectedConversionStatus = new Item(this.conversionStatus.all);
+        }
     }
 
     isEmptyData(event: boolean) {
