@@ -2142,6 +2142,9 @@ code {
 }
 
 #invoice-calendar {
+  @media screen and (min-width: 767px) {
+    width: 100%;
+  }
  .invoice-date-picker {
     top: 24px !important;
     left: -600px !important;
@@ -2435,4 +2438,25 @@ code {
 
 .large-report-progress-bar .mat-progress-bar-buffer {
   background-color: rgba(255, 181, 34, 0.3) !important;
+}
+
+
+.desktop-invoice-calendar .daterangepicker {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  border: none;
+  margin: 0 !important;
+}
+
+.desktop-invoice-calendar .daterangepicker .drp-calendar.left .calendar-table {
+  padding-left: 5px;
+}
+
+.desktop-invoice-calendar .daterangepicker::before, .daterangepicker::after {
+  content: none !important;
+}
+
+.desktop-invoice-calendar .daterangepicker .right {
+  display: none;
 }

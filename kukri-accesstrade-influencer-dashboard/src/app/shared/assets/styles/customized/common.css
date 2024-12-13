@@ -147,6 +147,10 @@
     font-size: 18px;
 }
 
+.font-size-20 {
+    font-size: 20px;
+}
+
 .font-size-25 {
     font-size: 25px;
 }
@@ -173,10 +177,6 @@
 
 .font-weight-600 {
     font-weight: 600;
-}
-
-.font-size-18 {
-    font-size: 18px;
 }
 
 .text-decoration-underline {
@@ -307,7 +307,7 @@ a.btn {
 }
 
 .inpages {
-    background: #7B67EC;
+    background: var(--purple);
     border-radius: 20px;
 }
 
@@ -366,4 +366,12 @@ a.btn {
 /*Show select country in top*/
 .cdk-overlay-container {
     z-index: 10000;
+}
+
+.flex-1-1-50 {
+    flex: 1 1 50%;
+}
+
+.text-purple {
+    color: var(--purple);
 }

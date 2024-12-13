@@ -8,6 +8,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
+import {NgbDropdownModule} from "@ng-bootstrap/ng-bootstrap";
 
 @NgModule( {
     declarations: [InvoiceSearchComponent],
@@ -20,6 +21,7 @@ import { MatInputModule } from '@angular/material/input';
         MatInputModule,
         DateRangePickerModule,
         ReactiveFormsModule,
+        NgbDropdownModule,
     ],
     exports: [InvoiceSearchComponent],
 } )
