@@ -2281,14 +2281,10 @@ code {
   }
 }
 
-
-
 .custom-dialog .mat-dialog-container {
   padding: 16px!important;
   overflow: hidden;
 }
-
-
 
 .icon-rounded-bg {
   border-radius: 10px;
@@ -2363,26 +2359,6 @@ code {
   padding-top: 16px;
   @media screen and (max-width: 767px) {
     justify-content: center;
-  }
-}
-
-.icon-rounded-bg {
-  border-radius: 10px;
-  min-width: 16px;
-  width: 16px;
-  height: 16px;
-  font-size: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-
-  &.error {
-    background-color: #f44336;
-  }
-
-  &.success {
-    background-color: #1AAA55;
   }
 }
 
