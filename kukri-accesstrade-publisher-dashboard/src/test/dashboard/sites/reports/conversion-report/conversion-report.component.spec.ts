@@ -693,12 +693,12 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is not confirmationDate ', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedPeriodBase = periodBase.conversionDate;
         const result = true;
         const conversionStatuses = [
             new ItemGroup(conversionStatus.all),
             new ItemGroup(conversionStatus.approved),
             new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
-            new ItemGroup(conversionStatus.merchantPaymentApproved),
             new ItemGroup(conversionStatus.pending),
             new ItemGroup(conversionStatus.rejected)
         ];
