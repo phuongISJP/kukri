@@ -108,6 +108,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
         this.allItemsCount = conversionReportDetails.campaignCount;
         this.isPostbackEnabled = conversionReportDetails.isPostbackEnabled;
         this.setPagination();
+        this.isFailed = false;
         this.isLoading = false;
       },
       error => {
