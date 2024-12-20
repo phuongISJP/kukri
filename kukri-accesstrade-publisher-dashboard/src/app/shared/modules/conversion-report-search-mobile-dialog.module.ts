@@ -6,12 +6,10 @@ import { MatFormFieldModule, MatInputModule } from '@angular/material';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 
+import { ConversionReportSearchMobileDialogComponent } from '../components';
 import { SearchCheckboxMobileDialogModule } from './search-checkbox-mobile-dialog.module';
-import {
-  ConversionReportSearchMobileDialogComponent
-} from '../components/conversion-report-search-mobile-dialog/conversion-report-search-mobile-dialog.component';
 import { SearchRadioMobileDialogModule } from './search-radio-mobile-dialog.module';
-import { SearchPeriodModule } from './search-period.module';
+import { SearchPeriodMobileModule } from './search-period-mobile.module';
 
 @NgModule({
   declarations: [ ConversionReportSearchMobileDialogComponent ],
@@ -24,7 +22,7 @@ import { SearchPeriodModule } from './search-period.module';
     ReactiveFormsModule,
     SearchCheckboxMobileDialogModule,
     SearchRadioMobileDialogModule,
-    SearchPeriodModule,
+    SearchPeriodMobileModule,
   ],
   exports: [ ConversionReportSearchMobileDialogComponent ],
   entryComponents: [ ConversionReportSearchMobileDialogComponent ],

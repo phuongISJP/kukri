@@ -1,14 +1,22 @@
 import { inject, TestBed } from '@angular/core/testing';
 
+import * as moment from 'moment';
+
 import {
   DateRangePickerService,
   MomentService, SearchPeriodComponent,
 } from '../../../../app';
 
 class MockDateRangePickerService {
+  generateOptionsForReportSearch( startDate: string, endDate: string, parentElement?: string ): any {
+    return null;
+  }
 }
 
 class MockMomentService {
+  formatDate(momentDate: any, dateFormat: string = 'YYYY-MM-DD'): string {
+    return null;
+  }
 }
 
 describe('SearchPeriodComponent Test', () => {
@@ -32,6 +40,42 @@ describe('SearchPeriodComponent Test', () => {
         underTest = new SearchPeriodComponent(dateRangePickerService, momentService);
       },
     ));
+
+  it('Method buildDateRangePicker SHOULD call generateOptions and set correct data for dateRangePicker WHEN called', () => {
+    // given
+    const fromDate = '2024-12-01';
+    const toDate = '2024-12-31';
+    const parentElement = 'period-wrapper';
+    const expected = {};
+    spyOn(mockDateRangePickerService, 'generateOptionsForReportSearch').and.returnValue(expected);
+
+    // when
+    underTest.buildDateRangePicker(fromDate, toDate);
+
+    // then
+    expect(mockDateRangePickerService.generateOptionsForReportSearch).toHaveBeenCalledWith(fromDate, toDate, parentElement);
+    expect(underTest.dateRangePicker).toBe(expected);
+  });
+
+  it('Method onDateRangeSelected SHOULD emit correct data WHEN called', () => {
+    // given
+    const momentRange = {
+      start: moment('2024-12-01'),
+      end: moment('2024-12-01'),
+    };
+    const expected = {
+      fromDate: '2024-12-01',
+      toDate: '2024-12-01',
+    };
+    spyOn(mockMomentService, 'formatDate').and.returnValue('2024-12-01');
+    spyOn(underTest.changePeriod, 'emit');
+
+    // when
+    underTest.onDateRangeSelected(momentRange);
+
+    // then
+    expect(underTest.changePeriod.emit).toHaveBeenCalledWith(expected);
+  });
 
   it( 'Method refreshPickerRangeValue SHOULD set correct range of date range picker WHEN pickerRangeSwitch is true', () => {
     // given

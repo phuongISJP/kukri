@@ -2436,3 +2436,23 @@ code {
 .desktop-invoice-calendar .daterangepicker .right {
   display: none;
 }
+
+.desktop-report-calendar .daterangepicker {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  border: none;
+  margin: 0 !important;
+}
+
+.desktop-report-calendar .daterangepicker .drp-calendar.left .calendar-table {
+  padding-left: 5px;
+}
+
+.desktop-report-calendar .daterangepicker::before, .daterangepicker::after {
+  content: none !important;
+}
+
+.desktop-report-calendar .daterangepicker .right {
+  display: none;
+}

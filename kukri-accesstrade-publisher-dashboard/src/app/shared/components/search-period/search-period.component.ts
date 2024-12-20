@@ -2,6 +2,8 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 
 import { DateRangePickerService, MomentService } from '../../services';
 
+declare let $: any;
+
 @Component({
   selector: 'app-search-period',
   templateUrl: './search-period.component.html',
@@ -25,20 +27,20 @@ export class SearchPeriodComponent implements OnInit, OnChanges {
   ) { }
 
   ngOnInit() {
-    this.initDateRangePicker(this.fromDate, this.toDate);
+    this.buildDateRangePicker(this.fromDate, this.toDate);
   }
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes) {
       this.refreshDateRangePickerOptions();
       setTimeout(() => {
-        this.initDateRangePicker(this.fromDate, this.toDate);
+        this.buildDateRangePicker(this.fromDate, this.toDate);
       }, 0);
     }
   }
 
-  initDateRangePicker(fromDate: string, toDate: string) {
-    this.dateRangePicker = this.dateRangePickerService.generateOptions(fromDate, toDate);
+  buildDateRangePicker(fromDate: string, toDate: string) {
+    this.dateRangePicker = this.dateRangePickerService.generateOptionsForReportSearch(fromDate, toDate, 'period-wrapper');
   }
 
   onDateRangeSelected(momentRange: any) {
@@ -49,7 +51,7 @@ export class SearchPeriodComponent implements OnInit, OnChanges {
   }
 
   refreshDateRangePickerOptions() {
-    this.dateRangePicker = this.dateRangePickerService.generateOptions('2000-01-01', '2099-12-31');
+    this.buildDateRangePicker('2000-01-01', '2099-12-31');
   }
 
   /**

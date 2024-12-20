@@ -23,12 +23,12 @@
                         formControl: dateTypeFormControl,
                         isShowSearchBox: false
                       }"></ng-container>
-        <app-search-period [fromDate]="fromDate"
-                           [toDate]="toDate"
-                           [elementId]="'period'"
-                           [selectorName]="'Period'"
-                           customClass="search-period"
-                           (changePeriod)="onPeriodChanged($event)"></app-search-period>
+        <app-search-period-mobile [fromDate]="fromDate"
+                                  [toDate]="toDate"
+                                  [elementId]="'period'"
+                                  [selectorName]="'Period'"
+                                  customClass="search-period"
+                                  (changePeriod)="onPeriodChanged($event)"></app-search-period-mobile>
         <ng-container *ngIf="dateTypeFormControl.value != periodBase.paidDate">
           <ng-container [ngTemplateOutlet]="searchRadioTemplate"
                         [ngTemplateOutletContext]="{
