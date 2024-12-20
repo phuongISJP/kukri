@@ -341,4 +341,40 @@ export class DateRangePickerService {
             range: this.momentService.generateDateRange(startDate, endDate, this.momentService.longDateFormat)
         };
     }
+
+    /**
+     * Generate the date range picker options for report search.
+     * @param {string} Start date in format 'YYYY-MM-DD'.
+     * @param {string} End date in format 'YYYY-MM-DD'.
+     * @param {string} parentElement Parent element of date picker.
+     */
+    generateOptionsForReportSearch( startDate: string, endDate: string, parentElement?: string ): any {
+        const ranges = this.getDateRanges();
+        return {
+            options: {
+                parentEl: '#' + parentElement,
+                autoApply: true,
+                startDate: this.momentService.getMomentDate( startDate ),
+                endDate: this.momentService.getMomentDate( endDate ),
+                minDate: this.momentService.getMomentDate( reportMinDate ),
+                maxDate: this.momentService.getMomentOfAfterMonths( maximumNumberOfFutureMonths ),
+                showDropdowns: true,
+                dateLimit: {
+                    days: dailyReportMaxDays
+                },
+                ranges,
+                opens: 'center',
+                buttonClasses: ['btn'],
+                format: this.momentService.defaultDateFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.longDateFormat
+                },
+                alwaysShowCalendars: true,
+                showCustomRangeLabel: true,
+                linkedCalendars: false,
+            },
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
+        };
+    }
 }

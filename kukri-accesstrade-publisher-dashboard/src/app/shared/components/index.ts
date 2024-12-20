@@ -35,6 +35,7 @@ export * from './header-account-menu/header-account-menu.component';
 export * from './item-tags/item-tags.component';
 export * from './search-radio/search-radio.component';
 export * from './search-period/search-period.component';
+export * from './search-period-mobile/search-period-mobile.component';
 export * from './conversion-report-search/conversion-report-search.component';
 export * from './conversion-report-search-mobile-dialog/conversion-report-search-mobile-dialog.component';
 export * from './search-radio-mobile-dialog/search-radio-mobile-dialog.component';

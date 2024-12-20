@@ -67,7 +67,7 @@
             </div>
           </div>
         </ul>
-        <div matSuffix ngbDropdown>
+        <div matSuffix ngbDropdown class="desktop-report-calendar">
           <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
                 *ngIf="!!keyword"
                 (click)="stopPropagation($event); onClearKeyword()">close</span>
@@ -89,12 +89,14 @@
                                 customClass="date-types-search-radio"
                                 [isHiddenSearchBox]="true"
                                 (onItemChanged)="onDateTypeChanged($event)"></app-search-radio>
-              <app-search-period [fromDate]="conditions.fromDate"
-                                 [toDate]="conditions.toDate"
-                                 [elementId]="'period'"
-                                 [selectorName]="'Period'"
-                                 customClass="search-period"
-                                 (changePeriod)="onPeriodChanged($event)"></app-search-period>
+              <div id="period-wrapper">
+                <app-search-period [fromDate]="conditions.fromDate"
+                                   [toDate]="conditions.toDate"
+                                   [elementId]="'period'"
+                                   [selectorName]="'Period'"
+                                   customClass="search-period"
+                                   (changePeriod)="onPeriodChanged($event)"></app-search-period>
+              </div>
               <ng-container *ngIf="conditions.selectedPeriodBase != periodBase.paidDate">
                 <app-search-radio name="conversionStatuses"
                                   [selectedItemGroup]="selectedConversionStatus"
