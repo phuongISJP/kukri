@@ -227,7 +227,7 @@ export class DateRangePickerService {
                 maxDate: this.momentService.getMomentOfAfterMonths( maximumNumberOfFutureMonths ),
                 showDropdowns: true,
                 dateLimit: {
-                    days: dailyReportMaxDays
+                    days: monthlyReportMaxDays
                 },
                 ranges: this.reportRanges,
                 opens: 'center',

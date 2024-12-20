@@ -1,6 +1,6 @@
 <div class="d-flex flex-column gap5 {{ customClass }}">
   <div class="font-size-16 font-weight-500">{{ selectorName | translate }}</div>
-  <div [id]="elementId" class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown" multiple="multiple" tabindex="0" aria-invalid="false">
+  <div [id]="elementId" class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown" multiple="multiple" tabindex="0" aria-invalid="false" #dropdownContainer>
     <mat-form-field class="w100" appearance="outline" data-toggle="dropdown">
       <input type="text"
              autocomplete="off"
@@ -21,7 +21,7 @@
                    [(ngModel)]="keyword"
                    placeholder="{{ 'Search' | translate }}"
                    class="advanced-search-input"
-                   (keyup)="search($event)">
+                   (keyup)="search()">
           </mat-form-field>
         </div>
         <div class="select-items-content">

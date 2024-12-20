@@ -151,6 +151,7 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
         selectedItemGroup: new ItemGroup(formControl.value, formControl.value),
         isShowSearchBox,
       },
+      autoFocus: false,
       width: '100%',
       maxWidth: '100%',
       ...heightConfig,

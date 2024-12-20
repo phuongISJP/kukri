@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   HostListener,
@@ -27,6 +28,7 @@ import {
   selector: 'app-conversion-report-search',
   templateUrl: './conversion-report-search.component.html',
   styleUrls: ['./conversion-report-search.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ConversionReportSearchComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
 

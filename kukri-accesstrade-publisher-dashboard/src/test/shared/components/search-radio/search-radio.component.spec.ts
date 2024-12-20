@@ -1,15 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 
-import {
-  DateRangePickerService, LocalizationService,
-  MomentService, SearchPeriodComponent, SearchRadioComponent,
-} from '../../../../app';
-
-class MockDateRangePickerService {
-}
-
-class MockMomentService {
-}
+import { LocalizationService, SearchRadioComponent, } from '../../../../app';
 
 class MockLocalizationService {
 }

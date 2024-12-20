@@ -23,7 +23,7 @@
             <div class="ui-radio-item-title">{{ itemGroup.name | translate }}</div>
             <mat-radio-button name="selectedItemGroup"
                               color="primary"
-                              [value]="itemGroup.value"></mat-radio-button>
+                              [value]="itemGroup.value || itemGroup.name"></mat-radio-button>
           </div>
         </ng-container>
       </mat-radio-group>

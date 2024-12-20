@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild
+} from '@angular/core';
 
 import { Item, ItemGroup } from '../../models';
 import { LocalizationService } from '../../services';
@@ -9,6 +16,7 @@ import { LocalizationService } from '../../services';
   styleUrls: ['./search-radio.component.scss']
 })
 export class SearchRadioComponent {
+  @ViewChild('dropdownContainer', {static: true}) dropdownContainer: ElementRef;
   @Input() elementId = '';
   @Input() selectorName = '';
   @Input() customClass = '';
@@ -67,6 +75,7 @@ export class SearchRadioComponent {
 
   change(event: any) {
     this.onItemChanged.emit(new ItemGroup(event.value, event.value));
+    this.closeRadioSelectDropdown();
   }
 
   stopPropagation( event: Event ): void {
@@ -77,5 +86,12 @@ export class SearchRadioComponent {
 
   private isExistingSearchedItemGroups(name): boolean {
     return this.searchedItemGroups.filter(item => item.name == name).length > 0;
+  }
+
+  private closeRadioSelectDropdown(): void {
+    const element = this.dropdownContainer.nativeElement;
+    if ( element ) {
+      element.classList.remove( 'open' );
+    }
   }
 }
