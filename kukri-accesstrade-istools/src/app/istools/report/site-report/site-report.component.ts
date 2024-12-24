@@ -97,7 +97,7 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-        this.conditions.selectedSiteTypes = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        this.conditions.selectedSiteTypes = this.itemValuesPipe.transformName( this.selectedSiteTypes, apiParamValueSeparator );
         this.conditions.selectedSiteCategories = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
         this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );

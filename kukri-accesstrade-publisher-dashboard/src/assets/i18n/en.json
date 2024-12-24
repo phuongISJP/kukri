@@ -568,6 +568,7 @@
   "Budget Type": "Budget Type",
   "Budget Cap": "Budget Cap",
   "Apply Now": "Apply Now",
+  "Max reward": "Max reward",
 
   "__SHOW PRODUCT FEED__": "show-product-feed.component.html",
   "Failed to show/copy the product feed.": "Failed to show/copy the product feed.",
@@ -621,6 +622,7 @@
   "Conversion Status": "Conversion Status",
   "APPROVED": "Approved",
   "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Approved and pending for merchant's payment",
+  "MERCHANT'S PAYMENT APPROVED":"Merchant's payment Approved",
   "PENDING": "Pending",
   "REJECTED": "Rejected",
   "Conversion": "Conversion",

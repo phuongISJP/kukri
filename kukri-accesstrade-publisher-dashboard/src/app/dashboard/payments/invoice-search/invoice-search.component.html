@@ -1,0 +1,60 @@
+<form *ngIf="!isMobile" class="invoice-search-main" id="invoice-search-form"
+      [formGroup]="invoiceSearchForm">
+        <span class="material-symbols-outlined advanced-search-icon"
+              matPrefix>search</span>
+    <div matSuffix ngbDropdown #myDropdown="ngbDropdown" id="invoice-calendar" class="desktop-invoice-calendar" placement='bottom'>
+        <input type="text"
+               autocomplete="off"
+               spellcheck="false"
+               ngbDropdownToggle
+               matInput
+               formControlName="invoiceNumber"
+               [placeholder]=" 'Invoice Number' | translate"
+               (dblclick)="preventDoubleClick(myDropdown)"
+               (click)="showDatePicker(myDropdown)"
+               (keyup)="onInvoiceSearchKeyup(myDropdown)"
+               class="invoice-advanced-search-input"
+               id="invoice-search-input">
+        <div ngbDropdownMenu id="invoice-drop-down"
+             aria-labelledby="dropdownMenu"
+             class="menu-list invoice-search-menu-list fix-position">
+            <div class="font-size-16 font-weight-500">{{ "Period" | translate }}</div>
+            <div id="single-calendar">
+                <input daterangepicker
+                       class="form-control"
+                       [options]="dateRangePicker.options"
+                       (selected)="onMonthRangeSelected($event)"/>
+            </div>
+            <div class="justify-content-center">
+                <button class="btn btn-primary mt5 float-right"
+                            type="button" id="invoice-search-btn"
+                            [class.disabled]="isDisabledSearchButton"
+                            (click)="submitSearchData()">{{ "Search" | translate }}
+                    </button>
+            </div>
+        </div>
+    </div>
+</form>
+<form *ngIf="isMobile" class="invoice-search-main" id="invoice-search-form"
+      [formGroup]="invoiceSearchForm">
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+              [class.disabled]="invoiceSearchForm.invalid || !invoiceSearchForm.dirty"
+              matPrefix (click)="submitSearchData()">search</span>
+    <input type="text"
+           autocomplete="off"
+           spellcheck="false"
+           matInput
+           formControlName="invoiceNumber"
+           [placeholder]=" 'Invoice Number' | translate"
+           class="invoice-advanced-search-input"
+           id="invoice-search-input">
+    <div id="invoice-calendar" class="position-rel">
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+              (click)="showDatePicker();" matSuffix>calendar_month</span>
+        <input daterangepicker
+               #dateRangePickerInput
+               class="hidden"
+               [options]="dateRangePicker.options"
+               (selected)="onMonthRangeSelected($event)"/>
+    </div>
+</form>

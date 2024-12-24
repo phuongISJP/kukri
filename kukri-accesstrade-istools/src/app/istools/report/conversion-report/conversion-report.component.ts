@@ -30,7 +30,8 @@ import {
     Checkbox,
     ConversionReportConditions,
     ConversionReportItem,
-    PendingForMerchantPaymentConfiguration
+    PendingForMerchantPaymentConfiguration,
+    PopupConfiguration
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
@@ -54,6 +55,8 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     deviceTypeNames = deviceTypeNames;
     deviceTypes: Checkbox[] = [];
     email: string;
+    isShowDownloadExceedPopup: boolean = false;
+    downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -106,6 +109,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
 
     showReport(): void {
         this.isFailed = false;
+        this.isHide = true;
         this.prepareReportConditions();
         this.conditions.page = 1;
         this.setPage( 1 );
@@ -146,14 +150,43 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         }
     }
 
+    setDownloadExceedsPopupConfiguration() {
+        this.downloadExceedsConfirmationPopupConfiguration.title = 'Download';
+        this.downloadExceedsConfirmationPopupConfiguration.message = 'The number of conversions exceeds 100.000 ' +
+            'so it cannot be downloaded. Please change the search criteria or use the download via email feature.';
+        this.downloadExceedsConfirmationPopupConfiguration.actionConfirmationButtonName = 'OK';
+        this.downloadExceedsConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center';
+    }
+
+    confirmDownloadExceeds() {
+        this.isShowDownloadExceedPopup = false;
+    }
+
     exportConversionReportDataToCSV(): void {
-        const dataWithFlattenedParameters: Object[] = this.flattenParametersOf( this.reportItems );
-        const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( this.reportItems );
-        const dataForExport: Object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
-        const periodFrom = this.getConditions().fromDate;
-        const periodTo = this.getConditions().toDate;
-        const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
-        this.fileService.downloadCSVFile( dataForExport, fileName );
+        const downloadLimit = 100000;
+        if ( this.summary.conversions > downloadLimit ) {
+            this.setDownloadExceedsPopupConfiguration();
+            this.isShowDownloadExceedPopup = true;
+            return;
+        }
+        this.isLoading = true;
+        this.reportService.getAllConversion( this.conditions, this.findZoneId() ).subscribe(
+            ( conversionItems: ConversionReportItem[] ) => {
+                const dataWithFlattenedParameters: Object[] = this.flattenParametersOf( conversionItems );
+                const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( conversionItems );
+                const dataForExport: Object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
+                const periodFrom = this.getConditions().fromDate;
+                const periodTo = this.getConditions().toDate;
+                const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
+                this.fileService.downloadCSVFile( dataForExport, fileName );
+                this.isLoading = false;
+            },
+            error => {
+                this.resetReportData();
+                this.processError( error );
+                this.isLoading = false;
+            }
+        );
     }
 
     addAllParametersNameToHeader( conversionReport: ConversionReportItem[] ): any[] {
@@ -246,6 +279,10 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
                 statuses.push(conversionStatus.pendingForMerchantPayment);
             }
         });
+        this.merchantPaymentApprovedEnableConfiguration.some( item => {
+            if ( item.countryCode == this.selectedCountryCode && item.isMerchantPaymentApprovedEnabled )
+                return true;
+        }) ? statuses.push( conversionStatus.merchantPaymentApproved ) : statuses;
         this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked(statuses);
     }
 }

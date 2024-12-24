@@ -34,6 +34,9 @@ import { Response, ResponseOptions } from "@angular/http";
 import {
     PendingForMerchantPaymentConfiguration
 } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import { 
+    MerchantPaymentApprovedEnableConfiguration
+} from 'src/app/shared/models/campaign-closure/merchant-payment-approved-ennable-configurations.model';
 
 class MockDateRangePickerService {
 };
@@ -95,6 +98,8 @@ class MockSiteService {
 class MockReportService {
     getConversionReport( conditions: ConversionReportConditions, zoneId: string ):
         Observable<ConversionReport> { return null };
+    getAllConversion( conditions: ConversionReportConditions, zoneId: string ):
+        Observable<ConversionReport> { return null };
 };
 
 class MockGoogleChartsService {
@@ -111,6 +116,9 @@ class MockPublisherAgencyService {
 
 class MockCountryService {
     getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
+        return null;
+    }
+    getMerchantPaymentApprovedEnableConfiguration(): Observable<MerchantPaymentApprovedEnableConfiguration[]>{
         return null;
     }
 };
@@ -294,14 +302,14 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'loadData' ).and.stub();
 
         // when
-        underTest.pageChanged( event )
+        underTest.pageChanged( event );
 
         // then
         expect( underTest.setPage ).toHaveBeenCalledWith( 10 );
         expect( underTest.loadData ).toHaveBeenCalled();
     } );
 
-    it( 'Method exportConversionReportDataToCSV SHOULD call downloadCSVFile WHEN called', () => {
+    it( 'Method exportConversionReportDataToCSV SHOULD call downloadCSVFile WHEN total conversions less than 100000', () => {
         // given
         const fromDate = '2018-01-01';
         const toDate = '2018-01-02';
@@ -309,22 +317,49 @@ describe( 'ConversionReportComponent Test', () => {
         const conditions: ConversionReportConditions = new ConversionReportConditions( fromDate, toDate );
         const dataWithFlattenedParameters: { [index: number]: Object } = ['test'];
         const dataForExport: { [index: number]: Object } = ['dataForExport'];
-        let conversionReports: ConversionReport[];
+        const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        const conversionReportItem: ConversionReportItem = new ConversionReportItem();
+        conversionReportItem.conversions = 99;
+        underTest.summary = conversionReportItem;
+        const zoneId = 'Asia/Jakarta';
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( mockReportService, 'getAllConversion' ).and.returnValue( of( reportItems ) );
         spyOn( underTest, 'getConditions' ).and.returnValue( conditions );
         spyOn( underTest, 'addAllParametersNameToHeader' ).and.returnValue( [fixedExportHeaders, fixedExportHeaderLabels] );
         spyOn( underTest, 'flattenParametersOf' ).and.returnValue( dataWithFlattenedParameters );
         spyOn( underTest, 'addHeadersToExportData' ).and.returnValue( dataForExport );
         spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
+        spyOn( underTest, 'setDownloadExceedsPopupConfiguration' ).and.stub();
 
         // when
         underTest.exportConversionReportDataToCSV();
 
         // then
         expect( underTest.getConditions ).toHaveBeenCalled();
-        expect( underTest.addAllParametersNameToHeader ).toHaveBeenCalledWith( conversionReports );
-        expect( underTest.flattenParametersOf ).toHaveBeenCalledWith( conversionReports );
-        expect( underTest.addHeadersToExportData ).toHaveBeenCalledWith( dataWithFlattenedParameters, fixedExportHeaders, fixedExportHeaderLabels );
+        expect( underTest.addAllParametersNameToHeader ).toHaveBeenCalledWith( reportItems );
+        expect( underTest.flattenParametersOf ).toHaveBeenCalledWith( reportItems );
+        expect( underTest.addHeadersToExportData )
+            .toHaveBeenCalledWith( dataWithFlattenedParameters, fixedExportHeaders, fixedExportHeaderLabels );
         expect( mockFileService.downloadCSVFile ).toHaveBeenCalledWith( dataForExport, fileName );
+        expect( underTest.setDownloadExceedsPopupConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.isShowDownloadExceedPopup ).toBe(false);
+    } );
+
+    it( 'Method exportConversionReportDataToCSV SHOULD display alert WHEN total conversions larger than 100000', () => {
+        // given
+        const conversionReportItem: ConversionReportItem = new ConversionReportItem();
+        conversionReportItem.conversions = 100001;
+        underTest.summary = conversionReportItem;
+        spyOn( underTest, 'setDownloadExceedsPopupConfiguration' ).and.stub();
+        spyOn( mockReportService, 'getAllConversion' ).and.stub();
+
+        // when
+        underTest.exportConversionReportDataToCSV();
+
+        // then
+        expect( underTest.setDownloadExceedsPopupConfiguration ).toHaveBeenCalled();
+        expect( underTest.isShowDownloadExceedPopup ).toBe( true );
+        expect( mockReportService.getAllConversion ).not.toHaveBeenCalled();
     } );
 
     it( 'Method addAllParametersNameToHeader SHOULD set correct data WHEN called', () => {
@@ -600,7 +635,7 @@ describe( 'ConversionReportComponent Test', () => {
         underTest.showReport();
 
         // then
-        expect( underTest.isFailed ).toBe( false );
+        expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.prepareReportConditions ).toHaveBeenCalled();
         expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
@@ -692,6 +727,7 @@ describe( 'ConversionReportComponent Test', () => {
         new PendingForMerchantPaymentConfiguration('SG', true)
         ]
         underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.merchantPaymentApprovedEnableConfiguration = [];
         underTest.selectedCountryCode = 'SG';
         const expected = createConversionStatusesContainPendingForMerchantPayment();
         spyOn(mockCheckboxService, 'initCheckboxesAllChecked').and.returnValue(expected);
@@ -710,6 +746,7 @@ describe( 'ConversionReportComponent Test', () => {
         new PendingForMerchantPaymentConfiguration('SG', false)
         ]
         underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.merchantPaymentApprovedEnableConfiguration = [];
         underTest.selectedCountryCode = 'SG';
         const expected = createConversionStatusesDoNotContainPendingForMerchantPayment();
         spyOn(mockCheckboxService, 'initCheckboxesAllChecked').and.returnValue(expected);

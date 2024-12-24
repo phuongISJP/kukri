@@ -8,3 +8,5 @@ export * from './image-file.model';
 export * from './custom-error.model';
 export * from './file-reader-event.model';
 export * from './device-info.model';
+export * from './date.model';
+export * from './date.model';

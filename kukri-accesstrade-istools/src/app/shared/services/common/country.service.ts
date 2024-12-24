@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Country } from '../../models';
-import { PendingForMerchantPaymentConfiguration } from '../../models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import { PendingForMerchantPaymentConfiguration  } from '../../models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import { MerchantPaymentApprovedEnableConfiguration } from '../../models/campaign-closure/merchant-payment-approved-ennable-configurations.model';
 import { ApiService } from "./api.service";
 
 @Injectable()
@@ -35,5 +36,9 @@ export class CountryService {
 
     getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]> {
         return this.apiService.getData('/v1/staff/countries/find-pending-for-merchant-payment-configurations');
+    }
+
+    getMerchantPaymentApprovedEnableConfiguration(): Observable<MerchantPaymentApprovedEnableConfiguration[]> {
+        return this.apiService.getData( '/v1/staff/countries/find-merchant-payment-approved-enable-configurations' );
     }
 }

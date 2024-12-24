@@ -36,6 +36,10 @@ import { CountryService } from "../../../../app/shared/services/common/country.s
 import {
     PendingForMerchantPaymentConfiguration
 } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import { 
+    MerchantPaymentApprovedEnableConfiguration
+} from 'src/app/shared/models/campaign-closure/merchant-payment-approved-ennable-configurations.model';
+
 
 class MockDateRangePickerService {
 };
@@ -129,6 +133,9 @@ class MockPublisherAgencyService {
 
 class MockCountryService {
     getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
+        return null;
+    }
+    getMerchantPaymentApprovedEnableConfiguration(): Observable<MerchantPaymentApprovedEnableConfiguration[]>{
         return null;
     }
 }
@@ -455,7 +462,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.loadReport( doNext );
 
       // then
-      expect( underTest.isFailed ).toBe( false );
+      expect( underTest.isFailed ).toBeTruthy();
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );

@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     AuthService,
     CountryService,
     datePipeDateFormat,
     DateRangePickerService,
+    DeviceService,
     EmailCountryCode,
+    Item,
     LocalizationService,
     MIN_PAYMENT_TOOLTIP_ID,
     MIN_PAYMENT_TOOLTIP_MY,
@@ -13,7 +15,6 @@ import {
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
     MomentService,
-    monthlyReportDefaultFromMonthsBefore,
     Payment,
     PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION,
     PaymentProcessSummary,
@@ -21,7 +22,9 @@ import {
     PaymentSummary,
     PopupConfiguration,
     PublisherAccountService,
+    reportRangeLabels,
     ResponseStatusCodes,
+    SearchInvoiceEvent,
     supportPage,
     UserCurrencies,
     yearMonthPipeFormat
@@ -34,47 +37,48 @@ import {
 } from './process-stage-details/process-stage-details.component';
 import { TranslateService } from '@ngx-translate/core';
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
+import * as moment from 'moment';
+import { Subscription } from 'rxjs/Subscription';
 
-const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
-const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
+const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
+const localizationEmailVerificationSupportPageParameterName = 'supportPage';
 
-@Component({
+@Component( {
     templateUrl: 'payments.component.html',
     styleUrls: ['payments.component.scss'],
-})
+} )
 
-export class PaymentsComponent implements OnInit {
+export class PaymentsComponent implements OnInit, OnDestroy {
     payments: Payment[];
     datePipeDateFormat: string = datePipeDateFormat;
     yearMonthPipeFormat: string = yearMonthPipeFormat;
-    alertDownloadFailed: boolean = true;
-    isDownloadAllow: boolean = false;
-    monthRangePicker: any;
+    alertDownloadFailed = true;
+    isDownloadAllow = false;
     publisherCurrency: string;
     paymentMinimumAmount: number;
-    availablePayment: number = 0;
+    availablePayment = 0;
     paymentSummary: PaymentSummary;
     paymentProcessSummary: PaymentProcessSummary;
+    dateRangeValues = this.dateRangePickerService.reportRanges;
 
     isLoading: boolean;
     showLoadingBtn: boolean;
     isFailed: boolean;
-    fromMonth: string = "";
-    toMonth: string = "";
-    invoiceNumber: string = "";
-    currentPageSize: number =  10;
-    currentPage: number = 1;
-    theTranslatedMonthBeforeLastMonth: string = '';
-    theMonthBeforeLastMonth: string = '';
-    isChecked: boolean = false;
-    twoMonthsAgo: number = 2;
-    isPendingForMerchantPayment: boolean = false;
+    fromMonth = '';
+    toMonth = '';
+    invoiceNumber = '';
+    currentPage = 1;
+    theTranslatedMonthBeforeLastMonth = '';
+    theMonthBeforeLastMonth = '';
+    isChecked = false;
+    twoMonthsAgo = 2;
+    isPendingForMerchantPayment = false;
 
-    shouldShowUpdateBankAccountAlert : boolean = false;
+    shouldShowUpdateBankAccountAlert = false;
     paymentProcessType = PaymentProcessType;
 
     emailVerificationPopupConfiguration: PopupConfiguration;
-    isShowEmailVerificationPopup: boolean = false;
+    isShowEmailVerificationPopup = false;
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
@@ -83,20 +87,23 @@ export class PaymentsComponent implements OnInit {
     emailCountryCode: EmailCountryCode = new EmailCountryCode();
     protected readonly window = window;
     PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION = PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION;
-    isMobile: boolean = false;
-    isSearching: boolean = false;
+    isMobile = false;
+    isSearching = false;
+    selectedDateTags: any;
+    isMobileSubscription: Subscription;
 
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
-        private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService,
         private dialog: MatDialog,
         private translateService: TranslateService,
         private publisherAccountService: PublisherAccountService,
         private localizationService: LocalizationService,
         private authService: AuthService,
-        ) {
+        private dateRangePickerService: DateRangePickerService,
+        private deviceService: DeviceService,
+    ) {
     }
 
     ngOnInit() {
@@ -108,11 +115,14 @@ export class PaymentsComponent implements OnInit {
         this.updateTheMonthBeforeLastMonthOnLanguageChange();
         this.isAccountActivated();
         this.getEmailCountryCode();
-        this.isMobile = this.window.innerWidth <= 768;
+        this.deviceService.isMobile$.subscribe( isMobile => {
+            this.isMobile = isMobile;
+        } );
     }
+
     isAccountActivated() {
-        this.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0);
-        this.paymentProcessSummary = new PaymentProcessSummary(0, null);
+        this.paymentSummary = new PaymentSummary( 0, 0, 0, 0, 0 );
+        this.paymentProcessSummary = new PaymentProcessSummary( 0, null );
         this.emailVerificationPopupConfiguration = new PopupConfiguration();
         this.publisherAccountService.isAccountActivated().subscribe(
             ( isAccountActivated: boolean ) => {
@@ -127,9 +137,15 @@ export class PaymentsComponent implements OnInit {
         );
     }
 
+    ngOnDestroy() {
+        if ( this.isMobileSubscription ) {
+            this.isMobileSubscription.unsubscribe();
+        }
+    }
+
     setEmailVerificationPopupConfiguration() {
-        this.emailVerificationPopupConfiguration.title = "Please confirm your email";
-        this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
+        this.emailVerificationPopupConfiguration.title = 'Please confirm your email';
+        this.emailVerificationPopupConfiguration.actionConfirmationButtonName = 'Resend Activation Link';
         const message: { [key: string]: string } = {};
         message[localizationEmailVerificationSupportPageParameterName] = supportPage;
         this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
@@ -169,6 +185,11 @@ export class PaymentsComponent implements OnInit {
             this.countryService.isPendingFormerchantPayment(),
             this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber)] ).subscribe(
             ( [paymentSummary, isPendingForMerchantPayment, paymentDetails]: any[] ) => {
+                const fromDate = moment(this.fromMonth).format('YYYY, MMM');
+                const toDate = moment(this.toMonth).format('YYYY, MMM');
+                this.selectedDateTags = [
+                    new Item(`${fromDate} ~ ${toDate}`)
+                ];
                 this.paymentSummary = paymentSummary;
                 this.availablePayment = paymentSummary.availablePayment;
                 this.isPendingForMerchantPayment = isPendingForMerchantPayment;
@@ -192,11 +213,16 @@ export class PaymentsComponent implements OnInit {
         } );
     }
 
-    searchPayments(): void {
+    searchPayments( event: SearchInvoiceEvent ): void {
         this.isSearching = true;
         this.isChecked = false;
         this.isDownloadAllow = false;
-        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber.trim()).subscribe(data => {
+        const fromDate = moment(event.fromDate).format('YYYY, MMM');
+        const toDate = moment(event.toDate).format('YYYY, MMM');
+        this.selectedDateTags = [
+            new Item(`${fromDate} ~ ${toDate}`)
+        ];
+        this.paymentsService.getPayments(event.fromDate, event.toDate, event.invoiceNumber.toString().trim()).subscribe(data => {
             this.payments = data;
             this.isSearching = false;
         },
@@ -241,14 +267,10 @@ export class PaymentsComponent implements OnInit {
     }
 
     initMonthRangePicker() {
-        this.fromMonth = this.momentService.getMonthMonthsBefore(monthlyReportDefaultFromMonthsBefore);
-        this.toMonth = this.momentService.getMonthToday();
-        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions(this.fromMonth, this.toMonth);
-    }
-
-    onMonthRangeSelected(momentRange: any) {
-        this.fromMonth = this.momentService.formatMonth(momentRange.start);
-        this.toMonth = this.momentService.formatMonth(momentRange.end);
+        const from = this.dateRangeValues[reportRangeLabels[0]][0];
+        const to = this.dateRangeValues[reportRangeLabels[0]][1];
+        this.fromMonth = this.momentService.formatMonth(from);
+        this.toMonth = this.momentService.formatMonth(to);
     }
 
     showPopupInvoiceDetails(invoiceNumber: string) {
@@ -322,15 +344,15 @@ export class PaymentsComponent implements OnInit {
         return {
             'progress-bar-success': this.availablePayment >= this.paymentMinimumAmount,
             'progress-bar-warning': this.availablePayment < this.paymentMinimumAmount,
-        }
+        };
     }
 
     getProgress(): number {
         if (this.availablePayment > 0) {
             const percent = this.availablePayment / this.paymentMinimumAmount * 100;
-            if (percent > 5)
+            if ( percent > 5 ) {
                 return percent;
-            else {
+            } else {
                 return 5;
             }
         } else {

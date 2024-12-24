@@ -6,17 +6,20 @@ import { ReportModule } from './report/report.module';
 import { OnboardingEmailModule } from './onboarding-email/onboarding-email.module';
 import { ConversionModule } from './conversion/conversion.module';
 import { IstoolsComponent } from './istools.component';
-import { IntegrationModule } from "./integration/integration.module";
-import { ReferralModule } from "./referral/referral.module";
+import { IntegrationModule } from './integration/integration.module';
+import { ReferralModule } from './referral/referral.module';
 import { AffiliationMassRestrictionModule } from './affiliation-mass-restriction/affiliation-mass-restriction.module';
 import { BiddingDetectionModule } from './brand-bidding-detection';
-import { ProductFeedModule } from "./product-feed/product-feed.module";
+import { ProductFeedModule } from './product-feed/product-feed.module';
 import { CampaignBudgetModule } from './campaign-budget';
 import { FeaturedCampaignModule } from './featured-campaign';
 import {PopupModule} from '../shared';
 import {TranslateModule} from '@ngx-translate/core';
 import {BaseBonusModule} from './bonus/base-bonus.module';
 import {PartnerSiteModule} from './partner-site';
+import {
+    BankAccountHistoryModule
+} from './report/bank-account-history';
 
 @NgModule({
     imports: [
@@ -36,7 +39,8 @@ import {PartnerSiteModule} from './partner-site';
         PopupModule,
         TranslateModule,
         BaseBonusModule,
-        PartnerSiteModule
+        PartnerSiteModule,
+        BankAccountHistoryModule
     ],
     providers: [],
     declarations: [IstoolsComponent],

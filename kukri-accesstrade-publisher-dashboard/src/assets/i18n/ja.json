@@ -569,6 +569,7 @@
   "Budget Type": "予算タイプ",
   "Budget Cap": "予算上限",
   "Apply Now": "今すぐ申請する",
+  "Max reward": "最大報酬",
 
   "ADULT_PORNOGRAPHIC_VIOLENCE_TOOLTIP": "違法、暴力的、またはポルノ的なコンテンツを含むサイトを通じて宣伝することです。",
   "BRAND_BIDDING_TOOLTIP":  "検索エンジン プラットフォームで有利なリストを獲得するために、ブランド用語やキーワード (ブランドのバリエーションやスペルミスを含む) に入札して広告を作成します。",
@@ -644,6 +645,7 @@
   "Conversion Status": "成果ステータス",
   "APPROVED": "承認",
   "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "承認済み・広告主支払い待ち",
+  "MERCHANT'S PAYMENT APPROVED":"広告主支払い承認済み",
   "PENDING": "保留",
   "REJECTED": "却下",
   "Conversion": "成果",

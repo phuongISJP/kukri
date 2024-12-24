@@ -69,16 +69,15 @@ describe( 'ReportService Test', () => {
         const status: string = 'PENDING';
         const conversionTime = '2019-12-06T20:45:09';
         const siteId = '60';
-        const zoneId = 'Asia/Jakarta';
         const expected: ConversionReport = new ConversionReport();
-        spyOn( underTest, 'createFormattedDateTime' ).and.returnValue( conversionTime );
+        spyOn( underTest, 'createFormattedDateTimeWithoutZone' ).and.returnValue( conversionTime );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getRewardDetail( transactionId, status, conversionTime, siteId, zoneId );
+        const actual = underTest.getRewardDetail( transactionId, status, conversionTime, siteId );
 
         // then
-        expect( underTest.createFormattedDateTime ).toHaveBeenCalledWith( conversionTime, zoneId );
+        expect( underTest.createFormattedDateTimeWithoutZone ).toHaveBeenCalledWith( conversionTime );
         expect( mockApiService.getData ).toHaveBeenCalledWith( expectedUrl );
         actual.subscribe( value => {
             Assert.assertSame( expected, value );

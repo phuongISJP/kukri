@@ -21,6 +21,7 @@ export module Permissions {
     export const viewCampaignClosure: string = "action_approval:monthly_closing";
     export const totalPriceUpdateCsv: string = "action_approval:total_price_update_csv";
     export const registerConversion: string = "developer:register_conversion";
+    export const viewBankAccountHistory: string = "report:view_bank_account_history";
     export const viewBonus: string = "bonus:bonus_view";
     export const upsertBonus: string = "bonus:bonus_upsert";
     export const deleteBonus: string = "bonus:bonus_delete";

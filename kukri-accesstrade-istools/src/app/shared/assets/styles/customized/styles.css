@@ -684,6 +684,14 @@ input.disabled-input[disabled] {
     padding-top: 10rem !important;
 }
 
+.d-flex {
+    display: flex !important;
+}
+
+.flex-wrap {
+    flex-wrap: wrap !important;
+}
+
 .justify-content-center {
     justify-content: center !important;
 }
@@ -804,6 +812,12 @@ input.disabled-input[disabled] {
     cursor: pointer;
     position: absolute;
     top: 2px;
+}
+
+.loader-container {
+    height: 400px;
+    position: relative;
+    overflow: hidden;
 }
 
 .flexible-screen-dialog {

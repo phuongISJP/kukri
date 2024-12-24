@@ -1,4 +1,4 @@
-import { Observable } from 'rxjs';
+import { Observable, forkJoin } from 'rxjs';
 import { Item, ItemGroup, PopupConfiguration } from '../../../shared/models';
 import {
     accepted,
@@ -50,6 +50,7 @@ export class BaseReportComponent {
     zoneId: string;
     email: string;
     isPendingAndApprovedForMerchantPayment: boolean;
+    isMerchantPaymentApproved: boolean;
 
     isShowDownloadConfirmationPopup: boolean = false;
     isShowDownloadInformationPopup: boolean = false;
@@ -303,21 +304,28 @@ export class BaseReportComponent {
     }
 
     initConversionStatus() {
-        this.countryService.isPendingFormerchantPayment().subscribe(isPendingAndApprovedForMerchantPayment => {
-            this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
-            if (this.isPendingAndApprovedForMerchantPayment) {
-                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
-            }
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
-        }, error => {
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
-        });
+        forkJoin( [this.countryService.isPendingFormerchantPayment(),
+        this.countryService.isMerchantPaymentApprovedEnable()] ).subscribe(
+            ( [isPendingAndApprovedForMerchantPayment, isMerchantPaymentApproved]: any[] ) => {
+                this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
+                this.isMerchantPaymentApproved = isMerchantPaymentApproved;
+                this.conversionStatuses.push( new ItemGroup( this.conversionStatus.all ) );
+                this.conversionStatuses.push( new ItemGroup( this.conversionStatus.approved ) );
+                if ( this.isPendingAndApprovedForMerchantPayment ) {
+                    this.conversionStatuses.push( new ItemGroup( this.conversionStatus.approvedAndPendingForMerchant ) );
+                }
+                if ( this.isMerchantPaymentApproved ) {
+                    this.conversionStatuses.push( new ItemGroup( this.conversionStatus.merchantPaymentApproved ) );
+                }
+                this.conversionStatuses.push( new ItemGroup( this.conversionStatus.pending ) );
+                this.conversionStatuses.push( new ItemGroup( this.conversionStatus.rejected ) );
+            },
+            error => {
+                this.conversionStatuses.push( new ItemGroup( this.conversionStatus.all ) );
+                this.conversionStatuses.push( new ItemGroup( this.conversionStatus.approved ) );
+                this.conversionStatuses.push( new ItemGroup( this.conversionStatus.pending ) );
+                this.conversionStatuses.push( new ItemGroup( this.conversionStatus.rejected ) );
+            });
     }
 
     changeConversionStatusSelectorForConversionDate() {
@@ -337,6 +345,9 @@ export class BaseReportComponent {
         this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
         if (this.isPendingAndApprovedForMerchantPayment) {
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+        }
+        if ( this.isMerchantPaymentApproved ) {
+            this.conversionStatuses.push( new ItemGroup( this.conversionStatus.merchantPaymentApproved ) );
         }
         this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
     }

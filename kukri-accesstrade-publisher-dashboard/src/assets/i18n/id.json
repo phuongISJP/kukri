@@ -568,6 +568,7 @@
   "Budget Type": "Tipe Bujet",
   "Budget Cap": "Masa akhir bujet",
   "Apply Now": "Daftar Sekarang",
+  "Max reward": "Komisi maksimum",
 
   "ADULT_PORNOGRAPHIC_VIOLENCE_TOOLTIP": "Mempromosikan sesuatu melalui situs dengan konten ilegal, kekerasan atau pornografi.",
   "BRAND_BIDDING_TOOLTIP":  "Membuat iklan dengan menawar istilah dan kata kunci bermerek (termasuk variasi atau kesalahan ejaan merek) untuk mendapatkan daftar yang menguntungkan di platform mesin pencari.",
@@ -643,6 +644,7 @@
   "Conversion Status": "Status konversi",
   "APPROVED": "Disetujui",
   "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Disetujui & menunggu pembayaran oleh merchant",
+  "MERCHANT'S PAYMENT APPROVED":"Pembayaran disetujui oleh Merchant",
   "PENDING": "Pending",
   "REJECTED": "Ditolak",
   "Conversion": "Konversi",

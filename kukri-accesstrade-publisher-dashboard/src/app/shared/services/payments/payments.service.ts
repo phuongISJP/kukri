@@ -3,7 +3,7 @@ import {Observable} from 'rxjs';
 import 'rxjs/Rx';
 import {ApiService, LocalStorageService, MomentService} from '../common';
 import {Payment, PaymentSummary} from '../../models';
-import {excelFileMIMEType, zipFileMIMEType} from "../../constants/";
+import { apiParamSeparator, excelFileMIMEType, zipFileMIMEType } from '../../constants/';
 import {InvoiceDetail} from '../../models/payments/invoice-detail.model';
 import {PaymentProcessType} from '../../models/payments/payment-process.model';
 
@@ -22,7 +22,17 @@ export class PaymentsService {
      * @returns {Observable<any>} the publisher payments by parameter
      */
     getPayments(fromMonth: string, toMonth: string, invoiceNumber: string): Observable<Payment[]> {
-        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}` );
+       const params = [];
+       if (fromMonth) {
+            params.push(`fromMonth=${fromMonth}`);
+        }
+       if (toMonth) {
+            params.push(`toMonth=${toMonth}`);
+        }
+       if (invoiceNumber) {
+            params.push(`invoiceNumber=${invoiceNumber}`);
+        }
+       return this.apiService.getData(`/v1/publishers/me/payment?${params.join(apiParamSeparator)}`);
     }
 
     /**

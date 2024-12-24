@@ -5,6 +5,7 @@ export module conversionStatus {
     export const pending: string = 'PENDING';
     export const rejected: string = 'REJECTED';
     export const pendingForMerchantPayment: string = 'PENDING_FOR_MERCHANT_PAYMENT';
+    export const merchantPaymentApproved: string = "MERCHANTS_PAYMENT_APPROVED";
 }
 
 export module deviceType {
@@ -36,6 +37,7 @@ export module conversionStatusNames{
     export const PENDING: string = 'Pending';
     export const REJECTED: string = 'Rejected';
     export const PENDING_FOR_MERCHANT_PAYMENT: string = "Approved and pending for merchant's payment";
+    export const MERCHANTS_PAYMENT_APPROVED: string = "Merchant's payment approved";
 }
 
 export const deviceTypes: string[] = [deviceType.unknown, deviceType.desktop, deviceType.android, deviceType.androidTab, deviceType.iphone, deviceType.ipad];

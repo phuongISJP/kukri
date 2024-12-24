@@ -1,0 +1,48 @@
+.invoice-search-main {
+  min-width: 275px;
+  max-width: 100%;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e0e0e0;
+  padding: 6px 10px;
+  border-radius: 40px;
+  .invoice-advanced-search-input {
+    border: none;
+    width: 100%;
+  }
+
+  .menu-list {
+    width: 250px;
+    background-color: #FCFCFF;
+    box-shadow: 0 2px 4px -1px #0000000F;
+    border-radius: 10px;
+    padding: 10px;
+    display: none;
+    animation: fadeIn 0.3s;
+    z-index: 9999;
+
+    &.show {
+      display: block;
+    }
+  }
+
+  .fix-position {
+    position: absolute;
+    transform: translate(0px, 23px) !important;
+  }
+
+  .invoice-search-menu-list {
+    width: 410px;
+    top: 6px !important;
+    left: -155px !important;
+
+    .invoice-search-menu-content {
+      width: 275px;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    width: 100%;
+  }
+}

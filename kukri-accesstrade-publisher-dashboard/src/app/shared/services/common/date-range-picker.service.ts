@@ -1,29 +1,47 @@
-import { minutesIncrement } from './../../constants/ai-optimizer/ai-optimizer';
 import { Injectable } from '@angular/core';
 import {
-    reportMinDate,
     dailyReportMaxDays,
+    dateRangeLabels,
+    maximumNumberOfFutureMonths,
     monthlyReportMaxDays,
-    maximumNumberOfFutureMonths
+    reportMinDate, reportRangeLabels
 } from '../../constants';
 import { aiOptimizerMinDays } from '../../constants/ai-optimizer/ai-optimizer';
-import { MomentService } from '../../services/common/moment.service';
+import { MomentService } from './moment.service';
+import { DateRange } from '../../models';
 
 @Injectable()
 export class DateRangePickerService {
 
-    constructor( private momentService: MomentService ) { }
+    constructor(
+        private momentService: MomentService
+    ) { }
+    isMobile = window.innerWidth <= 768;
+
+    reportRanges = {
+        [dateRangeLabels.LAST_12_MONTHS]: [
+            this.momentService.getMomentStartDateOfLatestMonths( 12 ),
+            this.momentService.getMomentEndDateOfLatestMonths( 1 )
+        ],
+        [dateRangeLabels.THIS_YEAR]: [
+            this.momentService.getMomentStartDateOfThisYear(),
+            this.momentService.getMomentEndDateOfThisYear()
+        ],
+        [dateRangeLabels.LAST_YEAR]: [
+            this.momentService.getMomentStartDateOfLatestYears( 1 ),
+            this.momentService.getMomentEndDateOfLatestYears( 1 )
+        ]
+    };
 
     /**
      * Generate the date range picker options.
-     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} Start date in format 'YYYY-MM-DD'.
      * @param {string} End date in format 'YYYY-MM-DD'.
      * @param {boolean} (Optional) show calendar condition
      * @return {any} Date range picker settings
      */
     generateOptions( startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel:boolean = true ): any {
         const ranges = this.getDateRanges();
-
         return {
             options: {
                 autoApply: true,
@@ -34,17 +52,17 @@ export class DateRangePickerService {
                 dateLimit: {
                     days: dailyReportMaxDays
                 },
-                ranges: ranges,
-                opens: "center",
-                buttonClasses: ["btn"],
+                ranges,
+                opens: 'center',
+                buttonClasses: ['btn'],
                 format: this.momentService.defaultDateFormat,
                 separator: this.momentService.dateRangeSeparator,
                 locale: {
                     format: this.momentService.longDateFormat
                 },
-                alwaysShowCalendars: alwaysShowCalendars,
-                showCustomRangeLabel: showCustomRangeLabel,
-                linkedCalendars: false,
+                alwaysShowCalendars,
+                showCustomRangeLabel,
+                linkedCalendars: !this.isMobile
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };
@@ -60,7 +78,6 @@ export class DateRangePickerService {
      */
     generateOptionsForCustomCreativeSearch( startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel: boolean = true ): any {
         const ranges = this.generateDateRangePickerForCustomCreativeSearch(startDate);
-
         return {
             options: {
                 autoApply: true,
@@ -71,7 +88,7 @@ export class DateRangePickerService {
                 dateLimit: {
                     days: dailyReportMaxDays
                 },
-                ranges: ranges,
+                ranges,
                 opens: "center",
                 buttonClasses: ["btn"],
                 format: this.momentService.defaultDateFormat,
@@ -79,9 +96,9 @@ export class DateRangePickerService {
                 locale: {
                     format: this.momentService.longDateFormat
                 },
-                alwaysShowCalendars: alwaysShowCalendars,
-                showCustomRangeLabel: showCustomRangeLabel,
-                linkedCalendars: false,
+                alwaysShowCalendars,
+                showCustomRangeLabel,
+                linkedCalendars: !this.isMobile
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };
@@ -127,15 +144,14 @@ export class DateRangePickerService {
 
     /**
      * Generate the month range picker options.
-     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} Start date in format 'YYYY-MM-DD'.
      * @param {string} End date in format 'YYYY-MM-DD'.
      * @return {any} Date range picker settings
      */
-    generateMonthRangePickerOptions( startDate: string, endDate: string ): any {
-        let momentDateToday: any = this.momentService.getMoment();
-
+    generateMonthRangePickerOptions( startDate: string, endDate: string, parentElement?: string, position?:string  ): any {
         return {
             options: {
+                parentEl: '#' + parentElement,
                 autoApply: true,
                 startDate: this.momentService.getMomentDate( startDate ),
                 endDate: this.momentService.getMomentDate( endDate ),
@@ -144,28 +160,93 @@ export class DateRangePickerService {
                 dateLimit: {
                     days: monthlyReportMaxDays
                 },
-                ranges: {
-                    "Last 12 months": [this.momentService.getMomentStartDateOfLatestMonths( 11 ), momentDateToday],
-                    "This Year": [this.momentService.getMomentStartDateOfThisYear(), momentDateToday],
-                    "Last Year": [this.momentService.getMomentStartDateOfLatestYears( 1 ), this.momentService.getMomentEndDateOfLatestYears( 1 )],
-                },
-                opens: "center",
-                buttonClasses: ["btn"],
+                ranges: this.reportRanges,
+                opens: position || 'center',
+                buttonClasses: ['btn'],
                 format: this.momentService.defaultMonthFormat,
                 separator: this.momentService.dateRangeSeparator,
                 locale: {
                     format: this.momentService.longMonthFormat
                 },
                 alwaysShowCalendars: true,
-                linkedCalendars: false,
+                linkedCalendars: !this.isMobile
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longMonthFormat )
         };
     }
-    
+
+    /**
+     * Generate the month range picker options.
+     * @param {string} startDate Start date in format 'YYYY-MM-DD'.
+     * @param {string} endDate End date in format 'YYYY-MM-DD'.
+     * @param {string} parentElement Parent element of date picker.
+     * @return {any} Month range picker settings
+     */
+    generateMobileDateRangePickerOptions( startDate: string, endDate: string, parentElement?: string  ): any {
+        return {
+            options: {
+                parentEl: '#' + parentElement,
+                autoApply: true,
+                startDate: this.momentService.getMomentDate( startDate ),
+                endDate: this.momentService.getMomentDate( endDate ),
+                minDate: this.momentService.getMomentDate( reportMinDate ),
+                maxDate: this.momentService.getMomentOfAfterMonths( maximumNumberOfFutureMonths ),
+                showDropdowns: true,
+                dateLimit: {
+                    days: monthlyReportMaxDays
+                },
+                opens: 'center',
+                buttonClasses: ['btn'],
+                format: this.momentService.defaultMonthFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.longMonthFormat
+                },
+                alwaysShowCalendars: true,
+                linkedCalendars: false
+            },
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat)
+        };
+    }
+
+    /**
+     * Generate the date range picker options for invoice search.
+     * @param {string} startDate Start date in format 'YYYY-MM-DD'.
+     * @param {string} endDate End date in format 'YYYY-MM-DD'.
+     * @param {string} parentElement Parent element of date picker.
+     * @return {any} Date range picker settings
+     */
+    generateInvoiceSearchDateRangePickerOptions( startDate: string, endDate: string, parentElement?: string  ): any {
+        return {
+            options: {
+                parentEl: '#' + parentElement,
+                autoApply: true,
+                startDate: this.momentService.getMomentDate( startDate ),
+                endDate: this.momentService.getMomentDate( endDate ),
+                minDate: this.momentService.getMomentDate( reportMinDate ),
+                maxDate: this.momentService.getMomentOfAfterMonths( maximumNumberOfFutureMonths ),
+                showDropdowns: true,
+                dateLimit: {
+                    days: dailyReportMaxDays
+                },
+                ranges: this.reportRanges,
+                opens: 'center',
+                buttonClasses: ['btn'],
+                format: this.momentService.defaultDateFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.longMonthFormat
+                },
+                alwaysShowCalendars: true,
+                linkedCalendars: false
+            },
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat)
+        };
+    }
+
     /**
      * Generate the date picker options.
-     * @param {string} date in format 'YYYY-MM-DD'. 
+     * @param {string} date in format 'YYYY-MM-DD'.
      * @return {any} Date picker settings
      */
     generateDateSinglePickerOptions( date: string ): any {
@@ -177,21 +258,21 @@ export class DateRangePickerService {
                 locale: {
                     format: this.momentService.defaultDateFormat
                 },
-                linkedCalendars: false,
+                linkedCalendars: !this.isMobile
             },
-            date: date
+            date
         };
     }
     /**
      * Generate the date range picker ai optimizer options.
-     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} Start date in format 'YYYY-MM-DD'.
      * @param {string} End date in format 'YYYY-MM-DD'.
      * @param {number} periodFrom period day from
      * @param {number} periodTo period day to
      * @return {any} Date range picker settings
      */
      generateDateRangePickerAiOptimizerOptions( startDate: string, endDate: string, periodFrom: number, periodTo: number): any {
-        let momentDateDayBefore = this.momentService.getMomentDateDaysBefore( 1 );
+        const momentDateDayBefore = this.momentService.getMomentDateDaysBefore( 1 );
         return {
             options: {
                 autoApply: true,
@@ -220,7 +301,7 @@ export class DateRangePickerService {
                     format: this.momentService.longDateFormat
                 },
                 alwaysShowCalendars: true,
-                linkedCalendars: false,
+                linkedCalendars: !this.isMobile
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };
@@ -228,14 +309,13 @@ export class DateRangePickerService {
 
     /**
      Generate the date range picker options.
-     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} Start date in format 'YYYY-MM-DD'.
      * @param {string} End date in format 'YYYY-MM-DD'.
      * @param {number} periodFrom period day from
      * @param {number} periodTo period day to
      * @return {any} Date range picker settings
      */
     generateDateRangePickerOptions(startDate: string, endDate: string, periodTo: number, maxPeriodDays: number ): any {
-        let momentDateToday: any = this.momentService.getMoment();
         const ranges = this.getDateRanges();
         return {
             options: {
@@ -247,7 +327,7 @@ export class DateRangePickerService {
                 dateLimit: {
                     days: maxPeriodDays
                 },
-                ranges: ranges,
+                ranges,
                 opens: "center",
                 buttonClasses: ["btn"],
                 format: this.momentService.defaultDateFormat,
@@ -256,7 +336,7 @@ export class DateRangePickerService {
                     format: this.momentService.longDateFormat
                 },
                 alwaysShowCalendars: true,
-                linkedCalendars: false,
+                linkedCalendars: !this.isMobile
             },
             range: this.momentService.generateDateRange(startDate, endDate, this.momentService.longDateFormat)
         };
