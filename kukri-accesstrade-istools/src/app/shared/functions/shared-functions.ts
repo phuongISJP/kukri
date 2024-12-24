@@ -62,7 +62,6 @@ export class SharedFunctions {
             });
         }
         return itemGroups;
-    }
     };
 
     /**
@@ -71,7 +70,7 @@ export class SharedFunctions {
      * @return encoded string
      */
     public encodeURIComponent( str: string ): string {
-        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function( c ) {
+        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, ( c ) => {
             return '%' + c.charCodeAt( 0 ).toString( 16 );
         });
     }
