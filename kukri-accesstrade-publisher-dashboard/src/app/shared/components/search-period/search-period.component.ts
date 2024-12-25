@@ -32,7 +32,6 @@ export class SearchPeriodComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes) {
-      this.refreshDateRangePickerOptions();
       setTimeout(() => {
         this.buildDateRangePicker(this.fromDate, this.toDate);
       }, 0);
@@ -48,10 +47,6 @@ export class SearchPeriodComponent implements OnInit, OnChanges {
       fromDate: this.momentService.formatDate(momentRange.start),
       toDate: this.momentService.formatDate(momentRange.end),
     });
-  }
-
-  refreshDateRangePickerOptions() {
-    this.buildDateRangePicker('2000-01-01', '2099-12-31');
   }
 
   /**
