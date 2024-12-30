@@ -106,7 +106,7 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
                       this.initStatuses();
                       this.initConditions();
                       this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
-                  }else {
+                  } else {
                       this.errorMessage = bonusPermissions.noPermission;
                       this.hasPermission = false;
                   }
@@ -162,6 +162,7 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
                 this.isNoData = this.bonusSettingData.length === 0;
                 this.isLoading = false;
                 this.isFailed = false;
+                this.cdr.detectChanges();
             },
             error: ( error: any ) => {
                 this.isFailed = true;
@@ -214,12 +215,10 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
         } );
         dialogRef.afterClosed().subscribe( ( result ) => {
             if ( result ) {
-                this.dialog.open( BonusDetailsComponent, {
-                    autoFocus: false,
-                    width: '920px',
-                    data: result,
-                    disableClose: true
-                } );
+                this.openBonusSettingDetails(result);
+                this.conditions.campaignId = result.campaignId;
+                this.conditions.bonusType = result.bonusType || bonusType.conversion;
+                this.getBonusSettingData();
             }
         } );
     }
@@ -230,6 +229,12 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
             width: '920px',
             data: bonusSettingDetails,
             disableClose: true
+        } ).afterClosed().subscribe( ( result ) => {
+            if ( result  ) {
+                this.conditions.campaignId = bonusSettingDetails.campaignId;
+                this.conditions.bonusType = bonusSettingDetails.bonusType;
+                this.getBonusSettingData();
+            }
         } );
     }
 

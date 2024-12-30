@@ -18,7 +18,7 @@ import {
     StaffAccountService
 } from '../../../../shared';
 import { BaseBonusComponent } from '../../base-bonus.component';
-import { switchMap } from "rxjs/operators";
+import { switchMap } from 'rxjs/operators';
 
 @Component( {
     selector: 'app-create-bonus-setting',

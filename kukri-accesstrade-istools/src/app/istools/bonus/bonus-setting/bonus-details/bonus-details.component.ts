@@ -48,7 +48,6 @@ export class BonusDetailsComponent implements OnInit {
                   this.hasUpsertBonusPermission = hasUpsertBonusPermission;
                   this.hasDeleteBonusPermission = hasDeleteBonusPermission;
               });
-        
     }
 
     closePopup() {

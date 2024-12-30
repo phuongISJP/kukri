@@ -263,6 +263,12 @@ describe( 'BonusSettingComponent Test', () => {
                     siteIds: new FormControl( null ),
                 }
             );
+            underTest.conditions = new BonusSettingConditions(
+                mockBonusSettingDetails.fromDate,
+                mockBonusSettingDetails.toDate,
+                );
+            underTest.conditions.campaignId = mockBonusSettingDetails.campaignId;
+            underTest.conditions.bonusType = mockBonusSettingDetails.bonusType;
         } ) );
 
     it( 'Method ngOnInit SHOULD not call other methods WHEN staff does not has permission', () => {
@@ -543,6 +549,7 @@ describe( 'BonusSettingComponent Test', () => {
             afterClosed: () => of( mockResult )
         };
         mockMatDialog.open = jasmine.createSpy( 'open' ).and.returnValue( dialogRef );
+        spyOn(underTest, 'getBonusSettingData').and.stub();
 
         // when
         underTest.handleCreate();
@@ -554,6 +561,7 @@ describe( 'BonusSettingComponent Test', () => {
             data: mockResult,
             disableClose: true
         } );
+        expect(underTest.getBonusSettingData).toHaveBeenCalled();
     } );
 
     it( 'Method handleCreate SHOULD not open BonusDetailsComponent dialog WHEN no result is returned from CreateBonusSettingComponent', () => {
@@ -572,7 +580,10 @@ describe( 'BonusSettingComponent Test', () => {
 
     it( 'Method openBonusSettingDetails SHOULD open BonusDetailsComponent dialog with correct configuration', () => {
         // given
-        mockMatDialog.open = jasmine.createSpy( 'open' );
+        const mockAfterClosed = jasmine.createSpy('afterClosed').and.returnValue(of(true));
+        const mockDialogRef = { afterClosed: mockAfterClosed };
+        mockMatDialog.open = jasmine.createSpy('open').and.returnValue(mockDialogRef);
+        spyOn(underTest, 'getBonusSettingData').and.stub();
 
         // when
         underTest.openBonusSettingDetails( mockBonusSettingDetails );
@@ -584,11 +595,18 @@ describe( 'BonusSettingComponent Test', () => {
             data: mockBonusSettingDetails,
             disableClose: true
         } );
+        expect(mockAfterClosed).toHaveBeenCalled();
+        expect(underTest.conditions.campaignId).toBe(mockBonusSettingDetails.campaignId);
+        expect(underTest.conditions.bonusType).toBe(mockBonusSettingDetails.bonusType);
+        expect(underTest.getBonusSettingData).toHaveBeenCalled();
     } );
 
     it( 'Method openBonusSettingDetails SHOULD handle null bonusSettingDetails correctly', () => {
         // given
-        mockMatDialog.open = jasmine.createSpy( 'open' );
+        const mockAfterClosed = jasmine.createSpy('afterClosed').and.returnValue(of(false));
+        const mockDialogRef = { afterClosed: mockAfterClosed };
+        mockMatDialog.open = jasmine.createSpy('open').and.returnValue(mockDialogRef);
+        spyOn(underTest, 'getBonusSettingData').and.stub();
 
         // when
         underTest.openBonusSettingDetails( null );
@@ -600,6 +618,8 @@ describe( 'BonusSettingComponent Test', () => {
             data: null,
             disableClose: true
         } );
+        expect(mockAfterClosed).toHaveBeenCalled();
+        expect(underTest.getBonusSettingData).not.toHaveBeenCalled();
     } );
 
     it( 'Method openAddBonusSettingDetails SHOULD open AddBonusSettingDetailsComponent dialog with correct configuration', () => {

@@ -189,10 +189,10 @@ describe('DateRangePickerService Test', () => {
         const date = '2018-03-01';
         const expectedDate = '01/03/2018';
         const dateFormat = 'DD/MM/YYYY';
-        const today = new Date();
-        let yesterday = new Date();
-        yesterday.setDate(today.getDate() - 1);
-        const currentDate = moment(yesterday).format('DD/MM/YYYY');
+        const today = '2018-04-01';
+        spyOn( momentService, 'getMoment' ).and.callFake( function() {
+            return moment( today );
+        } );
 
         // when
         const actual = underTest.generateDateSinglePickerCampaignClosureOptions(date, dateFormat);
@@ -204,7 +204,7 @@ describe('DateRangePickerService Test', () => {
         expect(actualOptions.startDate.format()).toBe(moment('2018-03-01').format());
         expect(actualOptions.endDate.format()).toBe(moment('2018-03-01').format());
         expect(actualOptions.minDate.format()).toBe(moment('2018-03-01').format());
-        expect(actualOptions.maxDate).toBe(currentDate);
+        expect(actualOptions.maxDate).toBe('31/03/2018');
         expect(actualOptions.locale.format).toBe(dateFormat);
         expect(actual.date).toBe(expectedDate);
     });
