@@ -27,3 +27,24 @@ th {
     pointer-events: none;
     opacity: 0.5;
 }
+
+.confirm-icon {
+  font-size: 18px;
+  color: #59b75c;
+  font-weight: lighter;
+  margin-right: 5px
+}
+
+.cancel-icon {
+  font-size: 18px;
+  color: #CC181E;
+  font-weight: lighter;
+  margin-right: 10px
+}
+
+.delete-icon {
+  font-size: 18px;
+  color: #0b74c7;
+  font-weight: lighter;
+  margin-right: 5px
+}

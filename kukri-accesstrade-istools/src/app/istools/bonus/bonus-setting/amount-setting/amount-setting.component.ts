@@ -1,17 +1,21 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import {
-    addBonusSettingTableHeader, AlertService,
+    addBonusSettingTableHeader,
+    AlertService,
     BonusSettingDetails,
     bonusSettingFormControlName,
-    Settings, PermissionService, Permissions
+    numberRegex,
+    Permissions,
+    PermissionService,
+    Settings
 } from '../../../../shared';
 import { TAB } from '@angular/cdk/keycodes';
 import {
     lessThanInvalidKey,
     LessThanValidator
 } from '../../../../shared/custom-validators/less-than.validator';
-import {forkJoin} from 'rxjs';
+import { forkJoin } from 'rxjs';
 
 @Component( {
     selector: 'at-amount-setting',
@@ -27,7 +31,7 @@ export class AmountSettingComponent implements OnInit {
 
     constructor(
         private alertService: AlertService,
-        protected permissionService: PermissionService
+        protected permissionService: PermissionService,
     ) {
         this.initForm();
     }
@@ -58,6 +62,7 @@ export class AmountSettingComponent implements OnInit {
     tempValues: Settings[] = [];
     hasDeleteBonusPermission: boolean = false;
     hasUpsertBonusPermission: boolean = false;
+    isLessThanInvalid = false;
 
     AMOUNT_LEVELS: string = bonusSettingFormControlName.amountLevels;
 
@@ -67,17 +72,12 @@ export class AmountSettingComponent implements OnInit {
         }
         this.bonusesForm.valueChanges.subscribe( ( value ) => {
             if ( value && value.amountLevels.length > 0 ) {
-                value.amountLevels.forEach( ( _: any, index: number ) => {
-                    const lessThanControl = this.amountLevels.at( index ).get( bonusSettingFormControlName.lessThan );
-                    if ( lessThanControl.errors && lessThanControl.errors[lessThanInvalidKey] ) {
-                        this.bonusesForm.setErrors( { [lessThanInvalidKey]: true } );
-                    } else {
-                        if ( this.bonusesForm.hasError( lessThanInvalidKey ) ) {
-                            delete this.bonusesForm.errors[lessThanInvalidKey];
-                        }
-                    }
+                const controls = value.amountLevels.map( ( _: any, index: number ) => {
+                    return this.amountLevels.at( index ).get( bonusSettingFormControlName.lessThan );
                 } );
+                this.isLessThanInvalid = controls.some( item => item.errors && item.errors[lessThanInvalidKey]);
             }
+            this.formInvalid.emit( this.bonusesForm.invalid || this.bonusesForm.dirty);
         } );
         
         forkJoin([this.permissionService.hasPermission( Permissions.upsertBonus ),
@@ -89,7 +89,6 @@ export class AmountSettingComponent implements OnInit {
     }
 
     initControl() {
-        const numberRegex = '^-?[0-9]\\d*(\\.\\d{1,5})?$';
         return new FormGroup( {
             [bonusSettingFormControlName.greaterThanEqual]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
             [bonusSettingFormControlName.lessThan]: new FormControl( null, [Validators.pattern( numberRegex )] ),
@@ -185,6 +184,7 @@ export class AmountSettingComponent implements OnInit {
         const formGroup = this.amountLevels.at( index );
         this.amountLevels.controls[index].patchValue( this.tempValues[index] );
         formGroup.markAsPristine();
+        this.formInvalid.emit(this.bonusesForm.invalid);
     }
 
     private addAmountLevel() {
@@ -205,5 +205,6 @@ export class AmountSettingComponent implements OnInit {
             this.settingConfig.emit( this.tempValues );
         }
     }
+
 }
 

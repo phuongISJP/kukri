@@ -1,8 +1,15 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { AlertService, AmountSettingComponent, bonusSettingFormControlName, PermissionService } from '../../../../../app';
+import {
+    AlertService,
+    AmountSettingComponent,
+    bonusSettingFormControlName,
+    PermissionService
+} from '../../../../../app';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { TAB } from '@angular/cdk/keycodes';
-import { lessThanInvalidKey } from '../../../../../app/shared/custom-validators/less-than.validator';
+import {
+    lessThanInvalidKey
+} from '../../../../../app/shared/custom-validators/less-than.validator';
 import { Observable, of } from 'rxjs';
 
 class MockAlertService {
@@ -47,35 +54,52 @@ describe( 'AmountSettingComponent Test', () => {
             } );
         } ) );
 
-    it( 'Method ngOnInit SHOULD set form errors WHEN lessThan control has lessThanInvalidKey error', () => {
+    it( 'Method ngOnInit SHOULD set form errors and emit formInvalid WHEN lessThan control has lessThanInvalidKey error', () => {
         // given
+        underTest.bonusesForm = new FormGroup({
+            amountLevels: new FormArray( [new FormGroup( {
+                lessThan: new FormControl( null, [Validators.required] ),
+            })])
+        });
         const index = 0;
-        const amountLevels = underTest.bonusesForm.get( 'amountLevels' ) as FormArray;
-        amountLevels.at( index ).get( bonusSettingFormControlName.lessThan ).setErrors( { [lessThanInvalidKey]: true } );
+        const amountLevels = underTest.bonusesForm.get('amountLevels') as FormArray;
+        const control = amountLevels.at(index).get(bonusSettingFormControlName.lessThan);
+        control.setErrors({ [lessThanInvalidKey]: true });
+        underTest.bonusesForm.markAsDirty();
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValues(of(true), of(true));
+        spyOn(underTest.formInvalid, 'emit');
 
         // when
         underTest.ngOnInit();
         underTest.bonusesForm.updateValueAndValidity();
 
         // then
-        expect( underTest.bonusesForm.hasError( lessThanInvalidKey ) ).toBeTruthy();
+        expect(underTest.isLessThanInvalid).toBeTruthy();
+        expect(underTest.formInvalid.emit).toHaveBeenCalledWith(true);
         expect( underTest.hasUpsertBonusPermission ).toBeTruthy();
         expect( underTest.hasDeleteBonusPermission ).toBeTruthy();
     } );
 
     it( 'Method ngOnInit SHOULD remove form errors WHEN lessThan control does not have lessThanInvalidKey error', () => {
         // given
+        underTest.bonusesForm = new FormGroup({
+            amountLevels: new FormArray( [new FormGroup( {
+                lessThan: new FormControl( null, [Validators.required] ),
+            })])
+        });
         const index = 0;
-        const amountLevels = underTest.bonusesForm.get( 'amountLevels' ) as FormArray;
-        amountLevels.at( index ).get( bonusSettingFormControlName.lessThan ).setErrors( null );
+        const amountLevels = underTest.bonusesForm.get('amountLevels') as FormArray;
+        const control = amountLevels.at(index).get(bonusSettingFormControlName.lessThan);
+        control.setErrors(null);
+        spyOn(underTest.formInvalid, 'emit');
 
         // when
         underTest.ngOnInit();
         underTest.bonusesForm.updateValueAndValidity();
 
         // then
-        expect( underTest.bonusesForm.hasError( lessThanInvalidKey ) ).toBeFalsy();
+        expect(underTest.formInvalid.emit).toHaveBeenCalledWith(false);
+        expect(underTest.isLessThanInvalid).toBeFalsy();
     } );
 
     it( 'Method isValid SHOULD return true WHEN all required fields are valid', () => {

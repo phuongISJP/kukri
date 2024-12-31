@@ -17,19 +17,17 @@
                             <input formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
                                    (change)="onInputChange(i)"
                                    class="form-control ng-untouched ng-pristine ng-valid"/>
-                            <mat-error *ngIf="control.get(field).invalid && !control.get(field).errors?.lessThanInvalid && control.get(field).touched">Invalid!</mat-error>
+                            <mat-error *ngIf="control.get(field).errors?.pattern">Invalid!</mat-error>
                         </td>
                     </ng-container>
                     <td>
                         <ng-container *ngIf="i > -1 && i !== amountLevels.controls.length-1">
                             <i [ngClass]="{'disable' : control.invalid}" *ngIf="control.dirty && hasUpsertBonusPermission"
-                               style="font-size: 18px; color: #59b75c; font-weight: lighter; margin-right: 5px"
-                               class="fa fa-check cursor-pointer" (click)="confirmChange(i)"></i>
+                               class="fa fa-check cursor-pointer confirm-icon" (click)="confirmChange(i)"></i>
                             <i *ngIf="control.dirty && hasUpsertBonusPermission"
-                               style="font-size: 18px; color: #CC181E; font-weight: lighter; margin-right: 10px"
-                               class="fa fa-undo cursor-pointer" (click)="cancelChange(i)"></i>
-                            <i style="font-size: 18px; color: #0b74c7; font-weight: lighter; margin-right: 5px"
-                               class="fa fa-trash cursor-pointer" *ngIf="i > -1 && i !== amountLevels.controls.length-1 && hasDeleteBonusPermission"
+                               class="fa fa-undo cursor-pointer cancel-icon" (click)="cancelChange(i)"></i>
+                            <i *ngIf="i > -1 && i !== amountLevels.controls.length-1 && hasDeleteBonusPermission"
+                               class="fa fa-trash cursor-pointer delete-icon"
                                (click)="removeControl(i)"></i>
                         </ng-container>
                         <button mat-stroked-button color="primary" type="submit" [disabled]="control.invalid"
@@ -41,6 +39,6 @@
             </ng-container>
             </tbody>
         </table>
-        <mat-error *ngIf="bonusesForm.errors?.lessThanInvalid"><b>Amount Less Than</b> must be greater than <b>Amount Greater Than or Equal To</b></mat-error>
+        <mat-error *ngIf="isLessThanInvalid"><b>Amount Less Than</b> must be greater than <b>Amount Greater Than or Equal To</b></mat-error>
     </div>
 </form>

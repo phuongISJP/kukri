@@ -30,10 +30,11 @@
     </div>
     <at-amount-setting
             [bonusSettingDetails]="data"
-            (settingConfig)="getSettingConfig($event)">
+            (settingConfig)="getSettingConfig($event)"
+            (formInvalid)="settingFormInvalid($event)">
     </at-amount-setting>
 </div>
 <div class="dialog-footer flex justify-content-end">
     <button class="btn btn-default mr10" (click)="closePopup()">Cancel</button>
-    <button class="btn btn-success" (click)="handleSave()">Save</button>
+    <button class="btn btn-success" [disabled]="settingInvalid" (click)="handleSave()">Save</button>
 </div>

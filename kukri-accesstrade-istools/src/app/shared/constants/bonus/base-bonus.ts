@@ -70,3 +70,5 @@ export const bonusDuration = {
 export module bonusPermissions {
     export const noPermission: string = "You do not have permission.";
 }
+
+export const numberRegex = '^-?[0-9]\\d*(\\.\\d{1,5})?$';

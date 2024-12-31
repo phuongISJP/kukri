@@ -19,8 +19,7 @@ export class AddBonusSettingDetailsComponent implements OnInit {
         [bonusOn[2].value]: bonusOn[2].name,
         [bonusOn[3].value]: bonusOn[3].name
     };
-
-    form = new FormGroup( {} );
+    settingInvalid = false;
 
     constructor(
         public dialogRef: MatDialogRef<AddBonusSettingDetailsComponent>,
@@ -40,6 +39,7 @@ export class AddBonusSettingDetailsComponent implements OnInit {
 
     getSettingConfig( $event: any ) {
         this.settings = $event;
+        this.settingInvalid = false;
     }
 
     handleSave() {
@@ -68,5 +68,9 @@ export class AddBonusSettingDetailsComponent implements OnInit {
                 this.alertService.showError( err.error.errorMessage );
             }
         } );
+    }
+
+    settingFormInvalid( $event: boolean ) {
+        this.settingInvalid = $event;
     }
 }
