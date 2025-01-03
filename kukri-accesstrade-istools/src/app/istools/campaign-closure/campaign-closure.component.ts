@@ -85,7 +85,6 @@ export class CampaignClosureComponent implements OnInit {
     finishValidateConfirmationPopupConfiguration = new PopupConfiguration();
     checkList: boolean[] = [];
     isAllChecked = false;
-    campaignClosurePages: Record<string, string>;
     email: string;
     emailCheckPopupConfiguration = new PopupConfiguration();
     isShowEmailCheckPopup = false;
@@ -285,8 +284,7 @@ export class CampaignClosureComponent implements OnInit {
         this.isCampaignClosureTableLoading = true;
         this.campaignClosureService.getDefaultCampaignClosures(this.conditions, pageSize, pageNo).subscribe(campaignClosure => {
             this.campaignClosures = campaignClosure.content;
-            this.campaignClosurePages = campaignClosure.pages;
-            this.totalItems = Object.keys(this.campaignClosurePages).length * this.currentPageSize;
+            this.totalItems = campaignClosure.totalCount;
             this.isCampaignClosureTableLoading = false;
             this.initCheckList();
         });
