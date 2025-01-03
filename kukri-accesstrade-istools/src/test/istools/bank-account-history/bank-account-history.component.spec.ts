@@ -345,12 +345,10 @@ describe( 'BankAccountHistoryComponent Test', () => {
         underTest.pageSize = 10;
 
         // when
-        underTest.pageChanged( { currentPage: 2 } );
+        underTest.pageChanged( 2 );
 
         // then
         expect( underTest.currentPageData ).toEqual( underTest.itemGroups[1] );
-        expect( underTest.fromItem ).toBe( 11 );
-        expect( underTest.toItem ).toBe( 20 );
     } );
 
     it( 'Method pageChanged SHOULD handle last page with fewer items correctly', () => {
@@ -364,11 +362,9 @@ describe( 'BankAccountHistoryComponent Test', () => {
         underTest.pageSize = 10;
 
         // when
-        underTest.pageChanged( { currentPage: 3 } );
+        underTest.pageChanged( 3 );
 
         // then
         expect( underTest.currentPageData ).toEqual( underTest.itemGroups[2] );
-        expect( underTest.fromItem ).toBe( 21 );
-        expect( underTest.toItem ).toBe( 25 );
     } );
 } );

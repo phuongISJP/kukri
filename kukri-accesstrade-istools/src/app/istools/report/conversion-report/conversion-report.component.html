@@ -83,8 +83,7 @@
                                     (change)="onMerchantChanged($event)"
                                     [typeahead]="merchantKeyword$"
                                     [loading]="merchantNameLoading"
-                                    [multiple]="true"
-                            >
+                                    [multiple]="true">
                                 <ng-option *ngFor="let merchant of merchantNames" [value]="merchant">{{merchant.value}} - {{merchant.name}}</ng-option>
                             </ng-select>
                         </div>
@@ -96,8 +95,7 @@
                                     (change)="onPublisherChanged($event)"
                                     [typeahead]="publisherKeyword$"
                                     [loading]="publisherNameLoading"
-                                    [multiple]="true"
-                            >
+                                    [multiple]="true">
                                 <ng-option *ngFor="let publisher of publisherNames" [value]="publisher">{{publisher.value}} - {{publisher.name}}</ng-option>
                             </ng-select>
                         </div>
@@ -135,8 +133,7 @@
                                     [placeholder]="campaignPlaceHolder"
                                     (change)="onCampaignChanged($event)"
                                     [typeahead]="campaignKeyword$"
-                                    [loading]="campaignLoading"
-                            >
+                                    [loading]="campaignLoading">
                                 <ng-option *ngFor="let campaign of campaignNames"
                                            [value]="campaign">{{campaign.value}} - {{campaign.name}}</ng-option>
                             </ng-select>
@@ -149,8 +146,7 @@
                                     (change)="onSiteChanged($event)"
                                     [typeahead]="siteKeyword$"
                                     [loading]="siteLoading"
-                                    [multiple]="true"
-                            >
+                                    [multiple]="true">
                                 <ng-option *ngFor="let site of siteNames" [value]="site">{{site.value}} - {{site.name}}</ng-option>
                             </ng-select>
                         </div>
@@ -228,8 +224,7 @@
                             <ng-select
                                     name="publisherAgencyId"
                                     [placeholder]="'Publisher Agency'"
-                                    (change)="onPublisherAgencyChanged($event)"
-                            >
+                                    (change)="onPublisherAgencyChanged($event)">
                                 <ng-option *ngFor="let publisherAgency of publisherAgencyForSelector" [value]="publisherAgency">{{publisherAgency.name}}</ng-option>
                             </ng-select>
                         </div>
@@ -263,20 +258,6 @@
             </form>
         </div>
         <div class="report-controller-container" *ngIf="!isHide && reportItems && reportItems.length > 0" >
-            <div class="page-size-controller">
-                <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-                    <li  class="floating-sidebar dropdown">
-                        <button title="Change Page Size" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
-                            {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
-                        </button>
-                        <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
-                            <li>
-                                <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
             <div class="download-btn-container">
                 <button class="btn" type="button" (click)="exportConversionReportDataToCSV()">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
             </div>
@@ -407,7 +388,7 @@
                           </tr>
                       </thead>
                       <tbody style="overflow-y: auto;">
-                          <ng-container *ngFor="let conversionReport of reportItems; let conversionIndex = index">
+                          <ng-container *ngFor="let conversionReport of reportItems">
                               <tr>
                                   <td class="text-left">{{conversionReport.conversionId}}</td>
                                   <td class="text-left">{{conversionStatusNames[conversionReport.status]}}</td>
@@ -457,19 +438,16 @@
                               </tr>
                           </ng-container>
                       </tbody>
-                      <tr>
-                          <td colspan="37">
-                              <ng-pagination [totalItems]="totalItems"
-                                             [maxSize]="currentPageSize"
-                                             [currentPage]="currentPage"
-                                             (pageChanged)="pageChanged($event)"
-                                             first-text="{{ firstText | translate }}"
-                                             last-text="{{ lastText | translate }}">
-                              </ng-pagination>
-                          </td>
-                      </tr>
                   </table>
               </div>
+                <at-pagination
+                        [allItemsCount]="totalItems"
+                        [currentPage]="currentPage"
+                        [currentPageSize]="currentPageSize"
+                        [maxSize]="10"
+                        (onPageChange)="pageChanged($event)"
+                        (onPageSizeChange)="setTablePageSize($event)"
+                ></at-pagination>
            </div>
         </div>
     </div>

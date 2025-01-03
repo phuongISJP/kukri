@@ -1,5 +1,5 @@
-import {forkJoin, Observable} from "rxjs";
-import {env} from "../../../environments/environment";
+import {forkJoin, Observable} from 'rxjs';
+import {env} from '../../../environments/environment';
 import * as moment from 'moment';
 import {
     calculationType,
@@ -46,13 +46,11 @@ export class BaseUpdateComponent {
     selectedCampaignNames: Item[] = [];
     invoiceCount: number = 0;
     files: File[] = [];
-    page: number = 1;
-    pageSize: number = 10;
-    totalItems: number = 1110;
-    firstText: string = 'First';
-    lastText: string = 'Last';
-    fromItem: number = 1;
-    toItem: number = 10;
+    page = 1;
+    pageSize = 10;
+    totalItems = 0;
+    fromItem = 1;
+    toItem = 10;
 
     conditions: any = {};
     isLoading: boolean;
@@ -80,7 +78,6 @@ export class BaseUpdateComponent {
     localizationUpdateFailMessage: string;
     updateFailMessage: string;
     hasPermission: boolean;
-    noPermissionMessage: 'You do not have permission to perform this action.'
     errorMessage: string;
     dateRangePicker: any;
 

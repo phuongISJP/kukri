@@ -1,0 +1,114 @@
+:host {
+  width: 100%;
+}
+
+::ng-deep {
+  .pagination > li > a {
+    .direction-text {
+      margin: 0 -5px;
+    }
+  }
+
+  .pagination > .disabled > span, .pagination > .disabled > span:hover, .pagination > .disabled > span:focus, .pagination > .disabled > a, .pagination > .disabled > a:hover, .pagination > .disabled > a:focus {
+    display: none;
+  }
+
+  .pagination i.ion {
+    margin-top: 2.5px;
+  }
+}
+
+::ng-deep {
+  .pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .pagination li a {
+    border: none;
+    color: #1e2021;
+    background-color: #fff;
+  }
+
+  .pagination li a i:hover, .pagination li a i:focus {
+    color: #0c3e8b;
+  }
+
+  .pagination .direction-text:hover, .pagination .direction-text:focus {
+    color: #0c3e8b;
+  }
+
+  .pagination > .active > li a, .pagination > .active > li a span {
+    color: #0c3e8b;
+    background-color: transparent;
+  }
+
+  .pagination > .active > a[aria-disabled="true"] p, .pagination > .active > span[aria-disabled="true"] p {
+    color: rgba(255, 255, 255, 0.31);
+    background-color: transparent;
+  }
+
+  .pagination > .active > a, .pagination > .active > span, .pagination > .active > a:hover, .pagination > .active > span:hover, .pagination > .active > a:focus, .pagination > .active > span:focus {
+    color: #0c3e8b;
+    font-weight: 500;
+    background-color: #e5f4ff;
+    border-radius: 40px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .pagination > li > a:hover, .pagination > li > span:hover, .pagination > li > a:focus, .pagination > li > span:focus {
+    color: #0c3e8b;
+    background-color: transparent;
+  }
+}
+
+.pagination-arrow {
+  height: 16px;
+  width: 16px;
+}
+
+.pagination-message {
+  margin: 5px 16px 0 16px;
+}
+
+.pagination-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  @media screen and (max-width: 768px) {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+
+  .right-group {
+    display: flex;
+    justify-content: flex-end;
+    width: 60%;
+    @media screen and (max-width: 768px) {
+      width: 100%;
+    }
+  }
+
+  .left-group {
+    display: flex;
+    justify-content: flex-start;
+    width: 40%;
+
+    .pagination-message {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media screen and (max-width: 768px) {
+      width: 100%;
+    }
+  }
+}
+

@@ -7,6 +7,8 @@ export class CampaignClosureConditions {
     public fromMonth: string;
     public toMonth: string;
     public selectedCampaignClosureStatus: string;
+    public page: number;
+    public limit: number;
 
     constructor( fromMonth: string, toMonth: string ) {
         this.fromMonth = fromMonth;

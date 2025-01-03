@@ -1,4 +1,4 @@
-import { Component} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
     apiParamValueSeparator,
     conversionStatus,
@@ -35,27 +35,25 @@ import {
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
-import { Observable } from 'rxjs';
 
 @Component( {
     selector: 'app-conversion-report',
     templateUrl: './conversion-report.component.html',
     styleUrls: [ './conversion-report.component.css' ]
 })
-export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions>{
+export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions> implements OnInit {
 
-    selectedConversionIndex: string = '';
-    currentPageSize: number = 10;
-    currentPage: number = 1;
+    selectedConversionIndex = '';
+    currentPageSize = 10;
+    currentPage = 1;
     currentPageData: ConversionReportItem[];
-    totalItems: number = 0;
-    firstText: string = 'First';
-    lastText: string = 'Last';
-    indexPrefix: string = 'indexPrefix';
+    totalItems = 0;
+    fromItem = 1;
+    toItem = 10;
     deviceTypeNames = deviceTypeNames;
     deviceTypes: Checkbox[] = [];
     email: string;
-    isShowDownloadExceedPopup: boolean = false;
+    isShowDownloadExceedPopup = false;
     downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
 
     constructor(
@@ -141,11 +139,10 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     pageChanged( event: any ): void {
-        if ( this.currentPage != event.currentPage ) {
-            this.conditions.page = event.currentPage;
+        if ( this.currentPage !== event ) {
+            this.conditions.page = event;
             this.conditions.limit = this.currentPageSize;
-            event.itemsPerPage = this.currentPageSize;
-            this.setPage(event.currentPage);
+            this.setPage(event);
             this.loadData( () => {} );
         }
     }

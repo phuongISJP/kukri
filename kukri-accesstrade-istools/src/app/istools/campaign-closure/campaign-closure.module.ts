@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
 
 import {
+    AtPaginationModule,
     BaseModule,
     DateRangePickerModule,
     MultilineNumberValidatorModule,
@@ -31,7 +32,8 @@ import {TooltipDirective} from "../../shared/directives/at-tooltip.directive";
         SingleAutocompleteModule,
         ValidatingActionModule,
         NgxSkeletonLoaderModule,
-        NgSelectModule
+        NgSelectModule,
+        AtPaginationModule
     ],
     providers: [CountryService, CampaignService, CampaignClosureService],
     declarations: [CampaignClosureComponent, TooltipDirective],

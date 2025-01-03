@@ -22,13 +22,10 @@ export class AutoUpdateRankService {
     /**
      * Returns conversion rank settings.
      * @param {AutoUpdateConversionCondition} conditions - the conversion rank settings search condition
-     * @param {string} zoneID - zoneID of the country
+     * @param zoneId
      * @return Conversion rank settings report
      */
-    getRankSettings(
-        conditions: AutoUpdateConversionCondition,
-        zoneId: string
-    ): Observable<any> {
+    getRankSettings( conditions: AutoUpdateConversionCondition, zoneId: string ): Observable<any> {
         const parameters: string[] = [
             `page=${conditions.page}`,
             `limit=${conditions.pageSize}`,
@@ -41,9 +38,7 @@ export class AutoUpdateRankService {
         this.createCampaignIdsParameter(conditions.campaignIds, parameters);
         this.createPublisherIdsParameter(conditions.publisherIds, parameters);
         return this.apiService.getData(
-            `/v1/staff/conversion/automatic-update-rank-settings?${parameters.join(
-                apiParamSeparator
-            )}`
+            `/v1/staff/conversion/automatic-update-rank-settings?${parameters.join( apiParamSeparator )}`
         );
     }
 

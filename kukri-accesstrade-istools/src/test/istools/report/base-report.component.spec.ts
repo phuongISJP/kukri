@@ -74,6 +74,7 @@ class MockReportService {
 };
 
 class MockGoogleChartsService {
+    getTableOptions() {}
 };
 
 class MockCategoryService {
@@ -777,6 +778,60 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.merchantNames ).toEqual( [] );
         expect( underTest.campaignNames ).toEqual( [] );
     } );
+
+    it('Method drawTable SHOULD initialize table options correctly for the current page', () => {
+        // given
+        const currentPage = 2;
+        const mockReportItemsPage1 = [{ id: 1, name: 'Item 1' }];
+        const mockReportItemsPage2 = [{ id: 2, name: 'Item 2' }];
+        const mockReportItems = [mockReportItemsPage1, mockReportItemsPage2];
+        const mockTableColumnNames = ['ID', 'Name'];
+        const mockTableOptions = {
+            dataTable: {},
+            options: { frozenColumns: 0, sort: 'enable' },
+        };
+
+        underTest.reportItemGroups = mockReportItems;
+        underTest.tableColumnNames = mockTableColumnNames;
+        spyOn(underTest, 'splitArrayIntoPages').and.callFake(() => null);
+        spyOn(mockGoogleChartsService, 'getTableOptions').and.returnValue(mockTableOptions);
+
+        // when
+        underTest.drawTable(currentPage);
+
+        // then
+        expect(underTest.splitArrayIntoPages).toHaveBeenCalled();
+        expect(mockGoogleChartsService.getTableOptions).toHaveBeenCalledWith(
+            mockReportItems[currentPage - 1],
+            mockTableColumnNames
+        );
+        expect(underTest.tableOptions.options['frozenColumns']).toBe(underTest.tableOption);
+        expect(underTest.tableOptions.options.sort).toBe('disable');
+    });
+
+    it('Method splitArrayIntoPages SHOULD split reportItems correctly into pages', () => {
+        // given
+        const mockReportItems = [
+            { id: 1, name: 'Item 1' },
+            { id: 2, name: 'Item 2' },
+            { id: 3, name: 'Item 3' },
+            { id: 4, name: 'Item 4' },
+        ];
+        const mockCurrentPageSize = 2;
+        underTest.reportItems = mockReportItems;
+        underTest.currentPageSize = mockCurrentPageSize;
+
+        // when
+        underTest.splitArrayIntoPages();
+
+        // then
+        expect(underTest.reportItemGroups).toEqual([
+            [{ id: 1, name: 'Item 1' }, { id: 2, name: 'Item 2' }],
+            [{ id: 3, name: 'Item 3' }, { id: 4, name: 'Item 4' }],
+        ]);
+        expect(underTest.currentPageItems).toEqual([{ id: 1, name: 'Item 1' }, { id: 2, name: 'Item 2' }]);
+        expect(underTest.totalPages).toBe(2);
+    });
 
     function createConversionReportConditions(): ConversionReportConditions {
         const conditions = new ConversionReportConditions( '2018-01-01', '2018-01-01' );

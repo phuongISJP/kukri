@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {
     AutoUpdateConversionRankSettingDetails,
     AutoUpdateRankService,
@@ -34,13 +34,14 @@ class PublisherIdsCondition {
     templateUrl: './publisher-ids.component.html',
     styleUrls: ['./publisher-ids.component.scss'],
 })
-export class PublisherIdsComponent extends BaseUpdateComponent {
+export class PublisherIdsComponent extends BaseUpdateComponent implements OnInit {
     value = '';
     siteIds: any;
     chunkSize = 5;
     idsData = [];
     itemIds = [];
     currentPageData: any[] = [];
+    pageSizeOptions: number[] = [20, 50, 100];
     fromItem: number;
     toItem: number;
     pageSize: number;
@@ -84,42 +85,33 @@ export class PublisherIdsComponent extends BaseUpdateComponent {
     }
 
     init() {
-        if (this.currentPath.includes(TARGET_PUBLISHER_IDS_PATH) && this.rankSettingDetail.targetPublisherIds) {
-            this.publisherIdsText = this.localizationService.localize(TARGET_PUBLISHER_IDS);
-            this.itemIds = this.rankSettingDetail.targetPublisherIds;
+        const processPublisherIds = (ids: any[], text: string) => {
+            this.publisherIdsText = this.localizationService.localize(text);
+            this.itemIds = ids;
             this.totalItems = this.itemIds.length;
-            if (this.totalItems < this.pageSize) {
-                this.pageSize = this.totalItems;
-            }
-            if (this.conditions.toItem > this.totalItems) {
-                this.conditions.toItem = this.totalItems;
-            }
             this.currentPageData = this.itemIds.slice(0, this.pageSize);
             this.chunkData(this.itemIds.slice(0, this.pageSize)).subscribe((data) => {
                 this.idsData.push(data);
             });
             this.cdr.detectChanges();
+        };
+
+        if (this.currentPath.includes(TARGET_PUBLISHER_IDS_PATH) && this.rankSettingDetail.targetPublisherIds) {
+            processPublisherIds(
+                this.rankSettingDetail.targetPublisherIds,
+                TARGET_PUBLISHER_IDS
+            );
         }
         if (this.currentPath.includes(EXCLUDE_PUBLISHER_IDS_PATH) && this.rankSettingDetail.excludePublisherIds) {
-            this.publisherIdsText = this.localizationService.localize(EXCLUDE_PUBLISHER_IDS);
-            this.itemIds = this.rankSettingDetail.excludePublisherIds;
-            this.totalItems = this.itemIds.length;
-            if (this.totalItems < this.pageSize) {
-                this.pageSize = this.totalItems;
-            }
-            if (this.conditions.toItem > this.totalItems) {
-                this.conditions.toItem = this.totalItems;
-            }
-            this.currentPageData = this.itemIds.slice(0, this.pageSize);
-            this.chunkData(this.itemIds.slice(0, this.pageSize)).subscribe((data) => {
-                this.idsData.push(data);
-            });
-            this.cdr.detectChanges();
+            processPublisherIds(
+                this.rankSettingDetail.excludePublisherIds,
+                EXCLUDE_PUBLISHER_IDS
+            );
         }
     }
 
     pageChanged($event: any) {
-        this.fromItem = ($event.currentPage - 1) * this.pageSize + 1;
+        this.fromItem = ($event - 1) * this.pageSize + 1;
         this.idsData = [];
         this.toItem = this.fromItem + this.pageSize - 1;
         this.conditions.fromItem = this.fromItem;
@@ -143,6 +135,7 @@ export class PublisherIdsComponent extends BaseUpdateComponent {
             observer.complete();
         });
     }
+
     getRankSettingDetail() {
         this.isLoading = true;
         const id = this.activatedRoute.snapshot.params.campaignId;
@@ -158,11 +151,24 @@ export class PublisherIdsComponent extends BaseUpdateComponent {
         );
     }
 
-   get emptyDataMessage() {
-        return !this.isLoading ? 'Publisher id does not exist' : '';
-    }
-
     get campaignIds() {
         return this.rankSettingDetail.campaignIds.join(', ');
+    }
+
+    pageSizesChanged( $event: number ) {
+        this.pageSize = $event;
+        this.fromItem = 1;
+        this.idsData = [];
+        this.toItem = this.fromItem + $event - 1;
+        this.conditions.fromItem = this.fromItem;
+        this.conditions.toItem = this.toItem;
+        if (this.toItem > this.totalItems) {
+            this.toItem = this.totalItems;
+            this.conditions.toItem = this.toItem;
+        }
+        this.currentPageData = this.itemIds.slice(this.fromItem - 1, this.toItem);
+        this.chunkData(this.currentPageData).subscribe((data) => {
+            this.idsData.push(data);
+        });
     }
 }
