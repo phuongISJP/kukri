@@ -63,19 +63,9 @@
 .form-content {
   font-size: 16px;
   font-weight: 400;
-  height: calc(100% - 100px) !important;
-  max-height: unset!important;
-  &::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
-    background-color: #DEDEDE;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    border-radius: 5px;
-    background-color: #EF6507;
-    width: 5px;
-  }
+  margin: 0 -16px!important;
+  padding: 0 16px;
+  overflow-x: hidden;
 }
 
 .upload-photo {

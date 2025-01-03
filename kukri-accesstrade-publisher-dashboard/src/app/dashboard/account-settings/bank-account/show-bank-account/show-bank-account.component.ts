@@ -87,7 +87,7 @@ export class ShowBankAccountComponent implements OnInit {
 
     openPopupEditBankAccount() {
         const config = {
-            width:  '640px',
+            width:  '720px',
             disableClose: true,
             panelClass: 'flexible-screen-dialog'
         };
