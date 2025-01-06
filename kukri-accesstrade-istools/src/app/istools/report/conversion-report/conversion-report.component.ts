@@ -189,13 +189,17 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     addAllParametersNameToHeader( conversionReport: ConversionReportItem[] ): any[] {
         const exportHeaders = Object.assign( {}, fixedExportHeaders );
         const exportHeaderLabels = [].concat( fixedExportHeaderLabels );
-        conversionReport.forEach( r => r.parameters.forEach( p => {
-            const parameterName = p.name;
-            if ( !exportHeaders[parameterName] ) {
-                exportHeaderLabels.push( parameterName );
-                exportHeaders[parameterName] = parameterName;
+        conversionReport.forEach( r => {
+            if ( r.parameters ) {
+                r.parameters.forEach( p => {
+                    const parameterName = p.name;
+                    if ( !exportHeaders[parameterName] ) {
+                        exportHeaderLabels.push( parameterName );
+                        exportHeaders[parameterName] = parameterName;
+                    }
+                });
             }
-        }) );
+        });
         return [exportHeaders, exportHeaderLabels];
     }
 
