@@ -3,7 +3,7 @@
     <form #editBankAccountForm="ngForm" (keydown.enter)="$event.preventDefault()" (ngSubmit)="update()" role="form" class="ng-pristine ng-valid">
         <div *ngIf="isFailed"
         class="alert alert-danger">{{"Failed to update the bank account." | translate}} {{"Please try again." | translate}}</div>
-        <mat-dialog-content class="mat-typography form-content">
+        <mat-dialog-content class="mat-typography form-content scrollbar-style">
             <div class="row">
                 <div class="form-group col-md-12 col-sm-12" *ngIf="env.isBankPassbookEnabled">
                     <div class="align-items-end mt10">

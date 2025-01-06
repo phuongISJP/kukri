@@ -39,7 +39,7 @@ export class NotificationListingComponent implements OnInit {
         this.notificationService.listNotifications().subscribe( {
             next: ( data ) => {
                 this.isLoading = false;
-                this.notifications = data.filter( notification => !notification.style.startsWith( notificationStyle.carousel ) );
+                this.notifications = data.filter( notification => notification.style === notificationStyle.default_style);
             },
             error: ( error ) => {
                 this.isLoading = false;

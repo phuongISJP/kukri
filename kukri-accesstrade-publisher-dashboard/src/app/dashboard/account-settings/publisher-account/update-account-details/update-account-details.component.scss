@@ -48,12 +48,16 @@
 }
 
 .account-mat-dialog-content {
+  margin: 0 -16px!important;
+  padding: 0 16px;
   @media screen and (max-width: 768px) {
     max-height: calc(100% - 120px) !important;
   }
 }
 
 .corporate-account-mat-dialog-content {
+  margin: 0 -16px!important;
+  padding: 0 16px;
   @media screen and (max-width: 768px) {
     max-height: calc(100% - 60px) !important;
   }
