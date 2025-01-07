@@ -303,6 +303,14 @@
             </div>
             <div class="panel-body">
                 <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
+                <at-pagination
+                        [allItemsCount]="reportItems.length"
+                        [currentPage]="currentPage"
+                        [currentPageSize]="currentPageSize"
+                        [maxSize]="10"
+                        (onPageChange)="pageChanged($event)"
+                        (onPageSizeChange)="setTablePageSize($event)"
+                ></at-pagination>
             </div>
         </div>
     </div>

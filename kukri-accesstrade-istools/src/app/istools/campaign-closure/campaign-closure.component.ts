@@ -1,55 +1,52 @@
-import { CampaignClosureSummary } from './../../shared/models/campaign-closure/campaign-closure-summary.model';
-import { CampaignClosure } from './../../shared/models/campaign-closure/campaign-closure.model';
+import {
+    apiParamValueSeparator,
+    CampaignClosure,
+    CampaignClosureConditions,
+    CampaignClosureSummary,
+    campaignPlaceHolder,
+    CampaignService,
+    conversionLocalizationMessages,
+    conversionPermissions,
+    conversionPopupActionsButtonClass,
+    conversionPopupTitleOptions,
+    conversionUpdateEmailParamNames,
+    conversionUpdateMessages,
+    Country,
+    CountryService,
+    DateRangePickerService,
+    defaultPopupActionsButtonName,
+    Item,
+    LocalizationService,
+    MomentService,
+    PendingForMerchantPaymentConfiguration,
+    Permissions,
+    PermissionService,
+    PopupConfiguration,
+    ResponseStatusCodes,
+    StaffAccountService,
+    staffAccountSettingPage
+} from '../../shared';
 import {
     campaignClosureActionType,
     campaignClosureStatus,
     lastMonth,
-    statusToChanges,
     MAX_RETRIES,
-    tablePageSizes,
-    MAX_RETRIES_WITH_CAMPAIGN
-} from './../../shared/constants/campaign-closure';
+    MAX_RETRIES_WITH_CAMPAIGN,
+    statusToChanges,
+    tablePageSizes
+} from '../../shared/constants/campaign-closure';
 import { Component, OnInit } from '@angular/core';
-import { env } from "../../../environments/environment";
-import {
-    CampaignService,
-    CountryService,
-    DateRangePickerService,
-    LocalizationService,
-    MomentService,
-    PermissionService,
-    StaffAccountService
-} from '../../shared/services';
-import {
-    hasCampaignChildren,
-    hasSearchCampaignButton,
-    campaignPlaceHolder,
-    campaignElementId,
-    apiParamValueSeparator,
-    conversionPopupTitleOptions,
-    conversionPopupActionsButtonClass,
-    defaultPopupActionsButtonName,
-    conversionUpdateMessages,
-    conversionUpdateEmailParamNames,
-    conversionLocalizationMessages,
-    ResponseStatusCodes,
-    staffAccountSettingPage,
-    Permissions,
-    conversionPermissions
-} from '../../shared/constants';
-import {
-    CampaignClosureConditions,
-    Country,
-    Item,
-    PopupConfiguration,
-} from '../../shared/models';
-import { forkJoin, Subject } from "rxjs";
+import { env } from '../../../environments/environment';
+import { forkJoin, Subject } from 'rxjs';
 import { ItemValuesPipe } from 'src/app/shared/pipes/common/item-values.pipe';
-import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
-import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
-import { ValidatingActionComponent } from './validating-action/validating-action.component';
+import {
+    CampaignClosureService
+} from 'src/app/shared/services/campaign-closure/campaign.closure.service';
+import {
+    ValidatingActionComponent
+} from './validating-action/validating-action.component';
 import { MatDialog } from '@angular/material';
-import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
+import { debounceTime, distinctUntilChanged, filter, tap } from 'rxjs/operators';
 
 @Component({
     selector: 'app-campaign-closure',
@@ -59,62 +56,58 @@ import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators"
 
 export class CampaignClosureComponent implements OnInit {
     isLoading: boolean;
-    isCampaignClosureSummaryLoading: boolean = false;
-    isCampaignClosureTableLoading: boolean = false;
+    isCampaignClosureSummaryLoading = false;
+    isCampaignClosureTableLoading = false;
     countries: Country[] = [];
-    selectedCountryCode: string = "";
+    selectedCountryCode = '';
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     conditions: CampaignClosureConditions;
-    hasCampaignChildren: boolean = hasCampaignChildren;
     selectedCampaignNames: Item[] = [];
     monthRangePicker: any;
     dateRangePicker: any;
     campaignClosureStatus = campaignClosureStatus;
     selectedCampaignClosureStatus = campaignClosureStatus.validating;
-    hasSearchCampaignButton: boolean = hasSearchCampaignButton;
     campaignNames: Item[] = [];
-    isFailed: boolean = false;
+    isFailed = false;
     campaignPlaceHolder: string = campaignPlaceHolder;
-    campaignElementId: string = campaignElementId;
     campaignClosures: CampaignClosure[] = [];
     currencyCode: string;
     campaignClosureSummary: CampaignClosureSummary = new CampaignClosureSummary();
     currentPageSize: number = tablePageSizes[0];
-    currentPage: number = 1;
-    firstText: string = 'First';
-    lastText: string = 'Last';
+    currentPage = 1;
+    currentPageData: CampaignClosure[] = [];
+    itemGroups: CampaignClosure[][] = [];
     totalItems: number;
-    tablePageSizes = tablePageSizes;
     statusToChange: string;
     showCloseCampaignPopup = false;
     showFinishValidatePopup = false;
     closeConfirmationPopupConfiguration = new PopupConfiguration();
     finishValidateConfirmationPopupConfiguration = new PopupConfiguration();
     checkList: boolean[] = [];
-    isAllChecked: boolean = false;
+    isAllChecked = false;
     campaignClosurePages: Record<string, string>;
     email: string;
     emailCheckPopupConfiguration = new PopupConfiguration();
-    isShowEmailCheckPopup: boolean = false;
+    isShowEmailCheckPopup = false;
     pendingForMerchantPaymentConfigurations: PendingForMerchantPaymentConfiguration[] = [];
-    campaignClosureActionType: string = '';
-    isShowDownloadConfirmationPopup: boolean = false;
-    isShowDownloadInformationPopup: boolean = false;
-    isShowDownloadFailPopup: boolean = false;
-    isShowEmailUpdatePopup: boolean = false;
+    campaignClosureActionType = '';
+    isShowDownloadConfirmationPopup = false;
+    isShowDownloadInformationPopup = false;
+    isShowDownloadFailPopup = false;
+    isShowEmailUpdatePopup = false;
     downloadConfirmationPopupConfiguration = new PopupConfiguration();
     downloadInformationPopupConfiguration = new PopupConfiguration();
     downloadFailPopupConfiguration = new PopupConfiguration();
-    isSearched: boolean = false;
+    isSearched = false;
     emailUpdatePopupConfiguration = new PopupConfiguration();
-    selectedCampaignIds: string = '';
-    selectedFromMonth: string = '';
-    selectedToMonth: string = '';
+    selectedCampaignIds = '';
+    selectedFromMonth = '';
+    selectedToMonth = '';
     campaignKeyword$: Subject<string> = new Subject<string>();
-    campaignLoading: boolean = false;
+    campaignLoading = false;
     dueTime = 1000;
-    hasPermission: boolean = false;
-    errorMessage: string = '';
+    hasPermission = false;
+    errorMessage = '';
 
     constructor(
         private countryService: CountryService,
@@ -161,8 +154,8 @@ export class CampaignClosureComponent implements OnInit {
 
     initCountryCode(): void {
         this.isLoading = true;
-        const countriesIndex: number = 0;
-        const countryCodeIndex: number = 1;
+        const countriesIndex = 0;
+        const countryCodeIndex = 1;
         forkJoin( [this.countryService.getActiveCountries(), this.countryService.getStaffCountryCode()] )
             .subscribe(
             ( responseData: any[] ) => {
@@ -172,17 +165,16 @@ export class CampaignClosureComponent implements OnInit {
             },
             error => {
                 this.isLoading = false;
-            }
-            )
+            } );
     }
 
     initDefaultCondition(): void {
-        let fromDate: string = this.momentService.getMonthMonthsBefore( lastMonth );
-        let toDate: string = this.momentService.getMonthMonthsBefore( lastMonth );
+        const fromDate: string = this.momentService.getMonthMonthsBefore( lastMonth );
+        const toDate: string = this.momentService.getMonthMonthsBefore( lastMonth );
         this.conditions = new CampaignClosureConditions( fromDate, toDate );
     }
 
-    onCampaignChanged( selectedCampaignNames: Item[] ): void {
+    onCampaignChanged( selectedCampaignNames: any ): void {
         this.selectedCampaignNames = selectedCampaignNames;
     }
 
@@ -213,10 +205,9 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     hasApprovedAndPendingCountry(): boolean {
-        if (this.pendingForMerchantPaymentConfigurations.length === 0) {
-            return false;
-        }
-        return this.pendingForMerchantPaymentConfigurations.find(config => config.countryCode === this.selectedCountryCode).hasPendingMerchantPayment;
+        if ( this.pendingForMerchantPaymentConfigurations.length === 0 ) { return false; }
+        return this.pendingForMerchantPaymentConfigurations.find( config =>
+            config.countryCode === this.selectedCountryCode ).hasPendingMerchantPayment;
     }
 
     setPendingForMerchantPaymentConfigurations(): void {
@@ -243,25 +234,29 @@ export class CampaignClosureComponent implements OnInit {
 
     setPage( pageNo: number ): void {
         this.currentPage = pageNo;
-        this.campaignClosureService.getPagingCampaignClosures(this.campaignClosurePages[pageNo]).subscribe(
-            result => {
-                this.campaignClosures = result.content;
-                this.isCampaignClosureTableLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isCampaignClosureTableLoading = false;
-            });
     }
 
     pageChanged( event: any ): void {
-
-        if ( this.currentPage != event.currentPage ) {
+        if ( this.currentPage !== event ) {
             this.isCampaignClosureTableLoading = true;
-            this.setPage( event.currentPage );
+            this.currentPage = event;
+            this.conditions.page = event;
+            this.conditions.limit = this.currentPageSize;
+            this.setPage( event );
+            this.loadCampaignClosureDetail(this.currentPageSize, event);
             this.initCheckList();
             this.isAllChecked = false;
         }
+    }
+
+    pageSizesChanged(event: any ): void {
+        this.currentPageSize = event;
+        this.currentPage = 1;
+        this.conditions = {
+            ...this.conditions,
+            page: this.currentPage,
+            limit: this.currentPageSize };
+        this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
     }
 
     search() {
@@ -270,6 +265,7 @@ export class CampaignClosureComponent implements OnInit {
         this.prepareCampaignClosureConditions();
         this.isCampaignClosureSummaryLoading = true;
         this.currentPage = 1;
+        this.conditions = { ...this.conditions, page: this.currentPage, limit: this.currentPageSize};
         this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
         this.requestCampaignClosureSummary();
     }
@@ -284,8 +280,8 @@ export class CampaignClosureComponent implements OnInit {
         this.currentPage = 1;
         this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
     }
-    
-    loadCampaignClosureDetail(pageSize: number, pageNo: number) : void {
+
+    loadCampaignClosureDetail(pageSize: number, pageNo: number): void {
         this.isCampaignClosureTableLoading = true;
         this.campaignClosureService.getDefaultCampaignClosures(this.conditions, pageSize, pageNo).subscribe(campaignClosure => {
             this.campaignClosures = campaignClosure.content;
@@ -296,16 +292,16 @@ export class CampaignClosureComponent implements OnInit {
         });
     }
 
-    requestCampaignClosureSummary() : void {
+    requestCampaignClosureSummary(): void {
         this.campaignClosureService.requestSummary(this.conditions).subscribe(key => {
             const cacheKey = key;
             let numberOfRetries = 0;
-            let isHasCampaignId = this.conditions.campaignIds.length > 0;
+            const isHasCampaignId = this.conditions.campaignIds.length > 0;
             const maxRetries = isHasCampaignId ? MAX_RETRIES_WITH_CAMPAIGN : MAX_RETRIES;
-            let retryInterval = setInterval(() => {
+            const retryInterval = setInterval(() => {
                 this.campaignClosureService.findSummary(cacheKey).subscribe( data => {
                         numberOfRetries++;
-                        if(data && data.loadedTime) {
+                        if (data && data.loadedTime) {
                         clearInterval(retryInterval);
                         this.campaignClosureSummary = data;
                         this.currencyCode = data.currency;
@@ -358,11 +354,7 @@ export class CampaignClosureComponent implements OnInit {
 
     checkItem( index: number ) {
         this.checkList[index] = !this.checkList[index];
-        if ( this.checkList.filter( item => item === true ).length === this.checkList.length ) {
-            this.isAllChecked = true;
-        } else {
-            this.isAllChecked = false;
-        }
+        this.isAllChecked = this.checkList.filter( item => item === true ).length === this.checkList.length;
     }
 
     checkAll() {
@@ -376,15 +368,15 @@ export class CampaignClosureComponent implements OnInit {
 
     processUpdateStatus() {
         this.isLoading = true;
-        let campaignClosureIds: number[] = [];
-        for (let index = 0; index < this.checkList.length; index++) {
-            if (this.checkList[index]) {
-                campaignClosureIds.push(this.campaignClosures[index].id);
+        const campaignClosureIds: number[] = [];
+        for ( let index = 0; index < this.checkList.length; index++ ) {
+            if ( this.checkList[index] ) {
+                campaignClosureIds.push( this.campaignClosures[index].id );
             }
         }
-        this.campaignClosureService.updateCampaignClosureStatus(campaignClosureIds, this.campaignClosureActionType, this.selectedCountryCode).subscribe(
-            (responseStatus: number) => {
-                if (responseStatus) {
+        this.campaignClosureService.updateCampaignClosureStatus( campaignClosureIds, this.campaignClosureActionType, this.selectedCountryCode ).subscribe(
+            ( responseStatus: number ) => {
+                if ( responseStatus ) {
                     this.search();
                     this.currentPage = 1;
                     this.isLoading = false;
@@ -393,7 +385,7 @@ export class CampaignClosureComponent implements OnInit {
                     this.isLoading = false;
                 }
             },
-            (error: Response) => {
+            ( error: Response ) => {
                 this.isFailed = true;
                 this.isLoading = false;
             }
@@ -431,7 +423,7 @@ export class CampaignClosureComponent implements OnInit {
 
     confirmDownloadProcess( isConfirmed: boolean ) {
         this.isLoading = true;
-        if( isConfirmed ) {
+        if ( isConfirmed ) {
             this.isShowDownloadConfirmationPopup = false;
             this.prepareCampaignClosureConditions();
             this.campaignClosureService.asyncExport( this.conditions ).subscribe(
@@ -474,10 +466,10 @@ export class CampaignClosureComponent implements OnInit {
 
     private setCloseCampaignPopup() {
         this.showCloseCampaignPopup = true;
-        this.closeConfirmationPopupConfiguration.title = "Close Campaign";
-        this.closeConfirmationPopupConfiguration.messageWithInnerHtml = "Are you sure you'd like to close the selected campaigns? <br> It's will take a little time, We will inform you (" + this.email + ") when it's done!";
-        this.closeConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
-        this.closeConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
+        this.closeConfirmationPopupConfiguration.title = 'Close Campaign';
+        this.closeConfirmationPopupConfiguration.messageWithInnerHtml = `Are you sure you'd like to close the selected campaigns? <br> It will take a little time, We will inform you ( ${this.email} ) when it's done!`;
+        this.closeConfirmationPopupConfiguration.actionConfirmationButtonName = 'OK';
+        this.closeConfirmationPopupConfiguration.actionCancellationButtonName = 'Cancel';
         this.closeConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
         this.closeConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
         this.campaignClosureActionType = campaignClosureActionType.closeCampaign;
@@ -485,10 +477,10 @@ export class CampaignClosureComponent implements OnInit {
 
     private setFinishValidationPopup() {
         this.showFinishValidatePopup = true;
-        this.finishValidateConfirmationPopupConfiguration.title = "Finish validation";
-        this.finishValidateConfirmationPopupConfiguration.messageWithInnerHtml = "Are you sure you'd like to finish validation and pend the selected campaigns for merchant's payment? <br> It's will take a little time, We will inform you (" + this.email + ") when it's done!";
-        this.finishValidateConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
-        this.finishValidateConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
+        this.finishValidateConfirmationPopupConfiguration.title = 'Finish validation';
+        this.finishValidateConfirmationPopupConfiguration.messageWithInnerHtml = `Are you sure you'd like to finish validation and pend the selected campaigns for merchant's payment? <br> It will take a little time, We will inform you ( ${this.email} ) when it's done!`;
+        this.finishValidateConfirmationPopupConfiguration.actionConfirmationButtonName = 'OK';
+        this.finishValidateConfirmationPopupConfiguration.actionCancellationButtonName = 'Cancel';
         this.finishValidateConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
         this.finishValidateConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
         this.campaignClosureActionType = campaignClosureActionType.finishVadidation;
@@ -510,36 +502,35 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     setDownloadConfirmationPopupConfiguration() {
-        this.downloadConfirmationPopupConfiguration.title = "Download";
-        this.downloadConfirmationPopupConfiguration.messageWithInnerHtml = "A download link will be sent to your email address " + this.email + " when the report is ready.";
-        this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
-        this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
+        this.downloadConfirmationPopupConfiguration.title = 'Download';
+        this.downloadConfirmationPopupConfiguration.messageWithInnerHtml = `A download link will be sent to your email address ${this.email} when the report is ready.`;
+        this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = 'OK';
+        this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = 'Cancel';
         this.downloadConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
         this.downloadConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
     }
 
     setDownloadProcessInformationPopConfiguration() {
         this.isShowDownloadInformationPopup = true;
-        this.downloadInformationPopupConfiguration.title = "Your request has been accepted!";
-        this.downloadInformationPopupConfiguration.messageWithInnerHtml = "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you.";
-        this.downloadInformationPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadInformationPopupConfiguration.title = 'Your request has been accepted!';
+        this.downloadInformationPopupConfiguration.messageWithInnerHtml = 'It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you.';
+        this.downloadInformationPopupConfiguration.actionConfirmationButtonName = 'OK';
         this.downloadInformationPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
 
     setDownloadFailPopupConfiguration( errorResponse: any ) {
         this.isShowDownloadFailPopup = true;
-        this.downloadFailPopupConfiguration.title = "Sorry! Your request failed.";
-        this.downloadFailPopupConfiguration.messageWithInnerHtml = "<span class='wrapped-err-msg'>"+ "Error code: " + errorResponse.status + "<br><br>" + "Error message: " + errorResponse.error.errorMessage +"</span>";
-        this.downloadFailPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadFailPopupConfiguration.title = 'Sorry! Your request failed.';
+        this.downloadFailPopupConfiguration.messageWithInnerHtml = `<span class='wrapped-err-msg'>Error code: ${errorResponse.status}<br><br>Error message: ${errorResponse.error.errorMessage}</span>`;
+        this.downloadFailPopupConfiguration.actionConfirmationButtonName = 'OK';
         this.downloadFailPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
 
     setEmailUpdatePopupConfiguration() {
         this.isShowEmailUpdatePopup = true;
-        this.emailUpdatePopupConfiguration.title = "Download";
-        this.emailUpdatePopupConfiguration.messageWithInnerHtml = "An available email address is required to download the report. Please " + `<a href=` + staffAccountSettingPage + ` target='_blank'>update your email address</a>`
-            + " and try again.";
-        this.emailUpdatePopupConfiguration.actionConfirmationButtonName = "OK";
+        this.emailUpdatePopupConfiguration.title = 'Download';
+        this.emailUpdatePopupConfiguration.messageWithInnerHtml = `An available email address is required to download the report. Please <a href="${staffAccountSettingPage}" target="_blank">update your email address</a> and try again.`;
+        this.emailUpdatePopupConfiguration.actionConfirmationButtonName = 'OK';
         this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
 
@@ -552,28 +543,28 @@ export class CampaignClosureComponent implements OnInit {
         dialogRef.componentInstance.campaignClosure = campaignClosure;
         dialogRef.componentInstance.dateRangePicker = this.dateRangePicker;
         dialogRef.afterClosed().subscribe(result => {
-            if(result && result.event == 'Create'){
+            if (result && result.event == 'Create') {
                 this.searchBy(result.campaignId);
             }
         });
     }
 
-    private isSameOrAfter( closedFrom: string ): boolean {
+    isSameOrAfter( closedFrom: string ): boolean {
         const today = this.momentService.getMomentDate(this.momentService.getDateToday());
-        const from = this.momentService.getMomentDate( closedFrom.split(" ")[0] );
+        const from = this.momentService.getMomentDate( closedFrom.split(' ')[0] );
         return from.isSameOrAfter(today);
     }
 
     setTablePageSize( size: number ): void {
         this.currentPageSize = size;
         this.currentPage = 1;
-        if(this.isSearched){
+        if (this.isSearched) {
             this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
         }
         this.isAllChecked = false;
     }
 
-    prepareCampaignClosureConditions(){
+    prepareCampaignClosureConditions() {
         this.conditions.selectedCampaignClosureStatus = this.selectedCampaignClosureStatus;
         this.conditions.countryCode = this.selectedCountryCode;
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);

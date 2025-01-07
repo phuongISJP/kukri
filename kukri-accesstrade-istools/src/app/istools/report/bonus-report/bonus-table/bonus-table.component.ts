@@ -1,10 +1,10 @@
-import {Component, EventEmitter, Input, OnChanges, OnInit, Output} from '@angular/core';
-import {MatDialog, MatSelectChange} from '@angular/material';
-import {MatCheckboxChange} from '@angular/material/checkbox';
-import {Router} from '@angular/router';
-import {Angular5Csv} from 'angular5-csv/dist/Angular5-csv';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { MatDialog } from '@angular/material';
+import { MatCheckboxChange } from '@angular/material/checkbox';
+import { Router } from '@angular/router';
+import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import * as XLSX from 'xlsx';
-import {env} from '../../../../../environments/environment';
+import { env } from '../../../../../environments/environment';
 import {
     BonusProps,
     BonusReportConditions,
@@ -36,34 +36,33 @@ import {
     styleUrls: ['../bonus-report.component.scss']
 })
 export class BonusTableComponent implements OnChanges, OnInit {
-    @Input() hasMapping: boolean = false;
+    @Input() hasMapping = false;
     @Input() isFixedBonus = false;
     @Input() bonusProps: BonusProps;
     @Input() bonusItems: BonusReportItem[];
-    @Input() totalItems: number = 0;
+    @Input() totalItems = 0;
     @Output() updateData = new EventEmitter<BonusReportConditions>();
     selectedItems: BonusReportItem[] = [];
     currentPageData: BonusReportItem[] = [];
-    pageSizes: number[] = [10, 20, 50, 100];
-    fromItem: number = 1;
-    toItem: number = 10;
+    fromItem = 1;
+    toItem = 10;
     email: string;
-    isFailed: boolean = false;
+    isFailed = false;
     multiUpdateStatusConfirmPopupConfiguration = new PopupConfiguration();
     emailCheckPopupConfiguration = new PopupConfiguration();
     multiUpdateStatusSuccessPopupConfiguration = new PopupConfiguration();
     multiUpdateStatusFailPopupConfiguration = new PopupConfiguration();
     bonusCount: number;
-    isShowEmailCheckPopup: boolean = false;
-    isShowUpdateConfirmPopup: boolean = false;
-    isShowUpdateFailPopup: boolean = false;
-    isShowUpdateSuccessPopup: boolean = false;
+    isShowEmailCheckPopup = false;
+    isShowUpdateConfirmPopup = false;
+    isShowUpdateFailPopup = false;
+    isShowUpdateSuccessPopup = false;
     messageForCannotUpdateStatus: string;
-    alertSwitch: boolean = false;
-    currentPage: number = 1;
-    currentPageSize: number = 10;
+    alertSwitch = false;
+    currentPage = 1;
+    currentPageSize = 10;
     selectedStatusLabels: string[] = [];
-    conditions: BonusReportConditions
+    conditions: BonusReportConditions;
 
     constructor(
         protected momentService: MomentService,
@@ -81,12 +80,12 @@ export class BonusTableComponent implements OnChanges, OnInit {
     ngOnInit(): void {
         this.selectedStatusLabels = [...this.bonusProps.selectedStatusLabels];
 
-    };
+    }
 
     ngOnChanges(): void {
         this.setConversionBonusReportData();
         this.setFixedBonusReportData();
-    };
+    }
 
     setFixedBonusReportData() {
         if (this.isFixedBonus) {
@@ -94,10 +93,9 @@ export class BonusTableComponent implements OnChanges, OnInit {
             if (this.selectedStatusLabels && this.selectedStatusLabels.length > 0) {
                 dataByStatus = this.bonusItems.filter(item => this.selectedStatusLabels.indexOf(item.status) >= 0);
             }
-            this.totalItems = dataByStatus.length;
             this.currentPageData = dataByStatus;
         }
-    };
+    }
 
     setConversionBonusReportData(): void {
         if (this.bonusItems && this.bonusItems.length > 0) {
@@ -106,7 +104,7 @@ export class BonusTableComponent implements OnChanges, OnInit {
             this.currentPageData = [];
         }
         this.setToItem();
-    };
+    }
 
     toggleSelectStatus(status: string, event: MatCheckboxChange) {
         if (event.checked) {
@@ -118,7 +116,7 @@ export class BonusTableComponent implements OnChanges, OnInit {
             }
         }
         this.setFixedBonusReportData();
-    };
+    }
 
     toggleCheckbox = (item: BonusReportItem, event: MatCheckboxChange): void => {
         if (event.checked) {
@@ -129,7 +127,7 @@ export class BonusTableComponent implements OnChanges, OnInit {
                 this.selectedItems.splice(index, 1);
             }
         }
-    };
+    }
 
     selectAll(event: MatCheckboxChange): void {
         if (event.checked) {
@@ -141,34 +139,27 @@ export class BonusTableComponent implements OnChanges, OnInit {
         } else {
             this.resetSelectedItems();
         }
-    };
+    }
 
     pageChanged(event: any): void {
-        if ( this.currentPage != event.currentPage ) {
+        if ( this.currentPage !== event ) {
             this.conditions = this.bonusProps.getConditions();
-            this.conditions.page = event.currentPage;
+            this.conditions.page = event;
             this.conditions.limit = this.currentPageSize;
-            event.itemsPerPage = this.currentPageSize;
-            this.setPage(event.currentPage);
-            this.fromItem = (event.currentPage - 1) * event.itemsPerPage + 1;
-            this.toItem = this.fromItem + event.itemsPerPage - 1;
-            this.setToItem();
+            this.setPage(event);
             this.resetSelectedItems();
             this.updateData.emit(this.conditions);
         }
-    };
+    }
 
-    pageSizesChanged(event: MatSelectChange) {
+    pageSizesChanged(event: number) {
         this.conditions = this.bonusProps.getConditions();
-        this.conditions.limit = event.value;
-        this.currentPageSize = event.value;
+        this.conditions.limit = event;
+        this.currentPageSize = event;
         this.conditions.page = 1;
         this.setPage(1);
-        this.fromItem = 1;
-        this.toItem = this.currentPageSize;
-        this.setToItem();
         this.updateData.emit(this.conditions);
-    };
+    }
 
     handleMultiUpdateStatus(action: string) {
         const numberOfBonus = this.selectedItems.filter(item => item.status === action).length > 0;
@@ -179,7 +170,7 @@ export class BonusTableComponent implements OnChanges, OnInit {
             this.bonusCount = this.selectedItems.length;
             this.confirmUpdate();
         }
-    };
+    }
 
     confirmUpdate(): void {
         this.staffAccountService.getEmail().subscribe(
@@ -194,7 +185,7 @@ export class BonusTableComponent implements OnChanges, OnInit {
             error => {
                 this.isFailed = true;
             });
-    };
+    }
 
     confirmUpdateProcess(isConfirmed: boolean) {
         if (isConfirmed) {
@@ -204,7 +195,7 @@ export class BonusTableComponent implements OnChanges, OnInit {
         } else {
             this.isShowUpdateConfirmPopup = false;
         }
-    };
+    }
 
     exportBonusReport(fileType: string): void {
         const periodFrom = this.bonusProps.getConditions().fromDate;
@@ -233,7 +224,7 @@ export class BonusTableComponent implements OnChanges, OnInit {
             default:
                 break;
         }
-    };
+    }
 
     getDataForExport(): { [p: string]: number | string | Date }[] {
         return this.bonusItems.map(exportHeader => {
@@ -250,7 +241,7 @@ export class BonusTableComponent implements OnChanges, OnInit {
                 [bonusTableColumnNames.bonusSettingId]: exportHeader.bonusSettingId || emptyCell
             };
         });
-    };
+    }
 
     excelFile = (data, fileName) => {
         const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(data);
@@ -274,7 +265,7 @@ export class BonusTableComponent implements OnChanges, OnInit {
                 this.multiUpdateStatusConfirmPopupConfiguration.messageWithInnerHtml = localizedString;
             }
         );
-    };
+    }
 
     setEmailCheckPopupConfiguration() {
         this.emailCheckPopupConfiguration.title = bonusReportPopupTitleOptions.updateTitle;
@@ -289,29 +280,29 @@ export class BonusTableComponent implements OnChanges, OnInit {
                 this.emailCheckPopupConfiguration.messageWithInnerHtml = localizedString;
             }
         );
-    };
+    }
 
     closeEmailCheckPopup() {
         this.isShowEmailCheckPopup = false;
-    };
+    }
 
     closeFailPopup() {
         this.isShowUpdateFailPopup = false;
-    };
+    }
 
     closeSuccessPopup() {
         this.isShowUpdateSuccessPopup = false;
-    };
+    }
 
     setPage(pageNo: number): void {
         this.currentPage = pageNo;
-    };
+    }
 
     setToItem = () => {
         if (this.toItem > this.totalItems) {
             this.toItem = this.totalItems;
         }
-    };
+    }
     resetSelectedItems = () => this.selectedItems = [];
     allChecked = (): boolean => this.selectedItems.length > 0 && this.selectedItems.length === this.currentPageData.length;
     isIndeterminate = (): boolean => this.selectedItems.length > 0 && !this.allChecked();

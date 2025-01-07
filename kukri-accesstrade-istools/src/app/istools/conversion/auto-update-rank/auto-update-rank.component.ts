@@ -8,7 +8,6 @@ import {
     CountryService,
     DateRangePickerService,
     LocalizationService,
-    maxOneYearPeriod,
     MomentService,
     MonthlyClosureService,
     PermissionService,
@@ -68,8 +67,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         protected dateRangePickerService: DateRangePickerService,
         protected formBuilder: FormBuilder,
         protected autoUpdateRankService: AutoUpdateRankService,
-        private dialog: MatDialog,
-        private cdr: ChangeDetectorRef,
+        private dialog: MatDialog
     ) {
         super(
             campaignService,
@@ -116,6 +114,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         const fromDate: string = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
         const toDate: string = this.momentService.getDateToday();
         this.conditions = new AutoUpdateConversionCondition(fromDate, toDate);
+        this.conditions = { ...this.conditions, page: 1, pageSize: 10 };
     }
 
     initForm() {
@@ -142,25 +141,26 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
             .map((item) => Number(item));
     }
 
-    pageChanged($event: any) {
-        if (this.page !== $event.currentPage) {
-            this.fromItem = ($event.currentPage - 1) * this.pageSize + 1;
-            this.toItem = this.fromItem + this.pageSize - 1;
-            this.toItem = this.toItem > this.totalItems ? this.totalItems : this.toItem;
-            this.page = $event.currentPage;
-            this.handleSearch();
+    pageChanged($event: number) {
+        if (this.page !== $event) {
+            this.page = $event;
+            this.handleSearch($event);
         }
     }
 
-    handleSearch() {
-        this.prepareConditions();
+    pageSizesChanged( $event: number ) {
+        this.page = 1;
+        this.pageSize = $event;
+        this.handleSearch();
+    }
+
+    handleSearch(page = 1) {
+        this.prepareConditions(page);
         this.isLoading = true;
         this.autoUpdateRankService.getRankSettings(this.conditions, this.findZoneId()).subscribe(
             (responseData: any) => {
                 this.currentPageData = responseData.content;
                 this.totalItems = responseData.totalCount;
-                this.toItem = this.fromItem + this.pageSize - 1;
-                this.toItem = this.toItem > this.totalItems ? this.totalItems : this.toItem;
                 this.isEmptyData = this.currentPageData.length === 0;
                 this.isLoading = false;
             },
@@ -174,17 +174,9 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         );
     }
 
-
-    prepareConditions(): void {
+    prepareConditions(page = 1): void {
         const status = this.searchForm.value.status === statuses.ACTIVE;
-        this.conditions = new AutoUpdateConversionCondition(
-            this.conditions.fromDate,
-            this.conditions.toDate,
-            this.page,
-            status,
-            this.searchForm.value.calculationType,
-            this.pageSize,
-        );
+        this.conditions = { ...this.conditions, status, calculationType: this.searchForm.value.calculationType, page, pageSize: this.pageSize };
         if (this.publisherIdsControl.value.length > 0) {
             const ids = this.publisherIdsControl.value.split('\n');
             this.conditions.publisherIds = ids.map(id => Number(id));
