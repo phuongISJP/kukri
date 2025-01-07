@@ -1,32 +1,31 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import {
     CreativeLinks,
+    creativeType,
     CustomCreative,
     ItemGroup
-} from '../../../../../../shared/models';
-import { creativeType } from '../../../../../../shared/constants';
+} from '../../../../../../shared';
 
 @Component( {
     selector: 'app-creative-tabs',
     templateUrl: './creative-tabs.component.html',
     styleUrls: ['./creative-tabs.component.css']
 } )
-export class CreativeTabsComponent {
-
+export class CreativeTabsComponent implements OnInit {
     creativeLinks: CreativeLinks;
     @Input( 'creative' )
     set setCreativeLinks( creativeLinks: CreativeLinks ) {
         this.creativeLinks = creativeLinks;
-        this.ngOnInit()
+        this.ngOnInit();
     }
-
+    @Input() isScrollable = true;
     @Input() campaignId: number;
-    @Input() isQuickLink: boolean = false;
-    @Input() isCustomCreativeAvailable: boolean = false;
+    @Input() isQuickLink = false;
+    @Input() isCustomCreativeAvailable = false;
 
     newCustomCreative: CustomCreative = new CustomCreative();
 
-    isLoading: boolean = false;
+    isLoading = false;
 
     ngOnInit() {
         if ( this.isCustomCreativeAvailable ) {
@@ -36,8 +35,7 @@ export class CreativeTabsComponent {
             } else if ( this.creativeLinks.creativeType == creativeType.text ) {
                 this.newCustomCreative.anchorText = this.creativeLinks.title;
             }
-        }
-        else {
+        } else {
             this.newCustomCreative.selectedOriginalCreative = new ItemGroup( this.creativeLinks.title, this.creativeLinks.landingUrl );
         }
         this.newCustomCreative.isQuickLink = this.isQuickLink;
