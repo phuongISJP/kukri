@@ -27,20 +27,14 @@
                         </tr>
                         </tbody>
                     </table>
-                    <div class="pagination-group">
-                        <div class="total-entries-text">Showing {{fromItem}} to {{toItem}} of {{totalItems}} entries
-                        </div>
-                        <div>
-                            <ng-pagination [totalItems]="mappingItems.length"
-                                           [maxSize]="currentPageSize"
-                                           (pageChanged)="pageChanged($event)"
-                                           first-text="{{'First' | translate}}"
-                                           last-text="{{'Last' | translate}}">
-                            </ng-pagination>
-                        </div>
-                    </div>
                 </div>
             </div>
+            <at-pagination *ngIf="mappingItems.length > 0"
+                           [allItemsCount]="totalItems"
+                           [maxSize]="10"
+                           (onPageChange)="pageChanged($event)"
+                           (onPageSizeChange)="pageSizesChanged($event)"
+                           [currentPageSize]="currentPageSize" [currentPage]="currentPage"></at-pagination>
         </div>
     </div>
 </section>

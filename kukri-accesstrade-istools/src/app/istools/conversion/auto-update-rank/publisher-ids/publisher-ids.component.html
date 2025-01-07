@@ -28,15 +28,16 @@
                 </tr>
             </table>
         </div>
-        <app-pagination-group
-                [currentPageData]="currentPageData"
-                [emptyDataMessage]="emptyDataMessage"
-                [fromItem]="conditions.fromItem"
-                [toItem]="conditions.toItem"
-                [totalItems]="totalItems"
-                [pageSize]="pageSize"
-                (pageChanged)="pageChanged($event)"
-        ></app-pagination-group>
+        <at-pagination *ngIf="currentPageData.length > 0"
+                       [allItemsCount]="totalItems"
+                       [maxSize]="10"
+                       [pageSizeOptions]="pageSizeOptions"
+                       (onPageChange)="pageChanged($event)"
+                       (onPageSizeChange)="pageSizesChanged($event)"
+                       [currentPageSize]="pageSize"
+                       [currentPage]="page"
+                       dropdownPosition="top"
+        ></at-pagination>
     </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>

@@ -16,3 +16,4 @@ export * from './pagination-group.module';
 export * from './number-validator.module';
 export * from './unique-value-validator.module';
 export * from './max-lines-validator.module';
+export * from './at-pagination.module';
