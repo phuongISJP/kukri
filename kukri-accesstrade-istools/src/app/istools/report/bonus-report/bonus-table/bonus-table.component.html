@@ -12,9 +12,6 @@
                 (click)="exportBonusReport('csv')">{{'CSV' | translate}}</button>
         <button mat-stroked-button class="download-btn-container"
                 (click)="exportBonusReport('xlsx')">{{'Excel' | translate}}</button>
-        <mat-select class="page-limit-select" [(value)]="currentPageSize" (selectionChange)="pageSizesChanged($event)">
-            <mat-option *ngFor="let pageSize of pageSizes" [value]="pageSize">{{pageSize}}</mat-option>
-        </mat-select>
     </div>
 </div>
 <alert *ngIf="messageForCannotUpdateStatus" [alertClassName]="'alert-danger'" [alertSwitch]="alertSwitch"
@@ -92,22 +89,17 @@
     </table>
 </div>
 <div class="pagination-group">
-    <div *ngIf="selectedStatusLabels.length>0 && currentPageData.length > 0" class="total-entries-text">
-        Showing {{fromItem}} to {{toItem}}
-        of {{totalItems}} entries
-    </div>
     <i *ngIf="selectedStatusLabels.length==0"
        class="mt15 total-entries-text">{{ 'All statuses are unchecked' | translate }}</i>
     <i *ngIf="currentPageData.length==0"
        class="mt15 total-entries-text">{{ 'No report data is available for these criteria at the moment.' | translate }}</i>
-    <div>
-        <ng-pagination [totalItems]="totalItems"
-                       [maxSize]="currentPageSize"
-                       (pageChanged)="pageChanged($event)"
-                       first-text="{{'First' | translate}}"
-                       last-text="{{'Last' | translate}}">
-        </ng-pagination>
-    </div>
+    <at-pagination
+                *ngIf="currentPageData.length > 0"
+                [allItemsCount]="totalItems"
+                [maxSize]="10"
+                (onPageChange)="pageChanged($event)"
+                (onPageSizeChange)="pageSizesChanged($event)"
+                [currentPageSize]="currentPageSize" [currentPage]="currentPage"></at-pagination>
 </div>
 <at-popup [popupConfiguration]="multiUpdateStatusConfirmPopupConfiguration"
           (confirmPopup)="confirmUpdateProcess($event)" [isVisible]="isShowUpdateConfirmPopup"></at-popup>

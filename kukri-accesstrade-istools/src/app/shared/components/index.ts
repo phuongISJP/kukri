@@ -8,4 +8,5 @@ export * from './quill-editor/quill-editor.component';
 export * from './single-upload-file/single-upload.component';
 export * from './toggle-switch-button/toggle-switch-button.component';
 export * from './pagination-group/pagination-group.component';
+export * from './at-pagination/at-pagination.component';
 

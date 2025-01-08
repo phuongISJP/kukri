@@ -87,25 +87,7 @@
         </div>
         <div class="row">
           <div class="form-group control-label">
-            <div class="col-md-1 col-sm-1">
-              <div class="report-controller-container">
-                <div class="page-size-controller">
-                  <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-                      <li  class="floating-sidebar dropdown">
-                          <button title="Change Page Size" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
-                              {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
-                          </button>
-                          <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
-                              <li>
-                                  <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
-                              </li>
-                          </ul>
-                      </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-7 col-sm-11">
+            <div class="col-md-8 col-sm-11">
               <button class="btn btn-success" type="button" (click)="showDownloadConfirmationPopup()" [disabled]="campaignIds.invalid">
                 {{"Download" | translate}}</button>
               <button class="btn btn-success btn-search" type="button" (click)="search()">{{"Search" | translate}}</button>
@@ -213,7 +195,6 @@
             </div>
           </div>
         </div>
-
         <div >
           <form role="form" class="form-horizontal" *ngIf="!isCampaignClosureTableLoading && campaignClosures.length > 0">
             <div class="row"
@@ -228,7 +209,6 @@
             </div>
           </form>
           <div class="panel-body table-responsive">
-            
             <table class="table campaign-closure-table">
               <thead *ngIf="campaignClosures.length > 0">
                 <tr class="top-border-grey" >
@@ -237,7 +217,7 @@
                     <div class="ui-checkbox ui-checkbox-success">
                       <label class="ui-checkbox-inline"> <input
                         type="checkbox" [checked]="isAllChecked"
-                        (change)="checkAll($event)"> <span></span>
+                        (change)="checkAll()"> <span></span>
                       </label>
                     </div>
                   </th>
@@ -302,17 +282,15 @@
                 </tr>
                 </ng-container>
               </tbody>
-              <tr *ngIf="campaignClosures.length > 0">
-                <td colspan="37"><ng-pagination
-                    [totalItems]="totalItems"
-                    [maxSize]="currentPageSize"
-                    (pageChanged)="pageChanged($event)"
-                    first-text="{{ firstText | translate }}"
-                    last-text="{{ lastText | translate }}">
-                  </ng-pagination></td>
-              </tr>
             </table>
           </div>
+        <at-pagination *ngIf="campaignClosures.length > 0"
+                       [allItemsCount]="totalItems"
+                       [maxSize]="10"
+                       (onPageChange)="pageChanged($event)"
+                       (onPageSizeChange)="pageSizesChanged($event)"
+                       [currentPageSize]="currentPageSize"
+                       [currentPage]="currentPage"></at-pagination>
           <form role="form" class="form-horizontal" *ngIf="!isCampaignClosureTableLoading && campaignClosures.length > 0">
             <div class="row"
               *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">

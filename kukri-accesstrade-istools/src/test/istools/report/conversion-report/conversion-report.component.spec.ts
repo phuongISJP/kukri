@@ -296,7 +296,7 @@ describe( 'ConversionReportComponent Test', () => {
 
     it( 'Method pageChanged SHOULD call set page WHEN called', () => {
         // given
-        const event = { currentPage: 10 };
+        const event = 10;
         underTest.conditions = new ConversionReportConditions( '', '' );
         spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'loadData' ).and.stub();

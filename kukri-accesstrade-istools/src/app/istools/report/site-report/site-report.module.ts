@@ -7,7 +7,8 @@ import {
     DateRangePickerModule,
     MultiSelectorModule,
     PipesModule,
-    MultilineNumberValidatorModule
+    MultilineNumberValidatorModule,
+    AtPaginationModule
 } from '../../../shared/modules';
 import { SiteReportComponent } from "./site-report.component";
 import { NgSelectModule } from "@ng-select/ng-select";
@@ -22,7 +23,8 @@ import { NgSelectModule } from "@ng-select/ng-select";
         MultiSelectorModule,
         PipesModule,
         MultilineNumberValidatorModule,
-        NgSelectModule
+        NgSelectModule,
+        AtPaginationModule
     ],
     declarations: [ SiteReportComponent ],
     exports: [ SiteReportComponent ]

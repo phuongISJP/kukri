@@ -54,6 +54,7 @@ export class BankAccountHistoryComponent implements OnInit {
     currentBankAccountHistoryDetails: BankAccountHistoryDetails;
     subscription: Subscription;
     hasPermission = false;
+    currentPage  = 1;
 
     ngOnInit() {
         this.initDateRangePicker();
@@ -144,7 +145,7 @@ export class BankAccountHistoryComponent implements OnInit {
         this.conditions = new BankAccountHistoryConditions( fromDate, toDate );
     }
 
-    private splitArrayIntoPages() {
+    splitArrayIntoPages() {
         this.itemGroups = [];
         if ( this.bankAccountHistories && this.bankAccountHistories.length > 0 ) {
             this.bankAccountHistories.forEach( ( item, index ) => {
@@ -156,8 +157,6 @@ export class BankAccountHistoryComponent implements OnInit {
             } );
             this.currentPageData = this.itemGroups[0];
             this.totalPages = this.itemGroups.length;
-            this.fromItem = 1;
-            this.toItem = this.pageSize;
         }
     }
 
@@ -170,12 +169,17 @@ export class BankAccountHistoryComponent implements OnInit {
         } );
     }
 
-    pageChanged( $event: any ) {
-        this.currentPageData = this.itemGroups[$event.currentPage - 1];
-        this.fromItem = ( $event.currentPage - 1 ) * this.pageSize + 1;
-        this.toItem = $event.currentPage * this.pageSize;
-        if ( this.toItem > this.totalItems ) {
-            this.toItem = this.totalItems;
-        }
+    pageChanged( event: any ) {
+        this.currentPageData = this.itemGroups[event - 1];
+    }
+
+    setTablePageSize( size: number ): void {
+        this.pageSize = size;
+        this.splitArrayIntoPages();
+        this.setPage( 1 );
+    }
+
+    setPage( pageNo: number ): void {
+        this.currentPage = pageNo;
     }
 }

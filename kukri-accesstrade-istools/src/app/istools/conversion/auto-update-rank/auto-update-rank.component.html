@@ -75,24 +75,6 @@
             <button *ngIf="hasCalculatePermission" class="btn btn-success mr10" type="button" (click)="calculation()">
                 {{"Calculate" | translate}}
             </button>
-            <div class="page-size-controller" *ngIf="currentPageData && currentPageData.length > 0">
-                <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-                    <li class="floating-sidebar dropdown">
-                        <button title="Change Page Size" data-toggle="dropdown" aria-haspopup="true"
-                                aria-expanded="true" class="btn dropdown-toggle">
-                            {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true"
-                                                               aria-expanded="true"> {{pageSize}} <i
-                                class="fa fa-caret-down" aria-hidden="true"></i></span>
-                        </button>
-                        <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang">
-                            <li>
-                                <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable"
-                                   (click)="setTablePageSize(size)">{{size}}</a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
         </div>
         <div *ngIf="!hasPermission">
             <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"
@@ -166,14 +148,14 @@
                         </tbody>
                     </table>
                 </div>
-                <app-pagination-group
-                        [currentPageData]="currentPageData"
-                        [fromItem]="fromItem"
-                        [toItem]="toItem"
-                        [totalItems]="totalItems"
-                        [pageSize]="pageSize"
-                        (pageChanged)="pageChanged($event)"
-                ></app-pagination-group>
+                <at-pagination *ngIf="currentPageData.length > 0"
+                               [allItemsCount]="totalItems"
+                               [maxSize]="10"
+                               (onPageChange)="pageChanged($event)"
+                               (onPageSizeChange)="pageSizesChanged($event)"
+                               [currentPageSize]="pageSize"
+                               [currentPage]="page"
+                ></at-pagination>
             </div>
         </div>
     </div>
