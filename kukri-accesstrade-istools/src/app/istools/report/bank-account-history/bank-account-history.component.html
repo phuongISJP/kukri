@@ -22,7 +22,8 @@
                     <i class="fa fa-calendar"></i>
                 </div>
             </div>
-            <div class="table-responsive w100">
+            <div *ngIf="!isLoading && currentPageData.length == 0" class="panel-body">{{"No data is available for these criteria at the moment." | translate}}</div>
+            <div class="table-responsive w100" *ngIf="currentPageData.length > 0">
                 <table class="table table-hover table-single-line">
                     <thead class="">
                     <tr>
@@ -50,14 +51,14 @@
                     </tbody>
                 </table>
             </div>
-            <app-pagination-group *ngIf="totalPages > 1"
-                    [currentPageData]="currentPageData"
-                    [fromItem]="fromItem"
-                    [toItem]="toItem"
-                    [totalItems]="totalItems"
-                    [pageSize]="pageSize"
-                    (pageChanged)="pageChanged($event)"
-            ></app-pagination-group>
+            <at-pagination *ngIf="currentPageData.length > 0"
+                    [allItemsCount]="totalItems"
+                    [currentPage]="currentPage"
+                    [currentPageSize]="pageSize"
+                    [maxSize]="10"
+                    (onPageChange)="pageChanged($event)"
+                    (onPageSizeChange)="setTablePageSize($event)"
+            ></at-pagination>
         </div>
         <div class="panel-body" *ngIf="!hasPermission && !isLoading">
             <hr>

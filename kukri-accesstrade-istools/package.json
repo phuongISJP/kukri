@@ -38,6 +38,7 @@
     "@ngx-translate/http-loader": "4.0.0",
     "ngx-loading": "^8.0.0",
     "@ng-select/ng-select": "^3.7.3",
+    "@ng-bootstrap/ng-bootstrap": "^5.3.0",
     "@types/crypto-js": "3.1.33",
     "@types/moment-timezone": "0.5.8",
     "@types/quill": "0.0.31",

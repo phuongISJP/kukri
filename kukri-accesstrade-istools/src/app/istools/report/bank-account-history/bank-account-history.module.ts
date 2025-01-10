@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { BankAccountHistoryComponent } from './bank-account-history.component';
 import { TranslateModule } from '@ngx-translate/core';
 import {
+    AtPaginationModule,
     DateRangePickerModule,
     LoaderModule,
     PaginationGroupModule,
@@ -28,6 +29,7 @@ import { NgxLoadingModule } from 'ngx-loading';
         MatDialogModule,
         NgxLoadingModule,
         PipesModule,
+        AtPaginationModule,
     ],
     exports: [BankAccountHistoryComponent],
     providers: [BankAccountService],

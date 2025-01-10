@@ -464,9 +464,9 @@ describe( "BonusReportComponent Test", () => {
         expect( underTest.showFilterStatuses ).toHaveBeenCalled();
         expect( underTest.selectedStatusLabels ).toEqual( ["APPROVED", "PENDING"] );
         expect( underTest.bonusProps.selectedStatusLabels ).toEqual( ["APPROVED", "PENDING"] );
-        expect( underTest.isFixedBonus ).toBeFalsy()
+        expect( underTest.isFixedBonus ).toBeFalsy();
         expect( underTest.isConversionBonus ).toBeTruthy();
-        expect( underTest.isAllBonusType ).toBeFalsy()
+        expect( underTest.isAllBonusType ).toBeFalsy();
     } );
 
     it( "Method getFixedBonusReport SHOULD return correct data WHEN called successfully", () => {
@@ -488,12 +488,14 @@ describe( "BonusReportComponent Test", () => {
         underTest.fixedBonusTotalCount = bonusReportResponse.totalCount;
         spyOn( mockReportService, "getBonusReport" ).and.returnValue( of( bonusReportResponse ) );
         spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
+        spyOn(underTest, 'setConditionsForBonusType').and.returnValue(underTest.fixedBonusConditions);
 
         // when
         underTest.getFixedBonusReport( conditions );
 
         // then
-        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( underTest.setConditionsForBonusType).toHaveBeenCalledWith(conditions);
+        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( underTest.fixedBonusConditions, zoneId );
         expect( underTest.fixedBonusItems ).toEqual( bonusReportResponse.reports );
         expect( underTest.fixedBonusTotalCount ).toEqual( bonusReportResponse.totalCount );
         expect( underTest.isLoading ).toBeFalsy();
@@ -513,12 +515,14 @@ describe( "BonusReportComponent Test", () => {
         spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
         spyOn( mockReportService, "getBonusReport" ).and.returnValue(throwError( response ));
         spyOn(mockSharedFunctions, 'processError').and.returnValue(of(response, 3, ['response-fail']));
+        spyOn(underTest, 'setConditionsForBonusType').and.returnValue(underTest.fixedBonusConditions);
 
         // when
         underTest.getFixedBonusReport( conditions );
 
         // then
-        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( underTest.setConditionsForBonusType).toHaveBeenCalledWith(conditions);
+        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( underTest.fixedBonusConditions, zoneId );
         expect( mockSharedFunctions.processError).toHaveBeenCalledWith(response, 3, ['response-fail']);
         expect( underTest.isLoading ).toBeFalsy();
     } );
@@ -542,12 +546,14 @@ describe( "BonusReportComponent Test", () => {
         underTest.conversionBonusTotalCount = bonusReportResponse.totalCount;
         spyOn( mockReportService, "getBonusReport" ).and.returnValue( of( bonusReportResponse ) );
         spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
+        spyOn(underTest, 'setConditionsForBonusType').and.returnValue(underTest.conversionBonusConditions);
 
         // when
         underTest.getConversionBonusReport( conditions );
 
         // then
-        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( underTest.setConditionsForBonusType ).toHaveBeenCalledWith(conditions);
+        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( underTest.conversionBonusConditions, zoneId );
         expect( underTest.conversionBonusItems ).toEqual( bonusReportResponse.reports );
         expect( underTest.conversionBonusTotalCount ).toEqual( bonusReportResponse.totalCount );
         expect( underTest.isLoading ).toBeFalsy();
@@ -568,12 +574,14 @@ describe( "BonusReportComponent Test", () => {
         spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
         spyOn( mockReportService, "getBonusReport" ).and.returnValue(throwError( response ));
         spyOn(mockSharedFunctions, 'processError').and.returnValue(of(response, 3, ['response-fail']));
+        spyOn(underTest, 'setConditionsForBonusType').and.returnValue(underTest.conversionBonusConditions);
 
         // when
         underTest.getConversionBonusReport( conditions );
 
         // then
-        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( underTest.setConditionsForBonusType ).toHaveBeenCalledWith(conditions);
+        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( underTest.conversionBonusConditions, zoneId );
         expect( mockSharedFunctions.processError).toHaveBeenCalledWith(response, 3, ['response-fail']);
         expect( underTest.isLoading ).toBeFalsy();
     } );

@@ -1,24 +1,28 @@
-import { Component } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
-import * as XLSX from "xlsx";
-import { BonusMappingDetails, bonusTableColumnNames, emptyCell, ReportService } from "../../../../shared";
-import { MatSelectChange } from "@angular/material";
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import * as XLSX from 'xlsx';
+import {
+    BonusMappingDetails,
+    bonusTableColumnNames,
+    emptyCell,
+    ReportService
+} from '../../../../shared';
 
 @Component( {
-    selector: "bonus-mapping",
-    templateUrl: "./bonus-mapping.component.html",
-    styleUrls: ["../bonus-report.component.scss"]
+    selector: 'bonus-mapping',
+    templateUrl: './bonus-mapping.component.html',
+    styleUrls: ['../bonus-report.component.scss']
 } )
-export class BonusMappingComponent {
+export class BonusMappingComponent implements OnInit {
     mappingId: string;
-    currentPageSize: number = 10;
-    currentPage: number = 1;
-    currentPageData: BonusMappingDetails[];
-    fromItem: number = 1;
-    toItem: number = 10;
-    totalItems: number;
+    currentPageSize = 10;
+    currentPage = 1;
+    currentPageData: BonusMappingDetails[] = [];
     mappingItems: BonusMappingDetails[] = [];
-    isLoading: boolean = false;
+    itemGroups: BonusMappingDetails[][] = [];
+    totalItems = 0;
+    totalPages = 0;
+    isLoading = false;
 
     constructor(
         protected reportService: ReportService,
@@ -31,7 +35,8 @@ export class BonusMappingComponent {
         this.isLoading = true;
         this.reportService.getBonusMappingDetails( this.mappingId ).subscribe( ( result: BonusMappingDetails[] ) => {
             this.mappingItems = result;
-            this.setCurrentPageData( this.mappingItems );
+            this.totalItems = this.mappingItems.length;
+            this.splitArrayIntoPages();
             this.isLoading = false;
         }, error => {
             this.isLoading = false;
@@ -40,45 +45,36 @@ export class BonusMappingComponent {
 
     setPage( pageNo: number ): void {
         this.currentPage = pageNo;
-        this.setCurrentPageData( this.mappingItems );
-    };
+    }
 
-    setCurrentPageData( mappingItems: BonusMappingDetails[] ): void {
-        let endPoint: number = this.currentPage * this.currentPageSize;
-        if ( mappingItems && mappingItems.length > 0 ) {
-            this.totalItems = mappingItems.length;
-            this.currentPageData = mappingItems.slice( endPoint - this.currentPageSize, endPoint );
-            this.fromItem = this.currentPage * this.currentPageSize - this.currentPageSize + 1;
-            this.toItem = this.fromItem + this.currentPageSize - 1;
-            if ( this.toItem > this.mappingItems.length ) {
-                this.toItem = this.mappingItems.length;
-            }
-        } else {
-            this.currentPageData = [];
+    splitArrayIntoPages() {
+        this.itemGroups = [];
+        if ( this.mappingItems && this.mappingItems.length > 0 ) {
+            this.mappingItems.forEach( ( item, index ) => {
+                const pageIndex = Math.floor( index / this.currentPageSize );
+                if ( !this.itemGroups[pageIndex] ) {
+                    this.itemGroups[pageIndex] = [];
+                }
+                this.itemGroups[pageIndex].push( item );
+            } );
+            this.currentPageData = this.itemGroups[0];
+            this.totalPages = this.itemGroups.length;
         }
-    };
+    }
 
     pageChanged( event: any ): void {
-        event.itemsPerPage = this.currentPageSize;
-        this.setPage( event.currentPage );
-        this.fromItem = (event.currentPage - 1) * event.itemsPerPage + 1;
-        this.toItem = this.fromItem + event.itemsPerPage - 1;
-        if ( this.toItem > this.mappingItems.length ) {
-            this.toItem = this.mappingItems.length;
-        }
-    };
+        this.setPage( event );
+        this.currentPageData = this.itemGroups[event - 1];
+    }
 
-    pageSizesChanged( event: MatSelectChange ) {
-        this.currentPageSize = event.value;
+    pageSizesChanged( event: any ) {
+        this.currentPageSize = event;
         this.setPage( 1 );
-        this.fromItem = 1;
-        this.toItem = this.fromItem + event.value - 1;
-        if ( this.toItem > this.mappingItems.length ) {
-            this.toItem = this.mappingItems.length;
-        }
-    };
+        this.splitArrayIntoPages();
+    }
+
     downloadMapping() {
-        const fileName = `Bonus_Mapping_${ this.mappingId }`;
+        const fileName = `Bonus_Mapping_${this.mappingId}`;
         const data = this.getDataForExport();
         this.excelFile( data, fileName );
     }
@@ -91,12 +87,12 @@ export class BonusMappingComponent {
                 [bonusTableColumnNames.bonusId]: exportHeader.bonusId || emptyCell,
             };
         } );
-    };
+    }
 
     excelFile = ( data, fileName ) => {
         const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet( data );
         const wb: XLSX.WorkBook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet( wb, ws, `bonus_mapping_${ this.mappingId }` );
-        XLSX.writeFile( wb, fileName + ".xlsx" );
-    };
+        XLSX.writeFile( wb, fileName + '.xlsx' );
+    }
 }
