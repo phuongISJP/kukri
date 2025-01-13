@@ -80,13 +80,17 @@ export class UpdateBonusSettingRequest {
     }
 }
 
-export interface Settings {
-    greaterThanEqual: number;
-    lessThan: number;
-    publisherBonus: number;
-    atBonus: number;
-    merchantAgentBonus: number;
-    publisherAgentBonus: number;
+export class Settings {
+    constructor(
+        public bonusSettingDetailsId = 0,
+        public greaterThanEqual: number,
+        public lessThan: number,
+        public publisherBonus: number,
+        public atBonus: number,
+        public merchantAgentBonus: number,
+        public publisherAgentBonus: number
+    ) {
+    }
 }
 
 export class BonusStatus {

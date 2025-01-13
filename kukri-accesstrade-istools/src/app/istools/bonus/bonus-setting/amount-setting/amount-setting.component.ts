@@ -90,6 +90,7 @@ export class AmountSettingComponent implements OnInit {
 
     initControl() {
         return new FormGroup( {
+            [bonusSettingFormControlName.bonusSettingDetailsId]: new FormControl( 0),
             [bonusSettingFormControlName.greaterThanEqual]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
             [bonusSettingFormControlName.lessThan]: new FormControl( null, [Validators.pattern( numberRegex )] ),
             [bonusSettingFormControlName.publisherBonus]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
@@ -132,7 +133,7 @@ export class AmountSettingComponent implements OnInit {
             const nextControl = this.initControl();
             if ( this.amountLevels.length > 0 ) {
                 currentControl.markAsPristine();
-                this.tempValues.push( currentControl.value );
+                this.tempValues.push( { ...currentControl.value, bonusSettingDetailsId: 0 } );
             }
             this.settingConfig.emit( this.tempValues );
             this.amountLevels.push( nextControl );
@@ -172,8 +173,14 @@ export class AmountSettingComponent implements OnInit {
         const formGroup = this.amountLevels.at( index );
         const isValid = formGroup.valid;
         if ( isValid ) {
-            this.tempValues[index] = this.amountLevels.controls[index].value;
-            this.settingConfig.emit( this.tempValues );
+            const currentValue = this.amountLevels.controls[index].value;
+            const currentBonusSettingDetailsId = (this.bonusSettingDetails
+                && this.bonusSettingDetails.settings[index].bonusSettingDetailsId) || 0;
+            this.tempValues[index] = {
+                ...currentValue,
+                bonusSettingDetailsId: currentBonusSettingDetailsId,
+            };
+            this.settingConfig.emit(this.tempValues);
             formGroup.markAsPristine();
         } else {
             return;
