@@ -1,22 +1,9 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { SecondQuestionComponent,
-    CorporateAccount,
-    IndividualAccount,
-    PublisherAccountService,
-    SiteService,
-    Site } from '../../../../app';
+import { inject, TestBed } from '@angular/core/testing';
+import { SecondQuestionComponent, Site, SiteService } from '../../../../app';
 import { Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
-
-class MockPublisherAccountService {
-    updateIndividual(formData: FormData): Observable<boolean> {
-        return of( true );
-    }
-
-    updateCorporate(formData: FormData): Observable<boolean> {
-        return of( true );
-    }
-}
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../../app/store/app.state';
 
 class MockRouter {
     navigate(): void { }
@@ -24,11 +11,17 @@ class MockRouter {
 
 class MockSiteService { }
 
+class MockStore {
+    select() {
+        return of( null );
+    }
+}
+
 describe( 'SecondQuestionComponent Test', () => {
     let underTest: SecondQuestionComponent;
-    const mockPublisherAccountService = new MockPublisherAccountService();
     let mockRouter = new MockRouter();
     const mockSiteService = new MockSiteService();
+    const mockStore = new MockStore();
     const nextPage = '/dashboard/quick-questions/second-question';
 
     beforeEach(() => {
@@ -38,16 +31,16 @@ describe( 'SecondQuestionComponent Test', () => {
 
         TestBed.configureTestingModule( {
             providers: [
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: Router, useValue: mockRouter },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: Store, useValue: mockStore },
             ]
         } );
     } );
 
-    beforeEach( inject( [PublisherAccountService, Router, SiteService],
-        ( publisherAccountService: PublisherAccountService, router: Router, siteService: SiteService ) => {
-            underTest = new SecondQuestionComponent( publisherAccountService, router, siteService );
+    beforeEach( inject( [Router, SiteService, Store],
+        ( router: Router, siteService: SiteService, store: Store<AppState>) => {
+            underTest = new SecondQuestionComponent(  router, siteService, store );
         } ) );
 
     it( 'Method ngOnInit SHOULD call getSiteDetails WHEN called', () => {

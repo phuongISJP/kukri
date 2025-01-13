@@ -1,7 +1,14 @@
 import { UnescapePipe } from './../../../../shared/pipes/common/unescape.pipe';
 import { LocalizationService } from './../../../../shared/services/common/localization.service';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { CampaignService, FileService, GoogleChartsService, SiteService, VoucherService } from 'src/app/shared';
+import {
+    CampaignService,
+    FileService,
+    GoogleChartsService,
+    PagesService,
+    SiteService,
+    VoucherService
+} from 'src/app/shared';
 import { Promo, PromoCategory, promoCSVColumnNames, VoucherConditions, VoucherType, promoCSVFields } from './../../../../shared/models/voucher/voucher.model';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { Item, ItemGroup, localStorageName } from 'src/app';
@@ -53,13 +60,16 @@ export class VouchersComponent implements OnInit {
     showLoadingBtn: boolean;
 
     constructor( private campaignService: CampaignService,
-        private siteService: SiteService,
-        private voucherService: VoucherService,
-        private ngNavigatorShareService: NgNavigatorShareService,
-        private fileService: FileService,
-        private localizationService: LocalizationService,
-        private googleChartsService: GoogleChartsService
-    ) { }
+                 private siteService: SiteService,
+                 private voucherService: VoucherService,
+                 private ngNavigatorShareService: NgNavigatorShareService,
+                 private fileService: FileService,
+                 private localizationService: LocalizationService,
+                 private googleChartsService: GoogleChartsService,
+                 private pagesService: PagesService
+    ) {
+        this.pagesService.pageTitle.next( 'Vouchers' );
+    }
 
     ngOnInit() {
         this.isLoading = true;

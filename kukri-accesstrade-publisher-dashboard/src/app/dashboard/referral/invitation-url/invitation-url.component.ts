@@ -1,15 +1,11 @@
-import {
-    Component,
-    ComponentFactoryResolver, OnDestroy, OnInit,
-    ViewChild,
-    ViewContainerRef
-} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { Router } from '@angular/router';
 import {
     Campaign,
     CampaignService,
     campaignStatus,
     CampaignTabService,
+    PagesService,
     ReferralService,
     SelectedCampaign,
     SiteService
@@ -36,9 +32,10 @@ export class InvitationUrlComponent implements OnInit, OnDestroy {
                  private campaignService: CampaignService,
                  private campaignTabService: CampaignTabService,
                  private siteService: SiteService,
-                 private componentFactoryResolver: ComponentFactoryResolver,
                  private router: Router,
+                 private pageService: PagesService
     ) {
+        this.pageService.pageTitle.next( 'Invitation URL' );
     }
 
     initSubScription() {

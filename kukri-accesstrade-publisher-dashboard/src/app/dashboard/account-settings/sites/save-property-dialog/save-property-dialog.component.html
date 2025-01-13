@@ -1,0 +1,105 @@
+<div  class="header-text">{{ editMode ?  "Details" : "New Property" | translate }}</div>
+<form [formGroup]="propertyForm" (keydown.enter)="$event.preventDefault()" (ngSubmit)="save()">
+    <mat-dialog-content class="property-dialog-content scrollbar-style">
+        <div *ngIf="isFailed"
+             class="alert alert-danger">{{ editMode ? FAILED_UPDATE_MESSAGE : FAILED_CREATE_MESSAGE | translate }} {{ "Please try again." | translate }}
+        </div>
+        <div class="item-row">
+            <div class="form-group col-md-6 col-xs-12">
+                <label class="item-label">{{ "Site Name" | translate }}</label>
+                <div class="item-value">
+                    <input type="text" class="form-control" formControlName="name">
+                    <p *ngIf="propertyForm.controls['name'].errors?.required && propertyForm.controls['name'].dirty"
+                       class="text-danger text-right xmedium">{{ "Required" | translate }}</p>
+                </div>
+            </div>
+            <div class="form-group col-md-6 col-xs-12">
+                <label class="item-label">{{ "Site URL" | translate }}</label>
+                <div class="item-value">
+                    <div class="input-url-group">
+                        <input type="url" class="form-control" formControlName="url"
+                               (keyup)="onSiteUrlChanged()" (change)="onSiteUrlChanged()">
+                        <span *ngIf="isCheckingUrl" class="material-symbols-outlined rotate-infinity loading-rotate">progress_activity</span>
+                    </div>
+                    <p *ngIf="propertyForm.controls['url'].errors?.required && propertyForm.controls['url'].dirty"
+                       class="text-danger text-right xmedium">{{ "Required" | translate }}</p>
+                    <p *ngIf="propertyForm.controls['url'].errors?.pattern && propertyForm.controls['url'].dirty"
+                       class="text-danger text-right xmedium">{{ "URL is not correct" | translate }}</p>
+                    <p *ngIf="isFailedAccessUrl"
+                       class="text-danger text-right xmedium">{{ "URL is not accessible." | translate }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="item-row">
+            <div class="form-group col-md-6 col-xs-12">
+                <label class="item-label">{{ "Type" | translate }}</label>
+                <div class="item-value">
+                    <single-selector
+                                     [hasChildren]="hasSiteTypeChildren"
+                                     [selectedItem]="selectedType"
+                                     [itemGroups]="siteTypeGroups"
+                                     (onItemChanged)="onTypeChanged($event)"></single-selector>
+                    <p *ngIf="selectedType.value === 0 && propertyForm.controls['type'].dirty"
+                            class="text-danger text-right xmedium">{{ "Required" | translate }}</p>
+                </div>
+            </div>
+            <div class="form-group col-md-6 col-xs-12">
+                <label class="item-label">{{ "Traffic" | translate | titlecase }}</label>
+                <div class="item-value">
+                    <single-selector
+                                    [hasChildren]="hasTrafficChildren"
+                                     [selectedItem]="selectedTraffic"
+                                     [itemGroups]="trafficGroups"
+                                     (onItemChanged)="onTrafficChanged($event)"></single-selector>
+                    <p  *ngIf="selectedTraffic.value === 0 && propertyForm.controls['traffic'].dirty"
+                            class="text-danger text-right xmedium">{{ "Required" | translate }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="item-row">
+            <div class="form-group col-md-6 col-xs-12">
+                <label class=" item-label">{{ "Lead Generation" | translate }}</label>
+                <div class="item-value">
+                    <single-selector
+                                     [hasChildren]="hasLeadGenerationChildren"
+                                     [selectedItem]="selectedLeadGeneration"
+                                     [itemGroups]="leadGenerationGroups"
+                                     (onItemChanged)="onLeadGenerationChanged($event)"></single-selector>
+                    <p *ngIf="selectedLeadGeneration.value === 0 && propertyForm.controls['leadGeneration'].dirty"
+                       class="text-danger text-right xmedium">{{ "Required" | translate }}</p>
+                </div>
+            </div>
+            <div class="form-group col-md-6 col-xs-12">
+                <label class="item-label">{{ "Category" | translate }}</label>
+                <div class="item-value">
+                    <multi-selector
+                                    [hasChildren]="hasCategoryChildren"
+                                    [selectedItemGroup]="selectedCategories.slice()"
+                                    [itemGroups]="categoryGroups"
+                                    [maxItemNumber]="siteCategoryLimit"
+                                    (onItemChanged)="onCategoryChanged($event)"></multi-selector>
+                    <p  *ngIf="propertyForm.controls['categories'].errors?.required && propertyForm.controls['categories'].dirty"
+                            class="text-danger text-right xmedium">{{ "Required" | translate }}
+                        ({{ "up to" | translate }} {{ siteCategoryLimit }} {{ "categories" | translate }}
+                        )</p>
+                </div>
+            </div>
+        </div>
+        <div class="item-row">
+            <div class="form-group w100">
+                <label class="item-label">{{ "Description" | translate }}</label>
+                <textarea rows="8" class="form-control" formControlName="description"></textarea>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <div class="action-buttons w100">
+        <button type="button" class="btn btn-default w50-xs"
+                (click)="closeDialog()">{{ "Cancel" | translate }}
+        </button>
+        <button class="btn btn-primary w50-xs"
+                [disabled]="propertyForm.invalid || isFailedAccessUrl || isCheckingUrl"
+                type="submit">{{ editMode ? 'Update' : 'Create' | translate }}
+        </button>
+    </div>
+</form>
+<loader [isLoaderVisible]="isLoading"></loader>

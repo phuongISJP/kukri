@@ -5,7 +5,8 @@ import {
     ApplyCampaignRequest,
     BrandBidding,
     Campaign,
-    CampaignCount, CountCampaignSummariesRequest,
+    CampaignCount,
+    CountCampaignSummariesRequest,
     FindCampaignListRequest,
     ItemGroup,
     PopupConfiguration,
@@ -142,8 +143,9 @@ export class CampaignService {
     createListCampaignParameter( conditions: FindCampaignListRequest, targetSeparator: string ): string {
         const {
             keyword, selectedCategories,
-            selectedCampaignTypes, selectedCampaignApplications,
-            selectedCountries, startIndex, size
+                                 selectedCampaignTypes, selectedCampaignApplications,
+                                 selectedCountries,
+                                 startIndex, size
         } = conditions;
         const parameters: string[] = [];
 

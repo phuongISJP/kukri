@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { env } from '../../../environments/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { FAQ, FaqDetails  } from '../../shared/models';
-import { CountryService , LocalizationService} from '../../shared/services';
+import { CountryService, LocalizationService, PagesService } from '../../shared/services';
 import { countryCodes, faqAnswer, faqNewbie, faqQuestion } from 'src/app/shared';
 
 @Component( {
-    templateUrl: 'faq.component.html'
+    templateUrl: 'faq.component.html',
+    styleUrls: ['./faq.component.scss']
 })
 
 export class FaqComponent {
@@ -16,7 +17,13 @@ export class FaqComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private translateService: TranslateService, private countryService: CountryService, private localizationService: LocalizationService ) {
+    constructor(
+        private translateService: TranslateService,
+        private countryService: CountryService,
+        private localizationService: LocalizationService,
+        private pagesService: PagesService
+    ) {
+        this.pagesService.pageTitle.next( 'FAQ' );
     }
 
     ngOnInit() {
@@ -32,7 +39,7 @@ export class FaqComponent {
                 this.isLoading = false;
                 this.isFailed = true;
             }
-        )
+        );
     }
 
     updateFAQTemplateKeysOnLanguageChange() {

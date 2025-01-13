@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChange } from '@angular/core';
 import { Campaign } from '../../../../../shared';
 
 @Component( {
@@ -6,29 +6,28 @@ import { Campaign } from '../../../../../shared';
     templateUrl: './similar-category-campaigns.component.html',
     styleUrls: ['./similar-category-campaigns.component.scss']
 } )
-export class SimilarCategoryCampaignsComponent implements OnInit {
+export class SimilarCategoryCampaignsComponent implements OnInit, OnChanges {
 
     @Input() similarCategory: string;
     @Input() similarCategoryCampaigns: Campaign[];
-    @Input() similarCategoryValue: number;
-
-    isLoading: boolean = false;
+    @Input() similarCategoryValue: string;
+    @Input() maxItems = 5;
 
     isShowsimilarCategoryCampaigns: boolean;
     isShowSeeAll: boolean;
     noImagePath = 'assets/images/no-image.png';
-
-    constructor() {
-    }
+    currencyCode = '';
 
     ngOnInit() {
-        if ( this.similarCategory && this.similarCategoryCampaigns && this.similarCategoryCampaigns.length > 0 ) {
-            this.isLoading = true;
-            this.isShowsimilarCategoryCampaigns = true;
-            if ( this.similarCategoryCampaigns.length >= 5 ) {
+
+    }
+
+    ngOnChanges( changes: { [propKey: string]: SimpleChange } ) {
+        if ( changes.similarCategoryCampaigns && changes.similarCategoryCampaigns.currentValue ) {
+            this.similarCategoryCampaigns = changes.similarCategoryCampaigns.currentValue;
+            if ( this.similarCategoryCampaigns.length > this.maxItems ) {
                 this.isShowSeeAll = true;
             }
-            this.isLoading = false;
         }
     }
 }

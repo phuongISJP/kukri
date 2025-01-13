@@ -2,6 +2,7 @@ import { Component, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import {
+    campaignDetailsPath,
     CampaignListPayload,
     CampaignService,
     campaignTabDescription,
@@ -23,6 +24,7 @@ import { loadListPausedCampaigns } from '../../../../../store/actions/campaigns.
 export class PausedCampaignsComponent extends BaseCampaignsListingComponent implements OnDestroy {
 
     campaignType = 'pausedCampaignCount';
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

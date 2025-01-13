@@ -1,6 +1,9 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
+
 import { Observable } from 'rxjs';
+import createSpyObj = jasmine.createSpyObj;
+
 import { CreativeDetailsComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/creative-details/creative-details.component';
 import { Banner, BannerGroup, CreativeLinks, TextLink, QuickLink, ShowCreative } from 'src/app/shared/models';
 import {FileService, CreativeService} from 'src/app/shared/services';
@@ -30,8 +33,11 @@ describe( 'CreativeDetailsComponent Test', () => {
     const creativeName = 'name';
     const creativeUrl = 'url';
     const creativeType = 1;
+    const creativeWidth = 100;
+    const creativeHeight = 100;
     const mockFileService = new MockFileService();
     const mockCreativeService = new MockCreativeService();
+    const sliderSpy = createSpyObj('NgImageSliderComponent', ['prev', 'next']);
 
     beforeEach( () => {
         TestBed.configureTestingModule({
@@ -49,12 +55,12 @@ describe( 'CreativeDetailsComponent Test', () => {
         } )
     );
 
-    it('Method ngOnInit SHOULD set correct data WHEN showcreative is undefined', () => {
+    it('Method buildCreativeDetailsData SHOULD set correct data WHEN showcreative is undefined', () => {
         // given
         mockActivatedRoute.params = Observable.of( { 'campaignStatus': campaignStatus, 'creativeType': creativeType } );
 
         // when
-        underTest.ngOnInit();
+        underTest.buildCreativeDetailsData();
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
@@ -63,7 +69,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.creative ).toBe( undefined );
     } );
 
-    it('Method ngOnInit SHOULD set correct data WHEN campaignId and campaignStatus are existing and creativeType is image', () => {
+    it('Method buildCreativeDetailsData SHOULD set correct data WHEN campaignId and campaignStatus are existing and creativeType is image', () => {
         // given
         underTest.creativeLinks = new CreativeLinks();
         var creativeGroup: BannerGroup = new BannerGroup();
@@ -77,7 +83,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         underTest.showCreative = createShowCreative( campaignId, campaignStatus, creativeType, creativeGroup );
 
         // when
-        underTest.ngOnInit();
+        underTest.buildCreativeDetailsData();
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
@@ -91,7 +97,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.creativeLinks.creativeType ).toEqual( creativeType );
     } );
 
-    it('Method ngOnInit SHOULD set correct data WHEN campaignId and campaignStatus are existing and creativeType is quickLink', () => {
+    it('Method buildCreativeDetailsData SHOULD set correct data WHEN campaignId and campaignStatus are existing and creativeType is quickLink', () => {
         // given
         underTest.creativeLinks = new CreativeLinks();
         var quickLink: QuickLink = new QuickLink();
@@ -101,7 +107,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         underTest.showCreative = createShowCreative( campaignId, campaignStatus, quickLinkType, quickLink );
 
         // when
-        underTest.ngOnInit();
+        underTest.buildCreativeDetailsData();
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
@@ -111,7 +117,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.creativeLinks.creativeType ).toEqual( quickLinkType );
     } );
 
-    it('Method ngOnInit SHOULD set correct data WHEN campaignId and campaignStatus are existing and creativeType is text', () => {
+    it('Method buildCreativeDetailsData SHOULD set correct data WHEN campaignId and campaignStatus are existing and creativeType is text', () => {
         // given
         underTest.creativeLinks = new CreativeLinks();
         var textLink: TextLink = new TextLink();
@@ -122,7 +128,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         underTest.showCreative = createShowCreative( campaignId, campaignStatus, textType, textLink );
 
         // when
-        underTest.ngOnInit();
+        underTest.buildCreativeDetailsData();
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
@@ -166,6 +172,108 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.isCreativeDownloading ).toBeFalsy();
         expect( mockCreativeService.getImageOfCreative ).toHaveBeenCalledWith( 1 );
     });
+
+    it('Method buildImages SHOULD set correct data WHEN creativeType is image', () => {
+        // given
+        underTest.creativeLinks = new CreativeLinks();
+        const creativeGroup: BannerGroup = new BannerGroup();
+        creativeGroup.name = creativeName;
+        const creative: Banner = new Banner();
+        creative.name = creativeName;
+        creative.imageLink = creativeUrl;
+        creative.width = creativeWidth;
+        creative.height = creativeHeight;
+        creativeGroup.creatives = [ creative ];
+        const images = [ {
+            image: creative.imageUrl,
+            thumbImage: creative.imageUrl,
+            title: `${ creative.width } x ${ creative.height }`,
+        } ];
+        underTest.showCreative = createShowCreative( campaignId, campaignStatus, creativeType, creativeGroup );
+        underTest.creativeGroup = creativeGroup;
+
+        // when
+        underTest.buildImages();
+
+        // then
+        expect(underTest.images[0].thumbImage).toEqual(images[0].thumbImage);
+        expect(underTest.images[0].image).toEqual(images[0].image);
+        expect(underTest.images[0].title).toEqual(images[0].title);
+    });
+
+    it('Method onPrevImageClick SHOULD set correct selectedCreativeIndex and call correct methods WHEN called', () => {
+        // given
+        underTest.selectedCreativeIndex = 1;
+        underTest.slider = sliderSpy;
+        spyOn(underTest, 'updateThumbnailHighlight').and.stub();
+        spyOn(underTest, 'buildCreativeDetailsData').and.stub();
+
+        // when
+        underTest.onPrevImageClick();
+
+        // then
+        expect(underTest.selectedCreativeIndex).toEqual(0);
+        expect(underTest.slider.prev).toHaveBeenCalled();
+        expect(underTest.updateThumbnailHighlight).toHaveBeenCalled();
+        expect(underTest.buildCreativeDetailsData).toHaveBeenCalled();
+    });
+
+    it('Method onNextImageClick SHOULD set correct selectedCreativeIndex and call correct methods WHEN called', () => {
+        // given
+        underTest.selectedCreativeIndex = 1;
+        underTest.slider = sliderSpy;
+        spyOn(underTest, 'updateThumbnailHighlight').and.stub();
+        spyOn(underTest, 'buildCreativeDetailsData').and.stub();
+
+        // when
+        underTest.onNextImageClick();
+
+        // then
+        expect(underTest.selectedCreativeIndex).toEqual(2);
+        expect(underTest.slider.next).toHaveBeenCalled();
+        expect(underTest.updateThumbnailHighlight).toHaveBeenCalled();
+        expect(underTest.buildCreativeDetailsData).toHaveBeenCalled();
+    });
+
+    it('Method updateThumbnailHighlight SHOULD set active class to correct img-div methods WHEN called', () => {
+        // given
+        underTest.selectedCreativeIndex = 1;
+        const thumbnails = [
+            document.createElement( 'div' ),
+            document.createElement( 'div' ),
+            document.createElement( 'div' ),
+        ];
+        thumbnails[0].classList.add('img-div');
+        thumbnails[0].classList.add('highlight');
+        thumbnails[1].classList.add('img-div');
+        thumbnails[2].classList.add('img-div');
+        document.body.appendChild(thumbnails[0]);
+        document.body.appendChild(thumbnails[1]);
+        document.body.appendChild(thumbnails[2]);
+
+        // when
+        underTest.updateThumbnailHighlight();
+
+        // then
+        expect(thumbnails[0].classList.contains('highlight')).toBeFalsy();
+        expect(thumbnails[1].classList.contains('highlight')).toBeTruthy();
+    });
+
+    it('Method onImageClick SHOULD set correct selectedCreativeIndex and call correct methods WHEN called', () => {
+        // given
+        const index = 100;
+        spyOn(underTest, 'updateThumbnailHighlight').and.stub();
+        spyOn(underTest, 'buildCreativeDetailsData').and.stub();
+
+        // when
+        underTest.onImageClick(index);
+
+        // then
+        expect(underTest.selectedCreativeIndex).toEqual(index);
+        expect(underTest.updateThumbnailHighlight).toHaveBeenCalled();
+        expect(underTest.buildCreativeDetailsData).toHaveBeenCalled();
+    });
+
     function createShowCreative( campaignId: number, campaignStatus: string, creativeType: number, creative: any ): ShowCreative {
         return new ShowCreative( campaignId, campaignStatus, creativeType, creative );
     }

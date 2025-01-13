@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
-import {BehaviorSubject, Observable} from 'rxjs';
- 
+import { BehaviorSubject, Observable } from 'rxjs';
+
 import { ApiService } from '../common';
-import { Password, IndividualAccount, CorporateAccount } from '../../models';
+import { AccountChecking, Password } from '../../models';
 import { localStorageName } from '../../constants';
 
 @Injectable()
@@ -74,7 +74,7 @@ export class PublisherAccountService {
         return this.apiService.getData( '/v1/publishers/me/is-smart-link-tag-enabled' );
     }
 
-    accountSettingsChecking(): Observable<any> {
+    accountSettingsChecking(): Observable<AccountChecking> {
         return this.apiService.getData('/v1/publisher/me/account-setting-checking');
     }
 }

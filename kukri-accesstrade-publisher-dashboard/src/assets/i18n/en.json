@@ -118,10 +118,10 @@
   "Your account is activated!": "Your account is activated!",
 
   "__TOP__": "top.component.html",
-  "Earnings": "Earnings (occurred)",
+  "Earnings": "Earnings",
   "Clicks": "Clicks",
-  "Conversions": "Conversions (occurred)",
-  "Earnings Per Click": "Earnings Per Click (occurred)",
+  "Conversions": "Conversions",
+  "Earnings Per Click": "Earnings Per Click",
   "change from last month": "change from last month",
   "Notifications": "Notifications",
   "No notifications are available at the moment.": "No notifications are available at the moment.",
@@ -134,6 +134,7 @@
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "Account Settings",
+  "Sign out": "Sign out",
 
   "__SHOW BANK ACCOUNT__": "show-bank-account.component.html",
   "Bank Account": "Bank Account",
@@ -216,6 +217,7 @@
   "Change Password": "Change Password",
   "Current password is not correct.": "Current password is not correct.",
   "Password is updated successfully.": "Password is updated successfully.",
+  "Failed to update the password.": "Failed to update password.",
   "Current Password": "Current Password",
   "Password length should be between 6 and 32": "Password length should be between 6 and 32",
   "New Password": "New Password",
@@ -226,6 +228,8 @@
   "Sites": "Sites",
   "New": "New",
   "Failed to create a site.": "Failed to create a site.",
+  "Failed to update a site.": "Failed to update a site.",
+
   "Type": "Type",
   "up to": "up to",
   "categories": "categories",
@@ -469,7 +473,7 @@
   "Applied Campaigns": "Applied Campaigns",
   "Failed to show applied campaigns.": "Failed to show applied campaigns.",
   "Categories": "Categories",
-  "Applied On": "Applied On",
+  "Applied on": "Applied on",
   "You don't have any campaign applications requiring a review at the moment.": "You don't have any campaign applications requiring a review at the moment.",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
@@ -517,7 +521,7 @@
   "Generate": "Generate",
   "Maximum 100 URLs": "Maximum 100 URLs",
   "My Custom Creatives": "My Custom Creatives",
-  "You don't have any custom creatives at the moment.": "You don't have any custom creatives at the moment.",
+  "There is no data available at the moment.": "There is no data available at the moment.",
   "The creatives below will be available in 3 minutes.": "The creatives below will be available in 3 minutes.",
   "Failed to copy.": "Failed to copy.",
   "Failed to copy the link.": "Failed to copy the link.",
@@ -576,6 +580,7 @@
   "Product Feed URL": "Product Feed URL",
   "No product feed is available for this campaign.": "No product feed is available for this campaign.",
   "Download": "Download",
+  "Update time": "Update time",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Failed to show/copy the quick link.": "Failed to show/copy the affiliate Link.",
@@ -596,7 +601,7 @@
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "Failed to show/apply rejected campaigns.",
   "Apply Again": "Apply Again",
-  "Rejected On": "Rejected On",
+  "Rejected on": "Rejected on",
   "You don't have any rejected campaigns at the moment.": "You don't have any rejected campaigns at the moment.",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
@@ -998,7 +1003,7 @@
   " tab on detail page." :" tab on detail page.",
   "Affiliate Links": "Affiliate Links",
   "more_in_category": "More in {{category_name}}",
-  "Your Custom List":"YOUR CUSTOM LIST",
+  "Your Custom List":"Your Custom List",
   "Brand Bidding": "Brand Bidding",
   "Incentive Traffic": "Incentive Traffic",
   "Incentive Traffic / Loyalty": "Incentive Traffic / Loyalty",
@@ -1087,6 +1092,14 @@
   "Hide Sub ID" : "Hide Sub ID",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
-  "First": "First"
+  "First": "First",
 
+  "Download all {}": "Download all {{number}} campaigns",
+  "Download all {} highlight": "Download all <span class=\"font-weight-700\">{{number}}</span> campaigns",
+  "Download all {} description": "A download link will be sent to your email address <span class=\"font-weight-700\">{{email}}</span> when the report is ready.",
+  "It seems like the report is very large and may take awhile for the system to generate it...": "It seems like the report is very large and may take awhile for the system to generate it...",
+  "Send Link": "Send Link",
+  "Your report will not be saved.": "Your report will not be saved.",
+  "This month": "This month",
+  "Last month": "Last month"
 }

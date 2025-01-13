@@ -1,6 +1,6 @@
 import { Component, OnDestroy, ViewChild, ViewContainerRef } from '@angular/core';
 import { Subscription } from 'rxjs/Subscription';
-import { CampaignTabService, SelectedCampaign } from '../../../shared';
+import { CampaignTabService, PagesService, SelectedCampaign } from '../../../shared';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../store/app.state';
@@ -17,9 +17,10 @@ export class CampaignsComponent implements OnDestroy {
     constructor(
         protected campaignTabService: CampaignTabService,
         private router: Router,
-        private store: Store<AppState>
+        private store: Store<AppState>,
+        private pagesService: PagesService,
     ) {
-
+        this.pagesService.pageTitle.next( 'Campaigns' );
         this.subscriptions.push( campaignTabService.closedTabs.subscribe(
             closed => {
                 this.closeCampaignTabs();

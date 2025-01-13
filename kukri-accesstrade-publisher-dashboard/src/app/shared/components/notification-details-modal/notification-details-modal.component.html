@@ -1,0 +1,25 @@
+<mat-dialog-content class="notification-detail-wrapper" #wrapper>
+    <div class="header" #header>
+        <div class="title mb16">
+            <span style="font-size: 18px;">{{ data?.subject | translate }}</span>
+            <button type="button" class="close" mat-dialog-close>
+                <span class="ion-android-close"></span>
+            </button>
+        </div>
+        <hr style="margin: 0;">
+    </div>
+    <div class="notification-detail" #detail>
+        <a [href]="data?.targetUrl || 'javascript:void(0)'"
+           [attr.target]="data?.targetUrl ? '_blank' : null"
+           rel="noopener noreferrer">
+            <div class="feature-image mb16">
+                <img *ngIf="!isMobile" [src]="data?.featureImage"
+                     [alt]="data?.subject || ''">
+                <img *ngIf="isMobile" [src]="data?.featureImageMobile"
+                     [alt]="data?.subject || ''">
+            </div>
+        </a>
+        <div class="notification-content"
+             [innerHTML]="data?.description | safeHtml"></div>
+    </div>
+</mat-dialog-content>

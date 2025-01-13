@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
+import { MatDialog } from '@angular/material';
 import {
     AuthService,
     CountryService,
@@ -15,6 +16,7 @@ import {
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
     MomentService,
+    PagesService,
     Payment,
     PAYMENT_TO_BE_PAID_TOOLTIP_DESCRIPTION,
     PaymentProcessSummary,
@@ -29,8 +31,6 @@ import {
     UserCurrencies,
     yearMonthPipeFormat
 } from '../../shared';
-
-import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
 import {
     ProcessStageComponent as ProcessStageDetailsComponent
@@ -103,7 +103,9 @@ export class PaymentsComponent implements OnInit, OnDestroy {
         private authService: AuthService,
         private dateRangePickerService: DateRangePickerService,
         private deviceService: DeviceService,
-    ) {
+        private pagesService: PagesService,
+        ) {
+        this.pagesService.pageTitle.next('Payments');
     }
 
     ngOnInit() {
@@ -340,26 +342,6 @@ export class PaymentsComponent implements OnInit, OnDestroy {
         dialogRef.componentInstance.title = this.localizationService.localize(this.paymentProcessType[type]);
     }
 
-    getProgressBarClass(): any {
-        return {
-            'progress-bar-success': this.availablePayment >= this.paymentMinimumAmount,
-            'progress-bar-warning': this.availablePayment < this.paymentMinimumAmount,
-        };
-    }
-
-    getProgress(): number {
-        if (this.availablePayment > 0) {
-            const percent = this.availablePayment / this.paymentMinimumAmount * 100;
-            if ( percent > 5 ) {
-                return percent;
-            } else {
-                return 5;
-            }
-        } else {
-            return 0;
-        }
-    }
-
     checkUncheckAll( event: any ): void {
         if ( event.target.checked == true ) {
             this.isChecked = true;
@@ -447,5 +429,4 @@ export class PaymentsComponent implements OnInit, OnDestroy {
     private enableScrollingForBody() {
         document.body.classList.remove('no-scroll');
     }
-
 }

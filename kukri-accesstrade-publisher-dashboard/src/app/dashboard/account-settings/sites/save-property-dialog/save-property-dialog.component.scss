@@ -1,0 +1,58 @@
+.property-dialog-content {
+  @media screen and (max-width: 768px) {
+    height: 100vh;
+    max-height: calc(100% - 120px) !important;
+  }
+
+  &::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+    background-color: #DEDEDE;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background-color: #EF6507;
+    width: 5px;
+  }
+
+  .item-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .form-group {
+      padding: 0;
+      margin: 0 0 20px;
+    }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding-top: 16px;
+  @media screen and (max-width: 768px) {
+    justify-content: space-between;
+  }
+}
+
+.input-url-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    span {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        font-size: 20px;
+        cursor: pointer;
+    }
+}

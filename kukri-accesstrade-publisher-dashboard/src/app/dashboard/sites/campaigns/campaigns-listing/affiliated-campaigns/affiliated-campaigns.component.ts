@@ -8,12 +8,13 @@ import {
     campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
+    SiteService,
+    campaignDetailsPath
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
-import { AppState } from '../../../../../store/app.state';
-import { Store } from '@ngrx/store';
-import { loadListAffiliatedCampaigns } from '../../../../../store/actions/campaigns.actions';
+import { Store } from "@ngrx/store";
+import { loadListAffiliatedCampaigns } from 'src/app/store/actions/campaigns.actions';
+import { AppState } from 'src/app/store/app.state';
 
 @Component( {
     selector: 'app-affiliated-campaigns',
@@ -23,6 +24,7 @@ import { loadListAffiliatedCampaigns } from '../../../../../store/actions/campai
 export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck, OnDestroy {
 
     campaignType = 'affiliatedCampaignCount';
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

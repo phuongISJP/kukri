@@ -7,6 +7,8 @@ import { AppComponent } from './app.component';
 import { routes } from './app.routes';
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { NgxLoadingModule } from 'ngx-loading';
+import { ToastrModule } from 'ngx-toastr';
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
@@ -17,6 +19,7 @@ import {
     LocalizationService,
     LocalStorageService,
     NotificationComponent,
+    NotificationDetailsModalComponent,
     ScrollService
 } from './shared';
 import { AccountActivationModule } from './account-activation/account-activation.module';
@@ -25,8 +28,6 @@ import { MatDialogModule } from '@angular/material';
 import {
     BrandBiddingKeywordsModule
 } from './brand-bidding-keywords/brand-bidding-keywords.module';
-import { NgxLoadingModule } from 'ngx-loading';
-import { ToastrModule } from 'ngx-toastr';
 import { EffectsModule } from '@ngrx/effects';
 import { appReducer } from './store/app.reducer';
 import { StoreModule } from './store/store.module';
@@ -58,7 +59,12 @@ import { StoreModule as NgRxStoreModule } from '@ngrx/store';
             tertiaryColour: '#EF6507',
             fullScreenBackdrop: false,
         }),
-        ToastrModule.forRoot(),
+        ToastrModule.forRoot({
+            timeOut: 3000,
+            enableHtml: true,
+            positionClass: 'toast-bottom-left',
+            preventDuplicates: true,
+        }),
         NgRxStoreModule.forRoot(appReducer),
         EffectsModule.forRoot( []),
         StoreModule,
@@ -66,7 +72,7 @@ import { StoreModule as NgRxStoreModule } from '@ngrx/store';
     declarations: [
         AppComponent
     ],
-    entryComponents: [NotificationComponent],
+    entryComponents: [NotificationComponent, NotificationDetailsModalComponent],
     exports: [AppComponent],
     providers: [
         {

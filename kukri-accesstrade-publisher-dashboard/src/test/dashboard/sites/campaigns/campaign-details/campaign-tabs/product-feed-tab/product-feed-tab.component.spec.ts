@@ -5,6 +5,7 @@ import {
 } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/product-feed-tab';
 import {Campaign, ProductFeed} from 'src/app/shared/models';
 import {CreativeService, SiteService} from 'src/app/shared/services';
+import {MatDialog} from '@angular/material/dialog';
 
 class MockCreativeService {
     getProductFeedUrl( siteId: number, campaignId: number ): Observable<ProductFeed> {
@@ -25,6 +26,7 @@ describe( 'ProductFeedTabComponent Test', () => {
     let underTest: ProductFeedTabComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
+    const mockDialog = jasmine.createSpyObj( 'MatDialog', ['open'] );
     const campaignId: number = 111;
     const siteId: number = 2222;
 
@@ -32,17 +34,21 @@ describe( 'ProductFeedTabComponent Test', () => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: MatDialog, useValue: mockDialog }
             ]
         } );
     } );
 
-    beforeEach( inject( [ CreativeService, SiteService ],
-        ( creativeService: CreativeService,
-            siteService: SiteService ) => {
-            underTest = new ProductFeedTabComponent(
-                creativeService,
-                siteService );
+    beforeEach(inject([CreativeService, SiteService, MatDialog],
+            (creativeService: CreativeService,
+             siteService: SiteService,
+             dialog: MatDialog) => {
+                underTest = new ProductFeedTabComponent(
+                    creativeService,
+                    siteService,
+                    dialog
+                );
             }
         )
     );
@@ -92,5 +98,16 @@ describe( 'ProductFeedTabComponent Test', () => {
 
         // then
         expect( underTest.alertCopiedSwitch ).toBeFalsy();
+    } );
+
+    it( 'Method openDetail SHOULD open dialog WHEN called', () => {
+        // given
+        const productFeed: ProductFeed = new ProductFeed();
+
+        // when
+        underTest.openDetail( productFeed );
+
+        // then
+        expect( mockDialog.open ).toHaveBeenCalled();
     } );
 } );

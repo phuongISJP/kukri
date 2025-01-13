@@ -1,36 +1,62 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import {
-    PublisherAccountService,
+    AlertsService,
     CountryService,
-    MomentService,
     DateRangePickerService,
-    IndividualAccount, CorporateAccount, LocalizationService, AlertsService
+    LocalizationService,
+    MomentService,
+    PublisherAccountService
 } from '../../../../../app';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import {
     UpdateAccountDetailsComponent
 } from '../../../../../app/dashboard/account-settings/publisher-account/update-account-details/update-account-details.component';
+import { AppState } from '../../../../../app/store/app.state';
+import { Store } from '@ngrx/store';
+import { ElementRef } from '@angular/core';
+import { selectIsLegacyPublisherIdentificationDataEnabled } from '../../../../../app/store/selectors/country.selectors';
+import { selectAccountError, selectGetAccountLoading } from '../../../../../app/store/selectors/account.selectors';
+import {NgForm} from "@angular/forms";
 
 class MockRouter {
+    navigate() {
+    }
 }
 
 class MockPublisherAccountService {
-    getAccount(): Observable<any> {
-        return Observable.of(null);
-    }
 }
 
 class MockCountryService {
-    isLegacyPublisherIdentificationDataEnabled(): Observable<boolean> {
-        return Observable.of(null);
-    }
 }
 
 class MockMomentService {
+    formatDate( date: string ) {
+        return date;
+    }
 }
 
 class MockDateRangePickerService {
+}
+
+class MockStore {
+    dispatch() {
+    }
+
+    select() {
+        return Observable.of( null );
+    }
+}
+
+class MockLocalizationService {
+    localize( key: string ): string {
+        return key + ' localized';
+    }
+}
+
+class MockAlertsService {
+    showSuccess() {
+    }
 }
 
 describe( 'UpdateAccountDetailsComponent Test', () => {
@@ -40,10 +66,11 @@ describe( 'UpdateAccountDetailsComponent Test', () => {
     const mockMomentService = new MockMomentService();
     const mockRouter = new MockRouter();
     const mockDateRangePickerService = new MockDateRangePickerService();
-    const mockLocalizationService = jasmine.createSpyObj( 'LocalizationService', ['translate'] );
-    const mockAlertsService = jasmine.createSpyObj( 'AlertsService', ['showSuccessSimple'] );
+    const mockLocalizationService = new MockLocalizationService();
+    const mockAlertsService = new MockAlertsService();
+    const mockStore = new MockStore();
 
-    beforeEach(() => {
+    beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: Router, useValue: mockRouter },
@@ -52,50 +79,146 @@ describe( 'UpdateAccountDetailsComponent Test', () => {
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: AlertsService, useValue: mockAlertsService}
+                { provide: AlertsService, useValue: mockAlertsService },
+                { provide: Store, useValue: mockStore },
             ]
         } );
     } );
 
-    beforeEach( inject( [Router, PublisherAccountService, CountryService, MomentService, DateRangePickerService, LocalizationService, AlertsService],
+    beforeEach( inject( [Router, PublisherAccountService, CountryService, MomentService, DateRangePickerService, LocalizationService, AlertsService, Store],
         ( router: Router, publisherAccountService: PublisherAccountService, countryService: CountryService,
-          momentService: MomentService, dateRangePickerService: DateRangePickerService,  localizationService: LocalizationService, alertsService: AlertsService) => {
+          momentService: MomentService, dateRangePickerService: DateRangePickerService, localizationService: LocalizationService, alertsService: AlertsService, store: Store<AppState> ) => {
             underTest = new UpdateAccountDetailsComponent( router, publisherAccountService, countryService,
-                momentService, dateRangePickerService, localizationService, alertsService );
+                momentService, dateRangePickerService, localizationService, alertsService, store );
         } ) );
 
-    it( 'Method ngOnInit SHOULD set individual account data WHEN publisher account type is Individual', () => {
+    it( 'Method ngOnInit SHOULD set component properties based on store selectors', () => {
         // given
-        const individual: IndividualAccount = new IndividualAccount();
-        individual.accountType = 'INFLUENCER';
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( individual ) );
-        spyOn( underTest, 'initDatePicker' ).and.stub();
+        const isLegacyEnabled = true;
+        const isLoading = true;
+        const isFailed = false;
+
+        mockStore.select = jasmine.createSpy( 'select' ).and.callFake( ( selector ) => {
+            switch ( selector ) {
+                case selectIsLegacyPublisherIdentificationDataEnabled:
+                    return of( isLegacyEnabled );
+                case selectGetAccountLoading:
+                    return of( isLoading );
+                case selectAccountError:
+                    return of( isFailed );
+                default:
+                    return of( null );
+            }
+        } );
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.individual ).toEqual( individual );
-        expect( underTest.accountType ).toEqual( individual.accountType );
-        expect( underTest.initDatePicker ).toHaveBeenCalled();
-        expect(underTest.isIndividual).toBeTruthy();
+        expect( mockStore.select ).toHaveBeenCalledWith( selectIsLegacyPublisherIdentificationDataEnabled );
+        expect( mockStore.select ).toHaveBeenCalledWith( selectGetAccountLoading );
+        expect( mockStore.select ).toHaveBeenCalledWith( selectAccountError );
+        expect( underTest.isLegacyPublisherIdentificationDataEnabled ).toBe( isLegacyEnabled );
+        expect( underTest.isLoading ).toBe( isLoading );
+        expect( underTest.isFailed ).toBe( isFailed );
     } );
 
-    it( 'Method ngOnInit SHOULD set cooperate account data WHEN publisher account type is Cooperate', () => {
+    it( 'Method onDateSelected SHOULD set birthday to formatted date', () => {
         // given
-        const corporateAccount: CorporateAccount = new CorporateAccount();
-        corporateAccount.accountType = 'LOCAL_COMPANY';
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( corporateAccount ) );
-        spyOn( mockCountryService, 'isLegacyPublisherIdentificationDataEnabled' ).and.returnValue(Observable.of(true));
+        const date = { start: '2023-10-01' };
+        underTest.individualForm = new NgForm([], []);
+        underTest.individualForm.form.markAsDirty();
+        spyOn( mockMomentService, 'formatDate' ).and.returnValue( '2023-10-01' );
 
         // when
-        underTest.ngOnInit();
+        underTest.onDateSelected( date );
 
         // then
-        expect( underTest.corporate ).toEqual( corporateAccount );
-        expect( underTest.accountType ).toEqual( corporateAccount.accountType );
-        expect( mockCountryService.isLegacyPublisherIdentificationDataEnabled ).toHaveBeenCalled();
-        expect( underTest.isLegacyPublisherIdentificationDataEnabled ).toBeTruthy();
-        expect(underTest.isIndividual).toBeFalsy();
+        expect( underTest.birthday ).toBe( '2023-10-01' );
+        expect( mockMomentService.formatDate ).toHaveBeenCalledWith( date.start );
     } );
+
+    it( 'Method handleIdCardImageChange SHOULD reset input value and trigger click event', () => {
+        // given
+        const event = { preventDefault: jasmine.createSpy( 'preventDefault' ) };
+        underTest.uploadIdCardImage = { nativeElement: { value: '', click: jasmine.createSpy( 'click' ) } } as ElementRef;
+
+        // when
+        underTest.handleIdCardImageChange( event );
+
+        // then
+        expect( event.preventDefault ).toHaveBeenCalled();
+        expect( underTest.uploadIdCardImage.nativeElement.value ).toBe( '' );
+        expect( underTest.uploadIdCardImage.nativeElement.click ).toHaveBeenCalled();
+    } );
+
+    it( 'Method handleNpwpImageChange SHOULD reset input value and trigger click event', () => {
+        // given
+        const event = { preventDefault: jasmine.createSpy( 'preventDefault' ) };
+        underTest.uploadNpwpImage = { nativeElement: { value: '', click: jasmine.createSpy( 'click' ) } } as ElementRef;
+
+        // when
+        underTest.handleNpwpImageChange( event );
+
+        // then
+        expect( event.preventDefault ).toHaveBeenCalled();
+        expect( underTest.uploadNpwpImage.nativeElement.value ).toBe( '' );
+        expect( underTest.uploadNpwpImage.nativeElement.click ).toHaveBeenCalled();
+    } );
+
+    it( 'Method handlePkpImageChange SHOULD reset input value and trigger click event', () => {
+        // given
+        const event = { preventDefault: jasmine.createSpy( 'preventDefault' ) };
+        underTest.uploadPkpImage = { nativeElement: { value: '', click: jasmine.createSpy( 'click' ) } } as ElementRef;
+
+        // when
+        underTest.handlePkpImageChange( event );
+
+        // then
+        expect( underTest.uploadPkpImage.nativeElement.value ).toBe( '' );
+        expect( underTest.uploadPkpImage.nativeElement.click ).toHaveBeenCalled();
+    } );
+
+    it( 'Method preparePopupConfiguration SHOULD set cancelPopupConfiguration correctly', () => {
+        // given
+        spyOn( mockLocalizationService, 'localize' ).and.callFake( ( key: string ) => key + ' localized' );
+
+        // when
+        underTest.preparePopupConfiguration();
+
+        // then
+        expect( underTest.isShowCancelConfirmationPopup ).toBeTruthy();
+        expect( underTest.cancelPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
+        expect( underTest.cancelPopupConfiguration.actionConfirmationButtonClass ).toBe( 'text-center' );
+        expect( underTest.cancelPopupConfiguration.title ).toBe( 'Do you want to leave this page? localized' );
+        expect( underTest.cancelPopupConfiguration.message ).toBe( 'Data you have entered may not be saved localized' );
+        expect( underTest.cancelPopupConfiguration.actionCancellationButtonName ).toBe( 'Cancel localized' );
+        expect( underTest.cancelPopupConfiguration.actionConfirmationButtonName ).toBe( 'Leave localized' );
+    } );
+
+    it( 'Method checkFilePdf SHOULD return true if link ends with .pdf', () => {
+        // given
+        const link = 'file.pdf';
+
+        // when
+        const result = underTest.checkFilePdf( link );
+
+        // then
+        expect( result ).toBeTruthy();
+    } );
+
+    it( 'METHOD showSuccessAlert SHOULD call showSuccessSimple with localized message', () => {
+        // given
+        const localizedMessage = 'Profile is updated successfully localized';
+        spyOn( mockLocalizationService, 'localize' ).and.returnValue( localizedMessage );
+        spyOn( mockAlertsService, 'showSuccess' ).and.stub();
+
+        // when
+        underTest.showSuccessAlert();
+
+        // then
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( 'Profile is updated successfully' );
+        expect( mockAlertsService.showSuccess ).toHaveBeenCalledWith( localizedMessage );
+    } );
+
 } );

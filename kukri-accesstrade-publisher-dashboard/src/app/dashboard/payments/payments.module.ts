@@ -3,9 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { PaymentsComponent } from './payments.component';
 import {
     BaseModule,
-    DateRangePickerModule, ItemTagsModule,
+    DateRangePickerModule,
+    DirectivesModule,
+    ItemTagsModule,
     PipesModule,
-    SingleSelectorModule
+    SingleSelectorModule,
+    YourLifetimeRewardModule
 } from '../../shared/modules';
 import { PaymentsService, ThousandsSeparatorPipe } from '../../shared';
 import {
@@ -18,9 +21,9 @@ import {
 import {
     ProcessStageDetailsModule
 } from './process-stage-details/process-stage-details.module';
-import { DirectivesModule } from '../../shared/modules';
 import { NgxLoadingModule } from 'ngx-loading';
 import { InvoiceSearchModule } from './invoice-search/invoice-search.module';
+import { AtNoticeModule } from '../../shared/modules/at-notice.module';
 
 @NgModule( {
     imports: [
@@ -35,6 +38,8 @@ import { InvoiceSearchModule } from './invoice-search/invoice-search.module';
         NgxLoadingModule,
         InvoiceSearchModule,
         ItemTagsModule,
+        YourLifetimeRewardModule,
+        AtNoticeModule,
     ],
     declarations: [PaymentsComponent],
     entryComponents: [

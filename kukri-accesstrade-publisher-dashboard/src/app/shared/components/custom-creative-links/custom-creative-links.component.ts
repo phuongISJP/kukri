@@ -1,18 +1,19 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition, } from '../../models';
 import {
+    AlertsService,
     CountryService,
     CreativeService,
     GoogleChartsService,
+    LocalizationService,
     LocalStorageService,
     MomentService,
     SiteService
 } from '../../services';
 import { CREATIVE_IDS_KEY } from '../../constants/custom-creative/custom-creative';
-import { Subscription } from "rxjs/Subscription";
-import { defaultPeriodForMonthlyReport } from "../../constants";
-import { ActivatedRoute, Router } from "@angular/router";
+import { Subscription } from 'rxjs/Subscription';
+import { defaultPeriodForMonthlyReport } from '../../constants';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component( {
     selector: 'app-custom-creative-links',
@@ -34,7 +35,6 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
     createdCustomCreative: CustomCreative = new CustomCreative();
     isDisplayCreatedCreative: boolean = false;
     isMobileView: boolean;
-    creativeBoxWidth: number;
 
     isShowingSearch = false;
     customCreativeSubscription: Subscription;
@@ -50,12 +50,13 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
         protected creativeService: CreativeService,
         protected googleChartsService: GoogleChartsService,
         protected siteService: SiteService,
-        protected translate: TranslateService,
         protected momentService: MomentService,
         protected countryService: CountryService,
         public localStorageService: LocalStorageService,
         private router: Router,
-        private activatedRoute: ActivatedRoute
+        private activatedRoute: ActivatedRoute,
+        private alertService: AlertsService,
+        private localizationService: LocalizationService
     ) {
     }
 
@@ -123,9 +124,12 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
                     this.refreshCustomCreatives( this.campaignId );
                     this.isShowingSearch = true;
                     this.isDisplayCreatedCreative = true;
+                    const localizedSuccessMessage = this.localizationService.localize( 'Creative link is generated successfully!' );
+                    this.alertService.showSuccess(  localizedSuccessMessage );
                 }
             } );
     }
+
     initConditions() {
         this.countryService.getZoneId().subscribe(
             ( res: string ) => {
@@ -139,8 +143,5 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
         const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
         const toDate = this.momentService.createDateParameter( this.momentService.addDays( this.toDate, 1 ), this.zoneId );
         this.conditions = new CustomCreativeLinksSearchCondition( page, limit, fromDate, toDate );
-    }
-    closePanel( $event: boolean ) {
-        this.isDisplayCreatedCreative = $event;
     }
 }

@@ -1,5 +1,5 @@
-import {inject, TestBed} from '@angular/core/testing';
-import {BehaviorSubject, Observable} from 'rxjs';
+import { inject, TestBed } from '@angular/core/testing';
+import { BehaviorSubject, Observable } from 'rxjs';
 import {
     AcceptedUrl,
     AcceptedUrls,
@@ -20,12 +20,10 @@ import {
     SubId,
     SubIdGroup
 } from '../../../../app';
-import {Assert} from '../../../assert';
-import {
-    CampaignAcceptLinkRule
-} from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
-import {Subscription} from 'rxjs/Subscription';
-import {ElementRef} from "@angular/core";
+import { Assert } from '../../../assert';
+import { CampaignAcceptLinkRule } from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
+import { Subscription } from 'rxjs/Subscription';
+import { ElementRef } from '@angular/core';
 
 class MockCreativeService {
 
@@ -59,22 +57,7 @@ class MockGoogleChartsService {
     }
 }
 
-class MockMomentService {
-    getMoment() {
-        return null;
-    }
-    formatDate( momentDate: any, dateFormat: string ): string {
-        return null;
-    }
-
-    getDateToday(): any {
-        return null;
-    }
-
-    getDateDaysBefore( days: number ): any {
-        return null;
-    }
-}
+class MockMomentService {}
 describe("CustomCreativeFormComponent Test", () => {
     let underTest: CustomCreativeFormComponent;
     const mockCreativeService = new MockCreativeService();
@@ -222,38 +205,25 @@ describe("CustomCreativeFormComponent Test", () => {
         expect( underTest.acceptedUrls.imageUrls ).toEqual( [new AcceptedUrl( 'https://facebook.com/' )] );
         expect( underTest.acceptedUrls.landingUrls ).toEqual( [new AcceptedUrl( 'https://facebook.com/' )] );
         expect( underTest.alertAcceptedUrlFormat ).toBe( true );
-        expect( underTest.isNotAcceptedlandingUrlsFormat ).toBe( false );
+        expect( underTest.isNotAcceptedLandingUrlsFormat ).toBe( false );
 
     } );
-
-    it('Method setDefaultLabelCustomSubIds SHOULD call method with correct count WHEN isMobileView is true', () => {
-        // given
-        underTest.defaultSubId = [new SubId(), new SubId()];
-
-        // when
-        underTest.setDefaultLabelCustomSubIds();
-
-        // then
-        expect(underTest.subIds.length).toEqual(2);
-        expect(underTest.subIds[0].label).toEqual('Custom Sub ID 1');
-        expect(underTest.subIds[1].label).toEqual('Custom Sub ID 2');
-    });
 
     it('Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
         // given
         underTest.utms = [];
         underTest.targets = [];
         underTest.opts = [];
+        underTest.customSubIdValue = new ElementRef(document.createElement('input'));
+        underTest.customSubIdName = new ElementRef(document.createElement('input'));
+        underTest.optionSubIdInput = new ElementRef(document.createElement('input'));
         const setAdditionalSubIdsItemSpyOn = spyOn(underTest, 'setAdditionalSubIdsItem');
-        const cleanUpSubIdFieldsSpyOn = spyOn(underTest, 'cleanUpSubIdFields');
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.utms).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.targets).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.opts).and.stub();
         spyOn(underTest, 'setOriginalCreative').and.stub();
-        cleanUpSubIdFieldsSpyOn.withArgs(0).and.stub();
-        cleanUpSubIdFieldsSpyOn.withArgs(1).and.stub();
-        cleanUpSubIdFieldsSpyOn.withArgs(2).and.stub();
-        cleanUpSubIdFieldsSpyOn.withArgs(3).and.stub();
+        spyOn(underTest, 'clearAllSubIds').and.stub();
+
 
         // when
         underTest.generate();
@@ -262,13 +232,13 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.setAdditionalSubIdsItem).toHaveBeenCalledWith(underTest.utms);
         expect(underTest.setAdditionalSubIdsItem).toHaveBeenCalledWith(underTest.targets);
         expect(underTest.setAdditionalSubIdsItem).toHaveBeenCalledWith(underTest.opts);
+        expect(underTest.clearAllSubIds).toHaveBeenCalled();
         expect(underTest.showOptions).toBeFalsy();
         expect(underTest.selectedCampaign).toBeNull();
-        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(0);
-        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(1);
-        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(2);
-        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(3);
         expect(underTest.subIdTabSelected).toEqual(0);
+        expect(underTest.customSubIdValue.nativeElement.value).toEqual('');
+        expect(underTest.customSubIdName.nativeElement.value).toEqual('');
+        expect(underTest.optionSubIdInput.nativeElement.value).toEqual('');
     });
 
     it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear Sub IDs button is clicked', () => {
@@ -643,15 +613,6 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(result).toBeTruthy();
     });
 
-    it('Method openFormatIsNotAcceptedUrl SHOULD return correct data WHEN called', () => {
-        // when
-        underTest.openFormatIsNotAcceptedUrl();
-
-        // then
-        expect(underTest.isVisibleAcceptedUrlFormat).toBeTruthy();
-        expect(underTest.isDomainRule).toBeFalsy();
-    });
-
     it('Method getCustomCreativeAcceptedUrls SHOULD return correct WHEN called', () => {
         // given
         const acceptedUrls = new AcceptedUrls();
@@ -765,27 +726,6 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.acceptedUrls).toEqual(null);
         expect(underTest.getCustomCreativeAcceptedUrls).not.toHaveBeenCalled();
         expect(underTest.landingUrlsChanged).not.toHaveBeenCalled();
-    });
-
-    it('Method closeAcceptedUrlFormat SHOULD return correct WHEN called', () => {
-        // when
-        underTest.closeAcceptedUrlFormat();
-
-        // then
-        expect(underTest.isVisibleAcceptedUrlFormat).toBeFalsy();
-       
-    });
-
-    it('Method openAcceptedUrlFormat SHOULD return correct WHEN called', () => {
-        const expectedUrls = [new AcceptedUrl()];
-        // when
-        underTest.openAcceptedUrlFormat(expectedUrls);
-
-        // then
-        expect(underTest.landingUrls).toEqual(expectedUrls);
-        expect(underTest.isVisibleAcceptedUrlFormat).toBeTruthy();
-        expect(underTest.isDomainRule).toBeTruthy();
-       
     });
 
     it('Method onOriginalCreativeChanged SHOULD return correct WHEN called', () => {
@@ -961,6 +901,45 @@ describe("CustomCreativeFormComponent Test", () => {
         // then
         expect(underTest.subIds.length).toBe(initialLength);
     });
+
+    it('Method clearAllSubIds SHOULD clear all sub ID fields and reset values WHEN called', () => {
+        // given
+        underTest.subIds = [new SubId('name1', 'value1', 'name1')];
+        underTest.defaultSubIds = [new SubId('defaultName', 'defaultValue', 'defaultName')];
+        underTest.customSubIdValue = new ElementRef(document.createElement('input'));
+        underTest.customSubIdName = new ElementRef(document.createElement('input'));
+        underTest.optionSubIdInput = new ElementRef(document.createElement('input'));
+
+        // when
+        underTest.clearAllSubIds();
+
+        // then
+        expect(underTest.subIds.length).toBe(1);
+        expect(underTest.subIds[0].name).toBe('defaultName');
+        expect(underTest.subIds[0].value).toBe('defaultValue');
+        expect(underTest.customSubIdValue.nativeElement.value).toBe('');
+        expect(underTest.customSubIdName.nativeElement.value).toBe('');
+        expect(underTest.optionSubIdInput.nativeElement.value).toBe('');
+    });
+
+    it('Method clearAllSubIds SHOULD not add default sub IDs WHEN defaultSubIds is empty', () => {
+        // given
+        underTest.subIds = [new SubId('name1', 'value1', 'name1')];
+        underTest.defaultSubIds = [];
+        underTest.customSubIdValue = new ElementRef(document.createElement('input'));
+        underTest.customSubIdName = new ElementRef(document.createElement('input'));
+        underTest.optionSubIdInput = new ElementRef(document.createElement('input'));
+
+        // when
+        underTest.clearAllSubIds();
+
+        // then
+        expect(underTest.subIds.length).toBe(0);
+        expect(underTest.customSubIdValue.nativeElement.value).toBe('');
+        expect(underTest.customSubIdName.nativeElement.value).toBe('');
+        expect(underTest.optionSubIdInput.nativeElement.value).toBe('');
+    });
+
     function initSubIds(): Array<SubId> {
         return Array(
             { "label": "", "name": "name1", "value": "value1" },

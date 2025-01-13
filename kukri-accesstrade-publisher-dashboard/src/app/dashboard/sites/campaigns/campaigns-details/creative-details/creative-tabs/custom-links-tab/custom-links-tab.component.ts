@@ -6,7 +6,6 @@ import {
 import {
     CustomCreative
 } from 'src/app/shared/models';
-import { CreativeLinks } from 'src/app/shared';
 
 @Component({
     selector: 'app-creative-customize-links-tab',
@@ -15,7 +14,7 @@ import { CreativeLinks } from 'src/app/shared';
 export class CustomLinksTabComponent implements OnInit {
 
     @Input() campaignId: number;
-    @Input() isCustomCreativeAvailable: boolean= false;
+    @Input() isCustomCreativeAvailable = false;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
 
     constructor(  ) { }

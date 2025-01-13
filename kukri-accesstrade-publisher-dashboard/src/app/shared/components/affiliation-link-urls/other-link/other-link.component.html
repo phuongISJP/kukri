@@ -1,0 +1,20 @@
+<div class="mb10 affiliate-link-wrapper {{className}}">
+    <div class="title-block text-500 text-left mb5">
+        {{ linkTitle | translate }}
+    </div>
+    <div class="link-block">
+        <div class="link-container">
+            <code data-toggle="tooltip"
+                  [title]="link"
+                  class="link" [class.url-break-line]="breakLine">{{ link }}</code>
+            <div class="copy-and-share-icon-block">
+                <div class="circle-icon-button">
+                  <span class="material-symbols-outlined tooltip-sm"
+                        [atTooltip]="'Copy link' | translate"
+                        [clip]="link"
+                        (onClip)="onCopyLink()">content_copy</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

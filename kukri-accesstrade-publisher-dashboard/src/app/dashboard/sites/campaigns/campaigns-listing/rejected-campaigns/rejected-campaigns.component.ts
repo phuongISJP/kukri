@@ -2,6 +2,7 @@ import { Component, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import {
+    campaignDetailsPath,
     CampaignListPayload,
     CampaignService,
     campaignTabDescription,
@@ -13,7 +14,9 @@ import {
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../../store/app.state';
-import { loadListRejectedCampaigns } from '../../../../../store/actions/campaigns.actions';
+import {
+    loadListRejectedCampaigns
+} from '../../../../../store/actions/campaigns.actions';
 
 @Component( {
     selector: 'app-rejected-campaigns',
@@ -23,6 +26,7 @@ import { loadListRejectedCampaigns } from '../../../../../store/actions/campaign
 export class RejectedCampaignsComponent extends BaseCampaignsListingComponent implements OnDestroy {
 
     campaignType = 'rejectedCampaignCount';
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

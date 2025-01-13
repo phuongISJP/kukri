@@ -1,0 +1,13 @@
+<div class="d-flex flex-column gap-30">
+  <div class="d-flex justify-content-between align-items-center">
+    <h4 class="header-text pdb0" [innerHTML]="data?.title"></h4>
+    <span class="material-symbols-outlined cursor-pointer" (click)="onClose()">close</span>
+  </div>
+
+  <div [innerHTML]="data?.description"></div>
+
+  <div class="d-flex justify-content-end align-items-center gap16">
+    <button class="btn btn-default" (click)="onClose()">{{ data?.cancelText }}</button>
+    <button class="btn btn-primary" (click)="onConfirm()">{{ data?.confirmText }}</button>
+  </div>
+</div>

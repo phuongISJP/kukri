@@ -1,0 +1,133 @@
+<div class="header-text">{{ 'Contact Info' | translate }}</div>
+<form (ngSubmit)="individualSubmit()" #individualForm="ngForm">
+    <mat-dialog-content class="account-mat-dialog-content scrollbar-style">
+        <div *ngIf="isFailed"
+             class="alert alert-danger">{{ "Failed to update the account." | translate }} {{ "Please try again." | translate }}
+        </div>
+        <div class="update-account-details">
+            <div class="column-1 d-flex mobile-flex-column gap16"
+                 *ngIf="env.isIdCardEnabled">
+                <div class="col-xs-12 p0">
+                    <div class="d-flex align-items-center gap5 mb8">
+                        <label class="item-label mb0">{{ "Identity Card Photo" | translate }}</label>
+                        <span *ngIf="data.idCardImageName"
+                              class="badge-uploaded rounded-pill bg-success">{{ "Uploaded" | translate }}</span>
+                    </div>
+                    <div class="upload-image-group identity-card">
+                        <div class="d-flex gap10 align-items-end identity-card-image">
+                            <input type="file"
+                                   #idCardImageInput
+                                   (change)="uploadImage($event, idCardImage)"
+                                   accept=".jpg,.jpeg,.png,.gif,.bmp"
+                                   class="hidden">
+                            <img src="{{idCardImage.imageEncodedData}}"
+                                 class="certificate-image cursor-pointer"
+                                 (click)="handleIdCardImageChange($event)"
+                                 *ngIf="idCardImage.imageEncodedData" alt="">
+                            <div class="identity-card-image flex-column cursor-pointer"
+                                 (click)="handleIdCardImageChange($event)"
+                                 *ngIf="!idCardImage.imageEncodedData">
+                                <img class="place-holder-image" alt=""
+                                     src="{{idCardIcon}}"/>
+                                <span *ngIf="!data.idCardImageName">{{ 'Upload Photo' | translate }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 p0">
+                    <label class="item-label">{{ "Identity Card Number" | translate }}</label>
+                    <input type="text" class="form-control"
+                           name="idCardNumber"
+                           [(ngModel)]="data.idCardNumber">
+                </div>
+            </div>
+            <div class="column-2">
+                <div class="item-row d-flex gap16 mobile-flex-column">
+                    <div class="col-xs-12 p0">
+                        <label class="item-label">{{ "First Name" | translate }}</label>
+                        <input type="text" class="form-control" name="firstName"
+                               [(ngModel)]="data.firstName">
+                    </div>
+                    <div class="col-xs-12  p0">
+                        <label class="item-label">{{ "Last Name" | translate }}</label>
+                        <input type="text" class="form-control" name="lastName"
+                               [(ngModel)]="data.lastName">
+                    </div>
+                </div>
+                <div class="item-row d-flex gap16 mobile-flex-column">
+                    <div class="col-xs-12 p0">
+                        <label class="item-label">{{ "Gender" | translate }}</label>
+                        <single-selector name="gender"
+                                         [selectedItem]="selectedGenderType"
+                                         [itemGroups]="genderTypes4Selector"
+                                         (onItemChanged)="onGenderChanged($event)"></single-selector>
+                    </div>
+                    <div class="col-xs-12 p0">
+                        <label class="item-label">{{ "Birthday" | translate }}</label>
+                        <div class="input-group d-flex mt3">
+                            <input daterangepicker
+                                   customDateRangePicker
+                                   name="datePicker"
+                                   class="form-control"
+                                   [options]="datePicker.options"
+                                   [ngModel]="datePicker.date"
+                                   (selected)="onDateSelected($event)"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="item-row">
+                    <label class="item-label">{{ "Address" | translate }}</label>
+                    <div class="address-inputs d-flex flex-column">
+                        <div class="d-flex gap16 mobile-flex-column mb16">
+                            <input type="text" class="form-control col-xs-12"
+                                   name="address"
+                                   [(ngModel)]="data.address"
+                                   placeholder="{{'Street' | translate}}">
+                            <input type="text" class="form-control col-xs-12"
+                                   name="province"
+                                   [(ngModel)]="data.province"
+                                   placeholder="{{'Province' | translate}}">
+                        </div>
+                        <div class="d-flex gap16 mobile-flex-column">
+                            <input type="text" class="form-control col-xs-12"
+                                   name="city"
+                                   [(ngModel)]="data.city"
+                                   placeholder="{{'City' | translate}}">
+                            <input type="text" class="form-control col-xs-12"
+                                   name="zipCode"
+                                   [(ngModel)]="data.zipCode"
+                                   placeholder="{{ 'Zip Code' | translate }}">
+                        </div>
+                    </div>
+                </div>
+                <div class="item-row d-flex gap16 mobile-flex-column">
+                    <div class="col-xs-12 p0">
+                        <label class="item-label">{{ "Phone Number" | translate }}</label>
+                        <input type="text" class="form-control" name="phoneNumber"
+                               [(ngModel)]="data.phoneNumber">
+                    </div>
+                    <div class="col-xs-12 p0">
+                        <label class="item-label">{{ "Email" | translate }}</label>
+                        <input type="email" class="form-control" name="email"
+                               [(ngModel)]="data.email"
+                               readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <div class="action-buttons gap10">
+        <button type="button"
+                class="btn btn-default w50-xs"
+                (click)="handleCancelUpdate()">{{ "Cancel" | translate }}
+        </button>
+        <button type="submit"
+                [showLoading]="isLoading"
+                [disabled]="!individualForm.form.dirty || individualForm.form.invalid"
+                class="btn btn-primary w50-xs">{{ "Update" | translate }}
+        </button>
+    </div>
+</form>
+<at-popup popupWidthClass="modal-md" [popupConfiguration]="cancelPopupConfiguration"
+          (confirmPopup)="confirmCancel($event)"
+          [isVisible]="isShowCancelConfirmationPopup"></at-popup>

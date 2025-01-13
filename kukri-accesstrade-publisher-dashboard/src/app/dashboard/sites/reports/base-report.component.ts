@@ -1,28 +1,27 @@
-import { Observable, forkJoin } from 'rxjs';
+import { forkJoin, Observable } from 'rxjs';
 import { Item, ItemGroup, PopupConfiguration } from '../../../shared/models';
 import {
     accepted,
+    CampaignService,
     cancel,
     conversionLocalizationMessages,
     conversionStatus,
-    CUSTOM_SORTING_ASC,
-    CUSTOM_SORTING_DESC,
-    fractionalDigitCountInExportedReport,
-    periodExportLocalizationNames,
-    ResponseStatusCodes,
-    tablePageSizes
-} from '../../../shared/constants';
-import {
-    CampaignService,
     CountryService,
     CreativeService,
+    CUSTOM_SORTING_ASC,
+    CUSTOM_SORTING_DESC,
     FileService,
+    fractionalDigitCountInExportedReport,
     GoogleChartsService,
     LocalizationService,
+    periodBase,
+    periodExportLocalizationNames,
     PublisherAccountService,
     ReportService,
-    SiteService
-} from '../../../shared/services';
+    ResponseStatusCodes,
+    SiteService,
+    tablePageSizes
+} from '../../../shared';
 
 export class BaseReportComponent {
 
@@ -76,8 +75,9 @@ export class BaseReportComponent {
         protected localizationService: LocalizationService,
         protected fileService: FileService,
         protected countryService: CountryService,
-        protected publisherAccountServcie: PublisherAccountService
+        protected publisherAccountService: PublisherAccountService,
     ) {
+
     }
 
     saveConditions( localStorageName: string ) {
@@ -256,7 +256,7 @@ export class BaseReportComponent {
 
     showDownloadConfirmationPopup( conditions: any ) {
         this.conditions = conditions;
-        this.publisherAccountServcie.getEmail().subscribe(
+        this.publisherAccountService.getEmail().subscribe(
             ( email: string ) => {
                 this.email = email;
                 this.isShowDownloadConfirmationPopup = true;
@@ -311,11 +311,18 @@ export class BaseReportComponent {
                 this.isMerchantPaymentApproved = isMerchantPaymentApproved;
                 this.conversionStatuses.push( new ItemGroup( this.conversionStatus.all ) );
                 this.conversionStatuses.push( new ItemGroup( this.conversionStatus.approved ) );
-                if ( this.isPendingAndApprovedForMerchantPayment ) {
-                    this.conversionStatuses.push( new ItemGroup( this.conversionStatus.approvedAndPendingForMerchant ) );
+                if (this.conditions && this.conditions.selectedPeriodBase == periodBase.conversionDate) {
+                    if (this.isPendingAndApprovedForMerchantPayment) {
+                        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+                    }
                 }
-                if ( this.isMerchantPaymentApproved ) {
-                    this.conversionStatuses.push( new ItemGroup( this.conversionStatus.merchantPaymentApproved ) );
+                if (this.conditions && this.conditions.selectedPeriodBase == periodBase.confirmationDate) {
+                    if (this.isPendingAndApprovedForMerchantPayment) {
+                        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+                    }
+                    if ( this.isMerchantPaymentApproved ) {
+                        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.merchantPaymentApproved));
+                    }
                 }
                 this.conversionStatuses.push( new ItemGroup( this.conversionStatus.pending ) );
                 this.conversionStatuses.push( new ItemGroup( this.conversionStatus.rejected ) );
@@ -330,21 +337,25 @@ export class BaseReportComponent {
 
     changeConversionStatusSelectorForConversionDate() {
         this.conversionStatuses = [];
-        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
-        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all, this.conversionStatus.all));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved, this.conversionStatus.approved));
         if (this.isPendingAndApprovedForMerchantPayment) {
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+            this.conversionStatuses.push(
+                new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant, this.conversionStatus.approvedAndPendingForMerchant),
+            );
         }
-        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
-        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending, this.conversionStatus.pending));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected, this.conversionStatus.rejected));
     }
 
     changeConversionStatusSelectorForConfirmationDate() {
         this.conversionStatuses = [];
-        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
-        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all, this.conversionStatus.all));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved, this.conversionStatus.approved));
         if (this.isPendingAndApprovedForMerchantPayment) {
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+            this.conversionStatuses.push(
+                new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant, this.conversionStatus.approvedAndPendingForMerchant),
+            );
         }
         if ( this.isMerchantPaymentApproved ) {
             this.conversionStatuses.push( new ItemGroup( this.conversionStatus.merchantPaymentApproved ) );
@@ -352,9 +363,9 @@ export class BaseReportComponent {
         this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
     }
 
-    changeConversionStatusSelectorForPaidDate(){
+    changeConversionStatusSelectorForPaidDate() {
         this.conversionStatuses = [];
-        this.conversionStatuses.push(new ItemGroup(conversionStatus.approved));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved, this.conversionStatus.approved));
     }
 
     

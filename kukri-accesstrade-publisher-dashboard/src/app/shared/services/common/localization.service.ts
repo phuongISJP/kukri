@@ -69,7 +69,7 @@ export class LocalizationService {
      * Get current language
      * @returns {string}
      */
-    getCurrentLanguageName(): string {
+    getCurrentLanguageCode(): string {
         let currentLanguageCode: string;
         if ( !this.localStorageService.getStringItem( localStorageName.locale ) ) {
             currentLanguageCode = this.translateService.getDefaultLang();
@@ -77,7 +77,7 @@ export class LocalizationService {
             currentLanguageCode = this.localStorageService.getStringItem( localStorageName.locale );
         }
 
-        return availableLanguages.find( language => language.name === currentLanguageCode ).value.toString();
+        return currentLanguageCode;
     }
 
     /**

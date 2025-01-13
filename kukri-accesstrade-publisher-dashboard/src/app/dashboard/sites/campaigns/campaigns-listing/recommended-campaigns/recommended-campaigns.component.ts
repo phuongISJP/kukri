@@ -8,7 +8,8 @@ import {
     campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
+    SiteService,
+    campaignDetailsPath
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 import { Store } from '@ngrx/store';
@@ -23,6 +24,7 @@ import { loadRecommendedCampaigns } from '../../../../../store/actions/campaigns
 export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck, OnDestroy {
 
     campaignType = 'unaffiliatedCampaignCount';
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

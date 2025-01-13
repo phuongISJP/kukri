@@ -2,7 +2,6 @@ import { Item, ItemGroup, SubId, ItemTab } from '../models';
 
 export module AccountTabName {
     export const profile: string = 'Profile';
-    export const changePassword: string = 'Change Password';
     export const bankAccount: string = 'Bank Account';
     export const properties: string = 'Properties';
 };
@@ -25,7 +24,6 @@ export const PropertyTabPaths = {
     details: '/dashboard/account-settings/property/details',
     edit: '/dashboard/account-settings/property/edit',
     showSubId: '/dashboard/account-settings/property/tracking-url/show',
-    editSubId: '/dashboard/account-settings/property/tracking-url/edit',
     showPostback: '/dashboard/account-settings/property/postback/show',
     editPostback: '/dashboard/account-settings/property/postback/edit',
 };
@@ -42,18 +40,15 @@ export const PropertyStatus = {
 };
 
 export module AccountTabPath  {
-    export const profile : string = "/dashboard/account-settings/publisher-account/show";
-    export const bankAccount : string = "/dashboard/account-settings/bank-account/show";
-    export const changePassword : string = "/dashboard/account-settings/publisher-account/update-password";
-    export const properties : string = "/dashboard/account-settings/properties/list";
-    export const bankAccountEdit : string = "/dashboard/account-settings/bank-account/edit";
-    export const profileEdit : string = "/dashboard/account-settings/publisher-account/edit";
-    export const otpVerification : string = "/dashboard/account-settings/bank-account/otp-verification";
+    export const profile = '/dashboard/account-settings/publisher-account/show';
+    export const bankAccount = '/dashboard/account-settings/bank-account/show';
+    export const properties = '/dashboard/account-settings/properties/list';
+    export const bankAccountEdit = '/dashboard/account-settings/bank-account/edit';
+    export const otpVerification = '/dashboard/account-settings/bank-account/otp-verification';
 };
 
 export const AccountSettingsTabs: ItemTab[] = [
     new ItemTab(AccountTabName.profile, AccountTabPath.profile),
-    new ItemTab(AccountTabName.changePassword, AccountTabPath.changePassword),
     new ItemTab(AccountTabName.bankAccount, AccountTabPath.bankAccount),
     new ItemTab(AccountTabName.properties, AccountTabPath.properties),
 ];
@@ -177,9 +172,9 @@ export module CertificateApprovalStatusIconClass {
 };
 
 export const genderTypes: ItemGroup[] = [
-    new ItemGroup("UNKNOWN", 0),
-    new ItemGroup("MALE", 1),
-    new ItemGroup("FEMALE", 2)
+    new ItemGroup('Unknown', 0),
+    new ItemGroup('Male', 1),
+    new ItemGroup('Female', 2)
 ];
 
 export const traffics: ItemGroup[] = [
@@ -223,9 +218,8 @@ export module onboardingStatus {
 };
 
 export const PROFILE_TAB_INDEX: number = 0;
-export const CHANGE_PASSWORD_TAB_INDEX: number = 1;
-export const BANK_ACCOUNT_TAB_INDEX: number = 2
-export const PROPERTIES_TAB_INDEX: number = 3
+export const BANK_ACCOUNT_TAB_INDEX: number = 1;
+export const PROPERTIES_TAB_INDEX: number = 2;
 
 
 export const customSubIdMessage: string = 'All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.'
@@ -246,3 +240,5 @@ export module cancelUpdatePopupConfig {
     export const confirmButtonText: string = 'Leave';
     export const cancelButtonText: string = 'Cancel';
 }
+
+export const REQUIRED_KEY = 'required';

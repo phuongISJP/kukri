@@ -14,6 +14,14 @@
 .btn.btn-default:hover {
   background: #fff!important;
 }
+.btn.btn-default.disabled {
+  background: var(--grey-10) !important;
+  border: 1px solid var(--grey-06) !important;
+  color: var(--grey-04) !important;;
+}
+.btn.btn-default:after {
+  box-shadow: none;
+}
 .btn-lg,
 .btn-group-lg > .btn {
   padding: 11px 20px;

@@ -1,7 +1,18 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { MatDialog } from '@angular/material';
+
+import { DropdownPosition } from '@ng-select/ng-select';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { forkJoin } from 'rxjs/observable/forkJoin';
+
 import {
+  accepted,
   apiParamValueSeparator,
   CampaignSummary,
+  cancel,
+  ConfirmDialogComponent,
   ConversionReportConditions,
   ConversionReportDetails,
   CountryService,
@@ -9,10 +20,15 @@ import {
   LocalizationService,
   localStorageName,
   periodExportLocalizationNames,
+  PublisherAccountService,
   ReportService,
-  SiteService
+  SiteService,
 } from 'src/app/shared';
 import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
+import { AppState } from '../../../../../store/app.state';
+import { selectIsLoadingLargeReport } from '../../../../../store/selectors/report.selectors';
+import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../../store/actions/report.actions';
+import { TakeUntilDestroy } from '../../../../../shared/decorators';
 
 @Component({
   selector: 'app-campaign-summary',
@@ -20,44 +36,79 @@ import { BasePaginationComponent } from 'src/app/shared/components/base-paginati
   styleUrls: ['./campaign-summary.component.scss'],
 
 })
-export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSummary> implements OnInit{
+@TakeUntilDestroy
+export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSummary> implements OnInit, OnDestroy {
   @Input() conditions: ConversionReportConditions;
   @Input() isDefaultResult: boolean;
+  @Input() campaignCount: number;
   @Output() onChangeSummaryCount = new EventEmitter<any>();
   @Output() onDetails = new EventEmitter<any>();
+  @Output() isEmptyData = new EventEmitter<boolean>();
+  @Output() downloadAllReport = new EventEmitter<void>();
+
   currentPageData: CampaignSummary[];
   isPostbackEnabled: boolean = false;
   isLoading: boolean;
   isFailed: boolean;
   zoneId: string;
-  constructor(private reportService: ReportService,
+  dropdownPosition: DropdownPosition = 'top';
+
+  email = '';
+  isLoadingLargeReport = false;
+
+  private componentDestroy: () => Observable<unknown>;
+
+  constructor(
+    private reportService: ReportService,
     private siteService: SiteService,
     private countryService: CountryService,
-    private localizationService: LocalizationService) {
+    private localizationService: LocalizationService,
+    private readonly dialog: MatDialog,
+    private readonly publisherAccountService: PublisherAccountService,
+    private readonly store: Store<AppState>,
+  ) {
     super();
   }
 
   ngOnInit() {
     this.reportService.onTriggerCampaignSummary().subscribe(isTrigger => {
-      if(isTrigger){
+      if (isTrigger) {
         this.currentPageData = [];
         this.loadZoneId();
         this.setPage(this.currentPage);
       }
-    })
+    });
+
+    this.publisherAccountService.getEmail().pipe(takeUntil(this.componentDestroy())).subscribe(email => {
+      this.email = email;
+    });
+    this.store.select(selectIsLoadingLargeReport).subscribe(isLoadingLargeReport => {
+      this.isLoadingLargeReport = isLoadingLargeReport;
+    });
+  }
+
+  ngOnDestroy() {
   }
 
   setCurrentPageData() {
     this.isLoading = true;
     this.reportService.getConversionCampaignSummaryReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.currentPage, this.currentPageSize).subscribe(
       (conversionReportDetails: ConversionReportDetails) => {
+        this.store.dispatch(updateIsLoadedReport({ isLoadedReport: true }));
+        this.store.dispatch(updateIsLoadingLargeReport({ isLoadingLargeReport: false }));
         localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
         this.data = conversionReportDetails.campaignSummaries;
         this.currentPageData = this.data;
-        this.onChangeSummaryCount.emit({ totalConversionsCount: conversionReportDetails.conversionCount, totalReward: conversionReportDetails.totalReward });
+        this.isEmptyData.emit(this.data.length == 0);
+        this.onChangeSummaryCount.emit({
+          totalConversionsCount: conversionReportDetails.conversionCount,
+          totalReward: conversionReportDetails.totalReward,
+          campaignCount: conversionReportDetails.campaignCount,
+        });
         this.allItemsCount = conversionReportDetails.campaignCount;
         this.isPostbackEnabled = conversionReportDetails.isPostbackEnabled;
         this.setPagination();
+        this.isFailed = false;
         this.isLoading = false;
       },
       error => {
@@ -98,6 +149,35 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
         });
   }
 
+  onDownloadAll() {
+    localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
+    forkJoin([
+      this.localizationService.localizeWithParameters(
+        exportFileLocalizationNames.downloadAllDescription,
+        { email: this.email },
+      ),
+      this.localizationService.localizeWithParameters(
+        exportFileLocalizationNames.downloadAllTitle,
+        { number: this.campaignCount },
+      ),
+    ]).subscribe(([description, title]) => {
+      const dialogConfig = {
+        data: {
+          title,
+          description,
+          cancelText: cancel,
+          confirmText: accepted,
+        },
+        width: '450px',
+      };
+      this.dialog.open(ConfirmDialogComponent, dialogConfig).afterClosed().subscribe(data => {
+        if (data) {
+          this.downloadAllReport.emit();
+        }
+      });
+    });
+  }
+
   loadZoneId() {
     this.countryService.getZoneId().subscribe(
       (zoneId: string) => {
@@ -111,5 +191,10 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   redirectTo(campaignId: number, customerType: string, campaignName: string) {
     this.reportService.setCampaignDetail({campaignId, customerType, campaignName})
     this.onDetails.emit({ campaignId, customerType });
+  }
+
+  onSendLink() {
+    this.isLoading = false;
+    this.downloadAllReport.emit();
   }
 }
