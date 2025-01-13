@@ -48,6 +48,7 @@ const mockBonusSettingDetails: BonusSettingDetails = {
     status: true,
     settings: [
         {
+            bonusSettingDetailsId: 11,
             greaterThanEqual: 11,
             lessThan: 0,
             publisherBonus: 11,

@@ -299,6 +299,7 @@ describe( 'AmountSettingComponent Test', () => {
         } );
         underTest.tempValues = [
             {
+                bonusSettingDetailsId: 1,
                 greaterThanEqual: 1,
                 lessThan: 2,
                 publisherBonus: 3,
@@ -307,6 +308,7 @@ describe( 'AmountSettingComponent Test', () => {
                 publisherAgentBonus: 6
             },
             {
+                bonusSettingDetailsId: 7,
                 greaterThanEqual: 7,
                 lessThan: 8,
                 publisherBonus: 9,
@@ -315,6 +317,7 @@ describe( 'AmountSettingComponent Test', () => {
                 publisherAgentBonus: 12
             },
             {
+                bonusSettingDetailsId: 13,
                 greaterThanEqual: 13,
                 lessThan: 14,
                 publisherBonus: 15,
@@ -338,6 +341,7 @@ describe( 'AmountSettingComponent Test', () => {
     it( 'Method removeControl SHOULD show error WHEN less than 2 controls exist', () => {
         // given
         const value1 = {
+            bonusSettingDetailsId: 1,
             greaterThanEqual: 1,
             lessThan: 2,
             publisherBonus: 3,
@@ -346,6 +350,7 @@ describe( 'AmountSettingComponent Test', () => {
             publisherAgentBonus: 6
         };
         const value2 = {
+            bonusSettingDetailsId: 7,
             greaterThanEqual: 7,
             lessThan: 8,
             publisherBonus: 9,
@@ -440,12 +445,47 @@ describe( 'AmountSettingComponent Test', () => {
             publisherAgentBonus: 6
         } );
         formGroup.markAsDirty();
+        underTest.bonusSettingDetails = {
+            bonusOn: 'CONVERSION_COUNT_APPROVED',
+            campaignName: 'A',
+            durationType: 'DAILY',
+            bonusSettingId: 12,
+            bonusType: 'FIXED',
+            campaignId: 12,
+            budgetCap: 0,
+            calculationType: 'FIXED',
+            fromDate: '2025-01-09T00:00:00+0000',
+            toDate: '2025-01-09T23:59:59+0000',
+            paymentBy: 'AT',
+            siteIds: [],
+            status: false,
+            settings: [
+                {
+                    bonusSettingDetailsId: 123,
+                    greaterThanEqual: 1,
+                    lessThan: 2,
+                    publisherBonus: 3,
+                    atBonus: 4,
+                    merchantAgentBonus: 5,
+                    publisherAgentBonus: 6
+                },
+            ]
+        };
 
         // when
         underTest.confirmChange( index );
 
         // then
-        expect( underTest.tempValues[index] ).toEqual( formGroup.value );
+        const expectedValue = {
+            greaterThanEqual: 1,
+            lessThan: 2,
+            publisherBonus: 3,
+            atBonus: 4,
+            merchantAgentBonus: 5,
+            publisherAgentBonus: 6,
+            bonusSettingDetailsId: 123,
+        };
+        expect( underTest.tempValues[index] ).toEqual( expectedValue );
         expect( underTest.settingConfig.emit ).toHaveBeenCalledWith( underTest.tempValues );
     } );
 
@@ -469,6 +509,7 @@ describe( 'AmountSettingComponent Test', () => {
         const formGroup = underTest.amountLevels.at( index );
         spyOn( formGroup, 'markAsPristine' ).and.callThrough();
         underTest.tempValues[index] = {
+            bonusSettingDetailsId: 1,
             greaterThanEqual: 1,
             lessThan: 2,
             publisherBonus: 3,

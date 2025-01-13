@@ -209,6 +209,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
             settings: new FormControl( [] )
         } );
         const value1 = {
+            bonusSettingDetailsId: 1,
             greaterThanEqual: 1,
             lessThan: 2,
             publisherBonus: 3,
@@ -217,6 +218,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
             publisherAgentBonus: 6
         };
         const value2 = {
+            bonusSettingDetailsId: 7,
             greaterThanEqual: 7,
             lessThan: 8,
             publisherBonus: 9,
@@ -315,6 +317,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
             calculateType.fixed,
             [
                 {
+                    bonusSettingDetailsId: 1,
                     greaterThanEqual: 1,
                     lessThan: 2,
                     publisherBonus: 3,
@@ -323,6 +326,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
                     publisherAgentBonus: 6
                 },
                 {
+                    bonusSettingDetailsId: 7,
                     greaterThanEqual: 7,
                     lessThan: 8,
                     publisherBonus: 9,
