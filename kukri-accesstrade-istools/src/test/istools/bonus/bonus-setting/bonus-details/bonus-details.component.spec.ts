@@ -99,6 +99,7 @@ describe( 'BonusDetailsComponent Test', () => {
     it( 'Method ngOnInit SHOULD set settingDetails to data.settings', () => {
         // given
         const setting1 = {
+            bonusSettingDetailsId: 1,
             greaterThanEqual: 1,
             lessThan: null,
             publisherBonus: 100,
@@ -107,6 +108,7 @@ describe( 'BonusDetailsComponent Test', () => {
             publisherAgentBonus: 100,
         };
         const setting2 = {
+            bonusSettingDetailsId: 2,
             greaterThanEqual: 2,
             lessThan: 3,
             publisherBonus: 200,

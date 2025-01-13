@@ -90,7 +90,6 @@ export class AmountSettingComponent implements OnInit {
 
     initControl() {
         return new FormGroup( {
-            [bonusSettingFormControlName.bonusSettingDetailsId]: new FormControl( 0),
             [bonusSettingFormControlName.greaterThanEqual]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
             [bonusSettingFormControlName.lessThan]: new FormControl( null, [Validators.pattern( numberRegex )] ),
             [bonusSettingFormControlName.publisherBonus]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),

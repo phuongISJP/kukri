@@ -56,6 +56,7 @@ describe( 'AddBonusSettingDetailsComponent Test', () => {
     it( 'Method ngOnInit SHOULD initialize settings WHEN component initialization', () => {
         // given
         const value1 = {
+            bonusSettingDetailsId: 1,
             greaterThanEqual: 1,
             lessThan: 2,
             publisherBonus: 3,
@@ -64,6 +65,7 @@ describe( 'AddBonusSettingDetailsComponent Test', () => {
             publisherAgentBonus: 6
         };
         const value2 = {
+            bonusSettingDetailsId: 2,
             greaterThanEqual: 7,
             lessThan: 8,
             publisherBonus: 9,
@@ -94,6 +96,7 @@ describe( 'AddBonusSettingDetailsComponent Test', () => {
     it( 'Method getSettingConfig SHOULD update settings WHEN called', () => {
         // given
         const value1 = {
+            bonusSettingDetailsId: 1,
             greaterThanEqual: 1,
             lessThan: 2,
             publisherBonus: 3,
@@ -102,6 +105,7 @@ describe( 'AddBonusSettingDetailsComponent Test', () => {
             publisherAgentBonus: 6
         };
         const value2 = {
+            bonusSettingDetailsId: 7,
             greaterThanEqual: 7,
             lessThan: 8,
             publisherBonus: 9,
