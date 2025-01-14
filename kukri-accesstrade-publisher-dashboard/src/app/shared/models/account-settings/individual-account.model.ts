@@ -14,4 +14,5 @@ export class IndividualAccount {
     public idCardNumber: string;
     public idCardImageName: string;
     public socialNetworkAccountId: string;
+    public updatedPasswordOn: string;
 }

@@ -1,4 +1,5 @@
 <div class="item-tags-wrapper"
+     draggableScroll
      *ngIf="searchedKeyword || items?.length > 0"
      [ngClass]="[ isMobile || isScrollXHideScrollbar ? 'scrollx-hide-scrollbar' : 'flex-wrap' ]">
     <div *ngIf="searchedKeyword" class="font-weight-500 white-space-nowrap">

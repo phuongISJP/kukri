@@ -182,7 +182,7 @@ ul li a:hover {
     top:55px;
     width: 100%;
     position: fixed;
-    z-index: 999;
+    z-index: 9;
     left: 222px;
     background: #fff;
     border-bottom: 1px solid #EEEEEE;
@@ -191,7 +191,7 @@ ul li a:hover {
     top:101px;
     width: 100%;
     position: fixed;
-    z-index: 999;
+    z-index: 9;
     border-top: 1px solid #EEEEEE;
     height: 60px;
     left: 222px;
@@ -203,7 +203,7 @@ ul li a:hover {
     top: 160px;
     width: 100%;
     position: fixed;
-    z-index: 99999;
+    z-index: 9;
     border-bottom: 1px solid #EEEEEE;
     left: 222px;
     padding-left: 10px;
@@ -342,6 +342,29 @@ ul li a:hover {
         color: white;
         border: 1px solid var(--at-primary);
         transition: 0.3s ease-in-out;
+    }
+    &:disabled {
+        background-color: var(--grey-06);
+        border-color: var(--grey-04);
+        cursor: not-allowed;
+    }
+}
+
+.apply-all-btn {
+    box-shadow: none;
+    .badge {
+        color: var(--white);
+        background-color: var(--at-warning);
+    }
+    &:hover {
+        background: var(--at-primary)!important;
+        color: var(--white);
+        border: 1px solid var(--at-primary);
+        transition: 0.3s ease-in-out;
+        .badge {
+            color: var(--at-primary);
+            background-color: var(--white);
+        }
     }
 }
 

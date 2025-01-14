@@ -1,5 +1,11 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { CreativeLinksComponent, CustomCreative, SubId } from "../../../../app";
+import {
+    AlertsService,
+    CreativeLinksComponent,
+    CustomCreative,
+    LocalizationService,
+    SubId
+} from "../../../../app";
 
 import { NgNavigatorShareService } from 'ng-navigator-share';
 
@@ -10,25 +16,41 @@ class MockNgNavigatorShareService {
     }
 }
 
+class MockAlertsService {
+    showSuccess( param: any ) {
+        return;
+    }
+
+    showError() {
+    }
+}
+
 describe( "CreativeLinksComponent Test", () => {
 
     let underTest: CreativeLinksComponent;
     const mockNgNavigatorShareService = new MockNgNavigatorShareService();
+    const mockAlertsService = new MockAlertsService();
+    const mockLocalizationService = jasmine.createSpyObj( 'LocalizationService', [ 'localize' ] );
     
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
-                { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService }
+                { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
+                { provide: AlertsService, useValue: mockAlertsService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         } );
     } );
-    
-    beforeEach( inject( [NgNavigatorShareService],
-        ( ngNavigatorShareService: NgNavigatorShareService ) => {
-            underTest = new CreativeLinksComponent( ngNavigatorShareService );
+
+    beforeEach( inject( [NgNavigatorShareService, AlertsService, LocalizationService],
+        ( ngNavigatorShareService: NgNavigatorShareService,
+          alertsService: AlertsService,
+          localizationService: LocalizationService
+        ) => {
+            underTest = new CreativeLinksComponent( ngNavigatorShareService, alertsService, localizationService );
         } ) );
     
-    it( "Method onCopyAffiliateLink SHOULD call correct method WHEN copied successfully", () => {
+    it( 'Method onCopyAffiliateLink SHOULD call correct method WHEN copied successfully', () => {
         // given
         const isCopied = true;
         const affiliateLink = 'affiliateLink';
@@ -45,7 +67,7 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.showCopiedFailedAlert ).not.toHaveBeenCalled();
     } );
     
-    it( "Method onCopyAffiliateLink SHOULD call correct method WHEN not copied successfully", () => {
+    it( 'Method onCopyAffiliateLink SHOULD call correct method WHEN not copied successfully', () => {
         // given
         const isCopied = false;
         const affiliateLink = 'affiliateLink';
@@ -94,7 +116,7 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.showCopiedFailedAlert ).toHaveBeenCalled();
     } );
     
-    it( "Method showCopiedSuccessAlert SHOULD set alertTextLinkCopiedSuccessSwitch alert WHEN text link is copied", () => {
+    it( "Method showCopiedSuccessAlert SHOULD show alert success WHEN text link is copied", () => {
         // given
         underTest.subIds = [
             new SubId( 'subId1', '1' ),
@@ -109,16 +131,13 @@ describe( "CreativeLinksComponent Test", () => {
         customCreative.affiliateLink = 'affiliateLink';
         customCreative.textLink = expectedCopiedLink;
         underTest.customCreative = customCreative;
-    
+        spyOn( mockAlertsService, 'showSuccess' ).and.stub();
+
         // when
         underTest.showCopiedSuccessAlert();
     
         // then
-        expect( underTest.alertTextLinkCopiedSuccessSwitch ).toBeTruthy();
-        expect( underTest.alertAffiliateCopiedSuccessSwitch ).toBeFalsy();
-        expect( underTest.alertBannerCopiedSuccessSwitch ).toBeFalsy();
-        expect( underTest.alertTrackingTemplateCopiedSuccessSwitch ).toBeFalsy();
-        expect( underTest.alertFinalUrlCopiedSuccessSwitch ).toBeFalsy();
+        expect( mockAlertsService.showSuccess ).toHaveBeenCalled();
     } );
     
     it( 'Method share SHOULD call service correctly WHEN canShare is true', () => {

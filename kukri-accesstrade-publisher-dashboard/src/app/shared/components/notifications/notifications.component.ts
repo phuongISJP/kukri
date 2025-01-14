@@ -1,14 +1,7 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import {
-    Notification,
-} from "../../../shared/models";
-import {
-    NotificationService, LocalStorageService
-} from "../../../shared/services";
-import {
-    notificationStyle, localStorageName
-} from '../../../shared/constants';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
+import { Notification, } from "../../models";
+import { LocalStorageService, NotificationService } from "../../services";
+import { MAT_DIALOG_DATA } from "@angular/material";
 
 @Component({
     selector: "notifications",
@@ -20,11 +13,9 @@ import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
 export class NotificationComponent implements OnInit {
     notifications: Notification[];
     activePopupNotificationId: number = 0;
-    viewedNotificationIds: number[];
     dataInterval: string = "6000";
 
     constructor( private notificationService: NotificationService,
-        private localStorageService: LocalStorageService,
         @Inject(MAT_DIALOG_DATA) public data: any) {
         this.notifications = data.notifications;
         this.activePopupNotificationId = data.activePopupNotificationId;

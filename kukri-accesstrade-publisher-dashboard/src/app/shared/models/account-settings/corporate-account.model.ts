@@ -22,4 +22,5 @@ export class CorporateAccount {
     public pkpImageUrl: string;
     public commercialRegistrationNumber: string;
     public vatNumber: string;
+    public updatedPasswordOn: string;
 }

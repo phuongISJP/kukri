@@ -8,12 +8,15 @@ import {
     campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
+    SiteService,
+    campaignDetailsPath
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../../store/app.state';
-import { loadListTerminatedCampaigns } from '../../../../../store/actions/campaigns.actions';
+import {
+    loadListTerminatedCampaigns
+} from '../../../../../store/actions/campaigns.actions';
 
 @Component( {
     selector: 'app-terminated-campaigns',
@@ -23,6 +26,7 @@ import { loadListTerminatedCampaigns } from '../../../../../store/actions/campai
 export class TerminatedCampaignsComponent extends BaseCampaignsListingComponent implements OnDestroy {
 
     campaignType = 'terminatedCampaignCount';
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

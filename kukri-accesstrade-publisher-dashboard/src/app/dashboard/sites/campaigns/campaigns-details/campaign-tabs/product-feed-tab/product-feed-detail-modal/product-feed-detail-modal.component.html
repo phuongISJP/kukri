@@ -1,0 +1,32 @@
+<mat-dialog-content class="product-feed-detail-wrapper">
+    <div class="header">
+        <div class="title mb16">
+            <span style="font-size: 18px;">{{data.name | translate}}</span>
+            <button type="button" class="close" mat-dialog-close>
+                <span class="ion-android-close"></span>
+            </button>
+        </div>
+    </div>
+    <div class="product-feed-detail">
+        <label class="sub-title">{{'Description' | translate}}</label>
+        <p>{{data.description || '-'}}</p>
+        <label class="sub-title">{{'Update time' | translate}}</label>
+        <p class="mb16">{{data.updatedTime | date: longDateFormat}}</p>
+        <label class="sub-title w100">{{'Product Feed URL' | translate}}</label>
+        <div class="product-feed-url-block">
+            <div class="product-feed-url">{{data.baseUrl}}</div>
+        <div class="circle-icon-button copy-icon">
+                <span class="material-symbols-outlined tooltip-sm"
+                      [atTooltip]="'Copy link' | translate"
+                      clip="{{data.baseUrl}}"
+                      (onClip)="onCopyLink($event)">content_copy</span>
+        </div>
+        <div class="circle-icon-button download-icon">
+                <span class="material-symbols-outlined tooltip-sm"
+                      [atTooltip]="'Download' | translate"
+                      [tooltipPlacement]="isMobile ? 'left' : 'up'"
+                      (click)="download(data.baseUrl)">download</span>
+        </div>
+        </div>
+    </div>
+</mat-dialog-content>

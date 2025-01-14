@@ -32,7 +32,6 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     isAffiliated = false;
     showFullCountries = false;
     showFullRewards = false;
-    showFullDescription = false;
     currencyCode: string;
 
     targetDeviceGroups = campaignGroupTargetDeviceTypes;
@@ -59,6 +58,31 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
 
     protected readonly trafficRestrictionsTooltips = TrafficRestrictionsTooltips;
     maxRewardLabel = 'Max reward';
+
+    get hasConversionGroup() {
+        return this.campaign && (
+          this.localizedConversionWindow !== this.defaultValue
+          || this.validationTerm !== this.defaultValue
+          || this.rejectCondition !== this.defaultValue
+          || (this.rejectConditions && this.rejectConditions.length > 0)
+          || this.requiredAction !== this.defaultValue
+        );
+    }
+
+    get hasRewardGroup() {
+        return this.campaign && (
+          (this.campaign.defaultRewards && this.campaign.defaultRewards.length > 0)
+          || (this.campaign.categoryRewards && this.campaign.categoryRewards.length > 0 && this.campaign.isRewardsByCategoriesVisible)
+        );
+    }
+
+    get hasTrafficGroup() {
+        return this.campaign && (
+          (this.campaign.invalidTrafficRestrictions && this.campaign.invalidTrafficRestrictions.length > 0)
+          || (this.campaign.validTrafficRestrictions && this.campaign.validTrafficRestrictions.length > 0)
+          || (this.campaign.customerCountries && this.campaign.customerCountries.length > 0)
+        );
+    }
 
     constructor(
         private localStorageService: LocalStorageService,

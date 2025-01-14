@@ -1,0 +1,57 @@
+<form [formGroup]="searchCheckboxForm"
+      (keydown.enter)="$event.preventDefault()"
+      (reset)="onReset()">
+  <div class="d-flex flex-column h100">
+    <div class="flex-shrink-0 d-flex flex-column gap10 pdb16 categories-search-checkbox">
+      <div class="d-flex justify-content-between">
+        <div class="font-size-16 font-weight-700">{{ data.selectorName | translate }}</div>
+        <span class="material-symbols-outlined campaigns-search-icon cursor-pointer" (click)="onClose()">close</span>
+      </div>
+      <ng-container *ngIf="data.isShowSelectedItemGroup && selectedItemGroups?.length > 0">
+        <app-item-tags [items]="selectedItemGroups"
+                       (removeItem)="onRemoveSelectedItemGroup($event)"></app-item-tags>
+      </ng-container>
+      <mat-form-field class="w100" appearance="outline" *ngIf="data.isShowSearchBox">
+        <input type="text"
+               matInput
+               placeholder="{{ data?.placeholder || 'Search' | translate }}"
+               formControlName="keyword"
+               class="advanced-search-input">
+      </mat-form-field>
+    </div>
+    <div class="flex-1 overflow-y-auto grey-scrollbar-style">
+      <div class="d-flex flex-column gap5" formArrayName="itemGroups" *ngIf="itemGroupsFormArray.controls?.length > 0">
+        <ng-container *ngFor="let control of itemGroupsFormArray.controls; let i = index" [formGroupName]="i">
+          <div class="ui-checkbox ui-checkbox-success d-flex justify-content-between"
+               *ngIf="isShowItemGroup(control)">
+            <span class="ui-checkbox-item-title">{{ control?.value?.name | translate }}</span>
+            <label class="ui-checkbox-inline">
+              <input type="checkbox" class="checkbox" formControlName="checked">
+              <span></span>
+            </label>
+          </div>
+          <div formArrayName="items" *ngIf="control.controls['items'].controls?.length > 0">
+            <ng-container *ngFor="let subControl of control.controls['items'].controls; let j = index"
+                          [formGroupName]="j">
+              <div class="nested-checkbox" *ngIf="isShowSubItemGroup(control, subControl)">
+                <span class="ui-checkbox ui-checkbox-success d-flex justify-content-between">
+                  <span class="ui-checkbox-item-title">{{ subControl?.value?.name | translate }}</span>
+                  <label class="ui-checkbox-inline">
+                    <input type="checkbox" class="checkbox" formControlName="checked">
+                    <span></span>
+                  </label>
+                </span>
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="flex-shrink-0 pdt16">
+      <button class="btn btn-default w100"
+              [class.disabled]="isDisabledClearAllButton"
+              type="reset">{{ "Clear All" | translate }}
+      </button>
+    </div>
+  </div>
+</form>

@@ -134,6 +134,7 @@
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "การตั้งค่าบัญชี",
+  "Sign out": "ออกจากระบบ",
 
   "__SHOW BANK ACCOUNT__": "show-bank-account.component.html",
   "Bank Account": "บัญชีธนาคาร",
@@ -214,6 +215,7 @@
   "Change Password": "เปลี่ยนรหัสผ่าน",
   "Current password is not correct.": "รหัสผ่านปัจจุุบันไม่ถูกต้อง",
   "Password is updated successfully.": "อัพเดทรหัสผ่านสำเร็จ",
+  "Failed to update the password.": "การอัพเดทรหัสผ่านล้มเหลว",
   "Current Password": "รหัสผ่านปัจจุบัน",
   "Password length should be between 6 and 32": "รหัสผ่านควรมีความยาวระหว่าง 6-32 ตัวอักษร",
   "New Password": "รหัสผ่านใหม่",
@@ -224,6 +226,7 @@
   "Sites": "ไซต์",
   "New": "ใหม่",
   "Failed to create a site.": "การสร้างไซต์ล้มเหลว",
+  "Failed to update a site." : "การอัพเดทไซต์ล้มเหลว",
   "Type": "รูปแบบ",
   "up to": "ขึ้นไป",
   "categories": "ประเภท",
@@ -466,7 +469,7 @@
   "Applied Campaigns": "แคมเปญที่รอการตรวจสอบ",
   "Failed to show applied campaigns.": "การแสดงแคมเปญที่สมัครแล้วล้มเหลว",
   "Categories": "ประเภท",
-  "Applied On": "สมัครที่",
+  "Applied on": "สมัครที่",
   "You don't have any campaign applications requiring a review at the moment.": "คุณไม่มีการสมัครแคมเปญที่รอการพิจารณาในขณะนี้",
   "Application": "แอปพลิเคชัน",
 
@@ -514,9 +517,10 @@
   "Generate": "Generate",
   "Maximum 100 URLs": "สูงสุด 100 URLs",
   "My Custom Creatives": "Custom Creatives ของฉัน",
+  "There is no data available at the moment.": "ขณะนี้ไม่มีข้อมูลที่สามารถให้บริการได้",
   "The creatives below will be available in 3 minutes.": "ครีเอทีฟข้างล่างจะพน้อมใช้ภายใน 3 นาที",
   "Failed to copy.": "การคัดลอกลิงค์ล้มเหลว",
-  "Failed to copy the link.": "การคัดลอกลิงค์ล้มเหลว",
+  "Failed to copy the link.": "การคัดลอกลิงค์ล้มเหลว.",
   "Affiliate link is copied.": "คัดลอกลิงค์แอฟฟิลิเอทแล้ว",
   "Text link code is copied.": "คัดลอกลิ้งค์ตัวอักษรแล้ว",
   "Banner link code is copied.": "คัดลอกลิงค์แบนเนอร์แล้ว",
@@ -594,6 +598,7 @@
   "Product Feed URL": "URL รายชื่อผลิตภัณฑ์",
   "No product feed is available for this campaign.": "ไม่พบรายชื่อผลิตภัณฑ์ที่พร้อมใช้สำหรับแคมเปญนี้",
   "Download": "ดาวน์โหลด",
+  "Update time": "เวลาอัพเดท",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "ลิงก์ด่วน",
@@ -614,7 +619,7 @@
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "การแสดง/สมัครแคมเปญที่ถูกปฏิเสธล้มเหลว",
   "Apply Again": "สมัครอีกครั้ง",
-  "Rejected On": "ถูกปฏิเสธบน",
+  "Rejected on": "ถูกปฏิเสธบน",
   "You don't have any rejected campaigns at the moment.": "ท่านไม่มีแคมเปญที่ถูกปฎิเสธในขณะนี้",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
@@ -1068,5 +1073,14 @@
   "Hide Sub ID" : "ซ่อน Sub ID",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
-  "First": "First"
+  "First": "First",
+
+  "Download all {}": "ดาวน์โหลดทั้งหมด {{number}} รายการ",
+  "Download all {} highlight": "ดาวน์โหลดทั้งหมด <span class=\"font-weight-700\">{{number}}</span> รายการ",
+  "Download all {} description": "ลิงก์สำหรับดาวน์โหลดจะถูกส่งไปที่อีเมล์ของคุณ <span class=\"font-weight-700\">{{email}}</span> เมื่อรายงานถูกสร้างเรียบร้อยแล้ว",
+  "It seems like the report is very large and may take awhile for the system to generate it...": "ดูเหมือนว่ารายงานจะมีขนาดใหญ่ และอาจใช้เวลาสักครู่สำหรับระบบในการสร้างรายงานนี้",
+  "Send Link": "ส่งลิงก์",
+  "Your report will not be saved.": "รายงานของคุณจะไม่ถูกบันทึก",
+  "This month": "เดือนนี้",
+  "Last month": "เดือนที่แล้ว"
 }

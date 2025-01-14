@@ -320,9 +320,9 @@ describe( 'CampaignClosureComponent Test', () => {
         underTest.conditions = conditions;
         let pageSize = 10;
         let pageNo = 1;
-        const content = [];
-        const pages = {1: 'page1', 2: 'page2'};
-        const expected = {content: content, pages: pages}
+        const contentData = [];
+        const count = 100;
+        const expected = {content: contentData, totalCount: count};
         spyOn( mockCampaignClosureService, 'getDefaultCampaignClosures' ).and.returnValue( of( expected ) );
         spyOn( underTest, 'initCheckList' ).and.stub();
 
@@ -330,9 +330,8 @@ describe( 'CampaignClosureComponent Test', () => {
         underTest.loadCampaignClosureDetail( pageSize, pageNo);
 
         // then
-        expect(underTest.campaignClosures).toBe(content);
-        expect(underTest.campaignClosurePages).toBe(pages);
-        expect(underTest.totalItems ).toBe(20);
+        expect(underTest.campaignClosures).toBe(contentData);
+        expect(underTest.totalItems ).toBe(count);
         expect(underTest.isCampaignClosureTableLoading ).toBeFalsy();
         expect(underTest.initCheckList ).toHaveBeenCalled();
     } );

@@ -54,3 +54,7 @@
 .google-visualization-table-th, .google-visualization-table-td {
   padding: 2px 1em !important;
 }
+
+.table-layout-fixed {
+  table-layout: fixed;
+}

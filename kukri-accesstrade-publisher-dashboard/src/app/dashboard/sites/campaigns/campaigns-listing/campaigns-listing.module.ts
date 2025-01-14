@@ -1,10 +1,19 @@
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { ClipModule } from 'ng2-clip';
-import { PipesModule } from '../../../../shared/modules';
+import {
+    DirectivesModule,
+    ItemTagsModule,
+    PipesModule
+} from '../../../../shared/modules';
 import { NgModule } from '@angular/core';
 import { CampaignsListingComponent } from './campaigns-listing.component';
 import { FormsModule } from '@angular/forms';
-import { AffiliationLinkUrlsModule, BaseModule, CampaignsSearchModule, SearchCheckboxModule } from 'src/app/shared/modules';
+import {
+    AffiliationLinkUrlsModule,
+    BaseModule,
+    CampaignsSearchModule,
+    SearchCheckboxModule
+} from 'src/app/shared/modules';
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
@@ -14,15 +23,20 @@ import { AppliedCampaignsComponent } from './applied-campaigns';
 import { RejectedCampaignsComponent } from './rejected-campaigns';
 import { PausedCampaignsComponent } from './paused-campaigns';
 import { TerminatedCampaignsComponent } from './terminated-campaigns';
-import { DirectivesModule } from '../../../../shared/modules/directives.module';
 import { AffiliatedCampaignsComponent } from './affiliated-campaigns';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import {
+    PagingControllerModule
+} from '../../../../shared/modules/paging-controller.module';
+import {
+    CampaignsGroupBlockModule
+} from '../../../../shared/modules/campaigns-group-block.module';
 
-@NgModule({
-  declarations: [
-    CampaignsListingComponent, RecommendedCampaignsComponent, AvailableCampaignsComponent,
-    AppliedCampaignsComponent, AffiliatedCampaignsComponent, RejectedCampaignsComponent,
-    PausedCampaignsComponent, TerminatedCampaignsComponent],
+@NgModule( {
+    declarations: [
+        CampaignsListingComponent, RecommendedCampaignsComponent, AvailableCampaignsComponent,
+        AppliedCampaignsComponent, AffiliatedCampaignsComponent, RejectedCampaignsComponent,
+        PausedCampaignsComponent, TerminatedCampaignsComponent],
     imports: [
         BaseModule,
         FormsModule,
@@ -34,9 +48,14 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
         CampaignsSearchModule,
         AffiliationLinkUrlsModule,
         DirectivesModule,
+        PagingControllerModule,
+        CampaignsGroupBlockModule,
+        ItemTagsModule,
+        DirectivesModule,
         NgxSkeletonLoaderModule,
     ],
-  exports: [CampaignsListingComponent],
-  providers: [CampaignService, NgNavigatorShareService]
-})
-export class CampaignsListingModule { }
+    exports: [CampaignsListingComponent],
+    providers: [CampaignService, NgNavigatorShareService]
+} )
+export class CampaignsListingModule {
+}

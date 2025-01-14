@@ -1,6 +1,6 @@
 .campaign-custom-creatives {
   .campaign-custom-creatives {
-    background: #FFFFFF;
+    background: #EFEFEF;
     display: flex;
     flex-direction: column;
 
@@ -9,9 +9,11 @@
     }
 
     .custom-creative-list {
+      margin-top: 8px;
+      margin-bottom: 32px;
       position: relative;
       min-height: 250px;
-
+      border-radius: 10px;
       .loading-refresh {
         position: absolute;
         top: 0;

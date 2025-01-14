@@ -202,7 +202,7 @@
 
 .mat-form-field-infix {
     padding: .5em 0;
-    border-top: .84375em solid transparent
+    border-top: .421875em solid transparent
 }
 
 .mat-form-field-can-float .mat-input-server:focus + .mat-form-field-label-wrapper .mat-form-field-label, .mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
@@ -357,7 +357,7 @@ input.mat-input-element {
 }
 
 .mat-radio-button {
-    font-family: Roboto, "Helvetica Neue", sans-serif
+    font-family: "Metropolis", Roboto, "Helvetica Neue", sans-serif
 }
 
 .mat-select {
@@ -621,7 +621,6 @@ input.mat-input-element {
     z-index: 1000;
     pointer-events: auto;
     -webkit-tap-highlight-color: transparent;
-    transition: opacity .4s cubic-bezier(.25, .8, .25, 1);
     opacity: 0
 }
 
@@ -636,7 +635,7 @@ input.mat-input-element {
 }
 
 .cdk-overlay-dark-backdrop {
-    background: rgba(0, 0, 0, .32)
+  background: rgba(0, 0, 0, .5)
 }
 
 .cdk-overlay-transparent-backdrop, .cdk-overlay-transparent-backdrop.cdk-overlay-backdrop-showing {
@@ -1738,15 +1737,15 @@ mat-footer-row, mat-header-row, mat-row, td.mat-cell, td.mat-footer-cell, th.mat
 }
 
 .mat-form-field-appearance-outline .mat-form-field-outline {
-    color: rgba(0, 0, 0, .12)
+    color: rgba(0, 0, 0, .12);
 }
 
 .mat-form-field-appearance-outline .mat-form-field-outline-thick {
-    color: rgba(0, 0, 0, .87)
+    color: rgba(0, 0, 0, .12);
 }
 
 .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
-    color: var(--at-primary)
+    color: rgba(0, 0, 0, .12);
 }
 
 .mat-form-field-appearance-outline.mat-focused.mat-accent .mat-form-field-outline-thick {
@@ -2277,7 +2276,7 @@ mat-footer-row, mat-header-row, mat-row, td.mat-cell, td.mat-footer-cell, th.mat
 }
 
 .mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar {
-    background-color: var(--at-primary)
+    background-color: var(--at-secondary)
 }
 
 .mat-tab-group.mat-primary.mat-background-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary.mat-background-primary .mat-ink-bar {
@@ -2444,4 +2443,71 @@ mat-footer-row, mat-header-row, mat-row, td.mat-cell, td.mat-footer-cell, th.mat
 
 .mat-simple-snackbar-action {
     color: #ff4081
+}
+
+.custom-text .mat-radio-label {
+    font-weight: 400 !important;
+    .mat-radio-label-content {
+        margin-top: 3px;
+    }
+}
+
+.mat-tab-labels {
+    .mat-tab-label-content {
+        font-family: "Metropolis", Roboto, "Helvetica Neue", sans-serif;
+        font-size: 16px;
+    }
+}
+
+.sub-id-tabs-wrapper {
+    .mat-tab-labels {
+        .mat-tab-label-content {
+            text-transform: unset!important;
+            font-weight: 500 !important;
+        }
+    }
+}
+
+.mat-form-field-outline-start {
+    border-radius: 28px 0 0 28px !important;
+    min-width: 28px !important;
+}
+
+.mat-form-field-outline-end {
+    border-radius: 0 28px 28px 0 !important;
+    min-width: 28px !important;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-flex {
+    padding: 0 12px !important;
+}
+
+.mat-form-field-flex:hover {
+    .mat-form-field-outline-start {
+        border-color: rgb(0, 0, 0, 0.12);
+    }
+
+    .mat-form-field-outline-end {
+        border-color: rgb(0, 0, 0, 0.12);
+    }
+}
+
+.mat-form-field-wrapper {
+    padding-bottom: 0 !important;
+}
+
+.full-screen-dialog {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+}
+
+.flexible-screen-dialog {
+    @media screen and (max-width: 767px) {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+    }
 }

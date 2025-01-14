@@ -14,6 +14,12 @@ export module reportChangeTitle{
     export const changeRate: string = "rate of change";
 }
 
+export module reportLeave {
+    export const title = 'Do you want to leave this page?';
+    export const description = 'Your report will not be saved.';
+    export const leave = 'Leave';
+}
+
 export const numberOfElementComparisonReportGroup: number = 4;
 
 export const accepted = 'OK';

@@ -68,7 +68,6 @@
     order: 2;
     align-self: stretch;
     flex-grow: 0;
-    margin: 20px 0px;
     padding: 0px;
     background-color: inherit;
     border: none;
@@ -278,10 +277,21 @@ u {
     color: var(--grey-02);
 }
 
+.campaign-details-wrapper {
+    padding: 16px;
+}
+
+.campaign-details-block {
+    padding: 16px;
+}
+
 @media screen and (max-width: 768px) {
     .campaign-details {
         display: block;
         width: 100%
+    }
+    .campaign-details-block {
+        padding: 12px;
     }
     .campaign-details-lable-padding {
         padding: 20px 0 0 0;
@@ -336,5 +346,3 @@ u {
         color: var(--at-primary);
     }
 }
-
-

@@ -1,17 +1,24 @@
-import {fakeAsync, inject, TestBed, tick} from '@angular/core/testing';
-import {ActivatedRoute, Router} from '@angular/router';
-import {LocalizationService, PostbackParameter, postbackParameterTypeName, SiteService} from '../../../../../app';
-import {Observable, of} from 'rxjs';
+import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
+import { TranslateService } from '@ngx-translate/core';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import {
-    UpdatePostbackComponent
-} from '../../../../../app/dashboard/account-settings/sites/update-postback/update-postback.component';
-import {FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
-import {TranslateService} from '@ngx-translate/core';
-
-class MockRouter {
-    navigate(): void {
-    }
-}
+    LocalizationService,
+    Postback,
+    PostbackParameter,
+    postbackParameterTypeName,
+    SiteService
+} from '../../../../../app';
+import { Observable, of } from 'rxjs';
+import {
+    UpdatePostbackDialogComponent
+} from '../../../../../app/dashboard/account-settings/sites/update-postback-dialog/update-postback-dialog.component';
+import {
+    FormArray,
+    FormBuilder,
+    FormControl,
+    FormGroup,
+    ReactiveFormsModule
+} from '@angular/forms';
 
 class MockSiteService {
     updatePostback( siteId: number, postback: any ): Observable<any> {
@@ -35,10 +42,6 @@ class MockLocalizationService {
     }
 }
 
-class MockActivatedRoute {
-    params = Observable.of( { id: 123 } );
-}
-
 class MockFormBuilder {
     group() {
     }
@@ -51,14 +54,19 @@ class MockFormBuilder {
 
 }
 
+class MockDialog {
+    open() {
+    }
+}
+
 describe( 'UpdatePostbackComponent Test', () => {
-    let underTest: UpdatePostbackComponent;
-    let mockRouter = new MockRouter();
-    const mockActivatedRoute = new MockActivatedRoute();
+    let underTest: UpdatePostbackDialogComponent;
     const mockTranslateService = new MockTranslateService();
     const mockSiteService = new MockSiteService();
     const mockLocalizationService = new MockLocalizationService();
     const mockFormBuilder = new MockFormBuilder();
+    const mockData = { siteId: 123, postback: new Postback() };
+    const mockDialog = new MockDialog();
     const formGroup = new FormGroup( {
         postbackParameters: new FormArray( [
             new FormControl( { type: 'type1', name: 'name1', value: 'value1' } ),
@@ -70,26 +78,38 @@ describe( 'UpdatePostbackComponent Test', () => {
     } );
 
     beforeEach( () => {
-        mockRouter = {
-            navigate: jasmine.createSpy( 'navigate' ),
-        };
 
         TestBed.configureTestingModule( {
             imports: [ReactiveFormsModule],
             providers: [
-                { provide: Router, useValue: mockRouter },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: MatDialogRef, useValue: {} },
+                { provide: MAT_DIALOG_DATA, useValue: mockData },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: FormBuilder, useValue: mockFormBuilder },
+                { provide: MatDialog, useValue: mockDialog },
             ]
         } );
     } );
 
-    beforeEach( inject( [Router, ActivatedRoute, SiteService, TranslateService, LocalizationService, FormBuilder],
-        ( router: Router, route: ActivatedRoute, siteService: SiteService, translateService: TranslateService, localizationService: LocalizationService, formBuilder: FormBuilder ) => {
-            underTest = new UpdatePostbackComponent( router, route, siteService, translateService, localizationService, formBuilder );
+    beforeEach( inject( [MatDialogRef, MAT_DIALOG_DATA, SiteService, TranslateService, LocalizationService, FormBuilder, MatDialog],
+        ( dialogRef: MatDialogRef<any>,
+          data: any,
+          siteService: SiteService,
+          translateService: TranslateService,
+          localizationService: LocalizationService,
+          formBuilder: FormBuilder,
+          dialog: MatDialog ) => {
+            dialogRef = TestBed.get( MatDialogRef );
+            dialogRef.close = jasmine.createSpy( 'close' );
+            data = TestBed.get( MAT_DIALOG_DATA );
+            formBuilder = TestBed.get( FormBuilder );
+            underTest = new UpdatePostbackDialogComponent(
+                dialogRef, data,
+                siteService, translateService,
+                localizationService, formBuilder, dialog );
+            dialogRef.componentInstance = underTest;
         } ) );
 
 
@@ -160,22 +180,81 @@ describe( 'UpdatePostbackComponent Test', () => {
 
         // then
         expect( mockSiteService.updatePostback ).toHaveBeenCalledWith( 123, underTest.postback );
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account-settings/property/postback/show', 123] );
     } ) );
 
     it( 'Method groupParametersByType SHOULD group parameters by type and apply "hidden" class', () => {
         // given
         const mockElements = [
-            { id: 'FIXED_1', classList: { add: jasmine.createSpy( 'add' ), remove: jasmine.createSpy( 'remove' ) } },
-            { id: 'FIXED_2', classList: { add: jasmine.createSpy( 'add' ), remove: jasmine.createSpy( 'remove' ) } },
-            { id: 'CONVERSION_DATA_1', classList: { add: jasmine.createSpy( 'add' ), remove: jasmine.createSpy( 'remove' ) } },
-            { id: 'CONVERSION_DATA_2', classList: { add: jasmine.createSpy( 'add' ), remove: jasmine.createSpy( 'remove' ) } },
-            { id: 'SUB_ID_UTM_1', classList: { add: jasmine.createSpy( 'add' ), remove: jasmine.createSpy( 'remove' ) } },
-            { id: 'SUB_ID_UTM_2', classList: { add: jasmine.createSpy( 'add' ), remove: jasmine.createSpy( 'remove' ) } },
-            { id: 'SUB_ID_TARGET_1', classList: { add: jasmine.createSpy( 'add' ), remove: jasmine.createSpy( 'remove' ) } },
-            { id: 'SUB_ID_TARGET_2', classList: { add: jasmine.createSpy( 'add' ), remove: jasmine.createSpy( 'remove' ) } },
-            { id: 'SUB_ID_OPT_1', classList: { add: jasmine.createSpy( 'add' ), remove: jasmine.createSpy( 'remove' ) } },
-            { id: 'SUB_ID_OPT_2', classList: { add: jasmine.createSpy( 'add' ), remove: jasmine.createSpy( 'remove' ) } },
+            {
+                id: 'FIXED_1',
+                classList: {
+                    add: jasmine.createSpy( 'add' ),
+                    remove: jasmine.createSpy( 'remove' )
+                }
+            },
+            {
+                id: 'FIXED_2',
+                classList: {
+                    add: jasmine.createSpy( 'add' ),
+                    remove: jasmine.createSpy( 'remove' )
+                }
+            },
+            {
+                id: 'CONVERSION_DATA_1',
+                classList: {
+                    add: jasmine.createSpy( 'add' ),
+                    remove: jasmine.createSpy( 'remove' )
+                }
+            },
+            {
+                id: 'CONVERSION_DATA_2',
+                classList: {
+                    add: jasmine.createSpy( 'add' ),
+                    remove: jasmine.createSpy( 'remove' )
+                }
+            },
+            {
+                id: 'SUB_ID_UTM_1',
+                classList: {
+                    add: jasmine.createSpy( 'add' ),
+                    remove: jasmine.createSpy( 'remove' )
+                }
+            },
+            {
+                id: 'SUB_ID_UTM_2',
+                classList: {
+                    add: jasmine.createSpy( 'add' ),
+                    remove: jasmine.createSpy( 'remove' )
+                }
+            },
+            {
+                id: 'SUB_ID_TARGET_1',
+                classList: {
+                    add: jasmine.createSpy( 'add' ),
+                    remove: jasmine.createSpy( 'remove' )
+                }
+            },
+            {
+                id: 'SUB_ID_TARGET_2',
+                classList: {
+                    add: jasmine.createSpy( 'add' ),
+                    remove: jasmine.createSpy( 'remove' )
+                }
+            },
+            {
+                id: 'SUB_ID_OPT_1',
+                classList: {
+                    add: jasmine.createSpy( 'add' ),
+                    remove: jasmine.createSpy( 'remove' )
+                }
+            },
+            {
+                id: 'SUB_ID_OPT_2',
+                classList: {
+                    add: jasmine.createSpy( 'add' ),
+                    remove: jasmine.createSpy( 'remove' )
+                }
+            },
         ];
 
         spyOn( document, 'querySelectorAll' ).and.returnValue( mockElements );
@@ -227,7 +306,10 @@ describe( 'UpdatePostbackComponent Test', () => {
             { name: 'name3', value: 'value3', type: 'type3' }
         ];
         const index = 1; // Choose an index where name or value has changed
-        underTest.postbackParametersControl.at( index ).patchValue( { name: 'newName', value: 'newValue' } );
+        underTest.postbackParametersControl.at( index ).patchValue( {
+            name: 'newName',
+            value: 'newValue'
+        } );
 
         // when
         const result = underTest.isValueChange( index );
@@ -245,7 +327,10 @@ describe( 'UpdatePostbackComponent Test', () => {
             { name: 'name3', value: 'value3', type: 'type3' }
         ];
         const index = 1;
-        underTest.postbackParametersControl.at( index ).patchValue( { name: 'name2', value: 'value2' } );
+        underTest.postbackParametersControl.at( index ).patchValue( {
+            name: 'name2',
+            value: 'value2'
+        } );
 
         // when
         const result = underTest.isValueChange( index );
@@ -308,10 +393,26 @@ describe( 'UpdatePostbackComponent Test', () => {
 
     it( 'Method sortWithEmbeddedNumber SHOULD sort PostbackParameters with embedded numbers', () => {
         // given
-        const a: PostbackParameter = { name: 'Parameter 1', type: 'FIXED', value: 'Value 1' };
-        const b: PostbackParameter = { name: 'Parameter 10', type: 'FIXED', value: 'Value 10' };
-        const c: PostbackParameter = { name: 'Parameter 2', type: 'FIXED', value: 'Value 2' };
-        const d: PostbackParameter = { name: 'Parameter A', type: 'FIXED', value: 'Value A' };
+        const a: PostbackParameter = {
+            name: 'Parameter 1',
+            type: 'FIXED',
+            value: 'Value 1'
+        };
+        const b: PostbackParameter = {
+            name: 'Parameter 10',
+            type: 'FIXED',
+            value: 'Value 10'
+        };
+        const c: PostbackParameter = {
+            name: 'Parameter 2',
+            type: 'FIXED',
+            value: 'Value 2'
+        };
+        const d: PostbackParameter = {
+            name: 'Parameter A',
+            type: 'FIXED',
+            value: 'Value A'
+        };
 
         // when
         const sortedParameters = [a, b, c, d].sort( underTest.sortWithEmbeddedNumber );
@@ -352,113 +453,121 @@ describe( 'UpdatePostbackComponent Test', () => {
         underTest.sortPostbackParameterSelector();
 
         // then
-        expect( underTest.conversionDataTypesForSelector.sort ).toHaveBeenCalledWith( underTest.sortCore);
+        expect( underTest.conversionDataTypesForSelector.sort ).toHaveBeenCalledWith( underTest.sortCore );
         expect( underTest.utmSubIds.sort ).toHaveBeenCalledWith( underTest.sortCore );
         expect( underTest.targetSubIds.sort ).toHaveBeenCalledWith( underTest.sortCore );
-        expect( underTest.optSubIds.sort ).toHaveBeenCalledWith( underTest.sortWithEmbeddedNumber);
+        expect( underTest.optSubIds.sort ).toHaveBeenCalledWith( underTest.sortWithEmbeddedNumber );
     } );
 
-    it('Method translatePostbackParameter SHOULD translate postback parameter names', () => {
+    it( 'Method translatePostbackParameter SHOULD translate postback parameter names', () => {
         // given
         const parameters = [
             { name: 'Parameter 1', value: 'value1', type: 'FIXED' },
             { name: 'Parameter 2', value: 'value2', type: 'FIXED' }
         ];
-        spyOn(mockLocalizationService, 'localize').and.returnValues('Localized value1', 'Localized value2');
+        spyOn( mockLocalizationService, 'localize' ).and.returnValues( 'Localized value1', 'Localized value2' );
 
         // when
-        underTest.translatePostbackParameter(parameters);
+        underTest.translatePostbackParameter( parameters );
 
         // then
-        expect(mockLocalizationService.localize).toHaveBeenCalledWith('value1');
-        expect(mockLocalizationService.localize).toHaveBeenCalledWith('value2');
-        expect(parameters).toEqual([
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( 'value1' );
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( 'value2' );
+        expect( parameters ).toEqual( [
             { name: 'Localized value1', value: 'value1', type: 'FIXED' },
             { name: 'Localized value2', value: 'value2', type: 'FIXED' }
-        ]);
-    });
+        ] );
+    } );
 
-    it('Method sortingParametersByType SHOULD sort parameters by type according to the specified order', () => {
+    it( 'Method sortingParametersByType SHOULD sort parameters by type according to the specified order', () => {
         // given
         const parameters = [
             { type: postbackParameterTypeName.custom, name: 'custom', value: 'custom' },
             { type: postbackParameterTypeName.utm, value: 'utm', name: 'utm' },
             { type: postbackParameterTypeName.target, value: 'target', name: 'target' },
-            { type: postbackParameterTypeName.conversionData, value: 'conversionData', name: 'conversionData' },
+            {
+                type: postbackParameterTypeName.conversionData,
+                value: 'conversionData',
+                name: 'conversionData'
+            },
             { type: postbackParameterTypeName.opt, value: 'opt', name: 'opt' }
         ];
 
         // when
-        underTest.sortingParametersByType(parameters);
+        underTest.sortingParametersByType( parameters );
 
         // then
-        expect(parameters).toEqual([
-            { type: postbackParameterTypeName.conversionData, value: 'conversionData', name: 'conversionData' },
+        expect( parameters ).toEqual( [
+            {
+                type: postbackParameterTypeName.conversionData,
+                value: 'conversionData',
+                name: 'conversionData'
+            },
             { type: postbackParameterTypeName.utm, value: 'utm', name: 'utm' },
             { type: postbackParameterTypeName.target, value: 'target', name: 'target' },
             { type: postbackParameterTypeName.opt, value: 'opt', name: 'opt' },
             { type: postbackParameterTypeName.custom, value: 'custom', name: 'custom' }
-        ]);
-    });
+        ] );
+    } );
 
-    it('Method removeSubId SHOULD remove an item from the controlArray and tempParameters and call groupParametersByType', async (done: DoneFn) => {
+    it( 'Method removeSubId SHOULD remove an item from the controlArray and tempParameters and call groupParametersByType', async( done: DoneFn ) => {
         // given
         const index = 1;
-        const controlArray = new FormArray([
-            new FormControl('subId1'),
-            new FormControl('subId2'),
-            new FormControl('subId3'),
-        ]);
+        const controlArray = new FormArray( [
+            new FormControl( 'subId1' ),
+            new FormControl( 'subId2' ),
+            new FormControl( 'subId3' ),
+        ] );
         underTest.tempParameters = [
             { name: 'subId1', value: 'value1', type: 'utm' },
             { name: 'subId2', value: 'value2', type: 'utm' },
             { name: 'subId3', value: 'value3', type: 'utm' },
         ];
 
-        spyOn(controlArray, 'removeAt').and.callThrough();
-        spyOn(underTest.tempParameters, 'splice').and.callThrough();
-        spyOn(underTest, 'groupParametersByType').and.stub();
+        spyOn( controlArray, 'removeAt' ).and.callThrough();
+        spyOn( underTest.tempParameters, 'splice' ).and.callThrough();
+        spyOn( underTest, 'groupParametersByType' ).and.stub();
 
         // when
-        await underTest.removeSubId(index, controlArray);
+        await underTest.removeSubId( index, controlArray );
 
         // then
-        expect(controlArray.removeAt).toHaveBeenCalledWith(index);
-        expect(underTest.tempParameters.splice).toHaveBeenCalledWith(index, 1);
-        setTimeout(() => {
-            expect(underTest.groupParametersByType).toHaveBeenCalled();
+        expect( controlArray.removeAt ).toHaveBeenCalledWith( index );
+        expect( underTest.tempParameters.splice ).toHaveBeenCalledWith( index, 1 );
+        setTimeout( () => {
+            expect( underTest.groupParametersByType ).toHaveBeenCalled();
             done();
-        }, 0);
-    });
+        }, 0 );
+    } );
 
-    it('Method translatePostbackParameter SHOULD translate each parameter name in the PostbackParameter array', () => {
+    it( 'Method translatePostbackParameter SHOULD translate each parameter name in the PostbackParameter array', () => {
         // given
         const parameters: PostbackParameter[] = [
             { name: 'parameter1', value: 'value1', type: 'FIXED' },
             { name: 'parameter2', value: 'value2', type: 'FIXED' },
             { name: 'parameter3', value: 'value3', type: 'FIXED' },
         ];
-        spyOn(mockLocalizationService, 'localize').and.callFake((value: string) => `Translated_${value}`);
+        spyOn( mockLocalizationService, 'localize' ).and.callFake( ( value: string ) => `Translated_${value}` );
 
         // when
-        underTest.translatePostbackParameter(parameters);
+        underTest.translatePostbackParameter( parameters );
 
         // then
-        expect(mockLocalizationService.localize).toHaveBeenCalledTimes(3);
-        expect(parameters[0].name).toBe('Translated_value1');
-        expect(parameters[1].name).toBe('Translated_value2');
-        expect(parameters[2].name).toBe('Translated_value3');
-    });
+        expect( mockLocalizationService.localize ).toHaveBeenCalledTimes( 3 );
+        expect( parameters[0].name ).toBe( 'Translated_value1' );
+        expect( parameters[1].name ).toBe( 'Translated_value2' );
+        expect( parameters[2].name ).toBe( 'Translated_value3' );
+    } );
 
-    it('Method translatePostbackParameter SHOULD not translate parameter names WHEN PostbackParameter array is empty', () => {
+    it( 'Method translatePostbackParameter SHOULD not translate parameter names WHEN PostbackParameter array is empty', () => {
         // given
         const parameters: PostbackParameter[] = [];
-        spyOn(mockLocalizationService, 'localize');
+        spyOn( mockLocalizationService, 'localize' );
 
         // when
-        underTest.translatePostbackParameter(parameters);
+        underTest.translatePostbackParameter( parameters );
 
         // then
-        expect(mockLocalizationService.localize).not.toHaveBeenCalled();
-    });
+        expect( mockLocalizationService.localize ).not.toHaveBeenCalled();
+    } );
 } );

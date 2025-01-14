@@ -1,7 +1,7 @@
 <div class="wrapper">
-    <ngx-loading [show]="isVerifingOtp"></ngx-loading>
-    <div class="content-container" *ngIf="!isVerifingOtp">
-        <div class="inner-content">
+    <ngx-loading [show]="isVerifyingOtp"></ngx-loading>
+    <div class="content-container" *ngIf="!isVerifyingOtp">
+        <div class="inner-content" [class.none-border-radius-top]="isMobile">
             <h3>{{"Account Verification" | translate}} </h3>
             <ng-container *ngIf="currentStep == otpVerificationStep[0]">
                 <p class="mt15" [innerHTML]="otpMessage | translate | safeHtml"></p>

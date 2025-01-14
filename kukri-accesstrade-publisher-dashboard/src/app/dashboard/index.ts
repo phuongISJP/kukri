@@ -6,3 +6,4 @@ export * from './welcome-messages';
 export * from './quick-questions';
 export * from './tutorial-containing-page-base';
 export * from './referral';
+export * from './notification-listing';

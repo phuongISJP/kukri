@@ -1,0 +1,37 @@
+.properties-list-wrapper {
+  width: 50%;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 16px;
+  @media screen and (max-width: 1024px) {
+    width: 100%;
+  }
+
+ .table td,  .table th {
+   @media screen and (max-width: 768px) {
+     padding: 8px!important;
+   }
+  }
+
+  .limited-width {
+    width: 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    &.w80px {
+      width: inherit;
+      text-overflow: clip;
+    }
+    @media screen and (max-width: 768px) {
+      width: 120px;
+      &.w80px {
+        width: 80px;
+      }
+    }
+  }
+
+  .border-bottom {
+    border-bottom: 1px solid #e7e7e7;
+  }
+
+}

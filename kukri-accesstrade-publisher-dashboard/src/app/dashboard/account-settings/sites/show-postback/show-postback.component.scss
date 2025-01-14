@@ -1,0 +1,46 @@
+.postback-detail-wrapper {
+  padding: 16px;
+  border: 1px solid var(--grey-07);
+  border-radius: 10px;
+  width: 70%;
+  @media screen and (max-width: 1024px) {
+    width: 100%;
+  }
+
+  .review-link {
+    background: #E4F2FF;
+    border-radius: 10px;
+    padding: 16px;
+    color: #464646;
+    font-weight: 400;
+    font-size: 16px;
+    border: none;
+  }
+
+  .item-label {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .item-value {
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .parameter-type {
+    font-size: 16px;
+    font-weight: 400;
+    color: #464646;
+  }
+
+  .parameter-value {
+    font-size: 16px;
+    font-weight: 400;
+    color: #767676;
+  }
+}
+.optional-group {
+  border-top: 1px solid var(--grey-07);
+  padding-top: 16px;
+  margin-top: 16px;
+}

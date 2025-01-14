@@ -1,7 +1,17 @@
-import { PublisherAccountService, SiteService } from "../../shared/services";
-import { accountTypes, leadGenerations, siteTypes, traffics } from '../../shared/constants';
-import { CorporateAccount, IndividualAccount, ItemGroup, Site } from "../../shared/models";
+import {
+    CorporateAccount,
+    IndividualAccount,
+    ItemGroup,
+    leadGenerations,
+    Site,
+    SiteService,
+    siteTypes,
+    traffics
+} from '../../shared';
 import { Router } from '@angular/router';
+import { AppState } from '../../store/app.state';
+import { Store } from '@ngrx/store';
+import { selectAccountDetails, selectAccountError, selectGetAccountLoading } from '../../store/selectors/account.selectors';
 
 export class BaseQuickQuestionsComponent {
     isLoading: boolean;
@@ -15,30 +25,21 @@ export class BaseQuickQuestionsComponent {
     selectedTraffic: ItemGroup = traffics[0];
     selectedLeadGeneration: ItemGroup = leadGenerations[0];
 
-    constructor( protected publisherAccountService: PublisherAccountService, protected router: Router,
-            protected siteService: SiteService ) {
+    constructor( protected router: Router, protected siteService: SiteService, protected store: Store<AppState> ) {
     }
 
     getPublisherDetails() {
-        this.isLoading = true;
-        this.publisherAccountService.getAccount().subscribe(
-            account => {
-                const accountType: string = account.accountType;
-                if ( accountTypes.INDIVIDUAL === accountTypes[accountType]
-                    || accountTypes.OVERSEAS_INDIVIDUAL === accountTypes[accountType]
-                    || accountTypes.INFLUENCER === accountTypes[accountType]) {
-                    this.individual = account;
-                } else {
-                    this.corporate = account;
-                }
-                this.isFailed = false;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
+       this.store.select( selectAccountDetails ).subscribe( account => {
+           if ( account && account.accountDetails ) {
+               if ( account.isIndividualAccount ) {
+                   this.individual = account.accountDetails;
+               } else {
+                   this.corporate = account.accountDetails;
+               }
+           }
+        } );
+       this.store.select( selectAccountError ).subscribe( isFailed => this.isFailed = isFailed );
+       this.store.select( selectGetAccountLoading ).subscribe( isLoading => this.isLoading = isLoading );
     }
 
     getSiteDetails() {

@@ -1,0 +1,25 @@
+.ui-checkbox {
+  margin-bottom: 0px;
+}
+
+.ui-checkbox-item-title {
+  font-size: 14px;
+  font-weight: normal;
+  cursor: pointer;
+  margin-bottom: 5px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  position: static;
+  text-wrap: wrap;
+}
+
+button:hover {
+  box-shadow: none !important;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+}

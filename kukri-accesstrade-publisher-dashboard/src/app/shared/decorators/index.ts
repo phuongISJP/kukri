@@ -1,1 +1,1 @@
-export * from './auto-unsubscribe.decorator';
+export * from './take-until-destroy.decorator';

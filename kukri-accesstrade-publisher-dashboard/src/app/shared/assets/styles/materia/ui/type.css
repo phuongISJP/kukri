@@ -18,6 +18,9 @@ h6 {
 .text-bold {
   font-weight: bold;
 }
+.text-dark {
+  color: #464646;
+}
 .text-primary {
   color: var(--at-primary);
 }

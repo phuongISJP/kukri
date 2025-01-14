@@ -10,19 +10,24 @@ import { FaqModule } from './faq/faq.module';
 import { AboutUsModule } from './about-us/about-us.module';
 import {
     ApiService,
-    AuthService, BankAccountService,
+    AuthService,
+    BankAccountService,
     CategoryService,
     DateRangePickerService,
     FileService,
     GuardService,
     JwtService,
     MomentService,
-    NumberService
-} from '../shared/services';
-import { BaseModule, LanguageSwitchModule } from '../shared/modules';
+    NumberService,
+    PagesService
+} from '../shared';
+import { BaseModule, HeaderAccountMenuModule, LanguageSwitchModule } from '../shared/modules';
 import { WelcomeMessagesModule } from './welcome-messages/welcome-messages.module';
 import { QuickQuestionsModule } from './quick-questions/quick-questions.module';
 import { ReferralModule } from './referral/referral.module';
+import {
+    NotificationListingModule
+} from './notification-listing/notification-listing.module';
 
 @NgModule({
     imports: [
@@ -38,8 +43,10 @@ import { ReferralModule } from './referral/referral.module';
         WelcomeMessagesModule,
         QuickQuestionsModule,
         ReferralModule,
+        NotificationListingModule,
+        HeaderAccountMenuModule
     ],
-    providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService, BankAccountService],
+    providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService, BankAccountService, PagesService],
     declarations: [DashboardComponent],
     exports: [DashboardComponent]
 })

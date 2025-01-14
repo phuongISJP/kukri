@@ -1,8 +1,9 @@
 import { Component, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { QuickLink, SubId, SubIdGroup, TextLink } from '../../models';
-import { SiteService } from "../../services";
+import { AlertsService, LocalizationService, SiteService } from '../../services';
 import { Router, UrlTree } from "@angular/router";
+import { NoticeType } from "../../models/at-notice/at-nottice.model";
 
 @Component( {
     selector: "at-affiliation-link-urls",
@@ -39,7 +40,9 @@ export class AffiliationLinkUrlsComponent implements OnInit {
     constructor(
         private ngNavigatorShareService: NgNavigatorShareService,
         protected siteService: SiteService,
-        private router: Router
+        private router: Router,
+        private alertsService: AlertsService,
+        private localizationService: LocalizationService
     ) {
     }
 
@@ -74,11 +77,11 @@ export class AffiliationLinkUrlsComponent implements OnInit {
     }
 
     showCopiedSuccessAlert() {
-        this.alertCopiedSuccessSwitch = !this.alertCopiedSuccessSwitch;
+        this.alertsService.showSuccess(this.localizationService.localize('Link copied'));
     }
 
     showCopiedFailedAlert() {
-        this.alertCopiedFailedSwitch = !this.alertCopiedFailedSwitch;
+        this.alertsService.showError(this.localizationService.localize('Failed to copy the link.'));
     }
 
     share( affiliateLink: string ) {
@@ -104,4 +107,6 @@ export class AffiliationLinkUrlsComponent implements OnInit {
     private decodeUrlTree( url: UrlTree ) {
         return decodeURIComponent( url.toString() );
     }
+
+    protected readonly NoticeType = NoticeType;
 }

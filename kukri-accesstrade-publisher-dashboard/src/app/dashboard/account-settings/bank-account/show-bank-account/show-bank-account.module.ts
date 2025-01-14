@@ -1,9 +1,10 @@
 import {NgModule} from '@angular/core';
-import {BaseModule, SingleSelectorModule} from '../../../../shared/modules';
+import {BaseModule, MinimumPaymentModule, PipesModule, SingleSelectorModule} from '../../../../shared/modules';
 import {ShowBankAccountComponent} from './show-bank-account.component';
 import {NgSelectModule} from '@ng-select/ng-select';
 import {ReactiveFormsModule} from '@angular/forms';
 import {NgxLoadingModule} from 'ngx-loading';
+import {DirectivesModule} from "../../../../shared/modules/directives.module";
 
 @NgModule( {
     imports: [
@@ -12,6 +13,9 @@ import {NgxLoadingModule} from 'ngx-loading';
         ReactiveFormsModule,
         SingleSelectorModule,
         NgxLoadingModule,
+        DirectivesModule,
+        MinimumPaymentModule,
+        PipesModule,
     ],
     declarations: [ShowBankAccountComponent],
     exports: [ShowBankAccountComponent]

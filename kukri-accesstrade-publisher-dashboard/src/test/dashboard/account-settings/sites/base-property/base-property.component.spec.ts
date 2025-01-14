@@ -1,11 +1,10 @@
-import {
-    BasePropertyComponent
-} from '../../../../../app/dashboard/account-settings/sites/base-property/base-property.component';
+import { BasePropertyComponent } from '../../../../../app/dashboard/account-settings/sites/base-property/base-property.component';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
     ItemTab,
+    PagesService,
     PropertyTabIndexes,
     PropertyTabNames,
     PropertyTabPaths,
@@ -35,11 +34,16 @@ class MockActivatedRoute {
     url: Observable<any> = null;
 }
 
+class MockPagesService {
+    pageTitle = new BehaviorSubject<string>( 'Account Settings' );
+}
+
 describe( 'BasePropertyComponent Test', () => {
     let underTest: BasePropertyComponent;
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
     const mockSiteService = new MockSiteService();
+    const mockPagesService = new MockPagesService();
     const siteDetails: Site = {
         name: 'TEST',
         url: 'https://test.com/',
@@ -57,13 +61,15 @@ describe( 'BasePropertyComponent Test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: SiteService, useValue: mockSiteService },
+                { provide: PagesService, useValue: mockPagesService },
             ]
         } );
     } );
 
-    beforeEach( inject( [Router, ActivatedRoute, SiteService],
-        ( router: Router, route: ActivatedRoute, siteService: SiteService ) => {
-            underTest = new BasePropertyComponent( router, route, siteService );
+    beforeEach( inject( [Router, ActivatedRoute, SiteService, PagesService],
+        ( router: Router, route: ActivatedRoute, siteService: SiteService, pagesService: PagesService ) => {
+            underTest = new BasePropertyComponent( router, route, siteService, pagesService );
+            mockPagesService.pageTitle.next( 'Account Settings' );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct values WHEN called', () => {

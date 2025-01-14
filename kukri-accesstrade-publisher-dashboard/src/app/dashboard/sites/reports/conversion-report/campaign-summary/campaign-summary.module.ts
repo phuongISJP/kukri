@@ -1,26 +1,30 @@
-import { NgModule } from "@angular/core";
-import { BrowserModule } from "@angular/platform-browser";
-import { AtPaginationModule, BaseModule, PipesModule, SingleSelectorModule } from "src/app/shared/modules";
-import { CampaignSummaryComponent } from "./campaign-summary.component";
-import { MatCheckboxModule } from "@angular/material";
-import { FormsModule } from "@angular/forms";
-import { NgxLoadingModule } from "ngx-loading";
-import { DirectivesModule } from "../../../../../shared/modules/directives.module";
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { MatCheckboxModule, MatProgressBarModule } from '@angular/material';
+import { FormsModule } from '@angular/forms';
+
+import { NgxLoadingModule } from 'ngx-loading';
+
+import { AtPaginationModule, BaseModule, ConfirmDialogDialogModule, PipesModule, SingleSelectorModule } from 'src/app/shared/modules';
+import { CampaignSummaryComponent } from './campaign-summary.component';
+import { DirectivesModule } from '../../../../../shared/modules/directives.module';
 
 @NgModule({
-    declarations: [CampaignSummaryComponent],
-    exports: [CampaignSummaryComponent],
-    imports: [
-        BaseModule,
-        FormsModule,
-        BrowserModule,
-        MatCheckboxModule,
-        SingleSelectorModule,
-        PipesModule,
-        NgxLoadingModule,
-        AtPaginationModule,
-        DirectivesModule
-    ]
+  declarations: [ CampaignSummaryComponent ],
+  exports: [ CampaignSummaryComponent ],
+  imports: [
+    BaseModule,
+    FormsModule,
+    BrowserModule,
+    MatCheckboxModule,
+    SingleSelectorModule,
+    PipesModule,
+    NgxLoadingModule,
+    AtPaginationModule,
+    DirectivesModule,
+    ConfirmDialogDialogModule,
+    MatProgressBarModule,
+  ]
 })
 export class CampaignSummaryModule {
 }

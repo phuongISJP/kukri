@@ -2,13 +2,14 @@ import { Component, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import {
+    campaignDetailsPath,
     CampaignListPayload,
     CampaignService,
     campaignTabDescription,
     campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
+    SiteService,
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 import { Store } from '@ngrx/store';
@@ -23,6 +24,7 @@ import { loadListAppliedCampaigns } from '../../../../../store/actions/campaigns
 export class AppliedCampaignsComponent extends BaseCampaignsListingComponent implements OnDestroy {
 
     campaignType = 'appliedCampaignCount';
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

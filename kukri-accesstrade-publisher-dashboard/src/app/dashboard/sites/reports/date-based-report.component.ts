@@ -9,7 +9,7 @@ import {
     LocalizationService,
     FileService,
     CountryService,
-    PublisherAccountService
+    PublisherAccountService, PagesService
 } from '../../../shared/services';
 import { GoogleChartsService } from "../../../shared/services/common/google-charts.service";
 
