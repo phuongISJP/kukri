@@ -37,6 +37,7 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
     ];
     isShowDurations = false;
     bonusOns = this.conversionBonusOns;
+    maxSiteIds = 1000;
 
     get bonusTypeControl() {
         return this.createBonusSettingForm.get( 'bonusType' );
@@ -126,6 +127,12 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
 
     onSubmit() {
         this.isLoading = true;
+        const siteIds = this.fn.transformTextToNumberList( this.createBonusSettingForm.value.siteIds );
+        if ( siteIds && siteIds.length > this.maxSiteIds ) {
+            this.isLoading = false;
+            this.alertService.showError( 'The maximum number of site ids is ' + this.maxSiteIds );
+            return;
+        }
         const payload = this.prepareCreatePayload( this.createBonusSettingForm.value );
         let bonusSettingId = null;
         this.bonusService.insertBonusSetting( payload ).pipe(
