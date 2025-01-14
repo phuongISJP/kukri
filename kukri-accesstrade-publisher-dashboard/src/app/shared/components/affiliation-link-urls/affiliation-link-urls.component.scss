@@ -82,40 +82,6 @@ code:focus {
     max-height: 500px;
 }
 
-.link-container {
-    position: relative;
-    padding: 8px;
-    border: 1px solid #E0E0E0;
-    text-align: left;
-    left: 8px;
-    border-radius: 40px;
-    display: flex;
-    justify-content: space-between;
-}
-
-.link-container .link {
-    white-space: nowrap !important;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    background-color: transparent;
-    color: var(--grey-04);
-    font-size: 14px;
-}
-
-.link-container .sub-id-toggle {
-    border-left: 1px solid #E0E0E0;
-    padding-left: 8px;
-    line-height: 2;
-    white-space: nowrap;
-    color: #F29339;
-    font-weight: 400;
-}
-
-.link-container .sub-id-toggle:hover {
-    cursor: pointer;
-    color: #F29339;
-}
-
 .affiliate-link-modal-wrapper {
   overflow: unset;
 
@@ -149,6 +115,35 @@ code:focus {
       padding-right: 2em;
       padding-top: 0.5em;
     }
+  }
+}
+
+.affiliate-link-wrapper {
+  padding: 12px;
+  border: 1px solid #E7E7E7;
+  border-radius: 10px;
+}
+
+.title-block {
+  margin-bottom: 8px;
+}
+
+.link-block {
+  max-width: 100%;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.show-hide-block {
+  .ui-checkbox {
+   margin-bottom: 0;
+    margin-top: 8px;
+  }
+  .sub-ids-checkbox {
+    display: flex;
+    align-items: center;
   }
 }
 
@@ -193,6 +188,10 @@ code:focus {
     pointer-events: none;
     cursor: default;
     opacity: 0.6;
+}
+
+.google-tracking-template {
+  border-bottom: 0;
 }
 
 .sub-ids-checkbox {

@@ -39,7 +39,8 @@
               "src/app/shared/assets/styles/materia/material/ng-select.theme.scss",
               "src/app/shared/assets/styles/materia/plugins/toastr.scss",
               "src/app/shared/assets/styles/materia/material/indigo-pink.scss",
-              "src/app/shared/assets/styles/materia/plugins/animate.min.css"
+              "src/app/shared/assets/styles/materia/plugins/animate.min.css",
+              "src/app/shared/assets/fonts/fonts.scss"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",

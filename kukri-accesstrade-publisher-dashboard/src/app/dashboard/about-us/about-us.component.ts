@@ -1,23 +1,28 @@
-import { Component } from '@angular/core';
-import { CompanyDetails } from '../../shared/models';
+import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { CountryService } from "../../shared/services/account-settings/country.service";
-import { Address } from "../../shared/models/about-us/address-details.model";
+import { CompanyDetails, CountryService, PagesService } from '../../shared';
+import { Address } from '../../shared/models/about-us/address-details.model';
 
 @Component( {
-    templateUrl: 'about-us.component.html'
+    templateUrl: 'about-us.component.html',
+    styleUrls: ['about-us.component.scss']
 } )
 
-export class AboutUsComponent {
+export class AboutUsComponent implements OnInit {
 
-    isLoading: boolean = false;
-    isFailed: boolean = false;
+    isLoading = false;
+    isFailed = false;
 
     companyDetails: CompanyDetails = new CompanyDetails();
     firstAddress: Address;
     secondAddress: Address;
+    protected readonly window = window;
 
-    constructor( private sanitizer: DomSanitizer, private countryService: CountryService ) {
+    constructor(
+        public sanitizer: DomSanitizer,
+        private countryService: CountryService,
+        private pagesService: PagesService) {
+        this.pagesService.pageTitle.next('About Us');
     }
 
     ngOnInit() {
@@ -34,6 +39,6 @@ export class AboutUsComponent {
                 this.isLoading = false;
                 this.isFailed = true;
             }
-        )
+        );
     }
 }

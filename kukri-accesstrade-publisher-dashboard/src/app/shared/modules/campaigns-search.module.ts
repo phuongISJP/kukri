@@ -1,21 +1,35 @@
-import { NgModule } from "@angular/core";
-import { CommonModule } from '@angular/common'
-import { TranslateModule } from "@ngx-translate/core";;
-import { CampaignsSearchComponent } from "../components/campaigns-search/campaigns-search.component";
-import { SearchCheckboxModule } from './search-checkbox.module';
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LoaderModule } from './loader.module';
+import { MatFormFieldModule } from '@angular/material';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
 
-@NgModule( {
-    imports: [
-        CommonModule,
-        TranslateModule.forRoot(),
-        SearchCheckboxModule,
-        FormsModule,
-        LoaderModule
-    ],
-    declarations: [ CampaignsSearchComponent ],
-    exports: [ CampaignsSearchComponent ]
-} )
+import { TranslateModule } from '@ngx-translate/core';
+import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
+
+import { CampaignsSearchComponent } from '../components';
+import { SearchCheckboxModule } from './search-checkbox.module';
+import { LoaderModule } from './loader.module';
+import { DirectivesModule } from './directives.module';
+import { CampaignsSearchMobileDialogModule } from './campaigns-search-mobile-dialog.module';
+
+@NgModule({
+  declarations: [ CampaignsSearchComponent ],
+  imports: [
+    CommonModule,
+    TranslateModule.forRoot(),
+    SearchCheckboxModule,
+    FormsModule,
+    LoaderModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatMenuModule,
+    NgbDropdownModule,
+    DirectivesModule,
+    CampaignsSearchMobileDialogModule,
+  ],
+  exports: [ CampaignsSearchComponent ]
+})
 export class CampaignsSearchModule {
 }

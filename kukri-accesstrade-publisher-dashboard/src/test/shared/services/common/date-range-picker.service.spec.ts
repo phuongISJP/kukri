@@ -1,5 +1,8 @@
 import {TestBed, inject} from '@angular/core/testing';
-import {DateRangePickerService, MomentService} from '../../../../app';
+import {
+    DateRangePickerService,
+    MomentService, reportMinDate,
+} from '../../../../app';
 import * as moment from 'moment';
 
 describe('DateRangePickerService Test', () => {
@@ -29,7 +32,7 @@ describe('DateRangePickerService Test', () => {
         const periodFrom = 30;
         const periodTo = 1;
 
-        spyOn(momentService, 'getMoment').and.callFake(function () {
+        spyOn(momentService, 'getMoment').and.callFake(() => {
             return moment(today);
         });
 
@@ -112,7 +115,7 @@ describe('DateRangePickerService Test', () => {
         // given
         const startDate = '2018-01-01';
         const today = '2018-03-01';
-        spyOn(momentService, 'getMomentDate').and.callFake(date => {
+        spyOn(momentService, 'getMomentDate').and.callFake(( date: moment.MomentInput) => {
             return moment(date);
         });
         spyOn(momentService, 'getMoment').and.callFake(() => {
@@ -143,4 +146,5 @@ describe('DateRangePickerService Test', () => {
         expect(actual['Last Month'][0].format()).toBe(moment('2018-02-01').format());
         expect(actual['Last Month'][1].format()).toBe(moment('2018-02-28T23:59:59').format());
     });
+
 });

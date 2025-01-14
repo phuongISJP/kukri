@@ -1,0 +1,9 @@
+<div class="paging-wrapper">
+    <div class="control-button previous" [class.disabled]="currentPage==1" (click)="previousPage($event)">
+        <span class="material-symbols-outlined">chevron_left</span>
+    </div>
+    <div class="page-number">{{currentPage}}/{{totalPages}}</div>
+    <div class="control-button next" [class.disabled]="currentPage==totalPages" (click)="nextPage($event)">
+        <span class="material-symbols-outlined">chevron_right</span>
+    </div>
+</div>

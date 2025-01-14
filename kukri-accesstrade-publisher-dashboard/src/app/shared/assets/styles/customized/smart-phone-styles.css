@@ -30,6 +30,10 @@
     width: 47%;
   }
 
+  .w50-xs {
+    width: 50%;
+  }
+
   .w90-xs {
     width: 90%;
   }
@@ -40,6 +44,14 @@
 
   .w100-xs {
     width: 100%;
+  }
+
+  .w60-px {
+    width: 80px!important;
+  }
+
+  .w100-px {
+    width: 100px!important;
   }
 
   .w160-px {
@@ -154,6 +166,22 @@
     padding-bottom: 10px !important;
   }
 
+  .w50px-xs {
+    width: 50px;
+  }
+
+  .w80px-xs {
+    width: 80px;
+  }
+
+  .w100px-xs {
+    width: 100px;
+  }
+
+  .w150px-xs {
+    width: 150px;
+  }
+
   .w500px-xs {
     width: 500px;
   }
@@ -228,5 +256,9 @@
   .hatori-xs {
     width: 90px;
     height: 100px;
+  }
+
+  .w50-xs {
+    width: 50%;
   }
 }

@@ -1,0 +1,45 @@
+<div class="category-campaigns-wrapper">
+    <div class="display-flex heading">
+        <div class="title-heading text-font-normal">
+            <p>{{ categoryName | translate }}</p>
+        </div>
+    </div>
+    <div class="category-campaigns">
+        <ng-container *ngFor="let campaign of campaigns, index as idx">
+            <div class="campaign-card" *ngIf="idx <= maxItems - 1">
+                <div class="campaign-wrapper">
+                    <div class="col-md-4 campaign-logo">
+                        <a href="javascript:;" class="campaign-image"
+                           [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'recommended']"
+                           queryParamsHandling="preserve"
+                           target="_blank">
+                            <img src="{{campaign.imageUrl || noImagePath}}">
+                        </a>
+                    </div>
+                    <div class="col-md-8 campaign-name-group">
+                        <div class="text-font-normal campaign-name">
+                            <a class="campaign-name-color" href="javascript:;"
+                               [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'recommended']"
+                               queryParamsHandling="preserve"
+                               target="_blank">
+                                <div>{{ campaign.name }}</div>
+                            </a>
+                        </div>
+                    </div>
+                    <img *ngIf="showMedal" [src]="medalIcons[idx]"  [alt]="campaign.name">
+                </div>
+                <hr *ngIf="idx< maxItems - 1 && idx < campaigns.length - 1"/>
+            </div>
+        </ng-container>
+    </div>
+    <div *ngIf="isShowSeeAll" class="see-all-group">
+        <a href="javascript:;" class="d-flex justify-content-end align-items-center"
+           [routerLink]="['/dashboard/sites/campaigns/listing/recommended']"
+           [queryParams]="{categories: similarCategoryValue}"
+           queryParamsHandling="merge" target="_blank">
+            {{ "See all" | translate }}
+            <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

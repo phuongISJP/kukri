@@ -1,0 +1,91 @@
+<form [formGroup]="campaignsSearchForm"
+      (keydown.enter)="$event.preventDefault()"
+      (reset)="onReset()"
+      (submit)="onSubmit()">
+  <div class="d-flex flex-column justify-content-between h100">
+    <div>
+      <mat-form-field class="w100" appearance="outline">
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer pdr10" matPrefix (click)="onClose()">arrow_back</span>
+        <input type="text"
+               autocomplete="off"
+               name="keyword"
+               placeholder="{{ 'Keyword' | translate }}"
+               matInput
+               formControlName="keyword"
+               class="advanced-search-input">
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+              matSuffix
+              *ngIf="keywordFormControl?.value"
+              (click)="onClearKeyword()">close</span>
+      </mat-form-field>
+
+      <div class="d-flex flex-column gap10 mt10">
+        <ng-container [ngTemplateOutlet]="searchCheckboxTemplate"
+                      [ngTemplateOutletContext]="{
+                        selectorName: 'Category',
+                        placeholder: campaignCategoriesPlaceholder,
+                        formArray: campaignCategoriesFormArray,
+                        isShowSearchBox: true,
+                        isShowSelectedItemGroup: true
+                      }"></ng-container>
+        <ng-container [ngTemplateOutlet]="searchCheckboxTemplate"
+                      [ngTemplateOutletContext]="{
+                        selectorName: 'Type',
+                        placeholder: campaignTypesPlaceholder,
+                        formArray: campaignTypesFormArray,
+                        isShowSearchBox: false,
+                        isShowSelectedItemGroup: false
+                      }"></ng-container>
+        <ng-container [ngTemplateOutlet]="searchCheckboxTemplate"
+                      [ngTemplateOutletContext]="{
+                        selectorName: 'Application',
+                        placeholder: campaignApplicationsPlaceholder,
+                        formArray: campaignApplicationsFormArray,
+                        isShowSearchBox: false,
+                        isShowSelectedItemGroup: false
+                      }"></ng-container>
+        <ng-container [ngTemplateOutlet]="searchCheckboxTemplate"
+                      [ngTemplateOutletContext]="{
+                        selectorName: 'Country',
+                        placeholder: countriesPlaceholder,
+                        formArray: countriesFormArray,
+                        isShowSearchBox: true,
+                        isShowSelectedItemGroup: true
+                      }"></ng-container>
+      </div>
+    </div>
+
+    <div class="d-flex gap20">
+      <button class="btn btn-default flex-1"
+              [class.disabled]="isDisabledClearAllButton"
+              type="reset">{{ "Clear All" | translate }}
+      </button>
+      <button class="btn btn-primary flex-1"
+              [class.disabled]="isDisabledSearchButton"
+              type="submit">{{ "Search" | translate }}
+      </button>
+    </div>
+  </div>
+</form>
+
+<ng-template #searchCheckboxTemplate
+             let-selectorName="selectorName"
+             let-placeholder="placeholder"
+             let-formArray="formArray"
+             let-isShowSearchBox="isShowSearchBox"
+             let-isShowSelectedItemGroup="isShowSelectedItemGroup">
+  <div class="d-flex flex-column gap5">
+    <div class="font-size-16 font-weight-500">{{ selectorName | translate }}</div>
+    <mat-form-field class="w100" appearance="outline">
+      <input type="text"
+             autocomplete="off"
+             spellcheck="false"
+             matInput
+             [placeholder]="placeholder"
+             [readonly]="true"
+             (click)="onOpenSearchBoxMobileDialog(selectorName, formArray, isShowSearchBox, isShowSelectedItemGroup)">
+      <span class="material-symbols-outlined advanced-search-icon cursor-pointer arrow-down"
+            matSuffix>chevron_right</span>
+    </mat-form-field>
+  </div>
+</ng-template>

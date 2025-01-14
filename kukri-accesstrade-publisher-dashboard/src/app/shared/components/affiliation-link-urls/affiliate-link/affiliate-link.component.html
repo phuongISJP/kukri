@@ -1,31 +1,35 @@
-
-    <div class="row mb10 justify-content-start aff-link">
-        <div class="col-md-12 col-xs-12 text-500 text-left mb5">
-            {{linkTitle | translate}}
-        </div>
-        <div class="line-center-wrap">
-            <div class="col-md-10 col-xs-10 text-area-col">
-                <div class="text-left copy-link word-wrap-break" [title]="hideButton ? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)">
-                    {{hideButton ? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)}}
+<div class="mb10 affiliate-link-wrapper">
+    <div class="title-block text-500 text-left mb5">
+        {{ linkTitle | translate }}
+    </div>
+    <div class="link-block">
+        <div class="link-container">
+            <code data-toggle="tooltip"
+                  [title]="hideSubIdCheckbox ? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)"
+                  class="link" [class.url-break-line]="breakLine">{{ hideSubIdCheckbox ? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl) }}</code>
+            <div class="copy-and-share-icon-block">
+                <div class="circle-icon-button">
+                  <span class="material-symbols-outlined tooltip-sm"
+                        [atTooltip]="'Copy link' | translate"
+                        [clip]="hideSubIdCheckbox? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)"
+                        (onClip)="onCopy($event, decodeURIComponent(resultUrl))">content_copy</span>
+                </div>
+                <div class="circle-icon-button affiliate-link-right">
+                  <span class="material-symbols-outlined tooltip-sm"
+                        [atTooltip]="'Share link' | translate"
+                        (click)="share(decodeURIComponent(resultUrl))">share</span>
                 </div>
             </div>
-            <div class="col-md-1 col-xs-1  circle-icon-button">
-                    <span class="material-symbols-outlined" title="{{'Copy link' | translate}}"
-                          [clip]="hideButton? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)"
-                          (onClip)="onCopy($event, decodeURIComponent(resultUrl))">content_copy</span>
-            </div>
-            <div class="col-md-1 col-xs-1 circle-icon-button">
-                  <span class="material-symbols-outlined"
-                        title="{{'Share link' | translate}}"
-                        (click)="share(decodeURIComponent(resultUrl))">share</span>
-            </div>
         </div>
-        <div *ngIf="!hideButton && subIds.length > 0" class="col-md-12 col-xs-12 text-500 text-left mb5 sub-id-check">
-            <div class="ui-checkbox ui-checkbox-primary mr10 sub-ids-checkbox">
-                <label class="d-flex align-items-center">
-                        <input type="checkbox" name="showSubId" [(ngModel)]="isShowSubIds" (click)="toggle()">
-                        <span >{{"Show Sub ID" | translate}}</span>
-                </label>
+        <div class="show-hide-block" *ngIf="!hideSubIdCheckbox && subIds.length > 0">
+            <div class="text-500 text-left mb5 sub-id-check">
+                <div class="ui-checkbox ui-checkbox-success m-check-box">
+                    <label class="sub-ids-checkbox">
+                        <input type="checkbox" name="showSubId" (click)="toggle()" [checked]="isShowSubIds">
+                        <span >{{SHOW_SUB_ID | translate}}</span>
+                    </label>
+                </div>
             </div>
         </div>
     </div>
+</div>

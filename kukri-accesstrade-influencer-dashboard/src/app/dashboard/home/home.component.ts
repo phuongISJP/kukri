@@ -82,6 +82,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
+
         this.siteId = this.siteService.getCurrentSiteId();
         this.handleHomeComponent();
         this.openNotificationDialog();

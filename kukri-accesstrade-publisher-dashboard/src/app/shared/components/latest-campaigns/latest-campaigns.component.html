@@ -1,0 +1,50 @@
+<div class="panel mb20" *ngIf="campaignsPages.length > 0">
+    <div class="heading-group d-flex justify-content-between">
+        <div class="title-heading">
+            <p>{{ title | translate | titlecase }}</p>
+        </div>
+        <div class="d-flex align-items-center pd16" *ngIf="totalPages > 1">
+        <app-paging-controller [currentPage]="currentPage"
+                               [totalPages]="totalPages"
+                               (pageChange)="onPageChange($event)"></app-paging-controller>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="list-group row campaign-columns">
+            <div *ngFor="let campaigns of currentPageItems" class="col-md-6">
+                <div class="campaign-card"
+                     *ngFor="let campaign of campaigns, index as idx">
+                    <div class="campaign-wrapper">
+                        <div class="col-md-4 campaign-logo">
+                            <a href="javascript:;" class="campaign-image"
+                               [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
+                               queryParamsHandling="preserve"
+                               target="_blank">
+                                <img src="{{campaign.imageUrl || noImagePath}}">
+                            </a>
+                        </div>
+                        <div class="col-md-8 campaign-name-group">
+                            <div class="text-font-normal campaign-name">
+                                <a class="campaign-name-color" href="javascript:;"
+                                   [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
+                                   queryParamsHandling="preserve"
+                                   target="_blank">
+                                    <div>{{ campaign.name }}</div>
+                                </a>
+                            </div>
+                            <div class="text-font-normal reward-details-label">
+                                <div class="reward-info d-flex">
+                                    <div class="text-left reward-label">{{ "Reward" | translate }}:
+                                    </div>
+                                    <div class="text-left text-font-normal reward-value ellipsis">
+                                        {{ campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr *ngIf="idx < campaigns.length - 1" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

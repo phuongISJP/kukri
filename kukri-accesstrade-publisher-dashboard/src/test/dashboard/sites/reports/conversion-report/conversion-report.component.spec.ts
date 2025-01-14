@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
+    AlertsService,
     CampaignService,
     CountryService,
     CreativeService,
@@ -16,12 +17,13 @@ import {
     ReferralService,
     ReportService,
     SiteService
-} from "../../../../../app/shared/services";
+} from '../../../../../app/shared/services';
 import {
     ConversionReportConditions,
 } from "../../../../../app/shared/models/reports";
 import {
-    AuthService,
+    accepted,
+    AuthService, cancel, ConfirmDialogComponent,
     conversionStatus,
     ConversionSummary,
     defaultPeriodForDailyReport,
@@ -29,9 +31,14 @@ import {
     ItemValuesPipe,
     localStorageName,
     periodBase,
-    PopupConfiguration
-} from "../../../../../app/shared/";
+    PopupConfiguration, reportLeave
+} from '../../../../../app/shared/';
 import { Response, ResponseOptions } from "@angular/http";
+import { DatePipe } from '@angular/common';
+import { Store } from '@ngrx/store';
+import { MatDialog } from '@angular/material';
+import { AppState } from '../../../../../app/store/app.state';
+
 class MockCreativeService {
 
 }
@@ -104,7 +111,10 @@ class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {} ): Observable<string> {
         return Observable.of( "" );
     }
-};
+    localize(localizationString: string): string {
+        return localizationString;
+    }
+}
 
 class MockFileService {
 
@@ -166,24 +176,59 @@ export class MockActivatedRoute {
     params =  Observable.of( { target: 'referral' });
 }
 
+class MockDatePipe {
+    transform(value: string, format: string): string {
+        return null;
+    }
+}
+
+class MockAlertsService {
+    showSuccess( param: any ) {
+        return;
+    }
+
+    showError() {
+    }
+
+    showInfo() {
+    }
+}
+
+class MockStore {
+    dispatch() {
+    }
+
+    select() {
+        return of( null );
+    }
+}
+
+class MockDialog {
+    open(): void { }
+}
+
 describe( 'Test ConversionReportComponent: ', () => {
     let underTest: ConversionReportComponent;
-    let mockCreativeService: MockCreativeService = new MockCreativeService();
-    let mockCampaignService: MockCampaignService = new MockCampaignService();
-    let mockDateRangePickerService: MockDateRangePickerService = new MockDateRangePickerService();
-    let mockMomentService: MockMomentService = new MockMomentService();
-    let mockGoogleChartsService: MockGoogleChartsService = new MockGoogleChartsService();
-    let mockReferralService: MockReferralService = new MockReferralService();
-    let mockReportService: MockReportService = new MockReportService();
-    let mockLocalizationService: MockLocalizationService = new MockLocalizationService();
-    let mockFileService: MockFileService = new MockFileService();
-    let mockCountryService: MockCountryService = new MockCountryService();
-    let mockSiteService: MockSiteService = new MockSiteService();
-    let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
-    let mockAuthService: MockAuthService = new MockAuthService();
-    let mockRouter = new MockRouter();
-    let mockItemValuesPipe = new MockItemValuesPipe();
+    const mockCreativeService: MockCreativeService = new MockCreativeService();
+    const mockCampaignService: MockCampaignService = new MockCampaignService();
+    const mockDateRangePickerService: MockDateRangePickerService = new MockDateRangePickerService();
+    const mockMomentService: MockMomentService = new MockMomentService();
+    const mockGoogleChartsService: MockGoogleChartsService = new MockGoogleChartsService();
+    const mockReferralService: MockReferralService = new MockReferralService();
+    const mockReportService: MockReportService = new MockReportService();
+    const mockLocalizationService: MockLocalizationService = new MockLocalizationService();
+    const mockFileService: MockFileService = new MockFileService();
+    const mockCountryService: MockCountryService = new MockCountryService();
+    const mockSiteService: MockSiteService = new MockSiteService();
+    const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    const mockAuthService: MockAuthService = new MockAuthService();
+    const mockRouter = new MockRouter();
+    const mockItemValuesPipe = new MockItemValuesPipe();
     const mockActivatedRoute = new MockActivatedRoute();
+    const mockDatePipe = new MockDatePipe();
+    const mockAlertsService = new MockAlertsService();
+    const mockStore = new MockStore();
+    const mockDialog = new MockDialog();
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -203,43 +248,78 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
                 { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
+                { provide: DatePipe, useValue: mockDatePipe },
+                { provide: AlertsService, useValue: mockAlertsService },
+                { provide: Store, useValue: mockStore },
+                { provide: MatDialog, useValue: mockDialog },
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, AuthService, ActivatedRoute, ItemValuesPipe],
-        ( creativeService: CreativeService,
-          siteService: SiteService,
-          campaignService: CampaignService,
-          dateRangePickerService: DateRangePickerService,
-          momentService: MomentService,
-          googleChartsService: GoogleChartsService,
-          referralService: ReferralService,
-          reportService: ReportService,
-          localizationService: LocalizationService,
-          fileService: FileService,
-          countryService: CountryService,
-          publisherAccountService: PublisherAccountService,
-          authService: AuthService,
-          activatedRoute: ActivatedRoute,
-          itemValuesPipe: ItemValuesPipe
-          ) => {
-            underTest = new ConversionReportComponent( creativeService,
-                siteService,
-                campaignService,
-                dateRangePickerService,
-                momentService,
-                googleChartsService,
-                referralService,
-                reportService,
-                localizationService,
-                fileService,
-                countryService,
-                publisherAccountService,
-                authService,
-                activatedRoute,
-                itemValuesPipe );
-        } ) );
+    beforeEach(inject([
+          CreativeService,
+          SiteService,
+          CampaignService,
+          DateRangePickerService,
+          MomentService,
+          GoogleChartsService,
+          ReferralService,
+          ReportService,
+          LocalizationService,
+          FileService,
+          CountryService,
+          PublisherAccountService,
+          AuthService,
+          ActivatedRoute,
+          ItemValuesPipe,
+          DatePipe,
+          AlertsService,
+          Store,
+          MatDialog,
+      ], (
+        creativeService: CreativeService,
+        siteService: SiteService,
+        campaignService: CampaignService,
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService,
+        googleChartsService: GoogleChartsService,
+        referralService: ReferralService,
+        reportService: ReportService,
+        localizationService: LocalizationService,
+        fileService: FileService,
+        countryService: CountryService,
+        publisherAccountService: PublisherAccountService,
+        authService: AuthService,
+        activatedRoute: ActivatedRoute,
+        itemValuesPipe: ItemValuesPipe,
+        datePipe: DatePipe,
+        alertService: AlertsService,
+        store: Store<AppState>,
+        dialog: MatDialog,
+      ) => {
+          underTest = new ConversionReportComponent(
+            creativeService,
+            siteService,
+            campaignService,
+            dateRangePickerService,
+            momentService,
+            googleChartsService,
+            referralService,
+            reportService,
+            localizationService,
+            fileService,
+            countryService,
+            publisherAccountService,
+            authService,
+            activatedRoute,
+            itemValuesPipe,
+            datePipe,
+            alertService,
+            store,
+            dialog,
+          );
+      })
+    );
 
     it( 'Method ngOnInit SHOULD set correct conversion reports WHEN called', () => {
         // given
@@ -274,7 +354,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.invoiceNumber).toEqual('ATTH202109-9');
         expect( underTest.getEmailCountryCode).toHaveBeenCalled();
     } );
-    
+
     it( 'Method showReport SHOULD set campaign summary reports WHEN invoiceNumber is null and selectedPeriodBase is not paidDate', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
@@ -331,66 +411,6 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( underTest.initDateRangePicker ).toHaveBeenCalled();
-    } );
-
-    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDate method WHEN called', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        let momentRange: any = {};
-        momentRange.start = '2019-05-01';
-        momentRange.end = '2019-06-01';
-        let expectedFromDate: string = '2019-05-01';
-        let expectedToDate: string = '2019-06-01';
-
-        spyOn( mockMomentService, 'formatMonth' ).and.stub();
-        spyOn( mockMomentService, 'formatDate' ).and.callFake( ( time: string ) => {
-            if ( time == momentRange.start ) {
-                return expectedFromDate;
-            } else if ( time == momentRange.end ) {
-                return expectedToDate;
-            }
-        } );
-        spyOn( underTest, 'setRangePicker' ).and.stub();
-
-        // when
-        underTest.onDateRangeSelected( momentRange );
-
-        // then
-        expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
-        expect( underTest.conditions.toDate ).toBe( expectedToDate );
-        expect( underTest.setRangePicker ).toHaveBeenCalled();
-        expect( mockMomentService.formatDate ).toHaveBeenCalledTimes( 2 );
-        expect( mockMomentService.formatMonth ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method refreshPickerRangeValue SHOULD set correct range of date range picker WHEN pickerRangeSwitch is true', () => {
-        // given
-        underTest.pickerRangeSwitch = true;
-        underTest.dateRangePicker = [];
-        underTest.dateRangePicker.range = 'Nov 2018 - Dec 2018';
-        const expected: string = 'Nov 2018 ~ Dec 2018  ';
-
-        // when
-        underTest.refreshPickerRangeValue();
-
-        // then
-        expect( underTest.dateRangePicker.range ).toBe( expected );
-        expect( underTest.pickerRangeSwitch ).toBeFalsy();
-    } );
-
-    it( 'Method refreshPickerRangeValue SHOULD set correct range of date range picker WHEN pickerRangeSwitch is false', () => {
-        // given
-        underTest.pickerRangeSwitch = false;
-        underTest.dateRangePicker = [];
-        underTest.dateRangePicker.range = 'Nov 2018 ~ Dec 2018';
-        const expected: string = 'Nov 2018 ~ Dec 2018 ';
-
-        // when
-        underTest.refreshPickerRangeValue();
-
-        // then
-        expect( underTest.dateRangePicker.range ).toBe( expected );
-        expect( underTest.pickerRangeSwitch ).toBeTruthy();
     } );
 
     it( 'Method setRangePickerByPaymentDate SHOULD set correct fromDate and toDate by paymentDate WHEN it called', () => {
@@ -673,12 +693,12 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is not confirmationDate ', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedPeriodBase = periodBase.conversionDate;
         const result = true;
         const conversionStatuses = [
             new ItemGroup(conversionStatus.all),
             new ItemGroup(conversionStatus.approved),
             new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
-            new ItemGroup(conversionStatus.merchantPaymentApproved),
             new ItemGroup(conversionStatus.pending),
             new ItemGroup(conversionStatus.rejected)
         ];
@@ -721,27 +741,29 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country do not has approved and pending for merchant payment', () => {
+    it('Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country do not has approved and pending for merchant payment', () => {
         // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions = new ConversionReportConditions('', '');
+        underTest.isMerchantPaymentApproved = false;
+        underTest.isPendingAndApprovedForMerchantPayment = false;
         const result = false;
         const conversionStatuses = [
             new ItemGroup(conversionStatus.all),
             new ItemGroup(conversionStatus.approved),
             new ItemGroup(conversionStatus.pending),
-            new ItemGroup(conversionStatus.rejected)
+            new ItemGroup(conversionStatus.rejected),
         ];
-        spyOn( mockCountryService, 'isPendingFormerchantPayment' ).and.returnValue( of(result) );
-        spyOn( mockCountryService, 'isMerchantPaymentApprovedEnable' ).and.returnValue( of(result) );
+        spyOn(mockCountryService, 'isPendingFormerchantPayment').and.returnValue(of(false));
+        spyOn(mockCountryService, 'isMerchantPaymentApprovedEnable').and.returnValue(of(false));
 
         // when
         underTest.initConversionStatus();
 
         // then
-        expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
-        expect( mockCountryService.isPendingFormerchantPayment ).toHaveBeenCalled();
-        expect( mockCountryService.isMerchantPaymentApprovedEnable ).toHaveBeenCalled();
-        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+        expect(underTest.isPendingAndApprovedForMerchantPayment).toBe(result);
+        expect(mockCountryService.isPendingFormerchantPayment).toHaveBeenCalled();
+        expect(mockCountryService.isMerchantPaymentApprovedEnable).toHaveBeenCalled();
+        expect(underTest.conversionStatuses).toEqual(conversionStatuses);
     });
 
     it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set conversion status selector value WHEN conversion date is selected and publisher country has approved and pending for merchant payment', () => {
@@ -749,11 +771,11 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.isPendingAndApprovedForMerchantPayment = true;
         const conversionStatuses = [
-            new ItemGroup(conversionStatus.all),
-            new ItemGroup(conversionStatus.approved),
-            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
-            new ItemGroup(conversionStatus.pending),
-            new ItemGroup(conversionStatus.rejected)
+            new ItemGroup(conversionStatus.all, conversionStatus.all),
+            new ItemGroup(conversionStatus.approved, conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
+            new ItemGroup(conversionStatus.pending, conversionStatus.pending),
+            new ItemGroup(conversionStatus.rejected, conversionStatus.rejected)
         ];
 
         // when
@@ -763,46 +785,62 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it( 'Method changeConversionStatusSelectorForConfirmationDate SHOULD set conversion status selector value WHEN confirmation date is selected and publisher country has approved and pending for merchant payment', () => {
-        // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
+    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set all conversion statuses WHEN both conditions are true', () => {
+        // given
         underTest.isPendingAndApprovedForMerchantPayment = true;
-        const conversionStatuses = [
-            new ItemGroup(conversionStatus.all),
-            new ItemGroup(conversionStatus.approved),
-            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
-            new ItemGroup(conversionStatus.rejected)
-        ];
+        underTest.isMerchantPaymentApproved = true;
 
         // when
         underTest.changeConversionStatusSelectorForConfirmationDate();
 
         // then
-        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+        expect(underTest.conversionStatuses).toEqual([
+            new ItemGroup(conversionStatus.all, conversionStatus.all),
+            new ItemGroup(conversionStatus.approved, conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
+            new ItemGroup(conversionStatus.merchantPaymentApproved),
+            new ItemGroup(conversionStatus.rejected)
+        ]);
     });
 
-    it( 'Method changeConversionStatusSelectorForConfirmationDate SHOULD set conversion status selector value WHEN conversion date is selected and publisher country do not has approved and pending for merchant payment', () => {
-        // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
+    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set limited conversion statuses WHEN both conditions are false', () => {
+        // given
         underTest.isPendingAndApprovedForMerchantPayment = false;
-        const conversionStatuses = [
-            new ItemGroup(conversionStatus.all),
-            new ItemGroup(conversionStatus.approved),
-            new ItemGroup(conversionStatus.rejected)
-        ];
+        underTest.isMerchantPaymentApproved = false;
 
         // when
         underTest.changeConversionStatusSelectorForConfirmationDate();
 
         // then
-        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+        expect(underTest.conversionStatuses).toEqual([
+            new ItemGroup(conversionStatus.all, conversionStatus.all),
+            new ItemGroup(conversionStatus.approved, conversionStatus.approved),
+            new ItemGroup(conversionStatus.rejected)
+        ]);
+    });
+
+    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set conversion statuses WHEN one condition is true and the other is false', () => {
+        // given
+        underTest.isPendingAndApprovedForMerchantPayment = true;
+        underTest.isMerchantPaymentApproved = false;
+
+        // when
+        underTest.changeConversionStatusSelectorForConfirmationDate();
+
+        // then
+        expect(underTest.conversionStatuses).toEqual([
+            new ItemGroup(conversionStatus.all, conversionStatus.all),
+            new ItemGroup(conversionStatus.approved, conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
+            new ItemGroup(conversionStatus.rejected)
+        ]);
     });
 
     it( 'Method changeConversionStatusSelectorForPaidDate SHOULD set conversion status selector value WHEN paid date is selected', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.isPendingAndApprovedForMerchantPayment = true;
-        const conversionStatuses = [ new ItemGroup(conversionStatus.approved)];
+        const conversionStatuses = [ new ItemGroup(conversionStatus.approved, conversionStatus.approved)];
 
         // when
         underTest.changeConversionStatusSelectorForPaidDate();
@@ -860,8 +898,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.conditions.selectedConversionStatus = conversionStatus.pending ;
-        const statusAll = conversionStatus.all
-        const result = new Item(statusAll);
+        const statusAll = conversionStatus.all;
+        const result = new Item(statusAll, statusAll);
 
         // when
         underTest.changePendingStatusToAll();
@@ -874,8 +912,8 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method changeStatusToApproved SHOULD set conversion status value is aprroved WHEN it called', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
-        const statusApproved = conversionStatus.approved
-        const result = new Item(statusApproved);
+        const statusApproved = conversionStatus.approved;
+        const result = new Item(statusApproved, statusApproved);
 
         // when
         underTest.changeStatusToApproved();
@@ -979,19 +1017,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.isBadRequest ).toBeTruthy();
     } );
 
-    it( 'Method onDateTypeChanged SHOULD set correct datas WHEN it called', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        let expectedSelectedDateType: Item = new ItemGroup( periodBase.conversionDate )
-
-        // when
-        underTest.onDateTypeChanged(expectedSelectedDateType);
-
-        // then
-        expect( underTest.selectedDateType ).toBe( expectedSelectedDateType );
-        expect( underTest.conditions.selectedPeriodBase ).toBe( periodBase.conversionDate );
-    } );
-
     it('Method initConversionData SHOULD set correct datas WHEN it called', () => {
         // given
         const expected = new ConversionSummary();
@@ -1085,5 +1110,86 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
         expect( underTest.emailCountryCode ).toEqual( new EmailCountryCode(email, countryCode) );
-    })
+    });
+
+    it('Method onShowReport SHOULD set open ConfirmDialogComponent and call showReport WHEN confirmed', () => {
+        // given
+        underTest.isLoadingLargeReport = true;
+        const dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        spyOn(underTest, 'showReport').and.stub();
+        spyOn(mockDialog, 'open').and.returnValue(dialogRef);
+        dialogRef.afterClosed.and.returnValue(of(true));
+
+        // when
+        underTest.onShowReport();
+
+        // then
+        expect(mockDialog.open).toHaveBeenCalledWith(ConfirmDialogComponent, {
+            data: {
+                title: reportLeave.title,
+                description: reportLeave.description,
+                cancelText: cancel,
+                confirmText: reportLeave.leave,
+            },
+            width: '450px',
+        });
+        expect(underTest.showReport).toHaveBeenCalled();
+    });
+
+    it('Method onShowReport SHOULD set open ConfirmDialogComponent and not call showReport WHEN canceled', () => {
+        // given
+        underTest.isLoadingLargeReport = true;
+        const dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        spyOn(underTest, 'showReport').and.stub();
+        spyOn(mockDialog, 'open').and.returnValue(dialogRef);
+        dialogRef.afterClosed.and.returnValue(of(false));
+
+        // when
+        underTest.onShowReport();
+
+        // then
+        expect(mockDialog.open).toHaveBeenCalledWith(ConfirmDialogComponent, {
+            data: {
+                title: reportLeave.title,
+                description: reportLeave.description,
+                cancelText: cancel,
+                confirmText: reportLeave.leave,
+            },
+            width: '450px',
+        });
+        expect(underTest.showReport).not.toHaveBeenCalled();
+    });
+
+    it('Method downloadAllReport SHOULD set dispatch updateIsLoadingLargeReport and showInfo WHEN request success', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions('', '');
+        underTest.zoneId = 'Asia/Jakarta';
+        const result = 'OK';
+        spyOn(mockReportService, 'requestConversionReportForAsyncExport').and.returnValue(of(result));
+        spyOn(mockAlertsService, 'showInfo').and.stub();
+
+        // when
+        underTest.downloadAllReport();
+
+        // then
+        expect(underTest.isLoading).toBeFalsy();
+        expect(mockReportService.requestConversionReportForAsyncExport).toHaveBeenCalled();
+        expect(mockAlertsService.showInfo).toHaveBeenCalled();
+    });
+
+    it('Method downloadAllReport SHOULD set dispatch updateIsLoadingLargeReport and showInfo WHEN request false', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions('', '');
+        underTest.zoneId = 'Asia/Jakarta';
+        spyOn(mockReportService, 'requestConversionReportForAsyncExport').and.returnValue(throwError('error'));
+        spyOn(mockAlertsService, 'showInfo').and.stub();
+
+        // when
+        underTest.downloadAllReport();
+
+        // then
+        expect(underTest.isLoading).toBeFalsy();
+        expect(mockReportService.requestConversionReportForAsyncExport).toHaveBeenCalled();
+        expect(mockAlertsService.showInfo).not.toHaveBeenCalled();
+    });
 } );

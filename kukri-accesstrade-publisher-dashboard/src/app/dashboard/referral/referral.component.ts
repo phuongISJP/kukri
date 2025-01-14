@@ -1,23 +1,22 @@
-import { Component } from '@angular/core';
-import { SiteService } from '../../shared/services';
-import { Site } from '../../shared/models';
-import { siteStatus } from "../../shared/constants";
-import { InvitationUrlComponent } from './invitation-url/invitation-url.component'
+import { Component, OnInit } from '@angular/core';
+import { PagesService, Site, SiteService, siteStatus } from '../../shared';
+import { InvitationUrlComponent } from './invitation-url';
 
 @Component( {
     templateUrl: 'referral.component.html'
 } )
 
-export class ReferralComponent {
+export class ReferralComponent implements OnInit{
     isShowSites: boolean = true;
     sites: Site[] = [];
     currentSite: Site;
 
-    constructor( private siteService: SiteService ) {
+    constructor( private siteService: SiteService, private pagesService: PagesService) {
+        this.pagesService.pageTitle.next( 'Referral' );
     }
 
     ngOnInit() {
-        let currentSiteId: number = this.siteService.getCurrentSiteId();
+        const currentSiteId: number = this.siteService.getCurrentSiteId();
         this.siteService.listSites().subscribe(
             ( sites: Site[] ) => {
                 for ( let i: number = 0; i < sites.length; i++ ) {
@@ -33,18 +32,6 @@ export class ReferralComponent {
                 }
             }
         );
-    }
-
-    selectSite(currentSiteId: number) {
-        for ( let i: number = 0; i < this.sites.length; i++ ) {
-            if ( currentSiteId == this.sites[i].id ) {
-                this.currentSite = this.sites[i];
-                this.siteService.setCurrentSiteId(currentSiteId);
-
-                break;
-            }
-        }
-        location.reload();
     }
 
     checkShowSites( componentRef ) {

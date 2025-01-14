@@ -134,6 +134,8 @@
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "Seting Akun",
+  "Sign out": "Keluar",
+
 
   "__SHOW BANK ACCOUNT__": "show-bank-account.component.html",
   "Bank Account": "Akun Bank",
@@ -208,6 +210,7 @@
   "Change Password": "Ubah Password",
   "Current password is not correct.": "Password yang dimasukan salah",
   "Password is updated successfully.": "Password telah diperbaharui",
+  "Failed to update the password.": "Update password tidak berhasil",
   "Current Password": "Password yang sekarang",
   "Password length should be between 6 and 32": "Panjang password harus diantara 6 sampai 32 karakter",
   "New Password": "Password baru",
@@ -218,6 +221,7 @@
   "Sites": "Website",
   "New": "Baru",
   "Failed to create a site.": "Membuat site tidak berhasil",
+  "Failed to update a site." : "Update site tidak berhasil",
   "Type": "Tipe",
   "up to": "Sampai dengan",
   "categories": "Kategori",
@@ -470,7 +474,7 @@
   "Applied Campaigns": "Campaign sudah di daftar",
   "Failed to show applied campaigns.": "Tidak berhasil menampilkan campaign yang sudah di daftar",
   "Categories": "Kategori",
-  "Applied On": "Mendaftar ke",
+  "Applied on": "Mendaftar ke",
   "You don't have any campaign applications requiring a review at the moment.": "Saat ini anda belum memiliki aplikasi campaign untuk di review",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
@@ -517,10 +521,10 @@
   "Generate": "Hasilkan",
   "Maximum 100 URLs": "Maksimum 100 URL",
   "My Custom Creatives": "Kreasi custom saya",
-  "You don't have any custom creatives at the moment.": "Anda belum memiliki kreasi custom untuk saat ini",
+  "There is no data available at the moment.": "Tidak ada data yang tersedia saat ini",
   "The creatives below will be available in 3 minutes.": "Kreasi dibawah akan tersedia dalam waktu 3 menit",
   "Failed to copy.": "Copy tidak berhasil",
-  "Failed to copy the link.": "Copy link tidak berhasil",
+  "Failed to copy the link.": "Copy link tidak berhasil.",
   "Affiliate link is copied.": "Link afiliasi telah dicopy",
   "Text link code is copied.": "Kode link teks telah dicopy",
   "Banner link code is copied.": "Kode link banner telah dicopy",
@@ -598,6 +602,7 @@
   "Product Feed URL": "URL Product Feed",
   "No product feed is available for this campaign.": "Product Feed tidak tersedia di campaign ini",
   "Download": "Download",
+  "Update time": "Waktu perbaharui",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Failed to show/copy the quick link.": "Affiliate Link tidak berhasil ditampilkan/di copy",
@@ -618,7 +623,7 @@
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "Menampilkan/daftar campaign yang ditolak tidak berhasil",
   "Apply Again": "Daftar kembali",
-  "Rejected On": "Ditolak",
+  "Rejected on": "Ditolak",
   "You don't have any rejected campaigns at the moment.": "Saat ini anda tidak memiliki campaign yang ditolak",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
@@ -1084,6 +1089,14 @@
   "Hide Sub ID" : "Sembunyikan Sub ID",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
-  "First": "First"
+  "First": "First",
 
+  "Download all {}": "Unduh semua {{number}} campaign",
+  "Download all {} highlight": "Unduh semua <span class=\"font-weight-700\">{{number}}</span> campaign",
+  "Download all {} description": "Link untuk mengunduh akan dikirim ke alamat email anda di <span class=\"font-weight-700\">{{email}}</span> waktu laporan sudah siap.",
+  "It seems like the report is very large and may take awhile for the system to generate it...": "Laporannya terlalu besar butuh waktu lama bagi sistem untuk menampilkannya",
+  "Send Link": "Kirim Link",
+  "Your report will not be saved.": "Laporanmu tidak akan disimpan",
+  "This month": "Bulan Ini",
+  "Last month": "Bulan Lalu"
 }

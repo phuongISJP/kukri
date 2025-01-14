@@ -1,5 +1,5 @@
-import {inject, TestBed} from '@angular/core/testing';
-import {Router} from '@angular/router';
+import { inject, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import {
     UpdateBankAccountComponent
 } from '../../../../../app/dashboard/account-settings/bank-account/update-bank-account/update-bank-account.component';
@@ -11,12 +11,15 @@ import {
     CurrencyService,
     Item,
     ItemGroup,
-    LocalizationService
+    LocalizationService, ProductFeed
 } from '../../../../../app';
-import {BehaviorSubject, Observable, of} from 'rxjs';
-import {NgForm} from "@angular/forms";
-import {FormGuard} from "../../../../../app/shared/guards/form.guard";
-import {OtpGuard} from '../../../../../app/shared/guards/otp.guard';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { NgForm } from '@angular/forms';
+import { FormGuard } from '../../../../../app/shared/guards/form.guard';
+import { OtpGuard } from '../../../../../app/shared/guards/otp.guard';
+import { AppState } from '../../../../../app/store/app.state';
+import { Store } from '@ngrx/store';
+import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 
 class MockRouter {
     navigate(): void {
@@ -25,9 +28,7 @@ class MockRouter {
 
 class MockBankAccountService {
     bankAccount: BehaviorSubject<BankAccount> = new BehaviorSubject<BankAccount>(new BankAccount());
-    bankAccountIsRequired: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
     bankAccount$ = this.bankAccount.asObservable();
-    bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
 
     getBankAccount() {
         return Observable.of(new BankAccount());
@@ -41,10 +42,6 @@ class MockBankAccountService {
     }
 
     reloadBankAccountAfterUpdate(): void {
-    }
-
-    setBankAccountIsRequired(isRequired: boolean) {
-        this.bankAccountIsRequired.next(isRequired);
     }
 }
 
@@ -68,6 +65,17 @@ class MockFormGuard {}
 class MockOtpGuard {
 }
 
+class MockStore {
+    dispatch() {}
+    select() {
+        return Observable.of(null);
+    }
+}
+
+export class MockMatDialogRef {
+    close(): void { }
+}
+
 describe('UpdateBankAccountComponent Test', () => {
     let underTest: UpdateBankAccountComponent;
     const mockBankAccountService = new MockBankAccountService();
@@ -77,6 +85,9 @@ describe('UpdateBankAccountComponent Test', () => {
     const mockAlertService = new MockAlertService();
     const mockFormGuard = new MockFormGuard();
     const mockOtpGuard = new MockOtpGuard();
+    const mockStore = new MockStore();
+    const mockData = new BankAccount();
+    const mockMatDialogRef: MockMatDialogRef = new MockMatDialogRef();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -87,27 +98,34 @@ describe('UpdateBankAccountComponent Test', () => {
                 {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: AlertsService, useValue: mockAlertService},
                 {provide: FormGuard, useValue: mockFormGuard},
-                {provide: OtpGuard, useValue: mockOtpGuard}
+                {provide: OtpGuard, useValue: mockOtpGuard},
+                {provide: Store, useValue: mockStore},
+                {provide: MAT_DIALOG_DATA, useValue: mockData},
+                {provide: MatDialogRef, useValue: {}}
             ]
         });
     });
 
-    beforeEach(inject([Router, BankAccountService, CurrencyService, LocalizationService, AlertsService, FormGuard, OtpGuard],
+    beforeEach(inject([Router, BankAccountService, CurrencyService, LocalizationService, AlertsService, FormGuard, OtpGuard, Store, MAT_DIALOG_DATA, MatDialogRef],
         (router: Router, bankAccountService: BankAccountService, currencyService: CurrencyService,
-         localizationService: LocalizationService, alertService: AlertsService, formGuard: FormGuard, otpGuard: OtpGuard) => {
-            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, alertService, formGuard, otpGuard);
-        }));
+         localizationService: LocalizationService, alertService: AlertsService, formGuard: FormGuard, otpGuard: OtpGuard, store: Store<AppState>, data: any, dialogRef: MatDialogRef<any>) => {
+            data = TestBed.get(MAT_DIALOG_DATA);
+            dialogRef = TestBed.get( MatDialogRef );
+            dialogRef.close = jasmine.createSpy( 'close' );
+            underTest = new UpdateBankAccountComponent(router, bankAccountService, currencyService, localizationService, alertService, formGuard, otpGuard, store, data, dialogRef);
+            dialogRef.componentInstance = underTest;
+    }));
 
     it('Method ngOnInit SHOULD set correct data without selected data WHEN bank account had not data', () => {
         // given
+        const accountSettingChecking = {
+            isBankAccountValid: true,
+        }
         const bankAccount: BankAccount = new BankAccount();
         const banks: Item[] = [new Item("name1", 1), new Item("name2", 2)];
         const currencies: Currency[] = [new Currency("code1", "name1"), new Currency("code2", "name2")]
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
-        });
-        const spyBankAccountIsRequired = mockBankAccountService.bankAccountIsRequired$ = new Observable<boolean>(observer => {
-            observer.next(false);
         });
         spyOn(mockBankAccountService, 'listBank').and.returnValue(Observable.of(banks));
         spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(Observable.of(currencies));
@@ -115,13 +133,15 @@ describe('UpdateBankAccountComponent Test', () => {
         spyOn(mockLocalizationService, 'localize').and.callFake(data => {
             return data;
         });
+        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(accountSettingChecking));
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect(mockStore.select).toHaveBeenCalled();
         expect(spyBankAccount).toEqual(mockBankAccountService.bankAccount$);
-        expect(spyBankAccountIsRequired).toEqual(mockBankAccountService.bankAccountIsRequired$);
+        expect(underTest.bankAccountIsRequired).toBeFalsy();
         expect(underTest.currencies.length).toBe(2);
         expect(underTest.banks.length).toBe(2);
         expect(underTest.checkOtherBank).toHaveBeenCalled();
@@ -132,6 +152,9 @@ describe('UpdateBankAccountComponent Test', () => {
 
     it('Method ngOnInit SHOULD set correct data with selected data WHEN bank account had data', () => {
         // given
+        const accountSettingChecking = {
+            isBankAccountValid: true,
+        }
         const bankAccount: BankAccount = new BankAccount();
         bankAccount.accountType = "CURRENT";
         const selectedCurrency = new Currency("code1", "name1");
@@ -142,22 +165,22 @@ describe('UpdateBankAccountComponent Test', () => {
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
-        const spyBankAccountIsRequired = mockBankAccountService.bankAccountIsRequired$ = new Observable<boolean>(observer => {
-            observer.next(true);
-        });
         spyOn(mockBankAccountService, 'listBank').and.returnValue(Observable.of(banks));
         spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(Observable.of(currencies));
         spyOn(underTest, 'checkOtherBank').and.stub();
         spyOn(mockLocalizationService, 'localize').and.callFake(data => {
             return data;
         });
+        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(accountSettingChecking));
+
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect(mockStore.select).toHaveBeenCalled();
         expect(spyBankAccount).toEqual(mockBankAccountService.bankAccount$);
-        expect(spyBankAccountIsRequired).toEqual(mockBankAccountService.bankAccountIsRequired$);
+        expect(underTest.bankAccountIsRequired).toBeFalsy();
         expect(underTest.currencies.length).toBe(2);
         expect(underTest.banks.length).toBe(2);
         expect(underTest.checkOtherBank).toHaveBeenCalled();
@@ -168,6 +191,9 @@ describe('UpdateBankAccountComponent Test', () => {
 
     it('Method ngOnInit SHOULD set undefined data WHEN selected currrency is not available with currencies ', () => {
         // given
+        const accountSettingChecking = {
+            isBankAccountValid: true,
+        };
         const bankAccount: BankAccount = new BankAccount();
         bankAccount.accountType = "CURRENT";
         const selectedCurrency = new Currency("code3", "name3");
@@ -178,22 +204,21 @@ describe('UpdateBankAccountComponent Test', () => {
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
-        const spyBankAccountIsRequired = mockBankAccountService.bankAccountIsRequired$ = new Observable<boolean>(observer => {
-            observer.next(false);
-        });
         spyOn(mockBankAccountService, 'listBank').and.returnValue(Observable.of(banks));
         spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(Observable.of(currencies));
         spyOn(underTest, 'checkOtherBank').and.stub();
         spyOn(mockLocalizationService, 'localize').and.callFake(data => {
             return data;
         });
+        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(accountSettingChecking));
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect(mockStore.select).toHaveBeenCalled();
         expect(spyBankAccount).toEqual(mockBankAccountService.bankAccount$);
-        expect(spyBankAccountIsRequired).toEqual(mockBankAccountService.bankAccountIsRequired$);
+        expect(underTest.bankAccountIsRequired).toBeFalsy();
         expect(underTest.currencies.length).toBe(2);
         expect(underTest.banks.length).toBe(2);
         expect(underTest.checkOtherBank).toHaveBeenCalled();
@@ -204,6 +229,9 @@ describe('UpdateBankAccountComponent Test', () => {
 
     it('Method ngOnInit SHOULD set undefined data WHEN selected bank is not available with banks ', () => {
         // given
+        const accountSettingChecking = {
+            isBankAccountValid: true,
+        };
         const bankAccount: BankAccount = new BankAccount();
         bankAccount.accountType = "CURRENT";
         const selectedCurrency = new Currency("code3", "name3");
@@ -215,22 +243,21 @@ describe('UpdateBankAccountComponent Test', () => {
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
-        const spyBankAccountIsRequired = mockBankAccountService.bankAccountIsRequired$ = new Observable<boolean>(observer => {
-            observer.next(false);
-        });
         spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(Observable.of(currencies));
         spyOn(underTest, 'checkOtherBank').and.stub();
         spyOn(mockLocalizationService, 'localize').and.callFake(data => {
             return data;
         });
+        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(accountSettingChecking));
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect(mockStore.select).toHaveBeenCalled
         expect(spyBankAccount).toEqual(mockBankAccountService.bankAccount$);
-        expect(spyBankAccountIsRequired).toEqual(mockBankAccountService.bankAccountIsRequired$);
         expect(underTest.currencies.length).toBe(2);
+        expect(underTest.bankAccountIsRequired).toBeFalsy();
         expect(underTest.banks.length).toBe(2);
         expect(underTest.checkOtherBank).toHaveBeenCalled();
         expect(underTest.selectedCurrency).toEqual(new ItemGroup(" ", undefined));
@@ -240,6 +267,9 @@ describe('UpdateBankAccountComponent Test', () => {
 
     it('Method ngOnInit SHOULD set undefined data WHEN selected bank account type is not available with bank account types ', () => {
         // given
+        const accountSettingChecking = {
+            isBankAccountValid: true,
+        };
         const bankAccount: BankAccount = new BankAccount();
         bankAccount.accountType = "CURRENT1";
         const selectedCurrency = new Currency("code3", "name3");
@@ -250,24 +280,23 @@ describe('UpdateBankAccountComponent Test', () => {
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
-        const spyBankAccountIsRequired = mockBankAccountService.bankAccountIsRequired$ = new Observable<boolean>(observer => {
-            observer.next(false);
-        });
         spyOn(mockBankAccountService, 'listBank').and.returnValue(Observable.of(banks));
         spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(Observable.of(currencies));
         spyOn(underTest, 'checkOtherBank').and.stub();
         spyOn(mockLocalizationService, 'localize').and.callFake(data => {
             return data;
         });
+        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(accountSettingChecking));
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect(mockStore.select).toHaveBeenCalled();
         expect(spyBankAccount).toEqual(mockBankAccountService.bankAccount$);
-        expect(spyBankAccountIsRequired).toEqual(mockBankAccountService.bankAccountIsRequired$);
         expect(underTest.currencies.length).toBe(2);
         expect(underTest.banks.length).toBe(2);
+        expect(underTest.bankAccountIsRequired).toBeFalsy();
         expect(underTest.checkOtherBank).toHaveBeenCalled();
         expect(underTest.selectedCurrency).toEqual(new ItemGroup(" ", undefined));
         expect(underTest.selectedBank).toEqual(new ItemGroup(" ", undefined));
@@ -368,21 +397,20 @@ describe('UpdateBankAccountComponent Test', () => {
         formData.append("branchName", "");
 
         const isBankAccountUpdated = true;
-        const navigateLink = ['/dashboard/account-settings/bank-account/show'];
 
         spyOn(underTest.editBankAccountForm.form, 'markAsDirty').and.stub();
         spyOn(mockBankAccountService, 'updateBankAccount').and.returnValue(of(isBankAccountUpdated));
         spyOn(mockRouter, 'navigate').and.stub();
-        spyOn(mockBankAccountService, 'reloadBankAccountAfterUpdate').and.stub();
+        spyOn(mockStore, 'dispatch').and.stub();
         spyOn(underTest, 'showSuccessAlert').and.stub();
+        mockMatDialogRef.close = jasmine.createSpy('close').and.stub();
 
         // when
         underTest.update();
 
         // then
+        expect(mockStore.dispatch).toHaveBeenCalled();
         expect(mockBankAccountService.updateBankAccount).toHaveBeenCalledWith(formData);
-        expect(mockRouter.navigate).toHaveBeenCalledWith(navigateLink);
-        expect(mockBankAccountService.reloadBankAccountAfterUpdate).toHaveBeenCalled();
         expect(underTest.showSuccessAlert).toHaveBeenCalled();
     });
 
@@ -405,6 +433,8 @@ describe('UpdateBankAccountComponent Test', () => {
         spyOn(mockBankAccountService, 'updateBankAccount').and.returnValue(Observable.of(isBankAccountUpdated));
         spyOn(mockRouter, 'navigate').and.stub();
         spyOn(mockBankAccountService, 'reloadBankAccountAfterUpdate').and.stub();
+        spyOn(mockStore, 'dispatch').and.stub();
+        mockMatDialogRef.close = jasmine.createSpy('close').and.stub();
 
         // when
         underTest.update();
@@ -412,23 +442,21 @@ describe('UpdateBankAccountComponent Test', () => {
         // then
         expect(mockBankAccountService.updateBankAccount).toHaveBeenCalledWith(formData);
         expect(mockRouter.navigate).not.toHaveBeenCalledWith(navigateLink);
-        expect(mockBankAccountService.reloadBankAccountAfterUpdate).not.toHaveBeenCalled();
+        expect(mockStore.dispatch).not.toHaveBeenCalled();
         expect(underTest.isFailed).toBeTruthy();
     });
 
     it('Method confirmCancel SHOULD navigate to target link WHEN confirmed', () => {
         // given
         underTest.editBankAccountForm = new NgForm([], []);
-        underTest.targetUrl = '/dashboard/account-settings/bank-account/show';
         const isConfirmed = true;
-        const navigateLink = [underTest.targetUrl];
-        spyOn(mockRouter, 'navigate').and.stub();
+        spyOn(underTest.editBankAccountForm.form, 'markAsPristine').and.stub();
 
         // when
         underTest.confirmCancel(isConfirmed);
 
         // then
-        expect(mockRouter.navigate).toHaveBeenCalledWith(navigateLink);
+        expect(underTest.editBankAccountForm.form.markAsPristine).toHaveBeenCalled();
     });
 
     it('Method confirmCancel SHOULD not navigate to target link WHEN unconfirmed', () => {
@@ -442,6 +470,7 @@ describe('UpdateBankAccountComponent Test', () => {
 
         // then
         expect(mockRouter.navigate).not.toHaveBeenCalledWith(navigateLink);
+        expect( underTest.isShowCancelConfirmationPopup ).toBeFalsy();
     });
 
     it('Method canDeactivate SHOULD return true WHEN form is pristine', () => {

@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges
 import { LocalStorageService } from '../../../services';
 import { SubId } from '../../../models';
 import { localStorageName } from '../../../constants';
+import { SHOW_SUB_ID } from 'src/app/shared/constants/custom-creative/custom-creative';
 
 @Component( {
     selector: 'at-affiliate-link',
@@ -19,8 +20,9 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
     @Input() linkTitle: string;
     @Input() link: string;
     @Input() subIds: SubId[];
-    @Input() hideButton: boolean = false;
+    @Input() hideSubIdCheckbox: boolean = false;
     @Input() isAffiliateLink: boolean = false;
+    @Input() breakLine = true;
     @Output() copyAffiliateLink: EventEmitter<any> = new EventEmitter<any>();
     @Output() shareAffiliateLink: EventEmitter<any> = new EventEmitter<any>();
 
@@ -33,6 +35,8 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
     urlWithSubIds: string;
     defaultParams = '';
     protected readonly decodeURIComponent = decodeURIComponent;
+
+    protected readonly SHOW_SUB_ID = SHOW_SUB_ID;
 
     ngOnInit() {
         this.handleAffiliateLink();

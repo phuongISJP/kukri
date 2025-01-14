@@ -1,46 +1,86 @@
-
-    <div class="panel pd10">
-        <div>
-            <h4 class="col-xs-11 d-inline-block mb5">{{"Campaigns" | translate | uppercase}}</h4>
-            <div class="col-xs-1 display-mobile-only mt5">
-                <a (click)="showHideSearchCondition()" class="icon-font24 ion" [class.ion-search]="!isSearchingConditionExpanded" [class.ion-android-close]="isSearchingConditionExpanded"></a>
-            </div>
-        </div>
-        <br>
-        <hr>
-        <div *ngIf="isSearchingConditionExpanded">
-            <form role="form" class="form-horizontal ng-pristine ng-valid">
-                <div class="form-group">
-                    <div class="d-flex pdl10 pdr10 flex-wrap">
-                            <div class="w15 w100-xs">
-                                <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown">
-                                    <div class="input-group" style="width: 100%">
-                                        <input type="text" name="keyword" [(ngModel)]="keyword" (keyup.enter)="clickButton.click()" placeholder="{{'Keyword' | translate}}" class="ui-select-search ng-untouched ng-pristine ng-valid border-radius-20" style="padding-left: 10px; min-height: 35px;">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="w15 w100-xs">
-                                <search-checkbox name="campaignCategories" [selectedItemGroup]="selectedCampaignCategories.slice()" [elementId]="'campaignCategories'"
-                                        [selectorName]="'Categories'" [itemGroups]="campaignCategories" [placeHolder]="'All Categories'" (onItemChanged)="onCampaignCategoryChanged($event)"></search-checkbox>
-                            </div>
-                            <div class="col-campaign-type w15 w100-xs p0">
-                                <search-checkbox name="campaignTypes" [selectedItemGroup]="selectedCampaignTypes.slice()" [elementId]="'campaignTypes'"
-                                        [selectorName]="'Types'" [itemGroups]="campaignTypes" [placeHolder]="'All Types'" (onItemChanged)="onCampaignTypeChanged($event)"></search-checkbox>
-                            </div>
-                            <div class="col-campaign-application w15 w100-xs p0">
-                                <search-checkbox name="campaignApplications" [selectedItemGroup]="selectedCampaignApplications.slice()" [elementId]="'campaignApplications'"
-                                        [selectorName]="'Applications'" [itemGroups]="campaignApplications" [placeHolder]="'All Applications'" (onItemChanged)="onCampaignApplicationChanged($event)"></search-checkbox>
-                            </div>
-                            <div class="w15 w100-xs">
-                                <search-checkbox name="countries" [selectedItemGroup]="selectedCountries.slice()" [elementId]="'countries'"
-                                        [selectorName]="'Countries'" [itemGroups]="countries" [placeHolder]="'All Countries'" (onItemChanged)="onCountryChanged($event)"></search-checkbox>
-                            </div>
-                            <div class="w10 mt20-xs pdr10 pdl10 w100-xs">
-                                <button #clickButton class="btn btn-primary w100 search-button" type="button" (click)="search()">{{"Search" | translate}}</button>
-                            </div>
-                    </div>
-                </div>
-            </form>
-        </div>
+<div class="panel pd16 d-flex justify-content-between align-items-center">
+  <h4>{{ "Search" | translate | uppercase }}</h4>
+  <ng-container *ngIf="isMobile; else desktopCampaignsSearch">
+    <div class="circle-icon-button">
+      <span class="material-symbols-outlined tooltip-sm"
+            [atTooltip]="'Search' | translate"
+            (click)="onOpenCampaignsSearchMobileDialog()">search</span>
     </div>
-
+  </ng-container>
+  <ng-template #desktopCampaignsSearch>
+    <mat-form-field class="campaigns-search-menu-wrapper"
+                    appearance="outline"
+                    id="campaigns-search-menu-wrapper">
+      <span class="material-symbols-outlined advanced-search-icon" matPrefix>search</span>
+      <input type="text"
+             autocomplete="off"
+             name="keyword"
+             [(ngModel)]="keyword"
+             placeholder="{{'Keyword' | translate}}"
+             matInput
+             class="advanced-search-input"
+             (keyup.enter)="search()">
+      <div matSuffix ngbDropdown>
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+              *ngIf="!!keyword"
+              (click)="onClearKeyword()">close</span>
+        <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+              ngbDropdownToggle
+              id="dropdownMenu">page_info</span>
+        <div ngbDropdownMenu
+             aria-labelledby="dropdownMenu"
+             id="campaigns-search-menu-panel"
+             class="menu-list campaigns-search-menu-list d-flex flex-column"
+             [class.has-keyword]="!!keyword">
+          <div class="campaigns-search-menu-content d-flex flex-column gap10 pd16">
+            <search-checkbox name="campaignCategories"
+                             [selectedItemGroup]="selectedCampaignCategories.slice()"
+                             [elementId]="'campaignCategories'"
+                             [selectorName]="'Category'"
+                             [itemGroups]="campaignCategories"
+                             [placeHolder]="'All'"
+                             customClass="categories-search-checkbox"
+                             [isHiddenSearchBox]="false"
+                             [isShowSelectedItemGroup]="true"
+                             (onItemChanged)="onCampaignCategoryChanged($event)"></search-checkbox>
+            <search-checkbox name="campaignTypes"
+                             [selectedItemGroup]="selectedCampaignTypes.slice()"
+                             [elementId]="'campaignTypes'"
+                             [selectorName]="'Type'"
+                             [itemGroups]="campaignTypes"
+                             [placeHolder]="'All'"
+                             (onItemChanged)="onCampaignTypeChanged($event)"></search-checkbox>
+            <search-checkbox name="campaignApplications"
+                             [selectedItemGroup]="selectedCampaignApplications.slice()"
+                             [elementId]="'campaignApplications'"
+                             [selectorName]="'Application'"
+                             [itemGroups]="campaignApplications"
+                             [placeHolder]="'All'"
+                             (onItemChanged)="onCampaignApplicationChanged($event)"></search-checkbox>
+            <search-checkbox name="countries"
+                             [selectedItemGroup]="selectedCountries.slice()"
+                             [elementId]="'countries'"
+                             [selectorName]="'Country'"
+                             [itemGroups]="countries"
+                             [placeHolder]="'All'"
+                             (onItemChanged)="onCountryChanged($event)"></search-checkbox>
+            <div class="d-flex justify-content-end gap10">
+              <button class="btn btn-default"
+                      [class.disabled]="isDisabledClearAllButton"
+                      type="button"
+                      (click)="onClearAll()">{{ "Clear All" | translate }}
+              </button>
+              <div ngbDropdownItem>
+                <button class="btn btn-primary disabled"
+                        [class.disabled]="isDisabledSearchButton"
+                        type="button"
+                        (click)="search()">{{ "Search" | translate }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-form-field>
+  </ng-template>
+</div>

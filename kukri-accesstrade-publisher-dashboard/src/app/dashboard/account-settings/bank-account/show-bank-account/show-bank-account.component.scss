@@ -1,7 +1,21 @@
-.left-border {
-    border-left: solid 1px #E0E0E0;
-    @media screen and (max-width: 991px) {
-        border-left: none;
+.border-info {
+    border: solid 1px #E0E0E0;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.border-empty-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 225px;
+    height: 150px;
+    border-radius: 10px;
+    border: solid 1px #E0E0E0;
+    img.place-holder-image {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
     }
 }
 
@@ -13,9 +27,32 @@
 }
 
 .control-label {
-    font-weight: 600;
+    font-weight: 500;
+    padding-top: 16px;
+    font-size: 16px;
+}
+
+.item-value {
+    color: #767676;
+    font-weight: 400;
+    font-size: 16px;
 }
 
 .address {
     z-index: 10;
+}
+
+.edit-icon {
+    border-radius: 100px;
+    border: solid 1px #E0E0E0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+    span {
+        font-size: 16px;
+        font-weight: 400;
+    }
 }

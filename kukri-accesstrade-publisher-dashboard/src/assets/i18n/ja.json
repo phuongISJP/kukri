@@ -134,6 +134,7 @@
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "アカウント設定",
+  "Sign out": "ログアウト",
 
   "__SHOW BANK ACCOUNT__": "show-bank-account.component.html",
   "Bank Account": "銀行口座",
@@ -208,6 +209,7 @@
   "Change Password": "パスワード変更",
   "Current password is not correct.": "現在のパスワードが正しくありません。",
   "Password is updated successfully.": "パスワードを編集しました。",
+  "Failed to update the password.": "パスワードの編集に失敗しました。",
   "Current Password": "現在のパスワード",
   "Password length should be between 6 and 32": "6文字から32文字でご入力下さい",
   "New Password": "新しいパスワード",
@@ -218,6 +220,7 @@
   "Sites": "WEBサイト",
   "New": "新規",
   "Failed to create a site.": "WEBサイトを作成するのに失敗しました。",
+  "Failed to update a site." : "WEBサイトの更新に失敗しました。",
   "Type": "タイプ",
   "up to": "こちらまで",
   "categories": "カテゴリ",
@@ -469,7 +472,7 @@
   "Applied Campaigns": "申請中",
   "Failed to show applied campaigns.": "提携申請のキャンペーンの参照に失敗しました。",
   "Categories": "カテゴリ",
-  "Applied On": "申請日",
+  "Applied on": "申請日",
   "You don't have any campaign applications requiring a review at the moment.": "申請中のキャンペーンはありません。",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
@@ -516,7 +519,7 @@
   "Generate": "生成",
   "Maximum 100 URLs": "最大100 URLまで",
   "My Custom Creatives": "カスタムクリエイティブ",
-  "You don't have any custom creatives at the moment.": "カスタムクリエイティブはありません。",
+  "There is no data available at the moment.": "カスタムクリエイティブはありません。",
   "The creatives below will be available in 3 minutes.": "下記クリエイティブは約三分で利用可能です。",
   "Failed to copy.": "コピーに失敗しました。",
   "Failed to copy the link.": "リンクのコピーに失敗しました。",
@@ -599,6 +602,7 @@
   "Product Feed URL": "商品フィードURL",
   "No product feed is available for this campaign.": "このキャンペーンでは商品リンクはありません。",
   "Download": "ダウンロード",
+  "Update time": "更新日時",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "Quick Link",
@@ -619,7 +623,7 @@
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "却下済みのキャンペーンの表示または申請に失敗しました。",
   "Apply Again": "再度提携申請",
-  "Rejected On": "却下日",
+  "Rejected on": "却下日",
   "You don't have any rejected campaigns at the moment.": "却下済みのキャンペーンはありません。",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
@@ -1071,5 +1075,14 @@
   "Hide Sub ID" : "サブIDを隠す",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
-  "First": "First"
+  "First": "First",
+
+  "Download all {}": "すべての {{number}} のキャンペーンをダウンロードします",
+  "Download all {} highlight": "すべての <span class=\"font-weight-700\">{{number}}</span> のキャンペーンをダウンロードします",
+  "Download all {} description": "レポートの準備ができましたら、自動で<span class=\"font-weight-700\">{{email}}</span>にダウンロードリンクを送信します",
+  "It seems like the report is very large and may take awhile for the system to generate it...": "レポートが非常に大きいようで、生成にしばらく時間がかかる場合があります",
+  "Send Link": "リンクを送信します",
+  "Your report will not be saved.": "レポートは保存されません",
+  "This month": "今月",
+  "Last month": "先月"
 }

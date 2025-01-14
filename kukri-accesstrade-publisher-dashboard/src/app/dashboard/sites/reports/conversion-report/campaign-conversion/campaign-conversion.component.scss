@@ -1,6 +1,7 @@
 .conversion-report {
   .panel-heading {
     padding-bottom: 0;
+    padding-left: 0;
     font-size: 16px;
     text-transform: none;
     font-weight: 400;
@@ -24,7 +25,24 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 22px;
+  padding: 22px 22px 22px 0;
   min-height: 120px;
 }
 
+.table-detail {
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-height: 400px;
+}
+
+.sticky-column {
+  position: sticky;
+  right: -30;
+  background-color: white;
+  z-index: 1;
+}
+
+.height-content {
+  min-height: calc(100vh - 320px) !important;
+}

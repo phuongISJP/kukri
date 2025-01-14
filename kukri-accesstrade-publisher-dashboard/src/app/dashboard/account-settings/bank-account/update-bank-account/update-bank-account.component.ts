@@ -1,4 +1,4 @@
-import {Component, HostListener, OnInit, ViewChild} from '@angular/core';
+import {Component, HostListener, Inject, OnInit, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {
@@ -16,12 +16,18 @@ import {
     ItemGroup,
     LocalizationService,
     otherBank,
-    PopupConfiguration
+    PopupConfiguration,
+    idCardIcon
 } from '../../../../shared';
 import {env} from '../../../../../environments/environment';
 import {NgForm} from "@angular/forms";
 import {CanComponentDeactivate, FormGuard} from "../../../../shared/guards/form.guard";
 import {OtpGuard} from '../../../../shared/guards/otp.guard';
+import { AppState } from '../../../../store/app.state';
+import { Store } from '@ngrx/store';
+import { selectAccountSettingChecking } from '../../../../store/selectors/account.selectors';
+import { loadAccountSettingChecking } from '../../../../store/actions/account.actions';
+import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 
 @Component( {
     templateUrl: 'update-bank-account.component.html',
@@ -57,6 +63,9 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     isShowCancelConfirmationPopup: boolean = false;
     targetUrl: string | null;
     currency: string = "";
+    isMobile: boolean = false;
+    idCardIcon = idCardIcon;
+    protected readonly window = window;
 
     constructor(
         private router: Router,
@@ -65,14 +74,18 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         private localizationService: LocalizationService,
         private alertService: AlertsService,
         private formGuard: FormGuard,
-        private otpGuard: OtpGuard
+        private otpGuard: OtpGuard,
+        private store: Store<AppState>,
+        @Inject(MAT_DIALOG_DATA) public data: BankAccount,
+        public dialogRef: MatDialogRef<UpdateBankAccountComponent>
     ) {}
 
     ngOnInit() {
         this.isLoading = true;
-        this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
-            this.bankAccountIsRequired = isRequired;
-        } );
+        this.isMobile = this.window.innerWidth < 768;
+        this.store.select(selectAccountSettingChecking).subscribe((response) => {
+            this.bankAccountIsRequired = !response.isBankAccountValid;
+        });
         forkJoin( [
         this.bankAccountService.listBank(),
         this.currencyService.getAvailableCurrencies()] ).subscribe( data => {
@@ -158,10 +171,9 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
                 if ( isBankAccountUpdated ) {
                     this.isLoading = false;
                     this.editBankAccountForm.form.markAsPristine();
-                    this.bankAccountService.setBankAccountIsRequired( false)
-                    this.router.navigate( [this.accountTabPath.bankAccount] );
-                    this.bankAccountService.reloadBankAccountAfterUpdate();
+                    this.store.dispatch( loadAccountSettingChecking() );
                     this.showSuccessAlert();
+                    this.dialogRef.close(this.bankAccount);
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;
@@ -198,7 +210,11 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     cancelUpdate() {
-        this.router.navigate([this.accountTabPath.bankAccount]);
+        if (this.editBankAccountForm.dirty) {
+            this.preparePopup();
+        } else {
+            this.dialogRef.close();
+        }
     }
 
     canDeactivate(): boolean {
@@ -211,11 +227,11 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     confirmCancel(isConfirmed: boolean) {
-        this.isShowCancelConfirmationPopup = false;
         if (isConfirmed) {
             this.editBankAccountForm.form.markAsPristine();
-            if (this.targetUrl) this.router.navigate([this.targetUrl]);
+            this.dialogRef.close();
         }
+        this.isShowCancelConfirmationPopup = false;
     }
 
     private preparePopup() {
@@ -229,7 +245,7 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
     }
 
     showSuccessAlert() {
-        this.alertService.showSuccessSimple(this.localizationService.localize('Bank account is updated successfully'));
+        this.alertService.showSuccess(this.localizationService.localize('Bank account is updated successfully'));
     }
 
     setTargetUrl() {

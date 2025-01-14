@@ -1,6 +1,6 @@
 <mat-tab-group *ngIf="selectedTab >= 0 && !isLoading"
         animationDuration="0"
-               class="mat-tab-group-wrapper"
+        class="mat-tab-group-wrapper"
         [(selectedIndex)]="selectedTab"
         (selectedIndexChange)="tabChanged($event)"
         dynamicHeight appScrollTab>

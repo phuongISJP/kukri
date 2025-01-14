@@ -12,8 +12,8 @@ import {
     MIN_PAYMENT_TOOLTIP_SG,
     MIN_PAYMENT_TOOLTIP_TH,
     MinimumPayment,
-    MinimumPaymentDetails,
     MomentService,
+    PagesService,
     Payment,
     PaymentProcessSummary,
     PaymentsComponent,
@@ -23,16 +23,13 @@ import {
     PublisherAccountService
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { MatDialog } from '@angular/material';
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
 
 import { Response, ResponseOptions } from '@angular/http';
 
 class MockCountryService {
-    getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
-        return null;
-    }
 
     isPendingFormerchantPayment(): Observable<boolean> {
         return null;
@@ -44,9 +41,6 @@ class MockCountryService {
 }
 
 class MockPaymentsService {
-    downloadInvoice( targetMonths: string[] ): Observable<any> {
-        return null;
-    }
 
     getPayments( fromMonth: string, toMonth: string, invoiceNumber: string ): Observable<Payment[]> {
         return null;
@@ -117,6 +111,10 @@ class MockMomentService {
     };
 }
 
+class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
+}
+
 class MockDateRangePickerService {
 }
 
@@ -129,6 +127,7 @@ describe( 'PaymentsComponent Test', () => {
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalizationService = new MockLocalizationService();
     const mockAuthService: MockAuthService = new MockAuthService();
+    const mockPagesService = new MockPagesService();
     const mockDeviceService = new MockDeviceService();
     const mockMomentService = new MockMomentService();
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -146,6 +145,7 @@ describe( 'PaymentsComponent Test', () => {
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: DeviceService, useValue: mockDeviceService },
+                { provide: PagesService, useValue: mockPagesService }
             ]
         } );
     } );
@@ -160,7 +160,8 @@ describe( 'PaymentsComponent Test', () => {
             LocalizationService,
             AuthService,
             DateRangePickerService,
-            DeviceService
+            DeviceService,
+            PagesService
         ],
         (
             paymentsService: PaymentsService,
@@ -172,7 +173,9 @@ describe( 'PaymentsComponent Test', () => {
             localizationService: LocalizationService,
             authService: AuthService,
             dateRangePickerService: DateRangePickerService,
-            deviceService: DeviceService) => {
+            deviceService: DeviceService,
+            pagesService: PagesService,
+            ) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
@@ -183,8 +186,10 @@ describe( 'PaymentsComponent Test', () => {
                 localizationService,
                 authService,
                 dateRangePickerService,
-                deviceService
+                deviceService,
+                pagesService
             );
+            mockPagesService.pageTitle.next( 'Payments' );
             underTest.dateRangeValues = {
                 'Last 12 Months': [
                     '2023-10-31T17:00:00.000Z',

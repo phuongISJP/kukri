@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import {
+    campaignDetailsPath,
     CampaignListPayload,
     CampaignService,
     campaignTabDescription,
@@ -13,7 +14,9 @@ import {
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../../store/app.state';
-import { loadListUnaffiliatedCampaigns } from '../../../../../store/actions/campaigns.actions';
+import {
+    loadListUnaffiliatedCampaigns
+} from '../../../../../store/actions/campaigns.actions';
 
 @Component( {
     selector: 'app-available-campaigns',
@@ -23,6 +26,7 @@ import { loadListUnaffiliatedCampaigns } from '../../../../../store/actions/camp
 export class AvailableCampaignsComponent extends BaseCampaignsListingComponent implements OnInit, OnDestroy {
 
     campaignType = 'unaffiliatedCampaignCount';
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,

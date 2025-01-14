@@ -1,0 +1,45 @@
+.summary-minimum{
+  width: 280px;
+}
+
+.amount-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.progress-bar-animation {
+  animation: progress-bar 2s ease-in-out;
+}
+@media screen and (max-width: 990px) {
+  .summary-minimum{
+    text-align: left;
+  }
+}
+
+.progress {
+  box-shadow: none;
+  height: 9px;
+  border-radius: 10px;
+}
+
+.control-label {
+  text-transform: none;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.available-payment {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  .payment-amount {
+    font-size: 20px;
+    font-weight: 400;
+  }
+  .payment-currency {
+    color: #767676;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+}

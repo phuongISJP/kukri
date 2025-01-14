@@ -25,11 +25,18 @@ import {
     SiteService,
     TextLink
 } from '../../../../shared';
-import { TutorialContainingPageBaseComponent } from '../../../tutorial-containing-page-base';
-import { detectDeviceInfo } from '../../../../shared/assets/scripts/device-detector/device-detector';
+import {
+    TutorialContainingPageBaseComponent
+} from '../../../tutorial-containing-page-base';
+import { detectDeviceInfo } from '../../../../shared/assets/scripts';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../store/app.state';
-import { applyCampaign, cancelApplyCampaign, countCampaignSummaries, setLoading } from '../../../../store/actions/campaigns.actions';
+import {
+    applyCampaign,
+    cancelApplyCampaign,
+    countCampaignSummaries,
+    setLoading
+} from '../../../../store/actions/campaigns.actions';
 import {
     selectAffiliatedCampaigns,
     selectAppliedCampaigns,

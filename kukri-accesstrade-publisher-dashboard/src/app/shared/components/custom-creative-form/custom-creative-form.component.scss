@@ -4,6 +4,7 @@
     font-style: normal;
     line-height: 20px;
     padding-top: 20px;
+    font-size: 16px;
 }
 .custom-creative-sub-label {
     font-weight: 500;
@@ -24,7 +25,7 @@
 .campaign-custom-creatives {
     align-items: flex-start;
     align-self: stretch;
-    background: #FFFFFF;
+    background: #EFEFEF !important;
     padding: 16px;
     display: block;
     flex-direction: column;
@@ -81,10 +82,10 @@
     }
 }
 
-.advanced-tilte {
-    font-weight: 400;
-    border-bottom: 1px solid #E4E4E4;
-    margin-top: 15px;
+#advanced-title {
+  font-weight: 700;
+  font-size: 20px;
+  padding: 16px 16px 0;
 }
 
 .action-icon {
@@ -111,4 +112,224 @@
     @media screen and (max-width: 768px){
         padding-right: 10px;
     }
+}
+
+
+.mat-dialog-container {
+  padding: 16px !important;
+}
+
+.advanced-form-content-wrapper {
+  overflow: hidden;
+
+  .header {
+    .title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-size: 20px;
+      font-weight: 700;
+      color: #464646;
+    }
+  }
+
+  .form-content {
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    &::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+      background-color: var(--grey-01);
+      border-radius: 5px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--at-primary);
+      border-radius: 5px;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .mat-dialog-content {
+    max-height: 100% !important;
+    overflow: hidden !important;
+  }
+  .mat-dialog-container {
+    border-radius: 0 !important;
+  }
+}
+
+.creative-selector {
+  padding: 0 6px !important;
+}
+
+.creative-name-input {
+  padding: 0 10px;
+}
+
+.mat-tab-group-sub-id {
+  border: 1px solid #EFEFEF;
+  border-radius: 10px;
+  padding-bottom: 16px;
+  margin-top: 16px;
+}
+
+#advanced-btn {
+  margin-right: 10px;
+}
+
+#clear-sub-ids-btn {
+  width: 16em;
+  line-height: 16px;
+  display: inline-block;
+  padding: 12px;
+  margin-top: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#advanced-btn {
+  margin-right: 10px;
+}
+
+#clear-sub-ids-btn {
+  line-height: 16px;
+  display: inline-block;
+  padding: 12px;
+  margin-top: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#clear-sub-ids-btn[disabled] {
+  opacity: 0.5;
+  background: #EAEAEA;
+  cursor: not-allowed;
+}
+
+#generate-btn {
+  width: 8em;
+}
+
+#cancel-btn {
+  width: 8em;
+  margin-top: 4px;
+}
+
+#commons-btn-group {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 20px 10px 0;
+  justify-content: flex-end;
+}
+
+.extend-for-mobile {
+  @media screen and (max-width: 768px) {
+    justify-content: center!important;
+    #generate-btn, #cancel-btn {
+      width: 45vw;
+    }
+  }
+}
+
+.modal-form-advanced {
+  border-radius: 10px;
+  background: #fff;
+  position: fixed;
+  max-height: 85%;
+  left: 20%;
+  top: 7.5%;
+  width: 60%;
+  z-index: 99999;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.3s ease-in-out;
+
+  #creative-form-content {
+    height: 65vh;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    &::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+      background-color: var(--grey-01);
+      border-radius: 5px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--at-primary);
+      border-radius: 5px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+  }
+}
+
+.overlay-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+}
+
+.modal-form-advanced {
+  position: fixed;
+  max-height: 85%;
+  left: 20%;
+  top: 7.5%;
+  width: 60%;
+  z-index: 99999;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.3s ease-in-out;
+
+  .creative-form-content {
+    height: 65vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    &::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+      background-color: var(--grey-01);
+      border-radius: 5px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--at-primary);
+      border-radius: 5px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    .creative-form-content{
+      height: 77%;
+    }
+  }
+}
+
+.overlay-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10000;
 }

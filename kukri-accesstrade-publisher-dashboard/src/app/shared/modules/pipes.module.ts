@@ -22,7 +22,7 @@ import {
     TruncatePipe,
     HighestRewardSummariesPipe,
     YearMonthPeriodPipe,
-    CategoryRewardsPipe, CurlyCracketPipe
+    CategoryRewardsPipe, CurlyCracketPipe, TimelineTransformPipe
 } from '../pipes';
 
 @NgModule( {
@@ -49,7 +49,8 @@ import {
         HighestRewardSummariesPipe,
         YearMonthPeriodPipe,
         CategoryRewardsPipe,
-        CurlyCracketPipe
+        CurlyCracketPipe,
+        TimelineTransformPipe
     ],
 
     exports: [
@@ -75,7 +76,8 @@ import {
         HighestRewardSummariesPipe,
         YearMonthPeriodPipe,
         CategoryRewardsPipe,
-        CurlyCracketPipe
+        CurlyCracketPipe,
+        TimelineTransformPipe
     ]
 })
 

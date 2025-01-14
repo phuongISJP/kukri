@@ -11,6 +11,7 @@ import { BasePaginationComponent } from 'src/app/shared/components/base-paginati
 import { ConversionDetailsComponent } from '../conversion-details/conversion-details.component';
 import { MatDialog } from '@angular/material';
 import { first } from "rxjs/operators";
+import {DropdownPosition} from "@ng-select/ng-select";
 
 @Component({
   selector: 'app-campaign-conversion',
@@ -29,6 +30,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   zoneId: string;
   currentPage: number;
   campaignName: string;
+  dropdownPosition: DropdownPosition = 'top';
 
   campaignSummaryPage: number;
   campaignSummaryPageSize: number;
@@ -87,13 +89,17 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
         conversionReport.status, campaignId, conversionReport.confirmationTime,
         conversionReport.conversionTime, this.zoneId )
         .subscribe( ( conversionProducts: ConversionProduct[] ) => {
-          this.dialog.open( ConversionDetailsComponent, {
+          this.dialog.open(ConversionDetailsComponent, {
             data: {
               campaignName,
               transactionId: conversionReport.verificationId,
               conversionProducts
-            }
-          } );
+            },
+            width: '930px',
+            height: '80%',
+            disableClose: false,
+            panelClass: 'flexible-screen-dialog'
+          });
           this.isLoadingPopup = false;
         }, error => {
           this.isLoadingPopup = false;

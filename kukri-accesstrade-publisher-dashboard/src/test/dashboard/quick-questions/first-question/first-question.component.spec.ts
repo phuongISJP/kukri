@@ -1,52 +1,60 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { FirstQuestionComponent,
-    CorporateAccount,
-    IndividualAccount,
-    PublisherAccountService,
-    SiteService } from '../../../../app';
+import { inject, TestBed } from '@angular/core/testing';
+import { CorporateAccount, FirstQuestionComponent, IndividualAccount, PublisherAccountService, SiteService } from '../../../../app';
 import { Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
+import { AppState } from '../../../../app/store/app.state';
+import { Store } from '@ngrx/store';
 
 class MockPublisherAccountService {
-    updateIndividual(formData: FormData): Observable<boolean> {
+    updateIndividual( formData: FormData ): Observable<boolean> {
         return of( true );
     }
 
-    updateCorporate(formData: FormData): Observable<boolean> {
+    updateCorporate( formData: FormData ): Observable<boolean> {
         return of( true );
     }
 }
 
 class MockRouter {
-    navigate(): void { }
+    navigate(): void {
+    }
 }
 
-class MockSiteService { }
+class MockSiteService {
+}
+
+class MockStore {
+    select() {
+        return of( null );
+    }
+}
 
 describe( 'FirstQuestionComponent Test', () => {
     let underTest: FirstQuestionComponent;
     const mockPublisherAccountService = new MockPublisherAccountService();
     let mockRouter = new MockRouter();
     const mockSiteService = new MockSiteService();
+    const mockStore = new MockStore();
     const nextPage = '/dashboard/quick-questions/second-question';
 
-    beforeEach(() => {
+    beforeEach( () => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
         };
 
         TestBed.configureTestingModule( {
             providers: [
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: Router, useValue: mockRouter },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: Store, useValue: new MockStore() },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
             ]
         } );
     } );
 
-    beforeEach( inject( [PublisherAccountService, Router, SiteService],
-        ( publisherAccountService: PublisherAccountService, router: Router, siteService: SiteService ) => {
-            underTest = new FirstQuestionComponent( publisherAccountService, router, siteService );
+    beforeEach( inject( [Router, SiteService, Store, PublisherAccountService],
+        ( router: Router, siteService: SiteService, store: Store<AppState>, publisherAccountService: PublisherAccountService ) => {
+            underTest = new FirstQuestionComponent( router, siteService, store, publisherAccountService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call getPublisherDetails WHEN called', () => {
@@ -58,7 +66,7 @@ describe( 'FirstQuestionComponent Test', () => {
 
         // then
         expect( underTest.getPublisherDetails ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method nextQuestion SHOULD call individualSubmit WHEN account is individual', () => {
         // given
@@ -72,7 +80,7 @@ describe( 'FirstQuestionComponent Test', () => {
         // then
         expect( underTest.individualSubmit ).toHaveBeenCalled();
         expect( underTest.corporateSubmit ).not.toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method nextQuestion SHOULD call corporateSubmit WHEN account is corporate', () => {
         // given
@@ -86,7 +94,7 @@ describe( 'FirstQuestionComponent Test', () => {
         // then
         expect( underTest.individualSubmit ).not.toHaveBeenCalled();
         expect( underTest.corporateSubmit ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method individualSubmit SHOULD navigate to next page WHEN updateIndividual is success', () => {
         // given
@@ -98,7 +106,7 @@ describe( 'FirstQuestionComponent Test', () => {
         // then
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
         expect( underTest.isFailed ).toBeFalsy();
-    });
+    } );
 
     it( 'Method individualSubmit SHOULD set isFailed to true WHEN updateIndividual failed', () => {
         // given
@@ -110,7 +118,7 @@ describe( 'FirstQuestionComponent Test', () => {
         // then
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
         expect( underTest.isFailed ).toBeTruthy();
-    });
+    } );
 
     it( 'Method corporateSubmit SHOULD navigate to next page WHEN updateCorporate is success', () => {
         // given
@@ -122,7 +130,7 @@ describe( 'FirstQuestionComponent Test', () => {
         // then
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
         expect( underTest.isFailed ).toBeFalsy();
-    });
+    } );
 
     it( 'Method corporateSubmit SHOULD set isFailed to true WHEN updateCorporate failed', () => {
         // given
@@ -134,5 +142,5 @@ describe( 'FirstQuestionComponent Test', () => {
         // then
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
         expect( underTest.isFailed ).toBeTruthy();
-    });
+    } );
 } );

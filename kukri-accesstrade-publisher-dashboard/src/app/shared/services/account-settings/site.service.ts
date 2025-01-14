@@ -38,20 +38,20 @@ export class SiteService {
         return this.apiService.putDataAndExtractData( '/v1/publishers/me/sites', site );
     }
 
-    updateSite( site: Site ): Observable<Site> {
+    upsertProperty( site: Site ): Observable<Site> {
         return this.apiService.putDataAndExtractData( '/v1/publishers/me/sites', site );
     }
 
     deleteSite( siteId: number ): Observable<boolean> {
         return this.apiService.deleteData( `/v1/publishers/me/sites/${siteId}` );
     }
-    
+
     getCurrentSiteId(): number {
         let currentSiteId: string = localStorage.getItem( localStorageName.currentSiteId );
-    
+
         return Number(currentSiteId);
     }
-    
+
     setCurrentSiteId(currentSiteId: number): void {
         localStorage.setItem( localStorageName.currentSiteId, currentSiteId.toString() );
     }
@@ -138,11 +138,5 @@ export class SiteService {
     setSites( sites: Site[] ): void {
         this.sites.next( sites );
         this.sitesIsEmpty.next( sites.length == 0 );
-    }
-
-    reloadSites() {
-        this.listSites().subscribe( sites => {
-            this.setSites( sites );
-        });
     }
 }

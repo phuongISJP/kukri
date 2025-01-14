@@ -1,19 +1,19 @@
-import { Component } from '@angular/core';
-
+import { Component, OnInit } from '@angular/core';
 import {
+    defaultPopupSettings,
+    emailSendingStatus,
+    PagesService,
+    PopupConfiguration,
+    SupportInquiry,
     SupportService,
-    LocalizationService
-} from '../../shared/services';
-import { SupportInquiry, emailSendingStatus, PopupConfiguration, defaultPopupSettings } from '../../shared/models';
-import { env } from '../../../environments/environment';
+} from '../../shared';
 
 @Component( {
-    templateUrl: 'support.component.html',    
+    templateUrl: 'support.component.html',
     providers: [SupportService]
 })
 
-export class SupportComponent {
-
+export class SupportComponent implements OnInit {
     support: SupportInquiry = new SupportInquiry();
     emailSendingStatus: emailSendingStatus = new emailSendingStatus();
     popupConfiguration: PopupConfiguration;
@@ -21,8 +21,9 @@ export class SupportComponent {
 
     constructor(
         private supportService: SupportService,
-        private localizationService: LocalizationService
+        private pagesService: PagesService
        ) {
+        this.pagesService.pageTitle.next( 'Support' );
     }
     
     ngOnInit() {
@@ -31,7 +32,7 @@ export class SupportComponent {
         this.emailSendingStatus.isLoading = false;
     }
 
-    onSubmit () {
+    onSubmit() {
         this.emailSendingStatus.isLoading = true;
 
         this.supportService.sendSupportEmail(this.support).subscribe(
@@ -53,7 +54,7 @@ export class SupportComponent {
         );
     }
 
-    setPopupConfiguration () {
+    setPopupConfiguration() {
         this.isShowPopupAllow = true;
         this.popupConfiguration.title = defaultPopupSettings.title;
         this.popupConfiguration.actionConfirmationButtonName = defaultPopupSettings.confirmation;
@@ -64,7 +65,7 @@ export class SupportComponent {
         this.popupConfiguration.message = popupMessage;
     }
 
-    closePopup () {
+    closePopup() {
         this.support.inquiry = "";
         this.support.message = "";
         this.isShowPopupAllow = false;

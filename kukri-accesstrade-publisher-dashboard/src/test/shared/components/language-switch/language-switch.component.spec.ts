@@ -1,16 +1,16 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { LanguageSwitchComponent } from "../../../../app/shared/components/";
+import { LanguageSwitchComponent } from "../../../../app";
 import {
     AuthService,
     CountryService,
     LocalizationService
-} from "../../../../app/shared/services";
-import { availableLanguages } from "../../../../app/shared/constants/";
+} from "../../../../app";
+import { availableLanguages } from "../../../../app";
 import { Observable } from "rxjs/Observable";
 
 class MockLocalizationService {
 
-    getCurrentLanguageName() {
+    getCurrentLanguageCode() {
         return "";
     }
 }
@@ -52,15 +52,15 @@ describe( "LanguageSwitchComponent Test", () => {
 
     it( "Method ngOnInit SHOULD call correct method WHEN called", () => {
         // given
-        let expectedCurrentLanguageName: string = "EN";
+        const currentLanguageCode = 'EN';
         spyOn( underTest, 'loadAvailableLanguage' ).and.stub();
-        spyOn( mockLocalizationService, 'getCurrentLanguageName' ).and.returnValue( "EN" );
+        spyOn( mockLocalizationService, 'getCurrentLanguageCode' ).and.returnValue( 'EN' );
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( expectedCurrentLanguageName ).toBe( underTest.currentLanguageName );
+        expect( currentLanguageCode ).toBe( underTest.currentLanguageCode );
         expect( underTest.loadAvailableLanguage ).toHaveBeenCalled();
     } );
 
