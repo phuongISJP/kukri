@@ -1,9 +1,8 @@
-import { Pipe, PipeTransform, Injectable } from '@angular/core';
+import { Injectable, Pipe, PipeTransform } from '@angular/core';
 import { Reward } from '../../models';
 import { rewardType } from '../../constants';
 import * as moment from 'moment';
 import { ThousandsSeparatorPipe } from './thousands-separator.pipe';
-import { LocalizationService } from "../../services";
 
 /**
  * Join names of a category reward array by a separator.
@@ -18,10 +17,17 @@ export class CategoryRewardsPipe implements PipeTransform {
         }
         const sortedRewards = rewards.map( ( reward: Reward ) => {
             const name = reward.name ? reward.name : 'empty';
-            return new Reward( reward.id, reward.type, name,
-                reward.reward, reward.customerType, reward.targetTimeFrom, reward.maxPublisherReward,
-                reward.targetTimeTo, reward.isExpired, reward.isAllSameRewardAmount,
-                reward.rewardByPublisherCurrency, reward.customerTypeName );
+            return new Reward( reward.id,
+                reward.type, name,
+                reward.reward,
+                reward.customerType,
+                reward.targetTimeFrom,
+                reward.targetTimeTo,
+                reward.isExpired,
+                reward.isAllSameRewardAmount,
+                reward.rewardByPublisherCurrency,
+                reward.customerTypeName,
+                reward.maxPublisherReward );
         } ).sort( ( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
         return sortedRewards.map( ( reward: Reward ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
@@ -29,7 +35,7 @@ export class CategoryRewardsPipe implements PipeTransform {
             const name = reward.name;
             if ( reward.type === rewardType.cpaSales ) {
                 let maxPublisherReward: string;
-                if ( reward.maxPublisherReward > 0 ) {
+                if ( Number( reward.maxPublisherReward ) > 0 ) {
                     maxPublisherReward = thousandsSeparatorPipe.transform( reward.maxPublisherReward );
                     return `${name}: ${rewardAmount}% (${maxRewardLabel}: ${maxPublisherReward} ${merchantCountryCurrencyCode})`;
                 }

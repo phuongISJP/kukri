@@ -1,18 +1,18 @@
 import { UpsizedReward } from './upsized-reward.model';
 
-export class Reward extends UpsizedReward {
+export class Reward  extends UpsizedReward {
     public id: string;
     public name: string;
     public reward: number;
-    public maxPublisherReward?: number;
+    public maxPublisherReward?: string;
     public rewardByPublisherCurrency?: number;
     public type: string;
     public customerType: string;
-    public customerTypeName?: string;
-    public isAllSameRewardAmount?: boolean;
-    public isExpired?: boolean;
-    public targetTimeFrom?: string;
-    public targetTimeTo?: string;
+    public customerTypeName: string;
+    public isAllSameRewardAmount: boolean;
+    public targetTimeFrom: string;
+    public targetTimeTo: string;
+    public isExpired: boolean;
 
     constructor(
         id: string,
@@ -20,13 +20,13 @@ export class Reward extends UpsizedReward {
         name: string,
         reward: number,
         customerType: string,
-        targetTimeFrom?: string,
-        targetTimeTo?: string,
-        isExpired?: boolean,
-        isAllSameRewardAmount?: boolean,
-        rewardByPublisherCurrency?: number,
-        customerTypeName?: string,
-        maxPublisherReward?: number
+        targetTimeFrom: string,
+        targetTimeTo: string,
+        isExpired: boolean,
+        isAllSameRewardAmount: boolean,
+        rewardByPublisherCurrency: number,
+        customerTypeName: string,
+        maxPublisherReward: string
     ) {
         super(type, name, reward, customerType, targetTimeFrom, targetTimeTo, isExpired);
         this.id = id;
