@@ -1,0 +1,27 @@
+    <div class="d-flex flex-column gap10">
+        <label class="header-text"> {{"Payments" | translate}}</label>
+        <div class="d-flex flex-column">
+            <div class="available-payment">
+                <span class="payment-amount">{{availablePayment | thousandsSeparator}} / {{paymentMinimumAmount | thousandsSeparator}}</span>
+                <span class="payment-currency">{{publisherCurrency}}</span>
+            </div>
+            <div class="progress mb0 w100 mr5">
+                <div id='progress-bar' class="progress-bar progress-bar-success"
+                     [ngClass]="getProgressBarClass()"
+                     role="progressbar" [style.width.%]="getProcess()"
+                     aria-valuenow="getProcess()" aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
+            </div>
+        </div>
+        <div>
+            <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{ "Minimum Payment Amount" | translate }}
+                <span class="at-tooltip" atTooltip="{{minimumPaymentTooltip | translate : {
+                   minimumInternalPayment : paymentMinimumAmount | thousandsSeparator,
+                   minimumInternationalPayment : minimumInternationalPayment | thousandsSeparator} }}"
+                      tooltipPlacement="down">
+                <span class="material-symbols-outlined">help</span>
+                </span>
+            </span>
+        </div>
+    </div>

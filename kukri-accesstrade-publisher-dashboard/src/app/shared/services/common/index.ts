@@ -17,3 +17,4 @@ export * from './local-storage.service';
 export * from './custom-error-handler.service';
 export * from './currency.service';
 export * from './device.service';
+export * from './pages.service';

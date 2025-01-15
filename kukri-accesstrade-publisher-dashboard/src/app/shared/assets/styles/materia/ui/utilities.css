@@ -12,11 +12,17 @@
 .mb5 {
   margin-bottom: 5px;
 }
+.mb8 {
+  margin-bottom: 8px!important;
+}
 .mb10 {
   margin-bottom: 10px;
 }
 .mb15 {
   margin-bottom: 15px;
+}
+.mb16 {
+  margin-bottom: 16px;
 }
 .mb20 {
   margin-bottom: 20px;
@@ -24,8 +30,9 @@
 .mb30 {
   margin-bottom: 30px;
 }
+
 .mt0 {
-  margin-top: 0;
+  margin-top: 0!important;
 }
 .mt1 {
   margin-top: 1px;
@@ -45,15 +52,28 @@
 .mt15 {
   margin-top: 15px;
 }
+.mt16 {
+  margin-top: 16px;
+}
 .mt20 {
   margin-top: 20px;
 }
 .mt30 {
   margin-top: 30px;
 }
+
+.mt55 {
+  margin-top: 55px;
+}
+
 .mt75 {
   margin-top: 75px;
 }
+
+.mt115 {
+  margin-top: 115px;
+}
+
 .ml0 {
   margin-left: 0;
 }
@@ -87,6 +107,9 @@
 .mr15 {
   margin-right: 15px;
 }
+.mr16 {
+  margin-right: 16px;
+}
 .mr20 {
   margin-right: 20px;
 }
@@ -96,6 +119,10 @@
 
 .no-padding {
   padding: 0 !important;
+}
+
+.pd0 {
+    padding: 0!important;
 }
 
 .pd5 {
@@ -122,6 +149,10 @@
   padding: 16px;
 }
 
+.pd20 {
+  padding: 20px;
+}
+
 .pdl16 {
   padding-left: 16px;
 }
@@ -138,12 +169,20 @@
   padding-right: 0 !important;
 }
 
+.pdr5 {
+  padding-right: 5px !important;
+}
+
 .pdr10 {
   padding-right: 10px !important;
 }
 
 .pdr15 {
   padding-right: 15px !important;
+}
+
+.pdr16 {
+  padding-right: 16px !important;
 }
 
 .pdr20 {
@@ -158,8 +197,20 @@
   padding-left: 0 !important;
 }
 
+.pdl5 {
+  padding-left: 5px !important;
+}
+
+.pdl8 {
+  padding-left: 8px !important;
+}
+
 .pdl15 {
   padding-left: 15px !important;
+}
+
+.pdl16 {
+  padding-left: 16px !important;
 }
 
 .pdl15 {
@@ -180,17 +231,35 @@
 .pdt10 {
   padding-top: 10px !important;
 }
+
 .pdt15 {
   padding-top: 15px !important;
 }
+
+.pdt16 {
+  padding-top: 16px !important;
+}
+
 .pdt20 {
   padding-top: 20px !important;
+}
+
+.pdt55 {
+  padding-top: 55px !important;
 }
 .pdb0 {
   padding-bottom: 0 !important;
 }
 .pdb15 {
   padding-bottom: 15px !important;
+}
+
+.pdb16 {
+  padding-bottom: 16px !important;
+}
+
+.pdb30 {
+  padding-bottom: 30px !important;
 }
 
 .gap5 {
@@ -277,6 +346,9 @@
 .img-circle {
   border-radius: 100%;
 }
+.w-auto {
+  width: auto;
+}
 .w100 {
   width: 100%;
 }
@@ -329,7 +401,8 @@
 .h0 {
   height: 0;
 }
-.h50 {
+
+.h50px {
   height: 50px;
 }
 
@@ -349,8 +422,16 @@
   min-width: 160px;
 }
 
+.h100 {
+  height: 100%;
+}
+
 .min-w200px {
   min-width: 200px;
+}
+
+.min-h100vh {
+  min-height: 100vh!important;
 }
 
 .max-w350px {
@@ -379,6 +460,10 @@
 
 .position-abs {
   position: absolute !important;
+}
+
+.position-rel {
+  position: relative !important;
 }
 
 .border-radius-20 {
@@ -428,6 +513,10 @@
   box-shadow: none!important;
 }
 
+.no-border-bottom {
+  border-bottom: none!important;
+}
+
 .border-color-grey {
   border: 1px solid #E7E7E7!important;
 }
@@ -449,4 +538,91 @@
 
 .overflow-x-hidden {
   overflow-x: hidden;
+}
+
+.position-relative {
+  position: relative;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.none-border-radius-top {
+  border-top-left-radius: 0!important;
+  border-top-right-radius: 0!important;
+}
+
+.flip-vertical {
+  transform: rotate(180deg);
+  transition: 0.5s;
+}
+
+.flip-horizontal {
+  transform: scaleX(-1);
+}
+
+.border-round {
+    border-radius: 10px;
+    border: 1px solid #E7E7E7;
+    padding: 16px;
+}
+
+.text-left {
+  text-align: left!important;
+}
+
+.rotate-infinity {
+    animation: rotate-infinity 1s linear infinite;
+}
+
+@keyframes rotate-infinity {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Transformation */
+.text-lowercase      { text-transform: lowercase!important; }
+.text-uppercase      { text-transform: uppercase!important; }
+.text-capitalize     { text-transform: capitalize!important; }
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.flex-grow-1 {
+  flex-grow: 1;
+}
+
+.text-primary {
+  color: var(--at-primary);
+}
+
+.white-space-nowrap {
+  white-space: nowrap;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden;
+}
+
+.line-height-0 {
+  line-height: 0 !important;
+}
+
+.text-align-center {
+  text-align: center !important;
 }

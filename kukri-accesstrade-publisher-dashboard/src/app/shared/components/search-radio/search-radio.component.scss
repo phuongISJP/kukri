@@ -1,0 +1,54 @@
+.ui-checkbox {
+  margin-bottom: 0px;
+}
+
+.dropdown-menu {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.ui-select-bootstrap .ui-select-choices-group .ui-select-choices-group-label {
+  font-weight: 800;
+  color: #333;
+  padding: 3px 0;
+}
+
+.dropdown-input {
+  cursor: pointer;
+  padding-left: 10px;
+  min-height: 35px;
+  background: transparent;
+}
+
+.caret-toggle::after {
+  top: 38% !important;
+}
+
+.dropdown-panel {
+  max-height: calc(100vh /2);
+  overflow-y: auto;
+}
+
+.ui-radio-item-title {
+  font-family: Metropolis, Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: normal;
+  cursor: pointer;
+  margin-bottom: 5px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  position: static;
+  text-wrap: wrap;
+}
+
+.ui-select-multiple.ui-select-bootstrap {
+  height: auto;
+  padding: 0;
+}
+
+.ui-select-choices-content {
+  overflow-x: unset !important;
+  overflow-y: unset !important;
+}

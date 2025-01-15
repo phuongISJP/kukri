@@ -138,6 +138,7 @@
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "Tài khoản",
+  "Sign out": "Đăng xuất",
 
   "__SHOW BANK ACCOUNT__": "show-bank-account.component.html",
   "Bank Account": "Tài khoản khân hàng",
@@ -212,6 +213,7 @@
   "Change Password": "Thay đổi mật khẩu",
   "Current password is not correct.": "Mật khẩu hiện tại không chính xác.",
   "Password is updated successfully.": "Thay đổi mật khẩu thành công",
+  "Failed to update the password.": "Phát sinh lỗi khi cập nhật mật khẩu",
   "Current Password": "Mật khẩu hiện tại",
   "Password length should be between 6 and 32": "Độ dài của mật khẩu phải từ 6 đến 32 ký tự",
   "New Password": "Mật khẩu mới",
@@ -222,6 +224,7 @@
   "Sites": "Sites",
   "New": "Tạo mới",
   "Failed to create a site.": "Gặp lỗi khi tạo mới",
+  "Failed to update a site." : "Gặp lỗi khi cập nhật",
   "Type": "Loại",
   "up to": "tới",
   "categories": "Danh mục",
@@ -471,7 +474,7 @@
   "Applied Campaigns": "Campaign đã đăng ký",
   "Failed to show applied campaigns.": "Lỗi khi hiển thị những Campaign đã đăng ký",
   "Categories": "Danh mục",
-  "Applied On": "Đăng ký vào",
+  "Applied on": "Đăng ký vào",
   "You don't have any campaign applications requiring a review at the moment.": "Bạn không có đơn đăng ký Campaign nào đang chờ xét duyệt.",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
@@ -517,10 +520,10 @@
   "Generate": "Tạo ra",
   "Maximum 100 URLs": "Tối đa 100 URL",
   "My Custom Creatives": "Tùy chỉnh Creatives của tôi",
-  "You don't have any custom creatives at the moment.": "Hiện tại bạn không có tùy chỉnh Creatives nào",
+  "There is no data available at the moment.": "Không có dữ liệu nào ở thời điểm này.",
   "The creatives below will be available in 3 minutes.": "Những Creatives dưới đây sẽ sử dụng được trong vòng 3 phút nữa",
   "Failed to copy.": "Lỗi! sao chép thất bại",
-  "Failed to copy the link.": "Lỗi! sao chép thất bại",
+  "Failed to copy the link.": "Lỗi! sao chép thất bại.",
   "Affiliate link is copied.": "Đường dẫn của Affiliate đã được sao chép",
   "Text link code is copied.": "Mã đường dẫn đã được sao chép",
   "Banner link code is copied.": "Đường dẫn Banner đã được sao chép",
@@ -569,6 +572,7 @@
   "Budget Type": "Loại ngân sách",
   "Budget Cap": "Ngân sách trần",
   "Apply Now": "Đăng ký ngay",
+  "Max reward": "Hoa hồng tối đa",
 
   "ADULT_PORNOGRAPHIC_VIOLENCE_TOOLTIP": "Quảng cáo thông qua các trang web có nội dung bất hợp pháp, bạo lực hoặc khiêu dâm.",
   "BRAND_BIDDING_TOOLTIP":  "Tạo quảng cáo bằng cách đặt giá thầu cho các cụm từ và từ khóa có thương hiệu (bao gồm mọi biến thể hoặc lỗi chính tả của thương hiệu) để có được danh sách thuận lợi trên nền tảng công cụ tìm kiếm.",
@@ -598,6 +602,7 @@
   "Product Feed URL": "URL danh mục sản phẩm",
   "No product feed is available for this campaign.": "Campaign này không có danh mục sản phẩn nào.",
   "Download": "Download",
+  "Update time": "Thời gian cập nhật",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "Link nhanh",
@@ -618,7 +623,7 @@
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "Phát sinh lỗi khi hiển thị thông tin",
   "Apply Again": "Đăng ký lại",
-  "Rejected On": "Thời điểm từ chối",
+  "Rejected on": "Thời điểm từ chối",
   "You don't have any rejected campaigns at the moment.": "Hiện tại bạn không có campaign nào bị từ chối",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
@@ -644,6 +649,7 @@
   "Conversion Status": "Trạng thái Conversion",
   "APPROVED": "Đã chấp nhận",
   "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Được duyệt và đang chờ Merchant thanh toán",
+  "MERCHANT'S PAYMENT APPROVED":"Nhà cung cấp đã duyệt thanh toán",
   "PENDING": "Đang chờ",
   "REJECTED": "Bị từ chối",
   "Conversion": "Conversion",
@@ -1070,5 +1076,14 @@
   "Hide Sub ID" : "Ẩn Sub ID",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
-  "First": "First"
+  "First": "First",
+
+  "Download all {}": "Tải xuống tất cả {{number}} chiến dịch",
+  "Download all {} highlight": "Tải xuống tất cả <span class=\"font-weight-700\">{{number}}</span> chiến dịch",
+  "Download all {} description": "Một đường dẫn tải về sẽ gửi đến địa chỉ <span class=\"font-weight-700\">{{email}}</span> của bạn khi báo cáo đã sẵn sàng.",
+  "It seems like the report is very large and may take awhile for the system to generate it...": "Có vẻ như bảng báo cáo rất lớn và có thể sẽ mất một khoảng thời gian để hệ thống tạo ra nó...",
+  "Send Link": "Gửi đường dẫn",
+  "Your report will not be saved.": "Báo cáo của bạn sẽ không được lưu lại.",
+  "This month": "Tháng này",
+  "Last month": "Tháng trước"
 }

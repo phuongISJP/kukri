@@ -113,7 +113,7 @@ export module campaignTabName {
 export module campaignGroupName{
     export const featureCampaign: string = 'Featured Campaigns of the Week';
     export const fastestCampaign: string = 'Fastest Growing Campaigns';
-    export const TopCampaign: string = 'Top Campaigns';
+    export const topCampaign: string = 'Top Campaigns';
 }
 
 export const campaignDateFormat: string = 'MMM DD';

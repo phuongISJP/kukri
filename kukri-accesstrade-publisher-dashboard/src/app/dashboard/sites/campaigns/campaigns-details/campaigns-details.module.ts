@@ -4,7 +4,8 @@ import { PipesModule } from '../../../../shared/modules';
 import { NgModule } from '@angular/core';
 import { CampaignsDetailsComponent } from './campaigns-details.component';
 import { FormsModule } from '@angular/forms';
-import { AffiliationLinkUrlsModule, BaseModule, CampaignsSearchModule, SearchCheckboxModule } from 'src/app/shared/modules';
+import { AffiliationLinkUrlsModule, BaseModule, CampaignsSearchModule, SearchCheckboxModule ,
+    ReferralCampaignLinkUrlsModule,} from 'src/app/shared/modules';
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
@@ -16,6 +17,8 @@ import { CreativeDetailsModule } from './creative-details/creative-details.modul
 import { NgxLoadingModule } from 'ngx-loading';
 import { CampaignTabsModule } from './campaign-tabs';
 import { UpsizedRewardListModule } from './upsized-reward-list/upsized-reward-list.module';
+import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
+import { DirectivesModule } from '../../../../shared/modules/directives.module';
 
 @NgModule({
     declarations: [CampaignsDetailsComponent],
@@ -41,6 +44,8 @@ import { UpsizedRewardListModule } from './upsized-reward-list/upsized-reward-li
         UpsizedRewardListModule,
         ProductFeedTabModule,
         NgxLoadingModule,
+        ReferralCampaignLinkUrlsModule,
+        DirectivesModule,
     ],
     providers: [CampaignService, NgNavigatorShareService],
 })

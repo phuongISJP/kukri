@@ -1,0 +1,19 @@
+<mat-dialog-content class="creative-link-popup-wrapper">
+    <div class="header">
+        <div class="title d-flex justify-content-between">
+            <h4 class="modal-title text-bold">{{data.name}}</h4>
+            <button type="button" class="close" mat-dialog-close>
+                <span class="ion-android-close"></span>
+            </button>
+        </div>
+    </div>
+    <div class="creative-link-popup-detail">
+        <app-creative-links
+                [isDisplayCreativeLinks]="data.isDisplayCreativeLinks"
+                [customCreative]="data"
+                creativeBoxWidth="100%"
+                [isAffiliateLink]="data.isQuickLink"
+                [subIds]="data.subIds"
+        ></app-creative-links>
+    </div>
+</mat-dialog-content>

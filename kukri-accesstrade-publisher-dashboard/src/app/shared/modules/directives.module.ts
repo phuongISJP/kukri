@@ -15,7 +15,8 @@ import { DraggableScrollDirective } from '../directives/draggable-scroll/draggab
         ScrollTabDirective,
         LoadingButtonDirective,
         CustomDateRangePickerDirective,
-        DraggableScrollDirective],
+        DraggableScrollDirective
+    ],
     exports: [
         OnlyAlphabetNumberDirective,
         WhitespaceValidatorDirective,

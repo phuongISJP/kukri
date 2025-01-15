@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
     apiParamValueSeparator,
     dailyReportTableColumnNamesByConfirmationDate,
@@ -30,13 +30,12 @@ import {
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
-import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 
 @Component( {
     selector: 'app-daily-report',
     templateUrl: './daily-report.component.html'
 })
-export class DailyReportComponent extends DateBasedReportComponent<DailyReportItem, DailyReportConditions> {
+export class DailyReportComponent extends DateBasedReportComponent<DailyReportItem, DailyReportConditions> implements OnInit {
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,

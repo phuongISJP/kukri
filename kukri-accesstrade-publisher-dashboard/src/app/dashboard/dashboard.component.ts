@@ -1,5 +1,5 @@
 import {
-    AfterViewChecked, AfterViewInit,
+    AfterViewChecked,
     Component,
     DoCheck,
     HostListener,
@@ -11,7 +11,6 @@ import {
     AccountTabPath,
     accountTypes,
     BankAccount,
-    BankAccountService,
     CampaignService,
     campaignStatus,
     CountryService,
@@ -22,6 +21,7 @@ import {
     menuItemIds,
     menuItemPath,
     onboardingStatus,
+    PagesService,
     PublisherAccountService,
     ReferralService,
     Site,
@@ -29,11 +29,12 @@ import {
     siteStatus,
     tutorialStep
 } from '../shared';
-import {
-    CustomNavigationExpansion
-} from '../shared/assets/scripts/customized/custom-navigation-expansion';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
+import { NavigationEnd, Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from './tutorial-containing-page-base';
+import { selectAccountDetails } from '../store/selectors/account.selectors';
+import { AppState } from '../store/app.state';
+import { Store } from '@ngrx/store';
 
 @Component( {
     selector: 'app-dashboard',
@@ -42,22 +43,6 @@ import { TutorialContainingPageBaseComponent } from './tutorial-containing-page-
 } )
 
 export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck, AfterViewChecked {
-
-    constructor(
-        private siteService: SiteService,
-        private errorLogService: ErrorLogService,
-        private publisherAccountService: PublisherAccountService,
-        private router: Router,
-        protected localStorageService: LocalStorageService,
-        private referralService: ReferralService,
-        private campaignService: CampaignService,
-        private countryService: CountryService,
-        private cryptoService: CryptoService,
-        private bankAccountService: BankAccountService
-    ) {
-        super( localStorageService );
-    }
-
     private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     private aes256SingleSignOnIV: string = 'iv29V5ziYK3FlV1b';
 
@@ -78,14 +63,16 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     influencerDashboardUrl: string = '';
     publisherCountryCode: string = '';
     bankAccount: BankAccount;
-    bankAccountIsRequired: boolean;
     sites: Site[];
     sitesIsEmpty: boolean;
     isSingleSignOn: boolean = false;
     shopBonusPageLink: string = '';
     isShopBonusEnabled: boolean = false;
     currentPath: string;
+    AccountTabPath = AccountTabPath;
     menuItemIds = menuItemIds;
+    pageTitle: string;
+    isMobile: boolean = false;
     pathToClassMap = {
         [menuItemPath.CAMPAIGN_LIST_PATH]: menuItemIds.CAMPAIGNS,
         [menuItemPath.VOUCHERS_PATH]: menuItemIds.VOUCHERS,
@@ -108,10 +95,28 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         [menuItemPath.FAQ_PATH]: menuItemIds.FAQ,
         [menuItemPath.ABOUT_US_PATH]: menuItemIds.ABOUT_US,
     };
+    mobileBreakpoint = 768;
+    isAccountMenuExpanded: boolean;
+    isLanguageMenuExpanded: boolean;
 
-    protected readonly AccountTabPath = AccountTabPath;
+    constructor(
+        private siteService: SiteService,
+        private errorLogService: ErrorLogService,
+        private publisherAccountService: PublisherAccountService,
+        private router: Router,
+        protected localStorageService: LocalStorageService,
+        private referralService: ReferralService,
+        private campaignService: CampaignService,
+        private countryService: CountryService,
+        private cryptoService: CryptoService,
+        protected pagesService: PagesService,
+        private store: Store<AppState>
+    ) {
+        super( localStorageService );
+    }
 
     ngOnInit() {
+        this.isMobile = window.innerWidth <= this.mobileBreakpoint;
         this.checkOnboardingStatus();
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
@@ -125,7 +130,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         this.setSmartLinkTagEnabled();
         this.isSingleSignOn = this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn );
         this.setInfluencePublisher();
-        this.accountSettingsChecking();
         this.currentPath = this.router.url;
         this.router.events.subscribe( ( event ) => {
             if ( event instanceof NavigationEnd ) {
@@ -143,6 +147,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     detectCurrentPath() {
         if ( this.currentPath === menuItemPath.DASHBOARD_PATH ) {
             this.addActiveClass( menuItemIds.DASHBOARD );
+            this.pagesService.pageTitle.next( 'Dashboard' );
         }
         for ( const [itemPath, elementId] of Object.entries( this.pathToClassMap ) ) {
             if ( this.currentPath.includes( itemPath ) ) {
@@ -168,17 +173,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         if ( menuItem ) {
             menuItem.classList.add( 'active' );
         }
-    }
-
-    accountSettingsChecking() {
-        this.publisherAccountService.accountSettingsChecking().subscribe( {
-            next: ( response: any ) => {
-                this.bankAccountService.setBankAccountIsRequired( !response.isBankAccountValid );
-                this.bankAccountService.bankAccountIsRequired$.subscribe(
-                    isRequiredItems => this.bankAccountIsRequired = isRequiredItems
-                );
-            }
-        } );
     }
 
     getListSite() {
@@ -207,10 +201,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
                 }
             } );
         }
-    }
-
-    signOut() {
-        this.router.navigate( ['/sign-in'] );
     }
 
     toggle( event ) {
@@ -313,14 +303,14 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     getLatestCampaign() {
-        this.campaignService.getLatestCampaigns().subscribe({
-            next: (campaigns) => {
+        this.campaignService.getLatestCampaigns().subscribe( {
+            next: ( campaigns ) => {
                 this.campaignService.latestCampaigns.next( campaigns );
             },
-            error: (error) => {
+            error: ( error ) => {
                 this.isFailed = true;
             }
-        });
+        } );
     }
 
     setSuperPointEnabled() {
@@ -336,13 +326,12 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             ( isSmartLinkTagEnabled: boolean ) => {
                 this.isSmartLinkTagMenuEnabled = isSmartLinkTagEnabled;
             }
-        )
+        );
     }
 
     setInfluencePublisher() {
         this.isLoading = true;
-        this.publisherAccountService.getAccount().subscribe(
-            publisherAccount => {
+        this.store.select( selectAccountDetails ).subscribe( ( publisherAccount: any ) => {
                 this.isLoading = false;
                 const accountType: string = publisherAccount.accountType;
                 this.publisherAccountService.setPublisherAccount( publisherAccount );
@@ -367,8 +356,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     generateToken(): string {
-        const userUid = this.localStorageService.getStringItem( localStorageName.userUid ) || "";
-        const secretKey = this.localStorageService.getStringItem( localStorageName.secretKey ) || "";
+        const userUid = this.localStorageService.getStringItem( localStorageName.userUid ) || '';
+        const secretKey = this.localStorageService.getStringItem( localStorageName.secretKey ) || '';
         const isUserSingleSignIn = true;
         return encodeURIComponent( this.cryptoService.encryptAES256(
             `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}:${isUserSingleSignIn}`,
@@ -378,10 +367,10 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
     @HostListener( 'document:click', ['$event'] )
     onClick( event: PointerEvent ) {
-        if ( this.isNavigationExpanded && event.target["classList"].contains( 'show' ) ) {
+        if ( this.isNavigationExpanded && event.target['classList'].contains( 'show' ) ) {
             this.isNavigationExpanded = false;
         }
-        if ( this.isNavigationExpanded && window.innerWidth <= 768 ) {
+        if ( this.isNavigationExpanded && window.innerWidth <= this.mobileBreakpoint ) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = '';
@@ -390,7 +379,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
     @HostListener( 'window:resize', ['$event'] )
     onResize( event ) {
-        if ( window.innerWidth > 768 ) {
+        if ( window.innerWidth > this.mobileBreakpoint ) {
             this.isNavigationExpanded = false;
             document.body.style.overflow = '';
         }
@@ -423,7 +412,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     private scrollDisable() {
-        if ( this.isNavigationExpanded && window.innerWidth <= 768 ) {
+        if ( this.isNavigationExpanded && window.innerWidth <= this.mobileBreakpoint ) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = '';
@@ -432,5 +421,15 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
     closeMenu() {
         this.isNavigationExpanded = false;
+    }
+
+    accountMenuOpen(event: boolean) {
+        this.isAccountMenuExpanded = event;
+        document.body.classList.toggle('overflow-hidden', this.isAccountMenuExpanded);
+    }
+
+    languageMenuOpen(event: boolean) {
+        this.isLanguageMenuExpanded = event;
+        document.body.classList.toggle('overflow-hidden', this.isLanguageMenuExpanded);
     }
 }

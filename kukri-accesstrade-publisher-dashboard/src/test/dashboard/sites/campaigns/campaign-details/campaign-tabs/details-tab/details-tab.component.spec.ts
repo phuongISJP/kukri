@@ -40,12 +40,8 @@ class MockTranslateService {
 }
 
 class MockLocalizationService {
-    localize() {
-    }
-
-    localizeWithParameters( message: string ): string {
-        return null;
-    }
+    localize() {}
+    localizeWithParameters( message: string ): string {return null; }
 }
 
 describe( 'DetailsTabComponent Test', () => {
@@ -420,7 +416,7 @@ describe( 'DetailsTabComponent Test', () => {
             '2024-05-01 00:00:00', '2024-05-31 23:59:59', false, true, 111, '' );
 
         // when
-        const actual = underTest.getMaxCategoryReward( reward, 'IDR', 'SGD', 'Customer Type' );
+        const actual = underTest.getMaxCategoryReward( reward, 'IDR', 'SGD', 'Customer Type', 'Max reward' );
 
         // then
         expect( actual ).toBe( 'Customer Type: Default - Sales (111 SGD)' );
@@ -430,12 +426,13 @@ describe( 'DetailsTabComponent Test', () => {
         // given
         const reward: Reward = new Reward( 'c2', rewardType.cpaSales, 'name2', 2.2, 'customerType2',
             '2024-05-01 00:00:00', '2024-05-31 23:59:59', false, false, null, 'new' );
+        const expected = 'Customer Type1: new - Sales : ~2.2% (Max reward: 222 IDR)'
 
         // when
-        const actual = underTest.getMaxCategoryReward( reward, 'IDR', 'SGD', 'Customer Type1' );
+        const actual = underTest.getMaxCategoryReward( reward, 'IDR', 'SGD', 'Customer Type1', 'Max reward' );
 
         // then
-        expect( actual ).toBe( 'Customer Type1: new - Sales (~2.2%)' );
+        expect( actual ).toBe( expected );
     } );
 
     it( 'Method handleShowMore SHOULD set correct value WHEN showFullCountries is false', () => {

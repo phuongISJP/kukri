@@ -1,5 +1,7 @@
 import { Reward, rewardType } from 'src/app';
-import { CategoryRewardsPipe } from '../../../../app';
+import {
+    CategoryRewardsPipe
+} from '../../../../app';
 
 describe( 'CategoryRewardsPipe Test', () => {
 
@@ -7,6 +9,7 @@ describe( 'CategoryRewardsPipe Test', () => {
     const merchantCurrencyCode = 'USD';
     const publisherCurrencyCode = 'IDR';
     const customerTypeLabel = 'type';
+    const maxRewardLabel: string = 'Max reward';
 
     it( 'Method transform SHOULD return zero WHEN given Rewards is undefined', () => {
         // given
@@ -14,7 +17,7 @@ describe( 'CategoryRewardsPipe Test', () => {
         const expected = '';
 
         // when
-        const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode );
+        const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode, customerTypeLabel );
 
         // then
         expect( actual ).toEqual( expected );
@@ -27,7 +30,7 @@ describe( 'CategoryRewardsPipe Test', () => {
         const expected = '<li>name (11%)</li>';
 
         // when
-        const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode );
+        const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode, customerTypeLabel );
 
         // then
         expect( actual ).toEqual( expected );
@@ -40,7 +43,7 @@ describe( 'CategoryRewardsPipe Test', () => {
         const expected = '<li>name (222 IDR)</li>';
 
         // when
-        const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode );
+        const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode, customerTypeLabel );
 
         // then
         expect( actual ).toEqual( expected );
@@ -54,7 +57,7 @@ describe( 'CategoryRewardsPipe Test', () => {
         const expected = '<li>name (33 USD)</li>';
 
         // when
-        const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode );
+        const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode, customerTypeLabel );
 
         // then
         expect( actual ).toEqual( expected );

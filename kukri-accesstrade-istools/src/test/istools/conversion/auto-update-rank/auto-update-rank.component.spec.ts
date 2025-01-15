@@ -151,21 +151,21 @@ describe('AutoUpdateRankComponent Test', () => {
         });
     });
 
-    beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
-            PermissionService, StaffAccountService, AutoUpdateRankService, LocalizationService, DateRangePickerService, MatDialog],
-        (campaignService: CampaignService,
-         countryService: CountryService,
-         momentService: MomentService,
-         monthlyClosureService: MonthlyClosureService,
-         permissionService: PermissionService,
-         staffAccountService: StaffAccountService,
-         autoUpdateRankService: AutoUpdateRankService,
-         localizationService: LocalizationService,
-         formBuilder: FormBuilder,
-         dialog: MatDialog,
-         cdr: ChangeDetectorRef,
-         dateRangePickerService: DateRangePickerService) => {
-            underTest = new AutoUpdateRankComponent(campaignService,
+    beforeEach( inject( [CampaignService, CountryService, MomentService, MonthlyClosureService,
+            PermissionService, LocalizationService, StaffAccountService, DateRangePickerService, FormBuilder, AutoUpdateRankService, MatDialog],
+        ( campaignService: CampaignService,
+          countryService: CountryService,
+          momentService: MomentService,
+          monthlyClosureService: MonthlyClosureService,
+          permissionService: PermissionService,
+          localizationService: LocalizationService,
+          staffAccountService: StaffAccountService,
+          dateRangePickerService: DateRangePickerService,
+          formBuilder: FormBuilder,
+          autoUpdateRankService: AutoUpdateRankService,
+          dialog: MatDialog ) => {
+            underTest = new AutoUpdateRankComponent(
+                campaignService,
                 countryService,
                 momentService,
                 monthlyClosureService,
@@ -175,9 +175,8 @@ describe('AutoUpdateRankComponent Test', () => {
                 dateRangePickerService,
                 formBuilder,
                 autoUpdateRankService,
-                dialog,
-                cdr);
-        }));
+                dialog );
+        } ) );
 
     it('Method ngOnInit SHOULD call method correct WHEN component initialize', () => {
         // given
@@ -424,7 +423,7 @@ describe('AutoUpdateRankComponent Test', () => {
         // given
         underTest.page = 3;
         spyOn(underTest, 'handleSearch').and.stub();
-        const event = { currentPage: 1 };
+        const event = 1;
 
         // when
         underTest.pageChanged(event);
@@ -437,7 +436,7 @@ describe('AutoUpdateRankComponent Test', () => {
         // given
         underTest.page = 3;
         spyOn(underTest, 'handleSearch').and.stub();
-        const event = { currentPage: 3 };
+        const event = 3;
 
         // when
         underTest.pageChanged(event);

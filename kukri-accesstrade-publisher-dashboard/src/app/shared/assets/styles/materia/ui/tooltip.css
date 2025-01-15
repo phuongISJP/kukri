@@ -55,6 +55,18 @@
   z-index: 9999;
 }
 
+.tooltip-sm::after {
+  width: 6em;
+  text-align: center;
+  font-weight: 400;
+}
+
+.tooltip-md::after {
+  width: 8em;
+  text-align: center;
+  font-weight: 400;
+}
+
 [tooltip]:hover::before,
 [tooltip]:hover::after {
   display: block;

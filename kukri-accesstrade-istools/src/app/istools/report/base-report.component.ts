@@ -43,7 +43,8 @@ import {
     sitePlaceHolder,
     SiteService,
     staffAccountSettingPage,
-    tablePageSizes
+    tablePageSizes,
+    MerchantPaymentApprovedEnableConfiguration
 } from '../../shared';
 import { Response } from '@angular/http';
 import { env } from '../../../environments/environment';
@@ -98,11 +99,13 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     conditions: C;
     isLoading: boolean;
     isFailed: boolean;
+    isHide: boolean;
     selectedCountryCode: string = "";
     staffCountryCode: string;
     isPublisherTypeSelectionEnabled: boolean;
     globalCountryCode: string;
     countriesHasPendingForMerchantPayment: any[];
+    merchantPaymentApprovedEnableConfiguration :any[];
     campaignLoading: boolean = false;
     siteLoading: boolean = false;
     publisherNameLoading: boolean = false;
@@ -110,14 +113,18 @@ export class BaseReportComponent<M, C extends ReportConditions> {
 
     // Google charts table
     reportItems: M[];
+    currentPageItems: M[];
+    reportItemGroups: M[][] = [];
     summary: M;
     tableOptions: GoogleTableOptions;
     tableColumnNames: string[] = [];
-    
+
     // Initialize by pre-defined constants.
     periodBase = periodBase;
     conversionStatusNames = conversionStatusNames;
-    currentPageSize: number;
+    currentPageSize = 10;
+    currentPage = 1;
+    totalPages = 1;
     currencyCode: string;
     tableOption = defaultTableOption;
 
@@ -135,21 +142,22 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     downloadInformationPopupConfiguration = new PopupConfiguration();
     downloadFailPopupConfiguration = new PopupConfiguration();
     emailUpdatePopupConfiguration = new PopupConfiguration();
+    protected readonly Number = Number;
 
     constructor( protected localizationService: LocalizationService,
-        protected fileService: FileService,
-        protected merchantAccountService: MerchantAccountService,
-        protected publisherAccountService: PublisherAccountService,
-        protected campaignService: CampaignService,
-        protected siteService: SiteService,
-        protected reportService: ReportService,
-        protected googleChartsService: GoogleChartsService,
-        protected categoryService: CategoryService,
-        protected checkboxService: CheckboxService,
-        protected publisherAgencyService: PublisherAgencyService,
-        protected countryService: CountryService,
-        protected emailService: EmailService,
-        protected permissionService: PermissionService) {
+                 protected fileService: FileService,
+                 protected merchantAccountService: MerchantAccountService,
+                 protected publisherAccountService: PublisherAccountService,
+                 protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected reportService: ReportService,
+                 protected googleChartsService: GoogleChartsService,
+                 protected categoryService: CategoryService,
+                 protected checkboxService: CheckboxService,
+                 protected publisherAgencyService: PublisherAgencyService,
+                 protected countryService: CountryService,
+                 protected emailService: EmailService,
+                 protected permissionService: PermissionService ) {
     }
 
     handleCampaignSearch( ) {
@@ -385,10 +393,12 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         return this.countries.filter( country => country.code === this.selectedCountryCode )[0].zoneId;
     }
 
-    drawTable( ): void {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.tableColumnNames );
+    drawTable( currentPage: number = 1 ): void {
+        this.splitArrayIntoPages();
+        const reportItems = this.reportItemGroups[currentPage - 1];
+        this.tableOptions = this.googleChartsService.getTableOptions( reportItems, this.tableColumnNames );
         this.tableOptions.options['frozenColumns'] = this.tableOption;
-        this.currentPageSize = this.tableOptions.options.pageSize;
+        this.tableOptions.options.sort = 'disable';
     }
     
     loadReportItems<R extends Report<M>>( reportDetail: Observable<R>, doNext ): void {
@@ -399,6 +409,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
                 this.summary = report.summary;
                 this.currencyCode = report.currency;
                 this.isLoading = false;
+                this.isHide = false;
                 doNext();
             },
             error => {
@@ -410,7 +421,27 @@ export class BaseReportComponent<M, C extends ReportConditions> {
 
     setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
+        this.currentPageSize = size;
         this.drawTable();
+    }
+
+    pageChanged( event: number ): void {
+        this.drawTable(event);
+    }
+
+    splitArrayIntoPages() {
+        this.reportItemGroups = [];
+        if (this.reportItems && this.reportItems.length > 0) {
+            this.reportItems.forEach((item, index) => {
+                const pageIndex = Math.floor(index / this.currentPageSize);
+                if (!this.reportItemGroups[pageIndex]) {
+                    this.reportItemGroups[pageIndex] = [];
+                }
+                this.reportItemGroups[pageIndex].push(item);
+            });
+            this.currentPageItems = this.reportItemGroups[0];
+            this.totalPages = this.reportItemGroups.length;
+        }
     }
 
     resetReportData(): void{
@@ -585,6 +616,12 @@ export class BaseReportComponent<M, C extends ReportConditions> {
             if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment)
                 return true;
         }) ? statuses.push(conversionStatus.pendingForMerchantPayment) : statuses;
+
+        this.merchantPaymentApprovedEnableConfiguration.some( item => {
+            if ( item.countryCode == this.selectedCountryCode && item.isMerchantPaymentApprovedEnabled )
+                return true;
+        }) ? statuses.push( conversionStatus.merchantPaymentApproved ) : statuses;
+
         this.conversionStatuses = this.checkboxService.initCheckboxes(statuses);
     }
 
@@ -595,9 +632,14 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     }
 
     initConversionStatuses() {
-        this.countryService.getPendingForMerchantPayment().subscribe((response: PendingForMerchantPaymentConfiguration[]) => {
-            this.countriesHasPendingForMerchantPayment = response;
-            this.setConversionStatuses();
-        });
+        forkJoin(
+                [ this.countryService.getPendingForMerchantPayment(),
+                  this.countryService.getMerchantPaymentApprovedEnableConfiguration()] ).subscribe(
+                ( data: any[] ) => {
+                    this.countriesHasPendingForMerchantPayment = data[0];
+                    this.merchantPaymentApprovedEnableConfiguration = data[1];
+                    this.setConversionStatuses();
+                });
+
     }
 }

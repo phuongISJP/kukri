@@ -225,9 +225,10 @@ describe('ReportService Test', () => {
     const selectedStatuses: Checkbox[] = [ new Checkbox( 'Pending', true ),
                                          new Checkbox( 'Approved', true ),
                                          new Checkbox( 'Rejected', false ),
-                                         new Checkbox( 'PENDING_FOR_MERCHANT_PAYMENT', true ) ];
+                                         new Checkbox( 'PENDING_FOR_MERCHANT_PAYMENT', true ),
+                                         new Checkbox( 'MERCHANTS_PAYMENT_APPROVED', true )];
     const parameters: string[] = [];
-    const expectedParameters: string[] = [ 'conversionStatuses=Pending|Approved|', 'isPendingForMerchantPayment=true' ];
+    const expectedParameters: string[] = [ 'conversionStatuses=Pending|Approved|', 'isPendingForMerchantPayment=true', 'isMerchantPaymentApproved=true' ];
 
     // when
     underTest.createSelectedStatusesParameter( selectedStatuses, parameters );
@@ -2469,6 +2470,7 @@ describe('ReportService Test', () => {
         siteReportConditionsForDownload.publisherAgencyId = publisherAgencyId;
         siteReportConditionsForDownload.publisherType = selectedPublisherType;
         siteReportConditionsForDownload.isPendingForMerchantPayment = false;
+        siteReportConditionsForDownload.isMerchantPaymentApproved = false;
 
         spyOn( underTest, 'createPublisherIds' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createSiteIds' ).and.returnValue( expectedParameters );

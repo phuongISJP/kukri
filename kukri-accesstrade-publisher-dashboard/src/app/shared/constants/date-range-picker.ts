@@ -12,6 +12,9 @@ export enum dateRangeLabels {
     LAST_6_MONTHS = 'Last 6 Months',
     NEXT_3_MONTHS = 'Next 3 Months',
     NEXT_6_MONTHS = 'Next 6 Months',
+    LAST_12_MONTHS = 'Last 12 Months',
+    THIS_YEAR = 'This Year',
+    LAST_YEAR = 'Last Year',
 }
 
 /**
@@ -24,3 +27,14 @@ export const upsizedRangeLabels: string[] = [
     dateRangeLabels.NEXT_3_MONTHS,
     dateRangeLabels.NEXT_6_MONTHS,
 ];
+
+/**
+ * Date range labels for payment date range picker
+ */
+export const reportRangeLabels: string[] = [
+    dateRangeLabels.LAST_12_MONTHS,
+    dateRangeLabels.THIS_YEAR,
+    dateRangeLabels.LAST_YEAR,
+];
+
+

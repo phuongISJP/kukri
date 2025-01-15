@@ -1,0 +1,8 @@
+<div class="notice {{type}} {{className}} {{isVisible ? '' : 'notice-hidden'}}">
+    <span *ngIf="!hideIcon" class="material-symbols-outlined notice-icon">{{iconType[type]}}</span>
+    <div class="message-content">
+    <span *ngIf="title" class="notice-title">{{title}}</span>
+    {{ notice | translate }}
+    </div>
+    <span *ngIf="!hideCloseIcon" class="material-symbols-outlined close-icon" (click)="close()">close</span>
+</div>

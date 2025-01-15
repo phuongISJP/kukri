@@ -35,7 +35,7 @@ import {MatDialog} from '@angular/material/dialog';
 
 @Component({
     templateUrl: 'home.component.html',
-    styleUrls: ['./home.component.css'],
+    styleUrls: ['./home.component.scss'],
 })
 
 export class HomeComponent extends BaseComponent implements OnInit {
@@ -82,6 +82,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
+
         this.siteId = this.siteService.getCurrentSiteId();
         this.handleHomeComponent();
         this.openNotificationDialog();

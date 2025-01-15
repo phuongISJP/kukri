@@ -1,20 +1,12 @@
-import {
-    AfterViewChecked,
-    AfterViewInit,
-    Component,
-    ElementRef,
-    HostListener,
-    OnInit,
-    ViewChild
-} from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Response } from '@angular/http';
 import { ActivatedRoute, Router } from '@angular/router';
-
-import { env } from '../../../../../environments/environment';
-import { NgNavigatorShareService } from 'ng-navigator-share';
 import { forkJoin } from 'rxjs/observable/forkJoin';
+import { NgNavigatorShareService } from 'ng-navigator-share';
+import { env } from '../../../../../environments/environment';
 import {
     affiliationStatus,
+    ApplyCampaignRequest,
     Campaign,
     campaignDetailsPath,
     CampaignSearchCondition,
@@ -22,6 +14,7 @@ import {
     CountryService,
     CreativeService,
     EMPTY,
+    FindCampaignListRequest,
     FindCampaignDetailsRequest,
     isSiteChange,
     Item,
@@ -38,18 +31,24 @@ import {
     ShowCreative,
     SiteService,
     SubId,
-    SubIdGroup
+    SubIdGroup,
+    campaignStatus, PagesService, DeviceService, AlertsService, LocalizationService
 } from '../../../../shared';
 import {
     TutorialContainingPageBaseComponent
-} from '../../../tutorial-containing-page-base';
+} from "../../../tutorial-containing-page-base";
+import { Subscription } from "rxjs/Subscription";
+import { MatDialog } from "@angular/material/dialog";
+import {
+    ReferralCampaignLinkUrlsDialogComponent
+} from "../../../../shared/components/referral-campaign-link-urls-dialog";
 
 @Component({
     selector: 'app-campaigns-details',
     templateUrl: './campaigns-details.component.html',
     styleUrls: ['./campaigns-details.component.scss', 'product-feeds-details.scss'],
 })
-export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewInit, AfterViewChecked {
+export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewInit, AfterViewChecked, OnDestroy {
     @ViewChild('campaignDetailsContent', {static: false}) campaignDetailsContent: ElementRef;
     @ViewChild('productFeedDetails', {static: false}) productFeedDetails: ElementRef;
     @ViewChild('backToAffiliate', {static: false}) backToAffiliate: ElementRef;
@@ -63,6 +62,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     selectedTab: number;
     affiliationStatuses: any = affiliationStatus;
     datePipeDateFormat = 'MMM DD, YYYY';
+    campaignStatus: any = campaignStatus;
 
     campaign: Campaign;
     quickLink: QuickLink;
@@ -86,8 +86,6 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     heightForTwoUrls = '';
 
     applyingCampaignIds: number[] = [];
-    alertCopiedLink: boolean;
-    alertFailCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
     tutorialApplyCampaignDonePopupConfiguration = new PopupConfiguration();
     tutorialAffiliatedDonePopupConfiguration = new PopupConfiguration();
@@ -113,6 +111,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     protected readonly campaignDetailsPath = campaignDetailsPath;
 
+    isMobile = false;
+    private isMobileSubscription: Subscription;
+
     constructor( protected route: ActivatedRoute,
                  protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -122,12 +123,19 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                  protected localStorageService: LocalStorageService,
                  protected publisherAccountService: PublisherAccountService,
                  protected countryService: CountryService,
-                 protected referralService: ReferralService) {
+                 protected referralService: ReferralService,
+                 protected pagesService: PagesService,
+                 protected deviceService: DeviceService,
+                 protected alertService: AlertsService,
+                 protected localizationService: LocalizationService,
+                 protected dialog: MatDialog,
+                 ) {
         super( localStorageService );
         if ( this.localStorageService.getStringItem( isSiteChange ) ) {
             this.localStorageService.removeItem( isSiteChange );
             this.router.navigate( [this.router.url.split( '?' )[0]] );
         }
+        this.pagesService.pageTitle.next( 'Campaign Details' );
     }
 
     ngOnInit() {
@@ -215,6 +223,15 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                 this.showProductFeedDetail();
             }
         });
+        this.isMobileSubscription = this.deviceService.isMobile$.subscribe(isMobile => {
+            this.isMobile = isMobile;
+        });
+    }
+
+    ngOnDestroy() {
+        if (this.isMobileSubscription) {
+            this.isMobileSubscription.unsubscribe();
+        }
     }
 
     showProductFeedDetail() {
@@ -260,23 +277,44 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     onCopyLink(isCopied: boolean) {
         if (isCopied) {
-            this.alertCopiedLink = !this.alertCopiedLink;
+            this.alertService.showSuccess(this.localizationService.localize('Affiliate link is copied'), this.quickLinkUrl);
         }
     }
     onCopyProductFeedLink($event: boolean) {
         if ($event) {
-            this.alertProductFeedCopiedSwitch = !this.alertProductFeedCopiedSwitch;
+            const message = this.localizationService.localize('show_product_feed_alert_success');
+            this.alertService.showSuccess(message, this.selectedProductFeed.baseUrl);
         }
     }
 
     onCopyReferralLink( isCopied: boolean ) {
         if ( isCopied ) {
             this.referralService.upsertReferral().subscribe( () => {
-                this.alertCopiedLink = !this.alertCopiedLink;
+                this.alertService.showSuccess(this.localizationService.localize('Affiliate link is copied'));
             }, error => {
-                this.alertFailCopiedLink = !this.alertFailCopiedLink;
+                this.alertService.showError(`${this.localizationService.localize('Failed to show/copy the invitation URL')} ${this.localizationService.localize('Please try again.')}`);
             } );
         }
+    }
+
+    onOpenReferralCampaignLinkUrlsDialog() {
+        const dialogConfig = {
+            data: {
+                publisherInvitationLinkUrl: this.publisherInvitationLinkUrl,
+                influencerInvitationLinkUrl: this.influencerInvitationLinkUrl,
+                isEnabledInfluencerReferral: this.isEnabledInfluencerReferral,
+            },
+            width: '50%',
+            maxHeight: '60%',
+            ...(this.isMobile && {
+                width: '100%',
+                height: '100%',
+                maxWidth: '100%',
+                maxHeight: '100%',
+                borderRadius: 0,
+            })
+        };
+        this.dialog.open(ReferralCampaignLinkUrlsDialogComponent, dialogConfig);
     }
 
     share(affiliateLink: string) {
@@ -322,37 +360,42 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     applyCampaigns() {
         this.isVisibleConfirmPopup = false;
         this.isLoading = true;
-        this.campaignService.applyCampaignsAndGetResponseStatus(this.siteService.getCurrentSiteId(), this.applyingCampaignIds).subscribe(
-            (responseStatus: number) => {
+        this.campaignService.applyCampaignsAndGetResponseStatus(
+            new ApplyCampaignRequest( this.siteService.getCurrentSiteId(),
+                this.applyingCampaignIds ) ).subscribe(
+            ( responseStatus: number ) => {
                 this.isLoading = false;
                 this.ngOnInit();
             },
-            (error: Response) => {
+            ( error: Response ) => {
                 this.isLoading = false;
                 this.isFailed = true;
             }
         );
     }
 
-    findSimilarCategoryCampaigns(categories: ItemGroup[]) {
-        if (categories && categories.length > 0) {
+    findSimilarCategoryCampaigns( categories: ItemGroup[] ) {
+        if ( categories && categories.length > 0 ) {
             this.isLoading = true;
             this.similarCategory = categories[0].name;
             this.similarCategoryValue = categories[0].value.toString();
-            this.campaignService.listUnaffiliatedCampaigns(this.siteService.getCurrentSiteId(),
+            const conditions = new FindCampaignListRequest(
+                this.siteService.getCurrentSiteId(),
                 '', this.similarCategoryValue, '', '', '', this.defaultStartIndex,
-                this.defaultCampaignCount)
-                .subscribe(campaigns => {
-                        this.campaigns = this.campaigns.concat(campaigns);
-                        this.campaigns = this.campaigns.filter(campaign => campaign.id !== this.campaign.id);
-                        this.createSimilarCategoryCampaignsBy(this.campaigns);
+                this.defaultCampaignCount
+            );
+            this.campaignService.listUnaffiliatedCampaigns( conditions )
+                .subscribe( campaigns => {
+                        this.campaigns = this.campaigns.concat( campaigns );
+                        this.campaigns = this.campaigns.filter( campaign => campaign.id !== this.campaign.id );
+                        this.createSimilarCategoryCampaignsBy( this.campaigns );
                         this.isFailed = false;
                         this.isLoading = false;
                     },
                     error => {
                         this.isFailed = true;
                         this.isLoading = false;
-                    });
+                    } );
         }
     }
 

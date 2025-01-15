@@ -10,11 +10,16 @@
     --grey-03: #616161;
     --grey-04: #464646;
     --grey-05: #212121;
-    --grey-06: #E7E7E7;
+    --grey-06: #DBDBDB;
+    --grey-07: #E7E7E7;
     --grey-08: #AAAAAA;
+    --grey-09: #DEDEDE;
+    --grey-10: #EAEAEA;
     --black: #000;
     --at-alert: #FFB522;
     --at-success: #4CAF50;
     --at-error: #F44336;
+    --at-warning: #F7CA18;
+    --at-pending: #FC9403;
     --font-family: 'Metropolis', 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
 }

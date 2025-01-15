@@ -1,18 +1,25 @@
-import { inject, TestBed } from "@angular/core/testing";
-import { Observable, of } from "rxjs";
+import { inject, TestBed } from '@angular/core/testing';
+import { MatDialog } from '@angular/material';
+
+import { Observable, of } from 'rxjs';
+
 import {
     CampaignSummary,
+    ConfirmDialogComponent,
     ConversionReportConditions,
     ConversionReportDetails,
     CountryService,
     LocalizationService,
-    localStorageName,
+    localStorageName, PublisherAccountService,
     ReportService,
     SiteService
-} from "src/app";
+} from 'src/app';
 import {
     CampaignSummaryComponent
-} from "src/app/dashboard/sites/reports/conversion-report/campaign-summary/campaign-summary.component";
+} from 'src/app/dashboard/sites/reports/conversion-report/campaign-summary/campaign-summary.component';
+import { accepted, cancel } from 'src/app/shared';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../../../../app/store/app.state';
 
 class MockReportService {
 
@@ -31,13 +38,13 @@ class MockReportService {
 
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
-        return Observable.of("");
+        return Observable.of('');
     }
-};
+}
 
 class MockCountryService {
     isPendingFormerchantPayment() { }
-
+    isMerchantPaymentApprovedEnable() { }
     loadZoneId() { }
 }
 
@@ -47,35 +54,66 @@ class MockSiteService {
     }
 }
 
-describe('Test CampaignSummayComponent: ', () => {
+class MockDialog {
+    open(): void { }
+}
+
+class MockPublisherAccountService {
+    getEmail(): Observable<string> {
+        return of('');
+    }
+}
+
+class MockStore {
+    dispatch() {
+    }
+    select() {
+        return of( null );
+    }
+}
+
+describe('Test CampaignSummaryComponent: ', () => {
     let underTest: CampaignSummaryComponent;
-    let mockReportService: MockReportService = new MockReportService();
-    let mockLocalizationService: MockLocalizationService = new MockLocalizationService();
-    let mockCountryService: MockCountryService = new MockCountryService();
-    let mockSiteService: MockSiteService = new MockSiteService();
+    const mockReportService: MockReportService = new MockReportService();
+    const mockLocalizationService: MockLocalizationService = new MockLocalizationService();
+    const mockCountryService: MockCountryService = new MockCountryService();
+    const mockSiteService: MockSiteService = new MockSiteService();
+    const mockDialog = new MockDialog();
+    const mockPublisherAccountService = new MockPublisherAccountService();
+    const mockStore = new MockStore();
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ReportService, useValue: mockReportService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: MatDialog, useValue: mockDialog },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: Store, useValue: mockStore },
             ]
         });
     });
 
-    beforeEach(inject([SiteService, ReportService, LocalizationService, CountryService],
+    beforeEach(inject([SiteService, ReportService, LocalizationService, CountryService, MatDialog, PublisherAccountService, Store],
         (
             siteService: SiteService,
             reportService: ReportService,
             localizationService: LocalizationService,
-            countryService: CountryService
+            countryService: CountryService,
+            dialog: MatDialog,
+            publisherAccountService: PublisherAccountService,
+            store: Store<AppState>,
         ) => {
             underTest = new CampaignSummaryComponent(
                 reportService,
                 siteService,
                 countryService,
-                localizationService);
+                localizationService,
+                dialog,
+                publisherAccountService,
+                store,
+            );
         }));
 
     it('Method ngOnInit SHOULD set correct data WHEN called', () => {
@@ -101,10 +139,10 @@ describe('Test CampaignSummayComponent: ', () => {
         const conversion1: CampaignSummary = createConversionCampaignSummary(123);
         const conversion2: CampaignSummary = createConversionCampaignSummary(412);
         const conversionReportItems: CampaignSummary[] = [conversion1, conversion2];
-        const totalReward: number = 535;
-        const totalConversionsCount: number = 250;
-        const isPostbackEnabled: boolean = false;
-        const campaignCount: number = 2;
+        const totalReward = 535;
+        const totalConversionsCount = 250;
+        const isPostbackEnabled = false;
+        const campaignCount = 2;
         const expected: ConversionReportDetails = new ConversionReportDetails(conversionReportItems, totalReward, totalConversionsCount, isPostbackEnabled, campaignCount, 'USD');
 
         const response: Observable<any> = of(expected);
@@ -127,8 +165,71 @@ describe('Test CampaignSummayComponent: ', () => {
         expect(localStorage.setItem).toHaveBeenCalledWith(localStorageName.conversionReport, JSON.stringify(underTest.conditions));
     });
 
+    it('Method onDownloadAll SHOULD set open ConfirmDialogComponent and emit downloadAllReport WHEN confirmed', () => {
+        // given
+        underTest.email = 'test@email.com';
+        underTest.campaignCount = 1;
+        const dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        spyOn(mockDialog, 'open').and.returnValue(dialogRef);
+        dialogRef.afterClosed.and.returnValue(of(true));
+        spyOn(underTest.downloadAllReport, 'emit').and.stub();
+
+        // when
+        underTest.onDownloadAll();
+
+        // then
+        expect(mockDialog.open).toHaveBeenCalledWith(ConfirmDialogComponent, {
+            data: {
+                title: '',
+                description: '',
+                cancelText: cancel,
+                confirmText: accepted,
+            },
+            width: '450px',
+        });
+        expect(underTest.downloadAllReport.emit).toHaveBeenCalled();
+    });
+
+    it('Method onDownloadAll SHOULD set open ConfirmDialogComponent and not emit downloadAllReport WHEN canceled', () => {
+        // given
+        underTest.email = 'test@email.com';
+        underTest.campaignCount = 1;
+        const dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        spyOn(mockDialog, 'open').and.returnValue(dialogRef);
+        dialogRef.afterClosed.and.returnValue(of(false));
+        spyOn(underTest.downloadAllReport, 'emit').and.stub();
+
+        // when
+        underTest.onDownloadAll();
+
+        // then
+        expect(mockDialog.open).toHaveBeenCalledWith(ConfirmDialogComponent, {
+            data: {
+                title: '',
+                description: '',
+                cancelText: cancel,
+                confirmText: accepted,
+            },
+            width: '450px',
+        });
+        expect(underTest.downloadAllReport.emit).not.toHaveBeenCalled();
+    });
+
+    it('Method onSendLink SHOULD set update isLoading and emit downloadAllReport WHEN called', () => {
+        // given
+        underTest.isLoading = true;
+        spyOn(underTest.downloadAllReport, 'emit').and.stub();
+
+        // when
+        underTest.onSendLink();
+
+        // then
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.downloadAllReport.emit).toHaveBeenCalled();
+    });
+
     function createConversionCampaignSummary(reward: number): CampaignSummary {
-        let conversion: CampaignSummary = new CampaignSummary();
+        const conversion: CampaignSummary = new CampaignSummary();
         conversion.totalReward = reward;
         conversion.campaignName = 'campaignName';
         conversion.completed = true;

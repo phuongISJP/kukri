@@ -1,35 +1,39 @@
-import { Component, ComponentFactoryResolver, ViewChild, ViewContainerRef, ComponentFactory } from '@angular/core';
+import { Component, OnDestroy, ViewChild, ViewContainerRef } from '@angular/core';
 import { Subscription } from 'rxjs/Subscription';
-import { SiteService, CampaignTabService } from '../../../shared/services';
+import { CampaignTabService, PagesService, SelectedCampaign } from '../../../shared';
 import { Router } from '@angular/router';
-import { Item } from "../../../shared/models";
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../store/app.state';
 
 @Component( {
     templateUrl: 'campaigns.component.html'
-})
+} )
 
-export class CampaignsComponent {
-    @ViewChild( 'campaignTabs', { static: true, read: ViewContainerRef })
+export class CampaignsComponent implements OnDestroy {
+    @ViewChild( 'campaignTabs', { static: true, read: ViewContainerRef } )
     viewContainerRef: ViewContainerRef;
-    subscriptionSelectedCampaign: Subscription;
-    subscriptionClosedTabs: Subscription;
+    subscriptions: Subscription[] = [];
 
-    constructor( private componentFactoryResolver: ComponentFactoryResolver, private campaignTabService: CampaignTabService, private router: Router, ) {
-
-        this.subscriptionClosedTabs = campaignTabService.closedTabs.subscribe(
+    constructor(
+        protected campaignTabService: CampaignTabService,
+        private router: Router,
+        private store: Store<AppState>,
+        private pagesService: PagesService,
+    ) {
+        this.pagesService.pageTitle.next( 'Campaigns' );
+        this.subscriptions.push( campaignTabService.closedTabs.subscribe(
             closed => {
                 this.closeCampaignTabs();
-            });
-        
-        this.subscriptionSelectedCampaign = campaignTabService.selectedCampaign.subscribe(
-                ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, isCjAffiliateCampaign: boolean, landingUrl: string, imageUrl: string, anchorText: string, selectedOriginalCreative: Item, isQuickLink: boolean }) => {
-                    this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated, selectedCampaign.isCjAffiliateCampaign, selectedCampaign.landingUrl, selectedCampaign.imageUrl, selectedCampaign.anchorText, selectedCampaign.selectedOriginalCreative, selectedCampaign.isQuickLink );
-                });
+            } ) );
+        this.subscriptions.push( campaignTabService.selectedCampaign.subscribe(
+            ( selectedCampaign: SelectedCampaign ) => {
+                this.showCampaignTabs( selectedCampaign );
+            } ) );
     }
 
-    showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean, isCjAffiliateCampaign: boolean, landingUrl: string, imageUrl: string, anchorText: string, selectedOriginalCreative: Item, isQuickLink: boolean ) {
-        const selectedTab = isAffiliated ? 'affiliated' : 'available';
-        this.router.navigate( ['/dashboard/sites/campaigns/details/', id, selectedTab] );
+    showCampaignTabs( selectedCampaign: SelectedCampaign ) {
+        const selectedTab = selectedCampaign.isAffiliated ? 'affiliated' : 'available';
+        this.router.navigate( ['/dashboard/sites/campaigns/details/', selectedCampaign.id, selectedTab] );
     }
 
     closeCampaignTabs() {
@@ -37,7 +41,10 @@ export class CampaignsComponent {
     }
 
     ngOnDestroy() {
-        this.subscriptionSelectedCampaign.unsubscribe();
-        this.subscriptionClosedTabs.unsubscribe();
+        this.subscriptions.forEach( subscription => {
+            if ( subscription ) {
+                subscription.unsubscribe();
+            }
+        } );
     }
 }

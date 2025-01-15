@@ -39,7 +39,6 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     isAffiliated = false;
     showFullCountries = false;
     showFullRewards = false;
-    showFullDescription = false;
     currencyCode: string;
 
     targetDeviceGroups = campaignGroupTargetDeviceTypes;
@@ -65,6 +64,32 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     REJECTED = 'REJECTED';
 
     protected readonly trafficRestrictionsTooltips = TrafficRestrictionsTooltips;
+    maxRewardLabel = 'Max reward';
+
+    get hasConversionGroup() {
+        return this.campaign && (
+          this.localizedConversionWindow !== this.defaultValue
+          || this.validationTerm !== this.defaultValue
+          || this.rejectCondition !== this.defaultValue
+          || (this.rejectConditions && this.rejectConditions.length > 0)
+          || this.requiredAction !== this.defaultValue
+        );
+    }
+
+    get hasRewardGroup() {
+        return this.campaign && (
+          (this.campaign.defaultRewards && this.campaign.defaultRewards.length > 0)
+          || (this.campaign.categoryRewards && this.campaign.categoryRewards.length > 0 && this.campaign.isRewardsByCategoriesVisible)
+        );
+    }
+
+    get hasTrafficGroup() {
+        return this.campaign && (
+          (this.campaign.invalidTrafficRestrictions && this.campaign.invalidTrafficRestrictions.length > 0)
+          || (this.campaign.validTrafficRestrictions && this.campaign.validTrafficRestrictions.length > 0)
+          || (this.campaign.customerCountries && this.campaign.customerCountries.length > 0)
+        );
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -173,7 +198,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
     }
 
     getMaxCategoryReward( reward: Reward, merchantCountryCurrencyCode: string,
-                          publisherCurrencyCode: string, customerTypeLabel: string ): string {
+                          publisherCurrencyCode: string, customerTypeLabel: string, maxRewardLabel: string ): string {
         const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
         const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
         let name = `${customerTypeLabel}: Default`;
@@ -186,7 +211,12 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
             below = '';
         }
         if ( reward.type === rewardType.cpaSales ) {
-            return `${name} (${below}${rewardAmount}%)`;
+            let maxPublisherReward: string;
+            if ( reward.maxPublisherReward > 0 ) {
+                maxPublisherReward = thousandsSeparatorPipe.transform( reward.maxPublisherReward );
+                return `${name} : ${below}${rewardAmount}% (${maxRewardLabel}: ${maxPublisherReward} ${merchantCountryCurrencyCode})`;
+            }
+            return `${name} : ${below}${rewardAmount}%`;
         }
         if ( reward.rewardByPublisherCurrency != null ) {
             const now = moment().format( 'MMM YYYY' );

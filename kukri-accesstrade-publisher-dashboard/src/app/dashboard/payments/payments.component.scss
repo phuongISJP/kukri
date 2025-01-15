@@ -1,5 +1,5 @@
 .payment-page {
-  padding-top: 56px;
+  padding-top: 55px;
   position: relative;
 }
 
@@ -40,6 +40,10 @@
       background-color: #cacaca;
     }
   }
+}
+
+.warning-icon {
+  color: #FFB522;
 }
 
 .inline-process {
@@ -102,10 +106,6 @@ ul li {
 
 .csv-download-button:disabled {
   opacity: 0.6;
-}
-
-.search-button {
-  padding: 6px 12px;
 }
 
 .table .ui-checkbox {
@@ -206,10 +206,6 @@ ul li.sum-amount {
     height: 1px;
     background-color: #E7E7E7;
   }
-
-  .search-form-group {
-    padding: 16px;
-  }
 }
 
 .caret-toggle::after {
@@ -242,9 +238,6 @@ ul li.sum-amount {
 @media screen and (max-width: 767px) {
   .sum-amount {
     min-height: 138px;
-  }
-  .search-button {
-    margin-top: 15px;
   }
 
   .at-tooltip::after {
@@ -302,4 +295,19 @@ ul li.sum-amount {
       }
     }
   }
+}
+
+.invoice-search-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  @media screen and (max-width: 767px) {
+    display: block;
+    margin-bottom: 16px;
+  }
+}
+
+.invoices-table-group {
+  min-height: 550px;
+  padding: 16px;
 }

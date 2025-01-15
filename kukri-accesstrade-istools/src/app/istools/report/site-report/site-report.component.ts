@@ -1,22 +1,26 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit } from '@angular/core';
 import {
     CampaignService,
     CategoryService,
+    CheckboxFilterPipe,
     CheckboxService,
     CountryService,
     DateRangePickerService,
+    EmailService,
     FileService,
     GoogleChartsService,
+    ItemValuesPipe,
     LocalizationService,
     MerchantAccountService,
     MomentService,
+    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService,
-    EmailService,
-    PermissionService
-} from "../../../shared/services";
+    SiteReportConditions,
+    SiteReportItem,
+    SiteService
+} from '../../../shared';
 import {
     apiParamValueSeparator,
     conversionStatusNames as CONVERSION_STATUS_NAMES,
@@ -26,14 +30,9 @@ import {
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
     reportHeaderByConversionDate
-} from "../../../shared/constants";
-import { DateBasedReportComponent } from "../date-based-report.component";
-import {
-    SiteReportConditions,
-    SiteReportItem
-} from "../../../shared/models/";
-import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
-import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
+} from '../../../shared/constants';
+import { DateBasedReportComponent } from '../date-based-report.component';
+
 @Component( {
     templateUrl: 'site-report.component.html'
 })
@@ -43,23 +42,23 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
     conversionStatusNames = CONVERSION_STATUS_NAMES;
 
     constructor( protected dateRangePickerService: DateRangePickerService,
-        protected momentService: MomentService,
-        protected localizationService: LocalizationService,
-        protected fileService: FileService,
-        protected checkboxFilterPipe: CheckboxFilterPipe,
-        protected merchantAccountService: MerchantAccountService,
-        protected publisherAccountService: PublisherAccountService,
-        protected campaignService: CampaignService,
-        protected siteService: SiteService,
-        protected reportService: ReportService,
-        protected googleChartsService: GoogleChartsService,
-        protected categoryService: CategoryService,
-        protected checkboxService: CheckboxService,
-        protected publisherAgencyService: PublisherAgencyService,
-        private itemValuesPipe: ItemValuesPipe,
-        protected countryService: CountryService,
-        protected emailService: EmailService,
-        protected permissionService: PermissionService) {
+                 protected momentService: MomentService,
+                 protected localizationService: LocalizationService,
+                 protected fileService: FileService,
+                 protected checkboxFilterPipe: CheckboxFilterPipe,
+                 protected merchantAccountService: MerchantAccountService,
+                 protected publisherAccountService: PublisherAccountService,
+                 protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected reportService: ReportService,
+                 protected googleChartsService: GoogleChartsService,
+                 protected categoryService: CategoryService,
+                 protected checkboxService: CheckboxService,
+                 protected publisherAgencyService: PublisherAgencyService,
+                 private itemValuesPipe: ItemValuesPipe,
+                 protected countryService: CountryService,
+                 protected emailService: EmailService,
+                 protected permissionService: PermissionService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService, checkboxService,
@@ -97,7 +96,7 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-        this.conditions.selectedSiteTypes = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        this.conditions.selectedSiteTypes = this.itemValuesPipe.transformName( this.selectedSiteTypes, apiParamValueSeparator );
         this.conditions.selectedSiteCategories = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
         this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );

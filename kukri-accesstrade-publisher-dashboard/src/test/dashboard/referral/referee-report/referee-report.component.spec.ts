@@ -1,7 +1,7 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, of, throwError } from "rxjs"
+import { BehaviorSubject, Observable, of, throwError } from "rxjs"
 import * as moment from 'moment';
 import { ItemGroup } from '../../../../app/shared/models/common';
 import { RefereeReportComponent } from "../../../../app/dashboard/referral/referee-report/referee-report.component";
@@ -36,7 +36,7 @@ import {
     MomentService,
     ReportService,
     SiteService,
-    PublisherAccountService,
+    PublisherAccountService, PagesService,
 } from "../../../../app/shared/services";
 
 class MockCreativeService {}
@@ -116,22 +116,27 @@ class MockPublisherAccountService {
     }
 }
 
+class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
+}
+
 describe( 'Test RefereeReportComponent: ', () => {
     let underTest: RefereeReportComponent;
 
-    let mockCreativeService: MockCreativeService = new MockCreativeService();
-    let mockCampaignService: MockCampaignService = new MockCampaignService();
-    let mockDateRangePickerService: MockDateRangePickerService = new MockDateRangePickerService();
-    let mockMomentService: MockMomentService = new MockMomentService();
-    let mockGoogleChartsService: MockGoogleChartsService = new MockGoogleChartsService();
-    let mockReportService: MockReportService = new MockReportService();
-    let mockLocalizationService: MockLocalizationService = new MockLocalizationService();
-    let mockFileService: MockFileService = new MockFileService();
-    let mockCountryService: MockCountryService = new MockCountryService();
-    let mockSiteService: MockSiteService = new MockSiteService();
-    let mockActivatedRoute = new MockActivatedRoute();
-    let mockTranslateService = new MockTranslateService();
-    let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    const mockCreativeService: MockCreativeService = new MockCreativeService();
+    const mockCampaignService: MockCampaignService = new MockCampaignService();
+    const mockDateRangePickerService: MockDateRangePickerService = new MockDateRangePickerService();
+    const mockMomentService: MockMomentService = new MockMomentService();
+    const mockGoogleChartsService: MockGoogleChartsService = new MockGoogleChartsService();
+    const mockReportService: MockReportService = new MockReportService();
+    const mockLocalizationService: MockLocalizationService = new MockLocalizationService();
+    const mockFileService: MockFileService = new MockFileService();
+    const mockCountryService: MockCountryService = new MockCountryService();
+    const mockSiteService: MockSiteService = new MockSiteService();
+    const mockActivatedRoute = new MockActivatedRoute();
+    const mockTranslateService = new MockTranslateService();
+    const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    const mockPagesService = new MockPagesService();
 
     const totalClicksCount: number = 11;
     const totalConversionsCount: number = 22;
@@ -155,12 +160,26 @@ describe( 'Test RefereeReportComponent: ', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: PagesService, useValue: mockPagesService}
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute, TranslateService, PublisherAccountService],
+    beforeEach( inject( [CreativeService,
+            SiteService,
+            CampaignService,
+            DateRangePickerService,
+            MomentService,
+            GoogleChartsService,
+            ReportService,
+            LocalizationService,
+            FileService,
+            CountryService,
+            ActivatedRoute,
+            TranslateService,
+            PublisherAccountService,
+            PagesService],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -173,7 +192,7 @@ describe( 'Test RefereeReportComponent: ', () => {
           countryService: CountryService,
           activatedRoute: ActivatedRoute,
           translateService: TranslateService,
-          publisherAccountService: PublisherAccountService) => {
+          publisherAccountService: PublisherAccountService, pagesService: PagesService ) => {
             underTest = new RefereeReportComponent(
                 dateRangePickerService,
                 momentService,
@@ -186,7 +205,10 @@ describe( 'Test RefereeReportComponent: ', () => {
                 localizationService,
                 fileService,
                 countryService,
-                publisherAccountService );
+                publisherAccountService,
+                pagesService
+            );
+            mockPagesService.pageTitle.next( 'Referee Report' );
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {

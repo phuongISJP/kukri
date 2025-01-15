@@ -1,4 +1,5 @@
-import { DatePeriod } from "./date-period.model";
+import { DatePeriod } from './date-period.model';
+
 export class Payment {
 
     public isCheck: boolean;
@@ -10,14 +11,14 @@ export class Payment {
     public paidAmount: number;
     public paymentDate: string;
 
-    constructor(isCheck: boolean,
-        invoiceNumber: string,
-        rewardApprovedMonthPeriod: any,
-        totalAmount: number,
-        wht: number,
-        vat: number,
-        paidAmount: number,
-        paymentDate: string,
+    constructor( isCheck: boolean,
+                 invoiceNumber: string,
+                 rewardApprovedMonthPeriod: any,
+                 totalAmount: number,
+                 wht: number,
+                 vat: number,
+                 paidAmount: number,
+                 paymentDate: string,
     ) {
         this.isCheck = isCheck;
         this.wht = wht;

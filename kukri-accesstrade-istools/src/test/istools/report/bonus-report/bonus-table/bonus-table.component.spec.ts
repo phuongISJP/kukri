@@ -329,10 +329,9 @@ describe('BonusTableComponent Test', () => {
     it('Method pageChanged SHOULD call setPage WHEN called', () => {
         // given
         underTest.currentPageSize = 10;
-        const event = {currentPage: 2};
+        const event = 2;
         spyOn(underTest, 'setPage').and.stub();
         spyOn(underTest, 'resetSelectedItems').and.stub();
-        spyOn(underTest, 'setToItem').and.stub();
         spyOn(underTest.updateData, 'emit').and.stub();
 
         // when
@@ -340,19 +339,15 @@ describe('BonusTableComponent Test', () => {
 
         // then
         expect(underTest.setPage).toHaveBeenCalledWith(2);
-        expect(underTest.fromItem).toEqual(11);
-        expect(underTest.toItem).toEqual(20);
         expect(underTest.resetSelectedItems).toHaveBeenCalled();
-        expect(underTest.setToItem).toHaveBeenCalled();
         expect(underTest.updateData.emit).toHaveBeenCalled();
     });
 
     it('Method pageSizesChanged SHOULD change the current page size WHEN called', () => {
         // given
         underTest.currentPageSize = 50;
-        const mockEvent = new MatSelectChange(null, 10);
+        const mockEvent = 10;
         spyOn(underTest, 'setPage').and.stub();
-        spyOn(underTest, 'setToItem').and.stub();
         spyOn(underTest.updateData, 'emit').and.stub();
 
         // when
@@ -360,9 +355,6 @@ describe('BonusTableComponent Test', () => {
 
         // then
         expect(underTest.setPage).toHaveBeenCalledWith(1);
-        expect(underTest.fromItem).toEqual(1);
-        expect(underTest.toItem).toEqual(10);
-        expect(underTest.setToItem).toHaveBeenCalled();
         expect(underTest.updateData.emit).toHaveBeenCalled();
     });
 

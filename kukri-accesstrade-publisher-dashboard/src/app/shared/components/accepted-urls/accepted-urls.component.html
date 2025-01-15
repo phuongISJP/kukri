@@ -1,0 +1,6 @@
+<div *ngIf="acceptedUrls?.landingUrls?.length > 0" class="accepted-url-format">
+    <span class="mb5 font-weight-500">{{ "Accepted URL Formats" | translate}}</span>
+    <ul class="accepted-urls">
+        <li class="url" *ngFor="let url of acceptedUrls.landingUrls">{{url.displayValue}}</li>
+    </ul>
+</div>

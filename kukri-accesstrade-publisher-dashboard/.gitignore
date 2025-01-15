@@ -11,6 +11,7 @@
 # IDEs and editors
 /.angular
 /.idea
+/.run
 .project
 .classpath
 *.launch
@@ -38,3 +39,4 @@ Thumbs.db
 RemoteSystemsTempFiles/
 
 /bun.lockb
+/.run/

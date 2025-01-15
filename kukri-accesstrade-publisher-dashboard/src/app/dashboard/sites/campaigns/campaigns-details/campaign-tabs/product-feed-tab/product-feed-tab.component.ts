@@ -1,5 +1,9 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {Campaign, CreativeService, ProductFeed, SiteService} from '../../../../../../shared';
+import { MatDialog } from "@angular/material/dialog";
+import {
+    ProductFeedDetailModalComponent
+} from "./product-feed-detail-modal/product-feed-detail-modal.component";
 
 @Component({
     selector: 'app-product-feed-tab',
@@ -21,6 +25,7 @@ export class ProductFeedTabComponent implements OnInit {
     constructor(
         private creativeService: CreativeService,
         private siteService: SiteService,
+        private dialog: MatDialog
     ) {
     }
 
@@ -51,7 +56,13 @@ export class ProductFeedTabComponent implements OnInit {
         }
     }
 
-    navigateDetail(productFeed: ProductFeed) {
-        this.creativeService.setProductFeed(productFeed);
+    openDetail(productFeed: ProductFeed) {
+        const isMobile = window.innerWidth < 768;
+        this.dialog.open(ProductFeedDetailModalComponent, {
+            data: productFeed,
+            width: '800px',
+            maxWidth: isMobile ? '100vw' : '90vw',
+            height: isMobile ? '100%' : 'auto',
+        });
     }
 }

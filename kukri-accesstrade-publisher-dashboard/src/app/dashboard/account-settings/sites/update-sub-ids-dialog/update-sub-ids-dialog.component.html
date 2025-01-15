@@ -1,0 +1,135 @@
+<div class="panel">
+  <div class="font-size-20 font-weight-700 mb16">{{ "Tracking URL" | translate }}</div>
+
+  <form [formGroup]="editTrackingUrlForm" (keydown.enter)="$event.preventDefault()" class="form-horizontal"
+        (submit)="update()">
+    <div class="tracking-url-wrapper">
+      <div class="tracking-url-item-wrapper">
+        <div class="d-flex flex-column align-items-start gap10">
+          <div class="font-size-16 font-weight-700">{{ "Optional" | translate }}</div>
+          <div class="d-flex flex-wrap justify-content-start" formArrayName="optionalSubIds">
+            <div *ngFor="let item of optionalSubIdsFormArray.controls, index as i"
+                 class="flex-1-1-50 pdl10 ui-checkbox ui-checkbox-primary">
+              <label class="d-flex align-items-center" [formGroupName]="i">
+                <input formControlName="value" type="checkbox">
+                <span>{{ item.value.label | translate }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column align-items-start gap10">
+          <div class="font-size-16 font-weight-700">{{ "Customize" | translate }}</div>
+          <div class="w100 d-flex justify-content-between align-items-start gap10">
+            <div class="customize-item">
+              <input appOnlyAlphabetNumber
+                     formControlName="subIdName"
+                     class="form-control col-md-2 mr10"
+                     placeholder="Name"/>
+              <mat-error class="ml10" *ngIf="isDuplicateWhenAddNew">
+                {{ "Parameter already exists" | translate }}
+              </mat-error>
+              <mat-error class="ml10"
+                         *ngIf="editTrackingUrlForm.controls['subIdName'].hasError('onlyAlphabetNumber')">
+                {{ CHARACTER_ERROR_MESSAGE | translate }}
+              </mat-error>
+            </div>
+            <div class="customize-item">
+              <input appOnlyAlphabetNumber
+                     formControlName="subIdValue"
+                     class="form-control"
+                     placeholder="Value"/>
+              <mat-error class="ml10"
+                         *ngIf="editTrackingUrlForm.controls['subIdValue'].hasError('onlyAlphabetNumber')">
+                {{ CHARACTER_ERROR_MESSAGE | translate }}
+              </mat-error>
+            </div>
+            <div class="customize-item last circle-icon-button"
+                 [class.disabled]="subIdNameControl.invalid || subIdValueControl.invalid || !subIdNameControl.value || !subIdValueControl.value">
+                <span class="material-symbols-outlined tooltip-sm"
+                      [class.disabled]="subIdNameControl.invalid || subIdValueControl.invalid || !subIdNameControl.value || !subIdValueControl.value"
+                      [atTooltip]="'Add' | translate"
+                      (click)="addCustomSubId()">add</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tracking-url-item-wrapper position-relative d-flex flex-column align-items-start gap10">
+        <div class="font-size-16 font-weight-700">{{ affiliateLinkPreviewTitle | translate }}</div>
+        <div>
+          <pre class="affiliate-link-preview mb0"><code>{{ trackingUrl }}</code></pre>
+        </div>
+
+        <div class="w100 d-flex flex-column align-items-start gap10 fadeInRight"
+             *ngIf="this.customSubIdsFormArray?.length > 0 && (!isMobile || isSeeMoreCustomSubIds)">
+          <div class="font-size-16 font-weight-700">{{ "Customize" | translate }}</div>
+          <div class="w100" formArrayName="customSubIds" *ngFor="let subId of customSubIdsFormArray.controls, let i = index">
+            <div class="w100 d-flex justify-content-between align-items-start gap10" [formGroupName]="i">
+              <div class="customize-item">
+                <input appOnlyAlphabetNumber placeholder="name" class="form-control" formControlName="name"/>
+                <mat-error class="ml10"
+                           *ngIf="customSubIdsFormArray.controls[i].get('name').hasError('onlyAlphabetNumber')">{{ CHARACTER_ERROR_MESSAGE | translate }}
+                  <br></mat-error>
+                <mat-error class="ml10"
+                           *ngIf="customSubIdsFormArray.controls[i].get('name').hasError('duplicate')">{{ "Parameter already exists" | translate }}
+                  <br></mat-error>
+                <mat-error class="ml10"
+                           *ngIf="customSubIdsFormArray.controls[i].get('name').hasError('required')">{{ "Parameter name is required" | translate }}
+                  <br></mat-error>
+              </div>
+              <div class="customize-item">
+                <input appOnlyAlphabetNumber placeholder="value" class="form-control" formControlName="value"/>
+                <mat-error class="ml10"
+                           *ngIf="customSubIdsFormArray.controls[i].get('value').hasError('required')">{{ "Parameter value is required" | translate }}
+                </mat-error>
+                <mat-error class="ml10"
+                           *ngIf="customSubIdsFormArray.controls[i].get('value').hasError('onlyAlphabetNumber')">{{ CHARACTER_ERROR_MESSAGE | translate }}
+                </mat-error>
+              </div>
+              <ng-container *ngIf="isValueChange(i)">
+                <div class="customize-item last circle-icon-button fadeInRight" [class.disabled]="this.customSubIdsFormArray.controls[i].invalid">
+                  <span class="material-symbols-outlined tooltip-sm"
+                        [class.disabled]="this.customSubIdsFormArray.controls[i].invalid"
+                        [atTooltip]="'Save' | translate"
+                        (click)="updateCustomSubId(i)">check</span>
+                </div>
+                <div class="customize-item last circle-icon-button fadeInRight">
+                  <span class="material-symbols-outlined tooltip-sm"
+                        [atTooltip]="'Undo' | translate"
+                        (click)="resetCustomSubId(i)">undo</span>
+                </div>
+              </ng-container>
+              <div *ngIf="!isValueChange(i)" class="customize-item last circle-icon-button fadeInRight">
+                  <span class="material-symbols-outlined tooltip-sm"
+                        [atTooltip]="'Remove' | translate"
+                        (click)="removeCustomSubId(i)">delete</span>
+              </div>
+            </div>
+          </div>
+        </div>
+          <div class="control-wrapper" *ngIf="this.customSubIdsFormArray?.length > 0" (click)="onToggleSeeMoreCustomSubIds()">
+              <hr class="full-width-hr">
+          <div class="show-more-control d-flex justify-content-center text-primary align-items-center">
+              <div *ngIf="!isSeeMoreCustomSubIds">{{'Show More' | translate}}</div>
+              <div *ngIf="isSeeMoreCustomSubIds">{{'Show less' | translate}}</div>
+              <span class="material-symbols-outlined cursor-pointer"
+                    [ngClass]="{'arrow-up': isSeeMoreCustomSubIds, 'arrow-down': !isSeeMoreCustomSubIds}">expand_more</span>
+          </div>
+          </div>
+      </div>
+    </div>
+
+    <div *ngIf="isFailed" class="alert alert-danger mt20">
+      {{ "Failed to update Sub IDs." | translate }} {{ "Please try again." | translate }}
+    </div>
+    <div class="d-flex justify-content-end gap10 mt20">
+      <button type="button" class="btn btn-default" (click)="onCancel()">{{ "Cancel" | translate }}</button>
+      <button type="submit" class="btn btn-primary ml5"
+              [showLoading]="isUpdating"
+              spinnerSize="md"
+              [disabled]="isEditing() || editTrackingUrlForm.invalid || isUpdating">
+        {{ "Update" | translate }}
+      </button>
+    </div>
+  </form>
+</div>

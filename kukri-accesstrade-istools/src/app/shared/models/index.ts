@@ -14,3 +14,5 @@ export * from './campaign-budget';
 export * from './bonus';
 export * from './conversion';
 export * from './partner-site';
+export * from './bank-account';
+export * from './campaign-closure';

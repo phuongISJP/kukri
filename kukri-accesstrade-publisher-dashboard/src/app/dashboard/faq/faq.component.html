@@ -1,16 +1,8 @@
-<div class="page page-dashboard ng-scope">
+<div class="page page-dashboard ng-scope mt55">
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default panel-hovered panel-stacked mb20">
                 <div id="page-wrapper" class="gray-bg">
-    
-                    <!--Page Header-->
-                    <div class="wrapper border-bottom white-bg page-heading">
-                        <div class="col-md-12 p0">
-                            <h2>{{"FAQ" | translate}}</h2>
-                        </div>
-                        <div class="clearfix"></div>
-                    </div>
                     <div *ngIf="isFailed" class="alert alert-danger">
                       {{"Failed to show information." | translate}}
                     </div>
@@ -20,26 +12,20 @@
                                 <div class="ibox float-e-margins" id="faqPage">
                                     <div class="ibox-title"></div>
                                     <div class="ibox-content" id="accordion">
-                                        
-                                        <div class="panel panel-default" *ngFor="let faq of FAQ" >
-                                            <ng-container *ngIf="(faq | keyvalue)?.length">
-                                                <div class="panel-heading-accordion" data-toggle="collapse" [attr.data-target]="'#'+(faq.question)" >
-                                                    <h5 class="panel-title">
-                                                        <span class="no">{{"faqQuestionSymbol" | translate }}</span>
-                                                        <span class="faq-question">
-                                                            {{ faq.question | translate}}
-                                                        </span>
-                                                    </h5>
-                                                </div>
-                                                <div [attr.id]="faq.question" class="panel-collapse collapse" data-parent="#accordion">
-                                                    <div class="panel-body">
-                                                        <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> 
-                                                            <span *ngIf="faq.answerWithInnerHtml" [innerHtml]="faq.answerWithInnerHtml"></span>
-                                                            <span *ngIf="!faq.answerWithInnerHtml">{{ faq.answer | translate: {'param': faq.parameter} }}"</span>
+                                        <div class="panel panel-custom" *ngFor="let faq of FAQ" >
+                                            <app-collapsible-group *ngIf="(faq | keyvalue)?.length"
+                                                                   [title]="( 'faqQuestionSymbol' | translate ) + ' ' + ( faq.question | translate )">
+                                                <ng-container content>
+                                                    <div class="pd16 full-width">
+                                                        <div class="panel-body">
+                                                            <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span>
+                                                                <span *ngIf="faq.answerWithInnerHtml" [innerHtml]="faq.answerWithInnerHtml"></span>
+                                                                <span *ngIf="!faq.answerWithInnerHtml">{{ faq.answer | translate: {'param': faq.parameter} }}"</span>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            </ng-container>
+                                                </ng-container>
+                                            </app-collapsible-group>
                                         </div>
                                     </div>
                                 </div>

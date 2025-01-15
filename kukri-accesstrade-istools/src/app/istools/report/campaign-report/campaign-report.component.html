@@ -231,7 +231,7 @@
         </div>
         <div *ngIf="!isFailed && reportItems && reportItems.length == 0" class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
         <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show campaign report." | translate}} {{"Please try again." | translate}}</div>
-        <div *ngIf="reportItems && reportItems.length > 0" class="panel-body">
+        <div *ngIf="!isLoading && reportItems && reportItems.length > 0" class="panel-body">
             <div class="row">
                 <div class="col-md-2 col-sm-6">
                     <div class="panel panel-default mb20 mini-box panel-hovered">
@@ -306,27 +306,21 @@
                     </div>
                 </div>
             </div>
-            <div class="report-controller-container" *ngIf="tableOptions">
-                <div class="page-size-controller">
-                    <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-                        <li class="floating-sidebar dropdown">
-                            <button title="Change page size" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
-                                {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
-                            </button>
-                            <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
-                                <li>
-                                    <a *ngFor="let size of tablePageSizes" href="javascript:void(0);" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
+            <div class="report-controller-container" *ngIf="reportItems.length > 0">
                 <div class="download-btn-container">
                     <button class="btn" type="button" (click)="exportCampaignReportToCSV()">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div class="panel-body">
                 <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
+                <at-pagination
+                        [allItemsCount]="reportItems.length"
+                        [currentPage]="currentPage"
+                        [currentPageSize]="currentPageSize"
+                        [maxSize]="10"
+                        (onPageChange)="pageChanged($event)"
+                        (onPageSizeChange)="setTablePageSize($event)"
+                ></at-pagination>
             </div>
         </div>
     </div>

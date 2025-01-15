@@ -1,56 +1,52 @@
-import { Component, DoCheck } from '@angular/core';
+import { Component, DoCheck, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ViewportScroller } from "@angular/common";
+import { ViewportScroller } from '@angular/common';
 import {
+    CampaignListPayload,
     CampaignService,
+    campaignTabDescription,
+    campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService
-} from '../../../../../shared/services';
-import { campaignTabDescription, campaignTabName } from '../../../../../shared/constants';
-import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
+    SiteService,
+    campaignDetailsPath
+} from '../../../../../shared';
+import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
+import { Store } from "@ngrx/store";
+import { loadListAffiliatedCampaigns } from 'src/app/store/actions/campaigns.actions';
+import { AppState } from 'src/app/store/app.state';
 
 @Component( {
     selector: 'app-affiliated-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
     styleUrls: ['./../campaigns-listing.component.css']
 } )
-export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck {
+export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck, OnDestroy {
 
-    campaignType: string = "affiliatedCampaignCount";
+    campaignType = 'affiliatedCampaignCount';
+    readonly campaignDetailsPath: string = campaignDetailsPath;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
-                 protected creativeService : CreativeService,
+                 protected creativeService: CreativeService,
                  protected localStorageService: LocalStorageService,
-                 protected viewportScroller: ViewportScroller ) {
-        super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller );
+                 protected viewportScroller: ViewportScroller,
+                 protected store: Store<AppState>
+    ) {
+        super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller, store );
     }
 
-    loadCampaigns() {
-        this.isLoading = true;
+    ngOnDestroy() {
+        this.subscriptions.forEach( subscription => subscription.unsubscribe() );
+    }
+
+    loadCampaigns(isLoadingMore?: boolean) {
         this.hasMultipleCampaignGroup = false;
         this.selectedTabName = campaignTabName.affiliated;
         this.campaignTabDescription = campaignTabDescription.affiliated;
-        this.campaignService.listAffiliatedCampaigns( this.siteId, this.keyword,
-                this.selectedCampaignCategories, this.selectedCampaignTypes,
-                this.selectedCampaignApplications, this.selectedCountries,
-                this.startIndex, this.loadMoreCampaignCount )
-            .subscribe( campaigns => {
-                this.campaigns = this.campaigns.concat( campaigns );
-                this.campaigns = this.removeDuplicateData(this.campaigns);
-                this.isFailed = false;
-                this.isLoading = false;
-                this.isFetchingMoreCampaigns = false;
-                this.startIndex += campaigns.length;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-                this.isFetchingMoreCampaigns = false;
-            } );
+        this.store.dispatch( loadListAffiliatedCampaigns( new CampaignListPayload( this.conditions, isLoadingMore) ) );
     }
 
     ngDoCheck() {

@@ -1,0 +1,39 @@
+.tracking-url-wrapper {
+  padding: 16px;
+  border: 1px solid var(--grey-07);
+  border-radius: 10px;
+}
+
+.tracking-url-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tracking-url-content-item {
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.affiliate-link-preview-wrapper {
+  margin-top: 0;
+}
+
+.affiliate-link-preview {
+  border: 1px solid #E4F2FF;
+  background-color: #E4F2FF;
+  color: var(--grey-04);
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+
+@media screen and (max-width: 768px) {
+  .tracking-url-content {
+    flex-direction: column;
+  }
+
+  .affiliate-link-preview-wrapper {
+    margin-top: 16px;
+  }
+}

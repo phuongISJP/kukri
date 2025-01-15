@@ -1,9 +1,14 @@
-import { inject, TestBed } from "@angular/core/testing";
-import { SiteService } from "../../../../app/shared/services/account-settings/site.service";
-import { SmartLinkTagComponent } from "../../../../app/dashboard/sites/smart-link-tag/smart-link-tag.component";
-import { PublisherAccountService } from "../../../../app/shared/services/account-settings/publisher-account.service";
-import { Observable, of } from 'rxjs';
-import { SmartLinkTagKeyDetailsModel } from "../../../../app/shared/models/smart-link-tag/smart-link-tag.model";
+import { inject, TestBed } from '@angular/core/testing';
+import {
+    PagesService,
+    PublisherAccountService,
+    SiteService,
+    SmartLinkTagKeyDetailsModel
+} from '../../../../app';
+import {
+    SmartLinkTagComponent
+} from '../../../../app/dashboard/sites/smart-link-tag/smart-link-tag.component';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 
 class MockSiteService {
     getSmartLinkTagKey(): Observable<boolean> {
@@ -20,10 +25,15 @@ class MockPublisherAccountService {
     }
 }
 
+class MockPagesService {
+    pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
+}
+
 describe( 'Smart Link Tag Component Test: ', () => {
     let underTest: SmartLinkTagComponent;
-    let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
-    let mockSiteService: MockSiteService = new MockSiteService();
+    const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    const mockSiteService: MockSiteService = new MockSiteService();
+    const mockPagesService = new MockPagesService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -33,13 +43,17 @@ describe( 'Smart Link Tag Component Test: ', () => {
                     provide: PublisherAccountService,
                     useValue: mockPublisherAccountService
                 },
+                { provide: PagesService, useValue: mockPagesService }
             ]
         } );
     } );
-    beforeEach( inject( [SiteService, PublisherAccountService],
-        ( siteService: SiteService,
-          publisherAccountService: PublisherAccountService ) => {
-            underTest = new SmartLinkTagComponent( siteService, publisherAccountService );
+    beforeEach( inject( [SiteService, PublisherAccountService, PagesService],
+        (
+            siteService: SiteService,
+            publisherAccountService: PublisherAccountService,
+            pagesService: PagesService ) => {
+            underTest = new SmartLinkTagComponent( siteService, publisherAccountService, pagesService );
+            mockPagesService.pageTitle.next( 'Smart Link Tag' );
         } ) );
 
     it( 'Method ngOnInit SHOULD load all needed data WHEN current publisher has enabled smart link tag', () => {

@@ -36,6 +36,10 @@ import { CountryService } from "../../../../app/shared/services/common/country.s
 import {
     PendingForMerchantPaymentConfiguration
 } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import { 
+    MerchantPaymentApprovedEnableConfiguration
+} from 'src/app/shared/models/campaign-closure/merchant-payment-approved-ennable-configurations.model';
+
 
 class MockDateRangePickerService {
 };
@@ -129,6 +133,9 @@ class MockPublisherAgencyService {
 
 class MockCountryService {
     getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
+        return null;
+    }
+    getMerchantPaymentApprovedEnableConfiguration(): Observable<MerchantPaymentApprovedEnableConfiguration[]>{
         return null;
     }
 }
@@ -336,13 +343,15 @@ describe('CampaignReportComponent Test', () => {
       const expectedFrozenColumns = 2;
       const googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = googleChartsTable.options;
-
+      underTest.reportItemGroups = [reportItems];
       spyOn( mockGoogleChartsService, 'getTableOptions' ).and.returnValue( googleTableOptions );
+      spyOn( underTest, 'splitArrayIntoPages').and.stub();
 
       // when
       underTest.drawTable();
 
       // then
+      expect( underTest.splitArrayIntoPages ).toHaveBeenCalled();
       expect( underTest.tableOptions ).toBe( googleTableOptions );
       expect( underTest.tableOptions.options['frozenColumns'] ).toBe( expectedFrozenColumns );
       expect( underTest.currentPageSize ).toBe( googleChartsTable.options.pageSize );

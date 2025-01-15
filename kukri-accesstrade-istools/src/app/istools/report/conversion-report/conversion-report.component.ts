@@ -1,4 +1,4 @@
-import { Component} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
     apiParamValueSeparator,
     conversionStatus,
@@ -35,27 +35,25 @@ import {
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
-import { Observable } from 'rxjs';
 
 @Component( {
     selector: 'app-conversion-report',
     templateUrl: './conversion-report.component.html',
     styleUrls: [ './conversion-report.component.css' ]
 })
-export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions>{
+export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions> implements OnInit {
 
-    selectedConversionIndex: string = '';
-    currentPageSize: number = 10;
-    currentPage: number = 1;
+    selectedConversionIndex = '';
+    currentPageSize = 10;
+    currentPage = 1;
     currentPageData: ConversionReportItem[];
-    totalItems: number = 0;
-    firstText: string = 'First';
-    lastText: string = 'Last';
-    indexPrefix: string = 'indexPrefix';
+    totalItems = 0;
+    fromItem = 1;
+    toItem = 10;
     deviceTypeNames = deviceTypeNames;
     deviceTypes: Checkbox[] = [];
     email: string;
-    isShowDownloadExceedPopup: boolean = false;
+    isShowDownloadExceedPopup = false;
     downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
 
     constructor(
@@ -109,6 +107,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
 
     showReport(): void {
         this.isFailed = false;
+        this.isHide = true;
         this.prepareReportConditions();
         this.conditions.page = 1;
         this.setPage( 1 );
@@ -140,11 +139,10 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     pageChanged( event: any ): void {
-        if ( this.currentPage != event.currentPage ) {
-            this.conditions.page = event.currentPage;
+        if ( this.currentPage !== event ) {
+            this.conditions.page = event;
             this.conditions.limit = this.currentPageSize;
-            event.itemsPerPage = this.currentPageSize;
-            this.setPage(event.currentPage);
+            this.setPage(event);
             this.loadData( () => {} );
         }
     }
@@ -191,13 +189,17 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     addAllParametersNameToHeader( conversionReport: ConversionReportItem[] ): any[] {
         const exportHeaders = Object.assign( {}, fixedExportHeaders );
         const exportHeaderLabels = [].concat( fixedExportHeaderLabels );
-        conversionReport.forEach( r => r.parameters.forEach( p => {
-            const parameterName = p.name;
-            if ( !exportHeaders[parameterName] ) {
-                exportHeaderLabels.push( parameterName );
-                exportHeaders[parameterName] = parameterName;
+        conversionReport.forEach( r => {
+            if ( r.parameters ) {
+                r.parameters.forEach( p => {
+                    const parameterName = p.name;
+                    if ( !exportHeaders[parameterName] ) {
+                        exportHeaderLabels.push( parameterName );
+                        exportHeaders[parameterName] = parameterName;
+                    }
+                });
             }
-        }) );
+        });
         return [exportHeaders, exportHeaderLabels];
     }
 
@@ -278,6 +280,10 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
                 statuses.push(conversionStatus.pendingForMerchantPayment);
             }
         });
+        this.merchantPaymentApprovedEnableConfiguration.some( item => {
+            if ( item.countryCode == this.selectedCountryCode && item.isMerchantPaymentApprovedEnabled )
+                return true;
+        }) ? statuses.push( conversionStatus.merchantPaymentApproved ) : statuses;
         this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked(statuses);
     }
 }

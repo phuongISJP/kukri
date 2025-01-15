@@ -2,6 +2,7 @@ import { HttpErrorResponse, HttpEvent, HttpEventType } from '@angular/common/htt
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import {
+    AlertsService,
     CountryService,
     CreativeService,
     CustomCreative,
@@ -11,13 +12,13 @@ import {
     DownloadCreative,
     LocalizationService,
     LocalStorageService,
-    MomentService,
+    MomentService, PagesService,
     SiteService
 } from 'src/app/shared';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { CREATIVE_IDS_KEY, EMPTY_CELL } from '../../../shared/constants/custom-creative/custom-creative';
-import { Subscription } from "rxjs/Subscription";
-import { ActivatedRoute, Router } from "@angular/router";
+import { Subscription } from 'rxjs/Subscription';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component( {
     selector: 'app-custom-creative',
@@ -54,8 +55,11 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
         private momentService: MomentService,
         private countryService: CountryService,
         private router: Router,
-        private activatedRoute: ActivatedRoute
+        private activatedRoute: ActivatedRoute,
+        private pagesService: PagesService,
+        private alertService: AlertsService
     ) {
+        this.pagesService.pageTitle.next( 'Custom Creative Generator' );
     }
 
     ngOnInit() {
@@ -133,6 +137,7 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
                         this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
                         this.refreshCustomCreatives( this.campaignId );
                         this.isPending = false;
+                        this.alertService.showSuccess( this.localizationService.localize( 'Affiliate link is generated successfully!') );
                         break;
                 }
             },

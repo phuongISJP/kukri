@@ -1,0 +1,15 @@
+<div class="d-flex flex-column gap5 {{ customClass }}">
+  <div class="font-size-16 font-weight-500">{{ selectorName | translate }}</div>
+  <div [id]="elementId">
+    <mat-form-field class="w100" appearance="outline">
+      <input matInput
+             daterangepicker
+             name="dateRangePicker"
+             [options]="dateRangePicker.options"
+             [ngModel]="dateRangePicker.range"
+             (selected)="onDateRangeSelected($event)"
+             (blur)="refreshPickerRangeValue()"
+             readonly="readonly">
+    </mat-form-field>
+  </div>
+</div>

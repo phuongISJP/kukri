@@ -1,12 +1,9 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { FourthQuestionComponent,
-    CorporateAccount,
-    IndividualAccount,
-    PublisherAccountService,
-    SiteService,
-    Site } from '../../../../app';
+import { inject, TestBed } from '@angular/core/testing';
+import { FourthQuestionComponent, Site, SiteService } from '../../../../app';
 import { Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../../app/store/app.state';
 
 class MockPublisherAccountService {
     updateIndividual(formData: FormData): Observable<boolean> {
@@ -24,11 +21,18 @@ class MockRouter {
 
 class MockSiteService { }
 
+class MockStore {
+    select() {
+        return of( null );
+    }
+}
+
 describe( 'FourthQuestionComponent Test', () => {
     let underTest: FourthQuestionComponent;
     const mockPublisherAccountService = new MockPublisherAccountService();
     let mockRouter = new MockRouter();
     const mockSiteService = new MockSiteService();
+    const mockStore = new MockStore();
     const nextPage = '/dashboard/quick-questions/second-question';
 
     beforeEach(() => {
@@ -38,16 +42,16 @@ describe( 'FourthQuestionComponent Test', () => {
 
         TestBed.configureTestingModule( {
             providers: [
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: Router, useValue: mockRouter },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: Store, useValue: mockStore },
             ]
         } );
     } );
 
-    beforeEach( inject( [PublisherAccountService, Router, SiteService],
-        ( publisherAccountService: PublisherAccountService, router: Router, siteService: SiteService ) => {
-            underTest = new FourthQuestionComponent( publisherAccountService, router, siteService );
+    beforeEach( inject( [Router, SiteService, Store],
+        ( router: Router, siteService: SiteService, store: Store<AppState> ) => {
+            underTest = new FourthQuestionComponent( router, siteService, store );
         } ) );
 
     it( 'Method ngOnInit SHOULD call getSiteDetails WHEN called', () => {

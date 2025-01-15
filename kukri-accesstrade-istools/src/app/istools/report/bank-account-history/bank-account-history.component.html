@@ -1,0 +1,71 @@
+<div class="col-md-12">
+    <div class="panel background mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{ "Bank Account History" | translate }}</h4>
+        </div>
+        <div class="panel-body" *ngIf="hasPermission && !isLoading">
+            <hr>
+            <div class="d-flex justify-content-end align-items-center w100">
+                <label class="control-label">{{ "Period" | translate }}</label>
+                <div class="col-md-3 col-xs-12 ng-valid ng-dirty ng-valid-parse date-range-picker-content">
+                    <div class="form-control cursor-pointer" (click)="dateRangeInput.click()">
+                        <span class="date-range">{{ dateRangePicker.range }}</span>
+                    </div>
+                    <input daterangepicker
+                           #dateRangeInput
+                           name="dateRangePicker"
+                           class="form-control date-range-input"
+                           [options]="dateRangePicker.options"
+                           readonly="readonly"
+                           [ngModel]="dateRangePicker.range"
+                           (selected)="onDateRangeSelected($event)"/>
+                    <i class="fa fa-calendar"></i>
+                </div>
+            </div>
+            <div *ngIf="!isLoading && currentPageData.length == 0" class="panel-body">{{"No data is available for these criteria at the moment." | translate}}</div>
+            <div class="table-responsive w100" *ngIf="currentPageData.length > 0">
+                <table class="table table-hover table-single-line">
+                    <thead class="">
+                    <tr>
+                        <th class="text-left">{{ "Publisher ID" | translate }}</th>
+                        <th class="text-left">{{ "Action" | translate }}</th>
+                        <th class="text-left">{{ "Time" | translate }}</th>
+                        <th class="text-left">{{ "Details" | translate }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let item of currentPageData">
+                        <td class="text-left">{{ item.publisherId }}</td>
+                        <td class="text-left">
+                            <p class="badge operation-label {{item.operation | lowercase}}">
+                            {{ item.operation | titlecase }}
+                            </p>
+                        </td>
+                        <td class="text-left">{{ item.updatedOn }}</td>
+                        <td class="text-left">
+                            <a class="label-clickable cursor-pointer" (click)="getBankAccountHistoryDetails(item.publisherId)">
+                                Details
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <at-pagination *ngIf="currentPageData.length > 0"
+                    [allItemsCount]="totalItems"
+                    [currentPage]="currentPage"
+                    [currentPageSize]="pageSize"
+                    [maxSize]="10"
+                    (onPageChange)="pageChanged($event)"
+                    (onPageSizeChange)="setTablePageSize($event)"
+            ></at-pagination>
+        </div>
+        <div class="panel-body" *ngIf="!hasPermission && !isLoading">
+            <hr>
+            <div class="pd10 alert-danger">
+                 {{ "You do not have permission." | translate }}
+            </div>
+        </div>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

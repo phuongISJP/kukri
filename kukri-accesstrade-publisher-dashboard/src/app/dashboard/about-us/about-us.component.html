@@ -1,57 +1,56 @@
-<div class="page page-dashboard ng-scope">
+<div class="page page-dashboard ng-scope mt55">
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default panel-hovered panel-stacked mb20">
                 <div class="panel-body">
-                    <h3>{{"About Us" | translate}}</h3>
-                    <hr>
-                    <div *ngIf="isFailed" class="alert alert-danger">
-                        {{"Failed to show information." | translate}}
-                    </div>
                     <div class="form-group col-xs-12">
-                        <div class="form-group col-xs-12">
-                            <div class="col-xs-12 hidden-xs"><h3>
-                                <label>{{companyDetails.name}}</label></h3></div>
-                            <div class="col-xs-12">
-                                <div class=" col-xs-12 icon-text">
-                                    <i class="btn btn-info ion ion-android-globe btn-icon-circle icon"></i>
-                                    <a target="_blank" [href]="companyDetails.website">{{companyDetails.website}}</a>
+                        <div class="col-xs-12 title-label p0 padding">
+                            <label class="title-label">{{companyDetails.name}}</label>
+                        </div>
+                        <div class="contact-items" [ngClass]="{
+                        'grid-3-col': companyDetails.facebook || companyDetails.twitterLink,
+                        'grid-2-col': !companyDetails.facebook && !companyDetails.twitterLink || window.innerWidth < 1024
+                        }">
+                            <ng-container [ngTemplateOutlet]="contactItemTmpl"
+                                          [ngTemplateOutletContext]="{ icon: 'assets/images/icons/global.svg',
+                                                                               title: 'Website' | translate,
+                                                                               link: companyDetails.website}">
+                            </ng-container>
+                            <ng-container [ngTemplateOutlet]="contactItemTmpl"
+                                          [ngTemplateOutletContext]="{ icon: 'assets/images/icons/phone.svg',
+                                                                               title: 'Phone' | translate,
+                                                                               value: companyDetails.phone}">
+                            </ng-container>
+                            <ng-container [ngTemplateOutlet]="contactItemTmpl"
+                                          [ngTemplateOutletContext]="{ icon: 'assets/images/icons/mail.svg',
+                                                                               title: 'Support' | translate,
+                                                                               value: companyDetails.email}">
+                            </ng-container>
+                            <ng-container *ngIf="companyDetails.facebook"
+                                          [ngTemplateOutlet]="contactItemTmpl"
+                                          [ngTemplateOutletContext]="{ icon: 'assets/images/icons/facebook.svg',
+                                                                               title: 'Facebook' | translate,
+                                                                               link: companyDetails.facebook}">
+                            </ng-container>
+                            <div *ngIf="companyDetails.twitterLink"
+                                 class="contact-item">
+                                <div class="contact-icon">
+                                    <img src="assets/images/icons/x.svg"/>
+                                </div>
+                                <div class="d-flex flex-column p0 contact-info">
+                                    <label>{{ 'X (Twitter)' | translate }}</label>
+                                    <a target="_blank"
+                                       [href]="companyDetails.twitterLink">{{ companyDetails.twitterHandle }}</a>
                                 </div>
                             </div>
-                            <div class="col-xs-12">
-                                <div class=" col-xs-12 icon-text">
-                                    <i class="btn btn-primary ion ion-ios-telephone icon btn-icon-circle"></i>
-                                    <label>{{companyDetails.phone}}</label>
-                                </div>
-                            </div>
-                            <div class="col-xs-12">
-                                <div class="col-xs-12 icon-text">
-                                    <i class="btn btn-gplus ion ion-android-mail btn-icon-circle icon icon-font24"></i>
-                                    <label>{{companyDetails.email}}</label>
-                                </div>
-                            </div>
-                            <div class="col-xs-12" *ngIf="companyDetails.facebook">
-                                <div class="col-xs-12 icon-text">
-                                    <i class="btn btn-facebook ion ion-social-facebook btn-icon-circle icon icon-font24"></i>
-                                    <a target="_blank" [href]="companyDetails.facebook">{{companyDetails.facebook}}</a>
-                                </div>
-                            </div>
-                            <div class="col-xs-12" *ngIf="companyDetails.twitterLink">
-                                <div class="col-xs-12 icon-text">
-                                    <i class="btn btn-twitter ion ion-social-twitter btn-icon-circle icon icon-font24"></i>
-                                    <a target="_blank" [href]="companyDetails.twitterLink">{{companyDetails.twitterHandle}}</a>
-                                </div>
-                            </div>
-                            <div class="col-xs-12">
-                                <div class="col-xs-12 icon-text">
-                                    <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
-                                    <label class="width300">{{firstAddress?.address}}</label>
-                                </div>
-                            </div>
-                            <div class="col-xs-12">&nbsp;</div>
-                            <div class="col-xs-12 google-maps" *ngIf="firstAddress && firstAddress.mapSource">
-                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(firstAddress.mapSource)" width="100%" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
-                            </div>
+                            <ng-container [ngTemplateOutlet]="contactItemTmpl"
+                                          [ngTemplateOutletContext]="{ icon: 'assets/images/icons/location.svg',
+                                                                               title: 'Address' | translate,
+                                                                               value: firstAddress?.address}">
+                            </ng-container>
+                        </div>
+                        <div class="col-xs-12 google-maps" *ngIf="firstAddress && firstAddress.mapSource">
+                            <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(firstAddress.mapSource)" width="100%" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
                         </div>
                         <div class="form-group col-sm-12">
                             <div *ngIf="secondAddress && secondAddress.address && secondAddress.mapSource">
@@ -73,4 +72,16 @@
         </div>
     </div>
 </div>
+<ng-template #contactItemTmpl let-icon="icon" let-title="title" let-value="value" let-link="link">
+    <div class="contact-item">
+        <div class="contact-icon">
+            <img src="{{icon}}"/>
+        </div>
+        <div class="contact-info">
+            <label>{{title}}</label>
+            <a *ngIf="link" class="word-break-all" target="_blank" [href]="link">{{link}}</a>
+            <span *ngIf="value" class="text-wrap">{{value}}</span>
+        </div>
+    </div>
+</ng-template>
 <loader [isLoaderVisible]="isLoading"></loader>

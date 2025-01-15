@@ -1,15 +1,20 @@
 import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {
+    AccountChecking,
     AccountTabPath,
     BankAccount,
-    BankAccountService,
-    DEFAULT_IMAGE,
-    ImageFileModel,
+    BankAccountService, idCardIcon,
+    localStorageName, NONE_VALUE,
     otherBank
 } from '../../../../shared';
 import {env} from '../../../../../environments/environment';
 import {OtpGuard} from '../../../../shared/guards/otp.guard';
+import {AppState} from '../../../../store/app.state';
+import {Store} from '@ngrx/store';
+import {selectAccountSettingChecking} from '../../../../store/selectors/account.selectors';
+import {UpdateBankAccountComponent} from "../update-bank-account/update-bank-account.component";
+import {MatDialog} from "@angular/material/dialog";
 
 @Component({
     templateUrl: 'show-bank-account.component.html',
@@ -17,6 +22,15 @@ import {OtpGuard} from '../../../../shared/guards/otp.guard';
 })
 
 export class ShowBankAccountComponent implements OnInit {
+
+    constructor(
+        public router: Router,
+        private bankAccountService: BankAccountService,
+        private otpGuard: OtpGuard,
+        private store: Store<AppState>,
+        private dialog: MatDialog
+    ) {
+    }
     bankAccount = new BankAccount;
     isLoading: boolean = false;
     isFailed: boolean = false;
@@ -24,19 +38,23 @@ export class ShowBankAccountComponent implements OnInit {
     currency: string = "";
     env = env;
     accountTabPath = AccountTabPath;
-    bankPassbookImage = new ImageFileModel;
-    defaultBankPassbookImage = DEFAULT_IMAGE;
+    percent = 0;
+    availablePayment = 0;
+    countryCode: string;
+    minimumInternalPayment: number;
+    minimumInternationalPayment: number;
+    isMobile: boolean = false;
+    protected readonly window = window;
     readonly ACCOUNT_NUMBER_LABEL = this.env.isBankPassbookEnabled ? 'Account Number' : 'Account number (or IBAN)';
-
-    constructor(
-        public router: Router,
-        private bankAccountService: BankAccountService,
-        private otpGuard: OtpGuard
-    ) {
-    }
+    protected readonly NONE_VALUE = NONE_VALUE;
+    protected readonly idCardIcon = idCardIcon;
 
     ngOnInit() {
         this.getBankAccountInfo();
+        this.isMobile = this.window.innerWidth < 768;
+        this.bankAccountService.bankAccount$.subscribe(bankAccount => {
+            this.bankAccount = bankAccount;
+        });
     }
 
     getBankAccountInfo() {
@@ -51,9 +69,11 @@ export class ShowBankAccountComponent implements OnInit {
                 this.handleErrors();
             }
         });
-        this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
-            if (isRequired) this.router.navigate([this.accountTabPath.bankAccountEdit]);
-        });
+        this.store.select( selectAccountSettingChecking ).subscribe( ( response: AccountChecking ) => {
+            const otpToken = localStorage.getItem(localStorageName.otpToken);
+            if (!response.isBankAccountValid && otpToken && otpToken.length)
+                this.openPopupEditBankAccount();
+        } );
     }
 
     setData(bankAccount: BankAccount) {
@@ -65,9 +85,18 @@ export class ShowBankAccountComponent implements OnInit {
         this.isOtherBank = this.bankAccount.bankId == otherBank.value;
     }
 
-    edit() {
-        this.router.navigate([this.accountTabPath.bankAccountEdit]);
+    openPopupEditBankAccount() {
+        const config = {
+            width:  '720px',
+            disableClose: true,
+            panelClass: 'flexible-screen-dialog'
+        };
+        const dialogRef = this.dialog.open(UpdateBankAccountComponent, config);
+        dialogRef.afterClosed().subscribe(result => {
+            this.bankAccountService.reloadBankAccountAfterUpdate();
+        });
     }
+
     handleErrors() {
         this.isFailed = true;
         this.isLoading = false;
@@ -75,5 +104,4 @@ export class ShowBankAccountComponent implements OnInit {
         this.otpGuard.canActivate();
         this.router.navigate([this.accountTabPath.otpVerification]);
     }
-
 }

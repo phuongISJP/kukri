@@ -36,13 +36,6 @@ import {
     SiteService
 } from '../../../shared';
 import {DateBasedReportComponent} from '../date-based-report.component';
-import {
-    debounceTime,
-    distinctUntilChanged,
-    filter,
-    switchMap,
-    tap
-} from 'rxjs/operators';
 
 @Component({
     selector: 'at-bonus-report',
@@ -50,18 +43,18 @@ import {
     styleUrls: ['./bonus-report.component.scss']
 })
 export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> implements OnInit {
-    isFixedBonus: boolean = false;
-    isConversionBonus: boolean = false;
-    isAllBonusType: boolean = true;
-    isFailed: boolean = false;
-    showFilterStatus: boolean = false;
-    currentPage: number = 1;
-    currentPageSize: number = 10;
+    isFixedBonus = false;
+    isConversionBonus = false;
+    isAllBonusType = true;
+    isFailed = false;
+    showFilterStatus = false;
+    currentPage = 1;
+    currentPageSize = 10;
     totalItems: number;
     fixedBonusItems: BonusReportItem[] = [];
     conversionBonusItems: BonusReportItem[] = [];
     zoneId: string;
-    isLoading: boolean = false;
+    isLoading = false;
 
     bonusStatuses: any[] = [
         {name: conversionStatusNames.PENDING, value: conversionStatus.pending, checked: true},
@@ -103,8 +96,8 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     conversionBonusTotalCount: number;
     fixedBonusConditions: BonusReportConditions;
     conversionBonusConditions: BonusReportConditions;
-    hasPermission: boolean = false;
-    readonly noPermissionMessage: string = "You do not have permission.";
+    hasPermission = false;
+    readonly noPermissionMessage: string = 'You do not have permission.';
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -227,7 +220,8 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
 
     getFixedBonusReport(conditions: BonusReportConditions): void {
         this.zoneId = this.findZoneId();
-        this.reportService.getBonusReport(conditions, this.zoneId).subscribe((response: BonusReportResponse) => {
+        this.setConditionsForBonusType(conditions);
+        this.reportService.getBonusReport(this.fixedBonusConditions, this.zoneId).subscribe((response: BonusReportResponse) => {
                 this.fixedBonusItems = response.reports;
                 this.fixedBonusTotalCount = response.totalCount;
                 this.isLoading = false;
@@ -239,7 +233,8 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     getConversionBonusReport(conditions: BonusReportConditions): void {
-        this.reportService.getBonusReport(conditions, this.findZoneId()).subscribe((response: BonusReportResponse) => {
+        this.setConditionsForBonusType(conditions);
+        this.reportService.getBonusReport(this.conversionBonusConditions, this.findZoneId()).subscribe((response: BonusReportResponse) => {
                 this.conversionBonusItems = response.reports;
                 this.conversionBonusTotalCount = response.totalCount;
                 this.isLoading = false;
@@ -251,8 +246,8 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     initConditions(): void {
-        let fromDate: string = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
-        let toDate: string = this.momentService.getDateToday();
+        const fromDate: string = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
+        const toDate: string = this.momentService.getDateToday();
         this.conditions = new BonusReportConditions(fromDate, toDate);
     }
 
