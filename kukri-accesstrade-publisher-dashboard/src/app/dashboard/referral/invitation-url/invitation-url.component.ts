@@ -8,7 +8,8 @@ import {
     PagesService,
     ReferralService,
     SelectedCampaign,
-    SiteService
+    SiteService,
+    FindCampaignDetailsRequest
 } from '../../../shared';
 import { Subscription } from 'rxjs/Subscription';
 
