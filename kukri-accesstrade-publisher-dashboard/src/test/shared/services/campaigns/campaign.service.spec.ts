@@ -3,7 +3,7 @@ import {
     ApiService,
     BrandBidding,
     Campaign,
-    CampaignService,
+    CampaignService, CategoryReward,
     FindCampaignListRequest,
     ItemGroup,
     MomentService,
@@ -433,12 +433,8 @@ describe( 'CampaignService Test', () => {
         );
 
         campaign.defaultRewards = [
-            new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
-                '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                true, null, null ),
-            new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
-                '2024-05-01 00:00:00', '2024-05-31 23:59:59',
-                false, true, null, null )
+            new Reward( 'rw1', rewardType.cpaSales, 100, 1000, 1, 'type', null, null, false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+            new Reward( 'rw2', rewardType.cpaSales, 200, 2000, 2, 'type', null, null, false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false )
         ];
         campaign.categoryRewards = [];
         const expected = campaign.defaultRewards;
@@ -459,18 +455,10 @@ describe( 'CampaignService Test', () => {
         campaign.defaultRewards = [];
         campaign.categoryRewards = [
             {
-                maxReward: new Reward(
-                    'rw1', rewardType.cpaSales, 'type', 1, null,
-                    '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                    true, null, null
-                ),
+                maxReward: new Reward( 'rw1', rewardType.cpaSales, 100, 1000, 1, 'type', null, null, false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
                 allCategoryRewards: [
-                    new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
-                        '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                        true, null, null ),
-                    new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
-                        '2024-05-01 00:00:00', '2024-05-31 23:59:59',
-                        false, true, null, null )
+                    new CategoryReward( 'rw1', 'type', 'name', 1, null, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+                    new CategoryReward( 'rw2', 'type', 'name', 2, null, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false )
                 ]
             }
         ];
@@ -492,29 +480,31 @@ describe( 'CampaignService Test', () => {
         campaign.categoryRewards = [
             {
                 maxReward: new Reward(
-                    'rw1', rewardType.cpaSales, 'type', 1, null,
-                    '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                    true, null, null
-                ),
+                    'rw1', rewardType.cpaSales, 1,100, 1,null, null,
+                    '2024-05-01 00:00:00', false, '2024-05-01 23:59:59','2024-05-31 23:59:59',
+                    true ),
                 allCategoryRewards: [
-                    new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
-                        '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                        true, null, null ),
-                    new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
-                        '2024-05-01 00:00:00', '2024-05-31 23:59:59',
-                        false, true, null, null )
+                    new Reward( 'rw1', rewardType.cpaSales, 1,100, 1,null, null,
+                        '2024-05-01 00:00:00', false, '2024-05-01 23:59:59','2024-05-31 23:59:59',
+                        true ),
+                    new Reward( 'rw2', rewardType.cpaSales, 1,100, 1,null, null,
+                        '2024-05-01 00:00:00', false, '2024-05-01 23:59:59','2024-05-31 23:59:59',
+                        true )
                 ]
             }
         ];
         campaign.defaultRewards = [
-            new Reward( 'rw1', rewardType.cpaSales, 'type', 1, null,
-                '2024-05-01 00:00:00', '2024-05-31 23:59:59', false,
-                true, null, null ),
-            new Reward( 'rw2', rewardType.cpaSales, 'type', 2, null,
-                '2024-05-01 00:00:00', '2024-05-31 23:59:59',
-                false, true, null, null )
+            new Reward( 'rw1', rewardType.cpaSales, 1,100, 1,null, null,
+                '2024-05-01 00:00:00', false, '2024-05-01 23:59:59','2024-05-31 23:59:59',
+                true ),
+            new Reward( 'rw2', rewardType.cpaSales, 1,100, 1,null, null,
+                '2024-05-01 00:00:00', false, '2024-05-01 23:59:59','2024-05-31 23:59:59',
+                true )
         ];
-        const expected = campaign.defaultRewards.concat( campaign.categoryRewards[0].allCategoryRewards );
+        const expected = [
+            ...campaign.defaultRewards,
+            ...campaign.categoryRewards[0].allCategoryRewards
+        ]
 
         // when
         const actual = underTest.detectUpsizedRewards( campaign );

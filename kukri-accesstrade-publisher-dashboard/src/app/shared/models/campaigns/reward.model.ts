@@ -1,45 +1,29 @@
-import { UpsizedReward } from './upsized-reward.model';
+export class Reward {
+    id: string;
+    name: string;
+    reward: number;
+    maxPublisherReward: number;
+    rewardByPublisherCurrency: number;
+    type: string;
+    customerType: string;
+    customerTypeName: string;
+    isAllSameRewardAmount: boolean;
+    targetTimeFrom: string;
+    targetTimeTo: string;
+    isExpired: boolean
 
-export class Reward  extends UpsizedReward {
-    public id: string;
-    public name: string;
-    public reward: number;
-    public maxPublisherReward?: string;
-    public rewardByPublisherCurrency?: number;
-    public type: string;
-    public customerType: string;
-    public customerTypeName: string;
-    public isAllSameRewardAmount: boolean;
-    public targetTimeFrom: string;
-    public targetTimeTo: string;
-    public isExpired: boolean;
-
-    constructor(
-        id: string,
-        type: string,
-        name: string,
-        reward: number,
-        customerType: string,
-        targetTimeFrom: string,
-        targetTimeTo: string,
-        isExpired: boolean,
-        isAllSameRewardAmount: boolean,
-        rewardByPublisherCurrency: number,
-        customerTypeName: string,
-        maxPublisherReward: string
-    ) {
-        super(type, name, reward, customerType, targetTimeFrom, targetTimeTo, isExpired);
+    constructor( id: string, name: string, reward: number, maxPublisherReward: number, rewardByPublisherCurrency: number, type: string, customerType: string, customerTypeName: string, isAllSameRewardAmount: boolean, targetTimeFrom: string, targetTimeTo: string, isExpired: boolean ) {
         this.id = id;
         this.name = name;
         this.reward = reward;
+        this.maxPublisherReward = maxPublisherReward;
+        this.rewardByPublisherCurrency = rewardByPublisherCurrency;
         this.type = type;
         this.customerType = customerType;
+        this.customerTypeName = customerTypeName;
+        this.isAllSameRewardAmount = isAllSameRewardAmount;
         this.targetTimeFrom = targetTimeFrom;
         this.targetTimeTo = targetTimeTo;
         this.isExpired = isExpired;
-        this.isAllSameRewardAmount = isAllSameRewardAmount;
-        this.rewardByPublisherCurrency = rewardByPublisherCurrency;
-        this.customerTypeName = customerTypeName;
-        this.maxPublisherReward = maxPublisherReward;
     }
 }

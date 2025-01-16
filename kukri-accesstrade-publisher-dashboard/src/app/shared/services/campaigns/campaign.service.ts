@@ -6,17 +6,14 @@ import {
     BrandBidding,
     Campaign,
     CampaignCount,
-    FindCampaignDetailsRequest,
     CountCampaignSummariesRequest,
+    FindCampaignDetailsRequest,
     FindCampaignListRequest,
     ItemGroup,
     PopupConfiguration,
     TrackingDetails
 } from '../../models';
 import { apiParamSeparator, defaultPopupOptions } from '../../constants';
-import { apiParamSeparator } from '../../constants';
-import { PopupConfiguration } from '../../models';
-import { defaultPopupOptions } from '../../constants';
 
 @Injectable()
 export class CampaignService {

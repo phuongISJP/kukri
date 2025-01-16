@@ -1,4 +1,4 @@
-import { Injectable, Pipe, PipeTransform } from '@angular/core';
+import { Pipe, PipeTransform, Injectable } from '@angular/core';
 import { Reward } from '../../models';
 import { rewardType } from '../../constants';
 import * as moment from 'moment';
@@ -17,17 +17,19 @@ export class CategoryRewardsPipe implements PipeTransform {
         }
         const sortedRewards = rewards.map( ( reward: Reward ) => {
             const name = reward.name ? reward.name : 'empty';
-            return new Reward( reward.id,
-                reward.type, name,
+            return new Reward(
+                reward.id,
+                name,
                 reward.reward,
+                reward.maxPublisherReward,
+                reward.rewardByPublisherCurrency,
+                reward.type,
                 reward.customerType,
+                reward.customerTypeName,
+                reward.isAllSameRewardAmount,
                 reward.targetTimeFrom,
                 reward.targetTimeTo,
-                reward.isExpired,
-                reward.isAllSameRewardAmount,
-                reward.rewardByPublisherCurrency,
-                reward.customerTypeName,
-                reward.maxPublisherReward );
+                reward.isExpired );
         } ).sort( ( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
         return sortedRewards.map( ( reward: Reward ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
@@ -35,7 +37,7 @@ export class CategoryRewardsPipe implements PipeTransform {
             const name = reward.name;
             if ( reward.type === rewardType.cpaSales ) {
                 let maxPublisherReward: string;
-                if ( Number( reward.maxPublisherReward ) > 0 ) {
+                if ( reward.maxPublisherReward > 0 ) {
                     maxPublisherReward = thousandsSeparatorPipe.transform( reward.maxPublisherReward );
                     return `${name}: ${rewardAmount}% (${maxRewardLabel}: ${maxPublisherReward} ${merchantCountryCurrencyCode})`;
                 }
@@ -49,4 +51,5 @@ export class CategoryRewardsPipe implements PipeTransform {
             return `${name} (${rewardAmount} ${merchantCountryCurrencyCode})`;
         } ).map( item => `<li>${item}</li>` ).join( '' );
     }
+
 }

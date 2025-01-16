@@ -12,7 +12,7 @@ import {
     DateRange,
     DateRangePickerService,
     DeviceService,
-    FindCampaignDetailsRequest,
+    FindCampaignDetailsRequest, FindCampaignListRequest,
     Item,
     PublisherAccountService,
     rewardType,
@@ -87,11 +87,12 @@ export class UpsizedRewardListComponent implements OnInit, AfterViewInit, OnDest
 
     loadAllData() {
         this.isLoading = true;
+        const findCampaignRequest = new FindCampaignListRequest( this.siteId, null, null, null, null, null, 1, 10 );
         forkJoin( [this.publisherAccountService.getCurrency(),
             this.campaignService.getCampaignDetails( this.conditions ),
-            this.campaignService.listUnaffiliatedCampaigns( this.siteId, null, null, null, null, null, 1, 10 ),
-            this.campaignService.listAffiliatedCampaigns( this.siteId, null, null, null, null, null, 1, 10 ),
-            this.campaignService.listAppliedCampaigns( this.siteId, null, null, null, null, null, 1, 10 ),
+            this.campaignService.listUnaffiliatedCampaigns( findCampaignRequest ),
+            this.campaignService.listAffiliatedCampaigns( findCampaignRequest ),
+            this.campaignService.listAppliedCampaigns( findCampaignRequest ),
         ] ).subscribe( {
             next: ( [currencyCode, campaignDetails, listUnaffiliatedCampaigns, listAffiliatedCampaigns, listAppliedCampaigns] ) => {
                 this.currencyCode = currencyCode;

@@ -15,10 +15,9 @@ import { SimilarCategoryCampaignsModule } from './similar-category-campaigns/sim
 import { CreativeDetailsComponent } from './creative-details';
 import { CreativeDetailsModule } from './creative-details/creative-details.module';
 import { NgxLoadingModule } from 'ngx-loading';
-import { CampaignTabsModule } from './campaign-tabs';
 import { UpsizedRewardListModule } from './upsized-reward-list/upsized-reward-list.module';
-import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
-import { DirectivesModule } from '../../../../shared/modules/directives.module';
+import { CampaignTabsModule } from './campaign-tabs';
+import { DirectivesModule } from '../../../../shared/modules';
 
 @NgModule({
     declarations: [CampaignsDetailsComponent],

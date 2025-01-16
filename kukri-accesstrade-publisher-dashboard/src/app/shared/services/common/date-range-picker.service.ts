@@ -22,6 +22,21 @@ export class DateRangePickerService {
     /**
      * Quick range items for date range picker. Can add more items if needed.
      */
+    reportRanges = {
+        [dateRangeLabels.LAST_12_MONTHS]: [
+            this.momentService.getMomentStartDateOfLatestMonths( 12 ),
+            this.momentService.getMomentEndDateOfLatestMonths( 1 )
+        ],
+        [dateRangeLabels.THIS_YEAR]: [
+            this.momentService.getMomentStartDateOfThisYear(),
+            this.momentService.getMomentEndDateOfThisYear()
+        ],
+        [dateRangeLabels.LAST_YEAR]: [
+            this.momentService.getMomentStartDateOfLatestYears( 1 ),
+            this.momentService.getMomentEndDateOfLatestYears( 1 )
+        ]
+    }
+
     quickRangeItems = {
         [dateRangeLabels.TODAY]: new DateRange(
             this.momentService.getStartDateTimeOfGivenDate( this.momentService.getMoment() ),
@@ -53,18 +68,6 @@ export class DateRangePickerService {
         [dateRangeLabels.NEXT_6_MONTHS]: new DateRange(
             this.momentService.getMomentStartDateOfThisMonth(),
             this.momentService.getMomentEndDateOfNextMonths( 5 ) ),
-        [dateRangeLabels.LAST_12_MONTHS]: [
-            this.momentService.getMomentStartDateOfLatestMonths( 12 ),
-            this.momentService.getMomentEndDateOfLatestMonths( 1 )
-        ],
-        [dateRangeLabels.THIS_YEAR]: [
-            this.momentService.getMomentStartDateOfThisYear(),
-            this.momentService.getMomentEndDateOfThisYear()
-        ],
-        [dateRangeLabels.LAST_YEAR]: [
-            this.momentService.getMomentStartDateOfLatestYears( 1 ),
-            this.momentService.getMomentEndDateOfLatestYears( 1 )
-        ]
     };
 
     /**

@@ -16,15 +16,23 @@ export class RewardsPipe implements PipeTransform {
             return '';
         }
         const sortedRewards = rewards.map( ( reward: Reward ) => {
-            let name = reward.name ? reward.name : 'empty';
+            let name = reward.name ? reward.name: 'empty';
             if ( reward.customerTypeName ) {
                 name = `${reward.customerTypeName} - ${reward.name}`;
             }
-            return new Reward( reward.id, reward.type, name, reward.maxPublisherReward,
-                reward.reward, reward.customerType, reward.targetTimeFrom,
-                reward.targetTimeTo, reward.isExpired,
-                reward.isAllSameRewardAmount, reward.rewardByPublisherCurrency,
-                reward.customerTypeName );
+            return new Reward(
+                reward.id,
+                name,
+                reward.reward,
+                reward.maxPublisherReward,
+                reward.rewardByPublisherCurrency,
+                reward.type,
+                reward.customerType,
+                reward.customerTypeName,
+                reward.isAllSameRewardAmount,
+                reward.targetTimeFrom,
+                reward.targetTimeTo,
+                reward.isExpired );
         } ).sort( ( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
         return sortedRewards.map( ( reward: Reward ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
@@ -41,9 +49,9 @@ export class RewardsPipe implements PipeTransform {
                 let maxPublisherReward: string;
                 if ( reward.maxPublisherReward > 0 ) {
                     maxPublisherReward = thousandsSeparatorPipe.transform( reward.maxPublisherReward );
-                    return `${name} : ${below}${rewardAmount}% (${maxRewardLabel}: ${maxPublisherReward} ${merchantCountryCurrencyCode})`;
+                    return `${name}: ${below}${rewardAmount}% (${maxRewardLabel}: ${maxPublisherReward} ${merchantCountryCurrencyCode})`;
                 }
-                return `${name} : ${below}${rewardAmount}%`;
+                return `${name}: ${below}${rewardAmount}%`;
             }
             if ( reward.rewardByPublisherCurrency != null ) {
                 const now = moment().format( 'MMM YYYY' );

@@ -212,7 +212,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
         }
         if ( reward.type === rewardType.cpaSales ) {
             let maxPublisherReward: string;
-            if ( reward.maxPublisherReward > 0 ) {
+            if ( Number(reward.maxPublisherReward ) > 0 ) {
                 maxPublisherReward = thousandsSeparatorPipe.transform( reward.maxPublisherReward );
                 return `${name} : ${below}${rewardAmount}% (${maxRewardLabel}: ${maxPublisherReward} ${merchantCountryCurrencyCode})`;
             }

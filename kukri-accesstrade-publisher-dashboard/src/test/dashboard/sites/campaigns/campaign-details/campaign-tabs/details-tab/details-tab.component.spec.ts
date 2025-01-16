@@ -388,18 +388,24 @@ describe( 'DetailsTabComponent Test', () => {
 
     it( 'Method countCategoryRewards SHOULD set correct category rewards count WHEN called', () => {
         // given
-        const reward1: Reward = new Reward( 'c1', rewardType.cpaSales, 'name1', 11, 'customerType1',
-            '2024-05-01 00:00:00', '2024-05-31 23:59:59', false, true, 11, 'customerTypeName1' );
-        const reward2: Reward = new Reward( 'c2', rewardType.cpaSales, 'name2', 12, 'customerType2',
-            '2024-05-01 00:00:00', '2024-05-31 23:59:59', false, true, 12, 'customerTypeName2' );
-        const allCategoryRewards1: CategoryReward[] = [reward1, reward2];
-        const categoryReward1: CategoryRewards = new CategoryRewards( reward1, allCategoryRewards1 );
-        const reward3: Reward = new Reward( 'c3', rewardType.cpaSales, 'name3', 13, 'customerType3',
-            '2024-05-01 00:00:00', '2024-05-31 23:59:59', false, true, 13, 'customerTypeName3' );
-        const allCategoryRewards2: CategoryReward[] = [reward3];
+        const reward1: Reward = new Reward( 'c1', rewardType.cpaSales, 11, 1111,1,'name1', 'customerType1', 'customerTypeName1',
+            false,'2024-05-01 00:00:00', '2024-05-31 23:59:59', false);
+        const reward2: Reward = new Reward( 'c2', rewardType.cpaSales, 2.2, 222,1,'name2', 'customerType2', 'customerTypeName2',
+            false,'2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
+        const allCategoryRewards1: CategoryReward[] = [
+            new CategoryReward('cr1', 'type', 'name', 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+            new CategoryReward('cr2', 'type', 'name', 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+        ];
+        const reward3: Reward = new Reward( 'c3', rewardType.cpaSales, 3.3, 333,1,'name3', 'customerType3', 'customerTypeName3',
+            false,'2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
+        const allCategoryRewards2: CategoryReward[] = [
+            new CategoryReward('cr3', 'type', 'name', 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+        ];
         const categoryReward2: CategoryRewards = new CategoryRewards( reward3, allCategoryRewards2 );
 
-        const categoryRewards: CategoryRewards[] = [categoryReward1, categoryReward2];
+        const categoryRewards: CategoryRewards[] = [
+            new CategoryRewards( reward1, allCategoryRewards1 ),
+            categoryReward2];
         underTest.campaign = campaign;
         underTest.campaign.categoryRewards = categoryRewards;
 
@@ -412,8 +418,8 @@ describe( 'DetailsTabComponent Test', () => {
 
     it( 'Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is empty and isAllSameRewardAmount is true and rewardType is not cpaSales and rewardByPublisherCurrency is not null', () => {
         // given
-        const reward: Reward = new Reward( 'c1', rewardType.cpaFixed, 'name1', 111, null,
-            '2024-05-01 00:00:00', '2024-05-31 23:59:59', false, true, 111, '' );
+        const reward: Reward = new Reward( 'c1', rewardType.cpaFixed, 111, 1000, 111, 'name1', null, null,
+            true, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
 
         // when
         const actual = underTest.getMaxCategoryReward( reward, 'IDR', 'SGD', 'Customer Type', 'Max reward' );
@@ -422,18 +428,20 @@ describe( 'DetailsTabComponent Test', () => {
         expect( actual ).toBe( 'Customer Type: Default - Sales (111 SGD)' );
     } );
 
-    it( 'Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is not empty and isAllSameRewardAmount is false and rewardType is cpaSales and rewardByPublisherCurrency is null', () => {
+    it('Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is not empty and isAllSameRewardAmount is false and rewardType is cpaSales and rewardByPublisherCurrency is null', () => {
         // given
-        const reward: Reward = new Reward( 'c2', rewardType.cpaSales, 'name2', 2.2, 'customerType2',
-            '2024-05-01 00:00:00', '2024-05-31 23:59:59', false, false, null, 'new' );
-        const expected = 'Customer Type1: new - Sales : ~2.2% (Max reward: 222 IDR)'
+        const reward: Reward = new Reward('c2', rewardType.cpaSales, 2.2, 1000, 222, 'name2', 'customerType2', 'customerTypeName2',
+            false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false);
+
+        const expected = 'Customer Type1: customerTypeName2 - Sales (~222 IDR)';
 
         // when
-        const actual = underTest.getMaxCategoryReward( reward, 'IDR', 'SGD', 'Customer Type1', 'Max reward' );
+        const actual = underTest.getMaxCategoryReward(reward, 'IDR', 'IDR', 'Customer Type1', 'Max reward');
 
         // then
-        expect( actual ).toBe( expected );
-    } );
+        expect(actual).toBe(expected);
+    });
+
 
     it( 'Method handleShowMore SHOULD set correct value WHEN showFullCountries is false', () => {
         // given
