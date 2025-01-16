@@ -211,7 +211,8 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
             width: '920px',
             panelClass: 'flexible-screen-dialog',
             data: null,
-            disableClose: true
+            disableClose: true,
+            maxHeight: '95vh',
         } );
         dialogRef.afterClosed().subscribe( ( result ) => {
             if ( result ) {

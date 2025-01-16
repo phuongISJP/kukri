@@ -539,7 +539,8 @@ describe( 'BonusSettingComponent Test', () => {
             width: '920px',
             panelClass: 'flexible-screen-dialog',
             data: null,
-            disableClose: true
+            disableClose: true,
+            maxHeight: '95vh'
         } );
     } );
 

@@ -166,11 +166,13 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
     }
 
     onRewardTargetMonthFromSelected( event: any ) {
-        this.rewardTargetMonthFromControl.setValue( event  );
+        const date = this.momentService.formatDate( event.start );
+        this.rewardTargetMonthFromControl.setValue( date  );
     }
 
     onRewardTargetMonthToSelected( event: any ) {
-        this.rewardTargetMonthToControl.setValue( event  );
+        const date = this.momentService.formatDate( event.end );
+        this.rewardTargetMonthToControl.setValue( date  );
     }
 
     onBonusTypeChange() {

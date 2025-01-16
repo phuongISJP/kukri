@@ -46,6 +46,7 @@ class MockMomentService {
 
     getDateToday() {
     }
+    formatDate( date: string, format: string ) {}
 }
 
 class MockPermissionService {
@@ -442,30 +443,36 @@ describe( 'CreateBonusSettingComponent Test', () => {
 
     it( 'Method onRewardTargetMonthFromSelected SHOULD set rewardTargetMonthFrom control value on selection', () => {
         // given
-        const event = '2023-01-01';
+        const event = {start: '2023-01-01'};
+        const date = '2023-01-01';
         underTest.createBonusSettingForm = new FormGroup( {
             rewardTargetMonthFrom: new FormControl( null )
         } );
+        spyOn(mockMomentService, 'formatDate').and.returnValue(date);
 
         // when
         underTest.onRewardTargetMonthFromSelected( event );
 
         // then
-        expect( underTest.rewardTargetMonthFromControl.value ).toBe( event );
+        expect( underTest.rewardTargetMonthFromControl.value ).toBe( event.start );
+        expect( mockMomentService.formatDate ).toHaveBeenCalledWith( event.start );
     } );
 
     it( 'Method onRewardTargetMonthToSelected SHOULD set rewardTargetMonthTo control value on selection', () => {
         // given
-        const event = '2023-12-31';
+        const event = {end: '2023-12-31'};
+        const date = '2023-12-31';
         underTest.createBonusSettingForm = new FormGroup( {
             rewardTargetMonthTo: new FormControl( null )
         } );
+        spyOn( mockMomentService, 'formatDate' ).and.returnValue( date );
 
         // when
         underTest.onRewardTargetMonthToSelected( event );
 
         // then
-        expect( underTest.rewardTargetMonthToControl.value ).toBe( event );
+        expect( underTest.rewardTargetMonthToControl.value ).toBe( event.end );
+        expect( mockMomentService.formatDate ).toHaveBeenCalledWith( event.end );
     } );
 
     it('Method onBonusTypeChang SHOULD add duration control and set bonusOns to fixedBonusOns when bonusType is fixed', () => {
