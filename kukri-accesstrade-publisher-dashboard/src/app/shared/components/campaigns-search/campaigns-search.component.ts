@@ -219,11 +219,11 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
 
   search() {
     this.searchedKeyword = this.keyword;
-    this.searchedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
-    this.searchedCampaignTypes = this.itemValuesPipe.transform( this.selectedCampaignTypes, apiParamValueSeparator );
-    this.searchedCampaignApplications = this.itemValuesPipe.transform( this.selectedCampaignApplications, apiParamValueSeparator );
-    this.searchedCountries = this.itemValuesPipe.transform( this.selectedCountries, apiParamValueSeparator );
-    this.allSelector.emit( this.selector );
+    this.searchedCampaignCategories = this.itemValuesPipe.transform(this.selectedCampaignCategories, apiParamValueSeparator);
+    this.searchedCampaignTypes = this.itemValuesPipe.transform(this.selectedCampaignTypes, apiParamValueSeparator);
+    this.searchedCampaignApplications = this.itemValuesPipe.transform(this.selectedCampaignApplications, apiParamValueSeparator);
+    this.searchedCountries = this.itemValuesPipe.transform(this.selectedCountries, apiParamValueSeparator);
+    this.allSelector.emit(this.selector);
     const condition = new CountCampaignSummariesRequest(
         this.siteId,
         this.searchedKeyword,
