@@ -9,7 +9,7 @@
     </div>
     <div class="product-feed-detail">
         <label class="sub-title">{{'Description' | translate}}</label>
-        <p>{{data.description || '-'}}</p>
+        <div class="pre-wrapped" [innerHTML]="safeDescription || '-'"></div>
         <label class="sub-title">{{'Update time' | translate}}</label>
         <p class="mb16">{{data.updatedTime | date: longDateFormat}}</p>
         <label class="sub-title w100">{{'Product Feed URL' | translate}}</label>

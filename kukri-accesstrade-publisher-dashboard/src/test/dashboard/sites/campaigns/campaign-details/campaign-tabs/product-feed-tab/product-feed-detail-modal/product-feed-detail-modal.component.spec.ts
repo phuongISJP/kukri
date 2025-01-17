@@ -5,6 +5,7 @@ import {MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {
     ProductFeedDetailModalComponent
 } from '../../../../../../../../app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/product-feed-tab/product-feed-detail-modal/product-feed-detail-modal.component';
+import { DomSanitizer } from "@angular/platform-browser";
 
 class MockAlertsService {
     showSuccessSimple(): boolean {
@@ -27,18 +28,20 @@ describe('ProductFeedDetailModalComponent Test', () => {
             providers: [
                 {provide: MAT_DIALOG_DATA, useValue: mockData},
                 {provide: LocalizationService, useValue: mockLocalizationService},
-                {provide: AlertsService, useValue: mockAlertsService}
+                {provide: AlertsService, useValue: mockAlertsService},
+                {provide: DomSanitizer, useClass: DomSanitizer},
             ]
         });
     });
 
-    beforeEach(inject([MAT_DIALOG_DATA, LocalizationService, AlertsService],
+    beforeEach(inject([MAT_DIALOG_DATA, LocalizationService, AlertsService, DomSanitizer],
             (
                 data: ProductFeed,
                 localizationService: LocalizationService,
-                alertsService: AlertsService
+                alertsService: AlertsService,
+                sanitizer: DomSanitizer
             ) => {
-                underTest = new ProductFeedDetailModalComponent(data, alertsService, localizationService);
+                underTest = new ProductFeedDetailModalComponent(data, alertsService, localizationService, sanitizer);
                 underTest.data = new ProductFeed();
             }
         )

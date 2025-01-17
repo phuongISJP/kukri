@@ -15,6 +15,7 @@ import {
     campaignGroupTargetDeviceTypes,
     targetDevicesConfig,
 } from '../../../../../../../app';
+import { DomSanitizer } from "@angular/platform-browser";
 
 class MockSiteService {
     getCurrentSiteId(): number {
@@ -62,22 +63,27 @@ describe( 'DetailsTabComponent Test', () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: TranslateService, useValue: mockTranslateService }
+                { provide: TranslateService, useValue: mockTranslateService },
+                { provide: DomSanitizer, useClass: DomSanitizer }
             ]
         });
         createMockElements();
     });
 
-    beforeEach( inject( [LocalStorageService, PublisherAccountService, LocalizationService, TranslateService],
+    beforeEach( inject( [LocalStorageService, PublisherAccountService, LocalizationService, TranslateService, DomSanitizer],
             ( localStorageService: LocalStorageService,
               publisherAccountService: PublisherAccountService,
               localizationService: LocalizationService,
-              translateService: TranslateService ) => {
+              translateService: TranslateService,
+              sanitizer: DomSanitizer
+              ) => {
                 underTest = new DetailsTabComponent(
                     localStorageService,
                     publisherAccountService,
                     localizationService,
-                    translateService );
+                    translateService,
+                    sanitizer
+                    );
             }
         )
     );
