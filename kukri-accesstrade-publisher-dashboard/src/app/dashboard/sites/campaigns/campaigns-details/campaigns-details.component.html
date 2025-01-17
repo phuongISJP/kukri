@@ -156,7 +156,7 @@
         </div>
             <hr class="break-line">
         <div class="product-feed-title">{{'Description' | translate}}</div>
-        <p class="detail-txt mb20">{{selectedProductFeed.description}}</p>
+        <div class="detail-txt mb20 pre-wrapped" [innerHTML]="selectedProductFeed.description"></div>
         <div class="product-feed-title">{{'Update Time' | translate}}</div>
         <p class="detail-txt mb20">{{selectedProductFeed.updatedTime | date: 'yyyy-MM-dd HH:mm:ss'}}</p>
         <div class="product-feed-title">{{'Product Feed' | translate}}</div>

@@ -225,13 +225,14 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
     this.searchedCountries = this.itemValuesPipe.transform(this.selectedCountries, apiParamValueSeparator);
     this.allSelector.emit(this.selector);
     const condition = new CountCampaignSummariesRequest(
-            this.siteId,
-            this.searchedKeyword,
-            this.searchedCampaignCategories,
-            this.searchedCampaignTypes,
-            this.searchedCampaignApplications,
-            this.searchedCountries );
-        this.store.dispatch( countCampaignSummaries( condition ) );this.navigateCampaignTab([ 'dashboard/sites/campaigns/listing', this.tab ]);
+        this.siteId,
+        this.searchedKeyword,
+        this.searchedCampaignCategories,
+        this.searchedCampaignTypes,
+        this.searchedCampaignApplications,
+        this.searchedCountries );
+    this.store.dispatch( countCampaignSummaries( condition ) );
+    this.navigateCampaignTab( ['dashboard/sites/campaigns/listing', this.tab] );
   }
 
   navigateCampaignTab(path: string[]) {
@@ -252,6 +253,7 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
 
   onClearKeyword() {
     this.keyword = '';
+    this.search();
   }
 
   onClearAll() {
