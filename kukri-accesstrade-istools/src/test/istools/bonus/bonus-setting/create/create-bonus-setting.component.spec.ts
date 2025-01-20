@@ -372,6 +372,24 @@ describe( 'CreateBonusSettingComponent Test', () => {
         expect( mockAlertService.showError ).toHaveBeenCalledWith( errorMessage );
     } );
 
+    it ('Method onSubmit SHOULD show error message when siteIds exceed maximum limit', () => {
+        // given
+        underTest.maxSiteIds = 3;
+        underTest.createBonusSettingForm = new FormGroup( {
+            siteIds: new FormControl( '1\n2\n3\n4' )
+        } );
+        spyOn( mockSharedFunctions, 'transformTextToNumberList' ).and.returnValue( [1, 2, 3, 4] );
+        spyOn( mockBonusService, 'insertBonusSetting' ).and.stub();
+        spyOn( mockAlertService, 'showError' ).and.stub();
+
+        // when
+        underTest.onSubmit();
+
+        // then
+        expect( mockAlertService.showError ).toHaveBeenCalledWith( 'The maximum number of site IDs is 3' );
+        expect( mockBonusService.insertBonusSetting ).not.toHaveBeenCalled();
+    });
+
     it( 'Method prepareCreatePayload SHOULD prepare payload with correct values', () => {
         // given
         const formData = {
