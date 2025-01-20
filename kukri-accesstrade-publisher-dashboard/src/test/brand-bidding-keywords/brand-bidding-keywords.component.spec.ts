@@ -1,4 +1,4 @@
-import { BrandBiddingKeywordsComponent } from '../../app';
+import { BrandBiddingKeywordsComponent, FindCampaignDetailsRequest } from '../../app';
 import { TestBed, inject } from '@angular/core/testing';
 import {
     CampaignService,
@@ -7,7 +7,7 @@ import {
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Campaign, BrandBidding } from '../../app';
-import { campaignStatus } from "../../app";
+import { campaignStatus } from '../../app';
 
 class MockCampaignService {
     getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> { return null };
@@ -54,6 +54,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         // given
         const campaign = new Campaign( 1, 'campaign-name' );
         campaign.campaignStatus = campaignStatus.terminated;
+        underTest.conditions = new FindCampaignDetailsRequest( siteId, campaignId );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( underTest, 'updateFailedMessageAndStatusBy' ).and.stub();
@@ -62,7 +63,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( siteId, campaignId );
+        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( underTest.conditions );
         expect( underTest.updateFailedMessageAndStatusBy ).toHaveBeenCalledWith( 'Currently campaign is terminated.' );
     } );
 
@@ -70,6 +71,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         // given
         const campaign = new Campaign( 1, 'campaign-name' );
         campaign.campaignStatus = campaignStatus.running;
+        underTest.conditions = new FindCampaignDetailsRequest( siteId, campaignId );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( underTest, 'findBrandBiddingKeywords' ).and.stub();
@@ -78,7 +80,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( siteId, campaignId );
+        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( underTest.conditions );
         expect( underTest.findBrandBiddingKeywords ).toHaveBeenCalled();
     } );
 
@@ -87,6 +89,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         const campaign = new Campaign( 1, 'campaign-name' );
         campaign.campaignStatus = campaignStatus.running;
         const error = new Error();
+        underTest.conditions = new FindCampaignDetailsRequest( siteId, campaignId );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( error ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( underTest, 'updateFailedMessageAndStatusBy' ).and.stub();
@@ -95,7 +98,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( siteId, campaignId );
+        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( underTest.conditions);
         expect( underTest.updateFailedMessageAndStatusBy ).toHaveBeenCalledWith( 'Failed to show Brand Bidding keywords. Please try again.' );
     } );
 

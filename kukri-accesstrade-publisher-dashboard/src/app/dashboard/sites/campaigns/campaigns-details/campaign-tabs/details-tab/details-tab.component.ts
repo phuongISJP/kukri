@@ -1,7 +1,7 @@
 import { AfterViewChecked, Component, Input, OnChanges, OnInit, } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import * as moment from 'moment';
 import { env } from '../../../../../../../environments/environment';
+import * as moment from 'moment';
 import {
     Campaign,
     campaignApplications,
@@ -17,7 +17,7 @@ import {
     rewardType,
     targetDevicesConfig,
     ThousandsSeparatorPipe,
-    TrafficRestrictionsTooltips
+    TrafficRestrictionsTooltips,
 } from '../../../../../../shared';
 import { DomSanitizer } from "@angular/platform-browser";
 
@@ -41,17 +41,17 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
 
     subCategories = [];
 
-    isLoading: boolean = false;
+    isLoading = false;
     defaultValue = ' - ';
     campaignCategories: ItemGroup[] = [];
-    validationTerm: string = '';
-    requiredAction: string = '';
-    rejectCondition: string = '';
+    validationTerm = '';
+    requiredAction = '';
+    rejectCondition = '';
     rejectConditions: string[] = [];
-    isTerminatedCampaign: boolean = false;
+    isTerminatedCampaign = false;
     campaignStatus = campaignStatus;
-    conversionWindow : string = "conversionWindow {}";
-    localizedConversionWindow : string = "";
+    conversionWindow = 'conversionWindow {}';
+    localizedConversionWindow = '';
     allCategoryRewardsCount: number;
     availableTypes: string;
     APPROVED = 'APPROVED';
@@ -111,7 +111,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
     }
 
     setValues() {
-        this.localizeConversionWindow(this.campaign.conversionWindow);
+        this.localizeConversionWindow( this.campaign.conversionWindow );
         this.campaign.displayDescription = this.getDisplayLanguageValue( this.campaign.description, this.campaign.englishDescription );
         this.validationTerm = this.getDisplayLanguageValue( this.campaign.validationTermLocal, this.campaign.validationTermEnglish );
         this.requiredAction = this.getDisplayLanguageValue( this.campaign.requiredActionLocal, this.campaign.requiredActionEnglish );
@@ -179,9 +179,8 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
     localizeConversionWindow( conversionWindow: string ) {
         if ( !conversionWindow || conversionWindow.length === 0 ) {
             this.localizedConversionWindow = this.defaultValue;
-        }
-        else {
-            let splitedConversionWindow = conversionWindow.split(" ");
+        } else {
+            const splitedConversionWindow = conversionWindow.split( ' ' );
             const localizationParameters: { [key: string]: string } = {};
             localizationParameters["duration"] = splitedConversionWindow[0];
             localizationParameters["units"] =  this.localizationService.localize( splitedConversionWindow[1] );
@@ -221,7 +220,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
         }
         if ( reward.type === rewardType.cpaSales ) {
             let maxPublisherReward: string;
-            if ( reward.maxPublisherReward > 0 ) {
+            if ( Number(reward.maxPublisherReward ) > 0 ) {
                 maxPublisherReward = thousandsSeparatorPipe.transform( reward.maxPublisherReward );
                 return `${name} : ${below}${rewardAmount}% (${maxRewardLabel}: ${maxPublisherReward} ${merchantCountryCurrencyCode})`;
             }

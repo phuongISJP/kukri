@@ -19,7 +19,7 @@ import { loadRecommendedCampaigns } from '../../../../../store/actions/campaigns
 @Component( {
     selector: 'app-recommended-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
-    styleUrls: ['./../campaigns-listing.component.css']
+    styleUrls: ['./../campaigns-listing.component.scss']
 } )
 export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck, OnDestroy {
 

@@ -19,7 +19,7 @@ import { AppState } from 'src/app/store/app.state';
 @Component( {
     selector: 'app-affiliated-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
-    styleUrls: ['./../campaigns-listing.component.css']
+    styleUrls: ['./../campaigns-listing.component.scss']
 } )
 export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck, OnDestroy {
 

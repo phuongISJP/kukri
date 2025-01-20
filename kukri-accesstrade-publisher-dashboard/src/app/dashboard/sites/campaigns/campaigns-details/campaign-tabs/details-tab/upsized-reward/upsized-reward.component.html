@@ -1,0 +1,35 @@
+<div class="upsized-reward-details">
+    <div class="upsized-reward-header">
+        <div class="upsized-reward-label">{{'Upsized Rewards' | translate | uppercase}}</div>
+    </div>
+    <div class="upsized-reward-body">
+        <div class="upsized-reward-items">
+            <ng-container *ngFor="let item of upsizedRewards; let i = index">
+                <ng-container *ngIf="i < maxRewardsToShow">
+                    <div class="item" [class.un-border]="upsizedRewards.length > maxRewardsToShow ? i == maxRewardsToShow - 1 : i == upsizedRewards.length - 1">
+                        <div class="item-label-group d-flex justify-content-between">
+                            <div class="item-label">{{item.name}}</div>
+                            <div class="item-percent-group d-flex align-items-center">
+                                <span class="item-icon material-symbols-outlined">arrow_upward</span>
+                                <span class="item-percent">{{item.reward | thousandsSeparator}}{{getUnit(item.type)}}</span>
+                            </div>
+                        </div>
+                        <div class="item-period-group d-flex justify-content-between">
+                            <div class="item-period">{{ item.targetTimeFrom | date: longDateTimeFormat }}
+                                <br class="display-mobile-only" /> ~ {{ item.targetTimeTo | date: longDateTimeFormat }}
+                            </div>
+                            <div *ngIf="item.isExpired" class="item-status danger">{{ 'Expired' | translate }}</div>
+                        </div>
+                    </div>
+                </ng-container>
+            </ng-container>
+        </div>
+        <a [href]="generateUpsizedRewardsPath(campaign.id)"
+           target="_blank">
+            <div class="d-flex justify-content-end align-items-center gap10 see-all">
+                <span>{{"See all" | translate}}</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </div>
+        </a>
+    </div>
+</div>

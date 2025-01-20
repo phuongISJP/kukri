@@ -374,6 +374,7 @@
   "transReportedProblemMonth": "ได้รับแจ้งปัญหาสำหรับการชำระเงินสำหรับ {{transReportedProblemMonth}}  ทางเราจะตรวจสอบและติดต่อท่านในภายหลัง",
   "payment_minimum_amount_request": "*ยอดขั้นต่ำในการขอเบิกจ่ายคือ {{payment_minimum_amount_request}} ต่อเดือน",
   "Period": "ระยะเวลา",
+  "Upsized Period": "เพิ่มค่าคอมมิชชั่นในช่วงวันที่",
   "Show Report": "แสดงรายงาน",
   "Month": "เดือน",
   "Reward": "ผลตอบแทน",
@@ -569,6 +570,10 @@
   "Budget Cap": "งบประมาณที่กำหนด",
   "Apply Now": "สมัครทันที",
   "Max reward": "ค่าคอมมิชชั่นสูงสุด",
+  "Expired": "หมดอายุ",
+  "Upsized Rewards": "เพิ่มผลตอบแทน",
+  "Upsized Reward": "เพิ่มผลตอบแทน",
+  "No data available at the moment.": "ไม่มีข้อมูลในขณะนี้",
 
   "ADULT_PORNOGRAPHIC_VIOLENCE_TOOLTIP": "โปรโมตผ่านเว็บไซต์ที่มีเนื้อหาที่ผิดกฎหมาย รุนแรง หรือลามกอนาจาร",
   "BRAND_BIDDING_TOOLTIP":  "สร้างโฆษณาด้วยการบิดชื่อแบรนด์ของ Advertiser (รวมไปถึงการบิด Advertiser แบรนด์ ด้วยการสะกดคำผิด) เพื่อให้อยู่ใน Search Engine",

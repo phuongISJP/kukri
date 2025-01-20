@@ -370,6 +370,7 @@
   "transReportedProblemMonthA problem with the payment for {{transReportedProblemMonth}} has been reported. We will check and contact you later.": "Laporan permasalahan pada pembayaran pada bulan {{transReportedProblemMonth}} telah kami terima. Kami akan periksa dan akan segera menghubungi anda",
   "payment_minimum_amount_request": "Jumlah minimum untuk permohonan pembayaran komisi adalah {{payment_minimum_amount_request}}",
   "Period": "Periode",
+  "Upsized Period": "Periode yang Diperbesa",
   "Show Report": "Tampilan Laporan",
   "Month": "Bulan",
   "Reward": "Jumlah Komisi",
@@ -573,6 +574,10 @@
   "Budget Cap": "Masa akhir bujet",
   "Apply Now": "Daftar Sekarang",
   "Max reward": "Komisi maksimum",
+  "Expired": "Expired",
+  "Upsized Rewards": "Upsizeed Komisi",
+  "Upsized Reward": "Upsizeed Komisi",
+  "No data available at the moment.": "Data tidak tersedia saat ini",
 
   "ADULT_PORNOGRAPHIC_VIOLENCE_TOOLTIP": "Mempromosikan sesuatu melalui situs dengan konten ilegal, kekerasan atau pornografi.",
   "BRAND_BIDDING_TOOLTIP":  "Membuat iklan dengan menawar istilah dan kata kunci bermerek (termasuk variasi atau kesalahan ejaan merek) untuk mendapatkan daftar yang menguntungkan di platform mesin pencari.",

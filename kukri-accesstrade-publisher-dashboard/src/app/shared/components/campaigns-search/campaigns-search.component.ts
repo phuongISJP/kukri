@@ -98,7 +98,8 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   ngOnInit() {
-    this.siteId = this.siteService.getCurrentSiteId();this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
+    this.siteId = this.siteService.getCurrentSiteId();
+    this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     this.campaignTypes = [];
     this.campaignApplications = [];
     campaignTypes.forEach(campaignType => {
@@ -114,13 +115,12 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
     this.searchedCampaignTypes = this.campaignSearchCondition.campaignTypes;
     this.searchedCountries = this.campaignSearchCondition.countries;
     this.searchedCampaignApplications = this.campaignSearchCondition.campaignApplications;
-
-        this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
-        this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
-        this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
-        this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
-        this.selectedCampaignApplications = this.searchedCampaignApplications ? this.transform( this.searchedCampaignApplications ) : [];
-        this.updateValues();
+    this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
+    this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
+    this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
+    this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
+    this.selectedCampaignApplications = this.searchedCampaignApplications ? this.transform( this.searchedCampaignApplications ) : [];
+    this.updateValues();
     }
 
   ngAfterViewInit() {
