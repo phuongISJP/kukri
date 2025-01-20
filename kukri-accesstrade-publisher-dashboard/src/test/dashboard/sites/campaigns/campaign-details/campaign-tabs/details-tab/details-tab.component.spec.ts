@@ -24,10 +24,19 @@ import {
 } from '../../../../../../../app';
 import { DomSanitizer } from "@angular/platform-browser";
 
+class MockSiteService {
+    getCurrentSiteId(): number {
+        return 0;
+    }
+}
+
 class MockLocalStorageService {
     getStringItem( key: string ): string | null {
         return '';
     }
+}
+
+class MockCategoryService {
 }
 
 class MockPublisherAccountService {
