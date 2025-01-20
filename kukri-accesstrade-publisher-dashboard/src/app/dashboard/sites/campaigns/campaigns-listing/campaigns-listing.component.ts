@@ -36,7 +36,7 @@ import { Subscription } from 'rxjs/Subscription';
 @Component( {
     selector: 'app-campaigns-listing',
     templateUrl: './campaigns-listing.component.html',
-    styleUrls: ['./campaigns-listing.component.css']
+    styleUrls: ['./campaigns-listing.component.scss']
 } )
 export class CampaignsListingComponent extends CampaignSearchBaseComponent implements OnInit, AfterViewChecked, OnDestroy {
     @ViewChild( 'tabMessage', { static: false } ) tabMessage: ElementRef;

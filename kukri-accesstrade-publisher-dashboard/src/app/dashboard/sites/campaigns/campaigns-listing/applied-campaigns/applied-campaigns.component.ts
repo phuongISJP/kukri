@@ -19,7 +19,7 @@ import { loadListAppliedCampaigns } from '../../../../../store/actions/campaigns
 @Component( {
     selector: 'app-applied-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
-    styleUrls: ['./../campaigns-listing.component.css']
+    styleUrls: ['./../campaigns-listing.component.scss']
 } )
 export class AppliedCampaignsComponent extends BaseCampaignsListingComponent implements OnDestroy {
 

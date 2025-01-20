@@ -1,0 +1,19 @@
+<div *ngIf="!isMobile else mobileSelector" [id]="elementId"
+     class="{{customClass}} min-w160px" style="overflow: visible">
+    <ng-select [items]="selectList"
+               class="w100"
+               bindLabel="name"
+               bindValue="value"
+               [(ngModel)]="initPeriod"
+               (change)="onSelect($event)"
+               [dropdownPosition]="dropdownPosition"
+               [clearable]="false"
+               [searchable]="false">
+    </ng-select>
+</div>
+<ng-template #mobileSelector>
+    <div class="{{customClass}} mobile-dialog-content-body">
+        <input class="form-control w150px" readonly="readonly" [value]="initPeriod" (click)="openMobileDateRangeSelector()">
+        <i class="fa fa-chevron-down position-abs"></i>
+    </div>
+</ng-template>

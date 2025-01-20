@@ -4,6 +4,7 @@ import { BaseModule, PipesModule } from '../../../../../../shared/modules';
 import { DetailsTabComponent } from './details-tab.component';
 import { NgxLoadingModule } from 'ngx-loading';
 import { DirectivesModule } from '../../../../../../shared/modules/directives.module';
+import { UpsizedRewardModule } from './upsized-reward/upsized-reward.module';
 import { CollapsibleGroupModule } from '../../../../../../shared/modules/collapsible-group.module';
 
 @NgModule( {
@@ -14,6 +15,8 @@ import { CollapsibleGroupModule } from '../../../../../../shared/modules/collaps
         NgxLoadingModule,
         DirectivesModule,
         CollapsibleGroupModule,
+        DirectivesModule,
+        UpsizedRewardModule
     ],
     declarations: [DetailsTabComponent],
     exports: [DetailsTabComponent]

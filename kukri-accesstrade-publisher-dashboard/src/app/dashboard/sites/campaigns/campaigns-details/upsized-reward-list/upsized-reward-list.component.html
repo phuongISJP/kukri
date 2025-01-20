@@ -1,0 +1,61 @@
+<div class="col-md-12 col-xs-12 pdl0 pdr0 list-wrapper">
+    <div class="upsized-reward-header-group">
+        <h4 class="page-title">{{ 'Upsized Rewards' | translate | uppercase }}</h4>
+    </div>
+    <div class="panel pd10 mb20">
+        <ng-container *ngIf="isLoading">
+            <div class="loading">
+                <ngx-loading [show]="isLoading"></ngx-loading>
+            </div>
+        </ng-container>
+        <div class="reward-list-wrapper pd16" *ngIf="!campaignDetails && !isLoading">
+            <div class="no-data d-flex align-items-center gap10">
+                <span class="material-symbols-outlined">info</span>
+                <div class="no-data-text">{{ 'No data available at the moment' | translate }}</div>
+            </div>
+        </div>
+        <div class="reward-list-wrapper pd16" *ngIf="campaignDetails && !isLoading">
+            <div class="upsized-header-and-filter">
+                <h4 class="header-text">{{ campaignDetails.name }}</h4>
+                <div class="pdb16 period-group">
+                    <quick-date-range-selector
+                            [rangeLabels]="upsizedRangeLabels"
+                            [initPeriod]="initPeriod"
+                            (periodChange)="onPeriodChanged($event)">
+                    </quick-date-range-selector>
+                </div>
+            </div>
+            <div class="table-responsive none-border">
+                <table class="table" style="white-space: nowrap;">
+                    <thead>
+                    <tr>
+                        <th class="text-left w40 max-w350px font-size-14">{{ 'Category' | translate }}</th>
+                        <th class="text-left w40 max-w350px font-size-14">{{ 'Upsized Period' | translate }}</th>
+                        <th class="text-right w20 max-w350px font-size-14">{{ 'Reward' | translate }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let item of upsizedRewards">
+                        <td class="text-left font-size-14">{{ item.name }}</td>
+                        <td class="text-left font-size-14">
+                            {{ item.targetTimeFrom | date: datePipeDateFormat }}
+                            ~ {{ item.targetTimeTo | date: datePipeDateFormat }}
+                        </td>
+                        <td class="d-flex gap5 align-items-center font-size-14 justify-content-end">
+                            <span class="font-size-14">{{ item.previousReward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
+                            <span class="item-icon material-symbols-outlined font-size-16">arrow_forward</span>
+                            <div class="item-percent-group d-inline-block">
+                                <div class="d-flex align-items-center">
+                                    <span class="item-icon material-symbols-outlined">arrow_upward</span>
+                                    <span class="item-percent">{{ item.reward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+

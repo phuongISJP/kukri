@@ -8,7 +8,8 @@ import {
     PagesService,
     ReferralService,
     SelectedCampaign,
-    SiteService
+    SiteService,
+    FindCampaignDetailsRequest
 } from '../../../shared';
 import { Subscription } from 'rxjs/Subscription';
 
@@ -60,7 +61,8 @@ export class InvitationUrlComponent implements OnInit, OnDestroy {
         this.initSubScription();
         const currentSiteId = this.siteService.getCurrentSiteId();
         this.referralService.findReferralCampaignId().subscribe(referralCampaignId => {
-            this.campaignService.getCampaignDetails(currentSiteId, referralCampaignId).subscribe(
+            const conditions = new FindCampaignDetailsRequest(referralCampaignId, currentSiteId);
+            this.campaignService.getCampaignDetails(conditions).subscribe(
                 campaign => {
                     if (campaign.campaignStatus == campaignStatus.running) {
                         this.campaign = campaign;

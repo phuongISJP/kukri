@@ -1,6 +1,6 @@
-import { Component, Input, Output, EventEmitter } from "@angular/core";
-import { ItemGroup, Item } from "../../models"
-import { LocalizationService } from '../../services/common/localization.service';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { ItemGroup, Item } from '../../models'
+import { LocalizationService } from '../../services';
 
 @Component({
     selector: "search-checkbox",
@@ -16,6 +16,7 @@ export class SearchCheckboxComponent {
     @Input() customClass: string = '';
     @Input() isShowSelectedItemGroup = false;
     @Input() isHiddenSearchBox: boolean = true;
+    @Input() isShowLabel = false;
     @Output() onItemChanged: EventEmitter<Item[]> = new EventEmitter<Item[]>();
     searchedItemGroups: ItemGroup[];
     keyword: string = '';
@@ -139,7 +140,7 @@ export class SearchCheckboxComponent {
 
     private updatePlaceHolder(): void {
         if ( this.selectedItemGroup.length == 0 ) {
-            this.placeHolder = this.localizationService.localize('All');
+            this.placeHolder = this.localizationService.localize(this.isShowLabel ? 'All' : this.placeHolder);
             this.selectedValue = '';
         } else if ( this.selectedItemGroup.length == 1 ) {
             const key = this.selectedItemGroup[0].name || this.selectedItemGroup[0].value.toString();

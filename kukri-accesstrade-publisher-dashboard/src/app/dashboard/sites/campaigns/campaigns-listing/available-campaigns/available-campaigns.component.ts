@@ -21,7 +21,7 @@ import {
 @Component( {
     selector: 'app-available-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
-    styleUrls: ['./../campaigns-listing.component.css']
+    styleUrls: ['./../campaigns-listing.component.scss']
 } )
 export class AvailableCampaignsComponent extends BaseCampaignsListingComponent implements OnInit, OnDestroy {
 

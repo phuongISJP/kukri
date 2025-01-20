@@ -367,6 +367,7 @@
   "transReportedProblemMonth":"{{transReportedProblemMonth}}の支払いに関する問題が報告されました。こちらで確認後、連絡させて頂きます。",
   "payment_minimum_amount_request": "支払い申請の最小金額は{{payment_minimum_amount_request}}です。",
   "Period": "期間",
+  "Upsized Period": "拡大期間",
   "Show Report": "検索",
   "Month": "月",
   "Reward": "報酬",
@@ -573,6 +574,10 @@
   "Budget Cap": "予算上限",
   "Apply Now": "今すぐ申請する",
   "Max reward": "最大報酬",
+  "Expired": "期限切れ",
+  "Upsized Rewards": "特別報酬単価",
+  "Upsized Reward": "特別報酬単価",
+  "No data available at the moment.": "データがありません。",
 
   "ADULT_PORNOGRAPHIC_VIOLENCE_TOOLTIP": "違法、暴力的、またはポルノ的なコンテンツを含むサイトを通じて宣伝することです。",
   "BRAND_BIDDING_TOOLTIP":  "検索エンジン プラットフォームで有利なリストを獲得するために、ブランド用語やキーワード (ブランドのバリエーションやスペルミスを含む) に入札して広告を作成します。",

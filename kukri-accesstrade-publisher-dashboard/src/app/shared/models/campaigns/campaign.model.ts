@@ -1,6 +1,6 @@
 import { Item, ItemGroup } from '../common';
 import { Reward } from './reward.model';
-import { CategoryReward } from './category-reward.model';
+import { CategoryRewards } from './category-reward.model';
 import { HighestRewardSummaries } from './highest-reward-summaries.model';
 
 export class Campaign {
@@ -13,13 +13,11 @@ export class Campaign {
     startDate: Date;
     endDate: Date;
     defaultRewards: Reward[];
-    categoryRewards: CategoryReward[];
-    budgets: Reward[];
+    categoryRewards: CategoryRewards[];
     description: string;
     englishDescription: string;
     displayDescription: string;
     affiliationStatus: string;
-    affiliatedDate: Date;
     appliedDate: Date;
     rejectedDate: Date;
     customCreativesAvailable: boolean;
@@ -50,10 +48,21 @@ export class Campaign {
     invalidTrafficRestrictions: string;
     campaignApplication: string;
     isLatest?: boolean;
+    haveUpsizedReward?: boolean;
 
     constructor( id: number, name: string ) {
         this.id = id;
         this.name = name;
+    }
+}
+
+export class FindCampaignDetailsRequest {
+    constructor(
+        public campaignId: number,
+        public siteId: number,
+        public fromDate?: string,
+        public toDate?: string,
+    ) {
     }
 }
 
@@ -123,3 +132,4 @@ export class RecommendedCampaigns {
     ) {
     }
 }
+
