@@ -106,6 +106,7 @@ describe( 'UpsizedRewardComponent Test', () => {
             'sales',
             'testUpsized',
             10,
+            9,
             'customerType',
             '2024-10-01 00:00:00',
             '2024-10-31 23:59:59',

@@ -58,7 +58,7 @@
         <div class="col-md-12 col-xs-12 pd0">
           <div class="details-sub-label text-font-bold mb10 mt10">{{'Description' | translate}}</div>
         </div>
-        <div class="col-md-12 col-xs-12 pd0 mb10" [innerHtml]="campaign.displayDescription"></div>
+        <div class="col-md-12 col-xs-12 pd0 mb10 pre-wrapped" [innerHTML]="safeDescription" ></div>
       </div>
     </ng-container>
   </app-collapsible-group>

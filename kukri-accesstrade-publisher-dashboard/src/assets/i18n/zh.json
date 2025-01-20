@@ -371,6 +371,7 @@
   "transReportedProblemMonth":"我們將確認{{transReportedProblemMonth}}的問題並與您聯絡",
   "payment_minimum_amount_request": "獎金需超過{{payment_minimum_amount_request}}",
   "Period": "期間",
+  "Upsized Period": "扩展期",
   "Show Report": "顯示報表",
   "Month": "月份",
   "Reward": "獎金",

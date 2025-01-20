@@ -374,6 +374,7 @@
   "transReportedProblemMonth": "ได้รับแจ้งปัญหาสำหรับการชำระเงินสำหรับ {{transReportedProblemMonth}}  ทางเราจะตรวจสอบและติดต่อท่านในภายหลัง",
   "payment_minimum_amount_request": "*ยอดขั้นต่ำในการขอเบิกจ่ายคือ {{payment_minimum_amount_request}} ต่อเดือน",
   "Period": "ระยะเวลา",
+  "Upsized Period": "เพิ่มค่าคอมมิชชั่นในช่วงวันที่",
   "Show Report": "แสดงรายงาน",
   "Month": "เดือน",
   "Reward": "ผลตอบแทน",

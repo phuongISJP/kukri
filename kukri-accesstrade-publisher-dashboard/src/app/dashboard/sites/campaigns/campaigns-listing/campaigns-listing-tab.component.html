@@ -62,26 +62,34 @@
                         </div>
                         <div class="hidden-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy])"><a href="javascript:;" [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                         <div class="visible-tags w100 d-flex">
-                            <div *ngIf="campaign.isLatest"
-                                 class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
-                            </div>
-                            <div
-                                    class="badge badge-secondary new-tag">{{ 'Upsized Reward' | translate | titlecase }}
-<!--                                 TODO: Add condition when integrate -->
-                            </div>
+                            <a href="javascript:;"
+                               [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]"
+                               queryParamsHandling="preserve"
+                               target="_blank">
+                                <div *ngIf="campaign.isLatest"
+                                     class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
+                                </div>
+                                <div *ngIf="campaign.haveUpsizedReward"
+                                     class="badge badge-secondary new-tag">{{ 'Upsized Reward' | translate | titlecase }}
+                                </div>
+                            </a>
                         </div>
                     </div>
                     <div *ngIf="!isForTutorial(null, first)" class="mt3 campaign-logo">
                         <div class="visible-xs"><a href="javascript:;" [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                         <div class="hidden-xs"><a href="javascript:;" [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                         <div class="visible-tags w100 d-flex">
-                            <div *ngIf="campaign.isLatest"
-                                 class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
-                            </div>
-                            <div
-                                    class="badge badge-secondary new-tag">{{ 'Upsized Reward' | translate | titlecase }}
-<!--                                TODO: Add condition when integrate-->
-                            </div>
+                            <a href="javascript:;"
+                               [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]"
+                               queryParamsHandling="preserve"
+                               target="_blank">
+                                <div *ngIf="campaign.isLatest"
+                                     class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
+                                </div>
+                                <div *ngIf="campaign.haveUpsizedReward"
+                                     class="badge badge-secondary new-tag">{{ 'Upsized Reward' | translate | titlecase }}
+                                </div>
+                            </a>
                         </div>
                     </div>
                     <div class="text-left category-name ellipsis">{{campaign.categories | itemNames}}</div>

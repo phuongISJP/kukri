@@ -1,4 +1,4 @@
-import { AfterViewChecked, Component, Input, OnInit, } from '@angular/core';
+import { AfterViewChecked, Component, Input, OnChanges, OnInit, } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { env } from '../../../../../../../environments/environment';
 import * as moment from 'moment';
@@ -19,21 +19,15 @@ import {
     ThousandsSeparatorPipe,
     TrafficRestrictionsTooltips,
 } from '../../../../../../shared';
+import { DomSanitizer } from "@angular/platform-browser";
 
 @Component( {
     selector: 'app-details-tab',
     templateUrl: './details-tab.component.html',
     styleUrls: ['./details-tab.component.scss']
-} )
-export class DetailsTabComponent implements OnInit, AfterViewChecked {
+})
+export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges {
     @Input() campaign: Campaign;
-
-    constructor(
-        private localStorageService: LocalStorageService,
-        private publisherAccountService: PublisherAccountService,
-        private localizationService: LocalizationService,
-        private translate: TranslateService ) {
-    }
 
     noImagePath = 'assets/images/no-image.png';
     isAffiliated = false;
@@ -65,6 +59,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
 
     protected readonly trafficRestrictionsTooltips = TrafficRestrictionsTooltips;
     maxRewardLabel = 'Max reward';
+    safeDescription: any;
 
     get hasConversionGroup() {
         return this.campaign && (
@@ -91,6 +86,14 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
         );
     }
 
+    constructor(
+        private localStorageService: LocalStorageService,
+        private publisherAccountService: PublisherAccountService,
+        private localizationService: LocalizationService,
+        private translate: TranslateService,
+        private sanitizer: DomSanitizer
+        ) { }
+
     ngOnInit() {
         this.isLoading = true;
         this.setValues();
@@ -101,6 +104,11 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked {
         this.handleShowMore();
     }
 
+    ngOnChanges() {
+        if ( this.campaign && this.campaign.description ) {
+            this.safeDescription = this.sanitizer.bypassSecurityTrustHtml( this.campaign.description );
+        }
+    }
 
     setValues() {
         this.localizeConversionWindow( this.campaign.conversionWindow );

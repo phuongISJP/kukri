@@ -377,6 +377,7 @@
   "transReportedProblemMonth":"A problem with the payment for {{transReportedProblemMonth}} has been reported. We will check and contact you later.",
   "payment_minimum_amount_request": "The minimum amount for a payment request is {{payment_minimum_amount_request}}",
   "Period": "Period",
+  "Upsized Period": "Upsized Period",
   "Show Report": "Show Report",
   "Month": "Month",
   "Reward": "Reward",

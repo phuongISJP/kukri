@@ -48,7 +48,7 @@ export class Campaign {
     invalidTrafficRestrictions: string;
     campaignApplication: string;
     isLatest?: boolean;
-    haveUpsizedRewards?: boolean;
+    haveUpsizedReward?: boolean;
 
     constructor( id: number, name: string ) {
         this.id = id;

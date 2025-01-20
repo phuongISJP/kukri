@@ -52,7 +52,6 @@ export class UpsizedRewardListComponent implements OnInit, AfterViewInit, OnDest
     upsizedRewards: UpsizedReward[] = [];
     currencyCode: string;
     conditions: FindCampaignDetailsRequest;
-    campaignsForSelector: Item[] = [];
     isMobile: boolean;
     isMobileSubscription: Subscription;
     initPeriod: string;
@@ -89,21 +88,12 @@ export class UpsizedRewardListComponent implements OnInit, AfterViewInit, OnDest
         this.isLoading = true;
         const findCampaignRequest = new FindCampaignListRequest( this.siteId, null, null, null, null, null, 1, 10 );
         forkJoin( [this.publisherAccountService.getCurrency(),
-            this.campaignService.getCampaignDetails( this.conditions ),
-            this.campaignService.listUnaffiliatedCampaigns( findCampaignRequest ),
-            this.campaignService.listAffiliatedCampaigns( findCampaignRequest ),
-            this.campaignService.listAppliedCampaigns( findCampaignRequest ),
+            this.campaignService.getCampaignDetails( this.conditions )
         ] ).subscribe( {
-            next: ( [currencyCode, campaignDetails, listUnaffiliatedCampaigns, listAffiliatedCampaigns, listAppliedCampaigns] ) => {
+            next: ( [currencyCode, campaignDetails] ) => {
                 this.currencyCode = currencyCode;
                 this.campaignDetails = campaignDetails;
                 this.upsizedRewards = this.campaignService.detectUpsizedRewards( this.campaignDetails );
-                this.campaignsForSelector = [
-                    ...listUnaffiliatedCampaigns,
-                    ...listAffiliatedCampaigns,
-                    ...listAppliedCampaigns].map( campaign => {
-                    return new Item( campaign.name, campaign.id );
-                } );
                 this.isLoading = false;
                 this.cdr.detectChanges();
             },

@@ -11,7 +11,8 @@ import {
     FindCampaignListRequest,
     ItemGroup,
     PopupConfiguration,
-    TrackingDetails
+    TrackingDetails,
+    UpsizedReward
 } from '../../models';
 import { apiParamSeparator, defaultPopupOptions } from '../../constants';
 
@@ -222,7 +223,7 @@ export class CampaignService {
                 upsizedRewards = upsizedRewards.concat( rewards );
             }
         }
-        return upsizedRewards;
+        return upsizedRewards.filter((reward: UpsizedReward) => reward.reward > reward.previousReward);
     }
 
     formatFromDate( fromDate: string ): string {

@@ -372,6 +372,7 @@
   "transReportedProblemMonth":"Phát sinh vấn đề khi thanh toán cho {{transReportedProblemMonth}} đã được báo cáo. Chúng tôi sẽ kiểm tra và liện hện với bạn sớm nhất.",
   "payment_minimum_amount_request": "Số tiền thấp nhất để thực hiện việc yêu cầu thanh toán là: {{payment_minimum_amount_request}}",
   "Period": "Giai đoạn",
+  "Upsized Period": "Giai đoạn",
   "Show Report": "Hiển thị báo cáo",
   "Month": "Tháng",
   "Reward": "Thù lao",

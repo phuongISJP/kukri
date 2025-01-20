@@ -23,6 +23,7 @@ export class RewardsPipe implements PipeTransform {
             return new Reward(
                 reward.id,
                 name,
+                reward.previousReward,
                 reward.reward,
                 reward.maxPublisherReward,
                 reward.rewardByPublisherCurrency,

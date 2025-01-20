@@ -367,6 +367,7 @@
   "transReportedProblemMonth":"{{transReportedProblemMonth}}の支払いに関する問題が報告されました。こちらで確認後、連絡させて頂きます。",
   "payment_minimum_amount_request": "支払い申請の最小金額は{{payment_minimum_amount_request}}です。",
   "Period": "期間",
+  "Upsized Period": "拡大期間",
   "Show Report": "検索",
   "Month": "月",
   "Reward": "報酬",

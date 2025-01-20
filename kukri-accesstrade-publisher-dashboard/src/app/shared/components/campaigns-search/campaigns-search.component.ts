@@ -98,7 +98,8 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   ngOnInit() {
-    this.siteId = this.siteService.getCurrentSiteId();this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
+    this.siteId = this.siteService.getCurrentSiteId();
+    this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     this.campaignTypes = [];
     this.campaignApplications = [];
     campaignTypes.forEach(campaignType => {
@@ -114,13 +115,12 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
     this.searchedCampaignTypes = this.campaignSearchCondition.campaignTypes;
     this.searchedCountries = this.campaignSearchCondition.countries;
     this.searchedCampaignApplications = this.campaignSearchCondition.campaignApplications;
-
-        this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
-        this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
-        this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
-        this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
-        this.selectedCampaignApplications = this.searchedCampaignApplications ? this.transform( this.searchedCampaignApplications ) : [];
-        this.updateValues();
+    this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
+    this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
+    this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
+    this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
+    this.selectedCampaignApplications = this.searchedCampaignApplications ? this.transform( this.searchedCampaignApplications ) : [];
+    this.updateValues();
     }
 
   ngAfterViewInit() {
@@ -225,13 +225,14 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
     this.searchedCountries = this.itemValuesPipe.transform(this.selectedCountries, apiParamValueSeparator);
     this.allSelector.emit(this.selector);
     const condition = new CountCampaignSummariesRequest(
-            this.siteId,
-            this.searchedKeyword,
-            this.searchedCampaignCategories,
-            this.searchedCampaignTypes,
-            this.searchedCampaignApplications,
-            this.searchedCountries );
-        this.store.dispatch( countCampaignSummaries( condition ) );this.navigateCampaignTab([ 'dashboard/sites/campaigns/listing', this.tab ]);
+        this.siteId,
+        this.searchedKeyword,
+        this.searchedCampaignCategories,
+        this.searchedCampaignTypes,
+        this.searchedCampaignApplications,
+        this.searchedCountries );
+    this.store.dispatch( countCampaignSummaries( condition ) );
+    this.navigateCampaignTab( ['dashboard/sites/campaigns/listing', this.tab] );
   }
 
   navigateCampaignTab(path: string[]) {
@@ -252,6 +253,7 @@ export class CampaignsSearchComponent implements OnInit, AfterViewInit, OnDestro
 
   onClearKeyword() {
     this.keyword = '';
+    this.search();
   }
 
   onClearAll() {

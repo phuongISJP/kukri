@@ -220,7 +220,7 @@ describe( 'UpsizedRewardListComponent Test', () => {
     it( 'Method loadAllData SHOULD load all data and set the correct values', () => {
         // given
         const mockUpsizedRewards = [
-            new UpsizedReward( 'sales', 'Test', 1000, 'type', '2024-10-01', '2024-10-31', false )
+            new UpsizedReward( 'sales', 'Test', 1000,  99, 'type', '2024-10-01', '2024-10-31', false )
         ];
         const mockCampaignDetails = new Campaign( 100, 'TEST' );
         const mockCampaigns1 = [
@@ -248,11 +248,6 @@ describe( 'UpsizedRewardListComponent Test', () => {
         expect( underTest.currencyCode ).toBe( 'USD' );
         expect( underTest.campaignDetails ).toEqual( mockCampaignDetails );
         expect( underTest.upsizedRewards ).toEqual( mockUpsizedRewards );
-        expect( underTest.campaignsForSelector ).toEqual( [
-            new Item( 'Campaign 1', 1 ),
-            new Item( 'Campaign 2', 2 ),
-            new Item( 'Campaign 3', 3 )
-        ] );
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockChangeDetectorRef.detectChanges ).toHaveBeenCalled();
     } );
@@ -289,7 +284,7 @@ describe( 'UpsizedRewardListComponent Test', () => {
         underTest.initPeriod = 'This Month';
         const mockCampaignDetails = new Campaign( 100, 'TEST' );
         const mockUpsizedRewards = [
-            new UpsizedReward( 'sales', 'Test', 1000, 'type', '2024-10-01', '2024-10-31', false )
+            new UpsizedReward( 'sales', 'Test',  1000,  99, 'type', '2024-10-01', '2024-10-31', false )
         ];
         underTest.conditions = new FindCampaignDetailsRequest( 1, 1, '2023-01-01', '2023-01-31' );
         spyOn( mockRouter, 'navigate' );

@@ -7,12 +7,13 @@ export class CategoryReward extends UpsizedReward {
     constructor( id: string,
                  type: string,
                  name: string,
+                 previousReward: number,
                  reward: number,
                  customerType: string,
                  targetTimeFrom: string,
                  targetTimeTo: string,
                  isExpired: boolean ) {
-        super( type, name, reward, customerType, targetTimeFrom, targetTimeTo, isExpired );
+        super( type, name, previousReward, reward, customerType, targetTimeFrom, targetTimeTo, isExpired );
         this.id = id;
     }
 }

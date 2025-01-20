@@ -5,9 +5,6 @@ import { NgxLoadingModule } from 'ngx-loading';
 import { TranslateModule } from '@ngx-translate/core';
 import { PipesModule, QuickDateRangeSelectorModule } from '../../../../../shared/modules';
 import { RouterModule } from '@angular/router';
-import {
-    UpsizedRewardSearchModule
-} from './upsized-reward-search/upsized-reward-search.module';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 
@@ -19,7 +16,6 @@ import { MatInputModule } from '@angular/material/input';
         TranslateModule,
         PipesModule,
         RouterModule,
-        UpsizedRewardSearchModule,
         FormsModule,
         MatInputModule,
         QuickDateRangeSelectorModule,

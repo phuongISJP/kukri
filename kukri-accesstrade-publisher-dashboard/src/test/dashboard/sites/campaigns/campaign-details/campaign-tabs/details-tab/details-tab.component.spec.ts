@@ -22,6 +22,7 @@ import {
     campaignGroupTargetDeviceTypes, rewardType,
     targetDevicesConfig,
 } from '../../../../../../../app';
+import { DomSanitizer } from "@angular/platform-browser";
 
 class MockLocalStorageService {
     getStringItem( key: string ): string | null {
@@ -65,22 +66,27 @@ describe( 'DetailsTabComponent Test', () => {
                     useValue: mockPublisherAccountService
                 },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: TranslateService, useValue: mockTranslateService }
+                { provide: TranslateService, useValue: mockTranslateService },
+                { provide: DomSanitizer, useClass: DomSanitizer }
             ]
         } );
         createMockElements();
     } );
 
-    beforeEach( inject( [LocalStorageService, PublisherAccountService, LocalizationService, TranslateService],
+    beforeEach( inject( [LocalStorageService, PublisherAccountService, LocalizationService, TranslateService, DomSanitizer],
             ( localStorageService: LocalStorageService,
               publisherAccountService: PublisherAccountService,
               localizationService: LocalizationService,
-              translateService: TranslateService ) => {
+              translateService: TranslateService,
+              sanitizer: DomSanitizer
+              ) => {
                 underTest = new DetailsTabComponent(
                     localStorageService,
                     publisherAccountService,
                     localizationService,
-                    translateService );
+                    translateService,
+                    sanitizer
+                    );
             }
         )
     );
@@ -388,18 +394,18 @@ describe( 'DetailsTabComponent Test', () => {
 
     it( 'Method countCategoryRewards SHOULD set correct category rewards count WHEN called', () => {
         // given
-        const reward1: Reward = new Reward( 'c1', rewardType.cpaSales, 11, 1111,1,'name1', 'customerType1', 'customerTypeName1',
-            false,'2024-05-01 00:00:00', '2024-05-31 23:59:59', false);
-        const reward2: Reward = new Reward( 'c2', rewardType.cpaSales, 2.2, 222,1,'name2', 'customerType2', 'customerTypeName2',
-            false,'2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
+        const reward1: Reward = new Reward( 'c1', rewardType.cpaSales, 13, 11, 1111, 1, 'name1', 'customerType1', 'customerTypeName1',
+            false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false);
+        const reward2: Reward = new Reward( 'c2', rewardType.cpaSales, 2.3, 2.2, 222, 1, 'name2', 'customerType2', 'customerTypeName2',
+            false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
         const allCategoryRewards1: CategoryReward[] = [
-            new CategoryReward('cr1', 'type', 'name', 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
-            new CategoryReward('cr2', 'type', 'name', 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+            new CategoryReward('cr1', 'type', 'name', 99, 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+            new CategoryReward('cr2', 'type', 'name', 99, 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
         ];
-        const reward3: Reward = new Reward( 'c3', rewardType.cpaSales, 3.3, 333,1,'name3', 'customerType3', 'customerTypeName3',
-            false,'2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
+        const reward3: Reward = new Reward( 'c3', rewardType.cpaSales, 3.3, 3.3, 333, 1, 'name3',  'customerType3',  'customerTypeName3',
+            false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
         const allCategoryRewards2: CategoryReward[] = [
-            new CategoryReward('cr3', 'type', 'name', 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+            new CategoryReward('cr3', 'type', 'name', 99, 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
         ];
         const categoryReward2: CategoryRewards = new CategoryRewards( reward3, allCategoryRewards2 );
 
@@ -418,7 +424,7 @@ describe( 'DetailsTabComponent Test', () => {
 
     it( 'Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is empty and isAllSameRewardAmount is true and rewardType is not cpaSales and rewardByPublisherCurrency is not null', () => {
         // given
-        const reward: Reward = new Reward( 'c1', rewardType.cpaFixed, 111, 1000, 111, 'name1', null, null,
+        const reward: Reward = new Reward( 'c1', rewardType.cpaFixed, 110, 111, 1000, 111, 'name1', null, null,
             true, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
 
         // when
@@ -430,7 +436,7 @@ describe( 'DetailsTabComponent Test', () => {
 
     it('Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is not empty and isAllSameRewardAmount is false and rewardType is cpaSales and rewardByPublisherCurrency is null', () => {
         // given
-        const reward: Reward = new Reward('c2', rewardType.cpaSales, 2.2, 1000, 222, 'name2', 'customerType2', 'customerTypeName2',
+        const reward: Reward = new Reward('c2', rewardType.cpaSales, 2.3, 2.2, 1000, 222, 'name2', 'customerType2', 'customerTypeName2',
             false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false);
 
         const expected = 'Customer Type1: customerTypeName2 - Sales (~222 IDR)';
