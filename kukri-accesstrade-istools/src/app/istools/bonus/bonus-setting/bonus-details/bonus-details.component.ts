@@ -99,4 +99,18 @@ export class BonusDetailsComponent implements OnInit {
         }
         return payload;
     }
+
+    changeStatus(){
+        this.bonusService.updateBonusSettingStatus(this.data.bonusSettingId, !this.data.status).subscribe( {
+            next: () => {
+                this.isLoading = false;
+                this.alertService.showSuccess( 'Bonus setting status is changed.' );
+                this.dialogRef.close( true );
+            },
+            error: ( err ) => {
+                this.isLoading = false;
+                this.alertService.showError( err.error.errorMessage );
+            }
+        } );
+    }
 }

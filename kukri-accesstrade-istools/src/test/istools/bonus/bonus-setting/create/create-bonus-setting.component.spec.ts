@@ -386,7 +386,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
         underTest.onSubmit();
 
         // then
-        expect( mockAlertService.showError ).toHaveBeenCalledWith( 'The maximum number of site IDs is 3' );
+        expect( mockAlertService.showError ).toHaveBeenCalledWith( 'The maximum number of site ids is 3' );
         expect( mockBonusService.insertBonusSetting ).not.toHaveBeenCalled();
     });
 

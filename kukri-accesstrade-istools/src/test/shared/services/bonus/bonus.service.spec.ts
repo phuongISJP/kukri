@@ -7,6 +7,10 @@ export class MockApiService {
     postFormDataAndExtractResult(path: string, data: any): Observable<any> {
         return of(path);
     }
+
+    putDataAndGetResponseStatus(path: string, data: any): Observable<any> {
+        return null;
+    }
 }
 
 class MockMomentService {
@@ -61,6 +65,23 @@ describe('BonusService Test', () => {
         expect(mockApiService.postFormDataAndExtractResult).toHaveBeenCalledWith(url, formData);
         actual.subscribe(value => {
             Assert.assertSame(expected, value);
+        });
+    });
+
+    it('Method updateBonusSettingStatus SHOULD change status WHEN called', () => {
+        // given
+        const url: string = '/v1/staff/bonus-settings/status';
+        const bonusSettingId = 12;
+        const status = true;
+        spyOn(mockApiService, 'putDataAndGetResponseStatus').and.returnValue(of(200));
+
+        // when
+        let actual = underTest.updateBonusSettingStatus(bonusSettingId, status);
+
+        // then
+        expect(mockApiService.putDataAndGetResponseStatus).toHaveBeenCalledWith(url, {status: status, bonusSettingId: bonusSettingId});
+        actual.subscribe(value => {
+            Assert.assertSame(200, value);
         });
     });
 });
