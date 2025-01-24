@@ -79,7 +79,6 @@ export class UpdateBonusSettingRequest {
     ) {
     }
 }
-
 export interface Settings {
     bonusSettingDetailsId: number;
     greaterThanEqual: number;

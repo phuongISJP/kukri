@@ -68,6 +68,13 @@ export class BonusService {
         return this.apiService.postDataAndExtractData( `/v1/staff/bonus-settings/calculate`, { bonusSettingId } );
     }
 
+    updateBonusSettingStatus( bonusSettingId: number, status: boolean ): Observable<any>{
+        return this.apiService.putDataAndGetResponseStatus(`/v1/staff/bonus-settings/status`, {
+            "status": status,
+            "bonusSettingId": bonusSettingId
+        });
+    }
+
     private createStartDateParameter( date: string, format = this.momentService.formatDateTimeWithZone ): string {
         return this.momentService.formatDate( moment( date ).startOf( 'day' ), format );
     }
