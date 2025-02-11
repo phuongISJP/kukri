@@ -36,7 +36,7 @@ import {
     URL_NOT_ACCEPTED_FORMATS,
     VALUE_IS_REQUIRED
 } from '../../constants/custom-creative/custom-creative';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import * as moment from 'moment';
 import { NgForm } from '@angular/forms';
 
@@ -48,10 +48,10 @@ import { NgForm } from '@angular/forms';
 
 export class CustomCreativeFormComponent implements OnInit, OnDestroy {
 
-    @ViewChild('customSubIdName', {static: false}) customSubIdName: ElementRef;
-    @ViewChild('customSubIdValue', {static: false}) customSubIdValue: ElementRef;
-    @ViewChild('optionSubIdInput', {static: false}) optionSubIdInput: ElementRef;
-    @ViewChild('customCreativeForm', {static: false}) customCreativeForm: NgForm;
+    @ViewChild('customSubIdName') customSubIdName: ElementRef;
+    @ViewChild('customSubIdValue') customSubIdValue: ElementRef;
+    @ViewChild('optionSubIdInput') optionSubIdInput: ElementRef;
+    @ViewChild('customCreativeForm') customCreativeForm: NgForm;
     @Input() isCustomCreativeAvailable = false;
     @Input() isMultipleCustomCreative = false;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();

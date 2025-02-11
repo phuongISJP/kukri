@@ -13,7 +13,7 @@ import { PagingControllerModule } from "./paging-controller.module";
     imports: [
         CommonModule,
         RouterModule,
-        TranslateModule,
+        TranslateModule.forRoot(),
         PipesModule,
         PagingControllerModule
     ],

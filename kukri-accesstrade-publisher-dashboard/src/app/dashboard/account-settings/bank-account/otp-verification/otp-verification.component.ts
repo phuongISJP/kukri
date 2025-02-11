@@ -27,7 +27,7 @@ import { tap } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../store/app.state';
 import { selectAccountDetails } from '../../../../store/selectors/account.selectors';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -36,8 +36,8 @@ import { Subscription } from 'rxjs/Subscription';
     styleUrls: ['./otp-verification.component.scss']
 })
 export class OtpVerificationComponent implements OnInit, OnDestroy {
-    @ViewChild('inputs', {static: false}) inputs: ElementRef;
-    @ViewChild('otpForm', {static: false}) otpForm: NgForm;
+    @ViewChild('inputs') inputs: ElementRef;
+    @ViewChild('otpForm') otpForm: NgForm;
     protected readonly otpVerificationStep = otpVerificationStep;
     protected readonly otpMessage = otpMessage;
     protected readonly expiredOTPMessage = expiredOTPMessage;

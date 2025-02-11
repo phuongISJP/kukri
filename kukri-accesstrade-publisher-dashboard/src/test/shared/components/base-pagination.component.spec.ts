@@ -1,6 +1,9 @@
-import { BasePaginationComponent } from "src/app/shared/components/base-pagination.component";
+import {
+    BasePaginationComponent
+} from "src/app/shared/components/base-pagination.component";
 import { inject } from "@angular/core/testing";
 import { ConversionReport } from "src/app";
+
 describe('Test BasePaginationComponent: ', () => {
     let underTest: BasePaginationComponent<ConversionReport>;
 

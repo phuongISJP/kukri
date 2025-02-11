@@ -1,9 +1,21 @@
-import {ForgotPasswordComponent} from "../../app/sign-in/forgot-password/forgot-password.component";
-import {inject, TestBed} from "@angular/core/testing";
-import {AuthService, EmailCountryCode, Item, ItemGroup, LocalStorageService} from "../../app";
-import {Router} from "@angular/router";
-import {MockAuthService, MockLocalStorageService, MockRouter} from "./sign-in.component.spec";
-import {Observable} from "rxjs/Observable";
+import {
+    ForgotPasswordComponent
+} from "../../app/sign-in/forgot-password/forgot-password.component";
+import { inject, TestBed } from "@angular/core/testing";
+import {
+    AuthService,
+    EmailCountryCode,
+    Item,
+    ItemGroup,
+    LocalStorageService
+} from "../../app";
+import { Router } from "@angular/router";
+import {
+    MockAuthService,
+    MockLocalStorageService,
+    MockRouter
+} from "./sign-in.component.spec";
+import { of, throwError } from "rxjs";
 
 describe( 'ForgotPasswordComponent Test', () => {
     let underTest: ForgotPasswordComponent;
@@ -99,7 +111,7 @@ describe( 'ForgotPasswordComponent Test', () => {
         underTest.selectedCountry = new Item();
         underTest.selectedCountry.value = countryCode;
         underTest.emailCountryCode = new EmailCountryCode( underTest.email, underTest.selectedCountry.value );
-        spyOn( mockAuthService, 'sendRecoveryCodeBy' ).and.returnValue( Observable.throwError( '' ) );
+        spyOn( mockAuthService, 'sendRecoveryCodeBy' ).and.returnValue( throwError( () => '' ) );
 
         // when
         underTest.sendEmail();
@@ -115,7 +127,7 @@ describe( 'ForgotPasswordComponent Test', () => {
         underTest.selectedCountry = new Item();
         underTest.selectedCountry.value = countryCode;
         underTest.emailCountryCode = new EmailCountryCode( underTest.email, underTest.selectedCountry.value );
-        spyOn( mockAuthService, 'sendRecoveryCodeBy' ).and.returnValue( Observable.of( '' ) );
+        spyOn( mockAuthService, 'sendRecoveryCodeBy' ).and.returnValue( of( '' ) );
 
         // when
         underTest.sendEmail();

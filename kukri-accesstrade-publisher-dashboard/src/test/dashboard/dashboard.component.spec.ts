@@ -1,6 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { NavigationEnd, Router } from '@angular/router';
-import { Observable } from 'rxjs/Observable';
+import { Observable } from 'rxjs';
 import { DashboardComponent } from '../../app/dashboard/dashboard.component';
 import {
     Campaign,
@@ -19,9 +19,11 @@ import {
     SiteService,
     tutorialStep
 } from '../../app';
-import { BehaviorSubject, of } from 'rxjs';
+import { BehaviorSubject, of, throwError } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../app/store/app.state';
+import { loadCurrency } from "../../app/store/actions/account.actions";
+import { ChangeDetectorRef } from "@angular/core";
 
 class MockLocalStorageService {
     getStringItem(key: string): string | null {
@@ -115,6 +117,11 @@ class MockStore {
     select() {
         return of( null );
     }
+    dispatch( action: any) {}
+}
+
+class MockChangeDetectorRef {
+    detectChanges( ) {}
 }
 
 describe('Test DashboardComponent: ', () => {
@@ -131,10 +138,11 @@ describe('Test DashboardComponent: ', () => {
     const isSingleSignOn = true;
     const mockPagesService = new MockPagesService();
     const mockStore = new MockStore();
+    const mockChangeDetectorRef = new MockChangeDetectorRef()
     beforeEach(() => {
         mockRouter = {
             navigate: jasmine.createSpy('navigate'),
-            events: Observable.of(null)
+            events: of(null)
         };
 
         TestBed.configureTestingModule({
@@ -150,6 +158,7 @@ describe('Test DashboardComponent: ', () => {
                 {provide: CryptoService, useValue: mockCryptoService},
                 {provide: Store, useValue: mockStore },
                 {provide: PagesService, useValue: mockPagesService},
+                {provide: ChangeDetectorRef, useValue: mockChangeDetectorRef}
             ]
         });
     });
@@ -166,7 +175,8 @@ describe('Test DashboardComponent: ', () => {
                 CountryService,
                 CryptoService,
                 PagesService,
-                Store
+                Store,
+                ChangeDetectorRef
             ],
             (
                 siteService: SiteService,
@@ -180,6 +190,7 @@ describe('Test DashboardComponent: ', () => {
                 cryptoService: CryptoService,
                 pagesService: PagesService,
                 store: Store<AppState>,
+                cdr: ChangeDetectorRef
             ) => {
                 underTest = new DashboardComponent(
                     siteService,
@@ -192,7 +203,8 @@ describe('Test DashboardComponent: ', () => {
                     countryService,
                     cryptoService,
                     pagesService,
-                    store
+                    store,
+                    cdr
                     );
                 mockPagesService.pageTitle.next( { title: 'Dashboard' } );
             }));
@@ -216,6 +228,7 @@ describe('Test DashboardComponent: ', () => {
             callback();
             return of(null);
         });
+        spyOn(underTest, 'dispatchCurrency').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -234,6 +247,7 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.getListSite).toHaveBeenCalled();
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
         expect(mockRouter.events.subscribe).toHaveBeenCalled();
+        expect(underTest.dispatchCurrency).toHaveBeenCalled();
     });
 
     it('Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -256,6 +270,7 @@ describe('Test DashboardComponent: ', () => {
             callback();
             return of(null);
         });
+        spyOn(underTest, 'dispatchCurrency').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -274,6 +289,7 @@ describe('Test DashboardComponent: ', () => {
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
         expect(mockRouter.navigate).not.toHaveBeenCalled();
         expect(underTest.getLatestCampaign).toHaveBeenCalled();
+        expect(underTest.dispatchCurrency).toHaveBeenCalled();
     });
 
     it( 'Method ngAfterViewChecked SHOULD call correct methods WHEN called', () => {
@@ -287,12 +303,23 @@ describe('Test DashboardComponent: ', () => {
         expect( underTest.detectCurrentPath ).toHaveBeenCalled();
     } );
 
+    it( 'Method dispatchCurrency SHOULD dispatch loadCurrency action WHEN  called ', () => {
+        // given
+        spyOn(mockStore, 'dispatch').and.stub();
+
+        // when
+        underTest.dispatchCurrency();
+
+        // then
+        expect( mockStore.dispatch ).toHaveBeenCalledWith( loadCurrency() );
+    } );
+
     it( 'Method getLatestCampaigns SHOULD set correct values WHEN called', () => {
         // given
         const campaigns1 = new Campaign(1, 'campaign 1');
         const campaigns2 = new Campaign(2, 'campaign 2');
         const campaigns = [campaigns1, campaigns2];
-        spyOn(mockCampaignService, 'getLatestCampaigns' ).and.returnValue( Observable.of( campaigns ) );
+        spyOn(mockCampaignService, 'getLatestCampaigns' ).and.returnValue( of( campaigns ) );
         spyOn(mockCampaignService.latestCampaigns, 'next' ).and.stub();
 
         // when
@@ -375,7 +402,7 @@ describe('Test DashboardComponent: ', () => {
 
         const sites: Site[] = [site1, site2, site3];
         underTest.sites = sites;
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
+        spyOn(mockSiteService, 'listSites').and.returnValue(of(sites));
         spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
 
         // when
@@ -391,7 +418,7 @@ describe('Test DashboardComponent: ', () => {
 
     it('Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is empty', () => {
         // given
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of([]));
+        spyOn(mockSiteService, 'listSites').and.returnValue(of([]));
         spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
 
         // when
@@ -405,7 +432,7 @@ describe('Test DashboardComponent: ', () => {
 
     it('Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites failed', () => {
         // given
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.throw(new Error));
+        spyOn(mockSiteService, 'listSites').and.returnValue(throwError(new Error));
         spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
 
         // when
@@ -421,7 +448,7 @@ describe('Test DashboardComponent: ', () => {
         // given
         const joinUs: string = 'JOIN_US';
         const nextPage = '/dashboard/welcome-messages/join-us';
-        spyOn(mockPublisherAccountService, 'getOnboardingStatus').and.returnValue(Observable.of(joinUs));
+        spyOn(mockPublisherAccountService, 'getOnboardingStatus').and.returnValue(of(joinUs));
 
         // when
         underTest.checkOnboardingStatus();
@@ -434,7 +461,7 @@ describe('Test DashboardComponent: ', () => {
         // given
         const exploreWithUs: string = 'EXPLORE_WITH_US';
         const nextPage = '/dashboard/welcome-messages/explore-with-us';
-        spyOn(mockPublisherAccountService, 'getOnboardingStatus').and.returnValue(Observable.of(exploreWithUs));
+        spyOn(mockPublisherAccountService, 'getOnboardingStatus').and.returnValue(of(exploreWithUs));
 
         // when
         underTest.checkOnboardingStatus();
@@ -451,8 +478,8 @@ describe('Test DashboardComponent: ', () => {
         const expectedinpageLink = `https://inpage.es/autologin.php?secret=${expectedAes256Secret}`;
         const expectedSuperPointPageLink = `https://superpoint.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&country=sg`;
         const expectedShopBonusPageLink = `https://shop-bonus.accesstrade.global/autologin.php?secret=${expectedAes256Secret}`;
-        spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(Observable.of(expectedAes256Secret));
-        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(Observable.of('SG'));
+        spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(of(expectedAes256Secret));
+        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(of('SG'));
         spyOn(underTest, 'getSuperPointPageLink').and.returnValue('https://superpoint.accesstrade.global/autologin.php?secret=');
         spyOn(underTest, 'getShopBonusPageLink').and.returnValue('https://shop-bonus.accesstrade.global/autologin.php?secret=');
         spyOn(underTest, 'setShopBonusEnabled').and.stub();
@@ -472,7 +499,7 @@ describe('Test DashboardComponent: ', () => {
     it('Method setReferralMenu SHOULD call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return valid campaign ID', () => {
         // given
         const campaignId = 13;
-        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(Observable.of(campaignId));
+        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(of(campaignId));
         spyOn(underTest, 'setReferralMenuAndInvitationUrlStatus').and.stub();
 
         // when
@@ -486,7 +513,7 @@ describe('Test DashboardComponent: ', () => {
     it('Method setReferralMenu SHOULD not call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return default campaign ID', () => {
         // given
         const campaignId = 0;
-        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(Observable.of(campaignId));
+        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(of(campaignId));
         spyOn(underTest, 'setReferralMenuAndInvitationUrlStatus').and.stub();
 
         // when
@@ -500,7 +527,7 @@ describe('Test DashboardComponent: ', () => {
     it('Method setReferralInvitationUrlStatus SHOULD set isReferralMenuEnabled and isReferralUrlEnabled to false WHEN camapign status is terminated', () => {
         // given
         const terminated: string = 'TERMINATED';
-        spyOn(mockCampaignService, 'findCampaignStatus').and.returnValue(Observable.of(terminated));
+        spyOn(mockCampaignService, 'findCampaignStatus').and.returnValue(of(terminated));
         const campaignId = 12;
 
         // when
@@ -515,7 +542,7 @@ describe('Test DashboardComponent: ', () => {
     it('Method setReferralInvitationUrlStatus SHOULD set isReferralMenuEnabled and isReferralUrlEnabled to true WHEN camapign status is running', () => {
         // given
         const running: string = 'RUNNING';
-        spyOn(mockCampaignService, 'findCampaignStatus').and.returnValue(Observable.of(running));
+        spyOn(mockCampaignService, 'findCampaignStatus').and.returnValue(of(running));
         const campaignId = 12;
 
         // when
@@ -530,7 +557,7 @@ describe('Test DashboardComponent: ', () => {
     it('Method setReferralInvitationUrlStatus SHOULD set isReferralMenuEnabled to true and isReferralUrlEnabled to false WHEN camapign status is other than runnign and terminated', () => {
         // given
         const paused: string = 'PAUSED';
-        spyOn(mockCampaignService, 'findCampaignStatus').and.returnValue(Observable.of(paused));
+        spyOn(mockCampaignService, 'findCampaignStatus').and.returnValue(of(paused));
         const campaignId = 12;
 
         // when
@@ -545,7 +572,7 @@ describe('Test DashboardComponent: ', () => {
     it('Method setSuperPointEnabled SHOULD call set super point enabled WHEN return super point', () => {
         // given
         const expected = true;
-        spyOn(mockCountryService, 'isSuperPointEnabled').and.returnValue(Observable.of(expected));
+        spyOn(mockCountryService, 'isSuperPointEnabled').and.returnValue(of(expected));
 
         // when
         underTest.setSuperPointEnabled();
@@ -557,7 +584,7 @@ describe('Test DashboardComponent: ', () => {
     it('Method setSmartLinkTagEnabled SHOULD call getIsSmartLinkTagIsEnabled and set correct value for isSmartLinkTagMenuEnabled WHEN called', () => {
         // given
         const expected = true;
-        spyOn(mockPublisherAccountService, 'getIsSmartLinkTagIsEnabled').and.returnValue(Observable.of(expected));
+        spyOn(mockPublisherAccountService, 'getIsSmartLinkTagIsEnabled').and.returnValue(of(expected));
 
         // when
         underTest.setSmartLinkTagEnabled();
@@ -610,7 +637,7 @@ describe('Test DashboardComponent: ', () => {
         underTest.isLoading = true;
         underTest.isFailed = false;
         spyOn(underTest, 'generateInfluencerLinkUrl').and.stub();
-        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.throw(new Error));
+        mockStore.select = jasmine.createSpy('select').and.returnValue(throwError(() => new Error('Some error')));
 
         // when
         underTest.setInfluencePublisher();

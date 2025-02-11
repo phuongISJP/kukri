@@ -1,11 +1,12 @@
-import { Directive, AfterViewInit, OnDestroy } from '@angular/core';
-import { Subscription } from 'rxjs/Subscription';
+import { AfterViewInit, Directive, OnDestroy } from '@angular/core';
 import { DeviceService } from '../../services';
+import { Subscription } from "rxjs";
 
 declare let $: any;
 
-@Directive({
+@Directive( {
     selector: '[customDateRangePicker]',
+    standalone: true
 })
 export class CustomDateRangePickerDirective implements AfterViewInit, OnDestroy {
 

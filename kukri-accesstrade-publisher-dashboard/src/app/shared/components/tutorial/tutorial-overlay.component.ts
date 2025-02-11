@@ -1,6 +1,6 @@
     import { Component, Input } from "@angular/core";
 import { TutorialElementBaseComponent } from "./tutorial-element-base.component";
-import { LocalStorageService } from '../../../shared/services';
+import { LocalStorageService } from '../../services';
 
 @Component( {
     selector: 'tutorial-overlay',
@@ -21,7 +21,7 @@ export class TutorialOverlayComponent extends TutorialElementBaseComponent {
     }
 
     @Input( 'switchStatus' )
-    set setSwitchStatus( switchStatus: string ) {
+    set setSwitchStatus( switchStatus: string | number ) {
         this.updateStep();
     }
 

@@ -22,7 +22,7 @@ import { env } from '../../../../../environments/environment';
 import { NgForm } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { selectAccountError, selectGetAccountLoading } from '../../../../store/selectors/account.selectors';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import { selectIsLegacyPublisherIdentificationDataEnabled } from '../../../../store/selectors/country.selectors';
 import { AppState } from '../../../../store/app.state';
 
@@ -33,11 +33,11 @@ import { AppState } from '../../../../store/app.state';
 } )
 
 export class UpdateAccountDetailsComponent implements OnInit, OnDestroy {
-    @ViewChild( 'idCardImageInput', { static: false } ) uploadIdCardImage: ElementRef;
-    @ViewChild( 'npwpImageInput', { static: false } ) uploadNpwpImage: ElementRef;
-    @ViewChild( 'pkpImageInput', { static: false } ) uploadPkpImage: ElementRef;
-    @ViewChild( 'corporateForm', { static: false } ) corporateForm: NgForm;
-    @ViewChild( 'individualForm', { static: false } ) individualForm: NgForm;
+    @ViewChild('idCardImageInput') uploadIdCardImage: ElementRef;
+    @ViewChild('npwpImageInput') uploadNpwpImage: ElementRef;
+    @ViewChild('pkpImageInput') uploadPkpImage: ElementRef;
+    @ViewChild('corporateForm') corporateForm: NgForm;
+    @ViewChild('individualForm') individualForm: NgForm;
 
     individual = new IndividualAccount();
     corporate = new CorporateAccount();

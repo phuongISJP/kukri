@@ -1,12 +1,11 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import { MatDialog } from '@angular/material';
 
 import { Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import { forkJoin } from 'rxjs';
 
 import {
     apiParamValueSeparator,
@@ -48,6 +47,8 @@ import { selectIsLoadingLargeReport } from '../../../../store/selectors/report.s
 import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../store/actions/report.actions';
 import { CanComponentDeactivate } from '../../../../shared/guards/large-report.guard';
 import { TakeUntilDestroy } from '../../../../shared/decorators';
+import { MatDialog } from "@angular/material/dialog";
+import { selectCurrency } from "../../../../store/selectors/account.selectors";
 
 const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
@@ -77,7 +78,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
-
     campaignId: number;
     customerType: string;
     isShowCampaignSummary = true;
@@ -89,17 +89,14 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         new ItemGroup(periodBase.paidDate)
     ];
     selectedDateType: Item = this.dateTypes[0];
-
-    campaignNames: Item[] = [];
     selectedCampaigns: ItemGroup[] = [];
     isDefaultResult = true;
     isNoData = false;
     invoiceNumber = '';
     emailCountryCode: EmailCountryCode;
-
     selectedSelectors: Item[] = [];
-
     isLoadingLargeReport = false;
+    subscriptions: Subscription[] = []
 
     private componentDestroy: () => Observable<unknown>;
 
@@ -149,6 +146,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     ngOnDestroy() {
+        this.subscriptions.forEach( sub => sub.unsubscribe() )
     }
 
     checkAccountActivated() {
@@ -314,12 +312,12 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate);
     }
 
-    setCurrency() {
-        this.publisherAccountService.getCurrency().subscribe(
-            (currency: string) => {
+    setCurrency(): void {
+        this.subscriptions.push(this.store.select(selectCurrency).subscribe(
+            ( currency: string ) => {
                 this.currencyCode = currency;
             }
-        );
+        ));
     }
 
     getInvoiceNumberAndPaymentDate() {

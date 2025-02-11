@@ -1,11 +1,16 @@
-import { NgModule } from '@angular/core';
-import { AccountSettingsComponent } from './account-settings.component';
-import { BasePropertyModule, SitesModule } from './sites';
-import { BankAccountModule } from './bank-account';
-import { PublisherAccountModule } from './publisher-account';
-import { BaseModule, MinimumPaymentModule, PipesModule } from '../../shared/modules';
-import { DirectivesModule } from '../../shared/modules/directives.module';
-import { AtNoticeModule } from '../../shared/modules/at-notice.module';
+import {
+    BaseModule,
+    DirectivesModule,
+    MinimumPaymentModule,
+    PipesModule
+} from "../../shared/modules";
+import { NgModule } from "@angular/core";
+import { SitesModule } from "../sites/sites.module";
+import { BankAccountModule } from "./bank-account";
+import { PublisherAccountModule } from "./publisher-account";
+import { BasePropertyModule } from "./sites";
+import { AtNoticeModule } from "../../shared/modules/at-notice.module";
+import { AccountSettingsComponent } from "./account-settings.component";
 
 @NgModule( {
     imports: [

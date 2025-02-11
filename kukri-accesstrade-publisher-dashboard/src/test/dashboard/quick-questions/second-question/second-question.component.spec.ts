@@ -1,7 +1,7 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { SecondQuestionComponent, Site, SiteService } from '../../../../app';
 import { Router } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { of } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../app/store/app.state';
 

@@ -4,7 +4,6 @@ import { WhitespaceValidatorDirective } from '../directives/whitespace-validator
 import { TooltipDirective } from '../directives/at-tooltip/at-tooltip.directive';
 import { ScrollTabDirective } from '../directives/scroll-tab/scroll-tab.directive';
 import { LoadingButtonDirective } from '../directives/loading-button/loading-button.directive';
-import { CustomDateRangePickerDirective } from '../directives';
 import { DraggableScrollDirective } from '../directives/draggable-scroll/draggable-scroll.directive';
 
 @NgModule({
@@ -14,15 +13,13 @@ import { DraggableScrollDirective } from '../directives/draggable-scroll/draggab
         TooltipDirective,
         ScrollTabDirective,
         LoadingButtonDirective,
-        CustomDateRangePickerDirective,
-        DraggableScrollDirective
+        DraggableScrollDirective,
     ],
     exports: [
         OnlyAlphabetNumberDirective,
         WhitespaceValidatorDirective,
         TooltipDirective,
         ScrollTabDirective,
-        CustomDateRangePickerDirective,
         LoadingButtonDirective,
         DraggableScrollDirective
     ]

@@ -1,10 +1,7 @@
-import { TestBed, inject } from '@angular/core/testing';
-import {
-    ApiService, PublisherAccountService
-} from '../../../../app';
-import { of, Observable } from 'rxjs';
+import { inject, TestBed } from '@angular/core/testing';
+import { ApiService, PublisherAccountService } from '../../../../app';
+import { Observable, of } from 'rxjs';
 import { Assert } from 'src/test/assert';
-import { Http } from '@angular/http';
 
 export class MockApiService {
     getPlainText(): Observable<any> {
@@ -16,9 +13,6 @@ export class MockApiService {
     }
 }
 
-export class MockHttp {
-}
-
 describe( 'PublisherAccountService Test', () => {
     let underTest: PublisherAccountService;
     const mockApiService = new MockApiService();
@@ -26,7 +20,6 @@ describe( 'PublisherAccountService Test', () => {
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [PublisherAccountService,
-                { provide: Http, useValue: new MockHttp() },
                 { provide: ApiService, useValue: mockApiService }]
         } );
     } );

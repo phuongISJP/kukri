@@ -4,7 +4,7 @@ import {
     accountDetailsSuccess,
     accountSettingsCheckingFailure,
     accountSettingsCheckingSuccess,
-    loadAccountDetails,
+    loadAccountDetails, loadCurrencyFailure, loadCurrencySuccess,
     updatePasswordSuccess
 } from '../actions/account.actions';
 import { AccountState, initialState } from '../states/account.state';
@@ -41,6 +41,17 @@ const _accountReducer = createReducer(
         ...state,
         getAccountError: true,
         isLoading: false
+    }) ),
+
+    /* Load Currency */
+    on( loadCurrencySuccess, ( state, {currency} ) => ({
+        ...state,
+        currency,
+        isLoading: false,
+    }) ),
+    on( loadCurrencyFailure, ( state ) => ({
+        ...state,
+        isLoading: false,
     }) ),
 
     /* Update Password */

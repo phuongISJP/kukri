@@ -1,27 +1,32 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { accountFeatureKey, AccountState } from '../states/account.state';
 
-export const selectAccountState = createFeatureSelector<AccountState>(accountFeatureKey);
+export const selectAccountState = createFeatureSelector<AccountState>( accountFeatureKey );
 
 export const selectAccountSettingChecking = createSelector(
     selectAccountState,
-    (state: AccountState) => state.accountSettingChecking
+    ( state: AccountState ) => state.accountSettingChecking
 );
 
 export const selectAccountDetails = createSelector(
     selectAccountState,
-    ({ accountDetails, isIndividualAccount }: AccountState) => ({
+    ( { accountDetails, isIndividualAccount }: AccountState ) => ({
         accountDetails,
         isIndividualAccount
     })
 );
 
+export const selectCurrency = createSelector(
+    selectAccountState,
+    ( state: AccountState ) => state.currency
+)
+
 export const selectAccountError = createSelector(
     selectAccountState,
-    (state: AccountState) => state.getAccountError
+    ( state: AccountState ) => state.getAccountError
 );
 
 export const selectGetAccountLoading = createSelector(
     selectAccountState,
-    (state: AccountState) => state.isLoading
+    ( state: AccountState ) => state.isLoading
 );

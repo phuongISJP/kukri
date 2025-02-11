@@ -1,10 +1,18 @@
-import { tutorialStep } from "../../shared/constants/tutorial";
-import { googleChartsChartWidthForSmartPhone } from "../../shared/constants/google-charts/common";
-import { TutorialBaseComponent } from "../../shared/components/tutorial/tutorial-base.component";
-import {LocalStorageService} from '../../shared/services';
+import {
+    googleChartsChartWidthForSmartPhone,
+    isTutorialActivated,
+    LocalStorageService,
+    tutorialStep, tutorialStepName
+} from "../../shared";
+import { Component } from "@angular/core";
+import {
+    TutorialBaseComponent
+} from "../../shared/components/tutorial/tutorial-base.component";
 
-declare let $: any;
-
+@Component({
+    selector: "app-tutorial-containing-page-base",
+    template: ``
+})
 export class TutorialContainingPageBaseComponent extends TutorialBaseComponent {
     switchTutorial = 0;
     tutorialStep = tutorialStep;

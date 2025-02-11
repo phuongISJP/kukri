@@ -1,7 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { PagesService, SiteService } from '../../../shared/services';
-import { SmartLinkTagKeyDetailsModel } from "../../../shared/models/smart-link-tag/smart-link-tag.model";
-import { PublisherAccountService } from "../../../shared/services/account-settings/publisher-account.service";
+import {
+    PagesService,
+    PublisherAccountService,
+    SiteService,
+    SmartLinkTagKeyDetailsModel
+} from '../../../shared';
+import { Clipboard } from "@angular/cdk/clipboard";
 
 @Component( {
     selector: 'app-smart-link-tag',
@@ -15,7 +19,11 @@ export class SmartLinkTagComponent implements OnInit {
     generatedScript: string;
     currentSiteId: number;
     alertCopySwitch: boolean;
-    constructor( private siteService: SiteService, private publisherAccountService: PublisherAccountService, private pagesService: PagesService) {
+    constructor(
+        private siteService: SiteService,
+        private publisherAccountService: PublisherAccountService,
+        private pagesService: PagesService,
+        private clipboard: Clipboard) {
         this.pagesService.pageTitle.next( 'Smart Link Tag' );
     }
 
@@ -74,9 +82,8 @@ export class SmartLinkTagComponent implements OnInit {
         );
     }
 
-    onCopy( isCopied: boolean ) {
-        if ( isCopied ) {
-            this.alertCopySwitch = !this.alertCopySwitch;
-        }
+    onCopy( content: string ) {
+        this.clipboard.copy(content)
+        this.alertCopySwitch = !this.alertCopySwitch;
     }
 }

@@ -1,5 +1,16 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import {
+    Component,
+    Input,
+    OnChanges,
+    OnDestroy,
+    OnInit,
+    SimpleChanges
+} from '@angular/core';
 import { Campaign } from '../../models';
+import { Subscription } from "rxjs";
+import { AppState } from "../../../store/app.state";
+import { Store } from "@ngrx/store";
+import { selectCurrency } from "../../../store/selectors/account.selectors";
 
 
 @Component( {
@@ -7,7 +18,7 @@ import { Campaign } from '../../models';
     templateUrl: './latest-campaigns.component.html',
     styleUrls: ['latest-campaigns.component.scss']
 } )
-export class LatestCampaignsComponent implements OnChanges {
+export class LatestCampaignsComponent implements OnInit, OnChanges, OnDestroy {
     @Input() title = 'New campaigns';
     @Input() campaigns: Campaign[] = [];
     @Input() columns = 2;
@@ -17,6 +28,31 @@ export class LatestCampaignsComponent implements OnChanges {
     noImagePath = 'assets/images/no-image.png';
     totalPages: number;
     currentPage = 1;
+    currencyCode: string;
+    subscriptionGetCurrency: Subscription;
+
+    constructor(
+        private store: Store<AppState>
+    ) {
+    }
+
+    ngOnInit() {
+        this.setCurrency();
+    }
+
+    ngOnDestroy() {
+        if ( this.subscriptionGetCurrency ) {
+            this.subscriptionGetCurrency.unsubscribe();
+        }
+    }
+
+    setCurrency(): void {
+        this.subscriptionGetCurrency = this.store.select( selectCurrency ).subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        );
+    }
 
     splitArrayIntoColumns = () => {
         this.campaignsPages = [];

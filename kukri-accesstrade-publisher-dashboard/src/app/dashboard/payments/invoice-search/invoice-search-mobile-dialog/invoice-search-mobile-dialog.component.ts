@@ -1,26 +1,26 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import {
     CUSTOM_RANGE,
     DateRangePickerService,
     reportRangeLabels
 } from '../../../../shared';
-import { FormControl, FormGroup } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatRadioChange } from '@angular/material';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import {
     RadioButtonItem
 } from '../../../../shared/models/common/radio-button-item.model';
+import { MatRadioChange } from "@angular/material/radio";
 
 @Component( {
     selector: 'app-invoice-search-mobile-dialog',
     templateUrl: './invoice-search-mobile-dialog.component.html',
-    styleUrls: ['./invoice-search-mobile-dialog.component.scss']
+    styleUrls: ['./invoice-search-mobile-dialog.component.scss'],
 } )
 export class InvoiceSearchMobileDialogComponent implements OnInit {
     dateRangeValues = this.dateRangePickerService.reportRanges;
     selectedItem: RadioButtonItem = new RadioButtonItem( reportRangeLabels[0], null, false );
     itemsForSelector: RadioButtonItem[] = [];
-    invoiceSearchForm: FormGroup;
+    invoiceSearchForm: UntypedFormGroup;
     customPeriodItem = new RadioButtonItem( CUSTOM_RANGE, {
         fromDate: this.dateRangeValues[reportRangeLabels[0]][0],
         toDate: this.dateRangeValues[reportRangeLabels[0]][1]
@@ -57,8 +57,8 @@ export class InvoiceSearchMobileDialogComponent implements OnInit {
     }
 
     initForm() {
-        this.invoiceSearchForm = new FormGroup( {
-            period: new FormControl( this.data.name ),
+        this.invoiceSearchForm = new UntypedFormGroup( {
+            period: new UntypedFormControl( this.data.name ),
         } );
     }
 
@@ -93,9 +93,10 @@ export class InvoiceSearchMobileDialogComponent implements OnInit {
         this.selectedItem = this.customPeriodItem;
     }
 
-    updateCheckedItems() {
-        this.itemsForSelector.forEach( item => {
-            item.checked = item.name === this.selectedItem.name;
-        } );
+    updateCheckedItems(): void {
+        this.itemsForSelector = this.itemsForSelector.map(item => ({
+            ...item,
+            checked: item.name === this.selectedItem.name
+        }));
     }
 }

@@ -1,8 +1,7 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { CountCampaignSummariesRequest, DeviceService, Item, ItemGroup, SiteService } from 'src/app';
 import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import { forkJoin } from 'rxjs';
 import {
     apiParamValueSeparator,
     campaignApplications,
@@ -16,7 +15,7 @@ import {
     LocalStorageService,
     PublisherAccountService
 } from '../../services';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import { ItemValuesPipe } from '../../pipes';
 import { AppState } from '../../../store/app.state';
 import { Store } from '@ngrx/store';
@@ -24,6 +23,7 @@ import { countCampaignSummaries } from '../../../store/actions/campaigns.actions
 import {
     CampaignsSearchMobileDialogComponent
 } from '../campaigns-search-mobile-dialog/campaigns-search-mobile-dialog.component';
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: 'app-campaigns-search',

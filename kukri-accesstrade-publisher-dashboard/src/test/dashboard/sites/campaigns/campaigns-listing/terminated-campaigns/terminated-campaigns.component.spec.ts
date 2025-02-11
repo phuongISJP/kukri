@@ -9,6 +9,7 @@ import {
     CreativeService,
     FindCampaignListRequest,
     LocalStorageService,
+    PublisherAccountService,
     SiteService
 } from 'src/app';
 import { TerminatedCampaignsComponent } from '../../../../../../app';
@@ -18,6 +19,7 @@ import {
     loadListTerminatedCampaigns
 } from '../../../../../../app/store/actions/campaigns.actions';
 import { MockStore } from '../base-campaigns-listing.component.spec';
+import { Observable, of } from "rxjs";
 
 class MockCampaignService {
 }
@@ -37,6 +39,12 @@ class MockLocalStorageService {
 class MockCreativeService {
 }
 
+class MockPublisherAccountService {
+    getCurrency(): Observable<any> {
+        return of (null)
+    }
+}
+
 describe( 'TerminatedCampaignsComponent Test', () => {
     let underTest: TerminatedCampaignsComponent;
 
@@ -47,6 +55,7 @@ describe( 'TerminatedCampaignsComponent Test', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
     const mockStore = new MockStore();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -58,6 +67,7 @@ describe( 'TerminatedCampaignsComponent Test', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: Store, useValue: mockStore },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
@@ -68,18 +78,24 @@ describe( 'TerminatedCampaignsComponent Test', () => {
             Router,
             CreativeService,
             LocalStorageService,
-            ViewportScroller, Store],
+            ViewportScroller,
+            Store,
+            PublisherAccountService],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
           router: Router, creativeService: CreativeService, localStorageService: LocalStorageService,
-          viewportScroller: ViewportScroller, store: Store<AppState> ) => {
+          viewportScroller: ViewportScroller, store: Store<AppState>, publisherAccountService: PublisherAccountService ) => {
             underTest = new TerminatedCampaignsComponent(
                 campaignService,
                 siteService,
                 activatedRoute,
                 router,
-                creativeService, localStorageService, viewportScroller, store );
+                creativeService,
+                localStorageService,
+                viewportScroller,
+                store,
+                publisherAccountService );
         }
     ) );
 

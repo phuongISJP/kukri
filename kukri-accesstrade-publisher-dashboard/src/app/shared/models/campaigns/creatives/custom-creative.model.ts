@@ -25,6 +25,7 @@ export class CustomCreative {
     createdOn: string;
     isNew?: boolean;
     autoOpenCreated?: boolean;
+    isCjAffiliateCampaign?: boolean;
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
                  selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false,

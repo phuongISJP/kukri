@@ -1,13 +1,20 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { MatCheckboxModule, MatProgressBarModule } from '@angular/material';
 import { FormsModule } from '@angular/forms';
 
 import { NgxLoadingModule } from 'ngx-loading';
 
-import { AtPaginationModule, BaseModule, ConfirmDialogDialogModule, PipesModule, SingleSelectorModule } from 'src/app/shared/modules';
+import {
+  AtPaginationModule,
+  BaseModule,
+  ConfirmDialogDialogModule,
+  PipesModule,
+  SingleSelectorModule
+} from 'src/app/shared/modules';
 import { CampaignSummaryComponent } from './campaign-summary.component';
-import { DirectivesModule } from '../../../../../shared/modules/directives.module';
+import { DirectivesModule } from '../../../../../shared/modules';
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatProgressBarModule } from "@angular/material/progress-bar";
 
 @NgModule({
   declarations: [ CampaignSummaryComponent ],

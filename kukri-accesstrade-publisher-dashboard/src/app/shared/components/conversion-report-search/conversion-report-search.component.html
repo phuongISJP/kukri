@@ -116,7 +116,7 @@
                            spellcheck="false"
                            matInput
                            class="invoice-number-input"
-                           (input)="onInvoiceChanged($event?.target?.value)"
+                           (input)="onInvoiceChanged($event)"
                            (click)="stopPropagation($event)"
                            [(ngModel)]="invoiceNumber"
                            placeholder="{{'Invoice Number' | translate}}">

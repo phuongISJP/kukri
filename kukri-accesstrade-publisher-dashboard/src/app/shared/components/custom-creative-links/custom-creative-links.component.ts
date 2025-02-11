@@ -11,7 +11,7 @@ import {
     SiteService
 } from '../../services';
 import { CREATIVE_IDS_KEY } from '../../constants/custom-creative/custom-creative';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import { defaultPeriodForMonthlyReport } from '../../constants';
 import { ActivatedRoute, Router } from '@angular/router';
 

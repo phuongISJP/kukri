@@ -8,6 +8,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
+import {
+    CustomDateRangePickerDirective,
+    DateRangePickerDirective
+} from "../../../shared/directives/daterangepicker";
 import {NgbDropdownModule} from "@ng-bootstrap/ng-bootstrap";
 
 @NgModule( {
@@ -16,11 +20,13 @@ import {NgbDropdownModule} from "@ng-bootstrap/ng-bootstrap";
         InvoiceSearchMobileDialogModule,
         DirectivesModule,
         FormsModule,
-        TranslateModule,
+        TranslateModule.forRoot(),
         CommonModule,
         MatInputModule,
         DateRangePickerModule,
         ReactiveFormsModule,
+        DateRangePickerDirective,
+        CustomDateRangePickerDirective,
         NgbDropdownModule,
     ],
     exports: [InvoiceSearchComponent],

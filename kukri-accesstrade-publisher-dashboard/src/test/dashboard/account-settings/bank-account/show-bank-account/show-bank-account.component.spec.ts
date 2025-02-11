@@ -2,9 +2,9 @@ import {inject, TestBed} from '@angular/core/testing';
 import {Router} from '@angular/router';
 import {
     ShowBankAccountComponent
-} from '../../../../../app/dashboard/account-settings/bank-account/show-bank-account/show-bank-account.component';
+} from '../../../../../app/dashboard/account-settings';
 import {BankAccount, BankAccountService, Currency} from '../../../../../app';
-import {BehaviorSubject, Observable} from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import {OtpGuard} from '../../../../../app/shared/guards/otp.guard';
 import {Store} from '@ngrx/store';
 import {AppState} from '../../../../../app/store/app.state';
@@ -19,7 +19,7 @@ class MockBankAccountService {
     bankAccount$ = this.bankAccount.asObservable();
 
     getBankAccount() {
-        return Observable.of(new BankAccount());
+        return of(new BankAccount());
     };
 
     setBankAccount(bankAccount: any) {
@@ -36,7 +36,7 @@ class MockOtpGuard {
 
 class MockStore {
     select() {
-        return Observable.of(null);
+        return of(null);
     }
 }
 
@@ -46,7 +46,7 @@ class MockMatDialog {
 
 class MockMatDialogRef {
     afterClosed() {
-        return Observable.of(null);
+        return of(null);
     }
 }
 
@@ -127,9 +127,9 @@ describe('ShowBankAccountComponent Test', () => {
         // given
         const bankAccount = new BankAccount();
         bankAccount.currency = new Currency("code", "name");
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(of(bankAccount));
         spyOn(mockBankAccountService, 'setBankAccount').and.stub();
-        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of({isBankAccountValid: true}));
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of({isBankAccountValid: true}));
         spyOn(underTest, 'openPopupEditBankAccount' ).and.stub();
 
         // when
@@ -148,9 +148,9 @@ describe('ShowBankAccountComponent Test', () => {
         const bankAccount = new BankAccount();
         bankAccount.currency = new Currency("code", "name");
         const result = true;
-        mockMatDialogRef.afterClosed = jasmine.createSpy('afterClosed').and.returnValue(Observable.of(result));
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
-        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of({isBankAccountValid: false}));
+        mockMatDialogRef.afterClosed = jasmine.createSpy('afterClosed').and.returnValue(of(result));
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(of(bankAccount));
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of({isBankAccountValid: false}));
         spyOn(underTest, 'openPopupEditBankAccount' ).and.stub();
         localStorage.setItem('otpToken', 'value');
 
@@ -167,9 +167,9 @@ describe('ShowBankAccountComponent Test', () => {
         // given
         const result = true;
         spyOn(underTest, 'handleErrors').and.stub();
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue( Observable.throw( new Error('error') ) );
-        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of({isBankAccountValid: false}));
-        mockMatDialogRef.afterClosed = jasmine.createSpy('afterClosed').and.returnValue(Observable.of(result));
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue( throwError( () =>  new Error('error') ) );
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of({isBankAccountValid: false}));
+        mockMatDialogRef.afterClosed = jasmine.createSpy('afterClosed').and.returnValue(of(result));
         spyOn( underTest, 'openPopupEditBankAccount' ).and.stub();
 
         // when

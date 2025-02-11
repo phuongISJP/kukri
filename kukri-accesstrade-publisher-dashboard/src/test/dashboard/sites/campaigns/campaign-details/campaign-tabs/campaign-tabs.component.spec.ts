@@ -1,9 +1,11 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { CampaignTabsComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/campaign-tabs.component';
+import {
+    CampaignTabsComponent
+} from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/campaign-tabs.component';
 import { Campaign } from 'src/app/shared/models';
 import { CreativeService, SiteService } from 'src/app/shared/services';
-import {Observable, of} from 'rxjs';
-import {ActivatedRoute, Params, Router} from "@angular/router";
+import { from, Observable, of } from 'rxjs';
+import { ActivatedRoute, Router } from "@angular/router";
 
 class MockCreativeService {
     listCreativeAvailabilities( siteId: number, campaignId: number ): Observable<Campaign> {
@@ -39,7 +41,7 @@ describe( 'CampaignTabsComponent Test', () => {
             navigate: jasmine.createSpy( 'navigate' ),
         }
         mockActivatedRoute = {
-            'queryParams': Observable.from( [{ 'tabIndex': tabIndex }] )
+            'queryParams': from( [{ 'tabIndex': tabIndex }] )
         };
         TestBed.configureTestingModule( {
             providers: [
@@ -73,7 +75,7 @@ describe( 'CampaignTabsComponent Test', () => {
         campaign.quickLinkAvailable = true;
         campaign.affiliationStatus = 'APPROVED'
         spyOn( underTest, 'setCustomCreativeTabName' );
-        spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( Observable.of( campaign ) );
+        spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( of( campaign ) );
 
         // when
         underTest.ngOnInit();
@@ -96,7 +98,7 @@ describe( 'CampaignTabsComponent Test', () => {
         underTest.campaign = campaign;
         const error: Error = new Error();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
-        spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( Observable.of( error ) );
+        spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( of( error ) );
 
         // when
         underTest.ngOnInit();
@@ -116,7 +118,7 @@ describe( 'CampaignTabsComponent Test', () => {
         // given
         underTest.selectedTab = tabIndex;
         const params = {tabIndex: tabIndex};
-        spyOn(mockActivatedRoute, 'queryParams').and.returnValue(of(params));
+        spyOn(mockActivatedRoute.queryParams, 'subscribe').and.returnValue(params);
 
         // when
         underTest.setSelectedTabIndex();

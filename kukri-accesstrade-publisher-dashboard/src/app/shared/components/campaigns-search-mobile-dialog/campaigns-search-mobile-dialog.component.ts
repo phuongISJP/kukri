@@ -1,10 +1,10 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 import { SearchCheckboxMobileDialogComponent } from '../search-checkbox-mobile-dialog/search-checkbox-mobile-dialog.component';
 import { ItemGroup } from '../../models';
 import { LocalizationService } from '../../services';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from "@angular/material/dialog";
 
 export interface CampaignsSearchMobileDialogData {
   keyword: string;
@@ -25,27 +25,27 @@ export interface CampaignsSearchMobileDialogData {
 })
 export class CampaignsSearchMobileDialogComponent implements OnInit {
 
-  campaignsSearchForm: FormGroup;
+  campaignsSearchForm: UntypedFormGroup;
   isFormChanged = false;
 
-  get keywordFormControl(): FormControl {
-    return this.campaignsSearchForm && this.campaignsSearchForm.controls['keyword'] as FormControl;
+  get keywordFormControl(): UntypedFormControl {
+    return this.campaignsSearchForm && this.campaignsSearchForm.controls['keyword'] as UntypedFormControl;
   }
 
-  get campaignCategoriesFormArray(): FormArray {
-    return this.campaignsSearchForm && this.campaignsSearchForm.controls['campaignCategories'] as FormArray;
+  get campaignCategoriesFormArray(): UntypedFormArray {
+    return this.campaignsSearchForm && this.campaignsSearchForm.controls['campaignCategories'] as UntypedFormArray;
   }
 
-  get campaignTypesFormArray(): FormArray {
-    return this.campaignsSearchForm && this.campaignsSearchForm.controls['campaignTypes'] as FormArray;
+  get campaignTypesFormArray(): UntypedFormArray {
+    return this.campaignsSearchForm && this.campaignsSearchForm.controls['campaignTypes'] as UntypedFormArray;
   }
 
-  get campaignApplicationsFormArray(): FormArray {
-    return this.campaignsSearchForm && this.campaignsSearchForm.controls['campaignApplications'] as FormArray;
+  get campaignApplicationsFormArray(): UntypedFormArray {
+    return this.campaignsSearchForm && this.campaignsSearchForm.controls['campaignApplications'] as UntypedFormArray;
   }
 
-  get countriesFormArray(): FormArray {
-    return this.campaignsSearchForm && this.campaignsSearchForm.controls['countries'] as FormArray;
+  get countriesFormArray(): UntypedFormArray {
+    return this.campaignsSearchForm && this.campaignsSearchForm.controls['countries'] as UntypedFormArray;
   }
 
   get campaignCategoriesPlaceholder(): string {
@@ -85,7 +85,7 @@ export class CampaignsSearchMobileDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: CampaignsSearchMobileDialogData,
     public dialogRef: MatDialogRef<CampaignsSearchMobileDialogComponent>,
     private readonly dialog: MatDialog,
-    private readonly formBuilder: FormBuilder,
+    private readonly formBuilder: UntypedFormBuilder,
     private readonly localizationService: LocalizationService,
   ) { }
 
@@ -95,7 +95,7 @@ export class CampaignsSearchMobileDialogComponent implements OnInit {
 
   onOpenSearchBoxMobileDialog(
     selectorName: string,
-    formArray: FormArray,
+    formArray: UntypedFormArray,
     isShowSearchBox: boolean,
     isShowSelectedItemGroup: boolean,
   ) {
@@ -172,7 +172,7 @@ export class CampaignsSearchMobileDialogComponent implements OnInit {
     this.keywordFormControl.valueChanges.subscribe(() => this.isFormChanged = true);
   }
 
-  private _getItemGroupsFormArray(itemGroups: ItemGroup[], selectedItemGroups: ItemGroup[]): FormGroup[] {
+  private _getItemGroupsFormArray(itemGroups: ItemGroup[], selectedItemGroups: ItemGroup[]): UntypedFormGroup[] {
     return itemGroups && itemGroups.length > 0
       ? itemGroups.map(itemGroup => {
           const subItemGroupFormControls = itemGroup.items && itemGroup.items.length > 0
@@ -194,7 +194,7 @@ export class CampaignsSearchMobileDialogComponent implements OnInit {
       : [];
   }
 
-  private _getItemGroupsFormArrayValue(formArray: FormArray, selectedItemGroups: ItemGroup[]): FormGroup[] {
+  private _getItemGroupsFormArrayValue(formArray: UntypedFormArray, selectedItemGroups: ItemGroup[]): UntypedFormGroup[] {
     return formArray.value.length > 0
       ? formArray.value.map(itemGroup => {
         const subFormArray = itemGroup.items && itemGroup.items.length > 0
@@ -216,7 +216,7 @@ export class CampaignsSearchMobileDialogComponent implements OnInit {
       : [];
   }
 
-  private _getItemGroupsPlaceholder(formArray: FormArray): string {
+  private _getItemGroupsPlaceholder(formArray: UntypedFormArray): string {
     if (!formArray || !formArray.value) {
       return this.localizationService.localize('All');
     }
@@ -231,7 +231,7 @@ export class CampaignsSearchMobileDialogComponent implements OnInit {
       || this.localizationService.localize('All');
   }
 
-  private _getSelectedItemGroups(formArray: FormArray): ItemGroup[] {
+  private _getSelectedItemGroups(formArray: UntypedFormArray): ItemGroup[] {
     if (!formArray || !formArray.value) {
       return [];
     }

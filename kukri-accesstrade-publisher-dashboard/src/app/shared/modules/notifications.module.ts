@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {  PipesModule } from '../../shared/modules';
+import { PipesModule } from './pipes.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { NotificationComponent } from '../components';
 

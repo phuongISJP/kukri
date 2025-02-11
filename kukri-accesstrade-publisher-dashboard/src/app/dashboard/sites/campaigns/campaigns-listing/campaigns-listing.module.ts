@@ -1,5 +1,4 @@
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { ClipModule } from 'ng2-clip';
 import {
     DirectivesModule,
     ItemTagsModule,
@@ -14,7 +13,6 @@ import {
     CampaignsSearchModule,
     SearchCheckboxModule
 } from 'src/app/shared/modules';
-import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { RecommendedCampaignsComponent } from './recommended-campaigns';
@@ -31,10 +29,12 @@ import {
 import {
     CampaignsGroupBlockModule
 } from '../../../../shared/modules/campaigns-group-block.module';
+import { MatExpansionModule } from "@angular/material/expansion";
+import { BaseCampaignsListingComponent } from "./base-campaigns-listing.component";
 
 @NgModule( {
     declarations: [
-        CampaignsListingComponent, RecommendedCampaignsComponent, AvailableCampaignsComponent,
+        BaseCampaignsListingComponent, CampaignsListingComponent, RecommendedCampaignsComponent, AvailableCampaignsComponent,
         AppliedCampaignsComponent, AffiliatedCampaignsComponent, RejectedCampaignsComponent,
         PausedCampaignsComponent, TerminatedCampaignsComponent],
     imports: [
@@ -42,7 +42,6 @@ import {
         FormsModule,
         MatExpansionModule,
         PipesModule,
-        ClipModule,
         InfiniteScrollModule,
         SearchCheckboxModule,
         CampaignsSearchModule,

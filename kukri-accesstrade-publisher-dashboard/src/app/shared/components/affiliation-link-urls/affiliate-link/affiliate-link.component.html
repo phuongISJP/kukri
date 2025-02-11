@@ -11,8 +11,7 @@
                 <div class="circle-icon-button">
                   <span class="material-symbols-outlined tooltip-sm"
                         [atTooltip]="'Copy link' | translate"
-                        [clip]="hideSubIdCheckbox? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)"
-                        (onClip)="onCopy($event, decodeURIComponent(resultUrl))">content_copy</span>
+                        (click)="onCopy(decodeURIComponent(urlWithSubIds), decodeURIComponent(resultUrl))">content_copy</span>
                 </div>
                 <div class="circle-icon-button affiliate-link-right">
                   <span class="material-symbols-outlined tooltip-sm"

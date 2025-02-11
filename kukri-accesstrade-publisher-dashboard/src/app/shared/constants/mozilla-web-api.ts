@@ -1,6 +1,6 @@
 export module subtleCrypto.importKeyForSign {
-    export const format: string = 'raw';
-    export const usages: string[] = ['sign'];
+    export const format: "pkcs8" | "raw" | "spki" = 'raw';
+    export const usages: KeyUsage[] = ['sign'];
 }
 
 export module subtleCrypto.digest.algorithm {

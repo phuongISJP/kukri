@@ -1,7 +1,12 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { MatDialogRef } from '@angular/material';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import {
+  ReactiveFormsModule,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup
+} from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { BehaviorSubject, Observable, of } from 'rxjs';
 
@@ -9,7 +14,7 @@ import { DeviceService, SiteService, SubId } from '../../../../../app';
 import {
   UpdateSubIdsDialogComponent,
   UpdateSubIdsDialogData
-} from '../../../../../app/dashboard/account-settings/sites/update-sub-ids-dialog/update-sub-ids-dialog.component';
+} from '../../../../../app/dashboard/account-settings';
 
 class MockSiteService {
   updateSubIds(): Observable<any> {
@@ -90,34 +95,34 @@ describe('UpdateSubIdsDialogComponent Test', () => {
     },
     customSubIdsList: [],
   };
-  const formGroup = new FormGroup({
-    optionalSubIds: new FormGroup({
-      subId1: new FormGroup({
-        label: new FormControl('subId1'),
-        value: new FormControl('value1'),
-        name: new FormControl('name1'),
+  const formGroup = new UntypedFormGroup({
+    optionalSubIds: new UntypedFormGroup({
+      subId1: new UntypedFormGroup({
+        label: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
+        name: new UntypedFormControl('name1'),
       }),
-      subId2: new FormGroup({
-        label: new FormControl('subId2'),
-        value: new FormControl('value2'),
-        name: new FormControl('name2'),
+      subId2: new UntypedFormGroup({
+        label: new UntypedFormControl('subId2'),
+        value: new UntypedFormControl('value2'),
+        name: new UntypedFormControl('name2'),
       }),
     }),
-    customSubIds: new FormGroup({
-      customSubId1: new FormGroup({
-        label: new FormControl('customSubId1'),
-        value: new FormControl('value1'),
-        name: new FormControl('customSubId1'),
+    customSubIds: new UntypedFormGroup({
+      customSubId1: new UntypedFormGroup({
+        label: new UntypedFormControl('customSubId1'),
+        value: new UntypedFormControl('value1'),
+        name: new UntypedFormControl('customSubId1'),
       }),
-      customSubId2: new FormGroup({
-        label: new FormControl('customSubId2'),
-        value: new FormControl('value2'),
-        name: new FormControl('customSubId2'),
+      customSubId2: new UntypedFormGroup({
+        label: new UntypedFormControl('customSubId2'),
+        value: new UntypedFormControl('value2'),
+        name: new UntypedFormControl('customSubId2'),
       }),
-      customSubId3: new FormGroup({
-        label: new FormControl('customSubId3'),
-        value: new FormControl('value3'),
-        name: new FormControl('customSubId3'),
+      customSubId3: new UntypedFormGroup({
+        label: new UntypedFormControl('customSubId3'),
+        value: new UntypedFormControl('value3'),
+        name: new UntypedFormControl('customSubId3'),
       }),
     })
   });
@@ -131,7 +136,7 @@ describe('UpdateSubIdsDialogComponent Test', () => {
         { provide: MAT_DIALOG_DATA, useValue: mockData },
         { provide: MatDialogRef, useValue: mockDialogRef },
         { provide: SiteService, useValue: mockSiteService },
-        { provide: FormBuilder, useValue: mockFormBuilder },
+        { provide: UntypedFormBuilder, useValue: mockFormBuilder },
         { provide: DeviceService, useValue: mockDeviceService },
       ],
       imports: [ ReactiveFormsModule ],
@@ -140,12 +145,12 @@ describe('UpdateSubIdsDialogComponent Test', () => {
 
   beforeEach(
     inject(
-      [ MAT_DIALOG_DATA, MatDialogRef, SiteService, FormBuilder, DeviceService ],
+      [ MAT_DIALOG_DATA, MatDialogRef, SiteService, UntypedFormBuilder, DeviceService ],
       (
           data: UpdateSubIdsDialogData,
           dialogRef: MatDialogRef<UpdateSubIdsDialogComponent>,
           siteService: SiteService,
-          fb: FormBuilder,
+          fb: UntypedFormBuilder,
           deviceService: DeviceService,
         ) => {
           underTest = new UpdateSubIdsDialogComponent(data, dialogRef, siteService, fb, deviceService);
@@ -184,21 +189,21 @@ describe('UpdateSubIdsDialogComponent Test', () => {
   it('Method isValueChange SHOULD return true if the value at index i is different from tempSubIds', () => {
     // given
     const i = 1;
-    const customSubIdsFormArray = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId1'),
-        value: new FormControl('value1'),
+    const customSubIdsFormArray = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
       }),
-      new FormGroup({
-        name: new FormControl('subId2'),
-        value: new FormControl('value2'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId2'),
+        value: new UntypedFormControl('value2'),
       }),
     ]);
     const tempSubIds = [
       { name: 'subId1', value: 'value1' },
       { name: 'subId3', value: 'value3' },
     ];
-    underTest.editTrackingUrlForm = new FormGroup({
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
     });
     underTest.tempSubIds = tempSubIds;
@@ -213,21 +218,21 @@ describe('UpdateSubIdsDialogComponent Test', () => {
   it('Method isValueChange SHOULD return false if the value at index i is the same as tempSubIds', () => {
     // given
     const i = 1;
-    const customSubIdsFormArray = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId1'),
-        value: new FormControl('value1'),
+    const customSubIdsFormArray = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
       }),
-      new FormGroup({
-        name: new FormControl('subId3'),
-        value: new FormControl('value3'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId3'),
+        value: new UntypedFormControl('value3'),
       }),
     ]);
     const tempSubIds = [
       { name: 'subId1', value: 'value1' },
       { name: 'subId3', value: 'value3' },
     ];
-    underTest.editTrackingUrlForm = new FormGroup({
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
     });
     underTest.tempSubIds = tempSubIds;
@@ -242,21 +247,21 @@ describe('UpdateSubIdsDialogComponent Test', () => {
   it('Method updateCustomSubId SHOULD update tempSubIds correctly with the value at index i of customSubIdsFormArray', () => {
     // given
     const i = 1;
-    const customSubIdsFormArray = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId1'),
-        value: new FormControl('value1'),
+    const customSubIdsFormArray = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
       }),
-      new FormGroup({
-        name: new FormControl('subId2'),
-        value: new FormControl('value2'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId2'),
+        value: new UntypedFormControl('value2'),
       }),
     ]);
     const tempSubIds = [
       { name: 'subId1', value: 'value1' },
       { name: 'subId3', value: 'value3' },
     ];
-    underTest.editTrackingUrlForm = new FormGroup({
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
     });
     underTest.tempSubIds = tempSubIds;
@@ -272,21 +277,21 @@ describe('UpdateSubIdsDialogComponent Test', () => {
   it('Method resetCustomSubId SHOULD update customSubIdsFormArray correctly with the value at index i of tempSubIds', () => {
     // given
     const i = 0;
-    const customSubIdsFormArray = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId1'),
-        value: new FormControl('value1'),
+    const customSubIdsFormArray = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
       }),
-      new FormGroup({
-        name: new FormControl('subId2'),
-        value: new FormControl('value2'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId2'),
+        value: new UntypedFormControl('value2'),
       }),
     ]);
     const tempSubIds = [
       { name: 'subId1', value: 'value1' },
       { name: 'subId3', value: 'value3' },
     ];
-    underTest.editTrackingUrlForm = new FormGroup({
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
     });
     underTest.tempSubIds = tempSubIds;
@@ -301,17 +306,17 @@ describe('UpdateSubIdsDialogComponent Test', () => {
 
   it('Method isEditing SHOULD return true when customSubIdsFormArray has isValueChange item', () => {
     // given
-    const customSubIdsFormArray = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId1'),
-        value: new FormControl('value1'),
+    const customSubIdsFormArray = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
       }),
-      new FormGroup({
-        name: new FormControl('subId2'),
-        value: new FormControl('value2'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId2'),
+        value: new UntypedFormControl('value2'),
       }),
     ]);
-    underTest.editTrackingUrlForm = new FormGroup({
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
     });
     spyOn(underTest, 'isValueChange').and.returnValue(true);
@@ -325,19 +330,19 @@ describe('UpdateSubIdsDialogComponent Test', () => {
 
   it('Method isEditing SHOULD return true when subIdNameControl has value', () => {
     // given
-    const customSubIdsFormArray = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId1'),
-        value: new FormControl('value1'),
+    const customSubIdsFormArray = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
       }),
-      new FormGroup({
-        name: new FormControl('subId2'),
-        value: new FormControl('value2'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId2'),
+        value: new UntypedFormControl('value2'),
       }),
     ]);
-    underTest.editTrackingUrlForm = new FormGroup({
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
-      subIdName: new FormControl('subIdName'),
+      subIdName: new UntypedFormControl('subIdName'),
     });
     spyOn(underTest, 'isValueChange').and.returnValue(false);
 
@@ -350,20 +355,20 @@ describe('UpdateSubIdsDialogComponent Test', () => {
 
   it('Method isEditing SHOULD return true when subIdValueControl has value', () => {
     // given
-    const customSubIdsFormArray = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId1'),
-        value: new FormControl('value1'),
+    const customSubIdsFormArray = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
       }),
-      new FormGroup({
-        name: new FormControl('subId2'),
-        value: new FormControl('value2'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId2'),
+        value: new UntypedFormControl('value2'),
       }),
     ]);
-    underTest.editTrackingUrlForm = new FormGroup({
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
-      subIdName: new FormControl(''),
-      subIdValue: new FormControl('subIdValue'),
+      subIdName: new UntypedFormControl(''),
+      subIdValue: new UntypedFormControl('subIdValue'),
     });
     spyOn(underTest, 'isValueChange').and.returnValue(false);
 
@@ -381,27 +386,27 @@ describe('UpdateSubIdsDialogComponent Test', () => {
       { name: 'subId2', value: 'value2' },
       { name: 'subId1', value: 'value3' },
     ];
-    const optionalSubIds = new FormArray([
-      new FormGroup({
-        name: new FormControl('optionalSubId1'),
-        value: new FormControl('value1'),
+    const optionalSubIds = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('optionalSubId1'),
+        value: new UntypedFormControl('value1'),
       }),
-      new FormGroup({
-        name: new FormControl('optionalSubId2'),
-        value: new FormControl('value2'),
-      }),
-    ]);
-    const customSubIds = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId1'),
-        value: new FormControl('value1'),
-      }),
-      new FormGroup({
-        name: new FormControl('subId2'),
-        value: new FormControl('value2'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('optionalSubId2'),
+        value: new UntypedFormControl('value2'),
       }),
     ]);
-    underTest.editTrackingUrlForm = new FormGroup({
+    const customSubIds = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
+      }),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId2'),
+        value: new UntypedFormControl('value2'),
+      }),
+    ]);
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds,
       optionalSubIds,
     });
@@ -424,27 +429,27 @@ describe('UpdateSubIdsDialogComponent Test', () => {
       { name: 'subId2', value: 'value2' },
       { name: 'subId3', value: 'value3' },
     ];
-    const optionalSubIds = new FormArray([
-      new FormGroup({
-        name: new FormControl('optionalSubId1'),
-        value: new FormControl('value1'),
+    const optionalSubIds = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('optionalSubId1'),
+        value: new UntypedFormControl('value1'),
       }),
-      new FormGroup({
-        name: new FormControl('optionalSubId2'),
-        value: new FormControl('value2'),
-      }),
-    ]);
-    const customSubIdsFormArray = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId1'),
-        value: new FormControl('value1'),
-      }),
-      new FormGroup({
-        name: new FormControl('subId2'),
-        value: new FormControl('value2'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('optionalSubId2'),
+        value: new UntypedFormControl('value2'),
       }),
     ]);
-    underTest.editTrackingUrlForm = new FormGroup({
+    const customSubIdsFormArray = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
+      }),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId2'),
+        value: new UntypedFormControl('value2'),
+      }),
+    ]);
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
       optionalSubIds,
     });
@@ -499,18 +504,18 @@ describe('UpdateSubIdsDialogComponent Test', () => {
   it('Method removeCustomSubId SHOULD remove item at the specified index from customSubIdsFormArray and tempSubIds', () => {
     // given
     const index = 1;
-    const customSubIdsFormArray = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId1'),
-        value: new FormControl('value1'),
+    const customSubIdsFormArray = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId1'),
+        value: new UntypedFormControl('value1'),
       }),
-      new FormGroup({
-        name: new FormControl('subId2'),
-        value: new FormControl('value2'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId2'),
+        value: new UntypedFormControl('value2'),
       }),
-      new FormGroup({
-        name: new FormControl('subId3'),
-        value: new FormControl('value3'),
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId3'),
+        value: new UntypedFormControl('value3'),
       }),
     ]);
     const tempSubIds = [
@@ -518,7 +523,7 @@ describe('UpdateSubIdsDialogComponent Test', () => {
       { name: 'subId2', value: 'value2' },
       { name: 'subId3', value: 'value3' },
     ];
-    underTest.editTrackingUrlForm = new FormGroup({
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
     });
     underTest.tempSubIds = tempSubIds;
@@ -538,12 +543,12 @@ describe('UpdateSubIdsDialogComponent Test', () => {
   it('Method addCustomSubId SHOULD not add a new item to customSubIdsFormArray and tempSubIds if subIdNameControl and subIdValueControl are empty', () => {
     // given
     underTest.isDuplicateWhenAddNew = false;
-    const customSubIdsFormArray = new FormArray([]);
+    const customSubIdsFormArray = new UntypedFormArray([]);
     const tempSubIds = [];
-    underTest.editTrackingUrlForm = new FormGroup({
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
-      subIdName: new FormControl(),
-      subIdValue: new FormControl(),
+      subIdName: new UntypedFormControl(),
+      subIdValue: new UntypedFormControl(),
     });
     underTest.tempSubIds = tempSubIds;
 
@@ -558,19 +563,19 @@ describe('UpdateSubIdsDialogComponent Test', () => {
   it('Method addCustomSubId SHOULD not add a new item to customSubIdsFormArray and tempSubIds if isDuplicateWhenAddNew is true', () => {
     // given
     underTest.isDuplicateWhenAddNew = true;
-    const customSubIdsFormArray = new FormArray([
-      new FormGroup({
-        name: new FormControl('subId4'),
-        value: new FormControl('value1'),
+    const customSubIdsFormArray = new UntypedFormArray([
+      new UntypedFormGroup({
+        name: new UntypedFormControl('subId4'),
+        value: new UntypedFormControl('value1'),
       }),
     ]);
     const tempSubIds = [
       { name: 'subId4', value: 'value1' },
     ];
-    underTest.editTrackingUrlForm = new FormGroup({
+    underTest.editTrackingUrlForm = new UntypedFormGroup({
       customSubIds: customSubIdsFormArray,
-      subIdName: new FormControl('subId4'),
-      subIdValue: new FormControl('value4'),
+      subIdName: new UntypedFormControl('subId4'),
+      subIdValue: new UntypedFormControl('value4'),
     });
     underTest.tempSubIds = tempSubIds;
 

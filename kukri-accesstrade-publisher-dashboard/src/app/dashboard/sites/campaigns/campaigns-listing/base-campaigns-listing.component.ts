@@ -1,6 +1,12 @@
 import { ActivatedRoute, Params, Router, UrlTree } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
-import { AfterViewChecked, HostListener, OnDestroy, OnInit } from '@angular/core';
+import {
+    AfterViewChecked,
+    Component, Directive,
+    HostListener,
+    OnDestroy,
+    OnInit
+} from '@angular/core';
 import {
     affiliationStatus,
     ApplyCampaignRequest,
@@ -21,6 +27,7 @@ import {
     Item,
     LocalStorageService,
     PopupConfiguration,
+    PublisherAccountService,
     QuickLink,
     SiteService,
     TextLink
@@ -52,8 +59,13 @@ import {
     selectTerminatedCampaigns,
     selectUnaffiliatedCampaigns
 } from '../../../../store/selectors/campaigns.selectors';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
+import { selectCurrency } from "../../../../store/selectors/account.selectors";
 
+@Component({
+    selector: 'app-base-campaigns-listing',
+    templateUrl: './base-campaigns-listing.component.html',
+})
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewChecked, OnDestroy {
 
     isLoading: boolean;
@@ -97,6 +109,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     readonly loadMoreCampaignCount = 18;
     totalCampaignCount = 0;
     campaignType = '';
+    currencyCode: string
 
     recommendedCampaignsCount = 0;
     isCampaignNotExist = false;
@@ -141,6 +154,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
                  protected localStorageService: LocalStorageService,
                  protected viewportScroller: ViewportScroller,
                  protected store: Store<AppState>,
+                 protected publisherAccountService: PublisherAccountService,
     ) {
         super( localStorageService );
         this.deviceInfo = detectDeviceInfo();
@@ -156,7 +170,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.handleCampaignsSelectors();
         this.handleAfterApplyCampaignSuccess();
         this.handleResponseStatus();
-
+        this.setCurrency();
     }
 
     ngAfterViewChecked() {
@@ -259,15 +273,22 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         } ) );
     }
 
-    updateRecommendedCampaigns( campaignIds: number[] ) {
-        this.recommendedCampaigns.forEach( group => {
-            group.campaigns.forEach( campaign => {
-                if ( campaignIds.includes( campaign.id ) ) {
-                    campaign.affiliationStatus = affiliationStatus.applying;
-                    campaign.appliedDate = new Date();
-                }
-            } );
-        } );
+    updateRecommendedCampaigns(campaignIds: number[]): void {
+        this.recommendedCampaigns = this.recommendedCampaigns.map(group => {
+            return {
+                ...group,
+                campaigns: group.campaigns.map(campaign => {
+                    if (campaignIds.includes(campaign.id)) {
+                        return {
+                            ...campaign,
+                            affiliationStatus: affiliationStatus.applying,
+                            appliedDate: new Date(),
+                        };
+                    }
+                    return campaign;
+                }),
+            };
+        });
     }
 
     getLatestCampaigns() {
@@ -279,9 +300,12 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     setLatestCampaigns( campaigns: Campaign[] ) {
-        if ( !campaigns || campaigns.length === 0 ) { return ; }
+        if ( !campaigns || campaigns.length === 0 || this.latestCampaigns.length === 0 ) { return ; }
         campaigns.forEach( ( campaign: Campaign ) => {
-            campaign.isLatest = this.latestCampaigns.some( ( latestCampaign: Campaign ) => latestCampaign.id === campaign.id );
+            campaign = {
+                ...campaign,
+                isLatest: this.latestCampaigns.some( ( latestCampaign: Campaign ) => latestCampaign.id === campaign.id )
+            };
         } );
     }
 
@@ -300,7 +324,10 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     setCampaigns( campaigns: Campaign[], type: string ) {
         this[type] = this.removeDuplicateData( this[type].concat( campaigns ) );
         this.isFetchingMoreCampaigns = false;
-        this.conditions.startIndex += campaigns.length;
+        this.conditions = {
+            ...this.conditions,
+            startIndex: this.conditions.startIndex + campaigns.length
+        };
         this.startIndex = this.conditions.startIndex;
         this.campaigns = this[type];
     }
@@ -482,6 +509,14 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     getCurrentTab() {
         return this.router.url.split( /[//]+/ ).pop().split( /[/?]+/ ).shift();
+    }
+
+    setCurrency(): void {
+        this.subscriptions.push(this.store.select(selectCurrency).subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        ));
     }
 
     private disableScrollingForBody() {

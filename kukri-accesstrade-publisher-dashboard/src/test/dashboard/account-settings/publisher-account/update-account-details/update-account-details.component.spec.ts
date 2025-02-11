@@ -44,7 +44,7 @@ class MockStore {
     }
 
     select() {
-        return Observable.of( null );
+        return of( null );
     }
 }
 

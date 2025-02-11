@@ -1,7 +1,7 @@
 <div class="panel-campaign-tab">
     <ngx-skeleton-loader *ngIf="isLoading" [theme]="{height: '50px', borderBottomLeftRadius: '10px', borderBottomRightRadius: '10px' }"></ngx-skeleton-loader>
     <div class="panel pd10 h60px remove-border-radius-top" *ngIf="!isLoading">
-        <div *ngIf="countSelectedCampaign == '0'" class="pd5">{{campaignTabDescription| translate}}</div>
+        <div *ngIf="countSelectedCampaign == 0" class="pd5">{{campaignTabDescription| translate}}</div>
         <div *ngIf="countSelectedCampaign > 0">
             <div class="label-inline-block pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div>
             <button class="btn btn-default apply-all-btn" type="button" (click)="confirmApplications()">
@@ -147,7 +147,7 @@
 </div>
 <div class="row">
     <div class="col-xs-12">
-        <loader [isLoaderVisible]="isLoadingMore" [relativePosition]="isFetchingMoreCampaigns" ></loader>
+        <app-loader [isLoaderVisible]="isLoadingMore" [relativePosition]="isFetchingMoreCampaigns" ></app-loader>
     </div>
 </div>
 <div *ngIf="!isCampaignStillAvailable() && !isLoadingMore && !isLoading && getCurrentTab() !== recommendTab && conditions.startIndex > 1" class="pd15">

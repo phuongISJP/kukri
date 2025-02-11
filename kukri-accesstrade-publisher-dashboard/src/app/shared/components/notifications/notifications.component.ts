@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { Notification, } from "../../models";
 import { LocalStorageService, NotificationService } from "../../services";
-import { MAT_DIALOG_DATA } from "@angular/material";
+import { MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
     selector: "notifications",

@@ -8,7 +8,7 @@ import { CommonModule } from "@angular/common";
 @NgModule( {
     declarations: [MinimumPaymentComponent],
     imports: [
-        TranslateModule,
+        TranslateModule.forRoot(),
         PipesModule,
         DirectivesModule,
         CommonModule

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MatRadioChange } from '@angular/material';
 import { Item } from '../../index';
+import { MatRadioChange } from '@angular/material/radio';
 
 @Component( {
     selector: 'app-radio-button-selector',

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { CampaignService, RecommendedCampaigns } from '../../shared';
 import { catchError, map, mergeMap, takeUntil } from 'rxjs/operators';
-import { of, Subject } from 'rxjs';
+import { forkJoin, of, Subject } from 'rxjs';
 import {
     applyCampaign,
     applyCampaignCancelled,
@@ -37,7 +37,6 @@ import {
     loadRecommendedCampaignsFailure,
     loadRecommendedCampaignsSuccess
 } from '../actions/campaigns.actions';
-import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Injectable()
 export class CampaignsEffects {
@@ -91,12 +90,12 @@ export class CampaignsEffects {
             mergeMap( ( payload ) =>
                 forkJoin( [
                     this.campaignServices.listFeaturedCampaigns( payload ),
+                    this.campaignServices.listTopCampaigns( payload ),
                     this.campaignServices.listFastestGrowingCampaigns( payload ),
-                    this.campaignServices.listTopCampaigns( payload )
                 ] ).pipe(
-                    map( ( [featuredCampaigns, fastestCampaigns, topCampaigns] ) =>
+                    map( ( [featuredCampaigns, topCampaigns, fastestCampaigns] ) =>
                         loadRecommendedCampaignsSuccess( {
-                            data: new RecommendedCampaigns( featuredCampaigns, fastestCampaigns, topCampaigns )
+                            data: new RecommendedCampaigns( featuredCampaigns, topCampaigns, fastestCampaigns )
                         } )
                     ),
                     catchError( error => of( loadRecommendedCampaignsFailure( { error } ) ) )

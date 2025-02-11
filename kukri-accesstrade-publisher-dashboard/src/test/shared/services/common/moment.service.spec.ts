@@ -1,4 +1,4 @@
-import { TestBed, inject } from "@angular/core/testing";
+import { inject, TestBed } from "@angular/core/testing";
 import { MomentService } from "../../../../app";
 import { Assert } from "../../../assert";
 import * as moment from "moment";

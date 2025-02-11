@@ -12,7 +12,7 @@ import {
 import { env } from '../../../../../environments/environment';
 import { Store } from '@ngrx/store';
 import { selectAccountDetails, selectAccountError, selectGetAccountLoading } from '../../../../store/selectors/account.selectors';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import { selectIsLegacyPublisherIdentificationDataEnabled } from '../../../../store/selectors/country.selectors';
 import { AppState } from '../../../../store/app.state';
 import { selectDeviceType } from '../../../../store/selectors/devices.selectors';

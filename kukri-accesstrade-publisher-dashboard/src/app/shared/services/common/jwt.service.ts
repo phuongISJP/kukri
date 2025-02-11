@@ -4,8 +4,7 @@ import { Observable, from } from 'rxjs';
 import { map } from 'rxjs/operators';
 import {
     apiRequestHeader,
-    localStorageName,
-    subtleCrypto,
+    localStorageName, subtleCrypto,
 } from '../../constants';
 import { StringService } from './string.service';
 import { MomentService } from './moment.service';
@@ -139,8 +138,8 @@ export class JwtService {
 
     /**
      * Generate a crypto key by a secret key.
-     * @param {string} A secret key string.
      * @return {Promise<CryptoKey>} A crypto key.
+     * @param secretKey
      */
     generateCryptoKey( secretKey: string ): Promise<CryptoKey> {
         return Promise.resolve(

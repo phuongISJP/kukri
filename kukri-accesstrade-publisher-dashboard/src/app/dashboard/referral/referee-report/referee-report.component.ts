@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
     CampaignReport,
     campaignReportChartSeriesNames,
@@ -42,13 +42,17 @@ import {
 } from '../../sites/reports/date-based-report.component';
 
 import { TranslateService } from '@ngx-translate/core';
+import { selectCurrency } from "../../../store/selectors/account.selectors";
+import { Store } from "@ngrx/store";
+import { AppState } from "../../../store/app.state";
+import { Subscription } from "rxjs";
 
 @Component( {
     templateUrl: 'referee-report.component.html',
     styleUrls: ['./referee-report.component.css']
 } )
 
-export class RefereeReportComponent extends DateBasedReportComponent implements OnInit {
+export class RefereeReportComponent extends DateBasedReportComponent implements OnInit, OnDestroy {
     conditions: RefereeReportConditions;
     periodBase = periodBase;
     refereeRegistrationDateRangePicker: any;
@@ -79,13 +83,14 @@ export class RefereeReportComponent extends DateBasedReportComponent implements 
     totalReward: number = 0;
     currencyCode: string = '';
     refereeType = refereeType;
+    subscriptions: Subscription[] = []
 
     constructor(
-        dateRangePickerService: DateRangePickerService,
-        momentService: MomentService,
-        creativeService: CreativeService,
-        siteService: SiteService,
-        campaignService: CampaignService,
+        protected dateRangePickerService: DateRangePickerService,
+        protected momentService: MomentService,
+        protected creativeService: CreativeService,
+        protected siteService: SiteService,
+        protected campaignService: CampaignService,
         protected translateService: TranslateService,
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
@@ -93,7 +98,8 @@ export class RefereeReportComponent extends DateBasedReportComponent implements 
         protected fileService: FileService,
         protected countryService: CountryService,
         protected publisherAccountService: PublisherAccountService,
-        protected pagesService: PagesService
+        protected pagesService: PagesService,
+        protected store: Store<AppState>,
         ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
 
@@ -119,6 +125,10 @@ export class RefereeReportComponent extends DateBasedReportComponent implements 
         this.initConversionStatus();
     }
 
+    ngOnDestroy() {
+        this.subscriptions.forEach( sub => sub.unsubscribe() )
+    }
+
     initConditions() {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
@@ -131,12 +141,12 @@ export class RefereeReportComponent extends DateBasedReportComponent implements 
         this.refereeRegistrationDateRangePicker.options.maxDate = this.momentService.getMomentDate( reportMaxDate );
     }
 
-    setCurrency() {
-        this.publisherAccountService.getCurrency().subscribe(
+    setCurrency(): void {
+        this.subscriptions.push(this.store.select(selectCurrency).subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
             }
-        );
+        ));
     }
 
     setReportTableColumnNames() {

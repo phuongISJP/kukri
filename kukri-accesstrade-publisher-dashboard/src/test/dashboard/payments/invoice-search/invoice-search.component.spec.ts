@@ -9,7 +9,7 @@ import {
     SearchInvoiceEvent
 } from '../../../../app';
 import { MatDialog } from '@angular/material/dialog';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { of } from 'rxjs';
 import {
     RadioButtonItem
@@ -80,10 +80,10 @@ describe( 'InvoiceSearchComponent Test', () => {
           dateRangePickerService: DateRangePickerService,
           momentService: MomentService ) => {
             underTest = new InvoiceSearchComponent( deviceService, dialog, dateRangePickerService, momentService );
-            underTest.invoiceSearchForm = new FormGroup( {
-                invoiceNumber: new FormControl( '' ),
-                fromDate: new FormControl( '' ),
-                toDate: new FormControl( '' ),
+            underTest.invoiceSearchForm = new UntypedFormGroup( {
+                invoiceNumber: new UntypedFormControl( '' ),
+                fromDate: new UntypedFormControl( '' ),
+                toDate: new UntypedFormControl( '' ),
             } );
             underTest.dateRangeValues = {
                 'Last 12 Months': [

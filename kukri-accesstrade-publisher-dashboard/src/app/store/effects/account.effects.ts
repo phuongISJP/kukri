@@ -7,7 +7,7 @@ import {
     accountSettingsCheckingFailure,
     accountSettingsCheckingSuccess,
     loadAccountDetails,
-    loadAccountSettingChecking,
+    loadAccountSettingChecking, loadCurrency, loadCurrencySuccess,
 } from '../actions/account.actions';
 import { of } from 'rxjs';
 
@@ -35,4 +35,12 @@ export class AccountEffects {
             catchError( ( error: any ) => of( accountSettingsCheckingFailure( { error } ) ) )
         ) )
     ) );
+
+    getCurrency$ = createEffect( () => this.actions$.pipe(
+        ofType ( loadCurrency ),
+        mergeMap( () => this.publisherAccountService.getCurrency().pipe(
+            map( (data) => loadCurrencySuccess ( {currency: data} ) ),
+            catchError( ( error: any ) => of( accountSettingsCheckingFailure( { error } ) ) )
+        ))
+    ))
 }

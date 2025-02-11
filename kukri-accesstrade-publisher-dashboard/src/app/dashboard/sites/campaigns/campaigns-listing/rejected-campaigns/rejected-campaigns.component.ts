@@ -8,7 +8,7 @@ import {
     campaignTabDescription,
     campaignTabName,
     CreativeService,
-    LocalStorageService,
+    LocalStorageService, PublisherAccountService,
     SiteService
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
@@ -35,9 +35,10 @@ export class RejectedCampaignsComponent extends BaseCampaignsListingComponent im
                  protected creativeService: CreativeService,
                  protected localStorageService: LocalStorageService,
                  protected viewportScroller: ViewportScroller,
-                 protected store: Store<AppState>
+                 protected store: Store<AppState>,
+                 protected publisherAccountService: PublisherAccountService,
     ) {
-        super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller, store );
+        super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller, store, publisherAccountService );
     }
 
     ngOnDestroy() {

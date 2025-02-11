@@ -5,13 +5,17 @@ import {
     CampaignService,
     campaignStatus,
     CampaignTabService,
+    FindCampaignDetailsRequest,
     PagesService,
     ReferralService,
     SelectedCampaign,
     SiteService,
-    FindCampaignDetailsRequest
 } from '../../../shared';
-import { Subscription } from 'rxjs/Subscription';
+import { of, Subscription } from 'rxjs';
+import { selectCurrency } from '../../../store/selectors/account.selectors';
+import { AppState } from '../../../store/app.state';
+import { Store } from '@ngrx/store';
+import { catchError, switchMap } from 'rxjs/operators';
 
 @Component( {
     templateUrl: 'invitation-url.component.html',
@@ -23,23 +27,26 @@ export class InvitationUrlComponent implements OnInit, OnDestroy {
     isAffiliated: boolean;
     campaign: Campaign;
     noImagePath = 'assets/images/no-image.png';
+    currencyCode: string;
 
     @ViewChild( 'campaignTabs', { static: true, read: ViewContainerRef })
     viewContainerRef: ViewContainerRef;
     subscriptionSelectedCampaign: Subscription;
     subscriptionClosedTabs: Subscription;
+    subscriptionGetCurrency: Subscription;
 
     constructor( private referralService: ReferralService,
                  private campaignService: CampaignService,
                  private campaignTabService: CampaignTabService,
                  private siteService: SiteService,
                  private router: Router,
-                 private pageService: PagesService
+                 private pageService: PagesService,
+                 private store: Store<AppState>
     ) {
         this.pageService.pageTitle.next( 'Invitation URL' );
     }
 
-    initSubScription() {
+    initSubscription() {
         if ( !this.subscriptionClosedTabs ) {
             this.subscriptionClosedTabs = this.campaignTabService.closedTabs.subscribe(
                 closed => {
@@ -58,27 +65,32 @@ export class InvitationUrlComponent implements OnInit, OnDestroy {
     ngOnInit() {
         this.isError = false;
         this.isLoading = true;
-        this.initSubScription();
+        this.initSubscription();
+        this.setCurrency();
         const currentSiteId = this.siteService.getCurrentSiteId();
-        this.referralService.findReferralCampaignId().subscribe(referralCampaignId => {
-            const conditions = new FindCampaignDetailsRequest(referralCampaignId, currentSiteId);
-            this.campaignService.getCampaignDetails(conditions).subscribe(
-                campaign => {
-                    if (campaign.campaignStatus == campaignStatus.running) {
-                        this.campaign = campaign;
-                        this.isLoading = false;
-                        this.showCampaign(this.campaign.id, this.campaign.name);
-                    } else {
-                        this.isLoading = false;
-                    }
-                }, error => {
-                    this.isLoading = false;
-                    this.isError = true;
-                });
-        }, error => {
+        this.referralService.findReferralCampaignId().pipe(
+            switchMap(referralCampaignId =>
+                this.campaignService.getCampaignDetails(new FindCampaignDetailsRequest( referralCampaignId, currentSiteId))
+            ),
+            catchError(() => {
+                this.isError = true;
+                return of(null);
+            })
+        ).subscribe(campaign => {
             this.isLoading = false;
-            this.isError = true;
-        } );
+            if (campaign && campaign.campaignStatus === campaignStatus.running) {
+                this.campaign = campaign;
+                this.showCampaign(this.campaign.id, this.campaign.name);
+            }
+        });
+    }
+
+    setCurrency(): void {
+        this.subscriptionGetCurrency = this.store.select( selectCurrency ).subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        );
     }
 
     showCampaignTabs( selectedCampaign: SelectedCampaign ) {
@@ -93,6 +105,7 @@ export class InvitationUrlComponent implements OnInit, OnDestroy {
     ngOnDestroy() {
         this.subscriptionSelectedCampaign.unsubscribe();
         this.subscriptionClosedTabs.unsubscribe();
+        this.subscriptionGetCurrency.unsubscribe();
     }
 
     showCampaign( id: number, name: string, tab: string = 'details', isAffiliated: boolean = false, isReferralCampaign: boolean = true ): void {

@@ -1,14 +1,14 @@
-import { Component, ElementRef, Input, Renderer } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
+import { Component, ElementRef, Input, Renderer2 } from '@angular/core';
+import { ActivatedRoute, Router } from "@angular/router";
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
-import { 
+import {
     LocalizationService,
+    localStorageName,
     LocalStorageService,
     ScrollService
-} from "./shared/services";
-import { localStorageName } from "./shared/constants";
-import { Subscription } from 'rxjs/Subscription';
+} from "./shared";
+import { Subscription } from 'rxjs';
 import { env } from '../environments/environment';
 
 @Component( {
@@ -26,7 +26,7 @@ export class AppComponent {
 
     constructor(
         private scrollService: ScrollService,
-        private renderer: Renderer,
+        private renderer: Renderer2,
         private elementRef: ElementRef<HTMLElement>,
         private router: Router,
         private localizationService: LocalizationService,
@@ -34,7 +34,7 @@ export class AppComponent {
         private sanitizer: DomSanitizer,
         private route: ActivatedRoute) {
         this.subscription = scrollService.scroll.subscribe(( isScrollAvailable: boolean ) => {
-            this.renderer.setElementClass( this.elementRef.nativeElement, 'modal-open', !isScrollAvailable );
+            !isScrollAvailable ? this.renderer.addClass(this.elementRef.nativeElement, 'modal-open') : this.renderer.removeClass(this.elementRef.nativeElement, 'modal-open');
         } );
         this.insertScriptForGoogleTagMamager();
 

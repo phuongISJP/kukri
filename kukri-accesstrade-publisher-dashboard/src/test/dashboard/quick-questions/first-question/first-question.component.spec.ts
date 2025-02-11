@@ -1,7 +1,13 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { CorporateAccount, FirstQuestionComponent, IndividualAccount, PublisherAccountService, SiteService } from '../../../../app';
+import {
+    CorporateAccount,
+    FirstQuestionComponent,
+    IndividualAccount,
+    PublisherAccountService,
+    SiteService
+} from '../../../../app';
 import { Router } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { AppState } from '../../../../app/store/app.state';
 import { Store } from '@ngrx/store';
 
@@ -98,7 +104,7 @@ describe( 'FirstQuestionComponent Test', () => {
 
     it( 'Method individualSubmit SHOULD navigate to next page WHEN updateIndividual is success', () => {
         // given
-        spyOn( mockPublisherAccountService, 'updateIndividual' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'updateIndividual' ).and.returnValue( of( true ) );
 
         // when
         underTest.individualSubmit();
@@ -110,7 +116,7 @@ describe( 'FirstQuestionComponent Test', () => {
 
     it( 'Method individualSubmit SHOULD set isFailed to true WHEN updateIndividual failed', () => {
         // given
-        spyOn( mockPublisherAccountService, 'updateIndividual' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockPublisherAccountService, 'updateIndividual' ).and.returnValue( throwError( () =>  new Error( 'error' ) ) );
 
         // when
         underTest.individualSubmit();
@@ -122,7 +128,7 @@ describe( 'FirstQuestionComponent Test', () => {
 
     it( 'Method corporateSubmit SHOULD navigate to next page WHEN updateCorporate is success', () => {
         // given
-        spyOn( mockPublisherAccountService, 'updateCorporate' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'updateCorporate' ).and.returnValue( of( true ) );
 
         // when
         underTest.corporateSubmit();
@@ -134,7 +140,7 @@ describe( 'FirstQuestionComponent Test', () => {
 
     it( 'Method corporateSubmit SHOULD set isFailed to true WHEN updateCorporate failed', () => {
         // given
-        spyOn( mockPublisherAccountService, 'updateCorporate' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockPublisherAccountService, 'updateCorporate' ).and.returnValue( throwError( () =>  new Error( 'error' ) ) );
 
         // when
         underTest.corporateSubmit();

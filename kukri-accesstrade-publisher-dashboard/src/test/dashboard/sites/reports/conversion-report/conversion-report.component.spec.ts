@@ -1,43 +1,43 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { ItemGroup, Item } from '../../../../../app/shared/models/common';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Observable, of, throwError } from "rxjs";
-import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
     AlertsService,
+    AuthService,
     CampaignService,
+    cancel,
+    ConfirmDialogComponent,
+    ConversionReportConditions,
+    conversionStatus,
+    ConversionSummary,
     CountryService,
     CreativeService,
     DateRangePickerService,
-    FileService,
-    GoogleChartsService,
-    LocalizationService,
-    MomentService,
-    PublisherAccountService,
-    ReferralService,
-    ReportService,
-    SiteService
-} from '../../../../../app/shared/services';
-import {
-    ConversionReportConditions,
-} from "../../../../../app/shared/models/reports";
-import {
-    accepted,
-    AuthService, cancel, ConfirmDialogComponent,
-    conversionStatus,
-    ConversionSummary,
     defaultPeriodForDailyReport,
     EmailCountryCode,
+    FileService,
+    GoogleChartsService,
+    Item,
+    ItemGroup,
     ItemValuesPipe,
+    LocalizationService,
     localStorageName,
+    MomentService,
     periodBase,
-    PopupConfiguration, reportLeave
-} from '../../../../../app/shared/';
-import { Response, ResponseOptions } from "@angular/http";
+    PopupConfiguration,
+    PublisherAccountService,
+    ReferralService,
+    reportLeave,
+    ReportService,
+    SiteService
+} from '../../../../../app';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Observable, of, throwError } from "rxjs";
+import {
+    ConversionReportComponent
+} from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import { DatePipe } from '@angular/common';
 import { Store } from '@ngrx/store';
-import { MatDialog } from '@angular/material';
 import { AppState } from '../../../../../app/store/app.state';
+import { MatDialog } from "@angular/material/dialog";
 
 class MockCreativeService {
 
@@ -109,7 +109,7 @@ class MockReportService {
 
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {} ): Observable<string> {
-        return Observable.of( "" );
+        return of( "" );
     }
     localize(localizationString: string): string {
         return localizationString;
@@ -123,7 +123,7 @@ class MockFileService {
 class MockCountryService {
     isPendingFormerchantPayment(){}
     getPublisherCountryCode() : Observable<string> {
-        return Observable.of( "" );
+        return of( "" );
     }
     isMerchantPaymentApprovedEnable(){}
 }
@@ -146,11 +146,11 @@ class MockPublisherAccountService{
         return null;
     }
     isAccountActivated(): Observable<boolean> {
-        return Observable.of( false );
+        return of( false );
     }
 
     getEmail(): Observable<String> {
-        return Observable.of( "" );
+        return of( "" );
     }
 }
 
@@ -160,7 +160,7 @@ class MockRouter {
 
 class MockAuthService {
     resendActivationLinkBy( emailCountryCode:EmailCountryCode ) : Observable<number> {
-        return Observable.of( null );
+        return of( null );
     }
 };
 
@@ -173,7 +173,7 @@ class MockItemValuesPipe {
 export class MockActivatedRoute {
     queryParams = {
     };
-    params =  Observable.of( { target: 'referral' });
+    params =  of( { target: 'referral' });
 }
 
 class MockDatePipe {
@@ -533,7 +533,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN error occurred and error instance is Error', () => {
         // given
         const error = new Error();
-        spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( throwError( error ) );
+        spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( throwError( () =>  error ) );
         spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
@@ -596,16 +596,17 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.selectedCampaign ).toBe( undefined );
     });
 
-    it( 'Method setCurrency SHOULD call API and set currency code WHEN called', () => {
+    it( 'Method setCurrency SHOULD set correct currencyCode WHEN called', () => {
         // given
-        const countryCode: string = 'USD';
-        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( countryCode ) );
+        const expectedCurrencyCode = 'THB';
+        spyOn(mockStore, 'select').and.returnValue(of(expectedCurrencyCode));
 
         // when
         underTest.setCurrency();
 
         // then
-        expect( underTest.currencyCode ).toBe( countryCode );
+        expect(mockStore.select).toHaveBeenCalled();
+        expect(underTest.currencyCode).toBe(expectedCurrencyCode);
     });
 
     it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN confirmed is true and request success", () => {
@@ -633,7 +634,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         const isConfirmed = true;
         underTest.zoneId = 'Asia/Jakarta';
         const result = 'error';
-        spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( Observable.throwError( result ) );
+        spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( throwError( () =>  result ) );
         spyOn( underTest, 'setDownloadProcessInformationPopupConfiguration' ).and.stub();
 
         // when
@@ -925,7 +926,7 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated", () => {
         // given
-        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( false ) );
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( of( false ) );
         spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
 
         // when
@@ -938,7 +939,7 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
         // given
-        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( of( true ) );
         spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
         spyOn( underTest, "initConversionData" ).and.stub();
 
@@ -957,7 +958,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.emailVerificationPopupConfiguration = new PopupConfiguration;
         const popupTitle = "Please confirm your email";
         const popupMessage = "message";
-        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( Observable.of( popupMessage ) );
+        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( of( popupMessage ) );
 
         // when
         underTest.setEmailVerificationPopupConfiguration();
@@ -972,9 +973,8 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
         // given
         underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.of( responseMock ) );
+        const responseMock = { status: 200 }
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -988,9 +988,8 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
         // given
         underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
+        const responseMock = { status: 404 }
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( throwError( () =>  responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -1004,9 +1003,8 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
         // given
         underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
+        const responseMock = { status: 500 }
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( throwError( () =>  responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -1024,7 +1022,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expected.countConversionOccurredThisMonth = 4;
         expected.currencyCode = 'USD';
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(1);
-        spyOn(mockReportService, 'getConversionSummary').and.returnValue(Observable.of(expected));
+        spyOn(mockReportService, 'getConversionSummary').and.returnValue(of(expected));
 
         // when
         underTest.initConversionData();
@@ -1043,7 +1041,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         const expected = {fromDate: '2022-01-01', toDate: '2022-01-31'};
         spyOn(underTest, 'setRangePicker' ).and.stub();
         spyOn(mockReportService, 'triggerCampaignSummaryPage').and.stub();
-        spyOn(mockReportService, 'getDatePeriodsBy').and.returnValue(Observable.of(expected));
+        spyOn(mockReportService, 'getDatePeriodsBy').and.returnValue(of(expected));
 
         // when
         underTest.findDatePeriodsBy(invoiceId);
@@ -1060,7 +1058,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     it('Method findReportByInvoiceAndPeriods SHOULD set correct data WHEN invoiceId parameter is included in url', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
-        mockActivatedRoute.queryParams = Observable.of( { invoiceId: 'ATTH202109-9' } );
+        mockActivatedRoute.queryParams = of( { invoiceId: 'ATTH202109-9' } );
         spyOn(underTest, 'setSelectedPeriodBaseToPaidDate').and.stub();
         spyOn(underTest, 'changeConversionStatusSelectorForPaidDate').and.stub();
         spyOn(underTest, 'changeStatusToApproved').and.stub();
@@ -1080,7 +1078,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method findReportByInvoiceAndPeriods SHOULD not call any methods WHEN invoiceId parameter not included in url', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
-        mockActivatedRoute.queryParams = Observable.of( { } );
+        mockActivatedRoute.queryParams = of( { } );
         spyOn(underTest, 'setSelectedPeriodBaseToPaidDate').and.stub();
         spyOn(underTest, 'changeStatusToApproved').and.stub();
         spyOn(underTest, 'findDatePeriodsBy').and.stub();
@@ -1100,8 +1098,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         const email = 'test@gmail.com';
         const countryCode = 'ID';
         underTest.emailCountryCode = new EmailCountryCode();
-        spyOn ( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
-        spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
+        spyOn ( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( of( countryCode ) );
+        spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( of( email ) );
 
         // when
         underTest.getEmailCountryCode();

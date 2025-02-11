@@ -4,7 +4,8 @@ import {
     GoogleChartsService,
     ItemGroup,
     LocalizationService,
-    localStorageName, PagesService,
+    localStorageName,
+    PagesService,
     Promo,
     PromoCategory,
     promoCSVColumnNames,
@@ -18,6 +19,9 @@ import {
 import { inject, TestBed } from '@angular/core/testing';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { DatePipe } from "@angular/common";
+import { Clipboard } from "@angular/cdk/clipboard";
+import { TranslateService } from "@ngx-translate/core";
 
 class MockCampaignService {
 
@@ -69,6 +73,16 @@ class MockPagesService {
     pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
 }
 
+class MockTranslateService {
+
+}
+
+class MockDatePipe {
+}
+
+class MockClipboard {
+}
+
 describe( 'VouchersComponent Test: ', () => {
     let underTest: VouchersComponent;
     const mockCampaignService: MockCampaignService = new MockCampaignService();
@@ -79,6 +93,9 @@ describe( 'VouchersComponent Test: ', () => {
     const mockVoucherService: MockVoucherService = new MockVoucherService();
     const mockGoogleChartsService: MockGoogleChartsService = new MockGoogleChartsService();
     const mockPagesService = new MockPagesService();
+    const mockTranslateService = new MockTranslateService();
+    const mockDatePipe = new MockDatePipe();
+    const mockClipboard = new MockClipboard()
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -90,12 +107,15 @@ describe( 'VouchersComponent Test: ', () => {
                 { provide: FileService, useValue: mockFileService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
-                { provide: PagesService, useValue: mockPagesService}
+                { provide: PagesService, useValue: mockPagesService},
+                { provide: TranslateService, useValue: mockTranslateService},
+                { provide: DatePipe, useValue: mockDatePipe},
+                { provide: Clipboard, useValue: mockClipboard}
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignService, SiteService, VoucherService, NgNavigatorShareService, FileService, LocalizationService, GoogleChartsService, PagesService],
+    beforeEach( inject( [CampaignService, SiteService, VoucherService, NgNavigatorShareService, FileService, LocalizationService, GoogleChartsService, PagesService, TranslateService, DatePipe, Clipboard],
         ( campaignService: CampaignService,
           siteService: SiteService,
           voucherService: VoucherService,
@@ -103,7 +123,10 @@ describe( 'VouchersComponent Test: ', () => {
           fileService: FileService,
           localizationService: LocalizationService,
           googleChartsService: GoogleChartsService,
-          pagesService: PagesService
+          pagesService: PagesService,
+          translateService: TranslateService,
+          datePipe: DatePipe,
+          clipboard: Clipboard
         ) => {
             underTest = new VouchersComponent( campaignService,
                 siteService,
@@ -112,7 +135,11 @@ describe( 'VouchersComponent Test: ', () => {
                 fileService,
                 localizationService,
                 googleChartsService,
-                pagesService );
+                pagesService,
+                translateService,
+                datePipe,
+                clipboard
+            );
             mockPagesService.pageTitle.next( 'Vouchers' );
         } ) );
 
@@ -139,7 +166,7 @@ describe( 'VouchersComponent Test: ', () => {
         // given
         underTest.conditions = null;
         const conditions = new VoucherConditions();
-        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( of( true ) );
 
         // when
         underTest.initConditions();

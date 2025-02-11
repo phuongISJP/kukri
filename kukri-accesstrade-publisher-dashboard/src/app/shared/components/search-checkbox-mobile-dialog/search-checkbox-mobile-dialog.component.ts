@@ -1,8 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 import { ItemGroup } from '../../models';
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 export interface SearchCheckboxMobileDialogData {
   selectorName: string;
@@ -19,15 +19,15 @@ export interface SearchCheckboxMobileDialogData {
 })
 export class SearchCheckboxMobileDialogComponent implements OnInit {
 
-  searchCheckboxForm: FormGroup;
+  searchCheckboxForm: UntypedFormGroup;
   selectedItemGroups: ItemGroup[];
 
-  get keywordFormControl(): FormControl {
-    return this.searchCheckboxForm && this.searchCheckboxForm.controls['keyword'] as FormControl;
+  get keywordFormControl(): UntypedFormControl {
+    return this.searchCheckboxForm && this.searchCheckboxForm.controls['keyword'] as UntypedFormControl;
   }
 
-  get itemGroupsFormArray(): FormArray {
-    return this.searchCheckboxForm && this.searchCheckboxForm.controls['itemGroups'] as FormArray;
+  get itemGroupsFormArray(): UntypedFormArray {
+    return this.searchCheckboxForm && this.searchCheckboxForm.controls['itemGroups'] as UntypedFormArray;
   }
 
   get isDisabledClearAllButton() {
@@ -47,7 +47,7 @@ export class SearchCheckboxMobileDialogComponent implements OnInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: SearchCheckboxMobileDialogData,
     public dialogRef: MatDialogRef<SearchCheckboxMobileDialogComponent>,
-    private readonly formBuilder: FormBuilder,
+    private readonly formBuilder: UntypedFormBuilder,
   ) { }
 
   ngOnInit() {
@@ -135,7 +135,7 @@ export class SearchCheckboxMobileDialogComponent implements OnInit {
     this.updateSelectedItemGroups();
   }
 
-  isShowItemGroup(formGroup: FormGroup): boolean {
+  isShowItemGroup(formGroup: UntypedFormGroup): boolean {
     if (!formGroup || !formGroup.value) {
       return false;
     }
@@ -145,7 +145,7 @@ export class SearchCheckboxMobileDialogComponent implements OnInit {
     return isIncludedKeyword || hasSubItemIncludingKeyword;
   }
 
-  isShowSubItemGroup(formGroup: FormGroup, subFormGroup: FormGroup): boolean {
+  isShowSubItemGroup(formGroup: UntypedFormGroup, subFormGroup: UntypedFormGroup): boolean {
     if (!formGroup || !formGroup.value) {
       return false;
     }

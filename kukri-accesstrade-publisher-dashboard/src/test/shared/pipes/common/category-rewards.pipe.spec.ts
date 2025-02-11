@@ -1,7 +1,5 @@
 import { Reward, rewardType } from 'src/app';
-import {
-    CategoryRewardsPipe
-} from '../../../../app';
+import { CategoryRewardsPipe } from '../../../../app';
 
 describe( 'CategoryRewardsPipe Test', () => {
 

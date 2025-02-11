@@ -1,12 +1,11 @@
+import { JoinUsComponent, PublisherAccountService } from "../../../../app";
+import { Observable, of } from "rxjs";
 import { inject, TestBed } from "@angular/core/testing";
-import { JoinUsComponent } from '../../../../app/dashboard/welcome-messages/join-us/join-us.component';
-import { PublisherAccountService } from "../../../../app/shared/services";
-import { Observable } from "rxjs/Observable";
-import { Router } from '@angular/router';
+import { Router } from "@angular/router";
 
 class MockPublisherAccountService {
     updateOnboardingStatus( onboardingStatus: String ): Observable<boolean> {
-        return Observable.of( true );
+        return of( true );
     }
 }
 
@@ -36,7 +35,7 @@ describe( 'Test JoinUsComponent: ', () => {
     it( 'Method getStarted SHOULD navigate to explore with us page WHEN called', () => {
         // given
         const nextPage = '/dashboard/welcome-messages/explore-with-us';
-        spyOn( mockPublisherAccountService, 'updateOnboardingStatus' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'updateOnboardingStatus' ).and.returnValue( of( true ) );
 
         // when
         underTest.getStarted();

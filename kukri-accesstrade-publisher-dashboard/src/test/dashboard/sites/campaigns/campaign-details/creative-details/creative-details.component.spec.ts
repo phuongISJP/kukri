@@ -1,12 +1,17 @@
-import { inject, TestBed } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
-
-import { Observable } from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
-
-import { CreativeDetailsComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/creative-details/creative-details.component';
-import { Banner, BannerGroup, CreativeLinks, TextLink, QuickLink, ShowCreative } from 'src/app/shared/models';
-import {FileService, CreativeService} from 'src/app/shared/services';
+import { Observable, of } from "rxjs";
+import {
+    CreativeDetailsComponent
+} from "../../../../../../app/dashboard/sites/campaigns/campaigns-details/creative-details";
+import { inject, TestBed } from "@angular/core/testing";
+import { ActivatedRoute } from "@angular/router";
+import {
+    Banner,
+    BannerGroup,
+    CreativeLinks,
+    CreativeService,
+    FileService, QuickLink, ShowCreative, TextLink
+} from "../../../../../../app";
 
 class MockActivatedRoute {
     params: Observable<any> = null;
@@ -57,7 +62,7 @@ describe( 'CreativeDetailsComponent Test', () => {
 
     it('Method buildCreativeDetailsData SHOULD set correct data WHEN showcreative is undefined', () => {
         // given
-        mockActivatedRoute.params = Observable.of( { 'campaignStatus': campaignStatus, 'creativeType': creativeType } );
+        mockActivatedRoute.params = of( { 'campaignStatus': campaignStatus, 'creativeType': creativeType } );
 
         // when
         underTest.buildCreativeDetailsData();
@@ -145,7 +150,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/Google_2015_logo.jpg';
         underTest.creative.id = 1;
         const base64EncodedImage: string = "base64EncodedImage";
-        spyOn( mockCreativeService, 'getImageOfCreative' ).and.returnValue( Observable.of( base64EncodedImage ) );
+        spyOn( mockCreativeService, 'getImageOfCreative' ).and.returnValue( of( base64EncodedImage ) );
         spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
 
         // when
@@ -163,7 +168,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/Google_2015_logo.jpg';
         underTest.creative.id = 1;
         const error: Error = new Error();
-        spyOn( mockCreativeService, 'getImageOfCreative' ).and.returnValue( Observable.of( error ) );
+        spyOn( mockCreativeService, 'getImageOfCreative' ).and.returnValue( of( error ) );
 
         // when
         underTest.downloadImage();

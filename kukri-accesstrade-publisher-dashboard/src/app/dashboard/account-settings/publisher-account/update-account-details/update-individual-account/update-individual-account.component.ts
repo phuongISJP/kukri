@@ -13,9 +13,9 @@ import {
 } from '../../../../../shared';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../../store/app.state';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import * as moment from 'moment';
 import { loadAccountDetails } from '../../../../../store/actions/account.actions';
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component( {
     selector: 'app-update-individual-account',

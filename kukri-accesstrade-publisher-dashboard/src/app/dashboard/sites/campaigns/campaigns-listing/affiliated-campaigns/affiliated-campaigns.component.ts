@@ -9,7 +9,7 @@ import {
     CreativeService,
     LocalStorageService,
     SiteService,
-    campaignDetailsPath
+    campaignDetailsPath, PublisherAccountService
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 import { Store } from "@ngrx/store";
@@ -33,9 +33,10 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
                  protected creativeService: CreativeService,
                  protected localStorageService: LocalStorageService,
                  protected viewportScroller: ViewportScroller,
-                 protected store: Store<AppState>
+                 protected store: Store<AppState>,
+                 protected publisherAccountService: PublisherAccountService,
     ) {
-        super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller, store );
+        super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller, store, publisherAccountService );
     }
 
     ngOnDestroy() {

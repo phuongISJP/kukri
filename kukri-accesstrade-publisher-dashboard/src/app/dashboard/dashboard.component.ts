@@ -1,14 +1,13 @@
 import {
-    AfterViewChecked,
+    AfterViewChecked, ChangeDetectorRef,
     Component,
     DoCheck,
     HostListener,
     OnInit
 } from '@angular/core';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import { forkJoin } from 'rxjs';
 import { env } from '../../environments/environment';
 import {
-    AccountTabPath,
     accountTypes,
     BankAccount,
     CampaignService,
@@ -29,17 +28,20 @@ import {
     siteStatus,
     tutorialStep
 } from '../shared';
-import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
+import {
+    CustomNavigationExpansion
+} from '../shared/assets/scripts/customized/custom-navigation-expansion';
 import { NavigationEnd, Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from './tutorial-containing-page-base';
 import { selectAccountDetails } from '../store/selectors/account.selectors';
 import { AppState } from '../store/app.state';
 import { Store } from '@ngrx/store';
+import { loadCurrency } from "../store/actions/account.actions";
 
 @Component( {
     selector: 'app-dashboard',
     templateUrl: 'dashboard.component.html',
-    styleUrls: ['dashboard.component.scss']
+    styleUrls: ['dashboard.component.scss'],
 } )
 
 export class DashboardComponent extends TutorialContainingPageBaseComponent implements OnInit, DoCheck, AfterViewChecked {
@@ -69,9 +71,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     shopBonusPageLink: string = '';
     isShopBonusEnabled: boolean = false;
     currentPath: string;
-    AccountTabPath = AccountTabPath;
     menuItemIds = menuItemIds;
-    pageTitle: string;
+    pageTitle: string = 'Dashboard';
     isMobile: boolean = false;
     pathToClassMap = {
         [menuItemPath.CAMPAIGN_LIST_PATH]: menuItemIds.CAMPAIGNS,
@@ -110,7 +111,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         private countryService: CountryService,
         private cryptoService: CryptoService,
         protected pagesService: PagesService,
-        private store: Store<AppState>
+        private store: Store<AppState>,
+        private cdr: ChangeDetectorRef
     ) {
         super( localStorageService );
     }
@@ -120,6 +122,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         this.checkOnboardingStatus();
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
+        this.dispatchCurrency();
         this.errorLogService.commitAvailableErrorLog();
         this.getListSite();
         this.getLatestCampaign();
@@ -147,13 +150,15 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     detectCurrentPath() {
         if ( this.currentPath === menuItemPath.DASHBOARD_PATH ) {
             this.addActiveClass( menuItemIds.DASHBOARD );
-            this.pagesService.pageTitle.next( 'Dashboard' );
+            this.pageTitle = 'Dashboard'
+            this.pagesService.pageTitle.next( this.pageTitle );
         }
         for ( const [itemPath, elementId] of Object.entries( this.pathToClassMap ) ) {
             if ( this.currentPath.includes( itemPath ) ) {
                 this.addActiveClass( elementId );
             }
         }
+        this.cdr.detectChanges();
     }
 
     removeActiveClass() {
@@ -176,18 +181,18 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     getListSite() {
-        this.siteService.listSites().subscribe(
-            ( sites: Site[] ) => {
+        this.siteService.listSites().subscribe( {
+            next : ( sites: Site[] ) => {
                 this.siteService.setSites( sites );
                 this.siteService.sitesIsEmpty$.subscribe( isEmpty => this.sitesIsEmpty = isEmpty );
                 this.siteService.currentSites.subscribe( sites => this.sites = sites );
                 this.detectCurrentSite();
                 this.isLoading = false;
             },
-            error => {
+            error: () => {
                 this.isFailed = true;
                 this.isLoading = false;
-            }
+            } }
         );
     }
 
@@ -203,7 +208,11 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         }
     }
 
-    toggle( event ) {
+    dispatchCurrency() {
+        this.store.dispatch( loadCurrency() )
+    };
+
+    toggle( event: any ) {
         if ( !event.target.hasAttribute( 'data-toggle' ) &&
             !event.target.parentNode.hasAttribute( 'data-toggle' ) ) {
             this.isNavigationExpanded = !this.isNavigationExpanded;
@@ -266,7 +275,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         return env.superPointPageLink;
     }
 
-    setShopBonusEnabled( countryCode ) {
+    setShopBonusEnabled( countryCode: string ) {
         this.isShopBonusEnabled = env.isShopBonusEnabled[countryCode.toLowerCase()];
     }
 
@@ -285,7 +294,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
         );
     }
 
-    setReferralMenuAndInvitationUrlStatus( campaignId ) {
+    setReferralMenuAndInvitationUrlStatus( campaignId: number ) {
         this.campaignService.findCampaignStatus( campaignId ).subscribe(
             ( currentCampaignStatus ) => {
                 if ( currentCampaignStatus == campaignStatus.terminated ) {
@@ -378,7 +387,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     @HostListener( 'window:resize', ['$event'] )
-    onResize( event ) {
+    onResize( ) {
         if ( window.innerWidth > this.mobileBreakpoint ) {
             this.isNavigationExpanded = false;
             document.body.style.overflow = '';

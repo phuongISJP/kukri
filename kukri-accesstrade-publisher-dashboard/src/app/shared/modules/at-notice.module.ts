@@ -5,7 +5,7 @@ import { CommonModule } from "@angular/common";
 
 @NgModule( {
     imports: [
-        TranslateModule,
+        TranslateModule.forRoot(),
         CommonModule
 
     ],

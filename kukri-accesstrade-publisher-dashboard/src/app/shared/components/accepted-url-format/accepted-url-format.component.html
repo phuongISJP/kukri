@@ -12,10 +12,10 @@
         </div>
         <div class="vertical-line"></div>
         <div class="col-md-12 col-xs-12">
-          <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
-            messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
-          <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSuccessSwitch"
-            messages="{{'Link copied' | translate}}"></alert>
+          <app-alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
+            messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></app-alert>
+          <app-alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSuccessSwitch"
+            messages="{{'Link copied' | translate}}"></app-alert>
         </div>
         <div class="modal-body">
           <div *ngFor="let landingUrl of landingUrls" class="row form-group">
@@ -23,8 +23,8 @@
                 <pre class="text-left copy-link text-no-wrap"><code tabindex="0" class="text-no-wrap">{{landingUrl.displayValue}}</code></pre>
             </div>
             <div class="col-md-1 col-xs-1 link-copy-icon">
-              <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="landingUrl.displayValue"
-                (onClip)="onCopy($event, landingUrl.displayValue)"></i>
+              <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}"
+                (click)="onCopy(landingUrl.displayValue)"></i>
             </div>
           </div>
           <ng-template [ngIf]="!isDomainRule && invalidLandingUrls?.length > 0">
@@ -34,8 +34,8 @@
                 <pre class="text-left copy-link text-no-wrap"><code tabindex="0" class="text-no-wrap">{{invalidLandingUrl.displayValue}}</code></pre>
               </div>
               <div class="col-md-1 col-xs-1 link-copy-icon">
-                <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="invalidLandingUrl.displayValue"
-                  (onClip)="onCopy($event, invalidLandingUrl.displayValue)"></i>
+                <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}"
+                  (click)="onCopy(invalidLandingUrl.displayValue)"></i>
               </div>
             </div>
           </ng-template>

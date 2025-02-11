@@ -17,7 +17,7 @@
                        class="rm-px ui-select-search form-control"
                        (keyup.enter)="search()">
                 <span *ngIf="conditions.keyword" class="material-symbols-rounded cursor-pointer" (click)="clearInput()">close</span>
-                <span daterangepicker name="dateRangePicker" class="material-symbols-rounded cursor-pointer"
+                <span appDateRangePicker customDateRangePicker name="dateRangePicker" class="material-symbols-rounded cursor-pointer"
                       (selected)="onDateRangeSelected($event)" [options]="dateRangePicker.options"
                       (blur)="refreshPickerRangeValue()">calendar_month</span>
             </div>
@@ -76,7 +76,7 @@
                                 <span class="material-symbols-rounded cursor-pointer mr10">search</span>
                             </div>
                             <div class="ng-valid ng-dirty ng-valid-parse d-flex col-md-5 col-xs-12 mt-20-xs search-field">
-                                <input daterangepicker
+                                <input appDateRangePicker
                                        customDateRangePicker
                                        name="dateRangePicker"
                                        class="form-control"

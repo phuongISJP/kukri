@@ -17,7 +17,7 @@ import {
 import { inject, TestBed } from '@angular/core/testing';
 import { HttpEventType } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import { Assert } from '../../../assert';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -80,7 +80,7 @@ class MockMomentService {
 
 class MockCountryService {
     getZoneId(): Observable<string> {
-        return Observable.of( '' );
+        return of( '' );
     }
 };
 
@@ -287,7 +287,7 @@ describe( 'CustomCreativeComponent Test', () => {
             new CustomCreative( 'https://subdomain.example3.com', 'https://test3.com/test.jpg' )
         ];
         const expected = new CustomCreativeData( customCreatives, 15);
-        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( Observable.of( expected ) );
+        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( of( expected ) );
 
         // when
         underTest.refreshCustomCreatives( campaignId );

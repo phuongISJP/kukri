@@ -2,10 +2,19 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import { CustomReportComponent } from './custom-report.component';
-import { SingleAutocompleteModule, BaseModule , DateRangePickerModule, SingleSelectorModule } from '../../../../shared/modules';
-import {DirectivesModule} from "../../../../shared/modules/directives.module";
-import {NgxLoadingModule} from "ngx-loading";
+import {
+    BaseModule,
+    DateRangePickerModule,
+    DirectivesModule,
+    SingleAutocompleteModule,
+    SingleSelectorModule
+} from '../../../../shared/modules';
+import { NgxLoadingModule } from "ngx-loading";
 import { CommonModule } from "@angular/common";
+import {
+    CustomDateRangePickerDirective,
+    DateRangePickerDirective
+} from "../../../../shared/directives/daterangepicker";
 
 @NgModule( {
     imports: [
@@ -17,7 +26,9 @@ import { CommonModule } from "@angular/common";
         SingleSelectorModule,
         DirectivesModule,
         NgxLoadingModule,
-        CommonModule
+        CommonModule,
+        DateRangePickerDirective,
+        CustomDateRangePickerDirective
     ],
     declarations: [CustomReportComponent],
     exports: [CustomReportComponent]

@@ -1,6 +1,11 @@
 import { Component, Input, OnChanges, OnInit } from '@angular/core';
-import { CreativeLinks, CustomCreative, SubId } from '../../../../../../../shared/models';
-import { localStorageName, LocalStorageService } from "../../../../../../../shared";
+import {
+    CreativeLinks,
+    CustomCreative,
+    localStorageName,
+    LocalStorageService,
+    SubId
+} from '../../../../../../../shared';
 
 @Component({
     selector: 'app-creative-affiliate-links-tab',

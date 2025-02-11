@@ -19,6 +19,10 @@ import {
     ThousandsSeparatorPipe,
     TrafficRestrictionsTooltips,
 } from '../../../../../../shared';
+import { selectCurrency } from "../../../../../../store/selectors/account.selectors";
+import { AppState } from "../../../../../../store/app.state";
+import { Store } from "@ngrx/store";
+import { Subscription } from "rxjs";
 import { DomSanitizer } from "@angular/platform-browser";
 
 @Component( {
@@ -30,7 +34,6 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
     @Input() campaign: Campaign;
 
     noImagePath = 'assets/images/no-image.png';
-    isAffiliated = false;
     showFullCountries = false;
     showFullRewards = false;
     currencyCode: string;
@@ -43,7 +46,6 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
 
     isLoading = false;
     defaultValue = ' - ';
-    campaignCategories: ItemGroup[] = [];
     validationTerm = '';
     requiredAction = '';
     rejectCondition = '';
@@ -59,6 +61,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
 
     protected readonly trafficRestrictionsTooltips = TrafficRestrictionsTooltips;
     maxRewardLabel = 'Max reward';
+    subscriptions: Subscription[] = []
     safeDescription: any;
 
     get hasConversionGroup() {
@@ -88,7 +91,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
 
     constructor(
         private localStorageService: LocalStorageService,
-        private publisherAccountService: PublisherAccountService,
+        private store: Store<AppState>,
         private localizationService: LocalizationService,
         private translate: TranslateService,
         private sanitizer: DomSanitizer
@@ -108,6 +111,10 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
         if ( this.campaign && this.campaign.description ) {
             this.safeDescription = this.sanitizer.bypassSecurityTrustHtml( this.campaign.description );
         }
+    }
+
+    ngOnDestroy() {
+        this.subscriptions.forEach( sub => sub.unsubscribe() )
     }
 
     setValues() {
@@ -168,12 +175,11 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
     }
 
     setCurrency(): void {
-        this.publisherAccountService.getCurrency().subscribe(
+        this.subscriptions.push(this.store.select(selectCurrency).subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
-                this.isLoading = false;
             }
-        );
+        ));
     }
 
     localizeConversionWindow( conversionWindow: string ) {
