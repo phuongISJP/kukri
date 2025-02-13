@@ -5,6 +5,7 @@
                 <custom-creative-form
                         [isMultipleCustomCreative]="isMultipleCustomCreative"
                         [newCustomCreative]="newCustomCreative"
+                        [errorLazadaLinkGen]="errorLazadaLinkGen"
                         (onGenerate)="generate($event)"
                         (campaignIdChange)="onCampaignIdChange($event)"
                 ></custom-creative-form>
@@ -39,10 +40,10 @@
                 </div>
             </div>
             <div class="modal-body">
-                <div *ngIf="isGenerateFailed" class="format-danger w100 mt10 text-left">
+                <div *ngIf="isDisplayMessage && isGenerateFailed" class="format-danger w100 mt10 text-left">
                     {{ 'Failed to generate affiliate link'| translate }}
                 </div>
-                <div *ngIf="!isGenerateFailed" class="format-success w100 mt10 text-left">
+                <div *ngIf="isDisplayMessage && !isGenerateFailed" class="format-success w100 mt10 text-left">
                     {{ 'Affiliate link is generated successfully!'| translate }}
                 </div>
                 <div class="progress-box">
