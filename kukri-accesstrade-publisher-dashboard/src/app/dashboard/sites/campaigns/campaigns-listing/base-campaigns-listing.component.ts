@@ -87,7 +87,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     readonly maxCampaignBoxWidth = 320;
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.43;
-    campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
     isVisibleAffiliationLinkUrls: boolean;
     campaignId: number;
     campaignName: string;
@@ -157,6 +156,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.handleCampaignsSelectors();
         this.handleAfterApplyCampaignSuccess();
         this.handleResponseStatus();
+
     }
 
     ngAfterViewChecked() {

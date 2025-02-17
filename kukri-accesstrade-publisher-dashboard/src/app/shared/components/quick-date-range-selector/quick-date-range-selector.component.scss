@@ -1,0 +1,21 @@
+.mobile-dialog-content-body {
+  position: relative;
+  .position-abs {
+    top: 0;
+    right: 0;
+    padding: 12px 14px;
+    cursor: pointer;
+    color: var(--grey-02);
+  }
+  .form-control, .form-control[readonly] {
+    background: white!important;
+    height: 48px;
+    border-radius: 50px!important;
+  }
+}
+
+.mobile-date-range-selector.mobile-dialog-content-body {
+  .form-control {
+    width: 100%!important;
+  }
+}

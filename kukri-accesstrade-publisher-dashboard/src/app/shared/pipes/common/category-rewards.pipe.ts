@@ -1,9 +1,8 @@
 import { Pipe, PipeTransform, Injectable } from '@angular/core';
-import { Reward } from '../../models'
+import { Reward } from '../../models';
 import { rewardType } from '../../constants';
 import * as moment from 'moment';
 import { ThousandsSeparatorPipe } from './thousands-separator.pipe';
-import { LocalizationService } from "../../services";
 
 /**
  * Join names of a category reward array by a separator.
@@ -12,19 +11,31 @@ import { LocalizationService } from "../../services";
 @Injectable()
 export class CategoryRewardsPipe implements PipeTransform {
 
-    transform( rewards: Reward[], merchantCountryCurrencyCode: string, publisherCurrencyCode: string, maxRewardLabel:string): string {
+    transform( rewards: Reward[], merchantCountryCurrencyCode: string, publisherCurrencyCode: string , maxRewardLabel: string): string {
         if ( !rewards ) {
             return '';
         }
-        const sortedRewards = rewards.map(( reward: Reward ) => {
-            let name = reward.name ? reward.name : 'empty';
-            return new Reward( reward.id, name, reward.reward, reward.maxPublisherReward,
-                reward.rewardByPublisherCurrency, reward.type, reward.customerType, reward.customerTypeName, reward.isAllSameRewardAmount );
-        }).sort(( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
-        return sortedRewards.map(( reward: Reward ) => {
+        const sortedRewards = rewards.map( ( reward: Reward ) => {
+            const name = reward.name ? reward.name : 'empty';
+            return new Reward(
+                reward.id,
+                name,
+                reward.previousReward,
+                reward.reward,
+                reward.maxPublisherReward,
+                reward.rewardByPublisherCurrency,
+                reward.type,
+                reward.customerType,
+                reward.customerTypeName,
+                reward.isAllSameRewardAmount,
+                reward.targetTimeFrom,
+                reward.targetTimeTo,
+                reward.isExpired );
+        } ).sort( ( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
+        return sortedRewards.map( ( reward: Reward ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
             const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
-            let name = reward.name;
+            const name = reward.name;
             if ( reward.type === rewardType.cpaSales ) {
                 let maxPublisherReward: string;
                 if ( reward.maxPublisherReward > 0 ) {
@@ -39,7 +50,7 @@ export class CategoryRewardsPipe implements PipeTransform {
                 return `${name} (${rewardByPublisherCurrency} ${publisherCurrencyCode})`;
             }
             return `${name} (${rewardAmount} ${merchantCountryCurrencyCode})`;
-        }).map(item => `<li>${item}</li>`).join('');
+        } ).map( item => `<li>${item}</li>` ).join( '' );
     }
 
 }

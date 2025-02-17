@@ -11,7 +11,6 @@ import {
     deviceBreakPoints,
     ItemTab,
     PagesService,
-    PaymentsService,
     PROFILE_TAB_INDEX,
     PROPERTIES_TAB_INDEX,
     PropertyTabPaths,

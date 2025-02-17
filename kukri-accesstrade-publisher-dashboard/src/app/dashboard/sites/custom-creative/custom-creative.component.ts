@@ -31,7 +31,9 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
     siteId: number;
     progress: number;
     isGenerateFailed = false;
+    isDisplayMessage = false;
     isUploading = false;
+    errorLazadaLinkGen = false;
     fileName = '';
     customCreatives: CustomCreative[] = [];
     currentPageCustomCreatives: CustomCreative[] = [];
@@ -102,6 +104,9 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
     generate( data: CustomCreative ) {
         this.isPending = true;
         this.fileName = this.newCustomCreative.campaignName + '-' + moment().format( 'MM-DD-YYYY' );
+        this.errorLazadaLinkGen = false;
+        this.isDisplayMessage = false;
+        this.isGenerateFailed = false;
         this.creativeService.generateCustomCreatives( this.siteId, data.campaignId, data ).subscribe(
             ( event: HttpEvent<any> ) => {
                 switch ( event.type ) {
@@ -137,6 +142,7 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
                         this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
                         this.refreshCustomCreatives( this.campaignId );
                         this.isPending = false;
+                        this.isDisplayMessage = true;
                         this.alertService.showSuccess( this.localizationService.localize( 'Affiliate link is generated successfully!') );
                         break;
                 }
@@ -144,6 +150,8 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
             ( error: HttpErrorResponse ) => {
                 this.isGenerateFailed = true;
                 this.isPending = false;
+                this.errorLazadaLinkGen = error.error.errorMessage === 'lazadaLinkGenerateError';
+                this.isDisplayMessage = true;
             }
         );
     }

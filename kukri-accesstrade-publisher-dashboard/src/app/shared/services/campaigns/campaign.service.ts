@@ -1,16 +1,18 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { ApiService } from '../common';
+import { ApiService, MomentService } from '../common';
 import {
     ApplyCampaignRequest,
     BrandBidding,
     Campaign,
     CampaignCount,
     CountCampaignSummariesRequest,
+    FindCampaignDetailsRequest,
     FindCampaignListRequest,
     ItemGroup,
     PopupConfiguration,
-    TrackingDetails
+    TrackingDetails,
+    UpsizedReward
 } from '../../models';
 import { apiParamSeparator, defaultPopupOptions } from '../../constants';
 
@@ -22,7 +24,8 @@ export class CampaignService {
 
     readonly separator = '?';
 
-    constructor( private apiService: ApiService ) {}
+    constructor( private apiService: ApiService, private momentService: MomentService) {
+    }
 
     listAppliedCampaigns( conditions: FindCampaignListRequest ): Observable<Campaign[]> {
         const parameters = this.createListCampaignParameter(conditions, this.separator);
@@ -90,8 +93,16 @@ export class CampaignService {
         return this.apiService.postDataAndGetResponseStatus( `/v1/campaigns/affiliate`, payload );
     }
 
-    getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> {
-        return this.apiService.getData( `/v1/campaigns/${campaignId}?siteId=${siteId}` );
+    getCampaignDetails( conditions: FindCampaignDetailsRequest): Observable<Campaign> {
+        const parameters = [];
+        parameters.push( `siteId=${conditions.siteId}` );
+        if ( conditions.fromDate ) {
+            parameters.push( `fromDate=${this.formatFromDate(conditions.fromDate)}` );
+        }
+        if ( conditions.toDate ) {
+            parameters.push( `toDate=${this.formatToDate(conditions.toDate)}` );
+        }
+        return this.apiService.getData( `/v1/campaigns/${conditions.campaignId}?${parameters.join( apiParamSeparator )}` );
     }
 
     getPromotedCampaigns(): Observable<Campaign[]> {
@@ -190,5 +201,36 @@ export class CampaignService {
 
     getBrandBiddingKeywordsBy( campaignId: number ): Observable<BrandBidding> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/brand-bidding/keywords` );
+    }
+
+    buildCampaignUpsizedRewardsPath( campaignId: number, period?: string ): string {
+        const parameters = [];
+        if ( period ) {
+            parameters.push( `period=${period}` );
+        }
+        return `/dashboard/sites/campaigns/${campaignId}/all-upsized-rewards?${parameters.join( apiParamSeparator )}`;
+    }
+
+    detectUpsizedRewards( campaign: Campaign ) {
+        let upsizedRewards = [];
+        if ( campaign.defaultRewards.length > 0 || campaign.categoryRewards.length > 0 ) {
+            upsizedRewards = campaign.defaultRewards.slice();
+
+            if ( campaign.categoryRewards.length > 0 ) {
+                const rewards = campaign.categoryRewards.reduce( ( acc, categoryReward ) => {
+                    return acc.concat( categoryReward.allCategoryRewards );
+                }, [] );
+                upsizedRewards = upsizedRewards.concat( rewards );
+            }
+        }
+        return upsizedRewards.filter((reward: UpsizedReward) => reward.reward > reward.previousReward);
+    }
+
+    formatFromDate( fromDate: string ): string {
+        return this.momentService.getStartDateTimeOfGivenDate( fromDate );
+    }
+
+    formatToDate( toDate: string ): string {
+        return this.momentService.getEndDateTimeOfGivenDate( toDate );
     }
 }

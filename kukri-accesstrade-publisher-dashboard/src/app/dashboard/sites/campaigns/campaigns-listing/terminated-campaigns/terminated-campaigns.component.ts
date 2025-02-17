@@ -21,7 +21,7 @@ import {
 @Component( {
     selector: 'app-terminated-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
-    styleUrls: ['./../campaigns-listing.component.css']
+    styleUrls: ['../campaigns-listing.component.scss']
 } )
 export class TerminatedCampaignsComponent extends BaseCampaignsListingComponent implements OnDestroy {
 

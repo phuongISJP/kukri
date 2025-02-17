@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CampaignService, SiteService } from '../shared/services';
-import { Campaign, BrandBidding } from '../shared/models';
+import { Campaign, BrandBidding, FindCampaignDetailsRequest } from '../shared/models';
 import { campaignStatus } from "../shared/constants";
 
 @Component( {
@@ -18,6 +18,7 @@ export class BrandBiddingKeywordsComponent {
     brandBiddingKeywords: string = "";
     noImagePath = 'assets/images/no-image.png';
     errorMessage: string = "";
+    conditions: FindCampaignDetailsRequest;
 
     constructor( protected route: ActivatedRoute,
         private campaignService: CampaignService,
@@ -28,7 +29,8 @@ export class BrandBiddingKeywordsComponent {
         this.route.params.subscribe( params => {
             this.campaignId = params[ 'id' ];
             if ( this.campaignId ) {
-                this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
+                this.conditions = new FindCampaignDetailsRequest( this.campaignId, this.siteService.getCurrentSiteId() );
+                this.campaignService.getCampaignDetails( this.conditions )
                     .subscribe( ( campaign: Campaign ) => {
                         this.campaign = campaign;
                         if ( this.campaign.campaignStatus == campaignStatus.terminated ) {

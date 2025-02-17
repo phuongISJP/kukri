@@ -1,0 +1,36 @@
+.items-panel {
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  width: 100%;
+}
+.ui-checkbox {
+  margin-bottom: 0px;
+}
+
+.nested-checkbox {
+  margin-left: 16px;
+  padding: 2.5px 0px;
+}
+
+.ui-checkbox-item-title {
+  font-size: 14px;
+  font-weight: normal;
+  cursor: pointer;
+  margin-bottom: 5px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  position: static;
+}
+
+button:hover {
+  box-shadow: none !important;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+}

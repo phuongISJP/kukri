@@ -279,6 +279,8 @@ u {
 
 .campaign-details-wrapper {
     padding: 16px;
+    display: flex;
+    flex-direction: column;
 }
 
 .campaign-details-block {

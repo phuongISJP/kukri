@@ -2,7 +2,8 @@
  * Helper classes
  * ========================
  */
- .mg10 {
+
+.mg10 {
    margin: 10px;
  }
 .mb0 {
@@ -152,6 +153,18 @@
   padding: 20px;
 }
 
+.pdl16 {
+  padding-left: 16px;
+}
+
+.pdr16 {
+  padding-right: 16px;
+}
+
+.pdb16 {
+  padding-bottom: 16px;
+}
+
 .pdr0 {
   padding-right: 0 !important;
 }
@@ -249,9 +262,57 @@
   padding-bottom: 30px !important;
 }
 
+.gap5 {
+  gap: 5px;
+}
+
+.gap10 {
+  gap: 10px;
+}
+
+.gap16 {
+  gap: 16px;
+}
+
+.gap20 {
+  gap: 20px;
+}
+
 .gap-30 {
   gap: 30px;
 }
+
+.pt0 {
+  padding-top: 0
+}
+
+.pt5 {
+  padding-top: 5px;
+}
+
+.pt10 {
+  padding-top: 10px;
+}
+
+.pb0 {
+  padding-bottom: 0;
+}
+
+.p0 {
+  padding: 0 !important;
+}
+
+.ml0 {
+  margin-left: 0!important;
+}
+
+.mr0 {
+  margin-right: 0!important;
+}
+.w95 {
+  width: 95%
+}
+
 .resize-none {
   resize: none;
 }
@@ -345,6 +406,22 @@
   height: 50px;
 }
 
+.w150px {
+  width: 150px;
+}
+
+.min-w140px {
+  min-width: 140px;
+}
+
+.min-w150px {
+  min-width: 150px;
+}
+
+.min-w160px {
+  min-width: 160px;
+}
+
 .h100 {
   height: 100%;
 }
@@ -355,6 +432,14 @@
 
 .min-h100vh {
   min-height: 100vh!important;
+}
+
+.max-w350px {
+  max-width: 350px;
+}
+
+.none-border {
+  border: none;
 }
 
 .d-inline-block {
@@ -434,6 +519,25 @@
 
 .border-color-grey {
   border: 1px solid #E7E7E7!important;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.flex-grow-1 {
+  flex-grow: 1;
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden;
 }
 
 .position-relative {

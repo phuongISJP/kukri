@@ -7,6 +7,10 @@
          class="format-danger d-flex align-items-start text-danger">
         <span class="material-symbols-outlined font-size-20 mr5">info</span>
         {{NO_CAMPAIGNS_FOUND | translate}}</div>
+    <div *ngIf="errorLazadaLinkGen"
+         class="format-danger d-flex align-items-start text-danger">
+        <span class="material-symbols-outlined font-size-20 mr5">info</span>
+        {{LAZADA_URL_GEN_FAIL | translate}}</div>
   <div class="pd10">
     <div *ngIf="isMultipleCustomCreative" class="col-md-12 pd6">
       <label class="col-md-12 custom-creative-label">{{"Campaign" | translate}}<i class="text-danger">*</i></label>

@@ -3,7 +3,14 @@ import { Observable } from 'rxjs/Observable';
 import {
     DetailsTabComponent
 } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
-import { Campaign, CategoryReward, Item, ItemGroup, Reward } from 'src/app/shared/models';
+import {
+    Campaign,
+    CategoryReward,
+    CategoryRewards,
+    Item,
+    ItemGroup,
+    Reward
+} from 'src/app/shared/models';
 import {
     LocalizationService,
     LocalStorageService,
@@ -12,9 +19,10 @@ import {
 import { Assert } from 'src/test/assert';
 import { TranslateService } from '@ngx-translate/core';
 import {
-    campaignGroupTargetDeviceTypes,
+    campaignGroupTargetDeviceTypes, rewardType,
     targetDevicesConfig,
 } from '../../../../../../../app';
+import { DomSanitizer } from "@angular/platform-browser";
 
 class MockSiteService {
     getCurrentSiteId(): number {
@@ -32,7 +40,9 @@ class MockCategoryService {
 }
 
 class MockPublisherAccountService {
-    getCurrency(): Observable<String> { return null; }
+    getCurrency(): Observable<string> {
+        return null;
+    }
 }
 
 class MockTranslateService {
@@ -56,47 +66,55 @@ describe( 'DetailsTabComponent Test', () => {
     const rejected = 'REJECTED';
     const campaign: Campaign = new Campaign( campaignId, '' );
 
-    beforeEach(() => {
+    beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                {
+                    provide: PublisherAccountService,
+                    useValue: mockPublisherAccountService
+                },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: TranslateService, useValue: mockTranslateService }
+                { provide: TranslateService, useValue: mockTranslateService },
+                { provide: DomSanitizer, useClass: DomSanitizer }
             ]
-        });
+        } );
         createMockElements();
-    });
+    } );
 
-    beforeEach( inject( [LocalStorageService, PublisherAccountService, LocalizationService, TranslateService],
+    beforeEach( inject( [LocalStorageService, PublisherAccountService, LocalizationService, TranslateService, DomSanitizer],
             ( localStorageService: LocalStorageService,
               publisherAccountService: PublisherAccountService,
               localizationService: LocalizationService,
-              translateService: TranslateService ) => {
+              translateService: TranslateService,
+              sanitizer: DomSanitizer
+              ) => {
                 underTest = new DetailsTabComponent(
                     localStorageService,
                     publisherAccountService,
                     localizationService,
-                    translateService );
+                    translateService,
+                    sanitizer
+                    );
             }
         )
     );
 
-    it('Method ngOnInit SHOULD call correct method WHEN called', () => {
+    it( 'Method ngOnInit SHOULD call correct method WHEN called', () => {
         // given
         underTest.campaign = campaign;
-        spyOn(underTest, 'setValues').and.stub();
-        spyOn(underTest, 'updateOnLanguageChange').and.stub();
+        spyOn( underTest, 'setValues' ).and.stub();
+        spyOn( underTest, 'updateOnLanguageChange' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect(underTest.isLoading).toBeTruthy();
-        expect(underTest.updateOnLanguageChange).toHaveBeenCalled();
-    });
+        expect( underTest.isLoading ).toBeTruthy();
+        expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
+    } );
 
-    it('Method setValues SHOULD call correct methods and set correct values WHEN called', () => {
+    it( 'Method setValues SHOULD call correct methods and set correct values WHEN called', () => {
         // given
         const conversionWindow = 'conversionWindow';
         const description = 'description';
@@ -125,7 +143,7 @@ describe( 'DetailsTabComponent Test', () => {
         underTest.campaign = campaign;
 
         spyOn( underTest, 'localizeConversionWindow' ).and.stub();
-        spyOn( underTest, 'getDisplayLanguageValue' ).and.returnValue(translatedValue);
+        spyOn( underTest, 'getDisplayLanguageValue' ).and.returnValue( translatedValue );
         spyOn( underTest, 'setCurrency' ).and.stub();
         spyOn( underTest, 'setTargetDevices' ).and.stub();
         spyOn( underTest, 'setCategories' ).and.stub();
@@ -361,11 +379,11 @@ describe( 'DetailsTabComponent Test', () => {
         const conversionWindow = '';
 
         // when
-        underTest.localizeConversionWindow(conversionWindow);
+        underTest.localizeConversionWindow( conversionWindow );
 
         // then
-        expect( underTest.localizedConversionWindow ).toBe(' - ');
-    });
+        expect( underTest.localizedConversionWindow ).toBe( ' - ' );
+    } );
 
     it( 'Method localizeConversionWindow SHOULD call and set correct localized value WHEN conversion window is not empty', () => {
         // given
@@ -385,16 +403,24 @@ describe( 'DetailsTabComponent Test', () => {
 
     it( 'Method countCategoryRewards SHOULD set correct category rewards count WHEN called', () => {
         // given
-        const reward1: Reward = new Reward( 'c1', 'reward1', 11, 111, 111, 'type', 'customerType1', 'customerTypeName1', true );
-        const reward2: Reward = new Reward( 'c2', 'reward2', 12, 112, 111, 'type', 'customerType2', 'customerTypeName2', true );
-        const allCategoryRewards1: Reward[] = [reward1, reward2];
-        const categoryReward1: CategoryReward = new CategoryReward( null, allCategoryRewards1 );
+        const reward1: Reward = new Reward( 'c1', rewardType.cpaSales, 13, 11, 1111, 1, 'name1', 'customerType1', 'customerTypeName1',
+            false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false);
+        const reward2: Reward = new Reward( 'c2', rewardType.cpaSales, 2.3, 2.2, 222, 1, 'name2', 'customerType2', 'customerTypeName2',
+            false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
+        const allCategoryRewards1: CategoryReward[] = [
+            new CategoryReward('cr1', 'type', 'name', 99, 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+            new CategoryReward('cr2', 'type', 'name', 99, 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+        ];
+        const reward3: Reward = new Reward( 'c3', rewardType.cpaSales, 3.3, 3.3, 333, 1, 'name3',  'customerType3',  'customerTypeName3',
+            false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
+        const allCategoryRewards2: CategoryReward[] = [
+            new CategoryReward('cr3', 'type', 'name', 99, 100, 'customerType', '2024-05-01 00:00:00', '2024-05-31 23:59:59', false ),
+        ];
+        const categoryReward2: CategoryRewards = new CategoryRewards( reward3, allCategoryRewards2 );
 
-        const reward3: Reward = new Reward( 'c3', 'reward1', 13, 113, 111, 'type', 'customerType3', 'customerTypeName3', true );
-        const allCategoryRewards2: Reward[] = [reward3];
-        const categoryReward2: CategoryReward = new CategoryReward( null, allCategoryRewards2 );
-
-        const categoryRewards: CategoryReward[] = [categoryReward1, categoryReward2];
+        const categoryRewards: CategoryRewards[] = [
+            new CategoryRewards( reward1, allCategoryRewards1 ),
+            categoryReward2];
         underTest.campaign = campaign;
         underTest.campaign.categoryRewards = categoryRewards;
 
@@ -407,7 +433,8 @@ describe( 'DetailsTabComponent Test', () => {
 
     it( 'Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is empty and isAllSameRewardAmount is true and rewardType is not cpaSales and rewardByPublisherCurrency is not null', () => {
         // given
-        const reward: Reward = new Reward( 'c1', 'reward1', 11, 111, 111, 'CPA_FIXED', '', '', true );
+        const reward: Reward = new Reward( 'c1', rewardType.cpaFixed, 110, 111, 1000, 111, 'name1', null, null,
+            true, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false );
 
         // when
         const actual = underTest.getMaxCategoryReward( reward, 'IDR', 'SGD', 'Customer Type', 'Max reward' );
@@ -416,17 +443,20 @@ describe( 'DetailsTabComponent Test', () => {
         expect( actual ).toBe( 'Customer Type: Default - Sales (111 SGD)' );
     } );
 
-    it( 'Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is not empty and isAllSameRewardAmount is false and rewardType is cpaSales and rewardByPublisherCurrency is null', () => {
+    it('Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is not empty and isAllSameRewardAmount is false and rewardType is cpaSales and rewardByPublisherCurrency is null', () => {
         // given
-        const reward: Reward = new Reward( 'c2', 'reward2', 2.2, 222, 222, 'CPA_SALES', 'new', 'new', false );
-        const expected = 'Customer Type1: new - Sales : ~2.2% (Max reward: 222 IDR)'
+        const reward: Reward = new Reward('c2', rewardType.cpaSales, 2.3, 2.2, 1000, 222, 'name2', 'customerType2', 'customerTypeName2',
+            false, '2024-05-01 00:00:00', '2024-05-31 23:59:59', false);
+
+        const expected = 'Customer Type1: customerTypeName2 - Sales (~222 IDR)';
 
         // when
-        const actual = underTest.getMaxCategoryReward( reward, 'IDR', 'SGD', 'Customer Type1', 'Max reward' );
+        const actual = underTest.getMaxCategoryReward(reward, 'IDR', 'IDR', 'Customer Type1', 'Max reward');
 
         // then
-        expect( actual ).toBe( expected );
-    } );
+        expect(actual).toBe(expected);
+    });
+
 
     it( 'Method handleShowMore SHOULD set correct value WHEN showFullCountries is false', () => {
         // given
