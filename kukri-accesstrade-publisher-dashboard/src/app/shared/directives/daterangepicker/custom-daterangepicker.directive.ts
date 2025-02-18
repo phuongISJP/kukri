@@ -1,4 +1,4 @@
-import { AfterViewInit, Directive, OnDestroy } from '@angular/core';
+import { AfterViewInit, Directive, Input, OnDestroy } from '@angular/core';
 import { DeviceService } from '../../services';
 import { Subscription } from "rxjs";
 
@@ -9,6 +9,7 @@ declare let $: any;
     standalone: true
 })
 export class CustomDateRangePickerDirective implements AfterViewInit, OnDestroy {
+    @Input() forceSingleRangePicker = false
 
     private subscription: Subscription;
 
@@ -16,7 +17,7 @@ export class CustomDateRangePickerDirective implements AfterViewInit, OnDestroy 
 
     ngAfterViewInit() {
         this.subscription = this.deviceService.isMobile$.subscribe(isMobile => {
-            if (isMobile) {
+            if (isMobile || this.forceSingleRangePicker) {
                 this.applyMobileStyles();
             } else {
                 this.removeMobileStyles();

@@ -287,17 +287,20 @@ export class DateRangePickerService {
     /**
      * Generate the date picker options.
      * @param {string} date in format 'YYYY-MM-DD'.
+     * @param {string} drops
      * @return {any} Date picker settings
      */
-    generateDateSinglePickerOptions( date: string ): any {
+    generateDateSinglePickerOptions( date: string, drops: string = 'down' ): any {
         return {
             options: {
                 singleDatePicker: true,
+                showDropdowns: true,
                 startDate: this.momentService.getMomentDate( date ),
                 endDate: this.momentService.getMomentDate( date ),
                 locale: {
                     format: this.momentService.defaultDateFormat
                 },
+                drops,
                 linkedCalendars: !this.isMobile
             },
             date

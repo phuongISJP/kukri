@@ -42,7 +42,7 @@
                                             (change)="onBankChanged($event)"
                                             [(ngModel)]="selectedBank.value"
                                     ></ng-select>
-                                    <p *ngIf="!selectedBank.value && editBankAccountForm.control.get('banks')?.touched || editBankAccountForm.control.get('banks')?.dirty"
+                                    <p *ngIf="!selectedBank.value && (editBankAccountForm.control.get('banks')?.touched || editBankAccountForm.control.get('banks')?.dirty)"
                                        class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                 </div>
                                 <div class="col-md-6 col-sm-12" [hidden]="!isOtherBank">

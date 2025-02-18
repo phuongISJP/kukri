@@ -119,7 +119,6 @@ describe( 'DetailsTabComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.isLoading ).toBeTruthy();
         expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
     } );
 

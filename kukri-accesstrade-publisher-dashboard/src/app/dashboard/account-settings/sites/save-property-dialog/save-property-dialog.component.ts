@@ -122,7 +122,7 @@ export class SavePropertyDialogComponent implements OnInit, OnDestroy {
         } );
         this.subscriptions.push( this.store.select( selectPropertyUpsert ).subscribe( ( upsertPropertyId ) => {
             if ( upsertPropertyId ) {
-                this.site.id = upsertPropertyId;
+                this.site = { ...this.site, id: upsertPropertyId }
                 this.dialogRef.close( this.site );
                 this.store.dispatch( resetUpsertPropertyId() );
             }
@@ -156,19 +156,21 @@ export class SavePropertyDialogComponent implements OnInit, OnDestroy {
     }
 
     getSiteDetails() {
-        this.siteService.getSite(this.data.id).subscribe(
-            (site: Site) => {
-                this.site = site;
-                this.selectedType = siteTypes.find(type => type.name === site.type) || siteTypes[0];
-                this.selectedTraffic = traffics.find(traffic => traffic.name === site.traffic) || traffics[0];
-                this.selectedLeadGeneration = leadGenerations.find(lead => lead.name === site.leadGeneration) || leadGenerations[0];
-                this.selectedCategories = site.categories.map(category => new ItemGroup(category.name, category.value));
-                this.isLoading = false;
-                this.setFormValues();
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
+        this.siteService.getSite( this.data.id ).subscribe(
+            {
+                next: ( site: Site ) => {
+                    this.site = site;
+                    this.selectedType = siteTypes.find( type => type.name === site.type ) || siteTypes[0];
+                    this.selectedTraffic = traffics.find( traffic => traffic.name === site.traffic ) || traffics[0];
+                    this.selectedLeadGeneration = leadGenerations.find( lead => lead.name === site.leadGeneration ) || leadGenerations[0];
+                    this.selectedCategories = site.categories.map( category => new ItemGroup( category.name, category.value ) );
+                    this.isLoading = false;
+                    this.setFormValues();
+                },
+                error: error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
             }
         );
     }

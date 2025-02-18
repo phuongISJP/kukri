@@ -70,6 +70,7 @@
                                 <label class="item-label ">{{ "NPWP Photo" | translate }}</label>
                                 <div class="certificate-image">
                                     <input (change)="uploadImage($event, npwpImage) ; data.npwpImageUrl = ''"
+                                           #npwpImageInput
                                            [accept]="acceptedFileTypes"
                                            placeholder="Upload file"
                                            class="hidden" type="file">
@@ -104,6 +105,7 @@
                                 <label class="item-label mb5">{{ "PKP Photo" | translate }}</label>
                                 <div class="certificate-image">
                                     <input (change)="uploadImage($event, pkpImage); data.pkpImageUrl = ''"
+                                           #pkpImageInput
                                            [accept]="acceptedFileTypes"
                                            placeholder="Upload file"
                                            class="hidden" type="file">

@@ -98,7 +98,6 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
         ) { }
 
     ngOnInit() {
-        this.isLoading = true;
         this.setValues();
         this.updateOnLanguageChange();
     }

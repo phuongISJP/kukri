@@ -61,15 +61,17 @@ export class UpdateIndividualAccountComponent extends UpdateAccountDetailsCompon
         this.isLoading = true;
         this.data.gender = this.selectedGenderType.name.toUpperCase();
         this.data.birthday = moment( this.birthday ).format( 'YYYY-MM-DD' );
-        this.publisherAccountService.updateIndividual( this.createAccountFormData( this.data ) ).subscribe(
-            result => {
-                this.showSuccessAlert();
-                this.isUploaded = true;
-                this.store.dispatch( loadAccountDetails() );
-                this.dialogRef.close();
-            }, error => {
-                this.isFailed = true;
-                this.isLoading = false;
+        this.publisherAccountService.updateIndividual( this.createAccountFormData( this.data ) ).subscribe( {
+                next: ( result ) => {
+                    this.showSuccessAlert();
+                    this.isUploaded = true;
+                    this.store.dispatch( loadAccountDetails() );
+                    this.dialogRef.close();
+                },
+                error: ( error ) => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
             }
         );
     }
@@ -86,6 +88,6 @@ export class UpdateIndividualAccountComponent extends UpdateAccountDetailsCompon
         if ( this.birthday == null ) {
             this.birthday = this.momentService.getDateToday();
         }
-        this.datePicker = this.dateRangePickerService.generateDateSinglePickerOptions( this.birthday );
+        this.datePicker = this.dateRangePickerService.generateDateSinglePickerOptions( this.birthday, 'up' );
     }
 }

@@ -54,7 +54,7 @@
         <label class="custom-creative-label">{{"Original Creative" | translate}}<i class="text-danger"> * </i></label>
       </div>
       <div class="col-md-12 pd0 creative-selector">
-        <single-selector name="originalCreatives" [hasChildren]="false"
+        <single-selector name="originalCreatives" [hasChildren]="false" [isModernStyle]="true"
           [selectedItem]="selectedOriginalCreative" [itemGroups]="originalCreatives"
           (onItemChanged)="onOriginalCreativeChanged($event)"></single-selector>
         <p *ngIf="!selectedOriginalCreative"></p>

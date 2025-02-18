@@ -33,11 +33,11 @@ import { AppState } from '../../../../store/app.state';
 } )
 
 export class UpdateAccountDetailsComponent implements OnInit, OnDestroy {
-    @ViewChild('idCardImageInput') uploadIdCardImage: ElementRef;
-    @ViewChild('npwpImageInput') uploadNpwpImage: ElementRef;
-    @ViewChild('pkpImageInput') uploadPkpImage: ElementRef;
-    @ViewChild('corporateForm') corporateForm: NgForm;
-    @ViewChild('individualForm') individualForm: NgForm;
+    @ViewChild( 'idCardImageInput', { static: false } ) uploadIdCardImage: ElementRef;
+    @ViewChild( 'npwpImageInput', { static: false } ) uploadNpwpImage: ElementRef;
+    @ViewChild( 'pkpImageInput', { static: false } ) uploadPkpImage: ElementRef;
+    @ViewChild( 'corporateForm', { static: false } ) corporateForm: NgForm;
+    @ViewChild( 'individualForm', { static: false } ) individualForm: NgForm;
 
     individual = new IndividualAccount();
     corporate = new CorporateAccount();
