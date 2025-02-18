@@ -14,3 +14,7 @@ export const loadCurrencySuccess = createAction('[Account] Get Currency Success'
 export const loadCurrencyFailure = createAction('[Account] Get Currency Failure', props<{ error: any }>() );
 
 export const updatePasswordSuccess = createAction('[Account] Update Password Success');
+
+export const loadPublisherCurrency = createAction('[Account] Publisher Currency Request');
+export const publisherCurrencySuccess = createAction('[Account] Publisher Currency Success', props<{ currency: string }>());
+export const publisherCurrencyFailure = createAction('[Account] Publisher Currency Failure', props<{ error: any }>());

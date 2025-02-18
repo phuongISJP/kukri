@@ -186,7 +186,17 @@ class MockRouter {
 }
 
 class MockDeviceService {
-    isMobile$ = of(false)
+    isMobile$ = of(false);
+}
+
+
+export class MockStore {
+    select( selector: any ) {
+        return Observable.of( [] );
+    }
+
+    dispatch( action: any ) {
+    }
 }
 
 class MockStore {
@@ -212,7 +222,7 @@ describe( 'Test TopComponent: ', () => {
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockRouter: MockRouter = new MockRouter();
     const mockDeviceService = new MockDeviceService();
-    const mockStore = new MockStore()
+    const mockStore = new MockStore();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -724,15 +734,15 @@ describe( 'Test TopComponent: ', () => {
 
     it( 'Method setCurrency SHOULD set correct currencyCode WHEN called', () => {
         // given
-        const expectedCurrencyCode = 'THB';
-        spyOn(mockStore, 'select').and.returnValue(of(expectedCurrencyCode));
+        const currencyCode = "SGD";
+        spyOn(mockStore, 'select').and.returnValue(of(currencyCode));
 
         // when
         underTest.setCurrency();
 
         // then
         expect(mockStore.select).toHaveBeenCalled();
-        expect(underTest.currencyCode).toBe(expectedCurrencyCode);
+        expect(underTest.currencyCode).toBe(currencyCode);
     });
 
     it( "Method closePopup SHOULD set false to local storage WHEN called", fakeAsync(() => {
@@ -1791,6 +1801,33 @@ describe( 'Test TopComponent: ', () => {
 
         // then
         expect(underTest.showGetAffiliateLinkTutorial).toHaveBeenCalled();
+    });
+
+    it("Method setCurrency SHOULD set currencyCode WHEN store returns a currency", () => {
+        // given
+        const currency = "SGD";
+        spyOn(mockStore, "select").and.returnValue(of(currency));
+
+        // when
+        underTest.setCurrency();
+
+        // then
+        expect(underTest.currencyCode).toBe(currency);
+    });
+
+    it("Method setCurrency SHOULD unsubscribe from store WHEN component is destroyed", () => {
+        // given
+        const currency = "SGD";
+        spyOn(mockStore, "select").and.returnValue(of(currency));
+        underTest.setCurrency();
+
+        // when
+        underTest.ngOnDestroy();
+
+        // then
+        underTest.subscriptions.forEach(subscription => {
+            expect(subscription.closed).toBeTruthy();
+        });
     });
 });
 

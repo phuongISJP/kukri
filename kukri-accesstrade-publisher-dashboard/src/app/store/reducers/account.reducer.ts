@@ -4,7 +4,8 @@ import {
     accountDetailsSuccess,
     accountSettingsCheckingFailure,
     accountSettingsCheckingSuccess,
-    loadAccountDetails, loadCurrencyFailure, loadCurrencySuccess,
+    loadAccountDetails,
+    publisherCurrencySuccess,
     updatePasswordSuccess
 } from '../actions/account.actions';
 import { AccountState, initialState } from '../states/account.state';
@@ -29,7 +30,7 @@ const _accountReducer = createReducer(
         getAccountError: false
     }) ),
     on( accountDetailsSuccess, ( state, accountDetails ) => {
-        const isIndividualAccount = checkIsIndividualAccount(accountDetails);
+        const isIndividualAccount = checkIsIndividualAccount( accountDetails );
         return {
             ...state,
             accountDetails,
@@ -43,17 +44,6 @@ const _accountReducer = createReducer(
         isLoading: false
     }) ),
 
-    /* Load Currency */
-    on( loadCurrencySuccess, ( state, {currency} ) => ({
-        ...state,
-        currency,
-        isLoading: false,
-    }) ),
-    on( loadCurrencyFailure, ( state ) => ({
-        ...state,
-        isLoading: false,
-    }) ),
-
     /* Update Password */
     on( updatePasswordSuccess, ( state ) => ({
         ...state,
@@ -61,17 +51,24 @@ const _accountReducer = createReducer(
             ...state.accountDetails,
             updatedPasswordOn: new Date().toISOString()
         },
-    })),
+    }) ),
+
+    /* Get Publisher Currency */
+    on( publisherCurrencySuccess, ( state, { currency } ) => ({
+        ...state,
+        publisherCurrency: currency,
+        isLoading: false
+    }) ),
 );
 
-const checkIsIndividualAccount = (accountDetails: any): boolean => {
+const checkIsIndividualAccount = ( accountDetails: any ): boolean => {
     const individualTypes = [
         accountTypeNames.individual,
         accountTypeNames.overseasIndividual,
         accountTypeNames.influencer
     ];
-    return individualTypes.includes(accountDetails.accountType);
-}
+    return individualTypes.includes( accountDetails.accountType );
+};
 
 export function accountReducer( state: AccountState, action: any ) {
     return _accountReducer( state, action );

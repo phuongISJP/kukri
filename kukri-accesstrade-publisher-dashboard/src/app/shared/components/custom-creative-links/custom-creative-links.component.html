@@ -2,7 +2,7 @@
     <div class="campaign-custom-creatives border-radius-10">
         <div class="custom-creative-form">
             <custom-creative-form [isCustomCreativeAvailable]="isCustomCreativeAvailable" [campaignId]="campaignId"
-                                  [newCustomCreative]="newCustomCreative"
+                                  [newCustomCreative]="newCustomCreative" [errorLazadaLinkGen]="errorLazadaLinkGen"
                                   (onGenerate)="generate($event)"></custom-creative-form>
         </div>
         <div class="custom-creative-list">

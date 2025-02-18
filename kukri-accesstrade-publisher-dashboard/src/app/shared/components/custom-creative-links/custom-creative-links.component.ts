@@ -35,6 +35,7 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
     createdCustomCreative: CustomCreative = new CustomCreative();
     isDisplayCreatedCreative: boolean = false;
     isMobileView: boolean;
+    errorLazadaLinkGen = false;
 
     isShowingSearch = false;
     customCreativeSubscription: Subscription;
@@ -102,6 +103,7 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
 
     generate( data: CustomCreative ) {
         this.isLoading = true;
+        this.errorLazadaLinkGen = false;
         this.creativeService.generateCustomCreative( this.siteId, this.campaignId, data )
             .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                 this.createdCustomCreative = response.data;
@@ -127,6 +129,10 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
                     const localizedSuccessMessage = this.localizationService.localize( 'Creative link is generated successfully!' );
                     this.alertService.showSuccess(  localizedSuccessMessage );
                 }
+            },
+            error => {
+                this.isLoading = false;
+                this.errorLazadaLinkGen = error.error.errorMessage === 'lazadaLinkGenerateError';
             } );
     }
 

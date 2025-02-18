@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignsDetailsComponent } from '../campaigns-details';
 import {
@@ -21,7 +21,7 @@ import { Clipboard } from "@angular/cdk/clipboard";
 @Component( {
     selector: 'app-campaigns-details',
     templateUrl: '../campaigns-details/campaigns-details.component.html',
-    styleUrls: [ '../campaigns-details/campaigns-details.component.scss']
+    styleUrls: [ '../campaigns-details/campaigns-details.component.scss'],
 })
 
 export class AvailableCampaignsComponent extends CampaignsDetailsComponent {

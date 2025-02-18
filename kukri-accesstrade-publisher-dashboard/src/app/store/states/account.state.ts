@@ -8,6 +8,7 @@ export interface AccountState {
   accountDetails: any;
   currency: string;
   isIndividualAccount: boolean;
+  publisherCurrency: string;
   checkingAccountError: boolean;
   getAccountError: boolean;
 }
@@ -21,6 +22,7 @@ export const initialState: AccountState = {
   accountDetails: {},
   currency: null,
   isIndividualAccount: true,
+  publisherCurrency: '',
   checkingAccountError: false,
   getAccountError: false,
 };

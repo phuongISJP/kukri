@@ -28,7 +28,7 @@ import { OriginalCreativeDetails } from '../../models/campaigns/creatives/origin
 import { CampaignAcceptLinkRule } from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
 import {
     IMAGE_URL_NOT_ACCEPTED_FORMATS,
-    LANDING_AND_IMAGE_URL,
+    LANDING_AND_IMAGE_URL, LAZADA_URL_GENERATE_ERROR,
     NO_CAMPAIGNS_FOUND,
     PARAMETER_ALREADY_EXISTS,
     TOTAL_SUB_ID_TABS,
@@ -56,6 +56,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     @Input() isMultipleCustomCreative = false;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
     @Input() campaignId: number;
+    @Input() errorLazadaLinkGen: boolean;
     @Output() onGenerate = new EventEmitter<CustomCreative>();
     @Output() campaignIdChange = new EventEmitter<number>();
     isUtmSubIdTabValid = true;
@@ -102,6 +103,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     protected readonly siteOptSubIdLimit = siteOptSubIdLimit;
     protected readonly siteSubIdLimit = siteSubIdLimit;
     protected readonly footerHeight = 154;
+    protected readonly LAZADA_URL_GEN_FAIL = LAZADA_URL_GENERATE_ERROR;
     protected readonly URL_NOT_ACCEPTED_FORMATS = URL_NOT_ACCEPTED_FORMATS;
     protected readonly URL_IS_NOT_CORRECT = URL_IS_NOT_CORRECT;
     protected readonly PARAMETER_ALREADY_EXISTS = PARAMETER_ALREADY_EXISTS;

@@ -741,6 +741,7 @@ describe( 'BaseCampaignsListingComponent', () => {
             'type1|type2', 'app1|app2',
             'country1|country2', 0, 10 );
         const campaigns: Campaign[] = [new Campaign( 1, 'Campaign 1' ), new Campaign( 2, 'Campaign 2' )];
+        underTest.totalCampaignCount = 5;
         const type = 'unaffiliatedCampaigns';
         underTest.unaffiliatedCampaigns = [];
         spyOn( underTest, 'removeDuplicateData' ).and.returnValue( campaigns );
@@ -812,6 +813,7 @@ describe( 'BaseCampaignsListingComponent', () => {
         const newCampaigns: Campaign[] = [new Campaign( 2, 'Campaign 2' )];
         const type = 'unaffiliatedCampaigns';
         underTest.unaffiliatedCampaigns = existingCampaigns;
+        underTest.totalCampaignCount = 5;
         spyOn( underTest, 'removeDuplicateData' ).and.returnValue( [...existingCampaigns, ...newCampaigns] );
 
         // when

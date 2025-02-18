@@ -7,7 +7,10 @@ import {
     accountSettingsCheckingFailure,
     accountSettingsCheckingSuccess,
     loadAccountDetails,
-    loadAccountSettingChecking, loadCurrency, loadCurrencySuccess,
+    loadAccountSettingChecking,
+    loadPublisherCurrency,
+    publisherCurrencyFailure,
+    publisherCurrencySuccess,
 } from '../actions/account.actions';
 import { of } from 'rxjs';
 
@@ -36,11 +39,11 @@ export class AccountEffects {
         ) )
     ) );
 
-    getCurrency$ = createEffect( () => this.actions$.pipe(
-        ofType ( loadCurrency ),
+    getPublisherCurrency$ = createEffect( () => this.actions$.pipe(
+        ofType( loadPublisherCurrency ),
         mergeMap( () => this.publisherAccountService.getCurrency().pipe(
-            map( (data) => loadCurrencySuccess ( {currency: data} ) ),
-            catchError( ( error: any ) => of( accountSettingsCheckingFailure( { error } ) ) )
-        ))
-    ))
+            map( ( data ) => publisherCurrencySuccess( { currency: data } ) ),
+            catchError( ( error: any ) => of( publisherCurrencyFailure( { error } ) ) )
+        ) )
+    ) );
 }

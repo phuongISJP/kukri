@@ -16,10 +16,10 @@ export const selectAccountDetails = createSelector(
     })
 );
 
-export const selectCurrency = createSelector(
+export const selectPublisherCurrency = createSelector(
     selectAccountState,
-    ( state: AccountState ) => state.currency
-)
+    (state: AccountState) => state.publisherCurrency
+);
 
 export const selectAccountError = createSelector(
     selectAccountState,

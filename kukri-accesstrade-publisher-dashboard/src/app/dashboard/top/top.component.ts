@@ -43,6 +43,9 @@ import { map, mergeMap, switchMap } from "rxjs/operators";
 import { AppState } from "../../store/app.state";
 import { Store } from "@ngrx/store";
 import { selectCurrency } from "../../store/selectors/account.selectors";
+import { AppState } from "../../store/app.state";
+import { Store } from "@ngrx/store";
+import { selectPublisherCurrency } from "../../store/selectors/account.selectors";
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';
@@ -116,6 +119,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     publisherCountryCode: string;
     findCampaignListConditions: FindCampaignListRequest = new FindCampaignListRequest(null, null, null, null, null, null);
     isMobile: boolean;
+    isMobileSubscription: Subscription;
     subscriptions: Subscription[] = []
 
     constructor(
@@ -191,7 +195,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     }
 
     ngOnDestroy() {
-        this.subscriptions.forEach(sub => sub.unsubscribe())
+        if (this.isMobileSubscription ) {
+            this.isMobileSubscription.unsubscribe();
+        }
+        this.subscriptions.forEach( subscription => subscription.unsubscribe() );
     }
 
     getPublisherCountryCode() {
@@ -293,12 +300,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
         );
     }
 
-    setCurrency(): void {
-        this.subscriptions.push( this.store.select( selectCurrency ).subscribe(
-            ( currency: string ) => {
-                this.currencyCode = currency;
-            }
-        ) );
+    setCurrency() {
+        this.subscriptions.push( this.store.select( selectPublisherCurrency ).subscribe( currency => {
+            this.currencyCode = currency;
+        } ) );
     }
 
     closePopup() {

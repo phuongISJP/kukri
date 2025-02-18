@@ -25,6 +25,7 @@ import { selectCurrency } from "../../../store/selectors/account.selectors";
 })
 export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComponent implements OnInit, OnChanges, OnDestroy {
   @Input() campaignsGroup: CampaignGroup;
+  @Input() currencyCode = '';
   @Input() pageSize = 6;
   @Input() selectedCampaigns = {};
   @Input() countSelectedCampaign = 0;

@@ -61,6 +61,7 @@ import {
 } from '../../../../store/selectors/campaigns.selectors';
 import { Subscription } from 'rxjs';
 import { selectCurrency } from "../../../../store/selectors/account.selectors";
+import { selectPublisherCurrency } from '../../../../store/selectors/account.selectors';
 
 @Component({
     selector: 'app-base-campaigns-listing',
@@ -136,6 +137,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     selectRecommendedCampaigns$ = this.store.select( selectRecommendedCampaigns );
     subscriptions: Subscription[] = [];
     recommendTab = 'recommended';
+    publisherCurrency: string;
 
     campaignSelectors: { selector: any, type: string }[] = [
         { selector: selectUnaffiliatedCampaigns, type: 'unaffiliatedCampaigns' },
@@ -170,7 +172,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.handleCampaignsSelectors();
         this.handleAfterApplyCampaignSuccess();
         this.handleResponseStatus();
-        this.setCurrency();
+        this.getPublisherCurrency();
     }
 
     ngAfterViewChecked() {
@@ -185,6 +187,12 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     ngOnDestroy() {
         this.subscriptions.forEach( subscription => subscription.unsubscribe() );
+    }
+
+    getPublisherCurrency() {
+        this.subscriptions.push(this.store.select( selectPublisherCurrency ).subscribe( currency => {
+            this.publisherCurrency = currency;
+        } ) );
     }
 
     handleCampaignsTotalCount() {
@@ -211,6 +219,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
                 this.startIndex, this.loadMoreCampaignCount
             );
             this.loadCampaigns();
+            this.countCampaignSummary();
         } );
     }
 
@@ -252,8 +261,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             ...this.campaignSelectors.map( selector =>
                 this.store.select( selector.selector ).subscribe(
                     ( campaigns: Campaign[] ) => this.setCampaigns( campaigns, selector.type ) )
-            )
-        );
+            ) );
     }
 
     handleAfterApplyCampaignSuccess() {
@@ -311,10 +319,12 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     countCampaignSummary() {
         const conditions = new CountCampaignSummariesRequest(
-            this.siteId, this.keyword,
-            this.selectedCampaignCategories, this.selectedCampaignTypes,
-            this.selectedCampaignApplications, this.selectedCountries
-        );
+            this.siteId,
+            this.keyword,
+            this.selectedCampaignCategories,
+            this.selectedCampaignTypes,
+            this.selectedCampaignApplications,
+            this.selectedCountries );
         this.store.dispatch( countCampaignSummaries( conditions ) );
     }
 
@@ -322,14 +332,19 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     setCampaigns( campaigns: Campaign[], type: string ) {
-        this[type] = this.removeDuplicateData( this[type].concat( campaigns ) );
-        this.isFetchingMoreCampaigns = false;
-        this.conditions = {
+        if ( campaigns.length < this.totalCampaignCount ) {
+            this[type] = this.removeDuplicateData( this[type].concat( campaigns ) );
+            this.isFetchingMoreCampaigns = false;
+            this.conditions = {
             ...this.conditions,
             startIndex: this.conditions.startIndex + campaigns.length
         };
-        this.startIndex = this.conditions.startIndex;
-        this.campaigns = this[type];
+            this.startIndex = this.conditions.startIndex;
+            this.campaigns = this[type];
+        } else {
+            this[type] = campaigns;
+            this.campaigns = this[type];
+        }
     }
 
     countSelectedCheckBox( campaign: Campaign ) {
@@ -509,14 +524,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     getCurrentTab() {
         return this.router.url.split( /[//]+/ ).pop().split( /[/?]+/ ).shift();
-    }
-
-    setCurrency(): void {
-        this.subscriptions.push(this.store.select(selectCurrency).subscribe(
-            ( currency: string ) => {
-                this.currencyCode = currency;
-            }
-        ));
     }
 
     private disableScrollingForBody() {

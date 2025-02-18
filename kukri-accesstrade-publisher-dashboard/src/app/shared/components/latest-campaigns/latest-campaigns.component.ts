@@ -23,6 +23,7 @@ export class LatestCampaignsComponent implements OnInit, OnChanges, OnDestroy {
     @Input() campaigns: Campaign[] = [];
     @Input() columns = 2;
     @Input() maxItemsPerColumn = 3;
+    @Input() currencyCode = '';
     campaignsPages: Campaign[][][] = [];
     currentPageItems: Campaign[][] = [];
     noImagePath = 'assets/images/no-image.png';
