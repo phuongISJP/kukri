@@ -12,10 +12,10 @@ import {
     SiteService,
 } from '../../../shared';
 import { of, Subscription } from 'rxjs';
-import { selectCurrency } from '../../../store/selectors/account.selectors';
 import { AppState } from '../../../store/app.state';
 import { Store } from '@ngrx/store';
 import { catchError, switchMap } from 'rxjs/operators';
+import { selectPublisherCurrency } from "../../../store/selectors/account.selectors";
 
 @Component( {
     templateUrl: 'invitation-url.component.html',
@@ -86,7 +86,7 @@ export class InvitationUrlComponent implements OnInit, OnDestroy {
     }
 
     setCurrency(): void {
-        this.subscriptionGetCurrency = this.store.select( selectCurrency ).subscribe(
+        this.subscriptionGetCurrency = this.store.select( selectPublisherCurrency ).subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
             }

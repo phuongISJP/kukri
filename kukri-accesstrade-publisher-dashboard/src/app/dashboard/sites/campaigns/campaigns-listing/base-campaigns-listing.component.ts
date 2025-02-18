@@ -2,7 +2,7 @@ import { ActivatedRoute, Params, Router, UrlTree } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import {
     AfterViewChecked,
-    Component, Directive,
+    Component,
     HostListener,
     OnDestroy,
     OnInit
@@ -60,8 +60,7 @@ import {
     selectUnaffiliatedCampaigns
 } from '../../../../store/selectors/campaigns.selectors';
 import { Subscription } from 'rxjs';
-import { selectCurrency } from "../../../../store/selectors/account.selectors";
-import { selectPublisherCurrency } from '../../../../store/selectors/account.selectors';
+import { selectPublisherCurrency } from "../../../../store/selectors/account.selectors";
 
 @Component({
     selector: 'app-base-campaigns-listing',

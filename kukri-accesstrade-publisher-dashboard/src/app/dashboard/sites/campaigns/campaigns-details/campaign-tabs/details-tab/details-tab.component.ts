@@ -8,22 +8,22 @@ import {
     campaignGroupTargetDeviceTypes,
     campaignStatus,
     Item,
-    ItemGroup,
     LocalizationService,
     localStorageName,
     LocalStorageService,
-    PublisherAccountService,
     Reward,
     rewardType,
     targetDevicesConfig,
     ThousandsSeparatorPipe,
     TrafficRestrictionsTooltips,
 } from '../../../../../../shared';
-import { selectCurrency } from "../../../../../../store/selectors/account.selectors";
 import { AppState } from "../../../../../../store/app.state";
 import { Store } from "@ngrx/store";
 import { Subscription } from "rxjs";
 import { DomSanitizer } from "@angular/platform-browser";
+import {
+    selectPublisherCurrency
+} from "../../../../../../store/selectors/account.selectors";
 
 @Component( {
     selector: 'app-details-tab',
@@ -174,7 +174,7 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
     }
 
     setCurrency(): void {
-        this.subscriptions.push(this.store.select(selectCurrency).subscribe(
+        this.subscriptions.push(this.store.select(selectPublisherCurrency).subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
             }

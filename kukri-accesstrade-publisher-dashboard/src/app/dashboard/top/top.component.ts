@@ -41,11 +41,8 @@ import { TutorialContainingPageBaseComponent } from '../tutorial-containing-page
 import { Router } from '@angular/router';
 import { map, mergeMap, switchMap } from "rxjs/operators";
 import { AppState } from "../../store/app.state";
-import { Store } from "@ngrx/store";
-import { selectCurrency } from "../../store/selectors/account.selectors";
-import { AppState } from "../../store/app.state";
-import { Store } from "@ngrx/store";
 import { selectPublisherCurrency } from "../../store/selectors/account.selectors";
+import { Store } from "@ngrx/store";
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';

@@ -32,7 +32,7 @@ import {
 } from '../../../../store/selectors/campaigns.selectors';
 import { countCampaignSummaries } from '../../../../store/actions/campaigns.actions';
 import { Subscription } from 'rxjs';
-import { selectCurrency } from "../../../../store/selectors/account.selectors";
+import { selectPublisherCurrency } from "../../../../store/selectors/account.selectors";
 
 @Component( {
     selector: 'app-campaigns-listing',
@@ -176,7 +176,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
     }
 
     setCurrency(): void {
-        this.subscriptions.push(this.store.select(selectCurrency).subscribe(
+        this.subscriptions.push(this.store.select(selectPublisherCurrency).subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
             }

@@ -16,7 +16,7 @@ import { LocalStorageService, PublisherAccountService } from '../../services';
 import { Subscription } from "rxjs";
 import { Store } from "@ngrx/store";
 import { AppState } from "../../../store/app.state";
-import { selectCurrency } from "../../../store/selectors/account.selectors";
+import { selectPublisherCurrency } from "../../../store/selectors/account.selectors";
 
 @Component({
   selector: 'app-campaigns-group-block',
@@ -25,7 +25,6 @@ import { selectCurrency } from "../../../store/selectors/account.selectors";
 })
 export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComponent implements OnInit, OnChanges, OnDestroy {
   @Input() campaignsGroup: CampaignGroup;
-  @Input() currencyCode = '';
   @Input() pageSize = 6;
   @Input() selectedCampaigns = {};
   @Input() countSelectedCampaign = 0;
@@ -78,7 +77,7 @@ export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComp
   }
 
   setCurrency(): void {
-    this.subscriptionGetCurrency = this.store.select( selectCurrency ).subscribe(
+    this.subscriptionGetCurrency = this.store.select( selectPublisherCurrency ).subscribe(
         ( currency: string ) => {
           this.currencyCode = currency;
         }

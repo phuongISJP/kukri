@@ -48,7 +48,7 @@ import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../st
 import { CanComponentDeactivate } from '../../../../shared/guards/large-report.guard';
 import { TakeUntilDestroy } from '../../../../shared/decorators';
 import { MatDialog } from "@angular/material/dialog";
-import { selectCurrency } from "../../../../store/selectors/account.selectors";
+import { selectPublisherCurrency } from "../../../../store/selectors/account.selectors";
 
 const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
@@ -313,7 +313,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     setCurrency(): void {
-        this.subscriptions.push(this.store.select(selectCurrency).subscribe(
+        this.subscriptions.push(this.store.select(selectPublisherCurrency).subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
             }

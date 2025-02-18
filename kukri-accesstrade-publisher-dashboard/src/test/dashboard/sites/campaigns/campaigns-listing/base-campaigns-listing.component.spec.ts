@@ -152,7 +152,7 @@ describe( 'BaseCampaignsListingComponent', () => {
         spyOn( underTest, 'handleCampaignsSelectors' ).and.stub();
         spyOn( underTest, 'handleAfterApplyCampaignSuccess' ).and.stub();
         spyOn( underTest, 'handleResponseStatus' ).and.stub();
-        spyOn( underTest, 'setCurrency').and.stub();
+        spyOn( underTest, 'getPublisherCurrency').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -167,7 +167,7 @@ describe( 'BaseCampaignsListingComponent', () => {
         expect( underTest.handleCampaignsSelectors ).toHaveBeenCalled();
         expect( underTest.handleAfterApplyCampaignSuccess ).toHaveBeenCalled();
         expect( underTest.handleResponseStatus ).toHaveBeenCalled();
-        expect( underTest.setCurrency).toHaveBeenCalled();
+        expect( underTest.getPublisherCurrency).toHaveBeenCalled();
     } );
 
 

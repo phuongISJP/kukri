@@ -146,13 +146,13 @@ class MockDateRangePickerService {
     getDateRanges(): any {
         return "";
     }
-};
+}
 
 class MockAuthService {
     resendActivationLinkBy( emailCountryCode:EmailCountryCode ) : Observable<number> {
         return of( -123 );
     }
-};
+}
 class MockPublisherAccountService {
     isAccountActivated(): Observable<boolean> {
         return of( false );
@@ -179,7 +179,7 @@ class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {} ): Observable<string> {
         return of( "" );
     }
-};
+}
 
 class MockRouter {
     navigate( commands: any[], extras?: any ): void { }
@@ -189,19 +189,12 @@ class MockDeviceService {
     isMobile$ = of(false);
 }
 
-
-export class MockStore {
-    select( selector: any ) {
-        return Observable.of( [] );
-    }
-
-    dispatch( action: any ) {
-    }
-}
-
 class MockStore {
     select( key: string ): Observable<any> {
         return of(null)
+    }
+
+    dispatch( action: any ) {
     }
 }
 

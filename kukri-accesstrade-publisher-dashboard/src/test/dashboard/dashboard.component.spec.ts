@@ -315,7 +315,7 @@ describe('Test DashboardComponent: ', () => {
         underTest.dispatchCurrency();
 
         // then
-        expect( mockStore.dispatch ).toHaveBeenCalledWith( loadCurrency() );
+        expect( mockStore.dispatch ).toHaveBeenCalledWith( loadPublisherCurrency() );
     } );
 
     it( 'Method getLatestCampaigns SHOULD set correct values WHEN called', () => {

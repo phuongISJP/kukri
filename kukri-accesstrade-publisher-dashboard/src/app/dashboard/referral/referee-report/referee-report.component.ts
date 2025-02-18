@@ -42,10 +42,10 @@ import {
 } from '../../sites/reports/date-based-report.component';
 
 import { TranslateService } from '@ngx-translate/core';
-import { selectCurrency } from "../../../store/selectors/account.selectors";
 import { Store } from "@ngrx/store";
 import { AppState } from "../../../store/app.state";
 import { Subscription } from "rxjs";
+import { selectPublisherCurrency } from "../../../store/selectors/account.selectors";
 
 @Component( {
     templateUrl: 'referee-report.component.html',
@@ -142,7 +142,7 @@ export class RefereeReportComponent extends DateBasedReportComponent implements 
     }
 
     setCurrency(): void {
-        this.subscriptions.push(this.store.select(selectCurrency).subscribe(
+        this.subscriptions.push(this.store.select(selectPublisherCurrency).subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
             }
