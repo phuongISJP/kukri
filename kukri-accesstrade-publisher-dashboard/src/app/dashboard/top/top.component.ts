@@ -41,6 +41,9 @@ import { TutorialContainingPageBaseComponent } from '../tutorial-containing-page
 import { flatMap, map, switchMap } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
+import { AppState } from "../../store/app.state";
+import { Store } from "@ngrx/store";
+import { selectPublisherCurrency } from "../../store/selectors/account.selectors";
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';
@@ -115,6 +118,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     findCampaignListConditions: FindCampaignListRequest = new FindCampaignListRequest(null, null, null, null, null, null);
     isMobile: boolean;
     isMobileSubscription: Subscription;
+    subscriptions: Subscription[] = [];
 
     constructor(
         private reportService: ReportService,
@@ -131,6 +135,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
         private authService: AuthService,
         private router: Router,
         private deviceService: DeviceService,
+        private store: Store<AppState>
     ) {
         super(localStorageService);
         this.isMobileSubscription = this.deviceService.isMobile$.subscribe( isMobile => this.isMobile = isMobile );
@@ -189,6 +194,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
         if (this.isMobileSubscription ) {
             this.isMobileSubscription.unsubscribe();
         }
+        this.subscriptions.forEach( subscription => subscription.unsubscribe() );
     }
 
     getPublisherCountryCode() {
@@ -291,11 +297,9 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     }
 
     setCurrency() {
-        this.publisherAccountService.getCurrency().subscribe(
-            (currency: string) => {
-                this.currencyCode = currency;
-            }
-        );
+        this.subscriptions.push( this.store.select( selectPublisherCurrency ).subscribe( currency => {
+            this.currencyCode = currency;
+        } ) );
     }
 
     closePopup() {

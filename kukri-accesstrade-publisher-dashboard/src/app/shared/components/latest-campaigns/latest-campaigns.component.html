@@ -32,14 +32,7 @@
                                     <div>{{ campaign.name }}</div>
                                 </a>
                             </div>
-                            <div class="text-font-normal reward-details-label">
-                                <div class="reward-info d-flex">
-                                    <div class="text-left reward-label">{{ "Reward" | translate }}:
-                                    </div>
-                                    <div class="text-left text-font-normal reward-value ellipsis">
-                                        {{ campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                     <hr *ngIf="idx < campaigns.length - 1" />

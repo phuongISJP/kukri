@@ -35,6 +35,7 @@ import { TutorialContainingPageBaseComponent } from './tutorial-containing-page-
 import { selectAccountDetails } from '../store/selectors/account.selectors';
 import { AppState } from '../store/app.state';
 import { Store } from '@ngrx/store';
+import { loadPublisherCurrency } from '../store/actions/account.actions';
 
 @Component( {
     selector: 'app-dashboard',
@@ -138,10 +139,15 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
                 this.detectCurrentPath();
             }
         } );
+        this.loadPublisherCurrency();
     }
 
     ngAfterViewChecked() {
         this.detectCurrentPath();
+    }
+
+    loadPublisherCurrency() {
+        this.store.dispatch( loadPublisherCurrency() );
     }
 
     detectCurrentPath() {

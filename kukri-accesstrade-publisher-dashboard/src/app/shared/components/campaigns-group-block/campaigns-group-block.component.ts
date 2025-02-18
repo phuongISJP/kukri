@@ -12,6 +12,7 @@ import { LocalStorageService } from '../../services';
 })
 export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComponent implements OnChanges {
   @Input() campaignsGroup: CampaignGroup;
+  @Input() currencyCode = '';
   @Input() pageSize = 6;
   @Input() selectedCampaigns = {};
   @Input() countSelectedCampaign = 0;

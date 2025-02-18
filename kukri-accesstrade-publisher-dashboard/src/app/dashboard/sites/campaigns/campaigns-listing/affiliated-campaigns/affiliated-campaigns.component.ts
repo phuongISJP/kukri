@@ -1,15 +1,15 @@
-import { Component, DoCheck, OnDestroy } from '@angular/core';
+import { AfterViewChecked, Component, DoCheck, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import {
+    campaignDetailsPath,
     CampaignListPayload,
     CampaignService,
     campaignTabDescription,
     campaignTabName,
     CreativeService,
     LocalStorageService,
-    SiteService,
-    campaignDetailsPath
+    SiteService
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 import { Store } from "@ngrx/store";
@@ -19,9 +19,9 @@ import { AppState } from 'src/app/store/app.state';
 @Component( {
     selector: 'app-affiliated-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
-    styleUrls: ['./../campaigns-listing.component.scss']
+    styleUrls: ['./../campaigns-listing.component.scss'],
 } )
-export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck, OnDestroy {
+export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck, OnDestroy, AfterViewChecked {
 
     campaignType = 'affiliatedCampaignCount';
     readonly campaignDetailsPath: string = campaignDetailsPath;
@@ -36,6 +36,10 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
                  protected store: Store<AppState>
     ) {
         super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller, store );
+    }
+
+    ngAfterViewChecked() {
+        super.ngAfterViewChecked();
     }
 
     ngOnDestroy() {
