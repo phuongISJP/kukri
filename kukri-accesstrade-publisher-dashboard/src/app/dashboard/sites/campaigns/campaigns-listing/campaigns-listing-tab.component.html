@@ -18,7 +18,6 @@
 <div *ngIf="hasMultipleCampaignGroup" class="d-flex flex-column gap16">
     <ng-container *ngFor="let campaignsGroup of recommendedCampaigns">
         <app-campaigns-group-block [campaignsGroup]="campaignsGroup"
-                                   [currencyCode]="publisherCurrency"
                                    [selectedCampaigns]="selectedCampaigns"
                                    [countSelectedCampaign]="countSelectedCampaign"
                                    [selectedTabName]="selectedTabName"

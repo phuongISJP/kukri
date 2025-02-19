@@ -198,13 +198,11 @@
         </ng-container>
         <div class="col-xs-12" *ngIf="latestCampaigns?.length > 0">
             <latest-campaigns *ngIf="!isLoading"
-                              [currencyCode]="currencyCode"
                               [campaigns]="latestCampaigns"
                               [columns]="window.innerWidth <= 768 ? 1:2 "></latest-campaigns>
         </div>
         <div class="col-xs-12" *ngIf="promotedCampaigns?.length > 0">
             <latest-campaigns title="Promoted campaigns" *ngIf="!isLoading"
-                              [currencyCode]="currencyCode"
                               [campaigns]="promotedCampaigns"
                               [columns]="window.innerWidth <= 768 ? 1:2 "></latest-campaigns>
         </div>

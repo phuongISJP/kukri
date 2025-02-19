@@ -300,6 +300,7 @@ export class DateRangePickerService {
                 locale: {
                     format: this.momentService.defaultDateFormat
                 },
+                autoApply: true,
                 drops,
                 linkedCalendars: !this.isMobile
             },

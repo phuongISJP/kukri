@@ -6,7 +6,6 @@ import {
     CountryService,
     DateRangePickerService,
     IndividualAccount,
-    ItemGroup,
     LocalizationService,
     MomentService,
     PublisherAccountService
@@ -88,6 +87,6 @@ export class UpdateIndividualAccountComponent extends UpdateAccountDetailsCompon
         if ( this.birthday == null ) {
             this.birthday = this.momentService.getDateToday();
         }
-        this.datePicker = this.dateRangePickerService.generateDateSinglePickerOptions( this.birthday, 'up' );
+        this.datePicker = this.dateRangePickerService.generateDateSinglePickerOptions( this.birthday );
     }
 }
