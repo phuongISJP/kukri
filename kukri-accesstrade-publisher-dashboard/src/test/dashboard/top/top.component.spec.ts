@@ -33,6 +33,8 @@ import {
 import * as moment from 'moment';
 import { Response, ResponseOptions, } from '@angular/http';
 import { Router } from '@angular/router';
+import { AppState } from "../../../app/store/app.state";
+import { Store } from "@ngrx/store";
 
 class MockReportService {
     getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
@@ -185,7 +187,17 @@ class MockRouter {
 }
 
 class MockDeviceService {
-    isMobile$ = of(false)
+    isMobile$ = of(false);
+}
+
+
+export class MockStore {
+    select( selector: any ) {
+        return Observable.of( [] );
+    }
+
+    dispatch( action: any ) {
+    }
 }
 
 describe( 'Test TopComponent: ', () => {
@@ -204,7 +216,8 @@ describe( 'Test TopComponent: ', () => {
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockRouter: MockRouter = new MockRouter();
-    const mockDeviceService = new MockDeviceService()
+    const mockDeviceService = new MockDeviceService();
+    const mockStore = new MockStore();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -222,14 +235,15 @@ describe( 'Test TopComponent: ', () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: Router, useValue: mockRouter },
-                { provide: DeviceService, useValue: mockDeviceService }
+                { provide: DeviceService, useValue: mockDeviceService },
+                { provide: Store, useValue: mockStore }
             ]
         });
     });
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
         SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
-        PublisherAccountService, LocalStorageService, AuthService, Router, DeviceService], (
+        PublisherAccountService, LocalStorageService, AuthService, Router, DeviceService, Store], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -244,11 +258,12 @@ describe( 'Test TopComponent: ', () => {
             authService: AuthService,
             router: Router,
             deviceService: DeviceService,
+            store: Store<AppState>
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
                 dateRangePickerService, localizationService, publisherAccountService,
-                localStorageService, authService, router, deviceService );
+                localStorageService, authService, router, deviceService, store );
             localStorage.clear();
         }) );
 
@@ -714,8 +729,8 @@ describe( 'Test TopComponent: ', () => {
 
     it( "Method setCurrency SHOULD set correct currency code WHEN called", fakeAsync(() => {
         // given
-        const currencyCode = "IDR";
-        spyOn( mockPublisherAccountService, "getCurrency" ).and.returnValue( Observable.of( currencyCode ) );
+        const currencyCode = "SGD";
+        spyOn(mockStore, 'select').and.returnValue(of(currencyCode));
 
         // when
         underTest.setCurrency();
@@ -1783,6 +1798,33 @@ describe( 'Test TopComponent: ', () => {
 
         // then
         expect(underTest.showGetAffiliateLinkTutorial).toHaveBeenCalled();
+    });
+
+    it("Method setCurrency SHOULD set currencyCode WHEN store returns a currency", () => {
+        // given
+        const currency = "SGD";
+        spyOn(mockStore, "select").and.returnValue(of(currency));
+
+        // when
+        underTest.setCurrency();
+
+        // then
+        expect(underTest.currencyCode).toBe(currency);
+    });
+
+    it("Method setCurrency SHOULD unsubscribe from store WHEN component is destroyed", () => {
+        // given
+        const currency = "SGD";
+        spyOn(mockStore, "select").and.returnValue(of(currency));
+        underTest.setCurrency();
+
+        // when
+        underTest.ngOnDestroy();
+
+        // then
+        underTest.subscriptions.forEach(subscription => {
+            expect(subscription.closed).toBeTruthy();
+        });
     });
 });
 

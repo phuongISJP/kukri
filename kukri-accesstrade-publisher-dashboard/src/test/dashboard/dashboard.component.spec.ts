@@ -22,6 +22,7 @@ import {
 import { BehaviorSubject, of } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../app/store/app.state';
+import { loadPublisherCurrency } from "../../app/store/actions/account.actions";
 
 class MockLocalStorageService {
     getStringItem(key: string): string | null {
@@ -115,6 +116,7 @@ class MockStore {
     select() {
         return of( null );
     }
+    dispatch() {}
 }
 
 describe('Test DashboardComponent: ', () => {
@@ -216,6 +218,7 @@ describe('Test DashboardComponent: ', () => {
             callback();
             return of(null);
         });
+        spyOn(underTest, 'loadPublisherCurrency').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -234,6 +237,7 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.getListSite).toHaveBeenCalled();
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
         expect(mockRouter.events.subscribe).toHaveBeenCalled();
+        expect(underTest.loadPublisherCurrency).toHaveBeenCalled();
     });
 
     it('Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -256,6 +260,7 @@ describe('Test DashboardComponent: ', () => {
             callback();
             return of(null);
         });
+        spyOn(underTest, 'loadPublisherCurrency').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -274,6 +279,7 @@ describe('Test DashboardComponent: ', () => {
         expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
         expect(mockRouter.navigate).not.toHaveBeenCalled();
         expect(underTest.getLatestCampaign).toHaveBeenCalled();
+        expect(underTest.loadPublisherCurrency).toHaveBeenCalled();
     });
 
     it( 'Method ngAfterViewChecked SHOULD call correct methods WHEN called', () => {
@@ -671,6 +677,17 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.isNavigationExpanded).toBeTruthy();
         expect(scrollableElement.classList.contains('scrollable')).toBeFalsy();
         expect(underTest.goToStep).toHaveBeenCalledWith(tutorialStep[tutorialStep.tapCampaigns]);
+    });
+
+    it('Method loadPublisherCurrency SHOULD dispatch loadPublisherCurrency action WHEN called', () => {
+        // given
+        spyOn(mockStore, 'dispatch').and.stub();
+
+        // when
+        underTest.loadPublisherCurrency();
+
+        // then
+        expect(mockStore.dispatch).toHaveBeenCalledWith(loadPublisherCurrency());
     });
 
     function createPublisherAccount(accountType: string): any {
