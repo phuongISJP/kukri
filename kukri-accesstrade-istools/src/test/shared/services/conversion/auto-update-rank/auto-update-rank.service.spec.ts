@@ -1,13 +1,15 @@
-import {TestBed, inject} from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import {
     ApiService,
-    AutoUpdateConversionCondition, AutoUpdateConversionRankCreatePayload, AutoUpdateConversionRankUpdatePayload,
+    AutoUpdateConversionCondition,
+    AutoUpdateConversionRankCreatePayload,
+    AutoUpdateConversionRankUpdatePayload,
     AutoUpdateRankService,
-    ConversionReportConditions,
-    MomentService, RankSetting
+    MomentService,
+    RankSetting
 } from '../../../../../app';
-import {Observable, of} from 'rxjs';
-import {Assert} from '../../../../assert';
+import { Observable, of } from 'rxjs';
+import { Assert } from '../../../../assert';
 import * as momentTz from 'moment-timezone';
 
 export class MockApiService {
@@ -23,7 +25,7 @@ export class MockApiService {
         return null;
     }
 
-    putDataAndGetResponseStatus(date: string): Observable<any> {
+    putDataAndGetResponseStatus(path: string, date: string): Observable<any> {
         return null;
     }
 }
@@ -63,38 +65,38 @@ describe('AutoUpdateRankService Test', () => {
         // given
         const date = '2023-08-01';
         const numberOfDays = 1;
-        const addedDays = momentTz.parseZone( '2023-08-02T00:00:00+07:00' );
+        const addedDays = momentTz.parseZone('2023-08-02T00:00:00+07:00');
         const expected = '2023%2d08%2d02T00%3A00%3A00%2B07%3A00';
         const zoneId = 'Asia/Bangkok';
-
-        spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
-        spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
+        spyOn(mockMomentService, 'addDays').and.returnValue(addedDays);
+        spyOn(underTest, 'encodeURIComponent').and.returnValue(expected);
 
         // when
-        const actual = underTest.createDateParameter( date, zoneId, numberOfDays );
+        const actual = underTest.createDateParameter(date, zoneId, numberOfDays);
 
         // then
-        Assert.assertSame( expected, actual );
-        expect( mockMomentService.addDays ).toHaveBeenCalledWith( date, zoneId, numberOfDays);
-        expect( underTest.encodeURIComponent ).toHaveBeenCalledWith( addedDays.format() );
+        Assert.assertSame(expected, actual);
+        expect(mockMomentService.addDays).toHaveBeenCalledWith(date, zoneId, numberOfDays);
+        expect(underTest.encodeURIComponent).toHaveBeenCalledWith(addedDays.format());
     });
 
     it('Method createDateParameter SHOULD return correct data WHEN numberOfDays is not set', () => {
         // given
         const date = '2023-08-01';
-        const addedDays = momentTz.parseZone( '2023-08-01T00:00:00+07:00' );
+        const addedDays = momentTz.parseZone('2023-08-01T00:00:00+07:00');
         const expected = '2023%2d08%2d01T00%3A00%3A00%2B07%3A00';
         const numberOfDays = 0;
         const zoneId = 'Asia/Bangkok';
-
-        spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
-        spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
+        spyOn(mockMomentService, 'addDays').and.returnValue(addedDays);
+        spyOn(underTest, 'encodeURIComponent').and.returnValue(expected);
 
         // when
-        const actual = underTest.createDateParameter( date, zoneId, numberOfDays );
+        const actual = underTest.createDateParameter(date, zoneId, numberOfDays);
 
         // then
-        Assert.assertSame( expected, actual );
+        Assert.assertSame(expected, actual);
+        expect(mockMomentService.addDays).toHaveBeenCalledWith(date, zoneId, numberOfDays);
+        expect(underTest.encodeURIComponent).toHaveBeenCalledWith(addedDays.format());
     });
 
     it('Method encodeURIComponent SHOULD return encoded string WHEN called', () => {

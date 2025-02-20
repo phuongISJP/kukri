@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
+import {UntypedFormBuilder, UntypedFormControl, UntypedFormGroup} from '@angular/forms';
 
 import {MatDialog} from '@angular/material/dialog';
 import {
@@ -43,17 +43,27 @@ import {DateBasedReportComponent} from '../date-based-report.component';
     styleUrls: ['./bonus-report.component.scss']
 })
 export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> implements OnInit {
+    zoneId: string = null;
+    showFilterStatus = false;
+    selectedStatusLabels: string[] = [];
+    bonusProps: BonusProps = {
+        conversionStatuses: this.conversionStatuses,
+        showFilterStatus: this.showFilterStatus,
+        selectedStatusLabels: this.selectedStatusLabels,
+        getConditions: this.getConditions.bind(this),
+        countries: this.countries,
+        selectedCountryCode: this.selectedCountryCode,
+        zoneId: this.zoneId
+    };
     isFixedBonus = false;
     isConversionBonus = false;
     isAllBonusType = true;
     isFailed = false;
-    showFilterStatus = false;
     currentPage = 1;
     currentPageSize = 10;
     totalItems: number;
     fixedBonusItems: BonusReportItem[] = [];
     conversionBonusItems: BonusReportItem[] = [];
-    zoneId: string;
     isLoading = false;
 
     bonusStatuses: any[] = [
@@ -64,34 +74,22 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     selectedStatuses: Checkbox[] = this.bonusStatuses.map(item => {
         return new Checkbox(item.value, item.checked);
     });
-    selectedStatusLabels: string[];
     bonusTypes: any[] = [
         {name: 'All', value: bonusType.all},
         {name: 'Fixed Bonus', value: bonusType.fixed},
         {name: 'Conversion Bonus', value: bonusType.conversion}
     ];
-    searchBonusConfig: FormGroup = this.formBuilder.group({
-        period: new FormControl(),
-        bonusType: new FormControl(this.bonusTypes[0].value),
-        bonusSettingIds: new FormControl(),
-        campaignName: new FormControl(),
-        campaignId: new FormControl(),
-        periodBase: new FormControl(periodBase.occurrenceDate),
-        siteName: new FormControl(),
-        siteIds: new FormControl(),
-        selectedStatuses: new FormControl(this.selectedStatuses)
+    searchBonusConfig: UntypedFormGroup = this.formBuilder.group({
+        period: new UntypedFormControl(),
+        bonusType: new UntypedFormControl(this.bonusTypes[0].value),
+        bonusSettingIds: new UntypedFormControl(),
+        campaignName: new UntypedFormControl(),
+        campaignId: new UntypedFormControl(),
+        periodBase: new UntypedFormControl(periodBase.occurrenceDate),
+        siteName: new UntypedFormControl(),
+        siteIds: new UntypedFormControl(),
+        selectedStatuses: new UntypedFormControl(this.selectedStatuses)
     });
-
-    bonusProps: BonusProps = {
-        conversionStatuses: this.conversionStatuses,
-        showFilterStatus: this.showFilterStatus,
-        selectedStatusLabels: this.selectedStatusLabels,
-        getConditions: this.getConditions.bind(this),
-        countries: this.countries,
-        selectedCountryCode: this.selectedCountryCode,
-        zoneId: this.zoneId
-    };
-
     fixedBonusTotalCount: number;
     conversionBonusTotalCount: number;
     fixedBonusConditions: BonusReportConditions;
@@ -119,7 +117,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         protected emailService: EmailService,
         protected permissionService: PermissionService,
         protected dialog: MatDialog,
-        protected formBuilder: FormBuilder,
+        protected formBuilder: UntypedFormBuilder,
         public fn: SharedFunctions
     ) {
         super(dateRangePickerService, momentService, localizationService, fileService,

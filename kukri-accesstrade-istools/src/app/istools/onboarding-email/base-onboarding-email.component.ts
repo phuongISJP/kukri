@@ -13,7 +13,9 @@ import {
 import { EmailTemplate } from "../../shared/models";
 import { SanitizeHtmlPipe } from "../../shared/pipes";
 import { parentSpecificEditorClassNames } from "../../shared/constants/email-template/common";
+import { Directive } from "@angular/core";
 
+@Directive()
 export class BaseOnboardingEmailComponent {
     errorAlertSwitch: boolean = false;
     successAlertSwitch: boolean = false;

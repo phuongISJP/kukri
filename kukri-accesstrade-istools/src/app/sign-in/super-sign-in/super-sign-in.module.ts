@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { SuperSignInComponent } from './super-sign-in.component';
-import { CryptoService, AuthService, JwtService } from '../../shared/services';
-import { BaseModule } from '../../shared/modules';
+import { AuthService, BaseModule, CryptoService, JwtService } from '../../shared';
 
 @NgModule({
     imports: [

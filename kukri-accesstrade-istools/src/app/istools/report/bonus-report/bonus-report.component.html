@@ -12,7 +12,7 @@
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Period" | translate}}</label>
                         <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
-                            <input formControlName="period" daterangepicker name="dateRangePicker"
+                            <input formControlName="period" appDateRangePicker name="dateRangePicker"
                                    class="form-control"
                                    [options]="dateRangePicker.options"
                                    (selected)="onDateRangeSelected($event)"/>

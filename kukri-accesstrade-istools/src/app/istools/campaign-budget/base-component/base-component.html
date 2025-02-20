@@ -4,7 +4,7 @@
         <h4 class="text-uppercase" *ngIf="!isNew">BUDGET > EDIT: [{{campaignId}}] {{campaignName}}</h4>
     </div>
     <hr>
-    <alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
+    <alert [alertClassName]="'alert-danger'" [isActivated]="!!errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
     <div class="form-group col-xs-10">
         <div class="col-sm-2">
             <label class="text-bold control-label right">Name</label>
@@ -23,7 +23,7 @@
         </div>
         <div class="col-sm-6">
             <div class="col-sm-8 text-right">
-                <input *ngIf="isNew" daterangepicker name="monthPicker" class="form-control" [options]="monthPicker.options" [ngModel]="monthPicker.date" (selected)="onMonthSelected($event)"/>
+                <input *ngIf="isNew" appDateRangePicker name="monthPicker" class="form-control" [options]="monthPicker.options" [ngModel]="monthPicker.date" (selected)="onMonthSelected($event)"/>
                 <input *ngIf="isEdit" class="form-control" type="text" name="targetMonth" value="{{budgetMonth}}" readonly="readonly" />
             </div>
         </div>

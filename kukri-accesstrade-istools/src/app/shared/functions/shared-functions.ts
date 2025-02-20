@@ -1,9 +1,15 @@
-import { MatSnackBar, MatSnackBarHorizontalPosition, MatSnackBarVerticalPosition } from "@angular/material/snack-bar";
+import {
+    MatSnackBar,
+    MatSnackBarHorizontalPosition,
+    MatSnackBarVerticalPosition
+} from '@angular/material/snack-bar';
+import { Inject, Injectable } from '@angular/core';
 
+@Injectable()
 export class SharedFunctions {
     constructor(
-        public horizontalPosition: MatSnackBarHorizontalPosition = "center",
-        public verticalPosition: MatSnackBarVerticalPosition = "top",
+        @Inject(String) public horizontalPosition: MatSnackBarHorizontalPosition = 'center',
+        @Inject(String) public verticalPosition: MatSnackBarVerticalPosition = 'top',
         public snackBar: MatSnackBar
     ) {}
 

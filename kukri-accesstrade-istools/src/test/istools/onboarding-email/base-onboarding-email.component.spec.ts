@@ -1,28 +1,28 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     BaseOnboardingEmailComponent,
+    childSpecificEditorClassName,
     CountryService,
     EmailTemplate,
+    EmailTemplateFormat,
     EmailTemplateService,
     EmailType,
-    PermissionService
+    PermissionService,
+    SanitizeHtmlPipe
 } from '../../../app';
-import {
-    childSpecificEditorClassName,
-    EmailTemplateFormat,
-} from "../../../app/shared/constants";
-import { SanitizeHtmlPipe } from "../../../app/shared/pipes/common/sanitize-html.pipe";
 
 
 class MockCountryService {
-    getStaffCountryCode() {
+    getStaffCountryCode(): Observable<any> {
+        return null;
     }
 }
 
 class MockEmailTemplateService {
-    getEmailTemplateBy( countryCode: string, onboardingType: EmailType ) {
+    getEmailTemplateBy( countryCode: string, onboardingType: EmailType ): Observable<any> {
+        return null;
     }
 }
 
@@ -48,10 +48,10 @@ class MockSanitizeHtmlPipe {
 
 describe( 'BaseOnboardingEmailComponent test', () => {
     let underTest: BaseOnboardingEmailComponent;
-    const countryCodeIndonesia = "ID";
-    const staffCountryCodeSingapore = "SG";
+    const countryCodeIndonesia = 'ID';
+    const staffCountryCodeSingapore = 'SG';
     const publisherOnboardingWelcome = EmailType.PUBLISHER_ONBOARDING_WELCOME;
-    const selectedOnboardingType = EmailType[ EmailType.PUBLISHER_ONBOARDING_WELCOME.toString() ];
+    const selectedOnboardingType = EmailType[EmailType.PUBLISHER_ONBOARDING_WELCOME.toString()];
 
     const mockCountryService = new MockCountryService();
     const mockEmailTemplateService = new MockEmailTemplateService();
@@ -70,15 +70,16 @@ describe( 'BaseOnboardingEmailComponent test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: SanitizeHtmlPipe, useValue: mockSanitizeHtmlPipe }
             ]
-        });
-    });
+        } );
+    } );
 
-    beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute, SanitizeHtmlPipe ],
+    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute, SanitizeHtmlPipe],
         ( countryService: CountryService,
           emailTemplateService: EmailTemplateService,
           permissionService: PermissionService,
           router: Router, route: ActivatedRoute, sanitizeHtmlPipe: SanitizeHtmlPipe ) => {
-            underTest = new BaseOnboardingEmailComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
+            underTest = new BaseOnboardingEmailComponent( countryService, emailTemplateService,
+                permissionService, router, route, sanitizeHtmlPipe );
         } ) );
 
     it( 'Method ngOnInit SHOULD call hasPermission and setContents and not call redirectToDetailPage method WHEN user has permission', () => {
@@ -94,7 +95,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
         expect( underTest.setContents ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method ngOnInit SHOULD not call setContents and not call redirectToDetailPage WHEN user does not have permission', () => {
         // given
@@ -110,7 +111,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
         expect( underTest.setContents ).not.toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method setContents SHOULD keep countryCode and call getEmailTemplate WHEN country code is set', () => {
         // given
@@ -125,7 +126,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         // then
         expect( underTest.getEmailTemplate ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( true );
-    });
+    } );
 
     it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplate WHEN country code is not set', () => {
         // given
@@ -144,7 +145,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
         expect( underTest.getEmailTemplate ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method setContents SHOULD set true on failed WHEN country code is not set and error occurred', () => {
         // given
@@ -162,7 +163,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
         expect( underTest.getEmailTemplate ).not.toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method getEmailTemplate SHOULD set correct details WHEN publisher onboarding email was found', () => {
         // given
@@ -170,11 +171,11 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
         const expectedDeliveryEnabled = true;
-        const expectedSubject = "expectedSubject";
+        const expectedSubject = 'expectedSubject';
         const expectedFormat = EmailTemplateFormat.richText;
-        const expectedBody = "expectedBody";
-        const expectedCss = "expectedCss";
-        const expectedCombineCssAndHtml = "expectedCssexpectedBody";
+        const expectedBody = 'expectedBody';
+        const expectedCss = 'expectedCss';
+        const expectedCombineCssAndHtml = 'expectedCssexpectedBody';
         const publisherOnboardingEmail: EmailTemplate = new EmailTemplate( expectedDeliveryEnabled, expectedSubject, expectedBody, expectedFormat );
         spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( of( publisherOnboardingEmail ) );
         spyOn( mockSanitizeHtmlPipe, 'transform' ).and.stub();
@@ -222,35 +223,35 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         expect( underTest.stripEditorElement ).not.toHaveBeenCalled();
         expect( underTest.stripCssByQuillEditor ).not.toHaveBeenCalled();
         expect( underTest.combineCssAndHtml ).not.toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method stripEditorElement SHOULD return html string that does not contain editor element WHEN it contains specific editor class name', () => {
         // given
-        const inputHtml: string = `<div class="ql-container ql-snow" ><div class="${childSpecificEditorClassName}"><p>content</p></div></div><link rel="stylesheet" href="core"><link rel="stylesheet" href="snow">`;
-        const expectedOutputHtml: string = '<p>content</p>';
+        const inputHtml = `<div class="ql-container ql-snow" ><div class="${childSpecificEditorClassName}"><p>content</p></div></div><link rel="stylesheet" href="core"><link rel="stylesheet" href="snow">`;
+        const expectedOutputHtml = '<p>content</p>';
 
         // when
         const actual: string = underTest.stripEditorElement( inputHtml );
 
         // then
         expect( actual ).toBe( expectedOutputHtml );
-    });
+    } );
 
     it( 'Method stripEditorElement SHOULD return html string itself WHEN it does not contain specific editor class name', () => {
         // given
-        const inputHtml: string = `<p>content1</p><p>content2</p>`;
-        const expectedOutputHtml: string = '<p>content1</p><p>content2</p>';
+        const inputHtml = `<p>content1</p><p>content2</p>`;
+        const expectedOutputHtml = '<p>content1</p><p>content2</p>';
 
         // when
         const actual: string = underTest.stripEditorElement( inputHtml );
 
         // then
         expect( actual ).toBe( expectedOutputHtml );
-    });
+    } );
 
     it( 'Method stripCssByQuillEditor SHOULD return correct css WHEN style tag exists and contains quill editor specific classes', () => {
         // given
-        const inputHtml: string = `<html>
+        const inputHtml = `<html>
             <head>
                 <meta charset="utf-8">
                 <style>h1{font-size: 15px}</style>
@@ -262,7 +263,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
                 </div>
             </body>
         </html>`;
-        const expectedOutputCss: string = `h1{font-size: 15px}h2{font-size: 10px}`;
+        const expectedOutputCss = `h1{font-size: 15px}h2{font-size: 10px}`;
 
         // when
         const actual: string = underTest.stripCssByQuillEditor( inputHtml );
@@ -273,7 +274,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
 
     it( 'Method stripCssByQuillEditor SHOULD return empty WHEN style tag exists but does not contain quill editor specific classes', () => {
         // given
-        const inputHtml: string = `<html>
+        const inputHtml = `<html>
             <head>
                 <meta charset="utf-8">
                 <style>h1{font-size: 15px}</style>
@@ -285,7 +286,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
                 </div>
             </body>
         </html>`;
-        const expectedOutputCss: string = "";
+        const expectedOutputCss = '';
 
         // when
         const actual: string = underTest.stripCssByQuillEditor( inputHtml );
@@ -296,7 +297,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
 
     it( 'Method stripCssByQuillEditor SHOULD return empty WHEN style tag does not exists', () => {
         // given
-        const inputHtml: string = `<html>
+        const inputHtml = `<html>
             <head>
                 <meta charset="utf-8">
             </head>
@@ -306,7 +307,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
                 </div>
             </body>
         </html>`;
-        const expectedOutputCss: string = "";
+        const expectedOutputCss = '';
 
         // when
         const actual: string = underTest.stripCssByQuillEditor( inputHtml );
@@ -318,8 +319,8 @@ describe( 'BaseOnboardingEmailComponent test', () => {
     it( 'Method combineCssAndHtml SHOULD return correct result WHEN input style source is not empty', () => {
         // given
         underTest.body = 'bodyHtml';
-        const styleSource: string = 'h1{font-size: 15px}';
-        const expected: string = `<style>${styleSource}</style>
+        const styleSource = 'h1{font-size: 15px}';
+        const expected = `<style>${styleSource}</style>
             <div class="ql-container ql-snow" style="border-width: 0">
               <div class="ql-editor">bodyHtml</div>
             </div>`;
@@ -334,8 +335,8 @@ describe( 'BaseOnboardingEmailComponent test', () => {
     it( 'Method combineCssAndHtml SHOULD return correct result WHEN input style source is empty', () => {
         // given
         underTest.body = 'bodyHtml';
-        const styleSource: string = '';
-        const expected: string = `bodyHtml`;
+        const styleSource = '';
+        const expected = `bodyHtml`;
 
         // when
         const actual = underTest.combineCssAndHtml( styleSource );
@@ -347,7 +348,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
     it( 'Method setIframeHeight should set correct previewIframeHeight WHEN body is not empty', () => {
         // given
         underTest.body = 'body';
-        const expectedHeight: number = 500;
+        const expectedHeight = 500;
 
         // when
         underTest.setIframeHeight();
@@ -359,7 +360,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
     it( 'Method setIframeHeight should set zero for previewIframeHeight WHEN body is empty', () => {
         // given
         underTest.body = '';
-        const expectedHeight: number = 0;
+        const expectedHeight = 0;
 
         // when
         underTest.setIframeHeight();
@@ -368,4 +369,4 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         expect( underTest.previewIframeHeight ).toBe( expectedHeight );
     } );
 
-});
+} );

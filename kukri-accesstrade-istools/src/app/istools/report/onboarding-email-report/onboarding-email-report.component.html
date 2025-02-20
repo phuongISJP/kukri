@@ -45,7 +45,7 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Publisher Activation Date" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
+                            <input appDateRangePicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Agency" | translate}}</label>
                         <div class="col-md-3  ng-valid ng-dirty ng-valid-parse">

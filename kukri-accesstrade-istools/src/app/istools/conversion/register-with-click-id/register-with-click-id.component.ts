@@ -1,45 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import {
     CampaignService,
-    CountryService,
-    LocalizationService,
-    ConversionService,
-    MomentService,
-    MonthlyClosureService,
-    PermissionService,
-    StaffAccountService, DateRangePickerService,
-} from '../../../shared/services';
-import {
     conversionLocalizationMessages,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
     conversionPopupTitleOptions,
+    ConversionService,
     conversionUpdateConfirmParamNames,
     conversionUpdateEmailParamNames,
     conversionUpdateFailParamNames,
     conversionUpdateMessages,
+    CountryService,
+    DateRangePickerService,
     defaultPopupActionsButtonName,
-} from '../../../shared/constants';
-import {
+    LocalizationService,
+    MomentService,
+    MonthlyClosureService,
+    PermissionService,
+    PopupConfiguration,
     RegisterConversionWithClickIdConditions,
-    PopupConfiguration
-} from '../../../shared/models';
+    StaffAccountService,
+} from '../../../shared';
 import { BaseUpdateComponent } from '../base-update.component';
-import { env } from "../../../../environments/environment";
+import { env } from '../../../../environments/environment';
 
 @Component( {
     templateUrl: './register-with-click-id.component.html'
-})
+} )
 
-export class RegisterWithClickIdComponent extends BaseUpdateComponent {
-    email: string = "";
-    isShowEmailCheckPopup: boolean = false;
-    isShowRegisterConfirmPopup: boolean = false;
-    isShowRegisterFailPopup: boolean = false;
-    isShowRegisterSuccessPopup: boolean = false;
+export class RegisterWithClickIdComponent extends BaseUpdateComponent implements OnInit {
+    email = '';
+    isShowEmailCheckPopup = false;
+    isShowRegisterConfirmPopup = false;
+    isShowRegisterFailPopup = false;
+    isShowRegisterSuccessPopup = false;
     files: File[] = [];
-    conversionCount: number = 0;
+    conversionCount = 0;
 
     conditions = new RegisterConversionWithClickIdConditions();
     emailCheckPopupConfiguration = new PopupConfiguration();
@@ -48,16 +45,17 @@ export class RegisterWithClickIdComponent extends BaseUpdateComponent {
     registerSuccessPopupConfiguration = new PopupConfiguration();
 
     constructor( protected campaignService: CampaignService,
-        protected countryService: CountryService,
-        protected momentService: MomentService,
-        protected monthlyClosureService: MonthlyClosureService,
-        protected permissionService: PermissionService,
-        protected staffAccountService: StaffAccountService,
-        private conversionService: ConversionService,
-        protected localizationService: LocalizationService,
-        protected dateRangePickerService: DateRangePickerService,
-        ) {
-        super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService );
+                 protected countryService: CountryService,
+                 protected momentService: MomentService,
+                 protected monthlyClosureService: MonthlyClosureService,
+                 protected permissionService: PermissionService,
+                 protected staffAccountService: StaffAccountService,
+                 private conversionService: ConversionService,
+                 protected localizationService: LocalizationService,
+                 protected dateRangePickerService: DateRangePickerService,
+    ) {
+        super( campaignService, countryService, momentService, monthlyClosureService,
+            permissionService, localizationService, staffAccountService, dateRangePickerService );
     }
 
     ngOnInit(): void {
@@ -77,12 +75,12 @@ export class RegisterWithClickIdComponent extends BaseUpdateComponent {
             this.isShowRegisterConfirmPopup = false;
             this.conversionService.registerConversionsWithClickId( this.conditions ).subscribe(
                 success => {
-                    this.setRegisterSuccessPopupConfiguration()
+                    this.setRegisterSuccessPopupConfiguration();
                 },
                 error => {
                     this.isFailed = true;
                     this.setRegisterFailPopupConfiguration( error );
-                });
+                } );
         } else {
             this.isShowRegisterConfirmPopup = false;
         }
@@ -118,7 +116,7 @@ export class RegisterWithClickIdComponent extends BaseUpdateComponent {
             },
             error => {
                 this.isFailed = true;
-            });
+            } );
     }
 
     setTodayAsDefault(): void {
@@ -185,11 +183,11 @@ export class RegisterWithClickIdComponent extends BaseUpdateComponent {
         this.isShowRegisterSuccessPopup = true;
     }
 
-    private onFileChange( event ) {
+    protected onFileChange( event ) {
         this.conversionCount = 0;
         this.files = event.target.files;
         if ( this.files.length > 0 ) {
-            let fileReader: FileReader = new FileReader();
+            const fileReader: FileReader = new FileReader();
             fileReader.onloadend = ( e ) => {
                 const csvContents = fileReader.result.toString().split( '\n' );
                 for ( let i = 1; i < csvContents.length; i++ ) {

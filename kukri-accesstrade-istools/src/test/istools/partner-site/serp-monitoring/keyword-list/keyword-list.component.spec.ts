@@ -1,6 +1,6 @@
 import { KeywordListComponent } from '../../../../../app/istools/partner-site';
 import { inject, TestBed } from '@angular/core/testing';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 
 describe( 'KeywordListComponent Test', () => {
     let underTest: KeywordListComponent;
@@ -80,8 +80,8 @@ describe( 'KeywordListComponent Test', () => {
 
     it( 'Method addKeyword SHOULD add keywords to list of keyword WHEN called', () => {
         // given
-        underTest.addKeywordForm = new FormGroup( {
-            keyword: new FormControl( null, Validators.required ),
+        underTest.addKeywordForm = new UntypedFormGroup( {
+            keyword: new UntypedFormControl( null, Validators.required ),
         } );
         underTest.addKeywordForm.get( 'keyword' ).setValue( 'keyword1, keyword2' );
         underTest.keywords = ['keyword1'];
@@ -118,8 +118,8 @@ describe( 'KeywordListComponent Test', () => {
     it( 'Method undoEdit SHOULD reset form and close edit form WHEN called', () => {
         // given
         underTest.initKeywords = initKeywords;
-        underTest.addKeywordForm = new FormGroup( {
-            keyword: new FormControl( null, Validators.required ),
+        underTest.addKeywordForm = new UntypedFormGroup( {
+            keyword: new UntypedFormControl( null, Validators.required ),
         } );
         underTest.addKeywordForm.get( 'keyword' ).setValue( 'keyword1, keyword2' );
         underTest.isShowEdit = true;
@@ -136,8 +136,8 @@ describe( 'KeywordListComponent Test', () => {
     it( 'Method applyEdit SHOULD add keyword to list and emit event WHEN called', () => {
         // given
         underTest.initKeywords = initKeywords;
-        underTest.addKeywordForm = new FormGroup( {
-            keyword: new FormControl( null, Validators.required ),
+        underTest.addKeywordForm = new UntypedFormGroup( {
+            keyword: new UntypedFormControl( null, Validators.required ),
         } );
         underTest.addKeywordForm.get( 'keyword' ).setValue( 'keyword1, keyword2' );
         underTest.isShowEdit = true;
@@ -155,8 +155,8 @@ describe( 'KeywordListComponent Test', () => {
     it( 'Method applyEdit SHOULD not add keyword to list and emit event WHEN called and form is invalid', () => {
         // given
         underTest.initKeywords = initKeywords;
-        underTest.addKeywordForm = new FormGroup( {
-            keyword: new FormControl( null, Validators.required ),
+        underTest.addKeywordForm = new UntypedFormGroup( {
+            keyword: new UntypedFormControl( null, Validators.required ),
         } );
         underTest.addKeywordForm.get( 'keyword' ).setValue( '' );
         underTest.isShowEdit = true;

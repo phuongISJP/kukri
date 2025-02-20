@@ -20,10 +20,12 @@ class MockAffiliationMassRestrictionService {
 };
 
 class MockCountryService {
-    getActiveCountries() {
+    getActiveCountries(): Observable<any> {
+        return null
     }
 
-    getStaffCountryCode() {
+    getStaffCountryCode(): Observable<any> {
+        return null;
     }
 };
 

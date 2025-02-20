@@ -28,7 +28,7 @@
           <div class="form-group">
             <label class="col-md-1 control-label">{{"Period" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <input daterangepicker name="monthRangePicker"
+              <input appDateRangePicker name="monthRangePicker"
                 class="form-control"
                 [options]="monthRangePicker.options"
                 [ngModel]="monthRangePicker.range"
@@ -125,7 +125,7 @@
                   <div class="info left">
                       <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
                           <h4 class="mt0 text-danger text-bold">
-                              {{campaignClosureSummary.totalCommission | number: summaryReportDecimalFormat | currency: currencyCode}}
+                              {{Number(campaignClosureSummary.totalCommission | number: summaryReportDecimalFormat) | currency: currencyCode}}
                           </h4>
                       </ng-container>
                     <h5 class="text-light mb0">{{"Approved Total Commission" | translate}}</h5>
@@ -141,7 +141,7 @@
                 <div class="clearfix">
                   <div class="info left">
                       <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
-                          <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.atCommission | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                          <h4 class="mt0 text-primary text-bold">{{Number(campaignClosureSummary.atCommission | number: summaryReportDecimalFormat) | currency: currencyCode}}</h4>
                       </ng-container>
                     <h5 class="text-light mb0">{{"Approved AT Commission" | translate}}</h5>
                   </div>
@@ -156,7 +156,7 @@
                 <div class="clearfix">
                   <div class="info left">
                       <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
-                          <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.publisherReward | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                          <h4 class="mt0 text-primary text-bold">{{Number(campaignClosureSummary.publisherReward | number: summaryReportDecimalFormat) | currency: currencyCode}}</h4>
                       </ng-container>
                     <h5 class="text-light mb0">{{"Approved Publisher Reward" | translate}}</h5>
                   </div>

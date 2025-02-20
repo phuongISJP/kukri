@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs'
-import { env } from "../../../../environments/environment";
+import { Observable, of, throwError } from 'rxjs';
+import { env } from '../../../../environments/environment';
 import {
     CampaignService,
     CountryService,
@@ -15,48 +15,48 @@ import {
     MonthlyClosureService,
     MomentService,
     PermissionService,
-    StaffAccountService, DateRangePickerService
+    StaffAccountService, DateRangePickerService, conversionUpdateFailParamNames
 } from '../../../../app';
-import { Response, ResponseOptions } from "@angular/http";
 import { RegisterWithClickIdComponent } from 'src/app/istools/conversion/register-with-click-id/register-with-click-id.component';
 
 class MockCampaignService {
-};
+}
 
 class MockConversionService {
     registerConversionsWithClickId( conditions: RegisterConversionWithClickIdConditions ): Observable<boolean> {
         return null;
     }
-};
+}
 
 class MockCountryService {
-};
+}
 
 class MockLocalizationService {
     localizeWithParameters( localizationString: string, parameters = {}): Observable<string> {
-        return of( "" );
+        return of( '' );
     }
     localize( localizationString: string ): Observable<string> {
-        return of( "" );
+        return of( '' );
     }
-};
+}
 
 class MockMomentService {
-    getDateToday() {
+    getDateToday(): string {
+        return '';
     }
-};
+}
 
 class MockMonthlyClosureService {
-};
+}
 
 class MockPermissionService {
-};
+}
 
 class MockStaffAccountService {
     getEmail(): Observable<string> {
         return null;
     }
-};
+}
 
 class MockDateRangePickerService {
 }
@@ -78,7 +78,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         const blob = new Blob( [''], { type: 'text/html' });
         blob['lastModifiedDate'] = '';
         blob['name'] = fileName;
-        return <File>blob;
+        return blob as File;
     };
 
     beforeEach(() => {
@@ -100,14 +100,14 @@ describe( 'RegisterWithClickIdComponent Test', () => {
     beforeEach( inject( [CampaignService, CountryService, MomentService, MonthlyClosureService,
         PermissionService, StaffAccountService, ConversionService, LocalizationService],
         ( campaignService: CampaignService,
-            countryService: CountryService,
-            momentService: MomentService,
-            monthlyClosureService: MonthlyClosureService,
-            permissionService: PermissionService,
-            staffAccountService: StaffAccountService,
-            conversionService: ConversionService,
-            localizationService: LocalizationService,
-            dateRangePickerService: DateRangePickerService
+          countryService: CountryService,
+          momentService: MomentService,
+          monthlyClosureService: MonthlyClosureService,
+          permissionService: PermissionService,
+          staffAccountService: StaffAccountService,
+          conversionService: ConversionService,
+          localizationService: LocalizationService,
+          dateRangePickerService: DateRangePickerService
           ) => {
             underTest = new RegisterWithClickIdComponent( campaignService, countryService, momentService,
                 monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService, dateRangePickerService );
@@ -157,7 +157,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
 
     it( 'Method confirmRegisterProcess SHOULD call setRegisterSuccessPopupConfiguration method WHEN variation is true and success register', () => {
         // given
-        spyOn( mockConversionService, 'registerConversionsWithClickId' ).and.returnValue( of( 'register result' ) );
+        spyOn( mockConversionService, 'registerConversionsWithClickId' ).and.returnValue( of(true) );
         spyOn( underTest, 'setRegisterSuccessPopupConfiguration' ).and.stub();
         spyOn( underTest, 'setRegisterFailPopupConfiguration' ).and.stub();
 
@@ -187,7 +187,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
 
     it( 'Method confirmRegisterProcess SHOULD not call any methods WHEN variation is false', () => {
         // given
-        spyOn( mockConversionService, 'registerConversionsWithClickId' ).and.returnValue( of( 'update result' ) );
+        spyOn( mockConversionService, 'registerConversionsWithClickId' ).and.returnValue( of( false ) );
         spyOn( underTest, 'setRegisterSuccessPopupConfiguration' ).and.stub();
         spyOn( underTest, 'setRegisterFailPopupConfiguration' ).and.stub();
 
@@ -331,15 +331,15 @@ describe( 'RegisterWithClickIdComponent Test', () => {
     });
 
     it( 'Method setRegisterFailPopupConfiguration SHOULD set correct registerFailPopupConfiguration WHEN called', () => {
-        // given
-        let error: any = new Response( new ResponseOptions() );
-        error.status = 400;
-        error.error = new Error();
-        error.error.errorMessage = 'error message';
-        const message: { [key: string]: number | string } = {
-            ['errorCode']: 400,
-            ['errorMessage']: 'error message'
+        const error: any = {
+            status: 400,
+            error: { errorMessage: 'error message' }
         };
+        const message: { [key: string]: string } = {
+            [conversionUpdateFailParamNames.errorCode]: error.status,
+            [conversionUpdateFailParamNames.errorMessage]: error.error.errorMessage
+        };
+        underTest.localizationUpdateFailMessage = 'updateFailMessage';
         spyOn( underTest, 'convertToLongDateFormat' ).and.returnValue( 'Feb 17th, 2019' );
         spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
 

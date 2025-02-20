@@ -17,10 +17,12 @@ class MockCountryService {
 }
 
 class MockEmailTemplateService {
-    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailType, isDelivery: boolean ) {
+    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailType, isDelivery: boolean ): Observable<any> {
+        return of( null );
     }
 
-    submitEmailTemplateBy( subject: string, body: string, countryCode: string, type: number ) {
+    submitEmailTemplateBy( subject: string, body: string, countryCode: string, type: number ): Observable<any> {
+        return of( null );
     }
 }
 
@@ -37,7 +39,8 @@ class MockActivatedRoute {
 }
 
 class MockExternalFileReaderService {
-    read( path: string ) {
+    read( path: string ): Observable<any> {
+        return of( 'content' );
     }
 }
 

@@ -7,7 +7,7 @@ export class MockApiService {
         return of( path );
     }
 
-    postDataAndExtractResult( path: string, data: any ): Observable<boolean> {
+    postDataAndExtractResult( path: string, data: any ): Observable<string> {
         return null;
     }
 }

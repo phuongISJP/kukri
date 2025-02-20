@@ -10,20 +10,25 @@ import {
     TestingEmailContent,
     TestingEmail
 } from '../../../../app';
-import { EmailTemplateContent } from "../../../../app/shared/models/email-template/email-template-content.model";
-import { EmailTemplateFormat } from "../../../../app/shared/constants/email-template/email-template-format";
+import { EmailTemplateContent } from '../../../../app/shared/models/email-template/email-template-content.model';
+import { EmailTemplateFormat } from '../../../../app/shared/constants/email-template/email-template-format';
 
 class MockApiService {
-    getData( path: string ) {
+    getData( path: string ): Observable<any> {
+        return null;
     }
-    putDataAndExtractResult( path: string, data: any ) { }
-    postDataAndExtractData( path: string, data: any ) { }
+    putDataAndExtractResult( path: string, data: any ): Observable<any> {
+        return null;
+    }
+    postDataAndExtractData( path: string, data: any ): Observable<any> {
+        return null;
+    }
 }
 
 describe('EmailTemplateService Test', () => {
     let underTest: EmailTemplateService;
     const mockApiService: MockApiService = new MockApiService();
-    const countryCode: string = "ID";
+    const countryCode = 'ID';
     const publisherOnboardingWelcome: number = EmailType.PUBLISHER_ONBOARDING_WELCOME;
 
     beforeEach(() => {
@@ -40,11 +45,11 @@ describe('EmailTemplateService Test', () => {
 
     it('Method getEmailTemplate SHOULD return correct uri WHEN called', () => {
         // given
-        const url: string = '/v1/staff/email-template?countryCode=ID&type=0';
-        const deliveryEnabled: boolean = true;
+        const url = '/v1/staff/email-template?countryCode=ID&type=0';
+        const deliveryEnabled = true;
         const expectedFormat = EmailTemplateFormat.richText;
-        const subject: string = "subject";
-        const body: string = "body";
+        const subject = 'subject';
+        const body = 'body';
         const expected: EmailTemplate = new EmailTemplate( deliveryEnabled, expectedFormat, subject, body );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
@@ -60,9 +65,9 @@ describe('EmailTemplateService Test', () => {
 
     it('Method updateEmailTemplateDeliveryBy SHOULD return correct response WHEN called', () => {
         // given
-        const url: string = '/v1/staff/email-template/delivery';
-        const isDeliveryEnabled: boolean = true;
-        const expected: boolean = true;
+        const url = '/v1/staff/email-template/delivery';
+        const isDeliveryEnabled = true;
+        const expected = true;
         const updateDelivery: EmailTemplateDeliveryUpdate =
             new EmailTemplateDeliveryUpdate( countryCode, publisherOnboardingWelcome, isDeliveryEnabled );
         spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
@@ -79,14 +84,14 @@ describe('EmailTemplateService Test', () => {
 
     it( 'Method submitEmailTemplateBy SHOULD return correct response WHEN called', () => {
         // given
-        const url: string = '/v1/staff/email-template/template';
+        const url = '/v1/staff/email-template/template';
         const expectedFormat = EmailTemplateFormat.richText;
-        const subject: string = 'subject';
-        const body: string = 'body';
+        const subject = 'subject';
+        const body = 'body';
         const selectedCountryCode: string = countryCode;
-        const selectedOnboardingType: number = 1;
+        const selectedOnboardingType = 1;
         const data: EmailTemplateContent = new EmailTemplateContent( subject, body, selectedCountryCode, selectedOnboardingType, expectedFormat );
-        const expected: boolean = true;
+        const expected = true;
         spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
         // when
@@ -98,13 +103,13 @@ describe('EmailTemplateService Test', () => {
             value => {
                 Assert.assertSame( expected, value );
             }
-        )
+        );
     } );
-    
+
     it( 'Method sendTestingEmail SHOULD return correct response WHEN called', () => {
         // given
-        const url: string = '/v1/staff/email-test/send';
-        const onboardingType: number = 1;
+        const url = '/v1/staff/email-test/send';
+        const onboardingType = 1;
         const testingEmailContent: TestingEmailContent = new TestingEmailContent( countryCode, onboardingType );
         const expected: TestingEmail = new TestingEmail('support-my@accesstrade.global');
         spyOn( mockApiService, 'postDataAndExtractData' ).and.returnValue( of( expected ) );
@@ -118,6 +123,6 @@ describe('EmailTemplateService Test', () => {
             value => {
                 Assert.assertSame( expected, value );
             }
-        )
+        );
     });
 });

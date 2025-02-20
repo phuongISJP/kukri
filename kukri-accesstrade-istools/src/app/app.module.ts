@@ -18,7 +18,7 @@ import {
 } from './shared';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
-import { MatDialogModule } from '@angular/material';
+import { MatDialogModule } from '@angular/material/dialog';
 import { ToastrModule } from 'ngx-toastr';
 import { NgxLoadingModule } from 'ngx-loading';
 
@@ -44,7 +44,7 @@ import { NgxLoadingModule } from 'ngx-loading';
       loader: {
         provide: TranslateLoader,
         useFactory: (http: HttpClient) =>
-          new TranslateHttpLoader(http, "/assets/i18n/", ".json"),
+          new TranslateHttpLoader(http, '/assets/i18n/', '.json'),
         deps: [HttpClient],
       },
     }),

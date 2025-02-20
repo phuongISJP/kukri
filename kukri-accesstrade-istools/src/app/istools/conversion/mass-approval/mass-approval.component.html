@@ -70,7 +70,7 @@
                                     <label class="ui-radio-inline inline-flex mt10" *ngIf="dateRangePicker">
                                         <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.custom}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
                                         <span>{{"Custom" | translate}}</span>
-                                        <input daterangepicker name="dateRangePicker" class="form-control date-picker" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.date" (selected)="onDateSelected($event)" readonly="readonly"/>
+                                        <input appDateRangePicker name="dateRangePicker" class="form-control date-picker" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.date" (selected)="onDateSelected($event)" readonly="readonly"/>
                                     </label>
                                 </div>
                             </div>

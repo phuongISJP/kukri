@@ -17,7 +17,7 @@ import {
     DateRangePickerService,
     defaultPopupActionsButtonName,
     hasCampaignChildren,
-    Item,
+    Item, ItemGroup,
     LocalizationService,
     MomentService,
     MonthlyClosureService,
@@ -38,7 +38,7 @@ export class BaseUpdateComponent {
     hasPermissionOfRejectedToPendingOrApproved: boolean = false;
     hasPermissionOfPendingToApprovedOrRejected: boolean = false;
 
-    campaignsForSelector: Item[] = [];
+    campaignsForSelector: Item[] | ItemGroup[] = [];
     closedMonths: ClosureTargetMonth[] = [];
     countries: Country[] = [];
     selectedCountry: Country;

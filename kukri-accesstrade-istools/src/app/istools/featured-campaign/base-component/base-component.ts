@@ -1,10 +1,4 @@
-import {
-    ComponentFactory,
-    ComponentFactoryResolver,
-    OnInit,
-    ViewChild,
-    ViewContainerRef
-} from "@angular/core";
+import { ComponentFactory, ComponentFactoryResolver, OnInit, ViewChild, ViewContainerRef, Directive } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { ActivatedRoute } from "@angular/router";
 import { forkJoin } from "rxjs";
@@ -18,6 +12,7 @@ import {
 import { DetailsTabComponent } from '../tabs/details/details-tab.component';
 import { EditTabComponent } from '../tabs/edit/edit-tab.component';
 
+@Directive()
 export class BaseComponent implements OnInit {
 
     @ViewChild( 'featuredCampaignTabContent', { static: true, read: ViewContainerRef } )

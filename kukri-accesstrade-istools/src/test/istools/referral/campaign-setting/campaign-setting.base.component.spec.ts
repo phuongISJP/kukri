@@ -1,25 +1,26 @@
-import { inject, TestBed } from "@angular/core/testing";
-import { ActivatedRoute, Router } from "@angular/router";
-import { Observable, of, throwError } from "rxjs/index";
+import { inject, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Observable, of, throwError } from 'rxjs';
 import {
+    CampaignResultDetailModel,
     CampaignService,
     CountryService,
     PermissionService,
     ReferralActionModel,
-    ReferralCampaignSettingModel
-} from "../../../../app/shared/";
-import { CampaignSettingBaseComponent } from "../../../../app/istools/referral/campaign-setting/campaign-setting.base.component";
-import { HttpErrorResponse } from "@angular/common/http";
-import {
-    CampaignResultDetailModel,
+    ReferralCampaignSettingModel,
     RewardTypeModule
-} from "../../../../app/shared/models/referral/campaign-result-detail.model";
+} from '../../../../app';
+import {
+    CampaignSettingBaseComponent
+} from '../../../../app/istools/referral/campaign-setting/campaign-setting.base.component';
+import { HttpErrorResponse } from '@angular/common/http';
 
 class MockCountryService {
     getPermittedCountries() {
     }
 
-    getStaffCountryCode() {
+    getStaffCountryCode(): Observable<any> {
+        return of( 'VN' );
     }
 }
 
@@ -34,14 +35,16 @@ class MockActivatedRoute {
 
 class MockCampaignService {
 
-    getCampaignReferralSetting() {
+    getCampaignReferralSetting(): Observable<any> {
+        return of( new ReferralCampaignSettingModel() );
     }
 
-    getCampaignName() {
+    getCampaignName(): Observable<any> {
+        return of( 'CampaignName' );
     }
 
-    getResultIds() {
-
+    getResultIds(): Observable<any> {
+        return of( [new CampaignResultDetailModel( 'name', 1, 'rewardType' )] );
     }
 }
 
@@ -65,10 +68,10 @@ describe( 'CampaignSettingBaseComponent test', () => {
     const referralActionsApprovedPublisherReward: ReferralActionModel = new ReferralActionModel( 'APPROVED_PUBLISHER_REWARD' );
     let expectedReferralActionsApprovedPublisherReward: ReferralActionModel[] = [];
 
-    const prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again. ';
+    const prefixErrorMessage = 'Failed to show the referral campaign settings. Please try again. ';
 
-    const expectedErrorMessage: string = ' "Error message"';
-    const errorParameter: {} = { error: "Error message" };
+    const expectedErrorMessage = ' "Error message"';
+    const errorParameter: {} = { error: 'Error message' };
     const errorResponse = new HttpErrorResponse( errorParameter );
 
     beforeEach( () => {
@@ -172,7 +175,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
 
     it( 'Method setReferralSetting SHOULD call getStaffCountryCode and setCampaignReferralSetting method and set correct selected country code WHEN selectedCountryCode is undefined and staff country code found ', () => {
         // given
-        const expectedCountryCode: string = 'VN';
+        const expectedCountryCode = 'VN';
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( expectedCountryCode ) );
         spyOn( underTest, 'setCampaignReferralSetting' ).and.stub();
 
@@ -186,7 +189,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
 
     it( 'Method setReferralSetting SHOULD call setCampaignReferralSetting and not call getStaffCountryCode method WHEN selectedCountryCode is defined', () => {
         // given
-        const expectedCountryCode: string = 'VN';
+        const expectedCountryCode = 'VN';
         underTest.selectedCountryCode = expectedCountryCode;
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.stub();
         spyOn( underTest, 'setCampaignReferralSetting' ).and.stub();
@@ -203,7 +206,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
     it( 'Method setCampaignResultIds SHOULD set correct campaignResultDetails and call correct methods WHEN get result Ids successfully ', () => {
         // given
         underTest.campaignResultDetails = [];
-        let campaignResultDetail: CampaignResultDetailModel = new CampaignResultDetailModel( 'name', 1, 'rewardType' );
+        const campaignResultDetail: CampaignResultDetailModel = new CampaignResultDetailModel( 'name', 1, 'rewardType' );
         const expectedCampaignResultDetails: CampaignResultDetailModel[] = [campaignResultDetail];
         spyOn( mockCampaignService, 'getResultIds' ).and.returnValue( of( expectedCampaignResultDetails ) );
         spyOn( underTest, 'addEmptyOptionToResultIds' ).and.stub();
@@ -237,14 +240,14 @@ describe( 'CampaignSettingBaseComponent test', () => {
         expect( underTest.addEmptyOptionToResultIds ).not.toHaveBeenCalled();
         expect( underTest.setRefereeAvailableCampaignResult ).not.toHaveBeenCalled();
         expect( underTest.setNameAsIdForCampaignDetails ).not.toHaveBeenCalled();
-        expect( underTest.setErrorLogMessage ).toHaveBeenCalledWith( "Failed to get result Ids " + '<br><br>' + expectedErrorMessage );
+        expect( underTest.setErrorLogMessage ).toHaveBeenCalledWith( 'Failed to get result Ids ' + '<br><br>' + expectedErrorMessage );
     } );
 
     it( 'Method extractRefereeActions SHOULD set correct data and not call increaseActionsElements WHEN isDetailPage is true', () => {
         // given
         underTest.isDetailPage = true;
         spyOn( underTest, 'getReferralActionBy' ).and.callFake( data => {
-            let referralAction: ReferralActionModel = new ReferralActionModel( data );
+            const referralAction: ReferralActionModel = new ReferralActionModel( data );
             return [referralAction];
         } );
         spyOn( underTest, 'increaseActionsElements' ).and.stub();
@@ -263,7 +266,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
         // given
         underTest.isDetailPage = false;
         spyOn( underTest, 'getReferralActionBy' ).and.callFake( data => {
-            let referralAction: ReferralActionModel = new ReferralActionModel( data );
+            const referralAction: ReferralActionModel = new ReferralActionModel( data );
             return [referralAction];
         } );
         spyOn( underTest, 'increaseActionsElements' ).and.stub();
@@ -374,8 +377,8 @@ describe( 'CampaignSettingBaseComponent test', () => {
 
     it( 'Method setCampaignName SHOULD set correct campaign name WHEN getCampaignName returns data', () => {
         // given
-        const campaignId: number = 123;
-        const expectedCampaignName: string = 'CampaignName';
+        const campaignId = 123;
+        const expectedCampaignName = 'CampaignName';
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( expectedCampaignName ) );
 
         // when
@@ -387,7 +390,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
 
     it( 'Method setCampaignName SHOULD set correct error message WHEN getCampaignName throws an exception', () => {
         // given
-        const campaignId: number = 123;
+        const campaignId = 123;
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( throwError( errorResponse ) );
 
         // when
@@ -402,7 +405,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
         // given
         underTest.referralCampaignSetting = new ReferralCampaignSettingModel();
         underTest.referralCampaignSetting.refereeActions = expectedReferralActionsApprovedConversions;
-        const actionName: string = 'CLICK';
+        const actionName = 'CLICK';
 
         // when
         underTest.increaseActionElementsToMax( expectedReferralActionsApprovedConversions, actionName );
@@ -418,11 +421,11 @@ describe( 'CampaignSettingBaseComponent test', () => {
             new CampaignResultDetailModel( 'cpa_fixed', 1, RewardTypeModule.CPA_FIXED ),
             new CampaignResultDetailModel( 'cpa_sales', 2, RewardTypeModule.CPA_SALES )
         ];
-        let campaignResultDetailForPublisherReward: CampaignResultDetailModel[] = [
+        const campaignResultDetailForPublisherReward: CampaignResultDetailModel[] = [
             new CampaignResultDetailModel( 'cpa_fixed', 1, RewardTypeModule.CPA_FIXED ),
             new CampaignResultDetailModel( 'cpa_sales', 2, RewardTypeModule.CPA_SALES ),
         ];
-        let campaignResultDetailForClick: CampaignResultDetailModel[] = [
+        const campaignResultDetailForClick: CampaignResultDetailModel[] = [
             new CampaignResultDetailModel( 'cpa_fixed', 1, RewardTypeModule.CPA_FIXED )
         ];
 
@@ -443,22 +446,22 @@ describe( 'CampaignSettingBaseComponent test', () => {
 
     it( 'Method getCampaignResultDetailsExceptRewardType SHOULD return correct data WHEN called', () => {
         // given
-        let campaignResultDetailModel1: CampaignResultDetailModel = new CampaignResultDetailModel( "test1", 123, RewardTypeModule.CPC );
-        let campaignResultDetailModel2: CampaignResultDetailModel = new CampaignResultDetailModel( "test1", 124, RewardTypeModule.CPA_FIXED );
-        let campaignResultDetailModel3: CampaignResultDetailModel = new CampaignResultDetailModel( "test1", 125, RewardTypeModule.CPA_SALES );
-        let campaignResultDetails: CampaignResultDetailModel[] = [
+        const campaignResultDetailModel1: CampaignResultDetailModel = new CampaignResultDetailModel( 'test1', 123, RewardTypeModule.CPC );
+        const campaignResultDetailModel2: CampaignResultDetailModel = new CampaignResultDetailModel( 'test1', 124, RewardTypeModule.CPA_FIXED );
+        const campaignResultDetailModel3: CampaignResultDetailModel = new CampaignResultDetailModel( 'test1', 125, RewardTypeModule.CPA_SALES );
+        const campaignResultDetails: CampaignResultDetailModel[] = [
             campaignResultDetailModel1,
             campaignResultDetailModel2,
             campaignResultDetailModel3
         ];
 
-        let expectedCampaignResultDetails: CampaignResultDetailModel[] = [
+        const expectedCampaignResultDetails: CampaignResultDetailModel[] = [
             campaignResultDetailModel2,
             campaignResultDetailModel3
         ];
 
         // when
-        let actual = underTest.getCampaignResultDetailsExceptRewardType( campaignResultDetails, RewardTypeModule.CPC );
+        const actual = underTest.getCampaignResultDetailsExceptRewardType( campaignResultDetails, RewardTypeModule.CPC );
 
         // then
         expect( expectedCampaignResultDetails ).toEqual( actual );

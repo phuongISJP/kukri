@@ -20,7 +20,7 @@ import {
     AutoUpdateRankService, ConversionRankHistories, maxThreeMonthsPeriod, Permissions,
     conversionPermissions
 } from '../../../shared';
-import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators} from '@angular/forms';
 import {BaseUpdateComponent} from '../base-update.component';
 import {MatCheckboxChange} from '@angular/material/checkbox';
 import {MatDialog} from '@angular/material/dialog';
@@ -42,8 +42,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     currentPageData: ConversionRank[] = [];
     selectedItems: ConversionRank[] = [];
     dateRangePicker: any;
-    searchForm: FormGroup;
-    protected readonly tablePageSizes = tablePageSizes;
+    searchForm: UntypedFormGroup;
     isCalculationAvailable = false;
     publisherIds: number[] = [];
     campaignIds: number[] = [];
@@ -65,7 +64,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         protected localizationService: LocalizationService,
         protected staffAccountService: StaffAccountService,
         protected dateRangePickerService: DateRangePickerService,
-        protected formBuilder: FormBuilder,
+        protected formBuilder: UntypedFormBuilder,
         protected autoUpdateRankService: AutoUpdateRankService,
         private dialog: MatDialog
     ) {
@@ -119,10 +118,10 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
 
     initForm() {
         this.searchForm = this.formBuilder.group({
-            publisherId: new FormControl([]),
-            campaignId: new FormControl([], [Validators.required]),
-            status: new FormControl(statuses.ACTIVE),
-            calculationType: new FormControl(calculationType.NUMBER_OF_CONVERSIONS),
+            publisherId: new UntypedFormControl([]),
+            campaignId: new UntypedFormControl([], [Validators.required]),
+            status: new UntypedFormControl(statuses.ACTIVE),
+            calculationType: new UntypedFormControl(calculationType.NUMBER_OF_CONVERSIONS),
         });
     }
 

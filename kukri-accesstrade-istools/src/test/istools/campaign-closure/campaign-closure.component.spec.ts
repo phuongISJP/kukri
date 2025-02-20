@@ -14,7 +14,7 @@ import {
     StaffAccountService
 } from '../../../app';
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, Subject, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import {
     CampaignClosureService
 } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
@@ -25,7 +25,7 @@ import {
 import {
     PendingForMerchantPaymentConfiguration
 } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
-import { MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
 import * as moment from 'moment';
 
 class MockMomentService {
@@ -41,24 +41,26 @@ class MockMomentService {
     getDateToday(): string {
         return '';
     }
-};
+}
 
 class MockDateRangePickerService {
-};
+}
 
 class MockCountryService {
-    getActiveCountries() {
-    }
-
-    getStaffCountryCode() {
-    }
-};
-
-class MockCampaignService {
-    getCampaigns( keyword: string, countryCode: string ): Item[] {
+    getActiveCountries(): Observable<any> {
         return null;
     }
-};
+
+    getStaffCountryCode(): Observable<any> {
+        return null;
+    }
+}
+
+class MockCampaignService {
+    getCampaigns( keyword: string, countryCode: string ): Observable<any> {
+        return of( null );
+    }
+}
 
 class MockDialog {
     open(): void {
@@ -87,32 +89,32 @@ class MockCampaignClosureService {
     asyncExport(conditions: CampaignClosureConditions): Observable<any>{
         return null;
     }
-};
+}
 
 class MockItemValuesPipe {
     transform(items: Item[], separator: string): string{
         return null;
     }
-};
+}
 
 class MockStaffAccountService {
     getEmail(): Observable<string> {
         return null;
     }
-};
+}
 
 class MockLocalizationService {
     localizeWithParameters( localizationString: string, parameters? ): Observable<string> {
         return null;
     }
-};
+}
 
 class MockPermissionService {
     hasPermission() {
     }
-};
+}
 
-const countries = [{ code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" }];
+const countries = [{ code: 'ID', name: 'Indonesia', zoneId: 'Asia/Jakarta' }, { code: 'MY', name: 'Malaysia', zoneId: 'Asia/Kuala_Lumpur' }];
 describe( 'CampaignClosureComponent Test', () => {
     let underTest: CampaignClosureComponent;
     const mockCountryService = new MockCountryService();
@@ -124,7 +126,6 @@ describe( 'CampaignClosureComponent Test', () => {
     const mockStaffAccountService = new MockStaffAccountService();
     const mockLocalizationService = new MockLocalizationService();
     const mockPermissionService = new MockPermissionService();
-    const mockCampaignKeyword$: Subject<string> = new Subject();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -166,9 +167,7 @@ describe( 'CampaignClosureComponent Test', () => {
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'setPendingForMerchantPaymentConfigurations' ).and.stub();
         spyOn( underTest, 'setStatusToChange' ).and.stub();
-        spyOn( underTest.campaignKeyword$, 'subscribe').and.callFake( (callback) => {
-            return mockCampaignKeyword$.asObservable();
-        });
+        spyOn( underTest, 'handleCampaignSearch' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -180,13 +179,13 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.initMonthRangePicker ).toHaveBeenCalledWith( underTest.conditions.fromMonth, underTest.conditions.toMonth );
         expect( underTest.setPendingForMerchantPaymentConfigurations ).toHaveBeenCalled();
         expect( underTest.setStatusToChange ).toHaveBeenCalled();
-        expect( underTest.campaignKeyword$.subscribe ).toHaveBeenCalled();
+        expect( underTest.handleCampaignSearch ).toHaveBeenCalled();
     } );
 
     it( 'Method initCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
-        const countryCode: string = 'countryCode';
+        const countryCode = 'countryCode';
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( countries ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( countryCode ) );
 
@@ -208,7 +207,7 @@ describe( 'CampaignClosureComponent Test', () => {
 
         // then
         expect( underTest.countries ).toEqual( [] );
-        expect( underTest.selectedCountryCode ).toBe( "" );
+        expect( underTest.selectedCountryCode ).toBe( '' );
     } );
 
     it( 'Method initDefaultCondition SHOULD set data correctly WHEN called', () => {
@@ -227,7 +226,7 @@ describe( 'CampaignClosureComponent Test', () => {
     it( 'Method loadCampaigns SHOULD load campaigns correctly WHEN called', () => {
         // given
         const inputConditions = 'conditions';
-        const campaignNames = [new Item( "campaign name", "" )]
+        const campaignNames = [new Item( 'campaign name', '' )];
         spyOn( mockCampaignService, 'getCampaigns' ).and.returnValue( of( campaignNames ) );
 
         // when
@@ -288,13 +287,13 @@ describe( 'CampaignClosureComponent Test', () => {
 
     it( 'Method search SHOULD work correctly WHEN called', () => {
         // given
-        let fromDate: string = "2021-11";
-        let toDate: string = "2021-11";
-        let conditions = new CampaignClosureConditions(fromDate, toDate);
+        const fromDate = '2021-11';
+        const toDate = '2021-11';
+        const conditions = new CampaignClosureConditions(fromDate, toDate);
         underTest.conditions = conditions;
-        const pendingForMerchantPaymentConfiguration = {"countryCode": "MY", "hasPendingMerchantPayment": false}
+        const pendingForMerchantPaymentConfiguration = {countryCode: 'MY', hasPendingMerchantPayment: false};
         underTest.pendingForMerchantPaymentConfigurations = [pendingForMerchantPaymentConfiguration];
-        spyOn( mockItemValuesPipe, 'transform' ).and.returnValue( "1" );
+        spyOn( mockItemValuesPipe, 'transform' ).and.returnValue( '1' );
         spyOn(underTest, 'setStatusToChange').and.stub();
         spyOn(underTest, 'loadCampaignClosureDetail').and.stub();
         spyOn(underTest, 'requestCampaignClosureSummary').and.stub();
@@ -313,13 +312,13 @@ describe( 'CampaignClosureComponent Test', () => {
 
     it( 'Method loadCampaignClosureDetail SHOULD set data correctly WHEN called', () => {
         // given
-        let fromDate: string = "2021-11";
-        let toDate: string = "2021-11";
-        let conditions = new CampaignClosureConditions(fromDate, toDate);
+        const fromDate = '2021-11';
+        const toDate = '2021-11';
+        const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
         underTest.conditions = conditions;
-        let pageSize = 10;
-        let pageNo = 1;
+        const pageSize = 10;
+        const pageNo = 1;
         const contentData = [];
         const count = 100;
         const expected = {content: contentData, totalCount: count};
@@ -338,9 +337,9 @@ describe( 'CampaignClosureComponent Test', () => {
 
     it( 'Method requestCampaignClosureSummary SHOULD set data correctly WHEN called', () => {
         // given
-        let fromDate: string = "2021-11";
-        let toDate: string = "2021-11";
-        let conditions = new CampaignClosureConditions(fromDate, toDate);
+        const fromDate = '2021-11';
+        const toDate = '2021-11';
+        const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
         underTest.conditions = conditions;
         const cacheKey = 'cacheKey';
@@ -383,9 +382,9 @@ describe( 'CampaignClosureComponent Test', () => {
     it( 'Method processUpdateStatus SHOULD call search WHEN response is 200', () => {
         // given
         underTest.checkList = [true, true, false];
-        const campaignClosureItem1: CampaignClosure = new CampaignClosure(1, "2021-11", "2021-11", 1, "a");
-        const campaignClosureItem2: CampaignClosure = new CampaignClosure(2, "2021-11", "2021-11", 2, "a");
-        const campaignClosureItem3: CampaignClosure = new CampaignClosure(3, "2021-11", "2021-11", 3, "a");
+        const campaignClosureItem1: CampaignClosure = new CampaignClosure(1, '2021-11', '2021-11', 1, 'a');
+        const campaignClosureItem2: CampaignClosure = new CampaignClosure(2, '2021-11', '2021-11', 2, 'a');
+        const campaignClosureItem3: CampaignClosure = new CampaignClosure(3, '2021-11', '2021-11', 3, 'a');
         const campaignClosures: CampaignClosure[] = [campaignClosureItem1, campaignClosureItem2, campaignClosureItem3];
         underTest.campaignClosures = campaignClosures;
         spyOn( mockCampaignClosureService, 'updateCampaignClosureStatus' ).and.returnValue( of(200));
@@ -404,12 +403,12 @@ describe( 'CampaignClosureComponent Test', () => {
     it( 'Method processUpdateStatus SHOULD set correct data WHEN occurred error', () => {
         // given
         underTest.checkList = [true, true, false];
-        const campaignClosureItem1: CampaignClosure = new CampaignClosure(1, "2021-11", "2021-11", 1, "a");
-        const campaignClosureItem2: CampaignClosure = new CampaignClosure(2, "2021-11", "2021-11", 2, "a");
-        const campaignClosureItem3: CampaignClosure = new CampaignClosure(3, "2021-11", "2021-11", 3, "a");
+        const campaignClosureItem1: CampaignClosure = new CampaignClosure(1, '2021-11', '2021-11', 1, 'a');
+        const campaignClosureItem2: CampaignClosure = new CampaignClosure(2, '2021-11', '2021-11', 2, 'a');
+        const campaignClosureItem3: CampaignClosure = new CampaignClosure(3, '2021-11', '2021-11', 3, 'a');
         const campaignClosures: CampaignClosure[] = [campaignClosureItem1, campaignClosureItem2, campaignClosureItem3];
         underTest.campaignClosures = campaignClosures;
-        spyOn( mockCampaignClosureService, 'updateCampaignClosureStatus' ).and.returnValue( throwError( "" ));
+        spyOn( mockCampaignClosureService, 'updateCampaignClosureStatus' ).and.returnValue( throwError( '' ));
         spyOn( underTest, 'search' ).and.stub();
 
         // when
@@ -425,11 +424,11 @@ describe( 'CampaignClosureComponent Test', () => {
 
     it( 'Method setPendingForMerchantPaymentConfigurations SHOULD set correct data WHEN called', () => {
         // given
-        const pendingForMerchantPaymentConfiguration = {"countryCode": "MY", "hasPendingMerchantPayment": false}
+        const pendingForMerchantPaymentConfiguration = {countryCode: 'MY', hasPendingMerchantPayment: false};
         spyOn( mockCampaignClosureService, 'getPendingForMerchantPaymentConfigurations' ).and.returnValue( of([pendingForMerchantPaymentConfiguration]));
 
         // when
-        underTest.setPendingForMerchantPaymentConfigurations()
+        underTest.setPendingForMerchantPaymentConfigurations();
 
         // then
         expect( underTest.pendingForMerchantPaymentConfigurations ).toEqual( [pendingForMerchantPaymentConfiguration] );
@@ -437,13 +436,13 @@ describe( 'CampaignClosureComponent Test', () => {
 
     it( 'Method setStatusToChange SHOULD set correct data WHEN called', () => {
         // given
-        const pendingForMerchantPaymentConfiguration: PendingForMerchantPaymentConfiguration = {"countryCode": "MY", "hasPendingMerchantPayment": true};
+        const pendingForMerchantPaymentConfiguration: PendingForMerchantPaymentConfiguration = {countryCode: 'MY', hasPendingMerchantPayment: true};
         const fromDate = '2021-11';
         const toDate = '2021-11';
         const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
         underTest.pendingForMerchantPaymentConfigurations = [pendingForMerchantPaymentConfiguration];
-        underTest.selectedCountryCode = "MY";
+        underTest.selectedCountryCode = 'MY';
         underTest.conditions = conditions;
 
         // when
@@ -483,7 +482,7 @@ describe( 'CampaignClosureComponent Test', () => {
         underTest.showDownloadConfirmationPopup();
 
         // then
-        
+
         expect( underTest.email ).toEqual( undefined );
         expect( underTest.setEmailUpdatePopupConfiguration ).toHaveBeenCalled();
         expect( underTest.isShowDownloadConfirmationPopup ).toBeFalsy();
@@ -493,7 +492,7 @@ describe( 'CampaignClosureComponent Test', () => {
 
     it( 'Method showDownloadConfirmationPopup SHOULD handle error WHEN can not call getEmail', () => {
         // given
-        spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( throwError( "" ) );
+        spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'setDownloadConfirmationPopupConfiguration' ).and.stub();
         spyOn( underTest, 'setEmailUpdatePopupConfiguration' ).and.stub();
         spyOn( underTest, 'processError' ).and.stub();
@@ -531,7 +530,7 @@ describe( 'CampaignClosureComponent Test', () => {
         spyOn( underTest, 'prepareCampaignClosureConditions' ).and.stub();
         spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
         spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
-        spyOn( mockCampaignClosureService, 'asyncExport' ).and.returnValue( throwError( "" ) );
+        spyOn( mockCampaignClosureService, 'asyncExport' ).and.returnValue( throwError( '' ) );
 
         // when
         underTest.confirmDownloadProcess( true );
@@ -566,9 +565,9 @@ describe( 'CampaignClosureComponent Test', () => {
         // given
         const campaignId = 1;
         underTest.selectedCountryCode = 'MY';
-        let fromDate: string = "2021-11";
-        let toDate: string = "2021-11";
-        let conditions = new CampaignClosureConditions(fromDate, toDate);
+        const fromDate = '2021-11';
+        const toDate = '2021-11';
+        const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
         underTest.conditions = conditions;
         spyOn(underTest, 'setStatusToChange').and.stub();

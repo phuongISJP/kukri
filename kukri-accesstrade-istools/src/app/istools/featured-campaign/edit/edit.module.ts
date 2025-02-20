@@ -14,9 +14,6 @@ import { EditTabModule } from '../tabs/edit/edit-tab.module';
         CommonModule,
         FormsModule,
         EditTabModule
-    ],
-    entryComponents: [
-        EditTabComponent
     ]
 } )
 export class EditModule {

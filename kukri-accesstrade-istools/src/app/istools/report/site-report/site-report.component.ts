@@ -19,7 +19,7 @@ import {
     ReportService,
     SiteReportConditions,
     SiteReportItem,
-    SiteService
+    SiteService, summaryReportDecimalFormat
 } from '../../../shared';
 import {
     apiParamValueSeparator,
@@ -38,8 +38,6 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 })
 
 export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem, SiteReportConditions> implements OnInit {
-    periodBase = PERIOD_BASE;
-    conversionStatusNames = CONVERSION_STATUS_NAMES;
 
     constructor( protected dateRangePickerService: DateRangePickerService,
                  protected momentService: MomentService,
@@ -64,6 +62,10 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
             siteService, reportService, googleChartsService, categoryService, checkboxService,
             publisherAgencyService, countryService, emailService, permissionService );
     }
+    periodBase = PERIOD_BASE;
+    conversionStatusNames = CONVERSION_STATUS_NAMES;
+
+    protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
 
     ngOnInit(): void {
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();
