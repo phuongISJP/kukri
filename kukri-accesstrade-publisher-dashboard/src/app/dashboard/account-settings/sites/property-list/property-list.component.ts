@@ -189,7 +189,7 @@ export class PropertyListComponent implements OnInit, AfterViewInit, OnDestroy {
             disableClose: true,
             panelClass: 'desktop-dialog-container'
         };
-        this.dialog.open( SavePropertyDialogComponent, this.isMobile ? mobileConfig : config );
+        this.dialog.open( SavePropertyDialogComponent, this.isMobile ? mobileConfig : config )
     }
 
     pageSizeChange( $event: number ) {

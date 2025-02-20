@@ -40,18 +40,15 @@ const _propertiesReducer = createReducer(
         upsertError: false,
         isLoading: true
     }) ),
-    on(propertyUpsertSuccess, (state, { id, property }) => {
-        const propertyExists = state.properties.some(p => p.id === id);
-        return {
-            ...state,
-            properties: propertyExists
-                ? state.properties.map(p => p.id === id ? property : p)
-                : [property, ...state.properties],
-            upsertPropertyId: id,
-            upsertError: false,
-            isLoading: false
-        };
-    }),
+    on(propertyUpsertSuccess, (state, { id, property }) => ({
+        ...state,
+        properties: state.properties.some(p => p.id === id)
+            ? state.properties.map(p => p.id === id ? property : p)
+            : [{ ...property, id }, ...state.properties],
+        upsertPropertyId: id,
+        upsertError: false,
+        isLoading: false
+    })),
     on( propertyUpsertFailed, ( state, { error } ) => ({
         ...state,
         upsertError: true,
