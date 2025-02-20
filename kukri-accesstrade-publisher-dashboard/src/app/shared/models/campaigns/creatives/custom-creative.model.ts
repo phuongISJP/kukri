@@ -25,6 +25,8 @@ export class CustomCreative {
     createdOn: string;
     isNew?: boolean;
     autoOpenCreated?: boolean;
+    status: boolean;
+    reason: string;
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
                  selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false,
@@ -52,6 +54,26 @@ export class LastedCreativeId {
 
 export class DownloadCreative {
     constructor(
+        public property?: number,
+        public campaignName?: string,
+        public creativeId?: number,
+        public creativeName?: string,
+        public affiliateLink?: string,
+        public landingUrl?: string,
+        public imageUrl?: string,
+        public bannerLinkCode?: string,
+        public anchorText?: string,
+        public trackingTemplate?: string,
+        public finalUrl?: string,
+        public subIds?: string,
+    ) {
+    }
+}
+
+export class DownloadCreativeRow {
+    constructor(
+        public status?: string,
+        public reason?: string,
         public property?: number,
         public campaignName?: string,
         public creativeId?: number,

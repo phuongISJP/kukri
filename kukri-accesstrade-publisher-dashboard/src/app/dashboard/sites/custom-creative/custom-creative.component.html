@@ -41,7 +41,7 @@
             </div>
             <div class="modal-body">
                 <div *ngIf="isDisplayMessage && isGenerateFailed" class="format-danger w100 mt10 text-left">
-                    {{ 'Failed to generate affiliate link'| translate }}
+                    {{ 'Finished creating the custom link, but some links have failed. Please check'| translate }}
                 </div>
                 <div *ngIf="isDisplayMessage && !isGenerateFailed" class="format-success w100 mt10 text-left">
                     {{ 'Affiliate link is generated successfully!'| translate }}
@@ -56,7 +56,7 @@
                     <span *ngIf="isUploading" class="percent">{{ progress }}%</span>
                 </div>
                 <div *ngIf="!isPending" class="button-download">
-                    <button *ngIf="progress == 100 && !isGenerateFailed && customCreatives?.length > 1"
+                    <button *ngIf="progress == 100 && customCreatives?.length > 1"
                             type="button"
                             class="btn btn-primary download-csv"
                             (click)="download()">{{ "Download" | translate }}
