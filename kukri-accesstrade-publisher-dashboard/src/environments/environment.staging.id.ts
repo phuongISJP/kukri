@@ -1,7 +1,7 @@
 import { availableLanguages } from "../app/shared/constants/common";
 
 export module env {
-    export const isProduction: boolean = false;
+    export const isProduction: boolean = true;
     export const apiUrl: string = 'https://gurkha-staging.accesstrade.co.id';
     export const countryCode: string = 'ID';
     export const googleAnalyticsTrackingId: string = 'UA-98899313-1';
