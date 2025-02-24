@@ -60,11 +60,13 @@ export class AmountSettingComponent implements OnInit {
         bonusSettingFormControlName.publisherAgentBonus
     ];
     tempValues: Settings[] = [];
-    hasDeleteBonusPermission: boolean = false;
-    hasUpsertBonusPermission: boolean = false;
+    hasDeleteBonusPermission = false;
+    hasUpsertBonusPermission = false;
     isLessThanInvalid = false;
 
     AMOUNT_LEVELS: string = bonusSettingFormControlName.amountLevels;
+
+    duplicateIndexes: number[] = [];
 
     ngOnInit() {
         if ( this.bonusSettingDetails ) {
@@ -77,7 +79,7 @@ export class AmountSettingComponent implements OnInit {
                 } );
                 this.isLessThanInvalid = controls.some( item => item.errors && item.errors[lessThanInvalidKey]);
             }
-            this.formInvalid.emit( this.bonusesForm.invalid || this.bonusesForm.dirty);
+            this.formInvalid.emit( this.bonusesForm.invalid || this.bonusesForm.dirty );
         } );
         
         forkJoin([this.permissionService.hasPermission( Permissions.upsertBonus ),
@@ -97,7 +99,7 @@ export class AmountSettingComponent implements OnInit {
             [bonusSettingFormControlName.merchantAgentBonus]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
             [bonusSettingFormControlName.publisherAgentBonus]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
         }, {
-            validators: LessThanValidator.validate(bonusSettingFormControlName.greaterThanEqual, bonusSettingFormControlName.lessThan)
+            validators: LessThanValidator.validate( bonusSettingFormControlName.greaterThanEqual, bonusSettingFormControlName.lessThan )
         } );
     }
 
@@ -134,6 +136,7 @@ export class AmountSettingComponent implements OnInit {
                 currentControl.markAsPristine();
                 this.tempValues.push( { ...currentControl.value, bonusSettingDetailsId: 0 } );
             }
+            this.checkDuplicateSettings(this.tempValues);
             this.settingConfig.emit( this.tempValues );
             this.amountLevels.push( nextControl );
         }
@@ -144,6 +147,7 @@ export class AmountSettingComponent implements OnInit {
             this.amountLevels.removeAt( index );
             this.tempValues.splice( index, 1 );
             this.settingConfig.emit( this.tempValues );
+            this.checkDuplicateSettings(this.tempValues);
         } else {
             this.alertService.showError( 'At least 1 setting is required' );
         }
@@ -181,6 +185,7 @@ export class AmountSettingComponent implements OnInit {
             };
             this.settingConfig.emit(this.tempValues);
             formGroup.markAsPristine();
+            this.checkDuplicateSettings(this.tempValues);
         } else {
             return;
         }
@@ -191,6 +196,7 @@ export class AmountSettingComponent implements OnInit {
         this.amountLevels.controls[index].patchValue( this.tempValues[index] );
         formGroup.markAsPristine();
         this.formInvalid.emit(this.bonusesForm.invalid);
+        this.checkDuplicateSettings(this.tempValues);
     }
 
     private addAmountLevel() {
@@ -212,5 +218,39 @@ export class AmountSettingComponent implements OnInit {
         }
     }
 
+    private checkDuplicateSettings( settings: Settings[] ): void {
+        this.duplicateIndexes = [];
+        this.duplicateIndexes = settings.reduce((acc, setting, i) => {
+            settings.slice(i + 1).forEach((otherSetting, j) => {
+                if (this.areSettingsEqual(setting, otherSetting)) {
+                    if (!acc.includes(i)) { acc.push(i); }
+                    if (!acc.includes(i + j + 1)) { acc.push(i + j + 1); }
+                }
+            });
+            return acc;
+        }, []);
+        this.setDuplicateError();
+        this.formInvalid.emit( this.duplicateIndexes.length > 0 );
+    }
+
+    private areSettingsEqual( a: Settings, b: Settings ): boolean {
+        return Object.keys( a )
+            .filter( key => key !== 'bonusSettingDetailsId' )
+            .every( key => Number( a[key] ) === Number( b[key] ) );
+    }
+
+    private setDuplicateError() {
+        this.amountLevels.controls.forEach( ( control, index ) => {
+            if ( this.duplicateIndexes.includes( index ) ) {
+                control.setErrors( { duplicate: true } );
+            } else {
+                const errors = control.errors;
+                if ( errors && errors.duplicate ) {
+                    delete errors.duplicate;
+                    control.setErrors( Object.keys( errors ).length ? errors : null );
+                }
+            }
+        } );
+    }
 }
 

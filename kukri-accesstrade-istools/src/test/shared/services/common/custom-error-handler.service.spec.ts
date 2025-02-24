@@ -44,7 +44,7 @@ describe('CustomErrorHandlerService Test', () => {
       const error = new Error();
       error.stack = 'error stack :: correlationId';
       localStorage.setItem('key', 'data');
-      const expected = '[KUKRI ERROR]\nerror stack\nCorrelation ID: correlationId\nLocation: http://localhost:9876/context.html\nLocalstorage:\n\tkey: data';
+      const expected = '[KUKRI ERROR]\nerror stack\nCorrelation ID: correlationId\nLocation: http://localhost:9877/context.html\nLocalstorage:\n\tkey: data';
 
       // when
       const actual = underTest.generateErrorMessage(error);

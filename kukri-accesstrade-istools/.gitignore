@@ -34,3 +34,5 @@ package-lock.json
 .DS_Store
 Thumbs.db
 RemoteSystemsTempFiles/
+/.run/
+/.angular/

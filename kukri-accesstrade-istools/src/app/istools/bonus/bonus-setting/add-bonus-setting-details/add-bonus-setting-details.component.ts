@@ -1,6 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FormGroup } from '@angular/forms';
 import { AlertService, bonusOn, BonusService, BonusSettingDetails, Settings, UpdateBonusSettingRequest } from '../../../../shared';
 
 @Component( {
