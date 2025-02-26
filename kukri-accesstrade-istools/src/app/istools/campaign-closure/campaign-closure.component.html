@@ -108,7 +108,7 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                      <ng-container *ngIf="!isTimeOut; else noDataMessage">
                           <h4 class="mt0 text-info text-bold">{{campaignClosureSummary.totalCampaigns}}</h4>
                       </ng-container>
                       <h5 class="text-light mb0">{{"Campaigns" | translate}}</h5>
@@ -123,7 +123,7 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                      <ng-container *ngIf="!isTimeOut; else noDataMessage">
                           <h4 class="mt0 text-danger text-bold">
                               {{Number(campaignClosureSummary.totalCommission | number: summaryReportDecimalFormat) | currency: currencyCode}}
                           </h4>
@@ -140,7 +140,7 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                      <ng-container *ngIf="!isTimeOut; else noDataMessage">
                           <h4 class="mt0 text-primary text-bold">{{Number(campaignClosureSummary.atCommission | number: summaryReportDecimalFormat) | currency: currencyCode}}</h4>
                       </ng-container>
                     <h5 class="text-light mb0">{{"Approved AT Commission" | translate}}</h5>
@@ -155,7 +155,7 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                      <ng-container *ngIf="!isTimeOut; else noDataMessage">
                           <h4 class="mt0 text-primary text-bold">{{Number(campaignClosureSummary.publisherReward | number: summaryReportDecimalFormat) | currency: currencyCode}}</h4>
                       </ng-container>
                     <h5 class="text-light mb0">{{"Approved Publisher Reward" | translate}}</h5>
@@ -170,8 +170,8 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
-                          <h4 class="mt0 text-success text-bold">{{campaignClosureSummary.conversions}}</h4>
+                      <ng-container *ngIf="!isTimeOut; else noDataMessage">
+                          <h4 class="mt0 text-success text-bold">{{campaignClosureSummary.conversions || 0}}</h4>
                       </ng-container>
                     <h5 class="text-light mb0">{{"Approved Conversions" | translate}}</h5>
                   </div>
@@ -185,7 +185,7 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                      <ng-container *ngIf="campaignClosureSummary.conversions > 0; else noDataMessage">
+                      <ng-container *ngIf="!isTimeOut; else noDataMessage">
                           <h4 class="mt0 text-success text-bold">{{campaignClosureSummary.transactionItems}}</h4>
                       </ng-container>
                     <h5 class="text-light mb0">{{"Approved Transaction Items" | translate}}</h5>
@@ -284,7 +284,7 @@
               </tbody>
             </table>
           </div>
-        <at-pagination *ngIf="campaignClosures.length > 0"
+        <at-pagination *ngIf="!isCampaignClosureTableLoading && campaignClosures.length > 0"
                        [allItemsCount]="totalItems"
                        [maxSize]="10"
                        (onPageChange)="pageChanged($event)"

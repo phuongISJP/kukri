@@ -12,3 +12,4 @@ export const PARAMETER_ALREADY_EXISTS = 'Parameter already exists';
 export const VALUE_IS_REQUIRED = 'Value is required';
 export const NO_CAMPAIGNS_FOUND = 'No campaigns found at the moment.';
 export const TOTAL_SUB_ID_TABS = 4;
+export const LAZADA_URL_GENERATE_ERROR = 'Lazada url is not valid, please try another link';

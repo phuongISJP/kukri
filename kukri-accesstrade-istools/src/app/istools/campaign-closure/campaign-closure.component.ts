@@ -30,14 +30,13 @@ import {
     campaignClosureActionType,
     campaignClosureStatus,
     lastMonth,
-    MAX_RETRIES,
-    MAX_RETRIES_WITH_CAMPAIGN,
+    MAX_RETRIES, REQUEST_TIMEOUT,
     statusToChanges,
     tablePageSizes
 } from '../../shared/constants/campaign-closure';
 import { Component, OnInit } from '@angular/core';
 import { env } from '../../../environments/environment';
-import { forkJoin, Subject } from 'rxjs';
+import { forkJoin, of, Subject } from 'rxjs';
 import { ItemValuesPipe } from 'src/app/shared/pipes/common/item-values.pipe';
 import {
     CampaignClosureService
@@ -46,7 +45,14 @@ import {
     ValidatingActionComponent
 } from './validating-action/validating-action.component';
 import { MatDialog } from '@angular/material/dialog';
-import { debounceTime, distinctUntilChanged, filter, tap } from 'rxjs/operators';
+import {
+    catchError,
+    debounceTime,
+    distinctUntilChanged,
+    filter,
+    tap,
+    timeout
+} from 'rxjs/operators';
 
 @Component({
     selector: 'app-campaign-closure',
@@ -83,7 +89,7 @@ export class CampaignClosureComponent implements OnInit {
     isFailed = false;
     campaignPlaceHolder: string = campaignPlaceHolder;
     campaignClosures: CampaignClosure[] = [];
-    currencyCode: string;
+    currencyCode = '';
     campaignClosureSummary: CampaignClosureSummary = new CampaignClosureSummary();
     currentPageSize: number = tablePageSizes[0];
     currentPage = 1;
@@ -119,6 +125,7 @@ export class CampaignClosureComponent implements OnInit {
     dueTime = 1000;
     hasPermission = false;
     errorMessage = '';
+    isTimeOut = false;
 
     protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
 
@@ -296,11 +303,25 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     requestCampaignClosureSummary(): void {
-        this.campaignClosureService.requestSummary(this.conditions).subscribe(key => {
+        this.isTimeOut = false;
+        this.isCampaignClosureSummaryLoading = true;
+        this.campaignClosureService.requestSummary(this.conditions).pipe(
+            timeout(REQUEST_TIMEOUT),
+            catchError(err => {
+                if (err.name === 'TimeoutError') {
+                    this.isTimeOut = true;
+                } else {
+                    this.isFailed = true;
+                }
+                this.isCampaignClosureTableLoading = false;
+                this.isCampaignClosureSummaryLoading = false;
+                this.isLoading = false;
+                return of(null);
+            })
+        ).subscribe(key => {
+            if ( !key ) { return; }
             const cacheKey = key;
             let numberOfRetries = 0;
-            const isHasCampaignId = this.conditions.campaignIds.length > 0;
-            const maxRetries = isHasCampaignId ? MAX_RETRIES_WITH_CAMPAIGN : MAX_RETRIES;
             const retryInterval = setInterval(() => {
                 this.campaignClosureService.findSummary(cacheKey).subscribe( data => {
                         numberOfRetries++;
@@ -309,13 +330,12 @@ export class CampaignClosureComponent implements OnInit {
                         this.campaignClosureSummary = data;
                         this.currencyCode = data.currency;
                         this.isCampaignClosureSummaryLoading = false;
+                        this.isTimeOut = false;
                     } else {
-                            if (numberOfRetries > maxRetries) {
+                            if (numberOfRetries > MAX_RETRIES) {
                                 clearInterval(retryInterval);
                                 this.isCampaignClosureSummaryLoading = false;
-                                if (!isHasCampaignId) {
-                                    alert('Something went wrong, please retry');
-                                }
+                                this.isTimeOut = false;
                             }
                         }
                 },
@@ -343,7 +363,7 @@ export class CampaignClosureComponent implements OnInit {
             },
             error => {
                 this.isFailed = true;
-            });
+            } );
     }
 
     confirmPopup( confirmed: any ) {
@@ -403,7 +423,7 @@ export class CampaignClosureComponent implements OnInit {
 
     setStatusToChange() {
         this.statusToChange = this.hasApprovedAndPendingCountry()
-            ? ( this.selectedCampaignClosureStatus === campaignClosureStatus.validating ? statusToChanges.finish : statusToChanges.close )
+            ? (this.selectedCampaignClosureStatus === campaignClosureStatus.validating ? statusToChanges.finish : statusToChanges.close)
             : statusToChanges.close;
     }
 
@@ -461,7 +481,7 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     processError( error: any ): void {
-        if ( !( error instanceof Response ) || error.status != ResponseStatusCodes.notFound ) {
+        if ( !(error instanceof Response) || error.status != ResponseStatusCodes.notFound ) {
             this.isFailed = true;
         }
         this.isLoading = false;
@@ -545,24 +565,24 @@ export class CampaignClosureComponent implements OnInit {
         const dialogRef = this.dialog.open( ValidatingActionComponent );
         dialogRef.componentInstance.campaignClosure = campaignClosure;
         dialogRef.componentInstance.dateRangePicker = this.dateRangePicker;
-        dialogRef.afterClosed().subscribe(result => {
-            if (result && result.event == 'Create') {
-                this.searchBy(result.campaignId);
+        dialogRef.afterClosed().subscribe( result => {
+            if ( result && result.event == 'Create' ) {
+                this.searchBy( result.campaignId );
             }
-        });
+        } );
     }
 
     isSameOrAfter( closedFrom: string ): boolean {
-        const today = this.momentService.getMomentDate(this.momentService.getDateToday());
-        const from = this.momentService.getMomentDate( closedFrom.split(' ')[0] );
-        return from.isSameOrAfter(today);
+        const today = this.momentService.getMomentDate( this.momentService.getDateToday() );
+        const from = this.momentService.getMomentDate( closedFrom.split( ' ' )[0] );
+        return from.isSameOrAfter( today );
     }
 
     setTablePageSize( size: number ): void {
         this.currentPageSize = size;
         this.currentPage = 1;
-        if (this.isSearched) {
-            this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
+        if ( this.isSearched ) {
+            this.loadCampaignClosureDetail( this.currentPageSize, this.currentPage );
         }
         this.isAllChecked = false;
     }
@@ -570,7 +590,7 @@ export class CampaignClosureComponent implements OnInit {
     prepareCampaignClosureConditions() {
         this.conditions.selectedCampaignClosureStatus = this.selectedCampaignClosureStatus;
         this.conditions.countryCode = this.selectedCountryCode;
-        this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
         this.conditions.campaignIds = this.selectedCampaignIds;
         this.conditions.fromMonth = this.selectedFromMonth ? this.selectedFromMonth : this.conditions.fromMonth;
         this.conditions.toMonth = this.selectedToMonth ? this.selectedToMonth : this.conditions.toMonth;

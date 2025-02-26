@@ -13,13 +13,14 @@ import {
     PermissionService,
     StaffAccountService
 } from '../../../app';
-import { inject, TestBed } from '@angular/core/testing';
+import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import {
     CampaignClosureService
 } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
 import {
     campaignClosureStatus,
+    REQUEST_TIMEOUT,
     statusToChanges
 } from 'src/app/shared/constants/campaign-closure';
 import {
@@ -27,6 +28,7 @@ import {
 } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 import { MatDialog } from '@angular/material/dialog';
 import * as moment from 'moment';
+import { env } from '../../../environments/environment';
 
 class MockMomentService {
     getMonthToday(): string {
@@ -71,13 +73,13 @@ class MockCampaignClosureService {
     getPagingCampaignClosures(pagePath: string): Observable<any> {
         return null;
     }
-    getDefaultCampaignClosures(conditions: CampaignClosureConditions): Observable<any>{
+    getDefaultCampaignClosures(conditions: CampaignClosureConditions): Observable<any> {
         return null;
     }
-    findSummary(key: string): Observable<any>{
+    findSummary(key: string): Observable<any> {
         return null;
     }
-    requestSummary(conditions: CampaignClosureConditions): Observable<any>{
+    requestSummary(conditions: CampaignClosureConditions): Observable<any> {
         return null;
     }
     updateCampaignClosureStatus(campaignClosureIds: number[]): Observable<number> {
@@ -86,13 +88,13 @@ class MockCampaignClosureService {
     getPendingForMerchantPaymentConfigurations(): Observable<any> {
         return null;
     }
-    asyncExport(conditions: CampaignClosureConditions): Observable<any>{
+    asyncExport(conditions: CampaignClosureConditions): Observable<any> {
         return null;
     }
 }
 
 class MockItemValuesPipe {
-    transform(items: Item[], separator: string): string{
+    transform(items: Item[], separator: string): string {
         return null;
     }
 }
@@ -143,7 +145,8 @@ describe( 'CampaignClosureComponent Test', () => {
         } );
     } );
 
-    beforeEach( inject( [CountryService, MomentService, DateRangePickerService, CampaignService, CampaignClosureService, ItemValuesPipe, StaffAccountService, LocalizationService, PermissionService],
+    beforeEach( inject( [CountryService, MomentService, DateRangePickerService, CampaignService,
+            CampaignClosureService, ItemValuesPipe, StaffAccountService, LocalizationService, PermissionService],
         ( countryService: CountryService,
           momentService: MomentService,
           dateRangePickerService: DateRangePickerService,
@@ -154,7 +157,8 @@ describe( 'CampaignClosureComponent Test', () => {
           localizationService: LocalizationService,
           permissionService: PermissionService,
           dialog: MatDialog ) => {
-            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService, campaignClosureService, itemValuesPipe, staffAccountService, localizationService, permissionService, dialog );
+            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService,
+                campaignClosureService, itemValuesPipe, staffAccountService, localizationService, permissionService, dialog );
         } ) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN called', () => {
@@ -335,25 +339,49 @@ describe( 'CampaignClosureComponent Test', () => {
         expect(underTest.initCheckList ).toHaveBeenCalled();
     } );
 
-    it( 'Method requestCampaignClosureSummary SHOULD set data correctly WHEN called', () => {
+    it('Method requestCampaignClosureSummary SHOULD set data correctly WHEN called', fakeAsync(() => {
         // given
         const fromDate = '2021-11';
         const toDate = '2021-11';
         const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
         underTest.conditions = conditions;
+
         const cacheKey = 'cacheKey';
         const summaryData: CampaignClosureSummary = new CampaignClosureSummary();
-        spyOn( mockCampaignClosureService, 'requestSummary' ).withArgs(underTest.conditions).and.returnValue( of( cacheKey ) );
-        spyOn( mockCampaignClosureService, 'findSummary' ).withArgs(cacheKey).and.returnValue( of( summaryData ) );
+        summaryData.loadedTime = '2021-11';
+        summaryData.currency = 'USD';
+
+        spyOn(mockCampaignClosureService, 'requestSummary').withArgs(underTest.conditions).and.returnValue(of(cacheKey));
+        spyOn(mockCampaignClosureService, 'findSummary').withArgs(cacheKey).and.returnValue(of(summaryData));
 
         // when
         underTest.requestCampaignClosureSummary();
+        tick(env.findCampaignClosureSummaryInterval);
 
         // then
-        expect(underTest.campaignClosureSummary).toEqual(summaryData);
         expect(underTest.isCampaignClosureSummaryLoading).toBeFalsy();
-    } );
+        expect(underTest.isTimeOut).toBeFalsy();
+        expect(underTest.campaignClosureSummary).toEqual(summaryData);
+        expect(underTest.currencyCode).toEqual('USD');
+    }));
+
+    it('Method requestCampaignClosureSummary SHOULD handle timeout correctly', fakeAsync(() => {
+        // given
+        const fromDate = '2021-11';
+        const toDate = '2021-11';
+        underTest.conditions = new CampaignClosureConditions( fromDate, toDate );
+
+        spyOn(mockCampaignClosureService, 'requestSummary').and.returnValue(throwError({ name: 'TimeoutError' }));
+
+        // when
+        underTest.requestCampaignClosureSummary();
+        tick(REQUEST_TIMEOUT);
+
+        // then
+        expect(underTest.isTimeOut).toBeTruthy();
+        expect(underTest.isCampaignClosureSummaryLoading).toBeFalsy();
+    }));
 
     it( 'Method confirmPopup SHOULD call processUpdateStatus WHEN confirmed is true', () => {
         // given

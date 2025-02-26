@@ -18,6 +18,7 @@
 <div *ngIf="hasMultipleCampaignGroup" class="d-flex flex-column gap16">
     <ng-container *ngFor="let campaignsGroup of recommendedCampaigns">
         <app-campaigns-group-block [campaignsGroup]="campaignsGroup"
+                                   [currencyCode]="publisherCurrency"
                                    [selectedCampaigns]="selectedCampaigns"
                                    [countSelectedCampaign]="countSelectedCampaign"
                                    [selectedTabName]="selectedTabName"
@@ -60,7 +61,7 @@
                                 <img src="{{campaign.imageUrl || noImagePath}}">
                             </a>
                         </div>
-                        <div class="hidden-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy])"><a href="javascript:;" [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
+                        <div class="hidden-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy])"><a href="javascript:;" [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}" alt=""> </a></div>
                         <div class="visible-tags w100 d-flex">
                             <a href="javascript:;"
                                [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]"
@@ -116,10 +117,10 @@
                     <div class="row">
                         <div *ngIf="selectedTabName != 'Paused' && selectedTabName != 'Terminated'">
                             <div class="col-xs-12 visible-xs text-left field-name">{{"Reward" | translate}}:</div>
-                            <div class="col-xs-12 visible-xs text-left reward-value ellipsis">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
+                            <div class="col-xs-12 visible-xs text-left reward-value ellipsis">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : publisherCurrency }}</div>
                             <div class="hidden-xs reward-info">
                                 <div class="text-left field-name">{{"Reward" | translate}}:</div>
-                                <div class="text-right reward-value ellipsis">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
+                                <div class="text-right reward-value ellipsis">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : publisherCurrency }}</div>
                             </div>
                         </div>
                     </div>

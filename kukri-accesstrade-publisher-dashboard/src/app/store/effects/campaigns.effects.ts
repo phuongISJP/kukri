@@ -91,12 +91,12 @@ export class CampaignsEffects {
             mergeMap( ( payload ) =>
                 forkJoin( [
                     this.campaignServices.listFeaturedCampaigns( payload ),
+                    this.campaignServices.listTopCampaigns( payload ),
                     this.campaignServices.listFastestGrowingCampaigns( payload ),
-                    this.campaignServices.listTopCampaigns( payload )
                 ] ).pipe(
-                    map( ( [featuredCampaigns, fastestCampaigns, topCampaigns] ) =>
+                    map( ( [featuredCampaigns, topCampaigns, fastestCampaigns] ) =>
                         loadRecommendedCampaignsSuccess( {
-                            data: new RecommendedCampaigns( featuredCampaigns, fastestCampaigns, topCampaigns )
+                            data: new RecommendedCampaigns( featuredCampaigns, topCampaigns, fastestCampaigns )
                         } )
                     ),
                     catchError( error => of( loadRecommendedCampaignsFailure( { error } ) ) )
