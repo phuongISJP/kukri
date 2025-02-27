@@ -14,7 +14,8 @@ import {
   HttpCancelService,
   LocalizationService,
   LocalStorageService,
-  ScrollService
+  ScrollService,
+  SharedFunctions
 } from './shared';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
@@ -66,7 +67,8 @@ import { NgxLoadingModule } from 'ngx-loading';
     LocalizationService,
     LocalStorageService,
     HttpCancelService,
-    AlertsService
+    AlertsService,
+    SharedFunctions
   ],
   bootstrap: [AppComponent],
 })

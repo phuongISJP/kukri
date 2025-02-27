@@ -294,7 +294,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.registerConfirmPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowRegisterConfirmPopup ).toBeTruthy();
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'registerConfirmMessage', message );
-        expect( underTest.registerConfirmPopupConfiguration.message ).toBe( localizedString );
+        expect( underTest.registerConfirmPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
     });
 
     it( 'Method setEmailCheckPopupConfiguration SHOULD set correct emailCheckPopupConfiguration WHEN called', () => {
@@ -314,7 +314,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.emailCheckPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowEmailCheckPopup ).toBeTruthy();
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateEmailMessage', message );
-        expect( underTest.emailCheckPopupConfiguration.message ).toBe( localizedString );
+        expect( underTest.emailCheckPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
     });
 
     it( 'Method setRegisterSuccessPopupConfiguration SHOULD set correct updateSuccessPopupConfiguration WHEN called', () => {
@@ -353,6 +353,6 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.registerFailPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowRegisterFailPopup ).toBeTruthy();
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateFailMessage', message );
-        expect( underTest.registerFailPopupConfiguration.message ).toBe( localizedString );
+        expect( underTest.registerFailPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
     });
 });

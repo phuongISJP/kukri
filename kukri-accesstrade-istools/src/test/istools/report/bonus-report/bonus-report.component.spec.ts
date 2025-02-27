@@ -522,7 +522,7 @@ describe( 'BonusReportComponent Test', () => {
         // then
         expect( underTest.setConditionsForBonusType ).toHaveBeenCalledWith( conditions );
         expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( underTest.fixedBonusConditions, zoneId );
-        expect( mockSharedFunctions.processError ).toHaveBeenCalledWith( response, 3, ['response-fail'] );
+        expect( mockSharedFunctions.processError ).toHaveBeenCalledWith( response );
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
@@ -579,7 +579,7 @@ describe( 'BonusReportComponent Test', () => {
         // then
         expect( underTest.setConditionsForBonusType ).toHaveBeenCalledWith( conditions );
         expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( underTest.conversionBonusConditions, zoneId );
-        expect( mockSharedFunctions.processError ).toHaveBeenCalledWith( response, 3, ['response-fail'] );
+        expect( mockSharedFunctions.processError ).toHaveBeenCalledWith( response );
         expect( underTest.isLoading ).toBeFalsy();
     } );
 

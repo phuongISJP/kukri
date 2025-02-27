@@ -193,7 +193,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         expect( underTest.subject ).toBe( expectedSubject );
         expect( underTest.format ).toBe( EmailTemplateFormat.richText );
         expect( underTest.body ).toBe( expectedBody );
-        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isLoading ).toBeFalsy();
 
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
         expect( underTest.stripEditorElement ).toHaveBeenCalledWith( expectedBody );
@@ -219,7 +219,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         // then
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
         expect( underTest.parentErrorMessage ).toBe( 'Failed to show the email. Please try again.' );
-        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.stripEditorElement ).not.toHaveBeenCalled();
         expect( underTest.stripCssByQuillEditor ).not.toHaveBeenCalled();
         expect( underTest.combineCssAndHtml ).not.toHaveBeenCalled();

@@ -350,7 +350,7 @@ describe('BaseUpdateComponent Test', () => {
         expect(underTest.failPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
         expect(underTest.isShowFailPopup).toBeTruthy();
         expect(mockLocalizationService.localizeWithParameters).toHaveBeenCalledWith('localizationUpdateFailMessage', message);
-        expect(underTest.failPopupConfiguration.message).toBe(localizedString);
+        expect(underTest.failPopupConfiguration.messageWithInnerHtml).toBe(localizedString);
     });
 
     it('Method setConfirmPopupConfiguration SHOULD set correct confirmPopupConfiguration WHEN called', () => {
@@ -367,7 +367,7 @@ describe('BaseUpdateComponent Test', () => {
         expect(underTest.confirmPopupConfiguration.actionConfirmationButtonClass).toBe(conversionPopupActionsButtonClass.xsW30);
         expect(underTest.confirmPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
         expect(underTest.isShowConfirmPopup).toBeTruthy();
-        expect(underTest.confirmPopupConfiguration.message).toBe(localizedString);
+        expect(underTest.confirmPopupConfiguration.messageWithInnerHtml).toBe(localizedString);
     });
 
     it('Method setEmailCheckPopupConfigurationBase SHOULD set correct emailCheckPopupConfiguration WHEN called', () => {
@@ -389,7 +389,7 @@ describe('BaseUpdateComponent Test', () => {
         expect(underTest.emailCheckPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
         expect(underTest.isShowEmailCheckPopup).toBeTruthy();
         expect(mockLocalizationService.localizeWithParameters).toHaveBeenCalledWith('updateEmailMessage', message);
-        expect(underTest.emailCheckPopupConfiguration.message).toBe(localizedString);
+        expect(underTest.emailCheckPopupConfiguration.messageWithInnerHtml).toBe(localizedString);
     });
 
     it('Method setSuccessPopupConfiguration SHOULD set correct successPopupConfiguration WHEN called', () => {
@@ -404,7 +404,7 @@ describe('BaseUpdateComponent Test', () => {
         expect(underTest.successPopupConfiguration.actionConfirmationButtonName).toBe(defaultPopupActionsButtonName.confirmation);
         expect(underTest.successPopupConfiguration.actionConfirmationButtonClass).toBe(conversionPopupActionsButtonClass.xsW30);
         expect(underTest.successPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
-        expect(underTest.successPopupConfiguration.message).toBe(updateSuccessMessage);
+        expect(underTest.successPopupConfiguration.messageWithInnerHtml).toBe(updateSuccessMessage);
         expect(underTest.isShowSuccessPopup).toBeTruthy();
     });
 

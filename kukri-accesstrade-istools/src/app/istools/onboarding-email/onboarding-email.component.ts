@@ -102,7 +102,13 @@ export class OnboardingEmailComponent implements OnInit {
     }
 
     setTypes() {
-        this.types = Object.keys( this.emailType ).filter( data => data.indexOf(this.userType.toUpperCase()) >= 0).slice();
+        if (typeof this.userType === 'string' && this.userType.trim() !== '') {
+            this.types = Object.keys(this.emailType)
+                .filter(data => data.indexOf(this.userType.toUpperCase()) >= 0)
+                .slice();
+        } else {
+            this.types = [];
+        }
     }
 
     selectCountryTab( countryCode: string ) {

@@ -118,7 +118,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         protected permissionService: PermissionService,
         protected dialog: MatDialog,
         protected formBuilder: UntypedFormBuilder,
-        public fn: SharedFunctions
+        protected fn: SharedFunctions
     ) {
         super(dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
@@ -226,7 +226,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
             },
             error => {
                 this.isLoading = false;
-                this.fn.processError(error, 3, ['response-fail']);
+                this.fn.processError(error);
             });
     }
 
@@ -239,7 +239,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
             },
             error => {
                 this.isLoading = false;
-                this.fn.processError(error, 3, ['response-fail']);
+                this.fn.processError(error);
             });
     }
 

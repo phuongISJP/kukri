@@ -2,7 +2,7 @@
  * Created by n_ngo on 2017/06/09.
  */
 import {Component, EventEmitter, Input, Output} from '@angular/core';
-import { PopupConfiguration } from "../../models/popup/popup-configuration.model";
+import { PopupConfiguration } from "../../models";
 
 @Component({
     selector: "at-popup",

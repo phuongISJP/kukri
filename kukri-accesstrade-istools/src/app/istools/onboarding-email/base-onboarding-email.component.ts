@@ -22,7 +22,7 @@ export class BaseOnboardingEmailComponent {
     parentErrorAlertSwitch: boolean = false;
     isDetailsPage: boolean = false;
     selectedCountryCode: string;
-    selectedOnboardingType: number;
+    selectedOnboardingType: number = 0;
     isDeliveryEnabled: boolean;
     isPermittedToEdit: boolean = false;
     format: string;
