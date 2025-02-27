@@ -41,7 +41,7 @@ export class BonusDetailsComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.settingDetails = this.data.settings;
+        this.settingDetails = this.sortingSettings(this.data.settings);
         forkJoin([this.permissionService.hasPermission( Permissions.upsertBonus ),
                   this.permissionService.hasPermission( Permissions.deleteBonus )
               ]).subscribe(([hasUpsertBonusPermission, hasDeleteBonusPermission]) =>{
@@ -100,7 +100,7 @@ export class BonusDetailsComponent implements OnInit {
         return payload;
     }
 
-    changeStatus(){
+    changeStatus() {
         this.bonusService.updateBonusSettingStatus(this.data.bonusSettingId, !this.data.status).subscribe( {
             next: () => {
                 this.isLoading = false;
@@ -112,5 +112,9 @@ export class BonusDetailsComponent implements OnInit {
                 this.alertService.showError( err.error.errorMessage );
             }
         } );
+    }
+
+    private sortingSettings( settings: Settings[] ): Settings[] {
+        return settings.sort( ( a, b ) => a.greaterThanEqual - b.greaterThanEqual );
     }
 }

@@ -30,12 +30,13 @@
                                class="fa fa-trash cursor-pointer delete-icon"
                                (click)="removeControl(i)"></i>
                         </ng-container>
-                        <button mat-stroked-button color="primary" type="submit" [disabled]="control.invalid || duplicateIndexes.length > 0"
+                        <button mat-stroked-button color="primary" type="submit" [disabled]="control.invalid || duplicateIndexes.length > 0 || overlapIndexes.length > 0"
                                 *ngIf="(i >= amountLevels.controls.length - 1) && i < maxItems "><i
                                 class="ion ion-plus"></i>
                         </button>
                     </td>
                 </tr>
+                <tr *ngIf="control.hasError('overlaps')"><td  colspan="5"><mat-error >Setting overlaps with other</mat-error></td></tr>
                 <tr *ngIf="control.hasError('duplicate')"><td  colspan="5"><mat-error >Setting existed</mat-error></td></tr>
             </ng-container>
             </tbody>

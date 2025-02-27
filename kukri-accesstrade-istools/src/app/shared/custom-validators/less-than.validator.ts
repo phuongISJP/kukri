@@ -13,8 +13,10 @@ export class LessThanValidator {
                 if ( lessThanValue && lessThanValue < greaterThanEqualValue ) {
                     lessThanControl.setErrors( { [lessThanInvalidKey]: true } );
                 } else {
+                    const errors = lessThanControl.errors;
                     if ( lessThanControl.errors && lessThanControl.errors[lessThanInvalidKey] ) {
                         delete lessThanControl.errors[lessThanInvalidKey];
+                        lessThanControl.setErrors( Object.keys( errors ).length > 0 ? errors : null );
                     }
                 }
             }

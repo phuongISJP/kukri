@@ -29,7 +29,7 @@ export class AddBonusSettingDetailsComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.settings = this.data.settings;
+        this.settings = this.sortingSettings(this.data.settings);
     }
 
     closePopup() {
@@ -71,5 +71,9 @@ export class AddBonusSettingDetailsComponent implements OnInit {
 
     settingFormInvalid( $event: boolean ) {
         this.settingInvalid = $event;
+    }
+
+    private sortingSettings( settings: Settings[] ): Settings[] {
+        return settings.sort( ( a, b ) => a.greaterThanEqual - b.greaterThanEqual );
     }
 }

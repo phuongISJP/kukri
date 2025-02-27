@@ -29,6 +29,7 @@
         <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{data.calculationType | titlecase}}</div>
     </div>
     <at-amount-setting
+            [editMode]="true"
             [bonusSettingDetails]="data"
             (settingConfig)="getSettingConfig($event)"
             (formInvalid)="settingFormInvalid($event)">

@@ -38,6 +38,7 @@ export class AmountSettingComponent implements OnInit {
     @Input() maxItems = 5;
     @Input() bonusSettingId: number;
     @Input() bonusSettingDetails: BonusSettingDetails;
+    @Input() editMode = false;
     @Output() settingConfig = new EventEmitter<Settings[]>();
     @Output() scrollToBottom = new EventEmitter<any>();
     @Output() formInvalid = new EventEmitter<boolean>();
@@ -67,9 +68,11 @@ export class AmountSettingComponent implements OnInit {
     AMOUNT_LEVELS: string = bonusSettingFormControlName.amountLevels;
 
     duplicateIndexes: number[] = [];
+    overlapIndexes: number[] = [];
 
     ngOnInit() {
         if ( this.bonusSettingDetails ) {
+            this.bonusSettingDetails.settings = this.convertAllValuesToNumber( this.bonusSettingDetails.settings );
             this.addAmountLevel();
         }
         this.bonusesForm.valueChanges.subscribe( ( value ) => {
@@ -81,10 +84,10 @@ export class AmountSettingComponent implements OnInit {
             }
             this.formInvalid.emit( this.bonusesForm.invalid || this.bonusesForm.dirty );
         } );
-        
+
         forkJoin([this.permissionService.hasPermission( Permissions.upsertBonus ),
                   this.permissionService.hasPermission( Permissions.deleteBonus )
-              ]).subscribe(([hasUpsertBonusPermission, hasDeleteBonusPermission]) =>{
+              ]).subscribe(([hasUpsertBonusPermission, hasDeleteBonusPermission]) => {
                   this.hasUpsertBonusPermission = hasUpsertBonusPermission;
                   this.hasDeleteBonusPermission = hasDeleteBonusPermission;
               });
@@ -133,21 +136,32 @@ export class AmountSettingComponent implements OnInit {
             }
             const nextControl = this.initControl();
             if ( this.amountLevels.length > 0 ) {
+                if ( !this.editMode ) {
+                    const latestControl = this.amountLevels.at(this.amountLevels.length - 1);
+                    nextControl.patchValue( {
+                        greaterThanEqual: Number( latestControl.value.lessThan > 0 ) ?
+                            latestControl.value.lessThan + 1 : 0
+                    } );
+                }
                 currentControl.markAsPristine();
                 this.tempValues.push( { ...currentControl.value, bonusSettingDetailsId: 0 } );
             }
-            this.checkDuplicateSettings(this.tempValues);
-            this.settingConfig.emit( this.tempValues );
+            this.settingConfig.emit( this.convertAllValuesToNumber(this.tempValues) );
             this.amountLevels.push( nextControl );
+            this.sortingControls();
+            if (this.checkDuplicateSettings(this.tempValues)) { return; }
+            if (this.checkOverlapSettings(this.tempValues)) { return; }
         }
     }
 
     removeControl( index: number ) {
         if ( this.amountLevels.length > 2 ) {
             this.amountLevels.removeAt( index );
+            this.sortingControls();
             this.tempValues.splice( index, 1 );
-            this.settingConfig.emit( this.tempValues );
-            this.checkDuplicateSettings(this.tempValues);
+            this.settingConfig.emit( this.convertAllValuesToNumber(this.tempValues) );
+            if (this.checkDuplicateSettings(this.tempValues)) { return; }
+            if (this.checkOverlapSettings(this.tempValues)) { return; }
         } else {
             this.alertService.showError( 'At least 1 setting is required' );
         }
@@ -183,9 +197,11 @@ export class AmountSettingComponent implements OnInit {
                 ...currentValue,
                 bonusSettingDetailsId: currentBonusSettingDetailsId,
             };
-            this.settingConfig.emit(this.tempValues);
             formGroup.markAsPristine();
-            this.checkDuplicateSettings(this.tempValues);
+            this.settingConfig.emit(this.convertAllValuesToNumber(this.tempValues));
+            this.sortingControls();
+            if (this.checkDuplicateSettings(this.tempValues)) { return; }
+            if (this.checkOverlapSettings(this.tempValues)) { return; }
         } else {
             return;
         }
@@ -196,7 +212,8 @@ export class AmountSettingComponent implements OnInit {
         this.amountLevels.controls[index].patchValue( this.tempValues[index] );
         formGroup.markAsPristine();
         this.formInvalid.emit(this.bonusesForm.invalid);
-        this.checkDuplicateSettings(this.tempValues);
+        if (this.checkDuplicateSettings(this.tempValues)) { return; }
+        if (this.checkOverlapSettings(this.tempValues)) { return; }
     }
 
     private addAmountLevel() {
@@ -214,13 +231,14 @@ export class AmountSettingComponent implements OnInit {
             } );
             this.addControl();
             this.tempValues = this.bonusSettingDetails.settings;
-            this.settingConfig.emit( this.tempValues );
+            this.settingConfig.emit( this.convertAllValuesToNumber(this.tempValues) );
         }
     }
 
-    private checkDuplicateSettings( settings: Settings[] ): void {
+    private checkDuplicateSettings( settings: Settings[] ): boolean {
+        if ( settings.length === 1 ) { return; }
         this.duplicateIndexes = [];
-        this.duplicateIndexes = settings.reduce((acc, setting, i) => {
+        this.duplicateIndexes = this.sortingSettings(settings).reduce((acc, setting, i) => {
             settings.slice(i + 1).forEach((otherSetting, j) => {
                 if (this.areSettingsEqual(setting, otherSetting)) {
                     if (!acc.includes(i)) { acc.push(i); }
@@ -231,12 +249,57 @@ export class AmountSettingComponent implements OnInit {
         }, []);
         this.setDuplicateError();
         this.formInvalid.emit( this.duplicateIndexes.length > 0 );
+        return this.duplicateIndexes.length > 0;
+    }
+
+    private checkOverlapSettings( settings: Settings[] ): boolean {
+        if (settings.length <= 1) { return; }
+        this.overlapIndexes = [];
+        this.overlapIndexes = this.sortingSettings(settings).reduce((acc, setting, i) => {
+            settings.slice(i + 1).forEach((otherSetting, j) => {
+                if (this.haveOverlaps(setting, otherSetting)) {
+                    if (!acc.includes(i)) { acc.push(i); }
+                    if (!acc.includes(i + j + 1)) { acc.push(i + j + 1); }
+                }
+            });
+            return acc;
+        }, []);
+        this.setOverlapError();
+        this.formInvalid.emit(this.overlapIndexes.length > 0);
+        return this.overlapIndexes.length > 0;
+    }
+
+    private sortingSettings( settings: Settings[] ): Settings[] {
+        return settings.sort( ( a, b ) => a.greaterThanEqual - b.greaterThanEqual );
+    }
+
+    private sortingControls( ) {
+        if (this.amountLevels.length < 2) { return; }
+        const latestControl = this.amountLevels.at(this.amountLevels.length - 1);
+        this.amountLevels.removeAt(this.amountLevels.length - 1);
+        this.amountLevels.controls.sort( ( a, b ) => {
+            const valueA = a.value.greaterThanEqual;
+            const valueB = b.value.greaterThanEqual;
+            return valueA - valueB;
+        } );
+        if ( !this.editMode ) {
+            const latest = this.amountLevels.at(this.amountLevels.length - 1);
+            latestControl.patchValue( {
+                greaterThanEqual: Number( latest.value.lessThan) + 1
+            } );
+        }
+        return this.amountLevels.push(latestControl);
     }
 
     private areSettingsEqual( a: Settings, b: Settings ): boolean {
         return Object.keys( a )
             .filter( key => key !== 'bonusSettingDetailsId' )
             .every( key => Number( a[key] ) === Number( b[key] ) );
+    }
+
+    private haveOverlaps( prev: Settings, current: Settings, ): boolean {
+        return prev.lessThan !== null && current.lessThan !== null &&
+            Number( prev.lessThan ) >= Number( current.greaterThanEqual );
     }
 
     private setDuplicateError() {
@@ -250,6 +313,31 @@ export class AmountSettingComponent implements OnInit {
                     control.setErrors( Object.keys( errors ).length ? errors : null );
                 }
             }
+        } );
+    }
+
+    private setOverlapError() {
+        this.amountLevels.controls.forEach( ( control, index ) => {
+            if ( this.overlapIndexes.includes( index ) ) {
+                control.setErrors( { overlaps: true } );
+            } else {
+                const errors = control.errors;
+                if ( errors && errors.overlaps ) {
+                    delete errors.overlaps;
+                    control.setErrors( Object.keys( errors ).length ? errors : null );
+                }
+            }
+        } );
+    }
+
+    private convertAllValuesToNumber( settings: Settings[] ): Settings[] {
+        return this.sortingSettings(settings).map( setting => {
+            for ( const key in setting ) {
+                if ( setting.hasOwnProperty( key ) ) {
+                    setting[key] = Number( setting[key] );
+                }
+            }
+            return setting;
         } );
     }
 }
