@@ -223,10 +223,11 @@ export class ApiService {
 
     putDataDragDrop(path: string, formData: FormData): Observable<any> {
         const correlationId = this.getCorrelationId();
-        let options = {
+        const options = {
             reportProgress: true,
-            observe: 'events'
-        }
+            observe: 'events',
+            correlationId
+        };
         return this.jwtService.generateOptionsDragDrop(options).pipe(
             mergeMap(requestOptions => {
                 return this.http.put(this.getBaseApiUrl() + path,

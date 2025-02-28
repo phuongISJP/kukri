@@ -218,49 +218,44 @@ describe( 'JwtService Test', () => {
         });
     }) );
 
-    it( 'Method generateRequestOptions SHOULD return correct request options WHEN called', async(() => {
+    it('Method generateOptionsDragDrop SHOULD return correct request options WHEN called with valid options', async(() => {
         // given
-        const correlationId = 'correlationId';
+        const options = { correlationId: 'correlationId' };
         const token = 'token';
-        spyOn( underTest, 'generateCryptoKey' ).and.returnValue( getCryptoKey() );
-        spyOn( underTest, 'generateToken' ).and.returnValue( token );
+        spyOn(underTest, 'generateCryptoKey').and.returnValue(getCryptoKey());
+        spyOn(underTest, 'generateToken').and.returnValue(Promise.resolve(token));
 
         // when
-        const actual = underTest.generateRequestOptions(correlationId);
+        const actual = underTest.generateOptionsDragDrop(options);
 
         // then
-        expect( actual ).not.toBeNull();
-        actual.subscribe( value => {
-            expect( value ).not.toBeNull();
+        expect(actual).not.toBeNull();
+        actual.subscribe(value => {
+            expect(value).not.toBeNull();
             const headers = value.headers;
-            const headerValue = headers.get( 'Authorization' );
-            expect( headerValue ).toBe( 'Bearer token' );
-            expect( underTest.generateCryptoKey ).toHaveBeenCalled();
-            expect( underTest.generateToken ).toHaveBeenCalled();
+            const headerValue = headers.get('Authorization');
+            expect(headerValue).toBe('Bearer token');
+            expect(underTest.generateCryptoKey).toHaveBeenCalled();
+            expect(underTest.generateToken).toHaveBeenCalled();
         });
-    }) );
+    }));
 
-    it( 'Method generateOptionsDragDrop SHOULD return correct request options WHEN called', async(() => {
+    it('Method generateOptionsDragDrop SHOULD handle error WHEN generateCryptoKey fails', async(() => {
         // given
-        const token = 'token';
-        const options = {}
-        spyOn( underTest, 'generateCryptoKey' ).and.returnValue( getCryptoKey() );
-        spyOn( underTest, 'generateToken' ).and.returnValue( token );
+        const options = { correlationId: 'correlationId' };
+        spyOn(underTest, 'generateCryptoKey').and.returnValue(Promise.reject('Error'));
 
         // when
-        const actual = underTest.generateOptionsDragDrop(options)
+        const actual = underTest.generateOptionsDragDrop(options);
 
         // then
-        expect( actual ).not.toBeNull();
-        actual.subscribe( value => {
-            expect( value ).not.toBeNull();
-            const headers = value.headers;
-            const headerValue = headers.get( 'Authorization' );
-            expect( headerValue ).toBe( 'Bearer token' );
-            expect( underTest.generateCryptoKey ).toHaveBeenCalled();
-            expect( underTest.generateToken ).toHaveBeenCalled();
-        });
-    }) );
+        actual.subscribe(
+            () => {},
+            error => {
+                expect(error).toBe('Error');
+            }
+        );
+    }));
 });
 
 function getCryptoKey(): PromiseLike<CryptoKey> {

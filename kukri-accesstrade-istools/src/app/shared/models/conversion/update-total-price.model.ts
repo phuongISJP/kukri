@@ -1,3 +1,3 @@
 export class UpdateTotalPriceConditions {
-    public uploadedFile : File
+    public uploadedFile: File;
 }

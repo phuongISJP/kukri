@@ -2,9 +2,9 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import {MatIconModule, MatProgressBarModule} from '@angular/material';
 import { UpdateTotalPriceComponent } from './update-total-price.component';
-import { DragDropFileUploadDirective } from '../../../shared';
 import { FormsModule } from '@angular/forms';
-import {AlertModule} from "../../../shared/modules/alert.module";
+import {AlertModule} from '../../../shared/modules/alert.module';
+import { DragDropFileUploadDirectiveModule } from '../../../shared/modules/drag-drop-directive.module';
 
 
 @NgModule({
@@ -14,8 +14,9 @@ import {AlertModule} from "../../../shared/modules/alert.module";
     FormsModule,
     MatIconModule,
     AlertModule,
+    DragDropFileUploadDirectiveModule
   ],
   providers: [],
-  declarations: [UpdateTotalPriceComponent, DragDropFileUploadDirective],
+  declarations: [UpdateTotalPriceComponent],
 })
 export class UpdateTotalPriceModule { }

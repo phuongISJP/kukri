@@ -9,3 +9,5 @@ export * from './campaign-closure/campaign-closure.component';
 export * from './campaign-budget';
 export * from './featured-campaign';
 export * from './bonus';
+export * from './add-clicks-for-campaign/add-clicks-for-campaign.component';
+export * from './add-clicks-for-campaign/add-clicks-for-campaign.module';

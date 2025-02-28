@@ -15,6 +15,7 @@ import { CampaignBudgetRoutes } from './campaign-budget';
 import { FeaturedCampaignRoutes } from './featured-campaign';
 import { BonusRouters } from './bonus/bonus.routes';
 import { PartnerSiteRoutes } from './partner-site/partner-site.routes';
+import { AddClicksForCampaignRoutes } from './add-clicks-for-campaign/add-clicks-for-campaign.routes';
 
 export const IsToolsRoute: Routes = [
     {
@@ -35,6 +36,7 @@ export const IsToolsRoute: Routes = [
             ...FeaturedCampaignRoutes,
             ...BonusRouters,
             ...PartnerSiteRoutes,
+            ...AddClicksForCampaignRoutes
         ]
     }
 ];

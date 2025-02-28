@@ -8,7 +8,9 @@ import {
     MonthlyClosureService,
     MomentService,
     PermissionService,
-    StaffAccountService, DateRangePickerService
+    StaffAccountService,
+    DateRangePickerService,
+    SharedFunctions
 } from '../../../../app';
 import { UpdateTotalPriceComponent } from '../../../../app/istools/conversion/update-total-price/update-total-price.component';
 import { ToastrService } from 'ngx-toastr';
@@ -61,6 +63,9 @@ class MockHttpCancelService {
 class MockDateRangePickerService {
 }
 
+class MockSharedFunctions {
+}
+
 describe('UpdateTotalPriceComponent Test', () => {
     let underTest: UpdateTotalPriceComponent;
     const mockCampaignService = new MockCampaignService();
@@ -74,6 +79,7 @@ describe('UpdateTotalPriceComponent Test', () => {
     const mockHttpCancelService = new MockHttpCancelService();
     const mockToastrService = new MockToastrService();
     const mockDateRangePickerService = new MockDateRangePickerService();
+    const mockSharedFunctions = new MockSharedFunctions();
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], { type: 'text/csv' });
         blob['lastModifiedDate'] = '';
@@ -95,23 +101,26 @@ describe('UpdateTotalPriceComponent Test', () => {
                 { provide: HttpCancelService, useValue: mockHttpCancelService },
                 { provide: ToastrService, useValue: mockToastrService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
+                { provide: SharedFunctions, useValue: mockSharedFunctions }
             ]
         });
     });
-   
-    beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
-        PermissionService, StaffAccountService, ConversionService, LocalizationService, ToastrService, HttpCancelService, DateRangePickerService],
-        (campaignService: CampaignService,
-            countryService: CountryService,
-            momentService: MomentService,
-            monthlyClosureService: MonthlyClosureService,
-            permissionService: PermissionService,
-            staffAccountService: StaffAccountService,
-            conversionService: ConversionService,
-            localizationService: LocalizationService,
-            toastr: ToastrService,
-            httpCancelService: HttpCancelService,
-            dateRangePickerService: DateRangePickerService
+
+    beforeEach( inject( [CampaignService, CountryService, MomentService, MonthlyClosureService,
+            PermissionService, StaffAccountService, ConversionService, LocalizationService,
+            ToastrService, HttpCancelService, DateRangePickerService, SharedFunctions],
+        ( campaignService: CampaignService,
+          countryService: CountryService,
+          momentService: MomentService,
+          monthlyClosureService: MonthlyClosureService,
+          permissionService: PermissionService,
+          staffAccountService: StaffAccountService,
+          conversionService: ConversionService,
+          localizationService: LocalizationService,
+          toastr: ToastrService,
+          httpCancelService: HttpCancelService,
+          dateRangePickerService: DateRangePickerService,
+          sharedFn: SharedFunctions
         ) => {
             underTest = new UpdateTotalPriceComponent(
                 campaignService,
@@ -124,13 +133,14 @@ describe('UpdateTotalPriceComponent Test', () => {
                 localizationService,
                 toastr,
                 httpCancelService,
-                dateRangePickerService
+                dateRangePickerService,
+                sharedFn
             );
-            underTest.myFileInput = new MockElementRef()
-        }));
+            underTest.myFileInput = new MockElementRef();
+        } ) );
 
     it('Method getFileInfo SHOULD call showError and clearFile WHEN file type is not CSV', () => {
-        //Given
+        // given
         const event = [
             {
                 name: 'fileName',
@@ -141,17 +151,17 @@ describe('UpdateTotalPriceComponent Test', () => {
         spyOn(underTest, 'showError').and.stub();
         spyOn(underTest, 'clearFile').and.stub();
 
-        //When
+        // when
         underTest.getFileInfo(event);
 
-        //Then
+        // then
         expect(underTest.showError).toHaveBeenCalled();
         expect(underTest.clearFile).toHaveBeenCalled();
 
     })
     
     it('Method getFileInfo SHOULD be return correct data WHEN file type is CSV', () => {
-        //Given
+        // given
         const event = [
             {
                 name: 'fileName',
@@ -160,79 +170,79 @@ describe('UpdateTotalPriceComponent Test', () => {
             }
         ];
 
-        //When
+        // when
         underTest.getFileInfo(event);
 
-        //Then
+        // then
         expect(underTest.progress).toBe(-1);
         expect(underTest.file.name).toBe('fileName');
         expect(underTest.file.size).toBe(100);
     })
     
     it('Method showSuccess SHOULD be call WHEN upload file success', () => {
-        //Given
+        // given
         spyOn(mockToastrService, 'show' ).and.stub();
 
-        //When
+        // when
         underTest.showSuccess('successMsg');
 
-        //Then
+        // then
         expect(mockToastrService.show).toBeTruthy()
     })
 
     it('Method showError SHOULD be call WHEN upload file error', () => {
-        //Given
+        // given
         spyOn(mockToastrService, 'show').and.stub()
 
-        //When
+        // when
         underTest.showError('errorMsg');
 
-        //Then
+        // then
         expect(mockToastrService.show).toBeTruthy()
     })
 
     it('Method upload SHOULD be call updateTotalPrice method WHEN upload file success', () => {
-        //Given
+        // given
         const file = createMockFile();
         underTest.conditions.uploadedFile = [file];
         spyOn(mockConversionService, 'updateTotalPrice').and.returnValue(of(true));
         spyOn(underTest, 'showSuccess').and.stub();
         spyOn(underTest, 'clearFile').and.stub();
 
-        //When
+        // when
         underTest.upload();
 
-        //Then
+        // then
         expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions);
         expect(underTest.showSuccess).toBeTruthy();
         expect(underTest.clearFile).toBeTruthy()
     })
 
     it('Method upload SHOULD be call updateTotalPrice method WHEN upload file error', () => {
-        //Given
+        // given
         const file = createMockFile();
         underTest.conditions.uploadedFile = [file];
         spyOn(mockConversionService, 'updateTotalPrice').and.returnValue(throwError('error'));
         spyOn(underTest, 'showError').and.stub();
         spyOn(underTest, 'clearFile').and.stub();
 
-        //When
+        // when
         underTest.upload();
 
-        //Then
+        // then
         expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions);
         expect(underTest.showError).toHaveBeenCalled();
         expect(underTest.clearFile).toHaveBeenCalled();
     })
 
     it('Method clearFile SHOULD work well WHEN called', () => {
-        //Given
+        // given
         spyOn(underTest, 'cancelPendingRequests').and.stub()
     
-        //When
+        // when
         underTest.clearFile();
 
-        //Then
+        // then
         expect(underTest.file).toBeNull();
         expect(underTest.uploading).toBeFalsy();
         expect(underTest.progress).toBe(-1);
@@ -241,13 +251,13 @@ describe('UpdateTotalPriceComponent Test', () => {
     })
     
     it('Method cancelPendingRequests SHOULD call cancelPendingRequests successfully WHEN called', () => {
-        //Given
+        // given
         spyOn(mockHttpCancelService, 'cancelPendingRequests').and.stub();
     
-        //When
+        // when
         underTest.cancelPendingRequests();
 
-        //Then
+        // then
         expect(mockHttpCancelService.cancelPendingRequests).toHaveBeenCalled();
     })
 
