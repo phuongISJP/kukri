@@ -1,7 +1,7 @@
-import { HttpErrorResponse } from "@angular/common/http";
+import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFactoryResolver } from '@angular/core';
 import { inject, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { ActivatedRoute, Params } from "@angular/router";
+import { ActivatedRoute, Params } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
 
 import { BaseComponent } from 'src/app/istools/featured-campaign/base-component';
@@ -14,7 +14,7 @@ import {
 
 class MockActivatedRoute {
     queryParams: Observable<Params> = null;
-};
+}
 
 class MockComponentFactoryResolver {
 }
@@ -30,20 +30,20 @@ class MockCountryService {
         return null;
     }
 
-    getActiveCountries(): Observable<Country[]> {
+    getActiveCountries(): Observable<any> {
         return null;
     }
 }
 
 class MockPermissionService {
     hasPermission(): Observable<any> {
-        return null
+        return null;
     }
 
     isAllCountryDataAccessPermitted(): Observable<boolean> {
         return null;
     }
-};
+}
 
 describe( 'BaseComponent Test', () => {
     let underTest: BaseComponent;
@@ -58,12 +58,12 @@ describe( 'BaseComponent Test', () => {
     let mockCountryServiceParameter: CountryService;
     let mockPermissionParameter: PermissionService;
 
-    const prefixErrorMessage: string = 'Failed to show the featured campaigns. Please try again.';
-    const submitErrorMessage: string = 'Failed to submit the brand bidding settings. Please try again. ';
-    const expectedErrorMessage: string = ' "Error message"';
-    const errorParameter: {} = { error: "Error message" };
+    const prefixErrorMessage = 'Failed to show the featured campaigns. Please try again.';
+    const submitErrorMessage = 'Failed to submit the brand bidding settings. Please try again. ';
+    const expectedErrorMessage = ' "Error message"';
+    const errorParameter: {} = { error: 'Error message' };
     const errorResponse = new HttpErrorResponse( errorParameter );
-    const countryCode: string = 'MY';
+    const countryCode = 'MY';
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -79,10 +79,10 @@ describe( 'BaseComponent Test', () => {
 
     beforeEach( inject( [ ActivatedRoute, ComponentFactoryResolver, CampaignService, CountryService, PermissionService ],
         ( activatedRoute: ActivatedRoute,
-            componentFactoryResolver: ComponentFactoryResolver,
-            campaignService: CampaignService,
-            countryService: CountryService,
-            permissionService: PermissionService
+          componentFactoryResolver: ComponentFactoryResolver,
+          campaignService: CampaignService,
+          countryService: CountryService,
+          permissionService: PermissionService
         ) => {
             mockActivatedParameter = activatedRoute;
             mockComponentFactoryResolverParameter = componentFactoryResolver;
@@ -96,8 +96,8 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN query parameters is including country code and can access all country data', () => {
         // given
-        const urlParams: any = { 'countryCode': countryCode };
-    
+        const urlParams: any = { countryCode };
+
         const activeCountries: Country[] = [];
 
         underTest.isLoading = true;
@@ -122,7 +122,7 @@ describe( 'BaseComponent Test', () => {
     it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN query parameters is not includingcountry code and can access all country data', () => {
         // given
         const urlParams: any = {};
-        const countryCodeSg = 'SG'
+        const countryCodeSg = 'SG';
         const activeCountries: Country[] = [];
 
         underTest.isLoading = true;
@@ -147,7 +147,7 @@ describe( 'BaseComponent Test', () => {
     it( 'Method ngOnInit SHOULD call correct loadFeaturedCampaigns method and set correct data WHEN can not access all country data and active country is including staff country code', () => {
         // given
         const urlParams: any = {};
-        const countryCodeTh = 'TH'
+        const countryCodeTh = 'TH';
         const country: Country = new Country();
         country.code = countryCodeTh;
         const activeCountries: Country[] = [ country ];
@@ -174,11 +174,11 @@ describe( 'BaseComponent Test', () => {
     it( 'Method ngOnInit SHOULD call handleError method WHEN isAllCountryDataAccessPermitted method throws an exception', fakeAsync(() => {
         // given
         underTest.isLoading = true;
-        const urlParams: any = { 'countryCode': countryCode };
+        const urlParams: any = { countryCode };
         mockActivatedParameter.queryParams = of( urlParams );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( throwError( errorResponse ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of(countryCode) );
-        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( [] );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of([]) );
         spyOn( underTest, 'loadFeaturedCampaigns' ).and.stub();
         spyOn( underTest, 'handleError' ).and.stub();
 
@@ -197,11 +197,11 @@ describe( 'BaseComponent Test', () => {
     it( 'Method ngOnInit SHOULD call handleError method WHEN getStaffCountryCode method throws an exception', fakeAsync(() => {
         // given
         underTest.isLoading = true;
-        const urlParams: any = { 'countryCode': countryCode };
+        const urlParams: any = { countryCode };
         mockActivatedParameter.queryParams = of( urlParams );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( of( true ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( throwError( errorResponse ) );
-        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( [] );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of([]) );
         spyOn( underTest, 'loadFeaturedCampaigns' ).and.stub();
         spyOn( underTest, 'handleError' ).and.stub();
 
@@ -227,10 +227,10 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method loadFeaturedCampaigns SHOULD call correct method and set correct data WHEN featured campaigns is found', () => {
         // given
-        const campaignId1: number = 111;
-        const campaignId2: number = 222;
-        const campaignName1: string = "campaignName1";
-        const campaignName2: string = "campaignName2";
+        const campaignId1 = 111;
+        const campaignId2 = 222;
+        const campaignName1 = 'campaignName1';
+        const campaignName2 = 'campaignName2';
         const featuredCampaign1: Item = new Item( campaignName1, campaignId1 );
         const featuredCampaign2: Item = new Item( campaignName2, campaignId2 );
         const featuredCampaign3: Item = new Item( '', 0 );

@@ -1,6 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     CountryService,
     EmailTemplateService,
@@ -8,11 +8,12 @@ import {
     PermissionService,
     OnboardingEmailComponent
 } from '../../../app';
-import { SanitizeHtmlPipe } from "../../../app/shared/pipes";
+import { SanitizeHtmlPipe } from '../../../app';
 import { DetailsComponent } from '../../../app/istools/onboarding-email/details/details.component';
 
 class MockCountryService {
-    getPermittedCountries() {
+    getPermittedCountries(): Observable<any> {
+        return of( null );
     }
 }
 
@@ -45,14 +46,14 @@ class MockSanitizeHtmlPipe {
 describe( 'OnboardingEmailComponent test', () => {
     let underTest: OnboardingEmailComponent;
     let detailsComponentRef: DetailsComponent;
-    const countryCodeIndonesia = "ID";
+    const countryCodeIndonesia = 'ID';
     const publisherOnboardingWelcome = EmailType.PUBLISHER_ONBOARDING_WELCOME;
     const types = [ 'PUBLISHER_ONBOARDING_WELCOME', 'PUBLISHER_ONBOARDING_DAY1',
         'PUBLISHER_ONBOARDING_DAY2', 'PUBLISHER_ONBOARDING_DAY3',
         'PUBLISHER_ONBOARDING_DAY4', 'PUBLISHER_ONBOARDING_DAY5',
         'PUBLISHER_ONBOARDING_DAY6', 'PUBLISHER_ONBOARDING_DAY7' ];
-    const countries = [ { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" },
-        { code: "SG", name: "Singapore", zoneId: "Asia/Singapore" } ];
+    const countries = [ { code: 'ID', name: 'Indonesia', zoneId: 'Asia/Jakarta' },
+        { code: 'SG', name: 'Singapore', zoneId: 'Asia/Singapore' } ];
 
     const mockCountryService = new MockCountryService();
     const mockPermissionService = new MockPermissionService();
@@ -116,7 +117,7 @@ describe( 'OnboardingEmailComponent test', () => {
 
     it( 'Method setTypes SHOULD set correct types and lastOnboardingType WHEN called', () => {
         // given
-        underTest.userType = "publisher";
+        underTest.userType = 'publisher';
 
         // when
         underTest.setTypes();

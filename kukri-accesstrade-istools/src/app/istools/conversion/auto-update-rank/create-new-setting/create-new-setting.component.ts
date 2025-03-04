@@ -18,10 +18,10 @@ import {
     StaffAccountService, STRING_EMPTY,
 } from '../../../../shared';
 import {
-    FormArray,
-    FormBuilder,
-    FormControl,
-    FormGroup,
+    UntypedFormArray,
+    UntypedFormBuilder,
+    UntypedFormControl,
+    UntypedFormGroup,
     Validators,
 } from '@angular/forms';
 import {BaseUpdateComponent} from '../../base-update.component';
@@ -36,7 +36,7 @@ import string = reportColumnType.string;
     styleUrls: ['./create-new-setting.component.scss'],
 })
 export class CreateNewSettingComponent extends BaseUpdateComponent implements OnInit {
-    createForm: FormGroup;
+    createForm: UntypedFormGroup;
     payload: any;
     selectedStatus: string[] = [];
     maxSettingItems = 20;
@@ -61,7 +61,7 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         protected localizationService: LocalizationService,
         protected staffAccountService: StaffAccountService,
         protected dateRangePickerService: DateRangePickerService,
-        protected formBuilder: FormBuilder,
+        protected formBuilder: UntypedFormBuilder,
         protected autoUpdateRankService: AutoUpdateRankService,
         private dialogRef: MatDialogRef<CreateNewSettingComponent>
     ) {
@@ -177,29 +177,29 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
 
     initForm() {
         this.createForm = this.formBuilder.group({
-            targetPublisherId: new FormControl([]),
-            campaignId: new FormControl([], [Validators.required]),
-            categoryId: new FormControl(),
-            calculationType: new FormControl(calculationType.NUMBER_OF_CONVERSIONS, [
+            targetPublisherId: new UntypedFormControl([]),
+            campaignId: new UntypedFormControl([], [Validators.required]),
+            categoryId: new UntypedFormControl(),
+            calculationType: new UntypedFormControl(calculationType.NUMBER_OF_CONVERSIONS, [
                 Validators.required,
             ]),
-            resultId: new FormControl([]),
-            excludePublisherId: new FormControl([]),
-            productId: new FormControl(),
-            customerType: new FormControl(),
-            conversionStatuses: new FormControl([]),
+            resultId: new UntypedFormControl([]),
+            excludePublisherId: new UntypedFormControl([]),
+            productId: new UntypedFormControl(),
+            customerType: new UntypedFormControl(),
+            conversionStatuses: new UntypedFormControl([]),
             settingLevels: this.formBuilder.array([
                 this.formBuilder.group({
-                    greaterThanEqual: new FormControl(0, [Validators.required]),
-                    lessThan: new FormControl(''),
-                    rank: new FormControl(5, [Validators.required, Validators.min(5)]),
+                    greaterThanEqual: new UntypedFormControl(0, [Validators.required]),
+                    lessThan: new UntypedFormControl(''),
+                    rank: new UntypedFormControl(5, [Validators.required, Validators.min(5)]),
                 }),
             ]),
         });
     }
 
     get settingLevels() {
-        return this.createForm.get('settingLevels') as FormArray;
+        return this.createForm.get('settingLevels') as UntypedFormArray;
     }
 
     close() {
@@ -248,9 +248,9 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         if (this.settingLevels.length <= this.maxSettingItems) {
             const previousLessThanValue = Number(this.settingLevels.controls[index].get('lessThan').value);
             const control = this.formBuilder.group({
-                greaterThanEqual: new FormControl({value: previousLessThanValue || 0, disabled: true}, [Validators.required]),
-                lessThan: new FormControl(''),
-                rank: new FormControl('', [Validators.required, Validators.min(5)]),
+                greaterThanEqual: new UntypedFormControl({value: previousLessThanValue || 0, disabled: true}, [Validators.required]),
+                lessThan: new UntypedFormControl(''),
+                rank: new UntypedFormControl('', [Validators.required, Validators.min(5)]),
             });
             if (this.settingLevels.length > 0) {
                 this.settingLevels.controls[this.settingLevels.length - 1].markAsPristine();

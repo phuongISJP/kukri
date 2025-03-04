@@ -5,7 +5,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import {
     AtPaginationModule,
     BaseModule,
-    DateRangePickerModule,
+    DirectivesModule,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
     PipesModule,
@@ -19,12 +19,12 @@ import { CampaignReportComponent } from './campaign-report.component';
         FormsModule,
         Ng2GoogleChartsModule,
         SingleAutocompleteModule,
-        DateRangePickerModule,
         MultiSelectorModule,
         PipesModule,
         MultilineNumberValidatorModule,
         NgSelectModule,
-        AtPaginationModule
+        AtPaginationModule,
+        DirectivesModule
     ],
     declarations: [ CampaignReportComponent ],
     exports: [CampaignReportComponent]

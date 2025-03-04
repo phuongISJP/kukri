@@ -2,10 +2,10 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 import { animate, style, transition, trigger } from '@angular/animations';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import {
-    FormArray,
-    FormBuilder,
-    FormControl,
-    FormGroup,
+    UntypedFormArray,
+    UntypedFormBuilder,
+    UntypedFormControl,
+    UntypedFormGroup,
     Validators
 } from '@angular/forms';
 
@@ -49,8 +49,8 @@ import {
 
 export class SerpTabContentComponent implements OnInit, OnChanges {
     @Input() countryCode: string;
-    keywordForm: FormGroup;
-    settingForm: FormGroup;
+    keywordForm: UntypedFormGroup;
+    settingForm: UntypedFormGroup;
     frequencies = FREQUENCIES;
     keywordList: KeywordList[] = [];
     isAddnew = false;
@@ -64,13 +64,13 @@ export class SerpTabContentComponent implements OnInit, OnChanges {
     protected readonly LIST_NAME_IS_REQUIRED = LIST_NAME_IS_REQUIRED;
     constructor(
         private serpMonitoringService: SerpMonitoringService,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private alertsService: AlertsService
     ) {
     }
     
     get keywordListControl() {
-        return (this.keywordForm.get( 'keywordList' ) as FormArray);
+        return (this.keywordForm.get( 'keywordList' ) as UntypedFormArray);
     }
 
     get newListNameControl() {
@@ -94,14 +94,14 @@ export class SerpTabContentComponent implements OnInit, OnChanges {
 
     initForm() {
         this.keywordForm = this.formBuilder.group( {
-            newListName: new FormControl( null, Validators.required ),
-            newListKeywords: new FormControl( null, Validators.required ),
+            newListName: new UntypedFormControl( null, Validators.required ),
+            newListKeywords: new UntypedFormControl( null, Validators.required ),
             keywordList: this.formBuilder.array( [] )
         } );
         this.settingForm = this.formBuilder.group( {
-            isMonitoringEnabled: new FormControl( false ),
-            city: new FormControl( null, Validators.required ),
-            frequency: new FormControl( this.frequencies[0].value ),
+            isMonitoringEnabled: new UntypedFormControl( false ),
+            city: new UntypedFormControl( null, Validators.required ),
+            frequency: new UntypedFormControl( this.frequencies[0].value ),
         } );
     }
 
@@ -137,11 +137,11 @@ export class SerpTabContentComponent implements OnInit, OnChanges {
         } );
     }
 
-    createKeywordListForm( keywordList: KeywordList ): FormGroup {
+    createKeywordListForm( keywordList: KeywordList ): UntypedFormGroup {
         return this.formBuilder.group( {
-            id: new FormControl( keywordList.id ),
-            category: new FormControl( keywordList.category, Validators.required ),
-            keywords: new FormControl( keywordList.keywords, Validators.required ),
+            id: new UntypedFormControl( keywordList.id ),
+            category: new UntypedFormControl( keywordList.category, Validators.required ),
+            keywords: new UntypedFormControl( keywordList.keywords, Validators.required ),
         } );
     }
 

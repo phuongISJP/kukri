@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs'
+import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignService,
     CountryService,
@@ -19,7 +19,7 @@ class MockCampaignService {
 }
 
 class MockConversionService {
-    updateTotalPrice(): Observable<boolean> {
+    updateTotalPrice(param: any): Observable<boolean> {
         return null;
     }
 }
@@ -28,7 +28,7 @@ class MockCountryService { }
 
 class MockLocalizationService {
     localize( localizationString: string ): Observable<string> {
-        return of( "" );
+        return of( '' );
     }
 }
 
@@ -43,8 +43,8 @@ class MockPermissionService {
 }
 
 class MockStaffAccountService { }
-class MockElementRef implements ElementRef { 
-    nativeElement = { 'value' : 'test' }
+class MockElementRef implements ElementRef {
+    nativeElement = { value : 'test' };
 }
 class MockToastrService {
     show(msg: string): any {
@@ -78,7 +78,7 @@ describe('UpdateTotalPriceComponent Test', () => {
         const blob = new Blob([''], { type: 'text/csv' });
         blob['lastModifiedDate'] = '';
         blob['name'] = fileName;
-        return <File>blob;
+        return blob as File;
     };
 
     beforeEach(() => {
@@ -98,20 +98,20 @@ describe('UpdateTotalPriceComponent Test', () => {
             ]
         });
     });
-   
+
     beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
         PermissionService, StaffAccountService, ConversionService, LocalizationService, ToastrService, HttpCancelService, DateRangePickerService],
         (campaignService: CampaignService,
-            countryService: CountryService,
-            momentService: MomentService,
-            monthlyClosureService: MonthlyClosureService,
-            permissionService: PermissionService,
-            staffAccountService: StaffAccountService,
-            conversionService: ConversionService,
-            localizationService: LocalizationService,
-            toastr: ToastrService,
-            httpCancelService: HttpCancelService,
-            dateRangePickerService: DateRangePickerService
+         countryService: CountryService,
+         momentService: MomentService,
+         monthlyClosureService: MonthlyClosureService,
+         permissionService: PermissionService,
+         staffAccountService: StaffAccountService,
+         conversionService: ConversionService,
+         localizationService: LocalizationService,
+         toastr: ToastrService,
+         httpCancelService: HttpCancelService,
+         dateRangePickerService: DateRangePickerService
         ) => {
             underTest = new UpdateTotalPriceComponent(
                 campaignService,
@@ -126,11 +126,11 @@ describe('UpdateTotalPriceComponent Test', () => {
                 httpCancelService,
                 dateRangePickerService
             );
-            underTest.myFileInput = new MockElementRef()
+            underTest.myFileInput = new MockElementRef();
         }));
 
     it('Method getFileInfo SHOULD call showError and clearFile WHEN file type is not CSV', () => {
-        //Given
+        // Given
         const event = [
             {
                 name: 'fileName',
@@ -141,17 +141,17 @@ describe('UpdateTotalPriceComponent Test', () => {
         spyOn(underTest, 'showError').and.stub();
         spyOn(underTest, 'clearFile').and.stub();
 
-        //When
+        // When
         underTest.getFileInfo(event);
 
-        //Then
+        // Then
         expect(underTest.showError).toHaveBeenCalled();
         expect(underTest.clearFile).toHaveBeenCalled();
 
-    })
-    
+    });
+
     it('Method getFileInfo SHOULD be return correct data WHEN file type is CSV', () => {
-        //Given
+        // Given
         const event = [
             {
                 name: 'fileName',
@@ -160,96 +160,96 @@ describe('UpdateTotalPriceComponent Test', () => {
             }
         ];
 
-        //When
+        // When
         underTest.getFileInfo(event);
 
-        //Then
+        // Then
         expect(underTest.progress).toBe(-1);
         expect(underTest.file.name).toBe('fileName');
         expect(underTest.file.size).toBe(100);
-    })
-    
+    });
+
     it('Method showSuccess SHOULD be call WHEN upload file success', () => {
-        //Given
+        // Given
         spyOn(mockToastrService, 'show' ).and.stub();
 
-        //When
+        // When
         underTest.showSuccess('successMsg');
 
-        //Then
-        expect(mockToastrService.show).toBeTruthy()
-    })
+        // Then
+        expect(mockToastrService.show).toBeTruthy();
+    });
 
     it('Method showError SHOULD be call WHEN upload file error', () => {
-        //Given
-        spyOn(mockToastrService, 'show').and.stub()
+        // Given
+        spyOn(mockToastrService, 'show').and.stub();
 
-        //When
+        // When
         underTest.showError('errorMsg');
 
-        //Then
-        expect(mockToastrService.show).toBeTruthy()
-    })
+        // Then
+        expect(mockToastrService.show).toBeTruthy();
+    });
 
     it('Method upload SHOULD be call updateTotalPrice method WHEN upload file success', () => {
-        //Given
+        // Given
         const file = createMockFile();
         underTest.conditions.uploadedFile = [file];
         spyOn(mockConversionService, 'updateTotalPrice').and.returnValue(of(true));
         spyOn(underTest, 'showSuccess').and.stub();
         spyOn(underTest, 'clearFile').and.stub();
 
-        //When
+        // When
         underTest.upload();
 
-        //Then
+        // Then
         expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions);
         expect(underTest.showSuccess).toBeTruthy();
-        expect(underTest.clearFile).toBeTruthy()
-    })
+        expect(underTest.clearFile).toBeTruthy();
+    });
 
     it('Method upload SHOULD be call updateTotalPrice method WHEN upload file error', () => {
-        //Given
+        // Given
         const file = createMockFile();
         underTest.conditions.uploadedFile = [file];
         spyOn(mockConversionService, 'updateTotalPrice').and.returnValue(throwError('error'));
         spyOn(underTest, 'showError').and.stub();
         spyOn(underTest, 'clearFile').and.stub();
 
-        //When
+        // When
         underTest.upload();
 
-        //Then
+        // Then
         expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions);
         expect(underTest.showError).toHaveBeenCalled();
         expect(underTest.clearFile).toHaveBeenCalled();
-    })
+    });
 
     it('Method clearFile SHOULD work well WHEN called', () => {
-        //Given
-        spyOn(underTest, 'cancelPendingRequests').and.stub()
-    
-        //When
+        // Given
+        spyOn(underTest, 'cancelPendingRequests').and.stub();
+
+        // When
         underTest.clearFile();
 
-        //Then
+        // Then
         expect(underTest.file).toBeNull();
         expect(underTest.uploading).toBeFalsy();
         expect(underTest.progress).toBe(-1);
         expect(underTest.cancelPendingRequests).toHaveBeenCalled();
-        expect(underTest.myFileInput.nativeElement.value).toBe('')
-    })
-    
+        expect(underTest.myFileInput.nativeElement.value).toBe('');
+    });
+
     it('Method cancelPendingRequests SHOULD call cancelPendingRequests successfully WHEN called', () => {
-        //Given
+        // Given
         spyOn(mockHttpCancelService, 'cancelPendingRequests').and.stub();
-    
-        //When
+
+        // When
         underTest.cancelPendingRequests();
 
-        //Then
+        // Then
         expect(mockHttpCancelService.cancelPendingRequests).toHaveBeenCalled();
-    })
+    });
 
     it('Method ngOnInit SHOULD call hasAccess WHEN called', () => {
         // given

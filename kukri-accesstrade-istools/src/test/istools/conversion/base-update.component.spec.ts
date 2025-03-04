@@ -16,23 +16,24 @@ import {
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
     conversionPopupTitleOptions,
-    defaultPopupActionsButtonName, DateRangePickerService
+    defaultPopupActionsButtonName, DateRangePickerService, conversionUpdateFailParamNames
 } from '../../../app';
-import { Response, ResponseOptions } from "@angular/http";
 
 class MockCampaignService {
-    getCampaigns(keyword: string, countryCode: string): Item[] {
+    getCampaigns(keyword: string, countryCode: string): Observable<any> {
         return null;
     }
-};
+}
 
 class MockCountryService {
-    getActiveCountries() {
+    getActiveCountries(): Observable<any> {
+        return of([]);
     }
 
-    getStaffCountryCode() {
+    getStaffCountryCode(): Observable<any> {
+        return of('');
     }
-};
+}
 
 class MockMomentService {
     getEndDateOfMonthByGivenDate(targetMonth: string): string {
@@ -41,35 +42,37 @@ class MockMomentService {
     getDateToday(): string {
         return '';
     }
-};
+}
 
 class MockMonthlyClosureService {
-    getClosedMonths() {
+    getClosedMonths(): Observable<any> {
+        return of([]);
     }
-};
+}
 
 class MockPermissionService {
-    hasPermission() {
+    hasPermission(param: string): Observable<any> {
+        return of(null);
     }
-};
+}
 
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
-        return of("");
+        return of('');
     }
     localize( localizationString: string ): Observable<string> {
-        return of( "" );
+        return of( '' );
     }
-};
+}
 
 class MockStaffAccountService {
     getEmail(): Observable<string> {
         return null;
     }
-};
+}
 
-const countries = [{ code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" }];
-const closedMonths: ClosureTargetMonth[] = [{ countryCode: "ID", targetMonth: "2019-01" }, { countryCode: "MY", targetMonth: "2019-06" }];
+const countries = [{ code: 'ID', name: 'Indonesia', zoneId: 'Asia/Jakarta' }, { code: 'MY', name: 'Malaysia', zoneId: 'Asia/Kuala_Lumpur' }];
+const closedMonths: ClosureTargetMonth[] = [{ countryCode: 'ID', targetMonth: '2019-01' }, { countryCode: 'MY', targetMonth: '2019-06' }];
 
 class MockDateRangePickerService {
 }
@@ -104,13 +107,13 @@ describe('BaseUpdateComponent Test', () => {
     beforeEach(inject([CampaignService, CountryService, MomentService,
         MonthlyClosureService, PermissionService, LocalizationService, StaffAccountService],
         (campaignService: CampaignService,
-            countryService: CountryService,
-            momentService: MomentService,
-            monthlyClosureService: MonthlyClosureService,
-            permissionService: PermissionService,
-            localizationService: LocalizationService,
-            staffAccountService: StaffAccountService,
-            dateRangePickerService: DateRangePickerService
+         countryService: CountryService,
+         momentService: MomentService,
+         monthlyClosureService: MonthlyClosureService,
+         permissionService: PermissionService,
+         localizationService: LocalizationService,
+         staffAccountService: StaffAccountService,
+         dateRangePickerService: DateRangePickerService
         ) => {
             underTest = new BaseUpdateComponent(campaignService, countryService, momentService,
                 monthlyClosureService, permissionService, localizationService,
@@ -120,7 +123,7 @@ describe('BaseUpdateComponent Test', () => {
     it('Method init SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
-        const countryCode: string = 'countryCode';
+        const countryCode = 'countryCode';
         spyOn(mockCountryService, 'getActiveCountries').and.returnValue(of(countries));
         spyOn(mockCountryService, 'getStaffCountryCode').and.returnValue(of(countryCode));
         spyOn(mockMonthlyClosureService, 'getClosedMonths').and.returnValue(of(closedMonths));
@@ -139,10 +142,10 @@ describe('BaseUpdateComponent Test', () => {
         expect(underTest.isFailed).toBeFalsy();
     });
 
-    it("Method init SHOULD set correct values for some variables WHEN error occurs", () => {
+    it('Method init SHOULD set correct values for some variables WHEN error occurs', () => {
         // given
         spyOn(mockCountryService, 'getActiveCountries').and.returnValue(of(countries));
-        spyOn(mockCountryService, 'getStaffCountryCode').and.returnValue(throwError("error"));
+        spyOn(mockCountryService, 'getStaffCountryCode').and.returnValue(throwError('error'));
         spyOn(mockMonthlyClosureService, 'getClosedMonths').and.returnValue(of(closedMonths));
         spyOn(underTest, 'setLastDayOfClosedMonthBySelectedCountry').and.stub();
         spyOn(underTest, 'loadCampaigns').and.stub();
@@ -153,7 +156,7 @@ describe('BaseUpdateComponent Test', () => {
         // then
         expect(underTest.isFailed).toBeTruthy();
         expect(underTest.countries).toEqual([]);
-        expect(underTest.selectedCountryCode).toBe("");
+        expect(underTest.selectedCountryCode).toBe('');
         expect(underTest.closedMonths).toEqual([]);
         expect(underTest.loadCampaigns).not.toHaveBeenCalled();
         expect(underTest.setLastDayOfClosedMonthBySelectedCountry).not.toHaveBeenCalled();
@@ -189,7 +192,7 @@ describe('BaseUpdateComponent Test', () => {
 
     it('Method setLastDayOfClosedMonth SHOULD set lastDayOfClosedTargetMonth WHEN API call is successful', () => {
         // given
-        const lastDayOfClosedTargetMonth: string = '2019-01-31';
+        const lastDayOfClosedTargetMonth = '2019-01-31';
         spyOn(mockMonthlyClosureService, 'getClosedMonths').and.returnValue(of(closedMonths));
         spyOn(mockMomentService, 'getEndDateOfMonthByGivenDate').and.returnValue(lastDayOfClosedTargetMonth);
 
@@ -234,7 +237,7 @@ describe('BaseUpdateComponent Test', () => {
     it('Method loadCampaigns SHOULD set campaigns to campaignsForSelector WHEN API call is successful', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup('test', 1)];
-        const countryCode: string = 'ID';
+        const countryCode = 'ID';
         underTest.selectedCountryCode = countryCode;
         spyOn(mockCampaignService, 'getCampaigns').and.returnValue(of(campaigns));
 
@@ -251,7 +254,7 @@ describe('BaseUpdateComponent Test', () => {
     it('Method loadCampaigns SHOULD not set campaigns to campaignsForSelector WHEN error occurred and error instance is error', () => {
         // given
         const error: Error = new Error();
-        const countryCode: string = 'ID';
+        const countryCode = 'ID';
         underTest.selectedCountryCode = countryCode;
         spyOn(mockCampaignService, 'getCampaigns').and.returnValue(throwError(error));
 
@@ -297,7 +300,7 @@ describe('BaseUpdateComponent Test', () => {
         // given
         spyOn(underTest, 'setLastDayOfClosedMonthBySelectedCountry').and.stub();
         spyOn(underTest, 'loadCampaigns').and.stub();
-        underTest.selectedCampaign = new Item;
+        underTest.selectedCampaign = new Item();
 
         // when
         underTest.onCountryChanged();
@@ -326,13 +329,13 @@ describe('BaseUpdateComponent Test', () => {
 
     it('Method setFailPopupConfiguration SHOULD set correct failPopupConfiguration WHEN called', () => {
         // given
-        let error: any = new Response(new ResponseOptions());
-        error.status = 400;
-        error.error = new Error();
-        error.error.errorMessage = 'error message';
-        const message: { [key: string]: number | string } = {
-            ['errorCode']: 400,
-            ['errorMessage']: 'error message'
+        const error: any = {
+            status: 400,
+            error: { errorMessage: 'error message' }
+        };
+        const message: { [key: string]: string } = {
+            [conversionUpdateFailParamNames.errorCode]: error.status,
+            [conversionUpdateFailParamNames.errorMessage]: error.error.errorMessage
         };
         underTest.localizationUpdateFailMessage = 'localizationUpdateFailMessage';
         spyOn(mockLocalizationService, 'localizeWithParameters').and.returnValue(of(localizedString));
@@ -347,7 +350,7 @@ describe('BaseUpdateComponent Test', () => {
         expect(underTest.failPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
         expect(underTest.isShowFailPopup).toBeTruthy();
         expect(mockLocalizationService.localizeWithParameters).toHaveBeenCalledWith('localizationUpdateFailMessage', message);
-        expect(underTest.failPopupConfiguration.message).toBe(localizedString);
+        expect(underTest.failPopupConfiguration.messageWithInnerHtml).toBe(localizedString);
     });
 
     it('Method setConfirmPopupConfiguration SHOULD set correct confirmPopupConfiguration WHEN called', () => {
@@ -364,7 +367,7 @@ describe('BaseUpdateComponent Test', () => {
         expect(underTest.confirmPopupConfiguration.actionConfirmationButtonClass).toBe(conversionPopupActionsButtonClass.xsW30);
         expect(underTest.confirmPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
         expect(underTest.isShowConfirmPopup).toBeTruthy();
-        expect(underTest.confirmPopupConfiguration.message).toBe(localizedString);
+        expect(underTest.confirmPopupConfiguration.messageWithInnerHtml).toBe(localizedString);
     });
 
     it('Method setEmailCheckPopupConfigurationBase SHOULD set correct emailCheckPopupConfiguration WHEN called', () => {
@@ -386,7 +389,7 @@ describe('BaseUpdateComponent Test', () => {
         expect(underTest.emailCheckPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
         expect(underTest.isShowEmailCheckPopup).toBeTruthy();
         expect(mockLocalizationService.localizeWithParameters).toHaveBeenCalledWith('updateEmailMessage', message);
-        expect(underTest.emailCheckPopupConfiguration.message).toBe(localizedString);
+        expect(underTest.emailCheckPopupConfiguration.messageWithInnerHtml).toBe(localizedString);
     });
 
     it('Method setSuccessPopupConfiguration SHOULD set correct successPopupConfiguration WHEN called', () => {
@@ -401,7 +404,7 @@ describe('BaseUpdateComponent Test', () => {
         expect(underTest.successPopupConfiguration.actionConfirmationButtonName).toBe(defaultPopupActionsButtonName.confirmation);
         expect(underTest.successPopupConfiguration.actionConfirmationButtonClass).toBe(conversionPopupActionsButtonClass.xsW30);
         expect(underTest.successPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
-        expect(underTest.successPopupConfiguration.message).toBe(updateSuccessMessage);
+        expect(underTest.successPopupConfiguration.messageWithInnerHtml).toBe(updateSuccessMessage);
         expect(underTest.isShowSuccessPopup).toBeTruthy();
     });
 
@@ -445,10 +448,11 @@ describe('BaseUpdateComponent Test', () => {
         const doNext = () => { };
         underTest.isFailed = false;
         underTest.isShowConfirmPopup = true;
-        const error: any = new Response(new ResponseOptions());
-        error.status = 400;
-        error.error = new Error();
-        error.errorMessage = 'error message';
+        const error: any = {
+            status: 400,
+            error: new Error(),
+            errorMessage: 'error message'
+        };
         const message: { [key: string]: number | string } = {
             ['errorCode']: 400,
             ['errorMessage']: 'error message'

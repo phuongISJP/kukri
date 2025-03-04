@@ -1,10 +1,10 @@
 import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import {
-    FormArray,
-    FormBuilder,
-    FormControl,
-    FormGroup,
+    UntypedFormArray,
+    UntypedFormBuilder,
+    UntypedFormControl,
+    UntypedFormGroup,
     Validators
 } from '@angular/forms';
 
@@ -22,45 +22,45 @@ import {
 import { SerpTabContentComponent } from '../../../../../app/istools/partner-site';
 
 class MockSerpMonitoringService {
-    getKeywordList(): Observable<any> {
+    getKeywordList(countryCode: string): Observable<any> {
         return of([]);
     }
 
-    createKeywordList(): Observable<any> {
+    createKeywordList(payload: any): Observable<any> {
         return of(null);
     }
 
-    updateKeywordList(): Observable<any> {
+    updateKeywordList( keywordList: any, payload: any): Observable<any> {
         return of(null);
     }
 
-    getSetting(): Observable<any> {
+    getSetting( countryCode: string): Observable<any> {
         return of({});
     }
 
-    getCities(): Observable<any> {
+    getCities(countryCode: string): Observable<any> {
         return of([]);
     }
 
-    saveSetting(): Observable<any> {
+    saveSetting( payload: any): Observable<any> {
         return of(null);
     }
 
-    deleteKeywordList(): Observable<any> {
+    deleteKeywordList( payload: any): Observable<any> {
         return of(null);
     }
 }
 
 class MockAlertsService {
-    showSuccess() {}
+    showSuccess(message: string) {}
 
-    showError() {}
+    showError(error: any) {}
 }
 
 describe('SerpTabContentComponent Test', () => {
     let underTest: SerpTabContentComponent;
     const mockSerpMonitoringService = new MockSerpMonitoringService();
-    const mockFormBuilder = new FormBuilder();
+    const mockFormBuilder = new UntypedFormBuilder();
     const mockAlertsService = new MockAlertsService();
     const keywordList: KeywordList[] = [
         {id: 1, category: 'keyword1', keywords: ['keyword1', 'keyword2', 'keyword3']},
@@ -83,16 +83,16 @@ describe('SerpTabContentComponent Test', () => {
         TestBed.configureTestingModule({
             providers: [
                 {provide: SerpMonitoringService, useValue: mockSerpMonitoringService},
-                {provide: FormBuilder, useValue: mockFormBuilder},
+                {provide: UntypedFormBuilder, useValue: mockFormBuilder},
                 {provide: AlertsService, useValue: mockAlertsService}
             ]
         });
     });
     beforeEach(
-        inject([SerpMonitoringService, FormBuilder, AlertsService],
+        inject([SerpMonitoringService, UntypedFormBuilder, AlertsService],
             (
                 serpMonitoringService: SerpMonitoringService,
-                formBuilder: FormBuilder,
+                formBuilder: UntypedFormBuilder,
                 alertsService: AlertsService
             ) => {
                 underTest = new SerpTabContentComponent(serpMonitoringService, formBuilder, alertsService);
@@ -119,7 +119,7 @@ describe('SerpTabContentComponent Test', () => {
 
         // then
         expect(keywordListControl).toBeTruthy();
-        expect(keywordListControl instanceof FormArray).toBe(true);
+        expect(keywordListControl instanceof UntypedFormArray).toBe(true);
     });
 
     it('Method newListNameControl SHOULD return the control for newListName', () => {
@@ -131,7 +131,7 @@ describe('SerpTabContentComponent Test', () => {
 
         // then
         expect(newListNameControl).toBeTruthy();
-        expect(newListNameControl instanceof FormControl).toBe(true);
+        expect(newListNameControl instanceof UntypedFormControl).toBe(true);
     });
 
     it('Method newListKeywordsControl SHOULD return the control for newListKeywords', () => {
@@ -143,7 +143,7 @@ describe('SerpTabContentComponent Test', () => {
 
         // then
         expect(newListKeywordsControl).toBeTruthy();
-        expect(newListKeywordsControl instanceof FormControl).toBe(true);
+        expect(newListKeywordsControl instanceof UntypedFormControl).toBe(true);
     });
 
     it('Mehod ngOnChanges SHOULD call getSerpMonitoringData WHEN called and given country code valid', () => {
@@ -187,8 +187,8 @@ describe('SerpTabContentComponent Test', () => {
 
     it('Method initForm SHOULD initialize correct forms WHEN called', () => {
         // given
-        underTest.keywordForm = new FormGroup({});
-        underTest.settingForm = new FormGroup({});
+        underTest.keywordForm = new UntypedFormGroup({});
+        underTest.settingForm = new UntypedFormGroup({});
 
         // when
         underTest.initForm();
@@ -495,16 +495,16 @@ describe('SerpTabContentComponent Test', () => {
     it('Method saveKeywords SHOULD update keywordList WHEN called',() => {
         // given
         const index = 0;
-        underTest.keywordForm = new FormBuilder().group({
-            keywordList: new FormArray([
-                new FormBuilder().group({
-                    id: new FormControl(keywordList[0].id),
-                    category: new FormControl(keywordList[0].category),
-                    keywords: new FormControl(keywordList[0].keywords)
+        underTest.keywordForm = new UntypedFormBuilder().group({
+            keywordList: new UntypedFormArray([
+                new UntypedFormBuilder().group({
+                    id: new UntypedFormControl(keywordList[0].id),
+                    category: new UntypedFormControl(keywordList[0].category),
+                    keywords: new UntypedFormControl(keywordList[0].keywords)
                 }),
             ]),
-            newListName: new FormControl(null, Validators.required),
-            newListKeywords: new FormControl(null, Validators.required)
+            newListName: new UntypedFormControl(null, Validators.required),
+            newListKeywords: new UntypedFormControl(null, Validators.required)
         }) as any;
         underTest.keywordList = keywordList;
         const mockEvent = ['keyword7', 'keyword8', 'keyword9'];
@@ -526,16 +526,16 @@ describe('SerpTabContentComponent Test', () => {
     it('Method saveKeywords SHOULD not update keywordList WHEN called and error occurred', () => {
         // given
         const index = 0;
-        underTest.keywordForm = new FormBuilder().group({
-            keywordList: new FormArray([
-                new FormBuilder().group({
-                    id: new FormControl(keywordList[0].id),
-                    category: new FormControl(keywordList[0].category),
-                    keywords: new FormControl(keywordList[0].keywords)
+        underTest.keywordForm = new UntypedFormBuilder().group({
+            keywordList: new UntypedFormArray([
+                new UntypedFormBuilder().group({
+                    id: new UntypedFormControl(keywordList[0].id),
+                    category: new UntypedFormControl(keywordList[0].category),
+                    keywords: new UntypedFormControl(keywordList[0].keywords)
                 })
             ]),
-            newListName: new FormControl(null, Validators.required),
-            newListKeywords: new FormControl(null, Validators.required)
+            newListName: new UntypedFormControl(null, Validators.required),
+            newListKeywords: new UntypedFormControl(null, Validators.required)
         }) as any;
         underTest.keywordList = keywordList;
         const mockEvent = null;
@@ -558,21 +558,21 @@ describe('SerpTabContentComponent Test', () => {
     it('Method saveKeywords SHOULD not update keywordList WHEN called',  fakeAsync(() => {
         // given
         const index = 0;
-        underTest.keywordForm = new FormBuilder().group({
-            keywordList: new FormArray([
-                new FormBuilder().group({
-                    id: new FormControl(1),
-                    category: new FormControl('keyword1'),
-                    keywords: new FormControl(['keyword1', 'keyword2', 'keyword3'])
+        underTest.keywordForm = new UntypedFormBuilder().group({
+            keywordList: new UntypedFormArray([
+                new UntypedFormBuilder().group({
+                    id: new UntypedFormControl(1),
+                    category: new UntypedFormControl('keyword1'),
+                    keywords: new UntypedFormControl(['keyword1', 'keyword2', 'keyword3'])
                 }),
-                new FormBuilder().group({
-                    id: new FormControl(2),
-                    category: new FormControl('keyword2'),
-                    keywords: new FormControl(['keyword4', 'keyword5', 'keyword6'])
+                new UntypedFormBuilder().group({
+                    id: new UntypedFormControl(2),
+                    category: new UntypedFormControl('keyword2'),
+                    keywords: new UntypedFormControl(['keyword4', 'keyword5', 'keyword6'])
                 })
             ]),
-            newListName: new FormControl(null, Validators.required),
-            newListKeywords: new FormControl(null, Validators.required)
+            newListName: new UntypedFormControl(null, Validators.required),
+            newListKeywords: new UntypedFormControl(null, Validators.required)
         }) as any;
         underTest.keywordList = keywordList;
         const mockEvent = [];
@@ -773,17 +773,17 @@ describe('SerpTabContentComponent Test', () => {
 
     function initKeywordForm() {
         underTest.keywordForm = mockFormBuilder.group({
-            keywordList: new FormArray([]),
-            newListName: new FormControl(null, Validators.required),
-            newListKeywords: new FormControl(null, Validators.required)
+            keywordList: new UntypedFormArray([]),
+            newListName: new UntypedFormControl(null, Validators.required),
+            newListKeywords: new UntypedFormControl(null, Validators.required)
         }) as any;
     }
 
     function initSettingForm() {
         underTest.settingForm = mockFormBuilder.group({
-            isMonitoringEnabled: new FormControl(setting.status),
-            city: new FormControl(setting.city),
-            frequency: new FormControl(setting.frequency)
+            isMonitoringEnabled: new UntypedFormControl(setting.status),
+            city: new UntypedFormControl(setting.city),
+            frequency: new UntypedFormControl(setting.frequency)
         }) as any;
     }
 

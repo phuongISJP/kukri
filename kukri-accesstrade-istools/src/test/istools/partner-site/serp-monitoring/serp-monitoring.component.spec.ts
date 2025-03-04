@@ -5,7 +5,7 @@ import {SerpMonitoringComponent} from '../../../../app/istools/partner-site';
 import { Observable, of, throwError } from 'rxjs';
 
 class MockRouter {
-    navigate(): void { }
+    navigate(...params: any): void { }
 }
 
 class MockActivatedRoute {

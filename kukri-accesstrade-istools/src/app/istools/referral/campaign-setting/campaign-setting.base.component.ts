@@ -1,6 +1,6 @@
 import { ActivatedRoute, Router } from "@angular/router";
 import { HttpErrorResponse } from "@angular/common/http";
-import { OnInit } from "@angular/core";
+import { OnInit, Directive } from "@angular/core";
 import {
     CampaignResultDetailModel,
     emptyOption,
@@ -19,6 +19,7 @@ import { newLineHtml, Permissions } from "../../../shared/constants";
 import CPA_SALES = RewardTypeModule.CPA_SALES;
 import CPC = RewardTypeModule.CPC;
 
+@Directive()
 export class CampaignSettingBaseComponent implements OnInit {
 
     prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again.';

@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import {
     CampaignService,
@@ -28,27 +28,27 @@ import {
     StaffAccountService,
     updateIdType
 } from '../../../shared';
-import {BaseUpdateComponent} from '../base-update.component';
-import {env} from '../../../../environments/environment';
-import {forkJoin} from 'rxjs';
+import { BaseUpdateComponent } from '../base-update.component';
+import { env } from '../../../../environments/environment';
+import { forkJoin } from 'rxjs';
 
-@Component({
+@Component( {
     templateUrl: './mass-approval.component.html',
     styleUrls: [
         './mass-approval.component.css'
     ]
-})
+} )
 
-export class MassApprovalComponent extends BaseUpdateComponent {
+export class MassApprovalComponent extends BaseUpdateComponent implements OnInit {
     readonly nextDateAvailable: number = -90;
     conversionStatus = conversionStatus;
     updateIdType = updateIdType;
-    email: string = "";
+    email = '';
     campaignValidation: any;
-    isShowEmailCheckPopup: boolean = false;
-    isShowUpdateConfirmPopup: boolean = false;
-    isShowUpdateFailPopup: boolean = false;
-    isShowUpdateSuccessPopup: boolean = false;
+    isShowEmailCheckPopup = false;
+    isShowUpdateConfirmPopup = false;
+    isShowUpdateFailPopup = false;
+    isShowUpdateSuccessPopup = false;
     dateRangePicker: any;
     customDate: any;
     conversionConfirmationTimeType: any = conversionConfirmationTimeType;
@@ -63,15 +63,19 @@ export class MassApprovalComponent extends BaseUpdateComponent {
 
 
     constructor( protected campaignService: CampaignService,
-        protected countryService: CountryService,
-        protected momentService: MomentService,
-        protected monthlyClosureService: MonthlyClosureService,
-        protected permissionService: PermissionService,
-        protected staffAccountService: StaffAccountService,
-        private massApprovalService: MassApprovalService,
-        protected localizationService: LocalizationService,
-        protected dateRangePickerService: DateRangePickerService
-    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService ); }
+                 protected countryService: CountryService,
+                 protected momentService: MomentService,
+                 protected monthlyClosureService: MonthlyClosureService,
+                 protected permissionService: PermissionService,
+                 protected staffAccountService: StaffAccountService,
+                 private massApprovalService: MassApprovalService,
+                 protected localizationService: LocalizationService,
+                 protected dateRangePickerService: DateRangePickerService
+    ) {
+        super( campaignService, countryService, momentService,
+            monthlyClosureService, permissionService, localizationService,
+            staffAccountService, dateRangePickerService );
+    }
 
     ngOnInit(): void {
         if ( this.isCountrySelectionEnabled ) {
@@ -122,7 +126,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     }
 
     idsFormatter(): void {
-        this.conditions.ids = this.conditions.ids.replace(/\n$/gm, '' ).replace(/ /g, '');
+        this.conditions.ids = this.conditions.ids.replace( /\n$/gm, '' ).replace( / /g, '' );
     }
 
     update() {
@@ -153,11 +157,12 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.updateConfirmPopupConfiguration.isActionConfirmationButtonLeft = false;
         const message: { [key: string]: number | string } = {};
         message[conversionUpdateConfirmParamNames.conversionStatus] = this.conditions.selectedConversionStatus;
-        message[conversionUpdateConfirmParamNames.conversionIds] = this.conditions.ids.split( "\n" ).length;
+        message[conversionUpdateConfirmParamNames.conversionIds] = this.conditions.ids.split( '\n' ).length;
         message[conversionUpdateConfirmParamNames.email] = this.email;
         let updateConfirmMessage = conversionLocalizationMessages.updateConfirmMessage;
-        if (this.conditions.selectedConversionStatus != conversionStatus.pending) {
-            message[conversionUpdateConfirmParamNames.confirmationDate] = this.convertToLongDateFormat(this.conditions.selectedConfirmationDate);
+        if ( this.conditions.selectedConversionStatus != conversionStatus.pending ) {
+            message[conversionUpdateConfirmParamNames.confirmationDate]
+                = this.convertToLongDateFormat( this.conditions.selectedConfirmationDate );
         } else {
             updateConfirmMessage = conversionLocalizationMessages.updateConfirmMessageIgnoreConfirmmationDate;
         }
@@ -217,67 +222,73 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     setDateRangePicker() {
         this.monthlyClosureService.getClosedMonths().subscribe(
             ( closedMonth: ClosureTargetMonth[] ) => {
-                const targetDate = this.getMinDate(closedMonth);
-                const targetDateMoment = this.momentService.getMomentDate(targetDate);
+                const targetDate = this.getMinDate( closedMonth );
+                const targetDateMoment = this.momentService.getMomentDate( targetDate );
                 const currentDateMoment = this.momentService.getMoment();
                 this.customDate = targetDate;
                 this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
                     targetDate,
-                    currentDateMoment.diff(targetDateMoment, 'days'),
+                    currentDateMoment.diff( targetDateMoment, 'days' ),
                     this.nextDateAvailable,
                     this.momentService.longDateFormat
                 );
             },
             error => {
                 this.isFailed = true;
-            });
+            } );
     }
 
-    getMinDate(closedMonth: ClosureTargetMonth[]): string {
-        return this.momentService.getStartDateOfMonth(closedMonth.reduce((a, b) => a.targetMonth.localeCompare(b.targetMonth) > 0 ? b : a).targetMonth);
+    getMinDate( closedMonth: ClosureTargetMonth[] ): string {
+        return this.momentService.getStartDateOfMonth( closedMonth.reduce( ( a, b ) =>
+            a.targetMonth.localeCompare( b.targetMonth ) > 0 ? b : a ).targetMonth );
     }
 
     onConfirmationTypeChanged() {
-        switch (this.conditions.selectedConversionConfirmationTimeType) {
+        switch ( this.conditions.selectedConversionConfirmationTimeType ) {
             case conversionConfirmationTimeType.today:
                 this.conditions.selectedConfirmationDate = this.today;
-            break;
+                break;
             case conversionConfirmationTimeType.endOfTargetMonth:
                 this.conditions.selectedConfirmationDate = this.lastDayOfClosedTargetMonth;
-            break;
+                break;
             case conversionConfirmationTimeType.custom:
                 this.conditions.selectedConfirmationDate = this.customDate;
-            break;
+                break;
         }
     }
-    
+
     hasMassActionApproveCsvShowPermission() {
-        forkJoin([this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ),
+        forkJoin( [this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ),
             this.permissionService.hasPermission( Permissions.approvedToPendingOrRejected ),
             this.permissionService.hasPermission( Permissions.rejectedToPendingOrApproved ),
             this.permissionService.hasPermission( Permissions.pendingToApprovedOrRejected )
-        ]).subscribe(([hasPermissionOfActionApproveCsv, hasPermissionOfApprovedToPendingOrRejected, hasPermissionOfRejectedToPendingOrApproved, hasPermissionOfPendingToApprovedOrRejected]) =>{
+        ] ).subscribe( ( [hasPermissionOfActionApproveCsv,
+                             hasPermissionOfApprovedToPendingOrRejected,
+                             hasPermissionOfRejectedToPendingOrApproved,
+                             hasPermissionOfPendingToApprovedOrRejected] ) => {
             this.hasPermissionOfActionApproveCsv = hasPermissionOfActionApproveCsv;
             this.hasPermissionOfApprovedToPendingOrRejected = hasPermissionOfApprovedToPendingOrRejected;
             this.hasPermissionOfRejectedToPendingOrApproved = hasPermissionOfRejectedToPendingOrApproved;
             this.hasPermissionOfPendingToApprovedOrRejected = hasPermissionOfPendingToApprovedOrRejected;
-            if (this.hasPermissionOfApprovedToPendingOrRejected || this.hasPermissionOfRejectedToPendingOrApproved || this.hasPermissionOfPendingToApprovedOrRejected){
+            if ( this.hasPermissionOfApprovedToPendingOrRejected ||
+                this.hasPermissionOfRejectedToPendingOrApproved ||
+                this.hasPermissionOfPendingToApprovedOrRejected ) {
                 this.hasPermission = true;
                 this.initStatusWithPermission();
-            }else {
+            } else {
                 this.errorMessage = conversionPermissions.noPermissions;
                 this.hasPermission = false;
             }
         }, error => {
             this.errorMessage = conversionPermissions.noPermissions;
             this.hasPermission = false;
-        });
+        } );
     }
 
-    initStatusWithPermission(){
-        if ( this.hasPermissionOfRejectedToPendingOrApproved || this.hasPermissionOfPendingToApprovedOrRejected ){
+    initStatusWithPermission() {
+        if ( this.hasPermissionOfRejectedToPendingOrApproved || this.hasPermissionOfPendingToApprovedOrRejected ) {
             this.conditions.selectedConversionStatus = conversionStatus.approved;
-        } else if ( this.hasPermissionOfApprovedToPendingOrRejected) {
+        } else if ( this.hasPermissionOfApprovedToPendingOrRejected ) {
             this.conditions.selectedConversionStatus = conversionStatus.rejected;
         }
     }

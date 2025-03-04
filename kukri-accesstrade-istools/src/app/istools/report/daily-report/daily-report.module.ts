@@ -2,28 +2,29 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import {
-    SingleAutocompleteModule,
+    AtPaginationModule,
     BaseModule,
-    DateRangePickerModule,
+    DirectivesModule,
+    MultilineNumberValidatorModule,
     MultiSelectorModule,
     PipesModule,
-    MultilineNumberValidatorModule,
-    AtPaginationModule
-} from '../../../shared/modules';
+    SingleAutocompleteModule
+} from '../../../shared';
 import { DailyReportComponent } from './daily-report.component';
-import { NgSelectModule } from "@ng-select/ng-select";
+import { NgSelectModule } from '@ng-select/ng-select';
+
 @NgModule({
     imports: [
         BaseModule,
         FormsModule,
         Ng2GoogleChartsModule,
         SingleAutocompleteModule,
-        DateRangePickerModule,
         MultiSelectorModule,
         PipesModule,
         MultilineNumberValidatorModule,
         NgSelectModule,
-        AtPaginationModule
+        AtPaginationModule,
+        DirectivesModule
     ],
     declarations: [ DailyReportComponent ],
     exports: [ DailyReportComponent ]

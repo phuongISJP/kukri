@@ -34,7 +34,7 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Period" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
+                            <input appDateRangePicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
                         </div>
                         <label class="col-md-1 control-label">{{"Date Type" | translate}}</label>
                         <div class="col-md-3 control-label">
@@ -238,7 +238,7 @@
                         <div class="panel-body">
                             <div class="clearfix">
                                 <div class="info left">
-                                    <h4 class="mt0 text-danger text-bold">{{summary.rows}}</h4>
+                                    <h4 class="mt0 text-danger text-bold">{{summary.rows | thousandsSeparator }}</h4>
                                     <h5 class="text-light mb0">{{"Rows" | translate}}</h5>
                                 </div>
                             </div>
@@ -250,7 +250,7 @@
                         <div class="panel-body">
                             <div class="clearfix">
                                 <div class="info left">
-                                    <h4 class="mt0 text-info text-bold">{{summary.clicks}}</h4>
+                                    <h4 class="mt0 text-info text-bold">{{summary.clicks | thousandsSeparator}}</h4>
                                     <h5 class="text-light mb0">{{"Clicks" | translate}}</h5>
                                 </div>
                             </div>
@@ -262,7 +262,7 @@
                         <div class="panel-body">
                             <div class="clearfix">
                                 <div class="info left">
-                                    <h4 class="mt0 text-success text-bold">{{summary.conversions}}</h4>
+                                    <h4 class="mt0 text-success text-bold">{{summary.conversions | thousandsSeparator}}</h4>
                                     <h5 class="text-light mb0">{{"Conversions" | translate}}</h5>
                                 </div>
                             </div>
@@ -274,7 +274,7 @@
                         <div class="panel-body">
                             <div class="clearfix">
                                 <div class="info left">
-                                    <h4 class="mt0 text-info text-bold">{{summary.transactionItems}}</h4>
+                                    <h4 class="mt0 text-info text-bold">{{summary.transactionItems | thousandsSeparator}}</h4>
                                     <h5 class="text-light mb0">{{"Transaction Items" | translate}}</h5>
                                 </div>
                             </div>
@@ -286,7 +286,7 @@
                         <div class="panel-body">
                             <div class="clearfix">
                                 <div class="info left">
-                                    <h4 class="mt0 text-pink text-bold">{{summary.atCommission | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                                    <h4 class="mt0 text-pink text-bold">{{summary.atCommission | thousandsSeparator | currency: currencyCode}}</h4>
                                     <h5 class="text-light mb0">{{"AT Commission" | translate}}</h5>
                                 </div>
                             </div>
@@ -298,7 +298,7 @@
                         <div class="panel-body">
                             <div class="clearfix">
                                 <div class="info left">
-                                    <h4 class="mt0 text-primary text-bold">{{summary.reward | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                                    <h4 class="mt0 text-primary text-bold">{{summary.reward | thousandsSeparator | currency: currencyCode}}</h4>
                                     <h5 class="text-light mb0">{{"Publisher Reward" | translate}}</h5>
                                 </div>
                             </div>

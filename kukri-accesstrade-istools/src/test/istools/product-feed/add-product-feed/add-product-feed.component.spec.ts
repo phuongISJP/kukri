@@ -7,7 +7,7 @@ import { AlertsService, CampaignService, CreativeService, ItemGroup, ProductFeed
 import { AddProductFeedComponent } from 'src/app/istools/product-feed/add-product-feed/add-product-feed.component';
 
 class MockActivatedRoute {
-    params: Observable<any> = null;
+    params: Observable<any> = of({ campaignId: '1' });
 }
 
 class MockCampaignService {
@@ -17,7 +17,7 @@ class MockCampaignService {
 }
 
 class MockCreativeService {
-    insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<void> {
+    insertProductFeed(campaignId: number, name: string, description: string, fileName: string): Observable<any> {
         return of(undefined);
     }
 
@@ -71,16 +71,16 @@ describe('AddProductFeedComponent Test', () => {
 
     it('Method ngOnInit SHOULD call methods correctly WHEN called', () => {
         // given
-        const campaignName = 'campaignName';
         spyOn(underTest, 'loadProductFeedList').and.stub();
         spyOn(underTest, 'initFileNames').and.stub();
-        spyOn(mockActivatedRoute, 'params').and.stub();
+        mockActivatedRoute.params = of({ campaignId: 1 });
         spyOn(underTest, 'loadCampaignName').and.stub();
         
         // when
         underTest.ngOnInit();
         
         // then
+        expect(underTest.campaignId).toBe(1);
         expect( underTest.loadProductFeedList ).toHaveBeenCalled();
         expect( underTest.loadCampaignName ).toHaveBeenCalled();
     });

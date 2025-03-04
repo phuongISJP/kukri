@@ -1,21 +1,40 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import {
-    AutoUpdateConversionRankSettingDetails, AutoUpdateConversionRankUpdatePayload,
-    autoUpdateRankPopup, AutoUpdateRankService,
-    calculationType, CampaignService,
-    conversionUpdateRankSettingTableHeader, CountryService, DateRangePickerService,
-    EXCLUDE_PUBLISHER_IDS_PATH, hasRankSettingError, isRangesOverlap,
-    LocalizationService, MomentService, MonthlyClosureService, PermissionService,
-    PopupConfiguration, RankSetting, ResponseStatusCodes, StaffAccountService,
-    statuses, STRING_EMPTY,
+    AutoUpdateConversionRankSettingDetails,
+    AutoUpdateConversionRankUpdatePayload,
+    autoUpdateRankPopup,
+    AutoUpdateRankService,
+    calculationType,
+    CampaignService,
+    conversionUpdateRankSettingTableHeader,
+    CountryService,
+    DateRangePickerService,
+    EXCLUDE_PUBLISHER_IDS_PATH,
+    hasRankSettingError,
+    isRangesOverlap,
+    LocalizationService,
+    MomentService,
+    MonthlyClosureService,
+    PermissionService,
+    PopupConfiguration,
+    RankSetting,
+    ResponseStatusCodes,
+    StaffAccountService,
+    STRING_EMPTY,
     TARGET_PUBLISHER_IDS_PATH
 } from '../../../../shared';
-import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
-import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
-import {Router} from '@angular/router';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+    UntypedFormArray,
+    UntypedFormBuilder,
+    UntypedFormControl,
+    UntypedFormGroup,
+    Validators
+} from '@angular/forms';
+import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
 import * as moment from 'moment';
-import {BaseUpdateComponent} from '../../base-update.component';
+import { BaseUpdateComponent } from '../../base-update.component';
 
 @Component({
     selector: 'app-update-rank-setting',
@@ -32,7 +51,7 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
     ];
 
     tempValues = [];
-    editForm: FormGroup;
+    editForm: UntypedFormGroup;
     isShowConfirmPopup: boolean;
     maxSettingItems = 20;
     formControlNames = [
@@ -56,7 +75,7 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
         protected dateRangePickerService: DateRangePickerService,
         private dialogRef: MatDialogRef<UpdateRankSettingComponent>,
         protected localizationService: LocalizationService,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private router: Router,
         protected momentService: MomentService,
         private autoUpdateRankService: AutoUpdateRankService,
@@ -109,13 +128,13 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
     }
 
     initForm() {
-        this.editForm = new FormGroup({
+        this.editForm = new UntypedFormGroup({
             settingLevels: this.formBuilder.array([
                 this.formBuilder.group({
-                    greaterThanEqual: new FormControl(0, [Validators.required]),
-                    lessThan: new FormControl(''),
-                    rank: new FormControl(5, [Validators.required]),
-                    isOldRank: new FormControl(false)
+                    greaterThanEqual: new UntypedFormControl(0, [Validators.required]),
+                    lessThan: new UntypedFormControl(''),
+                    rank: new UntypedFormControl(5, [Validators.required]),
+                    isOldRank: new UntypedFormControl(false)
                 })
             ])
         });
@@ -124,10 +143,10 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
     initSettingLevels() {
         this.rankSettingDetail.rankSettings.forEach((value, index) => {
             const control = this.formBuilder.group({
-                greaterThanEqual: new FormControl({value: value.greaterThanEqual, disabled: index !== 0}, [Validators.required]),
-                lessThan: new FormControl(value.lessThan),
-                rank: new FormControl(value.rank, [Validators.required, Validators.min(5)]),
-                isOldRank: new FormControl(true)
+                greaterThanEqual: new UntypedFormControl({value: value.greaterThanEqual, disabled: index !== 0}, [Validators.required]),
+                lessThan: new UntypedFormControl(value.lessThan),
+                rank: new UntypedFormControl(value.rank, [Validators.required, Validators.min(5)]),
+                isOldRank: new UntypedFormControl(true)
             });
             if (this.settingLevels.length > 0) {
                 this.lastSettingLevel.markAsPristine();
@@ -142,7 +161,7 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
     }
 
     get settingLevels() {
-        return this.editForm.get('settingLevels') as FormArray;
+        return this.editForm.get('settingLevels') as UntypedFormArray;
     }
 
     get lastSettingLevel() {
@@ -153,10 +172,10 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
         if (this.settingLevels.length <= this.maxSettingItems) {
             const previousLessThanValue = Number(this.settingLevels.controls[index].get('lessThan').value);
             const control = this.formBuilder.group({
-                greaterThanEqual: new FormControl({value: previousLessThanValue || 0, disabled: true}, [Validators.required]),
-                lessThan: new FormControl(''),
-                rank: new FormControl('', [Validators.required, Validators.min(5)]),
-                isOldRank: new FormControl(false)
+                greaterThanEqual: new UntypedFormControl({value: previousLessThanValue || 0, disabled: true}, [Validators.required]),
+                lessThan: new UntypedFormControl(''),
+                rank: new UntypedFormControl('', [Validators.required, Validators.min(5)]),
+                isOldRank: new UntypedFormControl(false)
             });
             if (this.settingLevels.length > 0) {
                 this.lastSettingLevel.markAsPristine();
@@ -355,6 +374,13 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
         } else if (!hasRankSettingError(this.settingLevels.at(index))
             && lastIndex === index && value) {
             this.settingLevels.at(index).get('lessThan').setErrors({lastLessThanMustBeEmpty: true});
+        }
+    }
+
+    onTab( $event: any, i: number ) {
+        if ($event.keyCode === 9) {
+            $event.preventDefault();
+            this.addControl(i);
         }
     }
 }

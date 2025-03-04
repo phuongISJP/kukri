@@ -14,9 +14,6 @@ import { DetailsTabModule } from '../tabs/details/details-tab.module';
         BaseModule,
         FormsModule,
         DetailsTabModule
-    ],
-    entryComponents: [
-        DetailsTabComponent
     ]
 } )
 export class DetailsModule {

@@ -1,11 +1,10 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { EmailService } from '../../../../app';
-import { ApiService } from "../../../../app/shared/services/common/api.service";
+import { inject, TestBed } from '@angular/core/testing';
+import { ApiService, EmailService } from '../../../../app';
 import { Observable, of } from 'rxjs';
-import { Assert } from "../../../assert";
 
 export class MockApiService {
-    getPlainText() {
+    getPlainText(): Observable<any> {
+        return null;
     }
 }
 
@@ -27,18 +26,18 @@ describe('EmailService Test', () => {
 
   it('Method findStaffEmail SHOULD return correct data WHEN called', () => {
       // given
-      const expected:string = 'email';
+      const expected = 'email';
       spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
 
       // when
-      let actual = underTest.findStaffEmail();
+      const actual = underTest.findStaffEmail();
 
       // then
       actual.subscribe(
               value => {
                   expect( value ).toBe( expected );
               }
-          )
+          );
   });
 });
 

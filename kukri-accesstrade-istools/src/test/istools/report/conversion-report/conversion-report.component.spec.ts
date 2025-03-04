@@ -30,16 +30,15 @@ import {
     ReportService,
     SiteService
 } from '../../../../app';
-import { Response, ResponseOptions } from "@angular/http";
 import {
     PendingForMerchantPaymentConfiguration
 } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
-import { 
+import {
     MerchantPaymentApprovedEnableConfiguration
 } from 'src/app/shared/models/campaign-closure/merchant-payment-approved-ennable-configurations.model';
 
 class MockDateRangePickerService {
-};
+}
 
 class MockMomentService {
     getMomentStartDateOfThisMonth(): string {
@@ -51,25 +50,25 @@ class MockMomentService {
     formatDate( momentDate: any ) {
         return '';
     }
-};
+}
 
 class MockLocalizationService {
 
-};
+}
 
 class MockFileService {
     downloadCSVFile( data: ( string[][] | {} ), fileName: string ): void { }
-};
+}
 
 class MockCheckboxService {
     initCheckboxesAllChecked( array: string[] ): Checkbox[] {
         return null;
     }
-};
+}
 
 export class MockCheckboxFilterPipe {
-    transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; };
-};
+    transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; }
+}
 
 class MockItemValuesPipe {
     transform( items: Item[], separator: string ): string {
@@ -77,42 +76,42 @@ class MockItemValuesPipe {
             return item.value.toString();
         } ).join( separator );
     }
-};
+}
 
 class MockMerchantAccountService {
 
-};
+}
 
 class MockPublisherAccountService {
 
-};
+}
 
 class MockCampaignService {
 
-};
+}
 
 class MockSiteService {
 
-};
+}
 
 class MockReportService {
     getConversionReport( conditions: ConversionReportConditions, zoneId: string ):
-        Observable<ConversionReport> { return null };
+        Observable<any> { return null; }
     getAllConversion( conditions: ConversionReportConditions, zoneId: string ):
-        Observable<ConversionReport> { return null };
-};
+        Observable<any> { return null; }
+}
 
 class MockGoogleChartsService {
 
-};
+}
 
 class MockCategoryService {
 
-};
+}
 
 class MockPublisherAgencyService {
 
-};
+}
 
 class MockCountryService {
     getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
@@ -121,15 +120,15 @@ class MockCountryService {
     getMerchantPaymentApprovedEnableConfiguration(): Observable<MerchantPaymentApprovedEnableConfiguration[]>{
         return null;
     }
-};
+}
 
 class MockEmailService {
 
-};
+}
 
 class MockPermissionService {
 
-};
+}
 
 describe( 'ConversionReportComponent Test', () => {
     let underTest: ConversionReportComponent;
@@ -180,21 +179,21 @@ describe( 'ConversionReportComponent Test', () => {
     beforeEach( inject( [DateRangePickerService, MomentService, LocalizationService,
         FileService, CheckboxService, CheckboxFilterPipe,  ItemValuesPipe,
         MerchantAccountService, PublisherAccountService,
-        CampaignService, SiteService, ReportService,  GoogleChartsService, 
+        CampaignService, SiteService, ReportService,  GoogleChartsService,
         CategoryService, PublisherAgencyService, CountryService, EmailService, PermissionService],
         ( dateRangePickerService: DateRangePickerService,
-            momentService: MomentService,
-            localizationService: LocalizationService, fileService: FileService,
-            checkboxService: CheckboxService, checkboxFilterPipe: CheckboxFilterPipe,
-            itemValuesPipe: ItemValuesPipe,
-            merchantAccountService: MerchantAccountService,
-            publisherAccountService: PublisherAccountService, campaignService: CampaignService,
-            siteService: SiteService, reportService: ReportService,
-            googleChartsService: GoogleChartsService,
-            categoryService: CategoryService,
-            publisherAgencyService: PublisherAgencyService,
-            countryService: CountryService, emailService: EmailService,
-            permissionService: PermissionService) => {
+          momentService: MomentService,
+          localizationService: LocalizationService, fileService: FileService,
+          checkboxService: CheckboxService, checkboxFilterPipe: CheckboxFilterPipe,
+          itemValuesPipe: ItemValuesPipe,
+          merchantAccountService: MerchantAccountService,
+          publisherAccountService: PublisherAccountService, campaignService: CampaignService,
+          siteService: SiteService, reportService: ReportService,
+          googleChartsService: GoogleChartsService,
+          categoryService: CategoryService,
+          publisherAgencyService: PublisherAgencyService,
+          countryService: CountryService, emailService: EmailService,
+          permissionService: PermissionService) => {
             underTest = new ConversionReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe,  itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
@@ -204,7 +203,7 @@ describe( 'ConversionReportComponent Test', () => {
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
         // given
-        const startDateOfThisMonth = '1538319600000'
+        const startDateOfThisMonth = '1538319600000';
         const fromDate = '2018-10-01';
         const toDate = '2018-10-17';
         spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
@@ -315,8 +314,8 @@ describe( 'ConversionReportComponent Test', () => {
         const toDate = '2018-01-02';
         const fileName = 'ConversionReport_2018-01-01-2018-01-02';
         const conditions: ConversionReportConditions = new ConversionReportConditions( fromDate, toDate );
-        const dataWithFlattenedParameters: { [index: number]: Object } = ['test'];
-        const dataForExport: { [index: number]: Object } = ['dataForExport'];
+        const dataWithFlattenedParameters: any = 'dataWithFlattenedParameters';
+        const dataForExport: any = ['dataForExport'];
         const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
         const conversionReportItem: ConversionReportItem = new ConversionReportItem();
         conversionReportItem.conversions = 99;
@@ -380,7 +379,7 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( exportHeaders['Conversion ID'] ).toBe( 'conversionId' );
-        expect( exportHeaders['Status'] ).toBe( 'status' );
+        expect( exportHeaders.Status ).toBe( 'status' );
         expect( exportHeaders['Transaction ID'] ).toBe( 'verificationId' );
         expect( exportHeaders['Click Time'] ).toBe( 'clickTime' );
         expect( exportHeaders['Conversion Time'] ).toBe( 'conversionTime' );
@@ -424,11 +423,11 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaders['Publisher Agent Bonus'] ).toBe( 'publisherAgentBonus' );
         expect( exportHeaders['Merchant Agent Bonus'] ).toBe( 'merchantAgentBonus' );
         expect( exportHeaders['Bonus Setting ID'] ).toBe( 'bonusSettingId' );
-        expect( exportHeaders['c1'] ).toBe( 'c1' );
+        expect( exportHeaders.c1 ).toBe( 'c1' );
         expect( exportHeaders['c3-1'] ).toBe( 'c3-1' );
         expect( exportHeaders['c3-2'] ).toBe( 'c3-2' );
         expect( exportHeaders['2'] ).toBe( '2' );
-        
+
         expect( exportHeaderLabels[0] ).toBe( 'Conversion ID' );
         expect( exportHeaderLabels[1] ).toBe( 'Status' );
         expect( exportHeaderLabels[2] ).toBe( 'Transaction ID' );
@@ -495,7 +494,7 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( actual ).toEqual( [{ c1: 'v1', conversionId: 'ConvertedValue' }, { conversionId: 'ConvertedValue' },
-        { 'c3-1': 'v3-1', 'c3-2': 'v3-2', conversionId: 'ConvertedValue' }] )
+        { 'c3-1': 'v3-1', 'c3-2': 'v3-2', conversionId: 'ConvertedValue' }] );
         expect( underTest.convertReportItem ).toHaveBeenCalledWith( conversion1, 'conversionId' );
         expect( underTest.convertReportItem ).toHaveBeenCalledWith( conversion2, 'conversionId' );
         expect( underTest.convertReportItem ).toHaveBeenCalledWith( conversion3, 'conversionId' );
@@ -540,9 +539,9 @@ describe( 'ConversionReportComponent Test', () => {
     it( 'Method addHeadersToExportData SHOULD return correct data WHEN called', () => {
         // given
         const flattenedData = [{ conversionId: 1, c1: 'v1' }, { conversionId: 2, additionalParameter: 'test' }, { conversionId: 3, 'c3-1': 'v3-1', 'c3-2': 'v3-2' }];
-        const exportHeaders = { 'Seq Number': 'conversionId', 'c1': 'c1', 'c3-1': 'c3-1', 'c3-2': 'c3-2', '2': 'additionalParameter' };
+        const exportHeaders = { 'Seq Number': 'conversionId', c1: 'c1', 'c3-1': 'c3-1', 'c3-2': 'c3-2', 2: 'additionalParameter' };
         const exportHeaderLabels = ['Seq Number', 'c1', 'c3-1', 'c3-2', '2'];
-        
+
         // when
         const actual = underTest.addHeadersToExportData( flattenedData, exportHeaders, exportHeaderLabels );
 
@@ -622,9 +621,8 @@ describe( 'ConversionReportComponent Test', () => {
     it( 'Method showReport SHOULD set true on failed WHEN occurred error and error instance is Response and error status is 404', () => {
         // given
         const conditions = createConversionReportConditions();
-        const response = new Response( new ResponseOptions() );
+        const response = { status: 404 };
         const zoneId = 'Asia/Jakarta';
-        response.status = 404;
         spyOn( underTest, 'prepareReportConditions' ).and.stub();
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( throwError( response ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
@@ -646,8 +644,7 @@ describe( 'ConversionReportComponent Test', () => {
         // given
         const conditions = createConversionReportConditions();
         const zoneId = 'Asia/Jakarta';
-        const response = new Response( new ResponseOptions() );
-        response.status = 500;
+        const response = { status: 500 };
         spyOn( underTest, 'prepareReportConditions' ).and.stub();
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( throwError( response ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
@@ -680,8 +677,8 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'doNext' ).and.stub();
-        var spy = spyOn(underTest, "loadReportItems").and.stub();
-        var spyExport = spyOn(underTest, "exportConversionReportDataToCSV").and.stub();
+        const spy = spyOn(underTest, 'loadReportItems').and.stub();
+        const spyExport = spyOn(underTest, 'exportConversionReportDataToCSV').and.stub();
 
         // when
         underTest.showReport();
@@ -725,7 +722,7 @@ describe( 'ConversionReportComponent Test', () => {
         const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
         new PendingForMerchantPaymentConfiguration('MY', true),
         new PendingForMerchantPaymentConfiguration('SG', true)
-        ]
+        ];
         underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
         underTest.merchantPaymentApprovedEnableConfiguration = [];
         underTest.selectedCountryCode = 'SG';
@@ -744,7 +741,7 @@ describe( 'ConversionReportComponent Test', () => {
         const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
         new PendingForMerchantPaymentConfiguration('MY', false),
         new PendingForMerchantPaymentConfiguration('SG', false)
-        ]
+        ];
         underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
         underTest.merchantPaymentApprovedEnableConfiguration = [];
         underTest.selectedCountryCode = 'SG';
@@ -767,7 +764,7 @@ describe( 'ConversionReportComponent Test', () => {
 
     function setSelectedItems(): void {
         underTest.conditions = createConversionReportConditions();
-        underTest.conditions.selectedCountryCode = "ID";
+        underTest.conditions.selectedCountryCode = 'ID';
         const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
         underTest.conversionStatuses = selectedStatuses;
         const selectedDeviceTypes: Checkbox[] = [];

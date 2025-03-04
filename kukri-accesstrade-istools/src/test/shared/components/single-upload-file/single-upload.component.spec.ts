@@ -1,7 +1,6 @@
 import {LocalizationService, SingleUploadComponent} from '../../../../app';
 import {inject, TestBed} from '@angular/core/testing';
 import {ElementRef, EventEmitter} from '@angular/core';
-import {of} from 'rxjs';
 
 class MockLocalizationService {
     localize(message: string): string {
@@ -29,7 +28,7 @@ describe('SingleUploadComponent Test', () => {
     const createMockFiles = (fileNames: string[], type: string): File[] => {
         const files: File[] = [];
         fileNames.forEach((fileName) => {
-            const file = new File([], fileName, {type: type});
+            const file = new File([], fileName, { type });
             files.push(file);
         });
         return files;
@@ -56,30 +55,30 @@ describe('SingleUploadComponent Test', () => {
         }));
 
     it('Method saveFiles should emit files if file type is text/csv', () => {
-        //given
+        // given
         const files = createMockFiles(['test.csv'], 'text/csv');
-        spyOn(underTest.onFileUpload, 'emit').and.returnValue(of(files));
-        spyOn(underTest, 'onFileChange').and.returnValue(of(files));
+        spyOn(underTest.onFileUpload, 'emit').and.stub();
+        spyOn(underTest, 'onFileChange').and.stub();
         spyOn(underTest, 'handleBrowseFile').and.stub();
 
-        //when
+        // when
         underTest.saveFiles(files);
 
-        //then
+        // then
         expect(underTest.files).toEqual(files);
         expect(underTest.onFileUpload.emit).toHaveBeenCalledWith(files);
     });
 
     it('Method clipText should return new string with new length ', () => {
-        //given
+        // given
         const name = 'this is sample text';
         const maxLength = 4;
         const last = 4;
 
-        //when
+        // when
         const result = underTest.clipText(name, maxLength, last);
 
-        //then
+        // then
         expect(result).toEqual('this....text');
     });
 });

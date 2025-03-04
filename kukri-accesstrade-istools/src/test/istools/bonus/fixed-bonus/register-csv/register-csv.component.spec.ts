@@ -16,7 +16,6 @@ import {
     StaffAccountService
 } from '../../../../../app';
 import {RegisterCsvComponent} from '../../../../../app/istools/bonus/fixed-bonus';
-import {Response, ResponseOptions} from '@angular/http';
 
 class MockFileService {
 }
@@ -62,7 +61,7 @@ describe('RegisterCsvComponent', () => {
         const blob = new Blob([''], {type: 'text/html'});
         blob['lastModifiedDate'] = '';
         blob['name'] = fileName;
-        return <File> blob;
+        return blob as File;
     };
 
     beforeEach(() => {
@@ -95,7 +94,7 @@ describe('RegisterCsvComponent', () => {
 
     it('Method confirmRegisterProcess SHOULD not call any methods WHEN isConfirmed is false', () => {
         // given
-        spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(of('update result'));
+        spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(of(false));
         spyOn(underTest, 'setRegisterSuccessPopupConfiguration').and.stub();
         spyOn(underTest, 'setRegisterFailPopupConfiguration').and.stub();
 
@@ -111,7 +110,7 @@ describe('RegisterCsvComponent', () => {
 
     it('Method confirmRegisterProcess SHOULD call setRegisterSuccessPopupConfiguration method WHEN isConfirmed is true and success register', () => {
         // given
-        spyOn(mockBonusService, 'registerFixedBonus').withArgs(underTest.conditions).and.returnValue(of('update result'));
+        spyOn(mockBonusService, 'registerFixedBonus').withArgs(underTest.conditions).and.returnValue(of(true));
         spyOn(underTest, 'setRegisterSuccessPopupConfiguration').and.stub();
         spyOn(underTest, 'setRegisterFailPopupConfiguration').and.stub();
 
@@ -258,10 +257,12 @@ describe('RegisterCsvComponent', () => {
 
     it('Method setRegisterFailPopupConfiguration SHOULD set correct registerFailPopupConfiguration WHEN called', () => {
         // given
-        let error: any = new Response(new ResponseOptions());
-        error.status = 400;
-        error.error = new Error();
-        error.error.errorMessage = 'error message';
+        const error: any = {
+            status: 400,
+            error: {
+                errorMessage: 'error message'
+            }
+        };
         const message: { [key: string]: number | string } = {
             ['errorCode']: 400,
             ['errorMessage']: 'error message'

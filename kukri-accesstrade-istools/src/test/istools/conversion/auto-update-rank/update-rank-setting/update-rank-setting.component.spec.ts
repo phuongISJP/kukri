@@ -1,19 +1,21 @@
-import {inject, TestBed} from '@angular/core/testing';
-import {Observable, of} from 'rxjs';
-import {FormArray, FormBuilder, FormControl, FormGroup} from '@angular/forms';
-import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
+import { inject, TestBed } from '@angular/core/testing';
+import { Observable, of } from 'rxjs';
+import {
+    UntypedFormArray,
+    UntypedFormBuilder,
+    UntypedFormControl,
+    UntypedFormGroup
+} from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import {
     UpdateRankSettingComponent
 } from '../../../../../app/istools/conversion/auto-update-rank/update-rank-setting/update-rank-setting.component';
 import {
-    AutoUpdateConversionCondition,
     AutoUpdateConversionRankSettingDetails,
     AutoUpdateConversionRankUpdatePayload,
     AutoUpdateRankService,
     calculationType,
     CampaignService,
-    ConversionRank,
-    ConversionRankHistories,
     CountryService,
     DateRangePickerService,
     Item,
@@ -24,7 +26,7 @@ import {
     RankSetting,
     StaffAccountService
 } from '../../../../../app';
-import {Router} from '@angular/router';
+import { Router } from '@angular/router';
 
 class MockRouter {
     navigate(): void { }
@@ -113,13 +115,13 @@ class MockAutoUpdateRankService {
 }
 
 class MockDialogRef {
-    close() {}
+    close(param: any) {}
 }
-const mockFormArray = new FormArray([
-    new FormGroup({
-        greaterThanEqual: new FormControl(0),
-        lessThan: new FormControl(3),
-        rank: new FormControl(6)
+const mockFormArray = new UntypedFormArray([
+    new UntypedFormGroup({
+        greaterThanEqual: new UntypedFormControl(0),
+        lessThan: new UntypedFormControl(3),
+        rank: new UntypedFormControl(6)
     })
 ]);
 
@@ -161,7 +163,7 @@ describe('UpdateRankSettingComponent Test', () => {
                 {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: DateRangePickerService, useValue: mockDateRangePickerService},
                 {provide: MatDialogRef, useValue: mockDialogRef },
-                {provide: FormBuilder, useValue: mockFormBuilder},
+                {provide: UntypedFormBuilder, useValue: mockFormBuilder},
                 { provide: MAT_DIALOG_DATA, useValue: mockRankSettingDetail },
                 { provide: AutoUpdateConversionRankSettingDetails, useValue: mockRankSettingDetail }
             ]
@@ -169,7 +171,7 @@ describe('UpdateRankSettingComponent Test', () => {
     });
 
     beforeEach(inject([CampaignService, CountryService, MonthlyClosureService, PermissionService,
-            StaffAccountService, DateRangePickerService, MatDialogRef, LocalizationService, FormBuilder, Router, MomentService, AutoUpdateRankService, AutoUpdateConversionRankSettingDetails],
+            StaffAccountService, DateRangePickerService, MatDialogRef, LocalizationService, UntypedFormBuilder, Router, MomentService, AutoUpdateRankService, AutoUpdateConversionRankSettingDetails],
         (
             campaignService: CampaignService,
             countryService: CountryService,
@@ -179,7 +181,7 @@ describe('UpdateRankSettingComponent Test', () => {
             dateRangePickerService: DateRangePickerService,
             dialogRef: MatDialogRef<any>,
             localizationService: LocalizationService,
-            formBuilder: FormBuilder,
+            formBuilder: UntypedFormBuilder,
             router: Router,
             momentService: MomentService,
             autoUpdateRankService: AutoUpdateRankService,
@@ -200,7 +202,7 @@ describe('UpdateRankSettingComponent Test', () => {
                 autoUpdateRankService,
                 rankSettingDetail
             );
-            underTest.editForm = new FormGroup({
+            underTest.editForm = new UntypedFormGroup({
                 settingLevels: mockFormArray
             });
         }));
@@ -405,17 +407,17 @@ describe('UpdateRankSettingComponent Test', () => {
     it('Method validateRank SHOULD set error WHEN duplicate rank', () => {
         // given
         const rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}, {rank: 6, greaterThanEqual: 0, lessThan: 3}];
-        underTest.editForm = new FormGroup({
-            settingLevels: new FormArray([
-                new FormGroup({
-                    greaterThanEqual: new FormControl(0),
-                    lessThan: new FormControl(3),
-                    rank: new FormControl(6)
+        underTest.editForm = new UntypedFormGroup({
+            settingLevels: new UntypedFormArray([
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(0),
+                    lessThan: new UntypedFormControl(3),
+                    rank: new UntypedFormControl(6)
                 }),
-                new FormGroup({
-                    greaterThanEqual: new FormControl(3),
-                    lessThan: new FormControl(6),
-                    rank: new FormControl(6)
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(3),
+                    lessThan: new UntypedFormControl(6),
+                    rank: new UntypedFormControl(6)
                 })
             ]),
         });
@@ -430,17 +432,17 @@ describe('UpdateRankSettingComponent Test', () => {
     it('Method validateRank SHOULD not set error WHEN not duplicate rank', () => {
         // given
         const rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}, {rank: 7, greaterThanEqual: 0, lessThan: 3}];
-        underTest.editForm = new FormGroup({
-            settingLevels: new FormArray([
-                new FormGroup({
-                    greaterThanEqual: new FormControl(0),
-                    lessThan: new FormControl(3),
-                    rank: new FormControl(6)
+        underTest.editForm = new UntypedFormGroup({
+            settingLevels: new UntypedFormArray([
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(0),
+                    lessThan: new UntypedFormControl(3),
+                    rank: new UntypedFormControl(6)
                 }),
-                new FormGroup({
-                    greaterThanEqual: new FormControl(3),
-                    lessThan: new FormControl(6),
-                    rank: new FormControl(7)
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(3),
+                    lessThan: new UntypedFormControl(6),
+                    rank: new UntypedFormControl(7)
                 })
             ]),
         });
@@ -454,17 +456,17 @@ describe('UpdateRankSettingComponent Test', () => {
 
     it('Method validateLessThan SHOULD set error is null WHEN lessThan has the lastLessThanMustBeEmpty error', () => {
         // given
-        underTest.editForm = new FormGroup({
-            settingLevels: new FormArray([
-                new FormGroup({
-                    greaterThanEqual: new FormControl(0),
-                    lessThan: new FormControl(3),
-                    rank: new FormControl(6)
+        underTest.editForm = new UntypedFormGroup({
+            settingLevels: new UntypedFormArray([
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(0),
+                    lessThan: new UntypedFormControl(3),
+                    rank: new UntypedFormControl(6)
                 }),
-                new FormGroup({
-                    greaterThanEqual: new FormControl(3),
-                    lessThan: new FormControl(6),
-                    rank: new FormControl(7)
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(3),
+                    lessThan: new UntypedFormControl(6),
+                    rank: new UntypedFormControl(7)
                 })
             ]),
         });
@@ -480,17 +482,17 @@ describe('UpdateRankSettingComponent Test', () => {
 
     it('Method updateGreaterThanEqual SHOULD update greaterThanEqual correctly when called', () => {
         // given
-        underTest.editForm = new FormGroup({
-            settingLevels: new FormArray([
-                new FormGroup({
-                    greaterThanEqual: new FormControl(0),
-                    lessThan: new FormControl(3),
-                    rank: new FormControl(6)
+        underTest.editForm = new UntypedFormGroup({
+            settingLevels: new UntypedFormArray([
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(0),
+                    lessThan: new UntypedFormControl(3),
+                    rank: new UntypedFormControl(6)
                 }),
-                new FormGroup({
-                    greaterThanEqual: new FormControl(9),
-                    lessThan: new FormControl(6),
-                    rank: new FormControl(7)
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(9),
+                    lessThan: new UntypedFormControl(6),
+                    rank: new UntypedFormControl(7)
                 })
             ]),
         });
