@@ -47,6 +47,7 @@ export class Campaign {
     validTrafficRestrictions: string;
     invalidTrafficRestrictions: string;
     campaignApplication: string;
+    isApplied?: boolean;
     isLatest?: boolean;
     haveUpsizedReward?: boolean;
 
