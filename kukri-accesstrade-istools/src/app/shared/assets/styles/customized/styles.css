@@ -788,3 +788,8 @@ input.disabled-input[disabled] {
     position: relative;
     overflow: hidden;
 }
+.radio-buttons {
+    span {
+        font-weight: 500;
+    }
+}

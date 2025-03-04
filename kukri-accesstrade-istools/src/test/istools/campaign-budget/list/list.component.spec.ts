@@ -1,21 +1,20 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { HttpErrorResponse } from "@angular/common/http";
-import { Response, ResponseOptions } from "@angular/http";
-import { ActivatedRoute, Router, Params } from "@angular/router";
-import { Observable, of, throwError } from 'rxjs'
+import { HttpErrorResponse } from '@angular/common/http';
+import { ActivatedRoute, Params, Router } from '@angular/router';
+import { Observable, of, throwError } from 'rxjs';
 import * as moment from 'moment';
-import { CampaignBudget } from '../../../../app/shared/models/';
 import {
+    CampaignBudget,
     CampaignService,
     DateRangePickerService,
     MomentService,
     PermissionService
-} from '../../../../app/shared/services/';
+} from '../../../../app';
 import { ListComponent } from 'src/app/istools/campaign-budget/list';
 
 class MockActivatedRoute {
     params: Observable<Params> = null;
-};
+}
 
 class MockCampaignService {
     getCampaignName( campaignId: number ): Observable<string> {
@@ -29,16 +28,16 @@ class MockCampaignService {
     deleteCampaignBudget( budgetId: number ): Observable<boolean> {
         return null;
     }
-};
+}
 
 class MockDateRangePickerService {
     generateMonthRangePickerOptions( startDate: string, endDate: string ): any {
         return null;
     }
-};
+}
 
 class MockMomentService {
-    defaultMonthFormat: string = 'YYYY-MM';
+    defaultMonthFormat = 'YYYY-MM';
 
     getMonthMonthsBefore( numberOfMonthsBefore: number ): string {
         return null;
@@ -55,16 +54,17 @@ class MockMomentService {
     formatMonth( momentDate: any, monthFormat: string = this.defaultMonthFormat ): string {
         return null;
     }
-};
+}
 
 class MockPermissionService {
     hasPermission(): Observable<any> {
         return of( null );
     }
-};
+}
 
 class MockRouter {
-    navigate(): void { }
+    navigate(): void {
+    }
 }
 
 describe( 'ListComponent Test', () => {
@@ -84,29 +84,29 @@ describe( 'ListComponent Test', () => {
     let mockPermissionParameter: PermissionService;
     let mockRouterParameter: Router;
 
-    const fromMonthsBefore: number = 0;
-    const monthPeriod: number = 11;
+    const fromMonthsBefore = 0;
+    const monthPeriod = 11;
 
-    const errorParameter: {} = { error: "Error message" };
+    const errorParameter: {} = { error: 'Error message' };
     const errorResponse = new HttpErrorResponse( errorParameter );
 
-    const campaignId: number = 123;
-    const fromMonth: string = '2021-12';
-    const toMonth: string = '2022-01';
+    const campaignId = 123;
+    const fromMonth = '2021-12';
+    const toMonth = '2022-01';
     const fromMonthMoment = moment( '2021-12-11' );
     const toMonthMoment = moment( '2022-01-03' );
 
     const budgetId = 33;
-    const name: string = 'Test Budget name';
-    const month: string = '2021-12';
-    const type: string = 'CONVERSION_COUNT';
-    const cap: number = 90000;
-    const progress: number = 11.11;
-    const status: string = 'ENABLE';
-    const emailSenderLimit: number = 85000;
-    const currencyCode: string = '';
+    const name = 'Test Budget name';
+    const month = '2021-12';
+    const type = 'CONVERSION_COUNT';
+    const cap = 90000;
+    const progress = 11.11;
+    const status = 'ENABLE';
+    const emailSenderLimit = 85000;
+    const currencyCode = '';
 
-    beforeEach(() => {
+    beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
@@ -116,45 +116,45 @@ describe( 'ListComponent Test', () => {
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
             ]
-        });
-    });
+        } );
+    } );
 
     beforeEach(
         inject(
             [
                 ActivatedRoute,
-                CampaignService, 
+                CampaignService,
                 DateRangePickerService,
                 MomentService,
                 PermissionService,
                 Router
             ],
-        (
-            activatedRoute: ActivatedRoute,
-            campaignService: CampaignService,
-            dateRangePickerService: DateRangePickerService,
-            momentService: MomentService,
-            permissionService: PermissionService,
-            router: Router
-        ) => {
-            mockActivatedParameter = activatedRoute;
-            mockCampaignParameter = campaignService;
-            mockDateRangePickerParameter = dateRangePickerService;
-            mockMomentParameter = momentService;
-            mockPermissionParameter = permissionService;
-            mockRouterParameter = router;
-            underTest = new ListComponent(
+            (
+                activatedRoute: ActivatedRoute,
+                campaignService: CampaignService,
+                dateRangePickerService: DateRangePickerService,
+                momentService: MomentService,
+                permissionService: PermissionService,
+                router: Router
+            ) => {
+                mockActivatedParameter = activatedRoute;
+                mockCampaignParameter = campaignService;
+                mockDateRangePickerParameter = dateRangePickerService;
+                mockMomentParameter = momentService;
+                mockPermissionParameter = permissionService;
+                mockRouterParameter = router;
+                underTest = new ListComponent(
                     activatedRoute,
                     campaignService,
                     dateRangePickerService,
                     momentService,
                     permissionService,
                     router );
-        }) );
+            } ) );
 
     it( 'Method initMonthRangePicker SHOULD set correct data WHEN called', () => {
         // given
-        const monthRangePicker: any = { options:[ { maxDate: null, minDate: null } ] };
+        const monthRangePicker: any = { options: [{ maxDate: null, minDate: null }] };
         spyOn( mockMomentService, 'getMonthMonthsBefore' ).and.returnValue( fromMonth );
         spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( toMonth );
         spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.returnValue( monthRangePicker );
@@ -186,7 +186,7 @@ describe( 'ListComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.campaignBudgets ).toBe( campaignbudgets );
         expect( mockCampaignService.getCampaignBudgets ).toHaveBeenCalledWith( campaignId, fromMonth, toMonth );
-    });
+    } );
 
     it( 'Method loadCampaignBudgets SHOULD set correct data and call handleError method WHEN getCampaignBudgets method throws an exception', () => {
         // given
@@ -204,10 +204,10 @@ describe( 'ListComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.handleError ).toHaveBeenCalledWith( 'Campaign budgets is not found <br><br> "Error message"' );
         expect( mockCampaignService.getCampaignBudgets ).toHaveBeenCalledWith( campaignId, fromMonth, toMonth );
-    });
+    } );
 
     it( 'Method onMonthRangeSelected SHOULD set correct data method WHEN called', () => {
-        const momentRange: any = { start:fromMonthMoment, end: toMonthMoment };
+        const momentRange: any = { start: fromMonthMoment, end: toMonthMoment };
         spyOn( mockMomentService, 'formatMonth' ).and.returnValue( fromMonth );
 
         // when
@@ -218,7 +218,7 @@ describe( 'ListComponent Test', () => {
         expect( underTest.toMonth ).toBe( fromMonth );
         expect( mockMomentService.formatMonth ).toHaveBeenCalledWith( fromMonthMoment );
         expect( mockMomentService.formatMonth ).toHaveBeenCalledWith( toMonthMoment );
-    });
+    } );
 
     it( 'Method showCampaignBudget SHOULD call loadCampaignBudgets method WHEN called', () => {
         spyOn( underTest, 'loadCampaignBudgets' ).and.stub();
@@ -228,15 +228,15 @@ describe( 'ListComponent Test', () => {
 
         // then
         expect( underTest.loadCampaignBudgets ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method confirmDeletion SHOULD set correct data and call setPopupConfiguration method WHEN called', () => {
         // given
-        const budgetId1: number = 111;
-        const budgetId2: number = 222;
+        const budgetId1 = 111;
+        const budgetId2 = 222;
         const campaignbudget1: CampaignBudget = createCampaignBudget( budgetId1 );
         const campaignbudget2: CampaignBudget = createCampaignBudget( budgetId2 );
-        const campaignbudgets: CampaignBudget[] = [ campaignbudget1, campaignbudget2 ];
+        const campaignbudgets: CampaignBudget[] = [campaignbudget1, campaignbudget2];
         underTest.campaignBudgets = campaignbudgets;
 
         spyOn( underTest, 'setPopupConfiguration' ).and.stub;
@@ -247,12 +247,12 @@ describe( 'ListComponent Test', () => {
         // then
         expect( underTest.campaignBudgetToDelete ).toBe( campaignbudget2 );
         expect( underTest.setPopupConfiguration ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method setPopupConfiguration SHOULD set correct data WHEN called', () => {
         // given
         underTest.campaignId = campaignId;
-        underTest.campaignName = "Campaign name"
+        underTest.campaignName = 'Campaign name';
         underTest.campaignBudgetToDelete = createCampaignBudget( budgetId );
 
         // when
@@ -264,13 +264,13 @@ describe( 'ListComponent Test', () => {
         expect( underTest.popupConfiguration.actionConfirmationButtonName ).toBe( 'Delete' );
         expect( underTest.popupConfiguration.isActionConfirmationButtonLeft ).toBeTruthy();
         expect( underTest.popupConfiguration.leftButtonStyle ).toBe( 'btn-danger' );
-        expect( underTest.popupConfiguration.messageWithInnerHtml ).toBe( 
-                'Delete <br/>' +
-                '- Campaign: [123] Campaign name <br/>' +
-                '- Month: 2021-12 <br/>' +
-                '- Budget: [33] Test Budget name');
+        expect( underTest.popupConfiguration.messageWithInnerHtml ).toBe(
+            'Delete <br/>' +
+            '- Campaign: [123] Campaign name <br/>' +
+            '- Month: 2021-12 <br/>' +
+            '- Budget: [33] Test Budget name' );
         expect( underTest.isVisible ).toBeTruthy();
-    });
+    } );
 
     it( 'Method confirmPopup SHOULD call deleteCampaignBudget method WHEN given isDeletionConfirmed is true', () => {
         // given
@@ -285,7 +285,7 @@ describe( 'ListComponent Test', () => {
         // then
         expect( underTest.deleteCampaignBudget ).toHaveBeenCalledWith( budgetId );
         expect( underTest.cancelDeletion ).not.toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method confirmPopup SHOULD call cancelDeletion method WHEN given isDeletionConfirmed is false', () => {
         // given
@@ -300,7 +300,7 @@ describe( 'ListComponent Test', () => {
         // then
         expect( underTest.cancelDeletion ).toHaveBeenCalled();
         expect( underTest.deleteCampaignBudget ).not.toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method deleteCampaignBudget SHOULD set correct data and call loadCampaignBudgets method WHEN campaign delete is success', () => {
         // given
@@ -317,7 +317,7 @@ describe( 'ListComponent Test', () => {
         expect( underTest.isVisible ).toBeFalsy();
         expect( mockCampaignService.deleteCampaignBudget ).toHaveBeenCalledWith( budgetId );
         expect( underTest.loadCampaignBudgets ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method deleteCampaignBudget SHOULD set correct data and call handleError method WHEN deleteCampaignBudget method throws an exception', () => {
         // given
@@ -335,7 +335,7 @@ describe( 'ListComponent Test', () => {
         expect( underTest.isVisible ).toBeFalsy();
         expect( underTest.handleError ).toHaveBeenCalledWith( 'Campaign budgets is not deleted <br><br> "Error message"' );
         expect( underTest.loadCampaignBudgets ).not.toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method cancelDeletion SHOULD set correct data WHEN called', () => {
         // given
@@ -348,9 +348,9 @@ describe( 'ListComponent Test', () => {
         // then
         expect( underTest.campaignBudgetToDelete ).toBeNull();
         expect( underTest.isVisible ).toBeFalsy();
-    });
+    } );
 
     function createCampaignBudget( budgetId: number ): CampaignBudget {
         return new CampaignBudget( budgetId, name, month, type, cap, progress, status, emailSenderLimit, currencyCode );
     }
-});
+} );

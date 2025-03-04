@@ -14,7 +14,7 @@ import {
     StaffAccountService
 } from '../../../app';
 import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
-import { Observable, of, Subject, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import {
     CampaignClosureService
 } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
@@ -26,7 +26,7 @@ import {
 import {
     PendingForMerchantPaymentConfiguration
 } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
-import { MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
 import * as moment from 'moment';
 import { env } from '../../../environments/environment';
 
@@ -49,16 +49,18 @@ class MockDateRangePickerService {
 }
 
 class MockCountryService {
-    getActiveCountries() {
+    getActiveCountries(): Observable<any> {
+        return null;
     }
 
-    getStaffCountryCode() {
+    getStaffCountryCode(): Observable<any> {
+        return null;
     }
 }
 
 class MockCampaignService {
-    getCampaigns( keyword: string, countryCode: string ): Item[] {
-        return null;
+    getCampaigns( keyword: string, countryCode: string ): Observable<any> {
+        return of( null );
     }
 }
 
@@ -126,7 +128,6 @@ describe( 'CampaignClosureComponent Test', () => {
     const mockStaffAccountService = new MockStaffAccountService();
     const mockLocalizationService = new MockLocalizationService();
     const mockPermissionService = new MockPermissionService();
-    const mockCampaignKeyword$: Subject<string> = new Subject();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -170,9 +171,7 @@ describe( 'CampaignClosureComponent Test', () => {
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'setPendingForMerchantPaymentConfigurations' ).and.stub();
         spyOn( underTest, 'setStatusToChange' ).and.stub();
-        spyOn( underTest.campaignKeyword$, 'subscribe').and.callFake( (callback) => {
-            return mockCampaignKeyword$.asObservable();
-        });
+        spyOn( underTest, 'handleCampaignSearch' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -184,7 +183,7 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.initMonthRangePicker ).toHaveBeenCalledWith( underTest.conditions.fromMonth, underTest.conditions.toMonth );
         expect( underTest.setPendingForMerchantPaymentConfigurations ).toHaveBeenCalled();
         expect( underTest.setStatusToChange ).toHaveBeenCalled();
-        expect( underTest.campaignKeyword$.subscribe ).toHaveBeenCalled();
+        expect( underTest.handleCampaignSearch ).toHaveBeenCalled();
     } );
 
     it( 'Method initCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {

@@ -1,32 +1,31 @@
-import { Component } from '@angular/core';
-import { HttpErrorResponse } from "@angular/common/http";
-import { Router } from "@angular/router";
-import { Item } from '../../../../shared/models';
-import { FeaturedCampaign } from '../../../../shared/models/';
-import { CampaignService } from "../../../../shared/services/";
+import { Component, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { CampaignService, FeaturedCampaign, Item } from '../../../../shared';
 
 @Component( {
     templateUrl: './edit-tab.component.html',
     styleUrls: [ '../../base-component/base-style.css' ]
 } )
-export class EditTabComponent {
+export class EditTabComponent implements OnInit {
 
-    maxCampaignNamesSize: number = 6;
-    upsertErrorMessage: string = 'Failed to upsert featured campaigns. Please try again.';
+    maxCampaignNamesSize = 6;
+    upsertErrorMessage = 'Failed to upsert featured campaigns. Please try again.';
 
     featuredCampaigns: FeaturedCampaign[] = [];
-    selectedCountryCode: string = '';
-    isLoading: boolean = false;
-    errorMessage: string = '';
+    selectedCountryCode = '';
+    isLoading = false;
+    errorMessage = '';
 
-    hasCampaignChildren: boolean = false;
-    hasSearchCampaignButton: boolean = true;
-    campaignPlaceHolder: string = 'search campaigns by name';
+    hasCampaignChildren = false;
+    hasSearchCampaignButton = true;
+    campaignPlaceHolder = 'search campaigns by name';
 
     searchedCampaignNames: any = [];
     selectedCampaignNames: any = [];
 
     inputConditions: string[] = [];
+    alertSwitch: boolean;
 
     constructor(
         protected campaignService: CampaignService,
@@ -40,12 +39,12 @@ export class EditTabComponent {
 
     loadSelectedCampaigns() {
         this.selectedCampaignNames = {
-            0: { 'campaignNames': [] },
-            1: { 'campaignNames': [] },
-            2: { 'campaignNames': [] },
-            3: { 'campaignNames': [] },
-            4: { 'campaignNames': [] },
-            5: { 'campaignNames': [] }
+            0: { campaignNames: [] },
+            1: { campaignNames: [] },
+            2: { campaignNames: [] },
+            3: { campaignNames: [] },
+            4: { campaignNames: [] },
+            5: { campaignNames: [] }
         };
         this.featuredCampaigns.forEach( (featuredCampaign, index)  => {
             if (featuredCampaign.campaignName != '') {
@@ -54,15 +53,15 @@ export class EditTabComponent {
             }
         });
     }
-    
+
     initSearchedCampaigns() {
         this.searchedCampaignNames = {
-            0: { 'campaignNames': [] },
-            1: { 'campaignNames': [] },
-            2: { 'campaignNames': [] },
-            3: { 'campaignNames': [] },
-            4: { 'campaignNames': [] },
-            5: { 'campaignNames': [] }
+            0: { campaignNames: [] },
+            1: { campaignNames: [] },
+            2: { campaignNames: [] },
+            3: { campaignNames: [] },
+            4: { campaignNames: [] },
+            5: { campaignNames: [] }
         };
         for ( let i = 0; i < this.maxCampaignNamesSize; i++ ) {
             this.inputConditions.push( '' );
@@ -77,7 +76,7 @@ export class EditTabComponent {
             ];
         } else {
             if ( selectedCampaignNames.length != 0 ) {
-                if( this.selectedCampaignNames[index].campaignNames[0].value != selectedCampaignNames[1].value ) {
+                if ( this.selectedCampaignNames[index].campaignNames[0].value != selectedCampaignNames[1].value ) {
                     this.selectedCampaignNames[index].campaignNames[0].value = selectedCampaignNames[1].value;
                     this.selectedCampaignNames[index].campaignNames[0].name = this.getSelectedCampaignName( selectedCampaignNames[1].value, selectedCampaignNames[1].name );
                 }
@@ -103,7 +102,7 @@ export class EditTabComponent {
     upsertFeaturedCampaign() {
         this.isLoading = true;
         this.errorMessage = '';
-        let featuredCampaignIds: number[] = [];
+        const featuredCampaignIds: number[] = [];
         for (let i = 0; i < this.maxCampaignNamesSize; i++ ) {
             if ( this.selectedCampaignNames[i].campaignNames[0] != undefined ) {
                 featuredCampaignIds.push( this.selectedCampaignNames[i].campaignNames[0].value );
@@ -114,7 +113,7 @@ export class EditTabComponent {
                 this.isLoading = false;
                 if ( isUpsert ) {
                     this.moveDetailPage();
-                } 
+                }
             },
             ( error: HttpErrorResponse ) => {
                 this.isLoading = false;

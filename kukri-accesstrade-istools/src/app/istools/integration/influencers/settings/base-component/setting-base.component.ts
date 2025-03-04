@@ -1,45 +1,50 @@
-import { Response } from "@angular/http";
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { childSpecificEditorClassName, editorCoreCSSFileUrl, editorSnowThemeCSSFileUrl, maxCampaignDescriptionByteSize, parentSpecificEditorClassNames, SanitizeHtmlPipe } from "src/app/shared";
+import {
+    childSpecificEditorClassName, editorCoreCSSFileUrl,
+    editorSnowThemeCSSFileUrl, maxCampaignDescriptionByteSize,
+    parentSpecificEditorClassNames, SanitizeHtmlPipe
+} from 'src/app/shared';
 import {
     EmailTemplateFormat, Permissions,
     states,
     statusValues
-} from "../../../../../shared/constants";
-import { PopupConfiguration, SettingsDetails } from "../../../../../shared/models/";
+} from '../../../../../shared';
+import { PopupConfiguration, SettingsDetails } from '../../../../../shared';
 import {
     CampaignService, ExternalFileReaderService,
     PermissionService,
     ProductFeedSynchronizationService
-} from "../../../../../shared/services/";
+} from '../../../../../shared';
+import { Directive, DoCheck } from '@angular/core';
 
-export class SettingBaseComponent {
+@Directive()
+export class SettingBaseComponent implements DoCheck{
     campaignId: number;
     campaignName: string;
-    errorMessage: string = '';
-    doesCampaignExist: boolean = true;
-    isLoading: boolean = false;
-    isNew: boolean = false;
+    errorMessage = '';
+    doesCampaignExist = true;
+    isLoading = false;
+    isNew = false;
     isCampaignPermissibleToEdit = false;
-    settingDetails: SettingsDetails = new SettingsDetails('', statusValues.disable, '', '', EmailTemplateFormat.richText, '');
+    settingDetails: SettingsDetails = new SettingsDetails( '', statusValues.disable, '', '', EmailTemplateFormat.richText, '' );
     states = states;
-    campaignDescription: string = '';
+    campaignDescription = '';
     format: string = EmailTemplateFormat.richText;
     emailTemplateFormat = EmailTemplateFormat;
-    valueHolder: string =  '';
+    valueHolder = '';
     confirmationPopupAllowed: boolean;
     sanitizedHtml: any;
     formatChangePopupConfiguration: PopupConfiguration = new PopupConfiguration();
     maxCampaignDescriptionByteSize: number = maxCampaignDescriptionByteSize;
     invalidMaxLengthCampaignDescription: boolean;
-    previewIframeHeight: number = 0;
-    previewIframeHeightShouldBe: number = 300;
+    previewIframeHeight = 0;
+    previewIframeHeightShouldBe = 300;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService,
-        protected permissionService: PermissionService, protected router: Router,
-        protected productFeedSynchronizationService: ProductFeedSynchronizationService,
-        protected sanitizeHtmlPipe: SanitizeHtmlPipe, protected externalFileReaderService: ExternalFileReaderService ) {
+                 protected permissionService: PermissionService, protected router: Router,
+                 protected productFeedSynchronizationService: ProductFeedSynchronizationService,
+                 protected sanitizeHtmlPipe: SanitizeHtmlPipe, protected externalFileReaderService: ExternalFileReaderService ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
                 this.isCampaignPermissibleToEdit = hasPermission;
@@ -81,7 +86,7 @@ export class SettingBaseComponent {
             ( settingsDetails: SettingsDetails ) => {
                 this.campaignName = settingsDetails.campaignName;
                 this.settingDetails = settingsDetails;
-                this.campaignDescription = this.stripEditorElement( this.settingDetails.campaignDescription )
+                this.campaignDescription = this.stripEditorElement( this.settingDetails.campaignDescription );
                 const styleSource: string = this.stripCssByQuillEditor( this.campaignDescription );
                 this.sanitizedHtml = this.sanitizeHtmlPipe.transform( this.combineCssAndHtml( styleSource ) );
                 if ( this.settingDetails.brandName == undefined ) {
@@ -101,11 +106,11 @@ export class SettingBaseComponent {
 
     stripCssByQuillEditor( html: string ): string {
         const htmlElement: Document = new DOMParser().parseFromString( html, 'text/html' );
-        let quillEditorClassElement: HTMLCollectionOf<Element> = htmlElement.getElementsByClassName( parentSpecificEditorClassNames );
-        let styleSource: string = '';
+        const quillEditorClassElement: HTMLCollectionOf<Element> = htmlElement.getElementsByClassName( parentSpecificEditorClassNames );
+        let styleSource = '';
         if ( quillEditorClassElement.length > 0 ) {
             const styleElements = htmlElement.getElementsByTagName( 'style' );
-            styleSource = Array.from( styleElements ).map( node => node.innerHTML ).join( "" );
+            styleSource = Array.from( styleElements ).map( node => node.innerHTML ).join( '' );
         }
 
         return styleSource;
@@ -126,10 +131,10 @@ export class SettingBaseComponent {
         const htmlElement = new DOMParser().parseFromString( html, 'text/html' );
         const specificElement: HTMLCollection = htmlElement.getElementsByClassName( childSpecificEditorClassName );
         return specificElement.item( 0 ) ? specificElement.item( 0 ).innerHTML : html;
-    };
+    }
 
     moveToDetailPage() {
-        this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
+        this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route } );
     }
 
     wrapBodyByRichTextEditorElement( coreStyle: string, snowThemesStyle: string, html: string ): string {
@@ -148,12 +153,12 @@ export class SettingBaseComponent {
     }
 
     submitForRichText() {
-        forkJoin( [ this.externalFileReaderService.read( editorCoreCSSFileUrl ), this.externalFileReaderService.read( editorSnowThemeCSSFileUrl ) ] )
+        forkJoin( [this.externalFileReaderService.read( editorCoreCSSFileUrl ), this.externalFileReaderService.read( editorSnowThemeCSSFileUrl )] )
             .subscribe(
                 ( responseData: any[] ) => {
-                    const coreStyle = responseData[ 0 ];
-                    const snowThemesStyle = responseData[ 1 ];
-                    this.submit( this.wrapBodyByRichTextEditorElement( coreStyle, snowThemesStyle, (this.campaignDescription == undefined || this.campaignDescription == null) ? '' : this.campaignDescription ) );
+                    const coreStyle = responseData[0];
+                    const snowThemesStyle = responseData[1];
+                    this.submit( this.wrapBodyByRichTextEditorElement( coreStyle, snowThemesStyle, (this.campaignDescription === undefined || false) ? '' : this.campaignDescription ) );
                 }, error => {
                     this.handleError( error, 'Failed to read external stylesheets.' );
                 }
@@ -162,7 +167,7 @@ export class SettingBaseComponent {
 
     updateSetting() {
         this.isLoading = true;
-        if ( this.format == this.emailTemplateFormat.html ) {
+        if ( this.format === this.emailTemplateFormat.html ) {
             this.submit( this.campaignDescription );
         } else {
             this.submitForRichText();
@@ -173,16 +178,16 @@ export class SettingBaseComponent {
         this.campaignService.updateInfluencersIntegrationSetting(
             this.campaignId,
             this.settingDetails.brandName,
-            Number.parseInt( this.settingDetails.state ),
+            Number( this.settingDetails.state ),
             this.settingDetails.callToActionButtonName, this.format, campaignDescription ).subscribe(
-                () => {
-                    this.isLoading = false;
-                    this.moveToDetailPage();
-                    this.synchronizeProductFeed();
-                },
-                error => {
-                    this.handleError( error );
-                } );
+            () => {
+                this.isLoading = false;
+                this.moveToDetailPage();
+                this.synchronizeProductFeed();
+            },
+            error => {
+                this.handleError( error );
+            } );
     }
 
     protected resetAll(): void {
@@ -190,10 +195,10 @@ export class SettingBaseComponent {
         this.errorMessage = '';
     }
 
-    handleError( error: Response, errorMessage: string = "" ): void {
-        let errorDetail : string = '';
-        if ( error != null) {
-            const errors : any = error;
+    handleError( error: Response, errorMessage: string = '' ): void {
+        let errorDetail = '';
+        if ( error != null ) {
+            const errors: any = error;
             errorDetail = ' <br><br>' + errors.message;
         }
         this.errorMessage = `${errorMessage} Please try again.${errorDetail}`;
@@ -206,7 +211,7 @@ export class SettingBaseComponent {
             },
             error => {
                 this.handleError( error );
-            });
+            } );
     }
 
     handleConfirmationToSwitchToRichText( isConfirmed: boolean ): void {
@@ -226,10 +231,10 @@ export class SettingBaseComponent {
 
     initializeFormatChangePopupConfiguration(): void {
         this.formatChangePopupConfiguration = new PopupConfiguration();
-        this.formatChangePopupConfiguration.title = "Confirmation";
+        this.formatChangePopupConfiguration.title = 'Confirmation';
         this.formatChangePopupConfiguration.messageWithInnerHtml = `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>`;
-        this.formatChangePopupConfiguration.actionConfirmationButtonName = "Yes";
-        this.formatChangePopupConfiguration.actionCancellationButtonName = "No";
+        this.formatChangePopupConfiguration.actionConfirmationButtonName = 'Yes';
+        this.formatChangePopupConfiguration.actionCancellationButtonName = 'No';
         this.formatChangePopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
         this.formatChangePopupConfiguration.isActionConfirmationButtonLeft = false;
     }

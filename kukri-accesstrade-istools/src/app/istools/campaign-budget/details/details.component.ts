@@ -1,17 +1,17 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from "@angular/router";
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     CampaignService,
     DateRangePickerService,
     MomentService,
     PermissionService
-} from "../../../shared/services/";
-import { BaseComponent } from "../base-component/base-component";
+} from '../../../shared';
+import { BaseComponent } from '../base-component';
 
 @Component( {
     templateUrl: './details.component.html',
 } )
-export class DetailsComponent extends BaseComponent {
+export class DetailsComponent extends BaseComponent implements OnInit {
 
     constructor(
             protected route: ActivatedRoute,
@@ -28,4 +28,6 @@ export class DetailsComponent extends BaseComponent {
         this.isEdit = false;
         super.ngOnInit();
     }
+
+    protected readonly Number = Number;
 }

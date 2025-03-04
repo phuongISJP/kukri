@@ -11,7 +11,7 @@
                     <div class="row">
                         <label class="col-md-2 control-label required">{{"Conversion Date" | translate}}</label>
                         <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
-                            <input daterangepicker name="dateRangePicker"
+                            <input appDateRangePicker name="dateRangePicker"
                                    class="form-control"
                                    [options]="dateRangePicker.options"
                                    (selected)="onDateRangeSelected($event)"/>

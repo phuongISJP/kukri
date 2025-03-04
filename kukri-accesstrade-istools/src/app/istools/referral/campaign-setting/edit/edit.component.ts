@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from "@angular/router";
-import { isNumeric } from "rxjs/internal/util/isNumeric";
-import { CampaignSettingBaseComponent } from "../campaign-setting.base.component";
+import { ActivatedRoute, Router } from '@angular/router';
+import { isNumeric } from 'rxjs/internal/util/isNumeric';
+import { CampaignSettingBaseComponent } from '../campaign-setting.base.component';
 import {
+    CampaignResultDetailModel,
     CampaignService,
     CountryService,
+    newLineHtml,
     PermissionService
-} from "../../../../shared/services/";
-import { CampaignResultDetailModel } from "../../../../shared/models";
-import { newLineHtml } from "../../../../shared/constants/";
+} from '../../../../shared';
 
 declare let $: any;
 
@@ -22,6 +22,7 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
     readonly maxValueForStart: number = 999999999;
     readonly maxValueForGoal: number = 999999999;
     readonly maxValueForPeriod: number = 99999;
+    isInfluencerReferralEnabled: boolean;
 
     constructor( protected countryService: CountryService,
                  protected campaignService: CampaignService,

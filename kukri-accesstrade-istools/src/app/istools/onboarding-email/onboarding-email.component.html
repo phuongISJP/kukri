@@ -18,10 +18,10 @@
         <alert [alertClassName]="'alert-danger'" [alertSwitch]="getErrorAlertSwitch" [messages]="errorMessage"></alert>
           <div class="tab-pane active" id="tab-vertical-individual">
             <ul class="list-unstyled form-wizard-tabs mb20">
-              <li *ngFor="let type of types; let last = last;" [class.active]="getSelectedOnboardingType == emailType[type]">
+              <li *ngFor="let type of types; let last = last;" [class.active]="getSelectedOnboardingType == Number(emailType[type])">
                 <span class="text" [class.cursor-pointer]="isDetailsPage"
                         [class.cursor-default]="!isDetailsPage"
-                        (click)="getSelectedOnboardingType != emailType[type] && isDetailsPage && selectType(emailType[type])">
+                        (click)="getSelectedOnboardingType != Number(emailType[type]) && isDetailsPage && selectType(Number(emailType[type]))">
                     {{emailTypes[emailType[type]]}}
                 </span>
                 <i *ngIf="!last" class="fa fa-long-arrow-right"></i>

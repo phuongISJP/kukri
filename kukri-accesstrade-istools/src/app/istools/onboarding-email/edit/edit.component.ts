@@ -148,7 +148,7 @@ export class EditComponent extends BaseOnboardingEmailComponent {
     initializeFormatChangePopupConfiguration(): void {
         this.formatChangePopupConfiguration = new PopupConfiguration();
         this.formatChangePopupConfiguration.title = "Confirmation";
-        this.formatChangePopupConfiguration.message = `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>`;
+        this.formatChangePopupConfiguration.messageWithInnerHtml = `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>`;
         this.formatChangePopupConfiguration.actionConfirmationButtonName = "Yes";
         this.formatChangePopupConfiguration.actionCancellationButtonName = "No";
         this.formatChangePopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';

@@ -18,8 +18,22 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
-            "showCircularDependencies": false,
-            "aot": false,
+            "allowedCommonJsDependencies": [
+              "lodash",
+              "quill-delta",
+              "ts-md5",
+              "xlsx",
+              "sweetalert2",
+              "moment",
+              "moment-timezone",
+              "crypto-js",
+              "jquery",
+              "bootstrap",
+              "bootstrap-daterangepicker",
+              "perfect-scrollbar",
+              "rxjs/internal/util/isNumeric",
+              "angular5-csv/dist/Angular5-csv"
+            ],
             "assets": [
               "src/favicon.ico",
               "src/assets"
@@ -29,26 +43,32 @@
               "node_modules/font-awesome/css/font-awesome.css",
               "node_modules/ionicons/css/ionicons.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
-              "node_modules/bootstrap-daterangepicker/daterangepicker.css",
+              "src/app/shared/assets/scripts/daterangepicker/daterangepicker.css",
               "node_modules/perfect-scrollbar/src/perfect-scrollbar.css",
               "src/app/shared/assets/styles/materia/styles.css",
               "src/app/shared/assets/styles/customized/styles.css",
               "src/app/shared/assets/styles/customized/multiselect.css",
               "src/app/shared/assets/styles/customized/smart-phone-styles.css",
               "src/app/shared/assets/styles/animate.css",
-              "node_modules/ngx-toastr/toastr.css",
+              "node_modules/ngx-toastr/toastr.css"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
               "node_modules/bootstrap/dist/js/bootstrap.js",
               "node_modules/moment/min/moment.min.js",
-              "node_modules/bootstrap-daterangepicker/daterangepicker.js",
+              "src/app/shared/assets/scripts/daterangepicker/daterangepicker.js",
               "node_modules/perfect-scrollbar/src/perfect-scrollbar.js",
               "node_modules/core-js/client/shim.min.js",
               "node_modules/zone.js/dist/zone.js",
               "node_modules/reflect-metadata/Reflect.js",
               "src/app/shared/assets/scripts/customized/init.js"
-            ]
+            ],
+            "vendorChunk": true,
+            "extractLicenses": false,
+            "buildOptimizer": false,
+            "sourceMap": true,
+            "optimization": false,
+            "namedChunks": true
           },
           "configurations": {
             "prod.id": {
@@ -61,7 +81,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -73,8 +92,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
@@ -88,7 +107,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -100,8 +118,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
@@ -115,7 +133,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -127,8 +144,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
@@ -139,10 +156,8 @@
                   "with": "src/environments/environment.staging.id.ts"
                 }
               ],
-              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -154,8 +169,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
@@ -166,10 +181,8 @@
                   "with": "src/environments/environment.staging.th.ts"
                 }
               ],
-              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -181,8 +194,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
@@ -193,10 +206,8 @@
                   "with": "src/environments/environment.staging.vn.ts"
                 }
               ],
-              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -208,12 +219,18 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
             "dev.id": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "1mb"
+                }
+              ],
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -222,6 +239,12 @@
               ]
             },
             "dev.th": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "1mb"
+                }
+              ],
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -230,6 +253,12 @@
               ]
             },
             "dev.vn": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "1mb"
+                }
+              ],
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -238,6 +267,12 @@
               ]
             },
             "fedev.vn": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "1mb"
+                }
+              ],
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -245,7 +280,8 @@
                 }
               ]
             }
-          }
+          },
+          "defaultConfiguration": ""
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
@@ -309,19 +345,6 @@
             "scripts": []
           }
         },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "tsconfig.app.json",
-              "tsconfig.spec.json",
-              "e2e/tsconfig.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
-        },
         "e2e": {
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
@@ -335,6 +358,9 @@
           }
         }
       }
-    }},
-  "defaultProject": "kukri-project"
+    }
+  },
+  "cli": {
+    "analytics": "211f4443-919a-471f-bdb8-6a07fcd86fdc"
+  }
 }

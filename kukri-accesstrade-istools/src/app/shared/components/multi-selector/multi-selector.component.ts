@@ -7,6 +7,7 @@ import { ItemGroup, Item } from "../../models";
 })
 
 export class MultiSelectorComponent {
+    @Input() name: string;
     @Input() itemGroups: ItemGroup[];
     @Input() selectedItemGroup: Item[];
     @Input() hasChildren: boolean;

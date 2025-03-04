@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { AlertsService, CampaignService, ItemGroup, ProductFeed} from '../../../shared';
 import { CreativeService, Item, status,  } from 'src/app/shared';
 
@@ -14,26 +14,26 @@ export class ProductFeedListComponent implements OnInit {
 
     constructor(
         protected route: ActivatedRoute,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private creativeService: CreativeService,
         private campaignService: CampaignService,
         private alertsService: AlertsService
     ) { }
 
     get productFeedNameControl() {
-        return this.editProductFeedForm.get( 'productFeedName' ) as FormControl;
+        return this.editProductFeedForm.get( 'productFeedName' ) as UntypedFormControl;
     }
     get descriptionControl() {
-        return this.editProductFeedForm.get( 'description' ) as FormControl;
+        return this.editProductFeedForm.get( 'description' ) as UntypedFormControl;
     }
     get fileNameControl() {
-        return this.editProductFeedForm.get( 'fileName' ) as FormControl;
+        return this.editProductFeedForm.get( 'fileName' ) as UntypedFormControl;
     }
     campaignId: number;
     productFeedList: ProductFeed[] = [];
     fileNameForSelector: ItemGroup[] = [];
     selectedFileName = new ItemGroup();
-    editProductFeedForm: FormGroup;
+    editProductFeedForm: UntypedFormGroup;
     campaignName: string;
     isLoading = false;
     errorMessage = 'Update failed: Nothing has been updated';
@@ -80,9 +80,9 @@ export class ProductFeedListComponent implements OnInit {
 
     initEditForm() {
         this.editProductFeedForm = this.formBuilder.group( {
-            productFeedName: new FormControl( '', Validators.required ),
-            description: new FormControl( ''),
-            fileName: new FormControl( '', Validators.required)
+            productFeedName: new UntypedFormControl( '', Validators.required ),
+            description: new UntypedFormControl( ''),
+            fileName: new UntypedFormControl( '', Validators.required)
         } );
     }
 

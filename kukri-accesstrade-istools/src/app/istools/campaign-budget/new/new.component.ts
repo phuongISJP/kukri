@@ -1,25 +1,25 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from "@angular/router";
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     CampaignService,
     DateRangePickerService,
     MomentService,
     PermissionService
-} from "../../../shared/services/";
-import { BaseComponent } from "../base-component/base-component";
+} from '../../../shared';
+import { BaseComponent } from '../base-component';
 
 @Component( {
     templateUrl: '../base-component/base-component.html',
 } )
-export class NewComponent extends BaseComponent {
+export class NewComponent extends BaseComponent implements OnInit {
 
     constructor(
-            protected route: ActivatedRoute,
-            protected campaignService: CampaignService,
-            protected dateRangePickerService: DateRangePickerService,
-            protected momentService: MomentService,
-            protected permissionService: PermissionService,
-            protected router: Router ) {
+        protected route: ActivatedRoute,
+        protected campaignService: CampaignService,
+        protected dateRangePickerService: DateRangePickerService,
+        protected momentService: MomentService,
+        protected permissionService: PermissionService,
+        protected router: Router ) {
         super( route, campaignService, dateRangePickerService, momentService, permissionService, router );
     }
 

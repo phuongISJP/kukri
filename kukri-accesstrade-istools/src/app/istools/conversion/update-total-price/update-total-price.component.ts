@@ -52,7 +52,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
       dateRangePickerService
     );
   }
-  @ViewChild('fileInput', { static: false })
+  @ViewChild('fileInput')
   myFileInput: ElementRef;
 
   cancelPendingRequests() {

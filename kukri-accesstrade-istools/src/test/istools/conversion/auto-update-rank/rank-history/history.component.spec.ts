@@ -6,7 +6,7 @@ import {
 import {ConversionRankHistories} from '../../../../../app';
 
 class MockDialogRef {
-    close() {}
+    close(params: any) {}
 }
 describe('HistoryComponent Test', () => {
     let underTest: RankHistoryComponent;

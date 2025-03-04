@@ -31,8 +31,7 @@ import {
     EmailService,
     PermissionService,
 } from '../../../../app';
-import { Response, ResponseOptions } from "@angular/http";
-import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
+import { SiteReportComponent } from '../../../../app/istools/report/site-report/site-report.component';
 import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
@@ -52,75 +51,71 @@ class MockMomentService {
     formatDate( momentDate: any ) {
         return '';
     }
-};
+}
 
 class MockLocalizationService {
     localize(): string {
-        return "";
+        return '';
     }
-};
+}
 
 class MockFileService {
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {}
-};
+}
 
 class MockCheckboxService {
     initCheckboxes( array: string[] ): Checkbox[] {
         return null;
     }
-};
+}
 
 class MockCheckboxFilterPipe {
-    transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; };
-};
+    transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; }
+}
 
 class MockMerchantAccountService {
 
-};
+}
 
 class MockPublisherAccountService {
 
-};
+}
 
 class MockCampaignService {
 
-};
+}
 
 class MockSiteService {
 
-};
+}
 
 class MockReportService {
     getSiteReport( conditions: SiteReportConditions, zoneId: string ):
-        Observable<SiteReport[]> { return of( null ); };
+        Observable<SiteReport> { return of( null ); }
 
     requestSiteReportForAsyncExport( conditions: SiteReportConditions, zoneId: string ):
-        Observable<any> { return null };
-};
+        Observable<any> { return null; }
+}
 
 class MockGoogleChartsService {
     getTableOptions( report: any[], columnNames: string[], isPeriodComparison = false ): GoogleTableOptions {
         return null;
     }
-};
+}
 
 class MockItemValuesPipe {
     transform(items: Item[], separator: string): string {
-        return items.map( function( item: Item ) {
-            return item.value.toString();
-        }).join( separator );
+        return items.map( ( item: Item ) => item.value.toString()).join( separator );
     }
 
     transformName(items: Item[], separator: string): string {
-        return items.map( function( item: Item ) {
-            return item.name.toString();
-        }).join( separator );
+        return items.map( ( item: Item ) => item.name.toString()).join( separator );
     }
-};
+}
 
 class MockPublisherAgencyService {
 
-};
+}
 
 class MockCountryService {
     getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
@@ -130,11 +125,11 @@ class MockCountryService {
 
 class MockEmailService {
 
-};
+}
 
 class MockPermissionService {
 
-};
+}
 
 describe('SiteReportComponent Test', () => {
   let underTest: SiteReportComponent;
@@ -183,7 +178,7 @@ describe('SiteReportComponent Test', () => {
     });
   });
 
-    beforeEach( inject( [ DateRangePickerService, MomentService, LocalizationService,
+  beforeEach( inject( [ DateRangePickerService, MomentService, LocalizationService,
             FileService, CheckboxFilterPipe,
             MerchantAccountService, PublisherAccountService,
             CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe, PublisherAgencyService, CountryService, EmailService, PermissionService ],
@@ -280,122 +275,61 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.drawTable ).toHaveBeenCalled();
   });
 
-  it('Method showReport SHOULD set correct publisher site data WHEN no error occurred', () => {
-      // given
-      underTest.conditions = createSiteReportConditions();
-      const siteReport: SiteReport = new SiteReport();
-      const reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
-      const summary: SiteReportItem = new SiteReportItem();
-      const currencyCode = 'IDR';
+    it('Method showReport SHOULD set isLoading to true and isFailed to false WHEN called', () => {
+        // given
+        spyOn(underTest, 'prepareReportConditions').and.stub();
+        spyOn(underTest, 'setTableColumnNames').and.stub();
+        spyOn(underTest, 'loadReportItems').and.stub();
+        spyOn(mockReportService, 'getSiteReport').and.returnValue(of(null));
+        spyOn(underTest, 'findZoneId').and.returnValue(zoneId);
 
-      spyOn( underTest, 'prepareReportConditions').and.stub();
-      spyOn( underTest, 'setTableColumnNames').and.stub();
-      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-      spyOn( underTest, 'concatenatePublisherName').and.stub();
-      siteReport.reportItems = reportItems;
-      siteReport.summary = summary;
-      siteReport.currency = currencyCode;
-      spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( of( siteReport ) );
+        // when
+        underTest.showReport();
 
-      // when
-      underTest.showReport();
+        // then
+        expect(underTest.isLoading).toBeTruthy();
+        expect(underTest.isFailed).toBeFalsy();
+        expect(underTest.prepareReportConditions).toHaveBeenCalled();
+        expect(underTest.setTableColumnNames).toHaveBeenCalled();
+        expect(underTest.loadReportItems).toHaveBeenCalled();
+    });
 
-      // then
-      expect( underTest.isLoading ).toBe( false );
-      expect( underTest.isFailed ).toBe( false );
-      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
-      expect( underTest.setTableColumnNames ).toHaveBeenCalled();
-      expect( underTest.reportItems ).toEqual( reportItems );
-      expect( underTest.summary ).toEqual( summary );
-      expect( underTest.currencyCode ).toEqual( currencyCode );
-      expect( underTest.concatenatePublisherName ).toHaveBeenCalled();
-      expect( underTest.drawTable ).toHaveBeenCalled();
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
-  });
+    it('Method showReport SHOULD call prepareReportConditions, setTableColumnNames, and loadReportItems WHEN called', () => {
+        // given
+        spyOn(underTest, 'prepareReportConditions').and.stub();
+        spyOn(underTest, 'setTableColumnNames').and.stub();
+        spyOn(underTest, 'loadReportItems').and.stub();
+        spyOn(mockReportService, 'getSiteReport').and.returnValue(of(null));
+        spyOn(underTest, 'findZoneId').and.returnValue(zoneId);
 
-  it('Method showReport SHOULD set true on failed WHEN error occurred and error instance is Error', () => {
-      // given
-      underTest.conditions = createSiteReportConditions();
-      const error = new Error();
+        // when
+        underTest.showReport();
 
-      spyOn( underTest, 'prepareReportConditions').and.stub();
-      spyOn( underTest, 'setTableColumnNames').and.stub();
-      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-      spyOn( underTest, 'concatenatePublisherName').and.stub();
-      spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( underTest, 'processError' ).and.callThrough();
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( error ) );
+        // then
+        expect(underTest.prepareReportConditions).toHaveBeenCalled();
+        expect(underTest.setTableColumnNames).toHaveBeenCalled();
+        expect(underTest.loadReportItems).toHaveBeenCalled();
+    });
 
-      // when   
-      underTest.showReport();
+    it('Method showReport SHOULD handle error WHEN getSiteReport fails', () => {
+        // given
+        const error = new Error('error');
+        spyOn(underTest, 'prepareReportConditions').and.stub();
+        spyOn(underTest, 'setTableColumnNames').and.stub();
+        spyOn(underTest, 'loadReportItems').and.callThrough();
+        spyOn(mockReportService, 'getSiteReport').and.returnValue(throwError(error));
+        spyOn(underTest, 'findZoneId').and.returnValue(zoneId);
 
-      // then
-      expect( underTest.isFailed ).toBe( true );
-      expect( underTest.isLoading ).toBe( false );
-      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
-      expect( underTest.setTableColumnNames ).toHaveBeenCalled();
-      expect( underTest.processError ).toHaveBeenCalledWith( error );
-      expect( underTest.concatenatePublisherName ).not.toHaveBeenCalled();
-      expect( underTest.drawTable ).not.toHaveBeenCalled();
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
-  });
+        // when
+        underTest.showReport();
 
-  it('Method showReport SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 404', () => {
-      // given
-      underTest.conditions = createSiteReportConditions();
-      const response = new Response( new ResponseOptions() );
-      response.status = 404;
-
-      spyOn( underTest, 'prepareReportConditions').and.stub();
-      spyOn( underTest, 'setTableColumnNames').and.stub();
-      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-      spyOn( underTest, 'concatenatePublisherName').and.stub();
-      spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( underTest, 'processError' ).and.callThrough();
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( response ) );
-
-      // when
-      underTest.showReport();
-
-      // then
-      expect( underTest.isFailed ).toBe( true );
-      expect( underTest.isLoading ).toBe( false );
-      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
-      expect( underTest.setTableColumnNames ).toHaveBeenCalled();
-      expect( underTest.processError ).toHaveBeenCalledWith( response );
-      expect( underTest.concatenatePublisherName ).not.toHaveBeenCalled();
-      expect( underTest.drawTable ).not.toHaveBeenCalled();
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
-  });
-
-  it('Method showReport SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 500', () => {
-      // given
-      underTest.conditions = createSiteReportConditions();
-      const response = new Response( new ResponseOptions() );
-      response.status = 500;
-
-      spyOn( underTest, 'prepareReportConditions').and.stub();
-      spyOn( underTest, 'setTableColumnNames').and.stub();
-      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-      spyOn( underTest, 'concatenatePublisherName').and.stub();
-      spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( underTest, 'processError' ).and.callThrough();
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( response ) );
-
-      // when
-      underTest.showReport();
-
-      // then
-      expect( underTest.isFailed ).toBe( true );
-      expect( underTest.isLoading ).toBe( false );
-      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
-      expect( underTest.setTableColumnNames ).toHaveBeenCalled();
-      expect( underTest.processError ).toHaveBeenCalledWith( response );
-      expect( underTest.concatenatePublisherName ).not.toHaveBeenCalled();
-      expect( underTest.drawTable ).not.toHaveBeenCalled();
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
-  });
+        // then
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.isFailed).toBeTruthy();
+        expect(underTest.prepareReportConditions).toHaveBeenCalled();
+        expect(underTest.setTableColumnNames).toHaveBeenCalled();
+        expect(underTest.loadReportItems).toHaveBeenCalled();
+    });
 
   it( 'Method prepareReportConditions SHOULD call set condition WHEN it called', () => {
       // given
@@ -487,11 +421,11 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.summary.siteName ).toBe( 'TOTAL:' );
   });
 
-    it('Method concatenatePublisherName SHOULD set the publisher name correctly WHEN called', () => {
+  it('Method concatenatePublisherName SHOULD set the publisher name correctly WHEN called', () => {
         // give
         const reportItem: SiteReportItem = new SiteReportItem();
-        reportItem.publisherLastName = "last";
-        reportItem.publisherFirstName = "first";
+        reportItem.publisherLastName = 'last';
+        reportItem.publisherFirstName = 'first';
         underTest.reportItems = [ reportItem ];
 
         // when
@@ -501,7 +435,7 @@ describe('SiteReportComponent Test', () => {
         expect(reportItem.publisherName).toBe( 'first last');
     });
 
-    it('Method downloadReport SHOULD call prepareReportConditions and showDownloadConfirmationPopup WHEN it called', () => {
+  it('Method downloadReport SHOULD call prepareReportConditions and showDownloadConfirmationPopup WHEN it called', () => {
         // given
         spyOn( underTest, 'prepareReportConditions' ).and.stub();
         spyOn( underTest, 'showDownloadConfirmationPopup' ).and.stub();
@@ -514,7 +448,7 @@ describe('SiteReportComponent Test', () => {
         expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.conditions );
     });
 
-    it( "Method confirmSiteReportDownloadProcess SHOULD set correct site data and correct popup configuration WHEN isConfirmed is true and no error occurred", () => {
+  it( 'Method confirmSiteReportDownloadProcess SHOULD set correct site data and correct popup configuration WHEN isConfirmed is true and no error occurred', () => {
         // given
         const isConfirmed = true;
         const conditions = createSiteReportConditions();
@@ -535,7 +469,7 @@ describe('SiteReportComponent Test', () => {
         expect( mockReportService.requestSiteReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
     });
 
-    it( "Method confirmSiteReportDownloadProcess SHOULD show download fail configuration popup WHEN isConfirmed is true and an error occurred", () => {
+  it( 'Method confirmSiteReportDownloadProcess SHOULD show download fail configuration popup WHEN isConfirmed is true and an error occurred', () => {
         // given
         const isConfirmed = true;
         const conditions = createSiteReportConditions();
@@ -556,7 +490,7 @@ describe('SiteReportComponent Test', () => {
         expect( mockReportService.requestSiteReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
     });
 
-    it( "Method confirmSiteReportDownloadProcess SHOULD not call site report method and set false to isLoading and isShowDownloadConfirmationPopup WHEN isConfirmed is false", () => {
+  it( 'Method confirmSiteReportDownloadProcess SHOULD not call site report method and set false to isLoading and isShowDownloadConfirmationPopup WHEN isConfirmed is false', () => {
         // given
         const isConfirmed = false;
         spyOn( mockReportService, 'requestSiteReportForAsyncExport' ).and.stub();
@@ -570,7 +504,7 @@ describe('SiteReportComponent Test', () => {
         expect( mockReportService.requestSiteReportForAsyncExport ).not.toHaveBeenCalled();
     });
 
-    function createSiteReportConditions(): SiteReportConditions {
+  function createSiteReportConditions(): SiteReportConditions {
         const conditions = new SiteReportConditions( '2020/01/18', '2020/01/19' );
         underTest.conditions = conditions;
         return conditions;

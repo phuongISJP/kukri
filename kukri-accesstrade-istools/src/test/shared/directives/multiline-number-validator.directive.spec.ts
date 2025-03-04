@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { MultilineNumberValidatorDirective } from '../../../app';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { Assert } from '../../assert';
 
 describe('MultilineNumberValidatorDirective Test', () => {
@@ -19,7 +19,7 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method validate SHOULD return null WHEN given FormControl is valid', () => {
       // given
-      const control = new FormControl();
+      const control = new UntypedFormControl();
       const value = '1\n2\n3';
       control.setValue(value);
       spyOn(underTest, 'isValid').and.returnValue(true);
@@ -34,7 +34,7 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method validate SHOULD return value WHEN given FormControl is invalid', () => {
       // given
-      const control = new FormControl();
+      const control = new UntypedFormControl();
       const value = '1\n2\n3';
       control.setValue(value);
       spyOn(underTest, 'isValid').and.returnValue(false);

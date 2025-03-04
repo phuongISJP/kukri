@@ -13,7 +13,7 @@ import {
 } from '../../../../../app';
 import {inject, TestBed} from '@angular/core/testing';
 import {Observable, of} from 'rxjs';
-import {FormArray, FormBuilder, FormControl, FormGroup} from '@angular/forms';
+import {UntypedFormArray, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup} from '@angular/forms';
 import {MatDialogRef} from '@angular/material/dialog';
 import {
     CreateNewSettingComponent
@@ -80,16 +80,16 @@ class MockAutoUpdateRankService {
 
 }
 
-const mockFormArray = new FormArray([
-    new FormGroup({
-        greaterThanEqual: new FormControl(1),
-        lessThan: new FormControl(2),
-        rank: new FormControl(3)
+const mockFormArray = new UntypedFormArray([
+    new UntypedFormGroup({
+        greaterThanEqual: new UntypedFormControl(1),
+        lessThan: new UntypedFormControl(2),
+        rank: new UntypedFormControl(3)
     }),
-    new FormGroup({
-        greaterThanEqual: new FormControl(3),
-        lessThan: new FormControl(6),
-        rank: new FormControl(9)
+    new UntypedFormGroup({
+        greaterThanEqual: new UntypedFormControl(3),
+        lessThan: new UntypedFormControl(6),
+        rank: new UntypedFormControl(9)
     })
 ]);
 describe('CreateNewSettingComponent Test', () => {
@@ -133,7 +133,7 @@ describe('CreateNewSettingComponent Test', () => {
             localizationService: LocalizationService,
             staffAccountService: StaffAccountService,
             dateRangePickerService: DateRangePickerService,
-            formBuilder: FormBuilder,
+            formBuilder: UntypedFormBuilder,
             dialogRef: MatDialogRef<any>,
         ) => {
             underTest = new CreateNewSettingComponent(
@@ -149,7 +149,7 @@ describe('CreateNewSettingComponent Test', () => {
                 autoUpdateRankService,
                 dialogRef
             );
-            underTest.createForm = new FormGroup({
+            underTest.createForm = new UntypedFormGroup({
                 settingLevels: mockFormArray
             });
         }));
@@ -217,17 +217,17 @@ describe('CreateNewSettingComponent Test', () => {
     it('Method onInputChange SHOULD update the next rank setting WHEN changing lessThan field and exists the next rank setting', () => {
         // given
         const formControlName = 'lessThan';
-        underTest.createForm = new FormGroup({
-            settingLevels: new FormArray([
-                new FormGroup({
-                    greaterThanEqual: new FormControl(0),
-                    lessThan: new FormControl(3),
-                    rank: new FormControl(6)
+        underTest.createForm = new UntypedFormGroup({
+            settingLevels: new UntypedFormArray([
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(0),
+                    lessThan: new UntypedFormControl(3),
+                    rank: new UntypedFormControl(6)
                 }),
-                new FormGroup({
-                    greaterThanEqual: new FormControl(0),
-                    lessThan: new FormControl(6),
-                    rank: new FormControl(6)
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(0),
+                    lessThan: new UntypedFormControl(6),
+                    rank: new UntypedFormControl(6)
                 })
             ]),
         });
@@ -243,17 +243,17 @@ describe('CreateNewSettingComponent Test', () => {
     it('Method validateRank SHOULD set error WHEN duplicate rank', () => {
         // given
         const rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}, {rank: 6, greaterThanEqual: 0, lessThan: 3}];
-        underTest.createForm = new FormGroup({
-            settingLevels: new FormArray([
-                new FormGroup({
-                    greaterThanEqual: new FormControl(0),
-                    lessThan: new FormControl(3),
-                    rank: new FormControl(6)
+        underTest.createForm = new UntypedFormGroup({
+            settingLevels: new UntypedFormArray([
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(0),
+                    lessThan: new UntypedFormControl(3),
+                    rank: new UntypedFormControl(6)
                 }),
-                new FormGroup({
-                    greaterThanEqual: new FormControl(3),
-                    lessThan: new FormControl(6),
-                    rank: new FormControl(6)
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(3),
+                    lessThan: new UntypedFormControl(6),
+                    rank: new UntypedFormControl(6)
                 })
             ]),
         });
@@ -268,17 +268,17 @@ describe('CreateNewSettingComponent Test', () => {
     it('Method validateRank SHOULD not set error WHEN not duplicate rank', () => {
         // given
         const rankSettings = [{rank: 6, greaterThanEqual: 0, lessThan: 3}, {rank: 7, greaterThanEqual: 0, lessThan: 3}];
-        underTest.createForm = new FormGroup({
-            settingLevels: new FormArray([
-                new FormGroup({
-                    greaterThanEqual: new FormControl(0),
-                    lessThan: new FormControl(3),
-                    rank: new FormControl(6)
+        underTest.createForm = new UntypedFormGroup({
+            settingLevels: new UntypedFormArray([
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(0),
+                    lessThan: new UntypedFormControl(3),
+                    rank: new UntypedFormControl(6)
                 }),
-                new FormGroup({
-                    greaterThanEqual: new FormControl(3),
-                    lessThan: new FormControl(6),
-                    rank: new FormControl(7)
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(3),
+                    lessThan: new UntypedFormControl(6),
+                    rank: new UntypedFormControl(7)
                 })
             ]),
         });
@@ -292,17 +292,17 @@ describe('CreateNewSettingComponent Test', () => {
 
     it('Method validateLessThan SHOULD set error is null WHEN lessThan has the lastLessThanMustBeEmpty error', () => {
         // given
-        underTest.createForm = new FormGroup({
-            settingLevels: new FormArray([
-                new FormGroup({
-                    greaterThanEqual: new FormControl(0),
-                    lessThan: new FormControl(3),
-                    rank: new FormControl(6)
+        underTest.createForm = new UntypedFormGroup({
+            settingLevels: new UntypedFormArray([
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(0),
+                    lessThan: new UntypedFormControl(3),
+                    rank: new UntypedFormControl(6)
                 }),
-                new FormGroup({
-                    greaterThanEqual: new FormControl(3),
-                    lessThan: new FormControl(6),
-                    rank: new FormControl(7)
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(3),
+                    lessThan: new UntypedFormControl(6),
+                    rank: new UntypedFormControl(7)
                 })
             ]),
         });
@@ -348,17 +348,17 @@ describe('CreateNewSettingComponent Test', () => {
 
     it('Method updateGreaterThanEqual SHOULD update greaterThanEqual correctly when called', () => {
         // given
-        underTest.createForm = new FormGroup({
-            settingLevels: new FormArray([
-                new FormGroup({
-                    greaterThanEqual: new FormControl(0),
-                    lessThan: new FormControl(3),
-                    rank: new FormControl(6)
+        underTest.createForm = new UntypedFormGroup({
+            settingLevels: new UntypedFormArray([
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(0),
+                    lessThan: new UntypedFormControl(3),
+                    rank: new UntypedFormControl(6)
                 }),
-                new FormGroup({
-                    greaterThanEqual: new FormControl(9),
-                    lessThan: new FormControl(6),
-                    rank: new FormControl(7)
+                new UntypedFormGroup({
+                    greaterThanEqual: new UntypedFormControl(9),
+                    lessThan: new UntypedFormControl(6),
+                    rank: new UntypedFormControl(7)
                 })
             ]),
         });

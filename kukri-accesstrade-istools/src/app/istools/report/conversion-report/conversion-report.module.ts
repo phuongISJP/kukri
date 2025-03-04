@@ -1,22 +1,23 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-    SingleAutocompleteModule,
+    AtPaginationModule,
     BaseModule,
-    DateRangePickerModule,
+    DirectivesModule,
+    MultilineNumberValidatorModule,
     MultiSelectorModule,
     PipesModule,
-    MultilineNumberValidatorModule,
-    AtPaginationModule
-} from '../../../shared/modules';
+    SingleAutocompleteModule
+} from '../../../shared';
 import { ConversionReportComponent } from './conversion-report.component';
 import { NgSelectModule } from '@ng-select/ng-select';
+
 @NgModule({
     imports: [
         BaseModule,
         FormsModule,
         SingleAutocompleteModule,
-        DateRangePickerModule,
+        DirectivesModule,
         MultiSelectorModule,
         PipesModule,
         MultilineNumberValidatorModule,

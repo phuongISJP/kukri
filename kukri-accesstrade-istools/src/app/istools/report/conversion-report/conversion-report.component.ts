@@ -1,40 +1,37 @@
 import { Component, OnInit } from '@angular/core';
 import {
     apiParamValueSeparator,
-    conversionStatus,
-    conversionStatusNames,
-    dailyReportMaxDays,
-    deviceTypeNames,
-    fixedExportHeaderLabels,
-    fixedExportHeaders
-} from '../../../shared/constants';
-import {
     CampaignService,
     CategoryService,
+    Checkbox,
+    CheckboxFilterPipe,
     CheckboxService,
+    ConversionReportConditions,
+    ConversionReportItem,
+    conversionStatus,
+    conversionStatusNames,
     CountryService,
+    dailyReportMaxDays,
     DateRangePickerService,
+    deviceTypeNames,
+    EmailService,
     FileService,
+    fixedExportHeaderLabels,
+    fixedExportHeaders,
     GoogleChartsService,
+    ItemValuesPipe,
     LocalizationService,
     MerchantAccountService,
     MomentService,
+    PendingForMerchantPaymentConfiguration,
+    PermissionService,
+    PopupConfiguration,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService,
-    EmailService,
-    PermissionService
-} from '../../../shared/services';
-import {
-    Checkbox,
-    ConversionReportConditions,
-    ConversionReportItem,
-    PendingForMerchantPaymentConfiguration,
-    PopupConfiguration
-} from '../../../shared/models';
+    SiteService, summaryReportDecimalFormat
+} from '../../../shared';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
 
 @Component( {
     selector: 'app-conversion-report',
@@ -42,19 +39,6 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
     styleUrls: [ './conversion-report.component.css' ]
 })
 export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions> implements OnInit {
-
-    selectedConversionIndex = '';
-    currentPageSize = 10;
-    currentPage = 1;
-    currentPageData: ConversionReportItem[];
-    totalItems = 0;
-    fromItem = 1;
-    toItem = 10;
-    deviceTypeNames = deviceTypeNames;
-    deviceTypes: Checkbox[] = [];
-    email: string;
-    isShowDownloadExceedPopup = false;
-    downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -83,6 +67,21 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
             permissionService );
     }
 
+    selectedConversionIndex = '';
+    currentPageSize = 10;
+    currentPage = 1;
+    currentPageData: ConversionReportItem[];
+    totalItems = 0;
+    fromItem = 1;
+    toItem = 10;
+    deviceTypeNames = deviceTypeNames;
+    deviceTypes: Checkbox[] = [];
+    email: string;
+    isShowDownloadExceedPopup = false;
+    downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
+
+    protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
+
     ngOnInit(): void {
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();
         this.enablePublisherType();
@@ -100,8 +99,8 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     initConditions(): void {
-        let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
-        let toDate: string = this.momentService.getDateToday();
+        const fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
+        const toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
     }
 
@@ -169,9 +168,9 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.isLoading = true;
         this.reportService.getAllConversion( this.conditions, this.findZoneId() ).subscribe(
             ( conversionItems: ConversionReportItem[] ) => {
-                const dataWithFlattenedParameters: Object[] = this.flattenParametersOf( conversionItems );
+                const dataWithFlattenedParameters: object[] = this.flattenParametersOf( conversionItems );
                 const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( conversionItems );
-                const dataForExport: Object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
+                const dataForExport: object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
                 const periodFrom = this.getConditions().fromDate;
                 const periodTo = this.getConditions().toDate;
                 const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
@@ -203,9 +202,9 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         return [exportHeaders, exportHeaderLabels];
     }
 
-    flattenParametersOf( conversionReportWithFlattenedParameters: ConversionReportItem[] ): Object[] {
+    flattenParametersOf( conversionReportWithFlattenedParameters: ConversionReportItem[] ): {}[] {
         return conversionReportWithFlattenedParameters.map( conversionReportItem => {
-            const flattenedConversionReportItem: Object = Object();
+            const flattenedConversionReportItem = {};
             Object.keys( conversionReportItem ).forEach( key => {
                 const conversionReportItemAttribute = conversionReportItem[key];
                 if ( conversionReportItemAttribute instanceof Object ) {
@@ -225,7 +224,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         });
     }
 
-    convertReportItem( reportRow: Object, columnName: string ): any {
+    convertReportItem( reportRow: {}, columnName: string ): any {
         let convertedItem: any;
         if ( columnName == 'status' ) {
             convertedItem = conversionStatusNames[reportRow[columnName]];
@@ -237,7 +236,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         return convertedItem;
     }
 
-    addHeadersToExportData( flattenedData: Object[], exportHeaders: { [key: string]: string }, exportHeaderLabels: string[] ): Object[] {
+    addHeadersToExportData( flattenedData: any[], exportHeaders: { [key: string]: string }, exportHeaderLabels: string[] ): any[] {
         const exportData = flattenedData.map( item => exportHeaderLabels.map( label => {
             const key = exportHeaders[label];
             return item[key] != null ? item[key] : ' -- ';

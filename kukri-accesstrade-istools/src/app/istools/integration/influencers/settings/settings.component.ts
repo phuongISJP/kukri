@@ -1,21 +1,21 @@
-import { Component } from "@angular/core";
+import { Component } from '@angular/core';
 
 @Component( {
-    templateUrl: "settings.component.html"
+    templateUrl: 'settings.component.html'
 } )
 
 export class SettingsComponent {
-    private componentRef;
+    private componentRef: { campaignId: any; campaignName: any; };
 
-    private get campaignId() {
+    protected get campaignId() {
         return this.componentRef && this.componentRef.campaignId;
     }
 
-    private get campaignName() {
+    protected get campaignName() {
         return this.componentRef && this.componentRef.campaignName;
     }
 
-    onActivate( componentRef ) {
+    onActivate( componentRef: { campaignId: any; campaignName: any; } ) {
         this.componentRef = componentRef;
     }
 }

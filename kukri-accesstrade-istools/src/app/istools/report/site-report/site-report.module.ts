@@ -2,16 +2,15 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import {
-    SingleAutocompleteModule,
-    BaseModule,
-    DateRangePickerModule,
+    AtPaginationModule,
+    BaseModule, DirectivesModule,
+    MultilineNumberValidatorModule,
     MultiSelectorModule,
     PipesModule,
-    MultilineNumberValidatorModule,
-    AtPaginationModule
-} from '../../../shared/modules';
-import { SiteReportComponent } from "./site-report.component";
-import { NgSelectModule } from "@ng-select/ng-select";
+    SingleAutocompleteModule
+} from '../../../shared';
+import { SiteReportComponent } from './site-report.component';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 @NgModule( {
     imports: [
@@ -19,15 +18,15 @@ import { NgSelectModule } from "@ng-select/ng-select";
         FormsModule,
         Ng2GoogleChartsModule,
         SingleAutocompleteModule,
-        DateRangePickerModule,
         MultiSelectorModule,
         PipesModule,
         MultilineNumberValidatorModule,
         NgSelectModule,
-        AtPaginationModule
+        AtPaginationModule,
+        DirectivesModule
     ],
-    declarations: [ SiteReportComponent ],
-    exports: [ SiteReportComponent ]
+    declarations: [SiteReportComponent],
+    exports: [SiteReportComponent]
 } )
 
 export class SiteReportModule {
