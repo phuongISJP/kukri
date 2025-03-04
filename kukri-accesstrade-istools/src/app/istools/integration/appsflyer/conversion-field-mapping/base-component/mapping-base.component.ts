@@ -55,6 +55,9 @@ export class MappingBaseComponent {
             ( fieldMappingItems: CampaignConversionFieldMappings ) => {
 
                 this.fieldMappingItems = fieldMappingItems;
+                if ( this.fieldMappingItems.customerType == undefined ) {
+                    this.fieldMappingItems.customerType = defaultFieldMapping.customerType;;
+                }
                 this.isLoading = false;
             },
             error => {
