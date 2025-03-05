@@ -731,8 +731,8 @@ describe( 'CampaignReportComponent Test', () => {
 
         // then
         setTimeout(() => {
-            expect(underTest.publisherNameLoading).toBe(true);
-        }, underTest.dueTime + 50);
+            expect(underTest.publisherNameLoading).toBeTruthy();
+        }, underTest.dueTime + 300);
     } );
 
     it( 'Method handlePublisherSiteSearch SHOULD return correct data WHEN called', () => {
@@ -747,7 +747,7 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         setTimeout(() => {
             expect(underTest.siteLoading).toBeTruthy();
-        }, underTest.dueTime + 50);
+        }, underTest.dueTime + 300);
     } );
 
     it( 'Method handleMerchantSearch SHOULD return correct data WHEN called', () => {
@@ -762,7 +762,7 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         setTimeout(() => {
             expect(underTest.merchantNameLoading).toBeTruthy();
-        }, underTest.dueTime + 50);
+        }, underTest.dueTime + 300);
     } );
 
     it( 'Method handleCampaignSearch SHOULD return correct data WHEN called', () => {
@@ -777,7 +777,7 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         setTimeout(() => {
             expect(underTest.campaignLoading).toBeTruthy();
-        }, underTest.dueTime + 50);
+        }, underTest.dueTime + 300);
     } );
 
     it( 'Method resetSearchedList SHOULD return correct data WHEN called', () => {

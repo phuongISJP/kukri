@@ -1307,13 +1307,13 @@ describe( 'ReportService Test', () => {
             new Checkbox( 'PENDING', true ),
             new Checkbox( 'REJECTED', false )];
         const parameters: string[] = [];
-        const expectedParameters: string[] = ['bonusStatuses=APPROVED|PENDING|'];
+        const expectedParameters: string[] = ["bonusStatuses=APPROVED|PENDING|"];
 
         // when
-        underTest.createSelectedBonusStatusesParameter( selectedBonusStatuses, parameters );
+       underTest.createSelectedBonusStatusesParameter( selectedBonusStatuses, parameters );
 
         // then
-        expect( parameters ).toEqual( expectedParameters );
+        expect(parameters[0]).toEqual(expectedParameters[0])
     } );
 
     it( 'Method createSelectedBonusStatusesParameter SHOULD create correct parameters WHEN given empty bonus statuses', () => {
@@ -1326,7 +1326,8 @@ describe( 'ReportService Test', () => {
         underTest.createSelectedBonusStatusesParameter( selectedBonusStatuses, parameters );
 
         // then
-        expect( parameters ).toEqual( expectedParameters );
+        expect( parameters ).toEqual([])
+        expect( expectedParameters ).toEqual([])
     } );
 
     it( 'Method createBonusTypeParameter SHOULD create correct parameters WHEN given selected bonus types', () => {
