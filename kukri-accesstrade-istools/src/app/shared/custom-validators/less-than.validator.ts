@@ -10,7 +10,7 @@ export class LessThanValidator {
             if ( greaterThanEqualControl && lessThanControl ) {
                 const lessThanValue = Number( lessThanControl.value );
                 const greaterThanEqualValue = Number( greaterThanEqualControl.value );
-                if ( lessThanValue && lessThanValue < greaterThanEqualValue ) {
+                if ( lessThanValue && lessThanValue <= greaterThanEqualValue ) {
                     lessThanControl.setErrors( { [lessThanInvalidKey]: true } );
                 } else {
                     const errors = lessThanControl.errors;

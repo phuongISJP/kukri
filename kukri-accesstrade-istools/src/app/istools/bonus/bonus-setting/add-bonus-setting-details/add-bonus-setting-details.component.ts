@@ -1,6 +1,14 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { AlertService, bonusOn, BonusService, BonusSettingDetails, Settings, UpdateBonusSettingRequest } from '../../../../shared';
+import {
+    AlertService,
+    bonusOn,
+    BonusService,
+    BonusSettingDetails,
+    Settings,
+    SharedFunctions,
+    UpdateBonusSettingRequest
+} from '../../../../shared';
 
 @Component( {
     selector: 'app-bonus-details',
@@ -25,11 +33,12 @@ export class AddBonusSettingDetailsComponent implements OnInit {
         private bonusService: BonusService,
         private alertService: AlertService,
         @Inject( MAT_DIALOG_DATA ) public data: BonusSettingDetails,
+        private fn: SharedFunctions
     ) {
     }
 
     ngOnInit(): void {
-        this.settings = this.sortingSettings(this.data.settings);
+        this.settings = this.data.settings;
     }
 
     closePopup() {
@@ -42,6 +51,7 @@ export class AddBonusSettingDetailsComponent implements OnInit {
     }
 
     handleSave() {
+        const settings = this.fn.sortingBonusSettings(this.settings);
         const payload = new UpdateBonusSettingRequest(
             this.data.bonusSettingId,
             this.data.bonusType,
@@ -55,15 +65,20 @@ export class AddBonusSettingDetailsComponent implements OnInit {
             this.data.bonusOn,
             this.data.budgetCap,
             this.data.calculationType,
-            this.settings
+            settings
         );
+        if ( !this.validSaveSetting( payload.settings ) ) {
+            return;
+        }
         this.bonusService.updateBonusSettingDetails( payload ).subscribe( {
             next: () => {
                 this.message = 'Bonus Setting Details Updated Successfully';
                 this.alertService.showSuccess( this.message );
+                this.isLoading = false;
                 this.dialogRef.close();
             },
             error: ( err ) => {
+                this.isLoading = false;
                 this.alertService.showError( err.error.errorMessage );
             }
         } );
@@ -73,7 +88,25 @@ export class AddBonusSettingDetailsComponent implements OnInit {
         this.settingInvalid = $event;
     }
 
-    private sortingSettings( settings: Settings[] ): Settings[] {
-        return settings.sort( ( a, b ) => a.greaterThanEqual - b.greaterThanEqual );
+    private validSaveSetting( settingLevels: Settings[] ): boolean {
+        if ( settingLevels.length > 0 ) {
+            const latestSettingItem = settingLevels[settingLevels.length - 1];
+            if ( latestSettingItem.lessThan ) {
+                this.alertService.showError( 'Less Than value of Latest Setting must be empty' );
+                this.isLoading = false;
+                return false;
+            }
+        }
+
+        if ( settingLevels.length > 1 ) {
+            const invalidSetting = settingLevels.some( (( setting, index ) =>
+                !setting.lessThan && index < (settingLevels.length - 1)) );
+            if ( invalidSetting ) {
+                this.alertService.showError( 'Setting Invalid. Please add missing \'Amount Less Than\' value!' );
+                this.isLoading = false;
+                return false;
+            }
+        }
+        return true;
     }
 }

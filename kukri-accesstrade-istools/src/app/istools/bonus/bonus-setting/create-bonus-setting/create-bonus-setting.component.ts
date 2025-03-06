@@ -4,7 +4,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import {
     AlertService,
     bonusDuration,
-    BonusService, BonusSettingDetails,
+    BonusService,
+    BonusSettingDetails,
     bonusType,
     CountryService,
     CreateBonusSettingRequest,
@@ -18,12 +19,13 @@ import {
     StaffAccountService
 } from '../../../../shared';
 import { BaseBonusComponent } from '../../base-bonus.component';
-import { switchMap } from 'rxjs/operators';
+import { last, switchMap } from 'rxjs/operators';
+import { Subject } from 'rxjs';
 
 @Component( {
     selector: 'app-create-bonus-setting',
     templateUrl: './create-bonus-setting.component.html',
-    styleUrls: ['../bonus-setting.component.scss']
+    styleUrls: ['../bonus-setting.component.scss'],
 } )
 export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusSettingRequest> implements OnInit {
     @ViewChild( 'dialogContent', { static: false } ) dialogContent: ElementRef;
@@ -38,6 +40,7 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
     isShowDurations = false;
     bonusOns = this.conversionBonusOns;
     maxSiteIds = 1000;
+    settingFormInvalidSubject: Subject<boolean> = new Subject();
 
     get bonusTypeControl() {
         return this.createBonusSettingForm.get( 'bonusType' );
@@ -134,6 +137,10 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
             return;
         }
         const payload = this.prepareCreatePayload( this.createBonusSettingForm.value );
+        if ( !this.validPayloadSetting( payload.settings ) ) {
+            this.isLoading = false;
+            return;
+        }
         let bonusSettingId = null;
         this.bonusService.insertBonusSetting( payload ).pipe(
             switchMap( ( response ) => {
@@ -154,6 +161,7 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
 
     prepareCreatePayload( formData: any ): CreateBonusSettingRequest {
         const siteIds = this.fn.transformTextToNumberList( formData.siteIds );
+        const settings = this.fn.sortingBonusSettings(formData.settings);
         const payload = new CreateBonusSettingRequest(
             formData.bonusType,
             +formData.campaignId,
@@ -164,7 +172,7 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
             formData.bonusOn,
             +formData.budgetCap,
             formData.calculationType,
-            formData.settings
+            settings
         );
         if ( formData.duration ) {
             Object.assign( payload, { durationType: formData.duration } );
@@ -206,11 +214,30 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
         }
     }
 
-    settingFormInvalid( $event: boolean ) {
-        if ( $event ) {
-            this.settingsControl.setErrors( { invalid: true } );
-        } else {
-            this.settingsControl.setErrors( null );
+    settingFormInvalid(event: boolean) {
+        this.settingFormInvalidSubject.next(event);
+        this.settingsControl.setErrors(event ? { settingInvalid: true } : null);
+    }
+
+    private validPayloadSetting( settings: Settings[] ): boolean {
+        if ( settings.length > 0 ) {
+            const latestSettingItem = settings[settings.length - 1];
+            if ( latestSettingItem.lessThan ) {
+                this.alertService.showError( 'Less Than value of Latest Setting must be empty' );
+                this.isLoading = false;
+                return false;
+            }
         }
+
+        if ( settings.length > 1 ) {
+            const invalidSetting = settings.some( (( setting, index ) =>
+                !setting.lessThan && index < (settings.length - 1)) );
+            if ( invalidSetting ) {
+                this.alertService.showError( 'Setting Invalid. Please add missing \'less than\' value!' );
+                this.isLoading = false;
+                return false;
+            }
+        }
+        return true;
     }
 }

@@ -45,7 +45,8 @@
             <tbody>
             <tr *ngFor="let item of settingDetails">
                 <td>{{ item.greaterThanEqual | thousandsSeparator }}</td>
-                <td>{{ item.lessThan | thousandsSeparator }}</td>
+                <td *ngIf="item.lessThan > 0">{{ item.lessThan | thousandsSeparator }}</td>
+                <td *ngIf="!item.lessThan">∞</td>
                 <td>{{ item.publisherBonus | thousandsSeparator }}</td>
                 <td>{{ item.atBonus | thousandsSeparator }}</td>
                 <td>{{ item.merchantAgentBonus | thousandsSeparator }}</td>

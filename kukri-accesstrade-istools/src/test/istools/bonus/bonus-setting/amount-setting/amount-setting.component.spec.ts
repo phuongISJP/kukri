@@ -3,14 +3,15 @@ import {
     AlertService,
     AmountSettingComponent,
     bonusSettingFormControlName,
+    conversionUpdateRankSettingTableHeader,
     PermissionService
 } from '../../../../../app';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
-import { TAB } from '@angular/cdk/keycodes';
 import {
     lessThanInvalidKey
 } from '../../../../../app/shared/custom-validators/less-than.validator';
 import { Observable, of } from 'rxjs';
+import lessThan = conversionUpdateRankSettingTableHeader.lessThan;
 
 class MockAlertService {
     showError() {
@@ -102,301 +103,181 @@ describe( 'AmountSettingComponent Test', () => {
         expect(underTest.isLessThanInvalid).toBeFalsy();
     } );
 
-    it( 'Method isValid SHOULD return true WHEN all required fields are valid', () => {
+    it('Method isValidToAddMore SHOULD return true WHEN amountLevels is empty', () => {
         // given
-        const amountLevels = underTest.bonusesForm.get( 'amountLevels' ) as FormArray;
-        amountLevels.at( 0 ).patchValue( {
+        underTest.bonusesForm = new FormGroup({
+            amountLevels: new FormArray([])
+        });
+
+        // when
+        const result = underTest.isValidToAddMore();
+
+        // then
+        expect(result).toBeTruthy();
+    });
+
+    it('Method isValidToAddMore SHOULD return false WHEN previous lessThan is 0', () => {
+        // given
+        const amountLevels = underTest.bonusesForm.get('amountLevels') as FormArray;
+        amountLevels.at(0).patchValue({
+            greaterThanEqual: 1,
+            lessThan: 0,
+            publisherBonus: 3,
+            atBonus: 4,
+            merchantAgentBonus: 5,
+            publisherAgentBonus: 6
+        });
+
+        // when
+        const result = underTest.isValidToAddMore();
+
+        // then
+        expect(result).toBeFalsy();
+        expect(underTest.isMissingLessThanValue).toBeTruthy();
+    });
+
+    it('Method isValidToAddMore SHOULD return true WHEN previous lessThan is greater than 0 and no errors', () => {
+        // given
+        const amountLevels = underTest.bonusesForm.get('amountLevels') as FormArray;
+        amountLevels.at(0).patchValue({
             greaterThanEqual: 1,
             lessThan: 2,
             publisherBonus: 3,
             atBonus: 4,
             merchantAgentBonus: 5,
             publisherAgentBonus: 6
-        } );
+        });
 
         // when
-        const result = underTest.isValid();
+        const result = underTest.isValidToAddMore();
 
         // then
-        expect( result ).toBeTruthy();
-    } );
+        expect(result).toBeTruthy();
+        expect(underTest.isMissingLessThanValue).toBeFalsy();
+    });
 
-    it( 'Method isValid SHOULD return false WHEN a required field is null', () => {
+    it('Method isValidToAddMore SHOULD return true WHEN previous lessThan is greater than 0 and has other errors', () => {
         // given
-        const amountLevels = underTest.bonusesForm.get( 'amountLevels' ) as FormArray;
-        amountLevels.at( 0 ).patchValue( {
-            greaterThanEqual: null,
-            lessThan: 2,
-            publisherBonus: 3,
-            atBonus: 4,
-            merchantAgentBonus: 5,
-            publisherAgentBonus: 6
-        } );
-
-        // when
-        const result = underTest.isValid();
-
-        // then
-        expect( result ).toBeFalsy();
-    } );
-
-    it( 'Method isValid SHOULD return false WHEN a required field is undefined', () => {
-        // given
-        const amountLevels = underTest.bonusesForm.get( 'amountLevels' ) as FormArray;
-        amountLevels.at( 0 ).patchValue( {
-            greaterThanEqual: undefined,
-            lessThan: 2,
-            publisherBonus: 3,
-            atBonus: 4,
-            merchantAgentBonus: 5,
-            publisherAgentBonus: 6
-        } );
-
-        // when
-        const result = underTest.isValid();
-
-        // then
-        expect( result ).toBeFalsy();
-    } );
-
-    it( 'Method isValid SHOULD return false WHEN a required field is an empty string', () => {
-        // given
-        const amountLevels = underTest.bonusesForm.get( 'amountLevels' ) as FormArray;
-        amountLevels.at( 0 ).patchValue( {
-            greaterThanEqual: '',
-            lessThan: 2,
-            publisherBonus: 3,
-            atBonus: 4,
-            merchantAgentBonus: 5,
-            publisherAgentBonus: 6
-        } );
-
-        // when
-        const result = underTest.isValid();
-
-        // then
-        expect( result ).toBeFalsy();
-    } );
-
-    it( 'Method addControl SHOULD add a new control WHEN the form is valid and max items not exceeded', () => {
-        // given
-        spyOn( underTest.settingConfig, 'emit' ).and.stub();
-        const initialLength = underTest.amountLevels.length;
-        underTest.amountLevels.at( 0 ).patchValue( {
+        const amountLevels = underTest.bonusesForm.get('amountLevels') as FormArray;
+        const control = amountLevels.at(0);
+        control.patchValue({
             greaterThanEqual: 1,
             lessThan: 2,
             publisherBonus: 3,
             atBonus: 4,
             merchantAgentBonus: 5,
             publisherAgentBonus: 6
-        } );
+        });
+        control.setErrors({ required: true, customError: true });
 
         // when
-        underTest.addControl();
+        const result = underTest.isValidToAddMore();
 
         // then
-        expect( underTest.amountLevels.length ).toBe( initialLength + 1 );
-        expect( underTest.settingConfig.emit ).toHaveBeenCalledWith( jasmine.any( Array ) );
-    } );
+        expect(result).toBeTruthy();
+        expect(control.errors).toEqual({ customError: true });
+        expect(underTest.isMissingLessThanValue).toBeFalsy();
+    });
 
-    it( 'Method addControl SHOULD not add a new control WHEN the form is invalid', () => {
+    it('Method addControl SHOULD add a new control WHEN the form is valid and max items not exceeded', () => {
         // given
-        spyOn( underTest.settingConfig, 'emit' ).and.stub();
+        spyOn(underTest.settingConfig, 'emit').and.stub();
         const initialLength = underTest.amountLevels.length;
-        underTest.amountLevels.at( 0 ).patchValue( {
-            greaterThanEqual: null,
+        underTest.amountLevels.at(0).patchValue({
+            greaterThanEqual: 1,
             lessThan: 2,
             publisherBonus: 3,
             atBonus: 4,
             merchantAgentBonus: 5,
             publisherAgentBonus: 6
-        } );
+        });
 
         // when
         underTest.addControl();
 
         // then
-        expect( underTest.amountLevels.length ).toBe( initialLength );
-        expect( underTest.settingConfig.emit ).not.toHaveBeenCalled();
-    } );
+        expect(underTest.amountLevels.length).toBe(initialLength + 1);
+        expect(underTest.settingConfig.emit).toHaveBeenCalledWith(jasmine.any(Array));
+    });
 
-    it( 'Method addControl SHOULD not add a new control WHEN max items are exceeded', () => {
+    it('Method addControl SHOULD not add a new control WHEN max items are exceeded', () => {
         // given
-        spyOn( underTest.settingConfig, 'emit' ).and.stub();
+        spyOn(underTest.settingConfig, 'emit').and.stub();
         underTest.maxItems = 1;
-        underTest.amountLevels.at( 0 ).patchValue( {
+        underTest.amountLevels.at(0).patchValue({
             greaterThanEqual: 1,
             lessThan: 2,
             publisherBonus: 3,
             atBonus: 4,
             merchantAgentBonus: 5,
             publisherAgentBonus: 6
-        } );
+        });
 
         // when
         underTest.addControl();
         underTest.bonusesForm.updateValueAndValidity();
 
         // then
-        expect( underTest.amountLevels.length ).toBe( 2 );
-        expect( underTest.settingConfig.emit ).toHaveBeenCalled();
-    } );
+        expect(underTest.amountLevels.length).toBe(2);
+        expect(underTest.settingConfig.emit).toHaveBeenCalled();
+    });
 
-    it( 'Method addControl SHOULD convert all control values to numbers before adding a new control', () => {
+    it('Method removeControl SHOULD remove control and emit updated settings WHEN more than 1 control exists', () => {
         // given
-        spyOn( underTest.settingConfig, 'emit' ).and.stub();
-        underTest.amountLevels.at( 0 ).patchValue( {
-            greaterThanEqual: '1',
-            lessThan: '2',
-            publisherBonus: '3',
-            atBonus: '4',
-            merchantAgentBonus: '5',
-            publisherAgentBonus: '6'
-        } );
+        underTest.bonusesForm = new FormGroup({
+            amountLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(1),
+                    lessThan: new FormControl(2),
+                    publisherBonus: new FormControl(3),
+                    atBonus: new FormControl(4),
+                    merchantAgentBonus: new FormControl(5),
+                    publisherAgentBonus: new FormControl(6)
+                }),
+                new FormGroup({
+                    greaterThanEqual: new FormControl(7),
+                    lessThan: new FormControl(8),
+                    publisherBonus: new FormControl(9),
+                    atBonus: new FormControl(10),
+                    merchantAgentBonus: new FormControl(11),
+                    publisherAgentBonus: new FormControl(12)
+                })
+            ])
+        });
+        spyOn(underTest.settingConfig, 'emit').and.stub();
 
         // when
-        underTest.addControl();
+        underTest.removeControl(0);
 
         // then
-        const currentControl = underTest.amountLevels.at( 0 );
-        expect( currentControl.value.greaterThanEqual ).toBe( 1 );
-        expect( currentControl.value.lessThan ).toBe( 2 );
-        expect( currentControl.value.publisherBonus ).toBe( 3 );
-        expect( currentControl.value.atBonus ).toBe( 4 );
-        expect( currentControl.value.merchantAgentBonus ).toBe( 5 );
-        expect( currentControl.value.publisherAgentBonus ).toBe( 6 );
-    } );
+        expect(underTest.amountLevels.length).toBe(1);
+        expect(underTest.settingConfig.emit).toHaveBeenCalledWith(underTest.amountLevels.value);
+    });
 
-    it( 'Method removeControl SHOULD remove control and emit updated tempValues WHEN more than 2 controls exist', () => {
+    it('Method removeControl SHOULD show error WHEN only 1 control exists', () => {
         // given
-        underTest.bonusesForm = new FormGroup( {
-            amountLevels: new FormArray( [
-                new FormGroup( {
-                    greaterThanEqual: new FormControl( 1 ),
-                    lessThan: new FormControl( 2 ),
-                    publisherBonus: new FormControl( 3 ),
-                    atBonus: new FormControl( 4 ),
-                    merchantAgentBonus: new FormControl( 5 ),
-                    publisherAgentBonus: new FormControl( 6 )
-                } ),
-                new FormGroup( {
-                    greaterThanEqual: new FormControl( 7 ),
-                    lessThan: new FormControl( 8 ),
-                    publisherBonus: new FormControl( 9 ),
-                    atBonus: new FormControl( 10 ),
-                    merchantAgentBonus: new FormControl( 11 ),
-                    publisherAgentBonus: new FormControl( 12 )
-                } ),
-                new FormGroup( {
-                    greaterThanEqual: new FormControl( 13 ),
-                    lessThan: new FormControl( 14 ),
-                    publisherBonus: new FormControl( 15 ),
-                    atBonus: new FormControl( 16 ),
-                    merchantAgentBonus: new FormControl( 17 ),
-                    publisherAgentBonus: new FormControl( 18 )
-                } )
-            ] )
-        } );
-        underTest.tempValues = [
-            {
-                bonusSettingDetailsId: 1,
-                greaterThanEqual: 1,
-                lessThan: 2,
-                publisherBonus: 3,
-                atBonus: 4,
-                merchantAgentBonus: 5,
-                publisherAgentBonus: 6
-            },
-            {
-                bonusSettingDetailsId: 7,
-                greaterThanEqual: 7,
-                lessThan: 8,
-                publisherBonus: 9,
-                atBonus: 10,
-                merchantAgentBonus: 11,
-                publisherAgentBonus: 12
-            },
-            {
-                bonusSettingDetailsId: 13,
-                greaterThanEqual: 13,
-                lessThan: 14,
-                publisherBonus: 15,
-                atBonus: 16,
-                merchantAgentBonus: 17,
-                publisherAgentBonus: 18
-            }
-        ];
-        spyOn( underTest.settingConfig, 'emit' ).and.stub();
+        underTest.bonusesForm = new FormGroup({
+            amountLevels: new FormArray([
+                new FormGroup({
+                    greaterThanEqual: new FormControl(1),
+                    lessThan: new FormControl(2),
+                    publisherBonus: new FormControl(3),
+                    atBonus: new FormControl(4),
+                    merchantAgentBonus: new FormControl(5),
+                    publisherAgentBonus: new FormControl(6)
+                })
+            ])
+        });
+        spyOn(mockAlertService, 'showError').and.stub();
 
         // when
-        underTest.removeControl( 1 );
-        underTest.bonusesForm.updateValueAndValidity();
+        underTest.removeControl(0);
 
         // then
-        expect( underTest.tempValues.length ).toBe( 2);
-        expect( underTest.amountLevels.length ).toBe( 2 );
-        expect( underTest.settingConfig.emit ).toHaveBeenCalledWith( underTest.tempValues );
-    } );
+        expect(mockAlertService.showError).toHaveBeenCalledWith('At least 1 setting is required');
+    });
 
-    it( 'Method removeControl SHOULD show error WHEN less than 2 controls exist', () => {
-        // given
-        const value1 = {
-            bonusSettingDetailsId: 1,
-            greaterThanEqual: 1,
-            lessThan: 2,
-            publisherBonus: 3,
-            atBonus: 4,
-            merchantAgentBonus: 5,
-            publisherAgentBonus: 6
-        };
-        const value2 = {
-            bonusSettingDetailsId: 7,
-            greaterThanEqual: 7,
-            lessThan: 8,
-            publisherBonus: 9,
-            atBonus: 10,
-            merchantAgentBonus: 11,
-            publisherAgentBonus: 12
-        };
-        underTest.tempValues = [value1, value2];
-        underTest.amountLevels.patchValue( [value1, value2] );
-        spyOn( mockAlertService, 'showError' ).and.stub();
-
-        // when
-        underTest.removeControl( 0 );
-        underTest.bonusesForm.updateValueAndValidity();
-
-        // then
-        expect( mockAlertService.showError ).toHaveBeenCalledWith( 'At least 1 setting is required' );
-    } );
-
-    it( 'Method onTab SHOULD add a new control WHEN tab is pressed on the last control', () => {
-        // given
-        spyOn( underTest, 'addControl' ).and.callThrough();
-        const event = { keyCode: TAB };
-        const index = underTest.amountLevels.length - 1;
-
-        // when
-        underTest.onTab( event, index );
-
-        // then
-        expect( underTest.addControl ).toHaveBeenCalled();
-    } );
-
-    it( 'Method onTab SHOULD not add a new control WHEN tab is pressed on a non-last control', () => {
-        // given
-        spyOn( underTest, 'addControl' ).and.callThrough();
-        const event = { keyCode: TAB };
-        const index = underTest.amountLevels.length - 2;
-
-        // when
-        underTest.onTab( event, index );
-
-        // then
-        expect( underTest.addControl ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method submitForm SHOULD add a new control and emit scrollToBottom WHEN form is valid on submit', () => {
+    it( 'Method addMoreSetting SHOULD add a new control and emit scrollToBottom WHEN form is valid on submit', () => {
         // given
         spyOn( underTest, 'addControl' ).and.callThrough();
         spyOn( underTest.scrollToBottom, 'emit' ).and.stub();
@@ -411,7 +292,7 @@ describe( 'AmountSettingComponent Test', () => {
         } );
 
         // when
-        underTest.submitForm();
+        underTest.addMoreSetting();
 
         // then
         expect( underTest.addControl ).toHaveBeenCalled();
@@ -425,108 +306,9 @@ describe( 'AmountSettingComponent Test', () => {
         spyOn( formControl, 'markAsDirty' ).and.callThrough();
 
         // when
-        underTest.onInputChange( index );
+        underTest.onInputChange( index, lessThan );
 
         // then
         expect( formControl.markAsDirty ).toHaveBeenCalled();
-    } );
-
-    it( 'Method confirmChange SHOULD update tempValues and emit settingConfig WHEN change is confirmed and valid', () => {
-        // given
-        spyOn( underTest.settingConfig, 'emit' ).and.stub();
-        const index = 0;
-        const formGroup = underTest.amountLevels.at( index );
-        formGroup.patchValue( {
-            greaterThanEqual: 1,
-            lessThan: 2,
-            publisherBonus: 3,
-            atBonus: 4,
-            merchantAgentBonus: 5,
-            publisherAgentBonus: 6
-        } );
-        formGroup.markAsDirty();
-        underTest.bonusSettingDetails = {
-            bonusOn: 'CONVERSION_COUNT_APPROVED',
-            campaignName: 'A',
-            durationType: 'DAILY',
-            bonusSettingId: 12,
-            bonusType: 'FIXED',
-            campaignId: 12,
-            budgetCap: 0,
-            calculationType: 'FIXED',
-            fromDate: '2025-01-09T00:00:00+0000',
-            toDate: '2025-01-09T23:59:59+0000',
-            paymentBy: 'AT',
-            siteIds: [],
-            status: false,
-            settings: [
-                {
-                    bonusSettingDetailsId: 123,
-                    greaterThanEqual: 1,
-                    lessThan: 2,
-                    publisherBonus: 3,
-                    atBonus: 4,
-                    merchantAgentBonus: 5,
-                    publisherAgentBonus: 6
-                },
-            ]
-        };
-
-        // when
-        underTest.confirmChange( index );
-
-        // then
-        const expectedValue = {
-            greaterThanEqual: 1,
-            lessThan: 2,
-            publisherBonus: 3,
-            atBonus: 4,
-            merchantAgentBonus: 5,
-            publisherAgentBonus: 6,
-            bonusSettingDetailsId: 123,
-        };
-        expect( underTest.tempValues[index] ).toEqual( expectedValue );
-        expect( underTest.settingConfig.emit ).toHaveBeenCalledWith( underTest.tempValues );
-    } );
-
-    it( 'Method confirmChange SHOULD not update tempValues or emit settingConfig WHEN change is confirmed and invalid', () => {
-        // given
-        spyOn( underTest.settingConfig, 'emit' ).and.stub();
-        const index = 0;
-        const formGroup = underTest.amountLevels.at( index );
-        formGroup.patchValue( { greaterThanEqual: null } );
-
-        // when
-        underTest.confirmChange( index );
-
-        // then
-        expect( underTest.settingConfig.emit ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method cancelChange SHOULD revert changes and mark form control as pristine on cancel change', () => {
-        // given
-        const index = 0;
-        const formGroup = underTest.amountLevels.at( index );
-        spyOn( formGroup, 'markAsPristine' ).and.callThrough();
-        underTest.tempValues[index] = {
-            bonusSettingDetailsId: 1,
-            greaterThanEqual: 1,
-            lessThan: 2,
-            publisherBonus: 3,
-            atBonus: 4,
-            merchantAgentBonus: 5,
-            publisherAgentBonus: 6
-        };
-
-        // when
-        underTest.cancelChange( index );
-
-        // then
-        expect( formGroup.value.greaterThanEqual ).toBe( 1 );
-        expect( formGroup.value.lessThan ).toBe( 2 );
-        expect( formGroup.value.publisherBonus ).toBe( 3 );
-        expect( formGroup.value.atBonus ).toBe( 4 );
-        expect( formGroup.value.merchantAgentBonus ).toBe( 5 );
-        expect( formGroup.markAsPristine ).toHaveBeenCalled();
     } );
 } );

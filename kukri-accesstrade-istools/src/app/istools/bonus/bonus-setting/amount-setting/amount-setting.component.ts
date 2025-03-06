@@ -8,14 +8,17 @@ import {
     numberRegex,
     Permissions,
     PermissionService,
-    Settings
+    Settings, SharedFunctions
 } from '../../../../shared';
-import { TAB } from '@angular/cdk/keycodes';
 import {
     lessThanInvalidKey,
     LessThanValidator
 } from '../../../../shared/custom-validators/less-than.validator';
 import { forkJoin } from 'rxjs';
+import {
+    greaterThanZeroValidator
+} from '../../../../shared/custom-validators/greater-than-zero.validator';
+import { map } from 'rxjs/operators';
 
 @Component( {
     selector: 'at-amount-setting',
@@ -29,12 +32,11 @@ export class AmountSettingComponent implements OnInit {
         return this.bonusesForm.get( this.AMOUNT_LEVELS ) as FormArray;
     }
 
-    constructor(
-        private alertService: AlertService,
-        protected permissionService: PermissionService,
-    ) {
-        this.initForm();
+    get lastSettingLevel() {
+        return this.amountLevels.controls[this.amountLevels.length - 1];
     }
+
+
     @Input() maxItems = 5;
     @Input() bonusSettingId: number;
     @Input() bonusSettingDetails: BonusSettingDetails;
@@ -42,6 +44,7 @@ export class AmountSettingComponent implements OnInit {
     @Output() settingConfig = new EventEmitter<Settings[]>();
     @Output() scrollToBottom = new EventEmitter<any>();
     @Output() formInvalid = new EventEmitter<boolean>();
+
     bonusesForm: FormGroup;
     displayColumns = [
         addBonusSettingTableHeader.amountGreaterThanEqualTo,
@@ -60,49 +63,66 @@ export class AmountSettingComponent implements OnInit {
         bonusSettingFormControlName.merchantAgentBonus,
         bonusSettingFormControlName.publisherAgentBonus
     ];
-    tempValues: Settings[] = [];
     hasDeleteBonusPermission = false;
     hasUpsertBonusPermission = false;
     isLessThanInvalid = false;
 
     AMOUNT_LEVELS: string = bonusSettingFormControlName.amountLevels;
-
-    duplicateIndexes: number[] = [];
     overlapIndexes: number[] = [];
+    invalidLessThanValueMessage = `<b>Amount Less Than</b> must be greater than <b>Amount Greater Than or Equal To</b>`;
+    missingLessThanValueMessage = `Should set <b>Amount Less Than</b> value for previous setting before add new one`;
+    isMissingLessThanValue = false;
+
+    protected readonly bonusSettingFormControlName = bonusSettingFormControlName;
+
+    constructor(
+        private alertService: AlertService,
+        protected permissionService: PermissionService,
+    ) {
+        this.initForm();
+    }
 
     ngOnInit() {
-        if ( this.bonusSettingDetails ) {
-            this.bonusSettingDetails.settings = this.convertAllValuesToNumber( this.bonusSettingDetails.settings );
-            this.addAmountLevel();
-        }
-        this.bonusesForm.valueChanges.subscribe( ( value ) => {
-            if ( value && value.amountLevels.length > 0 ) {
-                const controls = value.amountLevels.map( ( _: any, index: number ) => {
+        this.addAmountLevel();
+        this.bonusesForm.valueChanges.pipe(
+            map( value => value.amountLevels )
+        ).subscribe( ( value ) => {
+            if ( value && value.length > 0 ) {
+                const controls = value.map( ( _: any, index: number ) => {
                     return this.amountLevels.at( index ).get( bonusSettingFormControlName.lessThan );
                 } );
-                this.isLessThanInvalid = controls.some( item => item.errors && item.errors[lessThanInvalidKey]);
+                this.isLessThanInvalid = controls.some( item => item.errors && item.errors[lessThanInvalidKey] );
             }
-            this.formInvalid.emit( this.bonusesForm.invalid || this.bonusesForm.dirty );
+            this.formInvalid.emit( this.amountLevels.invalid );
+            this.settingConfig.emit( this.amountLevels.value );
         } );
 
-        forkJoin([this.permissionService.hasPermission( Permissions.upsertBonus ),
-                  this.permissionService.hasPermission( Permissions.deleteBonus )
-              ]).subscribe(([hasUpsertBonusPermission, hasDeleteBonusPermission]) => {
-                  this.hasUpsertBonusPermission = hasUpsertBonusPermission;
-                  this.hasDeleteBonusPermission = hasDeleteBonusPermission;
-              });
+        forkJoin( [this.permissionService.hasPermission( Permissions.upsertBonus ),
+            this.permissionService.hasPermission( Permissions.deleteBonus )
+        ] ).subscribe( ( [hasUpsertBonusPermission, hasDeleteBonusPermission] ) => {
+            this.hasUpsertBonusPermission = hasUpsertBonusPermission;
+            this.hasDeleteBonusPermission = hasDeleteBonusPermission;
+        } );
     }
 
     initControl() {
         return new FormGroup( {
-            [bonusSettingFormControlName.greaterThanEqual]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
-            [bonusSettingFormControlName.lessThan]: new FormControl( null, [Validators.pattern( numberRegex )] ),
-            [bonusSettingFormControlName.publisherBonus]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
-            [bonusSettingFormControlName.atBonus]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
-            [bonusSettingFormControlName.merchantAgentBonus]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
-            [bonusSettingFormControlName.publisherAgentBonus]: new FormControl( 0, [Validators.required, Validators.pattern( numberRegex )] ),
+            [bonusSettingFormControlName.bonusSettingDetailsId]: new FormControl( 0 ),
+            [bonusSettingFormControlName.greaterThanEqual]: new FormControl( null,
+                [Validators.required, Validators.pattern( numberRegex ), greaterThanZeroValidator()] ),
+            [bonusSettingFormControlName.lessThan]: new FormControl( null,
+                [Validators.pattern( numberRegex )] ),
+            [bonusSettingFormControlName.publisherBonus]: new FormControl( 0,
+                [Validators.required, Validators.pattern( numberRegex )] ),
+            [bonusSettingFormControlName.atBonus]: new FormControl( 0,
+                [Validators.required, Validators.pattern( numberRegex )] ),
+            [bonusSettingFormControlName.merchantAgentBonus]: new FormControl( 0,
+                [Validators.required, Validators.pattern( numberRegex )] ),
+            [bonusSettingFormControlName.publisherAgentBonus]: new FormControl( 0,
+                [Validators.required, Validators.pattern( numberRegex )] ),
         }, {
-            validators: LessThanValidator.validate( bonusSettingFormControlName.greaterThanEqual, bonusSettingFormControlName.lessThan )
+            validators:
+                [LessThanValidator.validate( bonusSettingFormControlName.greaterThanEqual, bonusSettingFormControlName.lessThan )]
         } );
     }
 
@@ -112,208 +132,142 @@ export class AmountSettingComponent implements OnInit {
         } );
     }
 
-    isValid(): boolean {
-        const currentControl = this.amountLevels.controls[this.amountLevels.length - 1];
-        const currentValues = currentControl.value;
-        for ( const key in currentValues ) {
-            if ( currentValues.hasOwnProperty( key ) && key
-                !== bonusSettingFormControlName.lessThan
-                && (currentValues[key] === null || currentValues[key] === undefined || currentValues[key] === '') ) {
+    isValidToAddMore(): boolean {
+        if ( this.amountLevels.length > 0 ) {
+            const previousControl = this.lastSettingLevel;
+            const previousLessThan = previousControl.get( bonusSettingFormControlName.lessThan ).value;
+            if ( Number( previousLessThan ) === 0 ) {
+                this.isMissingLessThanValue = true;
                 return false;
+            } else {
+                if ( previousControl.errors ) {
+                    const { required, ...otherErrors } = previousControl.errors;
+                    previousControl.setErrors( Object.keys( otherErrors ).length ? otherErrors : null );
+                }
+                this.isMissingLessThanValue = false;
             }
         }
         return true;
     }
 
     addControl() {
-        const isValid = this.isValid();
-        if ( isValid && this.amountLevels.length <= this.maxItems ) {
-            const currentControl = this.amountLevels.controls[this.amountLevels.length - 1];
-            for ( const key in currentControl.value ) {
-                if ( currentControl.value.hasOwnProperty( key ) ) {
-                    currentControl.value[key] = Number( currentControl.value[key] );
-                }
+        if ( this.amountLevels.length <= this.maxItems ) {
+            const previousControl = this.lastSettingLevel;
+            const newControl = this.initControl();
+            previousControl.markAsPristine();
+            this.amountLevels.push( newControl );
+            this.updateGreaterThanEqual();
+            if ( this.checkOverlapSettings( this.amountLevels.value ) ) {
+                return;
             }
-            const nextControl = this.initControl();
-            if ( this.amountLevels.length > 0 ) {
-                if ( !this.editMode ) {
-                    const latestControl = this.amountLevels.at(this.amountLevels.length - 1);
-                    nextControl.patchValue( {
-                        greaterThanEqual: Number( latestControl.value.lessThan > 0 ) ?
-                            latestControl.value.lessThan + 1 : 0
-                    } );
-                }
-                currentControl.markAsPristine();
-                this.tempValues.push( { ...currentControl.value, bonusSettingDetailsId: 0 } );
-            }
-            this.settingConfig.emit( this.convertAllValuesToNumber(this.tempValues) );
-            this.amountLevels.push( nextControl );
-            this.sortingControls();
-            if (this.checkDuplicateSettings(this.tempValues)) { return; }
-            if (this.checkOverlapSettings(this.tempValues)) { return; }
+            this.settingConfig.emit( this.amountLevels.value );
         }
     }
 
     removeControl( index: number ) {
-        if ( this.amountLevels.length > 2 ) {
+        if ( this.amountLevels.length > 1 ) {
             this.amountLevels.removeAt( index );
-            this.sortingControls();
-            this.tempValues.splice( index, 1 );
-            this.settingConfig.emit( this.convertAllValuesToNumber(this.tempValues) );
-            if (this.checkDuplicateSettings(this.tempValues)) { return; }
-            if (this.checkOverlapSettings(this.tempValues)) { return; }
+            this.updateGreaterThanEqual();
+            if ( this.checkOverlapSettings( this.amountLevels.value ) ) {
+                return;
+            }
+            this.settingConfig.emit( this.amountLevels.value );
         } else {
             this.alertService.showError( 'At least 1 setting is required' );
         }
     }
 
-    onTab( event: { keyCode: any; }, index: number ) {
-        if ( event.keyCode === TAB && index === this.amountLevels.length - 1 ) {
-            this.addControl();
-        }
-    }
-
-    submitForm() {
-        if ( this.bonusesForm.valid ) {
-            this.amountLevels.controls[this.amountLevels.length - 1].markAsPristine();
+    addMoreSetting() {
+        if ( this.isValidToAddMore() ) {
             this.addControl();
             this.scrollToBottom.emit();
         }
     }
 
-    onInputChange( index: number ) {
+    onInputChange( index: number, formControlName: string ) {
         const formControl = this.amountLevels.at( index );
         formControl.markAsDirty();
-    }
-
-    confirmChange( index: number ) {
-        const formGroup = this.amountLevels.at( index );
-        const isValid = formGroup.valid;
-        if ( isValid ) {
-            const currentValue = this.amountLevels.controls[index].value;
-            const currentBonusSettingDetailsId = (this.bonusSettingDetails
-                && this.bonusSettingDetails.settings[index].bonusSettingDetailsId) || 0;
-            this.tempValues[index] = {
-                ...currentValue,
-                bonusSettingDetailsId: currentBonusSettingDetailsId,
-            };
-            formGroup.markAsPristine();
-            this.settingConfig.emit(this.convertAllValuesToNumber(this.tempValues));
-            this.sortingControls();
-            if (this.checkDuplicateSettings(this.tempValues)) { return; }
-            if (this.checkOverlapSettings(this.tempValues)) { return; }
-        } else {
-            return;
+        const nextRankSetting = this.amountLevels.at( index + 1 );
+        if ( formControlName === bonusSettingFormControlName.lessThan && nextRankSetting ) {
+            const currentLessThan = this.amountLevels.at( index ).value.lessThan;
+            if ( currentLessThan > 0 ) {
+                nextRankSetting.get( bonusSettingFormControlName.greaterThanEqual ).setValue( Number( currentLessThan ) );
+            }
         }
-    }
-
-    cancelChange( index: number ) {
-        const formGroup = this.amountLevels.at( index );
-        this.amountLevels.controls[index].patchValue( this.tempValues[index] );
-        formGroup.markAsPristine();
-        this.formInvalid.emit(this.bonusesForm.invalid);
-        if (this.checkDuplicateSettings(this.tempValues)) { return; }
-        if (this.checkOverlapSettings(this.tempValues)) { return; }
     }
 
     private addAmountLevel() {
-        if ( this.bonusSettingDetails.settings.length > 0 ) {
-            this.amountLevels.removeAt( 0 );
+        if ( this.bonusSettingDetails && this.bonusSettingDetails.settings.length > 0 ) {
             this.bonusSettingDetails.settings.forEach( ( item, index ) => {
-                this.amountLevels.push( new FormGroup( {
-                    greaterThanEqual: new FormControl( item.greaterThanEqual, [Validators.required] ),
-                    lessThan: new FormControl( item.lessThan ),
-                    publisherBonus: new FormControl( item.publisherBonus, [Validators.required] ),
-                    atBonus: new FormControl( item.atBonus, [Validators.required] ),
-                    merchantAgentBonus: new FormControl( item.merchantAgentBonus, [Validators.required] ),
-                    publisherAgentBonus: new FormControl( item.publisherAgentBonus, [Validators.required] ),
-                } ) );
+                const control = new FormGroup( {
+                    bonusSettingDetailsId: new FormControl( item.bonusSettingDetailsId ),
+                    greaterThanEqual: new FormControl( item.greaterThanEqual,
+                        [Validators.required, Validators.pattern( numberRegex ), greaterThanZeroValidator()] ),
+                    lessThan: new FormControl( item.lessThan,
+                        [Validators.pattern( numberRegex )] ),
+                    publisherBonus: new FormControl( item.publisherBonus,
+                        [Validators.required, Validators.pattern( numberRegex )] ),
+                    atBonus: new FormControl( item.atBonus,
+                        [Validators.required, Validators.pattern( numberRegex )] ),
+                    merchantAgentBonus: new FormControl( item.merchantAgentBonus,
+                        [Validators.required, Validators.pattern( numberRegex )] ),
+                    publisherAgentBonus: new FormControl( item.publisherAgentBonus,
+                        [Validators.required, Validators.pattern( numberRegex )] ),
+                }, {
+                    validators: LessThanValidator.validate( bonusSettingFormControlName.greaterThanEqual,
+                        bonusSettingFormControlName.lessThan )
+                } );
+                if ( index === 0 ) {
+                    this.amountLevels.setControl( index, control );
+                } else {
+                    this.amountLevels.push( control );
+                }
             } );
-            this.addControl();
-            this.tempValues = this.bonusSettingDetails.settings;
-            this.settingConfig.emit( this.convertAllValuesToNumber(this.tempValues) );
+            this.lastSettingLevel.markAsPristine();
+            this.settingConfig.emit( this.amountLevels.value );
         }
     }
 
-    private checkDuplicateSettings( settings: Settings[] ): boolean {
-        if ( settings.length === 1 ) { return; }
-        this.duplicateIndexes = [];
-        this.duplicateIndexes = this.sortingSettings(settings).reduce((acc, setting, i) => {
-            settings.slice(i + 1).forEach((otherSetting, j) => {
-                if (this.areSettingsEqual(setting, otherSetting)) {
-                    if (!acc.includes(i)) { acc.push(i); }
-                    if (!acc.includes(i + j + 1)) { acc.push(i + j + 1); }
+    private updateGreaterThanEqual() {
+        const lastIndex = this.amountLevels.length - 1;
+        this.amountLevels.controls.forEach( ( _, index ) => {
+            if ( index < lastIndex ) {
+                const currentLessThanValue = Number( this.amountLevels.at( index ).get( bonusSettingFormControlName.lessThan ).value );
+                this.amountLevels.at( index + 1 ).get( bonusSettingFormControlName.greaterThanEqual ).setValue( currentLessThanValue );
+                if ( this.amountLevels.at( index + 1 ) ) {
+                    this.amountLevels.at( index + 1 )
+                        .get( bonusSettingFormControlName.greaterThanEqual ).setValue( currentLessThanValue );
                 }
-            });
-            return acc;
-        }, []);
-        this.setDuplicateError();
-        this.formInvalid.emit( this.duplicateIndexes.length > 0 );
-        return this.duplicateIndexes.length > 0;
+            }
+        } );
     }
 
     private checkOverlapSettings( settings: Settings[] ): boolean {
-        if (settings.length <= 1) { return; }
-        this.overlapIndexes = [];
-        this.overlapIndexes = this.sortingSettings(settings).reduce((acc, setting, i) => {
-            settings.slice(i + 1).forEach((otherSetting, j) => {
-                if (this.haveOverlaps(setting, otherSetting)) {
-                    if (!acc.includes(i)) { acc.push(i); }
-                    if (!acc.includes(i + j + 1)) { acc.push(i + j + 1); }
-                }
-            });
-            return acc;
-        }, []);
-        this.setOverlapError();
-        this.formInvalid.emit(this.overlapIndexes.length > 0);
-        return this.overlapIndexes.length > 0;
-    }
-
-    private sortingSettings( settings: Settings[] ): Settings[] {
-        return settings.sort( ( a, b ) => a.greaterThanEqual - b.greaterThanEqual );
-    }
-
-    private sortingControls( ) {
-        if (this.amountLevels.length < 2) { return; }
-        const latestControl = this.amountLevels.at(this.amountLevels.length - 1);
-        this.amountLevels.removeAt(this.amountLevels.length - 1);
-        this.amountLevels.controls.sort( ( a, b ) => {
-            const valueA = a.value.greaterThanEqual;
-            const valueB = b.value.greaterThanEqual;
-            return valueA - valueB;
-        } );
-        if ( !this.editMode ) {
-            const latest = this.amountLevels.at(this.amountLevels.length - 1);
-            latestControl.patchValue( {
-                greaterThanEqual: Number( latest.value.lessThan) + 1
-            } );
+        if ( settings.length <= 1 ) {
+            return;
         }
-        return this.amountLevels.push(latestControl);
-    }
-
-    private areSettingsEqual( a: Settings, b: Settings ): boolean {
-        return Object.keys( a )
-            .filter( key => key !== 'bonusSettingDetailsId' )
-            .every( key => Number( a[key] ) === Number( b[key] ) );
+        this.overlapIndexes = [];
+        this.overlapIndexes = settings.reduce( ( acc, setting, i ) => {
+            settings.slice( i + 1 ).forEach( ( otherSetting, j ) => {
+                if ( this.haveOverlaps( setting, otherSetting ) ) {
+                    if ( !acc.includes( i ) ) {
+                        acc.push( i );
+                    }
+                    if ( !acc.includes( i + j + 1 ) ) {
+                        acc.push( i + j + 1 );
+                    }
+                }
+            } );
+            return acc;
+        }, [] );
+        this.setOverlapError();
+        this.formInvalid.emit( this.overlapIndexes.length > 0 );
+        return this.overlapIndexes.length > 0;
     }
 
     private haveOverlaps( prev: Settings, current: Settings, ): boolean {
         return prev.lessThan !== null && current.lessThan !== null &&
-            Number( prev.lessThan ) >= Number( current.greaterThanEqual );
-    }
-
-    private setDuplicateError() {
-        this.amountLevels.controls.forEach( ( control, index ) => {
-            if ( this.duplicateIndexes.includes( index ) ) {
-                control.setErrors( { duplicate: true } );
-            } else {
-                const errors = control.errors;
-                if ( errors && errors.duplicate ) {
-                    delete errors.duplicate;
-                    control.setErrors( Object.keys( errors ).length ? errors : null );
-                }
-            }
-        } );
+            Number( prev.lessThan ) > Number( current.greaterThanEqual );
     }
 
     private setOverlapError() {
@@ -327,17 +281,6 @@ export class AmountSettingComponent implements OnInit {
                     control.setErrors( Object.keys( errors ).length ? errors : null );
                 }
             }
-        } );
-    }
-
-    private convertAllValuesToNumber( settings: Settings[] ): Settings[] {
-        return this.sortingSettings(settings).map( setting => {
-            for ( const key in setting ) {
-                if ( setting.hasOwnProperty( key ) ) {
-                    setting[key] = Number( setting[key] );
-                }
-            }
-            return setting;
         } );
     }
 }

@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { AlertService, BonusService, BonusSettingDetails, SharedFunctions } from '../../../../shared';
+import {
+    AlertService,
+    BonusService,
+    BonusSettingDetails,
+    SharedFunctions
+} from '../../../../shared';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';

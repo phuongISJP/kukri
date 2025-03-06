@@ -133,7 +133,7 @@
         <div class="dialog-footer flex justify-content-end mt20">
             <button type="button" class="btn btn-default mr10" (click)="closePopup()">Cancel</button>
             <button disabled type="submit" class="hidden"></button>
-            <button [disabled]="createBonusSettingForm.invalid" type="submit" class="btn btn-success" aria-hidden="true">Save</button>
+            <button [disabled]="createBonusSettingForm.invalid || (settingFormInvalidSubject | async)" type="submit" class="btn btn-success" aria-hidden="true">Save</button>
         </div>
     </form>
 </div>

@@ -2,6 +2,7 @@ import {
     AddBonusSettingDetailsComponent,
     AlertService,
     BonusDetailsComponent,
+    bonusPermissions,
     BonusService,
     BonusSettingComponent,
     BonusSettingConditions,
@@ -17,8 +18,7 @@ import {
     MomentService,
     PermissionService,
     SharedFunctions,
-    StaffAccountService,
-    bonusPermissions
+    StaffAccountService
 } from '../../../../app';
 import { inject, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
@@ -84,6 +84,10 @@ class MockSharedFunctions {
     }
 
     splitArrayIntoChunks() {
+    }
+
+    sortingBonusSettings( settings ) {
+        return null;
     }
 }
 
@@ -289,7 +293,7 @@ describe( 'BonusSettingComponent Test', () => {
         expect(underTest.errorMessage).toEqual(bonusPermissions.noPermission);
     } );
 
-    it( 'Method ngOninit SHOULD initialize correct date range WHEN init', () => {
+    it( 'Method ngOnInit SHOULD initialize correct date range WHEN init', () => {
         // given
         spyOn( underTest, 'initDateRangePicker' );
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
@@ -450,35 +454,86 @@ describe( 'BonusSettingComponent Test', () => {
         expect( underTest.filterForm.get( 'statuses' ).value ).not.toContain( 'active' );
     } );
 
-    it( 'Method handleAddBonusSetting SHOULD set correct states and open dialog WHEN data is retrieved successfully', () => {
+    it('Method handleBonusSettingDetails SHOULD handle successful response and call openAddBonusSettingDetails WHEN isAdd is true', () => {
         // given
-        const mockResponse: BonusSettingDetails = mockBonusSettingDetails;
-        spyOn( mockBonusService, 'getBonusSettingDetails' ).and.returnValue( of( mockResponse ) );
-        spyOn( underTest, 'openAddBonusSettingDetails' ).and.stub();
+        const mockResponse: BonusSettingDetails = {
+            bonusSettingId: 123,
+            bonusType: 'CONVERSION',
+            campaignId: 342,
+            siteIds: [31232, 3123, 12312, 312, 1323, 12],
+            fromDate: '2024-10-16 00:00:00',
+            toDate: '2024-10-16 23:59:59',
+            paymentBy: 'MERCHANT',
+            bonusOn: 'PUBLISHER_REWARD_APPROVED',
+            budgetCap: 700000,
+            calculationType: 'PERCENTAGE',
+            status: true,
+            settings: []
+        };
+        spyOn(mockBonusService, 'getBonusSettingDetails').and.returnValue(of(mockResponse));
+        spyOn(mockSharedFunctions, 'sortingBonusSettings').and.returnValue([]);
+        spyOn(underTest, 'openAddBonusSettingDetails').and.stub();
 
         // when
-        underTest.handleAddBonusSetting( 123, 'Campaign Name' );
+        underTest.handleBonusSettingDetails(123, 'Campaign Name', true);
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( mockResponse.campaignName ).toBe( 'Campaign Name' );
-        expect( mockResponse.bonusSettingId ).toBe( 123 );
-        expect( underTest.openAddBonusSettingDetails ).toHaveBeenCalledWith( mockResponse );
-    } );
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.openAddBonusSettingDetails).toHaveBeenCalledWith({
+            ...mockResponse,
+            campaignName: 'Campaign Name',
+            bonusSettingId: 123,
+            settings: []
+        });
+    });
 
-    it( 'Method handleAddBonusSetting SHOULD set correct states and show error WHEN an error occurs', () => {
+    it('Method handleBonusSettingDetails SHOULD handle successful response and call openBonusSettingDetails WHEN isAdd is false', () => {
+        // given
+        const mockResponse: BonusSettingDetails = {
+            bonusSettingId: 123,
+            bonusType: 'CONVERSION',
+            campaignId: 342,
+            siteIds: [31232, 3123, 12312, 312, 1323, 12],
+            fromDate: '2024-10-16 00:00:00',
+            toDate: '2024-10-16 23:59:59',
+            paymentBy: 'MERCHANT',
+            bonusOn: 'PUBLISHER_REWARD_APPROVED',
+            budgetCap: 700000,
+            calculationType: 'PERCENTAGE',
+            status: true,
+            settings: []
+        };
+        spyOn(mockBonusService, 'getBonusSettingDetails').and.returnValue(of(mockResponse));
+        spyOn(mockSharedFunctions, 'sortingBonusSettings').and.returnValue([]);
+
+        spyOn(underTest, 'openBonusSettingDetails').and.stub();
+
+        // when
+        underTest.handleBonusSettingDetails(123, 'Campaign Name', false);
+
+        // then
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.openBonusSettingDetails).toHaveBeenCalledWith({
+            ...mockResponse,
+            campaignName: 'Campaign Name',
+            bonusSettingId: 123,
+            settings: []
+        });
+    });
+
+    it('Method handleBonusSettingDetails SHOULD handle error response and show error message', () => {
         // given
         const mockError = { error: { errorMessage: 'Error message' } };
-        spyOn( mockBonusService, 'getBonusSettingDetails' ).and.returnValue( throwError( mockError ) );
-        spyOn( mockAlertService, 'showError' );
+        spyOn(mockBonusService, 'getBonusSettingDetails').and.returnValue(throwError(mockError));
+        spyOn(mockAlertService, 'showError').and.stub();
 
         // when
-        underTest.handleAddBonusSetting( 123, 'Campaign Name' );
+        underTest.handleBonusSettingDetails(123, 'Campaign Name', false);
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( mockAlertService.showError ).toHaveBeenCalledWith( 'Error message' );
-    } );
+        expect(underTest.isLoading).toBe(false);
+        expect(mockAlertService.showError).toHaveBeenCalledWith('Error message');
+    });
 
     it( 'Method pageChanged SHOULD update currentPageData, fromItem, and toItem correctly WHEN page is changed', () => {
         // given
@@ -660,31 +715,21 @@ describe( 'BonusSettingComponent Test', () => {
 
     it( 'Method getBonusSettingDataDetails SHOULD set correct states and open dialog WHEN data is retrieved successfully', () => {
         // given
-        const mockResponse: BonusSettingDetails = mockBonusSettingDetails;
-        spyOn( mockBonusService, 'getBonusSettingDetails' ).and.returnValue( of( mockResponse ) );
-        spyOn( underTest, 'openBonusSettingDetails' );
+        const bonusSettingDetails = new BonusSettingDetails();
+        const dialogRef = {
+            afterClosed: () => of( null )
+        };
+        mockMatDialog.open = jasmine.createSpy( 'open' ).and.returnValue( dialogRef );
 
         // when
-        underTest.getBonusSettingDataDetails( 123, 'Campaign Name' );
+        underTest.openBonusSettingDetails( bonusSettingDetails );
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( mockResponse.campaignName ).toBe( 'Campaign Name' );
-        expect( mockResponse.bonusSettingId ).toBe( 123 );
-        expect( underTest.openBonusSettingDetails ).toHaveBeenCalledWith( mockResponse );
-    } );
-
-    it( 'Method getBonusSettingDataDetails SHOULD set correct states and show error WHEN an error occurs', () => {
-        // given
-        const mockError = { error: { errorMessage: 'Error message' } };
-        spyOn( mockBonusService, 'getBonusSettingDetails' ).and.returnValue( throwError( mockError ) );
-        spyOn( mockAlertService, 'showError' );
-
-        // when
-        underTest.getBonusSettingDataDetails( 123, 'Campaign Name' );
-
-        // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( mockAlertService.showError ).toHaveBeenCalledWith( 'Error message' );
+        expect( underTest.dialog.open ).toHaveBeenCalledWith( BonusDetailsComponent, {
+            autoFocus: false,
+            width: '920px',
+            data: bonusSettingDetails,
+            disableClose: true
+        } );
     } );
 } );

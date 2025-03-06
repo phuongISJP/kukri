@@ -1,5 +1,11 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { AlertService, BonusDetailsComponent, BonusService, CreateBonusSettingRequest, PermissionService } from '../../../../../app';
+import {
+    AlertService,
+    BonusDetailsComponent,
+    BonusService,
+    CreateBonusSettingRequest,
+    PermissionService
+} from '../../../../../app';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
@@ -91,7 +97,7 @@ describe( 'BonusDetailsComponent Test', () => {
           alertService: AlertService,
           dialogRef: MatDialogRef<BonusDetailsComponent>,
           data: any,
-          permissionService : PermissionService
+          permissionService: PermissionService
         ) => {
             underTest = new BonusDetailsComponent( bonusService, router, alertService, dialogRef, data, permissionService );
         } ) );

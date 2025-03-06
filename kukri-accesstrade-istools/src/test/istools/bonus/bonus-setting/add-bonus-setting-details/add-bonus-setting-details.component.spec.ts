@@ -1,5 +1,10 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { AddBonusSettingDetailsComponent, AlertService, BonusService } from '../../../../../app';
+import {
+    AddBonusSettingDetailsComponent,
+    AlertService,
+    BonusService,
+    SharedFunctions
+} from '../../../../../app';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 
@@ -25,12 +30,19 @@ class MockMatDialogRef {
 class MockMatDialogData {
 }
 
+class MockSharedFunctions {
+    sortingBonusSettings( settings ) {
+        return [];
+    }
+}
+
 describe( 'AddBonusSettingDetailsComponent Test', () => {
     let underTest: AddBonusSettingDetailsComponent;
     const mockBonusService = new MockBonusService();
     const mockAlertService = new MockAlertService();
     const mockMatDialogRef = new MockMatDialogRef();
     const mockMatDialogData = new MockMatDialogData();
+    const mockSharedFunctions = new MockSharedFunctions();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -38,19 +50,21 @@ describe( 'AddBonusSettingDetailsComponent Test', () => {
                 { provide: BonusService, useValue: mockBonusService },
                 { provide: AlertService, useValue: mockAlertService },
                 { provide: MatDialogRef, useValue: mockMatDialogRef },
-                { provide: MAT_DIALOG_DATA, useValue: mockMatDialogData }
+                { provide: MAT_DIALOG_DATA, useValue: mockMatDialogData },
+                { provide: SharedFunctions, useValue: mockSharedFunctions }
             ]
         } );
     } );
 
-    beforeEach( inject( [MatDialogRef, BonusService, AlertService, MAT_DIALOG_DATA],
+    beforeEach( inject( [MatDialogRef, BonusService, AlertService, MAT_DIALOG_DATA, SharedFunctions],
         (
             dialogRef: MatDialogRef<AddBonusSettingDetailsComponent>,
             bonusService: BonusService,
             alertService: AlertService,
-            data: any
+            data: any,
+            fn: SharedFunctions
         ) => {
-            underTest = new AddBonusSettingDetailsComponent( dialogRef, bonusService, alertService, data );
+            underTest = new AddBonusSettingDetailsComponent( dialogRef, bonusService, alertService, data, fn );
         } ) );
 
     it( 'Method ngOnInit SHOULD initialize settings WHEN component initialization', () => {

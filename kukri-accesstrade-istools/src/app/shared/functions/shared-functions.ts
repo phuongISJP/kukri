@@ -1,4 +1,3 @@
-import { Injectable } from '@angular/core';
 import { AlertsService } from '../services';
 
 @Injectable()
@@ -64,5 +63,18 @@ export class SharedFunctions {
         return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, ( c ) => {
             return '%' + c.charCodeAt( 0 ).toString( 16 );
         });
+    }
+
+    sortingBonusSettings(settings: Settings[]): Settings[] {
+        if (settings.length === 0) { return settings; }
+
+        settings.forEach(setting => {
+            Object.keys(setting).forEach(key => {
+                setting[key] = Number(setting[key]);
+            });
+            if (setting.lessThan === 0) { setting.lessThan = null; }
+        });
+
+        return settings.sort((a, b) => a.greaterThanEqual - b.greaterThanEqual);
     }
 }

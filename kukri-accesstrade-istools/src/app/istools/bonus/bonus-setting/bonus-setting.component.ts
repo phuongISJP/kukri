@@ -1,6 +1,7 @@
 import { AfterViewChecked, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
     AlertService,
+    bonusPermissions,
     BonusService,
     BonusSettingConditions,
     BonusSettingData,
@@ -15,19 +16,22 @@ import {
     LocalizationService,
     MomentService,
     Permissions,
-    PermissionService,
+    PermissionService, Settings,
     SharedFunctions,
-    StaffAccountService,
-    bonusPermissions
+    StaffAccountService
 } from '../../../shared';
 import { FormControl, FormGroup } from '@angular/forms';
 import { BaseBonusComponent } from '../base-bonus.component';
 import { MatCheckboxChange } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
-import { AddBonusSettingDetailsComponent } from './add-bonus-setting-details/add-bonus-setting-details.component';
-import { CreateBonusSettingComponent } from './create-bonus-setting/create-bonus-setting.component';
+import {
+    AddBonusSettingDetailsComponent
+} from './add-bonus-setting-details/add-bonus-setting-details.component';
+import {
+    CreateBonusSettingComponent
+} from './create-bonus-setting/create-bonus-setting.component';
 import { BonusDetailsComponent } from './bonus-details/bonus-details.component';
-import {forkJoin} from 'rxjs';
+import { forkJoin } from 'rxjs';
 
 @Component( {
     selector: 'app-bonus-setting',
@@ -181,21 +185,6 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
         this.filterForm.get( 'statuses' ).setValue( this.selectedStatuses );
     }
 
-    handleAddBonusSetting( bonusSettingId: number, campaignName: string ) {
-        this.bonusService.getBonusSettingDetails( bonusSettingId ).subscribe( {
-            next: ( response: BonusSettingDetails ) => {
-                this.isLoading = false;
-                response.campaignName = campaignName;
-                response.bonusSettingId = bonusSettingId;
-                this.openAddBonusSettingDetails( response );
-            },
-            error: ( error: any ) => {
-                this.isLoading = false;
-                this.alertService.showError( error.error.errorMessage );
-            }
-        } );
-    }
-
     pageChanged( $event: any ) {
         this.currentPageData = this.bonusSettingPages[$event.currentPage - 1];
         this.fromItem = this.pageSize * ($event.currentPage - 1) + 1;
@@ -249,14 +238,23 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
         } );
     }
 
-    getBonusSettingDataDetails( bonusSettingId: number, campaignName: string ) {
+    handleBonusSettingDetails( bonusSettingId: number, campaignName: string, isAdd: boolean ) {
         this.isLoading = true;
         this.bonusService.getBonusSettingDetails( bonusSettingId ).subscribe( {
             next: ( response: BonusSettingDetails ) => {
                 this.isLoading = false;
                 response.campaignName = campaignName;
                 response.bonusSettingId = bonusSettingId;
-                this.openBonusSettingDetails( response );
+                const sortedSettings = this.fn.sortingBonusSettings(response.settings);
+                const settingsData: BonusSettingDetails = {
+                    ...response,
+                    settings: sortedSettings
+                };
+                if ( isAdd ) {
+                    this.openAddBonusSettingDetails( settingsData );
+                } else {
+                    this.openBonusSettingDetails( settingsData );
+                }
             },
             error: ( error: any ) => {
                 this.isLoading = false;

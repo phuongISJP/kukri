@@ -17,9 +17,13 @@ import { MatRadioModule } from '@angular/material/radio';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { CreateBonusSettingComponent } from './create-bonus-setting/create-bonus-setting.component';
+import {
+    CreateBonusSettingComponent
+} from './create-bonus-setting/create-bonus-setting.component';
 import { BonusDetailsComponent } from './bonus-details/bonus-details.component';
-import { AddBonusSettingDetailsComponent } from './add-bonus-setting-details/add-bonus-setting-details.component';
+import {
+    AddBonusSettingDetailsComponent
+} from './add-bonus-setting-details/add-bonus-setting-details.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { AmountSettingComponent } from './amount-setting/amount-setting.component';

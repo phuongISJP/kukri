@@ -30,6 +30,7 @@ export const addBonusSettingTableHeader = {
 };
 
 export const bonusSettingFormControlName = {
+    bonusSettingDetailsId: 'bonusSettingDetailsId',
     amountLevels: 'amountLevels',
     greaterThanEqual: 'greaterThanEqual',
     lessThan: 'lessThan',

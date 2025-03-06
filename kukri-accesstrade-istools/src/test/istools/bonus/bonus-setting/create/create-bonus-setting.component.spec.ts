@@ -13,6 +13,7 @@ import {
     LocalizationService,
     MomentService,
     PermissionService,
+    Settings,
     SharedFunctions,
     StaffAccountService
 } from '../../../../../app';
@@ -79,6 +80,9 @@ class MockMatDialogData {
 
 class MockSharedFunctions {
     transformTextToNumberList( text: string ): number[] {
+        return [];
+    }
+    sortingBonusSettings(settings: Settings) {
         return [];
     }
 }
@@ -298,7 +302,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
                 },
                 {
                     greaterThanEqual: new FormControl( 7 ),
-                    lessThan: new FormControl( 8 ),
+                    lessThan: new FormControl( null ),
                     publisherBonus: new FormControl( 9 ),
                     atBonus: new FormControl( 10 ),
                     merchantAgentBonus: new FormControl( 11 ),
@@ -329,7 +333,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
                 {
                     bonusSettingDetailsId: 7,
                     greaterThanEqual: 7,
-                    lessThan: 8,
+                    lessThan: null,
                     publisherBonus: 9,
                     atBonus: 10,
                     merchantAgentBonus: 11,
@@ -354,7 +358,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
         expect( mockBonusService.insertBonusSetting ).toHaveBeenCalledWith( payload );
         expect( mockBonusService.getBonusSettingDetails ).toHaveBeenCalledWith( bonusSettingId );
         expect( mockAlertService.showSuccess ).toHaveBeenCalledWith( 'Create bonus setting successfully' );
-        expect( underTest.dialogRef.close ).toHaveBeenCalledWith( expectedBonusSettingDetail );
+        expect( mockMatDialogRef.close ).toHaveBeenCalledWith( expectedBonusSettingDetail );
     } );
 
     it( 'Method onSubmit SHOULD set isLoading to false and show error message on submit failure', () => {
@@ -405,6 +409,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
             settings: []
         };
         spyOn( mockSharedFunctions, 'transformTextToNumberList' ).and.returnValue( [1, 2, 3] );
+        spyOn( mockSharedFunctions, 'sortingBonusSettings').and.returnValue([]);
 
         // when
         const actual = underTest.prepareCreatePayload( formData );
@@ -422,6 +427,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
             'calc1',
             []
         ) );
+        expect(mockSharedFunctions.sortingBonusSettings).toHaveBeenCalledWith(formData.settings);
     } );
 
     it( 'Method prepareCreatePayload SHOULD prepare payload with duration when provided', () => {
@@ -439,7 +445,9 @@ describe( 'CreateBonusSettingComponent Test', () => {
             settings: [],
             duration: 'monthly'
         };
+        const settings = [];
         spyOn( mockSharedFunctions, 'transformTextToNumberList' ).and.returnValue( [1, 2, 3] );
+        spyOn( mockSharedFunctions, 'sortingBonusSettings').and.returnValue(settings);
 
         // when
         const actual = underTest.prepareCreatePayload( formData );
@@ -457,6 +465,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
             'calc1',
             []
         ), { durationType: 'monthly' } ) );
+        expect( mockSharedFunctions.sortingBonusSettings).toHaveBeenCalledWith(formData.settings);
     } );
 
     it( 'Method onRewardTargetMonthFromSelected SHOULD set rewardTargetMonthFrom control value on selection', () => {
@@ -567,7 +576,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
         underTest.settingFormInvalid(true);
 
         // then
-        expect(underTest.settingsControl.errors).toEqual({ invalid: true });
+        expect(underTest.settingsControl.errors).toEqual({ settingInvalid: true });
     });
 
     it('Method settingFormInvalid SHOULD set settings control to null when event is false', () => {

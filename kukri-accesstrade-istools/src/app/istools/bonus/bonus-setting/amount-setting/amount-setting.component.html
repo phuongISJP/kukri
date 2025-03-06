@@ -1,4 +1,4 @@
-<form [formGroup]="bonusesForm" (ngSubmit)="submitForm()">
+<form [formGroup]="bonusesForm">
     <div style="max-width: 920px">
         <table style="width: 100%; margin-top: 15px">
             <thead>
@@ -14,33 +14,34 @@
                 <tr [formGroupName]="i">
                     <ng-container *ngFor="let field of formControlNames">
                         <td *ngIf="i < maxItems">
-                            <input formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
-                                   (change)="onInputChange(i)"
-                                   class="form-control ng-untouched ng-pristine ng-valid"/>
+                            <input formControlName="{{field}}"
+                                   (change)="onInputChange(i, field)"
+                                   id="{{'input-' + (i+1)}}"
+                                   class="form-control ng-untouched ng-pristine ng-valid"
+                                   [class.disable]="field == bonusSettingFormControlName.greaterThanEqual && i > 0 ||
+                                   field == bonusSettingFormControlName.lessThan && i == maxItems - 1 "/>
                             <mat-error *ngIf="control.get(field).errors?.pattern">Invalid!</mat-error>
+                            <mat-error *ngIf="control.get(field).errors?.greaterThanZero">Must be > 0</mat-error>
+                            <mat-error *ngIf="control.get(field).errors?.required && (control.get(field).touched || control.get(field).dirty)">Required</mat-error>
                         </td>
                     </ng-container>
-                    <td>
-                        <ng-container *ngIf="i > -1 && i !== amountLevels.controls.length-1">
-                            <i [ngClass]="{'disable' : control.invalid}" *ngIf="control.dirty && hasUpsertBonusPermission"
-                               class="fa fa-check cursor-pointer confirm-icon" (click)="confirmChange(i)"></i>
-                            <i *ngIf="control.dirty && hasUpsertBonusPermission"
-                               class="fa fa-undo cursor-pointer cancel-icon" (click)="cancelChange(i)"></i>
-                            <i *ngIf="i > -1 && i !== amountLevels.controls.length-1 && hasDeleteBonusPermission"
-                               class="fa fa-trash cursor-pointer delete-icon"
-                               (click)="removeControl(i)"></i>
-                        </ng-container>
-                        <button mat-stroked-button color="primary" type="submit" [disabled]="control.invalid || duplicateIndexes.length > 0 || overlapIndexes.length > 0"
-                                *ngIf="(i >= amountLevels.controls.length - 1) && i < maxItems "><i
-                                class="ion ion-plus"></i>
+                    <td class="d-flex align-items-center">
+                        <i *ngIf="amountLevels.controls.length > 1 && i < maxItems && hasDeleteBonusPermission"
+                           class="fa fa-trash cursor-pointer delete-icon"
+                           (click)="removeControl(i)"></i>
+                        <button mat-stroked-button color="primary" type="button"
+                                (click)="addMoreSetting()"
+                                [disabled]="control.invalid || overlapIndexes.length > 0"
+                                *ngIf="(i >= amountLevels.controls.length - 1) && i < maxItems - 1">
+                            <i class="ion ion-plus"></i>
                         </button>
                     </td>
                 </tr>
-                <tr *ngIf="control.hasError('overlaps')"><td  colspan="5"><mat-error >Setting overlaps with other</mat-error></td></tr>
-                <tr *ngIf="control.hasError('duplicate')"><td  colspan="5"><mat-error >Setting existed</mat-error></td></tr>
+                <tr *ngIf="control.hasError('overlaps')"><td  colspan="5"><mat-error >Setting overlaps</mat-error></td></tr>
             </ng-container>
             </tbody>
         </table>
-        <mat-error *ngIf="isLessThanInvalid"><b>Amount Less Than</b> must be greater than <b>Amount Greater Than or Equal To</b></mat-error>
+        <mat-error *ngIf="isLessThanInvalid" [innerHTML]="invalidLessThanValueMessage" class="pt-3"></mat-error>
+        <mat-error *ngIf="isMissingLessThanValue" [innerHTML]="missingLessThanValueMessage" class="pt-3"></mat-error>
     </div>
 </form>

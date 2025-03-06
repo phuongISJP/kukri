@@ -1,5 +1,11 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { AlertService, BonusService, BonusSettingDetails, SharedFunctions, SiteIdsComponent } from '../../../../../app';
+import {
+    AlertService,
+    BonusService,
+    BonusSettingDetails,
+    SharedFunctions,
+    SiteIdsComponent
+} from '../../../../../app';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
 
