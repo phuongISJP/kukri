@@ -819,6 +819,11 @@ input.disabled-input[disabled] {
     position: relative;
     overflow: hidden;
 }
+.radio-buttons {
+    span {
+        font-weight: 500;
+    }
+}
 
 .flexible-screen-dialog {
     @media screen and (max-width: 767px) {

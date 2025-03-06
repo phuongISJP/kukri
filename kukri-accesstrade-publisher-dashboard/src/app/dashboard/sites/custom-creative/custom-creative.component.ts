@@ -9,7 +9,7 @@ import {
     CustomCreativeData,
     CustomCreativeLinksSearchCondition,
     defaultPeriodForMonthlyReport,
-    DownloadCreative,
+    DownloadCreativeRow,
     LocalizationService,
     LocalStorageService,
     MomentService, PagesService,
@@ -120,6 +120,9 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
                     case HttpEventType.Response:
                         this.customCreatives = event.body;
                         if ( this.customCreatives.length > 0 ) {
+                            if (!this.customCreatives[this.customCreatives.length - 1].status) {
+                                this.isGenerateFailed = true;
+                            }
                             if ( this.customCreatives.length === 1 ) {
                                 this.router.navigate( [], {
                                     queryParams: { createdId: this.customCreatives[0].id },
@@ -148,7 +151,6 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
                 }
             },
             ( error: HttpErrorResponse ) => {
-                this.isGenerateFailed = true;
                 this.isPending = false;
                 this.errorLazadaLinkGen = error.error.errorMessage === 'lazadaLinkGenerateError';
                 this.isDisplayMessage = true;
@@ -171,13 +173,17 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
         if ( this.customCreatives.length === 0 ) {
             return;
         }
-
         const csv = this.customCreatives.map( ( creative ) => {
-            const subIds = creative.subIds.map( ( subId ) => {
-                return subId.name + '=' + subId.value;
-            } ).join( ',' );
+            let subIds = '';
+            if (creative.subIds) {
+                subIds = creative.subIds.map( ( subId ) => {
+                    return subId.name + '=' + subId.value;
+                } ).join( ',' );
+            }
 
-            return new DownloadCreative(
+            return new DownloadCreativeRow(
+                creative.status === true ? 'Success' : 'Fail',
+                creative.reason || EMPTY_CELL,
                 creative.siteId,
                 creative.campaignName || EMPTY_CELL,
                 creative.id,

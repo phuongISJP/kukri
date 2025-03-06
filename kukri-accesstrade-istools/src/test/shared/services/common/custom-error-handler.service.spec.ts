@@ -61,7 +61,7 @@ describe('CustomErrorHandlerService Test', () => {
       error.stack = 'stack';
       spyOn(underTest, 'isDevMode').and.returnValue(false);
       spyOn(underTest, 'generateErrorMessage').and.returnValue('errorMessage');
-      spyOn(underTest, 'generateLogApiResource').and.returnValue(of(''));
+      spyOn(underTest, 'generateLogApiResource').and.returnValue(of(400));
 
       // when
       underTest.handleError(error);

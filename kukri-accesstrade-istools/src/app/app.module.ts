@@ -9,18 +9,12 @@ import { routes } from './app.routes';
 import { APP_BASE_HREF, CommonModule } from '@angular/common';
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import {
-    AlertsService,
-    LocalizationService,
-    LocalStorageService,
-    ScrollService
-} from './shared';
+import { AlertsService, HttpCancelService, LocalizationService, LocalStorageService, ScrollService, SharedFunctions } from './shared';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
-import { MatDialogModule } from '@angular/material';
+import { MatDialogModule } from '@angular/material/dialog';
 import { ToastrModule } from 'ngx-toastr';
-import { HttpCancelService } from './shared/services/common/http-cancel.service';
-import { NgxLoadingModule } from "ngx-loading";
+import { NgxLoadingModule } from 'ngx-loading';
 
 @NgModule({
   declarations: [AppComponent],
@@ -44,7 +38,7 @@ import { NgxLoadingModule } from "ngx-loading";
       loader: {
         provide: TranslateLoader,
         useFactory: (http: HttpClient) =>
-          new TranslateHttpLoader(http, "/assets/i18n/", ".json"),
+          new TranslateHttpLoader(http, '/assets/i18n/', '.json'),
         deps: [HttpClient],
       },
     }),
@@ -66,7 +60,8 @@ import { NgxLoadingModule } from "ngx-loading";
     LocalizationService,
     LocalStorageService,
     HttpCancelService,
-    AlertsService
+    AlertsService,
+    SharedFunctions
   ],
   bootstrap: [AppComponent],
 })

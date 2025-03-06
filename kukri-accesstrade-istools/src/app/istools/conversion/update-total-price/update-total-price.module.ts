@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import {MatIconModule, MatProgressBarModule} from '@angular/material';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { UpdateTotalPriceComponent } from './update-total-price.component';
 import { DragDropFileUploadDirective } from '../../../shared';
 import { FormsModule } from '@angular/forms';

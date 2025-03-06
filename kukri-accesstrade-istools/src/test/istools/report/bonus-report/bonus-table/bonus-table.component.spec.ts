@@ -1,15 +1,18 @@
-import {ChangeDetectorRef} from '@angular/core';
-import {inject, TestBed} from '@angular/core/testing';
-import {MatCheckboxChange, MatDialog, MatSelectChange} from '@angular/material';
-import {Router} from '@angular/router';
-import {Angular5Csv} from 'angular5-csv/dist/Angular5-csv';
-import {Observable, of, throwError} from 'rxjs';
+import { ChangeDetectorRef } from '@angular/core';
+import { inject, TestBed } from '@angular/core/testing';
+import { MatCheckboxChange } from '@angular/material/checkbox';
+import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
+import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
+import { Observable, of, throwError } from 'rxjs';
 import {
-    BonusProps, BonusReportConditions,
+    BonusProps,
+    BonusReportConditions,
     BonusReportItem,
     bonusReportPopupActionsButtonClass,
     bonusReportPopupActionsButtonName,
-    bonusReportPopupTitleOptions, BonusReportResponse,
+    bonusReportPopupTitleOptions,
+    BonusReportResponse,
     BonusTableComponent,
     conversionPopupActionsButtonClass,
     conversionPopupTitleOptions,
@@ -17,7 +20,8 @@ import {
     LocalizationService,
     messageIgnoreApprove,
     messageIgnoreReject,
-    MomentService, periodBase, ReportService,
+    MomentService,
+    ReportService,
     SharedFunctions,
     StaffAccountService
 } from '../../../../../app';
@@ -473,7 +477,7 @@ describe('BonusTableComponent Test', () => {
             {header3: 'value3'}
         ];
         spyOn(underTest, 'getDataForExport').and.returnValue(data);
-        spyOn(underTest, 'excelFile').and.returnValues(of(data, fileName));
+        spyOn(underTest, 'excelFile').and.stub();
         spyOn(underTest.bonusProps, 'getConditions').and.returnValue({fromDate, toDate});
 
         // when
@@ -514,7 +518,7 @@ describe('BonusTableComponent Test', () => {
         expect(csvData).toBeDefined();
     });
 
-    it( "Method getDataForExport SHOULD return data for export WHEN isFixedBonus is true", () => {
+    it( 'Method getDataForExport SHOULD return data for export WHEN isFixedBonus is true', () => {
         // given
         underTest.bonusItems = mockReportData;
         underTest.isFixedBonus = true;
@@ -554,10 +558,10 @@ describe('BonusTableComponent Test', () => {
         expect(actual).toEqual(expected);
     });
 
-    it( "Method getDataForExport SHOULD return data for export WHEN isFixedBonus is false", () => {
+    it( 'Method getDataForExport SHOULD return data for export WHEN isFixedBonus is false', () => {
         // given
         underTest.bonusItems = mockReportData;
-        underTest.isFixedBonus = false
+        underTest.isFixedBonus = false;
         const expected = [
             {
                 "Conversion ID": 1,
@@ -594,7 +598,7 @@ describe('BonusTableComponent Test', () => {
         expect( actual ).toEqual( expected );
     } );
 
-    it( "Method setEmailCheckPopupConfiguration SHOULD set correct emailCheckPopupConfiguration WHEN called", () => {
+    it( 'Method setEmailCheckPopupConfiguration SHOULD set correct emailCheckPopupConfiguration WHEN called', () => {
         // given
         const message: { [key: string]: number | string } = {
             ['updateStaffEmailUrl']: 'http://localhost:8080/istools/s/account-setting'
@@ -677,7 +681,7 @@ describe('BonusTableComponent Test', () => {
         // given
         underTest.selectedItems = [mockReportData[0], mockReportData[1]];
         underTest.bonusItems = [mockReportData[0], mockReportData[1]];
-        spyOn(underTest, 'allChecked').and.returnValue(of(true));
+        spyOn(underTest, 'allChecked').and.returnValue(true);
 
         // when
         const actual = underTest.allChecked();

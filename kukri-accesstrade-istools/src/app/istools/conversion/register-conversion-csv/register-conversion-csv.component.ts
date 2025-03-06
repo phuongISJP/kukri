@@ -38,7 +38,7 @@ import {RegisterConversionCsvConditions} from 'src/app/shared/models/conversion/
 })
 
 export class RegisterConversionCsvComponent extends BaseUpdateComponent {
-    @ViewChild('fileInput', {static: false}) uploadFileInput: ElementRef;
+    @ViewChild('fileInput') uploadFileInput: ElementRef;
     email: string = '';
     isShowEmailCheckPopup: boolean = false;
     isShowRegisterConfirmPopup: boolean = false;

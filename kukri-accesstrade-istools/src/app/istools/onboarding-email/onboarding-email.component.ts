@@ -1,43 +1,81 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
+    Country,
+    CountryService,
+    EmailTemplateService,
     EmailType,
     EmailTypes,
-    Permissions
-} from '../../shared/constants';
+    Permissions,
+    PermissionService
+} from '../../shared';
 
-import { env } from "../../../environments/environment";
-import { CountryService, PermissionService } from "../../shared/services/common";
-import { EmailTemplateService } from "../../shared/services";
-import { Country } from '../../shared/models';
-import { isNumber } from "util";
-import { BaseOnboardingEmailComponent } from "./base-onboarding-email.component";
-import { DetailsComponent } from "./details/details.component";
-import { ActivatedRoute } from '@angular/router'
+import { env } from '../../../environments/environment';
+import { BaseOnboardingEmailComponent } from './base-onboarding-email.component';
+import { DetailsComponent } from './details/details.component';
+import { ActivatedRoute } from '@angular/router';
+
 
 @Component( {
     templateUrl: './onboarding-email.component.html'
 } )
-export class OnboardingEmailComponent {
+export class OnboardingEmailComponent implements OnInit {
+
+    constructor( protected countryService: CountryService,
+                 protected emailTemplateService: EmailTemplateService,
+                 protected permissionService: PermissionService,
+                 private route: ActivatedRoute ) {
+    }
+
+    get errorMessage() {
+        return this.isFailed ? 'Failed to show the email. Please try again.' :
+            ( this.componentRef && this.componentRef.parentErrorMessage ? this.componentRef.parentErrorMessage : '' );
+    }
+
+    get getSelectedCountryCode() {
+        if ( this.componentRef && this.componentRef.selectedCountryCode ) {
+            this.selectedCountryCode = this.componentRef.selectedCountryCode;
+        } else {
+            this.componentRef.selectedCountryCode = this.selectedCountryCode;
+        }
+
+        return this.selectedCountryCode;
+    }
+
+    get getSelectedOnboardingType() {
+        if (this.componentRef) {
+            const selectedType = Number(this.componentRef.selectedOnboardingType);
+            if (!isNaN(selectedType)) {
+                this.selectedOnboardingType = selectedType;
+            } else {
+                this.componentRef.selectedOnboardingType = this.selectedOnboardingType;
+            }
+        }
+        return this.selectedOnboardingType;
+    }
+
+    get getErrorAlertSwitch() {
+        return this.componentRef && this.componentRef.parentErrorAlertSwitch;
+    }
+
+    get getPermission() {
+        return this.componentRef.hasPermission;
+    }
     emailType = EmailType;
     emailTypes = EmailTypes;
     selectedCountryCode: string;
     selectedOnboardingType: number;
-    types;
+    types: string[];
     componentRef: BaseOnboardingEmailComponent;
     userType: string;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     countries: Country[] = [];
 
-    isDetailsPage: boolean = true;
+    isDetailsPage = true;
     isLoading: boolean;
-    isFailed: boolean = false;
+    isFailed = false;
 
-    constructor( protected countryService: CountryService,
-        protected emailTemplateService: EmailTemplateService,
-        protected permissionService: PermissionService,
-        private route: ActivatedRoute ) {
-    }
+    protected readonly Number = Number;
 
     ngOnInit() {
         this.permissionService.hasPermission( this.isPublisher() ? Permissions.publisherOnboardingEmailShow : Permissions.influencerOnboardingEmailShow ).subscribe(
@@ -56,7 +94,7 @@ export class OnboardingEmailComponent {
     }
 
     isPublisher(): boolean {
-        return this.userType == "publisher";
+        return this.userType === 'publisher';
     }
 
     setSelectedOnboardingType() {
@@ -64,7 +102,13 @@ export class OnboardingEmailComponent {
     }
 
     setTypes() {
-        this.types = Object.keys( this.emailType ).filter( data => data.indexOf(this.userType.toUpperCase()) >= 0).slice();
+        if (typeof this.userType === 'string' && this.userType.trim() !== '') {
+            this.types = Object.keys(this.emailType)
+                .filter(data => data.indexOf(this.userType.toUpperCase()) >= 0)
+                .slice();
+        } else {
+            this.types = [];
+        }
     }
 
     selectCountryTab( countryCode: string ) {
@@ -77,7 +121,7 @@ export class OnboardingEmailComponent {
         this.componentRef.setContents();
     }
 
-    onActivate( componentRef ) {
+    onActivate( componentRef: BaseOnboardingEmailComponent ) {
         this.componentRef = componentRef;
         this.isDetailsPage = this.componentRef instanceof DetailsComponent;
         this.setUserType();
@@ -98,37 +142,5 @@ export class OnboardingEmailComponent {
                 this.isLoading = false;
             }
         );
-    }
-
-    get errorMessage() {
-        return this.isFailed ? 'Failed to show the email. Please try again.' :
-            ( this.componentRef && this.componentRef.parentErrorMessage ? this.componentRef.parentErrorMessage : '' );
-    }
-
-    get getSelectedCountryCode() {
-        if ( this.componentRef && this.componentRef.selectedCountryCode ) {
-            this.selectedCountryCode = this.componentRef.selectedCountryCode;
-        } else {
-            this.componentRef.selectedCountryCode = this.selectedCountryCode;
-        }
-
-        return this.selectedCountryCode
-    }
-
-    get getSelectedOnboardingType() {
-        if ( this.componentRef && isNumber( this.componentRef.selectedOnboardingType ) ) {
-            this.selectedOnboardingType = this.componentRef.selectedOnboardingType;
-        } else {
-            this.componentRef.selectedOnboardingType = this.selectedOnboardingType;
-        }
-        return this.selectedOnboardingType;
-    }
-
-    get getErrorAlertSwitch() {
-        return this.componentRef && this.componentRef.parentErrorAlertSwitch;
-    }
-
-    get getPermission() {
-        return this.componentRef.hasPermission;
     }
 }

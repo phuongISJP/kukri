@@ -1,10 +1,10 @@
-import { MatSnackBar, MatSnackBarHorizontalPosition, MatSnackBarVerticalPosition } from '@angular/material/snack-bar';
+import { Injectable } from '@angular/core';
+import { AlertsService } from '../services';
 
+@Injectable()
 export class SharedFunctions {
     constructor(
-        public horizontalPosition: MatSnackBarHorizontalPosition = 'center',
-        public verticalPosition: MatSnackBarVerticalPosition = 'top',
-        public snackBar: MatSnackBar
+        public alertService: AlertsService,
     ) {}
 
     /**
@@ -24,24 +24,15 @@ export class SharedFunctions {
      * @param {string} action - Button name for action of popup
      * @return {string} - Error message
      * */
-    public processError = ( error: any, duration: number = 0, alertClass: string[] = [], action: string = '' ) => {
-        let message = '';
-        if ( duration === 0 ) {
-            duration = undefined;
-        }
-        const alertConfig = {
-            duration: duration * 1000,
-            horizontalPosition: this.horizontalPosition,
-            verticalPosition: this.verticalPosition,
-            panelClass: ['alert-danger'].concat( alertClass )
-        };
+    public processError = ( error: any) => {
+        let message = "";
         if ( error.error && error.error.statusCode ) {
             message = error.error.errorMessage;
-            this.snackBar.open( message, action, alertConfig );
+            this.alertService.showError( message );
         }
         if ( !error.error || error.status === 0 ) {
-            message = 'Something went wrong!';
-            this.snackBar.open( message, action, alertConfig );
+            message = "Something went wrong!";
+            this.alertService.showError( message );
         }
     }
 

@@ -3,7 +3,12 @@ import { inject, TestBed } from '@angular/core/testing';
 import { ToastrService } from 'ngx-toastr';
 
 class MockToastrService {
-    show() {
+    show(
+        message: string,
+        title: string,
+        options?: any,
+        type?: string
+    ) {
     }
 }
 

@@ -1,6 +1,6 @@
-import { inject, TestBed } from "@angular/core/testing";
-import { ActivatedRoute, Router } from "@angular/router";
-import { Observable, of, throwError } from "rxjs/index";
+import { inject, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignResultDetailModel,
     CampaignService,
@@ -9,8 +9,10 @@ import {
     ReferralActionElementName,
     ReferralActionModel,
     ReferralCampaignSettingModel
-} from "../../../../../app/shared/";
-import { EditComponent } from "../../../../../app/istools/referral/campaign-setting/edit/edit.component";
+} from '../../../../../app';
+import {
+    EditComponent
+} from '../../../../../app/istools/referral/campaign-setting/edit/edit.component';
 
 class MockCountryService {
     getPermittedCountries() {
@@ -31,14 +33,16 @@ class MockActivatedRoute {
 
 class MockCampaignService {
 
-    getCampaignReferralSetting() {
+    getCampaignReferralSetting(): Observable<any> {
+        return of( null );
     }
 
-    getCampaignName() {
+    getCampaignName(): Observable<any> {
+        return of( null );
     }
 
-    upsertCampaignReferralSetting() {
-
+    upsertCampaignReferralSetting(): Observable<any> {
+        return of( null );
     }
 }
 
@@ -66,14 +70,19 @@ describe( 'Edit Component test', () => {
     } );
 
     beforeEach( inject( [CountryService, ActivatedRoute, PermissionService, CampaignService, Router],
-        ( countryService: CountryService, route: ActivatedRoute, permissionService: PermissionService, campaignService: CampaignService, router: Router ) => {
+        (
+            countryService: CountryService,
+            route: ActivatedRoute,
+            permissionService: PermissionService,
+            campaignService: CampaignService,
+            router: Router ) => {
             underTest = new EditComponent( countryService, campaignService, permissionService, router, route );
             underTest.referralCampaignSetting = new ReferralCampaignSettingModel();
         } ) );
 
     it( 'Method submit SHOULD call correct method and set correct parameters WHEN upsertCampaignReferralSetting successfully', () => {
         // given
-        const expectedActions: any = [{ 'data': 'value' }];
+        const expectedActions: any = [{ data: 'value' }];
         spyOn( underTest, 'getChangedRefereeActions' ).and.returnValue( expectedActions );
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
         spyOn( underTest, 'setErrorLogMessage' ).and.stub();
@@ -91,11 +100,11 @@ describe( 'Edit Component test', () => {
 
     it( 'Method submit SHOULD call correct method and set correct parameters WHEN upsertCampaignReferralSetting throws exception', () => {
         // given
-        const expectedActions: any = [{ 'data': 'value' }];
+        const expectedActions: any = [{ data: 'value' }];
         spyOn( underTest, 'getChangedRefereeActions' ).and.returnValue( expectedActions );
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
         spyOn( underTest, 'setErrorLogMessage' ).and.stub();
-        spyOn( mockCampaignService, 'upsertCampaignReferralSetting' ).and.returnValue( throwError( "error" ) );
+        spyOn( mockCampaignService, 'upsertCampaignReferralSetting' ).and.returnValue( throwError( 'error' ) );
 
         // when
         underTest.submit();
@@ -109,58 +118,58 @@ describe( 'Edit Component test', () => {
 
     it( 'Method onResultIdChanged SHOULD set correct result id when called', () => {
         // given
-        let referralActions: ReferralActionModel[] =
+        const referralActions: ReferralActionModel[] =
             [{
-                "id": "1597218123073",
-                "action": "APPROVED_CONVERSIONS",
-                "start": 1,
-                "goal": 0,
-                "referrerResultId": 0,
-                "refereeResultId": 0,
-                "isActivated": false
+                id: '1597218123073',
+                action: 'APPROVED_CONVERSIONS',
+                start: 1,
+                goal: 0,
+                referrerResultId: 0,
+                refereeResultId: 0,
+                isActivated: false
             }, {
-                "id": "1597218123074",
-                "action": "APPROVED_CONVERSIONS",
-                "start": 0,
-                "goal": null,
-                "referrerResultId": 0,
-                "refereeResultId": 0,
-                "isActivated": false
+                id: '1597218123074',
+                action: 'APPROVED_CONVERSIONS',
+                start: 0,
+                goal: null,
+                referrerResultId: 0,
+                refereeResultId: 0,
+                isActivated: false
             }, {
-                "id": "1597218123075",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": 0,
-                "refereeResultId": 0,
-                "isActivated": true
+                id: '1597218123075',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: 0,
+                refereeResultId: 0,
+                isActivated: true
             }, {
-                "id": "1597218123076",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": 0,
-                "refereeResultId": 1,
-                "isActivated": false
+                id: '1597218123076',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: 0,
+                refereeResultId: 1,
+                isActivated: false
             }, {
-                "id": "1597218123077",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": 1,
-                "refereeResultId": 0,
-                "isActivated": false
+                id: '1597218123077',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: 1,
+                refereeResultId: 0,
+                isActivated: false
             }, {
-                "id": "1597218123079",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": 0,
-                "refereeResultId": 1,
-                "isActivated": false
+                id: '1597218123079',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: 0,
+                refereeResultId: 1,
+                isActivated: false
             }];
         spyOn( underTest, 'getAllSplittedRefereeActions' ).and.returnValue( referralActions );
-        const id: string = '1597218123074';
+        const id = '1597218123074';
         const expectedResultId = 5;
         const even: CampaignResultDetailModel = new CampaignResultDetailModel( 'CPC', expectedResultId, 'Type' );
         const referralActionName: string = ReferralActionElementName.referrerResultId;
@@ -170,33 +179,33 @@ describe( 'Edit Component test', () => {
 
         // then
         expect( id ).toEqual( referralActions[1].id );
-        expect( expectedResultId ).toEqual( referralActions[1][referralActionName] )
+        expect( expectedResultId ).toEqual( referralActions[1][referralActionName] );
     } );
 
     it( 'Method getSelectedResultId SHOULD return correct result Id WHEN campaignResultDetails contains input Id ', () => {
         // given
         underTest.campaignResultDetails = [
             {
-                "name": "name1",
-                "id": 1,
-                "rewardType": "rewardType"
+                name: 'name1',
+                id: 1,
+                rewardType: 'rewardType'
             },
             {
-                "name": "name2",
-                "id": 2,
-                "rewardType": "rewardType"
+                name: 'name2',
+                id: 2,
+                rewardType: 'rewardType'
             },
             {
-                "name": "name3",
-                "id": 3,
-                "rewardType": "rewardType"
+                name: 'name3',
+                id: 3,
+                rewardType: 'rewardType'
             }
         ];
-        const id: number = 2;
+        const id = 2;
         const expected: CampaignResultDetailModel = {
-            "name": "name2",
-            "id": 2,
-            "rewardType": "rewardType"
+            name: 'name2',
+            id: 2,
+            rewardType: 'rewardType'
         };
 
         // when
@@ -210,22 +219,22 @@ describe( 'Edit Component test', () => {
         // given
         underTest.campaignResultDetails = [
             {
-                "name": "name1",
-                "id": 1,
-                "rewardType": "rewardType"
+                name: 'name1',
+                id: 1,
+                rewardType: 'rewardType'
             },
             {
-                "name": "name2",
-                "id": 2,
-                "rewardType": "rewardType"
+                name: 'name2',
+                id: 2,
+                rewardType: 'rewardType'
             },
             {
-                "name": "name3",
-                "id": 3,
-                "rewardType": "rewardType"
+                name: 'name3',
+                id: 3,
+                rewardType: 'rewardType'
             }
         ];
-        const id: number = 0;
+        const id = 0;
 
         // when
         const actual: CampaignResultDetailModel = underTest.getSelectedResultId( id );
@@ -238,19 +247,19 @@ describe( 'Edit Component test', () => {
         // given
         underTest.campaignResultDetails = [
             {
-                "name": "name1",
-                "id": 1,
-                "rewardType": "rewardType"
+                name: 'name1',
+                id: 1,
+                rewardType: 'rewardType'
             },
             {
-                "name": "name2",
-                "id": 2,
-                "rewardType": "rewardType"
+                name: 'name2',
+                id: 2,
+                rewardType: 'rewardType'
             },
             {
-                "name": "name3",
-                "id": 3,
-                "rewardType": "rewardType"
+                name: 'name3',
+                id: 3,
+                rewardType: 'rewardType'
             }
         ];
         const id: any = null;
@@ -266,19 +275,19 @@ describe( 'Edit Component test', () => {
         // given
         underTest.campaignResultDetails = [
             {
-                "name": "name1",
-                "id": 1,
-                "rewardType": "rewardType"
+                name: 'name1',
+                id: 1,
+                rewardType: 'rewardType'
             },
             {
-                "name": "name2",
-                "id": 2,
-                "rewardType": "rewardType"
+                name: 'name2',
+                id: 2,
+                rewardType: 'rewardType'
             },
             {
-                "name": "name3",
-                "id": 3,
-                "rewardType": "rewardType"
+                name: 'name3',
+                id: 3,
+                rewardType: 'rewardType'
             }
         ];
         const id: any = undefined;
@@ -292,85 +301,85 @@ describe( 'Edit Component test', () => {
 
     it( 'Method getChangedRefereeActions SHOULD return correct data WHEN called', () => {
         // given
-        let expected: ReferralActionModel[] =
+        const expected: ReferralActionModel[] =
             [{
-                "id": "1597218123073",
-                "action": "APPROVED_CONVERSIONS",
-                "start": 1,
-                "goal": 0,
-                "referrerResultId": 0,
-                "refereeResultId": 0,
-                "isActivated": false
+                id: '1597218123073',
+                action: 'APPROVED_CONVERSIONS',
+                start: 1,
+                goal: 0,
+                referrerResultId: 0,
+                refereeResultId: 0,
+                isActivated: false
             }, {
-                "id": "1597218123074",
-                "action": "APPROVED_CONVERSIONS",
-                "start": 0,
-                "goal": null,
-                "referrerResultId": 0,
-                "refereeResultId": 0,
-                "isActivated": false
+                id: '1597218123074',
+                action: 'APPROVED_CONVERSIONS',
+                start: 0,
+                goal: null,
+                referrerResultId: 0,
+                refereeResultId: 0,
+                isActivated: false
             }, {
-                "id": "1597218123075",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": 0,
-                "refereeResultId": 0,
-                "isActivated": true
+                id: '1597218123075',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: 0,
+                refereeResultId: 0,
+                isActivated: true
             }, {
-                "id": "1597218123076",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": 0,
-                "refereeResultId": 1,
-                "isActivated": false
+                id: '1597218123076',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: 0,
+                refereeResultId: 1,
+                isActivated: false
             }, {
-                "id": "1597218123077",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": 1,
-                "refereeResultId": 0,
-                "isActivated": false
+                id: '1597218123077',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: 1,
+                refereeResultId: 0,
+                isActivated: false
             }, {
-                "id": "1597218123079",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": 0,
-                "refereeResultId": 1,
-                "isActivated": false
+                id: '1597218123079',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: 0,
+                refereeResultId: 1,
+                isActivated: false
             }];
 
-        let unchangedElements: ReferralActionModel[] =
+        const unchangedElements: ReferralActionModel[] =
             [{
-                "id": "1597218123081",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": 0,
-                "refereeResultId": 0,
-                "isActivated": false
+                id: '1597218123081',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: 0,
+                refereeResultId: 0,
+                isActivated: false
             }, {
-                "id": "1597218123081",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": -1,
-                "refereeResultId": 0,
-                "isActivated": false
+                id: '1597218123081',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: -1,
+                refereeResultId: 0,
+                isActivated: false
             }, {
-                "id": "1597218123081",
-                "action": "APPROVED_PUBLISHER_REWARD",
-                "start": 0,
-                "goal": 0,
-                "referrerResultId": 0,
-                "refereeResultId": -1,
-                "isActivated": false
+                id: '1597218123081',
+                action: 'APPROVED_PUBLISHER_REWARD',
+                start: 0,
+                goal: 0,
+                referrerResultId: 0,
+                refereeResultId: -1,
+                isActivated: false
             }];
 
-        let data: ReferralActionModel[] = expected.concat( unchangedElements );
+        const data: ReferralActionModel[] = expected.concat( unchangedElements );
         spyOn( underTest, 'getAllSplittedRefereeActions' ).and.returnValue( data );
 
         // when
@@ -395,7 +404,7 @@ describe( 'Edit Component test', () => {
 
     it( 'Method isValidStart SHOULD return true WHEN target is not null and validateTargetNumber returns true', () => {
         // given
-        const target: number = 123;
+        const target = 123;
         spyOn( underTest, 'validateTargetNumber' ).and.returnValue( true );
 
         // when
@@ -421,7 +430,7 @@ describe( 'Edit Component test', () => {
 
     it( 'Method isValidGoal SHOULD return true WHEN target is not null and validateTargetNumber returns true', () => {
         // given
-        const target: number = 123;
+        const target = 123;
         spyOn( underTest, 'validateTargetNumber' ).and.returnValue( true );
 
         // when
@@ -435,8 +444,8 @@ describe( 'Edit Component test', () => {
     it( 'Method validateTargetNumber SHOULD return false WHEN target is not a number', () => {
         // given
         const target: any = 'abc123';
-        const min: number = 1;
-        const max: number = 10;
+        const min = 1;
+        const max = 10;
 
         // when
         const actual: boolean = underTest.validateTargetNumber( target, min, max );
@@ -448,8 +457,8 @@ describe( 'Edit Component test', () => {
     it( 'Method validateTargetNumber SHOULD return true WHEN target is a number and target value is between min and max', () => {
         // given
         const target: any = 2;
-        const min: number = 1;
-        const max: number = 10;
+        const min = 1;
+        const max = 10;
 
         // when
         const actual: boolean = underTest.validateTargetNumber( target, min, max );
@@ -461,8 +470,8 @@ describe( 'Edit Component test', () => {
     it( 'Method validateTargetNumber SHOULD return false WHEN target is a number and target value is smaller min ', () => {
         // given
         const target: any = 0;
-        const min: number = 1;
-        const max: number = 10;
+        const min = 1;
+        const max = 10;
 
         // when
         const actual: boolean = underTest.validateTargetNumber( target, min, max );
@@ -474,8 +483,8 @@ describe( 'Edit Component test', () => {
     it( 'Method validateTargetNumber SHOULD return false WHEN target is a number and target value is bigger max', () => {
         // given
         const target: any = 11;
-        const min: number = 1;
-        const max: number = 10;
+        const min = 1;
+        const max = 10;
 
         // when
         const actual: boolean = underTest.validateTargetNumber( target, min, max );

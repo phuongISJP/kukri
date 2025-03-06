@@ -1,17 +1,16 @@
-import { Response } from "@angular/http";
-import { ActivatedRoute, Router } from "@angular/router";
-import { defaultFieldMapping, FieldMappingNames, Permissions } from "../../../../../shared/constants";
-import { CampaignConversionFieldMappings, CampaignConversionFieldMappingItem } from "../../../../../shared/models/";
-import { CampaignService, FieldMappingService, PermissionService } from "../../../../../shared/services/";
+import { ActivatedRoute, Router } from '@angular/router';
+import { defaultFieldMapping, FieldMappingNames, Permissions } from '../../../../../shared';
+import { CampaignConversionFieldMappings, CampaignConversionFieldMappingItem } from '../../../../../shared';
+import { CampaignService, FieldMappingService, PermissionService } from '../../../../../shared';
 
 export class MappingBaseComponent {
     campaignId: number;
     campaignName: string;
-    errorMessage: string = '';
-    doesCampaignExist: boolean = true;
-    isLoading: boolean = false;
+    errorMessage = '';
+    doesCampaignExist = true;
+    isLoading = false;
     fieldMappingItems: CampaignConversionFieldMappings = null;
-    isNew: boolean = false;
+    isNew = false;
     isCampaignPermissibleToEdit = false;
     fieldMappingNames = FieldMappingNames;
 
@@ -27,7 +26,7 @@ export class MappingBaseComponent {
         this.route.params.subscribe(
             parameter => {
                 this.resetAll();
-                this.campaignId = parameter[ 'campaignId' ];
+                this.campaignId = parameter.campaignId;
 
                 this.campaignService.getCampaignName( this.campaignId )
                     .subscribe( ( campaignName: string ) => {
@@ -40,9 +39,9 @@ export class MappingBaseComponent {
                         },
                         error => {
                             this.handleError( error );
-                        } )
+                        } );
             }
-        )
+        );
     }
 
     getDefaultFieldMapping() {
@@ -98,10 +97,10 @@ export class MappingBaseComponent {
 
     protected resetAll(): void {
         this.doesCampaignExist = true;
-        this.errorMessage = "";
+        this.errorMessage = '';
     }
 
-    handleError( error: Response, errorMessage: string = "" ): void {
+    handleError( error: Response, errorMessage: string = '' ): void {
         this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
         this.isLoading = false;
     }

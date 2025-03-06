@@ -1,9 +1,10 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { ApiService, PermissionService } from "../../../../app/";
-import { Observable, of } from "rxjs";
+import { ApiService, PermissionService } from '../../../../app/';
+import { Observable, of } from 'rxjs';
 
 export class MockApiService {
-    getData() {
+    getData(): Observable<any> {
+        return null;
     }
 }
 
@@ -16,17 +17,17 @@ describe( 'Permission Test', () => {
             providers: [ PermissionService,
                 { provide: ApiService, useValue: mockApiService }
             ]
-        } )
+        } );
     } );
 
     beforeEach( inject( [ PermissionService ], ( permissionService: PermissionService ) => {
         underTest = permissionService;
     } ) );
 
-    it( "Method isAllCountryDataAccessPermitted SHOULD return the correct value WHEN called", () => {
+    it( 'Method isAllCountryDataAccessPermitted SHOULD return the correct value WHEN called', () => {
         // given
-        const expected = "Result";
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( "Result" ) );
+        const expected = 'Result';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( 'Result' ) );
 
         // when
         const actual = underTest.isAllCountryDataAccessPermitted();
@@ -34,15 +35,15 @@ describe( 'Permission Test', () => {
         // then
         actual.subscribe(
             value => {
-                expect( value.toString() ).toBe( expected )
+                expect( value.toString() ).toBe( expected );
             }
-        )
+        );
     } );
 
-    it( "Method hasPermission SHOULD return the correct value WHEN called", () => {
+    it( 'Method hasPermission SHOULD return the correct value WHEN called', () => {
         // given
         const expected = true;
-        const permissionName = "permission_name";
+        const permissionName = 'permission_name';
         spyOn( mockApiService, 'getData' ).and.returnValue( of( true ) );
 
         // when
@@ -51,8 +52,8 @@ describe( 'Permission Test', () => {
         // then
         actual.subscribe(
             value => {
-                expect( value ).toBe( expected )
+                expect( value ).toBe( expected );
             }
-        )
+        );
     } );
 } );

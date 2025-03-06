@@ -5,7 +5,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import {
     AtPaginationModule,
-    DateRangePickerModule,
+    DirectivesModule,
     LoaderModule,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
@@ -60,7 +60,7 @@ import { PublisherIdsComponent } from './publisher-ids/publisher-ids.component';
         MultiSelectorModule,
         PopupModule,
         ReactiveFormsModule,
-        DateRangePickerModule,
+        DirectivesModule,
         MatSelectModule,
         PipesModule,
         ToggleSwitchButtonModule,
@@ -70,7 +70,6 @@ import { PublisherIdsComponent } from './publisher-ids/publisher-ids.component';
         UniqueValueValidatorModule,
         AtPaginationModule
     ],
-    entryComponents: [CreateNewSettingComponent, SettingDetailComponent, UpdateRankSettingComponent, RankHistoryComponent],
     exports: [AutoUpdateRankComponent]
 } )
 export class AutoUpdateRankModule {

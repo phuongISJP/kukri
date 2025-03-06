@@ -51,12 +51,12 @@ class MockBankAccountService {
 }
 
 class MockMatDialog {
-    open() {
+    open(...args: any): any {
     }
 }
 
 class MockAlertsService {
-    showError() {
+    showError(errorMessage: string): void {
     }
 }
 

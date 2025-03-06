@@ -6,11 +6,11 @@
         <button *ngIf="isPermissibleToEdit" routerLink="/istools/campaign-budget/new/{{campaignId}}" class="btn btn-success">New budget</button>
     </div>
     <hr class="clear">
-    <alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
+    <alert [alertClassName]="'alert-danger'" [isActivated]="!!errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
     <div class="ml20 mb20">
         <div class="col-sm-1 text-bold text-left">Period</div>
         <div class="col-sm-2 text-right mb20">
-            <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
+            <input appDateRangePicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
         </div>
         <div class="col-md-1 control-label mt20-xs">
             <button class="btn btn-success w100-xs" type="button" (click)="showCampaignBudget()">Search</button>
@@ -38,8 +38,8 @@
                 <td class="pdl15"><a href="#/istools/campaign-budget/detail/{{campaignId}}/{{campaignBudget.id}}">{{campaignBudget.month}}</a></td>
                 <td class="pdl15"><a href="#/istools/campaign-budget/detail/{{campaignId}}/{{campaignBudget.id}}">{{campaignBudget.name}}</a></td>
                 <td class="pdl15">{{campaignBudget.type}}</td>
-                <td *ngIf="campaignBudget.currencyCode" class="pdl15">{{campaignBudget.cap | number | currency:campaignBudget.currencyCode}}</td>
-                <td *ngIf="!campaignBudget.currencyCode" class="pdl15">{{campaignBudget.cap | number}}</td>
+                <td *ngIf="campaignBudget.currencyCode" class="pdl15">{{Number(campaignBudget.cap | number) | currency:campaignBudget.currencyCode}}</td>
+                <td *ngIf="!campaignBudget.currencyCode" class="pdl15">{{Number(campaignBudget.cap | number)}}</td>
                 <td class="pdl15">{{campaignBudget.progress}}%</td>
                 <td class="pdl15">
                     <span *ngIf="campaignBudget.status == 'ENABLE'">Yes, When > {{campaignBudget.emailSenderLimit | number}}</span>
@@ -52,5 +52,6 @@
             </tr>
         </tbody>
     </table>
+</ng-container>
     <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisible"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>

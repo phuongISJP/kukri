@@ -18,7 +18,7 @@ import {
 import {
     PublisherIdsComponent
 } from '../../../../../app/istools/conversion/auto-update-rank/publisher-ids/publisher-ids.component';
-import { FormBuilder } from '@angular/forms';
+import { UntypedFormBuilder } from '@angular/forms';
 import { ChangeDetectorRef } from '@angular/core';
 import { Observable, of } from 'rxjs';
 
@@ -156,7 +156,7 @@ describe( 'PublisherIdsComponent Test', () => {
                 { provide: AutoUpdateRankService, useValue: mockAutoUpdateRankService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
-                { provide: FormBuilder, useValue: mockFormBuilder },
+                { provide: UntypedFormBuilder, useValue: mockFormBuilder },
                 { provide: ChangeDetectorRef, useValue: mockCdr },
             ]
         } );

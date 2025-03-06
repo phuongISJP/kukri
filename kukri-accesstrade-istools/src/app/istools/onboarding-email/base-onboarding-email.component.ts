@@ -13,14 +13,16 @@ import {
 import { EmailTemplate } from "../../shared/models";
 import { SanitizeHtmlPipe } from "../../shared/pipes";
 import { parentSpecificEditorClassNames } from "../../shared/constants/email-template/common";
+import { Directive } from "@angular/core";
 
+@Directive()
 export class BaseOnboardingEmailComponent {
     errorAlertSwitch: boolean = false;
     successAlertSwitch: boolean = false;
     parentErrorAlertSwitch: boolean = false;
     isDetailsPage: boolean = false;
     selectedCountryCode: string;
-    selectedOnboardingType: number;
+    selectedOnboardingType: number = 0;
     isDeliveryEnabled: boolean;
     isPermittedToEdit: boolean = false;
     format: string;

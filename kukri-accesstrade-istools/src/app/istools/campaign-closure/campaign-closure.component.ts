@@ -24,7 +24,7 @@ import {
     PopupConfiguration,
     ResponseStatusCodes,
     StaffAccountService,
-    staffAccountSettingPage
+    staffAccountSettingPage, summaryReportDecimalFormat
 } from '../../shared';
 import {
     campaignClosureActionType,
@@ -44,7 +44,7 @@ import {
 import {
     ValidatingActionComponent
 } from './validating-action/validating-action.component';
-import { MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
 import {
     catchError,
     debounceTime,
@@ -61,6 +61,18 @@ import {
 })
 
 export class CampaignClosureComponent implements OnInit {
+
+    constructor(
+        private countryService: CountryService,
+        private momentService: MomentService,
+        private dateRangePickerService: DateRangePickerService,
+        private campaignService: CampaignService,
+        private campaignClosureService: CampaignClosureService,
+        protected itemValuesPipe: ItemValuesPipe,
+        protected staffAccountService: StaffAccountService,
+        protected localizationService: LocalizationService,
+        protected permissionService: PermissionService,
+        private dialog: MatDialog) { }
     isLoading: boolean;
     isCampaignClosureSummaryLoading = false;
     isCampaignClosureTableLoading = false;
@@ -115,17 +127,7 @@ export class CampaignClosureComponent implements OnInit {
     errorMessage = '';
     isTimeOut = false;
 
-    constructor(
-        private countryService: CountryService,
-        private momentService: MomentService,
-        private dateRangePickerService: DateRangePickerService,
-        private campaignService: CampaignService,
-        private campaignClosureService: CampaignClosureService,
-        protected itemValuesPipe: ItemValuesPipe,
-        protected staffAccountService: StaffAccountService,
-        protected localizationService: LocalizationService,
-        protected permissionService: PermissionService,
-        private dialog: MatDialog) { }
+    protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
 
     ngOnInit(): void {
         this.hasViewCampaignClosurePermission();
@@ -134,7 +136,10 @@ export class CampaignClosureComponent implements OnInit {
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.setPendingForMerchantPaymentConfigurations();
         this.setStatusToChange();
+        this.handleCampaignSearch();
+    }
 
+    handleCampaignSearch(  ): void {
         this.campaignKeyword$.pipe(
             filter( keyword => keyword && keyword.length > 0 ),
             debounceTime( this.dueTime ),
@@ -590,4 +595,6 @@ export class CampaignClosureComponent implements OnInit {
         this.conditions.fromMonth = this.selectedFromMonth ? this.selectedFromMonth : this.conditions.fromMonth;
         this.conditions.toMonth = this.selectedToMonth ? this.selectedToMonth : this.conditions.toMonth;
     }
+
+    protected readonly Number = Number;
 }

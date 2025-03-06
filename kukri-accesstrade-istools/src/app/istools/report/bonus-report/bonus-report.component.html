@@ -12,7 +12,7 @@
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Period" | translate}}</label>
                         <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
-                            <input formControlName="period" daterangepicker name="dateRangePicker"
+                            <input formControlName="period" appDateRangePicker name="dateRangePicker"
                                    class="form-control"
                                    [options]="dateRangePicker.options"
                                    (selected)="onDateRangeSelected($event)"/>
@@ -21,15 +21,17 @@
                     </div>
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Bonus Type" | translate}}</label>
-                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse ui-radio ui-radio-success text-left">
-                            <mat-radio-group
-                                    formControlName="bonusType">
-                                <mat-radio-button class="radio-button"
-                                                  *ngFor="let bonusType of bonusTypes"
-                                                  [value]="bonusType.value">
-                                    {{bonusType.name | translate}}
-                                </mat-radio-button>
-                            </mat-radio-group>
+                        <div class="col-md-9 text-left">
+                            <div class="radio-buttons text-left">
+                                <mat-radio-group
+                                        formControlName="bonusType">
+                                    <mat-radio-button class="radio-button"
+                                                      *ngFor="let bonusType of bonusTypes"
+                                                      [value]="bonusType.value">
+                                        {{ bonusType.name | translate }}
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
                         </div>
                     </div>
                     <div class="element-group">
@@ -74,8 +76,8 @@
                 <div class="column-right col-sm-6 col-lg-4 col-xs-12">
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Date Type" | translate}}</label>
-                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
-                            <div class="ui-radio ui-radio-success text-left">
+                        <div class="col-md-9">
+                            <div class="radio-buttons text-left">
                                 <mat-radio-group
                                         formControlName="periodBase">
                                     <mat-radio-button class="radio-button"

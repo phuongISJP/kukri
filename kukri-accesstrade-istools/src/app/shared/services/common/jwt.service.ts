@@ -114,13 +114,13 @@ export class JwtService {
 
     /**
      * Generate a crypto key by a secret key.
-     * @param {string} A secret key string.
      * @return {Promise<CryptoKey>} A crypto key.
+     * @param secretKey
      */
     generateCryptoKey( secretKey: string ): Promise<CryptoKey> {
         return Promise.resolve(
             crypto.subtle.importKey(
-                subtleCrypto.importKeyForSign.format,
+                'raw',
                 this.stringService.stringToUint8Array( secretKey ),
                 {
                     name: this.algorithmName,
@@ -129,7 +129,7 @@ export class JwtService {
                     }
                 },
                 false,
-                subtleCrypto.importKeyForSign.usages
+                ['sign']
             ).then(( key: CryptoKey ) => { return key; })
         );
     }

@@ -29,7 +29,7 @@ import {
     loadListUnaffiliatedCampaignsSuccess,
     loadRecommendedCampaigns,
     loadRecommendedCampaignsFailure,
-    loadRecommendedCampaignsSuccess,
+    loadRecommendedCampaignsSuccess, resetCampaign,
     setLoading
 } from '../actions/campaigns.actions';
 import { CampaignsState, initialState } from '../states/campaigns.state';
@@ -273,6 +273,21 @@ const campaignsReducerInternal = createReducer(
             isFailed: true,
             isLoading: false,
             isLoadingMore: false
+        };
+    } ),
+
+    on( resetCampaign, ( state ) => {
+        return {
+            ...state,
+            affiliatedCampaigns: [],
+            appliedCampaigns: [],
+            pausedCampaigns: [],
+            rejectedCampaigns: [],
+            terminatedCampaigns: [],
+            unaffiliatedCampaigns: [],
+            isLoading: false,
+            isLoadingMore: false,
+            isFailed: false
         };
     } ),
 

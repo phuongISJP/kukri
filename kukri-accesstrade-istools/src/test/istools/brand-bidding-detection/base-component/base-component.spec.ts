@@ -1,7 +1,7 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, Router, Params } from "@angular/router";
-import { Observable, of, throwError } from 'rxjs'
-import { HttpErrorResponse } from "@angular/common/http";
+import { ActivatedRoute, Router, Params } from '@angular/router';
+import { Observable, of, throwError } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
     BrandBiddingSettingsDetails,
     CampaignNameAndCountryCode,
@@ -14,7 +14,6 @@ import {
     CheckboxGroup
 } from '../../../../app';
 import { BaseComponent } from 'src/app/istools/brand-bidding-detection/base-component';
-import { Response, ResponseOptions } from "@angular/http";
 
 class MockCampaignService {
     getCampaignNameAndCountryCode( campaignId: number ): Observable<CampaignNameAndCountryCode> {
@@ -25,30 +24,30 @@ class MockCampaignService {
         return null;
     }
 
-    upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], detectionStatus : string): Observable<any> {
+    upsertBrandBiddingDetectionSettingDetail( ...params: any): Observable<any> {
         return null;
     }
-};
+}
 
 class MockPermissionService {
     hasPermission( permissionName: string ): Observable<any> {
         return of( null );
     }
-};
+}
 
 class MockWorldCityDetailsService {
     getWorldCitiesAndCountries( city: string ): Observable<any> {
         return null;
     }
-};
+}
 
 class MockRouter {
     navigate(): void { }
-};
+}
 
 class MockActivatedRoute {
     params: Observable<Params> = null;
-};
+}
 
 describe( 'BaseComponent Test', () => {
     let underTest: BaseComponent;
@@ -63,10 +62,10 @@ describe( 'BaseComponent Test', () => {
     let mockWorldCityDetailsParameter: WorldCityDetailsService;
     let mockRouterParameter: Router;
 
-    const prefixErrorMessage: string = 'Failed to show the brand bidding settings. Please try again. ';
-    const submitErrorMessage: string = 'Failed to submit the brand bidding settings. Please try again.';
-    const expectedErrorMessage: string = ' "Error message"';
-    const errorParameter: {} = { error: "Error message" };
+    const prefixErrorMessage = 'Failed to show the brand bidding settings. Please try again. ';
+    const submitErrorMessage = 'Failed to submit the brand bidding settings. Please try again.';
+    const expectedErrorMessage = ' "Error message"';
+    const errorParameter: {} = { error: 'Error message' };
     const errorResponse = new HttpErrorResponse( errorParameter );
 
     beforeEach(() => {
@@ -83,10 +82,10 @@ describe( 'BaseComponent Test', () => {
 
     beforeEach( inject( [ActivatedRoute, CampaignService, PermissionService, WorldCityDetailsService, Router],
         ( activatedRoute: ActivatedRoute,
-            campaignService: CampaignService,
-            permissionService: PermissionService,
-            worldCityDetailsService: WorldCityDetailsService,
-            router: Router
+          campaignService: CampaignService,
+          permissionService: PermissionService,
+          worldCityDetailsService: WorldCityDetailsService,
+          router: Router
         ) => {
             mockActivatedParameter = activatedRoute;
             mockCampaignParameter = campaignService;
@@ -165,7 +164,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name and country code is found and isNew flag is false', () => {
         // given
-        const urlParams = { 'campaignId': 123 };
+        const urlParams = { campaignId: 123 };
         underTest.isNew = false;
         mockActivatedParameter.params = of( urlParams );
         const campaignName = 'campaignName';
@@ -187,7 +186,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name and country code is found and isNew flag is true', () => {
         // given
-        const urlParams = { 'campaignId': 123 };
+        const urlParams = { campaignId: 123 };
         underTest.isNew = true;
         mockActivatedParameter.params = of( urlParams );
         const campaignName = 'campaignName';
@@ -211,7 +210,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
         // given
-        const urlParams = { 'campaignId': 123 };
+        const urlParams = { campaignId: 123 };
         underTest.isNew = true;
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignNameAndCountryCode' ).and.returnValue( throwError( errorResponse ) );
@@ -293,7 +292,7 @@ describe( 'BaseComponent Test', () => {
         const selectedParentItem: CheckboxGroup = {
             name: 'Desktop', value: 'Desktop', isSelected: false,
             children: selectedDesktopDetectionDevices
-         }
+         };
         const selectedDevices = ['MACBOOK_PRO'];
         spyOn( underTest, 'checkChild' ).and.stub();
 
@@ -337,15 +336,15 @@ describe( 'BaseComponent Test', () => {
     it( 'Method submitBrandBiddingKeywords SHOULD set correct function WHEN called', () => {
         // given
         underTest.campaignId = 12;
-        let keywords: string[] = [ 'nike', 'adidas' ];
-        let selectedCities: Item[] = [
+        const keywords: string[] = [ 'nike', 'adidas' ];
+        const selectedCities: Item[] = [
             new Item( 'Tokyo,Japan', 'Tokyo' ),
             new Item( 'Jakarta,Indonesia', 'Jakarta' )
         ];
-        let cities: string[] = [ 'Tokyo', 'Jakarta' ];
-        let detectionStatus: string = "true";
-        let devices = [{ name: 'Windows PC', value: 'WINDOWS_PC', isSelected: true }];
-        let frequency = {
+        const cities: string[] = [ 'Tokyo', 'Jakarta' ];
+        const detectionStatus = 'true';
+        const devices = [{ name: 'Windows PC', value: 'WINDOWS_PC', isSelected: true }];
+        const frequency = {
             name: 'Every hour (24 times a day )',
             value: 'EVERY_HOUR'
         };
@@ -364,22 +363,22 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( mockCampaignService.upsertBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith(
                 underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords, cities,
-                Boolean(JSON.parse(underTest.brandBiddingSettingsDetails.detectionStatus )),[ 'WINDOWS_PC' ], 'EVERY_HOUR');
+                Boolean(JSON.parse(underTest.brandBiddingSettingsDetails.detectionStatus )), [ 'WINDOWS_PC' ], 'EVERY_HOUR');
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
     });
 
     it( 'Method submitBrandBiddingKeywords SHOULD call handleError method WHEN error occurs', () => {
         // given
         underTest.campaignId = 12;
-        let keywords: string[] = [ 'nike', 'adidas' ];
-        let selectedCities: Item[] = [
+        const keywords: string[] = [ 'nike', 'adidas' ];
+        const selectedCities: Item[] = [
             new Item( 'Tokyo,Japan', 'Tokyo' ),
             new Item( 'Jakarta,Indonesia', 'Jakarta' )
         ];
-        let cities: string[] = [ 'Tokyo', 'Jakarta' ];
-        let detectionStatus: string = "true";
-        let devices = [{ name: 'Windows PC', value: 'WINDOWS_PC', isSelected: true }];
-        let frequency = {
+        const cities: string[] = [ 'Tokyo', 'Jakarta' ];
+        const detectionStatus = 'true';
+        const devices = [{ name: 'Windows PC', value: 'WINDOWS_PC', isSelected: true }];
+        const frequency = {
             name: 'Every hour (24 times a day )',
             value: 'EVERY_HOUR'
         };
@@ -404,7 +403,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method addKeyword SHOULD set correct keywords WHEN called', () => {
         // given
-        let locations: CityLocation[] = [
+        const locations: CityLocation[] = [
             new CityLocation( 'Tokyo', 'Japan', 35.6897, 139.6922 ),
             new CityLocation( 'Jakarta', 'Indonesia', -6.2146, 106.8451 )
         ];
@@ -448,7 +447,7 @@ describe( 'BaseComponent Test', () => {
         spyOn( underTest, 'isValidCities' ).and.returnValue( true );
 
         // when
-        const actual:boolean = underTest.isValid();
+        const actual: boolean = underTest.isValid();
 
         // then
         expect( actual ).toBeFalsy();
@@ -462,7 +461,7 @@ describe( 'BaseComponent Test', () => {
         spyOn( underTest, 'isValidCities' ).and.returnValue( false );
 
         // when
-        const actual:boolean = underTest.isValid();
+        const actual: boolean = underTest.isValid();
 
         // then
         expect( actual ).toBeFalsy();
@@ -478,7 +477,7 @@ describe( 'BaseComponent Test', () => {
 
 
         // when
-        const actual:boolean = underTest.isValid();
+        const actual: boolean = underTest.isValid();
 
         // then
         expect( actual ).toBeFalsy();
@@ -496,7 +495,7 @@ describe( 'BaseComponent Test', () => {
 
 
         // when
-        const actual:boolean = underTest.isValid();
+        const actual: boolean = underTest.isValid();
 
         // then
         expect( actual ).toBeFalsy();
@@ -510,11 +509,11 @@ describe( 'BaseComponent Test', () => {
         // given
         spyOn( underTest, 'isValidKeywords' ).and.returnValue( true );
         spyOn( underTest, 'isValidCities' ).and.returnValue( true );
-        spyOn( underTest, 'isValidDevices' ).and.returnValue( true )
-         spyOn( underTest, 'isValidFrequency' ).and.returnValue( true )
+        spyOn( underTest, 'isValidDevices' ).and.returnValue( true );
+        spyOn( underTest, 'isValidFrequency' ).and.returnValue( true );
 
         // when
-        const actual:boolean = underTest.isValid();
+        const actual: boolean = underTest.isValid();
 
         // then
         expect( actual ).toBeTruthy();
@@ -595,9 +594,9 @@ describe( 'BaseComponent Test', () => {
     it( 'Method isValidDevices SHOULD return true WHEN detectionStatus is disabled ', () => {
         // given
         underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
-        
+
         // when
-        const actual: boolean = underTest.isValidDevices()
+        const actual: boolean = underTest.isValidDevices();
 
         // then
         expect( actual ).toBeTruthy();
@@ -632,7 +631,7 @@ describe( 'BaseComponent Test', () => {
         underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
-        const actual: boolean = underTest.isValidFrequency()
+        const actual: boolean = underTest.isValidFrequency();
 
         // then
         expect( actual ).toBeTruthy();
@@ -670,7 +669,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method loadCities SHOULD set correct data WHEN world city details is found', () => {
         // given
-        const city = "kyo"
+        const city = 'kyo';
         const worldCityDetails: WorldCityDetails[] = [
             new WorldCityDetails( 'Tokyo', 'Japan' ),
             new WorldCityDetails( 'Kyoto', 'Japan' )
@@ -692,7 +691,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method loadCities SHOULD call handleError WHEN error occurs', () => {
         // given
-        const city = "kyo"
+        const city = 'kyo';
         spyOn( mockWorldCityDetailsService, 'getWorldCitiesAndCountries' ).and.returnValue( throwError( errorResponse ) );
         spyOn( underTest, 'handleError' ).and.stub();
 
@@ -721,10 +720,10 @@ describe( 'BaseComponent Test', () => {
             { name: 'Windows PC', value: 'WINDOWS_PC', isSelected: false, children: [] },
             { name: 'MacBook Pro', value: 'MACBOOK_PRO', isSelected: false, children: [] }
         ];
-        const parentItem : CheckboxGroup = {
+        const parentItem: CheckboxGroup = {
             name: 'Desktop', value: 'Desktop', isSelected: true,
             children: desktopDetectionDevices
-        }
+        };
         spyOn( underTest, 'updateSelectAll' ).and.stub();
         spyOn( underTest, 'updateDevicePlaceHolder' ).and.stub();
 
@@ -746,7 +745,7 @@ describe( 'BaseComponent Test', () => {
         const parentItem: CheckboxGroup = {
             name: 'Desktop', value: 'Desktop', isSelected: false,
             children: desktopDetectionDevices
-        }
+        };
         spyOn( underTest, 'updateSelectAll' ).and.stub();
         spyOn( underTest, 'updateDevicePlaceHolder' ).and.stub();
 
@@ -769,7 +768,7 @@ describe( 'BaseComponent Test', () => {
         const parentItem: CheckboxGroup = {
             name: 'Desktop', value: 'Desktop', isSelected: true,
             children: desktopDetectionDevices
-        }
+        };
         spyOn( underTest, 'updateSelectAll' ).and.stub();
         spyOn( underTest, 'updateDevicePlaceHolder' ).and.stub();
 
@@ -792,7 +791,7 @@ describe( 'BaseComponent Test', () => {
         const parentItem: CheckboxGroup = {
             name: 'Desktop', value: 'Desktop', isSelected: true,
             children: desktopDetectionDevices
-        }
+        };
         underTest.detectionDevices = [parentItem];
 
         // when
@@ -812,7 +811,7 @@ describe( 'BaseComponent Test', () => {
         const parentItem: CheckboxGroup = {
             name: 'Desktop', value: 'Desktop', isSelected: false,
             children: desktopDetectionDevices
-        }
+        };
         underTest.detectionDevices = [parentItem];
 
         // when
@@ -831,7 +830,7 @@ describe( 'BaseComponent Test', () => {
         const parentItem: CheckboxGroup = {
             name: 'Desktop', value: 'Desktop', isSelected: true,
             children: desktopDetectionDevices
-        }
+        };
         underTest.detectionDevices = [ parentItem ];
         underTest.maxLength = 25;
 
@@ -851,7 +850,7 @@ describe( 'BaseComponent Test', () => {
         const parentItem: CheckboxGroup = {
             name: 'Desktop', value: 'Desktop', isSelected: true,
             children: desktopDetectionDevices
-        }
+        };
         underTest.detectionDevices = [ parentItem ];
         underTest.maxLength = 15;
 
@@ -873,7 +872,7 @@ describe( 'BaseComponent Test', () => {
         const parentItem: CheckboxGroup = {
             name: 'Desktop', value: 'Desktop', isSelected: false,
             children: desktopDetectionDevices
-        }
+        };
         underTest.detectionDevices = [parentItem];
         spyOn( underTest, 'checkParent' ).and.stub();
 
@@ -893,7 +892,7 @@ describe( 'BaseComponent Test', () => {
         return expectedBrandBiddingSettingDetails;
     }
 
-    function createErrorResponse( errorMessage: string ): Response {
-        return new Response( new ResponseOptions( { body: `{"errorMessage": "${errorMessage}"}` }) )
+    function createErrorResponse( errorMessage: string ): any {
+        return  { body: `{"errorMessage": "${errorMessage}"}` };
     }
 });

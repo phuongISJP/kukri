@@ -17,7 +17,7 @@ import {
     DateRangePickerService,
     defaultPopupActionsButtonName,
     hasCampaignChildren,
-    Item,
+    Item, ItemGroup,
     LocalizationService,
     MomentService,
     MonthlyClosureService,
@@ -38,7 +38,7 @@ export class BaseUpdateComponent {
     hasPermissionOfRejectedToPendingOrApproved: boolean = false;
     hasPermissionOfPendingToApprovedOrRejected: boolean = false;
 
-    campaignsForSelector: Item[] = [];
+    campaignsForSelector: Item[] | ItemGroup[] = [];
     closedMonths: ClosureTargetMonth[] = [];
     countries: Country[] = [];
     selectedCountry: Country;
@@ -240,14 +240,14 @@ export class BaseUpdateComponent {
         this.failPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
         this.failPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
         this.failPopupConfiguration.isActionConfirmationButtonLeft = false;
-        this.failPopupConfiguration.message = this.updateFailMessage;
+        this.failPopupConfiguration.messageWithInnerHtml = this.updateFailMessage;
         const message: { [key: string]: string } = {};
         message[conversionUpdateFailParamNames.errorCode] = error.status;
         message[conversionUpdateFailParamNames.errorMessage] = error.error.errorMessage;
         return this.localizationService.localizeWithParameters(this.localizationUpdateFailMessage, message).subscribe(
             (localizedString: string) => {
                 this.isShowFailPopup = true;
-                this.failPopupConfiguration.message = localizedString;
+                this.failPopupConfiguration.messageWithInnerHtml = localizedString;
             }
         );
     }
@@ -261,7 +261,7 @@ export class BaseUpdateComponent {
         message.subscribe(
             (localizedString: string) => {
                 this.isShowConfirmPopup = true;
-                this.confirmPopupConfiguration.message = localizedString;
+                this.confirmPopupConfiguration.messageWithInnerHtml = localizedString;
             }
         );
     }
@@ -276,7 +276,7 @@ export class BaseUpdateComponent {
         return this.localizationService.localizeWithParameters(this.localizationUpdateEmailMessage, message).subscribe(
             (localizedString: string) => {
                 this.isShowEmailCheckPopup = true;
-                this.emailCheckPopupConfiguration.message = localizedString;
+                this.emailCheckPopupConfiguration.messageWithInnerHtml = localizedString;
             }
         );
     }
@@ -286,7 +286,7 @@ export class BaseUpdateComponent {
         this.successPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
         this.successPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
         this.successPopupConfiguration.isActionConfirmationButtonLeft = false;
-        this.successPopupConfiguration.message = updateSuccessMessage;
+        this.successPopupConfiguration.messageWithInnerHtml = updateSuccessMessage;
         this.isShowSuccessPopup = true;
     }
 
