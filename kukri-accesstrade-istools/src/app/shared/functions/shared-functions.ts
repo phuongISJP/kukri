@@ -1,4 +1,6 @@
 import { AlertsService } from '../services';
+import { Injectable } from '@angular/core';
+import { Settings } from '../models';
 
 @Injectable()
 export class SharedFunctions {
