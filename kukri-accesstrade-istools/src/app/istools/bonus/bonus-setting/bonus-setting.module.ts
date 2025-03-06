@@ -4,7 +4,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import {
-    DateRangePickerModule,
+    DateRangePickerDirective,
     LoaderModule,
     MultilineNumberValidatorDirective,
     MultilineNumberValidatorModule,
@@ -39,7 +39,6 @@ import { SiteIdsComponent } from './site-ids/site-ids.component';
         ReactiveFormsModule,
         FormsModule,
         MatInputModule,
-        DateRangePickerModule,
         MultilineNumberValidatorModule,
         MatRadioModule,
         CommonModule,
@@ -56,9 +55,9 @@ import { SiteIdsComponent } from './site-ids/site-ids.component';
         RouterModule,
         PipesModule,
         PaginationGroupModule,
+        DateRangePickerDirective,
     ],
     providers: [MultilineNumberValidatorDirective],
-    entryComponents: [BonusDetailsComponent, AddBonusSettingDetailsComponent, CreateBonusSettingComponent],
     declarations: [BonusSettingComponent, CreateBonusSettingComponent, BonusDetailsComponent, AddBonusSettingDetailsComponent, AmountSettingComponent, SiteIdsComponent],
     exports: [BonusSettingComponent],
 })

@@ -9,13 +9,13 @@
                 <div class="form-group flex align-items-center flex-wrap">
                     <label class="col-md-2 control-label required">{{"Reward Target Month From" | translate}}</label>
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse text-left">
-                        <input daterangepicker readonly="readonly" formControlName="rewardTargetMonthFrom" class="form-control cursor-pointer"
+                        <input appDateRangePicker readonly="readonly" formControlName="rewardTargetMonthFrom" class="form-control cursor-pointer"
                                [options]="dateRangePicker.options"
                                (selected)="onRewardTargetMonthFromSelected($event)"/>
                     </div>
                     <label class="col-md-2 control-label required">{{"Reward Target Month To" | translate}}</label>
                     <div class="col-md-4 ng-valid ng-dirty ng-valid-parse text-left">
-                        <input daterangepicker readonly="readonly" formControlName="rewardTargetMonthTo" class="form-control cursor-pointer"
+                        <input appDateRangePicker readonly="readonly" formControlName="rewardTargetMonthTo" class="form-control cursor-pointer"
                                [options]="dateRangePicker.options"
                                (selected)="onRewardTargetMonthToSelected($event)"/>
                     </div>
