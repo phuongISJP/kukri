@@ -1,6 +1,7 @@
-import { Injectable } from "@angular/core";
+import { Injectable } from '@angular/core';
 import {
     apiParamSeparator,
+    brandBiddingDetectionSettingPath,
     campaignBudgetPath,
     campaignInfluencersIntegrationSettingPath,
     campaignNameAndCountryCodePath,
@@ -11,20 +12,18 @@ import {
     campaignStatusesPath,
     campaignTypesPath,
     updateInfluencersIntegrationSettingPath,
-    upsertCampaignReferralSettingPath,
-    brandBiddingDetectionSettingPath,
     upsertBrandBiddingDetectionSettingPath,
+    upsertCampaignReferralSettingPath,
     upsertFeaturedCampaignsPath
-} from "../../constants/";
+} from '../../constants/';
 import { HttpResponse } from '@angular/common/http';
-import { Observable, throwError } from "rxjs";
-import { ApiService } from "./api.service";
+import { Observable, throwError } from 'rxjs';
+import { ApiService } from './api.service';
 import {
     BrandBiddingSettingsDetails,
     CampaignBudget,
     CampaignBudgetCreationRequest,
     CampaignNameAndCountryCode,
-    FeaturedCampaign,
     Item,
     ReferralCampaignSettingModel,
     SettingsDetails
@@ -273,6 +272,18 @@ export class CampaignService {
      */
     upsertFeaturedCampaigns( campaignIds: number[], countryCode: string ): Observable<any> {
         return this.apiService.putDataAndExtractResult( upsertFeaturedCampaignsPath, { campaignIds: campaignIds, countryCode: countryCode } );
+    }
+
+    /**
+     * Insert click data by given file.
+     * @param uploadFile
+     *         the given file
+     * @return the result of the request
+     */
+    addClicks( uploadFile: File): Observable<any> {
+        const formData = new FormData();
+        formData.append('file', uploadFile);
+        return this.apiService.putDataDragDrop('/v1/staff/campaigns/clicks', formData);
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {

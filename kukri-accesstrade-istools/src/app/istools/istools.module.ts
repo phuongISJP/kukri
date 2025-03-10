@@ -20,6 +20,7 @@ import {PartnerSiteModule} from './partner-site';
 import {
     BankAccountHistoryModule
 } from './report/bank-account-history';
+import { AddClicksForCampaignModule } from './add-clicks-for-campaign/add-clicks-for-campaign.module';
 
 @NgModule({
     imports: [
@@ -40,7 +41,8 @@ import {
         TranslateModule,
         BaseBonusModule,
         PartnerSiteModule,
-        BankAccountHistoryModule
+        BankAccountHistoryModule,
+        AddClicksForCampaignModule
     ],
     providers: [],
     declarations: [IstoolsComponent],

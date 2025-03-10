@@ -587,7 +587,7 @@ input.disabled-input[disabled] {
 
 .global-toast-error {
   background: #f7c1bd;
-  width: 300px;
+  width: 400px;
   text-align: center;
   margin: 0 auto;
   border-radius: 2px;
@@ -597,7 +597,7 @@ input.disabled-input[disabled] {
 }
 .global-toast-success {
   background: #B9F1E4;
-  width: 300px;
+  width: 400px;
   text-align: center;
   margin: 0 auto;
   border-radius: 2px;

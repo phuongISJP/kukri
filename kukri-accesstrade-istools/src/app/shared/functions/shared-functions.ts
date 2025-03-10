@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AlertsService } from "../services";
+import { AlertsService } from '../services';
 
 @Injectable()
 export class SharedFunctions {
@@ -31,7 +31,7 @@ export class SharedFunctions {
             this.alertService.showError( message );
         }
         if ( !error.error || error.status === 0 ) {
-            message = "Something went wrong!";
+            message = 'Something went wrong!';
             this.alertService.showError( message );
         }
     };
@@ -44,6 +44,28 @@ export class SharedFunctions {
     public encodeURIComponent( str: string ): string {
         return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function( c ) {
             return '%' + c.charCodeAt( 0 ).toString( 16 );
-        });
+        } );
+    }
+
+    /**
+     * Returns file size in human readable format.
+     *
+     * @param bytes
+     * @param decimals
+     * @return string
+     */
+
+    public formatBytes( bytes: number, decimals = 2 ): string {
+        if ( bytes === 0 ) {
+            return '0 Bytes';
+        }
+
+        const k = 1024;
+        const dm = decimals < 0 ? 0 : decimals;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+
+        const i = Math.floor( Math.log( bytes ) / Math.log( k ) );
+
+        return parseFloat( (bytes / Math.pow( k, i )).toFixed( dm ) ) + ' ' + sizes[i];
     }
 }

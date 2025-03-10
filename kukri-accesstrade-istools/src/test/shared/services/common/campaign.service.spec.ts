@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { CampaignService, ApiService, EmailTemplateFormat } from '../../../../app';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     BrandBiddingSettingsDetails,
     CampaignBudget,
@@ -32,6 +32,10 @@ export class MockApiService {
     }
 
     deleteData( path: string ): Observable<any> {
+        return null;
+    }
+
+    putDataDragDrop( path: string, formData: FormData ): Observable<any> {
         return null;
     }
 }
@@ -386,6 +390,40 @@ describe('CampaignService Test', () => {
       expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( '/v1/staff/campaigns/featured-campaigns/upsert',
               { campaignIds, countryCode } );
   });
+
+    it('Method addClicks SHOULD send correct formData WHEN called with valid file', () => {
+        // given
+        const file: File = new File([''], 'filename', { type: 'text/csv' });
+        const formData = new FormData();
+        formData.append('file', file);
+        spyOn(mockApiService, 'putDataDragDrop').and.returnValue(of(null));
+
+        // when
+        const actual = underTest.addClicks(file);
+
+        // then
+        expect(mockApiService.putDataDragDrop).toHaveBeenCalledWith('/v1/staff/campaigns/clicks', formData);
+        actual.subscribe(value => {
+            expect(value).toBeNull();
+        });
+    });
+
+    it('Method addClicks SHOULD handle error WHEN called with invalid file', () => {
+        // given
+        const file: File = new File([''], 'invalidfile', { type: 'text/csv' });
+        spyOn(mockApiService, 'putDataDragDrop').and.returnValue(throwError('Error'));
+
+        // when
+        const actual = underTest.addClicks(file);
+
+        // then
+        actual.subscribe(
+            () => {},
+            error => {
+                expect(error).toBe('Error');
+            }
+        );
+    });
 
   function createCampaignBudget(): CampaignBudget {
       return new CampaignBudget( budgetId, budgetName, month, type, cap, progress, status, emailSenderLimit, currencyCode );

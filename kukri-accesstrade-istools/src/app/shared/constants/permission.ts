@@ -22,4 +22,5 @@ export module Permissions {
     export const totalPriceUpdateCsv: string = "action_approval:total_price_update_csv";
     export const registerConversion: string = "developer:register_conversion";
     export const viewBankAccountHistory: string = "report:view_bank_account_history";
+    export const insertClick: string = 'merchant_campaign:add_click';
 }
