@@ -1,44 +1,54 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
 
-@Component( {
-    selector: "alert",
-    templateUrl: 'alert.component.html',
-} )
+@Component({
+    selector: "app-alert",
+    templateUrl: "alert.component.html",
+})
+export class AlertComponent implements OnChanges {
+    @Input() alertSwitch: boolean = false;
+    @Input() alertClassName: string = "";
+    @Input() messages: string = "";
 
-export class AlertComponent {
-    private isActive: boolean = false;
+    isActive: boolean = false;
     private timeOut: number = 5000;
     private timeOutSession: any;
-    private alertClassName: string;
-    private alertSwitch: boolean;
 
-    @Input() messages: string;
-
-    @Input( "alertClassName" )
-    set setClassName( alertClassName: string ) {
-        this.alertClassName = alertClassName;
-        this.updateAlertStatus();
-    };
-
-    @Input( 'alertSwitch' )
-    set switchAlert( alertSwitch: boolean ) {
-        this.alertSwitch = alertSwitch;
-        this.updateAlertStatus();
-    };
-
-    updateAlertStatus() {
-        if ( this.isActive ) {
-            clearTimeout( this.timeOutSession );
+    ngOnChanges(changes: SimpleChanges) {
+        if (changes.alertSwitch?.currentValue !== undefined) {
+            this.handleAlertSwitch(changes.alertSwitch.currentValue);
         }
-        if ( typeof this.alertSwitch != 'undefined') {
-            this.isActive = true;
-            this.setDelayAlert();
-        }
-    };
 
-    setDelayAlert() {
-        this.timeOutSession = setTimeout( () => {
-            this.isActive = false;
-        }, this.timeOut );
+        if (changes.alertClassName?.currentValue !== undefined) {
+            this.alertClassName = changes.alertClassName.currentValue;
+        }
+
+        if (changes.message?.currentValue !== undefined) {
+            this.messages = changes.message.currentValue;
+        }
+    }
+
+    private handleAlertSwitch(newValue: boolean) {
+        if (newValue) {
+            this.activateAlert();
+        } else {
+            this.deactivateAlert();
+        }
+    }
+
+    private activateAlert() {
+        this.isActive = true;
+        this.resetTimeout();
+    }
+
+    private deactivateAlert() {
+        this.isActive = false;
+        clearTimeout(this.timeOutSession);
+    }
+
+    private resetTimeout() {
+        clearTimeout(this.timeOutSession);
+        this.timeOutSession = setTimeout(() => {
+            this.deactivateAlert();
+        }, this.timeOut);
     }
 }

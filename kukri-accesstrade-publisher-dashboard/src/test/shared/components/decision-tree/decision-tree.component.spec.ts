@@ -1,8 +1,10 @@
-import { DecisionTreeService } from '../../../../app/shared/services/common/decision-tree.service';
-import { DecisionTreeComponent } from '../../../../app/shared/components/decision-tree/decision-tree.component';
-import { async, inject, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { Observable } from "rxjs/Observable";
-import { resolve } from 'url';
+import {
+    DecisionTreeService
+} from '../../../../app/shared/services/common/decision-tree.service';
+import {
+    DecisionTreeComponent
+} from '../../../../app/shared/components/decision-tree/decision-tree.component';
+import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
 
 class MockDecisionTreeService {
 

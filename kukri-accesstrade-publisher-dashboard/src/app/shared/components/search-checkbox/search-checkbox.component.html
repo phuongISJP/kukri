@@ -21,7 +21,7 @@
                    [(ngModel)]="keyword"
                    placeholder="{{ 'Search' | translate }}"
                    class="advanced-search-input"
-                   (keyup)="search($event)">
+                   (keyup)="search()">
           </mat-form-field>
         </div>
         <ng-container *ngIf="isShowSelectedItemGroup && selectedItemGroup?.length > 0">

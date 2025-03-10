@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
+import { from, Observable, of } from 'rxjs';
 import {
     CampaignSearchCondition,
     CampaignsListingComponent,
@@ -22,6 +22,9 @@ import {
 import { ChangeDetectorRef } from '@angular/core';
 
 class MockPublisherAccountService {
+    getCurrency(): Observable<any> {
+        return of (null)
+    }
 }
 
 class MockLocalStorageService {
@@ -56,7 +59,7 @@ class MockStore {
     }
 
     select( selector: any ): Observable<any> {
-        return Observable.of( {} );
+        return of( {} );
     }
 }
 
@@ -91,7 +94,7 @@ describe( 'CampaignsListingComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: Store, useValue: mockStore },
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Store, useValue: mockStore },
@@ -103,30 +106,27 @@ describe( 'CampaignsListingComponent', () => {
     beforeEach( inject( [SiteService,
             CampaignTabService,
             LocalStorageService,
-            PublisherAccountService,
+            Store,
             Router,
             ActivatedRoute,
-            Store,
             ChangeDetectorRef
         ],
         (
             siteService: SiteService,
             campaignTabService: CampaignTabService,
             localStorageService: LocalStorageService,
-            publisherAccountService: PublisherAccountService,
+            store: Store<AppState>,
             router: Router,
             activatedRoute: ActivatedRoute,
-            store: Store<AppState>,
             cdr: ChangeDetectorRef
             ) => {
             underTest = new CampaignsListingComponent(
                 siteService,
                 campaignTabService,
                 localStorageService,
-                publisherAccountService,
+                store,
                 router,
                 activatedRoute,
-                store,
                 cdr
                 );
         } ) );
@@ -155,7 +155,7 @@ describe( 'CampaignsListingComponent', () => {
     it('Method handleCountAfterCalledSuccess SHOULD update campaignCount and create campaign tab items WHEN campaign summaries are received', () => {
         const router = TestBed.get(Router);
         router.url = '/dashboard/sites/campaigns/listing/recommended';
-        underTest.routeQueryParams$ = Observable.from([{
+        underTest.routeQueryParams$ = from([{
             keyword: searchedKeyword,
             categories: searchedCategories,
             campaignTypes: searchedCampaignTypes,
@@ -179,7 +179,7 @@ describe( 'CampaignsListingComponent', () => {
     it('Method handleCountAfterCalledSuccess SHOULD not navigate to first tab WHEN selectedTabCount is not zero', () => {
         const router = TestBed.get(Router);
         router.url = '/dashboard/sites/campaigns/listing/applied';
-        underTest.routeQueryParams$ = Observable.from([{
+        underTest.routeQueryParams$ = from([{
             keyword: searchedKeyword,
             categories: searchedCategories,
             campaignTypes: searchedCampaignTypes,
@@ -202,7 +202,7 @@ describe( 'CampaignsListingComponent', () => {
     it('Method handleCountAfterCalledSuccess SHOULD navigate to first tab WHEN selectedTabCount is zero', () => {
         const router = TestBed.get(Router);
         router.url = '/dashboard/sites/campaigns/listing/available';
-        underTest.routeQueryParams$ = Observable.from([{
+        underTest.routeQueryParams$ = from([{
             keyword: searchedKeyword,
             categories: searchedCategories,
             campaignTypes: searchedCampaignTypes,
@@ -224,7 +224,7 @@ describe( 'CampaignsListingComponent', () => {
 
     it( 'Method handleQueryParams SHOULD set searchedKeyword WHEN queryParams contains keyword', () => {
         // given
-        underTest.routeQueryParams$ = Observable.from( [{
+        underTest.routeQueryParams$ = from( [{
             keyword: searchedKeyword,
             categories: searchedCategories,
             campaignTypes: searchedCampaignTypes,
@@ -252,7 +252,7 @@ describe( 'CampaignsListingComponent', () => {
 
     it( 'Method handleQueryParams SHOULD set searchedCampaignCategories WHEN queryParams contains categories', () => {
         // given
-        underTest.routeQueryParams$ = Observable.from( [{
+        underTest.routeQueryParams$ = from( [{
             keyword: searchedKeyword,
             categories: searchedCategories,
             campaignTypes: searchedCampaignTypes,
@@ -273,7 +273,7 @@ describe( 'CampaignsListingComponent', () => {
 
     it( 'Method handleQueryParams SHOULD set searchedCampaignTypes WHEN queryParams contains campaignTypes', () => {
         // given
-        underTest.routeQueryParams$ = Observable.from( [{
+        underTest.routeQueryParams$ = from( [{
             keyword: searchedKeyword,
             categories: searchedCategories,
             campaignTypes: searchedCampaignTypes,
@@ -294,7 +294,7 @@ describe( 'CampaignsListingComponent', () => {
 
     it( 'Method handleQueryParams SHOULD set searchedCountries WHEN queryParams contains customerCountries', () => {
         // given
-        underTest.routeQueryParams$ = Observable.from( [{
+        underTest.routeQueryParams$ = from( [{
             keyword: searchedKeyword,
             categories: searchedCategories,
             campaignTypes: searchedCampaignTypes,
@@ -315,7 +315,7 @@ describe( 'CampaignsListingComponent', () => {
 
     it( 'Method handleQueryParams SHOULD set searchedCampaignApplications WHEN queryParams contains campaignApplications', () => {
         // given
-        underTest.routeQueryParams$ = Observable.from( [{
+        underTest.routeQueryParams$ = from( [{
             keyword: searchedKeyword,
             categories: searchedCategories,
             campaignTypes: searchedCampaignTypes,
@@ -343,7 +343,7 @@ describe( 'CampaignsListingComponent', () => {
                 campaignApplications: searchedCampaignApplications,
                 customerCountries: searchedCustomerCountries
         };
-        underTest.routeQueryParams$ = Observable.from( [params] );
+        underTest.routeQueryParams$ = from( [params] );
         spyOn( underTest.routeQueryParams$, 'subscribe' ).and.callFake( callback => callback( params ) );
         spyOn( underTest, 'updateAllSelector' ).and.stub();
 
@@ -358,7 +358,7 @@ describe( 'CampaignsListingComponent', () => {
 
     it('Method countCampaignSummary SHOULD dispatch countCampaignSummaries action with correct conditions', () => {
         // given
-        underTest.routeQueryParams$ = Observable.from([{
+        underTest.routeQueryParams$ = from([{
             keyword: searchedKeyword,
             categories: searchedCategories,
             campaignTypes: searchedCampaignTypes,

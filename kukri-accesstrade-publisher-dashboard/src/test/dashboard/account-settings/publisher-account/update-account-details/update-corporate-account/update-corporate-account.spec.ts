@@ -13,12 +13,12 @@ import {
 import { Observable, of, throwError } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { NgForm } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { AppState } from '../../../../../../app/store/app.state';
 import {
     UpdateCorporateAccountComponent
-} from '../../../../../../app/dashboard/account-settings/publisher-account/update-account-details/update-corporate-account/update-corporate-account.component';
+} from '../../../../../../app/dashboard/account-settings';
 import { loadAccountDetails } from '../../../../../../app/store/actions/account.actions';
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 class MockRouter {
     navigate() {
@@ -50,7 +50,7 @@ class MockStore {
     }
 
     select() {
-        return Observable.of( null );
+        return of( null );
     }
 }
 
@@ -159,7 +159,7 @@ describe( 'UpdateCorporateAccountComponent Test', () => {
     it( 'Method corporateSubmit SHOULD set isFailed to true and isLoading to false on error', () => {
         // given
         createAccountFormData( mockData );
-        spyOn( mockPublisherAccountService, 'updateCorporate' ).and.returnValue( throwError( 'error' ) );
+        spyOn( mockPublisherAccountService, 'updateCorporate' ).and.returnValue( throwError( () =>  'error' ) );
 
         // when
         underTest.corporateSubmit();

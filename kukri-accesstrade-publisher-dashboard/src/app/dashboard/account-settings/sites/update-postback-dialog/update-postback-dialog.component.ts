@@ -16,21 +16,21 @@ import {
 } from '../../../../shared';
 import { TranslateService } from '@ngx-translate/core';
 import {
-    FormArray,
-    FormBuilder,
-    FormControl,
-    FormGroup,
+    UntypedFormArray,
+    UntypedFormBuilder,
+    UntypedFormControl,
+    UntypedFormGroup,
     Validators
 } from '@angular/forms';
 import {
     removeError,
     setControlError
 } from '../../../../shared/assets/scripts/customized/custom-validate';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
-import { MatDialogRef } from '@angular/material';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import REQUIRED_ERROR_MESSAGE = ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE;
 import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
 import PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = ADDITIONAL_SUB_ID.PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE;
+import { mergeMap } from "rxjs/operators";
 
 @Component( {
     templateUrl: 'update-postback-dialog.component.html',
@@ -44,44 +44,44 @@ export class UpdatePostbackDialogComponent implements OnInit {
         private siteService: SiteService,
         private translateService: TranslateService,
         private localizationService: LocalizationService,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private dialog: MatDialog,
     ) {}
 
     get basePostbackUrlControl() {
-        return this.editPostbackForm.get( 'basePostbackUrl' ) as FormControl;
+        return this.editPostbackForm.get( 'basePostbackUrl' ) as UntypedFormControl;
     }
 
     get customSubIdInputControl() {
-        return this.editPostbackForm.get( 'customSubIdInput' ) as FormGroup;
+        return this.editPostbackForm.get( 'customSubIdInput' ) as UntypedFormGroup;
     }
 
     get conversionDataInputControl() {
-        return this.editPostbackForm.get( 'conversionDataInput' ) as FormArray;
+        return this.editPostbackForm.get( 'conversionDataInput' ) as UntypedFormArray;
     }
 
     get utmSubIdInputControl() {
-        return this.editPostbackForm.get( 'utmSubIdInput' ) as FormArray;
+        return this.editPostbackForm.get( 'utmSubIdInput' ) as UntypedFormArray;
     }
 
     get targetSubIdInputControl() {
-        return this.editPostbackForm.get( 'targetSubIdInput' ) as FormArray;
+        return this.editPostbackForm.get( 'targetSubIdInput' ) as UntypedFormArray;
     }
 
     get optSubIdInputControl() {
-        return this.editPostbackForm.get( 'optSubIdInput' ) as FormArray;
+        return this.editPostbackForm.get( 'optSubIdInput' ) as UntypedFormArray;
     }
 
     get postbackParametersControl() {
-        return this.editPostbackForm.get( 'postbackParameters' ) as FormArray;
+        return this.editPostbackForm.get( 'postbackParameters' ) as UntypedFormArray;
     }
 
     get postbackEnabledControl() {
-        return this.editPostbackForm.get( 'postbackEnabled' ) as FormControl;
+        return this.editPostbackForm.get( 'postbackEnabled' ) as UntypedFormControl;
     }
 
     get postbackWhenConversionApprovedControl() {
-        return this.editPostbackForm.get( 'postbackWhenConversionApproved' ) as FormControl;
+        return this.editPostbackForm.get( 'postbackWhenConversionApproved' ) as UntypedFormControl;
     }
 
     siteId: number;
@@ -106,7 +106,7 @@ export class UpdatePostbackDialogComponent implements OnInit {
 
     isLoading = false;
     isFailed = false;
-    editPostbackForm: FormGroup;
+    editPostbackForm: UntypedFormGroup;
     isHiddenForMobile = true;
     protected readonly postbackParameterTypeName = postbackParameterTypeName;
     protected readonly REQUIRED_ERROR_MESSAGE = REQUIRED_ERROR_MESSAGE;
@@ -158,63 +158,64 @@ export class UpdatePostbackDialogComponent implements OnInit {
 
     initForm() {
         this.editPostbackForm = this.formBuilder.group( {
-            basePostbackUrl: new FormControl( this.postback.basePostbackUrl, Validators.required ),
+            basePostbackUrl: new UntypedFormControl( this.postback.basePostbackUrl, Validators.required ),
             conversionDataInput: this.formBuilder.array( [] ),
             utmSubIdInput: this.formBuilder.array( [] ),
             targetSubIdInput: this.formBuilder.array( [] ),
             optSubIdInput: this.formBuilder.array( [] ),
             customSubIdInput: this.formBuilder.group( {
-                value: new FormControl(),
-                name: new FormControl(),
+                value: new UntypedFormControl(),
+                name: new UntypedFormControl(),
             } ),
             postbackParameters: this.formBuilder.array( [] ),
-            postbackWhenConversionApproved: new FormControl( false ),
-            postbackEnabled: new FormControl( false ),
+            postbackWhenConversionApproved: new UntypedFormControl( false ),
+            postbackEnabled: new UntypedFormControl( false ),
         } );
     }
 
-    handlePostback(  ) {
+    handlePostback() {
         this.siteId = this.data.siteId;
         this.customSubIdMessage = customSubIdMessage;
 
         this.siteService.listPostbackConversionDataTypes()
-            .flatMap( ( postbackConversionDataTypes: Item[] ) => {
-                for ( const conversionDataType of postbackConversionDataTypes ) {
-                    const conversionDataTypeForSelector =
-                        new PostbackParameter(
-                            postbackParameterTypeName.conversionData,
-                            conversionDataType.value.toString(),
-                            conversionDataType.value.toString() );
-                    this.conversionDataTypesForSelector.push( conversionDataTypeForSelector );
-                }
-                this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
+            .pipe(
+                mergeMap( ( postbackConversionDataTypes: Item[] ) => {
+                    for ( const conversionDataType of postbackConversionDataTypes ) {
+                        const conversionDataTypeForSelector =
+                            new PostbackParameter(
+                                postbackParameterTypeName.conversionData,
+                                conversionDataType.value.toString(),
+                                conversionDataType.value.toString() );
+                        this.conversionDataTypesForSelector.push( conversionDataTypeForSelector );
+                    }
+                    this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
 
-                for ( const parameterType of postbackParameterTypes ) {
-                    const parameterTypeForSelector = new ItemGroup( parameterType.name, parameterType.value );
-                    this.parameterTypesForSelector.push( parameterTypeForSelector );
-                }
-                this.selectedParameterType = this.parameterTypesForSelector[0];
-                this.isParameterTypeFixedSelected = true;
+                    for ( const parameterType of postbackParameterTypes ) {
+                        const parameterTypeForSelector = new ItemGroup( parameterType.name, parameterType.value );
+                        this.parameterTypesForSelector.push( parameterTypeForSelector );
+                    }
+                    this.selectedParameterType = this.parameterTypesForSelector[0];
+                    this.isParameterTypeFixedSelected = true;
 
-                return this.siteService.listPostbackSubIds();
-            } )
-            .flatMap( ( postbackSubId: PostbackSubId ) => {
-                for ( const subId of postbackSubId.utmSubIds ) {
-                    this.utmSubIds.push( new PostbackParameter( postbackParameterTypeName.utm, subId, subId ) );
-                }
+                    return this.siteService.listPostbackSubIds();
+                } ),
+                mergeMap( ( postbackSubId: PostbackSubId ) => {
+                    for ( const subId of postbackSubId.utmSubIds ) {
+                        this.utmSubIds.push( new PostbackParameter( postbackParameterTypeName.utm, subId, subId ) );
+                    }
 
-                for ( const subId of postbackSubId.targetSubIds ) {
-                    this.targetSubIds.push( new PostbackParameter( postbackParameterTypeName.target, subId, subId ) );
-                }
+                    for ( const subId of postbackSubId.targetSubIds ) {
+                        this.targetSubIds.push( new PostbackParameter( postbackParameterTypeName.target, subId, subId ) );
+                    }
 
-                for ( const subId of postbackSubId.optSubIds ) {
-                    this.optSubIds.push( new PostbackParameter( postbackParameterTypeName.opt, subId, subId ) );
-                }
-                this.sortPostbackParameterSelector();
+                    for ( const subId of postbackSubId.optSubIds ) {
+                        this.optSubIds.push( new PostbackParameter( postbackParameterTypeName.opt, subId, subId ) );
+                    }
+                    this.sortPostbackParameterSelector();
 
-                return this.siteService.getPostback( this.siteId );
-            } )
-            .subscribe( ( postback: Postback ) => {
+                    return this.siteService.getPostback( this.siteId );
+                } ) )
+            .subscribe( { next: ( postback: Postback ) => {
                     this.postback = postback;
                     this.postbackUrl = this.siteService.generatePostbackUrl(
                         this.postback.postbackParameters,
@@ -224,10 +225,10 @@ export class UpdatePostbackDialogComponent implements OnInit {
                     this.basePostbackUrlControl.setValue( this.postback.basePostbackUrl );
                     this.updatePostbackParameter();
                 },
-                error => {
+                error: () => {
                     this.isFailed = true;
                     this.isLoading = false;
-                } );
+                } } );
     }
 
     update() {
@@ -285,17 +286,17 @@ export class UpdatePostbackDialogComponent implements OnInit {
 
         this.postbackParameters.forEach( ( parameter ) => {
             this.postbackParametersControl.push( formBuilder.group( {
-                type: new FormControl( parameter.type ),
-                name: new FormControl( parameter.name, Validators.required ),
-                value: new FormControl( parameter.value, Validators.required )
+                type: new UntypedFormControl( parameter.type ),
+                name: new UntypedFormControl( parameter.name, Validators.required ),
+                value: new UntypedFormControl( parameter.value, Validators.required )
             } ) );
         } );
         this.tempParameters = this.postbackParametersControl.value;
         const addParameterToInputControl = ( parameter, inputControlArray ) => {
             inputControlArray.push( formBuilder.group( {
-                type: new FormControl( parameter.type ),
-                name: new FormControl( '' ),
-                value: new FormControl( parameter.name ),
+                type: new UntypedFormControl( parameter.type ),
+                name: new UntypedFormControl( '' ),
+                value: new UntypedFormControl( parameter.name ),
             } ) );
         };
 
@@ -310,8 +311,8 @@ export class UpdatePostbackDialogComponent implements OnInit {
 
         this.conversionDataTypesForSelector.forEach( ( parameter ) => {
             this.conversionDataInputControl.push( formBuilder.group( {
-                name: new FormControl( '' ),
-                value: new FormControl( parameter.name ),
+                name: new UntypedFormControl( '' ),
+                value: new UntypedFormControl( parameter.name ),
                 type: postbackParameterTypeName.conversionData
             } ) );
         } );
@@ -357,7 +358,7 @@ export class UpdatePostbackDialogComponent implements OnInit {
         this.customSubIdInputControl.reset();
     }
 
-    addSubId(index: number, inputControl: FormArray, ): void {
+    addSubId(index: number, inputControl: UntypedFormArray, ): void {
         const subId = inputControl.at(index).value;
         this.addSubIdToControls(subId, subId.type);
         inputControl.at(index).patchValue({ name: '' });
@@ -366,9 +367,9 @@ export class UpdatePostbackDialogComponent implements OnInit {
 
     addSubIdToControls(subId: any, type: string): void {
         const newSubIdGroup = this.formBuilder.group({
-            type: new FormControl(type),
-            name: new FormControl(subId.name, Validators.required),
-            value: new FormControl(subId.value, Validators.required),
+            type: new UntypedFormControl(type),
+            name: new UntypedFormControl(subId.name, Validators.required),
+            value: new UntypedFormControl(subId.value, Validators.required),
         });
 
         this.postbackParametersControl.push(newSubIdGroup);
@@ -390,7 +391,7 @@ export class UpdatePostbackDialogComponent implements OnInit {
         }, 0);
     }
 
-    removeSubId( index: number, controlArray: FormArray ) {
+    removeSubId( index: number, controlArray: UntypedFormArray ) {
         controlArray.removeAt( index );
         this.tempParameters.splice( index, 1 );
         setTimeout( () => {

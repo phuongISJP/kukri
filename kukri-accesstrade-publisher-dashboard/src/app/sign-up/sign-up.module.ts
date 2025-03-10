@@ -4,7 +4,7 @@ import { CustomFormsModule } from 'ng2-validation'
 
 import { BaseModule } from '../shared/modules';
 import { SignUpComponent } from './sign-up.component';
-import { CountryService, CryptoService } from '../shared/services';
+import { CountryService, CryptoService } from '../shared';
 import { LanguageSwitchModule } from "../shared/modules/";
 
 @NgModule({

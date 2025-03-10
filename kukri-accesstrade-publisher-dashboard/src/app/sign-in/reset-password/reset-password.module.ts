@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ResetPasswordComponent } from './reset-password.component';
-import { AuthService } from '../../shared/services';
+import { AuthService } from '../../shared';
 import { BaseModule } from '../../shared/modules';
 
 @NgModule({

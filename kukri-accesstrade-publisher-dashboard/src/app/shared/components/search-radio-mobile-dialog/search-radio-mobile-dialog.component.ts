@@ -1,8 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
-
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ItemGroup } from '../../models';
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 export interface SearchRadioMobileDialogData {
   selectorName: string;
@@ -20,20 +19,20 @@ export interface SearchRadioMobileDialogData {
 export class SearchRadioMobileDialogComponent implements OnInit {
   itemGroups: ItemGroup[] = [];
 
-  searchRadioForm: FormGroup;
+  searchRadioForm: UntypedFormGroup;
 
-  get keywordFormControl(): FormControl {
-    return this.searchRadioForm && this.searchRadioForm.controls['keyword'] as FormControl;
+  get keywordFormControl(): UntypedFormControl {
+    return this.searchRadioForm && this.searchRadioForm.controls['keyword'] as UntypedFormControl;
   }
 
-  get itemGroupFormControl(): FormControl {
-    return this.searchRadioForm && this.searchRadioForm.controls['itemGroup'] as FormControl;
+  get itemGroupFormControl(): UntypedFormControl {
+    return this.searchRadioForm && this.searchRadioForm.controls['itemGroup'] as UntypedFormControl;
   }
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: SearchRadioMobileDialogData,
     public dialogRef: MatDialogRef<SearchRadioMobileDialogComponent>,
-    private readonly formBuilder: FormBuilder,
+    private readonly formBuilder: UntypedFormBuilder,
   ) {
     this.itemGroups = !!this.data.itemGroups
       ? this.data.itemGroups.map(itemGroup => new ItemGroup(itemGroup.name, itemGroup.value))

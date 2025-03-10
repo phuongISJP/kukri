@@ -1,8 +1,8 @@
-<alert [alertClassName]="'alert-danger pre-wrapped word-break-all'" [alertSwitch]="alertFailSwitch"
-       messages="{{'Failed to load products feed.' | translate}} {{'Please try again.' | translate}}"></alert>
+<app-alert [alertClassName]="'alert-danger pre-wrapped word-break-all'" [alertSwitch]="alertFailSwitch"
+       messages="{{'Failed to load products feed.' | translate}} {{'Please try again.' | translate}}"></app-alert>
 <div class="product-feed">
-    <alert [alertClassName]="'pre-wrapped word-break-all copy-message'" [alertSwitch]="alertCopiedSwitch"
-           messages="{{'show_product_feed_alert_success' | translate:{show_product_feed_url : productFeedUrl} }}"></alert>
+    <app-alert [alertClassName]="'pre-wrapped word-break-all copy-message'" [alertSwitch]="alertCopiedSwitch"
+           messages="{{'show_product_feed_alert_success' | translate:{show_product_feed_url : productFeedUrl} }}"></app-alert>
         <div *ngFor="let item of productFeeds, index as index" [class.no-border-bottom]="index === productFeeds.length-1" class="product-feed-item cursor-pointer" (click)="openDetail(item)">
             <div class="product-feed-title">{{item.name}}</div>
             <div class="product-feed-description">{{item.description}}</div>

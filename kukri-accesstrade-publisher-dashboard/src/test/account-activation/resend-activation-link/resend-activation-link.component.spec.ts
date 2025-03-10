@@ -8,12 +8,7 @@ import {
     PublisherAccountService,
     ResendActivationLinkComponent
 } from '../../../app';
-import {Observable} from 'rxjs';
-import {Response, ResponseOptions,} from '@angular/http'
-
-class MockTranslateService {
-    onLangChange: Observable<any> = null;
-}
+import { Observable, of, throwError } from 'rxjs';
 
 class MockAuthService {
     resendActivationLinkBy( emailCountryCode: EmailCountryCode ): Observable<any> { return null };
@@ -63,7 +58,7 @@ describe( 'ResendActivationLinkComponent Test', () => {
         // given
         const email = 'email';
         spyOn( mockAuthService, 'isSignedIn' ).and.returnValue( true );
-        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
+        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( of( email ) );
         spyOn( underTest, 'setCurrentCountry' ).and.stub();
 
         // when
@@ -83,7 +78,7 @@ describe( 'ResendActivationLinkComponent Test', () => {
         underTest.selectedCountry = new Item()
         underTest.selectedCountry.value = countryCode;
         spyOn( mockAuthService, 'isSignedIn' ).and.returnValue( true );
-        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.throwError( '' ) );
+        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( throwError( () => '' ) );
         spyOn( underTest, 'setCurrentCountry' ).and.stub();
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(countryCode);
 
@@ -124,12 +119,11 @@ describe( 'ResendActivationLinkComponent Test', () => {
         const email = 'email';
         const countryCode = "ID";
         underTest.email = email;
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 200;
+        const responseMock = { status: 200 }
         underTest.selectedCountry = new Item();
         underTest.selectedCountry.value = countryCode;
         const emailCountryCode = new EmailCountryCode( email, underTest.selectedCountry.value.toString() );
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).and.returnValue( Observable.of( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).and.returnValue( of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -150,9 +144,8 @@ describe( 'ResendActivationLinkComponent Test', () => {
         underTest.selectedCountry = new Item();
         underTest.selectedCountry.value = countryCode;
         const emailCountryCode = new EmailCountryCode( email, underTest.selectedCountry.value.toString() );
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).and.returnValue( Observable.throw( responseMock ) );
+        const responseMock = { status: 404 }
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).and.returnValue( throwError( () => responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -172,10 +165,9 @@ describe( 'ResendActivationLinkComponent Test', () => {
         underTest.selectedCountry = new Item();
         underTest.selectedCountry.value = countryCode;
         underTest.email = email;
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 500;
+        const responseMock = { status: 500 }
         const emailCountryCode = new EmailCountryCode( email, underTest.selectedCountry.value.toString() );
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).and.returnValue( throwError( () => responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();

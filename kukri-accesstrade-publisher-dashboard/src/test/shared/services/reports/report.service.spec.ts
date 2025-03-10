@@ -2,7 +2,11 @@ import {
     ConversionReportAsyncExport
 } from './../../../../app/shared/models/reports/conversion-report/conversion-report-async-export.model';
 import { inject, TestBed } from '@angular/core/testing';
-import { conversionStatus, periodBase, refereeType } from '../../../../app/shared/constants';
+import {
+    conversionStatus,
+    periodBase,
+    refereeType
+} from '../../../../app/shared/constants';
 import {
     CampaignSummary,
     ConversionProduct,
@@ -14,7 +18,12 @@ import {
     RefereeReportConditions,
     RefereeReportDetails
 } from '../../../../app/shared/models';
-import { ApiService, LocalizationService, MomentService, ReportService } from '../../../../app/shared/services';
+import {
+    ApiService,
+    LocalizationService,
+    MomentService,
+    ReportService
+} from '../../../../app/shared/services';
 
 import { Observable, of } from 'rxjs';
 import * as moment from 'moment';
@@ -419,7 +428,7 @@ describe( 'ReportService Test', () => {
         conversionAsyncExport.conversionStatuses.push( conversionStatus.approved );
 
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
-        spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( Observable.of() );
+        spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
         // when
         underTest.exportConversionReportData( siteId, conditions, campaignIds,zoneId, locale, excelFileName );

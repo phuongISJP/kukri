@@ -9,7 +9,7 @@ import {
   Output,
 } from '@angular/core';
 
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 
 import { Item, ItemGroup } from '../../models';
 import { DeviceService } from '../../services';

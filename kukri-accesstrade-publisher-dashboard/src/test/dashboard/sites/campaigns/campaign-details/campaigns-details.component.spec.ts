@@ -1,12 +1,14 @@
-import {inject, TestBed} from '@angular/core/testing';
-import {ActivatedRoute, Router} from '@angular/router';
+import { inject, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     CampaignsDetailsComponent
 } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaigns-details.component';
 import {
     Campaign,
-   FindCampaignListRequest, ItemGroup,
-   ProductFeed, QuickLink,
+    FindCampaignListRequest,
+    ItemGroup,
+    ProductFeed,
+    QuickLink,
     ShowCreative,
     SubId,
     SubIdGroup
@@ -15,7 +17,9 @@ import {
     AlertsService,
     CampaignService,
     CountryService,
-    CreativeService, DeviceService, LocalizationService,
+    CreativeService,
+    DeviceService,
+    LocalizationService,
     LocalStorageService,
     PagesService,
     PublisherAccountService,
@@ -23,9 +27,10 @@ import {
     SiteService
 } from 'src/app/shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { ElementRef } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { Clipboard } from "@angular/cdk/clipboard";
 
 class MockCampaignService {
     getCampaignDetails() {
@@ -142,6 +147,10 @@ class MockMatDialog {
 }
 
 
+class MockClipboard {
+    copy(content: string) {}
+}
+
 describe('CampaignsDetailsComponent Test', () => {
     let underTest: CampaignsDetailsComponent;
     const mockActivatedRoute = new MockActivatedRoute();
@@ -160,6 +169,7 @@ describe('CampaignsDetailsComponent Test', () => {
     const mockAlertService = new MockAlertService();
     const mockLocalizationService = new MockLocalizationService();
     const mockMatDialog = new MockMatDialog();
+    const mockClipboard = new MockClipboard();
 
     const currentSiteId: number = 10;
     const subIds: SubId[] = [
@@ -205,6 +215,7 @@ describe('CampaignsDetailsComponent Test', () => {
                 { provide: AlertsService, useValue: mockAlertService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: MatDialog, useValue: mockMatDialog },
+                { provide: Clipboard, useValue: mockClipboard }
             ]
         });
     });
@@ -223,7 +234,8 @@ describe('CampaignsDetailsComponent Test', () => {
             DeviceService,
             AlertsService,
             LocalizationService,
-            MatDialog],
+            MatDialog,
+            Clipboard],
         ( activatedRoute: ActivatedRoute,
           campaignService: CampaignService,
           siteService: SiteService,
@@ -239,6 +251,7 @@ describe('CampaignsDetailsComponent Test', () => {
           alertService: AlertsService,
           localizationService: LocalizationService,
           dialog: MatDialog,
+          clipboard: Clipboard
         ) => {
             underTest = new CampaignsDetailsComponent(
                 activatedRoute,
@@ -255,7 +268,9 @@ describe('CampaignsDetailsComponent Test', () => {
                 deviceService,
                 alertService,
                 localizationService,
-                dialog);
+                dialog,
+                clipboard
+                );
             mockPagesService.pageTitle.next( 'Campaigns' );
             underTest.subIds = subIds;
             underTest.siteId = currentSiteId;
@@ -263,17 +278,17 @@ describe('CampaignsDetailsComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD set correct data and call correct methods WHEN finding campaign is error', () => {
         // given
-        mockActivatedRoute.params = Observable.of({'id': campaignId,});
+        mockActivatedRoute.params = of({'id': campaignId,});
         underTest.siteId = currentSiteId;
 
         spyOn( underTest, 'setQueryParameters' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( throwError( () =>  error ) );
         spyOn( underTest, 'findSimilarCategoryCampaigns' ).and.stub();
         spyOn( underTest, 'findReferralLinks' ).and.stub();
         spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.stub();
         spyOn( mockCreativeService, 'getQuickLink' ).and.stub();
-        spyOn( mockSiteService, 'listSubIds' ).and.returnValue( Observable.of( subIdGroups ) );
+        spyOn( mockSiteService, 'listSubIds' ).and.returnValue( of( subIdGroups ) );
 
         // when
         underTest.ngOnInit();
@@ -297,20 +312,20 @@ describe('CampaignsDetailsComponent Test', () => {
         // given
         campaign.categories = campaignCategories;
         campaign.isReferralCampaign = true;
-        mockActivatedRoute.params = Observable.of({
+        mockActivatedRoute.params = of({
             'id': campaignId,
             'originListTab': originListTab,
             'tabIndex': selectedTabIndex
         });
         spyOn(underTest, 'setQueryParameters').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(of(campaign));
         spyOn(underTest, 'findSimilarCategoryCampaigns').and.stub();
         spyOn(underTest, 'findReferralLinks').and.stub();
 
         spyOn(mockCreativeService, 'listCreativeAvailabilities').and.stub();
         spyOn(mockCreativeService, 'getQuickLink').and.stub();
-        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -337,19 +352,19 @@ describe('CampaignsDetailsComponent Test', () => {
         campaign.categories = campaignCategories;
         campaign.isReferralCampaign = false;
         campaign.affiliationStatus = 'APPLYING';
-        mockActivatedRoute.params = Observable.of({
+        mockActivatedRoute.params = of({
             'id': campaignId,
             'originListTab': originListTab,
             'tabIndex': selectedTabIndex
         });
         spyOn(underTest, 'setQueryParameters').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(of(campaign));
         spyOn(underTest, 'findSimilarCategoryCampaigns').and.stub();
         spyOn(underTest, 'findReferralLinks').and.stub();
         spyOn(mockCreativeService, 'listCreativeAvailabilities').and.stub();
         spyOn(mockCreativeService, 'getQuickLink').and.stub();
-        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -376,7 +391,7 @@ describe('CampaignsDetailsComponent Test', () => {
         campaign.categories = campaignCategories;
         campaign.isReferralCampaign = false;
         campaign.affiliationStatus = 'APPROVED';
-        mockActivatedRoute.params = Observable.of({
+        mockActivatedRoute.params = of({
             'id': campaignId,
             'originListTab': originListTab,
             'tabIndex': selectedTabIndex
@@ -386,12 +401,12 @@ describe('CampaignsDetailsComponent Test', () => {
 
         spyOn(underTest, 'setQueryParameters').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(of(campaign));
         spyOn(underTest, 'findSimilarCategoryCampaigns').and.stub();
         spyOn(underTest, 'findReferralLinks').and.stub();
-        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(Observable.of(creativeAvailabilityFlags));
+        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(of(creativeAvailabilityFlags));
         spyOn(mockCreativeService, 'getQuickLink').and.stub();
-        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -419,7 +434,7 @@ describe('CampaignsDetailsComponent Test', () => {
         campaign.categories = campaignCategories;
         campaign.isReferralCampaign = false;
         campaign.affiliationStatus = 'APPROVED';
-        mockActivatedRoute.params = Observable.of({
+        mockActivatedRoute.params = of({
             'id': campaignId,
             'originListTab': originListTab,
             'tabIndex': selectedTabIndex
@@ -429,12 +444,12 @@ describe('CampaignsDetailsComponent Test', () => {
 
         spyOn(underTest, 'setQueryParameters').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(of(campaign));
         spyOn(underTest, 'findSimilarCategoryCampaigns').and.stub();
         spyOn(underTest, 'findReferralLinks').and.stub();
-        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(Observable.of(creativeAvailabilityFlags));
-        spyOn(mockCreativeService, 'getQuickLink').and.returnValue(Observable.throw(error));
-        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
+        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(of(creativeAvailabilityFlags));
+        spyOn(mockCreativeService, 'getQuickLink').and.returnValue(throwError(error));
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -462,7 +477,7 @@ describe('CampaignsDetailsComponent Test', () => {
         campaign.categories = campaignCategories;
         campaign.isReferralCampaign = false;
         campaign.affiliationStatus = 'APPROVED';
-        mockActivatedRoute.params = Observable.of({
+        mockActivatedRoute.params = of({
             'id': campaignId,
             'originListTab': originListTab,
             'tabIndex': selectedTabIndex
@@ -475,12 +490,12 @@ describe('CampaignsDetailsComponent Test', () => {
 
         spyOn(underTest, 'setQueryParameters').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(of(campaign));
         spyOn(underTest, 'findSimilarCategoryCampaigns').and.stub();
         spyOn(underTest, 'findReferralLinks').and.stub();
-        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(Observable.of(creativeAvailabilityFlags));
-        spyOn(mockCreativeService, 'getQuickLink').and.returnValue(Observable.of(quickLink));
-        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
+        spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(of(creativeAvailabilityFlags));
+        spyOn(mockCreativeService, 'getQuickLink').and.returnValue(of(quickLink));
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -548,9 +563,9 @@ describe('CampaignsDetailsComponent Test', () => {
     it('Method findReferralLinks SHOULD set correct data WHEN finding enabled influencer referral is error', () => {
         // given
         underTest.isLoading = true;
-        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(Observable.of(countryCode));
-        spyOn(mockPublisherAccountService, 'getHashedPublisherId').and.returnValue(Observable.of(hashedPublisherId));
-        spyOn(mockCampaignService, 'isEnabledInfluencerReferral').and.returnValue(Observable.throw(error));
+        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(of(countryCode));
+        spyOn(mockPublisherAccountService, 'getHashedPublisherId').and.returnValue(of(hashedPublisherId));
+        spyOn(mockCampaignService, 'isEnabledInfluencerReferral').and.returnValue(throwError(error));
         spyOn(underTest, 'generatePublisherInvitationLinkUrl').and.stub();
         spyOn(underTest, 'generateInfluencerInvitationLinkUrl').and.stub();
 
@@ -568,9 +583,9 @@ describe('CampaignsDetailsComponent Test', () => {
     it('Method findReferralLinks SHOULD set correct data WHEN isEnabledInfluencerReferral is false', () => {
         // given
         underTest.isLoading = true;
-        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(Observable.of(countryCode));
-        spyOn(mockPublisherAccountService, 'getHashedPublisherId').and.returnValue(Observable.of(hashedPublisherId));
-        spyOn(mockCampaignService, 'isEnabledInfluencerReferral').and.returnValue(Observable.of(false));
+        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(of(countryCode));
+        spyOn(mockPublisherAccountService, 'getHashedPublisherId').and.returnValue(of(hashedPublisherId));
+        spyOn(mockCampaignService, 'isEnabledInfluencerReferral').and.returnValue(of(false));
         spyOn(underTest, 'generatePublisherInvitationLinkUrl').and.returnValue(publisherInvitationLinkUrl);
         spyOn(underTest, 'generateInfluencerInvitationLinkUrl').and.stub();
 
@@ -589,9 +604,9 @@ describe('CampaignsDetailsComponent Test', () => {
         // given
         underTest.isLoading = true;
         const influencerInvitationLinkUrl = "influencerInvitationLinkUrl";
-        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(Observable.of(countryCode));
-        spyOn(mockPublisherAccountService, 'getHashedPublisherId').and.returnValue(Observable.of(hashedPublisherId));
-        spyOn(mockCampaignService, 'isEnabledInfluencerReferral').and.returnValue(Observable.of(true));
+        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(of(countryCode));
+        spyOn(mockPublisherAccountService, 'getHashedPublisherId').and.returnValue(of(hashedPublisherId));
+        spyOn(mockCampaignService, 'isEnabledInfluencerReferral').and.returnValue(of(true));
         spyOn(underTest, 'generatePublisherInvitationLinkUrl').and.returnValue(publisherInvitationLinkUrl);
         spyOn(underTest, 'generateInfluencerInvitationLinkUrl').and.returnValue(influencerInvitationLinkUrl);
 
@@ -611,26 +626,14 @@ describe('CampaignsDetailsComponent Test', () => {
         spyOn(mockAlertService, 'showSuccess').and.stub();
         spyOn(mockLocalizationService, 'localize').and.returnValue('Affiliate link is copied');
         underTest.quickLinkUrl = 'quickLinkUrl';
+        const content = 'quickLinkUrl'
 
         // when
-        underTest.onCopyLink( true );
+        underTest.onCopyLink( content );
 
         // then
         expect(mockAlertService.showSuccess).toHaveBeenCalledWith('Affiliate link is copied', 'quickLinkUrl');
         expect(mockLocalizationService.localize).toHaveBeenCalledWith('Affiliate link is copied');
-    } );
-
-    it('Method onCopyLink SHOULD not call showSuccess WHEN given false', () => {
-        // given
-        spyOn(mockAlertService, 'showSuccess').and.stub();
-        spyOn(mockLocalizationService, 'localize').and.returnValue('Link copied.');
-
-        // when
-        underTest.onCopyLink( false );
-
-        // then
-        expect(mockAlertService.showSuccess).not.toHaveBeenCalled();
-        expect(mockLocalizationService.localize).not.toHaveBeenCalled();
     } );
 
     it('Method confirmApplication SHOULD add given campaign ID to applyingCampaignIds WHEN given campaign ID is not including applyingCampaignIds', () => {
@@ -713,7 +716,7 @@ describe('CampaignsDetailsComponent Test', () => {
     it('Method applyCampaigns SHOULD call correct methods WHEN updating affiliation status is error', () => {
         // given
         underTest.isVisibleConfirmPopup = true;
-        spyOn(mockCampaignService, 'applyCampaignsAndGetResponseStatus').and.returnValue(Observable.throw(error));
+        spyOn(mockCampaignService, 'applyCampaignsAndGetResponseStatus').and.returnValue(throwError(error));
         spyOn(underTest, 'ngOnInit').and.stub();
 
         // when
@@ -733,7 +736,7 @@ describe('CampaignsDetailsComponent Test', () => {
         underTest.applyingCampaignIds = applyingCampaignIds;
         underTest.isVisibleConfirmPopup = true;
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockCampaignService, 'applyCampaignsAndGetResponseStatus').and.returnValue(Observable.of(updatedCount));
+        spyOn(mockCampaignService, 'applyCampaignsAndGetResponseStatus').and.returnValue(of(updatedCount));
         spyOn(underTest, 'ngOnInit').and.stub();
 
         // when
@@ -774,7 +777,7 @@ describe('CampaignsDetailsComponent Test', () => {
 
     it('Method findSimilarCategoryCampaigns SHOULD set correct data WHEN given categories is not null and categories size is not zero and finding unaffiliated campaigns is error', () => {
         // given
-        spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.returnValue(Observable.throw(error));
+        spyOn(mockCampaignService, 'listUnaffiliatedCampaigns').and.returnValue(throwError(error));
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
         const conditions = new FindCampaignListRequest( currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
 
@@ -797,7 +800,7 @@ describe('CampaignsDetailsComponent Test', () => {
         const unAffiliatedCampaign2: Campaign = new Campaign( campaignId1, campaignName );
         const unAffiliatedCampaigns: Campaign[] = [unAffiliatedCampaign1, unAffiliatedCampaign2];
         underTest.campaign = campaign;
-        spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( unAffiliatedCampaigns ) );
+        spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( of( unAffiliatedCampaigns ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
         spyOn( underTest, 'createSimilarCategoryCampaignsBy' ).and.stub();
         const conditions = new FindCampaignListRequest(
@@ -973,7 +976,7 @@ describe('CampaignsDetailsComponent Test', () => {
         // given
         underTest.isVisibleTutorialAppliedCampaignDone = true;
         underTest.isLoading = true;
-        spyOn(mockPublisherAccountService, 'updateOnboardingStatus').and.returnValue(Observable.of(false));
+        spyOn(mockPublisherAccountService, 'updateOnboardingStatus').and.returnValue(of(false));
         spyOn(underTest, 'endApplyCampaignTutorial').and.stub();
         spyOn(mockRouter, 'navigate').and.stub();
 
@@ -994,7 +997,7 @@ describe('CampaignsDetailsComponent Test', () => {
         const campaignTypes: string = 'campaignTypes';
         const customerCountries: string = 'customerCountries';
         const campaignApplications: string = 'campaignApplications';
-        mockActivatedRoute.queryParams = Observable.of({
+        mockActivatedRoute.queryParams = of({
             'keyword': keyword,
             'categories': categories, 'campaignTypes': campaignTypes,
             'campaignApplications': campaignApplications,
@@ -1108,7 +1111,7 @@ describe('CampaignsDetailsComponent Test', () => {
 
     it( 'Method onCopyReferralLink SHOULD call upsertReferral method and set false to alertCopiedLink WHEN given true', () => {
         // given
-        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( of( true ) );
         spyOn(mockAlertService, 'showSuccess').and.returnValue(undefined);
 
         // when
@@ -1121,7 +1124,7 @@ describe('CampaignsDetailsComponent Test', () => {
 
     it( 'Method onCopyReferralLink SHOULD call upsertReferral method and showErrorSimple WHEN upsert referral is error', () => {
         // given
-        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( throwError( () =>  error ) );
         spyOn(mockAlertService, 'showError').and.stub();
         // when
         underTest.onCopyReferralLink( true );
@@ -1133,7 +1136,7 @@ describe('CampaignsDetailsComponent Test', () => {
 
     it( 'Method onCopyReferralLink SHOULD do nothing WHEN given false', () => {
         // given
-        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( of( true ) );
 
         // when
         underTest.onCopyReferralLink( false );
@@ -1147,11 +1150,14 @@ describe('CampaignsDetailsComponent Test', () => {
         const message = 'show_product_feed_alert_success';
         spyOn(mockLocalizationService, 'localize').and.returnValue(message);
         spyOn(mockAlertService, 'showSuccess').and.stub();
+        const content = 'productFeed'
+        spyOn(mockClipboard, 'copy').and.stub();
 
         // when
-        underTest.onCopyProductFeedLink(true);
+        underTest.onCopyProductFeedLink(content);
 
         // then
+        expect(mockClipboard.copy).toHaveBeenCalledWith(content);
         expect(mockLocalizationService.localize).toHaveBeenCalledWith(message);
         expect(mockAlertService.showSuccess).toHaveBeenCalled();
     });

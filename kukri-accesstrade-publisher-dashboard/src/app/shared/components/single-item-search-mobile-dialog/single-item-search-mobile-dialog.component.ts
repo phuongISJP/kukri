@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { Item } from '../../index';
 import { SingleItemSearchDialogData } from '../../models/single-item-search.model';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 @Component( {
     selector: 'app-single-item-search-mobile-dialog',

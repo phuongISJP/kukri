@@ -1,6 +1,5 @@
 import {Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
-import 'rxjs/Rx';
 import {ApiService, LocalStorageService, MomentService} from '../common';
 import {Payment, PaymentSummary} from '../../models';
 import { apiParamSeparator, excelFileMIMEType, zipFileMIMEType } from '../../constants/';

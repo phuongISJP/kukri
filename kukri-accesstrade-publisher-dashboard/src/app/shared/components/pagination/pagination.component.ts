@@ -22,13 +22,13 @@ export class PaginationComponent implements OnInit {
     @Output( 'pageChanged' ) pageChanged = new EventEmitter();
     currentPage: number;
     pageList: Array<number> = [];
-    private totalItems: number;
-    private pageSize: number;
-    private selectedPage: number;
-    private nextItem: number;
-    private previousItem: number;
-    private nextItemValid: boolean;
-    private previousItemValid: boolean;
+    totalItems: number;
+    pageSize: number;
+    selectedPage: number;
+    nextItem: number;
+    previousItem: number;
+    nextItemValid: boolean;
+    previousItemValid: boolean;
 
     constructor() {
     }

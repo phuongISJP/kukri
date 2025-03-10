@@ -7,7 +7,7 @@ import {
     PagesService
 } from '../../shared';
 import { MatDialog } from '@angular/material/dialog';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from "rxjs";
 
 @Component( {
     selector: 'app-notifications-listing',

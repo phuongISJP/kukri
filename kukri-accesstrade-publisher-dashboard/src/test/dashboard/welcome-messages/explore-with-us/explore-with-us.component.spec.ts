@@ -1,12 +1,11 @@
+import { Observable, of } from "rxjs";
+import { ExploreWithUsComponent, PublisherAccountService } from "../../../../app";
 import { inject, TestBed } from "@angular/core/testing";
-import { ExploreWithUsComponent } from '../../../../app/dashboard/welcome-messages/explore-with-us/explore-with-us.component';
-import { PublisherAccountService } from "../../../../app/shared/services";
-import { Observable } from "rxjs/Observable";
-import { Router } from '@angular/router';
+import { Router } from "@angular/router";
 
 class MockPublisherAccountService {
     updateOnboardingStatus( onboardingStatus: String ): Observable<boolean> {
-        return Observable.of( true );
+        return of( true );
     }
 }
 
@@ -36,7 +35,7 @@ describe( 'Test ExploreWithUsComponent: ', () => {
     it( 'Method tryOut SHOULD navigate to dashboard page WHEN called', () => {
         // given
         const nextPage = '/dashboard';
-        spyOn( mockPublisherAccountService, 'updateOnboardingStatus' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'updateOnboardingStatus' ).and.returnValue( of( true ) );
 
         // when
         underTest.tryOut();

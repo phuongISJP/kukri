@@ -123,7 +123,7 @@
                         <span>{{'Performance' | translate}}</span>
                         <form role="form" class="form-horizontal ng-pristine ng-valid performance-period">
                             <div class="ng-valid ng-dirty ng-valid-parse">
-                                <input daterangepicker name="dateRangePicker"
+                                <input appDateRangePicker name="dateRangePicker"
                                        class="form-control"
                                        [options]="dateRangePicker.options"
                                        [ngModel]="dateRangePicker.range"
@@ -198,13 +198,11 @@
         </ng-container>
         <div class="col-xs-12" *ngIf="latestCampaigns?.length > 0">
             <latest-campaigns *ngIf="!isLoading"
-                              [currencyCode]="currencyCode"
                               [campaigns]="latestCampaigns"
                               [columns]="window.innerWidth <= 768 ? 1:2 "></latest-campaigns>
         </div>
         <div class="col-xs-12" *ngIf="promotedCampaigns?.length > 0">
             <latest-campaigns title="Promoted campaigns" *ngIf="!isLoading"
-                              [currencyCode]="currencyCode"
                               [campaigns]="promotedCampaigns"
                               [columns]="window.innerWidth <= 768 ? 1:2 "></latest-campaigns>
         </div>
@@ -219,15 +217,15 @@
     <at-popup [popupConfiguration]="publisherOnboardingPopupConfiguration"
               (confirmPopup)="confirmSkippingOfOnboardingGuide($event)"
               [isVisible]="isShowPublisherOnboardingPopup"></at-popup>
-    <loader [isLoaderVisible]="isLoading"></loader>
-    <alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
-           messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
-    <alert [alertClassName]="'alert-danger alert-center-top'"
+    <app-loader [isLoaderVisible]="isLoading"></app-loader>
+    <app-alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
+           messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></app-alert>
+    <app-alert [alertClassName]="'alert-danger alert-center-top'"
            [alertSwitch]="isIncorrectEmail"
-           messages="{{'No account was found for this email address.' | translate}}"></alert>
-    <alert [alertClassName]="'alert-success alert-center-top'"
+           messages="{{'No account was found for this email address.' | translate}}"></app-alert>
+    <app-alert [alertClassName]="'alert-success alert-center-top'"
            [alertSwitch]="isResendActivationLinkSuccess"
-           messages="{{'We have sent the activation link to your email address.' | translate}}"></alert>
+           messages="{{'We have sent the activation link to your email address.' | translate}}"></app-alert>
 </div>
 <ng-template #performanceCard let-current="current" let-changedValue="changedValue"
              let-changedPercentage="changedPercentage" let-label="label"

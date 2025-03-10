@@ -1,27 +1,24 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { Response, ResponseOptions } from "@angular/http";
+import { inject, TestBed } from '@angular/core/testing';
 import {
-    SignUpComponent,
-    StringService,
     AuthService,
     CampaignService,
+    CountryDetail,
     CountryService,
-    SignUpIndividual,
-    SignUpCorporation,
-    TrackingDetails,
-    JwtService,
     CryptoService,
+    JwtService,
+    LocalizationService,
+    LocalStorageService,
+    SignUpComponent,
+    SignUpCorporation,
+    SignUpIndividual,
     SiteService,
-    CountryDetail
+    StringService,
+    TrackingDetails
 } from '../../app';
-import { Router, ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs/Observable';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Assert } from '../assert';
-import { LocalizationService } from "../../app/shared/services/common/localization.service";
-import { LocalStorageService } from "../../app/shared/services/common/local-storage.service";
 import { Renderer2 } from '@angular/core';
-import { promise } from 'selenium-webdriver';
-import { throwError } from "rxjs/index";
+import { Observable, of, throwError } from "rxjs";
 
 export class MockRouter {
     navigate(): void { }
@@ -179,7 +176,7 @@ describe( 'SignUpComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN getActiveCountries success ', () => {
         // given
-        const activeCountriesObservable: Observable<CountryDetail[]> = Observable.of( activeCountries );
+        const activeCountriesObservable: Observable<CountryDetail[]> = of( activeCountries );
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
         spyOn( underTest, 'setReferralUrl' ).and.stub();
@@ -206,7 +203,7 @@ describe( 'SignUpComponent Test', () => {
         const defaultCountry: string = 'defaultCountry';
         underTest.countryCodeByLocale = defaultCountry;
         underTest.isCountrySelectionEnabled = true;
-        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( throwError( () =>  new Error( 'error' ) ) );
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
         spyOn( underTest, 'insertGoogleReCaptchaScript' ).and.stub();
@@ -241,7 +238,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.isFailedAccessUrl = false;
         spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( siteUrl );
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( of( true ) );
         spyOn( underTest, 'sendCreateSignupCorporationAccountRequest' ).and.stub();
         
 
@@ -258,13 +255,12 @@ describe( 'SignUpComponent Test', () => {
         // given
         underTest.isFailedAccessUrl = false;
         const accessibleSiteUrl: string = 'https://www.google.com';
-        const response = new Response( new ResponseOptions() );
-        response.status = 200;
+        const response = { status: 200 };
         spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( accessibleSiteUrl );
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( of( false ) );
         spyOn( underTest, 'sendCreateSignupCorporationAccountRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
+        spyOn( underTest, 'fetch' ).and.returnValue( of( response ) );
 
         // when
         underTest.signUpCorporation();
@@ -282,9 +278,9 @@ describe( 'SignUpComponent Test', () => {
         const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
         spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( of( false ) );
         spyOn( underTest, 'sendCreateSignupCorporationAccountRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'fetch' ).and.returnValue( throwError( () =>  '' ) );
 
         // when
         underTest.signUpCorporation();
@@ -330,7 +326,7 @@ describe( 'SignUpComponent Test', () => {
         spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( true );
         spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( siteUrl );
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( of( true ) );
         spyOn( underTest, 'sendCreateSignupIndividualAccountRequest' ).and.stub();
         
 
@@ -347,14 +343,13 @@ describe( 'SignUpComponent Test', () => {
         // given
         underTest.isFailedAccessUrl = false;
         const accessibleSiteUrl: string = 'https://www.google.com';
-        const response = new Response( new ResponseOptions() );
-        response.status = 200;
+        const response = { status: 200 };
         spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( true );
         spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( accessibleSiteUrl );
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( of( false ) );
         spyOn( underTest, 'sendCreateSignupIndividualAccountRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
+        spyOn( underTest, 'fetch' ).and.returnValue( of( response ) );
 
         // when
         underTest.signUpIndividual();
@@ -373,9 +368,9 @@ describe( 'SignUpComponent Test', () => {
         spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( true );
         spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( of( false ) );
         spyOn( underTest, 'sendCreateSignupIndividualAccountRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'fetch' ).and.returnValue( throwError( () =>  '' ) );
 
         // when
         underTest.signUpIndividual();
@@ -391,7 +386,7 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method sendCreateSignupCorporationAccountRequest SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully', () => {
         // given
         setUpSignUpCorporation();
-        spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
             return {
@@ -430,7 +425,7 @@ describe( 'SignUpComponent Test', () => {
         // given
         setUpSignUpCorporation();
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( fullSiteUrl );
-        spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( throwError( () =>  new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
             return {
@@ -468,7 +463,7 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method sendCreateSignupIndividualAccountRequest SHOULD execute signUp Individual and redirect correctly WHEN sign up successfully', () => {
         // given
         underTest.isFailedAccessUrl = false;
-        spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
             return {
@@ -493,7 +488,7 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method sendCreateSignupIndividualAccountRequest SHOULD not execute signUp Individual and should not redirect WHEN sign up fail', () => {
         // given
         underTest.isFailedAccessUrl = false;
-        spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( throwError( () =>  new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
             return {
@@ -521,7 +516,7 @@ describe( 'SignUpComponent Test', () => {
         // given
         const countryCodeParameter = 'SG';
         underTest.countries = activeCountries;
-        mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter });
+        mockActivatedRoute.queryParams = of( { country: countryCodeParameter });
         spyOn( underTest, 'trackPublisherRegistrationCampaignLandingPage' ).and.stub();
 
         // when
@@ -540,7 +535,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.countryCodeByLocale = defaultCountry;
         const countryCodeParameter = 'UK';
         underTest.countries = activeCountries;
-        mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter } );
+        mockActivatedRoute.queryParams = of( { country: countryCodeParameter } );
         spyOn( underTest, 'trackPublisherRegistrationCampaignLandingPage' ).and.stub();
 
         // when
@@ -557,7 +552,7 @@ describe( 'SignUpComponent Test', () => {
         // given
         const defaultCountry: string = 'defaultCountry';
         underTest.countryCodeByLocale = defaultCountry;
-        mockActivatedRoute.queryParams = Observable.of( {} );
+        mockActivatedRoute.queryParams = of( {} );
         spyOn( underTest, 'trackPublisherRegistrationCampaignLandingPage' ).and.stub();
 
         // when
@@ -575,7 +570,7 @@ describe( 'SignUpComponent Test', () => {
         const trackingCampaignId: string = 'trackingCampaignId';
         const url: string = 'http://url';
         const trackingDetails: TrackingDetails = new TrackingDetails( trackingCampaignId, url );
-        spyOn( mockCampaignService, 'getEnabledLandingPageTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
+        spyOn( mockCampaignService, 'getEnabledLandingPageTrackingDetails' ).and.returnValue( of( trackingDetails ) );
         spyOn( underTest, 'insertScript' ).and.stub();
 
         // when
@@ -589,7 +584,7 @@ describe( 'SignUpComponent Test', () => {
     it ( 'Method trackPublisherRegistrationCampaignLandingPage SHOULD get enabled tracking details and not track publisher registration campaign WHEN enabled tracking details is not available' , () => {
         // given
         underTest.selectedCountryCode = 'SG';
-        spyOn( mockCampaignService, 'getEnabledLandingPageTrackingDetails' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockCampaignService, 'getEnabledLandingPageTrackingDetails' ).and.returnValue( throwError( () =>  new Error( 'error' ) ) );
         spyOn( underTest, 'insertScript' ).and.stub();
 
         // when
@@ -801,7 +796,7 @@ describe( 'SignUpComponent Test', () => {
         // given
         const accountName = 'accountName';
         const password = 'password';
-        spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.of( "" ) );
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( of( "" ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 

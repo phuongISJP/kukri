@@ -1,6 +1,6 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { ItemGroup } from '../../../../../app/shared/models/common';
-import { Observable, of} from "rxjs";
+import { Observable, of } from "rxjs";
 import {
     CampaignService,
     CountryService,
@@ -14,11 +14,22 @@ import {
     ReportService,
     SiteService
 } from "../../../../../app/shared/services";
-import { localStorageName, GoogleTableOptions, googleChartsTable } from "../../../../../app/shared/";
-import { SubIdReportComponent } from "src/app/dashboard/sites/reports/sub-id-report/sub-id-report.component";
+import {
+    googleChartsTable,
+    GoogleTableOptions,
+    localStorageName
+} from "../../../../../app/shared/";
+import {
+    SubIdReportComponent
+} from "src/app/dashboard/sites/reports/sub-id-report/sub-id-report.component";
 import { TranslateService } from "@ngx-translate/core";
-import { SubIdReport } from "src/app/shared/models/reports/sub-report/sub-id-report.model";
-import { SubIdReportConditions } from "src/app/shared/models/reports/sub-report/sub-id-report-conditions.model";
+import {
+    SubIdReport
+} from "src/app/shared/models/reports/sub-report/sub-id-report.model";
+import {
+    SubIdReportConditions
+} from "src/app/shared/models/reports/sub-report/sub-id-report-conditions.model";
+
 class MockCreativeService {
 
 }
@@ -198,7 +209,7 @@ describe('Test SubIdReportComponent: ', () => {
         const subIdReportItem1: SubIdReport = createSubIdReport("google ads", 361, 345);
         const subIdReportItem2: SubIdReport = createSubIdReport("facebook ads", 361, 500);
         const expected: SubIdReport[] = [subIdReportItem1, subIdReportItem2];
-        const response: Observable<SubIdReport[]> = Observable.of(expected);
+        const response: Observable<SubIdReport[]> = of(expected);
         const expectedSelectedSubIdType: string = 'UTM_SOURCE';
         const expectSubIdReportTableColumnNames: string[] = ['subId', 'campaignId', 'campaignName', 'clicks', 'conversions', 'conversionRate', 'transactionAmount', 'reward', 'earningsPerClick'];
         const expectSubIdReportTableColumnNamesDispayed: string[] = ['UTM_SOURCE', 'campaignId', 'campaignName', 'clicks', 'conversions', 'conversionRate', 'transactionAmount', 'reward', 'earningsPerClick'];
@@ -226,7 +237,7 @@ describe('Test SubIdReportComponent: ', () => {
     it('Method showReport SHOULD respond no report data is available WHEN get sub id report is empty', () => {
         // given
         const expected: SubIdReport[] = [];
-        const response: Observable<SubIdReport[]> = Observable.of(expected);
+        const response: Observable<SubIdReport[]> = of(expected);
         const expectedSelectedSubIdType: string = 'UTM_SOURCE';
         const expectSubIdReportTableColumnNames: string[] = ['subId', 'campaignId', 'campaignName', 'clicks', 'conversions', 'conversionRate', 'transactionAmount', 'reward', 'earningsPerClick'];
         const expectSubIdReportTableColumnNamesDispayed: string[] = ['UTM_SOURCE', 'campaignId', 'campaignName', 'clicks', 'conversions', 'conversionRate', 'transactionAmount', 'reward', 'earningsPerClick'];
@@ -357,7 +368,7 @@ describe('Test SubIdReportComponent: ', () => {
         underTest.tableOptions = googleTableOptions;
         spyOn(underTest, 'drawTable').and.stub();
         spyOn(underTest, 'drawBarChart').and.stub();
-        mockTranslateService.onLangChange = Observable.of({ lang: 'en' });
+        mockTranslateService.onLangChange = of({ lang: 'en' });
 
         // when
         underTest.updateReportTableAndChartOnLanguageChange();
@@ -369,7 +380,7 @@ describe('Test SubIdReportComponent: ', () => {
 
     it('Method updateReportTableAndChartOnLanguageChange SHOULD do not update table and chart WHEN tableOptions is null', () => {
         // given
-        mockTranslateService.onLangChange = Observable.of({ lang: 'en' });
+        mockTranslateService.onLangChange = of({ lang: 'en' });
         underTest.tableOptions = null;
         spyOn(underTest, 'drawTable').and.stub();
         spyOn(underTest, 'drawBarChart').and.stub();

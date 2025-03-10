@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { HttpModule } from '@angular/http';
-import { TranslateModule } from '@ngx-translate/core';
 import { LoaderModule } from './loader.module';
 import { PopupModule } from './popup.module';
 import { PaginationModule } from './pagination.module';
@@ -12,13 +10,12 @@ import { TutorialTooltipModule } from './tutorial-tooltip.module';
 import { CreativeLinksModule } from './creative-links.module';
 import { PopupEmailVerificationModule } from './popup-email-verification.module';
 import { PageTitleModule } from './page-title.module';
+import { TranslateModule } from "@ngx-translate/core";
 
 @NgModule({
     exports: [
         CommonModule,
         RouterModule,
-        HttpModule,
-        TranslateModule,
         LoaderModule,
         PopupModule,
         PaginationModule,
@@ -28,6 +25,7 @@ import { PageTitleModule } from './page-title.module';
         CreativeLinksModule,
         PopupEmailVerificationModule,
         PageTitleModule,
+        TranslateModule,
     ]
 })
 

@@ -9,7 +9,7 @@ import {
     UserCurrencies
 } from '../../constants';
 import { CountryService, PaymentsService } from '../../services';
-import { forkJoin } from "rxjs/observable/forkJoin";
+import { forkJoin } from "rxjs";
 
 @Component( {
     selector: 'your-lifetime-reward',

@@ -1,5 +1,7 @@
-import { BasePropertyComponent } from '../../../../../app/dashboard/account-settings/sites/base-property/base-property.component';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import {
+    BasePropertyComponent
+} from '../../../../../app/dashboard/account-settings/sites/base-property/base-property.component';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -24,7 +26,7 @@ class MockSiteService {
     siteDetails$ = this.siteDetails.asObservable();
 
     getSite(): Observable<any> {
-        return Observable.of( null );
+        return of( null );
     }
 
 }
@@ -110,7 +112,7 @@ describe( 'BasePropertyComponent Test', () => {
 
     it( 'Method getSiteDetails SHOULD set isFailed to true WHEN error occurs', () => {
         // given
-        spyOn( mockSiteService, 'getSite' ).and.returnValue( Observable.throw( 'error' ) );
+        spyOn( mockSiteService, 'getSite' ).and.returnValue( throwError( () =>  'error' ) );
 
         // when
         underTest.getSiteDetails();

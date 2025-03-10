@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { MatDialog } from '@angular/material';
-
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 
 import { DeviceService, optionalSubIds, PropertyTabPaths, SiteService, SubId, SubIdGroup } from '../../../../shared';
 import { UpdateSubIdsDialogComponent } from '../update-sub-ids-dialog/update-sub-ids-dialog.component';
+import { MatDialog } from "@angular/material/dialog";
 
 @Component( {
+    selector: 'app-show-sub-ids',
     templateUrl: 'show-sub-ids.component.html',
     styleUrls: ['show-sub-ids.component.scss'],
 } )

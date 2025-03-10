@@ -26,7 +26,7 @@ class MockSiteService {
 }
 
 class MockTranslateService {
-    onLangChange = Observable.of( {} );
+    onLangChange = of( {} );
 }
 
 class MockLocalizationService {
@@ -36,7 +36,7 @@ class MockLocalizationService {
 }
 
 class MockActivatedRoute {
-    params = Observable.of( { id: 123 } );
+    params = of( { id: 123 } );
 }
 
 class MockDialog {
@@ -102,7 +102,7 @@ describe( 'ShowPostbackComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD set isFailed to true and isLoading to false WHEN getPostback fails', () => {
         // given
-        spyOn( mockSiteService, 'getPostback' ).and.returnValue( throwError( 'error' ) );
+        spyOn( mockSiteService, 'getPostback' ).and.returnValue( throwError( () =>  'error' ) );
         spyOn( mockRouter, 'params' ).and.callFake( callback => callback( { siteId: '123' } ) );
 
         // when

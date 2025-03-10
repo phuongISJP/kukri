@@ -1,11 +1,12 @@
-import {inject, TestBed} from '@angular/core/testing';
-import {Observable} from 'rxjs/Observable';
+import { inject, TestBed } from '@angular/core/testing';
+import { Observable, throwError } from 'rxjs';
 import {
     ProductFeedTabComponent
 } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/product-feed-tab';
-import {Campaign, ProductFeed} from 'src/app/shared/models';
-import {CreativeService, SiteService} from 'src/app/shared/services';
-import {MatDialog} from '@angular/material/dialog';
+import { Campaign, ProductFeed } from 'src/app/shared/models';
+import { CreativeService, SiteService } from 'src/app/shared/services';
+import { MatDialog } from '@angular/material/dialog';
+import { of } from "rxjs";
 
 class MockCreativeService {
     getProductFeedUrl( siteId: number, campaignId: number ): Observable<ProductFeed> {
@@ -57,7 +58,7 @@ describe( 'ProductFeedTabComponent Test', () => {
         // given
         underTest.campaign = new Campaign( campaignId, '' );
         const error: Error = new Error();
-        spyOn( mockCreativeService, 'getProductFeeds' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockCreativeService, 'getProductFeeds' ).and.returnValue( throwError( () =>  error ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
 
         // when
@@ -72,7 +73,7 @@ describe( 'ProductFeedTabComponent Test', () => {
         // given
         const productFeeds: ProductFeed[] = [new ProductFeed(), new ProductFeed()];
         underTest.campaign = new Campaign( campaignId, '' );
-        spyOn( mockCreativeService, 'getProductFeeds' ).and.returnValue( Observable.of( productFeeds ) );
+        spyOn( mockCreativeService, 'getProductFeeds' ).and.returnValue( of( productFeeds ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
 
         // when

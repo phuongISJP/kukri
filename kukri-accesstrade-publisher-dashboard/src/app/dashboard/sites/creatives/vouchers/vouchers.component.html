@@ -82,7 +82,7 @@
                             <div style="clear:both"></div>
                         </div>
                         <div class="col-md-1 col-xs-1 ml10-xs pd5 text-center">
-                            <i class="ion ion-ios-copy copy-icon" clip="{{('Promo code' | translate) + ': ' + (promo.code ? promo.code : 'NO CODE' | translate) + '\n' + ('Valid until' | translate) + ': ' + (promo.endDate | customDate:'MMM DD, YYYY')}}" title="{{'Copy code' | translate}}" (onClip)="onCopyPromoCode()"></i>
+                            <i class="ion ion-ios-copy copy-icon" (click)="onCopyPromoCode(promo)"></i>
                         </div>
                     </div>
                 </div>
@@ -93,7 +93,7 @@
                             <textarea class="affiliate-link-area">{{promo.affiliateLink}}</textarea>
                         </div>
                         <div class="col-md-1 col-xs-1 w11-xs pd5 text-right">
-                            <i class="ion ion-ios-copy copy-icon" clip="{{promo.affiliateLink}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink()"></i>
+                            <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" (click)="onCopyLink(promo.affiliateLink)"></i>
                         </div>
                         <div class="col-md-1 col-xs-1 w11-xs pd5 text-right">
                             <i class="ion ion-android-share-alt copy-icon" (click)="share(promo.affiliateLink)"  title="{{'Share link' | translate}}"></i>
@@ -105,6 +105,6 @@
     </div>
 </div>
 <button class="chevron-up" [style.display]="isScrolled && isScrollUp ? 'block' : 'none'" (click)="backToTop()"><i class="ion ion-chevron-up"></i></button>
-<loader [isLoaderVisible]="isSearching || isLoading"></loader>
-<alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink" messages="{{'Link copied' | translate }}"></alert>
-<alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedPromoCode" messages="{{'Promo code copied' | translate }}"></alert>
+<app-loader [isLoaderVisible]="isSearching || isLoading"></app-loader>
+<app-alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink" messages="{{'Link copied' | translate }}"></app-alert>
+<app-alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedPromoCode" messages="{{'Promo code copied' | translate }}"></app-alert>

@@ -1,6 +1,8 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { CreativeLinks, SubId } from 'src/app/shared/models';
-import { AffiliateLinksTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/creative-details/creative-tabs/affiliate-links-tab/affiliate-links-tab.component';
+import { inject, TestBed } from '@angular/core/testing';
+import { CreativeLinks } from 'src/app/shared/models';
+import {
+    AffiliateLinksTabComponent
+} from 'src/app/dashboard/sites/campaigns/campaigns-details/creative-details/creative-tabs/affiliate-links-tab/affiliate-links-tab.component';
 import { LocalStorageService } from "../../../../../../../../app";
 
 class MockLocalStorageService {

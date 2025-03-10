@@ -1,52 +1,47 @@
 import { Component } from '@angular/core';
 import {
-    MonthlyDeviceReport,
-    MonthlyDeviceReportConditions,
-    GoogleTableOptions,
-    ItemGroup,
-    Item
-} from '../../../../../shared/models';
-import {
-    reportColumnName,
-    localStorageName,
+    CampaignService,
+    CountryService,
+    CreativeService,
+    DateRangePickerService,
     exportFileLocalizationNames,
+    FileService,
+    GoogleChartsService,
+    GoogleTableOptions,
+    Item,
+    ItemGroup,
+    LocalizationService,
+    localStorageName,
+    MomentService,
+    MonthlyDeviceReport,
+    monthlyDeviceReportChartSeriesNames,
+    MonthlyDeviceReportConditions,
     monthlyDeviceReportTableColumnNames,
     monthlyDeviceReportTableColumnNamesByConfirmationDate,
-    monthlyDeviceReportChartSeriesNames,
+    monthlyReportDefaultFromMonthsBefore,
+    periodBase,
+    PublisherAccountService,
     reportChartSeriesByConfirmationDate,
-    monthlyReportDefaultFromMonthsBefore
-} from '../../../../../shared/constants';
-import {
+    reportColumnName,
     ReportService,
-    CampaignService,
-    SiteService,
-    CreativeService,
-    GoogleChartsService,
-    DateRangePickerService,
-    MomentService,
-    LocalizationService,
-    FileService,
-    CountryService,
-    PublisherAccountService
-} from '../../../../../shared/services';
+    SiteService
+} from '../../../../../shared';
 import { MonthBasedReportComponent } from '../../month-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
-import { periodBase } from '../../../../../shared/constants/reports/report-conditions';
 
 @Component( {
     templateUrl: 'monthly-device-report.component.html',
     styleUrls: ['./monthly-device-report.component.css']
-})
+} )
 
 export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyDeviceReportConditions;
     needToBeFlattenedReportPropertyName: string = "report";
     periodBase = periodBase;
-    // Goolge charts table
+
     report: MonthlyDeviceReport[];
     tableOptions: GoogleTableOptions;
 
-    // Goolge charts chart
     chartMajorAxis: string;
     chartSeriesName: string;
     comparisonChartSeriesName: string;
@@ -56,12 +51,13 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     currentTablePageSize: number;
     monthlyDeviceReportTableColumnNames: string[] = [];
     exportFileLocalizationNames = exportFileLocalizationNames;
+
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, 
+        momentService: MomentService,
         private translate: TranslateService,
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
@@ -75,11 +71,11 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.chartSeriesName = reportColumnName[reportColumnName.impressions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
         this.dateTypeForSelector = [
-            new ItemGroup(periodBase.conversionDate),
-            new ItemGroup(periodBase.confirmationDate)
+            new ItemGroup( periodBase.conversionDate ),
+            new ItemGroup( periodBase.confirmationDate )
         ];
-        this.selectedDateType = new Item(periodBase.conversionDate);
-        this.selectedConversionStatus = new Item(this.conversionStatus.all);
+        this.selectedDateType = new Item( periodBase.conversionDate );
+        this.selectedConversionStatus = new Item( this.conversionStatus.all );
     }
 
     ngOnInit() {
@@ -153,25 +149,25 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     drawComparisonPieChart() {
         this.comparisonChartOptions = this.googleChartsService.getMonthlyDevicePieChartOptions( this.report, this.chartMajorAxis, this.comparisonChartSeriesName );
     }
-  
-    setTablePageSize(size: number): void {
+
+    setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
     }
-    
-    updateReportTableAndChartOnLanguageChange(){
-        this.translate.onLangChange.subscribe(() => {
-            if(this.tableOptions){
+
+    updateReportTableAndChartOnLanguageChange() {
+        this.translate.onLangChange.subscribe( () => {
+            if ( this.tableOptions ) {
                 this.drawTable();
                 this.drawComparisonPieChart();
             }
-        });
+        } );
     }
 
     changePendingStatusToAll() {
         if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
             this.conditions.selectedConversionStatus = this.conversionStatus.all;
-            this.selectedConversionStatus = new Item(this.conversionStatus.all);
+            this.selectedConversionStatus = new Item( this.conversionStatus.all );
         }
     }
 
@@ -180,18 +176,18 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.conditions.selectedConversionStatus = selectedStatus.name;
     }
 
-    onDateTypeChanged(selectedDateType : Item){
+    onDateTypeChanged( selectedDateType: Item ) {
         this.selectedDateType = selectedDateType;
         this.conditions.selectedPeriodBase = selectedDateType.name;
         this.changeConversionStatusSelector();
     }
 
-    changeConversionStatusSelector(){
-        if( this.conditions.selectedPeriodBase == periodBase.conversionDate){
+    changeConversionStatusSelector() {
+        if ( this.conditions.selectedPeriodBase == periodBase.conversionDate ) {
             this.changeConversionStatusSelectorForConversionDate();
-        } else if( this.conditions.selectedPeriodBase == periodBase.confirmationDate){
+        } else if ( this.conditions.selectedPeriodBase == periodBase.confirmationDate ) {
             this.changeConversionStatusSelectorForConfirmationDate();
-             this.changePendingStatusToAll();
+            this.changePendingStatusToAll();
         }
     }
 }

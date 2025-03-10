@@ -36,8 +36,9 @@ import {
     utmTerm
 } from '../shared';
 import {env} from '../../environments/environment';
-import {Observable} from 'rxjs';
+import { from, Observable } from 'rxjs';
 import * as uuid from 'uuid';
+import { ValidationErrors } from "@angular/forms";
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -135,7 +136,7 @@ export class SignUpComponent {
     }
 
     fetch( url: string ): Observable<any> {
-        return Observable.from( fetch( url, { mode: 'no-cors' } ) );
+        return from( fetch( url, { mode: 'no-cors' } ) );
     }
 
     signUpIndividual() {
@@ -437,7 +438,15 @@ export class SignUpComponent {
         });
     }
 
-    isInvalidSignUpIndividual( siteNameError: boolean, siteUrlError: boolean, fullSiteUrlError: boolean, facebookUserNameError: boolean, firstNameError: boolean, lastNameError: boolean, emailError: boolean, passwordError: boolean ) {
+    isInvalidSignUpIndividual(
+        siteNameError: boolean | ValidationErrors,
+        siteUrlError: boolean | ValidationErrors,
+        fullSiteUrlError: boolean | ValidationErrors,
+        facebookUserNameError: boolean | ValidationErrors,
+        firstNameError: boolean | ValidationErrors,
+        lastNameError: boolean | ValidationErrors,
+        emailError: boolean | ValidationErrors,
+        passwordError: boolean | ValidationErrors ) {
         if ( emailError || passwordError || !this.isAgreed ) {
             return true;
         }

@@ -3,7 +3,9 @@
   <div [id]="elementId">
     <mat-form-field class="w100" appearance="outline">
       <input matInput
-             daterangepicker
+             appDateRangePicker
+             customDateRangePicker
+             [forceSingleRangePicker]="true"
              name="dateRangePicker"
              [options]="dateRangePicker.options"
              [ngModel]="dateRangePicker.range"

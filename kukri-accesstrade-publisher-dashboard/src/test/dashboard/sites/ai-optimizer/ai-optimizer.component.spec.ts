@@ -1,11 +1,22 @@
-import { DecisionTreeService } from './../../../../app/shared/services/common/decision-tree.service';
-import { AiOptimizerConditions } from '../../../../app/shared/models/ai-optimizer/ai-optimizer.model';
+import {
+    DecisionTreeService
+} from './../../../../app/shared/services/common/decision-tree.service';
+import {
+    AiOptimizerConditions
+} from '../../../../app/shared/models/ai-optimizer/ai-optimizer.model';
 import { async, inject, TestBed } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
 import { Item, ItemGroup } from 'src/app/shared/models/common';
-import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
+import {
+    CampaignService,
+    DateRangePickerService,
+    MomentService,
+    SiteService
+} from 'src/app/shared/services';
 
-import { AiOptimizerComponent } from '../../../../app/dashboard/sites/ai-optimizer/ai-optimizer.component';
+import {
+    AiOptimizerComponent
+} from '../../../../app/dashboard/sites/ai-optimizer/ai-optimizer.component';
 import { periodFrom, periodTo } from 'src/app/shared/constants/ai-optimizer/ai-optimizer';
 
 class MockCampaignService {

@@ -1,12 +1,12 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 import { LocalizationService, MomentService } from '../../services';
 import { SearchCheckboxMobileDialogComponent } from '../search-checkbox-mobile-dialog/search-checkbox-mobile-dialog.component';
 import { ItemGroup } from '../../models';
 import { SearchRadioMobileDialogComponent } from '../search-radio-mobile-dialog/search-radio-mobile-dialog.component';
 import { conversionStatus, defaultPeriodForDailyReport, periodBase } from '../../constants';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from "@angular/material/dialog";
 
 export interface ConversionReportSearchMobileDialogData {
   campaigns: ItemGroup[];
@@ -28,35 +28,35 @@ export interface ConversionReportSearchMobileDialogData {
 })
 export class ConversionReportSearchMobileDialogComponent  implements OnInit {
 
-  conversionReportSearchForm: FormGroup;
+  conversionReportSearchForm: UntypedFormGroup;
   isFormChanged = false;
   fromDate: string;
   toDate: string;
 
   periodBase = periodBase;
 
-  get campaignsFormArray(): FormArray {
-    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['campaigns'] as FormArray;
+  get campaignsFormArray(): UntypedFormArray {
+    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['campaigns'] as UntypedFormArray;
   }
 
-  get dateTypeFormControl(): FormControl {
-    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['dateType'] as FormControl;
+  get dateTypeFormControl(): UntypedFormControl {
+    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['dateType'] as UntypedFormControl;
   }
 
-  get fromDateFormControl(): FormControl {
-    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['fromDate'] as FormControl;
+  get fromDateFormControl(): UntypedFormControl {
+    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['fromDate'] as UntypedFormControl;
   }
 
-  get toDateFormControl(): FormControl {
-    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['toDate'] as FormControl;
+  get toDateFormControl(): UntypedFormControl {
+    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['toDate'] as UntypedFormControl;
   }
 
-  get conversionStatusFormControl(): FormControl {
-    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['conversionStatus'] as FormControl;
+  get conversionStatusFormControl(): UntypedFormControl {
+    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['conversionStatus'] as UntypedFormControl;
   }
 
-  get invoiceNumberFormControl(): FormControl {
-    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['invoiceNumber'] as FormControl;
+  get invoiceNumberFormControl(): UntypedFormControl {
+    return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['invoiceNumber'] as UntypedFormControl;
   }
 
   get campaignsPlaceholder(): string {
@@ -96,7 +96,7 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: ConversionReportSearchMobileDialogData,
     public dialogRef: MatDialogRef<ConversionReportSearchMobileDialogComponent>,
     private readonly dialog: MatDialog,
-    private readonly formBuilder: FormBuilder,
+    private readonly formBuilder: UntypedFormBuilder,
     private readonly localizationService: LocalizationService,
     private readonly momentService: MomentService,
   ) { }
@@ -109,7 +109,7 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
 
   onOpenCheckboxSearchBoxMobileDialog(
     selectorName: string,
-    formArray: FormArray,
+    formArray: UntypedFormArray,
     isShowSearchBox: boolean,
     isShowSelectedItemGroup: boolean,
   ) {
@@ -140,7 +140,7 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
   onOpenRadioSearchBoxMobileDialog(
     selectorName: string,
     itemGroups: ItemGroup[],
-    formControl: FormControl,
+    formControl: UntypedFormControl,
     isShowSearchBox: boolean,
   ) {
     const heightConfig = isShowSearchBox ? { height: '80%' } : { maxHeight: '80%' };
@@ -217,7 +217,7 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
     });
   }
 
-  private _getItemGroupsFormArray(itemGroups: ItemGroup[], selectedItemGroups: ItemGroup[]): FormGroup[] {
+  private _getItemGroupsFormArray(itemGroups: ItemGroup[], selectedItemGroups: ItemGroup[]): UntypedFormGroup[] {
     return itemGroups && itemGroups.length > 0
       ? itemGroups.map(itemGroup => {
         const subItemGroupFormControls = itemGroup.items && itemGroup.items.length > 0
@@ -239,7 +239,7 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
       : [];
   }
 
-  private _getItemGroupsFormArrayValue(formArray: FormArray, selectedItemGroups: ItemGroup[]): FormGroup[] {
+  private _getItemGroupsFormArrayValue(formArray: UntypedFormArray, selectedItemGroups: ItemGroup[]): UntypedFormGroup[] {
     return formArray.value.length > 0
       ? formArray.value.map(itemGroup => {
         const subFormArray = itemGroup.items && itemGroup.items.length > 0
@@ -261,7 +261,7 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
       : [];
   }
 
-  private _getItemGroupsPlaceholder(formArray: FormArray): string {
+  private _getItemGroupsPlaceholder(formArray: UntypedFormArray): string {
     if (!formArray || !formArray.value) {
       return this.localizationService.localize('Campaign Name');
     }
@@ -276,7 +276,7 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
       || this.localizationService.localize('Campaign Name');
   }
 
-  private _getSelectedItemGroups(formArray: FormArray): ItemGroup[] {
+  private _getSelectedItemGroups(formArray: UntypedFormArray): ItemGroup[] {
     if (!formArray || !formArray.value) {
       return [];
     }

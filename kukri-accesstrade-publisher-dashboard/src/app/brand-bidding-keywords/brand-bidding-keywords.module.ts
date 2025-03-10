@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { ClipModule } from 'ng2-clip';
 import { BaseModule, PipesModule } from '../shared/modules';
 import { BrandBiddingKeywordsComponent } from './brand-bidding-keywords.component';
 
@@ -7,7 +6,6 @@ import { BrandBiddingKeywordsComponent } from './brand-bidding-keywords.componen
     imports: [
         BaseModule,
         PipesModule,
-        ClipModule
     ],
     declarations: [BrandBiddingKeywordsComponent],
     exports: [BrandBiddingKeywordsComponent]

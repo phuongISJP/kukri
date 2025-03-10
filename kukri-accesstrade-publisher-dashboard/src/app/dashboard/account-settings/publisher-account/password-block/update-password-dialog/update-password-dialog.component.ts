@@ -9,7 +9,7 @@ import {
     PublisherAccountService,
     StringService
 } from '../../../../../shared';
-import { MatDialogRef } from '@angular/material';
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component( {
     selector: 'app-update-password-dialog',

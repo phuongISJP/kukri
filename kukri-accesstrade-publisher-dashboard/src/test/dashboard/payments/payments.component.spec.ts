@@ -24,10 +24,8 @@ import {
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
-import { MatDialog } from '@angular/material';
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
-
-import { Response, ResponseOptions } from '@angular/http';
+import { MatDialog } from "@angular/material/dialog";
 
 class MockCountryService {
 
@@ -56,7 +54,7 @@ class MockPaymentsService {
 }
 
 class MockTranslateService {
-    onLangChange = Observable.of( '' );
+    onLangChange = of( '' );
 
     get(): Observable<string> {
         return of( '' );
@@ -68,32 +66,32 @@ class MockMatDialog {
 
 class MockPublisherAccountService {
     isAccountActivated(): Observable<boolean> {
-        return Observable.of( false );
+        return of( false );
     }
 
     getEmail(): Observable<String> {
-        return Observable.of( '' );
+        return of( '' );
     }
 
     accountSettingsChecking(): Observable<any> {
-        return Observable.of( {} );
+        return of( {} );
     }
 }
 
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {} ): Observable<string> {
-        return Observable.of( '' );
+        return of( '' );
     }
 }
 
 class MockAuthService {
     resendActivationLinkBy( emailCountryCode: EmailCountryCode ): Observable<number> {
-        return Observable.of( null );
+        return of( null );
     }
 }
 
 class MockDeviceService {
-    isMobile$ = Observable.of( true );
+    isMobile$ = of( true );
 }
 
 class MockMomentService {
@@ -294,7 +292,7 @@ describe( 'PaymentsComponent Test', () => {
         // given
         const invoiceNumber = 'InvoiceNumber';
         const event = { target: { checked: true } };
-        const checks = new Array(true, false, false);
+        const checks = [true, false, false];
         spyOn(underTest, 'getCheckedList').and.returnValue(checks);
         spyOn(underTest, 'checkAndUnCheckAll').and.stub();
         spyOn(underTest, 'setIsCheckPaymentsByInvoiceId').and.stub();
@@ -352,7 +350,7 @@ describe( 'PaymentsComponent Test', () => {
     it( 'Method initPaymentData SHOULD handle error response gracefully', () => {
         // given
         underTest.payments = [];
-        spyOn( mockPaymentsService, 'getPaymentSummary' ).and.returnValue( throwError( 'error' ) );
+        spyOn( mockPaymentsService, 'getPaymentSummary' ).and.returnValue( throwError( () =>  'error' ) );
         spyOn( mockCountryService, 'isPendingFormerchantPayment' ).and.returnValue( of( true ) );
         spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( of( [] ) );
 
@@ -374,7 +372,7 @@ describe( 'PaymentsComponent Test', () => {
         const accountSettingCheck = {
             isBankAccountValid: false,
         };
-        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingCheck));
+        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(of(accountSettingCheck));
 
         // when
         underTest.checkBankAccount();
@@ -388,7 +386,7 @@ describe( 'PaymentsComponent Test', () => {
         const accountSettingCheck = {
             isBankAccountValid: true,
         };
-        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(Observable.of(accountSettingCheck));
+        spyOn(mockPublisherAccountService, 'accountSettingsChecking').and.returnValue(of(accountSettingCheck));
 
         // when
         underTest.checkBankAccount();
@@ -473,7 +471,7 @@ describe( 'PaymentsComponent Test', () => {
 
     it( 'Method isAccountActivated SHOULD return true and set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated', () => {
         // given
-        spyOn( mockPublisherAccountService, 'isAccountActivated' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockPublisherAccountService, 'isAccountActivated' ).and.returnValue( of( false ) );
         spyOn( underTest, 'setEmailVerificationPopupConfiguration' ).and.stub();
 
         // when
@@ -486,7 +484,7 @@ describe( 'PaymentsComponent Test', () => {
 
     it( 'Method isAccountActivated SHOULD set isShowEmailVerificationPopup to false and call initPaymentData and not call setEmailVerificationPopupConfiguration WHEN account is activated', () => {
         // given
-        spyOn( mockPublisherAccountService, 'isAccountActivated' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'isAccountActivated' ).and.returnValue( of( true ) );
         spyOn( underTest, 'setEmailVerificationPopupConfiguration' ).and.stub();
         spyOn( underTest, 'initPaymentData' ).and.stub();
 
@@ -504,7 +502,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.emailVerificationPopupConfiguration = new PopupConfiguration;
         const popupTitle = 'Please confirm your email';
         const popupMessage = 'message';
-        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( Observable.of( popupMessage ) );
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( popupMessage ) );
 
         // when
         underTest.setEmailVerificationPopupConfiguration();
@@ -519,9 +517,8 @@ describe( 'PaymentsComponent Test', () => {
     it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
         // given
         underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.of( responseMock ) );
+        const responseMock = { status: 200 }
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -535,9 +532,8 @@ describe( 'PaymentsComponent Test', () => {
     it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
         // given
         underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
+        const responseMock = { status: 404 }
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( throwError( () =>  responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -551,9 +547,8 @@ describe( 'PaymentsComponent Test', () => {
     it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
         // given
         underTest.emailCountryCode = new EmailCountryCode( 'email', 'ID' );
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
+        const responseMock = { status: 500 }
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( throwError( () =>  responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -569,8 +564,8 @@ describe( 'PaymentsComponent Test', () => {
         const email = 'test@gmail.com';
         const countryCode = 'ID';
         underTest.emailCountryCode = new EmailCountryCode();
-        spyOn ( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
-        spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
+        spyOn ( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( of( countryCode ) );
+        spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( of( email ) );
 
         // when
         underTest.getEmailCountryCode();

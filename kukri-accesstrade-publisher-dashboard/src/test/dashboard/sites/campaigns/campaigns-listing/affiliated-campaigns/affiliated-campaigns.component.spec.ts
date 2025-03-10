@@ -9,6 +9,8 @@ import {
     CreativeService,
     FindCampaignListRequest,
     LocalStorageService,
+    PublisherAccountService,
+    refereeType,
     SiteService
 } from 'src/app';
 import { AffiliatedCampaignsComponent } from '../../../../../../app/';
@@ -18,6 +20,7 @@ import { MockStore } from '../base-campaigns-listing.component.spec';
 import {
     loadListAffiliatedCampaigns
 } from '../../../../../../app/store/actions/campaigns.actions';
+import { Observable, of } from "rxjs";
 
 class MockCampaignService {
 
@@ -38,6 +41,12 @@ export class MockLocalStorageService {
 export class MockCreativeService {
 }
 
+class MockPublisherAccountService {
+    getCurrency(): Observable<any> {
+        return of (null)
+    }
+}
+
 describe( 'AffiliatedCampaignsComponent', () => {
     let underTest: AffiliatedCampaignsComponent;
     const mockCampaignService = new MockCampaignService();
@@ -47,6 +56,7 @@ describe( 'AffiliatedCampaignsComponent', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
     const mockStore = new MockStore();
+    const mockPublisherAccountService = new MockPublisherAccountService()
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -58,6 +68,7 @@ describe( 'AffiliatedCampaignsComponent', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: Store, useValue: mockStore },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService}
             ]
         } );
     } );
@@ -69,7 +80,7 @@ describe( 'AffiliatedCampaignsComponent', () => {
             CreativeService,
             LocalStorageService,
             ViewportScroller,
-            Store],
+            Store, PublisherAccountService],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
@@ -77,7 +88,7 @@ describe( 'AffiliatedCampaignsComponent', () => {
           creativeService: CreativeService,
           localStorageService: LocalStorageService,
           viewportScroller: ViewportScroller,
-          store: Store<AppState> ) => {
+          store: Store<AppState>, publisherAccountService: PublisherAccountService ) => {
             underTest = new AffiliatedCampaignsComponent(
                 campaignService,
                 siteService,
@@ -86,7 +97,7 @@ describe( 'AffiliatedCampaignsComponent', () => {
                 creativeService,
                 localStorageService,
                 viewportScroller,
-                store );
+                store, publisherAccountService );
         }
     ) );
 

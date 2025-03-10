@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import {
     AcceptedUrl,
     AcceptedUrls,
@@ -21,8 +21,10 @@ import {
     SubIdGroup
 } from '../../../../app';
 import { Assert } from '../../../assert';
-import { CampaignAcceptLinkRule } from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
-import { Subscription } from 'rxjs/Subscription';
+import {
+    CampaignAcceptLinkRule
+} from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
+import { Subscription } from 'rxjs';
 import { ElementRef } from '@angular/core';
 
 class MockCreativeService {
@@ -108,9 +110,9 @@ describe("CustomCreativeFormComponent Test", () => {
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(mockGoogleChartsService, 'isSmartPhoneWidth').and.returnValue(false);
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
-        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
-        spyOn(mockCreativeService, 'getCustomCreativeEnabledCampaigns').and.returnValue(Observable.of([]));
-        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
+        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(of(acceptedUrls));
+        spyOn(mockCreativeService, 'getCustomCreativeEnabledCampaigns').and.returnValue(of([]));
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -150,7 +152,7 @@ describe("CustomCreativeFormComponent Test", () => {
         );
         underTest.campaignsForSelector = expectCampaignsForSelector;
         underTest.campaignAcceptLinkRules = expectCampaignAcceptLinkRules;
-        spyOn( mockCreativeService, 'getCustomCreativeEnabledCampaigns' ).and.returnValue( Observable.of( campaigns ) );
+        spyOn( mockCreativeService, 'getCustomCreativeEnabledCampaigns' ).and.returnValue( of( campaigns ) );
 
         // when
         underTest.getCustomCreativeEnabledCampaigns( siteId );
@@ -167,7 +169,7 @@ describe("CustomCreativeFormComponent Test", () => {
         const siteId = 10;
         underTest.campaignsForSelector = [];
         underTest.campaignAcceptLinkRules = [];
-        spyOn( mockCreativeService, 'getCustomCreativeEnabledCampaigns' ).and.returnValue( Observable.of( campaigns ) );
+        spyOn( mockCreativeService, 'getCustomCreativeEnabledCampaigns' ).and.returnValue( of( campaigns ) );
 
         // when
         underTest.getCustomCreativeEnabledCampaigns( siteId );
@@ -618,7 +620,7 @@ describe("CustomCreativeFormComponent Test", () => {
         const acceptedUrls = new AcceptedUrls();
         acceptedUrls.imageUrls = [new AcceptedUrl('https://subdomain.example.com', 'https://subdomain[.]example[.]com*')];
         acceptedUrls.landingUrls = [new AcceptedUrl('https://subdomain.example.com', 'https://subdomain[.]example[.]com*')];
-        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
+        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(of(acceptedUrls));
         // when
         underTest.getCustomCreativeAcceptedUrls();
 
@@ -632,7 +634,7 @@ describe("CustomCreativeFormComponent Test", () => {
         const acceptedUrls = new AcceptedUrls();
         acceptedUrls.imageUrls = [new AcceptedUrl()];
         acceptedUrls.landingUrls = [new AcceptedUrl('https://subdomain.example.com', 'https://subdomain[.]example[.]com*')];
-        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
+        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(of(acceptedUrls));
         // when
         underTest.getCustomCreativeAcceptedUrls();
 
@@ -646,7 +648,7 @@ describe("CustomCreativeFormComponent Test", () => {
         const acceptedUrls = new AcceptedUrls();
         acceptedUrls.imageUrls = [];
         acceptedUrls.landingUrls = [];
-        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
+        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(of(acceptedUrls));
         // when
         underTest.getCustomCreativeAcceptedUrls();
 
@@ -748,7 +750,7 @@ describe("CustomCreativeFormComponent Test", () => {
             new CustomCreative('https://subdomain.example2.com', 'https://test2.com/test.jpg'),
             new CustomCreative('https://subdomain.example3.com', 'https://test3.com/test.jpg')
         ];
-        spyOn(mockCreativeService, 'listCustomCreatives').and.returnValue(Observable.of(mockCustomCreatives));
+        spyOn(mockCreativeService, 'listCustomCreatives').and.returnValue(of(mockCustomCreatives));
 
         // when
         underTest.refreshCustomCreatives(campaignId);

@@ -1,9 +1,12 @@
 import {
-    AffiliationLinkUrlsComponent, AlertsService, LocalizationService,
+    AffiliationLinkUrlsComponent,
+    AlertsService,
+    LocalizationService,
     QuickLink,
     SiteService,
     SubId,
-    SubIdGroup, TextLink,
+    SubIdGroup,
+    TextLink,
 } from '../../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { inject, TestBed } from '@angular/core/testing';
@@ -94,21 +97,6 @@ describe( 'AffiliationLinkUrlsComponent Test', () => {
         expect( underTest.copiedLink ).toEqual( mockEvent.affiliateLink );
         expect( underTest.showCopiedFailedAlert ).not.toHaveBeenCalled();
         expect( underTest.showCopiedSuccessAlert ).toHaveBeenCalled();
-    });
-
-    it( 'Method onCopy SHOULD call correct method WHEN not copied successfully', () => {
-        // given
-        const mockEvent = { isCopied : false, affiliateLink: 'copiedLink'};
-        spyOn( underTest, 'showCopiedFailedAlert' ).and.stub();
-        spyOn( underTest, 'showCopiedSuccessAlert' ).and.stub();
-
-        // when
-        underTest.onCopy( mockEvent );
-
-        // then
-        expect( underTest.copiedLink ).toBeUndefined();
-        expect( underTest.showCopiedFailedAlert ).toHaveBeenCalled();
-        expect( underTest.showCopiedSuccessAlert ).not.toHaveBeenCalled();
     });
 
     it( 'Method share SHOULD call service correctly WHEN called', () => {

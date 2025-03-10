@@ -42,7 +42,7 @@
                                             (change)="onBankChanged($event)"
                                             [(ngModel)]="selectedBank.value"
                                     ></ng-select>
-                                    <p *ngIf="!selectedBank.value && editBankAccountForm.getControl('banks')?.touched || editBankAccountForm.getControl('banks')?.dirty"
+                                    <p *ngIf="!selectedBank.value && (editBankAccountForm.control.get('banks')?.touched || editBankAccountForm.control.get('banks')?.dirty)"
                                        class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                 </div>
                                 <div class="col-md-6 col-sm-12" [hidden]="!isOtherBank">
@@ -161,7 +161,7 @@
                                         (change)="onCurrencyChanged($event)"
                                         [(ngModel)]="selectedCurrency.value"
                                 ></ng-select>
-                                <p *ngIf="!selectedCurrency.value && editBankAccountForm.getControl('currency')?.touched || editBankAccountForm.getControl('currency')?.dirty"
+                                <p *ngIf="!selectedCurrency.value && editBankAccountForm.control.get('currency')?.touched || editBankAccountForm.control.get('currency')?.dirty"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -179,7 +179,7 @@
         </mat-dialog-actions>
     </form>
 </div>
-<loader [isLoaderVisible]="isLoading"></loader>
+<app-loader [isLoaderVisible]="isLoading"></app-loader>
 <at-popup popupWidthClass="modal-sm" [popupConfiguration]="cancelPopupConfiguration"
           (confirmPopup)="confirmCancel($event)"
           [isVisible]="isShowCancelConfirmationPopup"></at-popup>

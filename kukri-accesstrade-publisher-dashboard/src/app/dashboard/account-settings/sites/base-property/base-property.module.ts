@@ -8,7 +8,7 @@ import {LoaderModule} from "../../../../shared/modules";
 @NgModule({
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslateModule.forRoot(),
         RouterModule,
         LoaderModule
     ],
