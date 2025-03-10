@@ -26,7 +26,7 @@ export class LanguageSwitchComponent {
         this.isMobile = window.innerWidth < 768;
     }
 
-    private setLanguage( toLang: string ): void {
+    setLanguage( toLang: string ): void {
         this.localizationService.setLanguage( toLang );
         this.setCurrentLanguageName();
     }

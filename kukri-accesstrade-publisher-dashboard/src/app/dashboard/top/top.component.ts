@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import { Observable, Subscription } from 'rxjs';
+import { forkJoin } from 'rxjs';
 import {
     AuthService,
     Campaign,
@@ -38,12 +38,11 @@ import {
     supportPage,
 } from '../../shared';
 import { TutorialContainingPageBaseComponent } from '../tutorial-containing-page-base';
-import { flatMap, map, switchMap } from 'rxjs/operators';
 import { Router } from '@angular/router';
-import { Subscription } from 'rxjs/Subscription';
+import { map, mergeMap, switchMap } from "rxjs/operators";
 import { AppState } from "../../store/app.state";
-import { Store } from "@ngrx/store";
 import { selectPublisherCurrency } from "../../store/selectors/account.selectors";
+import { Store } from "@ngrx/store";
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';
@@ -118,7 +117,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     findCampaignListConditions: FindCampaignListRequest = new FindCampaignListRequest(null, null, null, null, null, null);
     isMobile: boolean;
     isMobileSubscription: Subscription;
-    subscriptions: Subscription[] = [];
+    subscriptions: Subscription[] = []
 
     constructor(
         private reportService: ReportService,
@@ -135,10 +134,12 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
         private authService: AuthService,
         private router: Router,
         private deviceService: DeviceService,
-        private store: Store<AppState>
+        private store: Store<AppState>,
     ) {
         super(localStorageService);
-        this.isMobileSubscription = this.deviceService.isMobile$.subscribe( isMobile => this.isMobile = isMobile );
+        this.subscriptions.push( this.deviceService.isMobile$.subscribe( isMobile => {
+            this.isMobile = isMobile
+        } ) );
     }
 
     ngOnInit() {
@@ -163,7 +164,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
             this.campaignService.listFeaturedCampaigns( this.findCampaignListConditions ),
             this.campaignService.listFastestGrowingCampaigns( this.findCampaignListConditions ),
             this.campaignService.listTopCampaigns( this.findCampaignListConditions )]
-        ).pipe( flatMap( data => {
+        ).pipe( mergeMap( data => {
             this.notifications = data[0];
             if ( this.notifications.length > 0 ) {
                 this.activeNotificationId = this.notifications[0].id;
@@ -178,13 +179,13 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
             this.fastestCampaigns = data[6];
             this.topCampaigns = data[7];
             return this.reportService.getSummaryReport( this.conditions, this.zoneId );
-        } ) ).subscribe( ( summaryReports: SummaryReports ) => {
+        } ) ).subscribe( { next: ( summaryReports: SummaryReports ) => {
             this.summaryReports = summaryReports;
             this.isLoading = false;
-        }, error => {
+        }, error: () => {
             this.isFailed = true;
             this.isLoading = false;
-        } );
+        } });
 
         this.setCurrency();
         this.getEmailCountryCode();

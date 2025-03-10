@@ -1,9 +1,13 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import { DecisionTreeService } from 'src/app/shared/services/common/decision-tree.service';
+import {
+    DecisionTreeService
+} from 'src/app/shared/services/common/decision-tree.service';
 import { ApiService, MomentService } from '../../../../app/shared/services';
 import { kpiTypes } from './../../../../app/shared/constants/ai-optimizer/ai-optimizer';
-import { AiOptimizerConditions } from './../../../../app/shared/models/ai-optimizer/ai-optimizer.model';
+import {
+    AiOptimizerConditions
+} from './../../../../app/shared/models/ai-optimizer/ai-optimizer.model';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {

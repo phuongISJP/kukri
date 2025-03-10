@@ -1,7 +1,5 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatExpansionModule } from '@angular/material';
-import { ClipModule } from 'ng2-clip';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import {
@@ -12,7 +10,6 @@ import {
 } from 'src/app/shared/modules';
 import { CampaignService } from '../../../../../shared';
 import { CreativeDetailsComponent } from './creative-details.component';
-import { CreativeTabsComponent } from './creative-tabs';
 import { CreativeTabsModule } from './creative-tabs/creative-tabs.module';
 import { NgImageSliderModule } from 'ng-image-slider';
 import { DirectivesModule } from '../../../../../shared/modules';
@@ -22,6 +19,7 @@ import {
 import {
     CustomLinksTabModule
 } from './creative-tabs/custom-links-tab/custom-links-tab.module';
+import { MatExpansionModule } from "@angular/material/expansion";
 
 @NgModule({
     declarations: [CreativeDetailsComponent],
@@ -29,7 +27,6 @@ import {
         BaseModule,
         CampaignsSearchModule,
         CreativeTabsModule,
-        ClipModule,
         FormsModule,
         InfiniteScrollModule,
         MatExpansionModule,
@@ -37,13 +34,10 @@ import {
         SearchCheckboxModule,
         NgImageSliderModule,
         DirectivesModule,
-        AffiliateLinksTabModule,
+    AffiliateLinksTabModule,
         CustomLinksTabModule,
     ],
     exports: [CreativeDetailsComponent],
-    providers: [CampaignService, NgNavigatorShareService],
-    entryComponents: [
-        CreativeTabsComponent
-    ]
+    providers: [CampaignService, NgNavigatorShareService]
 })
 export class CreativeDetailsModule { }

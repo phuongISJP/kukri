@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material';
 import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
 
@@ -16,6 +15,7 @@ import { ItemTagsModule } from './item-tags.module';
 import { SearchRadioModule } from './search-radio.module';
 import { SearchPeriodModule } from './search-period.module';
 import { ConversionReportSearchMobileDialogModule } from './conversion-report-search-mobile-dialog.module';
+import { MatFormFieldModule } from "@angular/material/form-field";
 
 @NgModule({
   declarations: [ ConversionReportSearchComponent ],

@@ -1,5 +1,7 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { AccountSettingsComponent } from '../../../app/dashboard/account-settings/account-settings.component';
+import {
+    AccountSettingsComponent
+} from '../../../app/dashboard/account-settings/account-settings.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -10,11 +12,10 @@ import {
     CountryService,
     ItemTab,
     PagesService,
-    PaymentsService,
     PropertyTabPaths,
     SiteService
 } from '../../../app';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../app/store/app.state';
 
@@ -48,7 +49,7 @@ class MockPagesService {
 
 class MockStore {
     select() {
-        return Observable.of( null );
+        return of( null );
     }
 }
 

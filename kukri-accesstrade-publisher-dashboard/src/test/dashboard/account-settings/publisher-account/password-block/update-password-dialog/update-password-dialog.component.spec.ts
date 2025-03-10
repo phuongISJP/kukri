@@ -3,9 +3,9 @@ import {
     UpdatePasswordDialogComponent
 } from '../../../../../../app/dashboard/account-settings';
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { ElementRef } from '@angular/core';
-import { MatDialogRef } from '@angular/material';
+import { MatDialogRef } from "@angular/material/dialog";
 
 class MockStringService {
     hashMd5( value: string ): string {
@@ -15,7 +15,7 @@ class MockStringService {
 
 class MockPublisherAccountService {
     updatePassword( password: string ): Observable<boolean> {
-        return Observable.of( true );
+        return of( true );
     }
 }
 
@@ -43,11 +43,14 @@ describe( 'UpdatePasswordDialogComponent Test', () => {
     const mockAlertsService = new MockAlertsService();
     const mockMatDialogRef = new MockMatDialogRef();
 
-    beforeEach( async () => {
-        await TestBed.configureTestingModule( {
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
             providers: [
                 { provide: StringService, useValue: mockStringService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                {
+                    provide: PublisherAccountService,
+                    useValue: mockPublisherAccountService
+                },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: AlertsService, useValue: mockAlertsService },
                 { provide: MatDialogRef, useValue: mockMatDialogRef }
@@ -67,7 +70,7 @@ describe( 'UpdatePasswordDialogComponent Test', () => {
             underTest.currentPasswordInput = new ElementRef( { type: 'password' } );
             underTest.newPasswordInput = new ElementRef( { type: 'password' } );
             underTest.newPasswordConfirmationInput = new ElementRef( { type: 'password' } );
-            dialogRef = TestBed.get( MatDialogRef );
+            dialogRef = TestBed.inject( MatDialogRef );
             dialogRef.componentInstance = underTest;
         } ) );
 
@@ -84,7 +87,7 @@ describe( 'UpdatePasswordDialogComponent Test', () => {
         const newPassword = 'hashedNewPassword';
         const password = new Password( currentPassword, newPassword );
         spyOn( mockStringService, 'hashMd5' ).and.returnValues( currentPassword, newPassword );
-        spyOn( mockPublisherAccountService, 'updatePassword' ).and.returnValue( Observable.of( isPasswordUpdated ) );
+        spyOn( mockPublisherAccountService, 'updatePassword' ).and.returnValue( of( isPasswordUpdated ) );
         spyOn( mockAlertsService, 'showSuccess' ).and.stub();
         spyOn( mockLocalizationService, 'localize' ).and.returnValue( expectedSuccessMessage );
         spyOn( mockMatDialogRef, 'close' ).and.stub();

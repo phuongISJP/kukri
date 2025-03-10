@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
     imports: [
         DirectivesModule,
         PipesModule,
-        TranslateModule,
+        TranslateModule.forRoot(),
         CommonModule
     ],
     exports: [YourLifetimeRewardComponent]

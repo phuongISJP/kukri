@@ -10,7 +10,7 @@ import { ItemGroup, Item } from "../../models"
 export class SingleSelectorComponent {
     @Input() itemGroups: ItemGroup[];
     @Input() selectedItem: Item;
-    @Input() hasChildren: boolean;
+    @Input() hasChildren: boolean = false;
     @Input() isModernStyle: boolean = false;
     @Output() onItemChanged: EventEmitter<Item> = new EventEmitter<Item>();
 

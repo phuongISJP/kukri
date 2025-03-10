@@ -9,10 +9,7 @@
                   class="link" [class.url-break-line]="breakLine">{{ link }}</code>
             <div class="copy-and-share-icon-block">
                 <div class="circle-icon-button">
-                  <span class="material-symbols-outlined tooltip-sm"
-                        [atTooltip]="'Copy link' | translate"
-                        [clip]="link"
-                        (onClip)="onCopyLink()">content_copy</span>
+                  <span class="material-symbols-outlined tooltip-sm" [atTooltip]="'Copy link' | translate" (click)="onCopyLink()">content_copy</span>
                 </div>
             </div>
         </div>

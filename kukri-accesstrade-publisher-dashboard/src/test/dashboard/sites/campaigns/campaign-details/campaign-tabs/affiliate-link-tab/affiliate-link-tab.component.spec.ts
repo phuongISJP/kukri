@@ -1,8 +1,9 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { AffiliateLinkTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/affiliate-link-tab';
-import { Campaign, ProductFeed, QuickLink, TextLink } from 'src/app/shared/models';
+import { inject, TestBed } from '@angular/core/testing';
+import {
+    AffiliateLinkTabComponent
+} from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/affiliate-link-tab';
+import { Campaign, QuickLink, TextLink } from 'src/app/shared/models';
 import { CreativeService, SiteService } from 'src/app/shared/services';
-import { Assert } from 'src/test/assert';
 import { Observable, of, throwError } from 'rxjs';
 
 class MockCreativeService {
@@ -52,7 +53,7 @@ describe( 'AffiliateLinkTabComponent Test', () => {
         underTest.campaign = new Campaign( campaignId, '' );
         const error: Error = new Error();
         const quickLink: QuickLink = new QuickLink();
-        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( throwError( error ) );
+        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( throwError( () =>  error ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( underTest, 'getTextLinks' ).and.stub();
 
@@ -106,7 +107,7 @@ describe( 'AffiliateLinkTabComponent Test', () => {
 
     it( 'Method getTextLinks SHOULD not set data WHEN api call is not successful', () => {
         // given
-        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( throwError( "" ) );
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( throwError( () =>  "" ) );
 
         // when
         underTest.getTextLinks( );

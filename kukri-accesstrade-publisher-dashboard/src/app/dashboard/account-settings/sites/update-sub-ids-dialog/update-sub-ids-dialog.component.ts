@@ -1,11 +1,11 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 
 import { ADDITIONAL_SUB_ID, DeviceService, optionalSubIds, PropertyTabPaths, SiteService, SubId, SubIdGroup } from '../../../../shared';
 import { removeError, setControlError } from '../../../../shared/assets/scripts/customized/custom-validate';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 export interface UpdateSubIdsDialogData {
   siteId: number;
@@ -23,7 +23,7 @@ export class UpdateSubIdsDialogComponent implements OnInit, AfterViewInit, OnDes
   isUpdating = false;
   isFailed = false;
   optionalSubIdsList: SubId[] = optionalSubIds;
-  editTrackingUrlForm: FormGroup;
+  editTrackingUrlForm: UntypedFormGroup;
   isDuplicateWhenAddNew = false;
   isDuplicateWhenEdit = false;
 
@@ -38,17 +38,17 @@ export class UpdateSubIdsDialogComponent implements OnInit, AfterViewInit, OnDes
     @Inject(MAT_DIALOG_DATA) public data: UpdateSubIdsDialogData,
     private readonly dialogRef: MatDialogRef<UpdateSubIdsDialogComponent>,
     private readonly siteService: SiteService,
-    private readonly formBuilder: FormBuilder,
+    private readonly formBuilder: UntypedFormBuilder,
     private readonly deviceService: DeviceService,
   ) {
   }
 
   get optionalSubIdsFormArray() {
-    return this.editTrackingUrlForm.get('optionalSubIds') as FormArray;
+    return this.editTrackingUrlForm.get('optionalSubIds') as UntypedFormArray;
   }
 
   get customSubIdsFormArray() {
-    return this.editTrackingUrlForm.get('customSubIds') as FormArray;
+    return this.editTrackingUrlForm.get('customSubIds') as UntypedFormArray;
   }
 
   get subIdNameControl() {
@@ -108,9 +108,9 @@ export class UpdateSubIdsDialogComponent implements OnInit, AfterViewInit, OnDes
     if (this.data.customSubIdsList.length > 0) {
       this.data.customSubIdsList.forEach((subId: SubId) => {
         this.customSubIdsFormArray.push(this.formBuilder.group({
-          label: new FormControl(subId.name),
-          value: new FormControl(subId.value, [ Validators.required ]),
-          name: new FormControl(subId.name, [ Validators.required ]),
+          label: new UntypedFormControl(subId.name),
+          value: new UntypedFormControl(subId.value, [ Validators.required ]),
+          name: new UntypedFormControl(subId.name, [ Validators.required ]),
         }));
       });
     }
@@ -158,9 +158,9 @@ export class UpdateSubIdsDialogComponent implements OnInit, AfterViewInit, OnDes
         name: this.subIdNameControl.value
       };
       this.customSubIdsFormArray.push(this.formBuilder.group({
-        label: new FormControl(data.label),
-        value: new FormControl(data.value, [ Validators.required ]),
-        name: new FormControl(data.name, [ Validators.required ]),
+        label: new UntypedFormControl(data.label),
+        value: new UntypedFormControl(data.value, [ Validators.required ]),
+        name: new UntypedFormControl(data.name, [ Validators.required ]),
       }));
       this.tempSubIds.push(new SubId(data.label, data.value, data.name));
     }

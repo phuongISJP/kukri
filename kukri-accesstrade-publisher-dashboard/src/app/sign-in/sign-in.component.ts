@@ -18,7 +18,6 @@ import {
     SiteService,
     siteStatus
 } from '../shared';
-import {Response} from "@angular/http";
 import * as uuid from 'uuid';
 import {env} from "../../environments/environment";
 

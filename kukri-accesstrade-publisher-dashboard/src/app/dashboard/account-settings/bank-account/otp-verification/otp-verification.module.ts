@@ -10,7 +10,7 @@ import {DirectivesModule} from "../../../../shared/modules/directives.module";
 @NgModule({
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslateModule.forRoot(),
         BaseModule,
         FormsModule,
         PipesModule,

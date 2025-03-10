@@ -18,8 +18,16 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
-            "showCircularDependencies": false,
-            "aot": false,
+            "allowedCommonJsDependencies": [
+              "moment",
+              "moment-timezone",
+              "crypto-js",
+              "rxjs/Rx",
+              "rxjs/observable/forkJoin",
+              "angular5-csv/dist/Angular5-csv",
+              "ng2-validation",
+              "ts-md5/dist/md5"
+            ],
             "assets": [
               "src/favicon.ico",
               "src/assets",
@@ -29,7 +37,7 @@
               "src/custom-theme.scss",
               "node_modules/font-awesome/css/font-awesome.css",
               "node_modules/ionicons/css/ionicons.css",
-              "node_modules/bootstrap-daterangepicker/daterangepicker.css",
+              "src/app/shared/assets/scripts/daterangepicker/daterangepicker.css",
               "node_modules/perfect-scrollbar/src/perfect-scrollbar.css",
               "src/app/shared/assets/styles/materia/styles.css",
               "src/app/shared/assets/styles/customized/styles.scss",
@@ -46,12 +54,18 @@
               "node_modules/jquery/dist/jquery.js",
               "node_modules/bootstrap/dist/js/bootstrap.js",
               "node_modules/moment/min/moment.min.js",
-              "node_modules/bootstrap-daterangepicker/daterangepicker.js",
+              "src/app/shared/assets/scripts/daterangepicker/daterangepicker.js",
               "node_modules/perfect-scrollbar/src/perfect-scrollbar.js",
               "node_modules/core-js/client/shim.min.js",
               "node_modules/zone.js/dist/zone.js",
               "node_modules/reflect-metadata/Reflect.js"
-            ]
+            ],
+            "vendorChunk": true,
+            "extractLicenses": false,
+            "buildOptimizer": false,
+            "sourceMap": true,
+            "optimization": false,
+            "namedChunks": true
           },
           "configurations": {
             "prod.id": {
@@ -64,7 +78,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -76,8 +89,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
@@ -91,7 +104,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -103,8 +115,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
@@ -118,7 +130,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -130,8 +141,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
@@ -142,10 +153,8 @@
                   "with": "src/environments/environment.staging.id.ts"
                 }
               ],
-              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -157,8 +166,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
@@ -169,10 +178,8 @@
                   "with": "src/environments/environment.staging.th.ts"
                 }
               ],
-              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -184,8 +191,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
@@ -196,10 +203,8 @@
                   "with": "src/environments/environment.staging.vn.ts"
                 }
               ],
-              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -211,12 +216,19 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
                 }
               ]
             },
             "dev.id": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
+                }
+              ],
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -224,15 +236,14 @@
                 }
               ]
             },
-            "fedev.id": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.fedev.id.ts"
-                }
-              ]
-            },
             "dev.th": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
+                }
+              ],
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -241,6 +252,13 @@
               ]
             },
             "dev.vn": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
+                }
+              ],
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -248,7 +266,8 @@
                 }
               ]
             }
-          }
+          },
+          "defaultConfiguration": ""
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
@@ -258,9 +277,6 @@
           "configurations": {
             "dev.id": {
               "browserTarget": "kukri-accesstrade-publisher-dashboard:build:dev.id"
-            },
-            "fedev.id": {
-              "browserTarget": "kukri-accesstrade-publisher-dashboard:build:fedev.id"
             },
             "dev.th": {
               "browserTarget": "kukri-accesstrade-publisher-dashboard:build:dev.th"
@@ -309,19 +325,6 @@
             "scripts": []
           }
         },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "tsconfig.app.json",
-              "tsconfig.spec.json",
-              "e2e/tsconfig.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
-        },
         "e2e": {
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
@@ -335,6 +338,9 @@
           }
         }
       }
-    }},
-  "defaultProject": "kukri-accesstrade-publisher-dashboard"
+    }
+  },
+  "cli": {
+    "analytics": "2ea36070-b7ec-4da3-8b15-aab987ae93e4"
+  }
 }

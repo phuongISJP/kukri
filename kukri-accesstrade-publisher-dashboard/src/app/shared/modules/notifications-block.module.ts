@@ -13,12 +13,11 @@ import { NotificationDetailsModalModule } from './notification-details-modal.mod
         CommonModule,
         PagingControllerModule,
         PipesModule,
-        TranslateModule,
+        TranslateModule.forRoot(),
         RouterModule,
         NotificationDetailsModalModule
     ],
-    entryComponents: [NotificationsBlockComponent],
-    exports: [NotificationsBlockComponent],
+    exports: [NotificationsBlockComponent]
 } )
 export class NotificationsBlockModule {
 }

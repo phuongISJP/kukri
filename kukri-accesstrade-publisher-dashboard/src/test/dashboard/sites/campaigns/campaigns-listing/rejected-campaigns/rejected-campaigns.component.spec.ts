@@ -2,7 +2,6 @@ import { inject, TestBed } from '@angular/core/testing';
 import { ViewportScroller } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
-    Campaign,
     CampaignListPayload,
     CampaignService,
     campaignTabDescription,
@@ -10,6 +9,7 @@ import {
     CreativeService,
     FindCampaignListRequest,
     LocalStorageService,
+    PublisherAccountService,
     SiteService
 } from 'src/app';
 import { RejectedCampaignsComponent } from '../../../../../../app';
@@ -19,6 +19,7 @@ import {
     loadListRejectedCampaigns
 } from '../../../../../../app/store/actions/campaigns.actions';
 import { MockStore } from '../base-campaigns-listing.component.spec';
+import { Observable, of } from "rxjs";
 
 class MockCampaignService {
 }
@@ -38,6 +39,12 @@ export class MockLocalStorageService {
 export class MockCreativeService {
 }
 
+class MockPublisherAccountService {
+    getCurrency(): Observable<any> {
+        return of (null)
+    }
+}
+
 describe( 'RejectedCampaignsComponent', () => {
     let underTest: RejectedCampaignsComponent;
 
@@ -48,6 +55,7 @@ describe( 'RejectedCampaignsComponent', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
     const mockStore = new MockStore();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -59,22 +67,23 @@ describe( 'RejectedCampaignsComponent', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: Store, useValue: mockStore },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller, Store],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller, Store, PublisherAccountService],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
           router: Router, creativeService: CreativeService, localStorageService: LocalStorageService,
-          viewportScroller: ViewportScroller, store: Store<AppState> ) => {
+          viewportScroller: ViewportScroller, store: Store<AppState>, publisherAccountService: PublisherAccountService ) => {
             underTest = new RejectedCampaignsComponent(
                 campaignService,
                 siteService,
                 activatedRoute,
                 router,
-                creativeService, localStorageService, viewportScroller, store );
+                creativeService, localStorageService, viewportScroller, store, publisherAccountService );
         }
     ) );
 

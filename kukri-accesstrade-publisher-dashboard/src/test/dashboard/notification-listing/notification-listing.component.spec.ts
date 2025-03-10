@@ -7,12 +7,12 @@ import {
     PagesService
 } from '../../../app';
 import { inject, TestBed } from '@angular/core/testing';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 
 class MockNotificationService {
     listNotifications(): Observable<Notification[]> {
-        return Observable.of( [] );
+        return of( [] );
     }
 }
 
@@ -21,7 +21,7 @@ class MockPagesService {
 }
 
 class MockDeviceService {
-    isMobile$ = Observable.of( true );
+    isMobile$ = of( true );
 }
 
 describe( 'NotificationListingComponent Test', () => {
@@ -29,7 +29,7 @@ describe( 'NotificationListingComponent Test', () => {
     const mockNotificationService = new MockNotificationService();
     const mockPagesService = new MockPagesService();
     const mockDialog = jasmine.createSpyObj( 'MatDialog', ['open'] );
-    const mockDeviceService = new MockDeviceService();
+    const mockDeviceService = new MockDeviceService()
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -59,6 +59,7 @@ describe( 'NotificationListingComponent Test', () => {
             mockPagesService.pageTitle.next( 'Notifications' );
         }
     ) );
+
     afterEach( () => {
         underTest.isMobileSubscription.unsubscribe();
     } );
@@ -90,7 +91,7 @@ describe( 'NotificationListingComponent Test', () => {
                 style: 'DEFAULT',
             }
         ] as Notification[];
-        spyOn( mockNotificationService, 'listNotifications' ).and.returnValue( Observable.of( mockNotifications ) );
+        spyOn( mockNotificationService, 'listNotifications' ).and.returnValue( of( mockNotifications ) );
 
         // when
         underTest.getNotifications();
@@ -102,7 +103,7 @@ describe( 'NotificationListingComponent Test', () => {
 
     it( 'Method getNotifications SHOULD not set notifications WHEN error occurred', () => {
         // given
-        spyOn( mockNotificationService, 'listNotifications' ).and.returnValue( Observable.throw( 'error' ) );
+        spyOn( mockNotificationService, 'listNotifications' ).and.returnValue( throwError( () =>  'error' ) );
 
         // when
         underTest.getNotifications();
@@ -115,7 +116,7 @@ describe( 'NotificationListingComponent Test', () => {
     it('Method openModal SHOULD set modalConfig with mobile configuration WHEN window width is less than 768', () => {
         // given
         const mockNotification = { id: 1, subject: 'subject', description: 'description' } as Notification;
-        underTest.isMobile = true;
+        underTest.isMobile = true
         const expectedModalConfig = {
             data: mockNotification,
             width: '100%',

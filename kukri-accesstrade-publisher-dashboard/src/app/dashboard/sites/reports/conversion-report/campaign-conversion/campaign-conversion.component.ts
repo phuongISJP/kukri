@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import {
+  CampaignDetails,
   ConversionProduct,
   ConversionReport,
   ConversionReportConditions,
@@ -9,9 +10,9 @@ import {
 } from 'src/app/shared';
 import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
 import { ConversionDetailsComponent } from '../conversion-details/conversion-details.component';
-import { MatDialog } from '@angular/material';
 import { first } from "rxjs/operators";
 import {DropdownPosition} from "@ng-select/ng-select";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: 'app-campaign-conversion',
@@ -19,7 +20,7 @@ import {DropdownPosition} from "@ng-select/ng-select";
   styleUrls: ['./campaign-conversion.component.scss']
 })
 export class CampaignConversionComponent extends BasePaginationComponent<ConversionReport> implements OnInit, AfterViewInit {
-  @ViewChild('tableReport', {static:false}) tableReport : ElementRef
+  @ViewChild('tableReport') tableReport : ElementRef
   @Input() conditions: ConversionReportConditions = new ConversionReportConditions();
   @Output() backPage = new EventEmitter();
   @Input() customerType: string;
@@ -32,9 +33,6 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   campaignName: string;
   dropdownPosition: DropdownPosition = 'top';
 
-  campaignSummaryPage: number;
-  campaignSummaryPageSize: number;
-
   constructor(
     private countryService: CountryService,
     private reportService: ReportService,
@@ -46,7 +44,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   ngOnInit() {
     this.loadZoneId();
     this.setPage(1);
-    this.reportService.campaignDetail$.pipe(first()).subscribe(campaignDetails => {
+    this.reportService.campaignDetail$.pipe(first()).subscribe((campaignDetails: CampaignDetails) => {
         if (campaignDetails) {
             this.campaignName = campaignDetails.campaignName;
         }

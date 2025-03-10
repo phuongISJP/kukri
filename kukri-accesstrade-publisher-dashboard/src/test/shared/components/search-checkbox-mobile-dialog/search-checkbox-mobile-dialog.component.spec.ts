@@ -1,11 +1,16 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import {
+    UntypedFormArray,
+    UntypedFormBuilder,
+    UntypedFormControl,
+    UntypedFormGroup
+} from '@angular/forms';
 
 import {
-  ItemGroup,
-  SearchCheckboxMobileDialogComponent,
-  SearchCheckboxMobileDialogData,
+    ItemGroup,
+    SearchCheckboxMobileDialogComponent,
+    SearchCheckboxMobileDialogData,
 } from '../../../../app';
 
 export class MockMatDialogRef {
@@ -37,27 +42,27 @@ describe('SearchCheckboxMobileDialogComponent Test', () => {
       providers: [
         { provide: MAT_DIALOG_DATA, useValue: mockDialogData },
         { provide: MatDialogRef, useValue: mockMatDialogRef },
-        { provide: FormBuilder, useValue: mockFormBuilder },
+        { provide: UntypedFormBuilder, useValue: mockFormBuilder },
       ]
     });
   });
   beforeEach(
-    inject([ MAT_DIALOG_DATA, MatDialogRef, FormBuilder ], (
+    inject([ MAT_DIALOG_DATA, MatDialogRef, UntypedFormBuilder ], (
         data: SearchCheckboxMobileDialogData,
         dialogRef: MatDialogRef<SearchCheckboxMobileDialogComponent>,
-        formBuilder: FormBuilder,
+        formBuilder: UntypedFormBuilder,
       ) => {
         dialogRef.close = jasmine.createSpy('close');
         underTest = new SearchCheckboxMobileDialogComponent(data, dialogRef, formBuilder);
-        const formArray = new FormArray([
-          new FormGroup({
-            name: new FormControl('name'),
-            value: new FormControl(1),
-            checked: new FormControl(false),
+        const formArray = new UntypedFormArray([
+          new UntypedFormGroup({
+            name: new UntypedFormControl('name'),
+            value: new UntypedFormControl(1),
+            checked: new UntypedFormControl(false),
           }),
         ]);
-        underTest.searchCheckboxForm = new FormGroup({
-          keyword: new FormControl('keyword'),
+        underTest.searchCheckboxForm = new UntypedFormGroup({
+          keyword: new UntypedFormControl('keyword'),
           itemGroups: formArray,
         });
       },
@@ -94,10 +99,10 @@ describe('SearchCheckboxMobileDialogComponent Test', () => {
   it('Method isShowItemGroup SHOULD return true WHEN item includes keyword', () => {
     // given
     underTest.searchCheckboxForm.controls['keyword'].patchValue('name', { emitEvent: false });
-    const formGroup = new FormGroup({
-      name: new FormControl('name'),
-      value: new FormControl(1),
-      checked: new FormControl(false),
+    const formGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('name'),
+      value: new UntypedFormControl(1),
+      checked: new UntypedFormControl(false),
     });
 
     // when
@@ -110,13 +115,13 @@ describe('SearchCheckboxMobileDialogComponent Test', () => {
   it('Method isShowItemGroup SHOULD return true WHEN has sub item includes keyword', () => {
     // given
     underTest.searchCheckboxForm.controls['keyword'].patchValue('sub', { emitEvent: false });
-    const formArray = new FormArray([
-      new FormGroup({ name: new FormControl('sub'), value: new FormControl(2), checked: new FormControl(false) }),
+    const formArray = new UntypedFormArray([
+      new UntypedFormGroup({ name: new UntypedFormControl('sub'), value: new UntypedFormControl(2), checked: new UntypedFormControl(false) }),
     ]);
-    const formGroup = new FormGroup({
-      name: new FormControl('name'),
-      value: new FormControl(1),
-      checked: new FormControl(false),
+    const formGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('name'),
+      value: new UntypedFormControl(1),
+      checked: new UntypedFormControl(false),
       items: formArray,
     });
 
@@ -130,13 +135,13 @@ describe('SearchCheckboxMobileDialogComponent Test', () => {
   it('Method isShowItemGroup SHOULD return false WHEN both parent and child do not include keyword', () => {
     // given
     underTest.searchCheckboxForm.controls['keyword'].patchValue('keyword', { emitEvent: false });
-    const formArray = new FormArray([
-      new FormGroup({ name: new FormControl('sub'), value: new FormControl(2), checked: new FormControl(false) }),
+    const formArray = new UntypedFormArray([
+      new UntypedFormGroup({ name: new UntypedFormControl('sub'), value: new UntypedFormControl(2), checked: new UntypedFormControl(false) }),
     ]);
-    const formGroup = new FormGroup({
-      name: new FormControl('name'),
-      value: new FormControl(1),
-      checked: new FormControl(false),
+    const formGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('name'),
+      value: new UntypedFormControl(1),
+      checked: new UntypedFormControl(false),
       items: formArray,
     });
 
@@ -150,10 +155,10 @@ describe('SearchCheckboxMobileDialogComponent Test', () => {
   it('Method isShowItemGroup SHOULD return true WHEN item includes keyword', () => {
     // given
     underTest.searchCheckboxForm.controls['keyword'].patchValue('name', { emitEvent: false });
-    const formGroup = new FormGroup({
-      name: new FormControl('name'),
-      value: new FormControl(1),
-      checked: new FormControl(false),
+    const formGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('name'),
+      value: new UntypedFormControl(1),
+      checked: new UntypedFormControl(false),
     });
 
     // when
@@ -166,13 +171,13 @@ describe('SearchCheckboxMobileDialogComponent Test', () => {
   it('Method isShowItemGroup SHOULD return true WHEN has sub item includes keyword', () => {
     // given
     underTest.searchCheckboxForm.controls['keyword'].patchValue('sub', { emitEvent: false });
-    const formArray = new FormArray([
-      new FormGroup({ name: new FormControl('sub'), value: new FormControl(2), checked: new FormControl(false) }),
+    const formArray = new UntypedFormArray([
+      new UntypedFormGroup({ name: new UntypedFormControl('sub'), value: new UntypedFormControl(2), checked: new UntypedFormControl(false) }),
     ]);
-    const formGroup = new FormGroup({
-      name: new FormControl('name'),
-      value: new FormControl(1),
-      checked: new FormControl(false),
+    const formGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('name'),
+      value: new UntypedFormControl(1),
+      checked: new UntypedFormControl(false),
       items: formArray,
     });
 
@@ -186,13 +191,13 @@ describe('SearchCheckboxMobileDialogComponent Test', () => {
   it('Method isShowItemGroup SHOULD return false WHEN both item and sub item do not include keyword', () => {
     // given
     underTest.searchCheckboxForm.controls['keyword'].patchValue('keyword', { emitEvent: false });
-    const formArray = new FormArray([
-      new FormGroup({ name: new FormControl('sub'), value: new FormControl(2), checked: new FormControl(false) }),
+    const formArray = new UntypedFormArray([
+      new UntypedFormGroup({ name: new UntypedFormControl('sub'), value: new UntypedFormControl(2), checked: new UntypedFormControl(false) }),
     ]);
-    const formGroup = new FormGroup({
-      name: new FormControl('name'),
-      value: new FormControl(1),
-      checked: new FormControl(false),
+    const formGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('name'),
+      value: new UntypedFormControl(1),
+      checked: new UntypedFormControl(false),
       items: formArray,
     });
 
@@ -206,15 +211,15 @@ describe('SearchCheckboxMobileDialogComponent Test', () => {
   it('Method isShowSubItemGroup SHOULD return true WHEN parent item includes keyword', () => {
     // given
     underTest.searchCheckboxForm.controls['keyword'].patchValue('name', { emitEvent: false });
-    const formGroup = new FormGroup({
-      name: new FormControl('name'),
-      value: new FormControl(1),
-      checked: new FormControl(false),
+    const formGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('name'),
+      value: new UntypedFormControl(1),
+      checked: new UntypedFormControl(false),
     });
-    const subFormGroup = new FormGroup({
-      name: new FormControl('sub'),
-      value: new FormControl(2),
-      checked: new FormControl(false),
+    const subFormGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('sub'),
+      value: new UntypedFormControl(2),
+      checked: new UntypedFormControl(false),
     });
 
     // when
@@ -227,15 +232,15 @@ describe('SearchCheckboxMobileDialogComponent Test', () => {
   it('Method isShowSubItemGroup SHOULD return true WHEN sub item includes keyword', () => {
     // given
     underTest.searchCheckboxForm.controls['keyword'].patchValue('sub', { emitEvent: false });
-    const formGroup = new FormGroup({
-      name: new FormControl('name'),
-      value: new FormControl(1),
-      checked: new FormControl(false),
+    const formGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('name'),
+      value: new UntypedFormControl(1),
+      checked: new UntypedFormControl(false),
     });
-    const subFormGroup = new FormGroup({
-      name: new FormControl('sub'),
-      value: new FormControl(2),
-      checked: new FormControl(false),
+    const subFormGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('sub'),
+      value: new UntypedFormControl(2),
+      checked: new UntypedFormControl(false),
     });
 
     // when
@@ -248,15 +253,15 @@ describe('SearchCheckboxMobileDialogComponent Test', () => {
   it('Method isShowSubItemGroup SHOULD return false WHEN both parent and sub item do not include keyword', () => {
     // given
     underTest.searchCheckboxForm.controls['keyword'].patchValue('keyword', { emitEvent: false });
-    const formGroup = new FormGroup({
-      name: new FormControl('name'),
-      value: new FormControl(1),
-      checked: new FormControl(false),
+    const formGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('name'),
+      value: new UntypedFormControl(1),
+      checked: new UntypedFormControl(false),
     });
-    const subFormGroup = new FormGroup({
-      name: new FormControl('sub'),
-      value: new FormControl(2),
-      checked: new FormControl(false),
+    const subFormGroup = new UntypedFormGroup({
+      name: new UntypedFormControl('sub'),
+      value: new UntypedFormControl(2),
+      checked: new UntypedFormControl(false),
     });
 
     // when

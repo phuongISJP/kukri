@@ -31,14 +31,14 @@ class MockBankAccountService {
     bankAccount$ = this.bankAccount.asObservable();
 
     getBankAccount() {
-        return Observable.of(new BankAccount());
+        return of(new BankAccount());
     };
 
     listBank() {
     };
 
     updateBankAccount() {
-        return Observable.of(true);
+        return of(true);
     }
 
     reloadBankAccountAfterUpdate(): void {
@@ -68,7 +68,7 @@ class MockOtpGuard {
 class MockStore {
     dispatch() {}
     select() {
-        return Observable.of(null);
+        return of(null);
     }
 }
 
@@ -127,13 +127,13 @@ describe('UpdateBankAccountComponent Test', () => {
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
-        spyOn(mockBankAccountService, 'listBank').and.returnValue(Observable.of(banks));
-        spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(Observable.of(currencies));
+        spyOn(mockBankAccountService, 'listBank').and.returnValue(of(banks));
+        spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(of(currencies));
         spyOn(underTest, 'checkOtherBank').and.stub();
         spyOn(mockLocalizationService, 'localize').and.callFake(data => {
             return data;
         });
-        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(accountSettingChecking));
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of(accountSettingChecking));
 
         // when
         underTest.ngOnInit();
@@ -165,13 +165,13 @@ describe('UpdateBankAccountComponent Test', () => {
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
-        spyOn(mockBankAccountService, 'listBank').and.returnValue(Observable.of(banks));
-        spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(Observable.of(currencies));
+        spyOn(mockBankAccountService, 'listBank').and.returnValue(of(banks));
+        spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(of(currencies));
         spyOn(underTest, 'checkOtherBank').and.stub();
         spyOn(mockLocalizationService, 'localize').and.callFake(data => {
             return data;
         });
-        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(accountSettingChecking));
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of(accountSettingChecking));
 
 
         // when
@@ -204,13 +204,13 @@ describe('UpdateBankAccountComponent Test', () => {
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
-        spyOn(mockBankAccountService, 'listBank').and.returnValue(Observable.of(banks));
-        spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(Observable.of(currencies));
+        spyOn(mockBankAccountService, 'listBank').and.returnValue(of(banks));
+        spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(of(currencies));
         spyOn(underTest, 'checkOtherBank').and.stub();
         spyOn(mockLocalizationService, 'localize').and.callFake(data => {
             return data;
         });
-        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(accountSettingChecking));
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of(accountSettingChecking));
 
         // when
         underTest.ngOnInit();
@@ -239,16 +239,16 @@ describe('UpdateBankAccountComponent Test', () => {
         const banks: Item[] = [new Item("name1", 1), new Item("name2", 2)];
         bankAccount.bankId = 3;
         const currencies: Currency[] = [new Currency("code1", "name1"), new Currency("code2", "name2")]
-        spyOn(mockBankAccountService, 'listBank').and.returnValue(Observable.of(banks));
+        spyOn(mockBankAccountService, 'listBank').and.returnValue(of(banks));
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
-        spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(Observable.of(currencies));
+        spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(of(currencies));
         spyOn(underTest, 'checkOtherBank').and.stub();
         spyOn(mockLocalizationService, 'localize').and.callFake(data => {
             return data;
         });
-        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(accountSettingChecking));
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of(accountSettingChecking));
 
         // when
         underTest.ngOnInit();
@@ -280,13 +280,13 @@ describe('UpdateBankAccountComponent Test', () => {
         const spyBankAccount = mockBankAccountService.bankAccount$ = new Observable<BankAccount>(observer => {
             observer.next(bankAccount);
         });
-        spyOn(mockBankAccountService, 'listBank').and.returnValue(Observable.of(banks));
-        spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(Observable.of(currencies));
+        spyOn(mockBankAccountService, 'listBank').and.returnValue(of(banks));
+        spyOn(mockCurrencyService, 'getAvailableCurrencies').and.returnValue(of(currencies));
         spyOn(underTest, 'checkOtherBank').and.stub();
         spyOn(mockLocalizationService, 'localize').and.callFake(data => {
             return data;
         });
-        mockStore.select = jasmine.createSpy('select').and.returnValue(Observable.of(accountSettingChecking));
+        mockStore.select = jasmine.createSpy('select').and.returnValue(of(accountSettingChecking));
 
         // when
         underTest.ngOnInit();
@@ -430,7 +430,7 @@ describe('UpdateBankAccountComponent Test', () => {
         const isBankAccountUpdated = false;
         const navigateLink = ['/dashboard/account-settings/bank-account/show'];
         spyOn(underTest.editBankAccountForm.form, 'markAsDirty').and.stub();
-        spyOn(mockBankAccountService, 'updateBankAccount').and.returnValue(Observable.of(isBankAccountUpdated));
+        spyOn(mockBankAccountService, 'updateBankAccount').and.returnValue(of(isBankAccountUpdated));
         spyOn(mockRouter, 'navigate').and.stub();
         spyOn(mockBankAccountService, 'reloadBankAccountAfterUpdate').and.stub();
         spyOn(mockStore, 'dispatch').and.stub();

@@ -1,19 +1,21 @@
-import {TestBed, inject} from "@angular/core/testing";
-import {Observable} from 'rxjs';
+import { inject, TestBed } from "@angular/core/testing";
+import { Observable, of } from 'rxjs';
 import {
     ApiService,
+    CampaignReward,
     LocalStorageService,
     MomentService,
-    PaymentsService,
-    PaymentSummary,
     PaymentProcessSummary,
-    CampaignReward
+    PaymentsService,
+    PaymentSummary
 } from "../../../../app";
-import {Assert} from "../../../assert";
+import { Assert } from "../../../assert";
 import * as moment from "moment";
-import {InvoiceDetail} from "src/app/shared/models/payments/invoice-detail.model";
-import {CampaignRewardDetail} from "src/app/shared/models/payments/campaign-reward-detail.model";
-import {PaymentProcessType} from "src/app/shared/models/payments/payment-process.model";
+import { InvoiceDetail } from "src/app/shared/models/payments/invoice-detail.model";
+import {
+    CampaignRewardDetail
+} from "src/app/shared/models/payments/campaign-reward-detail.model";
+import { PaymentProcessType } from "src/app/shared/models/payments/payment-process.model";
 
 export class MockApiService {
     getData(path: string): Observable<any> {
@@ -87,7 +89,7 @@ describe("PaymentsService Test", () => {
         const fromMonth: string = '2021-03';
         const toMonth: string = '2021-04';
         const invoiceNumber: string = 'testInvoiceNumber';
-        spyOn(mockApiService, 'getData').and.returnValue(Observable.of());
+        spyOn(mockApiService, 'getData').and.returnValue(of());
 
         // when
         const actual = underTest.getPayments(fromMonth, toMonth, invoiceNumber);
@@ -103,7 +105,7 @@ describe("PaymentsService Test", () => {
         const zipFileName = 'createZipFileName';
         spyOn(underTest, 'createZipFileName').and.returnValue(zipFileName);
         spyOn(underTest, 'createExcelFileName').and.stub();
-        spyOn(mockApiService, 'getBinaryFileData').and.returnValue(Observable.of());
+        spyOn(mockApiService, 'getBinaryFileData').and.returnValue(of());
 
         // when
         const actual = underTest.downloadInvoice(targetInvoiceNumbers);
@@ -122,7 +124,7 @@ describe("PaymentsService Test", () => {
         const excelFileName = 'excelFileName';
         spyOn(underTest, 'createZipFileName').and.stub();
         spyOn(underTest, 'createExcelFileName').and.returnValue(excelFileName);
-        spyOn(mockApiService, 'getBinaryFileData').and.returnValue(Observable.of());
+        spyOn(mockApiService, 'getBinaryFileData').and.returnValue(of());
 
         // when
         const actual = underTest.downloadInvoice(targetInvoiceNumbers);
@@ -166,7 +168,7 @@ describe("PaymentsService Test", () => {
     it("Method getPaymentSummary SHOULD return correct data WHEN called", () => {
         // given
         let expected: PaymentSummary = new PaymentSummary(100, 100, 200, 300, 400);
-        spyOn(mockApiService, 'getData').and.returnValue(Observable.of(expected));
+        spyOn(mockApiService, 'getData').and.returnValue(of(expected));
 
         // when
         const actual = underTest.getPaymentSummary();
@@ -185,7 +187,7 @@ describe("PaymentsService Test", () => {
             month: 6,
             year: 2023
         }), new CampaignReward("test2", 60, {month: 6, year: 2023})]);
-        spyOn(mockApiService, 'getData').and.returnValue(Observable.of(expected));
+        spyOn(mockApiService, 'getData').and.returnValue(of(expected));
 
         // when
         const actual = underTest.getProcessStageDetails(type);
@@ -200,7 +202,7 @@ describe("PaymentsService Test", () => {
     it("Method getInvoiceDetail SHOULD return correct data WHEN called", () => {
         // given
         let expected: InvoiceDetail = new InvoiceDetail('invoiceId', 100, [new CampaignRewardDetail("test1", '2020-01', 40), new CampaignRewardDetail("test2", '2020-02', 60)]);
-        spyOn(mockApiService, 'getData').and.returnValue(Observable.of(expected));
+        spyOn(mockApiService, 'getData').and.returnValue(of(expected));
 
         // when
         const actual = underTest.getInvoiceDetail('invoiceId');

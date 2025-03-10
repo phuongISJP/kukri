@@ -1,12 +1,12 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { LanguageSwitchComponent } from "../../../../app";
 import {
     AuthService,
+    availableLanguages,
     CountryService,
+    LanguageSwitchComponent,
     LocalizationService
 } from "../../../../app";
-import { availableLanguages } from "../../../../app";
-import { Observable } from "rxjs/Observable";
+import { Observable, of } from 'rxjs';
 
 class MockLocalizationService {
 
@@ -18,7 +18,7 @@ class MockLocalizationService {
 class MockCountryService {
 
     getPublisherCountryCode(): Observable<string> {
-        return Observable.of( "" )
+        return of( "" )
     }
 }
 
@@ -78,7 +78,7 @@ describe( "LanguageSwitchComponent Test", () => {
     it( "Method loadAvailableLanguage SHOULD set correct availableLanguage WHEN logged in user is from Malaysia", () => {
         // given
         spyOn( mockAuthService, 'isSignedIn' ).and.returnValue( true );
-        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( "MY" ) );
+        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( of( "MY" ) );
         underTest.availableLanguagesByCountry = {
             "ID": [
                 { "name": "id", "value": "Indonesia" }

@@ -14,10 +14,6 @@ import { PaymentsService, ThousandsSeparatorPipe } from '../../shared';
 import {
     InvoiceDetailsModule
 } from 'src/app/dashboard/payments/invoice-details/invoice-details.module';
-import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
-import {
-    ProcessStageComponent
-} from './process-stage-details/process-stage-details.component';
 import {
     ProcessStageDetailsModule
 } from './process-stage-details/process-stage-details.module';
@@ -42,10 +38,6 @@ import { AtNoticeModule } from '../../shared/modules/at-notice.module';
         AtNoticeModule,
     ],
     declarations: [PaymentsComponent],
-    entryComponents: [
-        InvoiceDetailsComponent,
-        ProcessStageComponent
-    ],
     exports: [PaymentsComponent],
     providers: [PaymentsService, ThousandsSeparatorPipe]
 })

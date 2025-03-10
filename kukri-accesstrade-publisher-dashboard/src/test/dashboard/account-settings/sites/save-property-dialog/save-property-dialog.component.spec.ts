@@ -1,16 +1,25 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { CategoryService, CountryService, ItemGroup, PropertyStatus, Site, SiteService } from '../../../../../app';
+import {
+    CategoryService,
+    CountryService,
+    ItemGroup,
+    PropertyStatus,
+    Site,
+    SiteService
+} from '../../../../../app';
 import { Observable, of } from 'rxjs';
 import {
     SavePropertyDialogComponent
 } from '../../../../../app/dashboard/account-settings';
 import { Store } from '@ngrx/store';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
-import { MatDialogRef } from '@angular/material';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { PropertiesState } from '../../../../../app/store/states/properties.state';
-import { resetUpsertPropertyId, upsertProperty } from '../../../../../app/store/actions/properties.actions';
-import { FormControl, FormGroup } from '@angular/forms';
+import {
+    resetUpsertPropertyId,
+    upsertProperty
+} from '../../../../../app/store/actions/properties.actions';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 class MockRouter {
     navigate(): void {
@@ -18,7 +27,7 @@ class MockRouter {
 }
 
 class MockSiteService {
-    sitesIsEmpty$ = Observable.of( false );
+    sitesIsEmpty$ = of( false );
 
     isAccessibleUrl() {
     }
@@ -91,25 +100,25 @@ describe( 'SavePropertyDialogComponent Test', () => {
         ( siteService: SiteService, categoryService: CategoryService, countryService: CountryService,
           store: Store<PropertiesState>, data: any, dialog: MatDialog, dialogRef: MatDialogRef<any> ) => {
             underTest = new SavePropertyDialogComponent( siteService, categoryService, countryService, store, data, dialog, dialogRef );
-            underTest.propertyForm = new FormGroup( {
-                url: new FormControl( siteURL ),
-                name: new FormControl( itemName ),
-                description: new FormControl( '' ),
-                type: new FormControl( type ),
-                traffic: new FormControl( traffic ),
-                leadGeneration: new FormControl( leadGeneration ),
-                categories: new FormControl( ['Category 1', 'Category 2'] ),
+            underTest.propertyForm = new UntypedFormGroup( {
+                url: new UntypedFormControl( siteURL ),
+                name: new UntypedFormControl( itemName ),
+                description: new UntypedFormControl( '' ),
+                type: new UntypedFormControl( type ),
+                traffic: new UntypedFormControl( traffic ),
+                leadGeneration: new UntypedFormControl( leadGeneration ),
+                categories: new UntypedFormControl( ['Category 1', 'Category 2'] ),
             } );
         } ) );
 
     it( 'Method ngOnInit SHOULD close dialog and dispatch reset action WHEN upsertPropertyId is selected', () => {
         // given
         const categories: ItemGroup[] = [new ItemGroup( itemName, itemValue )];
-        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
-        spyOn( mockCountryService, 'isUrlAccessibleValidationEnabled' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockSiteService.sitesIsEmpty$, 'subscribe' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( of( categories ) );
+        spyOn( mockCountryService, 'isUrlAccessibleValidationEnabled' ).and.returnValue( of( true ) );
+        spyOn( mockSiteService.sitesIsEmpty$, 'subscribe' ).and.returnValue( of( false ) );
         const upsertPropertyId = 123;
-        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( { id: upsertPropertyId } ) );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( of( { id: upsertPropertyId } ) );
         mockStore.dispatch = jasmine.createSpy( 'dispatch' ).and.callThrough();
         mockDialogRef.close = jasmine.createSpy( 'close' ).and.callThrough();
 
@@ -130,11 +139,11 @@ describe( 'SavePropertyDialogComponent Test', () => {
     it( 'Method ngOnInit SHOULD set isFailed correctly WHEN selectUpsertError is called', () => {
         // given
         const categories: ItemGroup[] = [new ItemGroup( itemName, itemValue )];
-        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
-        spyOn( mockCountryService, 'isUrlAccessibleValidationEnabled' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockSiteService.sitesIsEmpty$, 'subscribe' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( of( categories ) );
+        spyOn( mockCountryService, 'isUrlAccessibleValidationEnabled' ).and.returnValue( of( true ) );
+        spyOn( mockSiteService.sitesIsEmpty$, 'subscribe' ).and.returnValue( of( false ) );
         const createFailed = false;
-        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( createFailed ) );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( of( createFailed ) );
         mockDialogRef.close = jasmine.createSpy( 'close' ).and.callThrough();
 
         // when
@@ -152,11 +161,11 @@ describe( 'SavePropertyDialogComponent Test', () => {
     it( 'Method ngOnInit SHOULD set isLoading correctly WHEN selectPropertiesLoading is called', () => {
         // given
         const categories: ItemGroup[] = [new ItemGroup( itemName, itemValue )];
-        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
-        spyOn( mockCountryService, 'isUrlAccessibleValidationEnabled' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockSiteService.sitesIsEmpty$, 'subscribe' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( of( categories ) );
+        spyOn( mockCountryService, 'isUrlAccessibleValidationEnabled' ).and.returnValue( of( true ) );
+        spyOn( mockSiteService.sitesIsEmpty$, 'subscribe' ).and.returnValue( of( false ) );
         const isLoading = true;
-        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( isLoading ) );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( of( isLoading ) );
         mockDialogRef.close = jasmine.createSpy( 'close' ).and.callThrough();
 
         // when
@@ -177,9 +186,9 @@ describe( 'SavePropertyDialogComponent Test', () => {
         underTest.editMode = true;
         spyOn( underTest, 'getSiteDetails' ).and.stub();
         const categories: ItemGroup[] = [new ItemGroup( itemName, itemValue )];
-        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
-        spyOn( mockCountryService, 'isUrlAccessibleValidationEnabled' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockSiteService.sitesIsEmpty$, 'subscribe' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( of( categories ) );
+        spyOn( mockCountryService, 'isUrlAccessibleValidationEnabled' ).and.returnValue( of( true ) );
+        spyOn( mockSiteService.sitesIsEmpty$, 'subscribe' ).and.returnValue( of( false ) );
 
         // when
         underTest.ngOnInit();

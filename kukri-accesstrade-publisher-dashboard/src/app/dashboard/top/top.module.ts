@@ -17,6 +17,7 @@ import { DirectivesModule } from '../../shared/modules/directives.module';
 import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 import { PagingControllerModule } from '../../shared/modules/paging-controller.module';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { DateRangePickerDirective } from "../../shared/directives/daterangepicker";
 
 @NgModule( {
     imports: [
@@ -37,6 +38,7 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
         PagingControllerModule,
         NotificationsBlockModule,
         NgxSkeletonLoaderModule,
+        DateRangePickerDirective,
     ],
     providers: [NotificationService],
     declarations: [TopComponent],

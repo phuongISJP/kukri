@@ -1,5 +1,5 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { GoogleChartsService, MomentService, LocalizationService } from '../../../../app';
+import { inject, TestBed } from '@angular/core/testing';
+import { GoogleChartsService, LocalizationService, MomentService } from '../../../../app';
 import { PercentPipe } from '@angular/common';
 
 describe('GoogleChartsService Test', () => {

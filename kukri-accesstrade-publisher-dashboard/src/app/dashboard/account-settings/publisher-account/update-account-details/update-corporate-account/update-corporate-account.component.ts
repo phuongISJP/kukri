@@ -1,6 +1,6 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { UpdateAccountDetailsComponent } from '../update-account-details.component';
-import { Router } from '@angular/router';
+import { Component, Inject, OnInit } from "@angular/core";
+import { UpdateAccountDetailsComponent } from "../update-account-details.component";
+import { Router } from "@angular/router";
 import {
     AlertsService,
     CorporateAccount,
@@ -12,8 +12,8 @@ import {
 } from '../../../../../shared';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../../store/app.state';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { loadAccountDetails } from '../../../../../store/actions/account.actions';
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component( {
     selector: 'app-update-corporate-account',
@@ -48,16 +48,17 @@ export class UpdateCorporateAccountComponent extends UpdateAccountDetailsCompone
     corporateSubmit() {
         this.isFailed = false;
         this.isLoading = true;
-        this.publisherAccountService.updateCorporate( this.createAccountFormData( this.data ) ).subscribe(
-            result => {
+        this.publisherAccountService.updateCorporate( this.createAccountFormData( this.data ) ).subscribe( {
+            next: result => {
                 this.showSuccessAlert();
                 this.store.dispatch( loadAccountDetails() );
                 this.dialogRef.close();
-            }, error => {
+            },
+            error: error => {
                 this.isFailed = true;
                 this.isLoading = false;
             }
-        );
+        } );
     }
 
     confirmCancel( $event: boolean ) {

@@ -13,7 +13,7 @@ import { datePipeMonthFormat, } from '../../../shared';
     styleUrls: ['invoice-details.component.scss']
 } )
 export class InvoiceDetailsComponent implements AfterViewInit {
-    @ViewChild( 'paymentDetailHeader', { static: false } ) paymentDetailHeader: ElementRef;
+    @ViewChild('paymentDetailHeader') paymentDetailHeader: ElementRef;
     invoiceDetail: InvoiceDetail;
     datePipeMonthFormat: string = datePipeMonthFormat;
     isMobile = false;

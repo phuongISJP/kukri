@@ -1,5 +1,5 @@
 import { Component, OnDestroy, ViewChild, ViewContainerRef } from '@angular/core';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import { CampaignTabService, PagesService, SelectedCampaign } from '../../../shared';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';

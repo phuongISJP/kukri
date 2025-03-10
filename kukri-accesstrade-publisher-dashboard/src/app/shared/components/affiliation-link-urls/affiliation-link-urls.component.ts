@@ -64,12 +64,8 @@ export class AffiliationLinkUrlsComponent implements OnInit {
     }
 
     onCopy( event: any ) {
-        if ( event.isCopied ) {
-            this.copiedLink = event.affiliateLink;
-            this.showCopiedSuccessAlert();
-        } else {
-            this.showCopiedFailedAlert();
-        }
+        this.copiedLink = event.affiliateLink;
+        this.showCopiedSuccessAlert();
     }
 
     confirmDialog() {

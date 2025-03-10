@@ -1,16 +1,17 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from '@angular/common'
-import { MatNativeDateModule, MatStepperModule, MatTabsModule } from "@angular/material";
-import { ClipModule } from 'ng2-clip';
 import { AlertModule } from './alert.module';
 import { LoaderModule } from './loader.module';
 import { PopupModule } from './popup.module';
 import { CustomCreativeLinksComponent } from '../components';
 import { CustomCreativeFormModule } from './custom-creative-form.module';
-import {BaseModule, CreativeLinksModule, DateRangePickerModule} from '../modules';
+import { BaseModule, CreativeLinksModule, DateRangePickerModule } from '../modules';
 import { FormsModule } from "@angular/forms";
 import { NgxLoadingModule } from "ngx-loading";
 import { YourCustomListModule } from "./your-custom-list.module";
+import { MatNativeDateModule } from "@angular/material/core";
+import { MatStepperModule } from "@angular/material/stepper";
+import { MatTabsModule } from "@angular/material/tabs";
 
 
 @NgModule( {
@@ -18,7 +19,6 @@ import { YourCustomListModule } from "./your-custom-list.module";
         FormsModule,
         AlertModule,
         BaseModule,
-        ClipModule,
         CommonModule,
         CreativeLinksModule,
         LoaderModule,
@@ -29,13 +29,10 @@ import { YourCustomListModule } from "./your-custom-list.module";
         CustomCreativeFormModule,
         DateRangePickerModule,
         NgxLoadingModule,
-        YourCustomListModule
+        YourCustomListModule,
     ],
-    declarations: [ CustomCreativeLinksComponent ],
-    exports: [ CustomCreativeLinksComponent ],
-    entryComponents: [
-        CustomCreativeLinksComponent
-    ]
+    declarations: [CustomCreativeLinksComponent],
+    exports: [CustomCreativeLinksComponent]
 } )
 export class CustomCreativeLinksModule {
 }

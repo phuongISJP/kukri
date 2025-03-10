@@ -23,7 +23,7 @@ import {
     EMPTY_CELL
 } from '../../constants/custom-creative/custom-creative';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import { defaultPeriodForMonthlyReport, localStorageName } from '../../constants';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
@@ -81,10 +81,10 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     isLoading = false;
     protected readonly localStorageName = localStorageName;
     protected readonly subIds = subIds;
-    fromDate: string;
-    toDate: string;
-    fromDateForDownload: string;
-    toDateForDownload: string;
+    fromDate: string = '';
+    toDate: string = '';
+    fromDateForDownload: string = '';
+    toDateForDownload: string = '';
     newestId: number;
 
     protected readonly Number = Number;
@@ -162,10 +162,12 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
             this.conditions.limit = pageLimit;
         }
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
-            .subscribe( ( response: CustomCreativeData ) => {
-                    if (response.content.length > 0) {  response.content.forEach( ( creative: CustomCreative ) => {
-                        creative.isNew = this.lastedCreativeIds.indexOf( creative.id ) > -1;
-                    } );
+            .subscribe( {
+                next: ( response: CustomCreativeData ) => {
+                    if ( response.content.length > 0 ) {
+                        response.content.forEach( ( creative: CustomCreative ) => {
+                            creative.isNew = this.lastedCreativeIds.indexOf( creative.id ) > -1;
+                        } );
                     }
                     this.customCreatives = response.content;
                     this.creativeService.currentPageCustomCreatives.next( response );
@@ -176,9 +178,10 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                     }
                     this.isLoading = false;
                 },
-                error => {
+                error: () => {
                     this.isLoading = false;
-                } );
+                }
+            } );
     }
 
     setGroupedCustomCreatives( customCreatives: CustomCreative[],
@@ -338,7 +341,8 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
             limit: null,
         };
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId, conditionsWithoutPaging )
-            .subscribe( ( response: CustomCreativeData ) => {
+            .subscribe( {
+                next: ( response: CustomCreativeData ) => {
                     const customCreatives = response.content;
                     const fromDate = this.datePipe.transform( this.fromDateForDownload, 'yyyy-MM-dd' );
                     const toDate = this.datePipe.transform( this.toDateForDownload, 'yyyy-MM-dd' );
@@ -385,9 +389,9 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                         this.showLoadingBtn = false;
                     }, 1000 );
                 },
-                error => {
+                error: () => {
                     this.showLoadingBtn = false;
-                } );
+                } } );
     }
 
     showHideSearchCondition() {

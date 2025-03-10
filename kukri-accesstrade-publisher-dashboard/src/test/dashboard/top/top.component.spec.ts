@@ -1,4 +1,4 @@
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { async, fakeAsync, inject, TestBed } from '@angular/core/testing';
 import {
     AuthService,
@@ -31,20 +31,19 @@ import {
     TopComponent
 } from '../../../app';
 import * as moment from 'moment';
-import { Response, ResponseOptions, } from '@angular/http';
 import { Router } from '@angular/router';
 import { AppState } from "../../../app/store/app.state";
 import { Store } from "@ngrx/store";
 
 class MockReportService {
     getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
-        return Observable.of( new SummaryReports() );
+        return of( new SummaryReports() );
     }
 };
 
 class MockLocalStorageService {
     getBooleanItem( key: string ): Observable<boolean> {
-        return Observable.of( false );
+        return of( false );
     }
 }
 
@@ -54,28 +53,28 @@ class MockCampaignService {
     latestCampaigns: BehaviorSubject<any> = new BehaviorSubject( [] );
     latestCampaigns$: Observable<any> = this.latestCampaigns.asObservable();
     getLatestCampaigns(): Observable<Campaign[]> {
-        return Observable.of( [] );
+        return of( [] );
     }
     getPromotedCampaigns(): Observable<Campaign[]> {
-        return Observable.of( [] );
+        return of( [] );
     }
 
     listFeaturedCampaigns(): Observable<Campaign[]> {
-        return Observable.of( [] );
+        return of( [] );
     }
 
     listFastestGrowingCampaigns(): Observable<Campaign[]> {
-        return Observable.of( [] );
+        return of( [] );
     }
 
     listTopCampaigns(): Observable<Campaign[]> {
-        return Observable.of( [] );
+        return of( [] );
     }
 };
 
 class MockNotificationService {
     listNotifications(): Observable<Notification[]> {
-        return Observable.of( [] );
+        return of( [] );
     }
 };
 
@@ -84,7 +83,7 @@ class MockSiteService {
         return 0;
     }
     listSites(): Observable<Site[]> {
-        return Observable.of( [] );
+        return of( [] );
     }
     setCurrentSiteId( currentSiteId: number ): void { }
 };
@@ -93,10 +92,10 @@ class MockCountryService {
     publisherCountryCode: BehaviorSubject<any> = new BehaviorSubject( "" );
     publisherCountryCode$: Observable<any> = this.publisherCountryCode.asObservable();
     getZoneId(): Observable<String> {
-        return Observable.of( "" );
+        return of( "" );
     }
     getPublisherCountryCode(): Observable<string> {
-        return Observable.of( "" );
+        return of( "" );
     }
 };
 
@@ -147,40 +146,40 @@ class MockDateRangePickerService {
     getDateRanges(): any {
         return "";
     }
-};
+}
 
 class MockAuthService {
     resendActivationLinkBy( emailCountryCode:EmailCountryCode ) : Observable<number> {
-        return Observable.of( -123 );
+        return of( -123 );
     }
-};
+}
 class MockPublisherAccountService {
     isAccountActivated(): Observable<boolean> {
-        return Observable.of( false );
+        return of( false );
     }
 
     getOnboardingStatus(): Observable<String> {
-        return Observable.of( "" );
+        return of( "" );
     }
 
     getOnboardingTaskProgress(): Observable<any> {
-        return Observable.of( "" );
+        return of( "" );
     }
 
     getCurrency(): Observable<string> {
-        return Observable.of( "" );
+        return of( "" );
     }
 
     getEmail(): Observable<String> {
-        return Observable.of( "" );
+        return of( "" );
     }
 }
 
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {} ): Observable<string> {
-        return Observable.of( "" );
+        return of( "" );
     }
-};
+}
 
 class MockRouter {
     navigate( commands: any[], extras?: any ): void { }
@@ -190,10 +189,9 @@ class MockDeviceService {
     isMobile$ = of(false);
 }
 
-
-export class MockStore {
-    select( selector: any ) {
-        return Observable.of( [] );
+class MockStore {
+    select( key: string ): Observable<any> {
+        return of(null)
     }
 
     dispatch( action: any ) {
@@ -650,7 +648,7 @@ describe( 'Test TopComponent: ', () => {
             createSite( 2, "REVIEWING" )
         ];
         spyOn( mockSiteService, "getCurrentSiteId" ).and.returnValue( 0 );
-        spyOn( mockSiteService, "listSites" ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, "listSites" ).and.returnValue( of( sites ) );
         spyOn( underTest, "setPopupConfiguration" ).and.stub();
         spyOn( mockSiteService, "setCurrentSiteId" ).and.stub();
 
@@ -671,7 +669,7 @@ describe( 'Test TopComponent: ', () => {
             createSite( 2, "REVIEWING" )
         ];
         spyOn( mockSiteService, "getCurrentSiteId" ).and.returnValue( 0 );
-        spyOn( mockSiteService, "listSites" ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, "listSites" ).and.returnValue( of( sites ) );
         spyOn( underTest, "setPopupConfiguration" ).and.stub();
         spyOn( mockSiteService, "setCurrentSiteId" ).and.stub();
 
@@ -692,7 +690,7 @@ describe( 'Test TopComponent: ', () => {
             createSite( 2, "REJECTED" )
         ];
         spyOn( mockSiteService, "getCurrentSiteId" ).and.returnValue( 0 );
-        spyOn( mockSiteService, "listSites" ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, "listSites" ).and.returnValue( of( sites ) );
         spyOn( underTest, "setPopupConfiguration" ).and.stub();
         spyOn( mockSiteService, "setCurrentSiteId" ).and.stub();
 
@@ -713,7 +711,7 @@ describe( 'Test TopComponent: ', () => {
             createSite( 2, "REJECTED" )
         ];
         spyOn( mockSiteService, "getCurrentSiteId" ).and.returnValue( 0 );
-        spyOn( mockSiteService, "listSites" ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, "listSites" ).and.returnValue( of( sites ) );
         spyOn( underTest, "setPopupConfiguration" ).and.stub();
         spyOn( mockSiteService, "setCurrentSiteId" ).and.stub();
 
@@ -727,7 +725,7 @@ describe( 'Test TopComponent: ', () => {
         expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 1 );
     }) );
 
-    it( "Method setCurrency SHOULD set correct currency code WHEN called", fakeAsync(() => {
+    it( 'Method setCurrency SHOULD set correct currencyCode WHEN called', () => {
         // given
         const currencyCode = "SGD";
         spyOn(mockStore, 'select').and.returnValue(of(currencyCode));
@@ -736,8 +734,9 @@ describe( 'Test TopComponent: ', () => {
         underTest.setCurrency();
 
         // then
-        expect( underTest.currencyCode ).toBe( currencyCode );
-    }) );
+        expect(mockStore.select).toHaveBeenCalled();
+        expect(underTest.currencyCode).toBe(currencyCode);
+    });
 
     it( "Method closePopup SHOULD set false to local storage WHEN called", fakeAsync(() => {
         // when
@@ -751,7 +750,7 @@ describe( 'Test TopComponent: ', () => {
     it( "Method showReport SHOULD set correct report data and loading is false WHEN no occurred problem", fakeAsync(() => {
         // given
         const summaryReports = new SummaryReports();
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( of( summaryReports ) );
 
         // when
         underTest.showReport();
@@ -764,7 +763,7 @@ describe( 'Test TopComponent: ', () => {
 
     it( "Method showReport SHOULD not set report data and loading is false and failed is true WHEN occurred problem", fakeAsync(() => {
         // given
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.throw( "" ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( throwError( () =>  "" ) );
 
         // when
         underTest.showReport();
@@ -794,16 +793,16 @@ describe( 'Test TopComponent: ', () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of(undefined) );
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( of(undefined) );
         spyOn( underTest, 'getEmailCountryCode' ).and.stub();
-        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( Observable.of( featuredCampaigns ) );
-        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( Observable.of( fastestCampaigns ) );
-        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( Observable.of( topCampaigns ) );
+        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( of( featuredCampaigns ) );
+        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( of( fastestCampaigns ) );
+        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( of( topCampaigns ) );
 
         // when
         underTest.ngOnInit();
@@ -847,15 +846,15 @@ describe( 'Test TopComponent: ', () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( Observable.of( featuredCampaigns ) );
-        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( Observable.of( fastestCampaigns ) );
-        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( Observable.of( topCampaigns ) );
-        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( of( summaryReports ) );
+        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( of( featuredCampaigns ) );
+        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( of( fastestCampaigns ) );
+        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( of( topCampaigns ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( of( undefined ) );
         spyOn( underTest, 'getEmailCountryCode' ).and.stub();
 
         // when
@@ -903,16 +902,16 @@ describe( 'Test TopComponent: ', () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( of( undefined ) );
         spyOn( underTest, 'getEmailCountryCode' ).and.stub();
-        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( Observable.of( featuredCampaigns ) );
-        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( Observable.of( fastestCampaigns ) );
-        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( Observable.of( topCampaigns ) );
+        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( of( featuredCampaigns ) );
+        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( of( fastestCampaigns ) );
+        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( of( topCampaigns ) );
 
         // when
         underTest.ngOnInit();
@@ -958,18 +957,18 @@ describe( 'Test TopComponent: ', () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( Observable.of( isReloaded ) );
-        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( of( summaryReports ) );
+        spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( of( isReloaded ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( of( undefined ) );
         spyOn( underTest, 'getEmailCountryCode' ).and.stub();
-        spyOn( mockSiteService, 'getCurrentSiteId').and.returnValue( Observable.of(  underTest.currentSiteId ) );
-        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( Observable.of( featuredCampaigns ) );
-        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( Observable.of( fastestCampaigns ) );
-        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( Observable.of( topCampaigns ) );
+        spyOn( mockSiteService, 'getCurrentSiteId').and.returnValue( of(  underTest.currentSiteId ) );
+        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( of( featuredCampaigns ) );
+        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( of( fastestCampaigns ) );
+        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( of( topCampaigns ) );
 
         // when
         underTest.ngOnInit();
@@ -1017,18 +1016,18 @@ describe( 'Test TopComponent: ', () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( of( summaryReports ) );
         spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( isReloaded );
-        spyOn( underTest, "checkAccount" ).and.returnValue(Observable.of(  undefined ));
+        spyOn( underTest, "checkAccount" ).and.returnValue(of(  undefined ));
         spyOn( underTest, 'getEmailCountryCode' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId').and.returnValue(of(underTest.currentSiteId))
-        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( Observable.of( featuredCampaigns ) );
-        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( Observable.of( fastestCampaigns ) );
-        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( Observable.of( topCampaigns ) );
+        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( of( featuredCampaigns ) );
+        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( of( fastestCampaigns ) );
+        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( of( topCampaigns ) );
 
         // when
         underTest.ngOnInit();
@@ -1073,17 +1072,17 @@ describe( 'Test TopComponent: ', () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.throw( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( throwError( () =>  notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( of( undefined ) );
         spyOn( underTest, 'getEmailCountryCode' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId').and.returnValue(of(underTest.currentSiteId));
-        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( Observable.of( featuredCampaigns ) );
-        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( Observable.of( fastestCampaigns ) );
-        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( Observable.of( topCampaigns ) );
+        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( of( featuredCampaigns ) );
+        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( of( fastestCampaigns ) );
+        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( of( topCampaigns ) );
 
         // when
         underTest.ngOnInit();
@@ -1128,16 +1127,16 @@ describe( 'Test TopComponent: ', () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.throw( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( throwError( () =>  latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( of( undefined ) );
         spyOn( underTest,  'getEmailCountryCode' ).and.stub();
-        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( Observable.of( featuredCampaigns ) );
-        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( Observable.of( fastestCampaigns ) );
-        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( Observable.of( topCampaigns ) );
+        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( of( featuredCampaigns ) );
+        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( of( fastestCampaigns ) );
+        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( of( topCampaigns ) );
 
         // when
         underTest.ngOnInit();
@@ -1178,16 +1177,16 @@ describe( 'Test TopComponent: ', () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.throw( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( throwError( () =>  promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( of( undefined ) );
         spyOn( underTest,  'getEmailCountryCode' ).and.stub();
-        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( Observable.of( featuredCampaigns ) );
-        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( Observable.of( fastestCampaigns ) );
-        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( Observable.of( topCampaigns ) );
+        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( of( featuredCampaigns ) );
+        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( of( fastestCampaigns ) );
+        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( of( topCampaigns ) );
 
         // when
         underTest.ngOnInit();
@@ -1228,16 +1227,16 @@ describe( 'Test TopComponent: ', () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.throw( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( throwError( () =>  zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( of( undefined ) );
         spyOn(underTest, 'getEmailCountryCode').and.stub();
-        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( Observable.of( featuredCampaigns ) );
-        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( Observable.of( fastestCampaigns ) );
-        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( Observable.of( topCampaigns ) );
+        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( of( featuredCampaigns ) );
+        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( of( fastestCampaigns ) );
+        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( of( topCampaigns ) );
 
         // when
         underTest.ngOnInit();
@@ -1279,16 +1278,16 @@ describe( 'Test TopComponent: ', () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
-        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
-        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
-        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.throw( summaryReports ) );
-        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of(undefined) );
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( throwError( () =>  summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( of(undefined) );
         spyOn(underTest, 'getEmailCountryCode').and.stub();
-        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( Observable.of( featuredCampaigns ) );
-        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( Observable.of( fastestCampaigns ) );
-        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( Observable.of( topCampaigns ) );
+        spyOn( mockCampaignService, "listFeaturedCampaigns" ).and.returnValue( of( featuredCampaigns ) );
+        spyOn( mockCampaignService, "listFastestGrowingCampaigns" ).and.returnValue( of( fastestCampaigns ) );
+        spyOn( mockCampaignService, "listTopCampaigns" ).and.returnValue( of( topCampaigns ) );
 
         // when
         underTest.ngOnInit();
@@ -1372,7 +1371,7 @@ describe( 'Test TopComponent: ', () => {
     it( "Method checkAccount SHOULD call correct methods and set correct data WHEN onboarding status is not completed", () => {
         // given
         const expectedOnboardingStatus = onboardingStatus.getAffiliateLink;
-        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( expectedOnboardingStatus ) );
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( of( expectedOnboardingStatus ) );
         spyOn( underTest, 'checkAccountActivated' ).and.returnValue( of() );
         spyOn( underTest, 'checkOnboardingTaskProgress' ).and.returnValue( of() );
 
@@ -1520,7 +1519,7 @@ describe( 'Test TopComponent: ', () => {
 
     it( "Method isAccountActivated SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated", () => {
         // given
-        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( false ) );
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( of( false ) );
         spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
 
         // when
@@ -1533,7 +1532,7 @@ describe( 'Test TopComponent: ', () => {
 
     it( "Method isAccountActivated SHOULD set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
         // given
-        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( of( true ) );
         spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
 
         // when
@@ -1549,7 +1548,7 @@ describe( 'Test TopComponent: ', () => {
         underTest.emailVerificationPopupConfiguration = new PopupConfiguration;
         const popupTitle = "Please confirm your email";
         const popupMessage = "message";
-        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( Observable.of( popupMessage ) );
+        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( of( popupMessage ) );
 
         // when
         underTest.setEmailVerificationPopupConfiguration();
@@ -1622,9 +1621,8 @@ describe( 'Test TopComponent: ', () => {
     it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
         // given
         underTest.emailCountryCode = new EmailCountryCode('ID', 'Indonesia')
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.of( responseMock ) );
+        const responseMock = { status: 200 }
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -1638,9 +1636,8 @@ describe( 'Test TopComponent: ', () => {
     it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
         // given
         underTest.emailCountryCode = new EmailCountryCode('ID', 'Indonesia')
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
+        const responseMock = { status: 404 }
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( throwError( () =>  responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -1654,9 +1651,8 @@ describe( 'Test TopComponent: ', () => {
     it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
         // given
         underTest.emailCountryCode = new EmailCountryCode('ID', 'Indonesia')
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( Observable.throw( responseMock ) );
+        const responseMock = { status: 500 }
+        spyOn( mockAuthService, 'resendActivationLinkBy' ).withArgs( underTest.emailCountryCode ).and.returnValue( throwError( () =>  responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -1672,8 +1668,8 @@ describe( 'Test TopComponent: ', () => {
         const email = 'test@gmail.com';
         const countryCode = 'ID';
         underTest.emailCountryCode = new EmailCountryCode();
-        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
-        spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
+        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( of( countryCode ) );
+        spyOn ( mockPublisherAccountService, 'getEmail' ).and.returnValue( of( email ) );
 
         // when
         underTest.getEmailCountryCode();
@@ -1685,7 +1681,7 @@ describe( 'Test TopComponent: ', () => {
 
     it('Method getEmailCountryCode SHOULD not set emailCountryCode WHEN called error', () => {
         // given
-        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( throwError( () =>  new Error() ) );
 
         // when
         underTest.getEmailCountryCode();

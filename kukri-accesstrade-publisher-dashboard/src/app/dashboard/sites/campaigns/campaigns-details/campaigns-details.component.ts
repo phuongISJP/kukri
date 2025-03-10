@@ -1,7 +1,6 @@
 import { AfterViewChecked, AfterViewInit, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { Response } from '@angular/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import { forkJoin, Subscription } from 'rxjs';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { env } from '../../../../../environments/environment';
 import {
@@ -37,11 +36,11 @@ import {
 import {
     TutorialContainingPageBaseComponent
 } from "../../../tutorial-containing-page-base";
-import { Subscription } from "rxjs/Subscription";
 import { MatDialog } from "@angular/material/dialog";
 import {
     ReferralCampaignLinkUrlsDialogComponent
 } from "../../../../shared/components/referral-campaign-link-urls-dialog";
+import { Clipboard } from "@angular/cdk/clipboard";
 
 @Component({
     selector: 'app-campaigns-details',
@@ -49,11 +48,11 @@ import {
     styleUrls: ['./campaigns-details.component.scss', 'product-feeds-details.scss'],
 })
 export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewInit, AfterViewChecked, OnDestroy {
-    @ViewChild('campaignDetailsContent', {static: false}) campaignDetailsContent: ElementRef;
-    @ViewChild('productFeedDetails', {static: false}) productFeedDetails: ElementRef;
-    @ViewChild('backToAffiliate', {static: false}) backToAffiliate: ElementRef;
-    @ViewChild('affiliateLinkBlock', {static: false}) affiliateLinkBlock: ElementRef;
-    @ViewChild('linkBlock', {static: false}) linkBlock: ElementRef;
+    @ViewChild('campaignDetailsContent') campaignDetailsContent: ElementRef;
+    @ViewChild('productFeedDetails') productFeedDetails: ElementRef;
+    @ViewChild('backToAffiliate') backToAffiliate: ElementRef;
+    @ViewChild('affiliateLinkBlock') affiliateLinkBlock: ElementRef;
+    @ViewChild('linkBlock') linkBlock: ElementRef;
 
     isLoading = false;
     isFailed = false;
@@ -129,6 +128,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                  protected alertService: AlertsService,
                  protected localizationService: LocalizationService,
                  protected dialog: MatDialog,
+                 protected clipboard: Clipboard
                  ) {
         super( localStorageService );
         if ( this.localStorageService.getStringItem( isSiteChange ) ) {
@@ -275,16 +275,15 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             });
     }
 
-    onCopyLink(isCopied: boolean) {
-        if (isCopied) {
+    onCopyLink(content: string) {
+            this.clipboard.copy(content)
             this.alertService.showSuccess(this.localizationService.localize('Affiliate link is copied'), this.quickLinkUrl);
-        }
     }
-    onCopyProductFeedLink($event: boolean) {
-        if ($event) {
-            const message = this.localizationService.localize('show_product_feed_alert_success');
-            this.alertService.showSuccess(message, this.selectedProductFeed.baseUrl);
-        }
+
+    onCopyProductFeedLink( content: string ) {
+        this.clipboard.copy( content );
+        const message = this.localizationService.localize( 'show_product_feed_alert_success' );
+        this.alertService.showSuccess( message, this.selectedProductFeed.baseUrl );
     }
 
     onCopyReferralLink( isCopied: boolean ) {

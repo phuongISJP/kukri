@@ -1,6 +1,7 @@
 
 import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
 import { AcceptedUrl } from '../../models';
+import { Clipboard } from "@angular/cdk/clipboard";
 
 @Component( {
     selector: 'at-accepted-url-format',
@@ -41,7 +42,9 @@ export class AcceptedUrlFormatComponent {
         this.isDomainRule = isDomainRule;
     };
 
-    constructor() {
+    constructor(
+        private clipboard: Clipboard
+    ) {
     }
 
     @HostListener( 'document:click', ['$event'] )
@@ -54,13 +57,10 @@ export class AcceptedUrlFormatComponent {
         }
     }
 
-    onCopy( isCopied: boolean, copiedLink: string ) {
-        if ( isCopied ) {
-            this.copiedLink = copiedLink;
-            this.showCopiedSuccessAlert();
-        } else {
-            this.showCopiedFailedAlert();
-        }
+    onCopy( copiedLink: string ) {
+        this.clipboard.copy( copiedLink );
+        this.copiedLink = copiedLink;
+        this.showCopiedSuccessAlert();
     }
 
     confirmDialog() {

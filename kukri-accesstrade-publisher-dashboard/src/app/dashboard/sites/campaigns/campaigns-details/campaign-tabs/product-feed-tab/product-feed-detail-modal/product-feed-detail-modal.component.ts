@@ -1,6 +1,7 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {AlertsService, LocalizationService, longDateFormat, ProductFeed} from '../../../../../../../shared';
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
+import { Clipboard } from "@angular/cdk/clipboard";
 import { DomSanitizer } from "@angular/platform-browser";
 
 @Component({
@@ -16,6 +17,7 @@ export class ProductFeedDetailModalComponent implements OnInit {
         @Inject( MAT_DIALOG_DATA ) public data: ProductFeed,
         private alertService: AlertsService,
         private localizationService: LocalizationService,
+        private clipboard: Clipboard,
         private sanitizer: DomSanitizer
     ) {
     }
@@ -27,8 +29,8 @@ export class ProductFeedDetailModalComponent implements OnInit {
         }
     }
 
-    onCopyLink(isCopied: boolean) {
-        if (!isCopied) { return; }
+    onCopyLink() {
+        this.clipboard.copy(this.data.baseUrl)
         this.alertService.showSuccessSimple(this.localizationService.localize('Link copied'));
     }
 

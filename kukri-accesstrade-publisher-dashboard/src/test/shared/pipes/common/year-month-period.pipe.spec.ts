@@ -1,4 +1,6 @@
-import { YearMonthPeriodPipe } from './../../../../app/shared/pipes/common/year-month-period.pipe';
+import {
+    YearMonthPeriodPipe
+} from './../../../../app/shared/pipes/common/year-month-period.pipe';
 import { DatePeriod } from './../../../../app/shared/models/payments/date-period.model';
 
 describe( 'YearMonthPeriodPipe', () => {

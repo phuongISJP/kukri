@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
 import {BehaviorSubject, Observable} from 'rxjs';
 
 import { ApiService, LocalizationService } from '../common';
@@ -24,7 +23,7 @@ export class SiteService {
     siteDetails = new BehaviorSubject<Site>(null);
     siteDetails$ = this.siteDetails.asObservable();
 
-    constructor( private http: Http, private apiService: ApiService, private localizationService: LocalizationService ) { }
+    constructor( private apiService: ApiService, private localizationService: LocalizationService ) { }
 
     listSites(): Observable<Site[]> {
         return this.apiService.getData( '/v1/publishers/me/sites' );

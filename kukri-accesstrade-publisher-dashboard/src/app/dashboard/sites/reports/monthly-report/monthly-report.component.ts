@@ -1,42 +1,38 @@
 import { Component } from '@angular/core';
 import {
-    MonthlyReports,
-    MonthlyReport,
-    MonthlyReportConditions,
-    GoogleTableOptions,
     BaseReport,
+    CampaignService,
+    columnNameForChangeTitle,
+    conversionStatus,
+    CountryService,
+    CreativeService,
+    DateRangePickerService,
+    exportFileLocalizationNames,
+    FileService,
+    GoogleChartsService,
+    GoogleTableOptions,
+    Item,
     ItemGroup,
-    Item
-} from '../../../../shared/models';
-import {
-    reportColumnName,
-    reportColumnType,
+    LocalizationService,
+    localStorageName,
+    MomentService,
+    MonthlyReport,
+    monthlyReportChartSeriesNames,
+    MonthlyReportConditions,
+    monthlyReportDefaultFromMonthsBefore,
+    MonthlyReports,
     monthlyReportTableColumnNames,
     monthlyReportTableColumnNamesByConfirmationDate,
-    monthlyReportChartSeriesNames,
-    reportChartSeriesByConfirmationDate,
-    localStorageName,
-    monthlyReportDefaultFromMonthsBefore,
-    exportFileLocalizationNames,
-    columnNameForChangeTitle,
-    tablePageSizes,
     numberOfElementComparisonReportGroup,
     periodBase,
-    conversionStatus
-} from '../../../../shared/constants';
-import {
+    PublisherAccountService,
+    reportChartSeriesByConfirmationDate,
+    reportColumnName,
+    reportColumnType,
     ReportService,
-    CampaignService,
     SiteService,
-    CreativeService,
-    GoogleChartsService,
-    DateRangePickerService,
-    MomentService,
-    FileService,
-    LocalizationService,
-    CountryService,
-    PublisherAccountService
-} from '../../../../shared/services';
+    tablePageSizes
+} from '../../../../shared';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 

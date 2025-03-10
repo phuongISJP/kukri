@@ -7,8 +7,8 @@ import {
     localStorageName,
     PublisherAccountService
 } from '../../../../app';
-import {inject, TestBed} from '@angular/core/testing';
-import {BehaviorSubject, Observable, of, throwError} from 'rxjs';
+import { inject, TestBed } from '@angular/core/testing';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 
 class MockApiService {
     getDataWithOtpToken() {

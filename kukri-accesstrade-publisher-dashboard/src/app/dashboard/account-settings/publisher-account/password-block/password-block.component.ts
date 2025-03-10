@@ -6,7 +6,7 @@ import {
 import { AppState } from "../../../../store/app.state";
 import { Store } from "@ngrx/store";
 import { selectAccountDetails } from "../../../../store/selectors/account.selectors";
-import { Subscription } from "rxjs/Subscription";
+import { Subscription } from "rxjs";
 import { updatePasswordSuccess } from "../../../../store/actions/account.actions";
 
 

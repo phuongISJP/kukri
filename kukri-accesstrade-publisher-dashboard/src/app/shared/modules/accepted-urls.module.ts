@@ -6,7 +6,7 @@ import { CommonModule } from "@angular/common";
 @NgModule({
     declarations: [AcceptedUrlsComponent],
     imports: [
-        TranslateModule,
+        TranslateModule.forRoot(),
         CommonModule
     ],
     exports: [AcceptedUrlsComponent]

@@ -1,11 +1,10 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { MatDialog } from '@angular/material';
 
 import { DropdownPosition } from '@ng-select/ng-select';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import { forkJoin } from 'rxjs';
 
 import {
   accepted,
@@ -29,6 +28,7 @@ import { AppState } from '../../../../../store/app.state';
 import { selectIsLoadingLargeReport } from '../../../../../store/selectors/report.selectors';
 import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../../store/actions/report.actions';
 import { TakeUntilDestroy } from '../../../../../shared/decorators';
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: 'app-campaign-summary',

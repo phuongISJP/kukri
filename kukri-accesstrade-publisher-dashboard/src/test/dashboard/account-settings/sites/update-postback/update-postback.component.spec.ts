@@ -13,11 +13,11 @@ import {
     UpdatePostbackDialogComponent
 } from '../../../../../app/dashboard/account-settings/sites/update-postback-dialog/update-postback-dialog.component';
 import {
-    FormArray,
-    FormBuilder,
-    FormControl,
-    FormGroup,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    UntypedFormArray,
+    UntypedFormBuilder,
+    UntypedFormControl,
+    UntypedFormGroup
 } from '@angular/forms';
 
 class MockSiteService {
@@ -67,14 +67,14 @@ describe( 'UpdatePostbackComponent Test', () => {
     const mockFormBuilder = new MockFormBuilder();
     const mockData = { siteId: 123, postback: new Postback() };
     const mockDialog = new MockDialog();
-    const formGroup = new FormGroup( {
-        postbackParameters: new FormArray( [
-            new FormControl( { type: 'type1', name: 'name1', value: 'value1' } ),
-            new FormControl( { type: 'type2', name: 'name2', value: 'value2' } )
+    const formGroup = new UntypedFormGroup( {
+        postbackParameters: new UntypedFormArray( [
+            new UntypedFormControl( { type: 'type1', name: 'name1', value: 'value1' } ),
+            new UntypedFormControl( { type: 'type2', name: 'name2', value: 'value2' } )
         ] ),
-        basePostbackUrl: new FormControl( 'https://example.com' ),
-        postbackWhenConversionApproved: new FormControl( false ),
-        postbackEnabled: new FormControl( true )
+        basePostbackUrl: new UntypedFormControl( 'https://example.com' ),
+        postbackWhenConversionApproved: new UntypedFormControl( false ),
+        postbackEnabled: new UntypedFormControl( true )
     } );
 
     beforeEach( () => {
@@ -87,24 +87,24 @@ describe( 'UpdatePostbackComponent Test', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: FormBuilder, useValue: mockFormBuilder },
+                { provide: UntypedFormBuilder, useValue: mockFormBuilder },
                 { provide: MatDialog, useValue: mockDialog },
             ]
         } );
     } );
 
-    beforeEach( inject( [MatDialogRef, MAT_DIALOG_DATA, SiteService, TranslateService, LocalizationService, FormBuilder, MatDialog],
+    beforeEach( inject( [MatDialogRef, MAT_DIALOG_DATA, SiteService, TranslateService, LocalizationService, UntypedFormBuilder, MatDialog],
         ( dialogRef: MatDialogRef<any>,
           data: any,
           siteService: SiteService,
           translateService: TranslateService,
           localizationService: LocalizationService,
-          formBuilder: FormBuilder,
+          formBuilder: UntypedFormBuilder,
           dialog: MatDialog ) => {
             dialogRef = TestBed.get( MatDialogRef );
             dialogRef.close = jasmine.createSpy( 'close' );
             data = TestBed.get( MAT_DIALOG_DATA );
-            formBuilder = TestBed.get( FormBuilder );
+            formBuilder = TestBed.get( UntypedFormBuilder );
             underTest = new UpdatePostbackDialogComponent(
                 dialogRef, data,
                 siteService, translateService,
@@ -129,11 +129,11 @@ describe( 'UpdatePostbackComponent Test', () => {
 
     it( 'Method initForm SHOULD initialize form correctly', () => {
         // given
-        const initForm = new FormGroup( {
-            postbackParameters: new FormArray( [] ),
-            basePostbackUrl: new FormControl( '' ),
-            postbackWhenConversionApproved: new FormControl( false ),
-            postbackEnabled: new FormControl( true )
+        const initForm = new UntypedFormGroup( {
+            postbackParameters: new UntypedFormArray( [] ),
+            basePostbackUrl: new UntypedFormControl( '' ),
+            postbackWhenConversionApproved: new UntypedFormControl( false ),
+            postbackEnabled: new UntypedFormControl( true )
         } );
         const formGroupSpy = spyOn( mockFormBuilder, 'group' ).and.returnValue( initForm );
 
@@ -513,10 +513,10 @@ describe( 'UpdatePostbackComponent Test', () => {
     it( 'Method removeSubId SHOULD remove an item from the controlArray and tempParameters and call groupParametersByType', async( done: DoneFn ) => {
         // given
         const index = 1;
-        const controlArray = new FormArray( [
-            new FormControl( 'subId1' ),
-            new FormControl( 'subId2' ),
-            new FormControl( 'subId3' ),
+        const controlArray = new UntypedFormArray( [
+            new UntypedFormControl( 'subId1' ),
+            new UntypedFormControl( 'subId2' ),
+            new UntypedFormControl( 'subId3' ),
         ] );
         underTest.tempParameters = [
             { name: 'subId1', value: 'value1', type: 'utm' },

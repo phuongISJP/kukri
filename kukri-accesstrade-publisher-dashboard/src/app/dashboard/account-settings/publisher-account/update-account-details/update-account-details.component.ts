@@ -22,7 +22,7 @@ import { env } from '../../../../../environments/environment';
 import { NgForm } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { selectAccountError, selectGetAccountLoading } from '../../../../store/selectors/account.selectors';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import { selectIsLegacyPublisherIdentificationDataEnabled } from '../../../../store/selectors/country.selectors';
 import { AppState } from '../../../../store/app.state';
 

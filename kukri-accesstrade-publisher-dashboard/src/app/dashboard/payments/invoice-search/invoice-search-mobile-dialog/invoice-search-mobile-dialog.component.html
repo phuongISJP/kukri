@@ -27,7 +27,8 @@
                         </mat-radio-group>
                     </div>
                     <div id="mobile-single-calendar"  *ngIf="customPeriodItem.checked" >
-                        <input daterangepicker
+                        <input appDateRangePicker
+                               customDateRangePicker
                                class="form-control mb10"
                                [options]="dateRangePicker.options"
                                (selected)="onDateRangeSelected($event)"/>

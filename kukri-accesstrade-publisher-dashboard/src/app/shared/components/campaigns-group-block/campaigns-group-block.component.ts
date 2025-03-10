@@ -1,18 +1,30 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  Output,
+  SimpleChanges
+} from '@angular/core';
 
 import { Campaign, CampaignGroup } from '../../models';
 import { affiliationStatus, campaignDateFormat, campaignDetailsPath, campaignGroupName } from '../../constants';
 import { TutorialContainingPageBaseComponent } from '../../../dashboard';
-import { LocalStorageService } from '../../services';
+import { LocalStorageService, PublisherAccountService } from '../../services';
+import { Subscription } from "rxjs";
+import { Store } from "@ngrx/store";
+import { AppState } from "../../../store/app.state";
+import { selectPublisherCurrency } from "../../../store/selectors/account.selectors";
 
 @Component({
   selector: 'app-campaigns-group-block',
   templateUrl: 'campaigns-group-block.component.html',
   styleUrls: [ './campaigns-group-block.component.scss' ]
 })
-export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComponent implements OnChanges {
+export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComponent implements OnInit, OnChanges, OnDestroy {
   @Input() campaignsGroup: CampaignGroup;
-  @Input() currencyCode = '';
   @Input() pageSize = 6;
   @Input() selectedCampaigns = {};
   @Input() countSelectedCampaign = 0;
@@ -27,6 +39,7 @@ export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComp
   itemGroups: Campaign[][] = [];
   currentPageItems: Campaign[] = [];
   noImagePath = 'assets/images/default-img.svg';
+  currencyCode: string;
 
   readonly maxCampaignBoxWidth = 320;
   readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.43;
@@ -36,9 +49,18 @@ export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComp
   readonly affiliationStatus: any = affiliationStatus;
   readonly datePipeDateFormat: string = campaignDateFormat;
   readonly campaignDetailsPath: string = campaignDetailsPath;
+  subscriptionGetCurrency: Subscription;
 
-  constructor(protected localStorageService: LocalStorageService) {
+  constructor(
+      protected localStorageService: LocalStorageService,
+      protected publisherAccountService: PublisherAccountService,
+      protected store: Store<AppState>,
+  ) {
     super(localStorageService);
+  }
+
+  ngOnInit() {
+    this.setCurrency();
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -46,6 +68,20 @@ export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComp
       this.campaignsGroup = changes.campaignsGroup.currentValue;
       this.splitArrayIntoPages();
     }
+  }
+
+  ngOnDestroy() {
+    if ( this.subscriptionGetCurrency ) {
+      this.subscriptionGetCurrency.unsubscribe();
+    }
+  }
+
+  setCurrency(): void {
+    this.subscriptionGetCurrency = this.store.select( selectPublisherCurrency ).subscribe(
+        ( currency: string ) => {
+          this.currencyCode = currency;
+        }
+    );
   }
 
   splitArrayIntoPages() {

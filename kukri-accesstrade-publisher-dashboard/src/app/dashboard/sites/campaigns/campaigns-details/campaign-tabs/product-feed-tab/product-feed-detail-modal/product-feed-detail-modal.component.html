@@ -18,8 +18,7 @@
         <div class="circle-icon-button copy-icon">
                 <span class="material-symbols-outlined tooltip-sm"
                       [atTooltip]="'Copy link' | translate"
-                      clip="{{data.baseUrl}}"
-                      (onClip)="onCopyLink($event)">content_copy</span>
+                      (click)="onCopyLink()">content_copy</span>
         </div>
         <div class="circle-icon-button download-icon">
                 <span class="material-symbols-outlined tooltip-sm"

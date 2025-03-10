@@ -7,7 +7,7 @@ import {
     PagesService
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 
 class MockTranslateService {
     onLangChange: Observable<any> = null;
@@ -65,7 +65,7 @@ describe( 'FaqComponent Test', () => {
         faqDetails.supportTeamEmailAddress = "obs-dev@interspace.ne.jp";
         faqDetails.minimumAmount = "60";
 
-        spyOn( mockCountryService, 'getFaqDetails' ).and.returnValue( Observable.of( faqDetails ) );
+        spyOn( mockCountryService, 'getFaqDetails' ).and.returnValue( of( faqDetails ) );
         spyOn( underTest, 'setFAQTemplateKeys' ).and.stub();
         spyOn( underTest, 'updateFAQTemplateKeysOnLanguageChange' ).and.stub();
 
@@ -84,7 +84,7 @@ describe( 'FaqComponent Test', () => {
     it( 'Method ngOnInit SHOULD set isFailed to true WHEN API call is failed', () => {
         // given
         const error = new Error();
-        spyOn( mockCountryService, 'getFaqDetails' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockCountryService, 'getFaqDetails' ).and.returnValue( throwError( () =>  error ) );
         spyOn( underTest, 'setFAQTemplateKeys' ).and.stub();
         spyOn( underTest, 'updateFAQTemplateKeysOnLanguageChange' ).and.stub();
 
@@ -100,7 +100,7 @@ describe( 'FaqComponent Test', () => {
 
     it( 'Method updateFAQTemplateKeysOnLanguageChange SHOULD call setFAQTemplateKeys WHEN called', () => {
         // given
-        mockTranslateService.onLangChange = Observable.of( { lang: 'en' } );
+        mockTranslateService.onLangChange = of( { lang: 'en' } );
         spyOn( underTest, 'setFAQTemplateKeys' ).and.stub();
 
         // when

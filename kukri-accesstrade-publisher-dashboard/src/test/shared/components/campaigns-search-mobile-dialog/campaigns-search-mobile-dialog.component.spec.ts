@@ -1,14 +1,18 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { MatDialog } from '@angular/material';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
+import {
+    UntypedFormArray,
+    UntypedFormBuilder,
+    UntypedFormControl,
+    UntypedFormGroup
+} from '@angular/forms';
 
 import { Observable, of } from 'rxjs';
 
 import {
-  CampaignsSearchMobileDialogComponent,
-  CampaignsSearchMobileDialogData,
-  LocalizationService,
+    CampaignsSearchMobileDialogComponent,
+    CampaignsSearchMobileDialogData,
+    LocalizationService,
 } from '../../../../app';
 
 export class MockMatDialogRef {
@@ -57,30 +61,30 @@ describe('CampaignsSearchMobileDialogComponent Test', () => {
         { provide: MAT_DIALOG_DATA, useValue: mockDialogData },
         { provide: MatDialogRef, useValue: mockMatDialogRef },
         { provide: MatDialog, useValue: mockDialog },
-        { provide: FormBuilder, useValue: mockFormBuilder },
+        { provide: UntypedFormBuilder, useValue: mockFormBuilder },
         { provide: LocalizationService, useValue: mockLocalizationService },
       ]
     });
   });
   beforeEach(
-    inject([ MAT_DIALOG_DATA, MatDialogRef, MatDialog, FormBuilder, LocalizationService ], (
+    inject([ MAT_DIALOG_DATA, MatDialogRef, MatDialog, UntypedFormBuilder, LocalizationService ], (
         data: CampaignsSearchMobileDialogData,
         dialogRef: MatDialogRef<CampaignsSearchMobileDialogComponent>,
         dialog: MatDialog,
-        formBuilder: FormBuilder,
+        formBuilder: UntypedFormBuilder,
         localizationService: LocalizationService,
       ) => {
         dialogRef.close = jasmine.createSpy('close');
         underTest = new CampaignsSearchMobileDialogComponent(data, dialogRef, dialog, formBuilder, localizationService);
-        const formArray = new FormArray([
-          new FormGroup({
-            name: new FormControl('name'),
-            value: new FormControl(1),
-            checked: new FormControl(false),
+        const formArray = new UntypedFormArray([
+          new UntypedFormGroup({
+            name: new UntypedFormControl('name'),
+            value: new UntypedFormControl(1),
+            checked: new UntypedFormControl(false),
           }),
         ]);
-        underTest.campaignsSearchForm = new FormGroup({
-          keyword: new FormControl('keyword'),
+        underTest.campaignsSearchForm = new UntypedFormGroup({
+          keyword: new UntypedFormControl('keyword'),
           campaignCategories: formArray,
           campaignTypes: formArray,
           campaignApplications: formArray,

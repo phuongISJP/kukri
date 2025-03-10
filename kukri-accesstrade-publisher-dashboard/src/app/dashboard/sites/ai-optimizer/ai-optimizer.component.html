@@ -8,7 +8,7 @@
         <div class="form-group">
           <label class="col-md-1 control-label">{{"Click Period" | translate}}</label>
           <div class="col-md-3  ng-valid ng-dirty ng-valid-parse">
-            <input daterangepicker
+            <input appDateRangePicker
                    customDateRangePicker
                    name="dateRangePicker"
                    class="form-control"
@@ -47,4 +47,4 @@
     </div>
   </div>
 </div>
-<loader [isLoaderVisible]="isLoading"></loader>
+<app-loader [isLoaderVisible]="isLoading"></app-loader>

@@ -1,6 +1,7 @@
-
 import { HighestRewardSummaries, rewardType } from 'src/app';
-import { HighestRewardSummariesPipe } from '../../../../app/shared/pipes/common/highest-reward-summary.pipe';
+import {
+    HighestRewardSummariesPipe
+} from '../../../../app/shared/pipes/common/highest-reward-summary.pipe';
 
 describe( 'HighestRewardSummariesPipe', () => {
 

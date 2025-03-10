@@ -4,7 +4,7 @@ import {
     CampaignService,
     SiteService
 } from '../../app';
-import { Observable } from 'rxjs';
+import { from, Observable, of, throwError } from 'rxjs';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Campaign, BrandBidding } from '../../app';
 import { campaignStatus } from '../../app';
@@ -32,7 +32,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
 
     beforeEach(() => {
         mockActivatedRoute = {
-                'params': Observable.from( [{ 'id': campaignId }] )
+                'params': from( [{ 'id': campaignId }] )
         };
 
         TestBed.configureTestingModule( {
@@ -55,7 +55,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         const campaign = new Campaign( 1, 'campaign-name' );
         campaign.campaignStatus = campaignStatus.terminated;
         underTest.conditions = new FindCampaignDetailsRequest( siteId, campaignId );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( campaign ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( underTest, 'updateFailedMessageAndStatusBy' ).and.stub();
 
@@ -72,7 +72,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         const campaign = new Campaign( 1, 'campaign-name' );
         campaign.campaignStatus = campaignStatus.running;
         underTest.conditions = new FindCampaignDetailsRequest( siteId, campaignId );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( campaign ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( underTest, 'findBrandBiddingKeywords' ).and.stub();
 
@@ -90,7 +90,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         campaign.campaignStatus = campaignStatus.running;
         const error = new Error();
         underTest.conditions = new FindCampaignDetailsRequest( siteId, campaignId );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( throwError( () => error ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( underTest, 'updateFailedMessageAndStatusBy' ).and.stub();
 
@@ -108,7 +108,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         underTest.isLoading = true;
         underTest.brandBiddingKeywords = '';
         const brandBidding: BrandBidding= new BrandBidding( [ 'keyword1', 'keyword2' ] );
-        spyOn( mockCampaignService, 'getBrandBiddingKeywordsBy' ).and.returnValue( Observable.of( brandBidding ) );
+        spyOn( mockCampaignService, 'getBrandBiddingKeywordsBy' ).and.returnValue( of( brandBidding ) );
 
         // when
         underTest.findBrandBiddingKeywords();
@@ -123,7 +123,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         // given
         underTest.campaignId = campaignId;
         const error = new Error();
-        spyOn( mockCampaignService, 'getBrandBiddingKeywordsBy' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockCampaignService, 'getBrandBiddingKeywordsBy' ).and.returnValue( throwError( () => error ) );
         spyOn( underTest, 'updateFailedMessageAndStatusBy' ).and.stub();
 
         // when
