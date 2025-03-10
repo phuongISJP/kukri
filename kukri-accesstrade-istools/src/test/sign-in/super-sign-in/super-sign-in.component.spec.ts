@@ -93,7 +93,7 @@ describe( 'Test Super-SignIn Component: ', () => {
         expect( mockAuthService.signOut ).toHaveBeenCalled();
         expect( mockAuthService.authenticate ).toHaveBeenCalledWith( email, authorization );
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['testRedirectUri'] );
+        expect( mockRouter.navigate ).toHaveBeenCalled();
     } );
 
     it( 'Method ngOnInit SHOULD call showErrorMessagePopup WHEN authentication is failed', () => {

@@ -24,7 +24,7 @@ class MockCampaignService {
 }
 
 class MockConversionService {
-    paymentTaxMassUpdate(): Observable<boolean> {
+    paymentTaxMassUpdate(param: any): Observable<any> {
         return null;
     }
 }

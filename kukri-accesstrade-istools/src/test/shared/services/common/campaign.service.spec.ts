@@ -1,7 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { CampaignService, ApiService, EmailTemplateFormat } from '../../../../app';
 import { Observable, of, throwError } from 'rxjs';
-import { ResponseOptions } from "@angular/http";
 import {
     BrandBiddingSettingsDetails,
     CampaignBudget,
@@ -9,7 +8,7 @@ import {
     CityLocation,
     Item,
     SettingsDetails
-} from "../../../../app/shared/models/";
+} from '../../../../app';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -57,21 +56,21 @@ describe('CampaignService Test', () => {
       underTest = campaignService;
   }));
 
-  const budgetId: number = 11;
-  const budgetName: string = 'Test Budget name';
-  const month: string = 'Nov 2021';
-  const type: string = 'CONVERSION_COUNT';
-  const cap: number = 90000;
-  const progress: number = 11.11;
-  const status: string = 'ENABLE';
-  const emailSenderLimit: number = 85000;
-  const currencyCode: string = '';
+  const budgetId = 11;
+  const budgetName = 'Test Budget name';
+  const month = 'Nov 2021';
+  const type = 'CONVERSION_COUNT';
+  const cap = 90000;
+  const progress = 11.11;
+  const status = 'ENABLE';
+  const emailSenderLimit = 85000;
+  const currencyCode = '';
 
-    it('Method getCampaigns SHOULD return correct data WHEN country code is null', () => {
+  it('Method getCampaigns SHOULD return correct data WHEN country code is null', () => {
         // given
-        const keyword: string = 'accesstrade';
+        const keyword = 'accesstrade';
         const countryCode: string = null;
-        const expected: string = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
+        const expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
 
         // when
         const actual = underTest.getCampaigns(keyword, countryCode);
@@ -82,11 +81,11 @@ describe('CampaignService Test', () => {
         });
     });
 
-    it('Method getCampaigns SHOULD return correct data WHEN country code is undefined', () => {
+  it('Method getCampaigns SHOULD return correct data WHEN country code is undefined', () => {
         // given
-        const keyword: string = 'accesstrade';
+        const keyword = 'accesstrade';
         const countryCode: string = undefined;
-        const expected: string = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
+        const expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
 
         // when
         const actual = underTest.getCampaigns(keyword, countryCode);
@@ -97,11 +96,11 @@ describe('CampaignService Test', () => {
         });
     });
 
-    it('Method getCampaigns SHOULD return correct data WHEN country code is empty', () => {
+  it('Method getCampaigns SHOULD return correct data WHEN country code is empty', () => {
         // given
-        const keyword: string = 'accesstrade';
-        const countryCode: string = '';
-        const expected: string = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
+        const keyword = 'accesstrade';
+        const countryCode = '';
+        const expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
 
         // when
         const actual = underTest.getCampaigns(keyword, countryCode);
@@ -112,11 +111,11 @@ describe('CampaignService Test', () => {
         });
     });
 
-    it('Method getCampaigns SHOULD return correct data WHEN country code is not empty', () => {
+  it('Method getCampaigns SHOULD return correct data WHEN country code is not empty', () => {
         // given
-        const keyword: string = 'accesstrade';
-        const countryCode: string = 'SG';
-        const expected: string = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade&countryCode=SG';
+        const keyword = 'accesstrade';
+        const countryCode = 'SG';
+        const expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade&countryCode=SG';
 
         // when
         const actual = underTest.getCampaigns(keyword, countryCode);
@@ -127,10 +126,10 @@ describe('CampaignService Test', () => {
         });
     });
 
-    it('Method getCampaignName SHOULD return correct data WHEN given campaign Id is a number', () => {
+  it('Method getCampaignName SHOULD return correct data WHEN given campaign Id is a number', () => {
         // given
         const campaignId = 123;
-        const expectedCampaignName = "campaignName";
+        const expectedCampaignName = 'campaignName';
         spyOn(mockApiService, 'getPlainText').and.returnValue(of(expectedCampaignName));
 
         // when
@@ -142,11 +141,11 @@ describe('CampaignService Test', () => {
         });
     });
 
-    it( 'Method getCampaignName SHOULD set correct error message WHEN given campaign Id is not a number', () => {
+  it( 'Method getCampaignName SHOULD set correct error message WHEN given campaign Id is not a number', () => {
         // given
         const campaignId = null;
-        const responseOptions: ResponseOptions = new ResponseOptions();
-        const errorMessage: string = "Campaign Id is not a number!";
+        const responseOptions = { body: '' };
+        const errorMessage = 'Campaign Id is not a number!';
         responseOptions.body = `{"errorMessage": "${errorMessage}"}`;
         spyOn( mockApiService, 'getPlainText' ).and.stub();
 
@@ -162,7 +161,7 @@ describe('CampaignService Test', () => {
             } );
     } );
 
-    it('Method getCampaignTypes SHOULD return correct data WHEN called', () => {
+  it('Method getCampaignTypes SHOULD return correct data WHEN called', () => {
       // given
       const expected = '/v1/campaigns/types';
 
@@ -190,9 +189,9 @@ describe('CampaignService Test', () => {
 
   it('Method getInfluencersIntegrationSetting SHOULD return correct data WHEN called', () => {
       // given
-      const campaignId : number = 123;
-      const url : string = '/v1/staff/campaign/influencers-integration-setting/123';
-      const expected : SettingsDetails = new SettingsDetails( 'campaignName', '1', 'brandName', 'actionName', EmailTemplateFormat.html, 'campaignDescription' );
+      const campaignId = 123;
+      const url = '/v1/staff/campaign/influencers-integration-setting/123';
+      const expected: SettingsDetails = new SettingsDetails( 'campaignName', '1', 'brandName', 'actionName', EmailTemplateFormat.html, 'campaignDescription' );
 
       spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
@@ -208,21 +207,21 @@ describe('CampaignService Test', () => {
 
   it( 'Method updateInfluencersIntegrationSetting SHOULD send correct conditions and return correct data WHEN called', () => {
       // given
-      const campaignId : number = 123;
-      const brandName : string = 'brandName';
-      const callToActionButtonName : string = 'actionName';
-      const state : number = 0;
-      const campaignDescription : string = 'campaignDescription';
-      const url : string = '/v1/staff/campaign/influencers-integration-setting/update';
-      const expected : number = 1;
+      const campaignId = 123;
+      const brandName = 'brandName';
+      const callToActionButtonName = 'actionName';
+      const state = 0;
+      const campaignDescription = 'campaignDescription';
+      const url = '/v1/staff/campaign/influencers-integration-setting/update';
+      const expected = 1;
 
       spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
       // when
-      let actual = underTest.updateInfluencersIntegrationSetting( campaignId, brandName, state, callToActionButtonName, EmailTemplateFormat.html, campaignDescription );
+      const actual = underTest.updateInfluencersIntegrationSetting( campaignId, brandName, state, callToActionButtonName, EmailTemplateFormat.html, campaignDescription );
 
       // then
-      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, { campaignId: campaignId, brandName: brandName, state: state, callToActionButtonName: callToActionButtonName, format: 'HTML', campaignDescription: campaignDescription } );
+      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, { campaignId, brandName, state, callToActionButtonName, format: 'HTML', campaignDescription } );
       actual.subscribe( value => {
           expect( value ).toBe( expected );
       } );
@@ -230,8 +229,8 @@ describe('CampaignService Test', () => {
 
   it( 'Method getBrandBiddingDetectionSettingDetail SHOULD send correct conditions and return correct data WHEN called', () => {
       // given
-      const campaignId: number = 123;
-      const url: string = '/v1/staff/campaigns/brand-bidding-detection/123';
+      const campaignId = 123;
+      const url = '/v1/staff/campaigns/brand-bidding-detection/123';
       const locations: CityLocation[] = [ new CityLocation( '', '', 1.11, 2.22 ) ];
       const expected: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', locations, ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
@@ -249,12 +248,12 @@ describe('CampaignService Test', () => {
 
   it( 'Method upsertBrandBiddingDetectionSettingDetail SHOULD send correct conditions and return correct data WHEN called', () => {
       // given
-      const campaignId: number = 123;
-      const keywords: string[] = [ "nike", "puma" ];
-      const detectionStatus: string = "true";
-      const cities: string[] = [ "Tokyo", "Jakarta" ];
-      const url: string = '/v1/staff/campaigns/brand-bidding-detection/upsert';
-      const expected: boolean = true;
+      const campaignId = 123;
+      const keywords: string[] = [ 'nike', 'puma' ];
+      const detectionStatus = 'true';
+      const cities: string[] = [ 'Tokyo', 'Jakarta' ];
+      const url = '/v1/staff/campaigns/brand-bidding-detection/upsert';
+      const expected = true;
       const devices = ['MACKBOOK_PRO', 'IPAD_PRO'];
       const frequency = 'EVERY_TWO_HOUR';
       spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
@@ -265,7 +264,7 @@ describe('CampaignService Test', () => {
 
       // then
       expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url,
-          { campaignId: campaignId, keywords: keywords, cities: cities, detectionStatus: true, devices: devices, frequency: frequency });
+          { campaignId, keywords, cities, detectionStatus: true, devices, frequency });
       actual.subscribe( value => {
           expect( value ).toBe( expected );
       });
@@ -273,9 +272,9 @@ describe('CampaignService Test', () => {
 
   it( 'Method insertCampaignBudget SHOULD send correct data and return correct data WHEN called', () => {
     // given
-    const campaignId: number = 123;
+    const campaignId = 123;
     const campaignBudget: CampaignBudget = createCampaignBudget();
-    const url: string = '/v1/staff/campaign/budget';
+    const url = '/v1/staff/campaign/budget';
     const request: CampaignBudgetCreationRequest = new CampaignBudgetCreationRequest(
             campaignId, budgetName, month, type, cap, status, emailSenderLimit);
 
@@ -294,7 +293,7 @@ describe('CampaignService Test', () => {
 
   it( 'Method getCampaignBudget SHOULD send correct data and return correct data WHEN called', () => {
     // given
-    const budgetId: number = 22;
+    const budgetId = 22;
     const expected: CampaignBudget = createCampaignBudget();
     spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
@@ -310,9 +309,9 @@ describe('CampaignService Test', () => {
 
   it( 'Method updateCampaignBudget SHOULD send correct data and return correct data WHEN called', () => {
     // given
-    const campaignId: number = 234;
+    const campaignId = 234;
     const campaignBudget: CampaignBudget = createCampaignBudget();
-    const url: string = '/v1/staff/campaign/budget';
+    const url = '/v1/staff/campaign/budget';
 
     const expected = { data: 11, isStatusOk: true };
     spyOn( mockApiService, 'putDataAndExtractDataWithStatus' ).and.returnValue( of( expected ) );
@@ -321,9 +320,9 @@ describe('CampaignService Test', () => {
     const actual = underTest.updateCampaignBudget( campaignId, campaignBudget );
 
     // then
-    expect( mockApiService.putDataAndExtractDataWithStatus ).toHaveBeenCalledWith( url, 
-        { id: budgetId, campaignId: campaignId, budgetName: budgetName, month: month,
-            type: type, cap: cap, status: status, emailSenderLimit: emailSenderLimit } );
+    expect( mockApiService.putDataAndExtractDataWithStatus ).toHaveBeenCalledWith( url,
+        { id: budgetId, campaignId, budgetName, month,
+            type, cap, status, emailSenderLimit } );
     actual.subscribe( value => {
       expect( value ).toBe( expected );
     });
@@ -331,9 +330,9 @@ describe('CampaignService Test', () => {
 
   it( 'Method getCampaignBudgets SHOULD send correct data and return correct data WHEN called', () => {
     // given
-    const campaignId: number = 123;
-    const fromMonth: string = '2021-12';
-    const toMonth: string = '2022-01';
+    const campaignId = 123;
+    const fromMonth = '2021-12';
+    const toMonth = '2022-01';
     const expected: CampaignBudget[] = [];
     spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
@@ -349,7 +348,7 @@ describe('CampaignService Test', () => {
 
   it( 'Method deleteCampaignBudget SHOULD send correct data and return correct data WHEN called', () => {
     // given
-    const expected: boolean = true
+    const expected = true;
     spyOn( mockApiService, 'deleteData' ).and.returnValue( of( expected ) );
 
     // when
@@ -364,7 +363,7 @@ describe('CampaignService Test', () => {
 
   it( 'Method getFeaturedCampaigns SHOULD send correct parameter and return correct data WHEN called', () => {
     // given
-    const countryCode: string = "MY";
+    const countryCode = 'MY';
     const expected: Item[] = [];
     spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
@@ -377,11 +376,11 @@ describe('CampaignService Test', () => {
         expect( value ).toBe( expected );
     });
   });
-  
+
   it( 'Method upsertFeaturedCampaigns SHOULD send correct condition WHEN called', () => {
       // given
       const campaignIds: number[] = [];
-      const countryCode: string = "SG";
+      const countryCode = 'SG';
       spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( true ) );
 
       // when
@@ -389,7 +388,7 @@ describe('CampaignService Test', () => {
 
       // then
       expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( '/v1/staff/campaigns/featured-campaigns/upsert',
-              { campaignIds: campaignIds, countryCode: countryCode } );
+              { campaignIds, countryCode } );
   });
 
     it('Method addClicks SHOULD send correct formData WHEN called with valid file', () => {

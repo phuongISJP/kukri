@@ -30,9 +30,10 @@
     }
 
 
-    .ui-radio, label {
+    .radio-buttons .span {
       padding-top: 7px;
       margin-bottom: 0 !important;
+      font-weight: 500!important;
     }
 
     .ng-valid, .bonus-type-radio-group, .date-type-radio-group {
@@ -167,5 +168,12 @@
   margin-bottom: -30px;
   @media screen and (max-width: 1024px) {
     max-width: 100%;
+  }
+}
+
+.period-radio-button {
+  display: flex;
+  label {
+    display: none;
   }
 }

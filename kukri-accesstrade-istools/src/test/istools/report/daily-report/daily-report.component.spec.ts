@@ -31,12 +31,11 @@ import {
     EmailService,
     PermissionService,
 } from '../../../../app';
-import { Response, ResponseOptions } from "@angular/http";
-import { CountryService } from "../../../../app/shared/services/common/country.service";
+import { CountryService } from '../../../../app';
 import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
-};
+}
 
 class MockMomentService {
     getMomentStartDateOfThisMonth(): string {
@@ -48,64 +47,64 @@ class MockMomentService {
     formatDate( momentDate: any ) {
         return '';
     }
-};
+}
 
 class MockLocalizationService {
     localize(): string {
-        return "";
+        return '';
     }
-};
+}
 
 class MockFileService {
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {}
-};
+}
 
 class MockCheckboxService {
     initCheckboxes( array: string[] ): Checkbox[] {
         return null;
     }
-};
+}
 
 class MockCheckboxFilterPipe {
     transform( checkboxes: Checkbox[] ): Checkbox[] {
         return null;
     }
-};
+}
 
 class MockItemValuesPipe {
     transform( items: Item[], separator: string ): string {
-        return "";
+        return '';
     }
-};
+}
 
 class MockMerchantAccountService {
-};
+}
 
 class MockPublisherAccountService {
-};
+}
 
 class MockCampaignService {
-};
+}
 
 class MockSiteService {
-};
+}
 
 class MockReportService {
-    getDailyReport( conditions: DailyReportConditions ):
-        Observable<DailyReport[]> { return of( null ); };
-};
+    getDailyReport( conditions: DailyReportConditions, zoneId: string ):
+        Observable<DailyReport> { return of( null ); }
+}
 
 class MockGoogleChartsService {
     getTableOptions( report: any[], columnNames: string[], isPeriodComparison = false ): GoogleTableOptions {
         return null;
     }
-};
+}
 
 class MockCategoryService {
-};
+}
 
 class MockPublisherAgencyService {
-};
+}
 
 class MockCountryService {
     getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
@@ -115,11 +114,11 @@ class MockCountryService {
 
 class MockEmailService {
 
-};
+}
 
 class MockPermissionService {
 
-};
+}
 
 describe('DailyReportComponent Test', () => {
   let underTest: DailyReportComponent;
@@ -173,23 +172,23 @@ describe('DailyReportComponent Test', () => {
       CampaignService, SiteService, ReportService, GoogleChartsService,
       CategoryService, PublisherAgencyService, CountryService, EmailService, PermissionService],
       ( dateRangePickerService: DateRangePickerService,
-          momentService: MomentService,
-          localizationService: LocalizationService,
-          fileService: FileService,
-          checkboxService: CheckboxService,
-          checkboxFilterPipe: CheckboxFilterPipe,
-          itemValuesPipe: ItemValuesPipe,
-          merchantAccountService: MerchantAccountService,
-          publisherAccountService: PublisherAccountService,
-          campaignService: CampaignService,
-          siteService: SiteService,
-          reportService: ReportService,
-          googleChartsService: GoogleChartsService,
-          categoryService: CategoryService,
-          publisherAgencyService: PublisherAgencyService,
-          countryService: CountryService,
-          emailService: EmailService,
-          permissionService: PermissionService ) => {
+        momentService: MomentService,
+        localizationService: LocalizationService,
+        fileService: FileService,
+        checkboxService: CheckboxService,
+        checkboxFilterPipe: CheckboxFilterPipe,
+        itemValuesPipe: ItemValuesPipe,
+        merchantAccountService: MerchantAccountService,
+        publisherAccountService: PublisherAccountService,
+        campaignService: CampaignService,
+        siteService: SiteService,
+        reportService: ReportService,
+        googleChartsService: GoogleChartsService,
+        categoryService: CategoryService,
+        publisherAgencyService: PublisherAgencyService,
+        countryService: CountryService,
+        emailService: EmailService,
+        permissionService: PermissionService ) => {
           underTest = new DailyReportComponent( dateRangePickerService, momentService,
               localizationService, fileService, checkboxService, checkboxFilterPipe,
               itemValuesPipe, merchantAccountService, publisherAccountService,
@@ -319,7 +318,7 @@ describe('DailyReportComponent Test', () => {
       // then
       expect( underTest.splitArrayIntoPages).toHaveBeenCalled();
       expect( underTest.tableOptions ).toBe( googleTableOptions );
-      expect( underTest.tableOptions.options['frozenColumns'] ).toBe( expectedFrozenColumns );
+      expect( underTest.tableOptions.options.frozenColumns ).toBe( expectedFrozenColumns );
       expect( underTest.currentPageSize ).toBe( googleChartsTable.options.pageSize );
       expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, tableColumnNames );
   });
@@ -342,7 +341,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-      
+
       // when
       underTest.showReport();
 
@@ -410,7 +409,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-      
+
       // when
       underTest.showReport();
 
@@ -433,9 +432,8 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      const response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Singapore';
-      response.status = 404;
+      const response = { status: 404 };
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
@@ -463,9 +461,8 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      const response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Singapore';
-      response.status = 500;
+      const response = { status: 500 };
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
@@ -530,7 +527,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'loadReportItems' ).and.stub();
-      const campaignReportObservable = mockReportService.getDailyReport( underTest.conditions);
+      const campaignReportObservable = mockReportService.getDailyReport( underTest.conditions, zoneId);
 
       // when
       underTest.showReport();
@@ -538,7 +535,7 @@ describe('DailyReportComponent Test', () => {
       // then
       expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.doNext);
   });
-  
+
   function setUpSelectedSearchConditions(): void {
       underTest.conversionStatuses = [new Checkbox( 'APPROVED', true )];
       underTest.campaignTypes = [new Checkbox( 'CPA', true )];
@@ -560,9 +557,9 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.conditions.selectedSiteCategories ).toBe( '5' );
       expect( underTest.conditions.selectedCampaignIds ).toBe( '6' );
       expect( underTest.conditions.selectedCampaignCategories ).toBe( '7' );
-      expect( underTest.conditions.selectedStatuses.toString() ).toBe( 'APPROVED' );
-      expect( underTest.conditions.selectedCampaignTypes.toString() ).toBe( 'CPA' );
-      expect( underTest.conditions.selectedCampaignStatuses.toString() ).toBe( 'RUNNING' );
+      expect( underTest.conditions.selectedStatuses[0].name ).toBe( 'APPROVED' );
+      expect( underTest.conditions.selectedCampaignTypes[0].name ).toBe( 'CPA' );
+      expect( underTest.conditions.selectedCampaignStatuses[0].name ).toBe( 'RUNNING' );
   }
 
   function verifyMockItemValuesPipeTransform(): void {
@@ -582,7 +579,7 @@ describe('DailyReportComponent Test', () => {
   }
 
   function spyItemMockPipe() {
-      spyOn( mockItemValuesPipe, 'transform' ).and.callFake( function( args: Item[], saparator: string ) {
+      spyOn( mockItemValuesPipe, 'transform' ).and.callFake( ( args: Item[], saparator: string ) => {
           switch ( args[0].name ) {
               case 'Publisher1':
                   return '1';
@@ -599,21 +596,15 @@ describe('DailyReportComponent Test', () => {
               case 'CampaignCategories7':
                   return '7';
           }
-      })
+      } );
   }
 
   function spyCheckBoxMockPipe() {
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callFake( function( args: Checkbox[] ) {
-          if ( args[0].value == true ) {
-              switch ( args[0].name ) {
-                  case 'APPROVED':
-                      return 'APPROVED';
-                  case 'CPA':
-                      return 'CPA';
-                  case 'RUNNING':
-                      return 'RUNNING';
-              }
-          }
-      })
-  }
+        spyOn( mockCheckboxFilterPipe, 'transform' ).and.callFake( ( args: Checkbox[] ) => {
+            if ( args[0].value === true ) {
+                return args.filter(checkbox => checkbox.value === true);
+            }
+            return [];
+        } );
+    }
 });

@@ -1,12 +1,13 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";
-import { BaseModule } from "../../shared/modules/base.module";
-import { CampaignBudgetComponent } from "./campaign-budget.component";
-import { EditModule } from "./edit/edit.module";
-import { DetailsModule } from "./details/details.module";
-import { ListModule } from "./list/list.module";
-import { NewModule } from "./new/new.module";
+import { RouterModule } from '@angular/router';
+import { BaseModule } from '../../shared';
+import { CampaignBudgetComponent } from './campaign-budget.component';
+import { EditModule } from './edit';
+import { DetailsModule } from './details';
+import { ListModule } from './list';
+import { NewModule } from './new';
+import { FormsModule } from "@angular/forms";
 
 @NgModule( {
     declarations: [ CampaignBudgetComponent ],
@@ -18,7 +19,8 @@ import { NewModule } from "./new/new.module";
         EditModule,
         ListModule,
         NewModule,
-        RouterModule
+        RouterModule,
+        FormsModule
     ]
 } )
 export class CampaignBudgetModule {

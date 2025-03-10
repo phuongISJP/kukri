@@ -1,6 +1,6 @@
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs'
-import { env } from "../../../../environments/environment";
+import { Observable, of, throwError } from 'rxjs';
+import { env } from '../../../../environments/environment';
 import {
     CampaignService,
     CountryService,
@@ -22,63 +22,65 @@ import {
     ClosureTargetMonth,
     conversionPermissions
 } from '../../../../app';
-import { Response, ResponseOptions } from "@angular/http";
 import { MassApprovalComponent } from 'src/app/istools/conversion/mass-approval/mass-approval.component';
 import * as moment from 'moment';
 
 class MockCampaignService {
-};
+}
 
 class MockMassApprovalService {
     updateConversionStatus( conditions: ConversionMassApprovalConditions ): Observable<any> {
         return null;
     }
-};
+}
 
 class MockCountryService {
-};
+}
 
 class MockLocalizationService {
     localizeWithParameters( localizationString: string, parameters = {} ): Observable<string> {
-        return of( "" );
+        return of( '' );
     }
     localize( localizationString: string ): Observable<string> {
-        return of( "" );
+        return of( '' );
     }
-};
+}
 
 class MockMomentService {
     readonly longDateFormat: string = 'MMM DD, YYYY';
-    getDateToday() {
+    getDateToday(): string {
+        return '';
     }
-    getMoment() {
+    getMoment(): any {
     }
-    formatDate() {
+    formatDate(): any {
     }
-    getMomentDate() {
+    getMomentDate(): any {
     }
     getStartDateOfMonth(month) {
-        return month + "-01";
+        return month + '-01';
     }
-};
+}
 
 class MockMonthlyClosureService {
-    getClosedMonths() {}
-};
+    getClosedMonths(): any {}
+}
 
 class MockPermissionService {
-    hasPermission() {}
-};
+    hasPermission(param: any): Observable<any> {
+        return of(true);
+    }
+}
 
 class MockStaffAccountService {
     getEmail(): Observable<string> {
         return null;
     }
-};
+}
 
 class MockDateRangePickerService {
     generateDateSinglePickerOptions( date: string, previousDateAvailable: number,
-        nextDateAvailable: number, dateFormat: string ): any {
+                                     nextDateAvailable: number, dateFormat: string ): any {
         return null;
     }
 }
@@ -115,14 +117,14 @@ describe( 'MassApprovalComponent Test', () => {
     beforeEach( inject( [CampaignService, CountryService, MomentService, MonthlyClosureService,
         PermissionService, StaffAccountService, MassApprovalService, LocalizationService, DateRangePickerService],
         ( campaignService: CampaignService,
-            countryService: CountryService,
-            momentService: MomentService,
-            monthlyClosureService: MonthlyClosureService,
-            permissionService: PermissionService,
-            staffAccountService: StaffAccountService,
-            massApprovalService: MassApprovalService,
-            localizationService: LocalizationService,
-            dateRangePickerService: DateRangePickerService ) => {
+          countryService: CountryService,
+          momentService: MomentService,
+          monthlyClosureService: MonthlyClosureService,
+          permissionService: PermissionService,
+          staffAccountService: StaffAccountService,
+          massApprovalService: MassApprovalService,
+          localizationService: LocalizationService,
+          dateRangePickerService: DateRangePickerService ) => {
             underTest = new MassApprovalComponent( campaignService, countryService, momentService,
                 monthlyClosureService, permissionService, staffAccountService, massApprovalService, localizationService, dateRangePickerService );
         } ) );
@@ -168,7 +170,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
         expect( underTest.hasMassActionApproveCsvShowPermission ).toHaveBeenCalled();
-        
+
     } );
 
     it( 'Method confirmUpdateProcess SHOULD call setUpdateSuccessPopupConfiguration method WHEN variation is true and success update', () => {
@@ -394,10 +396,7 @@ describe( 'MassApprovalComponent Test', () => {
 
     it( 'Method setUpdateFailPopupConfiguration SHOULD set correct updateFailPopupConfiguration WHEN called', () => {
         // given
-        let error: any = new Response( new ResponseOptions() );
-        error.status = 400;
-        error.error = new Error();
-        error.error.errorMessage = 'error message';
+        const error: any = {status: 400, error: {errorMessage: 'error message'}};
         const message: { [key: string]: number | string} = {
             ['errorCode']: 400,
             ['errorMessage']: 'error message'
@@ -504,8 +503,7 @@ describe( 'MassApprovalComponent Test', () => {
             .withArgs('developer:approved_to_pending_or_rejected').and.returnValue(of(false))
             .withArgs('developer:rejected_to_pending_or_approved').and.returnValue(of(false))
             .withArgs('action_approval:mass_action_approve_csv' ).and.returnValue(of(false));
-        spyOn(underTest,'initStatusWithPermission').and.stub();
-
+        spyOn(underTest, 'initStatusWithPermission').and.stub();
         // when
         underTest.hasMassActionApproveCsvShowPermission();
 
@@ -531,7 +529,7 @@ describe( 'MassApprovalComponent Test', () => {
             .withArgs('developer:approved_to_pending_or_rejected').and.returnValue(of(false))
             .withArgs('developer:rejected_to_pending_or_approved').and.returnValue(of(false))
             .withArgs('action_approval:mass_action_approve_csv' ).and.returnValue(of(false));
-        spyOn(underTest,'initStatusWithPermission').and.stub();
+        spyOn(underTest, 'initStatusWithPermission').and.stub();
 
         // when
         underTest.hasMassActionApproveCsvShowPermission();

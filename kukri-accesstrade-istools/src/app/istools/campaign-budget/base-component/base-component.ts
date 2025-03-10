@@ -1,46 +1,46 @@
-import { ActivatedRoute, Router } from "@angular/router";
-import { HttpErrorResponse } from "@angular/common/http";
-import { OnInit } from "@angular/core";
+import { ActivatedRoute, Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Directive, OnInit } from '@angular/core';
 import {
+    CampaignBudget,
     campaignBudgetType,
-    emailSenderStatus,
-    newLineHtml,
-    Permissions
-} from "../../../shared/constants/";
-import { CampaignBudget, ItemGroup } from "../../../shared/models/";
-import {
     CampaignService,
     DateRangePickerService,
+    emailSenderStatus,
+    ItemGroup,
     MomentService,
+    newLineHtml,
+    Permissions,
     PermissionService
-} from "../../../shared/services/";
+} from '../../../shared';
 
+@Directive()
 export class BaseComponent implements OnInit {
 
-    private prefixErrorMessage: string = 'Failed to show the campaign budget settings. Please try again.';
-    private submitErrorMessage: string = 'Failed to submit the campaign budget settings. Please try again.';
-    private duplicateBudgetErrorMessage: string = 'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
-    private previousDateAvailable: number = 0;
-    private nextDateAvailable: number = -330;
-    private firstDay: string = '01';
+    private prefixErrorMessage = 'Failed to show the campaign budget settings. Please try again.';
+    private submitErrorMessage = 'Failed to submit the campaign budget settings. Please try again.';
+    private duplicateBudgetErrorMessage = 'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
+    private previousDateAvailable = 0;
+    private nextDateAvailable = -330;
+    private firstDay = '01';
 
     campaignId: number;
     campaignName: string;
     budgetId: number;
-    isPermissibleToEdit: boolean = true;
-    isNew: boolean = false;
-    isEdit: boolean = false;
-    errorMessage: string = '';
-    isLoading: boolean = false;
-    buttonName: string = '';
+    isPermissibleToEdit = true;
+    isNew = false;
+    isEdit = false;
+    errorMessage = '';
+    isLoading = false;
+    buttonName = '';
     campaignBudget: CampaignBudget = null;
-    campaignBudgetTypeName: string = '';
-    budgetMonth: string = '';
+    campaignBudgetTypeName = '';
+    budgetMonth = '';
 
     monthPicker: any;
     budgetTypes: ItemGroup[] = [];
     selectedBudgetType: ItemGroup = new ItemGroup( campaignBudgetType[0].name, campaignBudgetType[0].value );
-    hasbudgetTypeChildren: boolean = false;
+    hasbudgetTypeChildren = false;
     emailSenderStatus: ItemGroup[] = [];
 
     constructor(
@@ -61,7 +61,7 @@ export class BaseComponent implements OnInit {
                 } else {
                     this.route.params.subscribe(
                         parameter => {
-                            this.campaignId = parameter['campaignId'];
+                            this.campaignId = parameter.campaignId;
                             this.moveToListPage( this.campaignId );
                         }
                     );
@@ -81,7 +81,7 @@ export class BaseComponent implements OnInit {
         this.isLoading = true;
         this.route.params.subscribe(
             parameter => {
-                this.campaignId = parameter[ 'campaignId' ];
+                this.campaignId = parameter.campaignId;
                 this.campaignService.getCampaignName( this.campaignId ).subscribe(
                     ( campaignName: string ) => {
                         this.campaignName = campaignName;
@@ -89,7 +89,7 @@ export class BaseComponent implements OnInit {
                             this.campaignBudget = new CampaignBudget( 0, '', this.momentService.getMonthToday(), campaignBudgetType[0].value, null, null, emailSenderStatus[0].value, null, '' );
                             this.initPage();
                         } else {
-                            this.budgetId = parameter[ 'budgetId' ];
+                            this.budgetId = parameter.budgetId;
                             this.getCampaignBudget();
                         }
                         this.isLoading = false;
@@ -100,7 +100,7 @@ export class BaseComponent implements OnInit {
                     }
                 );
             }
-        )
+        );
     }
 
     getCampaignBudget(): void {
@@ -115,7 +115,7 @@ export class BaseComponent implements OnInit {
                         if ( this.campaignBudget.emailSenderLimit == 0 ) {
                             this.campaignBudget.emailSenderLimit = null;
                         }
-                        this.budgetMonth = this.momentService.formatMonth( 
+                        this.budgetMonth = this.momentService.formatMonth(
                                 this.momentService.getMomentDate( this.campaignBudget.month + '-' + this.firstDay),
                                 this.momentService.longMonthFormat );
                     } else {
@@ -134,11 +134,11 @@ export class BaseComponent implements OnInit {
     }
 
     getCampaignBudgetTypeName( campaignBudgetTypeValue: string ): string {
-        let budgetType = campaignBudgetType.filter( campaignBudgetType => campaignBudgetType.value == campaignBudgetTypeValue );
+        const budgetType = campaignBudgetType.filter( campaignBudgetType => campaignBudgetType.value == campaignBudgetTypeValue );
         return budgetType[0].name;
     }
 
-    handleError( errorMessage: string = "" ): void {
+    handleError( errorMessage: string = '' ): void {
         this.errorMessage = errorMessage;
         this.isLoading = false;
     }
@@ -165,12 +165,12 @@ export class BaseComponent implements OnInit {
         }
     }
 
-    onBudgetTypeChanged( selectedBudgetType: ItemGroup ): void {
+    onBudgetTypeChanged( selectedBudgetType: ItemGroup | any ): void {
         this.selectedBudgetType = selectedBudgetType;
         this.campaignBudget.type = selectedBudgetType.value.toString();
     }
 
-    onMonthSelected( date ) {
+    onMonthSelected( date: any ) {
         this.campaignBudget.month = this.momentService.formatMonth( date.start );
     }
 
@@ -222,7 +222,7 @@ export class BaseComponent implements OnInit {
                 ( error: HttpErrorResponse ) => {
                     this.handleError( `${this.submitErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                     this.isLoading = false;
-                } 
+                }
             );
     }
 

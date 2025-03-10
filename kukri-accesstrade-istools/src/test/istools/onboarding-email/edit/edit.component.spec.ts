@@ -17,10 +17,12 @@ class MockCountryService {
 }
 
 class MockEmailTemplateService {
-    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailType, isDelivery: boolean ) {
+    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailType, isDelivery: boolean ): Observable<any> {
+        return of( null );
     }
 
-    submitEmailTemplateBy( subject: string, body: string, countryCode: string, type: number ) {
+    submitEmailTemplateBy( subject: string, body: string, countryCode: string, type: number ): Observable<any> {
+        return of( null );
     }
 }
 
@@ -37,7 +39,8 @@ class MockActivatedRoute {
 }
 
 class MockExternalFileReaderService {
-    read( path: string ) {
+    read( path: string ): Observable<any> {
+        return of( 'content' );
     }
 }
 
@@ -384,7 +387,7 @@ describe( 'EditComponent test', () => {
 
         // then
         expect( underTest.formatChangePopupConfiguration.title ).toBe( "Confirmation" );
-        expect( underTest.formatChangePopupConfiguration.message ).toBe( `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>` );
+        expect( underTest.formatChangePopupConfiguration.messageWithInnerHtml ).toBe( `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>` );
         expect( underTest.formatChangePopupConfiguration.actionConfirmationButtonName ).toBe( "Yes" );
         expect( underTest.formatChangePopupConfiguration.actionCancellationButtonName ).toBe( "No" );
         expect( underTest.formatChangePopupConfiguration.actionConfirmationButtonClass ).toBe( 'text-center-xs buttons-xs w30-xs' );

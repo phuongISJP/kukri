@@ -35,6 +35,7 @@ import {
     applyCampaign,
     cancelApplyCampaign,
     countCampaignSummaries,
+    resetCampaign,
     setLoading
 } from '../../../../store/actions/campaigns.actions';
 import {
@@ -83,11 +84,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     selectedCountries: string;
     selectedCampaignApplications: string;
     selectedSelectors: Item[] = [];
-
     datePipeDateFormat: string = campaignDateFormat;
-
-    readonly maxCampaignBoxWidth = 320;
-    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.43;
     isVisibleAffiliationLinkUrls: boolean;
     campaignId: number;
     campaignName: string;
@@ -108,12 +105,12 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     isForceLoadCampaign = true;
     startIndex = 0;
     conditions: FindCampaignListRequest;
-    unaffiliatedCampaigns: Campaign[];
-    appliedCampaigns: Campaign[];
-    affiliatedCampaigns: Campaign[];
-    pausedCampaigns: Campaign[];
-    rejectedCampaigns: Campaign[];
-    terminatedCampaigns: Campaign[];
+    unaffiliatedCampaigns: Campaign[] = [];
+    appliedCampaigns: Campaign[] = [];
+    affiliatedCampaigns: Campaign[] = [];
+    pausedCampaigns: Campaign[] = [];
+    rejectedCampaigns: Campaign[] = [];
+    terminatedCampaigns: Campaign[] = [];
     selectCountCampaignSummaries$ = this.store.select( selectCountCampaignSummaries );
     queryParamSubscription$ = this.route.queryParams;
     selectIsLoading$ = this.store.select( selectIsLoading );
@@ -125,6 +122,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     subscriptions: Subscription[] = [];
     recommendTab = 'recommended';
     publisherCurrency: string;
+    appliedIds: number[] = [];
 
     campaignSelectors: { selector: any, type: string }[] = [
         { selector: selectUnaffiliatedCampaigns, type: 'unaffiliatedCampaigns' },
@@ -165,7 +163,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         if ( this.checkForceLoadCampaign() && this.isForceLoadCampaign ) {
             this.isFetchingMoreCampaigns = true;
             setTimeout( () => {
-                this.loadCampaigns( );
+                this.loadCampaigns();
                 this.isForceLoadCampaign = false;
             }, 1000 );
         }
@@ -176,7 +174,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     getPublisherCurrency() {
-        this.subscriptions.push(this.store.select( selectPublisherCurrency ).subscribe( currency => {
+        this.subscriptions.push( this.store.select( selectPublisherCurrency ).subscribe( currency => {
             this.publisherCurrency = currency;
         } ) );
     }
@@ -251,18 +249,16 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     handleAfterApplyCampaignSuccess() {
-        this.subscriptions.push(this.selectApplyCampaignSuccess$.subscribe(campaignIds => {
-            if (!this.applyingCampaignIds.length) { return; }
-
+        this.subscriptions.push( this.selectApplyCampaignSuccess$.subscribe( campaignIds => {
+            this.appliedIds = Array.from(new Set([...this.appliedIds, ...campaignIds]));
+            if ( !this.applyingCampaignIds.length ) { return; }
             this.resetSelectedCampaigns();
             this.countCampaignSummary();
-
             if ( this.getCurrentTab() === this.recommendTab ) {
                 this.updateRecommendedCampaigns( campaignIds );
             } else {
                 this.campaigns = this.campaigns.filter( campaign => !campaignIds.includes( campaign.id ) );
             }
-
             this.applyingCampaignIds = [];
         } ) );
     }
@@ -287,7 +283,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     setLatestCampaigns( campaigns: Campaign[] ) {
-        if ( !campaigns || campaigns.length === 0 ) { return ; }
+        if ( !campaigns || campaigns.length === 0 ) { return; }
         campaigns.forEach( ( campaign: Campaign ) => {
             campaign.isLatest = this.latestCampaigns.some( ( latestCampaign: Campaign ) => latestCampaign.id === campaign.id );
         } );
@@ -312,12 +308,14 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this[type] = this.removeDuplicateData( this[type].concat( campaigns ) );
             this.isFetchingMoreCampaigns = false;
             this.conditions.startIndex += campaigns.length;
-            this.startIndex = this.conditions.startIndex;
+            this.startIndex = this.conditions.startIndex
             this.campaigns = this[type];
         } else {
             this[type] = campaigns;
             this.campaigns = this[type];
         }
+        this.setAppliedCampaigns( this.campaigns );
+        this.setLatestCampaigns( this.campaigns );
     }
 
     countSelectedCheckBox( campaign: Campaign ) {
@@ -379,7 +377,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     getAffiliationLinks( campaignId: number, campaignName: string ) {
-        this.store.dispatch( setLoading({isLoading: true}) );
+        this.store.dispatch( setLoading( { isLoading: true } ) );
         this.campaignId = campaignId;
         this.campaignName = campaignName;
         this.quickLink = new QuickLink();
@@ -388,11 +386,11 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             .subscribe( ( quickLink: QuickLink ) => {
                 this.quickLink = quickLink;
                 this.getTextLinks( campaignId );
-                this.store.dispatch( setLoading({isLoading: false}) );
+                this.store.dispatch( setLoading( { isLoading: false } ) );
             }, error => {
                 this.getTextLinks( campaignId );
                 this.enableScrollingForBody();
-                this.store.dispatch( setLoading({isLoading: false}) );
+                this.store.dispatch( setLoading( { isLoading: false } ) );
             } );
     }
 
@@ -445,7 +443,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     isCampaignStillAvailable() {
-        return this.conditions.startIndex < this.totalCampaignCount;
+        return this.conditions && this.conditions.startIndex < this.totalCampaignCount;
     }
 
     deleteSelector( selector: Item ) {
@@ -463,8 +461,10 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this.selectedCountries = this.selectedCountries.split( '|' ).filter( item => item != value ).join( '|' );
         }
         const queryParams: Params = {
-            keyword: this.keyword, categories: this.selectedCampaignCategories,
-            campaignTypes: this.selectedCampaignTypes, campaignApplications: this.selectedCampaignApplications,
+            keyword: this.keyword,
+            categories: this.selectedCampaignCategories,
+            campaignTypes: this.selectedCampaignTypes,
+            campaignApplications: this.selectedCampaignApplications,
             customerCountries: this.selectedCountries
         };
         this.countCampaignSummary();
@@ -512,6 +512,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     private resetAllCampaigns() {
+        this.startIndex = 0;
         this.campaigns = [];
         this.unaffiliatedCampaigns = [];
         this.appliedCampaigns = [];
@@ -519,7 +520,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.pausedCampaigns = [];
         this.rejectedCampaigns = [];
         this.terminatedCampaigns = [];
-        this.startIndex = 0;
+        this.store.dispatch( resetCampaign() );
         this.selectedCampaigns = {};
         this.countSelectedCampaign = 0;
     }
@@ -528,5 +529,12 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.selectedCampaigns = {};
         this.countSelectedCampaign = 0;
         this.isVisibleConfirmPopup = false;
+    }
+
+    private setAppliedCampaigns( campaigns: Campaign[] ): void {
+        if ( !campaigns || campaigns.length === 0 ) { return; }
+        campaigns.forEach( ( campaign: Campaign ) => {
+            campaign.isApplied = this.appliedIds.includes( campaign.id );
+        } );
     }
 }

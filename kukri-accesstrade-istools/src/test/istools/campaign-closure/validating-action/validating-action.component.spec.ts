@@ -7,7 +7,7 @@ import {
     UpsertValidatingCampaignClosure
 } from '../../../../app';
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
-import { MatDialogRef } from '@angular/material';
+import { MatDialogRef } from '@angular/material/dialog';
 
 class MockMomentService {
     formatDate(date: string): string {

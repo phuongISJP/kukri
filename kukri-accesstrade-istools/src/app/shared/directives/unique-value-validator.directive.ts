@@ -1,5 +1,5 @@
 import { Directive, Input } from '@angular/core';
-import { NG_VALIDATORS, Validator, FormControl, FormGroupDirective } from '@angular/forms';
+import { NG_VALIDATORS, Validator, UntypedFormControl, FormGroupDirective } from '@angular/forms';
 
 @Directive({
     selector: '[appUniqueValueValidator]',
@@ -16,7 +16,7 @@ export class UniqueValueValidatorDirective implements Validator {
 
     constructor(private formGroupDirective: FormGroupDirective) {}
 
-    validate(control: FormControl): { [key: string]: any } | null {
+    validate(control: UntypedFormControl): { [key: string]: any } | null {
         const formArray = this.formGroupDirective.form.get(this.formArrayName);
         const value = control.value;
 

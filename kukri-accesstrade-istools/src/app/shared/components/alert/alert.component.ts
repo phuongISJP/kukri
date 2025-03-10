@@ -1,7 +1,7 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input } from '@angular/core';
 
 @Component( {
-    selector: "alert",
+    selector: 'alert',
     templateUrl: 'alert.component.html',
 } )
 
@@ -17,33 +17,33 @@ import { Component, Input } from "@angular/core";
  * if alertSwitch value is not changed, it will not show the message again.
  */
 export class AlertComponent {
-    private isActivated: boolean = false;
-    private timeOut: number = 5000;
-    private timeOutSession: any;
-    private alertClassName: string;
-    private alertSwitch: boolean;
+    isActivated = false;
+    timeOut = 5000;
+    timeOutSession: any;
+    alertClassName: string;
+    alertSwitch: boolean;
 
     @Input() messages: string;
 
-    @Input() autoHide: boolean = true;
+    @Input() autoHide = true;
 
-    @Input( "isActivated" )
-    set setActivated( isActivated ) {
+    @Input( 'isActivated' )
+    set setActivated( isActivated: boolean ) {
         this.isActivated = isActivated;
         this.updateAlertStatus();
     }
 
-    @Input( "alertClassName" )
+    @Input( 'alertClassName' )
     set setClassName( alertClassName: string ) {
         this.alertClassName = alertClassName;
         this.updateAlertStatus();
-    };
+    }
 
     @Input( 'alertSwitch' )
     set switchAlert( alertSwitch: boolean ) {
         this.alertSwitch = alertSwitch;
         this.updateAlertStatus();
-    };
+    }
 
     updateAlertStatus() {
         clearTimeout( this.timeOutSession );
@@ -51,7 +51,7 @@ export class AlertComponent {
         if ( this.autoHide ) {
             this.setDelayAlert();
         }
-    };
+    }
 
     setDelayAlert() {
         this.timeOutSession = setTimeout( () => {

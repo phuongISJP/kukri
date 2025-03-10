@@ -13,7 +13,14 @@
                 <tr class="mb12-xs" *ngFor="let selectedCampaignName of selectedCampaignNames | keyvalue; let index = index">
                     <td class="col-md-1 border-top-0-md table-contents">{{index+1}}</td>
                     <td class="col-md-8 border-top-0-md table-contents" >
-                        <multi-selector name="campaignName+index" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignName.value.campaignNames.slice()" [itemGroups]="searchedCampaignNames[index].campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId+index" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event, index)" (onItemChanged)="onCampaignChanged($event, index)"></multi-selector>
+                        <multi-selector
+                                name="'campaignName'+{{index}}"
+                                [hasChildren]="hasCampaignChildren"
+                                [selectedItemGroup]="selectedCampaignName.value.campaignNames.slice()"
+                                [itemGroups]="searchedCampaignNames[index].campaignNames"
+                                [hasSearchButton]="hasSearchCampaignButton" [elementId]="'campaignElementId'+index"
+                                [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event, index)"
+                                (onItemChanged)="onCampaignChanged($event, index)"></multi-selector>
                     </td>
                 </tr>
             </tbody>

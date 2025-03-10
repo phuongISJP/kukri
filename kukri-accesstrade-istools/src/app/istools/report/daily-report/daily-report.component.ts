@@ -1,35 +1,33 @@
 import { Component, OnInit } from '@angular/core';
 import {
     apiParamValueSeparator,
-    dailyReportTableColumnNamesByConfirmationDate,
-    dailyReportTableColumnNamesByConversionDate,
-    exportFileLocalizationNames,
-    maxOneYearPeriod
-} from '../../../shared/constants';
-import {
     CampaignService,
     CategoryService,
+    CheckboxFilterPipe,
     CheckboxService,
     CountryService,
+    DailyReportConditions,
+    DailyReportItem,
+    dailyReportTableColumnNamesByConfirmationDate,
+    dailyReportTableColumnNamesByConversionDate,
     DateRangePickerService,
+    EmailService,
+    exportFileLocalizationNames,
     FileService,
     GoogleChartsService,
+    ItemValuesPipe,
     LocalizationService,
+    maxOneYearPeriod,
     MerchantAccountService,
     MomentService,
+    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
     SiteService,
-    EmailService,
-    PermissionService
-} from '../../../shared/services';
-import {
-    DailyReportConditions,
-    DailyReportItem
-} from '../../../shared/models';
+    summaryReportDecimalFormat
+} from '../../../shared';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
 
 @Component( {
     selector: 'app-daily-report',
@@ -60,6 +58,7 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
             siteService, reportService, googleChartsService, categoryService,
             checkboxService, publisherAgencyService, countryService, emailService, permissionService );
     }
+    protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
 
     ngOnInit(): void {
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();

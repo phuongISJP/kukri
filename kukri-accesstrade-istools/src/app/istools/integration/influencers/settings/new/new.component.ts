@@ -1,25 +1,24 @@
-import { Component } from "@angular/core";
-import { ActivatedRoute, Router } from "@angular/router";
-import { SettingBaseComponent } from "../base-component/setting-base.component";
-import { statusValues } from "../../../../../shared/constants";
-import { SettingsDetails } from "../../../../../shared/models/";
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { SettingBaseComponent } from '../base-component';
 import {
     CampaignService,
-    CreativeService,
     ExternalFileReaderService,
     PermissionService,
     ProductFeedSynchronizationService
-} from "../../../../../shared/services/";
-import { SanitizeHtmlPipe } from "src/app/shared";
+} from '../../../../../shared';
+import { SanitizeHtmlPipe } from 'src/app/shared';
+
 @Component( {
     templateUrl: '../base-component/setting-base.component.html'
 } )
 
-export class NewComponent extends SettingBaseComponent {
-    buttonName: string = 'Create';
-    isNew: boolean = true;
+export class NewComponent extends SettingBaseComponent implements OnInit{
+    buttonName = 'Create';
+    isNew = true;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService,
+    constructor(
+        protected route: ActivatedRoute, protected campaignService: CampaignService,
         protected permissionService: PermissionService, protected router: Router,
         protected productFeedSynchronizationService: ProductFeedSynchronizationService,
         protected sanitizeHtmlPipe: SanitizeHtmlPipe, protected externalFileReaderService: ExternalFileReaderService ) {

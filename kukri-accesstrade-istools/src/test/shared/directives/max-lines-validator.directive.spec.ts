@@ -1,6 +1,6 @@
 import {inject, TestBed} from '@angular/core/testing';
 import {MaxLinesValidatorDirective} from '../../../app';
-import {FormControl} from "@angular/forms";
+import {UntypedFormControl} from "@angular/forms";
 
 describe('MaxLinesValidatorDirective Test', () => {
     let underTest: MaxLinesValidatorDirective;
@@ -18,7 +18,7 @@ describe('MaxLinesValidatorDirective Test', () => {
 
     it('Method validate SHOULD return null WHEN given FormControl is valid', () => {
         // given
-        const control = new FormControl();
+        const control = new UntypedFormControl();
         const value = '1\n2\n3';
         control.setValue(value);
         spyOn(underTest, 'isValid').and.returnValue(true);
@@ -34,7 +34,7 @@ describe('MaxLinesValidatorDirective Test', () => {
     it('Method validate SHOULD return value WHEN given FormControl is invalid', () => {
         // given
         underTest.multilineValidator = 2;
-        const control = new FormControl();
+        const control = new UntypedFormControl();
         const value = '1\n2\n3';
         control.setValue(value);
         spyOn(underTest, 'isValid').and.returnValue(false);

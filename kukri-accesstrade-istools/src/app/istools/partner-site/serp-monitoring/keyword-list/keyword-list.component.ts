@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {UntypedFormControl, UntypedFormGroup, Validators} from '@angular/forms';
 import {animate, style, transition, trigger} from '@angular/animations';
 
 @Component({
@@ -23,7 +23,7 @@ export class KeywordListComponent implements OnInit {
     @Output() clickEdit: EventEmitter<any> = new EventEmitter<any>();
     @Output() clickDelete: EventEmitter<any> = new EventEmitter<any>();
     @Output() clickCancel: EventEmitter<any> = new EventEmitter<any>();
-    addKeywordForm: FormGroup;
+    addKeywordForm: UntypedFormGroup;
     keywords: string[] = [];
 
     constructor() {
@@ -39,8 +39,8 @@ export class KeywordListComponent implements OnInit {
     }
 
     initAddKeywordForm() {
-        this.addKeywordForm = new FormGroup({
-            keyword: new FormControl(null, Validators.required),
+        this.addKeywordForm = new UntypedFormGroup({
+            keyword: new UntypedFormControl(null, Validators.required),
         });
     }
 
