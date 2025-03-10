@@ -57,3 +57,4 @@ export module status {
 }
 
 export const NONE_VALUE = '-';
+export const summaryReportDecimalFormat = '1.0-2';

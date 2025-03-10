@@ -25,10 +25,9 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService
+    SiteService, summaryReportDecimalFormat
 } from '../../../shared';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators";
 
 @Component( {
     selector: 'app-campaign-report',
@@ -36,8 +35,6 @@ import { debounceTime, distinctUntilChanged, filter, tap } from "rxjs/operators"
 })
 
 export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> implements OnInit {
-
-    callDrawTable = () => this.drawTable();
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -65,6 +62,10 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
             siteService, reportService, googleChartsService, categoryService,
             checkboxService, publisherAgencyService, countryService, emailService, permissionService );
     }
+
+    protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
+
+    callDrawTable = () => this.drawTable();
 
     ngOnInit(): void {
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();

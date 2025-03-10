@@ -9,7 +9,7 @@ import string = reportColumnType.string;
     styleUrls: ['./single-upload.component.scss']
 })
 export class SingleUploadComponent {
-    @ViewChild('fileInput', {static: false}) uploadFileInput: ElementRef;
+    @ViewChild('fileInput') uploadFileInput: ElementRef;
     @Input() files: File[] = [];
     @Input() class?: string;
     @Output() onFileUpload = new EventEmitter<File[]>();

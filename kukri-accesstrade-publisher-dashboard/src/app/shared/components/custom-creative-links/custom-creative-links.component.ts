@@ -131,6 +131,12 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
                 }
             },
             error => {
+                this.router.navigate([], {
+                    queryParams: {
+                        tabIndex: this.tabIndex
+                    },
+                    relativeTo: this.activatedRoute
+                });
                 this.isLoading = false;
                 this.errorLazadaLinkGen = error.error.errorMessage === 'lazadaLinkGenerateError';
             } );

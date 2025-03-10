@@ -1,4 +1,4 @@
-import { OnInit } from "@angular/core";
+import { OnInit, Directive } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { ActivatedRoute, Router } from "@angular/router";
 import { forkJoin } from 'rxjs';
@@ -28,6 +28,7 @@ import {
     CheckboxGroup
 } from "../../../shared/models/";
 
+@Directive()
 export class BaseComponent implements OnInit {
 
     maxLength: number = 25;

@@ -30,7 +30,7 @@
 <div *ngIf="!hasMultipleCampaignGroup">
     <div class="campaigns-tabs mt10 control-label">
         <ng-container *ngFor="let campaign of campaigns; let first = first">
-            <div class="col-md-2 col-xs-6 campaign-card">
+            <div class="col-md-2 col-xs-6 campaign-card" *ngIf="!campaign.isApplied || selectedTabName !== campaignTabName.available">
                 <div class="campaign-block bg-white">
                     <div *ngIf="(selectedTabName == 'Available') || (selectedTabName == 'Rejected')" class="ui-checkbox ui-checkbox-success text-right">
                         <label>
@@ -66,7 +66,7 @@
                                [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]"
                                queryParamsHandling="preserve"
                                target="_blank">
-                                <div *ngIf="campaign.isLatest"
+                                <div *ngIf="campaign.isLatest && selectedTabName == campaignTabName.available"
                                      class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
                                 </div>
                                 <div *ngIf="campaign.haveUpsizedReward"
@@ -83,7 +83,7 @@
                                [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]"
                                queryParamsHandling="preserve"
                                target="_blank">
-                                <div *ngIf="campaign.isLatest"
+                                <div *ngIf="campaign.isLatest && selectedTabName == campaignTabName.available"
                                      class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}
                                 </div>
                                 <div *ngIf="campaign.haveUpsizedReward"
@@ -98,7 +98,6 @@
                            [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]"
                            queryParamsHandling="preserve">
                             <div class="text-left p0-xs campaign-name">
-                                <div *ngIf="campaign.isLatest" class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}</div>
                                 {{ campaign.name }}
                             </div>
                         </a>
@@ -108,13 +107,12 @@
                            [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]"
                            queryParamsHandling="preserve" target="_blank">
                             <div class="text-left p0-xs campaign-name">
-                                <div *ngIf="campaign.isLatest" class="badge badge-success new-tag">{{ 'New' | translate | titlecase }}</div>
                                 {{ campaign.name }}
                             </div>
                         </a>
                     </div>
                     <div class="row">
-                        <div *ngIf="selectedTabName != 'Paused' && selectedTabName != 'Terminated'">
+                        <div *ngIf="selectedTabName != campaignTabName.paused && selectedTabName != campaignTabName.terminated">
                             <div class="col-xs-12 visible-xs text-left field-name">{{"Reward" | translate}}:</div>
                             <div class="col-xs-12 visible-xs text-left reward-value ellipsis">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : publisherCurrency }}</div>
                             <div class="hidden-xs reward-info">
@@ -123,14 +121,14 @@
                             </div>
                         </div>
                     </div>
-                    <div *ngIf="selectedTabName == 'Available'">
+                    <div *ngIf="selectedTabName == campaignTabName.available">
                         <button class="btn btn-default apply-btn w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
                     </div>
-                    <div *ngIf="selectedTabName == 'Applied'" class="row">
+                    <div *ngIf="selectedTabName ==campaignTabName.applied" class="row">
                         <div class="text-left field-name">{{"Applied on" | translate}}:</div>
                         <div class="text-right field-name">{{campaign.appliedDate | customDate: datePipeDateFormat}}</div>
                     </div>
-                    <div *ngIf="selectedTabName == 'Affiliated'" class="text-center affiliated-link padding-top-10px">
+                    <div *ngIf="selectedTabName == campaignTabName.affiliated" class="text-center affiliated-link padding-top-10px">
                         <a href="javascript:;" (click)="getAffiliationLinks(campaign.id, campaign.name)">{{"Get Affiliate Link" | translate}}</a>
                     </div>
                     <div *ngIf="selectedTabName == 'Rejected'">
@@ -150,7 +148,7 @@
         <app-loader [isLoaderVisible]="isLoadingMore" [relativePosition]="isFetchingMoreCampaigns" ></app-loader>
     </div>
 </div>
-<div *ngIf="!isCampaignStillAvailable() && !isLoadingMore && !isLoading && getCurrentTab() !== recommendTab && conditions.startIndex > 1" class="pd15">
+<div *ngIf="!isCampaignStillAvailable() && !isLoadingMore && !isLoading && getCurrentTab() !== recommendTab && conditions?.startIndex > 1" class="pd15">
     {{"No more campaign to load!" | translate}}
 </div>
 <div *ngIf="isCampaignNotExist && !isLoading" class="col-md-12 mt10 p0">

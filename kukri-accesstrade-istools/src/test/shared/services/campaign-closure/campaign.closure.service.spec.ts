@@ -246,7 +246,7 @@ describe('CampaignClosureService Test', () => {
         // Given
         const conditions = new CampaignClosureConditions('2022-02', '2022-03');
         const expected = 200;
-        spyOn( underTest, 'createCampaignIds' ).and.returnValue( '1,2' );
+        spyOn( underTest, 'createCampaignIds' ).and.returnValue( ['1', '2'] );
         spyOn( underTest, 'createDateParameterStartDate' ).and.returnValue( '2022-02' );
         spyOn( underTest, 'createDateParameterEndDate' ).and.returnValue( '2022-02' );
         spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of(200) );
@@ -267,7 +267,7 @@ describe('CampaignClosureService Test', () => {
         const expectedParameters: string[] = ['1', '2', '3', '10', '15'];
   
         // when
-        let actual = underTest.createCampaignIds( campaignIds, selectedCampaigns );
+        const actual = underTest.createCampaignIds( campaignIds, selectedCampaigns );
   
         // then
         expect( actual ).toEqual( expectedParameters );

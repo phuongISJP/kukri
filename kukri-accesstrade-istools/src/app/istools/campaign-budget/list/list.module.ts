@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BaseModule, DateRangePickerModule, PipesModule } from "../../../shared/modules";
-import { ListComponent } from "./list.component";
-import { FormsModule } from "@angular/forms";
+import { BaseModule, DirectivesModule, PipesModule } from "../../../shared";
+import { ListComponent } from './list.component';
+import { FormsModule } from '@angular/forms';
 
 @NgModule( {
     declarations: [ ListComponent ],
@@ -10,7 +10,7 @@ import { FormsModule } from "@angular/forms";
     imports: [
         BaseModule,
         CommonModule,
-        DateRangePickerModule,
+        DirectivesModule,
         FormsModule,
         PipesModule
     ]

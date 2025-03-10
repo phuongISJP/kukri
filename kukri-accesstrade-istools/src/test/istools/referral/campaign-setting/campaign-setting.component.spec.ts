@@ -1,16 +1,17 @@
-import { inject, TestBed } from "@angular/core/testing";
-import { ActivatedRoute, Router } from "@angular/router";
-import { Observable, of, throwError } from "rxjs/index";
+import { inject, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignService,
     CountryService,
     PermissionService
-} from "../../../../app/shared/";
-import { CampaignSettingComponent } from "../../../../app/istools/referral/campaign-setting/campaign-setting.component";
-import { CampaignSettingBaseComponent } from "../../../../app/istools/referral/campaign-setting/campaign-setting.base.component";
+} from '../../../../app';
+import { CampaignSettingComponent } from '../../../../app/istools/referral/campaign-setting/campaign-setting.component';
+import { CampaignSettingBaseComponent } from '../../../../app/istools/referral/campaign-setting/campaign-setting.base.component';
 
 class MockCountryService {
-    getPermittedCountries() {
+    getPermittedCountries(): Observable<any> {
+        return of( null );
     }
 }
 
@@ -37,8 +38,8 @@ describe( 'CampaignSettingComponent test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
-    const countries = [{ code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" },
-        { code: "SG", name: "Singapore", zoneId: "Asia/Singapore" }];
+    const countries = [{ code: 'ID', name: 'Indonesia', zoneId: 'Asia/Jakarta' },
+        { code: 'SG', name: 'Singapore', zoneId: 'Asia/Singapore' }];
 
     beforeEach( () => {
         TestBed.configureTestingModule( {

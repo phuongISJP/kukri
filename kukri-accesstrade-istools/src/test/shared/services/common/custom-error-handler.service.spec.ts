@@ -44,7 +44,8 @@ describe('CustomErrorHandlerService Test', () => {
       const error = new Error();
       error.stack = 'error stack :: correlationId';
       localStorage.setItem('key', 'data');
-      const expected = '[KUKRI ERROR]\nerror stack\nCorrelation ID: correlationId\nLocation: http://localhost:9876/context.html\nLocalstorage:\n\tkey: data';
+      const location = window.location.href;
+      const expected = `[KUKRI ERROR]\nerror stack\nCorrelation ID: correlationId\nLocation: ${location}\nLocalstorage:\n\tkey: data`;
 
       // when
       const actual = underTest.generateErrorMessage(error);
@@ -60,7 +61,7 @@ describe('CustomErrorHandlerService Test', () => {
       error.stack = 'stack';
       spyOn(underTest, 'isDevMode').and.returnValue(false);
       spyOn(underTest, 'generateErrorMessage').and.returnValue('errorMessage');
-      spyOn(underTest, 'generateLogApiResource').and.returnValue(of(''));
+      spyOn(underTest, 'generateLogApiResource').and.returnValue(of(400));
 
       // when
       underTest.handleError(error);

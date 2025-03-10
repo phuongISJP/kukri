@@ -1,9 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DetailsComponent } from "./details.component";
-import { BaseModule } from "../../../shared/modules/base.module";
-import { FormsModule } from "@angular/forms";
-import { WorldCityDetailsService } from "../../../shared/services/";
+import { DetailsComponent } from './details.component';
+import { BaseModule, WorldCityDetailsService } from '../../../shared';
+import { FormsModule } from '@angular/forms';
 
 @NgModule( {
     declarations: [DetailsComponent],

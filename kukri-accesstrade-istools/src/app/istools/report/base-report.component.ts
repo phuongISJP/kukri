@@ -27,7 +27,6 @@ import {
     MerchantAccountService,
     merchantPlaceHolder,
     notSelectedItem,
-    PendingForMerchantPaymentConfiguration,
     periodBase,
     periodExportLocalizationNames,
     PermissionService,
@@ -43,10 +42,8 @@ import {
     sitePlaceHolder,
     SiteService,
     staffAccountSettingPage,
-    tablePageSizes,
-    MerchantPaymentApprovedEnableConfiguration
+    tablePageSizes
 } from '../../shared';
-import { Response } from '@angular/http';
 import { env } from '../../../environments/environment';
 import { forkJoin, Observable, Subject } from 'rxjs';
 import { debounceTime, filter, tap } from 'rxjs/operators';
@@ -213,8 +210,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
-            }
-            )
+            } );
     }
 
     saveConditions( localStorageName: string ): void {
@@ -328,35 +324,35 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         this.siteTypes.forEach( siteType => siteType.name = this.localizationService.localize( siteType.name ) );
     }
 
-    onMerchantChanged( selectedMerchantNames: Item[] ): void {
+    onMerchantChanged( selectedMerchantNames: Item[] | any ): void {
         this.selectedMerchantNames = selectedMerchantNames;
     }
 
-    onPublisherChanged( selectedPublisherNames: Item[] ): void {
+    onPublisherChanged( selectedPublisherNames: Item[] | any ): void {
         this.selectedPublisherNames = selectedPublisherNames;
     }
 
-    onCampaignChanged( selectedCampaignNames: Item[] ): void {
+    onCampaignChanged( selectedCampaignNames: Item[] | any ): void {
         this.selectedCampaignNames = selectedCampaignNames;
     }
 
-    onSiteChanged( selectedSiteNames: Item[] ): void {
+    onSiteChanged( selectedSiteNames: Item[] | any ): void {
         this.selectedSiteNames = selectedSiteNames;
     }
 
-    onSiteTypeChanged( selectedSiteTypes: Item[] ): void {
+    onSiteTypeChanged( selectedSiteTypes: Item[] | any ): void {
         this.selectedSiteTypes = selectedSiteTypes;
     }
 
-    onSiteCategoryChanged( selectedSiteCategories: ItemGroup[] ) {
+    onSiteCategoryChanged( selectedSiteCategories: ItemGroup[] | any ) {
         this.selectedSiteCategories = selectedSiteCategories;
     }
 
-    onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
+    onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] | any ) {
         this.selectedCampaignCategories = selectedCampaignCategories;
     }
 
-    onPublisherAgencyChanged( selectedPublisherAgency: Item ): void {
+    onPublisherAgencyChanged( selectedPublisherAgency: Item | any ): void {
         this.selectedPublisherAgency = selectedPublisherAgency;
         if ( selectedPublisherAgency != null ) {
             this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
@@ -366,13 +362,13 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     }
 
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string ): void {
-        let reportHeaderClone: string[] = reportHeader.slice();
-        let reportToExport: string[][] = this.googleChartsService.jsonArrayToDataTable( report, reportHeaderClone );
+        const reportHeaderClone: string[] = reportHeader.slice();
+        const reportToExport: string[][] = this.googleChartsService.jsonArrayToDataTable( report, reportHeaderClone );
         this.localizationService.localizeMultiple( reportHeaderClone );
         reportToExport.unshift( reportHeaderClone );
         this.reportService.roundNumericReportData( reportToExport, fractionalDigitCountInExportedReport );
 
-        let localizationParameters: { [key: string]: string } = {};
+        const localizationParameters: { [key: string]: string } = {};
         localizationParameters[periodExportLocalizationNames.periodFrom] = periodFrom;
         localizationParameters[periodExportLocalizationNames.periodTo] = periodTo;
 

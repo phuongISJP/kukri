@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { from, Observable, of } from 'rxjs';
 import { AlertsService, CampaignService, CreativeService, ItemGroup, ProductFeed, status} from 'src/app';
@@ -26,7 +26,7 @@ class MockCreativeService {
         return null;
     }
 
-    updateCreativeStatus(creativeIds: number[], campaignId: number, creativeStatus: string): Observable<string[]> {
+    updateCreativeStatus(creativeIds: number[], campaignId: number, creativeStatus: string): Observable<any> {
         return null;
     }
 }
@@ -64,7 +64,7 @@ describe('ProductFeedListComponent Test', () => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: FormBuilder, useValue: mockFormBuilder },
+                { provide: UntypedFormBuilder, useValue: mockFormBuilder },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: AlertsService, useValue: mockAlertService }
@@ -73,10 +73,10 @@ describe('ProductFeedListComponent Test', () => {
     });
 
     beforeEach(
-        inject([ActivatedRoute, FormBuilder, CreativeService, CampaignService, AlertsService],
+        inject([ActivatedRoute, UntypedFormBuilder, CreativeService, CampaignService, AlertsService],
             (
                 activatedRoute: ActivatedRoute,
-                formBuilder: FormBuilder,
+                formBuilder: UntypedFormBuilder,
                 creativeService: CreativeService,
                 campaignService: CampaignService,
                 alertsService: AlertsService
@@ -150,10 +150,10 @@ describe('ProductFeedListComponent Test', () => {
 
     it('Method undoProductFeed SHOULD undo data correctly WHEN called', () => {
         // given
-        underTest.editProductFeedForm = new FormGroup({
-            productFeedName: new FormControl('aaaaaa'),
-            description: new FormControl('bbbb'),
-            fileName: new FormControl('filename.csv')
+        underTest.editProductFeedForm = new UntypedFormGroup({
+            productFeedName: new UntypedFormControl('aaaaaa'),
+            description: new UntypedFormControl('bbbb'),
+            fileName: new UntypedFormControl('filename.csv')
         });
         underTest.productFeedList = getProductFeeds();
         underTest.productFeedList[2].isEnableEdit = true;
@@ -172,16 +172,16 @@ describe('ProductFeedListComponent Test', () => {
 
     it('Method edit SHOULD call addHiddenClass WHEN called', () => {
         // given
-        underTest.editProductFeedForm = new FormGroup({
-            productFeedName: new FormControl(''),
-            description: new FormControl(''),
-            fileName: new FormControl('')
+        underTest.editProductFeedForm = new UntypedFormGroup({
+            productFeedName: new UntypedFormControl(''),
+            description: new UntypedFormControl(''),
+            fileName: new UntypedFormControl('')
         });
         underTest.productFeedList = getProductFeeds();
         underTest.productFeedList[2].isEnableEdit = true;
-        spyOn(underTest.editProductFeedForm.get('productFeedName'), 'setValue').and.returnValue(underTest.productFeedList[2].name);
-        spyOn(underTest.editProductFeedForm.get('description'), 'setValue').and.returnValue(underTest.productFeedList[2].description);
-        spyOn(underTest.editProductFeedForm.get('fileName'), 'setValue').and.returnValue(underTest.productFeedList[2].fileName);
+        spyOn(underTest.editProductFeedForm.get('productFeedName'), 'setValue').and.stub();
+        spyOn(underTest.editProductFeedForm.get('description'), 'setValue').and.stub();
+        spyOn(underTest.editProductFeedForm.get('fileName'), 'setValue').and.stub();
         spyOn(underTest, 'addHiddenClass').and.stub();
 
         // when

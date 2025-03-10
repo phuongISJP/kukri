@@ -2,14 +2,16 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
     BaseModule,
-    DateRangePickerModule,
+    DirectivesModule,
     MaxLinesValidatorModule,
     MultilineNumberValidatorModule,
-    MultiSelectorModule, PipesModule,
+    MultiSelectorModule,
+    PipesModule,
     SingleAutocompleteModule
-} from '../../../shared/modules';
+} from '../../../shared';
 import { MassApprovalComponent } from './mass-approval.component';
-import { NgSelectModule } from "@ng-select/ng-select";
+import { NgSelectModule } from '@ng-select/ng-select';
+
 @NgModule( {
     imports: [
         BaseModule,
@@ -17,10 +19,10 @@ import { NgSelectModule } from "@ng-select/ng-select";
         MultilineNumberValidatorModule,
         MultiSelectorModule,
         SingleAutocompleteModule,
-        DateRangePickerModule,
         MaxLinesValidatorModule,
         PipesModule,
-        NgSelectModule
+        NgSelectModule,
+        DirectivesModule
     ],
     providers: [],
     declarations: [MassApprovalComponent]

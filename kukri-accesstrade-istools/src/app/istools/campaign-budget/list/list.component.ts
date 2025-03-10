@@ -1,42 +1,24 @@
-import { HttpErrorResponse } from "@angular/common/http";
-import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from "@angular/router";
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
-    campaignBudgetType,
-    defaultPopupActionsButtonName,
-    emailSenderStatus,
-    monthlyReportDefaultFromMonthsBefore,
-    newLineHtml
-} from '../../../shared/constants'
-import { CampaignBudget, PopupConfiguration } from "../../../shared/models/";
-import {
+    CampaignBudget,
     CampaignService,
     DateRangePickerService,
+    defaultPopupActionsButtonName,
     MomentService,
-    PermissionService
-} from "../../../shared/services/";
-import { BaseComponent } from "../base-component/base-component";
+    newLineHtml,
+    PermissionService,
+    PopupConfiguration,
+    summaryReportDecimalFormat
+} from '../../../shared';
+import { BaseComponent } from '../base-component';
 
 @Component( {
     templateUrl: './list.component.html',
     styleUrls: [ './list-style.css' ]
 } )
-export class ListComponent extends BaseComponent {
-
-    deleteMessage: string = "Delete";
-    breakLine: string = "<br/>";
-    monthPeriod: number = 11;
-
-    campaignBudgets: CampaignBudget[] = [];
-    campaignBudgetToDelete: CampaignBudget = null;
-
-    monthRangePicker: any;
-    fromMonth: string = "";
-    toMonth: string = "";
-    fromMonthsBefore: number = 0;
-
-    popupConfiguration = new PopupConfiguration();
-    isVisible = false;
+export class ListComponent extends BaseComponent implements OnInit {
 
     constructor(
             protected route: ActivatedRoute,
@@ -49,6 +31,24 @@ export class ListComponent extends BaseComponent {
         this.isNew = false;
         this.isEdit = false;
     }
+
+    deleteMessage = 'Delete';
+    breakLine = '<br/>';
+    monthPeriod = 11;
+
+    campaignBudgets: CampaignBudget[] = [];
+    campaignBudgetToDelete: CampaignBudget = null;
+
+    monthRangePicker: any;
+    fromMonth = '';
+    toMonth = '';
+    fromMonthsBefore = 0;
+
+    popupConfiguration = new PopupConfiguration();
+    isVisible = false;
+
+    protected readonly Number = Number;
+    protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
 
     ngOnInit() {
         super.loadCampaignDetails();
@@ -126,7 +126,7 @@ export class ListComponent extends BaseComponent {
                 this.isVisible = false;
                 this.handleError( `Campaign budgets is not deleted ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
             }
-        )
+        );
     }
 
     cancelDeletion() {

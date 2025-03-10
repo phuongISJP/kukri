@@ -22,7 +22,7 @@ import { AppState } from 'src/app/store/app.state';
     templateUrl: './../campaigns-listing-tab.component.html',
     styleUrls: ['./../campaigns-listing.component.scss'],
 } )
-export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck, OnDestroy, AfterViewChecked {
+export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent implements DoCheck, OnDestroy {
 
     campaignType = 'affiliatedCampaignCount';
     readonly campaignDetailsPath: string = campaignDetailsPath;
@@ -38,10 +38,6 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
                  protected publisherAccountService: PublisherAccountService,
     ) {
         super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller, store, publisherAccountService );
-    }
-
-    ngAfterViewChecked() {
-        super.ngAfterViewChecked();
     }
 
     ngOnDestroy() {

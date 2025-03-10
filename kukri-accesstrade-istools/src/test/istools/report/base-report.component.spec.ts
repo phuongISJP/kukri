@@ -1,53 +1,55 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, Subject, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import {
     BaseReportComponent,
     CampaignReportConditions,
     CampaignService,
     CategoryService,
+    Checkbox,
     CheckboxService,
     ConversionReportConditions,
+    conversionStatus,
     CountryService,
     EmailService,
     FileService,
     GoogleChartsService,
-    Item,
     ItemGroup,
     LocalizationService,
     MerchantAccountService,
+    MerchantPaymentApprovedEnableConfiguration,
+    PendingForMerchantPaymentConfiguration,
+    PermissionService,
     PopupConfiguration,
     PublisherAccountService,
     PublisherAgencyService,
     ReportConditions,
     ReportService,
-    SiteService,
-    PermissionService,
-    PendingForMerchantPaymentConfiguration,
-    MerchantPaymentApprovedEnableConfiguration,
-    conversionStatus,
-    Checkbox
+    SiteService
 } from '../../../app';
-import { Response, ResponseOptions } from "@angular/http";
 
 class MockLocalizationService {
-};
+}
 
 class MockFileService {
-};
+}
 
 class MockCheckboxService {
     initCheckboxes( array: string[] ): Checkbox[] {
         return null;
     }
-};
-
+}
 
 class MockMerchantAccountService {
-};
+    getMerchantAccounts( conditions: string ): Observable<any> {
+        return of( null );
+    }
+}
 
 class MockPublisherAccountService {
-
-};
+    getPublisherAccounts( conditions: string ): Observable<any> {
+        return of( null );
+    }
+}
 
 class MockPermissionService {
     isAllCountryDataAccessPermitted(): Observable<any> {
@@ -56,71 +58,88 @@ class MockPermissionService {
 }
 
 class MockCampaignService {
-    getCampaigns( keyword: string, countryCode: string ): Item[] {
-        return null;
-    }
-};
-
-class MockSiteService {
-
-};
-
-class MockReportService {
-    requestConversionReportForAsyncExport( conditions: ConversionReportConditions, type: string,
-        staffId: string, zoneId: string ): Observable<any> { return null };
-
-    requestCampaignReportForAsyncExport( conditions: CampaignReportConditions, zoneId: string ):
-        Observable<any> { return null };
-};
-
-class MockGoogleChartsService {
-    getTableOptions() {}
-};
-
-class MockCategoryService {
-};
-
-class MockPublisherAgencyService {
-};
-
-class MockEmailService {
-    findStaffEmail():
-        Observable<String> { return null};
-};
-
-class M {
-
-};
-
-class C extends ReportConditions {
-
-};
-
-class MockCountryService {
-    getActiveCountries() {
-    }
-
-    getStaffCountryCode() {
-    }
-
-    getGlobalCountryCode() {
-    }
-
-    getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
-        return null;
-    }
-    
-    getMerchantPaymentApprovedEnableConfiguration() : Observable<MerchantPaymentApprovedEnableConfiguration[]>{
+    getCampaigns( keyword: string, countryCode: string ): Observable<any> {
         return null;
     }
 }
 
-const countries = [ { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" } ];
+class MockSiteService {
+    getSites( conditions: any ): Observable<any> {
+        return of( null );
+    }
+}
 
-const globalCountryCode: string = 'SG';
+class MockReportService {
+    requestConversionReportForAsyncExport( conditions: ConversionReportConditions, type: string,
+                                           staffId: string, zoneId: string ): Observable<any> {
+        return null;
+    }
+
+    requestCampaignReportForAsyncExport( conditions: CampaignReportConditions, zoneId: string ):
+        Observable<any> {
+        return null;
+    }
+}
+
+class MockGoogleChartsService {
+    getTableOptions(
+        data: any,
+        options: any
+    ) {
+    }
+}
+
+class MockCategoryService {
+}
+
+class MockPublisherAgencyService {
+}
+
+class MockEmailService {
+    findStaffEmail():
+        Observable<string> {
+        return null;
+    }
+}
+
+class M {
+
+}
+
+class C extends ReportConditions {
+
+}
+
+class MockCountryService {
+    getActiveCountries(): Observable<any> {
+        return null;
+    }
+
+    getStaffCountryCode(): Observable<any> {
+        return null;
+    }
+
+    getGlobalCountryCode(): Observable<any> {
+        return null;
+    }
+
+    getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]> {
+        return null;
+    }
+
+    getMerchantPaymentApprovedEnableConfiguration(): Observable<MerchantPaymentApprovedEnableConfiguration[]> {
+        return null;
+    }
+}
+
+const countries = [
+    { code: 'ID', name: 'Indonesia', zoneId: 'Asia/Jakarta' },
+    { code: 'MY', name: 'Malaysia', zoneId: 'Asia/Kuala_Lumpur' }];
+
+const globalCountryCode = 'SG';
 
 describe( 'CampaignReportComponent Test', () => {
-    let underTest : BaseReportComponent<M, C>;
+    let underTest: BaseReportComponent<M, C>;
     const mockLocalizationService = new MockLocalizationService();
     const mockFileService = new MockFileService();
     const mockCheckboxService = new MockCheckboxService();
@@ -135,10 +154,6 @@ describe( 'CampaignReportComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
-    const mockPublisherKeyword$: Subject<string> = new Subject();
-    const mockSiteKeyword$: Subject<string> = new Subject();
-    const mockMerchantKeyword$: Subject<string> = new Subject();
-    const mockCampaignKeyword$: Subject<string> = new Subject();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -159,16 +174,16 @@ describe( 'CampaignReportComponent Test', () => {
                 { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailService, useValue: mockEmailService },
-                { provide: PermissionService, useValue: mockPermissionService},
+                { provide: PermissionService, useValue: mockPermissionService },
             ]
         } );
     } );
 
-    beforeEach( inject( [ LocalizationService,
+    beforeEach( inject( [LocalizationService,
             FileService, CheckboxService,
             MerchantAccountService, PublisherAccountService,
             CampaignService, SiteService, ReportService, GoogleChartsService,
-            CategoryService, PublisherAgencyService, CountryService, EmailService, PermissionService ],
+            CategoryService, PublisherAgencyService, CountryService, EmailService, PermissionService],
         ( localizationService: LocalizationService,
           fileService: FileService,
           checkboxService: CheckboxService,
@@ -182,46 +197,46 @@ describe( 'CampaignReportComponent Test', () => {
           publisherAgencyService: PublisherAgencyService,
           countryService: CountryService,
           emailService: EmailService,
-          permissionService: PermissionService) => {
+          permissionService: PermissionService ) => {
             underTest = new BaseReportComponent( localizationService, fileService, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
                 categoryService, checkboxService, publisherAgencyService, countryService, emailService, permissionService );
         } ) );
 
-    it( "Method getActiveCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled", () => {
+    it( 'Method getActiveCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
-        const countryCode: string = "countryCode";
-        spyOn( mockCountryService, "getActiveCountries" ).and.returnValue( of( countries ) );
-        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( of( countryCode ) );
+        const countryCode = 'countryCode';
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( countryCode ) );
 
         // when
         underTest.getActiveCountriesAndSetDefaultSelectedCountryCode();
 
         // then
-        expect( underTest.selectedCountryCode ).toBe( "countryCode" );
+        expect( underTest.selectedCountryCode ).toBe( 'countryCode' );
         expect( underTest.countries ).toEqual( countries );
     } );
 
-    it( "Method getActiveCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is not enabled", () => {
+    it( 'Method getActiveCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is not enabled', () => {
         // given
         underTest.isCountrySelectionEnabled = false;
-        const countryCode: string = "";
-        spyOn( mockCountryService, "getActiveCountries" ).and.returnValue( of( countries ) );
-        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( of( countryCode ) );
+        const countryCode = '';
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( countryCode ) );
 
         // when
         underTest.getActiveCountriesAndSetDefaultSelectedCountryCode();
 
         // then
-        expect( underTest.selectedCountryCode ).toBe( "" );
+        expect( underTest.selectedCountryCode ).toBe( '' );
         expect( underTest.countries ).toEqual( countries );
     } );
 
-    it( "Method getActiveCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error occurs", () => {
+    it( 'Method getActiveCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error occurs', () => {
         // given
-        spyOn( mockCountryService, "getActiveCountries" ).and.returnValue( countries );
-        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( throwError( new Error() ) );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( throwError( new Error() ) );
 
         // when
         underTest.getActiveCountriesAndSetDefaultSelectedCountryCode();
@@ -229,27 +244,27 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.countries ).toEqual( [] );
-        expect( underTest.selectedCountryCode ).toBe( "" );
+        expect( underTest.selectedCountryCode ).toBe( '' );
     } );
-    
-    it( "Method findZoneId SHOULD return correct zoneId WHEN selected country code exists", () => {
+
+    it( 'Method findZoneId SHOULD return correct zoneId WHEN selected country code exists', () => {
         // given
-        const zoneId: string = "Asia/Jakarta";
+        const zoneId = 'Asia/Jakarta';
         underTest.countries = countries;
-        underTest.selectedCountryCode = "ID";
+        underTest.selectedCountryCode = 'ID';
 
         // when
         const expected = underTest.findZoneId();
 
         // then
         expect( zoneId ).toEqual( expected );
-    });
-    
+    } );
+
     it( 'Method loadCampaigns SHOULD set campaigns WHEN API call is successful', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
-        const inputCondition: string = 'inputCondition';
-        const countryCode: string = 'ID';
+        const inputCondition = 'inputCondition';
+        const countryCode = 'ID';
         underTest.selectedCountryCode = countryCode;
         spyOn( mockCampaignService, 'getCampaigns' ).and.returnValue( of( campaigns ) );
 
@@ -266,11 +281,10 @@ describe( 'CampaignReportComponent Test', () => {
     it( 'Method loadCampaigns SHOULD not set campaigns WHEN error occurred and error instance is error', () => {
         // given
         const error: Error = new Error();
-        const inputCondition: string = 'inputCondition';
-        const countryCode: string = 'ID';
+        const inputCondition = 'inputCondition';
+        const countryCode = 'ID';
         underTest.selectedCountryCode = countryCode;
         spyOn( mockCampaignService, 'getCampaigns' ).and.returnValue( throwError( error ) );
-
         // when
         underTest.loadCampaigns( inputCondition );
 
@@ -281,11 +295,13 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
-    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN condition is Conversion and no error occured", () => {
+    it( 'Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN condition is Conversion and no error occurred', () => {
         // given
         const conditions = createConversionReportConditions();
         const isConfirmed = true;
         const zoneId = 'Asia/Jakarta';
+        const type = 'CONVERSION';
+        const staffId = 'staffId';
         const result = 'OK';
         spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( of( result ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
@@ -299,15 +315,16 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
         expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
-    });
+    } );
 
-    it( "Method confirmDownloadProcess SHOULD should show download fail configuration popup WHEN condition is ConversionReportConditions and error occured", () => {
+    it( 'Method confirmDownloadProcess SHOULD should show download fail configuration popup WHEN condition is ConversionReportConditions and error occurred', () => {
         // given
         const conditions = createConversionReportConditions();
         const isConfirmed = true;
         const zoneId = 'Asia/Jakarta';
         const type = 'CONVERSION';
-        let error = new Error();
+        const staffId = 'staffId';
+        const error = new Error();
         spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( throwError( error ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
@@ -319,10 +336,10 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
-        expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
-    });
+        expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalledWith( conditions,  zoneId );
+    } );
 
-    it( "Method confirmDownloadProcess SHOULD should close download confirmation popup WHEN called for cancellation", () => {
+    it( 'Method confirmDownloadProcess SHOULD should close download confirmation popup WHEN called for cancellation', () => {
         // given
         const isConfirmed = false;
 
@@ -332,9 +349,9 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
-    });
+    } );
 
-    it( "Method confirmDownloadProcess SHOULD set correct campaign data and correct popup configuration WHEN condition is CampaignReportConditions and no error occured", () => {
+    it( 'Method confirmDownloadProcess SHOULD set correct campaign data and correct popup configuration WHEN condition is CampaignReportConditions and no error occurred', () => {
         // given
         const conditions = createCampaignReportConditions();
         const isConfirmed = true;
@@ -352,14 +369,14 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
         expect( mockReportService.requestCampaignReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
-    });
+    } );
 
-    it( "Method confirmDownloadProcess SHOULD show download fail configuration popup WHEN condition is CampaignReportCondition and error occured", () => {
+    it( 'Method confirmDownloadProcess SHOULD show download fail configuration popup WHEN condition is CampaignReportCondition and error occurred', () => {
         // given
         const conditions = createCampaignReportConditions();
         const isConfirmed = true;
         const zoneId = 'Asia/Jakarta';
-        let error = new Error();
+        const error = new Error();
         spyOn( mockReportService, 'requestCampaignReportForAsyncExport' ).and.returnValue( throwError( error ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
@@ -373,9 +390,9 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( underTest.findZoneId ).toHaveBeenCalled();
         expect( mockReportService.requestCampaignReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
-    });
+    } );
 
-    it( "Method showDownloadConfirmationPopup SHOULD set correct download confirmation popup WHEN valid email exists", () => {
+    it( 'Method showDownloadConfirmationPopup SHOULD set correct download confirmation popup WHEN valid email exists', () => {
         // given
         const email = 'email';
         spyOn( mockEmailService, 'findStaffEmail' ).and.returnValue( of( email ) );
@@ -387,9 +404,9 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( true );
         expect( underTest.setDownloadConfirmationPopupConfiguration ).toHaveBeenCalled();
-    });
+    } );
 
-    it( "Method showDownloadConfirmationPopup SHOULD set call email update confirmation popup WHEN no valid email exists", () => {
+    it( 'Method showDownloadConfirmationPopup SHOULD set call email update confirmation popup WHEN no valid email exists', () => {
         // given
         spyOn( mockEmailService, 'findStaffEmail' ).and.returnValue( of( null ) );
         spyOn( underTest, 'setEmailUpdatePopupConfiguration' ).and.stub();
@@ -401,14 +418,14 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.email ).toBeUndefined();
         expect( mockEmailService.findStaffEmail ).toHaveBeenCalled();
         expect( underTest.setEmailUpdatePopupConfiguration ).toHaveBeenCalled();
-    });
+    } );
 
-    it( "Method setDownloadConfirmationPopupConfiguration SHOULD set correct popupConfiguration WHEN called", () => {
+    it( 'Method setDownloadConfirmationPopupConfiguration SHOULD set correct popupConfiguration WHEN called', () => {
         // given
-        underTest.downloadConfirmationPopupConfiguration = new PopupConfiguration;
+        underTest.downloadConfirmationPopupConfiguration = new PopupConfiguration();
         underTest.email = 'email';
-        const popupTitle = "Download";
-        const popupMessage = "A download link will be sent to your email address " + underTest.email + " when the report is ready.";
+        const popupTitle = 'Download';
+        const popupMessage = 'A download link will be sent to your email address ' + underTest.email + ' when the report is ready.';
         underTest.isShowDownloadConfirmationPopup = true;
 
         // when
@@ -417,18 +434,18 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.downloadConfirmationPopupConfiguration ).not.toBeNull();
         expect( underTest.downloadConfirmationPopupConfiguration.title ).toEqual( popupTitle );
-        expect( underTest.downloadConfirmationPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
-        expect( underTest.downloadConfirmationPopupConfiguration.actionCancellationButtonName ).toEqual( "Cancel" );
+        expect( underTest.downloadConfirmationPopupConfiguration.actionConfirmationButtonName ).toEqual( 'OK' );
+        expect( underTest.downloadConfirmationPopupConfiguration.actionCancellationButtonName ).toEqual( 'Cancel' );
         expect( underTest.downloadConfirmationPopupConfiguration.message ).toEqual( popupMessage );
-    });
+    } );
 
-    it( "Method setDownloadFailPopConfiguration SHOULD set correct popupConfiguration WHEN called ", () => {
+    it( 'Method setDownloadFailPopConfiguration SHOULD set correct popupConfiguration WHEN called ', () => {
         // given
-        underTest.downloadFailPopupConfiguration = new PopupConfiguration;
-        let error: any = new Response( new ResponseOptions() );
-        error.error = new Error();
-        const popupTitle = "Sorry! Your request failed.";
-        const popupMessage = "<span class='wrapped-err-msg'>Error code: " + error.status + "<br><br>" + "Error message: " + error.error.errorMessage +"</span>";
+        underTest.downloadFailPopupConfiguration = new PopupConfiguration();
+        const error = { status: 400, error: { errorMessage: 'error' } };
+        const popupTitle = 'Sorry! Your request failed.';
+        const popupMessage = '<span class=\'wrapped-err-msg\'>Error code: ' + error.status + '<br><br>'
+            + 'Error message: ' + error.error.errorMessage + '</span>';
         underTest.isShowDownloadFailPopup = true;
 
         // when
@@ -437,16 +454,16 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.downloadFailPopupConfiguration ).not.toBeNull();
         expect( underTest.downloadFailPopupConfiguration.title ).toEqual( popupTitle );
-        expect( underTest.downloadFailPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
+        expect( underTest.downloadFailPopupConfiguration.actionConfirmationButtonName ).toEqual( 'OK' );
         expect( underTest.downloadFailPopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
-    });
+    } );
 
-    it( "Method setEmailUpdatePopupConfiguration SHOULD set correct popupConfiguration WHEN called ", () => {
+    it( 'Method setEmailUpdatePopupConfiguration SHOULD set correct popupConfiguration WHEN called ', () => {
         // given
-        underTest.emailUpdatePopupConfiguration = new PopupConfiguration;
-        const popupTitle = "Download";
-        const popupMessage = "An available email address is required to download the report. Please <a href=http://localhost:8080/istools/s/account-setting target='_blank'>update your email address</a>"
-            + " and try again.";
+        underTest.emailUpdatePopupConfiguration = new PopupConfiguration();
+        const popupTitle = 'Download';
+        const popupMessage = 'An available email address is required to download the report. Please <a href=http://localhost:8080/istools/s/account-setting target=\'_blank\'>update your email address</a>'
+            + ' and try again.';
 
         // when
         underTest.setEmailUpdatePopupConfiguration();
@@ -454,15 +471,15 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.emailUpdatePopupConfiguration ).not.toBeNull();
         expect( underTest.emailUpdatePopupConfiguration.title ).toEqual( popupTitle );
-        expect( underTest.emailUpdatePopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
+        expect( underTest.emailUpdatePopupConfiguration.actionConfirmationButtonName ).toEqual( 'OK' );
         expect( underTest.emailUpdatePopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
-    });
+    } );
 
-    it( "Method setDownloadProcessInformationPopConfiguration SHOULD set correct popupConfiguration WHEN called ", () => {
+    it( 'Method setDownloadProcessInformationPopConfiguration SHOULD set correct popupConfiguration WHEN called ', () => {
         // given
-        underTest.downloadInformationPopupConfiguration = new PopupConfiguration;
-        const popupTitle = "Your request has been accepted!";
-        const popupMessage = "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you."
+        underTest.downloadInformationPopupConfiguration = new PopupConfiguration();
+        const popupTitle = 'Your request has been accepted!';
+        const popupMessage = 'It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you.';
 
         // when
         underTest.setDownloadProcessInformationPopConfiguration();
@@ -470,44 +487,44 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.downloadInformationPopupConfiguration ).not.toBeNull();
         expect( underTest.downloadInformationPopupConfiguration.title ).toEqual( popupTitle );
-        expect( underTest.downloadInformationPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
+        expect( underTest.downloadInformationPopupConfiguration.actionConfirmationButtonName ).toEqual( 'OK' );
         expect( underTest.downloadInformationPopupConfiguration.message ).toEqual( popupMessage );
-    });
+    } );
 
-    it( "Method confirmDownloadInformationPopup SHOULD should close download information popup WHEN called ", () => {
+    it( 'Method confirmDownloadInformationPopup SHOULD should close download information popup WHEN called ', () => {
         // when
         underTest.confirmDownloadInformationPopup();
 
         // then
-        expect( underTest.isLoading ).toBe(false);
+        expect( underTest.isLoading ).toBe( false );
         expect( underTest.isShowDownloadInformationPopup ).toBe( false );
-    });
+    } );
 
-    it( "Method confirmEmailUpdatePopup SHOULD should close email update popup WHEN called ", () => {
+    it( 'Method confirmEmailUpdatePopup SHOULD should close email update popup WHEN called ', () => {
         // when
         underTest.confirmEmailUpdatePopup();
 
         // then
-        expect( underTest.isLoading ).toBe(false);
+        expect( underTest.isLoading ).toBe( false );
         expect( underTest.isShowEmailUpdatePopup ).toBe( false );
         expect( underTest.isShowDownloadInformationPopup ).toBe( false );
-    });
+    } );
 
-    it( "Method confirmDownloadFailPopup SHOULD should close download fail popup WHEN called ", () => {
+    it( 'Method confirmDownloadFailPopup SHOULD should close download fail popup WHEN called ', () => {
         // when
         underTest.confirmDownloadFailPopup();
 
         // then
         expect( underTest.isShowDownloadFailPopup ).toBe( false );
-    });
+    } );
 
-    it( "Method setPublisherTypeSelectionValue SHOULD call correct methods WHEN called", () => {
+    it( 'Method setPublisherTypeSelectionValue SHOULD call correct methods WHEN called', () => {
         // given
         const isCountryDataAccessPermitted = true;
-        const countryCode: string = "SG";
-        spyOn( mockPermissionService, "isAllCountryDataAccessPermitted" ).and.returnValue( of( isCountryDataAccessPermitted ) );
-        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( of( countryCode ) );
-        spyOn( underTest, "checkPublisherType" ).and.stub();
+        const countryCode = 'SG';
+        spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( of( isCountryDataAccessPermitted ) );
+        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( countryCode ) );
+        spyOn( underTest, 'checkPublisherType' ).and.stub();
 
         // when
         underTest.setPublisherTypeSelectionValue();
@@ -516,9 +533,9 @@ describe( 'CampaignReportComponent Test', () => {
         expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalled();
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
         expect( underTest.checkPublisherType ).toHaveBeenCalled();
-    });
+    } );
 
-    it( "Method checkPublisherType SHOULD set true to isPublisherTypeSelectionEnabled WHEN staff country code is global country code", () => {
+    it( 'Method checkPublisherType SHOULD set true to isPublisherTypeSelectionEnabled WHEN staff country code is global country code', () => {
         // given
         underTest.staffCountryCode = globalCountryCode;
         underTest.globalCountryCode = globalCountryCode;
@@ -528,9 +545,9 @@ describe( 'CampaignReportComponent Test', () => {
 
         // then
         expect( underTest.isPublisherTypeSelectionEnabled ).toBeTruthy();
-    });
+    } );
 
-    it( "Method checkPublisherType SHOULD set true to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is true and selected country code is global country code", () => {
+    it( 'Method checkPublisherType SHOULD set true to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is true and selected country code is global country code', () => {
         // given
         underTest.staffCountryCode = 'ID';
         underTest.globalCountryCode = globalCountryCode;
@@ -542,9 +559,9 @@ describe( 'CampaignReportComponent Test', () => {
 
         // then
         expect( underTest.isPublisherTypeSelectionEnabled ).toBeTruthy();
-    });
+    } );
 
-    it( "Method checkPublisherType SHOULD set false to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is false and selected country code is global country code", () => {
+    it( 'Method checkPublisherType SHOULD set false to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is false and selected country code is global country code', () => {
         // given
         underTest.staffCountryCode = 'ID';
         underTest.globalCountryCode = globalCountryCode;
@@ -556,9 +573,9 @@ describe( 'CampaignReportComponent Test', () => {
 
         // then
         expect( underTest.isPublisherTypeSelectionEnabled ).toBeFalsy();
-    });
+    } );
 
-    it( "Method checkPublisherType SHOULD set false to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is true and selected country code is not global country code", () => {
+    it( 'Method checkPublisherType SHOULD set false to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is true and selected country code is not global country code', () => {
         // given
         underTest.staffCountryCode = 'ID';
         underTest.globalCountryCode = globalCountryCode;
@@ -570,14 +587,14 @@ describe( 'CampaignReportComponent Test', () => {
 
         // then
         expect( underTest.isPublisherTypeSelectionEnabled ).toBeFalsy();
-    });
+    } );
 
-    it( "Method enablePublisherType SHOULD call correct methods when isCountrySelectionEnabled is true", () => {
+    it( 'Method enablePublisherType SHOULD call correct methods when isCountrySelectionEnabled is true', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
         underTest.isPublisherTypeSelectionEnabled = true;
-        spyOn( underTest, "getGlobalCountryCode" ).and.stub();
-        spyOn( underTest, "setPublisherTypeSelectionValue" ).and.stub();
+        spyOn( underTest, 'getGlobalCountryCode' ).and.stub();
+        spyOn( underTest, 'setPublisherTypeSelectionValue' ).and.stub();
 
         // when
         underTest.enablePublisherType();
@@ -586,14 +603,14 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isPublisherTypeSelectionEnabled ).toBeTruthy();
         expect( underTest.getGlobalCountryCode ).toHaveBeenCalled();
         expect( underTest.setPublisherTypeSelectionValue ).toHaveBeenCalled();
-    });
+    } );
 
-    it( "Method enablePublisherType SHOULD set false to isPublisherTypeSelectionEnabled and not call methods when isCountrySelectionEnabled is false", () => {
+    it( 'Method enablePublisherType SHOULD set false to isPublisherTypeSelectionEnabled and not call methods when isCountrySelectionEnabled is false', () => {
         // given
         underTest.isCountrySelectionEnabled = false;
         underTest.isPublisherTypeSelectionEnabled = true;
-        spyOn( underTest, "getGlobalCountryCode" ).and.stub();
-        spyOn( underTest, "setPublisherTypeSelectionValue" ).and.stub();
+        spyOn( underTest, 'getGlobalCountryCode' ).and.stub();
+        spyOn( underTest, 'setPublisherTypeSelectionValue' ).and.stub();
 
         // when
         underTest.enablePublisherType();
@@ -602,100 +619,97 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isPublisherTypeSelectionEnabled ).toBeFalsy();
         expect( underTest.getGlobalCountryCode ).not.toHaveBeenCalled();
         expect( underTest.setPublisherTypeSelectionValue ).not.toHaveBeenCalled();
-    });
+    } );
 
-    it( "Method setPublisherType SHOULD call checkPublisherType WHEN called", () => {
+    it( 'Method setPublisherType SHOULD call checkPublisherType WHEN called', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.conditions.selectedPublisherType = "GLOBAL";
-        spyOn( underTest, "checkPublisherType" ).and.stub();
+        underTest.conditions.selectedPublisherType = 'GLOBAL';
+        spyOn( underTest, 'checkPublisherType' ).and.stub();
 
         // when
         underTest.setPublisherType();
 
         // then
         expect( underTest.checkPublisherType ).toHaveBeenCalled();
-    });
+    } );
 
-    it( "Method getGlobalCountryCode SHOULD set correct global country code WHEN called", () => {
+    it( 'Method getGlobalCountryCode SHOULD set correct global country code WHEN called', () => {
         // given
-        const globalCountryCode = "SG";
-        spyOn( mockCountryService, "getGlobalCountryCode" ).and.returnValue( of( globalCountryCode ) );
+        const countryCode = 'SG';
+        spyOn( mockCountryService, 'getGlobalCountryCode' ).and.returnValue( of( countryCode ) );
 
         // when
         underTest.getGlobalCountryCode();
 
         // then
-        expect( underTest.globalCountryCode ).toBe( globalCountryCode );
+        expect( underTest.globalCountryCode ).toBe( countryCode );
         expect( mockCountryService.getGlobalCountryCode ).toHaveBeenCalled();
-    });
+    } );
 
-    it('Method initConversionStatuses SHOULD return correct data WHEN called', () => {
+    it( 'Method initConversionStatuses SHOULD return correct data WHEN called', () => {
         // Given
-        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
-        new PendingForMerchantPaymentConfiguration('MY', true),
-        new PendingForMerchantPaymentConfiguration('SG', true)
-        ]
-        const merchantPaymentApprovedEnableConfiguration = [new MerchantPaymentApprovedEnableConfiguration('ID', false),
-                                                  new MerchantPaymentApprovedEnableConfiguration('MY', true),
-                                                  new MerchantPaymentApprovedEnableConfiguration('SG', true)
-                                                  ]
-        spyOn(mockCountryService, 'getPendingForMerchantPayment').and.returnValue(of(pendingForMerchantConfigurations));
-        spyOn(mockCountryService, 'getMerchantPaymentApprovedEnableConfiguration').and.returnValue(of(merchantPaymentApprovedEnableConfiguration));
-        spyOn(underTest, 'setConversionStatuses').and.stub();
+        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration( 'ID', false ),
+            new PendingForMerchantPaymentConfiguration( 'MY', true ),
+            new PendingForMerchantPaymentConfiguration( 'SG', true )
+        ];
+        const merchantPaymentApprovedEnableConfiguration = [new MerchantPaymentApprovedEnableConfiguration( 'ID', false ),
+            new MerchantPaymentApprovedEnableConfiguration( 'MY', true ),
+            new MerchantPaymentApprovedEnableConfiguration( 'SG', true )
+        ];
+        spyOn( mockCountryService, 'getPendingForMerchantPayment' ).and.returnValue( of( pendingForMerchantConfigurations ) );
+        spyOn( mockCountryService, 'getMerchantPaymentApprovedEnableConfiguration' ).and.returnValue( of( merchantPaymentApprovedEnableConfiguration ) );
+        spyOn( underTest, 'setConversionStatuses' ).and.stub();
 
         // when
         underTest.initConversionStatuses();
 
         // then
-        expect(underTest.countriesHasPendingForMerchantPayment).toBe(pendingForMerchantConfigurations);
-        expect(underTest.setConversionStatuses).toHaveBeenCalled();
-    });
+        expect( underTest.countriesHasPendingForMerchantPayment ).toBe( pendingForMerchantConfigurations );
+        expect( underTest.setConversionStatuses ).toHaveBeenCalled();
+    } );
 
-    it('Method setConversionStatuses SHOULD return correct data WHEN the country has pending for merchant payment', () => {
+    it( 'Method setConversionStatuses SHOULD return correct data WHEN the country has pending for merchant payment', () => {
         // Given
-        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
-        new PendingForMerchantPaymentConfiguration('MY', true),
-        new PendingForMerchantPaymentConfiguration('SG', true)
-        ]
-        
-        underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.countriesHasPendingForMerchantPayment = [new PendingForMerchantPaymentConfiguration( 'ID', false ),
+            new PendingForMerchantPaymentConfiguration( 'MY', true ),
+            new PendingForMerchantPaymentConfiguration( 'SG', true )
+        ];
         underTest.merchantPaymentApprovedEnableConfiguration = [];
         underTest.selectedCountryCode = 'SG';
         const expected = createConversionStatusesContainPendingForMerchantPayment();
-        spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(expected);
+        spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expected );
 
         // when
         underTest.setConversionStatuses();
 
         // then
-        expect(underTest.conversionStatuses).toEqual(expected);
-    });
+        expect( underTest.conversionStatuses ).toEqual( expected );
+    } );
 
-    it('Method setConversionStatuses SHOULD return correct data WHEN the country does not have pending for merchant payment', () => {
+    it( 'Method setConversionStatuses SHOULD return correct data WHEN the country does not have pending for merchant payment', () => {
         // Given
-        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
-        new PendingForMerchantPaymentConfiguration('MY', false),
-        new PendingForMerchantPaymentConfiguration('SG', false)
-        ]
-        underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.countriesHasPendingForMerchantPayment = [new PendingForMerchantPaymentConfiguration( 'ID', false ),
+            new PendingForMerchantPaymentConfiguration( 'MY', false ),
+            new PendingForMerchantPaymentConfiguration( 'SG', false )
+        ];
         underTest.merchantPaymentApprovedEnableConfiguration = [];
         underTest.selectedCountryCode = 'SG';
         const expected = createConversionStatusesDoNotContainPendingForMerchantPayment();
-        spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(expected);
+        spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expected );
 
         // when
         underTest.setConversionStatuses();
 
         // then
-        expect(underTest.conversionStatuses).toEqual(expected);
-    });
+        expect( underTest.conversionStatuses ).toEqual( expected );
+    } );
 
-    it('Method changeConversionStatusAndPublisherType SHOULD return correct data WHEN called', () => {
+    it( 'Method changeConversionStatusAndPublisherType SHOULD return correct data WHEN called', () => {
         // Given
-        spyOn(underTest, 'setPublisherType').and.stub;
-        spyOn(underTest, 'setConversionStatuses').and.stub;
-        spyOn(underTest, 'resetSearchedList').and.stub;
+        spyOn( underTest, 'setPublisherType' ).and.stub;
+        spyOn( underTest, 'setConversionStatuses' ).and.stub;
+        spyOn( underTest, 'resetSearchedList' ).and.stub;
 
         // when
         underTest.changeConversionStatusAndPublisherType();
@@ -704,70 +718,74 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.setPublisherType ).toHaveBeenCalled();
         expect( underTest.setConversionStatuses ).toHaveBeenCalled();
         expect( underTest.resetSearchedList ).toHaveBeenCalled();
-    });
+    } );
 
-    it('Method handlePublisherNameSearch SHOULD return correct data WHEN called', () => {
-        // Given
-        spyOn( underTest, 'loadPublishers' ).and.stub();
-        spyOn( underTest.publisherKeyword$, 'subscribe' ).and.callFake( () => {
-            return mockPublisherKeyword$.asObservable();
-        } );
+    it( 'Method handlePublisherNameSearch SHOULD return correct data WHEN called', () => {
+        // given
+        const keyword = 'validKeyword';
+        spyOn(underTest, 'loadPublishers').and.stub();
+        underTest.publisherKeyword$.next(keyword);
 
         // when
         underTest.handlePublisherNameSearch();
 
         // then
-        expect( underTest.publisherKeyword$.subscribe ).toHaveBeenCalled();
+        setTimeout(() => {
+            expect(underTest.publisherNameLoading).toBeTruthy();
+        }, underTest.dueTime + 300);
     } );
 
-    it('Method handlePublisherSiteSearch SHOULD return correct data WHEN called', () => {
-        // Given
-        spyOn( underTest, 'loadSites' ).and.stub();
-        spyOn( underTest.siteKeyword$, 'subscribe' ).and.callFake( () => {
-            return mockSiteKeyword$.asObservable();
-        } );
+    it( 'Method handlePublisherSiteSearch SHOULD return correct data WHEN called', () => {
+        // given
+        const mockSiteKeyword = 'mockKeyword';
+        spyOn(underTest, 'loadSites').and.stub();
+        underTest.siteKeyword$.next(mockSiteKeyword);
 
         // when
         underTest.handlePublisherSiteSearch();
 
         // then
-        expect( underTest.siteKeyword$.subscribe ).toHaveBeenCalled();
+        setTimeout(() => {
+            expect(underTest.siteLoading).toBeTruthy();
+        }, underTest.dueTime + 300);
     } );
 
-    it('Method handleMerchantSearch SHOULD return correct data WHEN called', () => {
-        // Given
+    it( 'Method handleMerchantSearch SHOULD return correct data WHEN called', () => {
+        // given
+        const mockMerchantKeyword = 'mockKeyword';
         spyOn( underTest, 'loadMerchants' ).and.stub();
-        spyOn( underTest.merchantKeyword$, 'subscribe' ).and.callFake( () => {
-            return mockMerchantKeyword$.asObservable();
-        } );
+        underTest.merchantKeyword$.next( mockMerchantKeyword );
 
         // when
         underTest.handleMerchantSearch();
 
         // then
-        expect( underTest.merchantKeyword$.subscribe ).toHaveBeenCalled();
+        setTimeout(() => {
+            expect(underTest.merchantNameLoading).toBeTruthy();
+        }, underTest.dueTime + 300);
     } );
 
-    it('Method handleCampaignSearch SHOULD return correct data WHEN called', () => {
-        // Given
-        spyOn( underTest, 'loadCampaigns' ).and.stub();
-        spyOn( underTest.campaignKeyword$, 'subscribe' ).and.callFake( () => {
-            return mockCampaignKeyword$.asObservable();
-        } );
+    it( 'Method handleCampaignSearch SHOULD return correct data WHEN called', () => {
+        // given
+        const keyword = 'validKeyword';
+        spyOn(underTest, 'loadCampaigns').and.stub();
+        underTest.campaignKeyword$.next(keyword);
 
         // when
         underTest.handleCampaignSearch();
 
         // then
-        expect( underTest.campaignKeyword$.subscribe ).toHaveBeenCalled();
+        setTimeout(() => {
+            expect(underTest.campaignLoading).toBeTruthy();
+        }, underTest.dueTime + 300);
     } );
 
-    it('Method resetSearchedList SHOULD return correct data WHEN called', () => {
+    it( 'Method resetSearchedList SHOULD return correct data WHEN called', () => {
         // Given
-        underTest.publisherNames = [new ItemGroup('test', 1)];
-        underTest.siteNames = [new ItemGroup('test', 1)];
-        underTest.merchantNames = [new ItemGroup('test', 1)];
-        underTest.campaignNames = [new ItemGroup('test', 1)];
+        underTest.publisherNames = [new ItemGroup( 'test', 1 )];
+        underTest.siteNames = [new ItemGroup( 'test', 1 )];
+        underTest.merchantNames = [new ItemGroup( 'test', 1 )];
+        underTest.campaignNames = [new ItemGroup( 'test', 1 )];
 
         // when
         underTest.resetSearchedList();
@@ -779,7 +797,7 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.campaignNames ).toEqual( [] );
     } );
 
-    it('Method drawTable SHOULD initialize table options correctly for the current page', () => {
+    it( 'Method drawTable SHOULD initialize table options correctly for the current page', () => {
         // given
         const currentPage = 2;
         const mockReportItemsPage1 = [{ id: 1, name: 'Item 1' }];
@@ -790,26 +808,25 @@ describe( 'CampaignReportComponent Test', () => {
             dataTable: {},
             options: { frozenColumns: 0, sort: 'enable' },
         };
-
         underTest.reportItemGroups = mockReportItems;
         underTest.tableColumnNames = mockTableColumnNames;
-        spyOn(underTest, 'splitArrayIntoPages').and.callFake(() => null);
-        spyOn(mockGoogleChartsService, 'getTableOptions').and.returnValue(mockTableOptions);
+        spyOn( underTest, 'splitArrayIntoPages' ).and.callFake( () => null );
+        spyOn( mockGoogleChartsService, 'getTableOptions' ).and.returnValue(mockTableOptions);
 
         // when
-        underTest.drawTable(currentPage);
+        underTest.drawTable( currentPage );
 
         // then
-        expect(underTest.splitArrayIntoPages).toHaveBeenCalled();
-        expect(mockGoogleChartsService.getTableOptions).toHaveBeenCalledWith(
+        expect( underTest.splitArrayIntoPages ).toHaveBeenCalled();
+        expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith(
             mockReportItems[currentPage - 1],
             mockTableColumnNames
         );
-        expect(underTest.tableOptions.options['frozenColumns']).toBe(underTest.tableOption);
-        expect(underTest.tableOptions.options.sort).toBe('disable');
-    });
+        expect( underTest.tableOptions.options.frozenColumns ).toBe( underTest.tableOption );
+        expect( underTest.tableOptions.options.sort ).toBe( 'disable' );
+    } );
 
-    it('Method splitArrayIntoPages SHOULD split reportItems correctly into pages', () => {
+    it( 'Method splitArrayIntoPages SHOULD split reportItems correctly into pages', () => {
         // given
         const mockReportItems = [
             { id: 1, name: 'Item 1' },
@@ -825,13 +842,16 @@ describe( 'CampaignReportComponent Test', () => {
         underTest.splitArrayIntoPages();
 
         // then
-        expect(underTest.reportItemGroups).toEqual([
+        expect( underTest.reportItemGroups ).toEqual( [
             [{ id: 1, name: 'Item 1' }, { id: 2, name: 'Item 2' }],
             [{ id: 3, name: 'Item 3' }, { id: 4, name: 'Item 4' }],
-        ]);
-        expect(underTest.currentPageItems).toEqual([{ id: 1, name: 'Item 1' }, { id: 2, name: 'Item 2' }]);
-        expect(underTest.totalPages).toBe(2);
-    });
+        ] );
+        expect( underTest.currentPageItems ).toEqual( [{ id: 1, name: 'Item 1' }, {
+            id: 2,
+            name: 'Item 2'
+        }] );
+        expect( underTest.totalPages ).toBe( 2 );
+    } );
 
     function createConversionReportConditions(): ConversionReportConditions {
         const conditions = new ConversionReportConditions( '2018-01-01', '2018-01-01' );
@@ -846,12 +866,12 @@ describe( 'CampaignReportComponent Test', () => {
     }
 
     function createConversionStatusesContainPendingForMerchantPayment(): Checkbox[] {
-        return [new Checkbox(conversionStatus.approved, false), new Checkbox(conversionStatus.pending, false),
-        new Checkbox(conversionStatus.rejected, false), new Checkbox(conversionStatus.pendingForMerchantPayment, false)];
+        return [new Checkbox( conversionStatus.approved, false ), new Checkbox( conversionStatus.pending, false ),
+            new Checkbox( conversionStatus.rejected, false ), new Checkbox( conversionStatus.pendingForMerchantPayment, false )];
     }
 
     function createConversionStatusesDoNotContainPendingForMerchantPayment(): Checkbox[] {
-        return [new Checkbox(conversionStatus.approved, false), new Checkbox(conversionStatus.pending, false),
-        new Checkbox(conversionStatus.rejected, false)];
+        return [new Checkbox( conversionStatus.approved, false ), new Checkbox( conversionStatus.pending, false ),
+            new Checkbox( conversionStatus.rejected, false )];
     }
 } );

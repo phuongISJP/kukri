@@ -1,12 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NewComponent } from './new.component';
-import {
-    BaseModule,
-    DateRangePickerModule,
-    SingleSelectorModule
-} from "../../../shared/modules";
-import { FormsModule } from "@angular/forms";
+import { BaseModule, DirectivesModule, SingleSelectorModule } from '../../../shared';
+import { FormsModule } from '@angular/forms';
 
 @NgModule( {
     declarations: [NewComponent],
@@ -15,8 +11,8 @@ import { FormsModule } from "@angular/forms";
         CommonModule,
         BaseModule,
         FormsModule,
-        DateRangePickerModule,
-        SingleSelectorModule
+        SingleSelectorModule,
+        DirectivesModule
     ]
 } )
 export class NewModule {

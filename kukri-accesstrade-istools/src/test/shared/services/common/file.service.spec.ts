@@ -1,7 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { FileService } from '../../../../app';
 import { Angular2Csv } from '../../../../app/shared/assets/scripts/Angular2-csv/Angular2-csv';
-import { Response, ResponseOptions } from '@angular/http';
 
 describe('FileService Test', () => {
   let underTest: FileService;

@@ -1,6 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     CountryService,
     EmailTemplateService,
@@ -8,38 +8,42 @@ import {
     PermissionService,
     TestingEmail
 } from '../../../../app';
-import { SanitizeHtmlPipe } from "../../../../app/shared/pipes";
+import { SanitizeHtmlPipe } from '../../../../app/shared/pipes';
 import { DetailsComponent } from '../../../../app/istools/onboarding-email/details/details.component';
 import { HttpResponse } from '@angular/common/http';
 
 class MockCountryService {
-};
+}
 
 class MockEmailTemplateService {
-    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailType, isDelivery: boolean ) { };
-    sendTestingEmail( countryCode: string, onboardingTypeId: EmailType ) { };
-};
+    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailType, isDelivery: boolean ): Observable<any> {
+        return of( null );
+    }
+    sendTestingEmail( countryCode: string, onboardingTypeId: EmailType ): Observable<any> {
+        return of( null );
+    }
+}
 
 class MockPermissionService {
     hasPermission(): Observable<any> {
         return of( null );
     }
-};
+}
 
 class MockRouter {
-};
+}
 
 class MockActivatedRoute {
-};
+}
 
 class MockSanitizeHtmlPipe {
     transform() {
     }
-};
+}
 
 describe( 'DetailsComponent test', () => {
     let underTest: DetailsComponent;
-    const countryCode = "ID";
+    const countryCode = 'ID';
     const publisherOnboardingWelcome = EmailType.PUBLISHER_ONBOARDING_WELCOME;
     const selectedOnboardingType = EmailType[EmailType.PUBLISHER_ONBOARDING_WELCOME.toString()];
     const mockCountryService = new MockCountryService();
@@ -65,7 +69,7 @@ describe( 'DetailsComponent test', () => {
 
     beforeEach( inject( [CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute, SanitizeHtmlPipe],
         ( countryService: CountryService, emailTemplateService: EmailTemplateService,
-                permissionService: PermissionService, router: Router, route: ActivatedRoute, sanitizeHtmlPipe: SanitizeHtmlPipe ) => {
+          permissionService: PermissionService, router: Router, route: ActivatedRoute, sanitizeHtmlPipe: SanitizeHtmlPipe ) => {
             underTest = new DetailsComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
     }) );
 
@@ -111,7 +115,7 @@ describe( 'DetailsComponent test', () => {
         // given
         const isDeliveryEnabled = true;
         const event = { target: { checked: isDeliveryEnabled } };
-        const localizationDeliveryUpdatedFailedMessage: string = 'Failed to update delivery settings. Please try again.';
+        const localizationDeliveryUpdatedFailedMessage = 'Failed to update delivery settings. Please try again.';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
         spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( throwError( new Error( 'error' ) ) );
@@ -155,7 +159,7 @@ describe( 'DetailsComponent test', () => {
 
     it( 'Method sendTestingMail SHOULD set error message WHEN sending email occur error.', () => {
         // given
-        const errorMessage: string = 'Failed to send the testing email.';
+        const errorMessage = 'Failed to send the testing email.';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
         spyOn( mockEmailTemplateService, 'sendTestingEmail' ).and.returnValue( throwError( new Error( 'error' ) ) );
@@ -172,10 +176,10 @@ describe( 'DetailsComponent test', () => {
 
     it( 'Method sendTestingMail SHOULD set successful message with sent email address WHEN sending email successfully.', () => {
         // given
-        const successMessage: string = 'A testing email has been sent to support-sg@accesstrade.global successfully.';
+        const successMessage = 'A testing email has been sent to support-sg@accesstrade.global successfully.';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
-        const httpResponse: HttpResponse<any> = new HttpResponse({ body: { emailAddress:'support-sg@accesstrade.global' } } );
+        const httpResponse = { body: { emailAddress: 'support-sg@accesstrade.global' } } ;
         spyOn( mockEmailTemplateService, 'sendTestingEmail' ).and.returnValue( of( httpResponse ) );
         spyOn( underTest, 'setSuccessMessage' ).and.stub();
         spyOn( underTest, 'setErrorMessage' ).and.stub();

@@ -32,7 +32,7 @@ import {
 })
 
 export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
-    @ViewChild('fileInput', {static: false}) uploadFileInput: ElementRef;
+    @ViewChild('fileInput') uploadFileInput: ElementRef;
     email: string = '';
     isShowEmailCheckPopup: boolean = false;
     isShowConfirmPopup: boolean = false;

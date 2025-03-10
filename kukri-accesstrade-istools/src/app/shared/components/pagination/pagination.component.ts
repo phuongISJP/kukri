@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
-const firstPageNumber: number = 1;
-const maxDisplayedPageCount: number = 10;
+const firstPageNumber = 1;
+const maxDisplayedPageCount = 10;
+
 @Component( {
     selector: 'ng-pagination',
     templateUrl: 'pagination.component.html'
@@ -9,13 +10,14 @@ const maxDisplayedPageCount: number = 10;
 export class PaginationComponent {
     @Input( 'first-text' ) firstText: string;
     @Input( 'last-text' ) lastText: string;
+
     @Input( 'totalItems' ) set updateTotalItems( totalItems: number ) {
         this.totalItems = totalItems;
         this.setCurrentPage( firstPageNumber );
-    };
+    }
 
     @Input( 'currentPage' )
-    set initCurrentPage( currentPage: number) {
+    set initCurrentPage( currentPage: number ) {
         this.setCurrentPage( currentPage );
     }
 
@@ -24,28 +26,29 @@ export class PaginationComponent {
         this.pageSize = maxSize;
         this.setCurrentPage( firstPageNumber );
         this.setSelectedPage( firstPageNumber );
-    };
+    }
 
     @Output( 'pageChanged' ) pageChanged = new EventEmitter();
     currentPage: number;
     pageList: Array<number> = [];
-    private totalItems: number;
-    private pageSize: number;
-    private selectedPage: number;
-    private nextItem: number;
-    private previousItem: number;
-    private nextItemValid: boolean;
-    private previousItemValid: boolean;
+    totalItems: number;
+    pageSize: number;
+    selectedPage: number;
+    nextItem: number;
+    previousItem: number;
+    nextItemValid: boolean;
+    previousItemValid: boolean;
 
     constructor() {
     }
 
     doPaging() {
         this.pageList = [];
-        let i: number, count: number;
+        let i: number;
+        let count: number;
         this.selectedPage = this.currentPage;
-        let remaining = this.totalItems % this.pageSize;
-        let totalSize = ((this.totalItems - remaining) / this.pageSize) + (remaining === 0 ? 0 : 1);
+        const remaining = this.totalItems % this.pageSize;
+        const totalSize = ((this.totalItems - remaining) / this.pageSize) + (remaining === 0 ? 0 : 1);
         for ( i = (this.currentPage), count = 0; i <= totalSize && count < maxDisplayedPageCount; i++, count++ ) {
             this.pageList.push( i );
         }
@@ -77,9 +80,10 @@ export class PaginationComponent {
     }
 
     lastPage() {
-        let totalPages = (this.totalItems / this.pageSize);
-        this.currentPage = (totalPages) - (totalPages % maxDisplayedPageCount === 0 ? maxDisplayedPageCount : totalPages % maxDisplayedPageCount) + 1;
-        this.doPaging()
+        const totalPages = (this.totalItems / this.pageSize);
+        this.currentPage = (totalPages) - (totalPages % maxDisplayedPageCount === 0
+            ? maxDisplayedPageCount : totalPages % maxDisplayedPageCount) + 1;
+        this.doPaging();
     }
 
     nextPage( pageNo: number ) {
@@ -95,6 +99,6 @@ export class PaginationComponent {
     pageChangeListener() {
         this.pageChanged.emit( {
             currentPage: this.selectedPage
-        } )
+        } );
     }
 }

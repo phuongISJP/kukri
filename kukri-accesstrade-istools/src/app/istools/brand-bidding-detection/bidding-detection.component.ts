@@ -10,20 +10,20 @@ export class BiddingDetectionComponent implements OnInit {
     constructor() {
     }
 
-    ngOnInit() {
-    }
-
-    private componentRef;
-
-    private get campaignId() {
+    protected get campaignId() {
         return this.componentRef && this.componentRef.campaignId;
     }
 
-    private get campaignName() {
+    protected get campaignName() {
         return this.componentRef && this.componentRef.campaignName;
     }
 
-    onActivate( componentRef ) {
+    private componentRef: { campaignId: any; campaignName: any; };
+
+    ngOnInit() {
+    }
+
+    onActivate( componentRef: { campaignId: any; campaignName: any; } ) {
         this.componentRef = componentRef;
     }
 }

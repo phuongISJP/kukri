@@ -122,6 +122,9 @@ export const loadListTerminatedCampaignsSuccess = createAction(
 export const loadListTerminatedCampaignsFailure = createAction(
     '[Campaigns] List Terminated Campaigns Failure', props<{ error: any }>() );
 
+export const resetCampaign = createAction(
+    '[Campaigns] List Terminated Campaigns Success' );
+
 /** Set loading state
  * @param boolean payload  - Loading state
  */
