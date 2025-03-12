@@ -11,10 +11,12 @@ import {
   PermissionService,
   StaffAccountService,
   updateTotalPriceMessages,
-  HttpCancelService, DateRangePickerService,
+  HttpCancelService,
+  DateRangePickerService,
   Permissions,
-  conversionPermissions
-} from "../../../shared";
+  conversionPermissions,
+  SharedFunctions
+} from '../../../shared';
 import { BaseUpdateComponent } from "../base-update.component";
 @Component({
   selector: "app-update-total-price",
@@ -40,6 +42,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
     private toaster: ToastrService,
     private httpCancelService: HttpCancelService,
     protected dateRangePickerService: DateRangePickerService,
+    public sharedFn: SharedFunctions
   ) {
     super(
       campaignService,

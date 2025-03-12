@@ -8,7 +8,7 @@ import {
     SingleSelectorModule
 } from '../../../../shared/modules';
 import { SavePropertyDialogComponent } from './save-property-dialog.component';
-import { MatDialogModule } from '@angular/material';
+import { MatDialogModule } from "@angular/material/dialog";
 
 @NgModule( {
     imports: [
@@ -18,11 +18,11 @@ import { MatDialogModule } from '@angular/material';
         SingleSelectorModule,
         MultiSelectorModule,
         MatDialogModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        MatDialogModule
     ],
     declarations: [SavePropertyDialogComponent],
-    exports: [SavePropertyDialogComponent],
-    entryComponents: [SavePropertyDialogComponent]
+    exports: [SavePropertyDialogComponent]
 } )
 
 export class SavePropertyDialogModule {}

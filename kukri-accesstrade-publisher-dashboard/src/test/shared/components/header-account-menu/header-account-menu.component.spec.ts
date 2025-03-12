@@ -5,8 +5,13 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
 import { AppState } from '../../../../app/store/app.state';
 import { detectDeviceType } from '../../../../app/store/actions/devices.actions';
-import { checkIsLegacyPublisherIdentificationDataEnabled } from '../../../../app/store/actions/country.actions';
-import { loadAccountDetails, loadAccountSettingChecking } from '../../../../app/store/actions/account.actions';
+import {
+    checkIsLegacyPublisherIdentificationDataEnabled
+} from '../../../../app/store/actions/country.actions';
+import {
+    loadAccountDetails,
+    loadAccountSettingChecking
+} from '../../../../app/store/actions/account.actions';
 
 class MockStore {
     dispatch() {

@@ -16,3 +16,7 @@
         border-color: var(--at-secondary)!important;
     }
 }
+
+.caret-toggle::after {
+  top: 32%!important;
+}

@@ -267,6 +267,12 @@
                                 || publisherIds.invalid || campaignIds.invalid || siteIds.invalid || creativeIds.invalid">
                                 {{"Show Report" | translate}}</button>
                         </div>
+                        <div class="col-md-1 control-label">
+                            <button class="btn btn-success" type="button" (click)="newDownloadReport()"
+                                    [disabled]="ranks.invalid || resultIds.invalid || conversionIds.invalid || merchantIds.invalid
+                                || publisherIds.invalid || campaignIds.invalid || siteIds.invalid || creativeIds.invalid">
+                                {{"New Download" | translate}}</button>
+                        </div>
                     </div>
                 </div>
             </form>

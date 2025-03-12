@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs/Observable';
+import { Observable } from 'rxjs';
 import {
     DetailsTabComponent
 } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
@@ -22,6 +22,9 @@ import {
     campaignGroupTargetDeviceTypes, rewardType,
     targetDevicesConfig,
 } from '../../../../../../../app';
+import { of } from "rxjs";
+import { AppState } from "../../../../../../../app/store/app.state";
+import { Store } from "@ngrx/store";
 import { DomSanitizer } from "@angular/platform-browser";
 
 class MockSiteService {
@@ -54,11 +57,17 @@ class MockLocalizationService {
     localizeWithParameters( message: string ): string {return null; }
 }
 
+class MockStore {
+    select( key: string ): Observable<any> {
+        return of( null )
+    }
+}
+
 describe( 'DetailsTabComponent Test', () => {
     let underTest: DetailsTabComponent;
 
     const mockLocalStorageService = new MockLocalStorageService();
-    const mockPublisherAccountService = new MockPublisherAccountService();
+    const mockStore = new MockStore();
     const mockTranslateService = new MockTranslateService();
     const mockLocalizationService = new MockLocalizationService();
     const campaignId = 111;
@@ -71,8 +80,8 @@ describe( 'DetailsTabComponent Test', () => {
             providers: [
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 {
-                    provide: PublisherAccountService,
-                    useValue: mockPublisherAccountService
+                    provide: Store,
+                    useValue: mockStore
                 },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: TranslateService, useValue: mockTranslateService },
@@ -82,16 +91,16 @@ describe( 'DetailsTabComponent Test', () => {
         createMockElements();
     } );
 
-    beforeEach( inject( [LocalStorageService, PublisherAccountService, LocalizationService, TranslateService, DomSanitizer],
+    beforeEach( inject( [LocalStorageService, Store, LocalizationService, TranslateService, DomSanitizer],
             ( localStorageService: LocalStorageService,
-              publisherAccountService: PublisherAccountService,
+              store: Store<AppState>,
               localizationService: LocalizationService,
               translateService: TranslateService,
               sanitizer: DomSanitizer
               ) => {
                 underTest = new DetailsTabComponent(
                     localStorageService,
-                    publisherAccountService,
+                    store,
                     localizationService,
                     translateService,
                     sanitizer
@@ -110,7 +119,6 @@ describe( 'DetailsTabComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.isLoading ).toBeTruthy();
         expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
     } );
 
@@ -359,19 +367,17 @@ describe( 'DetailsTabComponent Test', () => {
         assertDefaultString( actual );
     });
 
-    it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
+    it( 'Method setCurrency SHOULD set correct currencyCode WHEN called', () => {
         // given
         const expectedCurrencyCode = 'THB';
-        spyOn(mockPublisherAccountService, 'getCurrency').and.returnValue(Observable.of(expectedCurrencyCode));
-        underTest.isLoading = true;
+        spyOn(mockStore, 'select').and.returnValue(of(expectedCurrencyCode));
 
         // when
         underTest.setCurrency();
 
         // then
-        expect(mockPublisherAccountService.getCurrency).toHaveBeenCalled();
+        expect(mockStore.select).toHaveBeenCalled();
         expect(underTest.currencyCode).toBe(expectedCurrencyCode);
-        expect(underTest.isLoading).toBeFalsy();
     });
 
     it( 'Method localizeConversionWindow SHOULD call set Default value WHEN conversion window is empty', () => {
@@ -390,7 +396,7 @@ describe( 'DetailsTabComponent Test', () => {
         const conversionWindow = '12 day(s) after affiliation link clicked.';
         const expected = 'クリック発生後12日以内';
         spyOn( mockLocalizationService, 'localize' ).and.returnValue( '日' );
-        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( Observable.of( expected ) );
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( expected ) );
 
         // when
         const actual = underTest.localizeConversionWindow( conversionWindow );

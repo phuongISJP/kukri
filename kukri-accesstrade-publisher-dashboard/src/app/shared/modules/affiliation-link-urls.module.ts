@@ -6,7 +6,6 @@ import {
     OtherLinkComponent
 } from '../components';
 import { TranslateModule } from '@ngx-translate/core';
-import { ClipModule } from 'ng2-clip';
 import { AlertModule } from './alert.module';
 import { RouterModule } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -19,7 +18,6 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
     imports: [
         CommonModule,
         TranslateModule.forRoot(),
-        ClipModule,
         AlertModule,
         RouterModule,
         MatTooltipModule,

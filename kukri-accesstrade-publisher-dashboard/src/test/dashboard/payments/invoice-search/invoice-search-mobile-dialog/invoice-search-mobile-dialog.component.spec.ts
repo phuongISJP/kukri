@@ -7,8 +7,8 @@ import {
     RadioButtonItem
 } from '../../../../../app/shared/models/common/radio-button-item.model';
 import { inject, TestBed } from '@angular/core/testing';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { MatRadioChange } from '@angular/material/radio';
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 class MockDateRangePickerService {
     reportRanges = {

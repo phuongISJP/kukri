@@ -151,7 +151,7 @@ export class AuthService {
             this.errorLogService.handleErrorLog(response.message, correlationId);
             response.message += " :: " + correlationId
         }
-        return throwError(response);
+        return throwError(() => response);
     }
 
     private saveAuthInfo( response: any ) {

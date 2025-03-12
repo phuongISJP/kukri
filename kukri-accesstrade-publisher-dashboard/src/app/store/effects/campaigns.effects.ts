@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { CampaignService, RecommendedCampaigns } from '../../shared';
 import { catchError, map, mergeMap, takeUntil } from 'rxjs/operators';
-import { of, Subject } from 'rxjs';
+import { forkJoin, of, Subject } from 'rxjs';
 import {
     applyCampaign,
     applyCampaignCancelled,
@@ -37,7 +37,6 @@ import {
     loadRecommendedCampaignsFailure,
     loadRecommendedCampaignsSuccess
 } from '../actions/campaigns.actions';
-import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Injectable()
 export class CampaignsEffects {

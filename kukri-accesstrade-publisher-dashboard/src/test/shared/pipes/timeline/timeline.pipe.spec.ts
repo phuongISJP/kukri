@@ -1,4 +1,4 @@
-import { TimelineTransformPipe } from '../../../../app';
+import { TimelineTransformPipe } from "../../../../app";
 
 describe( 'TimelineTransformPipe Test', () => {
     const underTest: TimelineTransformPipe = new TimelineTransformPipe();

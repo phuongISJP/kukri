@@ -1,7 +1,20 @@
-import { Campaign, LatestCampaignsComponent } from '../../../../app';
+import {
+    Campaign,
+    LatestCampaignsComponent,
+} from '../../../../app';
+import { TestBed } from "@angular/core/testing";
+import { Observable } from "rxjs";
+import { Store } from "@ngrx/store";
+
+class MockStore {
+    select(): Observable<any> {
+        return null
+    }
+}
 
 describe( 'LatestCampaignsComponent Test: ', () => {
     let underTest: LatestCampaignsComponent;
+    const mockStore = new MockStore()
     const mockCampaigns: Campaign[] = [
         new Campaign( 1, 'name1' ),
         new Campaign( 2, 'name2' ),
@@ -20,9 +33,16 @@ describe( 'LatestCampaignsComponent Test: ', () => {
         new Campaign( 15, 'name15' )
     ];
 
-    beforeEach( () => {
-        underTest = new LatestCampaignsComponent();
-    } );
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [
+                { provide: Store, useValue: mockStore },
+            ]
+        });
+
+        const store = TestBed.inject(Store);
+        underTest = new LatestCampaignsComponent(store);
+    });
 
     it( 'Method splitArrayIntoColumns SHOULD split campaigns into columns WHEN called', () => {
         // given

@@ -13,8 +13,4 @@ export class CampaignTabService {
     selectCampaign( selectedCampaign: SelectedCampaign ) {
         this.selectedCampaignSource.next( selectedCampaign );
     }
-
-    closeTabs() {
-        this.closedTabsSource.next();
-    }
 }

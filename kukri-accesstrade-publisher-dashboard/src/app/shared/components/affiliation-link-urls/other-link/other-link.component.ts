@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Clipboard } from "@angular/cdk/clipboard";
 
 @Component({
     selector: 'other-link',
@@ -11,13 +12,16 @@ export class OtherLinkComponent implements OnInit {
     @Input() breakLine = true;
     @Input() className: string;
     @Output() copyLink: EventEmitter<any> = new EventEmitter<any>();
-    constructor() {
+    constructor(
+        private clipboard: Clipboard
+    ) {
     }
 
     ngOnInit(): void {
     }
 
     onCopyLink() {
+        this.clipboard.copy(this.link)
         this.copyLink.emit(this.link);
     }
 }

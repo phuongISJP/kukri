@@ -1,5 +1,4 @@
-import { forkJoin, Observable } from 'rxjs';
-import { Item, ItemGroup, PopupConfiguration } from '../../../shared/models';
+import { forkJoin, of } from 'rxjs';
 import {
     accepted,
     CampaignService,
@@ -13,15 +12,19 @@ import {
     FileService,
     fractionalDigitCountInExportedReport,
     GoogleChartsService,
+    Item,
+    ItemGroup,
     LocalizationService,
     periodBase,
     periodExportLocalizationNames,
+    PopupConfiguration,
     PublisherAccountService,
     ReportService,
     ResponseStatusCodes,
     SiteService,
     tablePageSizes
 } from '../../../shared';
+import { mergeMap } from "rxjs/operators";
 
 export class BaseReportComponent {
 
@@ -129,25 +132,26 @@ export class BaseReportComponent {
 
     loadCampaigns() {
         this.isLoading = true;
-        this.campaignService.listAffiliatedRejectedProhibitedCampaignsName( this.siteService.getCurrentSiteId() ).flatMap(
+        this.campaignService.listAffiliatedRejectedProhibitedCampaignsName( this.siteService.getCurrentSiteId() ).pipe( mergeMap(
             ( campaigns: ItemGroup[] ) => {
                 this.campaignsForSelector = campaigns;
                 let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
                 if ( selectedCampaignId > 0 ) {
                     return this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), selectedCampaignId );
                 } else {
-                    return Observable.of( undefined );
+                    return of( undefined );
                 }
-            })
-            .subscribe(( creatives: ItemGroup[] ) => {
+            } ) ).subscribe( {
+            next: ( creatives: ItemGroup[] ) => {
                 this.creativesForSelector = creatives;
                 this.setCreativeNamesForSelector( this.creativesForSelector );
                 this.isLoading = false;
             },
-            error => {
+            error: () => {
                 this.isFailed = true;
                 this.isLoading = false;
-            });
+            }
+        } );
 
     }
 

@@ -47,6 +47,6 @@
     </div>
 </div>
 <router-outlet (activate)="shareSelectedSelectors($event)"></router-outlet>
-<loader [isLoaderVisible]="isLoading"></loader>
+<app-loader [isLoaderVisible]="isLoading"></app-loader>
 <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]"></tutorial-overlay>
 <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]"></tutorial-overlay>

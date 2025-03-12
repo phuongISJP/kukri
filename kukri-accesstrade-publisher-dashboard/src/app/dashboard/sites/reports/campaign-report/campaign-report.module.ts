@@ -3,15 +3,19 @@ import { FormsModule } from '@angular/forms';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import { CampaignReportComponent } from './campaign-report.component';
 import {
-    SingleAutocompleteModule,
+    AtPaginationModule,
     BaseModule,
     DateRangePickerModule,
-    SingleSelectorModule,
-    AtPaginationModule
+    DirectivesModule,
+    SingleAutocompleteModule,
+    SingleSelectorModule
 } from '../../../../shared/modules';
-import {DirectivesModule} from "../../../../shared/modules/directives.module";
-import {NgxLoadingModule} from "ngx-loading";
+import { NgxLoadingModule } from "ngx-loading";
 import { CommonModule } from "@angular/common";
+import {
+    CustomDateRangePickerDirective,
+    DateRangePickerDirective
+} from "../../../../shared/directives/daterangepicker";
 
 @NgModule( {
     imports: [
@@ -24,7 +28,9 @@ import { CommonModule } from "@angular/common";
         DirectivesModule,
         NgxLoadingModule,
         CommonModule,
-        AtPaginationModule
+        AtPaginationModule,
+        DateRangePickerDirective,
+        CustomDateRangePickerDirective
     ],
     declarations: [CampaignReportComponent],
     exports: [CampaignReportComponent]

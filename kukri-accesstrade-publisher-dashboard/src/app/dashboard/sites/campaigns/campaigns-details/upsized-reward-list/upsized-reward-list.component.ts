@@ -22,8 +22,7 @@ import {
     UpsizedReward
 } from '../../../../../shared';
 import { ActivatedRoute, Router } from '@angular/router';
-import { forkJoin } from 'rxjs/observable/forkJoin';
-import { Subscription } from 'rxjs/Subscription';
+import { forkJoin, Subscription } from 'rxjs';
 
 @Component( {
     selector: 'app-upsized-reward-list',

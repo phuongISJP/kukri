@@ -2,15 +2,14 @@ import { BehaviorSubject, Observable, of } from 'rxjs';
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Params } from '@angular/router';
 import { DeviceService, Item, Site, SiteService } from '../../../../../app';
-import { PropertyDetailsComponent } from '../../../../../app/dashboard/account-settings/sites/property-details/property-details.component';
+import { PropertyDetailsComponent } from '../../../../../app/dashboard/account-settings';
 import { Store } from '@ngrx/store';
 import { PropertiesState } from '../../../../../app/store/states/properties.state';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { resetUpsertError } from '../../../../../app/store/actions/properties.actions';
 import {
     SavePropertyDialogComponent
-} from '../../../../../app/dashboard/account-settings/sites/save-property-dialog/save-property-dialog.component';
-import { MatDialogRef } from '@angular/material';
+} from '../../../../../app/dashboard/account-settings';
 
 
 class MockSiteService {
@@ -18,7 +17,7 @@ class MockSiteService {
     siteDetails$ = this.siteDetails.asObservable();
 
     getSite(): Observable<any> {
-        return Observable.of( null );
+        return of( null );
     }
 
 }
@@ -29,7 +28,7 @@ class MockActivatedRoute {
 
 class MockStore {
     select() {
-        return Observable.of( null );
+        return of( null );
     }
 
     dispatch() {
@@ -38,7 +37,7 @@ class MockStore {
 
 class MockMatDialogRef {
     afterClosed() {
-        return Observable.of( null );
+        return of( null );
     }
 }
 
@@ -130,7 +129,7 @@ describe( 'PropertyDetailsComponent Test', () => {
         // given
         spyOnProperty( window, 'innerWidth' ).and.returnValue( 480 );
         spyOn( mockDialog, 'open' ).and.returnValue( {
-            afterClosed: () => Observable.of( null )
+            afterClosed: () => of( null )
         } );
         underTest.isMobile = true;
 
@@ -152,7 +151,7 @@ describe( 'PropertyDetailsComponent Test', () => {
         // given
         spyOnProperty( window, 'innerWidth' ).and.returnValue( 1024 );
         spyOn( mockDialog, 'open' ).and.returnValue( {
-            afterClosed: () => Observable.of( null )
+            afterClosed: () => of( null )
         } );
 
         // when
@@ -178,7 +177,7 @@ describe( 'PropertyDetailsComponent Test', () => {
             ]
         };
         spyOn( mockDialog, 'open' ).and.returnValue( {
-            afterClosed: () => Observable.of( result )
+            afterClosed: () => of( result )
         } );
         mockStore.dispatch = jasmine.createSpy( 'dispatch' ).and.callThrough();
 
@@ -197,7 +196,7 @@ describe( 'PropertyDetailsComponent Test', () => {
         // given
         const initialSite = underTest.site;
         spyOn( mockDialog, 'open' ).and.returnValue( {
-            afterClosed: () => Observable.of( null )
+            afterClosed: () => of( null )
         } );
 
         // when

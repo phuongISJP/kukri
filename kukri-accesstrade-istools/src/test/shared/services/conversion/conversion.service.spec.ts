@@ -4,7 +4,7 @@ import {
     RegisterConversionWithClickIdConditions,
     ConversionService,
 } from '../../../../app';
-import { of, Observable } from 'rxjs';
+import { of, Observable, throwError } from 'rxjs';
 import { Assert } from 'src/test/assert';
 
 export class MockApiService {
@@ -12,6 +12,10 @@ export class MockApiService {
         return of( path );
     }
     putDataAndGetResponseStatus( path: string, data: any): Observable<any> {
+        return null;
+    }
+
+    putDataDragDrop( path: string, data: any ): Observable<any> {
         return null;
     }
 }
@@ -78,4 +82,38 @@ describe( 'ConversionService Test', () => {
         // then
         expect( mockApiService.putDataAndGetResponseStatus ).toHaveBeenCalledWith( '/v1/staff/conversion/automatic-update-rank-setting/calculate', '' );
     } );
+
+    it('Method updateTotalPrice SHOULD send correct formData WHEN called with valid file', () => {
+        // given
+        const file: File = new File([''], 'filename', { type: 'text/csv' });
+        const formData = new FormData();
+        formData.append('file', file);
+        spyOn(mockApiService, 'putDataDragDrop').and.returnValue(of(null));
+
+        // when
+        const actual = underTest.updateTotalPrice({ uploadedFile: file });
+
+        // then
+        expect(mockApiService.putDataDragDrop).toHaveBeenCalledWith('/v1/staff/conversion', formData);
+        actual.subscribe(value => {
+            expect(value).toBeNull();
+        });
+    });
+
+    it('Method updateTotalPrice SHOULD handle error WHEN called with invalid file', () => {
+        // given
+        const file: File = new File([''], 'invalidfile', { type: 'text/csv' });
+        spyOn(mockApiService, 'putDataDragDrop').and.returnValue(throwError('Error'));
+
+        // when
+        const actual = underTest.updateTotalPrice({ uploadedFile: file });
+
+        // then
+        actual.subscribe(
+            () => {},
+            error => {
+                expect(error).toBe('Error');
+            }
+        );
+    });
 } );

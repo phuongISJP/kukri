@@ -1,13 +1,11 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { Observable, of, throwError } from "rxjs";
 import {
-    ActivatedAccount,
     ActivateAccountComponent,
-    AuthService,
-    CampaignService,
+    ActivatedAccount, AuthService, CampaignService,
     TrackingDetails
-} from '../../../app';
-import { Observable } from 'rxjs';
-import { ActivatedRoute, Params } from '@angular/router';
+} from "../../../app";
+import { inject, TestBed } from "@angular/core/testing";
+import { ActivatedRoute } from "@angular/router";
 
 class MockAuthService {
     activate( activationCode: string ): Observable<boolean> {
@@ -66,7 +64,7 @@ describe( 'ActivateAccountComponent Test', () => {
         const isActivated: boolean = true;
         const encryptedActivateCode: string = 'encryptedActivateCode';
         spyOn( underTest, 'getActivateCode' ).and.returnValue( encryptedActivateCode );
-        spyOn( mockAuthService, 'activate' ).and.returnValue( Observable.of( isActivated ) );
+        spyOn( mockAuthService, 'activate' ).and.returnValue( of( isActivated ) );
         spyOn( underTest, 'trackPublisherRegistrationCampaignConversion' ).and.stub();
 
         // when
@@ -83,7 +81,7 @@ describe( 'ActivateAccountComponent Test', () => {
         const isActivated: boolean = false;
         const encryptedActivateCode: string = 'encryptedActivateCode';
         spyOn( underTest, 'getActivateCode' ).and.returnValue( encryptedActivateCode );
-        spyOn( mockAuthService, 'activate' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockAuthService, 'activate' ).and.returnValue( throwError( () => 'error' ) );
         spyOn( underTest, 'trackPublisherRegistrationCampaignConversion' ).and.stub();
 
         // when
@@ -102,7 +100,7 @@ describe( 'ActivateAccountComponent Test', () => {
         const url: string = 'http://url';
         const trackingDetails: TrackingDetails = new TrackingDetails( trackingCampaignId, url );
         const atw = 'atw';
-        spyOn( mockCampaignService, 'getEnabledConversionTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
+        spyOn( mockCampaignService, 'getEnabledConversionTrackingDetails' ).and.returnValue( of( trackingDetails ) );
         spyOn( underTest, 'createAtw' ).and.returnValue( atw );
         spyOn( underTest, 'insertScript' ).and.stub();
 
@@ -117,7 +115,7 @@ describe( 'ActivateAccountComponent Test', () => {
 
     it( 'Method trackPublisherRegistrationCampaignConversion SHOULD get enabled tracking details and not track publisher registration campaign WHEN enabled tracking details is not available', () => {
         // given
-        spyOn( mockCampaignService, 'getEnabledConversionTrackingDetails' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockCampaignService, 'getEnabledConversionTrackingDetails' ).and.returnValue( throwError(() => new Error('error')));
         spyOn( underTest, 'createAtw' ).and.stub();
         spyOn( underTest, 'insertScript' ).and.stub();
 

@@ -31,8 +31,7 @@ import { MatDialogModule } from "@angular/material/dialog";
         MatDialogModule
     ],
     declarations: [UpdatePostbackDialogComponent],
-    exports: [UpdatePostbackDialogComponent],
-    entryComponents: [UpdatePostbackDialogComponent]
+    exports: [UpdatePostbackDialogComponent]
 })
 
 export class UpdatePostbackDialogModule { }

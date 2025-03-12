@@ -17,7 +17,7 @@
             </div>
             <label class="col-md-1 control-label">{{"Period" | translate}}</label>
             <div class="col-md-3">
-              <input daterangepicker
+              <input appDateRangePicker
                      customDateRangePicker
                      name="dateRangePicker"
                      class="form-control"
@@ -102,4 +102,4 @@
           <ngx-loading [show]="true"></ngx-loading>
       </div>
   </div>
-<loader [isLoaderVisible]="isLoading"></loader>
+<app-loader [isLoaderVisible]="isLoading"></app-loader>

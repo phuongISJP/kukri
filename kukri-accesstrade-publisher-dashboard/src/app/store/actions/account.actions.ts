@@ -9,6 +9,10 @@ export const loadAccountDetails = createAction('[Account] Account Details Reques
 export const accountDetailsSuccess = createAction('[Account] Account Details Success', props<{accountDetails: any}>());
 export const accountDetailsFailure = createAction('[Account] Account Details Failure', props<{ error: any }>());
 
+export const loadCurrency = createAction('[Account] Get Currency  Request');
+export const loadCurrencySuccess = createAction('[Account] Get Currency Success', props<{currency: string}>() );
+export const loadCurrencyFailure = createAction('[Account] Get Currency Failure', props<{ error: any }>() );
+
 export const updatePasswordSuccess = createAction('[Account] Update Password Success');
 
 export const loadPublisherCurrency = createAction('[Account] Publisher Currency Request');

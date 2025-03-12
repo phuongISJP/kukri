@@ -11,9 +11,8 @@ import {
   Output,
   SimpleChanges
 } from '@angular/core';
-import { MatDialog } from '@angular/material';
 
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import { delay } from 'rxjs/operators';
 
 import { ConversionReportConditions, ItemGroup } from '../../models';
@@ -23,6 +22,7 @@ import { ItemValuesPipe } from '../../pipes';
 import {
   ConversionReportSearchMobileDialogComponent
 } from '../conversion-report-search-mobile-dialog/conversion-report-search-mobile-dialog.component';
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: 'app-conversion-report-search',
@@ -368,13 +368,14 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
     });
   }
 
-  onInvoiceChanged(invoiceNumber: string) {
+  onInvoiceChanged(event: any) {
+    const invoiceNumber = event?.target?.value
     this.isFirstLoad = false;
     this.isAdvancedFormChanged = true;
-    this.invoiceNumber = invoiceNumber;
+    this.invoiceNumber = invoiceNumber || null;
     this.updateConditions.emit({
       ...this.conditions,
-      invoiceNumber,
+      invoiceNumber: this.invoiceNumber,
     });
   }
 

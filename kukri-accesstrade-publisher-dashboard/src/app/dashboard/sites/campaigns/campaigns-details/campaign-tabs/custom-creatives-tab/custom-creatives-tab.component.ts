@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Campaign, CustomCreative, ItemGroup } from '../../../../../../shared/models';
+import { Campaign, CustomCreative, ItemGroup } from '../../../../../../shared';
 
 @Component( {
     selector: 'app-custom-creatives-tab',
@@ -14,6 +14,7 @@ export class CustomCreativesTabComponent implements OnInit {
 
     campaignId: number;
     isCustomCreativeAvailable: boolean;
+    isLoading: false
 
     constructor() {}
 

@@ -1,13 +1,19 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { of } from "rxjs";
-import { MatDialog } from "@angular/material";
-import { ConversionProduct, ConversionReport, CountryService, ReportService, SiteService } from "src/app";
+import {
+    ConversionProduct,
+    ConversionReport,
+    CountryService,
+    ReportService,
+    SiteService
+} from "src/app";
 import {
     CampaignConversionComponent
 } from "src/app/dashboard/sites/reports/conversion-report/campaign-conversion/campaign-conversion.component";
 import {
     ConversionDetailsComponent
 } from "../../../../../../app/dashboard/sites/reports/conversion-report/conversion-details/conversion-details.component";
+import { MatDialog } from "@angular/material/dialog";
 
 class MockReportService {
 

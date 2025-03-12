@@ -12,13 +12,13 @@ import { MatDialog } from '@angular/material/dialog';
 
 class MockCountryService {
     isLegacyPublisherIdentificationDataEnabled(): Observable<boolean> {
-        return Observable.of( null );
+        return of( null );
     }
 }
 
 class MockStore {
     select() {
-        return Observable.of( null );
+        return of( null );
     }
 }
 

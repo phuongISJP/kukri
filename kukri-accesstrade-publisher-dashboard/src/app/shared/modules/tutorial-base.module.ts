@@ -1,8 +1,7 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { BaseModule } from '../../shared/modules';
-import { TutorialBaseComponent } from "../components";
-
+import { BaseModule } from './base.module';
+import { TutorialBaseComponent } from "../components/tutorial/tutorial-base.component";
 
 @NgModule( {
     imports: [

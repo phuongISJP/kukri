@@ -10,7 +10,7 @@ import { LoaderModule } from './loader.module';
     declarations: [MiniCampaignListComponent],
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslateModule.forRoot(),
         RouterModule,
         PipesModule,
         LoaderModule

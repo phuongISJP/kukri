@@ -1,6 +1,6 @@
 import {Component, HostListener, Inject, OnInit, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
-import {forkJoin} from 'rxjs/observable/forkJoin';
+import {forkJoin} from 'rxjs';
 import {
     AccountTabPath,
     AlertsService,

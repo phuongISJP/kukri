@@ -1,11 +1,11 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 import {
-  ItemGroup,
-  SearchRadioMobileDialogComponent,
-  SearchRadioMobileDialogData,
+    ItemGroup,
+    SearchRadioMobileDialogComponent,
+    SearchRadioMobileDialogData,
 } from '../../../../app';
 
 export class MockMatDialogRef {
@@ -37,21 +37,21 @@ describe('SearchRadioMobileDialogComponent Test', () => {
       providers: [
         { provide: MAT_DIALOG_DATA, useValue: mockDialogData },
         { provide: MatDialogRef, useValue: mockMatDialogRef },
-        { provide: FormBuilder, useValue: mockFormBuilder },
+        { provide: UntypedFormBuilder, useValue: mockFormBuilder },
       ]
     });
   });
   beforeEach(
-    inject([ MAT_DIALOG_DATA, MatDialogRef, FormBuilder ], (
+    inject([ MAT_DIALOG_DATA, MatDialogRef, UntypedFormBuilder ], (
         data: SearchRadioMobileDialogData,
         dialogRef: MatDialogRef<SearchRadioMobileDialogComponent>,
-        formBuilder: FormBuilder,
+        formBuilder: UntypedFormBuilder,
       ) => {
         dialogRef.close = jasmine.createSpy('close');
         underTest = new SearchRadioMobileDialogComponent(data, dialogRef, formBuilder);
-        underTest.searchRadioForm = new FormGroup({
-          keyword: new FormControl('keyword'),
-          itemGroup: new FormControl('2'),
+        underTest.searchRadioForm = new UntypedFormGroup({
+          keyword: new UntypedFormControl('keyword'),
+          itemGroup: new UntypedFormControl('2'),
         });
       },
     ));

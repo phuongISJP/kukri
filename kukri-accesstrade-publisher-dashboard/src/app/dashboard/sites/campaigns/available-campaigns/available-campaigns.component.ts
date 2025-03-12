@@ -16,6 +16,7 @@ import {
 } from '../../../../shared';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { MatDialog } from '@angular/material/dialog';
+import { Clipboard } from "@angular/cdk/clipboard";
 
 @Component( {
     selector: 'app-campaigns-details',
@@ -31,9 +32,9 @@ export class AvailableCampaignsComponent extends CampaignsDetailsComponent {
             protected router: Router, protected localStorageService: LocalStorageService, protected publisherAccountService: PublisherAccountService,
             protected countryService: CountryService, protected referralService: ReferralService, protected pageService: PagesService,
             protected deviceService: DeviceService, protected alertService: AlertsService, protected localizationService: LocalizationService,
-            protected dialog: MatDialog) {
+            protected dialog: MatDialog, protected clipboard: Clipboard) {
         super(route, campaignService, siteService, creativeService, ngNavigatorShareService, router, localStorageService,
-          publisherAccountService, countryService, referralService, pageService, deviceService, alertService, localizationService, dialog);
+          publisherAccountService, countryService, referralService, pageService, deviceService, alertService, localizationService, dialog, clipboard);
     }
 
     ngOnInit() {

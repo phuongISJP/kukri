@@ -1,13 +1,11 @@
-import { Component, Input } from '@angular/core';
-import { AuthService } from '../../shared/services'
-import { Recovery } from '../../shared/models' 
-import { TranslateService } from '@ngx-translate/core';
+import { Component, OnInit } from '@angular/core';
+import { AuthService, Recovery } from '../../shared'
 
 @Component({
     templateUrl: 'reset-password.component.html'
 })
 
-export class ResetPasswordComponent {
+export class ResetPasswordComponent implements OnInit {
     
     isIncorrectRecoveryCode:boolean;
     isShowingGuideMessage:boolean = true;
@@ -15,7 +13,7 @@ export class ResetPasswordComponent {
     isReset: boolean = false;
     recovery:Recovery = new Recovery();
 
-    constructor(private authService:AuthService, private translate: TranslateService) {}
+    constructor(private authService:AuthService) {}
     
     ngOnInit() {
         this.isLoading = false;

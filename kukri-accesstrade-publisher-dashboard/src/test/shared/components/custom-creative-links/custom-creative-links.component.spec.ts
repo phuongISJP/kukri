@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import {
     AlertsService,
     CampaignService,
@@ -82,7 +82,7 @@ class MockLocalStorageService {
 
 class MockCountryService {
     getZoneId(): Observable<string> {
-        return Observable.of( '' );
+        return of( '' );
     }
 };
 
@@ -93,7 +93,7 @@ class MockRouter {
 }
 
 class MockActivatedRoute {
-    queryParams: Observable<any> = Observable.of( {} );
+    queryParams: Observable<any> = of( {} );
 }
 
 class MockAlertsService {
@@ -208,7 +208,7 @@ describe( 'CustomCreativeLinksComponent Test', () => {
         // given
         const customCreative: CustomCreative = new CustomCreative();
         const response = { isStatusOk: true, data: customCreative };
-        spyOn(mockCreativeService, 'generateCustomCreative').and.returnValue(Observable.of(response));
+        spyOn(mockCreativeService, 'generateCustomCreative').and.returnValue(of(response));
         spyOn(underTest, 'refreshCustomCreatives').and.stub();
         spyOn(mockLocalizationService, 'localize').and.returnValue('Creative link is generated successfully!');
         spyOn(mockAlertsService, 'showSuccess').and.stub();
@@ -254,7 +254,7 @@ describe( 'CustomCreativeLinksComponent Test', () => {
             new CustomCreative( 'https://subdomain.example3.com', 'https://test3.com/test.jpg' )
         ];
         const expected = new CustomCreativeData( customCreatives, 15);
-        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( Observable.of( expected ) );
+        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( of( expected ) );
 
         // when
         underTest.refreshCustomCreatives( campaignId );

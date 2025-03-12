@@ -25,7 +25,7 @@
                     <div class="progress-info">
                         <div class="file-name">{{fileName}}</div>
                         <mat-progress-bar mode="determinate" [value]="progress"></mat-progress-bar>
-                        <div class="file-size col-12">{{formatBytes(fileSize)}}</div>
+                        <div class="file-size col-12">{{sharedFn.formatBytes(fileSize)}}</div>
                     </div>
                     <span *ngIf="uploading" class="percent">Uploading...{{progress}}%</span>
                     <span *ngIf="progress == 100" class="upload-done">Done!</span>

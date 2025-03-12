@@ -9,7 +9,7 @@ import { LocalizationService } from '../../services';
 })
 
 export class SearchCheckboxComponent {
-    originalItemGroups: ItemGroup[];
+    originalItemGroups: any[] = [];
     @Input() elementId: string = '';
     @Input() placeHolder: string = '';
     @Input() selectorName: string = '';
@@ -18,10 +18,10 @@ export class SearchCheckboxComponent {
     @Input() isHiddenSearchBox: boolean = true;
     @Input() isShowLabel = false;
     @Output() onItemChanged: EventEmitter<Item[]> = new EventEmitter<Item[]>();
-    searchedItemGroups: ItemGroup[];
+    searchedItemGroups: ItemGroup[] = [];
     keyword: string = '';
     selectedValue: string = '';
-    selectedItemGroup: Item[];
+    selectedItemGroup: Item[] = [];
 
     constructor(
         private localizationService: LocalizationService
@@ -140,7 +140,7 @@ export class SearchCheckboxComponent {
 
     private updatePlaceHolder(): void {
         if ( this.selectedItemGroup.length == 0 ) {
-            this.placeHolder = this.localizationService.localize(this.isShowLabel ? 'All' : this.placeHolder);
+            this.placeHolder = this.localizationService.localize(this.placeHolder || 'All');
             this.selectedValue = '';
         } else if ( this.selectedItemGroup.length == 1 ) {
             const key = this.selectedItemGroup[0].name || this.selectedItemGroup[0].value.toString();
@@ -187,7 +187,7 @@ export class SearchCheckboxComponent {
         }).join(', ');
     }
 
-    private isExistingSearchedItemGroups(name): boolean {
+    private isExistingSearchedItemGroups(name: string): boolean {
         return this.searchedItemGroups.filter(item => item.name == name).length > 0
     }
 

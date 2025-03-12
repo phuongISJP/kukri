@@ -4,7 +4,7 @@ import {
     dateRangeLabels,
     maximumNumberOfFutureMonths,
     monthlyReportMaxDays,
-    reportMinDate, reportRangeLabels
+    reportMinDate
 } from '../../constants';
 import { aiOptimizerMinDays } from '../../constants/ai-optimizer/ai-optimizer';
 import { MomentService } from './moment.service';
@@ -72,10 +72,11 @@ export class DateRangePickerService {
 
     /**
      * Generate the date range picker options.
-     * @param {string} Start date in format 'YYYY-MM-DD'.
-     * @param {string} End date in format 'YYYY-MM-DD'.
-     * @param {boolean} (Optional) show calendar condition
      * @return {any} Date range picker settings
+     * @param startDate
+     * @param endDate
+     * @param alwaysShowCalendars
+     * @param showCustomRangeLabel
      */
     generateOptions( startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel:boolean = true ): any {
         const ranges = this.getDateRanges();
@@ -181,9 +182,11 @@ export class DateRangePickerService {
 
     /**
      * Generate the month range picker options.
-     * @param {string} Start date in format 'YYYY-MM-DD'.
-     * @param {string} End date in format 'YYYY-MM-DD'.
      * @return {any} Date range picker settings
+     * @param startDate
+     * @param endDate
+     * @param parentElement
+     * @param position
      */
     generateMonthRangePickerOptions( startDate: string, endDate: string, parentElement?: string, position?:string  ): any {
         return {
@@ -284,17 +287,21 @@ export class DateRangePickerService {
     /**
      * Generate the date picker options.
      * @param {string} date in format 'YYYY-MM-DD'.
+     * @param {string} drops
      * @return {any} Date picker settings
      */
-    generateDateSinglePickerOptions( date: string ): any {
+    generateDateSinglePickerOptions( date: string, drops: string = 'down' ): any {
         return {
             options: {
                 singleDatePicker: true,
+                showDropdowns: true,
                 startDate: this.momentService.getMomentDate( date ),
                 endDate: this.momentService.getMomentDate( date ),
                 locale: {
                     format: this.momentService.defaultDateFormat
                 },
+                autoApply: true,
+                drops,
                 linkedCalendars: !this.isMobile
             },
             date
@@ -302,8 +309,8 @@ export class DateRangePickerService {
     }
     /**
      * Generate the date range picker ai optimizer options.
-     * @param {string} Start date in format 'YYYY-MM-DD'.
-     * @param {string} End date in format 'YYYY-MM-DD'.
+     * @param startDate
+     * @param endDate
      * @param {number} periodFrom period day from
      * @param {number} periodTo period day to
      * @return {any} Date range picker settings
@@ -346,10 +353,10 @@ export class DateRangePickerService {
 
     /**
      Generate the date range picker options.
-     * @param {string} Start date in format 'YYYY-MM-DD'.
-     * @param {string} End date in format 'YYYY-MM-DD'.
-     * @param {number} periodFrom period day from
+     * @param startDate
+     * @param endDate
      * @param {number} periodTo period day to
+     * @param maxPeriodDays
      * @return {any} Date range picker settings
      */
     generateDateRangePickerOptions(startDate: string, endDate: string, periodTo: number, maxPeriodDays: number ): any {
@@ -381,8 +388,8 @@ export class DateRangePickerService {
 
     /**
      * Generate the date range picker options for report search.
-     * @param {string} Start date in format 'YYYY-MM-DD'.
-     * @param {string} End date in format 'YYYY-MM-DD'.
+     * @param startDate
+     * @param endDate
      * @param {string} parentElement Parent element of date picker.
      */
     generateOptionsForReportSearch( startDate: string, endDate: string, parentElement?: string ): any {
@@ -416,7 +423,7 @@ export class DateRangePickerService {
     }
 
     generateDateRanges( labels: string[] ): any {
-        return labels.reduce( ( acc: DateRange, label: string ) => {
+        return labels.reduce( ( acc: any, label: string ) => {
             acc[label] = this.convertToArray(this.quickRangeItems[label]);
             return acc;
         }, {} );

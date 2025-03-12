@@ -6,16 +6,15 @@ import {
     CountryService,
     DateRangePickerService,
     IndividualAccount,
-    ItemGroup,
     LocalizationService,
     MomentService,
     PublisherAccountService
 } from '../../../../../shared';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../../store/app.state';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import * as moment from 'moment';
 import { loadAccountDetails } from '../../../../../store/actions/account.actions';
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component( {
     selector: 'app-update-individual-account',
@@ -61,15 +60,17 @@ export class UpdateIndividualAccountComponent extends UpdateAccountDetailsCompon
         this.isLoading = true;
         this.data.gender = this.selectedGenderType.name.toUpperCase();
         this.data.birthday = moment( this.birthday ).format( 'YYYY-MM-DD' );
-        this.publisherAccountService.updateIndividual( this.createAccountFormData( this.data ) ).subscribe(
-            result => {
-                this.showSuccessAlert();
-                this.isUploaded = true;
-                this.store.dispatch( loadAccountDetails() );
-                this.dialogRef.close();
-            }, error => {
-                this.isFailed = true;
-                this.isLoading = false;
+        this.publisherAccountService.updateIndividual( this.createAccountFormData( this.data ) ).subscribe( {
+                next: ( result ) => {
+                    this.showSuccessAlert();
+                    this.isUploaded = true;
+                    this.store.dispatch( loadAccountDetails() );
+                    this.dialogRef.close();
+                },
+                error: ( error ) => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
             }
         );
     }

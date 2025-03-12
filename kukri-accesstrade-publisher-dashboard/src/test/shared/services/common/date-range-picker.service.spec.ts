@@ -1,8 +1,5 @@
-import {TestBed, inject} from '@angular/core/testing';
-import {
-    DateRangePickerService,
-    MomentService, reportMinDate,
-} from '../../../../app';
+import { inject, TestBed } from '@angular/core/testing';
+import { DateRangePickerService, MomentService, } from '../../../../app';
 import * as moment from 'moment';
 
 describe('DateRangePickerService Test', () => {

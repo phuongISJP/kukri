@@ -1,5 +1,6 @@
-
-import { DecodeStringPipe } from './../../../../app/shared/pipes/common/decode-string.pipe';
+import {
+    DecodeStringPipe
+} from './../../../../app/shared/pipes/common/decode-string.pipe';
 
 describe( 'DecodeStringPipe', () => {
 

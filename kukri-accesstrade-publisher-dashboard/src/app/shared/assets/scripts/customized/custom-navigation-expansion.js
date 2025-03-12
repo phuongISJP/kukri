@@ -25,7 +25,7 @@ var CustomNavigationExpansion = function () {
         });
 
     function shouldPreventClosing(target) {
-        return target.context.className === 'loader-layout' || target.context.className === 'tooltip-inner';
+        return target?.context?.className === 'loader-layout' || target?.context?.className === 'tooltip-inner';
     }
 };
 

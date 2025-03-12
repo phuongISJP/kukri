@@ -3,6 +3,7 @@ import { LocalStorageService } from '../../../services';
 import { SubId } from '../../../models';
 import { localStorageName } from '../../../constants';
 import { SHOW_SUB_ID } from 'src/app/shared/constants/custom-creative/custom-creative';
+import { Clipboard } from "@angular/cdk/clipboard";
 
 @Component( {
     selector: 'at-affiliate-link',
@@ -11,11 +12,6 @@ import { SHOW_SUB_ID } from 'src/app/shared/constants/custom-creative/custom-cre
 } )
 
 export class AffiliateLinkComponent implements OnInit, OnChanges {
-
-    constructor(
-        private localStorageService: LocalStorageService
-    ) {
-    }
 
     @Input() linkTitle: string;
     @Input() link: string;
@@ -37,6 +33,12 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
     protected readonly decodeURIComponent = decodeURIComponent;
 
     protected readonly SHOW_SUB_ID = SHOW_SUB_ID;
+    constructor(
+        private localStorageService: LocalStorageService,
+        private clipboard: Clipboard
+    ) {
+    }
+
 
     ngOnInit() {
         this.handleAffiliateLink();
@@ -75,8 +77,10 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
         this.urlWithSubIds = this.urlWithoutSubIds + (this.subIdsString ?  '?' + this.subIdsString : '');
     }
 
-    onCopy( isCopied: boolean, affiliateLink: string ) {
-        this.copyAffiliateLink.emit( { isCopied, affiliateLink } );
+    onCopy( affiliateLink: string, affiliateLinkHidedSubId: string) {
+        const copiedLink = this.hideSubIdCheckbox ? affiliateLinkHidedSubId : affiliateLink;
+        this.clipboard.copy( copiedLink );
+        this.copyAffiliateLink.emit( { affiliateLink: copiedLink } );
     }
 
     share( affiliateLink: string ) {

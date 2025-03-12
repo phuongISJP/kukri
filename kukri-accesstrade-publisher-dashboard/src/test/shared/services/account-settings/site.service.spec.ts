@@ -1,10 +1,11 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import {
-    ApiService, LocalizationService, SiteService
+    ApiService,
+    LocalizationService,
+    SiteService,
+    SmartLinkTagKeyDetailsModel
 } from '../../../../app';
-import { of, Observable } from 'rxjs';
-import { Http } from '@angular/http';
-import { SmartLinkTagKeyDetailsModel } from "../../../../app/shared/models/smart-link-tag/smart-link-tag.model";
+import { Observable, of } from 'rxjs';
 
 export class MockApiService {
     getDataAndExtractDataWithoutJwt(): Observable<any> {
@@ -14,9 +15,6 @@ export class MockApiService {
     getData(): Observable<any> {
         return of( null );
     }
-}
-
-export class MockHttp {
 }
 
 export class MockLocalizationService {
@@ -30,7 +28,6 @@ describe( 'SiteService Test', () => {
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [SiteService,
-                { provide: Http, useValue: new MockHttp() },
                 { provide: ApiService, useValue: mockApiService },
                 { provide: LocalizationService, useValue: mockLocalizationService }]
         } );

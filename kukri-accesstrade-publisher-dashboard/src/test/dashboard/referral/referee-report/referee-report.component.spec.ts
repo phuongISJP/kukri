@@ -1,43 +1,41 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, Observable, of, throwError } from "rxjs"
 import * as moment from 'moment';
-import { ItemGroup } from '../../../../app/shared/models/common';
-import { RefereeReportComponent } from "../../../../app/dashboard/referral/referee-report/referee-report.component";
 import {
-    conversionStatus,
-    defaultPeriodForDailyReport,
-    dateLimit,
-    googleChartsTable,
-    localStorageName,
-    refereeReportTableColumnNames,
-    reportMaxDate,
-    performanceBy,
-    campaignReportTableColumnNames,
-    reportColumnName
-} from '../../../../app/shared/constants';
-import {
-    RefereeReport,
-    RefereeReportDetails,
-    RefereeReportConditions,
-    GoogleTableOptions,
+    CampaignReport,
     CampaignReportConditions,
-    CampaignReport
-} from "../../../../app/shared/models/reports/";
-import {
+    campaignReportTableColumnNames,
     CampaignService,
+    conversionStatus,
     CountryService,
     CreativeService,
+    dateLimit,
     DateRangePickerService,
+    defaultPeriodForDailyReport,
     FileService,
     GoogleChartsService,
+    googleChartsTable,
+    GoogleTableOptions,
+    ItemGroup,
     LocalizationService,
+    localStorageName,
     MomentService,
+    PagesService,
+    performanceBy,
+    PublisherAccountService,
+    RefereeReport,
+    RefereeReportComponent,
+    RefereeReportConditions,
+    RefereeReportDetails,
+    refereeReportTableColumnNames,
+    reportColumnName,
+    reportMaxDate,
     ReportService,
-    SiteService,
-    PublisherAccountService, PagesService,
-} from "../../../../app/shared/services";
+    SiteService
+} from '../../../../app';
+import { Store } from "@ngrx/store";
+import { AppState } from "../../../../app/store/app.state";
 
 class MockCreativeService {}
 
@@ -120,6 +118,12 @@ class MockPagesService {
     pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
 }
 
+class MockStore {
+    select ( key: string ) {
+        return null;
+    }
+}
+
 describe( 'Test RefereeReportComponent: ', () => {
     let underTest: RefereeReportComponent;
 
@@ -133,66 +137,67 @@ describe( 'Test RefereeReportComponent: ', () => {
     const mockFileService: MockFileService = new MockFileService();
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockSiteService: MockSiteService = new MockSiteService();
-    const mockActivatedRoute = new MockActivatedRoute();
     const mockTranslateService = new MockTranslateService();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockPagesService = new MockPagesService();
+    const mockStore = new MockStore();
 
     const totalClicksCount: number = 11;
     const totalConversionsCount: number = 22;
     const totalReward: number = 33.33;
     const zoneId: string = "Asia/Kuala_Lumpur";
     const conditions = new RefereeReportConditions( '', '' );
-    const campaignConditions = new CampaignReportConditions( '', '' );
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
+                { provide: DateRangePickerService, useValue: mockDateRangePickerService },
+                { provide: MomentService, useValue: mockMomentService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: DateRangePickerService, useValue: mockDateRangePickerService },
-                { provide: MomentService, useValue: mockMomentService },
+                { provide: TranslateService, useValue: mockTranslateService },
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
                 { provide: ReportService, useValue: mockReportService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: TranslateService, useValue: mockTranslateService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
-                { provide: PagesService, useValue: mockPagesService}
+                { provide: PagesService, useValue: mockPagesService },
+                { provide: Store, useValue: mockStore }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService,
+    beforeEach( inject( [DateRangePickerService,
+            MomentService,
+            CreativeService,
             SiteService,
             CampaignService,
-            DateRangePickerService,
-            MomentService,
+            TranslateService,
             GoogleChartsService,
             ReportService,
             LocalizationService,
             FileService,
             CountryService,
-            ActivatedRoute,
-            TranslateService,
             PublisherAccountService,
-            PagesService],
-        ( creativeService: CreativeService,
+            PagesService,
+            Store],
+        ( dateRangePickerService: DateRangePickerService,
+          momentService: MomentService,
+          creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
-          dateRangePickerService: DateRangePickerService,
-          momentService: MomentService,
+          translateService: TranslateService,
           googleChartsService: GoogleChartsService,
           reportService: ReportService,
           localizationService: LocalizationService,
           fileService: FileService,
           countryService: CountryService,
-          activatedRoute: ActivatedRoute,
-          translateService: TranslateService,
-          publisherAccountService: PublisherAccountService, pagesService: PagesService ) => {
+          publisherAccountService: PublisherAccountService,
+          pagesService: PagesService,
+          store: Store<AppState>,
+        ) => {
             underTest = new RefereeReportComponent(
                 dateRangePickerService,
                 momentService,
@@ -206,7 +211,8 @@ describe( 'Test RefereeReportComponent: ', () => {
                 fileService,
                 countryService,
                 publisherAccountService,
-                pagesService
+                pagesService,
+                store
             );
             mockPagesService.pageTitle.next( 'Referee Report' );
         } ) );
@@ -355,7 +361,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.zoneId = zoneId;
 
         const error: Error = new Error();
-        spyOn( mockReportService, 'getRefereeReport' ).and.returnValue( throwError( error ) );
+        spyOn( mockReportService, 'getRefereeReport' ).and.returnValue( throwError( () =>  error ) );
 
         // when
         underTest.getRefereeReport();
@@ -403,7 +409,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         const siteId = 1;
         const error: Error = new Error();
-        spyOn( mockReportService, 'getRefereeCampaignReport' ).and.returnValue( throwError( error ) );
+        spyOn( mockReportService, 'getRefereeCampaignReport' ).and.returnValue( throwError( () =>  error ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
 
         // when
@@ -418,14 +424,14 @@ describe( 'Test RefereeReportComponent: ', () => {
 
     it( 'Method setCurrency SHOULD call API and set currency code WHEN called', () => {
         // given
-        const countryCode: string = 'SG';
-        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( countryCode ) );
+        const currencyCode: string = 'SGD';
+        spyOn( mockStore, 'select' ).and.returnValue( of( currencyCode ) );
 
         // when
         underTest.setCurrency();
 
         // then
-        expect( countryCode ).toBe( underTest.currencyCode );
+        expect( currencyCode ).toBe( underTest.currencyCode );
     });
 
     it( 'Method drawRefereeTable SHOULD set report to table option and set current table page size WHEN called', () => {
@@ -496,7 +502,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
     it( 'Method updateReportTableAndChartOnLanguageChange SHOULD set call drawRefereeTable method WHEN referee table option is found', () => {
         // given
-        mockTranslateService.onLangChange = Observable.of( { lang: 'en' } );
+        mockTranslateService.onLangChange = of( { lang: 'en' } );
         underTest.tableRefereeOptions = new GoogleTableOptions();
         spyOn( underTest, 'drawRefereeTable' ).and.stub();
 
@@ -509,7 +515,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
     it( 'Method updateReportTableAndChartOnLanguageChange SHOULD set call drawCampaignTable method WHEN campaign table option is found', () => {
         // given
-        mockTranslateService.onLangChange = Observable.of( { lang: 'en' } );
+        mockTranslateService.onLangChange = of( { lang: 'en' } );
         underTest.tableCampaignOptions = new GoogleTableOptions();
         spyOn( underTest, 'drawCampaignTable' ).and.stub();
 

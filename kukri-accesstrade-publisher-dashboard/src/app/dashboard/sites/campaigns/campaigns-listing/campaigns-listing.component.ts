@@ -31,7 +31,8 @@ import {
     selectIsLoading
 } from '../../../../store/selectors/campaigns.selectors';
 import { countCampaignSummaries } from '../../../../store/actions/campaigns.actions';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
+import { selectPublisherCurrency } from "../../../../store/selectors/account.selectors";
 
 @Component( {
     selector: 'app-campaigns-listing',
@@ -39,8 +40,8 @@ import { Subscription } from 'rxjs/Subscription';
     styleUrls: ['./campaigns-listing.component.scss']
 } )
 export class CampaignsListingComponent extends CampaignSearchBaseComponent implements OnInit, AfterViewChecked, OnDestroy {
-    @ViewChild( 'tabMessage', { static: false } ) tabMessage: ElementRef;
-    @ViewChild( 'search', { static: false } ) searchComponent: any;
+    @ViewChild('tabMessage') tabMessage: ElementRef;
+    @ViewChild('search') searchComponent: any;
 
     keyword: string;
     isLoading: boolean;
@@ -79,18 +80,18 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
     selectIsFailed$ = this.store.select( selectIsFailed );
     routeQueryParams$ = this.route.queryParams;
     subscriptions: Subscription[] = [];
+    currencyCode: string;
 
     constructor(
         private siteService: SiteService,
         protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
-        protected publisherAccountService: PublisherAccountService,
+        private store: Store<AppState>,
         private router: Router,
         private route: ActivatedRoute,
-        private store: Store<AppState>,
-        private cdr: ChangeDetectorRef
+        private cdr: ChangeDetectorRef,
     ) {
-        super( campaignTabService, localStorageService, publisherAccountService );
+        super( campaignTabService, localStorageService );
         if ( this.localStorageService.getStringItem( isSiteChange ) ) {
             this.localStorageService.removeItem( isSiteChange );
             const tab = this.getCurrentTab();
@@ -130,11 +131,11 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
 
     handleStatuses( ) {
         this.subscriptions.push(this.selectIsLoading$.subscribe( ( isLoading: boolean ) => {
-            this.isLoading = isLoading
+            this.isLoading = isLoading;
             this.cdr.detectChanges();
         } ));
         this.subscriptions.push(this.selectIsFailed$.subscribe( ( isFailed: boolean ) => {
-            this.isFailed = isFailed
+            this.isFailed = isFailed;
             this.cdr.detectChanges();
         } ) );
     }
@@ -172,6 +173,14 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent imple
 
     getCurrentTab() {
         return this.router.url.split( /[//]+/ ).pop().split( /[/?]+/ ).shift();
+    }
+
+    setCurrency(): void {
+        this.subscriptions.push(this.store.select(selectPublisherCurrency).subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        ));
     }
 
     setCurrentTabCount( selectedTabName: string ) {

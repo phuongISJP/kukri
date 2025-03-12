@@ -1,15 +1,13 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SmartLinkTagComponent } from "./smart-link-tag.component";
-import { BaseModule } from "../../../shared/modules/base.module";
+import { BaseModule } from "../../../shared/modules";
 import { FormsModule } from "@angular/forms";
-import { ClipModule } from "ng2-clip";
 
 
 @NgModule( {
     imports: [
         BaseModule,
-        ClipModule,
         CommonModule,
         FormsModule
     ],

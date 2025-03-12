@@ -20,7 +20,7 @@ import { AppState } from '../../store/app.state';
 import { Store } from '@ngrx/store';
 import { selectAccountSettingChecking } from '../../store/selectors/account.selectors';
 import { NoticeType } from '../../shared/models/at-notice/at-nottice.model';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 
 /**
  *    This class represents the lazy loaded HomeComponent.

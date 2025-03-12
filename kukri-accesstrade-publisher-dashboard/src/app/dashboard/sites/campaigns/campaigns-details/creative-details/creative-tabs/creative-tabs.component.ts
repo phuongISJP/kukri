@@ -26,6 +26,7 @@ export class CreativeTabsComponent implements OnInit {
     newCustomCreative: CustomCreative = new CustomCreative();
 
     isLoading = false;
+    selectedTab = 0;
 
     ngOnInit() {
         if ( this.isCustomCreativeAvailable ) {

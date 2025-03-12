@@ -1,7 +1,7 @@
-import { TestBed, inject, async, } from '@angular/core/testing';
-import { AuthService, StringService, ApiService, ErrorLogService } from '../../../../app';
-import { HttpClient, HttpResponse } from '@angular/common/http';
-import { Observable, of, throwError } from 'rxjs';
+import { async, inject, TestBed, } from '@angular/core/testing';
+import { ApiService, AuthService, ErrorLogService, StringService } from '../../../../app';
+import { HttpClient } from '@angular/common/http';
+import { of } from 'rxjs';
 
 export class MockApiService { }
 export class MockHttp { }
@@ -11,8 +11,6 @@ describe( 'AuthService Test', () => {
     let underTest: AuthService;
     let mockApiService: MockApiService;
     let stringService: StringService;
-    let mockErrorLogService: MockErrorLogService;
-    let http: HttpClient;
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -31,7 +29,6 @@ describe( 'AuthService Test', () => {
         stringServiceInjection: StringService,
         errorLogService: ErrorLogService
     ) => {
-        http = httpInjection;
         stringService = stringServiceInjection;
         underTest = authService;
     }) );

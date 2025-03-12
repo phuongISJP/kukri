@@ -1,34 +1,29 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs';
 import {
-    DailyCreativeReports,
+    CampaignService,
+    CountryService,
+    CreativeService,
+    customReportChartSeriesNames,
     DailyCreativeReport,
     DailyCreativeReportConditions,
-    Item
-} from '../../../../shared/models';
-import {
-    customReportChartSeriesNames,
+    DailyCreativeReports,
+    dailyCreativeReportTableColumnNames,
+    DateRangePickerService,
+    defaultPeriodForDailyReport,
+    exportFileLocalizationNames,
+    FileService,
+    GoogleChartsService,
+    Item,
+    LocalizationService,
+    localStorageName,
+    MomentService,
+    PublisherAccountService,
     reportColumnName,
     reportColumnType,
-    dailyCreativeReportTableColumnNames,
-    localStorageName,
-    defaultPeriodForDailyReport,
-    exportFileLocalizationNames
-} from '../../../../shared/constants';
-import {
     ReportService,
-    CampaignService,
-    CreativeService,
-    SiteService,
-    GoogleChartsService,
-    DateRangePickerService,
-    MomentService,
-    LocalizationService,
-    FileService,
-    CountryService,
-    PublisherAccountService
-} from '../../../../shared/services';
+    SiteService
+} from '../../../../shared';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 

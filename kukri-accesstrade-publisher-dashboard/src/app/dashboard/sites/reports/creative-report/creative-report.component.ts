@@ -1,37 +1,33 @@
 import { Component } from '@angular/core';
 import {
+    CampaignService,
+    CountryService,
     CreativeReport,
-    CreativeReportConditions,
-    GoogleTableOptions,
-    Item,
-    ItemGroup
-} from '../../../../shared/models';
-import {
-    googleChartsBarChart,
-    reportColumnType,
-    reportColumnName,
     creativeReportChartSeriesNames,
-    reportChartSeriesByConfirmationDate,
-    localStorageName,
-    defaultPeriodForDailyReport,
-    exportFileLocalizationNames,
+    CreativeReportConditions,
     creativeReportTableColumnNames,
     creativeReportTableColumnNamesByConfirmationDate,
-    periodBase
-} from '../../../../shared/constants';
-import {
-    ReportService,
-    CampaignService,
     CreativeService,
-    SiteService,
-    GoogleChartsService,
     DateRangePickerService,
-    MomentService,
-    LocalizationService,
+    defaultPeriodForDailyReport,
+    exportFileLocalizationNames,
     FileService,
-    CountryService,
-    PublisherAccountService
-} from '../../../../shared/services';
+    googleChartsBarChart,
+    GoogleChartsService,
+    GoogleTableOptions,
+    Item,
+    ItemGroup,
+    LocalizationService,
+    localStorageName,
+    MomentService,
+    periodBase,
+    PublisherAccountService,
+    reportChartSeriesByConfirmationDate,
+    reportColumnName,
+    reportColumnType,
+    ReportService,
+    SiteService
+} from '../../../../shared';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 

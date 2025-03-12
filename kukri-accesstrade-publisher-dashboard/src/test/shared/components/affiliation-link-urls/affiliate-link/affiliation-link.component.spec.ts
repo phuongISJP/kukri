@@ -4,6 +4,7 @@ import {
     LocalStorageService,
 } from '../../../../../app';
 import { inject, TestBed } from '@angular/core/testing';
+import { Clipboard } from "@angular/cdk/clipboard";
 
 class MockLocalStorageService {
     setItem( key: string, value: string ) {
@@ -15,22 +16,28 @@ class MockLocalStorageService {
 }
 
 
+class MockClipboard {
+    copy() {}
+}
+
 describe( 'AffiliateLinkComponent Test', () => {
 
     let underTest: AffiliateLinkComponent;
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockClipboard = new MockClipboard()
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: Clipboard, useValue: mockClipboard}
             ]
         } );
     } );
 
-    beforeEach( inject( [LocalStorageService],
-        ( localStorageService: LocalStorageService ) => {
-            underTest = new AffiliateLinkComponent( localStorageService );
+    beforeEach( inject( [LocalStorageService, Clipboard],
+        ( localStorageService: LocalStorageService, clipboard: Clipboard ) => {
+            underTest = new AffiliateLinkComponent( localStorageService, clipboard );
         }
     ) );
 
@@ -91,19 +98,18 @@ describe( 'AffiliateLinkComponent Test', () => {
 
     it( 'Method onCopy SHOULD emit the correct event WHEN onCopy is called', () => {
         // given
-        const isCopied = true;
         const affiliateLink = 'https://test.com?subIds=1';
-        const expectedEvent = { isCopied: true, affiliateLink };
+        const affiliateLinkHidedSubId = 'https://test.com';
         let emittedEvent: any;
         underTest.copyAffiliateLink.subscribe( ( event: any ) => {
             emittedEvent = event;
         } );
 
         // When
-        underTest.onCopy( isCopied, affiliateLink );
+        underTest.onCopy( affiliateLink, affiliateLinkHidedSubId );
 
         // Then
-        expect( emittedEvent ).toEqual( expectedEvent );
+        expect( emittedEvent ).toEqual( { affiliateLink: affiliateLink } );
     } );
 
 

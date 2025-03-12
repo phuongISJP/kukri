@@ -1,44 +1,40 @@
 import { Component } from '@angular/core';
 import {
-    CustomReports,
+    BaseReport,
+    CampaignService,
+    columnNameForChangeTitle,
+    CountryService,
+    CreativeService,
     CustomReport,
-    CustomReportConditions,
-    GoogleTableOptions,
-    ItemGroup,
-    Item
-} from '../../../../shared/models';
-import {
     customReportChartSeriesNames,
+    CustomReportConditions,
+    CustomReports,
+    customReportTableColumnNames,
+    customReportTableColumnNamesByConfirmationDate,
+    DateRangePickerService,
+    defaultPeriodForDailyReport,
+    deviceType,
+    exportFileLocalizationNames,
+    FileService,
+    GoogleChartsService,
+    GoogleTableOptions,
+    Item,
+    ItemGroup,
+    LocalizationService,
+    localStorageName,
+    MomentService,
+    numberOfElementComparisonReportGroup,
+    periodBase,
+    PublisherAccountService,
     reportChartSeriesByConfirmationDate,
     reportColumnName,
     reportColumnType,
-    customReportTableColumnNames,
-    customReportTableColumnNamesByConfirmationDate,
-    localStorageName,
-    defaultPeriodForDailyReport,
-    exportFileLocalizationNames,
-    columnNameForChangeTitle,
-    tablePageSizes,
-    numberOfElementComparisonReportGroup,
-    periodBase,
-    deviceType
-} from '../../../../shared/constants';
-import {
     ReportService,
-    CampaignService,
-    CreativeService,
     SiteService,
-    GoogleChartsService,
-    DateRangePickerService,
-    MomentService,
-    LocalizationService,
-    FileService,
-    CountryService,
-    PublisherAccountService
-} from '../../../../shared/services';
+    tablePageSizes
+} from '../../../../shared';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
-import { BaseReport } from '../../../../shared/models/reports/base-report.model';
 
 @Component( {
     templateUrl: 'custom-report.component.html',

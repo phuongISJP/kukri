@@ -1,5 +1,13 @@
-import { UnescapePipe } from './../../../../shared/pipes/common/unescape.pipe';
-import { LocalizationService } from './../../../../shared/services/common/localization.service';
+import {
+    LocalizationService,
+    Promo,
+    PromoCategory,
+    promoCSVColumnNames,
+    promoCSVFields,
+    UnescapePipe,
+    VoucherConditions,
+    VoucherType
+} from '../../../../shared';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import {
     CampaignService,
@@ -9,10 +17,12 @@ import {
     SiteService,
     VoucherService
 } from 'src/app/shared';
-import { Promo, PromoCategory, promoCSVColumnNames, VoucherConditions, VoucherType, promoCSVFields } from './../../../../shared/models/voucher/voucher.model';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { Item, ItemGroup, localStorageName } from 'src/app';
 import { maxRecordPerPage } from 'src/app/shared/constants/voucher/voucher';
+import { TranslateService } from "@ngx-translate/core";
+import { DatePipe } from "@angular/common";
+import { Clipboard } from "@angular/cdk/clipboard";
 
 const maxNumberOfDocuments = 500;
 const startIndexInit = 1;
@@ -25,23 +35,15 @@ const startIndexInit = 1;
 export class VouchersComponent implements OnInit {
 
     panelOpenState: boolean[] = [];
-    hasCode = true;
-
     campaignsForSelector = [];
-
-    progressBarClass: Record<string, boolean> = {};
-    currentPromoLeftClass: Record<string, boolean> = {};
-
     readonly types: ItemGroup[] = [
         new ItemGroup( VoucherType.ALL ),
         new ItemGroup( VoucherType.CODES ),
         new ItemGroup( VoucherType.OTHERS )
     ];
-
     selectedType: Item = this.types[0];
     conditions: VoucherConditions;
     selectedCampaign: Item;
-
     promoCategories = [];
     selectedPromoCategory = "All";
     startIndex: number = 1;
@@ -66,7 +68,10 @@ export class VouchersComponent implements OnInit {
                  private fileService: FileService,
                  private localizationService: LocalizationService,
                  private googleChartsService: GoogleChartsService,
-                 private pagesService: PagesService
+                 private pagesService: PagesService,
+                 private translateService: TranslateService,
+                 private datePipe: DatePipe,
+                 private clipboard: Clipboard
     ) {
         this.pagesService.pageTitle.next( 'Vouchers' );
     }
@@ -242,11 +247,7 @@ export class VouchersComponent implements OnInit {
     showBackToTop() {
         this.isScrolled = document.body.scrollTop > 20 || document.documentElement.scrollTop > 20;
         const nowScrollTop = document.body.scrollTop;
-        if (nowScrollTop > this.lastScrollTop) {
-            this.isScrollUp = false;
-        } else {
-            this.isScrollUp = true;
-        }
+        this.isScrollUp = nowScrollTop <= this.lastScrollTop;
         this.lastScrollTop = nowScrollTop;
     }
 
@@ -263,11 +264,16 @@ export class VouchersComponent implements OnInit {
         return new UnescapePipe().transform(message);
     }
 
-    onCopyPromoCode( ) {
+    onCopyPromoCode( promo: any ) {
+        const promoCode = promo?.code ? promo.code : this.translateService.instant( 'NO CODE' );
+        const validUntil = this.datePipe.transform( promo?.endDate, 'MMM dd, yyyy' );
+        const content = `${this.translateService.instant( 'Promo code' )}: ${promoCode} \n ${this.translateService.instant( 'Valid until' )}: ${validUntil}`;
+        this.clipboard.copy(content);
         this.alertCopiedPromoCode = !this.alertCopiedPromoCode;
     }
 
-    onCopyLink( ) {
+    onCopyLink( content: string ) {
+        this.clipboard.copy( content );
         this.alertCopiedLink = !this.alertCopiedLink;
     }
 

@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 import { ApiService } from '../common';
@@ -18,7 +17,7 @@ import { OriginalCreativeDetails } from '../../models/campaigns/creatives/origin
 
 @Injectable()
 export class CreativeService {
-    constructor( private http: Http, private apiService: ApiService ) { }
+    constructor( private apiService: ApiService ) { }
     selectedProductFeed: BehaviorSubject<ProductFeed> = new BehaviorSubject<ProductFeed>( null );
     selectedProductFeed$: Observable<ProductFeed> = this.selectedProductFeed.asObservable();
 

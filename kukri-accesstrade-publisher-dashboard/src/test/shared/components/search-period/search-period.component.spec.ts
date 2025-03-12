@@ -3,8 +3,9 @@ import { inject, TestBed } from '@angular/core/testing';
 import * as moment from 'moment';
 
 import {
-  DateRangePickerService,
-  MomentService, SearchPeriodComponent,
+    DateRangePickerService,
+    MomentService,
+    SearchPeriodComponent,
 } from '../../../../app';
 
 class MockDateRangePickerService {

@@ -1,15 +1,24 @@
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { inject, TestBed } from '@angular/core/testing';
-import { defaultPopupActionsButtonName, DeviceService, LocalizationService, Site, SiteService } from '../../../../../app';
+import {
+    defaultPopupActionsButtonName,
+    DeviceService,
+    LocalizationService,
+    Site,
+    SiteService
+} from '../../../../../app';
 import { Store } from '@ngrx/store';
 import { PropertiesState } from '../../../../../app/store/states/properties.state';
-import { MatDialog } from '@angular/material/dialog';
-import { MatDialogRef } from '@angular/material';
-import { PropertyListComponent } from '../../../../../app/dashboard/account-settings/sites/property-list/property-list.component';
-import { deleteProperty, loadProperties, resetUpsertError } from '../../../../../app/store/actions/properties.actions';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import {
+    PropertyListComponent,
     SavePropertyDialogComponent
-} from '../../../../../app/dashboard/account-settings/sites/save-property-dialog/save-property-dialog.component';
+} from '../../../../../app/dashboard/account-settings';
+import {
+    deleteProperty,
+    loadProperties,
+    resetUpsertError
+} from '../../../../../app/store/actions/properties.actions';
 
 
 class MockSiteService {
@@ -17,14 +26,14 @@ class MockSiteService {
     siteDetails$ = this.siteDetails.asObservable();
 
     getSite(): Observable<any> {
-        return Observable.of( null );
+        return of( null );
     }
 
 }
 
 class MockStore {
     select() {
-        return Observable.of( null );
+        return of( null );
     }
 
     dispatch() {
@@ -33,7 +42,7 @@ class MockStore {
 
 class MockMatDialogRef {
     afterClosed() {
-        return Observable.of( null );
+        return of( null );
     }
 }
 
@@ -45,7 +54,7 @@ class MockMatDialog {
 
 class MockLocalizationService {
     localizeWithParameters( key: string, params: any ): Observable<string> {
-        return Observable.of( key );
+        return of( key );
     }
 }
 
@@ -100,7 +109,7 @@ describe( 'PropertyListComponent Test', () => {
         ];
         properties[0].id = 1;
         properties[1].id = 2;
-        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( properties ) );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( of( properties ) );
         mockStore.dispatch = jasmine.createSpy( 'dispatch' ).and.callThrough();
         spyOn( underTest, 'splitArrayIntoPages' ).and.stub();
         spyOn( underTest, 'pageChanged' ).and.stub();
@@ -120,7 +129,7 @@ describe( 'PropertyListComponent Test', () => {
     it( 'Method ngOnInit SHOULD update isLoading WHEN selectPropertiesLoading emits', () => {
         // given
         const isLoading = true;
-        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( isLoading ) );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( of( isLoading ) );
 
         // when
         underTest.ngOnInit();
@@ -131,7 +140,7 @@ describe( 'PropertyListComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN selectDeletedProperty emits', () => {
         // given
-        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( true ) );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( of( true ) );
         spyOn( underTest, 'splitArrayIntoPages' ).and.stub();
         spyOn( underTest, 'pageChanged' ).and.stub();
 
@@ -146,7 +155,7 @@ describe( 'PropertyListComponent Test', () => {
     it( 'Method ngOnInit SHOULD update isFailed WHEN selectLoadError emits', () => {
         // given
         const loadError = true;
-        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( loadError ) );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( of( loadError ) );
 
         // when
         underTest.ngOnInit();
@@ -158,7 +167,7 @@ describe( 'PropertyListComponent Test', () => {
     it( 'Method ngOnInit SHOULD update isDeletionFailed WHEN selectDeleteError emits', () => {
         // given
         const deleteError = true;
-        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( Observable.of( deleteError ) );
+        mockStore.select = jasmine.createSpy( 'select' ).and.returnValue( of( deleteError ) );
 
         // when
         underTest.ngOnInit();
@@ -181,7 +190,7 @@ describe( 'PropertyListComponent Test', () => {
     it( 'Method setPopupConfiguration SHOULD set message and make popup visible WHEN localizeWithParameters returns localized string', () => {
         // given
         const localizedString = 'Are you sure you want to delete site Test Site?';
-        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( Observable.of( localizedString ) );
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
         underTest.siteToDelete = { name: 'Test Site' };
 
         // when
@@ -324,7 +333,7 @@ describe( 'PropertyListComponent Test', () => {
         // given
         spyOnProperty( window, 'innerWidth' ).and.returnValue( 480 );
         spyOn( mockDialog, 'open' ).and.returnValue( {
-            afterClosed: () => Observable.of( null )
+            afterClosed: () => of( null )
         } );
         underTest.isMobile = true;
 
@@ -345,7 +354,7 @@ describe( 'PropertyListComponent Test', () => {
         // given
         spyOnProperty(window, 'innerWidth').and.returnValue(1024);
         spyOn(mockDialog, 'open').and.returnValue({
-            afterClosed: () => Observable.of(null)
+            afterClosed: () => of(null)
         });
 
         // when

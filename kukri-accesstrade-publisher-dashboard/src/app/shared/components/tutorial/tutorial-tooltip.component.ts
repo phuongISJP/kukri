@@ -1,6 +1,6 @@
 import { Component, Input } from "@angular/core";
 import { TutorialElementBaseComponent } from "./tutorial-element-base.component";
-import { LocalStorageService } from '../../../shared/services';
+import { LocalStorageService } from '../../services';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
@@ -31,7 +31,7 @@ export class TutorialTooltipComponent extends TutorialElementBaseComponent {
     }
 
     @Input( 'switchStatus' )
-    set setSwitchStatus( switchStatus: string ) {
+    set setSwitchStatus( switchStatus: string | number ) {
         this.updateStep();
     }
 }

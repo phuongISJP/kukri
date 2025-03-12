@@ -5,21 +5,27 @@ import {
     InvoiceSearchMobileDialogComponent
 } from './invoice-search-mobile-dialog.component';
 import { CommonModule } from '@angular/common';
-import { MatRadioModule } from '@angular/material';
-import { DateRangePickerModule } from '../../../../shared/modules';
+import { DateRangePickerModule, DirectivesModule } from '../../../../shared/modules';
+import { MatRadioModule } from "@angular/material/radio";
+import {
+    CustomDateRangePickerDirective,
+    DateRangePickerDirective
+} from "../../../../shared/directives/daterangepicker";
 
 @NgModule( {
     declarations: [InvoiceSearchMobileDialogComponent],
     imports: [
         FormsModule,
         ReactiveFormsModule,
-        TranslateModule,
+        TranslateModule.forRoot(),
         CommonModule,
         MatRadioModule,
-        DateRangePickerModule
+        DateRangePickerModule,
+        DirectivesModule,
+        DateRangePickerDirective,
+        CustomDateRangePickerDirective
     ],
-    exports: [InvoiceSearchMobileDialogComponent],
-    entryComponents: [InvoiceSearchMobileDialogComponent]
+    exports: [InvoiceSearchMobileDialogComponent]
 } )
 export class InvoiceSearchMobileDialogModule {
 }

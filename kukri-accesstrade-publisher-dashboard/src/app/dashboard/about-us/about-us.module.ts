@@ -6,7 +6,7 @@ import {TranslateModule} from "@ngx-translate/core";
 @NgModule( {
     imports: [
         BaseModule,
-        TranslateModule
+        TranslateModule.forRoot()
     ],
     declarations: [AboutUsComponent],
     exports: [AboutUsComponent]

@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { PublisherAccountService, Site, SiteService, ThirdQuestionComponent } from '../../../../app';
+import { Site, SiteService, ThirdQuestionComponent } from '../../../../app';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
 import { Store } from '@ngrx/store';
