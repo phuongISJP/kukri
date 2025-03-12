@@ -85,20 +85,22 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Publisher ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="publisherIds" class="form-control resize-v overflow-auto" placeholder="Publisher ID" [(ngModel)]="conditions.publisherIds" multilineNumberValidator #publisherIds="ngModel"></textarea>
-                            <div *ngIf="publisherIds.invalid && (publisherIds.dirty || publisherIds.touched)" class="alert alert-danger">
+                            <textarea name="publisherIds" class="form-control resize-v overflow-auto" placeholder="Publisher ID" [(ngModel)]="conditions.publisherIds" multilineNumberValidator [maxLinesValidator]="maxLines" #publisherIds="ngModel"></textarea>
+                            <div *ngIf="publisherIds.invalid && (publisherIds.dirty || publisherIds.touched)" class="error-test alert-danger">
                               <div *ngIf="publisherIds.errors.numericalInvalid">
                                 Not valid numbers.
                               </div>
+                              <p *ngIf="publisherIds?.errors.maxLinesExceed" class="text-danger">{{ MAX_IDS_MESSAGE | translate : {maxLines: maxLines} }}</p>
                             </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Site ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="siteIds" class="form-control resize-v overflow-auto" placeholder="Publisher Site ID" [(ngModel)]="conditions.siteIds" multilineNumberValidator #siteIds="ngModel"></textarea>
-                            <div *ngIf="siteIds.invalid && (siteIds.dirty || siteIds.touched)" class="alert alert-danger">
+                            <textarea name="siteIds" class="form-control resize-v overflow-auto" placeholder="Publisher Site ID" [(ngModel)]="conditions.siteIds" multilineNumberValidator [maxLinesValidator]="maxLines" #siteIds="ngModel"></textarea>
+                            <div *ngIf="siteIds.invalid && (siteIds.dirty || siteIds.touched)" class="error-test alert-danger">
                               <div *ngIf="siteIds.errors.numericalInvalid">
                                 Not valid numbers.
                               </div>
+                              <p *ngIf="siteIds?.errors.maxLinesExceed" class="text-danger">{{ MAX_IDS_MESSAGE | translate : {maxLines: maxLines} }}</p>
                             </div>
                         </div>
                     </div>
@@ -156,20 +158,22 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Merchant ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="merchantIds" class="form-control resize-v overflow-auto" placeholder="Merchant ID" [(ngModel)]="conditions.merchantIds" multilineNumberValidator #merchantIds="ngModel"></textarea>
-                            <div *ngIf="merchantIds.invalid && (merchantIds.dirty || merchantIds.touched)" class="alert alert-danger">
+                            <textarea name="merchantIds" class="form-control resize-v overflow-auto" placeholder="Merchant ID" [(ngModel)]="conditions.merchantIds" multilineNumberValidator [maxLinesValidator]="maxLines" #merchantIds="ngModel"></textarea>
+                            <div *ngIf="merchantIds.invalid && (merchantIds.dirty || merchantIds.touched)" class="error-test alert-danger">
                               <div *ngIf="merchantIds.errors.numericalInvalid">
                                 Not valid numbers.
                               </div>
+                              <p *ngIf="merchantIds?.errors.maxLinesExceed" class="text-danger">{{ MAX_IDS_MESSAGE | translate : {maxLines: maxLines} }}</p>
                             </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Campaign ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="campaignIds" class="form-control resize-v overflow-auto" placeholder="Campaign ID" [(ngModel)]="conditions.campaignIds" multilineNumberValidator #campaignIds="ngModel"></textarea>
-                            <div *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)" class="alert alert-danger">
+                            <textarea name="campaignIds" class="form-control resize-v overflow-auto" placeholder="Campaign ID" [(ngModel)]="conditions.campaignIds" multilineNumberValidator [maxLinesValidator]="maxLines" #campaignIds="ngModel"></textarea>
+                            <div *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)" class="error-test alert-danger">
                               <div *ngIf="campaignIds.errors.numericalInvalid">
                                 Not valid numbers.
                               </div>
+                              <p *ngIf="campaignIds?.errors.maxLinesExceed" class="text-danger">{{ MAX_IDS_MESSAGE | translate : {maxLines: maxLines} }}</p>
                             </div>
                         </div>
                     </div>

@@ -18,6 +18,8 @@ import {
     ItemNamesPipe,
     ItemValuesPipe,
     LocalizationService,
+    MAX_IDS_MESSAGE,
+    MAX_LINES,
     maxOneYearPeriod,
     MerchantAccountService,
     MomentService,
@@ -35,7 +37,8 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 })
 
 export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> implements OnInit {
-
+    protected readonly maxLines = MAX_LINES;
+    protected readonly MAX_IDS_MESSAGE = MAX_IDS_MESSAGE;
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,

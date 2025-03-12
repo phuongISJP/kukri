@@ -4,10 +4,11 @@ import {
     AtPaginationModule,
     BaseModule,
     DirectivesModule,
+    MaxLinesValidatorModule,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
     PipesModule,
-    SingleAutocompleteModule
+    SingleAutocompleteModule,
 } from '../../../shared';
 import { ConversionReportComponent } from './conversion-report.component';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -22,7 +23,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
         PipesModule,
         MultilineNumberValidatorModule,
         NgSelectModule,
-        AtPaginationModule
+        AtPaginationModule,
+        MaxLinesValidatorModule
     ],
     providers: [],
     declarations: [ ConversionReportComponent ]

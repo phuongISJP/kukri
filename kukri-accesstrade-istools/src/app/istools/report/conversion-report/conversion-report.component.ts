@@ -21,6 +21,8 @@ import {
     GoogleChartsService,
     ItemValuesPipe,
     LocalizationService,
+    MAX_IDS_MESSAGE,
+    MAX_LINES,
     MerchantAccountService,
     MomentService,
     PendingForMerchantPaymentConfiguration,
@@ -32,7 +34,6 @@ import {
     SiteService, summaryReportDecimalFormat
 } from '../../../shared';
 import { DateBasedReportComponent } from '../date-based-report.component';
-
 @Component( {
     selector: 'app-conversion-report',
     templateUrl: './conversion-report.component.html',
@@ -81,6 +82,8 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
 
     protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
+    protected readonly maxLines = MAX_LINES;
+    protected readonly MAX_IDS_MESSAGE = MAX_IDS_MESSAGE;
 
     ngOnInit(): void {
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();
