@@ -15,4 +15,8 @@ export class IndividualAccount {
     public idCardImageName: string;
     public socialNetworkAccountId: string;
     public updatedPasswordOn: string;
+    public npwpNumber: string;
+    public npwpStatus: string;
+    public npwpRejectionMessage: string;
+    public npwpImageUrl: string;
 }

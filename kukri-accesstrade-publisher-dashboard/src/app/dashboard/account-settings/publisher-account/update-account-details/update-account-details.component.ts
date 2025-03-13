@@ -96,7 +96,7 @@ export class UpdateAccountDetailsComponent implements OnInit, OnDestroy {
         this.subscription.forEach( subscription => subscription.unsubscribe() );
     }
 
-    onGenderChanged( selectedGenderType: ItemGroup ) {
+    onGenderChanged( selectedGenderType: ItemGroup | any ) {
         this.individualForm.form.markAsDirty();
         this.selectedGenderType = selectedGenderType;
     }

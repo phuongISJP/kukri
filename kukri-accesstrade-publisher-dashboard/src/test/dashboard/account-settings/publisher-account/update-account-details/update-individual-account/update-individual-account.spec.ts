@@ -46,6 +46,9 @@ class MockDateRangePickerService {
 }
 
 class MockStore {
+    select() {
+        return of(null);
+    }
     dispatch() {
     }
 }
@@ -129,7 +132,7 @@ describe( 'UpdateIndividualAccountComponent Test', () => {
                 store,
                 data,
                 dialogRef );
-            dialogRef = TestBed.get( MatDialogRef );
+            dialogRef = TestBed.inject( MatDialogRef );
             dialogRef.componentInstance = underTest;
         } ) );
 

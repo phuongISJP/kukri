@@ -15,6 +15,9 @@ import { AppState } from '../../../../../store/app.state';
 import * as moment from 'moment';
 import { loadAccountDetails } from '../../../../../store/actions/account.actions';
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import {
+    selectIsLegacyPublisherIdentificationDataEnabled
+} from "../../../../../store/selectors/country.selectors";
 
 @Component( {
     selector: 'app-update-individual-account',
@@ -45,6 +48,9 @@ export class UpdateIndividualAccountComponent extends UpdateAccountDetailsCompon
             this.selectedGenderType = this.genderTypes4Selector.find(
                 gender => gender.name.toLowerCase() === this.data.gender.toLowerCase() );
         }
+        this.store.select( selectIsLegacyPublisherIdentificationDataEnabled ).subscribe( response => {
+            this.isLegacyPublisherIdentificationDataEnabled = response;
+        } );
     }
 
     handleCancelUpdate() {

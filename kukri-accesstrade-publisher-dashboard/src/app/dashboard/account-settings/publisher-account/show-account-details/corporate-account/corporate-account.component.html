@@ -30,63 +30,71 @@
         </div>
     </div>
 </div>
-<div class="legacy-publisher-identification"
-     *ngIf="isLegacyPublisherIdentificationDataEnabled">
-    <div class="details-inner col-xs-6 pdl0 pdr0">
-        <div class="item-row mb16">
-            <span class="item-label">{{ "NPWP" | translate }}</span>
-            <span *ngIf="corporate.npwpStatus!==certificateApprovalStatus.approved"
-                  class="{{corporate.npwpStatus}}-label">{{ corporate.npwpStatus | titlecase | translate }}</span>
-            <div class="item-row certificate-image">
-                <img class="none-image" *ngIf="!corporate.npwpImageUrl"
-                     src="{{addPhotoIcon}}" alt="">
-                <ng-container *ngIf="corporate.npwpImageUrl">
-                    <img class="certificate-normal"
-                         *ngIf="!isPdfFile(corporate.npwpImageUrl)"
-                         src="{{corporate.npwpImageUrl}}" alt=""/>
-                    <img class="certificate-pdf"
-                         *ngIf="isPdfFile(corporate.npwpImageUrl)"
-                         src="{{pdfIcon}}" alt=""/>
-                </ng-container>
+
+<hr *ngIf="isLegacyPublisherIdentificationDataEnabled">
+<div class="certificate-info" *ngIf="isLegacyPublisherIdentificationDataEnabled">
+    <div class="heading-group">
+        <h4 class="header-text">{{ "Certification Info" | translate }}</h4>
+    </div>
+    <div class="legacy-publisher-identification"
+         *ngIf="isLegacyPublisherIdentificationDataEnabled">
+        <div class="details-inner col-xs-6">
+            <div class="item-row mb16">
+                <span class="item-label">{{ "NPWP" | translate }}</span>
+                <span *ngIf="corporate.npwpStatus!==certificateApprovalStatus.approved"
+                      class="{{corporate.npwpStatus}}-label">{{ corporate.npwpStatus | titlecase | translate }}</span>
+                <div class="item-row certificate-image">
+                    <img class="none-image" *ngIf="!corporate.npwpImageUrl"
+                         src="{{addPhotoIcon}}" alt="">
+                    <ng-container *ngIf="corporate.npwpImageUrl">
+                        <img class="certificate-normal"
+                             *ngIf="!isPdfFile(corporate.npwpImageUrl)"
+                             src="{{corporate.npwpImageUrl}}" alt=""/>
+                        <img class="certificate-pdf"
+                             *ngIf="isPdfFile(corporate.npwpImageUrl)"
+                             src="{{pdfIcon}}" alt=""/>
+                    </ng-container>
+                </div>
+            </div>
+            <div class="item-row">
+                <label class="item-label text-ellipsis">{{ "NPWP Number" | translate }}</label>
+                <p class="item-value text-ellipsis">{{ corporate.npwpNumber || NONE_VALUE }}</p>
             </div>
         </div>
-        <div class="item-row">
-            <label class="item-label text-ellipsis">{{ "NPWP Number" | translate }}</label>
-            <p class="item-value text-ellipsis">{{ corporate.npwpNumber || NONE_VALUE }}</p>
-        </div>
-    </div>
-    <div class="details-inner col-xs-6 pdl0 pdr0">
-        <div class="item-row mb16">
-            <span class="item-label">{{ "PKP" | translate }}</span>
-            <span *ngIf="corporate.pkpStatus!==certificateApprovalStatus.approved"
-                  class="{{corporate.pkpStatus}}-label">{{ corporate.pkpStatus | titlecase | translate }}</span>
-            <div class="item row certificate-image">
-                <img class="none-image" *ngIf="!corporate.pkpImageUrl"
-                     src="{{addPhotoIcon}}" alt="">
-                <ng-container *ngIf="corporate.pkpImageUrl">
-                    <img class="certificate-normal"
-                         *ngIf="!isPdfFile(corporate.pkpImageUrl)"
-                         src="{{corporate.pkpImageUrl}}" alt=""/>
-                    <img class="certificate-pdf"
-                         *ngIf="isPdfFile(corporate.pkpImageUrl)"
-                         src="{{pdfIcon}}" alt=""/>
-                </ng-container>
+        <div class="details-inner col-xs-6">
+            <div class="item-row mb16">
+                <span class="item-label">{{ "PKP" | translate }}</span>
+                <span *ngIf="corporate.pkpStatus!==certificateApprovalStatus.approved"
+                      class="{{corporate.pkpStatus}}-label">{{ corporate.pkpStatus | titlecase | translate }}</span>
+                <div class="item row certificate-image">
+                    <img class="none-image" *ngIf="!corporate.pkpImageUrl"
+                         src="{{addPhotoIcon}}" alt="">
+                    <ng-container *ngIf="corporate.pkpImageUrl">
+                        <img class="certificate-normal"
+                             *ngIf="!isPdfFile(corporate.pkpImageUrl)"
+                             src="{{corporate.pkpImageUrl}}" alt=""/>
+                        <img class="certificate-pdf"
+                             *ngIf="isPdfFile(corporate.pkpImageUrl)"
+                             src="{{pdfIcon}}" alt=""/>
+                    </ng-container>
+                </div>
+            </div>
+            <div class="item-row">
+                <label class="item-label text-ellipsis">{{ "PKP Number" | translate }}</label>
+                <p class="item-value text-ellipsis">{{ corporate.pkpNumber || NONE_VALUE }}</p>
             </div>
         </div>
-        <div class="item-row">
-            <label class="item-label text-ellipsis">{{ "PKP Number" | translate }}</label>
-            <p class="item-value text-ellipsis">{{ corporate.pkpNumber || NONE_VALUE }}</p>
-        </div>
+    </div>
+    <div class="item-row"
+         *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus === certificateApprovalStatus.rejected">
+        <p class="alert alert-warning">{{ corporate.pkpRejectionMessage | translate }}</p>
+    </div>
+    <div class="item-row"
+         *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus === certificateApprovalStatus.rejected">
+        <p class="alert alert-warning">{{ corporate.npwpRejectionMessage | translate }}</p>
     </div>
 </div>
-<div class="item-row"
-     *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus === certificateApprovalStatus.rejected">
-    <p class="alert alert-warning">{{ corporate.pkpRejectionMessage | translate }}</p>
-</div>
-<div class="item-row"
-     *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus === certificateApprovalStatus.rejected">
-    <p class="alert alert-warning">{{ corporate.npwpRejectionMessage | translate }}</p>
-</div>
+
 <hr>
 <div class="details-content">
     <div class="details-inner">

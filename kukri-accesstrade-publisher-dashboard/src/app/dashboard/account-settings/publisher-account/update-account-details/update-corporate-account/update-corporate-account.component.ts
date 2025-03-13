@@ -14,6 +14,9 @@ import { Store } from '@ngrx/store';
 import { AppState } from '../../../../../store/app.state';
 import { loadAccountDetails } from '../../../../../store/actions/account.actions';
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import {
+    selectIsLegacyPublisherIdentificationDataEnabled
+} from "../../../../../store/selectors/country.selectors";
 
 @Component( {
     selector: 'app-update-corporate-account',
@@ -35,6 +38,12 @@ export class UpdateCorporateAccountComponent extends UpdateAccountDetailsCompone
     ) {
         super( router, publisherAccountService, countryService, momentService,
             dateRangePickerService, localizationService, alertService, store );
+    }
+
+    ngOnInit() {
+        this.store.select( selectIsLegacyPublisherIdentificationDataEnabled ).subscribe( response => {
+            this.isLegacyPublisherIdentificationDataEnabled = response;
+        } );
     }
 
     handleCancelUpdate() {

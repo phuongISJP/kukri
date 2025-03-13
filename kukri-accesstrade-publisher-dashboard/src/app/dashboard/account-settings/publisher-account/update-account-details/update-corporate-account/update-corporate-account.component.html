@@ -63,81 +63,79 @@
                         </div>
                     </div>
                 </div>
-                <ng-container *ngIf="isLegacyPublisherIdentificationDataEnabled">
-                    <div class="item-row gap16 d-flex">
-                        <div class="col-xs-12 p0">
-                            <div class="photo-content mb16">
-                                <label class="item-label ">{{ "NPWP Photo" | translate }}</label>
-                                <div class="certificate-image">
-                                    <input (change)="uploadImage($event, npwpImage) ; data.npwpImageUrl = ''"
-                                           #npwpImageInput
-                                           [accept]="acceptedFileTypes"
-                                           placeholder="Upload file"
-                                           class="hidden" type="file">
-                                    <img *ngIf="!npwpImage.isPdf && !checkFilePdf(data.npwpImageUrl)"
-                                         (click)="handleNpwpImageChange($event)"
-                                         class="cursor-pointer"
-                                         src="{{npwpImage.imageEncodedData || data.npwpImageUrl}}"
-                                         alt="">
-                                    <img class="none-image cursor-pointer"
-                                         *ngIf="npwpImage.imageEncodedData && data.npwpImageUrl "
-                                         src="{{addPhotoIcon}}" alt="">
-                                    <img *ngIf="npwpImage.isPdf || checkFilePdf(data.npwpImageUrl)"
-                                         (click)="handleNpwpImageChange($event)"
-                                         class="certificate-pdf cursor-pointer"
-                                         src="{{pdfIcon}}"
-                                         alt="{{ 'NPWP Photo' | translate }}">
-                                </div>
-                            </div>
-                            <div class="number-content">
-                                <label class="item-label">{{ "NPWP Number" | translate }}</label>
-                                <input type="text" class="form-control"
-                                       name="npwpNumber"
-                                       [(ngModel)]="data.npwpNumber"
-                                       #npwpNumber="ngModel"
-                                       [required]="npwpImage.imageEncodedData">
-                                <p *ngIf="npwpNumber.errors?.required && npwpImage.imageEncodedData"
-                                   class="text-danger text-right xmedium">{{ "Required" | translate }}</p>
-                            </div>
-                        </div>
-                        <div class="col-xs-12 p0">
-                            <div class="photo-content mb16">
-                                <label class="item-label mb5">{{ "PKP Photo" | translate }}</label>
-                                <div class="certificate-image">
-                                    <input (change)="uploadImage($event, pkpImage); data.pkpImageUrl = ''"
-                                           #pkpImageInput
-                                           [accept]="acceptedFileTypes"
-                                           placeholder="Upload file"
-                                           class="hidden" type="file">
-                                    <img *ngIf="!pkpImage.isPdf && !checkFilePdf(data.pkpImageUrl)"
-                                         (click)="handlePkpImageChange($event)"
-                                         class="cursor-pointer"
-                                         src="{{pkpImage.imageEncodedData || data.pkpImageUrl}}"
-                                         alt="{{ 'PKP Photo' | translate }}">
-                                    <img class="none-image cursor-pointer"
-                                         *ngIf="pkpImage.imageEncodedData && data.pkpImageUrl "
-                                         src="{{addPhotoIcon}}" alt="">
-                                    <img *ngIf="pkpImage.isPdf || checkFilePdf(data.pkpImageUrl)"
-                                         (click)="handlePkpImageChange($event)"
-                                         class="certificate-pdf cursor-pointer"
-                                         src="{{pdfIcon}}" alt="">
-                                </div>
-                            </div>
-                            <div class="number-content">
-                                <label class="item-label">{{ "PKP Number" | translate }}</label>
-                                <input type="text" class="form-control"
-                                       name="pkpNumber"
-                                       [(ngModel)]="data.pkpNumber"
-                                       #pkpNumber="ngModel"
-                                       [required]="pkpImage.imageEncodedData">
-                                <p *ngIf="pkpNumber.errors?.required && pkpImage.imageEncodedData"
-                                   class="text-danger text-right xmedium">{{ "Required" | translate }}</p>
-                            </div>
-                        </div>
-                    </div>
-                </ng-container>
             </div>
         </div>
+        <ng-container *ngIf="isLegacyPublisherIdentificationDataEnabled">
+            <hr class="mt20 mb20">
+            <div class="contact-info-group">
+                <div class="header-text">{{ "Certification Info" | translate }}</div>
+                <div class="item-row gap16 d-flex">
+                    <div class="col-xs-12 p0">
+                        <div class="photo-content mb16">
+                            <label class="item-label ">{{ "NPWP Photo" | translate }}</label>
+                            <div class="certificate-image">
+                                <input (change)="uploadImage($event, npwpImage) ; data.npwpImageUrl = ''"
+                                       #npwpImageInput
+                                       [accept]="acceptedFileTypes"
+                                       placeholder="Upload file"
+                                       class="hidden" type="file">
+                                <img [class.none-image]="!npwpImage.imageEncodedData && !data.npwpImageUrl"
+                                     class="cursor-pointer" *ngIf="!npwpImage.isPdf && !checkFilePdf(data.npwpImageUrl)"
+                                     (click)="handleNpwpImageChange($event)"
+                                     [src]="npwpImage.imageEncodedData || data.npwpImageUrl || addPhotoIcon"
+                                     alt="">
+                                <img *ngIf="npwpImage.isPdf || checkFilePdf(data.npwpImageUrl)"
+                                     (click)="handleNpwpImageChange($event)"
+                                     class="certificate-pdf cursor-pointer"
+                                     [src]="pdfIcon"
+                                     alt="{{ 'NPWP Photo' | translate }}">
+                            </div>
+                        </div>
+                        <div class="number-content">
+                            <label class="item-label">{{ "NPWP Number" | translate }}</label>
+                            <input type="text" class="form-control"
+                                   name="npwpNumber"
+                                   [(ngModel)]="data.npwpNumber"
+                                   #npwpNumber="ngModel"
+                                   [required]="npwpImage.imageEncodedData">
+                            <p *ngIf="npwpNumber.errors?.required && npwpImage.imageEncodedData"
+                               class="text-danger text-right xmedium">{{ "Required" | translate }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 p0">
+                        <div class="photo-content mb16">
+                            <label class="item-label mb5">{{ "PKP Photo" | translate }}</label>
+                            <div class="certificate-image">
+                                <input (change)="uploadImage($event, pkpImage); data.pkpImageUrl = ''"
+                                       #pkpImageInput
+                                       [accept]="acceptedFileTypes"
+                                       placeholder="Upload file"
+                                       class="hidden" type="file">
+                                <img [class.none-image]="!pkpImage.imageEncodedData && !data.pkpImageUrl" *ngIf="!pkpImage.isPdf && !checkFilePdf(data.pkpImageUrl)"
+                                     (click)="handlePkpImageChange($event)"
+                                     class="cursor-pointer"
+                                     src="{{pkpImage.imageEncodedData || data.pkpImageUrl || addPhotoIcon}}"
+                                     alt="{{ 'PKP Photo' | translate }}">
+                                <img *ngIf="pkpImage.isPdf || checkFilePdf(data.pkpImageUrl)"
+                                     (click)="handlePkpImageChange($event)"
+                                     class="certificate-pdf cursor-pointer"
+                                     src="{{pdfIcon}}" alt="">
+                            </div>
+                        </div>
+                        <div class="number-content">
+                            <label class="item-label">{{ "PKP Number" | translate }}</label>
+                            <input type="text" class="form-control"
+                                   name="pkpNumber"
+                                   [(ngModel)]="data.pkpNumber"
+                                   #pkpNumber="ngModel"
+                                   [required]="pkpImage.imageEncodedData">
+                            <p *ngIf="pkpNumber.errors?.required && pkpImage.imageEncodedData"
+                               class="text-danger text-right xmedium">{{ "Required" | translate }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
         <hr class="mt20 mb20">
         <div class="contact-info-group">
             <div class="header-text">{{ "Contact Info" | translate }}</div>
