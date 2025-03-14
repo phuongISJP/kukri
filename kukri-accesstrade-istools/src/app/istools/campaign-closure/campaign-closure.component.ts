@@ -17,6 +17,8 @@ import {
     defaultPopupActionsButtonName,
     Item,
     LocalizationService,
+    MAX_IDS_MESSAGE,
+    MAX_LINES,
     MomentService,
     PendingForMerchantPaymentConfiguration,
     Permissions,
@@ -128,7 +130,8 @@ export class CampaignClosureComponent implements OnInit {
     isTimeOut = false;
 
     protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
-
+    protected readonly maxLines = MAX_LINES;
+    protected readonly MAX_IDS_MESSAGE = MAX_IDS_MESSAGE;
     ngOnInit(): void {
         this.hasViewCampaignClosurePermission();
         this.initCountryCode();

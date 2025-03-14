@@ -87,3 +87,6 @@ export const accountTypesForOnboardingEmailReport = [
     { 'name': 'Publisher', 'value': 'Publisher' },
     { 'name': 'Influencer', 'value': 'Influencer' }
 ];
+
+export const MAX_IDS_MESSAGE = 'The maximum allowed values in this field is {}';
+export const MAX_LINES = 1000;

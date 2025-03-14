@@ -833,3 +833,10 @@ input.disabled-input[disabled] {
         max-height: 100vh !important;
     }
 }
+
+.error-test {
+  padding: 10px;
+    margin-bottom: 21px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+}

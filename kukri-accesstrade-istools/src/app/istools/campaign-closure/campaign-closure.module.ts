@@ -10,6 +10,7 @@ import {
     CampaignService,
     CountryService,
     DirectivesModule,
+    MaxLinesValidatorModule,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
     PipesModule,
@@ -33,7 +34,8 @@ import { TooltipDirective } from '../../shared/directives/at-tooltip.directive';
         NgxSkeletonLoaderModule,
         NgSelectModule,
         AtPaginationModule,
-        DirectivesModule
+        DirectivesModule,
+        MaxLinesValidatorModule
     ],
     providers: [CountryService, CampaignService, CampaignClosureService],
     declarations: [CampaignClosureComponent, TooltipDirective],

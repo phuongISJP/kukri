@@ -11,6 +11,8 @@ import {
     GoogleChartsService,
     ItemValuesPipe,
     LocalizationService,
+    MAX_IDS_MESSAGE,
+    MAX_LINES,
     MerchantAccountService,
     MomentService,
     PermissionService,
@@ -39,6 +41,8 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 
 export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem, SiteReportConditions> implements OnInit {
 
+    protected readonly maxLines = MAX_LINES;
+    protected readonly MAX_IDS_MESSAGE = MAX_IDS_MESSAGE;
     constructor( protected dateRangePickerService: DateRangePickerService,
                  protected momentService: MomentService,
                  protected localizationService: LocalizationService,
