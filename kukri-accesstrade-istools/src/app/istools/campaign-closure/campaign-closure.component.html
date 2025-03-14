@@ -64,9 +64,10 @@
             <label class="col-md-1 control-label">{{"Campaign ID" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
               <textarea name="campaignIds" class="form-control resize-v overflow-auto" placeholder="Campaign ID"
-                [(ngModel)]="selectedCampaignIds" multilineNumberValidator #campaignIds="ngModel"></textarea>
-              <div *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)" class="alert alert-danger">
+                [(ngModel)]="selectedCampaignIds" multilineNumberValidator [maxLinesValidator]="maxLines" #campaignIds="ngModel"></textarea>
+              <div *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)" class="error-test alert-danger">
                 <div *ngIf="campaignIds.errors.numericalInvalid"> Not valid numbers.</div>
+                <p *ngIf="campaignIds?.errors.maxLinesExceed" class="text-danger">{{ MAX_IDS_MESSAGE | translate : {maxLines: maxLines} }}</p>
               </div>
             </div>
             <label class="col-md-1 control-label">{{"Campaign Name" | translate}}</label>
@@ -89,7 +90,7 @@
             <div class="col-md-8 col-sm-11">
               <button class="btn btn-success" type="button" (click)="showDownloadConfirmationPopup()" [disabled]="campaignIds.invalid">
                 {{"Download" | translate}}</button>
-              <button class="btn btn-success btn-search" type="button" (click)="search()">{{"Search" | translate}}</button>
+              <button class="btn btn-success btn-search" type="button" (click)="search()"  [disabled]="campaignIds.invalid">{{"Search" | translate}}</button>
             </div>
           </div>
         </div>

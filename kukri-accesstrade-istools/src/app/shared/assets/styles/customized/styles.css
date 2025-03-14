@@ -793,3 +793,10 @@ input.disabled-input[disabled] {
         font-weight: 500;
     }
 }
+
+.error-test {
+  padding: 10px;
+    margin-bottom: 21px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+}
