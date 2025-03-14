@@ -1,7 +1,7 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ApiService, CurrencyService } from '../../../../app/shared/services';
 import { Currency } from '../../../../app/shared';
-import { of, Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {

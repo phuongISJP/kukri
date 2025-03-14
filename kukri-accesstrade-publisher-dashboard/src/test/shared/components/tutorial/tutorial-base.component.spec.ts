@@ -1,10 +1,13 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { isTutorialActivated, tutorialStepName } from "../../../../app/shared/constants/";
+import { inject, TestBed } from '@angular/core/testing';
+import {
+    isTutorialActivated,
+    LocalStorageService,
+    tutorialStepName
+} from "../../../../app";
 import { Assert } from "../../../assert";
 import {
-    TutorialBaseComponent,
-    LocalStorageService
-} from "../../../../app";
+    TutorialBaseComponent
+} from "../../../../app/shared/components/tutorial/tutorial-base.component";
 
 class MockLocalStorageService {
     setItem( key: string, value: any ): void { };

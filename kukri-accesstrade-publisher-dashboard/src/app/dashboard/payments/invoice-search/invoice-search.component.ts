@@ -1,7 +1,7 @@
 import {
     Component,
     ElementRef,
-    EventEmitter, HostListener,
+    EventEmitter,
     Input,
     OnDestroy,
     OnInit,
@@ -19,8 +19,8 @@ import {
 } from '../../../shared';
 import { MatDialog } from '@angular/material/dialog';
 import { DropdownPosition } from '@ng-select/ng-select';
-import { FormControl, FormGroup } from '@angular/forms';
-import { Subscription } from 'rxjs/Subscription';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { Subscription } from 'rxjs';
 import {
     InvoiceSearchMobileDialogComponent
 } from './invoice-search-mobile-dialog/invoice-search-mobile-dialog.component';
@@ -38,7 +38,7 @@ export class InvoiceSearchComponent implements OnInit, OnDestroy {
     @Input() fromDate?: string;
     @Input() toDate?: string;
     invoiceNumber: string | number;
-    invoiceSearchForm: FormGroup;
+    invoiceSearchForm: UntypedFormGroup;
     isDisabledSearchButton = true;
     isMobile = false;
     isMobileSubscription: Subscription;
@@ -81,10 +81,10 @@ export class InvoiceSearchComponent implements OnInit, OnDestroy {
     }
 
     initForm() {
-        this.invoiceSearchForm = new FormGroup( {
-            invoiceNumber: new FormControl( ''),
-            fromDate: new FormControl( '' ),
-            toDate: new FormControl( '' ),
+        this.invoiceSearchForm = new UntypedFormGroup( {
+            invoiceNumber: new UntypedFormControl( ''),
+            fromDate: new UntypedFormControl( '' ),
+            toDate: new UntypedFormControl( '' ),
         } );
     }
 
@@ -118,7 +118,7 @@ export class InvoiceSearchComponent implements OnInit, OnDestroy {
         this.isDisabledSearchButton = false;
     }
 
-    showDatePicker(dropdown: any) {
+    showDatePicker(dropdown?: any) {
         if ( this.isMobile ) {
             this.openMobileDatePicker();
         } else {

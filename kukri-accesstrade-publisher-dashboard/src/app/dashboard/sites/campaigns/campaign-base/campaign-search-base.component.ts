@@ -1,7 +1,6 @@
 import {
     CampaignTabService,
     LocalStorageService,
-    PublisherAccountService,
     SelectedCampaign
 } from '../../../../shared';
 import {
@@ -13,21 +12,12 @@ export class CampaignSearchBaseComponent extends TutorialContainingPageBaseCompo
     noImagePath = 'assets/images/no-image.png';
 
     constructor( protected campaignTabService: CampaignTabService,
-                 protected localStorageService: LocalStorageService,
-                 protected publisherAccountService: PublisherAccountService ) {
+                 protected localStorageService: LocalStorageService ) {
         super( localStorageService );
     }
 
     showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false, isCjAffiliateCampaign: boolean = false ): void {
         const selectedCampaign = new SelectedCampaign( id, name, tab, isAffiliated, isCjAffiliateCampaign );
         this.campaignTabService.selectCampaign( selectedCampaign );
-    }
-
-    setCurrency(): void {
-        this.publisherAccountService.getCurrency().subscribe(
-            ( currency: string ) => {
-                this.currencyCode = currency;
-            }
-        );
     }
 }

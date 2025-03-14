@@ -16,6 +16,7 @@ import {
     FindCampaignListRequest,
     Item,
     LocalStorageService,
+    PublisherAccountService,
     QuickLink,
     RecommendedCampaigns,
     SiteService,
@@ -73,10 +74,16 @@ export class MockCreativeService {
 
 export class MockStore {
     select( selector: any ) {
-        return Observable.of( [] );
+        return of( [] );
     }
 
     dispatch( action: any ) {
+    }
+}
+
+class MockPublisherAccountService {
+    getCurrency(): Observable<any> {
+        return of (null)
     }
 }
 
@@ -90,6 +97,7 @@ describe( 'BaseCampaignsListingComponent', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
     const mockStore = new MockStore();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     const currentSiteId = 2;
 
@@ -106,6 +114,7 @@ describe( 'BaseCampaignsListingComponent', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: Store, useValue: mockStore },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
@@ -118,18 +127,18 @@ describe( 'BaseCampaignsListingComponent', () => {
             CreativeService,
             LocalStorageService,
             ViewportScroller,
-            Store],
+            Store, PublisherAccountService],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
           router: Router, creativeService: CreativeService, localStorageService: LocalStorageService,
-          viewportScroller: ViewportScroller, store: Store<AppState> ) => {
+          viewportScroller: ViewportScroller, store: Store<AppState>, publisherAccountService: PublisherAccountService ) => {
             underTest = new BaseCampaignsListingComponent(
                 campaignService,
                 siteService,
                 activatedRoute,
                 router,
-                creativeService, localStorageService, viewportScroller, store );
+                creativeService, localStorageService, viewportScroller, store, publisherAccountService );
         }
     ) );
 
@@ -143,6 +152,7 @@ describe( 'BaseCampaignsListingComponent', () => {
         spyOn( underTest, 'handleCampaignsSelectors' ).and.stub();
         spyOn( underTest, 'handleAfterApplyCampaignSuccess' ).and.stub();
         spyOn( underTest, 'handleResponseStatus' ).and.stub();
+        spyOn( underTest, 'getPublisherCurrency').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -157,6 +167,7 @@ describe( 'BaseCampaignsListingComponent', () => {
         expect( underTest.handleCampaignsSelectors ).toHaveBeenCalled();
         expect( underTest.handleAfterApplyCampaignSuccess ).toHaveBeenCalled();
         expect( underTest.handleResponseStatus ).toHaveBeenCalled();
+        expect( underTest.getPublisherCurrency).toHaveBeenCalled();
     } );
 
 
@@ -224,19 +235,40 @@ describe( 'BaseCampaignsListingComponent', () => {
 
     it( 'Method setLatestCampaigns SHOULD set isLatest correctly for each campaign WHEN called', () => {
         // given
-        const campaign1: Campaign = new Campaign( 1, 'Campaign 1' );
-        const campaign2: Campaign = new Campaign( 2, 'Campaign 2' );
-        const campaign3: Campaign = new Campaign( 3, 'Campaign 3' );
+        let campaign1: Campaign = new Campaign( 1, 'Campaign 1');
+        let campaign2: Campaign = new Campaign( 2, 'Campaign 2' );
+        let campaign3: Campaign = new Campaign( 3, 'Campaign 3' );
         const campaigns: Campaign[] = [campaign1, campaign2, campaign3];
+        campaigns[0].isLatest = true;
+        campaigns[1].isLatest = false;
+        campaigns[2].isLatest = true;
         underTest.latestCampaigns = [campaign1, campaign3];
+        underTest.latestCampaigns.some(campaign => campaign.isLatest);
 
         // when
         underTest.setLatestCampaigns( campaigns );
 
         // then
-        expect( campaign1.isLatest ).toBeTruthy();
-        expect( campaign2.isLatest ).toBeFalsy();
-        expect( campaign3.isLatest ).toBeTruthy();
+        expect( campaigns[0].isLatest ).toBeTruthy();
+        expect( campaigns[1].isLatest ).toBeFalsy()
+        expect( campaigns[2].isLatest ).toBeTruthy()
+    } );
+
+    it( 'Method setLatestCampaigns SHOULD not set isLatest campaign WHEN not have any latest campaigns ', () => {
+        // given
+        let campaign1: Campaign = new Campaign( 1, 'Campaign 1' );
+        let campaign2: Campaign = new Campaign( 2, 'Campaign 2' );
+        let campaign3: Campaign = new Campaign( 3, 'Campaign 3' );
+        const campaigns: Campaign[] = [campaign1, campaign2, campaign3];
+        underTest.latestCampaigns = [];
+
+        // when
+        underTest.setLatestCampaigns( campaigns );
+
+        // then
+        expect( campaigns[0].isLatest ).toBeFalsy();
+        expect( campaigns[1].isLatest ).toBeFalsy();
+        expect( campaigns[2].isLatest ).toBeFalsy();
     } );
 
     it( 'Method handleCampaignsTotalCount SHOULD set totalCampaignCount and isCampaignNotExist correctly WHEN campaignCount is greater than zero', () => {
@@ -987,7 +1019,7 @@ describe( 'BaseCampaignsListingComponent', () => {
 
     it( 'Method getAffiliationLinks SHOULD not set data WHEN api call is not successful', () => {
         // given
-        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( throwError( '' ) );
+        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( throwError( () =>  '' ) );
         spyOn( underTest, 'getTextLinks' ).and.stub();
         underTest.quickLink = new QuickLink();
         spyOn( mockStore, 'dispatch' ).and.stub();
@@ -1028,7 +1060,7 @@ describe( 'BaseCampaignsListingComponent', () => {
 
     it( 'Method getTextLinks SHOULD not set data WHEN api call is not successful', () => {
         // given
-        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( throwError( '' ) );
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( throwError( () =>  '' ) );
 
         // when
         underTest.getTextLinks( campaignId );

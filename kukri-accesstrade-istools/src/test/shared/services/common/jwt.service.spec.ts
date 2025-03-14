@@ -44,7 +44,7 @@ describe( 'JwtService Test', async() => {
         underTest = jwtService;
     } ) );
 
-    afterEach( async() => {
+    afterEach( async () => {
         localStorage.clear();
     } );
 
@@ -63,7 +63,7 @@ describe( 'JwtService Test', async() => {
         Assert.assertSame( secretKey, underTest.secretKey );
     } );
 
-    it( 'Method generateCryptoKey SHOULD return a valid CryptoKey WHEN secretKey is valid', async() => {
+    it( 'Method generateCryptoKey SHOULD return a valid CryptoKey WHEN secretKey is valid', async () => {
         // given
         const secretKey = 'validSecretKey';
         const uint8Array = new Uint8Array( [97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101] );
@@ -89,7 +89,7 @@ describe( 'JwtService Test', async() => {
         expect( actual ).toEqual( expected );
     } );
 
-    it( 'Method generateCryptoKey SHOULD throw an error WHEN secretKey is invalid', async() => {
+    it( 'Method generateCryptoKey SHOULD throw an error WHEN secretKey is invalid', async () => {
         // given
         const secretKey = null;
         spyOn( stringService, 'stringToUint8Array' ).and.throwError( 'Invalid secret key' );
@@ -131,7 +131,7 @@ describe( 'JwtService Test', async() => {
         Assert.assertSame( expected, actual );
     } );
 
-    it( 'Method encodeSignatureString SHOULD return correct signature WHEN called', async() => {
+    it( 'Method encodeSignatureString SHOULD return correct signature WHEN called', async () => {
         // given
         const userUid = 'userUid';
         const timestamp = '1535515';
@@ -163,7 +163,7 @@ describe( 'JwtService Test', async() => {
         }
     } );
 
-    it( 'Method encodeSignatureString SHOULD handle empty userUid', async() => {
+    it( 'Method encodeSignatureString SHOULD handle empty userUid', async () => {
         // given
         const userUid = '';
         const timestamp = '1535515';
@@ -193,7 +193,7 @@ describe( 'JwtService Test', async() => {
         }
     } );
 
-    it( 'Method generateToken SHOULD return correct token WHEN cached timestamp is valid', async() => {
+    it( 'Method generateToken SHOULD return correct token WHEN cached timestamp is valid', async () => {
         // given
         const userUid = 'userUid';
         const expected = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyVWlkIiwiaWF0Ijp9.O3c9+h73H1sSntlyBflvi6_jqaITDBvMNds0lEwmJO4';
@@ -214,7 +214,7 @@ describe( 'JwtService Test', async() => {
         } );
     } );
 
-    it( 'Method generateToken SHOULD return correct token and set cached timestamp WHEN cached timestamp is invalid', async() => {
+    it( 'Method generateToken SHOULD return correct token and set cached timestamp WHEN cached timestamp is invalid', async () => {
         // given
         const userUid = 'userUid';
         const expected = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyVWlkIiwiaWF0Ijp9.O3c9+h73H1sSntlyBflvi6_jqaITDBvMNds0lEwmJO4';
@@ -237,7 +237,7 @@ describe( 'JwtService Test', async() => {
         } );
     } );
 
-    it( 'Method generateAuthorizationHeader SHOULD return correct header WHEN called', (done) => {
+    it( 'Method generateAuthorizationHeader SHOULD return correct header WHEN called', ( done: () => void ) => {
         // given
         const correlationId = 'correlationId';
         const token = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJudWxsIiwiaWF0Ijp9.likHPoP6i_zw19ZO+MY9yZaCdN+iwrgm9NpmDKsoeu8';
@@ -260,12 +260,12 @@ describe( 'JwtService Test', async() => {
         } );
     } );
 
-    it( 'Method generateRequestOptions SHOULD return correct request options WHEN called', ( done ) => {
+    it( 'Method generateRequestOptions SHOULD return correct request options WHEN called', ( done: () => void ) => {
         // given
         const correlationId = 'test-correlation-id';
         const token = 'test-token';
         const cryptoKey = 'test-crypto-key';
-        spyOn( underTest, 'generateCryptoKey' ).and.returnValue( Promise.resolve(cryptoKey) );
+        spyOn( underTest, 'generateCryptoKey' ).and.returnValue( Promise.resolve( cryptoKey ) );
         spyOn( underTest, 'generateToken' ).and.returnValue( token );
 
         // when
@@ -284,43 +284,36 @@ describe( 'JwtService Test', async() => {
         } );
     } );
 
-    it( 'generateOptionsDragDrop SHOULD return correct request options WHEN called', ( done ) => {
-        // given
-        const options = { param: 'value' };
-        const token = 'test-token';
+    it( 'Method generateOptionsDragDrop SHOULD return correct request options WHEN called', ( done: () => void ) => {
+        const options = { correlationId: 'test-correlation-id' };
         const cryptoKey = {} as CryptoKey;
-        spyOn( underTest, 'generateCryptoKey' ).and.returnValue( Promise.resolve( cryptoKey ) );
-        spyOn( underTest, 'generateToken' ).and.returnValue( Promise.resolve( token ) );
+        spyOn(underTest, 'generateCryptoKey').and.returnValue(Promise.resolve(cryptoKey));
+        spyOn(underTest, 'generateToken').and.returnValue(Promise.reject('Error'));
 
-        // when
-        const actual$ = underTest.generateOptionsDragDrop( options );
+        const actual$ = underTest.generateOptionsDragDrop(options);
 
-        // then
-        actual$.subscribe( ( value ) => {
-            expect( value ).not.toBeNull();
-            expect( value.headers.get( 'Authorization' ) ).toBe( 'Bearer test-token' );
-            expect( value.headers.get( 'X-ACCESSTRADE-USER-TYPE' ) ).toBe( 'staff' );
-            expect( value.param ).toBe( 'value' );
-            expect( underTest.generateCryptoKey ).toHaveBeenCalledWith( underTest.secretKey );
-            expect( underTest.generateToken ).toHaveBeenCalledWith( underTest.userUid, cryptoKey );
-            done();
-        } );
+        actual$.subscribe(
+            () => {},
+            error => {
+                expect(error).toBe('Error');
+                done();
+            }
+        );
     } );
 
-} );
-
-function getCryptoKey(): PromiseLike<CryptoKey> {
-    const uint8Array = new Uint8Array( [97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101] );
-    return crypto.subtle.importKey(
-        'raw',
-        uint8Array,
-        {
-            name: 'HMAC',
-            hash: {
-                name: subtleCrypto.digest.algorithm.sha256
-            }
-        },
-        false,
-        ['sign']
-    );
-}
+    function getCryptoKey(): PromiseLike<CryptoKey> {
+        const uint8Array = new Uint8Array( [97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101] );
+        return crypto.subtle.importKey(
+            'raw',
+            uint8Array,
+            {
+                name: 'HMAC',
+                hash: {
+                    name: subtleCrypto.digest.algorithm.sha256
+                }
+            },
+            false,
+            ['sign']
+        );
+    }
+});

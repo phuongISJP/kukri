@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { forkJoin } from 'rxjs/observable/forkJoin';
-import { MatDialog } from '@angular/material';
+import { forkJoin } from 'rxjs';
 import {
     AuthService,
     CountryService,
@@ -38,7 +37,8 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
 import * as moment from 'moment';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
+import { MatDialog } from "@angular/material/dialog";
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';

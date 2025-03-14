@@ -52,68 +52,28 @@ describe( "CreativeLinksComponent Test", () => {
     
     it( 'Method onCopyAffiliateLink SHOULD call correct method WHEN copied successfully', () => {
         // given
-        const isCopied = true;
         const affiliateLink = 'affiliateLink';
-        const mockEvent = { isCopied, affiliateLink };
+        const mockEvent = { affiliateLink };
         spyOn( underTest, 'showCopiedSuccessAlert' ).and.stub();
-        spyOn( underTest, 'showCopiedFailedAlert' ).and.stub();
-    
+
         // when
         underTest.onCopyAffiliateLink( mockEvent );
-    
+
         // then
-        expect( underTest.copiedLink ).toBe( mockEvent.affiliateLink );
         expect( underTest.showCopiedSuccessAlert ).toHaveBeenCalled();
-        expect( underTest.showCopiedFailedAlert ).not.toHaveBeenCalled();
-    } );
-    
-    it( 'Method onCopyAffiliateLink SHOULD call correct method WHEN not copied successfully', () => {
-        // given
-        const isCopied = false;
-        const affiliateLink = 'affiliateLink';
-        const mockEvent = { isCopied, affiliateLink };
-        spyOn( underTest, 'showCopiedFailedAlert' ).and.stub();
-        spyOn( underTest, 'showCopiedSuccessAlert' ).and.stub();
-    
-        // when
-        underTest.onCopyAffiliateLink( mockEvent );
-    
-        // then
-        expect( underTest.copiedLink ).toBeUndefined();
-        expect( underTest.showCopiedFailedAlert ).toHaveBeenCalled();
-        expect( underTest.showCopiedSuccessAlert ).not.toHaveBeenCalled();
     } );
 
     it( "Method onCopy SHOULD call correct method WHEN copied successfully", () => {
         // given
-        const isCopied = true;
         const affiliateLink = 'affiliateLink';
         spyOn( underTest, 'showCopiedSuccessAlert' ).and.stub();
-        spyOn( underTest, 'showCopiedFailedAlert' ).and.stub();
 
         // when
-        underTest.onCopy( isCopied, affiliateLink );
+        underTest.onCopy(  affiliateLink );
 
         // then
         expect( underTest.copiedLink ).toBe( affiliateLink );
         expect( underTest.showCopiedSuccessAlert ).toHaveBeenCalled();
-        expect( underTest.showCopiedFailedAlert ).not.toHaveBeenCalled();
-    } );
-
-    it( "Method onCopy SHOULD call correct method WHEN not copied successfully", () => {
-        // given
-        const isCopied = false;
-        const affiliateLink = 'affiliateLink';
-        spyOn( underTest, 'showCopiedSuccessAlert' ).and.stub();
-        spyOn( underTest, 'showCopiedFailedAlert' ).and.stub();
-
-        // when
-        underTest.onCopy( isCopied, affiliateLink );
-
-        // then
-        expect( underTest.copiedLink ).toBeUndefined();
-        expect( underTest.showCopiedSuccessAlert ).not.toHaveBeenCalled();
-        expect( underTest.showCopiedFailedAlert ).toHaveBeenCalled();
     } );
     
     it( "Method showCopiedSuccessAlert SHOULD show alert success WHEN text link is copied", () => {

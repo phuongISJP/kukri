@@ -1,4 +1,4 @@
-import {inject, TestBed} from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import {
     AuthService,
     EMPTY,
@@ -10,10 +10,10 @@ import {
     SiteService,
     siteStatus
 } from '../../app';
-import {Router} from '@angular/router';
-import {Observable} from 'rxjs/Observable';
-import {SignInComponent} from "../../app/sign-in/sign-in.component";
-import {Response, ResponseOptions,} from '@angular/http'
+import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { SignInComponent } from "../../app/sign-in/sign-in.component";
+import { of, throwError } from "rxjs";
 
 export class MockRouter {
     navigate(): void { }
@@ -115,7 +115,7 @@ describe( 'SignInComponent Test', () => {
         const correlationId = 'correlationId';
         const countryCode = null;
         const isGlobal = false;
-        spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.of( "" ) );
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( of( "" ) );
         spyOn( mockJwtService, 'loadAuthInfo').and.stub();
         spyOn( underTest, 'setCurrentSite').and.stub();
         spyOn( underTest, 'saveSingleSignOn').and.stub();
@@ -139,9 +139,8 @@ describe( 'SignInComponent Test', () => {
         underTest.account.name = "Publisher1";
         underTest.account.password = "1134";
         underTest.isRemembered = true;
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 401;
-        spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.throw( responseMock ) );
+        const responseMock = { status: 401 };
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( throwError( () =>  responseMock ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn').and.stub();
@@ -164,9 +163,8 @@ describe( 'SignInComponent Test', () => {
         underTest.account.name = "Publisher1";
         underTest.account.password = "1134";
         underTest.isRemembered = true;
-        const responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 402;
-        spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.throw( responseMock ) );
+        const responseMock = { status: 402 };
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( throwError( () =>  responseMock ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn').and.stub();
@@ -194,7 +192,7 @@ describe( 'SignInComponent Test', () => {
         site2.status = siteStatus.approved;
 
         const sites: Site[] = [site1, site2];
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( of( sites ) );
         spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
         spyOn( underTest, 'redirect' ).and.stub();
 
@@ -216,7 +214,7 @@ describe( 'SignInComponent Test', () => {
         site2.status = siteStatus.reviewing;
 
         const sites: Site[] = [site1, site2];
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( of( sites ) );
         spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
         spyOn( underTest, 'redirect' ).and.stub();
 

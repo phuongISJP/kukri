@@ -17,12 +17,12 @@
                 </a>
               </span></td>
             <td class="col-sm-4 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, 'details', isAffiliated)">{{campaign.name}}</a></td>
-            <td class="col-sm-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></td>
+            <td class="col-sm-2 hidden-xs" [innerHtml]=" campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate):('Max reward' | translate)"></td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
 </div>
-<loader [isLoaderVisible]="isLoading"></loader>
+<app-loader [isLoaderVisible]="isLoading"></app-loader>
 <template #campaignTabs></template>

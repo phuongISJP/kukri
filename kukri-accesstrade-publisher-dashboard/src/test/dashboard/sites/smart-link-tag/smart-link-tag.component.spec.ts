@@ -8,7 +8,8 @@ import {
 import {
     SmartLinkTagComponent
 } from '../../../../app/dashboard/sites/smart-link-tag/smart-link-tag.component';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
+import { Clipboard } from "@angular/cdk/clipboard";
 
 class MockSiteService {
     getSmartLinkTagKey(): Observable<boolean> {
@@ -29,11 +30,16 @@ class MockPagesService {
     pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
 }
 
+class MockClipboard {
+    copy() {}
+}
+
 describe( 'Smart Link Tag Component Test: ', () => {
     let underTest: SmartLinkTagComponent;
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockSiteService: MockSiteService = new MockSiteService();
     const mockPagesService = new MockPagesService();
+    const mockClipboard = new MockClipboard()
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -43,16 +49,18 @@ describe( 'Smart Link Tag Component Test: ', () => {
                     provide: PublisherAccountService,
                     useValue: mockPublisherAccountService
                 },
-                { provide: PagesService, useValue: mockPagesService }
+                { provide: PagesService, useValue: mockPagesService },
+                { provide: Clipboard, useValue: mockClipboard}
             ]
         } );
     } );
-    beforeEach( inject( [SiteService, PublisherAccountService, PagesService],
+    beforeEach( inject( [SiteService, PublisherAccountService, PagesService, Clipboard],
         (
             siteService: SiteService,
             publisherAccountService: PublisherAccountService,
-            pagesService: PagesService ) => {
-            underTest = new SmartLinkTagComponent( siteService, publisherAccountService, pagesService );
+            pagesService: PagesService,
+            clipboard: Clipboard) => {
+            underTest = new SmartLinkTagComponent( siteService, publisherAccountService, pagesService, clipboard );
             mockPagesService.pageTitle.next( 'Smart Link Tag' );
         } ) );
 
@@ -90,7 +98,7 @@ describe( 'Smart Link Tag Component Test: ', () => {
         spyOn( mockPublisherAccountService, "getIsSmartLinkTagIsEnabled" ).and.returnValue( of( true ) );
 
         let expectedSmartLinkTagKey: SmartLinkTagKeyDetailsModel = new SmartLinkTagKeyDetailsModel();
-        spyOn( mockSiteService, "getSmartLinkTagKey" ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockSiteService, "getSmartLinkTagKey" ).and.returnValue( throwError( () =>  new Error( 'error' ) ) );
 
         spyOn( underTest, "createScript" ).and.stub();
 
@@ -132,7 +140,7 @@ describe( 'Smart Link Tag Component Test: ', () => {
     it( 'Method ngOnInit SHOULD not call getSmartLinkTagKey and createScript WHEN getIsSmartLinkTagIsEnabled throw error', () => {
         // given
         spyOn( mockSiteService, "getCurrentSiteId" ).and.stub();
-        spyOn( mockPublisherAccountService, "getIsSmartLinkTagIsEnabled" ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockPublisherAccountService, "getIsSmartLinkTagIsEnabled" ).and.returnValue( throwError( () =>  new Error( 'error' ) ) );
 
         spyOn( mockSiteService, "getSmartLinkTagKey" ).and.stub();
         spyOn( underTest, "createScript" ).and.stub();

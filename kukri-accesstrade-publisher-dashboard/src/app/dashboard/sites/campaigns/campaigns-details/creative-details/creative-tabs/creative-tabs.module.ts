@@ -18,12 +18,7 @@ import {DirectivesModule} from "../../../../../../shared/modules/directives.modu
         DirectivesModule
     ],
     declarations: [CreativeTabsComponent],
-    exports: [CreativeTabsComponent, MatTabsModule],
-    entryComponents: [
-        AffiliateLinksTabComponent,
-        CreativeTabsComponent,
-        CustomLinksTabComponent
-    ]
+    exports: [CreativeTabsComponent, MatTabsModule]
 })
 
 export class CreativeTabsModule { }

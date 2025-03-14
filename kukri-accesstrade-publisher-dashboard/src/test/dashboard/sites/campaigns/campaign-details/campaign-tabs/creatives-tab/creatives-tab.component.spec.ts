@@ -1,6 +1,8 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
-import { CreativesTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/creatives-tab';
+import { Observable, of, throwError } from 'rxjs';
+import {
+    CreativesTabComponent
+} from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/creatives-tab';
 import { Banner, BannerGroup, Campaign } from 'src/app/shared/models';
 import { CreativeService, SiteService } from 'src/app/shared/services';
 
@@ -46,7 +48,7 @@ describe( 'CreativesTabComponent Test', () => {
         // given
         underTest.campaign = new Campaign( campaignId, '' );
         const error: Error = new Error();
-        spyOn( mockCreativeService, 'listBanners' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockCreativeService, 'listBanners' ).and.returnValue( throwError( () =>  error ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
 
         // when

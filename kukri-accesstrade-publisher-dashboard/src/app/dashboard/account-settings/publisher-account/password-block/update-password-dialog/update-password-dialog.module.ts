@@ -1,11 +1,9 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CustomFormsModule } from 'ng2-validation';
-import { BaseModule } from '../../../../../shared/modules';
-
+import { BaseModule, DirectivesModule } from '../../../../../shared/modules';
 import { UpdatePasswordDialogComponent } from './update-password-dialog.component';
-import { MatDialogModule } from '@angular/material';
-import { DirectivesModule } from '../../../../../shared/modules/directives.module';
+import { MatDialogModule } from "@angular/material/dialog";
 
 @NgModule( {
     imports: [
@@ -16,8 +14,7 @@ import { DirectivesModule } from '../../../../../shared/modules/directives.modul
         DirectivesModule
     ],
     declarations: [UpdatePasswordDialogComponent],
-    exports: [UpdatePasswordDialogComponent],
-    entryComponents: [UpdatePasswordDialogComponent]
+    exports: [UpdatePasswordDialogComponent]
 })
 
 export class UpdatePasswordDialogModule { }

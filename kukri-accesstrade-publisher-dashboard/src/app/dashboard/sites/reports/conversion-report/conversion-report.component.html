@@ -91,13 +91,13 @@
           (confirmPopup)="confirmDownloadInformationPopup()"
           [isVisible]="isShowDownloadInformationPopup"></at-popup>
 <at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration"
-                             (confirmPopup)="resendActivationLinkEmail($event)"
+                             (confirmPopup)="resendActivationLinkEmail()"
                              [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>
-<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
-       messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
-<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isIncorrectEmail"
-       messages="{{'No account was found for this email address.' | translate}}"></alert>
-<alert [alertClassName]="'alert-success alert-center-top'"
+<app-alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
+       messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></app-alert>
+<app-alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isIncorrectEmail"
+       messages="{{'No account was found for this email address.' | translate}}"></app-alert>
+<app-alert [alertClassName]="'alert-success alert-center-top'"
        [alertSwitch]="isResendActivationLinkSuccess"
-       messages="{{'We have sent the activation link to your email address.' | translate}}"></alert>
-<loader [isLoaderVisible]="isLoading"></loader>
+       messages="{{'We have sent the activation link to your email address.' | translate}}"></app-alert>
+<app-loader [isLoaderVisible]="isLoading"></app-loader>

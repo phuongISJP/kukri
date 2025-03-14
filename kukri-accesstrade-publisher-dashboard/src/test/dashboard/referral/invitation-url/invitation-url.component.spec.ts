@@ -1,20 +1,23 @@
-import { ComponentFactoryResolver } from '@angular/core';
-import { inject, TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { BehaviorSubject, Observable, of, throwError } from "rxjs";
 import {
     Campaign,
     CampaignService,
     CampaignTabService,
     InvitationUrlComponent,
     PagesService,
+    PublisherAccountService,
     ReferralService,
     SiteService
-} from '../../../../app';
-import { BehaviorSubject, Observable } from 'rxjs';
+} from "../../../../app";
+import { inject, TestBed } from "@angular/core/testing";
+import { Router } from "@angular/router";
+import { AppState } from "../../../../app/store/app.state";
+import { Store } from "@ngrx/store";
+
 
 class MockReferralService {
     findReferralCampaignId() {};
-};
+}
 
 class MockCampaignService {
     getCampaignDetails() {};
@@ -22,8 +25,8 @@ class MockCampaignService {
 }
 
 class MockCampaignTabService {
-    selectedCampaign: Observable<any> = Observable.of("");;
-    closedTabs: Observable<any> = Observable.of("");
+    selectedCampaign: Observable<any> = of("");
+    closedTabs: Observable<any> = of("");
 }
 
 class MockSiteService {
@@ -32,12 +35,20 @@ class MockSiteService {
     };
 }
 
-class MockComponentFactoryResolver {}
+class MockPublisherAccountService {
+    getCurrency(): Observable<any> {
+        return of (null)
+    }
+}
 
 class MockRouter {}
 
 class MockPagesService {
     pageTitle: BehaviorSubject<any> = new BehaviorSubject<any>( null );
+}
+
+class MockStore {
+    select( key: string ) { return null; }
 }
 
 describe( 'InvitationUrlComponent Test', () => {
@@ -46,9 +57,9 @@ describe( 'InvitationUrlComponent Test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockCampaignTabService = new MockCampaignTabService();
     const mockSiteService = new MockSiteService();
-    const mockComponentFactoryResolver = new MockComponentFactoryResolver();
     const mockRouter = new MockRouter();
     const mockPagesService = new MockPagesService();
+    const mockStore = new MockStore();
 
     const currentSiteId = 10;
     const referralCampaignId = 100;
@@ -64,9 +75,9 @@ describe( 'InvitationUrlComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: ComponentFactoryResolver, useValue: mockComponentFactoryResolver },
                 { provide: Router, useValue: mockRouter },
-                { provide: PagesService, useValue: mockPagesService}
+                { provide: PagesService, useValue: mockPagesService},
+                { provide: Store, useValue: mockStore }
             ]
         } );
     } );
@@ -77,14 +88,16 @@ describe( 'InvitationUrlComponent Test', () => {
             CampaignTabService,
             SiteService,
             Router,
-            PagesService],
+            PagesService,
+            Store],
         (
             referralService: ReferralService,
             campaignService: CampaignService,
             campaignTabService: CampaignTabService,
             siteService: SiteService,
             router: Router,
-            pagesService: PagesService
+            pagesService: PagesService,
+            store: Store<AppState>
         ) => {
             underTest = new InvitationUrlComponent(
                 referralService,
@@ -92,18 +105,20 @@ describe( 'InvitationUrlComponent Test', () => {
                 campaignTabService,
                 siteService,
                 router,
-                pagesService );
+                pagesService,
+                store );
             mockPagesService.pageTitle.next( 'Invitation URL' );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct values and call correct methods WHEN finding referral campaign id and finding referral campaign is success', () => {
         // given
         campaign.campaignStatus = 'RUNNING';
-        spyOn(underTest, 'initSubScription').and.stub();
+        spyOn(underTest, 'initSubscription').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(Observable.of(referralCampaignId));
-        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(of(referralCampaignId));
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(of(campaign));
         spyOn(underTest, 'showCampaign').and.stub();
+        spyOn(underTest, 'setCurrency').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -112,18 +127,19 @@ describe( 'InvitationUrlComponent Test', () => {
         expect(underTest.campaign).toEqual(campaign);
         expect(underTest.isError).toBeFalsy();
         expect(underTest.isLoading).toBeFalsy();
-
-        expect(underTest.initSubScription).toHaveBeenCalled();
+        expect(underTest.initSubscription).toHaveBeenCalled();
         expect(underTest.showCampaign).toHaveBeenCalledWith(campaignId, campaignName);
+        expect(underTest.setCurrency).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD set correct values and call correct methods WHEN finding referral campaign is error', () => {
         // given
-        spyOn(underTest, 'initSubScription').and.stub();
+        spyOn(underTest, 'initSubscription').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(Observable.throw(error));
+        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(throwError(()=>error));
         spyOn(mockCampaignService, 'getCampaignDetails').and.stub();
         spyOn(underTest, 'showCampaign').and.stub();
+        spyOn(underTest, 'setCurrency').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -131,19 +147,20 @@ describe( 'InvitationUrlComponent Test', () => {
         // then
         expect(underTest.isError).toBeTruthy();
         expect(underTest.isLoading).toBeFalsy();
-
-        expect(underTest.initSubScription).toHaveBeenCalled();
+        expect(underTest.initSubscription).toHaveBeenCalled();
         expect(mockCampaignService.getCampaignDetails).not.toHaveBeenCalled();
         expect(underTest.showCampaign).not.toHaveBeenCalled();
+        expect(underTest.setCurrency).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD set correct values and call correct methods WHEN finding campaign is error', () => {
         // given
-        spyOn(underTest, 'initSubScription').and.stub();
+        spyOn(underTest, 'initSubscription').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(Observable.of(referralCampaignId));
-        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.throw(error));
+        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(of(referralCampaignId));
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(throwError(()=>error));
         spyOn(underTest, 'showCampaign').and.stub();
+        spyOn(underTest, 'setCurrency').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -151,19 +168,20 @@ describe( 'InvitationUrlComponent Test', () => {
         // then
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isError).toBeTruthy();
-
-        expect(underTest.initSubScription).toHaveBeenCalled();
+        expect(underTest.initSubscription).toHaveBeenCalled();
         expect(underTest.showCampaign).not.toHaveBeenCalled();
+        expect(underTest.setCurrency).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD set correct values and call correct methods WHEN campaign is not running status', () => {
         // given
         campaign.campaignStatus = 'PAUSED';
-        spyOn(underTest, 'initSubScription').and.stub();
+        spyOn(underTest, 'initSubscription').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
-        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(Observable.of(referralCampaignId));
-        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(Observable.of(campaign));
+        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(of(referralCampaignId));
+        spyOn(mockCampaignService, 'getCampaignDetails').and.returnValue(of(campaign));
         spyOn(underTest, 'showCampaign').and.stub();
+        spyOn(underTest, 'setCurrency').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -171,7 +189,20 @@ describe( 'InvitationUrlComponent Test', () => {
         // then
         expect(underTest.isError).toBeFalsy();
         expect(underTest.isLoading).toBeFalsy();
-        expect(underTest.initSubScription).toHaveBeenCalled();
+        expect(underTest.initSubscription).toHaveBeenCalled();
         expect(underTest.showCampaign).not.toHaveBeenCalled();
+        expect(underTest.setCurrency).toHaveBeenCalled();
+    });
+
+    it( 'Method setCurrency SHOULD call API and set currency code WHEN called', () => {
+        // given
+        const currencyCode: string = 'SGD';
+        spyOn( mockStore, 'select' ).and.returnValue( of( currencyCode ) );
+
+        // when
+        underTest.setCurrency();
+
+        // then
+        expect( currencyCode ).toBe( underTest.currencyCode );
     });
 } );

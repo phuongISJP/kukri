@@ -15,7 +15,7 @@ import { CreativeService, FileService } from '../../../../../shared/services';
 export class CreativeDetailsComponent implements OnInit {
   @Input() showCreative: ShowCreative;
   @Output() hideCreativeDetails = new EventEmitter();
-  @ViewChild('imageSlider', { static: false }) slider: NgImageSliderComponent;
+  @ViewChild('imageSlider') slider: NgImageSliderComponent;
 
   isLoading = false;
   isFailed = false;

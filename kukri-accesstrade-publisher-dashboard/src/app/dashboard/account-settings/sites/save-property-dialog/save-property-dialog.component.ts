@@ -1,5 +1,5 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
+import { from, Observable } from 'rxjs';
 import {
     CategoryService,
     CountryService,
@@ -24,10 +24,10 @@ import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dial
 import { Store } from '@ngrx/store';
 import { PropertiesState } from '../../../../store/states/properties.state';
 import { selectPropertiesLoading, selectPropertyUpsert, selectUpsertError, } from '../../../../store/selectors/properties.selectors';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { resetUpsertPropertyId, upsertProperty } from '../../../../store/actions/properties.actions';
 import { removeError, setControlError } from '../../../../shared/assets/scripts/customized/custom-validate';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 
 @Component( {
     templateUrl: 'save-property-dialog.component.html',
@@ -62,7 +62,7 @@ export class SavePropertyDialogComponent implements OnInit, OnDestroy {
     isCheckingUrl = false;
     FAILED_UPDATE_MESSAGE = 'Failed to update a site.';
     FAILED_CREATE_MESSAGE = 'Failed to create a site.';
-    propertyForm: FormGroup;
+    propertyForm: UntypedFormGroup;
     subscriptions: Subscription[] = [];
 
     protected readonly PropertyTabPaths = PropertyTabPaths;
@@ -122,7 +122,7 @@ export class SavePropertyDialogComponent implements OnInit, OnDestroy {
         } );
         this.subscriptions.push( this.store.select( selectPropertyUpsert ).subscribe( ( upsertPropertyId ) => {
             if ( upsertPropertyId ) {
-                this.site.id = upsertPropertyId;
+                this.site = { ...this.site, id: upsertPropertyId }
                 this.dialogRef.close( this.site );
                 this.store.dispatch( resetUpsertPropertyId() );
             }
@@ -144,31 +144,33 @@ export class SavePropertyDialogComponent implements OnInit, OnDestroy {
     }
 
     initForm( ) {
-        this.propertyForm = new FormGroup( {
-            url: new FormControl( '', [Validators.required, Validators.pattern( regexUrl )] ),
-            name: new FormControl( '', [Validators.required, Validators.maxLength( 255 )] ),
-            description: new FormControl( ''),
-            type: new FormControl( 0, [Validators.required] ),
-            traffic: new FormControl( 0, [Validators.required] ),
-            leadGeneration: new FormControl( 0, [Validators.required] ),
-            categories: new FormControl( [], [Validators.required] )
+        this.propertyForm = new UntypedFormGroup( {
+            url: new UntypedFormControl( '', [Validators.required, Validators.pattern( regexUrl )] ),
+            name: new UntypedFormControl( '', [Validators.required, Validators.maxLength( 255 )] ),
+            description: new UntypedFormControl( ''),
+            type: new UntypedFormControl( 0, [Validators.required] ),
+            traffic: new UntypedFormControl( 0, [Validators.required] ),
+            leadGeneration: new UntypedFormControl( 0, [Validators.required] ),
+            categories: new UntypedFormControl( [], [Validators.required] )
         } );
     }
 
     getSiteDetails() {
-        this.siteService.getSite(this.data.id).subscribe(
-            (site: Site) => {
-                this.site = site;
-                this.selectedType = siteTypes.find(type => type.name === site.type) || siteTypes[0];
-                this.selectedTraffic = traffics.find(traffic => traffic.name === site.traffic) || traffics[0];
-                this.selectedLeadGeneration = leadGenerations.find(lead => lead.name === site.leadGeneration) || leadGenerations[0];
-                this.selectedCategories = site.categories.map(category => new ItemGroup(category.name, category.value));
-                this.isLoading = false;
-                this.setFormValues();
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
+        this.siteService.getSite( this.data.id ).subscribe(
+            {
+                next: ( site: Site ) => {
+                    this.site = site;
+                    this.selectedType = siteTypes.find( type => type.name === site.type ) || siteTypes[0];
+                    this.selectedTraffic = traffics.find( traffic => traffic.name === site.traffic ) || traffics[0];
+                    this.selectedLeadGeneration = leadGenerations.find( lead => lead.name === site.leadGeneration ) || leadGenerations[0];
+                    this.selectedCategories = site.categories.map( category => new ItemGroup( category.name, category.value ) );
+                    this.isLoading = false;
+                    this.setFormValues();
+                },
+                error: error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
             }
         );
     }
@@ -186,7 +188,7 @@ export class SavePropertyDialogComponent implements OnInit, OnDestroy {
     }
 
     fetch( url: string ): Observable<any> {
-        return Observable.from( fetch( url, { mode: 'no-cors' } ) );
+        return from( fetch( url, { mode: 'no-cors' } ) );
     }
 
     save() {
@@ -231,32 +233,32 @@ export class SavePropertyDialogComponent implements OnInit, OnDestroy {
         this.store.dispatch(upsertProperty({ property: this.site }));
     }
 
-    onTypeChanged(selectedType: ItemGroup) {
-        this.selectedType = selectedType;
+    onTypeChanged(selectedType: Item) {
+        this.selectedType = selectedType as ItemGroup;
         this.siteType.setValue(selectedType);
         const errorAction = selectedType.value === 0 ? setControlError : removeError;
         errorAction(this.siteType, REQUIRED_KEY);
         this.siteType.markAsDirty();
     }
 
-    onCategoryChanged(selectedCategories: ItemGroup[]) {
-        this.selectedCategories = selectedCategories;
+    onCategoryChanged(selectedCategories: Item[]) {
+        this.selectedCategories = selectedCategories as ItemGroup[];
         const errorAction = this.selectedCategories.length ? removeError : setControlError;
         errorAction(this.siteCategories, REQUIRED_KEY);
         this.siteCategories.setValue(selectedCategories);
         this.siteCategories.markAsDirty();
     }
 
-    onTrafficChanged(selectedTraffic: ItemGroup) {
-        this.selectedTraffic = selectedTraffic;
+    onTrafficChanged(selectedTraffic: Item) {
+        this.selectedTraffic = selectedTraffic as ItemGroup;
         this.siteTraffic.setValue(selectedTraffic);
         const errorAction = selectedTraffic.value === 0 ? setControlError : removeError;
         errorAction(this.siteTraffic, REQUIRED_KEY);
         this.siteTraffic.markAsDirty();
     }
 
-    onLeadGenerationChanged( selectedLeadGeneration: ItemGroup ) {
-        this.selectedLeadGeneration = selectedLeadGeneration;
+    onLeadGenerationChanged( selectedLeadGeneration: Item ) {
+        this.selectedLeadGeneration = selectedLeadGeneration as ItemGroup;
         this.siteLeadGeneration.setValue( selectedLeadGeneration );
         const errorAction = selectedLeadGeneration.value === 0 ? setControlError : removeError;
         errorAction( this.siteLeadGeneration, REQUIRED_KEY );

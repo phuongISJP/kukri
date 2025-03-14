@@ -36,22 +36,14 @@ export class CreativeLinksComponent implements  OnChanges {
             this.customCreative = changes.customCreative.currentValue;
         }
     }
-    onCopy( isCopied: boolean, affiliateLink: string ) {
-        if ( isCopied ) {
-            this.copiedLink = affiliateLink;
-            this.showCopiedSuccessAlert();
-        } else {
-            this.showCopiedFailedAlert();
-        }
+    onCopy( affiliateLink: string ) {
+        this.copiedLink = affiliateLink;
+        this.showCopiedSuccessAlert();
     }
 
-    onCopyAffiliateLink( $event ) {
-        if ( $event.isCopied ) {
-            this.copiedLink = $event.affiliateLink;
-            this.showCopiedSuccessAlert();
-        } else {
-            this.showCopiedFailedAlert();
-        }
+    onCopyAffiliateLink( $event: any ) {
+        this.copiedLink = $event.affiliateLink;
+        this.showCopiedSuccessAlert();
     }
 
     showCopiedSuccessAlert() {
@@ -67,6 +59,9 @@ export class CreativeLinksComponent implements  OnChanges {
                 break;
             case this.customCreative.finalUrl:
                 this.alertsService.showSuccess( this.localizationService.localize( 'Final URL is copied.' ) );
+                break;
+            case this.customCreative.landingUrl:
+                this.alertsService.showSuccess( this.localizationService.localize( 'Landing URL is copied.' ) );
                 break;
             default:
                 this.alertsService.showSuccess( this.localizationService.localize( 'Affiliate link is copied.' ) );

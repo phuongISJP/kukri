@@ -1,7 +1,7 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { BankAccountService, IndividualAccount, LocalStorageService, otpVerificationStep } from '../../../../../app';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     OtpVerificationComponent
 } from '../../../../../app/dashboard/account-settings/bank-account/otp-verification/otp-verification.component';
@@ -21,7 +21,7 @@ class MockOtpGuard {
 
 class MockBankAccountService {
     requestOtp() {
-        return Observable.of();
+        return of();
     }
 
     setBankAccount(bankAccount: any) {
@@ -29,11 +29,11 @@ class MockBankAccountService {
     }
 
     verifyOtp(otp: string) {
-        return Observable.of();
+        return of();
     }
 
     getBankAccount() {
-        return Observable.of();
+        return of();
     }
 }
 
@@ -48,7 +48,7 @@ class MockLocalStorageService {
 
 class MockStore {
     select() {
-        return Observable.of(null);
+        return of(null);
     }
 }
 
@@ -107,7 +107,7 @@ describe('OtpVerificationComponent Test', () => {
         underTest.otpValue = ['1', '2', '3', '4', '5', '6'];
         const response = {otpToken: 'OTPToken'};
         mockOtpGuard.enteredOtpValue = '123456';
-        spyOn(mockBankAccountService, 'verifyOtp').and.returnValue(Observable.of(response));
+        spyOn(mockBankAccountService, 'verifyOtp').and.returnValue(of(response));
         spyOn(underTest, 'updateStateOnSuccess').and.stub();
         spyOn(underTest, 'setOtpToken').withArgs(response.otpToken).and.stub();
         spyOn(underTest, 'getBankAccount').and.stub();
@@ -134,7 +134,7 @@ describe('OtpVerificationComponent Test', () => {
                 errorMessage: 'errorMessage'
             }
         };
-        spyOn(mockBankAccountService, 'verifyOtp').and.returnValue(Observable.throw(mockError));
+        spyOn(mockBankAccountService, 'verifyOtp').and.returnValue(throwError(mockError));
         spyOn(underTest, 'updateStateOnError').and.stub();
 
         // when
@@ -211,7 +211,7 @@ describe('OtpVerificationComponent Test', () => {
         };
         underTest.isVerifyingOtp = true;
         const url = '/dashboard/account-settings/bank-account/show';
-        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(of(bankAccount));
         spyOn(underTest, 'updateStateOnSuccess').and.stub();
         spyOn(mockBankAccountService, 'setBankAccount').withArgs(bankAccount).and.stub();
 
@@ -231,7 +231,7 @@ describe('OtpVerificationComponent Test', () => {
         underTest.isResentOTP = false;
         underTest.currentStep = otpVerificationStep[0];
         const response = true;
-        spyOn(mockBankAccountService, 'requestOtp').and.returnValue(Observable.of(response));
+        spyOn(mockBankAccountService, 'requestOtp').and.returnValue(of(response));
 
         // when
         underTest.handleSendOtp();
@@ -247,7 +247,7 @@ describe('OtpVerificationComponent Test', () => {
         underTest.isResentOTP = false;
         underTest.currentStep = otpVerificationStep[0];
         const response = false;
-        spyOn(mockBankAccountService, 'requestOtp').and.returnValue(Observable.throw('error'));
+        spyOn(mockBankAccountService, 'requestOtp').and.returnValue(throwError('error'));
 
         // when
         underTest.handleSendOtp();
@@ -260,7 +260,7 @@ describe('OtpVerificationComponent Test', () => {
     it('Method handleResendOtp SHOULD call method correctly WHEN called', () => {
         // given
         underTest.isResentOTP = false;
-        spyOn(mockBankAccountService, 'requestOtp').and.returnValue(Observable.of(true));
+        spyOn(mockBankAccountService, 'requestOtp').and.returnValue(of(true));
 
         // when
         underTest.handleResendOtp();

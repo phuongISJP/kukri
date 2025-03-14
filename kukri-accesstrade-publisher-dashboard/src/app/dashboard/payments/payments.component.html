@@ -198,16 +198,16 @@
         </div>
     </div>
 </div>
-<alert [alertClassName]="'download-alert'" class="" [alertSwitch]="isFailed"
-       messages="{{'Failed to download invoice' | translate }}"></alert>
+<app-alert [alertClassName]="'download-alert'" class="" [alertSwitch]="isFailed"
+       messages="{{'Failed to download invoice' | translate }}"></app-alert>
 <at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration"
-                             (confirmPopup)="resendActivationLinkEmail($event)"
+                             (confirmPopup)="resendActivationLinkEmail()"
                              [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>
-<loader [isLoaderVisible]="isLoading"></loader>
-<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
-       messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
-<alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isIncorrectEmail"
-       messages="{{'No account was found for this email address.' | translate}}"></alert>
-<alert [alertClassName]="'alert-success alert-center-top'"
+<app-loader [isLoaderVisible]="isLoading"></app-loader>
+<app-alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
+       messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></app-alert>
+<app-alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isIncorrectEmail"
+       messages="{{'No account was found for this email address.' | translate}}"></app-alert>
+<app-alert [alertClassName]="'alert-success alert-center-top'"
        [alertSwitch]="isResendActivationLinkSuccess"
-       messages="{{'We have sent the activation link to your email address.' | translate}}"></alert>
+       messages="{{'We have sent the activation link to your email address.' | translate}}"></app-alert>

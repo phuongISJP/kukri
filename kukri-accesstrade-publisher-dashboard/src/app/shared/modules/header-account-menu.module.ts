@@ -11,7 +11,7 @@ import { TranslateModule } from '@ngx-translate/core';
         CommonModule,
         NgbDropdownModule,
         RouterModule,
-        TranslateModule
+        TranslateModule.forRoot(),
     ],
     exports: [HeaderAccountMenuComponent]
 })

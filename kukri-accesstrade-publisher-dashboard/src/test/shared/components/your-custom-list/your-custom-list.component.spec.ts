@@ -1,26 +1,21 @@
-import { inject, TestBed } from '@angular/core/testing';
+import { BehaviorSubject, Observable, of } from "rxjs";
 import {
-    CampaignService,
     CountryService,
     CreativeService,
-    CustomCreative,
-    CustomCreativeData,
-    CustomCreativeLinksSearchCondition,
+    CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition,
     DateRangePickerService,
     GoogleChartsService,
-    LocalizationService,
-    LocalStorageService,
-    MomentService,
+    LocalizationService, LocalStorageService, MomentService,
     SiteService,
     SubIdGroup,
     YourCustomListComponent
-} from '../../../../app';
-import { TranslateService } from '@ngx-translate/core';
-import { DatePipe } from '@angular/common';
-import { BehaviorSubject, Observable, of } from 'rxjs';
-import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
-import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
+} from "../../../../app";
+import { inject, TestBed } from "@angular/core/testing";
+import { TranslateService } from "@ngx-translate/core";
+import { DatePipe } from "@angular/common";
+import { Router } from "@angular/router";
+import { MatDialog } from "@angular/material/dialog";
+import { Angular5Csv } from "angular5-csv/dist/Angular5-csv";
 
 class MockCreativeService {
     currentPageCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
@@ -89,7 +84,7 @@ class MockLocalStorageService {
 
 class MockCountryService {
     getZoneId(): Observable<string> {
-        return Observable.of( '' );
+        return of( '' );
     }
 };
 
@@ -103,6 +98,9 @@ class MockRouter {
 
 class MockDialog {
     open(): void { };
+}
+
+class MockDateRangePickerService {
 }
 
 describe( 'YourCustomListComponent Test', () => {
@@ -119,6 +117,7 @@ describe( 'YourCustomListComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockRouter = new MockRouter();
     const mockDialog: MockDialog = new MockDialog();
+    const mockDateRangePickerService = new MockDateRangePickerService()
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -130,8 +129,7 @@ describe( 'YourCustomListComponent Test', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: DatePipe, useValue: mockDatePipe },
-                { provide: CampaignService },
-                { provide: DateRangePickerService },
+                { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: Router, useValue: mockRouter },

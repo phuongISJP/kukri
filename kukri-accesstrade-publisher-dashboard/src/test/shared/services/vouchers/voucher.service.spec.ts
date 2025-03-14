@@ -1,9 +1,12 @@
 import { Assert } from 'src/test/assert';
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import {
-    ApiService, PromoCategory, VoucherConditions, VoucherService
+    ApiService,
+    PromoCategory,
+    VoucherConditions,
+    VoucherService
 } from '../../../../app';
-import { of, Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 export class MockApiService {
     postDataAndExtractResult( path: string, data: any ): Observable<any> {

@@ -58,7 +58,7 @@
         <label class="custom-creative-label">{{"Original Creative" | translate}}<i class="text-danger"> * </i></label>
       </div>
       <div class="col-md-12 pd0 creative-selector">
-        <single-selector name="originalCreatives" [hasChildren]="false"
+        <single-selector name="originalCreatives" [hasChildren]="false" [isModernStyle]="true"
           [selectedItem]="selectedOriginalCreative" [itemGroups]="originalCreatives"
           (onItemChanged)="onOriginalCreativeChanged($event)"></single-selector>
         <p *ngIf="!selectedOriginalCreative"></p>
@@ -127,8 +127,8 @@
         <mat-tab class="mat-tab-sub-id">
           <ng-template mat-tab-label>{{optTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isOptSubIdTabValid"></i>
           </ng-template>
-          <alert [alertClassName]="'alert-success'" [alertSwitch]="true" *ngIf="this.opts.length >= siteOptSubIdLimit"
-                 messages="{{MAX_SUB_IDS_MESSAGE | translate : {limit: siteOptSubIdLimit} }}"></alert>
+          <app-alert [alertClassName]="'alert-success'" [alertSwitch]="true" *ngIf="this.opts.length >= siteOptSubIdLimit"
+                 messages="{{MAX_SUB_IDS_MESSAGE | translate : {limit: siteOptSubIdLimit} }}"></app-alert>
           <div class="d-flex col-md-12 mat-tab-content mb20" *ngIf="opts.length<siteOptSubIdLimit">
             <label class="col-md-2 col-xs-2 custom-creative-sub-label opacity-50">opt_{{opts.length + 1}}</label>
             <div class="col-md-9 col-xs-9 input-group">
@@ -159,8 +159,8 @@
         <mat-tab class="mat-tab-sub-id">
           <ng-template mat-tab-label>{{customTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isCustomSubIdTabValid"></i>
           </ng-template>
-          <alert [alertClassName]="'alert-success'" [alertSwitch]="true" *ngIf="this.subIds.length >= siteSubIdLimit"
-                 messages="{{MAX_SUB_IDS_MESSAGE | translate : { limit: siteSubIdLimit } }}"></alert>
+          <app-alert [alertClassName]="'alert-success'" [alertSwitch]="true" *ngIf="this.subIds.length >= siteSubIdLimit"
+                 messages="{{MAX_SUB_IDS_MESSAGE | translate : { limit: siteSubIdLimit } }}"></app-alert>
           <div *ngIf="subIds.length<siteSubIdLimit" class="col-md-12 mat-tab-content mb20">
             <div class="col-md-6 col-xs-6">
               <input type="text" placeholder="name" class="form-control" #customSubIdName>

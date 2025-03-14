@@ -16,10 +16,10 @@ import { Store } from '@ngrx/store';
 import { NgForm } from '@angular/forms';
 import {
     UpdateIndividualAccountComponent
-} from '../../../../../../app/dashboard/account-settings/publisher-account/update-account-details/update-individual-account/update-individual-account.component';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
+} from '../../../../../../app/dashboard/account-settings';
 import { AppState } from '../../../../../../app/store/app.state';
 import { loadAccountDetails } from '../../../../../../app/store/actions/account.actions';
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 class MockRouter {
     navigate() {
@@ -46,6 +46,9 @@ class MockDateRangePickerService {
 }
 
 class MockStore {
+    select() {
+        return of(null);
+    }
     dispatch() {
     }
 }
@@ -129,7 +132,7 @@ describe( 'UpdateIndividualAccountComponent Test', () => {
                 store,
                 data,
                 dialogRef );
-            dialogRef = TestBed.get( MatDialogRef );
+            dialogRef = TestBed.inject( MatDialogRef );
             dialogRef.componentInstance = underTest;
         } ) );
 
@@ -201,7 +204,7 @@ describe( 'UpdateIndividualAccountComponent Test', () => {
         underTest.selectedGenderType = { name: 'Male' } as ItemGroup;
         underTest.idCardImage = { imageEncodedData: 'base64:image', fileDetail: new File( [''], 'idCardImage' ), isPdf: false };
         createAccountFormData( mockData );
-        spyOn( mockPublisherAccountService, 'updateIndividual' ).and.returnValue( throwError( 'error' ) );
+        spyOn( mockPublisherAccountService, 'updateIndividual' ).and.returnValue( throwError( () =>  'error' ) );
 
         // when
         underTest.individualSubmit();

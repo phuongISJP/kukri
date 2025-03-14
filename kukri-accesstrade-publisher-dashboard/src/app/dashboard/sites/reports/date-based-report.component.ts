@@ -1,17 +1,17 @@
 import { BaseReportComponent } from './base-report.component';
 import {
-    CreativeService,
-    SiteService,
     CampaignService,
-    DateRangePickerService,
-    MomentService,
-    ReportService,
-    LocalizationService,
-    FileService,
     CountryService,
-    PublisherAccountService, PagesService
-} from '../../../shared/services';
-import { GoogleChartsService } from "../../../shared/services/common/google-charts.service";
+    CreativeService,
+    DateRangePickerService,
+    FileService,
+    GoogleChartsService,
+    LocalizationService,
+    MomentService,
+    PublisherAccountService,
+    ReportService,
+    SiteService,
+} from '../../../shared';
 
 export class DateBasedReportComponent extends BaseReportComponent {
     dateRangePicker: any;
@@ -19,9 +19,9 @@ export class DateBasedReportComponent extends BaseReportComponent {
     isInDateRangeComparison: boolean;
 
     constructor(
-        creativeService: CreativeService,
-        siteService: SiteService,
-        campaignService: CampaignService,
+        protected creativeService: CreativeService,
+        protected siteService: SiteService,
+        protected campaignService: CampaignService,
         protected dateRangePickerService: DateRangePickerService,
         protected momentService: MomentService,
         protected googleChartsService: GoogleChartsService,

@@ -1,5 +1,4 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { MatDialog } from '@angular/material';
 
 import { Observable, of } from 'rxjs';
 
@@ -10,7 +9,8 @@ import {
     ConversionReportDetails,
     CountryService,
     LocalizationService,
-    localStorageName, PublisherAccountService,
+    localStorageName,
+    PublisherAccountService,
     ReportService,
     SiteService
 } from 'src/app';
@@ -20,6 +20,7 @@ import {
 import { accepted, cancel } from 'src/app/shared';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../../../app/store/app.state';
+import { MatDialog } from "@angular/material/dialog";
 
 class MockReportService {
 
@@ -38,7 +39,7 @@ class MockReportService {
 
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
-        return Observable.of('');
+        return of('');
     }
 }
 

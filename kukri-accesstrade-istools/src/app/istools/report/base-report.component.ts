@@ -496,17 +496,32 @@ export class BaseReportComponent<M, C extends ReportConditions> {
             );
         } else if ( isConfirmed && this.conditions instanceof ConversionReportConditions ) {
             this.isShowDownloadConfirmationPopup = false;
-            this.reportService.requestConversionReportForAsyncExport( this.conditions,
-                this.findZoneId() ).subscribe(
-                success => {
-                    this.isLoading = false;
-                    this.setDownloadProcessInformationPopConfiguration();
-                },
-                error => {
-                    this.isLoading = false;
-                    this.setDownloadFailPopupConfiguration( error );
-                }
+            if ((this.conditions as ConversionReportConditions).isNewTest) {
+                this.reportService.newRequestConversionReportForAsyncExport( this.conditions,
+                    this.findZoneId() ).subscribe(
+                    success => {
+                        this.isLoading = false;
+                        this.setDownloadProcessInformationPopConfiguration();
+                    },
+                    error => {
+                        this.isLoading = false;
+                        this.setDownloadFailPopupConfiguration( error );
+                    }
                 );
+            } else {
+                this.reportService.requestConversionReportForAsyncExport( this.conditions,
+                    this.findZoneId() ).subscribe(
+                    success => {
+                        this.isLoading = false;
+                        this.setDownloadProcessInformationPopConfiguration();
+                    },
+                    error => {
+                        this.isLoading = false;
+                        this.setDownloadFailPopupConfiguration( error );
+                    }
+                );
+            }
+
         } else if ( isConfirmed && this.conditions instanceof BonusReportConditions) {
             this.isShowDownloadConfirmationPopup = false;
             this.reportService.requestBonusReportForAsyncExport( this.conditions,

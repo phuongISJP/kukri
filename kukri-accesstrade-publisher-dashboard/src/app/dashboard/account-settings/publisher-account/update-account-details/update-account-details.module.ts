@@ -4,8 +4,12 @@ import { BaseModule, DateRangePickerModule, SingleSelectorModule } from '../../.
 import { UpdateAccountDetailsComponent } from './update-account-details.component';
 import { UpdateCorporateAccountComponent } from './update-corporate-account/update-corporate-account.component';
 import { UpdateIndividualAccountComponent } from './update-individual-account/update-individual-account.component';
-import { MatDialogModule } from '@angular/material';
-import { DirectivesModule } from '../../../../shared/modules/directives.module';
+import { DirectivesModule } from '../../../../shared/modules';
+import { MatDialogModule } from "@angular/material/dialog";
+import {
+    CustomDateRangePickerDirective,
+    DateRangePickerDirective
+} from "../../../../shared/directives/daterangepicker";
 
 @NgModule( {
     imports: [
@@ -14,11 +18,13 @@ import { DirectivesModule } from '../../../../shared/modules/directives.module';
         SingleSelectorModule,
         DateRangePickerModule,
         MatDialogModule,
-        DirectivesModule
+        DirectivesModule,
+        MatDialogModule,
+        DateRangePickerDirective,
+        CustomDateRangePickerDirective
     ],
     declarations: [UpdateAccountDetailsComponent, UpdateCorporateAccountComponent, UpdateIndividualAccountComponent],
-    exports: [UpdateAccountDetailsComponent],
-    entryComponents: [UpdateCorporateAccountComponent, UpdateIndividualAccountComponent]
+    exports: [UpdateAccountDetailsComponent]
 } )
 
 export class UpdateAccountDetailsModule {

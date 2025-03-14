@@ -11,20 +11,16 @@ import { NgxLoadingModule } from 'ngx-loading';
 import { ToastrModule } from 'ngx-toastr';
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
-import { DashboardModule } from './dashboard/dashboard.module';
 import {
     AlertsService,
     CustomErrorHandler,
     ErrorLogService,
     LocalizationService,
     LocalStorageService,
-    NotificationComponent,
-    NotificationDetailsModalComponent,
     ScrollService
 } from './shared';
 import { AccountActivationModule } from './account-activation/account-activation.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { MatDialogModule } from '@angular/material';
 import {
     BrandBiddingKeywordsModule
 } from './brand-bidding-keywords/brand-bidding-keywords.module';
@@ -32,6 +28,8 @@ import { EffectsModule } from '@ngrx/effects';
 import { appReducer } from './store/app.reducer';
 import { StoreModule } from './store/store.module';
 import { StoreModule as NgRxStoreModule } from '@ngrx/store';
+import { MatDialogModule } from "@angular/material/dialog";
+import { DashboardModule } from "./dashboard/dashboard.module";
 
 @NgModule({
     imports: [
@@ -66,13 +64,12 @@ import { StoreModule as NgRxStoreModule } from '@ngrx/store';
             preventDuplicates: true,
         }),
         NgRxStoreModule.forRoot(appReducer),
-        EffectsModule.forRoot( []),
+        EffectsModule.forRoot([]),
         StoreModule,
     ],
     declarations: [
         AppComponent
     ],
-    entryComponents: [NotificationComponent, NotificationDetailsModalComponent],
     exports: [AppComponent],
     providers: [
         {
@@ -88,7 +85,8 @@ import { StoreModule as NgRxStoreModule } from '@ngrx/store';
         TranslateService,
         AlertsService,
         LocalizationService,
-        LocalStorageService],
+        LocalStorageService
+    ],
     bootstrap: [AppComponent]
 })
 export class AppModule { }

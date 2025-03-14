@@ -1,14 +1,21 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { MatDialog } from '@angular/material';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
+import {
+    UntypedFormArray,
+    UntypedFormBuilder,
+    UntypedFormControl,
+    UntypedFormGroup
+} from '@angular/forms';
 
 import { Observable, of } from 'rxjs';
 
 import {
-  ConversionReportSearchMobileDialogComponent,
-  ConversionReportSearchMobileDialogData, conversionStatus,
-  LocalizationService, MomentService, periodBase,
+    ConversionReportSearchMobileDialogComponent,
+    ConversionReportSearchMobileDialogData,
+    conversionStatus,
+    LocalizationService,
+    MomentService,
+    periodBase,
 } from '../../../../app';
 
 export class MockMatDialogRef {
@@ -74,18 +81,18 @@ describe('ConversionReportSearchMobileDialogComponent Test', () => {
         { provide: MAT_DIALOG_DATA, useValue: mockDialogData },
         { provide: MatDialogRef, useValue: mockMatDialogRef },
         { provide: MatDialog, useValue: mockDialog },
-        { provide: FormBuilder, useValue: mockFormBuilder },
+        { provide: UntypedFormBuilder, useValue: mockFormBuilder },
         { provide: LocalizationService, useValue: mockLocalizationService },
         { provide: MomentService, useValue: mockMomentService },
       ]
     });
   });
   beforeEach(
-    inject([ MAT_DIALOG_DATA, MatDialogRef, MatDialog, FormBuilder, LocalizationService, MomentService ], (
+    inject([ MAT_DIALOG_DATA, MatDialogRef, MatDialog, UntypedFormBuilder, LocalizationService, MomentService ], (
         data: ConversionReportSearchMobileDialogData,
         dialogRef: MatDialogRef<ConversionReportSearchMobileDialogComponent>,
         dialog: MatDialog,
-        formBuilder: FormBuilder,
+        formBuilder: UntypedFormBuilder,
         localizationService: LocalizationService,
         momentService: MomentService,
       ) => {
@@ -98,20 +105,20 @@ describe('ConversionReportSearchMobileDialogComponent Test', () => {
           localizationService,
           momentService,
         );
-        const formArray = new FormArray([
-          new FormGroup({
-            name: new FormControl('name'),
-            value: new FormControl(1),
-            checked: new FormControl(false),
+        const formArray = new UntypedFormArray([
+          new UntypedFormGroup({
+            name: new UntypedFormControl('name'),
+            value: new UntypedFormControl(1),
+            checked: new UntypedFormControl(false),
           }),
         ]);
-        underTest.conversionReportSearchForm = new FormGroup({
+        underTest.conversionReportSearchForm = new UntypedFormGroup({
           campaigns: formArray,
-          dateType: new FormControl(periodBase.confirmationDate),
-          fromDate: new FormControl('2024-09-01'),
-          toDate: new FormControl('2024-09-30'),
-          conversionStatus: new FormControl(conversionStatus.rejected),
-          invoiceNumber: new FormControl('1'),
+          dateType: new UntypedFormControl(periodBase.confirmationDate),
+          fromDate: new UntypedFormControl('2024-09-01'),
+          toDate: new UntypedFormControl('2024-09-30'),
+          conversionStatus: new UntypedFormControl(conversionStatus.rejected),
+          invoiceNumber: new UntypedFormControl('1'),
         });
       },
     ));

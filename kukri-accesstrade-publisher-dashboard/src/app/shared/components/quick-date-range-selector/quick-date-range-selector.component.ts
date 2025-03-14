@@ -14,8 +14,8 @@ import {
 import { Item } from '../../models';
 import { dateRangeLabels } from '../../constants';
 import { DeviceService } from '../../services';
-import { Subscription } from 'rxjs/Subscription';
 import { DropdownPosition } from "@ng-select/ng-select";
+import { Subscription } from 'rxjs';
 
 @Component( {
     selector: 'quick-date-range-selector',

@@ -4,10 +4,10 @@ import {
     CustomCreativeFormModule
 } from 'src/app/shared/modules';
 import { CustomCreativeComponent } from './custom-creative.component';
-import { MatProgressBarModule } from '@angular/material';
 import { AlertModule } from 'src/app/shared/modules/alert.module';
 import { YourCustomListModule } from '../../../shared/modules/your-custom-list.module';
 import { NgxLoadingModule } from "ngx-loading";
+import { MatProgressBarModule } from "@angular/material/progress-bar";
 
 
 @NgModule({
@@ -20,8 +20,7 @@ import { NgxLoadingModule } from "ngx-loading";
         NgxLoadingModule
     ],
     declarations: [CustomCreativeComponent],
-    exports: [CustomCreativeComponent],
-    entryComponents: [CustomCreativeComponent]
+    exports: [CustomCreativeComponent]
 })
 
 export class CustomCreativeModule { }

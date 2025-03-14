@@ -1,9 +1,6 @@
-import { TestBed, inject } from '@angular/core/testing';
-import {
-    ApiService, CountryService
-} from '../../../../app';
+import { inject, TestBed } from '@angular/core/testing';
+import { ApiService, CountryService } from '../../../../app';
 import { of } from 'rxjs';
-import {Http} from '@angular/http';
 
 export class MockApiService {
     getDataAndExtractDataWithoutJwt() { }

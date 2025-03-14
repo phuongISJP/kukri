@@ -6,7 +6,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PropertiesState } from '../../../../store/states/properties.state';
 import { Store } from '@ngrx/store';
 import { resetUpsertError } from '../../../../store/actions/properties.actions';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 
 @Component( {
     templateUrl: 'property-details.component.html',

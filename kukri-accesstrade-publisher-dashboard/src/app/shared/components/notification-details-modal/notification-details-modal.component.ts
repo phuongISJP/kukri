@@ -2,13 +2,15 @@ import {
     AfterViewChecked,
     Component,
     ElementRef,
-    Inject, OnDestroy, OnInit,
+    Inject,
+    OnDestroy,
+    OnInit,
     ViewChild
 } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material';
 import { Notification } from '../../models';
 import { DeviceService } from "../../services";
-import { Subscription } from "rxjs/Subscription";
+import { MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { Subscription } from "rxjs";
 
 @Component( {
     selector: "notification-details-modal",

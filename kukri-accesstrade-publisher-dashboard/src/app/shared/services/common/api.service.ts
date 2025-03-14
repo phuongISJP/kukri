@@ -363,7 +363,7 @@ export class ApiService {
             this.errorLogService.handleErrorLog(response.message, correlationId);
             response.message += " :: " + correlationId
         }
-        return throwError(response);
+        return throwError(() => response);
     }
 
     /**

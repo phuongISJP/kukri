@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 import { ApiService } from '../common';
@@ -8,7 +7,7 @@ import { localStorageName } from '../../constants';
 
 @Injectable()
 export class PublisherAccountService {
-    constructor( private http: Http, private apiService: ApiService) { }
+    constructor( private apiService: ApiService) { }
     publisherAccount: BehaviorSubject<any> = new BehaviorSubject<any>(null);
     publisherAccount$ = this.publisherAccount.asObservable();
 

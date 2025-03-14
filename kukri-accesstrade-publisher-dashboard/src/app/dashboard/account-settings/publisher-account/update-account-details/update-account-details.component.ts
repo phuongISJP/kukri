@@ -22,7 +22,7 @@ import { env } from '../../../../../environments/environment';
 import { NgForm } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { selectAccountError, selectGetAccountLoading } from '../../../../store/selectors/account.selectors';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import { selectIsLegacyPublisherIdentificationDataEnabled } from '../../../../store/selectors/country.selectors';
 import { AppState } from '../../../../store/app.state';
 
@@ -96,7 +96,7 @@ export class UpdateAccountDetailsComponent implements OnInit, OnDestroy {
         this.subscription.forEach( subscription => subscription.unsubscribe() );
     }
 
-    onGenderChanged( selectedGenderType: ItemGroup ) {
+    onGenderChanged( selectedGenderType: ItemGroup | any ) {
         this.individualForm.form.markAsDirty();
         this.selectedGenderType = selectedGenderType;
     }

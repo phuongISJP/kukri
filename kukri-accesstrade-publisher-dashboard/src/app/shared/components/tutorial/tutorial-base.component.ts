@@ -1,6 +1,11 @@
-import { isTutorialActivated, tutorialStepName } from "../../constants/common";
-import { LocalStorageService } from '../../../shared/services';
+import { isTutorialActivated, tutorialStepName } from "../../constants";
+import { LocalStorageService } from '../../services';
+import { Component } from "@angular/core";
 
+@Component( {
+    selector: "app-tutorial-base",
+    template: ``
+})
 export class TutorialBaseComponent {
 
     constructor( protected localStorageService: LocalStorageService ) {

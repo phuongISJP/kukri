@@ -2,7 +2,6 @@ import { inject, TestBed } from '@angular/core/testing';
 import { ViewportScroller } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
-    CampaignCount,
     CampaignListPayload,
     CampaignService,
     campaignTabDescription,
@@ -10,6 +9,7 @@ import {
     CreativeService,
     FindCampaignListRequest,
     LocalStorageService,
+    PublisherAccountService,
     SiteService
 } from 'src/app';
 import { AppliedCampaignsComponent } from '../../../../../../app';
@@ -18,7 +18,7 @@ import {
 } from '../../../../../../app/store/actions/campaigns.actions';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../../../app/store/app.state';
-import { of } from "rxjs";
+import { Observable, of } from "rxjs";
 
 class MockCampaignService {
 
@@ -47,6 +47,12 @@ export class MockStore {
     }
 }
 
+class MockPublisherAccountService {
+    getCurrency(): Observable<any> {
+        return of (null)
+    }
+}
+
 describe( 'AppliedCampaignsComponent', () => {
     let underTest: AppliedCampaignsComponent;
 
@@ -57,6 +63,7 @@ describe( 'AppliedCampaignsComponent', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
     const mockStore = new MockStore();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -68,16 +75,17 @@ describe( 'AppliedCampaignsComponent', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: Store, useValue: mockStore },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller, Store],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller, Store, PublisherAccountService],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
           router: Router, creativeService: CreativeService, localStorageService: LocalStorageService,
-          viewportScroller: ViewportScroller, store: Store<AppState> ) => {
+          viewportScroller: ViewportScroller, store: Store<AppState>, publisherAccountService: PublisherAccountService ) => {
             underTest = new AppliedCampaignsComponent(
                 campaignService,
                 siteService,
@@ -86,7 +94,7 @@ describe( 'AppliedCampaignsComponent', () => {
                 creativeService,
                 localStorageService,
                 viewportScroller,
-                store );
+                store, publisherAccountService );
         }
     ) );
 

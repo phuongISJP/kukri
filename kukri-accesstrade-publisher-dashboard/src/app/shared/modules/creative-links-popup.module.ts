@@ -8,12 +8,10 @@ import { TranslateModule } from '@ngx-translate/core';
     imports: [
         CreativeLinksModule,
         MatDialogModule,
-        TranslateModule
-
+        TranslateModule.forRoot(),
     ],
     declarations: [CreativeLinksPopupComponent],
-    exports: [CreativeLinksPopupComponent],
-    entryComponents: [CreativeLinksPopupComponent],
+    exports: [CreativeLinksPopupComponent]
 })
 export class CreativeLinksPopupModule {
 }

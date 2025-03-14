@@ -258,6 +258,12 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.showDownloadConfirmationPopup( this.getConditions() );
     }
 
+    newDownloadReport(): void {
+        this.prepareReportConditions();
+        this.conditions.isNewTest = true;
+        this.showDownloadConfirmationPopup( this.getConditions() );
+    }
+
     resetReportData(): void {
         this.currentPageData = [];
     }
@@ -270,6 +276,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
+        this.conditions.isNewTest = false;
     }
 
     setConversionStatuses() {

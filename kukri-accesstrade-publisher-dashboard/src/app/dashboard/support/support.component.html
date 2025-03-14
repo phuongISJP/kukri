@@ -26,5 +26,5 @@
       </div>
     </div>
 </div>
-<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="closePopup($event)" [isVisible]="isShowPopupAllow"></at-popup>
-<loader [isLoaderVisible]="emailSendingStatus.isLoading"></loader>
+<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="closePopup()" [isVisible]="isShowPopupAllow"></at-popup>
+<app-loader [isLoaderVisible]="emailSendingStatus.isLoading"></app-loader>

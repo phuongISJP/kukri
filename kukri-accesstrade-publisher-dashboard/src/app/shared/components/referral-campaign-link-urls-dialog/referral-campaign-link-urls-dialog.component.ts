@@ -1,36 +1,34 @@
 import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material';
 import { AlertsService, LocalizationService, ReferralService } from '../../services';
+import { Clipboard } from "@angular/cdk/clipboard";
+import { MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 export interface ReferralCampaignLinkUrlsDialogData {
-  publisherInvitationLinkUrl: string;
-  influencerInvitationLinkUrl: string;
-  isEnabledInfluencerReferral: boolean;
+    publisherInvitationLinkUrl: string;
+    influencerInvitationLinkUrl: string;
+    isEnabledInfluencerReferral: boolean;
 }
 
-@Component({
-  selector: 'app-referral-campaign-link-urls-dialog',
-  templateUrl: './referral-campaign-link-urls-dialog.component.html',
-  styleUrls: [ './referral-campaign-link-urls-dialog.component.scss' ]
-})
+@Component( {
+    selector: 'app-referral-campaign-link-urls-dialog',
+    templateUrl: './referral-campaign-link-urls-dialog.component.html',
+    styleUrls: ['./referral-campaign-link-urls-dialog.component.scss']
+} )
 export class ReferralCampaignLinkUrlsDialogComponent {
 
-  constructor(
-    @Inject(MAT_DIALOG_DATA) public data: ReferralCampaignLinkUrlsDialogData,
-    private readonly referralService: ReferralService,
-    private readonly alertService: AlertsService,
-    private readonly localizationService: LocalizationService,
-  ) {
-  }
-
-  onCopyReferralLink(isCopied: boolean) {
-    if (isCopied) {
-      this.referralService.upsertReferral().subscribe(() => {
-        this.alertService.showSuccess(this.localizationService.localize('Link copied'));
-      }, error => {
-        this.alertService.showError(`${ this.localizationService.localize('Failed to show/copy the invitation URL') }.
-          ${ this.localizationService.localize('Please try again.') }`);
-      });
+    constructor(
+        @Inject( MAT_DIALOG_DATA ) public data: ReferralCampaignLinkUrlsDialogData,
+        private readonly referralService: ReferralService,
+        private readonly alertService: AlertsService,
+        private readonly localizationService: LocalizationService,
+        private readonly clipboard: Clipboard
+    ) {
     }
-  }
+
+    onCopyReferralLink( content: string ) {
+        this.clipboard.copy( content );
+        this.referralService.upsertReferral().subscribe( () => {
+            this.alertService.showSuccess( this.localizationService.localize( 'Link copied' ) );
+        } );
+    }
 }

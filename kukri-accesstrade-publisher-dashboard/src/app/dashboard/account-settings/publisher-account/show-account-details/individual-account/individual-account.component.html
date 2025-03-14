@@ -1,58 +1,97 @@
 <div class="left-group">
-    <div class="d-flex justify-content-between">
-        <h4 class="header-text">{{ "Contact Info" | translate }}</h4>
-        <div class="circle-icon-button">
-            <span class="material-symbols-outlined tooltip-sm"
-                  [atTooltip]="'Edit' | translate"
-                  tooltipPlacement="down"
-                  (click)="openEditAccountDialog()">edit</span>
-        </div>
-    </div>
-    <div *ngIf="isFailed"
-         class="alert alert-danger">{{ "Failed to show the account details." | translate }} {{ "Please try again." | translate }}
-    </div>
-    <div class="details-content">
-        <div class="details-inner col-xs-12" *ngIf="env.isIdCardEnabled">
-            <div class="d-flex align-items-center gap5 mb8">
-                <label class="item-label mb0">{{ "Identity Card Photo" | translate }}</label>
-                <span *ngIf="individual.idCardImageName"
-                      class="badge-uploaded rounded-pill bg-success">{{ "Uploaded" | translate }}</span>
-            </div>
-            <div class="identity-card">
-                <div class="identity-card-image">
-                    <img  class="place-holder-image"
-                         [src]=" idCardIcon " alt="Identity Card Photo">
-                </div>
-                <div class="identity-card-number">
-                    <label class="item-label">{{ "Identity Card Number" | translate }}</label>
-                    <p class="item-value">{{ individual.idCardNumber || NONE_VALUE }}</p>
-                </div>
+    <div class="certificate-info">
+        <div class="d-flex justify-content-between">
+            <h4 class="header-text" *ngIf="isLegacyPublisherIdentificationDataEnabled">{{ "Certification Info" | translate }}</h4>
+            <h4 class="header-text" *ngIf="!isLegacyPublisherIdentificationDataEnabled">{{ "Contact Info" | translate }}</h4>
+            <div class="circle-icon-button" *ngIf="!isLoading">
+          <span class="material-symbols-outlined tooltip-sm"
+                [atTooltip]="'Edit' | translate"
+                tooltipPlacement="down"
+                (click)="openEditAccountDialog()">edit</span>
             </div>
         </div>
-        <div class="details-inner col-xs-12">
-            <div class="item-row">
-                <label class="item-label">{{ "Name" | translate }}</label>
-                <p class="item-value">{{ fullName || NONE_VALUE | titlecase }}</p>
+        <div *ngIf="isFailed"
+             class="alert alert-danger">{{ "Failed to show the account details." | translate }} {{ "Please try again." | translate }}
+        </div>
+        <div class="legacy-publisher-identification" *ngIf="isLegacyPublisherIdentificationDataEnabled">
+            <div class="details-inner col-xs-12">
+                <div class="item-row mb16">
+                    <span class="item-label">{{ "NPWP" | translate }}</span>
+                    <span *ngIf="individual.npwpStatus!==certificateApprovalStatus.approved"
+                          class="{{individual.npwpStatus}}-label">{{ individual.npwpStatus | titlecase | translate }}</span>
+                    <div class="item-row certificate-image ratio-5x3">
+                        <img class="none-image" *ngIf="!individual.npwpImageUrl"
+                             src="{{addPhotoIcon}}" alt="">
+                        <ng-container *ngIf="individual.npwpImageUrl">
+                            <img class="certificate-normal"
+                                 *ngIf="!isPdfFile(individual.npwpImageUrl)"
+                                 src="{{individual.npwpImageUrl}}" alt=""/>
+                            <img class="certificate-pdf"
+                                 *ngIf="isPdfFile(individual.npwpImageUrl)"
+                                 src="{{pdfIcon}}" alt=""/>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="item-row">
+                    <label class="item-label text-ellipsis">{{ "NPWP Number" | translate }}</label>
+                    <p class="item-value text-ellipsis">{{ individual.npwpNumber || NONE_VALUE }}</p>
+                </div>
             </div>
-            <div class="item-row">
-                <label class="item-label">{{ "Birthday" | translate }}</label>
-                <p class="item-value">{{ individual.birthday || NONE_VALUE }}</p>
+        </div>
+        <div class="item-row"
+             *ngIf="individual.npwpRejectionMessage && individual.npwpStatus === certificateApprovalStatus.rejected">
+            <p class="alert alert-warning">{{ individual.npwpRejectionMessage | translate }}</p>
+        </div>
+    </div>
+
+    <hr *ngIf="isLegacyPublisherIdentificationDataEnabled">
+    <div class="contact-info" >
+        <div class="heading-group" *ngIf="isLegacyPublisherIdentificationDataEnabled">
+            <h4 class="header-text">{{ "Contact Info" | translate }}</h4>
+        </div>
+        <div class="details-content">
+            <div class="details-inner col-xs-12" *ngIf="env.isIdCardEnabled">
+                <div class="d-flex align-items-center gap5 mb8">
+                    <label class="item-label mb0">{{ "Identity Card Photo" | translate }}</label>
+                    <span *ngIf="individual.idCardImageName"
+                          class="badge-uploaded rounded-pill bg-success">{{ "Uploaded" | translate }}</span>
+                </div>
+                <div class="identity-card">
+                    <div class="identity-card-image">
+                        <img class="place-holder-image"
+                             [src]=" idCardIcon " alt="Identity Card Photo">
+                    </div>
+                    <div class="identity-card-number">
+                        <label class="item-label">{{ "Identity Card Number" | translate }}</label>
+                        <p class="item-value">{{ individual.idCardNumber || NONE_VALUE }}</p>
+                    </div>
+                </div>
             </div>
-            <div class="item-row">
-                <label class="item-label">{{ "Gender" | translate }}</label>
-                <p class="item-value">{{ individual.gender || NONE_VALUE | titlecase }}</p>
-            </div>
-            <div class="item-row">
-                <label class="item-label">{{ "Address" | translate }}</label>
-                <p class="item-value">{{ fullAddress || NONE_VALUE }}</p>
-            </div>
-            <div class="item-row">
-                <label class="item-label">{{ "Phone Number" | translate }}</label>
-                <p class="item-value">{{ individual.phoneNumber || NONE_VALUE }}</p>
-            </div>
-            <div class="item-row ">
-                <label class="item-label">{{ "Email" | translate }}</label>
-                <p class="item-value word-break-all">{{ individual.email || NONE_VALUE }}</p>
+            <div class="details-inner col-xs-12">
+                <div class="item-row">
+                    <label class="item-label">{{ "Name" | translate }}</label>
+                    <p class="item-value">{{ fullName || NONE_VALUE | titlecase }}</p>
+                </div>
+                <div class="item-row">
+                    <label class="item-label">{{ "Birthday" | translate }}</label>
+                    <p class="item-value">{{ individual.birthday || NONE_VALUE }}</p>
+                </div>
+                <div class="item-row">
+                    <label class="item-label">{{ "Gender" | translate }}</label>
+                    <p class="item-value">{{ individual.gender || NONE_VALUE | titlecase }}</p>
+                </div>
+                <div class="item-row">
+                    <label class="item-label">{{ "Address" | translate }}</label>
+                    <p class="item-value">{{ fullAddress || NONE_VALUE }}</p>
+                </div>
+                <div class="item-row">
+                    <label class="item-label">{{ "Phone Number" | translate }}</label>
+                    <p class="item-value">{{ individual.phoneNumber || NONE_VALUE }}</p>
+                </div>
+                <div class="item-row ">
+                    <label class="item-label">{{ "Email" | translate }}</label>
+                    <p class="item-value word-break-all">{{ individual.email || NONE_VALUE }}</p>
+                </div>
             </div>
         </div>
     </div>
