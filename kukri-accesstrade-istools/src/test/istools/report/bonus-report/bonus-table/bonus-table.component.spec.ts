@@ -1,17 +1,18 @@
-import {ChangeDetectorRef} from '@angular/core';
-import {inject, TestBed} from '@angular/core/testing';
+import { ChangeDetectorRef } from '@angular/core';
+import { inject, TestBed } from '@angular/core/testing';
 import { MatCheckboxChange } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSelectChange } from '@angular/material/select';
-import {Router} from '@angular/router';
-import {Angular5Csv} from 'angular5-csv/dist/Angular5-csv';
-import {Observable, of, throwError} from 'rxjs';
+import { Router } from '@angular/router';
+import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
+import { Observable, of, throwError } from 'rxjs';
 import {
-    BonusProps, BonusReportConditions,
+    BonusProps,
+    BonusReportConditions,
     BonusReportItem,
     bonusReportPopupActionsButtonClass,
     bonusReportPopupActionsButtonName,
-    bonusReportPopupTitleOptions, BonusReportResponse,
+    bonusReportPopupTitleOptions,
+    BonusReportResponse,
     BonusTableComponent,
     conversionPopupActionsButtonClass,
     conversionPopupTitleOptions,
@@ -19,7 +20,8 @@ import {
     LocalizationService,
     messageIgnoreApprove,
     messageIgnoreReject,
-    MomentService, periodBase, ReportService,
+    MomentService,
+    ReportService,
     SharedFunctions,
     StaffAccountService
 } from '../../../../../app';
@@ -65,6 +67,7 @@ const mockReportData = [
         id: 1,
         campaignId: 100,
         siteId: 1001,
+        conversionTime: '2022-09-10 22:10:19',
         confirmationTime: '2022-09-12 22:10:19',
         status: 'APPROVED',
         atBonus: 100,
@@ -79,6 +82,7 @@ const mockReportData = [
         id: 2,
         campaignId: 100,
         siteId: 1001,
+        conversionTime: '2022-09-10 22:10:19',
         confirmationTime: '2022-09-12 22:10:19',
         status: 'PENDING',
         atBonus: 100,
@@ -523,6 +527,7 @@ describe('BonusTableComponent Test', () => {
                 'Bonus ID': 1,
                 'Campaign ID': 100,
                 'Site ID': 1001,
+                'Conversion Date': '2022-09-10 22:10:19',
                 'Confirmation Date': '2022-09-12 22:10:19',
                 Status: 'APPROVED',
                 'AT Bonus': 100,
@@ -535,6 +540,7 @@ describe('BonusTableComponent Test', () => {
                 'Bonus ID': 2,
                 'Campaign ID': 100,
                 'Site ID': 1001,
+                'Conversion Date': '2022-09-10 22:10:19',
                 'Confirmation Date': '2022-09-12 22:10:19',
                 Status: 'PENDING',
                 'AT Bonus': 100,
@@ -558,28 +564,30 @@ describe('BonusTableComponent Test', () => {
         underTest.isFixedBonus = false;
         const expected = [
             {
-                'Conversion ID': 1,
-                'Campaign ID': 100,
-                'Site ID': 1001,
-                'Confirmation Date': '2022-09-12 22:10:19',
-                Status: 'APPROVED',
-                'AT Bonus': 100,
-                'Publisher Bonus': 1000,
-                'Merchant Agent Bonus': '--',
-                'Publisher Agent Bonus': '--',
-                'Bonus Setting ID': 1
+                "Conversion ID": 1,
+                "Campaign ID": 100,
+                "Site ID": 1001,
+                'Conversion Date': '2022-09-10 22:10:19',
+                "Confirmation Date": "2022-09-12 22:10:19",
+                "Status": "APPROVED",
+                "AT Bonus": 100,
+                "Publisher Bonus": 1000,
+                "Merchant Agent Bonus": "--",
+                "Publisher Agent Bonus": "--",
+                "Bonus Setting ID": 1
             },
             {
-                'Conversion ID': 2,
-                'Campaign ID': 100,
-                'Site ID': 1001,
-                'Confirmation Date': '2022-09-12 22:10:19',
-                Status: 'PENDING',
-                'AT Bonus': 100,
-                'Publisher Bonus': 1000,
-                'Merchant Agent Bonus': '--',
-                'Publisher Agent Bonus': '--',
-                'Bonus Setting ID': 3
+                "Conversion ID": 2,
+                "Campaign ID": 100,
+                "Site ID": 1001,
+                'Conversion Date': '2022-09-10 22:10:19',
+                "Confirmation Date": "2022-09-12 22:10:19",
+                "Status": "PENDING",
+                "AT Bonus": 100,
+                "Publisher Bonus": 1000,
+                "Merchant Agent Bonus": "--",
+                "Publisher Agent Bonus": "--",
+                "Bonus Setting ID": 3
             }
         ];
 

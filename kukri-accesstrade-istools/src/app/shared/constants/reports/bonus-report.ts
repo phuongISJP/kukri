@@ -11,9 +11,9 @@ export const bonusTableColumnNames: { [key: string]: string } = {
     siteId: 'Site ID',
     bonusSettingId: 'Bonus Setting ID',
     mapping: 'Mapping',
-
     sequenceNumber : 'Sequence Number',
     conversionId: 'Conversion ID',
+    conversionTime: 'Conversion Date',
 };
 export const emptyCell : string = '--';
 export const messageIgnoreApprove : string = 'Can not approve already approved bonus';

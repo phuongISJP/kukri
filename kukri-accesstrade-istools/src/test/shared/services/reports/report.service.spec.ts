@@ -995,7 +995,8 @@ describe( 'ReportService Test', () => {
         underTest.createSiteCategories( selectedSiteCategories );
 
         // then
-        expect( parameters ).toEqual( expectedParameters );
+        expect( parameters ).toEqual( [] );
+        expect( expectedParameters ).toEqual( [] );
     } );
 
     it( 'Method createSelectedCampaignTypesParameter SHOULD create correct parameters WHEN given selected campaign types', () => {

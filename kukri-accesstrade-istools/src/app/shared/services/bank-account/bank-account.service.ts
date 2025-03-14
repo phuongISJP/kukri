@@ -27,8 +27,6 @@ export class BankAccountService {
     /**
      * Returns date parameter.
      * @param {string} date - the raw date parameter
-     * @param {zoneId} zoneId - zoneId of the country
-     * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with zoneId
      */
     createDateParameter( date: string ): string {

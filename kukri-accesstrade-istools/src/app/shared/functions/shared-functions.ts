@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
 import { AlertsService } from '../services';
+import { Injectable } from '@angular/core';
+import { Settings } from '../models';
 
 @Injectable()
 export class SharedFunctions {
@@ -14,7 +15,7 @@ export class SharedFunctions {
      */
     public transformTextToTitleCase = ( text: string ): string => {
         return text.charAt( 0 ).toUpperCase() + text.substr( 1 ).toLowerCase();
-    };
+    }
 
     /**
      * Function to show error message from response
@@ -34,6 +35,25 @@ export class SharedFunctions {
             message = 'Something went wrong!';
             this.alertService.showError( message );
         }
+    }
+
+    transformTextToNumberList = (text: string): number[] => {
+        if (!text) { return []; }
+        return Array.from(new Set(text.split('\n').map(Number).filter(Boolean).filter(value => value > 0)));
+    }
+
+    splitArrayIntoChunks = <T>(array: T[], chunkSize: number = 10): T[][] => {
+        const itemGroups: T[][] = [];
+        if (array && array.length > 0) {
+            array.forEach((item, index) => {
+                const pageIndex = Math.floor(index / chunkSize);
+                if (!itemGroups[pageIndex]) {
+                    itemGroups[pageIndex] = [];
+                }
+                itemGroups[pageIndex].push(item);
+            });
+        }
+        return itemGroups;
     };
 
     /**
@@ -42,9 +62,22 @@ export class SharedFunctions {
      * @return encoded string
      */
     public encodeURIComponent( str: string ): string {
-        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function( c ) {
+        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, ( c ) => {
             return '%' + c.charCodeAt( 0 ).toString( 16 );
         } );
+    }
+
+    sortingBonusSettings(settings: Settings[]): Settings[] {
+        if (settings.length === 0) { return settings; }
+
+        settings.forEach(setting => {
+            Object.keys(setting).forEach(key => {
+                setting[key] = Number(setting[key]);
+            });
+            if (setting.lessThan === 0) { setting.lessThan = null; }
+        });
+
+        return settings.sort((a, b) => a.greaterThanEqual - b.greaterThanEqual);
     }
 
     /**
