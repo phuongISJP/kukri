@@ -27,6 +27,8 @@ export module bonusType {
     export const fixed: string = 'FIXED';
     export const conversion: string = 'CONVERSION';
     export const all: string = 'ALL';
+    export const fixedBonusText: string = 'Fixed';
+    export const conversionBonusText: string = 'Conversion';
 }
 
 export const conversionStatuses: string[] = [conversionStatus.approved, conversionStatus.pending, conversionStatus.rejected];
@@ -85,3 +87,6 @@ export const accountTypesForOnboardingEmailReport = [
     { 'name': 'Publisher', 'value': 'Publisher' },
     { 'name': 'Influencer', 'value': 'Influencer' }
 ];
+
+export const MAX_IDS_MESSAGE = 'The maximum allowed values in this field is {}';
+export const MAX_LINES = 1000;

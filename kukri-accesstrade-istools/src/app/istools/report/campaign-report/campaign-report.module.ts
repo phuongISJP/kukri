@@ -6,6 +6,7 @@ import {
     AtPaginationModule,
     BaseModule,
     DirectivesModule,
+    MaxLinesValidatorModule,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
     PipesModule,
@@ -24,7 +25,8 @@ import { CampaignReportComponent } from './campaign-report.component';
         MultilineNumberValidatorModule,
         NgSelectModule,
         AtPaginationModule,
-        DirectivesModule
+        DirectivesModule,
+        MaxLinesValidatorModule
     ],
     declarations: [ CampaignReportComponent ],
     exports: [CampaignReportComponent]

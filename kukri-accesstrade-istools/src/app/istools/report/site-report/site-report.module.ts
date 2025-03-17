@@ -4,6 +4,7 @@ import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import {
     AtPaginationModule,
     BaseModule, DirectivesModule,
+    MaxLinesValidatorModule,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
     PipesModule,
@@ -23,7 +24,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
         MultilineNumberValidatorModule,
         NgSelectModule,
         AtPaginationModule,
-        DirectivesModule
+        DirectivesModule,
+        MaxLinesValidatorModule
     ],
     declarations: [SiteReportComponent],
     exports: [SiteReportComponent]

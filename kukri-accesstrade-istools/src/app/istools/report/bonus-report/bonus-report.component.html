@@ -64,12 +64,14 @@
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Campaign ID" | translate}}</label>
                         <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
-                            <textarea multilineNumberValidator formControlName="campaignId"
+                            <textarea multilineNumberValidator [maxLinesValidator]="maxLines" formControlName="campaignId"
                                       [placeholder]="'Campaign ID' | translate"
                                       class="form-control resize-v overflow-auto"></textarea>
                             <mat-error *ngIf="searchBonusConfig.get('campaignId').hasError('numericalInvalid')">
                                 {{'Not valid numbers' | translate}}
                             </mat-error>
+                            <mat-error *ngIf="searchBonusConfig.get('campaignId').hasError('maxLinesExceed')">
+                                {{MAX_IDS_MESSAGE | translate : {maxLines: maxLines} }}</mat-error>
                         </div>
                     </div>
                 </div>
@@ -122,12 +124,14 @@
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Site ID" | translate}}</label>
                         <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
-                            <textarea multilineNumberValidator name="siteIds"
+                            <textarea multilineNumberValidator [maxLinesValidator]="maxLines" name="siteIds"
                                       class="form-control resize-v overflow-auto"
                                       [placeholder]="'Site ID'| translate" formControlName="siteIds"></textarea>
                             <mat-error *ngIf="searchBonusConfig.get('siteIds').hasError('numericalInvalid')">
                                 {{'Not valid numbers' | translate}}
                             </mat-error>
+                            <mat-error *ngIf="searchBonusConfig.get('siteIds').hasError('maxLinesExceed')">
+                                {{MAX_IDS_MESSAGE | translate : {maxLines: maxLines} }}</mat-error>
                         </div>
                     </div>
                     <div class="element-group action-buttons">

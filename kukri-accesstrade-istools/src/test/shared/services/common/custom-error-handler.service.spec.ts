@@ -5,7 +5,7 @@ import { Observable, of } from 'rxjs';
 export class MockApiService {
     postDataAndGetResponseStatus( path: string, data: any ): Observable<number> {
         return of(400);
-    };
+    }
 }
 export class MockLocalizationService {
     localize( message: string ): string {
@@ -47,13 +47,13 @@ describe('CustomErrorHandlerService Test', () => {
       const location = window.location.href;
       const expected = `[KUKRI ERROR]\nerror stack\nCorrelation ID: correlationId\nLocation: ${location}\nLocalstorage:\n\tkey: data`;
 
-      // when
-      const actual = underTest.generateErrorMessage(error);
+        // when
+      const actual = underTest.generateErrorMessage( error );
 
-      // then
-      expect(actual).not.toBeNull();
-      expect(actual).toBe(expected);
-  });
+        // then
+      expect( actual ).not.toBeNull();
+      expect( actual ).toBe( expected );
+    } );
 
   it('Method handleError SHOULD call generateErrorMessage WHEN given valid error and is not dev mode', fakeAsync (() => {
       // given

@@ -6,3 +6,4 @@ export * from './reports';
 export * from './affiliation';
 export * from './bonus';
 export * from './partner-site';
+export * from './alert/alert.service';

@@ -563,7 +563,7 @@ pre.pre-wrapped {
   padding-top: 7px;
 }
 .cursor-pointer {
-  cursor: pointer;
+  cursor: pointer!important;
 }
 
 .cursor-text {
@@ -587,7 +587,7 @@ input.disabled-input[disabled] {
 
 .global-toast-error {
   background: #f7c1bd;
-  width: 400px;
+  width: 420px;
   text-align: center;
   margin: 0 auto;
   border-radius: 2px;
@@ -597,7 +597,7 @@ input.disabled-input[disabled] {
 }
 .global-toast-success {
   background: #B9F1E4;
-  width: 400px;
+  width: 420px;
   text-align: center;
   margin: 0 auto;
   border-radius: 2px;
@@ -632,6 +632,36 @@ input.disabled-input[disabled] {
 }
 .ui-checkbox label.ui-checkbox-inline{
   margin-bottom: 8px;
+}
+
+.dialog-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 0.5em;
+}
+
+.dialog-header .close-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #ea1c0d;
+    font-size: 20px;
+}
+
+.dialog-header i.close-btn.ionicons.ion-android-close {
+    font-size: 18px !important;
+}
+
+.required:after {
+    content: "*";
+    position: relative;
+    font-size: inherit;
+    color: #d91a0c;
+    padding-left: 0.25rem;
 }
 
 .thead-gray {
@@ -783,6 +813,7 @@ input.disabled-input[disabled] {
     position: absolute;
     top: 2px;
 }
+
 .loader-container {
     height: 400px;
     position: relative;
@@ -792,4 +823,20 @@ input.disabled-input[disabled] {
     span {
         font-weight: 500;
     }
+}
+
+.flexible-screen-dialog {
+    @media screen and (max-width: 767px) {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+    }
+}
+
+.error-test {
+  padding: 10px;
+    margin-bottom: 21px;
+    border: 1px solid transparent;
+    border-radius: 2px;
 }

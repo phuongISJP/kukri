@@ -23,4 +23,7 @@ export module Permissions {
     export const registerConversion: string = "developer:register_conversion";
     export const viewBankAccountHistory: string = "report:view_bank_account_history";
     export const insertClick: string = 'merchant_campaign:add_click';
+    export const viewBonus: string = "bonus:bonus_view";
+    export const upsertBonus: string = "bonus:bonus_upsert";
+    export const deleteBonus: string = "bonus:bonus_delete";
 }

@@ -1,0 +1,54 @@
+<div class="col-md-12 ">
+    <div class="panel background col-md-8 ">
+        <div class="panel-heading flex justify-content-between align-items-center">
+            <h4 class="left">{{ campaignName }}</h4>
+        </div>
+        <hr>
+        <div class="row pd20 flex flex-wrap justify-content-start align-items-center">
+            <h4 class="col-md-6 text-left">Site ID</h4>
+            <div class="col-md-6 flex justify-content-end">
+                <div class="contain w60">
+                    <mat-form-field>
+                        <mat-label>Search</mat-label>
+                        <i style="color: #363638C0" matPrefix
+                           class="mr5 fa fa-search"></i>
+                        <input matInput placeholder="Input ID" class="search-input"
+                               [(ngModel)]="value" (ngModelChange)="setKeyword($event)">
+                        <button *ngIf="value" matSuffix mat-icon-button aria-label="Clear"
+                                (click)="clearKeyword()">
+                            <i style="color: #CC181E" matPrefix
+                               class="ion ion-android-close"></i>
+                        </button>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive pd20 site-id-items">
+            <table class="table table-single-line">
+                <tbody>
+                <tr *ngFor="let group of tableDataGroup">
+                    <ng-container *ngFor="let item of group">
+                        <td style="padding: 5px; width: 200px"
+                            class="text-left">{{ item }}
+                        </td>
+                    </ng-container>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div *ngIf="isNoData" class="pd20">
+            {{ 'Site ID not found!' | translate }}
+        </div>
+        <app-pagination-group
+                *ngIf="currentPageData && idsData.length > 1"
+                [currentPageData]="currentPageData"
+                [fromItem]="fromItem"
+                [toItem]="toItem"
+                [totalItems]="totalItems"
+                [pageSize]="chunkSize"
+                [isShowEmptyMessage]="false"
+                (pageChanged)="pageChanged($event)"
+        ></app-pagination-group>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

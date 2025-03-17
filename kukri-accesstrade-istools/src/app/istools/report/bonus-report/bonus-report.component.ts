@@ -24,6 +24,8 @@ import {
     GoogleChartsService,
     ItemValuesPipe,
     LocalizationService,
+    MAX_IDS_MESSAGE,
+    MAX_LINES,
     MerchantAccountService,
     MomentService,
     periodBase,
@@ -96,7 +98,8 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     conversionBonusConditions: BonusReportConditions;
     hasPermission = false;
     readonly noPermissionMessage: string = 'You do not have permission.';
-
+    protected readonly maxLines = MAX_LINES;
+    protected readonly MAX_IDS_MESSAGE = MAX_IDS_MESSAGE;
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,

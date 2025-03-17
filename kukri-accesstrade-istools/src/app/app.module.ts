@@ -9,14 +9,7 @@ import { routes } from './app.routes';
 import { APP_BASE_HREF, CommonModule } from '@angular/common';
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import {
-  AlertsService,
-  HttpCancelService,
-  LocalizationService,
-  LocalStorageService,
-  ScrollService,
-  SharedFunctions
-} from './shared';
+import { AlertsService, HttpCancelService, LocalizationService, LocalStorageService, ScrollService, SharedFunctions } from './shared';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
 import { MatDialogModule } from '@angular/material/dialog';

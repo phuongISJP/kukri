@@ -1,8 +1,9 @@
-import {Component} from '@angular/core';
-import {BaseBonusComponent} from '../../base-bonus.component';
+import { Component } from '@angular/core';
+import { BaseBonusComponent } from '../../base-bonus.component';
 import {
     bonusLocalizationMessages,
-    BonusService, bonusUpdateMessages,
+    BonusService,
+    bonusUpdateMessages,
     conversionLocalizationMessages,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
@@ -12,15 +13,19 @@ import {
     conversionUpdateFailParamNames,
     conversionUpdateMessages,
     CountryService,
+    DateRangePickerService,
     defaultPopupActionsButtonName,
     FileService,
     LocalizationService,
     MomentService,
+    Permissions,
     PermissionService,
-    RegisterFixedBonusCsvConditions, SingleUploadComponent,
-    StaffAccountService
+    RegisterFixedBonusCsvConditions,
+    SingleUploadComponent,
+    StaffAccountService,
+    bonusPermissions
 } from '../../../../shared';
-import {env} from '../../../../../environments/environment';
+import { env } from '../../../../../environments/environment';
 
 @Component({
     selector: 'app-register-csv',
@@ -35,6 +40,9 @@ export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusC
     errorMessages: string;
     files: File[] = [];
     singleUploadComponent: SingleUploadComponent;
+    hasPermission: boolean = false;
+    errorMessage: string = '';
+
     constructor(
         public bonusService: BonusService,
         public fileService: FileService,
@@ -43,12 +51,24 @@ export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusC
         public momentService: MomentService,
         public permissionService: PermissionService,
         public staffAccountService: StaffAccountService,
+        public dateRangePickerService: DateRangePickerService,
     ) {
-        super(bonusService, fileService, countryService, localizationService, momentService, permissionService, staffAccountService);
+        super(bonusService, fileService, countryService, localizationService, momentService, permissionService, staffAccountService, dateRangePickerService);
     }
 
     ngOnInit() {
-
+        this.permissionService.hasPermission( Permissions.upsertBonus ).subscribe(
+                res => {
+                    if ( res ) {
+                        this.hasPermission = true;
+                    } else {
+                        this.errorMessage = bonusPermissions.noPermission;
+                    }
+                },
+                error => {
+                    this.errorMessage = error.error.errorMessage;
+                }
+            );
     }
 
     onFileChange(event: File[]) {

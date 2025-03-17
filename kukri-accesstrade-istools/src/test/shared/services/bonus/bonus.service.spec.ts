@@ -1,19 +1,28 @@
-import {TestBed, inject} from '@angular/core/testing';
-import {
-    ApiService, BonusService, RegisterFixedBonusCsvConditions,
-} from '../../../../app';
-import {of, Observable} from 'rxjs';
-import {Assert} from 'src/test/assert';
+import { inject, TestBed } from '@angular/core/testing';
+import { ApiService, BonusService, MomentService, RegisterFixedBonusCsvConditions, } from '../../../../app';
+import { Observable, of } from 'rxjs';
+import { Assert } from 'src/test/assert';
 
 export class MockApiService {
     postFormDataAndExtractResult(path: string, data: any): Observable<any> {
         return of(path);
+    }
+
+    putDataAndGetResponseStatus(path: string, data: any): Observable<any> {
+        return null;
+    }
+}
+
+class MockMomentService {
+    getToday(): string {
+        return '2020-01-01';
     }
 }
 
 describe('BonusService Test', () => {
     let underTest: BonusService;
     const mockApiService = new MockApiService();
+    const mockMomentService = new MockMomentService();
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], {type: 'text/html'});
         blob['lastModifiedDate'] = '';
@@ -23,14 +32,18 @@ describe('BonusService Test', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            providers: [BonusService,
-                {provide: ApiService, useValue: mockApiService}]
+            providers: [
+                {provide: ApiService, useValue: mockApiService},
+                {provide: MomentService, useValue: mockMomentService},
+            ]
         });
     });
 
-    beforeEach(inject([BonusService], (
-        bonusService: BonusService) => {
-        underTest = bonusService;
+    beforeEach(inject([ApiService, MomentService], (
+        apiService: ApiService,
+        momentService: MomentService,
+    ) => {
+        underTest = new BonusService(apiService, momentService);
     }));
 
     it('Method registerFixedBonus SHOULD send correct conditions WHEN called', () => {
@@ -52,6 +65,23 @@ describe('BonusService Test', () => {
         expect(mockApiService.postFormDataAndExtractResult).toHaveBeenCalledWith(url, formData);
         actual.subscribe(value => {
             Assert.assertSame(expected, value);
+        });
+    });
+
+    it('Method updateBonusSettingStatus SHOULD change status WHEN called', () => {
+        // given
+        const url: string = '/v1/staff/bonus-settings/status';
+        const bonusSettingId = 12;
+        const status = true;
+        spyOn(mockApiService, 'putDataAndGetResponseStatus').and.returnValue(of(200));
+
+        // when
+        let actual = underTest.updateBonusSettingStatus(bonusSettingId, status);
+
+        // then
+        expect(mockApiService.putDataAndGetResponseStatus).toHaveBeenCalledWith(url, {status: status, bonusSettingId: bonusSettingId});
+        actual.subscribe(value => {
+            Assert.assertSame(200, value);
         });
     });
 });

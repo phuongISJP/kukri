@@ -1,0 +1,9 @@
+.site-ids-items {
+    display: flex;
+    .item-cell {
+        width: 20%;
+        padding: 0 10px;
+        margin: 4px;
+        border: 1px solid #ccc;
+    }
+}

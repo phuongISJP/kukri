@@ -1,6 +1,6 @@
-import {NgModule} from '@angular/core';
-import {RegisterCsvModule} from './register-csv/register-csv.module';
-import {FixedBonusComponent} from './fixed-bonus.component';
+import { NgModule } from '@angular/core';
+import { FixedBonusComponent } from './fixed-bonus.component';
+import { RegisterCsvModule } from './register-csv/register-csv.module';
 
 @NgModule({
     imports: [RegisterCsvModule],

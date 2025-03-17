@@ -5,6 +5,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {
     BaseModule, DirectivesModule,
     LoaderModule,
+    MaxLinesValidatorModule,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
     PaginationModule,
@@ -55,6 +56,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
         BonusMappingModule,
         NgSelectModule,
         DirectivesModule,
+        MaxLinesValidatorModule
     ],
     declarations: [BonusReportComponent],
     exports: [BonusReportComponent],
