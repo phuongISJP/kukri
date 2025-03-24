@@ -15,7 +15,7 @@ import { DeviceService } from "../../services";
 export class NotificationsBlockComponent implements OnChanges, OnDestroy {
     @Input() notifications: Notification[] = [];
     @Input() pageSize = 1;
-    @Input() maxPages = 3;
+    @Input() maxPages = 8;
     totalPages = 1;
     currentPage = 1;
     itemGroups: Notification[][] = [];
