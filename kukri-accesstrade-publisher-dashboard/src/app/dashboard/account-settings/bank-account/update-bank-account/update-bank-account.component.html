@@ -161,7 +161,7 @@
                                         (change)="onCurrencyChanged($event)"
                                         [(ngModel)]="selectedCurrency.value"
                                 ></ng-select>
-                                <p *ngIf="!selectedCurrency.value && editBankAccountForm.control.get('currency')?.touched || editBankAccountForm.control.get('currency')?.dirty"
+                                <p *ngIf="!selectedCurrency.value && (editBankAccountForm.control.get('currency')?.touched || editBankAccountForm.control.get('currency')?.dirty)"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>

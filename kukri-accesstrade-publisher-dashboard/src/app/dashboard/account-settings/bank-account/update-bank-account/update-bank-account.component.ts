@@ -128,12 +128,12 @@ export class UpdateBankAccountComponent implements OnInit, CanComponentDeactivat
         this.checkOtherBank(selectedBank);
     }
 
-    onBankAccountTypeChanged(selectedBankAccountType: ItemGroup) {
+    onBankAccountTypeChanged(selectedBankAccountType: ItemGroup | any ) {
         this.editBankAccountForm.form.markAsDirty();
         this.selectedBankAccountType = selectedBankAccountType;
     }
 
-    onCurrencyChanged( selectedCurrency: ItemGroup ) {
+    onCurrencyChanged( selectedCurrency: ItemGroup | any ) {
         this.editBankAccountForm.form.markAsDirty();
         this.selectedCurrency = selectedCurrency;
         this.bankAccount.currency = new Currency(
