@@ -13,17 +13,44 @@ import { env } from '../../../environments/environment';
 import { BaseOnboardingEmailComponent } from './base-onboarding-email.component';
 import { DetailsComponent } from './details/details.component';
 import { ActivatedRoute } from '@angular/router';
+import { isNumber } from '@ng-bootstrap/ng-bootstrap/util/util';
 
 
 @Component( {
     templateUrl: './onboarding-email.component.html'
 } )
 export class OnboardingEmailComponent implements OnInit {
+    emailType = EmailType;
+    emailTypes = EmailTypes;
+    selectedCountryCode: string;
+    selectedOnboardingType: number;
+    types: string[];
+    componentRef: BaseOnboardingEmailComponent;
+    userType: string;
+
+    isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
+    countries: Country[] = [];
+
+    isDetailsPage = true;
+    isLoading: boolean;
+    isFailed = false;
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
                  protected permissionService: PermissionService,
                  private route: ActivatedRoute ) {
+    }
+
+    ngOnInit() {
+        this.permissionService.hasPermission( this.isPublisher() ? Permissions.publisherOnboardingEmailShow : Permissions.influencerOnboardingEmailShow ).subscribe(
+            hasPermission => {
+                if ( hasPermission ) {
+                    this.setSelectedOnboardingType();
+                    this.setTypes();
+                    this.getPermittedCountries();
+                }
+            }
+        );
     }
 
     get errorMessage() {
@@ -42,14 +69,12 @@ export class OnboardingEmailComponent implements OnInit {
     }
 
     get getSelectedOnboardingType() {
-        if (this.componentRef) {
-            const selectedType = Number(this.componentRef.selectedOnboardingType);
-            if (!isNaN(selectedType)) {
-                this.selectedOnboardingType = selectedType;
-            } else {
-                this.componentRef.selectedOnboardingType = this.selectedOnboardingType;
-            }
+        if ( this.componentRef && Number( this.componentRef.selectedOnboardingType ) ) {
+            this.selectedOnboardingType = this.componentRef.selectedOnboardingType;
+        } else {
+            this.componentRef.selectedOnboardingType = this.selectedOnboardingType;
         }
+
         return this.selectedOnboardingType;
     }
 
@@ -59,34 +84,6 @@ export class OnboardingEmailComponent implements OnInit {
 
     get getPermission() {
         return this.componentRef.hasPermission;
-    }
-    emailType = EmailType;
-    emailTypes = EmailTypes;
-    selectedCountryCode: string;
-    selectedOnboardingType: number;
-    types: string[];
-    componentRef: BaseOnboardingEmailComponent;
-    userType: string;
-
-    isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
-    countries: Country[] = [];
-
-    isDetailsPage = true;
-    isLoading: boolean;
-    isFailed = false;
-
-    protected readonly Number = Number;
-
-    ngOnInit() {
-        this.permissionService.hasPermission( this.isPublisher() ? Permissions.publisherOnboardingEmailShow : Permissions.influencerOnboardingEmailShow ).subscribe(
-                hasPermission => {
-                    if ( hasPermission ) {
-                        this.setSelectedOnboardingType();
-                        this.setTypes();
-                        this.getPermittedCountries();
-                    }
-                }
-            );
     }
 
     setUserType() {
@@ -102,13 +99,7 @@ export class OnboardingEmailComponent implements OnInit {
     }
 
     setTypes() {
-        if (typeof this.userType === 'string' && this.userType.trim() !== '') {
-            this.types = Object.keys(this.emailType)
-                .filter(data => data.indexOf(this.userType.toUpperCase()) >= 0)
-                .slice();
-        } else {
-            this.types = [];
-        }
+        this.types = Object.keys( this.emailType ).filter( data => data.indexOf(this.userType.toUpperCase()) >= 0).slice();
     }
 
     selectCountryTab( countryCode: string ) {
@@ -143,4 +134,5 @@ export class OnboardingEmailComponent implements OnInit {
             }
         );
     }
+
 }

@@ -1,9 +1,14 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
-import { EmailType, EmailTypes, Permissions } from '../../../shared/constants';
-import { CountryService, EmailTemplateService, PermissionService } from "../../../shared/services";
+import {
+    CountryService,
+    EmailTemplateService,
+    EmailType,
+    EmailTypes,
+    PermissionService,
+    SanitizeHtmlPipe
+} from '../../../shared';
 import { BaseOnboardingEmailComponent } from "../base-onboarding-email.component";
-import { SanitizeHtmlPipe } from "../../../shared/pipes/common/sanitize-html.pipe";
 import { HttpResponse } from '@angular/common/http';
 
 @Component( {

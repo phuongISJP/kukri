@@ -1,18 +1,16 @@
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     childSpecificEditorClassName,
-    EmailTemplateFormat,
-    EmailType,
-    Permissions
-} from '../../shared/constants';
-import {
     CountryService,
+    EmailTemplate,
+    EmailTemplateFormat,
     EmailTemplateService,
-    PermissionService
-} from "../../shared/services";
-import { EmailTemplate } from "../../shared/models";
-import { SanitizeHtmlPipe } from "../../shared/pipes";
-import { parentSpecificEditorClassNames } from "../../shared/constants/email-template/common";
+    EmailType,
+    parentSpecificEditorClassNames,
+    Permissions,
+    PermissionService,
+    SanitizeHtmlPipe
+} from '../../shared';
 import { Directive } from "@angular/core";
 
 @Directive()
