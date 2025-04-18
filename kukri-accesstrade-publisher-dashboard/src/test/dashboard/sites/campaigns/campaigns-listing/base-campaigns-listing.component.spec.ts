@@ -1,4 +1,4 @@
-import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
+import { fakeAsync, inject, TestBed, tick, discardPeriodicTasks } from '@angular/core/testing';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
@@ -139,7 +139,6 @@ describe( 'BaseCampaignsListingComponent', () => {
                 activatedRoute,
                 router,
                 creativeService, localStorageService, viewportScroller, store, publisherAccountService );
-        }
     ) );
 
     it( 'Method ngOnInit SHOULD call correct methods and set values WHEN called', () => {
@@ -169,55 +168,6 @@ describe( 'BaseCampaignsListingComponent', () => {
         expect( underTest.handleResponseStatus ).toHaveBeenCalled();
         expect( underTest.getPublisherCurrency).toHaveBeenCalled();
     } );
-
-
-    it( 'Method ngAfterViewChecked SHOULD set isFetchingMoreCampaigns to true and call loadCampaigns after 1 second if checkForceLoadCampaign and isForceLoadCampaign are true', fakeAsync( () => {
-        // given
-        spyOn( underTest, 'checkForceLoadCampaign' ).and.returnValue( true );
-        underTest.isForceLoadCampaign = true;
-        spyOn( underTest, 'loadCampaigns' ).and.stub();
-
-        // when
-        underTest.ngAfterViewChecked();
-
-        // then
-        expect( underTest.isFetchingMoreCampaigns ).toBeTruthy();
-        tick( 1000 );
-        expect( underTest.loadCampaigns ).toHaveBeenCalled();
-        expect( underTest.isForceLoadCampaign ).toBeFalsy();
-    } ) );
-
-    it( 'Method ngAfterViewChecked SHOULD not call loadCampaigns if checkForceLoadCampaign is false', fakeAsync( () => {
-        // given
-        spyOn( underTest, 'checkForceLoadCampaign' ).and.returnValue( false );
-        underTest.isForceLoadCampaign = true;
-        spyOn( underTest, 'loadCampaigns' ).and.stub();
-
-        // when
-        underTest.ngAfterViewChecked();
-
-        // then
-        expect( underTest.isFetchingMoreCampaigns ).toBeFalsy();
-        tick( 1000 );
-        expect( underTest.loadCampaigns ).not.toHaveBeenCalled();
-        expect( underTest.isForceLoadCampaign ).toBeTruthy();
-    } ) );
-
-    it( 'Method ngAfterViewChecked SHOULD not call loadCampaigns if isForceLoadCampaign is false', fakeAsync( () => {
-        // given
-        spyOn( underTest, 'checkForceLoadCampaign' ).and.returnValue( true );
-        underTest.isForceLoadCampaign = false;
-        spyOn( underTest, 'loadCampaigns' ).and.stub();
-
-        // when
-        underTest.ngAfterViewChecked();
-
-        // then
-        expect( underTest.isFetchingMoreCampaigns ).toBeFalsy();
-        tick( 1000 );
-        expect( underTest.loadCampaigns ).not.toHaveBeenCalled();
-        expect( underTest.isForceLoadCampaign ).toBeFalsy();
-    } ) );
 
     it( 'Method getLatestCampaign SHOULD set correct latest campaigns list WHEN called', () => {
         // given
@@ -1224,4 +1174,34 @@ describe( 'BaseCampaignsListingComponent', () => {
         // then
         expect( result ).toBeFalsy();
     } );
+    
+    it( 'Method ngAfterViewInit SHOULD set timeout to call checkAndLoadMoreContent and update startIndex WHEN called', fakeAsync(() => {
+        // given
+        underTest.conditions = new FindCampaignListRequest(
+            underTest.siteId, 'testKeyword',
+            '1|2', 'type1|type2', 'app1|app2',
+            'country1|country2', 0, 10 );
+
+        underTest.ngAfterViewInit();
+        tick(500); 
+
+        // then
+        expect( underTest.startIndex ).toBe( underTest.loadMoreCampaignCount );
+        expect( underTest.conditions.startIndex ).toBe( underTest.loadMoreCampaignCount );
+    }));
+    
+    it( 'Method ngAfterViewInit SHOULD properly store the timeout reference for cleanup WHEN called', fakeAsync(() => {
+        // given
+        spyOn( window, 'setTimeout' ).and.callThrough();
+        
+        // when
+        underTest.ngAfterViewInit();
+        
+        // then
+        expect( window.setTimeout ).toHaveBeenCalledWith( jasmine.any(Function), 500 );
+        
+        tick(500); 
+        discardPeriodicTasks(); 
+    }));
+    
 } );

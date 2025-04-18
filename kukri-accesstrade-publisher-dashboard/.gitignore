@@ -28,6 +28,7 @@ testem.log
 /typings
 .editorconfig
 package-lock.json
+.vscode
 
 # e2e
 /e2e/*.js

@@ -2,6 +2,7 @@ import { ActivatedRoute, Params, Router, UrlTree } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import {
     AfterViewChecked,
+    AfterViewInit,
     Component,
     HostListener,
     OnDestroy,
@@ -67,7 +68,7 @@ import { selectPublisherCurrency } from "../../../../store/selectors/account.sel
     selector: 'app-base-campaigns-listing',
     templateUrl: './base-campaigns-listing.component.html',
 })
-export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent implements OnInit, AfterViewChecked, OnDestroy {
+export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent implements OnInit, OnDestroy, AfterViewInit {
 
     isLoading: boolean;
     isLoadingMore: boolean;
@@ -135,6 +136,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     recommendTab = 'recommended';
     publisherCurrency: string;
     appliedIds: number[] = [];
+    delayTime = 500;
 
     campaignSelectors: { selector: any, type: string }[] = [
         { selector: selectUnaffiliatedCampaigns, type: 'unaffiliatedCampaigns' },
@@ -144,6 +146,9 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         { selector: selectRejectedCampaigns, type: 'rejectedCampaigns' },
         { selector: selectTerminatedCampaigns, type: 'terminatedCampaigns' }
     ];
+
+    private checkContentTimeout: any = null;
+    private initialLoadCheckTimeout: any = null;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -172,18 +177,36 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.getPublisherCurrency();
     }
 
-    ngAfterViewChecked() {
-        if ( this.checkForceLoadCampaign() && this.isForceLoadCampaign ) {
-            this.isFetchingMoreCampaigns = true;
-            setTimeout( () => {
-                this.loadCampaigns();
-                this.isForceLoadCampaign = false;
-            }, 1000 );
+    ngAfterViewInit() {
+        this.initialLoadCheckTimeout = setTimeout( () => {
+            this.startIndex = this.loadMoreCampaignCount;
+            if ( this.conditions ) {
+                this.checkAndLoadMoreContent();
+            }
+        }, this.delayTime );
+    }
+
+    shouldLoadMoreContent(): boolean {
+        if ( this.loadMoreCampaignCount >= this.totalCampaignCount || !this.checkForceLoadCampaign() ||  this.isFetchingMoreCampaigns ) {
+            return false;
         }
+
+        const viewportHeight = window.innerHeight;
+        const contentHeight = document.body.scrollHeight;
+
+        return contentHeight * 0.9 < viewportHeight && this.isCampaignStillAvailable();
     }
 
     ngOnDestroy() {
         this.subscriptions.forEach( subscription => subscription.unsubscribe() );
+
+        if ( this.checkContentTimeout ) {
+            clearTimeout( this.checkContentTimeout );
+        }
+
+        if ( this.initialLoadCheckTimeout ) {
+            clearTimeout( this.initialLoadCheckTimeout );
+        }
     }
 
     getPublisherCurrency() {
@@ -263,8 +286,10 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     handleAfterApplyCampaignSuccess() {
         this.subscriptions.push( this.selectApplyCampaignSuccess$.subscribe( campaignIds => {
-            this.appliedIds = Array.from(new Set([...this.appliedIds, ...campaignIds]));
-            if ( !this.applyingCampaignIds.length ) { return; }
+            this.appliedIds = Array.from( new Set( [...this.appliedIds, ...campaignIds] ) );
+            if ( !this.applyingCampaignIds.length ) {
+                return;
+            }
             this.resetSelectedCampaigns();
             this.countCampaignSummary();
             if ( this.getCurrentTab() === this.recommendTab ) {
@@ -276,12 +301,12 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         } ) );
     }
 
-    updateRecommendedCampaigns(campaignIds: number[]): void {
-        this.recommendedCampaigns = this.recommendedCampaigns.map(group => {
+    updateRecommendedCampaigns( campaignIds: number[] ): void {
+        this.recommendedCampaigns = this.recommendedCampaigns.map( group => {
             return {
                 ...group,
-                campaigns: group.campaigns.map(campaign => {
-                    if (campaignIds.includes(campaign.id)) {
+                campaigns: group.campaigns.map( campaign => {
+                    if ( campaignIds.includes( campaign.id ) ) {
                         return {
                             ...campaign,
                             affiliationStatus: affiliationStatus.applying,
@@ -289,9 +314,9 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
                         };
                     }
                     return campaign;
-                }),
+                } ),
             };
-        });
+        } );
     }
 
     getLatestCampaigns() {
@@ -303,7 +328,9 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     setLatestCampaigns( campaigns: Campaign[] ) {
-        if ( !campaigns || campaigns.length === 0 || this.latestCampaigns.length === 0 ) { return; }
+        if ( !campaigns || campaigns.length === 0 || this.latestCampaigns.length === 0 ) {
+            return;
+        }
         campaigns.forEach( ( campaign: Campaign ) => {
             campaign = {
                 ...campaign,
@@ -327,19 +354,44 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     setCampaigns( campaigns: Campaign[], type: string ) {
+        if ( campaigns.length === 0 ) return;
+
         if ( campaigns.length < this.totalCampaignCount ) {
-            this[type] = this.removeDuplicateData( this[type].concat( campaigns ) );
-            this.isFetchingMoreCampaigns = false;
-            this.conditions = {
-            ...this.conditions,
-            startIndex: this.conditions.startIndex + campaigns.length
-        };
-            this.startIndex = this.conditions.startIndex
-            this.campaigns = this[type];
+            const currentIds = this[type].map( campaign => campaign.id );
+            const newCampaigns = campaigns.filter( newCampaign => !currentIds.includes( newCampaign.id ) );
+
+            if ( newCampaigns.length > 0 ) {
+                this[type] = this[type].concat( newCampaigns );
+                this.isFetchingMoreCampaigns = false;
+
+                this.conditions = {
+                    ...this.conditions,
+                    startIndex: this.conditions.startIndex + newCampaigns.length
+                };
+                this.startIndex = this.conditions.startIndex;
+                this.campaigns = this[type];
+                if ( this.checkContentTimeout ) {
+                    clearTimeout( this.checkContentTimeout );
+                }
+                this.checkContentTimeout = setTimeout( () => {
+                    if ( this.shouldLoadMoreContent() ) {
+                        if ( !this.isFetchingMoreCampaigns && this.conditions.startIndex < this.totalCampaignCount ) {
+                            this.isFetchingMoreCampaigns = true;
+                            this.loadCampaigns( true );
+                        }
+                    }
+                }, this.delayTime );
+            } else {
+                this.isFetchingMoreCampaigns = false;
+            }
         } else {
             this[type] = campaigns;
             this.campaigns = this[type];
+            this.checkContentTimeout = setTimeout( () => {
+                this.checkAndLoadMoreContent();
+            }, this.delayTime );
         }
+
         this.setAppliedCampaigns( this.campaigns );
         this.setLatestCampaigns( this.campaigns );
     }
@@ -558,9 +610,18 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     private setAppliedCampaigns( campaigns: Campaign[] ): void {
-        if ( !campaigns || campaigns.length === 0 ) { return; }
+        if ( !campaigns || campaigns.length === 0 ) {
+            return;
+        }
         campaigns.forEach( ( campaign: Campaign ) => {
             campaign.isApplied = this.appliedIds.includes( campaign.id );
         } );
+    }
+
+    private checkAndLoadMoreContent() {
+        if ( this.shouldLoadMoreContent() ) {
+            this.isFetchingMoreCampaigns = true;
+            this.loadCampaigns( true );
+        }
     }
 }
