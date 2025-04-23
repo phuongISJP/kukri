@@ -1,5 +1,5 @@
-## Zube card
-Add zube card link here.
+## JIRA CARD
+Add JIRA card link here.
 
 ## Other Modified projects
 Add links to modified projects related to this card.

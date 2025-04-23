@@ -77,10 +77,9 @@ export class AffiliateLinkComponent implements OnInit, OnChanges {
         this.urlWithSubIds = this.urlWithoutSubIds + (this.subIdsString ?  '?' + this.subIdsString : '');
     }
 
-    onCopy( affiliateLink: string, affiliateLinkHidedSubId: string) {
-        const copiedLink = this.hideSubIdCheckbox ? affiliateLinkHidedSubId : affiliateLink;
-        this.clipboard.copy( copiedLink );
-        this.copyAffiliateLink.emit( { affiliateLink: copiedLink } );
+    onCopy( affiliateLink: string) {
+        this.clipboard.copy( affiliateLink );
+        this.copyAffiliateLink.emit( { affiliateLink: affiliateLink } );
     }
 
     share( affiliateLink: string ) {
