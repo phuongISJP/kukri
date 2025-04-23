@@ -22,5 +22,6 @@ export module env {
     export const globalMetaTagDescription = "";
     export const influencerDashboardUrl = "";
     export const shopBonusPageLink = '';
+    export const tiktokShopBonusPageLink = '';
     export const isShopBonusEnabled: any = {};
 }

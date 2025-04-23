@@ -11,7 +11,7 @@ import {
     accountTypes,
     BankAccount,
     CampaignService,
-    campaignStatus,
+    campaignStatus, countryCodes,
     CountryService,
     CryptoService,
     ErrorLogService,
@@ -69,7 +69,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     sitesIsEmpty: boolean;
     isSingleSignOn: boolean = false;
     shopBonusPageLink: string = '';
+    tiktokShopBonusPageLink: string = '';
     isShopBonusEnabled: boolean = false;
+    isMyCountry: boolean = false;
     currentPath: string;
     menuItemIds = menuItemIds;
     pageTitle: string = 'Dashboard';
@@ -267,11 +269,13 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
             const aes256Secret = data[0];
             const countryCode = data[1].toLowerCase();
             this.publisherCountryCode = countryCode;
+            this.isMyCountry = this.isMalaysiaCountry(countryCode);
             this.countryService.publisherCountryCode.next( countryCode );
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
             this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${this.publisherCountryCode}`;
             this.shopBonusPageLink = this.getShopBonusPageLink() + `${aes256Secret}`;
+            this.tiktokShopBonusPageLink = this.getTiktokShopBonusPageLink() + `${aes256Secret}`;
             this.setShopBonusEnabled( this.publisherCountryCode );
         } );
     }
@@ -286,6 +290,14 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
 
     getShopBonusPageLink() {
         return env.shopBonusPageLink;
+    }
+
+    getTiktokShopBonusPageLink() {
+        return env.tiktokShopBonusPageLink;
+    }
+
+    isMalaysiaCountry(countryCode: string) {
+        return countryCode.toLowerCase() == countryCodes.malaysia.toLowerCase();
     }
 
     setReferralMenu() {

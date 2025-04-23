@@ -27,6 +27,8 @@ export namespace menuItemIds {
     export const CAMPAIGNS = 'campaigns';
     export const VOUCHERS = 'vouchers';
     export const SHOP_BONUS = 'shop-bonus';
+    export const SHOP_BONUS_SHOPEE = 'shop-bonus-shopee';
+    export const SHOP_BONUS_TIKTOK = 'shop-bonus-tiktok';
     export const CREATIVES = 'creatives';
     export const CUSTOM_CREATIVE = 'custom-creative';
     export const REPORTS = 'reports';

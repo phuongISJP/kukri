@@ -100,11 +100,30 @@
             </a>
           </li>
           <li *ngIf="isShopBonusEnabled" class="menu-item">
-            <a [id]="menuItemIds.SHOP_BONUS" [href]="shopBonusPageLink" target="_blank" class="parent-link">
+            <a *ngIf="!isMyCountry" [id]="menuItemIds.SHOP_BONUS" [href]="shopBonusPageLink" target="_blank" class="parent-link">
               <span class="material-symbols-outlined">payments</span>
               <span class="text-menu">{{'Shop Bonus' | translate}}</span>
               <span class="badge badge-xs badge-success" style="margin-left:110px">new</span>
             </a>
+            <a *ngIf="isMyCountry" [id]="menuItemIds.SHOP_BONUS" href="javascript:;" data-toggle="dropdown" class="parent-link">
+              <span class="material-symbols-outlined">payments</span>
+              <span class="text-menu">{{'Shop Bonus' | translate}}</span>
+              <span class="material-symbols-outlined arrow-right">chevron_right</span>
+            </a>
+            <ul *ngIf="isMyCountry" class="inner-drop list-unstyled">
+              <li class="sub-menu-item">
+                <a [href]="shopBonusPageLink" target="_blank" class="sub-link">
+                  <span class="material-symbols-outlined">shopping_bag</span>
+                  {{"Shopee Bonus" | translate}}
+                </a>
+              </li>
+              <li class="sub-menu-item">
+                <a [href]="tiktokShopBonusPageLink" target="_blank" class="sub-link">
+                  <span class="material-symbols-outlined">storefront</span>
+                  {{"Tiktok Bonus" | translate}}
+                </a>
+              </li>
+            </ul>
           </li>
           <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]"></tutorial-overlay>
           <li *ngIf="hasApprovedSite" class="dropdown menu-item">
