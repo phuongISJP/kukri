@@ -24,6 +24,7 @@ export module env {
     export const globalMetaTagDescription = "";
     export const influencerDashboardUrl = "https://influencer-staging.accesstrade.global";
     export const shopBonusPageLink = "https://shop-bonus.accesstrade.global/autologin.php?secret="
+    export const tiktokShopBonusPageLink = '';
     export const isShopBonusEnabled: any = {
         vn: false
     };

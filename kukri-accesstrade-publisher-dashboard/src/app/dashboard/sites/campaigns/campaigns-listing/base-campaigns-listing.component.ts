@@ -104,7 +104,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     textLinks: TextLink[];
     isFetchingMoreCampaigns = false;
     lastScrollPosition = 0;
-    readonly loadMoreCampaignCount = 18;
+    loadMoreCampaignCount = 18;
     totalCampaignCount = 0;
     campaignType = '';
     currencyCode: string

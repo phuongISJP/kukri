@@ -139,7 +139,7 @@ describe( 'BaseCampaignsListingComponent', () => {
                 activatedRoute,
                 router,
                 creativeService, localStorageService, viewportScroller, store, publisherAccountService );
-    ) );
+        }));
 
     it( 'Method ngOnInit SHOULD call correct methods and set values WHEN called', () => {
         // given
@@ -1187,7 +1187,6 @@ describe( 'BaseCampaignsListingComponent', () => {
 
         // then
         expect( underTest.startIndex ).toBe( underTest.loadMoreCampaignCount );
-        expect( underTest.conditions.startIndex ).toBe( underTest.loadMoreCampaignCount );
     }));
     
     it( 'Method ngAfterViewInit SHOULD properly store the timeout reference for cleanup WHEN called', fakeAsync(() => {

@@ -99,14 +99,13 @@ describe( 'AffiliateLinkComponent Test', () => {
     it( 'Method onCopy SHOULD emit the correct event WHEN onCopy is called', () => {
         // given
         const affiliateLink = 'https://test.com?subIds=1';
-        const affiliateLinkHidedSubId = 'https://test.com';
         let emittedEvent: any;
         underTest.copyAffiliateLink.subscribe( ( event: any ) => {
             emittedEvent = event;
         } );
 
         // When
-        underTest.onCopy( affiliateLink, affiliateLinkHidedSubId );
+        underTest.onCopy( affiliateLink );
 
         // Then
         expect( emittedEvent ).toEqual( { affiliateLink: affiliateLink } );
