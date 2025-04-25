@@ -3,18 +3,31 @@ import {
 } from '../../../../../../../../app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
 import { inject, TestBed } from '@angular/core/testing';
 import {
+    Campaign,
     CampaignService,
     dateRangeLabels,
+    FindCampaignDetailsRequest,
+    MomentService,
     rewardType,
+    SiteService,
     StringService,
     UpsizedReward
 } from '../../../../../../../../app';
+import { Observable, of, throwError } from 'rxjs';
+import { HourlyRewardItem } from '../../../../../../../../app/shared/models/campaigns/hourly-reward.model';
 
 class MockCampaignService {
     detectUpsizedRewards() {
     }
 
     buildCampaignUpsizedRewardsPath() {
+    }
+
+    getHourlyReward(): Observable<any> {
+        return new Observable();
+    }
+
+    detectHourlyRewards(): any {
     }
 }
 
@@ -23,37 +36,134 @@ class MockStringService {
     }
 }
 
+class MockMomentService {
+    getMomentStartDateOfThisMonth() {
+    }
+
+    getMomentEndDateOfThisMonth() {
+    }
+
+    formatDate() {
+    }
+
+    defaultDateFormat = 'YYYY-MM-DD';
+}
+
+class MockSiteService {
+    getCurrentSiteId(): number {
+        return 0;
+    }
+}
+
 describe( 'UpsizedRewardComponent Test', () => {
     let underTest: UpsizedRewardComponent;
     const mockCampaignService = new MockCampaignService();
     const mockStringService = new MockStringService();
+    const mockMomentService = new MockMomentService();
+    const mockSiteService = new MockSiteService();
+
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: StringService, useValue: mockStringService }
+                { provide: StringService, useValue: mockStringService },
+                { provide: MomentService, useValue: mockMomentService },
+                { provide: SiteService, useValue: mockSiteService }
             ]
         } );
     } );
-    beforeEach( inject( [CampaignService, StringService],
+
+    beforeEach( inject( [CampaignService, StringService, MomentService, SiteService],
             (
                 campaignService: CampaignService,
-                stringService: StringService
+                stringService: StringService,
+                momentService: MomentService,
+                siteService: SiteService
             ) => {
-                underTest = new UpsizedRewardComponent( campaignService, stringService );
+                underTest = new UpsizedRewardComponent(
+                    campaignService,
+                    stringService,
+                    momentService,
+                    siteService
+                );
             }
         )
     );
 
-    it( 'Method ngOnInit SHOULD call correct methods WHEN initials', () => {
+    it( 'Method ngOnInit SHOULD call initConditions and loadHourlyRewards', () => {
         // given
-        spyOn( mockCampaignService, 'detectUpsizedRewards' ).and.stub();
+        spyOn( underTest, 'initConditions' ).and.stub();
+        spyOn( underTest, 'loadHourlyRewards' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.detectUpsizedRewards ).toHaveBeenCalled();
+        expect( underTest.initConditions ).toHaveBeenCalled();
+        expect( underTest.loadHourlyRewards ).toHaveBeenCalled();
+    } );
+
+    it( 'Method initConditions SHOULD initialize conditions with current siteId and campaignId', () => {
+        // given
+        const mockSiteId = 123;
+        const mockCampaignId = 456;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( mockSiteId );
+        underTest.campaign = new Campaign( mockCampaignId, 'Test Campaign' );
+
+        // when
+        underTest.initConditions();
+
+        // then
+        expect( underTest.conditions ).toEqual( new FindCampaignDetailsRequest( mockCampaignId, mockSiteId ) );
+    } );
+
+    it( 'Method loadHourlyRewards SHOULD load hourly rewards and set hourlyRewards on success', () => {
+        // given
+        const mockHourlyRewards = [
+            new HourlyRewardItem('cpa', 'Category 1', 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false),
+            new HourlyRewardItem('cps', 'Category 2', 200, 180, 'customer2', 180, '2023-01-01', '2023-01-31', false)
+        ];
+        const mockHourlyRewardResponse = {
+            hourlyRewards: mockHourlyRewards
+        };
+        const mockFilteredHourlyRewards = [
+            new HourlyRewardItem('cpa', 'Category 1', 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false)
+        ];
+
+        underTest.conditions = new FindCampaignDetailsRequest( 456, 123 );
+        spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( of( mockHourlyRewardResponse ) );
+        spyOn( mockCampaignService, 'detectHourlyRewards' ).and.returnValue( mockFilteredHourlyRewards );
+
+        // when
+        underTest.loadHourlyRewards();
+
+        // then
+        expect( mockCampaignService.getHourlyReward ).toHaveBeenCalledWith( underTest.conditions );
+        expect( mockCampaignService.detectHourlyRewards ).toHaveBeenCalledWith( mockHourlyRewards );
+        expect( underTest.hourlyRewards ).toEqual( mockFilteredHourlyRewards );
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( 'Method loadHourlyRewards SHOULD handle error and fallback to upsizedRewards', () => {
+        // given
+        const mockCampaign = new Campaign( 456, 'Test Campaign' );
+        const mockUpsizedRewards = [
+            new UpsizedReward( 'sales', 'Test', 1000, 99, 'type', '2024-10-01', '2024-10-31', false )
+        ];
+
+        underTest.campaign = mockCampaign;
+        underTest.conditions = new FindCampaignDetailsRequest( 456, 123 );
+        spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( throwError( 'Error' ) );
+        spyOn( mockCampaignService, 'detectUpsizedRewards' ).and.returnValue( mockUpsizedRewards );
+
+        // when
+        underTest.loadHourlyRewards();
+
+        // then
+        expect( mockCampaignService.getHourlyReward ).toHaveBeenCalledWith( underTest.conditions );
+        expect( mockCampaignService.detectUpsizedRewards ).toHaveBeenCalledWith( mockCampaign );
+        expect( underTest.upsizedRewards ).toEqual( mockUpsizedRewards );
+        expect( underTest.isLoading ).toBeFalsy();
     } );
 
     it( 'Method getUnit SHOULD return correct value WHEN type is cpaSales', () => {

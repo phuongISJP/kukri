@@ -13,6 +13,7 @@ import {
     UpsizedReward,
     UpsizedRewardListComponent
 } from '../../../../../../app';
+import { HourlyRewardItem } from '../../../../../../app/shared/models/campaigns/hourly-reward.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
@@ -41,6 +42,13 @@ class MockCampaignService {
     }
 
     detectUpsizedRewards(): any {
+    }
+
+    getHourlyReward(): Observable<any> {
+        return new Observable();
+    }
+
+    detectHourlyRewards(): any {
     }
 }
 
@@ -217,29 +225,27 @@ describe( 'UpsizedRewardListComponent Test', () => {
         expect( underTest.conditions ).toEqual( new FindCampaignDetailsRequest( 456, undefined, '2023-01-01', '2023-01-31' ) );
     } );
 
-    it( 'Method loadAllData SHOULD load all data and set the correct values', () => {
+    it( 'Method loadAllData SHOULD load all data and set the correct values with hourly rewards', () => {
         // given
-        const mockUpsizedRewards = [
-            new UpsizedReward( 'sales', 'Test', 1000,  99, 'type', '2024-10-01', '2024-10-31', false )
-        ];
         const mockCampaignDetails = new Campaign( 100, 'TEST' );
-        const mockCampaigns1 = [
-            new Campaign( 1, 'Campaign 1' ),
+        const mockHourlyRewards = [
+            new HourlyRewardItem('cpa', 'Category 1', 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false),
+            new HourlyRewardItem('cps', 'Category 2', 200, 180, 'customer2', 180, '2023-01-01', '2023-01-31', false)
         ];
-        const mockCampaigns2 = [
-            new Campaign( 2, 'Campaign 2' ),
+        const mockHourlyRewardResponse = {
+            hourlyRewards: mockHourlyRewards
+        };
+        const mockFilteredHourlyRewards = [
+            new HourlyRewardItem('cpa', 'Category 1', 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false),
+            new HourlyRewardItem('cps', 'Category 2', 200, 180, 'customer2', 180, '2023-01-01', '2023-01-31', false)
         ];
-        const mockCampaigns3 = [
-            new Campaign( 3, 'Campaign 3' ),
-        ];
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( 123 );
+
         spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( 'USD' ) );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( mockCampaignDetails ) );
-        spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( of( mockCampaigns1 ) );
-        spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( of( mockCampaigns2 ) );
-        spyOn( mockCampaignService, 'listAppliedCampaigns' ).and.returnValue( of( mockCampaigns3 ) );
-        spyOn( mockCampaignService, 'detectUpsizedRewards' ).and.returnValue( mockUpsizedRewards );
+        spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( of( mockHourlyRewardResponse ) );
+        spyOn( mockCampaignService, 'detectHourlyRewards' ).and.returnValue( mockFilteredHourlyRewards );
         spyOn( mockChangeDetectorRef, 'detectChanges' ).and.stub();
+        spyOn( underTest, 'applyPagination' ).and.callThrough();
 
         // when
         underTest.loadAllData();
@@ -247,30 +253,72 @@ describe( 'UpsizedRewardListComponent Test', () => {
         // then
         expect( underTest.currencyCode ).toBe( 'USD' );
         expect( underTest.campaignDetails ).toEqual( mockCampaignDetails );
-        expect( underTest.upsizedRewards ).toEqual( mockUpsizedRewards );
+        expect( underTest.hourlyRewards ).toEqual( mockFilteredHourlyRewards );
+        expect( underTest.allItemsCount ).toBe( 2 );
+        expect( underTest.applyPagination ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockChangeDetectorRef.detectChanges ).toHaveBeenCalled();
     } );
 
-    it( 'Method loadAllData SHOULD handle error WHEN loading all data', () => {
+    it( 'Method loadAllData SHOULD correctly apply pagination to hourly rewards', () => {
         // given
         const mockCampaignDetails = new Campaign( 100, 'TEST' );
-        const mockCampaigns1 = [
-            new Campaign( 1, 'Campaign 1' ),
-        ];
-        const mockCampaigns2 = [
-            new Campaign( 2, 'Campaign 2' ),
-        ];
-        const mockCampaigns3 = [
-            new Campaign( 3, 'Campaign 3' ),
-        ];
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( 123 );
-        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( throwError( 'Error' ) );
+        // Create 15 hourly rewards to test pagination
+        const mockHourlyRewards = Array.from({ length: 15 }, (_, i) =>
+            new HourlyRewardItem('cpa', `Category ${i+1}`, 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false)
+        );
+        const mockHourlyRewardResponse = {
+            hourlyRewards: mockHourlyRewards
+        };
+
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( 'USD' ) );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( mockCampaignDetails ) );
-        spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( of( mockCampaigns1 ) );
-        spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( of( mockCampaigns2 ) );
-        spyOn( mockCampaignService, 'listAppliedCampaigns' ).and.returnValue( of( mockCampaigns3 ) );
+        spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( of( mockHourlyRewardResponse ) );
+        spyOn( mockCampaignService, 'detectHourlyRewards' ).and.returnValue( mockHourlyRewards );
         spyOn( mockChangeDetectorRef, 'detectChanges' ).and.stub();
+
+        // Set page size to 10
+        underTest.pageSize = 10;
+        underTest.currentPage = 1;
+
+        // when
+        underTest.loadAllData();
+
+        // then
+        expect( underTest.hourlyRewards.length ).toBe( 15 );
+        expect( underTest.paginatedHourlyRewards.length ).toBe( 10 ); // Should show first 10 items
+        expect( underTest.allItemsCount ).toBe( 15 );
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( 'Method loadAllData SHOULD handle empty hourly rewards', () => {
+        // given
+        const mockCampaignDetails = new Campaign( 100, 'TEST' );
+        const mockHourlyRewardResponse = {
+            hourlyRewards: []
+        };
+
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( 'USD' ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( mockCampaignDetails ) );
+        spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( of( mockHourlyRewardResponse ) );
+        spyOn( mockCampaignService, 'detectHourlyRewards' ).and.returnValue( [] );
+        spyOn( mockChangeDetectorRef, 'detectChanges' ).and.stub();
+
+        // when
+        underTest.loadAllData();
+
+        // then
+        expect( underTest.hourlyRewards.length ).toBe( 0 );
+        expect( underTest.paginatedHourlyRewards.length ).toBe( 0 );
+        expect( underTest.allItemsCount ).toBe( 0 );
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( 'Method loadAllData SHOULD handle error WHEN loading all data', () => {
+        // given
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( throwError( 'Error' ) );
+        spyOn( mockChangeDetectorRef, 'detectChanges' ).and.stub();
+
         // when
         underTest.loadAllData();
 
@@ -279,19 +327,61 @@ describe( 'UpsizedRewardListComponent Test', () => {
         expect( mockChangeDetectorRef.detectChanges ).toHaveBeenCalled();
     } );
 
-    it( 'Method searchCampaignDetailsWithConditions SHOULD navigate to the correct URL and update campaign details on success', () => {
+    it( 'Method loadAllData SHOULD handle error WHEN getting campaign details', () => {
+        // given
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( 'USD' ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( throwError( 'Error' ) );
+        spyOn( mockChangeDetectorRef, 'detectChanges' ).and.stub();
+
+        // when
+        underTest.loadAllData();
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockChangeDetectorRef.detectChanges ).toHaveBeenCalled();
+    } );
+
+    it( 'Method loadAllData SHOULD handle error WHEN getting hourly rewards', () => {
+        // given
+        const mockCampaignDetails = new Campaign( 100, 'TEST' );
+
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( 'USD' ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( mockCampaignDetails ) );
+        spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( throwError( 'Error' ) );
+        spyOn( mockChangeDetectorRef, 'detectChanges' ).and.stub();
+
+        // when
+        underTest.loadAllData();
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockChangeDetectorRef.detectChanges ).toHaveBeenCalled();
+    } );
+
+    it( 'Method searchCampaignDetailsWithConditions SHOULD navigate to the correct URL and update campaign details with hourly rewards', () => {
         // given
         underTest.initPeriod = 'This Month';
         const mockCampaignDetails = new Campaign( 100, 'TEST' );
-        const mockUpsizedRewards = [
-            new UpsizedReward( 'sales', 'Test',  1000,  99, 'type', '2024-10-01', '2024-10-31', false )
+        const mockHourlyRewards = [
+            new HourlyRewardItem('cpa', 'Category 1', 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false),
+            new HourlyRewardItem('cps', 'Category 2', 200, 180, 'customer2', 180, '2023-01-01', '2023-01-31', false)
         ];
+        const mockHourlyRewardResponse = {
+            hourlyRewards: mockHourlyRewards
+        };
+        const mockFilteredHourlyRewards = [
+            new HourlyRewardItem('cpa', 'Category 1', 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false),
+            new HourlyRewardItem('cps', 'Category 2', 200, 180, 'customer2', 180, '2023-01-01', '2023-01-31', false)
+        ];
+
         underTest.conditions = new FindCampaignDetailsRequest( 1, 1, '2023-01-01', '2023-01-31' );
         spyOn( mockRouter, 'navigate' );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( mockCampaignDetails ) );
-        spyOn( mockCampaignService, 'detectUpsizedRewards' ).and.returnValue( mockUpsizedRewards );
+        spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( of( mockHourlyRewardResponse ) );
+        spyOn( mockCampaignService, 'detectHourlyRewards' ).and.returnValue( mockFilteredHourlyRewards );
         spyOn( mockChangeDetectorRef, 'detectChanges' ).and.stub();
         spyOn( mockStringService, 'trimAndLower' ).and.returnValue( 'this-month' );
+        spyOn( underTest, 'applyPagination' ).and.callThrough();
 
         // when
         underTest.searchCampaignDetailsWithConditions();
@@ -306,9 +396,72 @@ describe( 'UpsizedRewardListComponent Test', () => {
                 relativeTo: underTest.activatedRoute
             });
         expect( underTest.campaignDetails ).toEqual( mockCampaignDetails );
-        expect( underTest.upsizedRewards ).toEqual( mockUpsizedRewards );
+        expect( underTest.hourlyRewards ).toEqual( mockFilteredHourlyRewards );
+        expect( underTest.allItemsCount ).toBe( 2 );
+        expect( underTest.currentPage ).toBe( 1 ); // Should reset to first page
+        expect( underTest.applyPagination ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockChangeDetectorRef.detectChanges ).toHaveBeenCalled();
+    } );
+
+    it( 'Method searchCampaignDetailsWithConditions SHOULD correctly apply pagination to hourly rewards', () => {
+        // given
+        underTest.initPeriod = 'This Month';
+        const mockCampaignDetails = new Campaign( 100, 'TEST' );
+        // Create 15 hourly rewards to test pagination
+        const mockHourlyRewards = Array.from({ length: 15 }, (_, i) =>
+            new HourlyRewardItem('cpa', `Category ${i+1}`, 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false)
+        );
+        const mockHourlyRewardResponse = {
+            hourlyRewards: mockHourlyRewards
+        };
+
+        underTest.conditions = new FindCampaignDetailsRequest( 1, 1, '2023-01-01', '2023-01-31' );
+        underTest.currentPage = 2; // Set current page to 2 to verify it resets to 1
+        underTest.pageSize = 10;
+
+        spyOn( mockRouter, 'navigate' );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( mockCampaignDetails ) );
+        spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( of( mockHourlyRewardResponse ) );
+        spyOn( mockCampaignService, 'detectHourlyRewards' ).and.returnValue( mockHourlyRewards );
+        spyOn( mockChangeDetectorRef, 'detectChanges' ).and.stub();
+        spyOn( mockStringService, 'trimAndLower' ).and.returnValue( 'this-month' );
+
+        // when
+        underTest.searchCampaignDetailsWithConditions();
+
+        // then
+        expect( underTest.hourlyRewards.length ).toBe( 15 );
+        expect( underTest.paginatedHourlyRewards.length ).toBe( 10 ); // Should show first 10 items
+        expect( underTest.allItemsCount ).toBe( 15 );
+        expect( underTest.currentPage ).toBe( 1 ); // Should reset to first page
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( 'Method searchCampaignDetailsWithConditions SHOULD handle empty hourly rewards', () => {
+        // given
+        underTest.initPeriod = 'This Month';
+        const mockCampaignDetails = new Campaign( 100, 'TEST' );
+        const mockHourlyRewardResponse = {
+            hourlyRewards: []
+        };
+
+        underTest.conditions = new FindCampaignDetailsRequest( 1, 1, '2023-01-01', '2023-01-31' );
+        spyOn( mockRouter, 'navigate' );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( mockCampaignDetails ) );
+        spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( of( mockHourlyRewardResponse ) );
+        spyOn( mockCampaignService, 'detectHourlyRewards' ).and.returnValue( [] );
+        spyOn( mockChangeDetectorRef, 'detectChanges' ).and.stub();
+        spyOn( mockStringService, 'trimAndLower' ).and.returnValue( 'this-month' );
+
+        // when
+        underTest.searchCampaignDetailsWithConditions();
+
+        // then
+        expect( underTest.hourlyRewards.length ).toBe( 0 );
+        expect( underTest.paginatedHourlyRewards.length ).toBe( 0 );
+        expect( underTest.allItemsCount ).toBe( 0 );
+        expect( underTest.isLoading ).toBeFalsy();
     } );
 
     it( 'Method searchCampaignDetailsWithConditions SHOULD handle error WHEN fetching campaign details', () => {
@@ -325,6 +478,35 @@ describe( 'UpsizedRewardListComponent Test', () => {
 
         // then
         expect( mockStringService.trimAndLower ).toHaveBeenCalledWith( 'This Month' );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith(
+            ['/dashboard/sites/campaigns/1/all-upsized-rewards'],
+            {
+                queryParams: {
+                    period: 'this-month'
+                },
+                relativeTo: underTest.activatedRoute
+            }
+        );
+        expect( underTest.isLoading ).toBe( false );
+        expect( mockChangeDetectorRef.detectChanges ).toHaveBeenCalled();
+    } );
+
+    it( 'Method searchCampaignDetailsWithConditions SHOULD handle error WHEN fetching hourly rewards', () => {
+        // given
+        underTest.initPeriod = 'This Month';
+        const mockCampaignDetails = new Campaign( 100, 'TEST' );
+
+        underTest.conditions = new FindCampaignDetailsRequest( 1, 1, '2023-01-01', '2023-01-31' );
+        spyOn( mockRouter, 'navigate' );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( mockCampaignDetails ) );
+        spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( throwError( 'Error' ) );
+        spyOn( mockChangeDetectorRef, 'detectChanges' ).and.stub();
+        spyOn( mockStringService, 'trimAndLower' ).and.returnValue( 'this-month' );
+
+        // when
+        underTest.searchCampaignDetailsWithConditions();
+
+        // then
         expect( mockRouter.navigate ).toHaveBeenCalledWith(
             ['/dashboard/sites/campaigns/1/all-upsized-rewards'],
             {
@@ -432,6 +614,81 @@ describe( 'UpsizedRewardListComponent Test', () => {
         expect( underTest.conditions.fromDate ).toBe( '2023-01-01' );
         expect( underTest.conditions.toDate ).toBe( '2023-01-31' );
         expect( underTest.searchCampaignDetailsWithConditions ).toHaveBeenCalled();
+    } );
+
+    it( 'Method applyPagination SHOULD correctly paginate hourly rewards', () => {
+        // given
+        underTest.hourlyRewards = Array.from({ length: 25 }, (_, i) =>
+            new HourlyRewardItem('cpa', `Category ${i+1}`, 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false)
+        );
+
+        underTest.currentPage = 1;
+        underTest.pageSize = 10;
+
+        // when
+        underTest.applyPagination();
+
+        // then
+        expect( underTest.paginatedHourlyRewards.length ).toBe( 10 );
+        expect( underTest.paginatedHourlyRewards[0].name ).toBe( 'Category 1' );
+        expect( underTest.paginatedHourlyRewards[9].name ).toBe( 'Category 10' );
+
+        underTest.currentPage = 2;
+        underTest.applyPagination();
+
+        expect( underTest.paginatedHourlyRewards.length ).toBe( 10 );
+        expect( underTest.paginatedHourlyRewards[0].name ).toBe( 'Category 11' );
+        expect( underTest.paginatedHourlyRewards[9].name ).toBe( 'Category 20' );
+
+        underTest.currentPage = 3;
+        underTest.applyPagination();
+
+        expect( underTest.paginatedHourlyRewards.length ).toBe( 5 );
+        expect( underTest.paginatedHourlyRewards[0].name ).toBe( 'Category 21' );
+        expect( underTest.paginatedHourlyRewards[4].name ).toBe( 'Category 25' );
+
+        underTest.currentPage = 1;
+        underTest.pageSize = 5;
+        underTest.applyPagination();
+
+        expect( underTest.paginatedHourlyRewards.length ).toBe( 5 );
+        expect( underTest.paginatedHourlyRewards[0].name ).toBe( 'Category 1' );
+        expect( underTest.paginatedHourlyRewards[4].name ).toBe( 'Category 5' );
+    } );
+
+    it( 'Method pageChanged SHOULD update currentPage and apply pagination', () => {
+        // given
+        underTest.hourlyRewards = Array.from({ length: 25 }, (_, i) =>
+            new HourlyRewardItem('cpa', `Category ${i+1}`, 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false)
+        );
+        underTest.currentPage = 1;
+        underTest.pageSize = 10;
+        spyOn( underTest, 'applyPagination' ).and.callThrough();
+
+        // when
+        underTest.pageChanged(2);
+
+        // then
+        expect( underTest.currentPage ).toBe( 2 );
+        expect( underTest.applyPagination ).toHaveBeenCalled();
+    } );
+
+    it( 'Method pageSizeChanged SHOULD update pageSize, reset to first page and apply pagination', () => {
+        // given
+        underTest.hourlyRewards = Array.from({ length: 25 }, (_, i) =>
+            new HourlyRewardItem('cpa', `Category ${i+1}`, 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false)
+        );
+        underTest.currentPage = 2;
+        underTest.pageSize = 10;
+        spyOn( underTest, 'applyPagination' ).and.callThrough();
+
+        // when
+        underTest.pageSizeChanged(20);
+
+        // then
+        expect( underTest.pageSize ).toBe( 20 );
+        expect( underTest.currentPage ).toBe( 1 );
+        expect( underTest.applyPagination ).toHaveBeenCalled();
     } );
 
     it( 'Method getDateRangeFromPeriod SHOULD return correct date range for valid periodParams', () => {

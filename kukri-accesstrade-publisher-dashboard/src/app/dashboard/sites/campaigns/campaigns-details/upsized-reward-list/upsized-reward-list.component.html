@@ -35,18 +35,24 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr *ngFor="let item of upsizedRewards">
+                    <tr *ngFor="let item of paginatedHourlyRewards">
                         <td class="text-left font-size-14">{{ item.name }}</td>
                         <td class="text-left font-size-14">
                             {{ item.targetTimeFrom | date: datePipeDateFormat }}
                             ~ {{ item.targetTimeTo | date: datePipeDateFormat }}
                         </td>
                         <td class="d-flex gap5 align-items-center font-size-14 justify-content-end">
-                            <span class="font-size-14">{{ item.previousReward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
+                            <span class="font-size-14">{{ item.monthlyReward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
                             <span class="item-icon material-symbols-outlined font-size-16">arrow_forward</span>
-                            <div class="item-percent-group d-inline-block">
+                            <div *ngIf="item.monthlyReward < item.reward" class="item-percent-group d-inline-block">
                                 <div class="d-flex align-items-center">
                                     <span class="item-icon material-symbols-outlined">arrow_upward</span>
+                                    <span class="item-percent">{{ item.reward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
+                                </div>
+                            </div>
+                            <div *ngIf="item.monthlyReward > item.reward" class="item-percent-group-down d-inline-block">
+                                <div class="d-flex align-items-center">
+                                    <span class="item-icon material-symbols-outlined">arrow_downward</span>
                                     <span class="item-percent">{{ item.reward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
                                 </div>
                             </div>
@@ -54,6 +60,18 @@
                     </tr>
                     </tbody>
                 </table>
+
+                <div class="pagination-container mt-3" *ngIf="hourlyRewards && hourlyRewards.length > 0">
+                    <at-pagination
+                        [allItemsCount]="allItemsCount"
+                        [currentPageSize]="pageSize"
+                        [pageSizeOptions]="pageSizeOptions"
+                        [maxSize]="5"
+                        [currentPage]="currentPage"
+                        (onPageChange)="pageChanged($event)"
+                        (onPageSizeChange)="pageSizeChanged($event)">
+                    </at-pagination>
+                </div>
             </div>
         </div>
     </div>
