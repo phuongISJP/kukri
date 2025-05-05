@@ -107,8 +107,9 @@ export class DetailsTabComponent implements OnInit, AfterViewChecked, OnChanges 
     }
 
     ngOnChanges() {
-        if ( this.campaign && this.campaign.description ) {
-            this.safeDescription = this.sanitizer.bypassSecurityTrustHtml( this.campaign.description );
+        this.setValues();
+        if ( this.campaign && this.campaign.displayDescription ) {
+            this.safeDescription = this.sanitizer.bypassSecurityTrustHtml( this.campaign.displayDescription );
         }
     }
 
