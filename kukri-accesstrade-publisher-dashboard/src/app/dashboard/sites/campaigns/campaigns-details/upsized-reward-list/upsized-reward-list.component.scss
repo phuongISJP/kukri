@@ -48,6 +48,24 @@
   }
 }
 
+.item-percent-group-down {
+  background: #FFEBEE;
+  padding: 4px;
+  border-radius: 6px;
+
+  .item-icon {
+    color: #F44336;
+    font-size: 14px;
+  }
+
+  .item-percent {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #F44336;
+  }
+}
+
 .page-title {
   font-size: 24px;
   font-weight: 700;

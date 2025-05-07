@@ -3,14 +3,21 @@
         <div class="upsized-reward-label">{{'Upsized Rewards' | translate | uppercase}}</div>
     </div>
     <div class="upsized-reward-body">
-        <div class="upsized-reward-items">
-            <ng-container *ngFor="let item of upsizedRewards; let i = index">
+        <div *ngIf="isLoading" class="text-center py-3">
+            <div class="spinner-border text-secondary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <div class="upsized-reward-items" *ngIf="!isLoading">
+            <ng-container *ngFor="let item of hourlyRewards; let i = index">
                 <ng-container *ngIf="i < maxRewardsToShow">
-                    <div class="item" [class.un-border]="upsizedRewards.length > maxRewardsToShow ? i == maxRewardsToShow - 1 : i == upsizedRewards.length - 1">
+                    <div class="item" [class.un-border]="hourlyRewards.length > maxRewardsToShow ? i == maxRewardsToShow - 1 : i == hourlyRewards.length - 1">
                         <div class="item-label-group d-flex justify-content-between">
                             <div class="item-label">{{item.name}}</div>
                             <div class="item-percent-group d-flex align-items-center">
-                                <span class="item-icon material-symbols-outlined">arrow_upward</span>
+                                <span *ngIf="item.monthlyReward < item.reward" class="item-icon material-symbols-outlined">arrow_upward</span>
+                                <span *ngIf="item.monthlyReward > item.reward" class="item-icon icon-down material-symbols-outlined">arrow_downward</span>
                                 <span class="item-percent">{{item.reward | thousandsSeparator}}{{getUnit(item.type)}}</span>
                             </div>
                         </div>

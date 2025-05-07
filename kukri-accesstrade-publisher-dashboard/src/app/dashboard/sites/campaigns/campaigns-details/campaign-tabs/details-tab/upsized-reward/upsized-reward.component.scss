@@ -44,6 +44,10 @@
           .item-icon {
             color: #1AAA55;
             font-size: 14px;
+
+            &.icon-down {
+              color: #DB3B21;
+            }
           }
           .item-percent {
             font-size: 14px;

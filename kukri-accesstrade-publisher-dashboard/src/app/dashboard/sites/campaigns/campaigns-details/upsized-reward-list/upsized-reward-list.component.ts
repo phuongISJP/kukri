@@ -12,8 +12,7 @@ import {
     DateRange,
     DateRangePickerService,
     DeviceService,
-    FindCampaignDetailsRequest, FindCampaignListRequest,
-    Item,
+    FindCampaignDetailsRequest,
     PublisherAccountService,
     rewardType,
     SiteService,
@@ -23,6 +22,9 @@ import {
 } from '../../../../../shared';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin, Subscription } from 'rxjs';
+import {
+    HourlyRewardItem
+} from "../../../../../shared/models/campaigns/hourly-reward.model";
 
 @Component( {
     selector: 'app-upsized-reward-list',
@@ -47,6 +49,8 @@ export class UpsizedRewardListComponent implements OnInit, AfterViewInit, OnDest
     upsizedRangeLabels = upsizedRangeLabels;
     campaignId: number;
     campaignDetails: Campaign;
+    hourlyRewards: HourlyRewardItem[] = [];
+    paginatedHourlyRewards: HourlyRewardItem[] = [];
     siteId: number;
     upsizedRewards: UpsizedReward[] = [];
     currencyCode: string;
@@ -55,6 +59,12 @@ export class UpsizedRewardListComponent implements OnInit, AfterViewInit, OnDest
     isMobileSubscription: Subscription;
     initPeriod: string;
     periodParams: string;
+
+    // Pagination properties
+    currentPage = 1;
+    pageSize = 10;
+    pageSizeOptions: number[] = [5, 10, 20, 50];
+    allItemsCount = 0;
 
     protected readonly datePipeDateFormat = datePipeDateFormat;
 
@@ -85,14 +95,17 @@ export class UpsizedRewardListComponent implements OnInit, AfterViewInit, OnDest
 
     loadAllData() {
         this.isLoading = true;
-        const findCampaignRequest = new FindCampaignListRequest( this.siteId, null, null, null, null, null, 1, 10 );
         forkJoin( [this.publisherAccountService.getCurrency(),
-            this.campaignService.getCampaignDetails( this.conditions )
+            this.campaignService.getCampaignDetails( this.conditions ),
+            this.campaignService.getHourlyReward( this.conditions )
         ] ).subscribe( {
-            next: ( [currencyCode, campaignDetails] ) => {
+            next: ( [currencyCode, campaignDetails, hourlyRewardResponse] ) => {
                 this.currencyCode = currencyCode;
                 this.campaignDetails = campaignDetails;
-                this.upsizedRewards = this.campaignService.detectUpsizedRewards( this.campaignDetails );
+                const allHourlyRewards = hourlyRewardResponse.hourlyRewards;
+                this.hourlyRewards = this.campaignService.detectHourlyRewards(allHourlyRewards);
+                this.allItemsCount = this.hourlyRewards.length;
+                this.applyPagination();
                 this.isLoading = false;
                 this.cdr.detectChanges();
             },
@@ -112,10 +125,18 @@ export class UpsizedRewardListComponent implements OnInit, AfterViewInit, OnDest
             },
             relativeTo: this.activatedRoute
         } );
-        this.campaignService.getCampaignDetails( this.conditions ).subscribe( {
-            next: ( campaignDetails ) => {
+
+        forkJoin( [
+            this.campaignService.getCampaignDetails( this.conditions ),
+            this.campaignService.getHourlyReward( this.conditions )
+        ] ).subscribe( {
+            next: ( [campaignDetails, hourlyRewardResponse] ) => {
                 this.campaignDetails = campaignDetails;
-                this.upsizedRewards = this.campaignService.detectUpsizedRewards( this.campaignDetails );
+                const allHourlyRewards = hourlyRewardResponse.hourlyRewards;
+                this.hourlyRewards = this.campaignService.detectHourlyRewards(allHourlyRewards);
+                this.allItemsCount = this.hourlyRewards.length;
+                this.currentPage = 1;
+                this.applyPagination();
                 this.isLoading = false;
                 this.cdr.detectChanges();
             },
@@ -160,5 +181,22 @@ export class UpsizedRewardListComponent implements OnInit, AfterViewInit, OnDest
         const ranges = this.dataRangePickerService.generateDateRanges( this.upsizedRangeLabels );
         this.initPeriod = this.findPeriodLabel( periodParams );
         return new DateRange( ranges[this.initPeriod][0], ranges[this.initPeriod][1], this.initPeriod );
+    }
+
+    applyPagination() {
+        const startIndex = (this.currentPage - 1) * this.pageSize;
+        const endIndex = Math.min(startIndex + this.pageSize, this.hourlyRewards.length);
+        this.paginatedHourlyRewards = this.hourlyRewards.slice(startIndex, endIndex);
+    }
+
+    pageChanged(page: number) {
+        this.currentPage = page;
+        this.applyPagination();
+    }
+
+    pageSizeChanged(pageSize: number) {
+        this.pageSize = pageSize;
+        this.currentPage = 1;
+        this.applyPagination();
     }
 }
