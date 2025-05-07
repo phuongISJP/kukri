@@ -3,7 +3,7 @@ import { UpsizedRewardListComponent } from './upsized-reward-list.component';
 import { CommonModule } from '@angular/common';
 import { NgxLoadingModule } from 'ngx-loading';
 import { TranslateModule } from '@ngx-translate/core';
-import { PipesModule, QuickDateRangeSelectorModule } from '../../../../../shared/modules';
+import { AtPaginationModule, PipesModule, QuickDateRangeSelectorModule } from '../../../../../shared/modules';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
@@ -19,6 +19,7 @@ import { MatInputModule } from '@angular/material/input';
         FormsModule,
         MatInputModule,
         QuickDateRangeSelectorModule,
+        AtPaginationModule,
     ],
     exports: [UpsizedRewardListComponent],
 })

@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { ApiService, MomentService } from '../common';
+import {Injectable} from '@angular/core';
+import {BehaviorSubject, Observable} from 'rxjs';
+import {ApiService, MomentService} from '../common';
 import {
     ApplyCampaignRequest,
     BrandBidding,
@@ -14,7 +14,11 @@ import {
     TrackingDetails,
     UpsizedReward
 } from '../../models';
-import { apiParamSeparator, defaultPopupOptions } from '../../constants';
+import {
+    HourlyRewardItem,
+    HourlyRewardResponse
+} from '../../models/campaigns/hourly-reward.model';
+import {apiParamSeparator, defaultPopupOptions} from '../../constants';
 
 @Injectable()
 export class CampaignService {
@@ -103,6 +107,29 @@ export class CampaignService {
             parameters.push( `toDate=${this.formatToDate(conditions.toDate)}` );
         }
         return this.apiService.getData( `/v1/campaigns/${conditions.campaignId}?${parameters.join( apiParamSeparator )}` );
+    }
+
+    getHourlyReward( conditions: FindCampaignDetailsRequest): Observable<HourlyRewardResponse> {
+        const parameters = [];
+        parameters.push( `siteId=${conditions.siteId}` );
+
+        if ( conditions.fromDate ) {
+            parameters.push( `fromDate=${this.formatFromDate(conditions.fromDate)}` );
+        } else {
+            const startOfMonth = this.momentService.getMomentStartDateOfThisMonth();
+            const startOfMonthStr = this.momentService.formatDate(startOfMonth, this.momentService.defaultDateFormat);
+            parameters.push( `fromDate=${this.formatFromDate(startOfMonthStr)}` );
+        }
+
+        if ( conditions.toDate ) {
+            parameters.push( `toDate=${this.formatToDate(conditions.toDate)}` );
+        } else {
+            const endOfMonth = this.momentService.getMomentEndDateOfThisMonth();
+            const endOfMonthStr = this.momentService.formatDate(endOfMonth, this.momentService.defaultDateFormat);
+            parameters.push( `toDate=${this.formatToDate(endOfMonthStr)}` );
+        }
+
+        return this.apiService.getData( `/v1/campaigns/${conditions.campaignId}/hourly-reward?${parameters.join( apiParamSeparator )}` );
     }
 
     getPromotedCampaigns(): Observable<Campaign[]> {
@@ -224,6 +251,11 @@ export class CampaignService {
             }
         }
         return upsizedRewards.filter((reward: UpsizedReward) => reward.reward > reward.previousReward);
+    }
+
+    detectHourlyRewards( hourlyRewards: HourlyRewardItem[] ): HourlyRewardItem[] {
+        return hourlyRewards.filter((item: HourlyRewardItem) =>
+            item.monthlyReward !== item.reward);
     }
 
     formatFromDate( fromDate: string ): string {

@@ -613,9 +613,13 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         if ( !campaigns || campaigns.length === 0 ) {
             return;
         }
-        campaigns.forEach( ( campaign: Campaign ) => {
-            campaign.isApplied = this.appliedIds.includes( campaign.id );
-        } );
+
+        const updatedCampaigns = campaigns.map((campaign: Campaign) => ({
+            ...campaign,
+            isApplied: this.appliedIds.includes(campaign.id)
+        }));
+
+        campaigns = updatedCampaigns;
     }
 
     private checkAndLoadMoreContent() {
