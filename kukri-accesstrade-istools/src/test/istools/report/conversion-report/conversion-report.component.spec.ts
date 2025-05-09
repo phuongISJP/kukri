@@ -9,7 +9,7 @@ import {
     ConversionReport,
     ConversionReportComponent,
     ConversionReportConditions,
-    ConversionReportItem,
+    ConversionReportItem, conversionReportMaxDays,
     conversionStatus,
     CountryService,
     DateRangePickerService,
@@ -227,7 +227,7 @@ describe( 'ConversionReportComponent Test', () => {
         const checkboxes = [new Checkbox( 'a', true )];
         const fromDate = '2018-01-01';
         const toDate = '2018-01-31';
-        const dailyReportMaxDays = 180;
+        const conversionReportMaxDays = 31;
         const conditions = new ConversionReportConditions( fromDate, toDate );
         spyOn( underTest, 'getConditions' ).and.returnValue( conditions );
         spyOn( underTest, 'initConditions' ).and.stub();
@@ -244,7 +244,7 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( underTest.initConditions ).toHaveBeenCalled();
-        expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, dailyReportMaxDays );
+        expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, conversionReportMaxDays );
         expect( underTest.deviceTypes ).toEqual( checkboxes );
         expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
         expect( underTest.selectedPublisherAgency ).toEqual( notSelectedItem );
