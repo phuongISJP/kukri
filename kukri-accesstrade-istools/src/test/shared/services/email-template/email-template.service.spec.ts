@@ -45,7 +45,7 @@ describe('EmailTemplateService Test', () => {
 
     it('Method getEmailTemplate SHOULD return correct uri WHEN called', () => {
         // given
-        const url = '/v1/staff/email-template?countryCode=ID&type=0';
+        const url = '/v1/staff/email-template?countryCode=ID&type=1';
         const deliveryEnabled = true;
         const expectedFormat = EmailTemplateFormat.richText;
         const subject = 'subject';
