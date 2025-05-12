@@ -11,7 +11,7 @@ import {
     conversionStatus,
     conversionStatusNames,
     CountryService,
-    dailyReportMaxDays,
+    conversionReportMaxDays,
     DateRangePickerService,
     deviceTypeNames,
     EmailService,
@@ -89,7 +89,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();
         this.enablePublisherType();
         this.initConditions();
-        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
+        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, conversionReportMaxDays );
         this.deviceTypes = this.checkboxService.initCheckboxesAllChecked( this.deviceType );
         this.loadPublisherAgency();
         this.selectedPublisherAgency = this.defaultItem;
