@@ -91,3 +91,5 @@ export const accountTypesForOnboardingEmailReport = [
 
 export const MAX_IDS_MESSAGE = 'The maximum allowed values in this field is {}';
 export const MAX_LINES = 1000;
+export const MAX_CONVERSION_REPORT_ITEM_DISPLAY = 1000;
+

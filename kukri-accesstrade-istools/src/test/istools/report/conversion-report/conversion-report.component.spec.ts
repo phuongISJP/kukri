@@ -282,7 +282,7 @@ describe( 'ConversionReportComponent Test', () => {
         const expected = 15;
         underTest.conditions = new ConversionReportConditions( '', '' );
         spyOn( underTest, 'setPage' ).and.stub();
-        spyOn( underTest, 'loadData' ).and.stub();
+        spyOn( underTest, 'getPageReportData').and.stub();
 
         // when
         underTest.setTablePageSize( expected );
@@ -290,7 +290,7 @@ describe( 'ConversionReportComponent Test', () => {
         // then
         expect( underTest.currentPageSize ).toBe( expected );
         expect( underTest.setPage ).toHaveBeenCalledWith( 1 );
-        expect( underTest.loadData ).toHaveBeenCalled();
+        expect( underTest.getPageReportData ).toHaveBeenCalled();
     } );
 
     it( 'Method pageChanged SHOULD call set page WHEN called', () => {
@@ -298,14 +298,14 @@ describe( 'ConversionReportComponent Test', () => {
         const event = 10;
         underTest.conditions = new ConversionReportConditions( '', '' );
         spyOn( underTest, 'setPage' ).and.stub();
-        spyOn( underTest, 'loadData' ).and.stub();
+        spyOn( underTest, 'getPageReportData').and.stub();
 
         // when
         underTest.pageChanged( event );
 
         // then
         expect( underTest.setPage ).toHaveBeenCalledWith( 10 );
-        expect( underTest.loadData ).toHaveBeenCalled();
+        expect( underTest.getPageReportData ).toHaveBeenCalled();
     } );
 
     it( 'Method exportConversionReportDataToCSV SHOULD call downloadCSVFile WHEN total conversions less than 100000', () => {
