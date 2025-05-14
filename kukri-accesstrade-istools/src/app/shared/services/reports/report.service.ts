@@ -45,7 +45,7 @@ export class ReportService {
             `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
             `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`,
-            'limit=' + conditions.limit, 'page=' + conditions.page];
+            'limit=1000', 'page=1'];
 
         this.createConversionIdsParameter( conditions.conversionIds, parameters );
 
