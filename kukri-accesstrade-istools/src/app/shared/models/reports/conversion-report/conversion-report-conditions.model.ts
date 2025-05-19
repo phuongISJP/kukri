@@ -31,7 +31,6 @@ export class ConversionReportConditions {
     public conversionStatuses: string;
     public selectedPublisherType: string;
     public countryCode: string;
-    public isNewTest: boolean;
     public page: number;
     public limit: number;
 
