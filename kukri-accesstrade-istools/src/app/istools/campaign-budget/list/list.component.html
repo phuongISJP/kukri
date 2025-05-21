@@ -38,8 +38,8 @@
                 <td class="pdl15"><a href="#/istools/campaign-budget/detail/{{campaignId}}/{{campaignBudget.id}}">{{campaignBudget.month}}</a></td>
                 <td class="pdl15"><a href="#/istools/campaign-budget/detail/{{campaignId}}/{{campaignBudget.id}}">{{campaignBudget.name}}</a></td>
                 <td class="pdl15">{{campaignBudget.type}}</td>
-                <td *ngIf="campaignBudget.currencyCode" class="pdl15">{{Number(campaignBudget.cap | number) | currency:campaignBudget.currencyCode}}</td>
-                <td *ngIf="!campaignBudget.currencyCode" class="pdl15">{{Number(campaignBudget.cap | number)}}</td>
+                <td *ngIf="campaignBudget.currencyCode" class="pdl15">{{campaignBudget.cap | thousandsSeparator | currency:campaignBudget.currencyCode}}</td>
+                <td *ngIf="!campaignBudget.currencyCode" class="pdl15">{{campaignBudget.cap | thousandsSeparator}}</td>
                 <td class="pdl15">{{campaignBudget.progress}}%</td>
                 <td class="pdl15">
                     <span *ngIf="campaignBudget.status == 'ENABLE'">Yes, When > {{campaignBudget.emailSenderLimit | number}}</span>
