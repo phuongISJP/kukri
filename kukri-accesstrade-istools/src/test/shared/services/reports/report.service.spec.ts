@@ -1371,12 +1371,12 @@ describe( 'ReportService Test', () => {
         conditions.selectedCountryCode = 'SG';
         const zoneId = 'Asia/Singapore';
         const expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE&limit=20&page=2';
+            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE&limit=1000&page=1';
         const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
             'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
             'periodBase=CONVERSION_DATE',
-            'limit=20',
-            'page=2'
+            'limit=1000',
+            'page=1'
         ];
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( arg => {
@@ -1456,12 +1456,12 @@ describe( 'ReportService Test', () => {
         conditions.selectedCountryCode = 'SG';
         const zoneId = 'Asia/Singapore';
         const expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE&limit=20&page=2';
+            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE&limit=1000&page=1';
         const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
             'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
             'periodBase=CONFIRMATION_DATE',
-            'limit=20',
-            'page=2'];
+            'limit=1000',
+            'page=1'];
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( arg => {
             if ( arg === fromDate ) {

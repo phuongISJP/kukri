@@ -31,7 +31,7 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService, summaryReportDecimalFormat
+    SiteService, summaryReportDecimalFormat, MAX_CONVERSION_REPORT_ITEM_DISPLAY
 } from '../../../shared';
 import { DateBasedReportComponent } from '../date-based-report.component';
 @Component( {
@@ -72,6 +72,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     currentPageSize = 10;
     currentPage = 1;
     currentPageData: ConversionReportItem[];
+    currentPageReportItems: ConversionReportItem[];
     totalItems = 0;
     fromItem = 1;
     toItem = 10;
@@ -83,6 +84,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
 
     protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
     protected readonly maxLines = MAX_LINES;
+    protected readonly maxTableRowsReport = MAX_CONVERSION_REPORT_ITEM_DISPLAY;
     protected readonly MAX_IDS_MESSAGE = MAX_IDS_MESSAGE;
 
     ngOnInit(): void {
@@ -120,6 +122,12 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), doNext );
     }
 
+    getPageReportData(): void {
+        const start = (this.currentPage - 1) * this.currentPageSize;
+        const end = start + this.currentPageSize;
+        this.currentPageReportItems = this.reportItems.slice(start, end);
+    }
+
     toggleConversion( targetConversionIndex: string ): void {
         if ( this.selectedConversionIndex != targetConversionIndex ) {
             this.selectedConversionIndex = targetConversionIndex;
@@ -133,7 +141,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conditions.limit = size;
         this.currentPageSize = size;
         this.setPage( 1 );
-        this.loadData( () => {} );
+        this.getPageReportData();
     }
 
     setPage( pageNo: number ): void {
@@ -145,8 +153,16 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
             this.conditions.page = event;
             this.conditions.limit = this.currentPageSize;
             this.setPage(event);
-            this.loadData( () => {} );
+            this.getPageReportData();
         }
+    }
+
+    isLastPage(): boolean {
+        if (!this.summary) {
+            return false;
+        }
+        const totalPages = Math.ceil(this.maxTableRowsReport / this.currentPageSize);
+        return this.summary.rows > this.maxTableRowsReport && this.currentPage >= totalPages;
     }
 
     setDownloadExceedsPopupConfiguration() {
@@ -252,18 +268,13 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     doNext = () => {
-        this.totalItems = this.summary.rows;
+        this.totalItems = this.summary.rows < this.maxTableRowsReport ? this.summary.rows : this.maxTableRowsReport;
         this.setPage( 1 );
+        this.getPageReportData();
     };
 
     downloadReport(): void {
         this.prepareReportConditions();
-        this.showDownloadConfirmationPopup( this.getConditions() );
-    }
-
-    newDownloadReport(): void {
-        this.prepareReportConditions();
-        this.conditions.isNewTest = true;
         this.showDownloadConfirmationPopup( this.getConditions() );
     }
 
@@ -279,7 +290,6 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-        this.conditions.isNewTest = false;
     }
 
     setConversionStatuses() {

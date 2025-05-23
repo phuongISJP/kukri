@@ -45,7 +45,7 @@ export class ReportService {
             `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
             `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`,
-            'limit=' + conditions.limit, 'page=' + conditions.page];
+            'limit=1000', 'page=1'];
 
         this.createConversionIdsParameter( conditions.conversionIds, parameters );
 
@@ -996,56 +996,6 @@ export class ReportService {
         conversionReportConditionsForDownload.publisherType = conditions.selectedPublisherType;
 
         return this.apiService.putDataAndExtractResult( '/v1/staff/reports/conversion/async-export', conversionReportConditionsForDownload );
-    }
-
-    /**
-     * send conversion report to Gurkha API for downloading process.
-     * @param {ConversionReportConditions} conditions - the report search condition
-     * @param {zoneId} zoneId - zoneId of the country
-     * @return Observable<any>
-     */
-    newRequestConversionReportForAsyncExport( conditions: ConversionReportConditions, zoneId: string ): Observable<any> {
-
-        const conversionReportConditionsForDownload: ConversionReportConditionsForDownload =
-            new ConversionReportConditionsForDownload( this.changeDateFormatFor( conditions.fromDate, zoneId, 0 ), this.changeDateFormatFor( conditions.toDate, zoneId, 1 ) );
-
-        conversionReportConditionsForDownload.periodBase = conditions.selectedPeriodBase;
-
-        conversionReportConditionsForDownload.conversionIds = this.createConversionIds( conditions.conversionIds );
-
-        conversionReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
-
-        conversionReportConditionsForDownload.isPendingForMerchantPayment = conditions.selectedStatuses.some(item => item.name == conversionStatus.pendingForMerchantPayment);
-
-        conversionReportConditionsForDownload.isMerchantPaymentApproved = conditions.selectedStatuses.some(item => item.name == conversionStatus.merchantPaymentApproved);
-
-        conversionReportConditionsForDownload.merchantIds = this.createMerchantIds( conditions.merchantIds, conditions.selectedMerchants );
-
-        conversionReportConditionsForDownload.publisherIds = this.createPublisherIds( conditions.publisherIds, conditions.selectedPublishers );
-
-        conversionReportConditionsForDownload.campaignIds = this.createCampaignIds( conditions.campaignIds, conditions.selectedCampaigns );
-
-        conversionReportConditionsForDownload.siteIds = this.createSiteIds( conditions.siteIds, conditions.selectedSites );
-
-        conversionReportConditionsForDownload.verificationIds = this.createVerificationIds( conditions.verificationIds );
-
-        conversionReportConditionsForDownload.productIds = this.createProductIds( conditions.productIds );
-
-        conversionReportConditionsForDownload.creativeIds = this.createCreativeIds( conditions.creativeIds );
-
-        conversionReportConditionsForDownload.resultIds = this.createResultIds( conditions.resultIds );
-
-        conversionReportConditionsForDownload.ranks = this.createRanks( conditions.ranks );
-
-        conversionReportConditionsForDownload.publisherAgencyId = this.createSelectedPublisherAgencyId( conditions.publisherAgencyId );
-
-        conversionReportConditionsForDownload.deviceTypes = this.createDeviceTypes( conditions.selectedDeviceTypes );
-
-        conversionReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
-
-        conversionReportConditionsForDownload.publisherType = conditions.selectedPublisherType;
-
-        return this.apiService.putDataAndExtractResult( '/v1/staff/reports/conversion/async-export-new', conversionReportConditionsForDownload );
     }
 
     /**
