@@ -177,7 +177,7 @@ export class BaseComponent implements OnInit {
     submitCampaignBudget(): void {
         if ( this.isNew ) {
             this.createCampaignBudget();
-        } else if ( this.isEdit ){
+        } else {
             this.updateCampaignBudget();
         }
     }
@@ -247,6 +247,6 @@ export class BaseComponent implements OnInit {
     }
 
     isInvalidEmailSenderLimit(): boolean {
-        return this.campaignBudget.emailSenderLimit != null && this.campaignBudget.emailSenderLimit.toString() != '' && this.campaignBudget.emailSenderLimit < 1;
+        return this.campaignBudget.emailSenderLimit != null && this.campaignBudget.emailSenderLimit.toString() != '' && this.campaignBudget.emailSenderLimit < 1 && this.campaignBudget.status=='ENABLE';
     }
 }

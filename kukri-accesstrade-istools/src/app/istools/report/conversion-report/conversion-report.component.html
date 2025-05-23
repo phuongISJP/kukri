@@ -255,23 +255,17 @@
                                 </label>
                             </div>
                         </div>
-                        <!-- <div class="col-md-1 control-label">
+                        <div class="col-md-1 control-label">
                             <button class="btn btn-success" type="button" (click)="downloadReport()"
                               [disabled]="ranks.invalid || resultIds.invalid || conversionIds.invalid || merchantIds.invalid
                                 || publisherIds.invalid || campaignIds.invalid || siteIds.invalid || creativeIds.invalid">
                                 {{"Download" | translate}}</button>
-                        </div> -->
+                        </div>
                         <div class="col-md-1 control-label">
                             <button class="btn btn-success" type="button" (click)="showReport()"
                               [disabled]="ranks.invalid || resultIds.invalid || conversionIds.invalid || merchantIds.invalid
                                 || publisherIds.invalid || campaignIds.invalid || siteIds.invalid || creativeIds.invalid">
                                 {{"Show Report" | translate}}</button>
-                        </div>
-                        <div class="col-md-1 control-label">
-                            <button class="btn btn-success" type="button" (click)="newDownloadReport()"
-                                    [disabled]="ranks.invalid || resultIds.invalid || conversionIds.invalid || merchantIds.invalid
-                                || publisherIds.invalid || campaignIds.invalid || siteIds.invalid || creativeIds.invalid">
-                                {{"New Download" | translate}}</button>
                         </div>
                     </div>
                 </div>
@@ -285,6 +279,7 @@
         <div class="panel-body">
             <div *ngIf="!isFailed && reportItems && reportItems.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
             <div *ngIf="isFailed" class="text-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
+            <div *ngIf="isLastPage()" class="text-danger">{{"Warning: The Conversion Report contains more than 1,000 rows. To view the complete dataset, please download the full report." | translate}}</div>
             <div *ngIf="!isHide && reportItems && reportItems.length > 0">
                <div class="row ten-columns" class="conversion-total-result">
                   <div class="col-md-2 col-sm-6">
@@ -408,7 +403,7 @@
                           </tr>
                       </thead>
                       <tbody style="overflow-y: auto;">
-                          <ng-container *ngFor="let conversionReport of reportItems">
+                          <ng-container *ngFor="let conversionReport of currentPageReportItems">
                               <tr>
                                   <td class="text-left">{{conversionReport.conversionId}}</td>
                                   <td class="text-left">{{conversionStatusNames[conversionReport.status]}}</td>

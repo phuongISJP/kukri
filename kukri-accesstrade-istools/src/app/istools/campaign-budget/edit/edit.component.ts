@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { BaseComponent } from "../base-component/base-component";
+import { BaseComponent } from "../base-component";
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     CampaignService, 
     DateRangePickerService,
     MomentService,
     PermissionService
-} from "../../../shared/services/";
+} from "../../../shared";
 
 @Component( {
     templateUrl: '../base-component/base-component.html',
