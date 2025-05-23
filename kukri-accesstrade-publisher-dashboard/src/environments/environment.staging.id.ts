@@ -37,4 +37,9 @@ export module env {
         my: true,
         sg: true
     };
+    export const isTikTokShopEnabled: any = {
+        id: false,
+        my: true,
+        sg: false
+    };
 }
