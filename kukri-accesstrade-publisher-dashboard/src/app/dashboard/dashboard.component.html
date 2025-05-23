@@ -100,17 +100,18 @@
             </a>
           </li>
           <li *ngIf="isShopBonusEnabled" class="menu-item">
-            <a *ngIf="!isMyCountry" [id]="menuItemIds.SHOP_BONUS" [href]="shopBonusPageLink" target="_blank" class="parent-link">
+            <a *ngIf="!isTikTokShopEnabled" [id]="menuItemIds.SHOP_BONUS" [href]="shopBonusPageLink"
+               target="_blank" class="parent-link">
               <span class="material-symbols-outlined">payments</span>
               <span class="text-menu">{{'Shop Bonus' | translate}}</span>
               <span class="badge badge-xs badge-success" style="margin-left:110px">new</span>
             </a>
-            <a *ngIf="isMyCountry" [id]="menuItemIds.SHOP_BONUS" href="javascript:;" data-toggle="dropdown" class="parent-link">
+            <a *ngIf="isTikTokShopEnabled" [id]="menuItemIds.SHOP_BONUS" href="javascript:;" data-toggle="dropdown" class="parent-link">
               <span class="material-symbols-outlined">payments</span>
               <span class="text-menu">{{'Shop Bonus' | translate}}</span>
               <span class="material-symbols-outlined arrow-right">chevron_right</span>
             </a>
-            <ul *ngIf="isMyCountry" class="inner-drop list-unstyled">
+            <ul *ngIf="isTikTokShopEnabled" class="inner-drop list-unstyled">
               <li class="sub-menu-item">
                 <a [href]="shopBonusPageLink" target="_blank" class="sub-link">
                   <span class="material-symbols-outlined">shopping_bag</span>

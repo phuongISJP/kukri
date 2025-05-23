@@ -24,4 +24,5 @@ export module env {
     export const shopBonusPageLink = '';
     export const tiktokShopBonusPageLink = '';
     export const isShopBonusEnabled: any = {};
+    export const isTikTokShopEnabled: any = {};
 }

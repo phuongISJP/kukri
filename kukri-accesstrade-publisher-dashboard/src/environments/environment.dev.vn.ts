@@ -28,4 +28,7 @@ export module env {
     export const isShopBonusEnabled: any = {
         vn: false
     };
+    export const isTikTokShopEnabled: any = {
+        vn: false
+    };
 }

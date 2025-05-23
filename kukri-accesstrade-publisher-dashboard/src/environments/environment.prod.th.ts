@@ -24,8 +24,11 @@ export module env {
     export const globalMetaTagDescription = "No.1 Affiliate Marketing Platform in Japan and South East Asia";
     export const influencerDashboardUrl = "https://influencer.accesstrade.global";
     export const shopBonusPageLink = "https://shop-bonus.accesstrade.in.th/autologin.php?secret="
-    export const tiktokShopBonusPageLink = '';
+    export const tiktokShopBonusPageLink = 'https://tiktokshop.accesstrade.global/autologin.php?secret=';
     export const isShopBonusEnabled: any = {
+        th: true
+    };
+    export const isTikTokShopEnabled: any = {
         th: true
     };
 }
