@@ -102,8 +102,7 @@ export class UpsizedRewardListComponent implements OnInit, AfterViewInit, OnDest
             next: ( [currencyCode, campaignDetails, hourlyRewardResponse] ) => {
                 this.currencyCode = currencyCode;
                 this.campaignDetails = campaignDetails;
-                const allHourlyRewards = hourlyRewardResponse.hourlyRewards;
-                this.hourlyRewards = this.campaignService.detectHourlyRewards(allHourlyRewards);
+                this.hourlyRewards = hourlyRewardResponse.hourlyRewards;
                 this.allItemsCount = this.hourlyRewards.length;
                 this.applyPagination();
                 this.isLoading = false;
@@ -132,8 +131,7 @@ export class UpsizedRewardListComponent implements OnInit, AfterViewInit, OnDest
         ] ).subscribe( {
             next: ( [campaignDetails, hourlyRewardResponse] ) => {
                 this.campaignDetails = campaignDetails;
-                const allHourlyRewards = hourlyRewardResponse.hourlyRewards;
-                this.hourlyRewards = this.campaignService.detectHourlyRewards(allHourlyRewards);
+                this.hourlyRewards = hourlyRewardResponse.hourlyRewards;
                 this.allItemsCount = this.hourlyRewards.length;
                 this.currentPage = 1;
                 this.applyPagination();

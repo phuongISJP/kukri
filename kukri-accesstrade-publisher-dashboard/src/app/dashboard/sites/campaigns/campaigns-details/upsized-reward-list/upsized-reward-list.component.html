@@ -1,6 +1,6 @@
 <div class="col-md-12 col-xs-12 pdl0 pdr0 list-wrapper">
-    <div class="upsized-reward-header-group">
-        <h4 class="page-title">{{ 'Upsized Rewards' | translate | uppercase }}</h4>
+    <div class="daily-reward-header-group">
+        <h4 class="page-title">{{ 'Daily Rewards' | translate | uppercase }}</h4>
     </div>
     <div class="panel pd10 mb20">
         <ng-container *ngIf="isLoading">
@@ -15,7 +15,7 @@
             </div>
         </div>
         <div class="reward-list-wrapper pd16" *ngIf="campaignDetails && !isLoading">
-            <div class="upsized-header-and-filter">
+            <div class="daily-header-and-filter">
                 <h4 class="header-text">{{ campaignDetails.name }}</h4>
                 <div class="pdb16 period-group">
                     <quick-date-range-selector
@@ -29,8 +29,9 @@
                 <table class="table" style="white-space: nowrap;">
                     <thead>
                     <tr>
-                        <th class="text-left w40 max-w350px font-size-14">{{ 'Category' | translate }}</th>
-                        <th class="text-left w40 max-w350px font-size-14">{{ 'Upsized Period' | translate }}</th>
+                        <th class="text-left w30 max-w350px font-size-14">{{ 'Category' | translate }}</th>
+                        <th class="text-left w30 max-w350px font-size-14">{{ 'Daily Period' | translate }}</th>
+                        <th class="text-left w20 max-w350px font-size-14">{{ 'Customer Type' | translate }}</th>
                         <th class="text-right w20 max-w350px font-size-14">{{ 'Reward' | translate }}</th>
                     </tr>
                     </thead>
@@ -41,21 +42,32 @@
                             {{ item.targetTimeFrom | date: datePipeDateFormat }}
                             ~ {{ item.targetTimeTo | date: datePipeDateFormat }}
                         </td>
+                        <td class="text-left font-size-14">{{ item.customerType }}</td>
                         <td class="d-flex gap5 align-items-center font-size-14 justify-content-end">
-                            <span class="font-size-14">{{ item.monthlyReward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
-                            <span class="item-icon material-symbols-outlined font-size-16">arrow_forward</span>
-                            <div *ngIf="item.monthlyReward < item.reward" class="item-percent-group d-inline-block">
-                                <div class="d-flex align-items-center">
-                                    <span class="item-icon material-symbols-outlined">arrow_upward</span>
-                                    <span class="item-percent">{{ item.reward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
-                                </div>
-                            </div>
-                            <div *ngIf="item.monthlyReward > item.reward" class="item-percent-group-down d-inline-block">
-                                <div class="d-flex align-items-center">
-                                    <span class="item-icon material-symbols-outlined">arrow_downward</span>
-                                    <span class="item-percent">{{ item.reward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
-                                </div>
-                            </div>
+                            <ng-container *ngIf="item.monthlyReward === item.reward">
+                                <span class="item-percent-group-equal d-inline-block">
+                                    <span class="font-size-14">{{ item.reward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
+                                </span>
+                            </ng-container>
+
+                            <ng-container *ngIf="item.monthlyReward !== item.reward">
+                                <span class="font-size-14">{{ item.monthlyReward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
+                                <span class="item-icon material-symbols-outlined font-size-16">arrow_forward</span>
+
+                                <span *ngIf="item.monthlyReward < item.reward" class="item-percent-group d-inline-block">
+                                    <div class="d-flex align-items-center">
+                                        <span class="item-icon material-symbols-outlined">arrow_upward</span>
+                                        <span class="item-percent">{{ item.reward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
+                                    </div>
+                                </span>
+
+                                <span *ngIf="item.monthlyReward > item.reward" class="item-percent-group-down d-inline-block">
+                                    <div class="d-flex align-items-center">
+                                        <span class="item-icon material-symbols-outlined">arrow_downward</span>
+                                        <span class="item-percent">{{ item.reward | thousandsSeparator }}{{ getUnit(item.type) }}</span>
+                                    </div>
+                                </span>
+                            </ng-container>
                         </td>
                     </tr>
                     </tbody>

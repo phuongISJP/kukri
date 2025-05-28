@@ -126,21 +126,16 @@ describe( 'UpsizedRewardComponent Test', () => {
         const mockHourlyRewardResponse = {
             hourlyRewards: mockHourlyRewards
         };
-        const mockFilteredHourlyRewards = [
-            new HourlyRewardItem('cpa', 'Category 1', 100, 150, 'customer1', 150, '2023-01-01', '2023-01-31', false)
-        ];
 
         underTest.conditions = new FindCampaignDetailsRequest( 456, 123 );
         spyOn( mockCampaignService, 'getHourlyReward' ).and.returnValue( of( mockHourlyRewardResponse ) );
-        spyOn( mockCampaignService, 'detectHourlyRewards' ).and.returnValue( mockFilteredHourlyRewards );
 
         // when
         underTest.loadHourlyRewards();
 
         // then
         expect( mockCampaignService.getHourlyReward ).toHaveBeenCalledWith( underTest.conditions );
-        expect( mockCampaignService.detectHourlyRewards ).toHaveBeenCalledWith( mockHourlyRewards );
-        expect( underTest.hourlyRewards ).toEqual( mockFilteredHourlyRewards );
+        expect( underTest.hourlyRewards ).toEqual( mockHourlyRewards );
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
@@ -189,11 +184,11 @@ describe( 'UpsizedRewardComponent Test', () => {
         expect( result ).toEqual( ' IDR' );
     } );
 
-    it( 'Method generateUpsizedRewardsPath SHOULD return path with lastSixMonthsParam WHEN upsizedRewards is empty', () => {
+    it( 'Method generateUpsizedRewardsPath SHOULD return path with thisMonthParam WHEN upsizedRewards is empty', () => {
         // given
         const campaignId = 123;
-        const lastSixMonthsParam = 'last_6_months';
-        spyOn( mockStringService, 'trimAndLower' ).and.returnValues( 'this_month', lastSixMonthsParam );
+        const thisMonthParam = 'this_month';
+        spyOn( mockStringService, 'trimAndLower' ).and.returnValue( thisMonthParam );
         spyOn( mockCampaignService, 'buildCampaignUpsizedRewardsPath' ).and.returnValue( 'path' );
         underTest.upsizedRewards = [];
 
@@ -202,15 +197,15 @@ describe( 'UpsizedRewardComponent Test', () => {
 
         // then
         expect( result ).toEqual( '/#path' );
-        expect( mockStringService.trimAndLower ).toHaveBeenCalledWith( dateRangeLabels.LAST_6_MONTHS );
-        expect( mockCampaignService.buildCampaignUpsizedRewardsPath ).toHaveBeenCalledWith( campaignId, lastSixMonthsParam );
+        expect( mockStringService.trimAndLower ).toHaveBeenCalledWith( dateRangeLabels.THIS_MONTH );
+        expect( mockCampaignService.buildCampaignUpsizedRewardsPath ).toHaveBeenCalledWith( campaignId, thisMonthParam );
     } );
 
     it( 'Method generateUpsizedRewardsPath SHOULD return path with thisMonthParam WHEN upsizedRewards is not empty', () => {
         // given
         const campaignId = 123;
         const thisMonthParam = 'this_month';
-        spyOn( mockStringService, 'trimAndLower' ).and.returnValues( thisMonthParam, 'last_6_months' );
+        spyOn( mockStringService, 'trimAndLower' ).and.returnValue( thisMonthParam );
         spyOn( mockCampaignService, 'buildCampaignUpsizedRewardsPath' ).and.returnValue( 'path' );
         underTest.upsizedRewards = [new UpsizedReward(
             'sales',

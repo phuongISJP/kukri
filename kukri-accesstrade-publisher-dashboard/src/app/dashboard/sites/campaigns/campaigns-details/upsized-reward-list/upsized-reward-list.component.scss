@@ -1,4 +1,4 @@
-.upsized-header-and-filter {
+.daily-header-and-filter {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -23,7 +23,7 @@
   min-height: 800px;
 }
 
-.upsized-reward-header-group {
+.daily-reward-header-group {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -63,6 +63,18 @@
     font-weight: 500;
     line-height: 20px;
     color: #F44336;
+  }
+}
+
+.item-percent-group-equal {
+  padding: 4px;
+  border-radius: 6px;
+
+  .item-percent {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #464646;
   }
 }
 
