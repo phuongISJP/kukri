@@ -55,9 +55,9 @@
             <ng-container *ngIf="campaign.campaignStatus === campaignStatus.running && campaign.affiliationStatus == affiliationStatuses.approved && isQuickLinkAvailable && !isReferralCampaign">
               <div class="affiliate-link-block">
                 <div class="circle-icon-button">
-                  <span class="material-symbols-outlined tooltip-sm"
+                  <span class="material-symbols-outlined tooltip-sm affiliate-link-copy-icon"
                         [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"
-                        [atTooltip]="'Copy link' | translate"
+                        [attr.atTooltip]="!isTutorialAvailable(tutorialStep[tutorialStep.tapCopy]) ? ('Copy link' | translate) : null"
                         (click)="onCopyLink(quickLinkUrl); goToStep(tutorialStep[tutorialStep.tapGetAffiliationLinkEnd]); showFinishedAffiliationPopUp()">content_copy</span>
                   <tutorial-tooltip
                     [switchStatus]="switchTutorial"

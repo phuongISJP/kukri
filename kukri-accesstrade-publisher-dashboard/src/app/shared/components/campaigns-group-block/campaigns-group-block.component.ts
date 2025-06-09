@@ -112,7 +112,7 @@ export class CampaignsGroupBlockComponent extends TutorialContainingPageBaseComp
   }
 
   isForTutorial(groupName: string, first: boolean) {
-    return groupName === campaignGroupName.featureCampaign && first;
+    return groupName === campaignGroupName.featureCampaign && first && this.isTutorialAvailable(this.tutorialStep[this.tutorialStep.tapLogo]);
   }
 
   onGetAffiliationLinks(campaignId: number, campaignName: string) {

@@ -36,7 +36,8 @@
                               [switchStatus]="switchTutorial"
                               [step]="tutorialStep[tutorialStep.tapLogo]"
                               [message]="'Click the logo of a campaign'"
-                              [direction]="'top'">
+                              [direction]="'right'"
+                              additionalClass="campaign-logo-custom-position">
             </tutorial-tooltip>
             <tutorial-tooltip *ngIf="isSmartPhone() && isForTutorial(campaignsGroup.name, first)"
                               [switchStatus]="switchTutorial"
@@ -63,7 +64,8 @@
                 <img src="{{campaign.imageUrl || noImagePath}}">
               </a>
             </div>
-              <div class="visible-tags w100 d-flex">
+              <div class="visible-tags w100 d-flex"
+                  (click)="goToStep(tutorialStep[tutorialStep.tapApply])">
                   <a href="javascript:;"
                      [routerLink]="[campaignDetailsPath, campaign.id, selectedTabName.toLowerCase()]"
                      queryParamsHandling="preserve" target="_blank">

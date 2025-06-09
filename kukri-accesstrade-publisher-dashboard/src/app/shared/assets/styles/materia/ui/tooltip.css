@@ -180,3 +180,23 @@
 .tutorial-tooltip-copy-icon .tooltip-arrow {
   left: 20%!important;
 }
+
+.campaign-logo-custom-position {
+  left: 100% !important;
+}
+
+.affiliate-link-block .circle-icon-button .layout-upper-relative::after {
+  width: 25px;
+  height: 25px;
+  top: -10% !important;
+  left: -10% !important;
+}
+
+.tutorial-tooltip-copy-icon {
+  top: 100% !important;
+  left: 0;
+}
+
+.affiliate-link-copy-icon {
+  background: white;
+}
