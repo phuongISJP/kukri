@@ -246,16 +246,17 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     handleRecommendedCampaigns() {
         this.subscriptions.push(
             this.selectRecommendedCampaigns$.subscribe( ( response ) => {
-                const campaignGroups = [response.featuredCampaigns, response.topCampaigns, response.fastestGrowingCampaigns];
-                campaignGroups.forEach( ( campaigns ) => {
-                    this.setLatestCampaigns( campaigns );
-                } );
+                const updatedFeaturedCampaigns = this.setLatestCampaigns( response.featuredCampaigns );
+                const updatedTopCampaigns = this.setLatestCampaigns( response.topCampaigns );
+                const updatedFastestGrowingCampaigns = this.setLatestCampaigns( response.fastestGrowingCampaigns );
+
+                const campaignGroups = [updatedFeaturedCampaigns, updatedTopCampaigns, updatedFastestGrowingCampaigns];
                 this.recommendedCampaignsCount = campaignGroups.reduce( ( count, campaigns ) => count + campaigns.length, 0 );
                 this.isCampaignNotExist = this.recommendedCampaignsCount === 0;
                 this.recommendedCampaigns = [
-                    new CampaignGroup( campaignGroupName.featureCampaign, response.featuredCampaigns ),
-                    new CampaignGroup( campaignGroupName.topCampaign, response.topCampaigns ),
-                    new CampaignGroup( campaignGroupName.fastestCampaign, response.fastestGrowingCampaigns ),
+                    new CampaignGroup( campaignGroupName.featureCampaign, updatedFeaturedCampaigns ),
+                    new CampaignGroup( campaignGroupName.topCampaign, updatedTopCampaigns ),
+                    new CampaignGroup( campaignGroupName.fastestCampaign, updatedFastestGrowingCampaigns ),
                 ];
             } ),
         );
@@ -327,16 +328,15 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         } );
     }
 
-    setLatestCampaigns( campaigns: Campaign[] ) {
-        if ( !campaigns || campaigns.length === 0 || this.latestCampaigns.length === 0 ) {
-            return;
+    setLatestCampaigns(campaigns: Campaign[]): Campaign[] {
+        if (!campaigns || campaigns.length === 0 || this.latestCampaigns.length === 0) {
+            return campaigns;
         }
-        campaigns.forEach( ( campaign: Campaign ) => {
-            campaign = {
-                ...campaign,
-                isLatest: this.latestCampaigns.some( ( latestCampaign: Campaign ) => latestCampaign.id === campaign.id )
-            };
-        } );
+        const latestIds = new Set(this.latestCampaigns.map(c => c.id));
+        return campaigns.map(campaign => ({
+            ...campaign,
+            isLatest: latestIds.has(campaign.id)
+        }));
     }
 
     countCampaignSummary() {
@@ -393,7 +393,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         }
 
         this.setAppliedCampaigns( this.campaigns );
-        this.setLatestCampaigns( this.campaigns );
+        this.campaigns = this.setLatestCampaigns( this.campaigns );
     }
 
     countSelectedCheckBox( campaign: Campaign ) {
