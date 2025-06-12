@@ -1,13 +1,12 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { Notification, } from "../../models";
-import { LocalStorageService, NotificationService } from "../../services";
+import { LocalStorageService} from "../../services";
 import { MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
     selector: "notifications",
     templateUrl: 'notifications.component.html',
-    styleUrls: ['./notifications.component.css'],
-    providers: [NotificationService, LocalStorageService]
+    styleUrls: ['./notifications.component.css']
 })
 
 export class NotificationComponent implements OnInit {
@@ -15,7 +14,7 @@ export class NotificationComponent implements OnInit {
     activePopupNotificationId: number = 0;
     dataInterval: string = "6000";
 
-    constructor( private notificationService: NotificationService,
+    constructor(
         @Inject(MAT_DIALOG_DATA) public data: any) {
         this.notifications = data.notifications;
         this.activePopupNotificationId = data.activePopupNotificationId;

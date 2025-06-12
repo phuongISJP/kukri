@@ -5,16 +5,27 @@
           <h5 class="mb5 hidden-xs">{{"Sites" | translate}}</h5>
         </div>
         <div class="text-right">
-          <div class="dropdown dropdown-lg min-width-auto-xs w100-xs d-inline-block">
-            <button *ngIf="currentSite" class="btn btn-pink btn-block" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-              {{currentSite.name}}
-              <span class="caret"></span>
-            </button>
-            <ul class="dropdown-menu height250-scrollable">
-              <li *ngFor="let site of sites">
-                <a (click)="selectSite(site.id)">{{site.name}}</a>
-              </li>
-            </ul>
+          <div class="dropdown dropdown-lg min-width-auto-xs w100-xs d-inline-block" *ngIf="!isLoading">
+            <div *ngIf="sites && sites.length > 0">
+              <button class="btn btn-pink btn-block" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+                {{currentSite?.name || 'Select Site'}}
+                <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu height250-scrollable">
+                <li *ngFor="let site of sites">
+                  <a (click)="selectSite(site.id)">{{site.name}}</a>
+                </li>
+              </ul>
+            </div>
+            <div *ngIf="!sites || sites.length === 0" class="alert alert-info">
+              {{ 'No approved sites available' | translate }}
+            </div>
+          </div>
+          <div *ngIf="isLoading" class="text-center">
+            <span class="text-muted">{{ 'Loading sites...' | translate }}</span>
+          </div>
+          <div *ngIf="isFailed" class="alert alert-danger">
+            {{ 'Failed to load sites. Please try again.' | translate }}
           </div>
         </div>
       </div>

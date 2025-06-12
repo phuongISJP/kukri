@@ -22,27 +22,59 @@ export class SitesComponent {
         this.isFailed = false;
 
         let currentSiteId: number = this.siteService.getCurrentSiteId();
-        this.siteService.listSites().subscribe(
-            ( sites: Site[] ) => {
-                for ( let i: number = 0; i < sites.length; i++ ) {
-                    if ( siteStatus.approved != sites[i].status ) {
-                        continue;
+
+        this.siteService.currentSites.subscribe({
+            next: ( sites: Site[] ) => {
+                this.sites = [];
+
+                if ( sites && sites.length > 0 ) {
+                    for ( let i: number = 0; i < sites.length; i++ ) {
+                        if ( siteStatus.approved !== sites[i].status ) {
+                            continue;
+                        }
+
+                        if ( currentSiteId === sites[i].id ) {
+                            this.currentSite = sites[i];
+                        }
+
+                        this.sites.push(sites[i]);
                     }
-                    
-                    if ( currentSiteId == sites[i].id ) {
-                        this.currentSite = sites[i];
+
+                    if ( !this.currentSite && this.sites.length > 0 ) {
+                        this.currentSite = this.sites[0];
+                        this.siteService.setCurrentSiteId(this.currentSite.id);
                     }
-                    
-                    this.sites.push(sites[i]);
+                } else {
+                    this.currentSite = null;
                 }
-                
+
                 this.isLoading = false;
             },
-            error => { 
+            error: ( error ) => {
                 this.isFailed = true;
                 this.isLoading = false;
             }
-        );
+        });
+
+        setTimeout(() => {
+            if ( !this.sites || this.sites.length === 0 ) {
+                this.loadSitesDirectly();
+            }
+        }, 1000);
+    }
+
+    loadSitesDirectly() {
+        this.siteService.listSites().subscribe({
+            next: ( sites: Site[] ) => {
+                if ( sites && sites.length > 0 ) {
+                    this.siteService.setSites( sites );
+                }
+            },
+            error: ( error ) => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        });
     }
     
     selectSite(currentSiteId: number) {

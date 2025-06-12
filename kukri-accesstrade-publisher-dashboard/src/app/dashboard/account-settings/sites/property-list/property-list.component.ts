@@ -76,11 +76,13 @@ export class PropertyListComponent implements OnInit, AfterViewInit, OnDestroy {
         this.subscription.push( this.store.select( selectPropertiesLoading ).subscribe( ( isLoading ) => {
             this.isLoading = isLoading;
         } ) );
-        this.subscription.push( this.store.select( selectDeletedProperty ).subscribe( () => {
-            this.splitArrayIntoPages();
-            this.refreshCurrentSiteIdAfterDeleted();
-            this.initSiteToDelete();
-            this.pageChanged( 1 );
+        this.subscription.push( this.store.select( selectDeletedProperty ).subscribe( (deletedPropertyId) => {
+            if (deletedPropertyId) {
+                this.splitArrayIntoPages();
+                this.refreshCurrentSiteIdAfterDeleted();
+                this.initSiteToDelete();
+                this.pageChanged(1);
+            }
         } ) );
         this.subscription.push( this.store.select( selectLoadError ).subscribe( ( response ) => {
             this.isFailed = response;
@@ -189,7 +191,7 @@ export class PropertyListComponent implements OnInit, AfterViewInit, OnDestroy {
             disableClose: true,
             panelClass: 'desktop-dialog-container'
         };
-        this.dialog.open( SavePropertyDialogComponent, this.isMobile ? mobileConfig : config )
+        this.dialog.open( SavePropertyDialogComponent, this.isMobile ? mobileConfig : config );
     }
 
     pageSizeChange( $event: number ) {

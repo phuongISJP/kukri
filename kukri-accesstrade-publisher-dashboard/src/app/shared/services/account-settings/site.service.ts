@@ -13,6 +13,9 @@ import {
     SubIdGroup
 } from '../../models';
 import { localStorageName, postbackParameterTypeName } from '../../constants';
+import {
+    siteStatus
+} from '../../../shared';
 
 @Injectable()
 export class SiteService {
@@ -46,9 +49,18 @@ export class SiteService {
     }
 
     getCurrentSiteId(): number {
-        let currentSiteId: string = localStorage.getItem( localStorageName.currentSiteId );
-
-        return Number(currentSiteId);
+        let currentSiteId: string = localStorage.getItem(localStorageName.currentSiteId);
+        if (!currentSiteId) {
+            const currentSites = this.sites.getValue();
+            if (currentSites && currentSites.length > 0) {
+                const approvedSite = currentSites.find(site => site.status === siteStatus.approved);
+                if (approvedSite) {
+                    this.setCurrentSiteId(approvedSite.id);
+                    currentSiteId = approvedSite.id.toString();
+                }
+            }
+        }
+        return Number(currentSiteId) || 0;
     }
 
     setCurrentSiteId(currentSiteId: number): void {
@@ -135,7 +147,9 @@ export class SiteService {
 
     /** Stores the sites in the sites BehaviorSubject */
     setSites( sites: Site[] ): void {
-        this.sites.next( sites );
-        this.sitesIsEmpty.next( sites.length == 0 );
+        const safeSites = sites || [];
+        this.sites.next( safeSites );
+        this.sitesIsEmpty.next( safeSites.length == 0 );
     }
 }
+

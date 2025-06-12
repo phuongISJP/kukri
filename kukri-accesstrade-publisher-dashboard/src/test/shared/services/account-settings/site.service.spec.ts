@@ -3,7 +3,10 @@ import {
     ApiService,
     LocalizationService,
     SiteService,
-    SmartLinkTagKeyDetailsModel
+    SmartLinkTagKeyDetailsModel,
+    Site,
+    siteStatus,
+    localStorageName
 } from '../../../../app';
 import { Observable, of } from 'rxjs';
 
@@ -29,9 +32,9 @@ describe( 'SiteService Test', () => {
         TestBed.configureTestingModule( {
             providers: [SiteService,
                 { provide: ApiService, useValue: mockApiService },
-                { provide: LocalizationService, useValue: mockLocalizationService }]
+                { provide: LocalizationService, useValue: mockLocalizationService }],
+            } );
         } );
-    } );
 
     beforeEach( inject( [SiteService], (
         siteService: SiteService ) => {
@@ -94,4 +97,125 @@ describe( 'SiteService Test', () => {
             }
         )
     } );
+
+    it('Method getCurrentSiteId SHOULD return stored site ID WHEN localStorage has currentSiteId', () => {
+        // given
+        localStorage.clear();
+        underTest.setSites([]);
+        const expectedSiteId = 123;
+        localStorage.setItem(localStorageName.currentSiteId, expectedSiteId.toString());
+
+        // when
+        const actual = underTest.getCurrentSiteId();
+
+        // then
+        expect(actual).toBe(expectedSiteId);
+    });
+
+    it('Method getCurrentSiteId SHOULD return 0 WHEN localStorage is empty and no sites available', () => {
+        // given
+        localStorage.clear();
+        const emptySites: Site[] = [];
+        underTest.setSites(emptySites);
+
+        // when
+        const actual = underTest.getCurrentSiteId();
+
+        // then
+        expect(actual).toBe(0);
+    });
+
+    it('Method getCurrentSiteId SHOULD return first approved site ID and set localStorage WHEN localStorage is empty but approved sites exist', () => {
+        // given
+        localStorage.clear();
+        const site1 = new Site();
+        site1.id = 1;
+        site1.status = siteStatus.reviewing;
+
+        const site2 = new Site();
+        site2.id = 2;
+        site2.status = siteStatus.approved;
+
+        const site3 = new Site();
+        site3.id = 3;
+        site3.status = siteStatus.approved;
+
+        const sites: Site[] = [site1, site2, site3];
+        underTest.setSites(sites);
+
+        // when
+        const actual = underTest.getCurrentSiteId();
+
+        // then
+        expect(actual).toBe(2);
+        expect(localStorage.getItem(localStorageName.currentSiteId)).toBe('2');
+    });
+
+    it('Method getCurrentSiteId SHOULD return 0 WHEN localStorage is empty and no approved sites exist', () => {
+        // given
+        localStorage.clear();
+        const site1 = new Site();
+        site1.id = 1;
+        site1.status = siteStatus.reviewing;
+
+        const site2 = new Site();
+        site2.id = 2;
+        site2.status = siteStatus.rejected;
+
+        const sites: Site[] = [site1, site2];
+        underTest.setSites(sites);
+
+        // when
+        const actual = underTest.getCurrentSiteId();
+
+        // then
+        expect(actual).toBe(0);
+        expect(localStorage.getItem(localStorageName.currentSiteId)).toBeNull();
+    });
+
+    it('Method getCurrentSiteId SHOULD handle null sites gracefully WHEN called', () => {
+        // given
+        localStorage.clear();
+        underTest.setSites(null as any);
+
+        // when
+        const actual = underTest.getCurrentSiteId();
+
+        // then
+        expect(actual).toBe(0);
+    });
+
+    it('Method setSites SHOULD update sites BehaviorSubject and sitesIsEmpty WHEN called with non-empty array', () => {
+        // given
+        const site1 = new Site();
+        site1.id = 1;
+        const sites: Site[] = [site1];
+
+        // when
+        underTest.setSites(sites);
+
+        // then
+        underTest.currentSites.subscribe(currentSites => {
+            expect(currentSites).toEqual(sites);
+        });
+        underTest.sitesIsEmpty$.subscribe(isEmpty => {
+            expect(isEmpty).toBe(false);
+        });
+    });
+
+    it('Method setSites SHOULD update sites BehaviorSubject and sitesIsEmpty WHEN called with empty array', () => {
+        // given
+        const sites: Site[] = [];
+
+        // when
+        underTest.setSites(sites);
+
+        // then
+        underTest.currentSites.subscribe(currentSites => {
+            expect(currentSites).toEqual(sites);
+        });
+        underTest.sitesIsEmpty$.subscribe(isEmpty => {
+            expect(isEmpty).toBe(true);
+        });
+    });
 } );
