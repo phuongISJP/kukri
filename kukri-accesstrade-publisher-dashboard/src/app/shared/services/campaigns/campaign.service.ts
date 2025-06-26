@@ -253,11 +253,6 @@ export class CampaignService {
         return upsizedRewards.filter((reward: UpsizedReward) => reward.reward > reward.previousReward);
     }
 
-    detectHourlyRewards( hourlyRewards: HourlyRewardItem[] ): HourlyRewardItem[] {
-        return hourlyRewards.filter((item: HourlyRewardItem) =>
-            item.monthlyReward !== item.reward);
-    }
-
     formatFromDate( fromDate: string ): string {
         return this.momentService.getStartDateTimeOfGivenDate( fromDate );
     }

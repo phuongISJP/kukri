@@ -56,8 +56,7 @@ export class UpsizedRewardComponent implements OnInit {
         this.isLoading = true;
         this.campaignService.getHourlyReward(this.conditions).subscribe({
             next: (hourlyRewardResponse) => {
-                const allHourlyRewards = hourlyRewardResponse.hourlyRewards;
-                this.hourlyRewards = this.campaignService.detectHourlyRewards(allHourlyRewards);
+                this.hourlyRewards = hourlyRewardResponse.hourlyRewards;
                 this.isLoading = false;
             },
             error: () => {
@@ -73,11 +72,10 @@ export class UpsizedRewardComponent implements OnInit {
 
     generateUpsizedRewardsPath( campaignId: number ) {
         const thisMonthParam = this.stringService.trimAndLower( dateRangeLabels.THIS_MONTH );
-        const lastSixMonthsParam = this.stringService.trimAndLower( dateRangeLabels.LAST_6_MONTHS );
-        if ( !this.upsizedRewards.length ) {
-            return `/#${this.campaignService.buildCampaignUpsizedRewardsPath( campaignId, lastSixMonthsParam )}`;
-        }
-
         return `/#${this.campaignService.buildCampaignUpsizedRewardsPath( campaignId, thisMonthParam )}`;
+    }
+
+    hasUpsizedRewards(): boolean {
+        return this.hourlyRewards && this.hourlyRewards.length > 0;
     }
 }
