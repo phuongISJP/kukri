@@ -28,10 +28,8 @@ export class ProcessStageComponent implements AfterViewInit {
         }
     }
 
-    convertMonth(month: number, year: number): string {
-        const monthString = `${month}-${year}`;
-        moment(monthString, 'M-YYYY').format('MMM YYYY');
-        return moment(monthString, 'M-YYYY').format('MMM YYYY');
+    convertMonth(rewardMonth: string): string {
+        return moment(rewardMonth, 'YYYY-MM').format('MMM YYYY');
     }
 
     private updateHeight() {
