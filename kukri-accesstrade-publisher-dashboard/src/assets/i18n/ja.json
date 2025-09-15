@@ -684,6 +684,7 @@
   "ConfirmationPopupMessage": "レポートの準備ができましたら、自動で{{email}}にダウンロードリンクを送信します",
   "InformationPopupTitle": "ご依頼を承りました！",
   "InformationPopupMessage": "レポートの準備は数分間かかる場合があります。ダウンロードリンクがメールで届くまではもう少々お待ちください。ご利用頂きありがとうございました。",
+  "TimeoutErrorMessage": "ファイルが大きすぎます。メールでダウンロードしてください",
   "Postback Status": "ポストバック送信状態",
   "Postback Error Count": "ポストバック送信エラー数",
   "Postback Time": "ポストバック送信時間",

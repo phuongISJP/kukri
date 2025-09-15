@@ -358,7 +358,7 @@ describe( 'BaseCampaignsListingComponent', () => {
             [new Campaign( 2, 'Top Campaign' )],
             [new Campaign( 3, 'Fastest Growing Campaign' )] );
         underTest.selectRecommendedCampaigns$ = of( response );
-        spyOn( underTest, 'setLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'setLatestCampaigns' ).and.callFake( ( campaigns ) => campaigns );
         spyOn( mockStore, 'select' ).and.returnValue( of( response ) );
 
         // when
@@ -383,7 +383,7 @@ describe( 'BaseCampaignsListingComponent', () => {
             [], [], []
         );
         underTest.selectRecommendedCampaigns$ = of( response );
-        spyOn( underTest, 'setLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'setLatestCampaigns' ).and.callFake( ( campaigns ) => campaigns );
         spyOn( mockStore, 'select' ).and.returnValue( of( response ) );
 
         // when
@@ -404,9 +404,9 @@ describe( 'BaseCampaignsListingComponent', () => {
 
     it( 'Method handleRecommendedCampaigns SHOULD handle null response correctly WHEN handleRecommendedCampaigns is called', () => {
         // given
-        const response = new RecommendedCampaigns( [], [], [] )
+        const response = new RecommendedCampaigns([], [], []);
         underTest.selectRecommendedCampaigns$ = of( response );
-        spyOn( underTest, 'setLatestCampaigns' ).and.stub();
+        spyOn( underTest, 'setLatestCampaigns' ).and.callFake( ( campaigns ) => campaigns );
         spyOn( mockStore, 'select' ).and.returnValue( of( response ) );
 
         // when

@@ -680,6 +680,7 @@
   "ConfirmationPopupMessage": "Một đường dẫn tải về sẽ gửi đến địa chỉ {{email}} của bạn khi báo cáo đã sẵn sàng.",
   "InformationPopupTitle": "Yêu cầu của bạn đã được chấp nhận!",
   "InformationPopupMessage": "Có thể mất vài phút để hệ thống chuẩn bị báo cáo. Vui lòng chờ email. Cảm ơn bạn.",
+  "TimeoutErrorMessage": "Tệp quá lớn, vui lòng tải xuống qua email",
   "Postback Status": "Trạng thái Postback",
   "Postback Error Count": "Số Postback lỗi",
   "Postback Time": "Thời gian Postback",

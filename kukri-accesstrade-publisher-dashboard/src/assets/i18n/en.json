@@ -661,6 +661,7 @@
   "ConfirmationPopupMessage": "A download link will be sent to your email address {{email}} when the report is ready.",
   "InformationPopupTitle": "Your request has been accepted!",
   "InformationPopupMessage": "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you.",
+  "TimeoutErrorMessage": "File is too large, please download via email",
   "Postback Status": "Postback Status",
   "Postback Error Count": "Postback Error Count",
   "Postback Time": "Postback Time",

@@ -684,6 +684,7 @@
   "ConfirmationPopupMessage": "Link untuk mengunduh akan dikirim ke alamat email anda di {{email}} waktu laporan sudah siap.",
   "InformationPopupTitle": "Permohonan anda sudah diterima!",
   "InformationPopupMessage": "System kami akan memerlukan beberapa menit untuk membikin laporan untuk anda, silahkan tunggu email yang akan datang. Terima Kasih.",
+  "TimeoutErrorMessage": "File terlalu besar, silakan unduh melalui email",
   "Postback Status": "Status Postback",
   "Postback Error Count": "Hitungan Error Postback",
   "Postback Time": "Waktu Postback",

@@ -49,12 +49,13 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   currentPageData: CampaignSummary[];
   isPostbackEnabled: boolean = false;
   isLoading: boolean;
-  isFailed: boolean;
+  isFailed: boolean = false;
   zoneId: string;
   dropdownPosition: DropdownPosition = 'top';
 
   email = '';
   isLoadingLargeReport = false;
+  isTimeOutExportCsv = false;
 
   private componentDestroy: () => Observable<unknown>;
 
@@ -125,6 +126,11 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
 
   exportConversionReportDataToCSV() {
     this.showLoadingBtn = true;
+    this.isTimeOutExportCsv = false;
+    if (this.data == null) {
+      this.showLoadingBtn = false;
+      return;
+    }
     const conversionCampaignIdsSelected = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
     const customerTypes = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType ? campaignSummary.customerType : 'EMPTY');
     const localizationParameters: { [key: string]: string } = {};
@@ -143,7 +149,11 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
                 this.showLoadingBtn = false;
               },
               error => {
-                this.isFailed = true;
+                if (error.name === 'TimeoutError') {
+                  this.isTimeOutExportCsv = true;
+                } else {
+                  this.isFailed = true;
+                }
                 this.showLoadingBtn = false;
               });
         });

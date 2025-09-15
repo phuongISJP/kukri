@@ -4,6 +4,9 @@
 <div *ngIf="isFailed && !isLoadingLargeReport" class="alert alert-danger no-data">
   {{ "Failed to show conversion report." | translate }} {{ "Please try again." | translate }}
 </div>
+<div *ngIf="isTimeOutExportCsv" class="mt15 toast-error">
+  {{ 'TimeoutErrorMessage' | translate }}
+</div>
 <div class="panel background d-flex flex-column height-content">
   <ng-container *ngIf="isLoading && isLoadingLargeReport; else showReportTemplate">
     <div class="large-report-wrapper">

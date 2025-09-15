@@ -1,6 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 
 import {
     CampaignSummary,
@@ -34,6 +34,9 @@ class MockReportService {
     }
 
     onTriggerCampaignSummary() { }
+
+    exportConversionReportData() { }
+
 }
 
 
@@ -69,7 +72,7 @@ class MockStore {
     dispatch() {
     }
     select() {
-        return of( null );
+        return of(null);
     }
 }
 
@@ -227,6 +230,59 @@ describe('Test CampaignSummaryComponent: ', () => {
         // then
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.downloadAllReport.emit).toHaveBeenCalled();
+    });
+
+    it('Method exportConversionReportData SHOULD set showLoadingBtn to false WHEN successful export', () => {
+        // given
+        spyOn(mockReportService, 'exportConversionReportData').and.returnValue(of({}));
+
+        underTest.data = [];
+        underTest.conditions = new ConversionReportConditions();
+        underTest.conditions.fromDate = '2023-01-01';
+        underTest.conditions.toDate = '2023-01-31';
+        // when
+        underTest.exportConversionReportDataToCSV();
+
+        // then
+        expect(underTest.showLoadingBtn).toBe(false);
+        expect(underTest.isTimeOutExportCsv).toBe(false);
+        expect(underTest.isFailed).toBeFalsy();
+    });
+
+    it('Method exportConversionReportData SHOULD set isTimeOutExportCsv to true WHEN TimeoutError', () => {
+        // given
+        const timeoutError = { name: 'TimeoutError' };
+        spyOn(mockReportService, 'exportConversionReportData').and.returnValue(throwError(() => timeoutError));
+        underTest.data = [];
+        underTest.conditions = new ConversionReportConditions();
+        underTest.conditions.fromDate = '2023-01-01';
+        underTest.conditions.toDate = '2023-01-31';
+
+        // when
+        underTest.exportConversionReportDataToCSV();
+
+        // then
+        expect(underTest.showLoadingBtn).toBe(false);
+        expect(underTest.isTimeOutExportCsv).toBe(true);
+        expect(underTest.isFailed).toBe(false);
+    });
+
+    it('Method exportConversionReportData SHOULD set isFailed to true WHEN generic error', () => {
+        // given
+        const genericError = { name: 'HttpErrorResponse' };
+        spyOn(mockReportService, 'exportConversionReportData').and.returnValue(throwError(() => genericError));
+        underTest.data = [];
+        underTest.conditions = new ConversionReportConditions();
+        underTest.conditions.fromDate = '2023-01-01';
+        underTest.conditions.toDate = '2023-01-31';
+
+        // when
+        underTest.exportConversionReportDataToCSV();
+
+        // then
+        expect(underTest.showLoadingBtn).toBe(false);
+        expect(underTest.isTimeOutExportCsv).toBe(false);
+        expect(underTest.isFailed).toBe(true);
     });
 
     function createConversionCampaignSummary(reward: number): CampaignSummary {

@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+
+import { BehaviorSubject, Observable, throwError } from 'rxjs';
+import { catchError, timeout } from 'rxjs/operators';
 import { ApiService, LocalizationService, MomentService } from '../common';
 import {
     CampaignDetails,
@@ -284,7 +286,12 @@ export class ReportService {
         if (conditions.invoiceNumber) {
             parameters.push(`invoiceNumber=${conditions.invoiceNumber}`);
         }
-        return this.apiService.getBinaryFileData(`/v1/publishers/me/reports/conversion/download-report?${parameters.join(apiParamSeparator)}`, fileName, csvFileMIMEType);
+        return this.apiService.getBinaryFileData(`/v1/publishers/me/reports/conversion/download-report?${parameters.join(apiParamSeparator)}`, fileName, csvFileMIMEType).pipe(
+            timeout(30000),
+            catchError(error => {
+                return throwError(error);
+            })
+        );
     }
 
     getCreativeReport(siteId: number, conditions: CreativeReportConditions, zoneId: string): Observable<CreativeReport[]> {
