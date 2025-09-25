@@ -228,4 +228,11 @@
   </div>
   <br>
 </div>
+
+<at-popup 
+  *ngIf="env.countryCode === countryCodes.indonesia" 
+  [isVisible]="isSignUpPopupVisible" 
+  [popupConfiguration]="signUpPopupConfiguration"
+  (confirmPopup)="onSignUpPopupConfirmed($event)"></at-popup>
+
 <app-loader [isLoaderVisible]="isLoading"></app-loader>

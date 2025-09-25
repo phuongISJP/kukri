@@ -14,11 +14,13 @@ import {
     facebookDomains,
     facebookUrl,
     globalSignInCountries,
+    indonesiaRegistrationUrl,
     Item,
     JwtService,
     LocalizationService,
     localStorageName,
     LocalStorageService,
+    PopupConfiguration,
     publisherRegistrationCampaign,
     reCaptchaScriptId,
     SCHEME_HTTP,
@@ -75,6 +77,11 @@ export class SignUpComponent {
     isFailedAccessUrl: boolean = false;
     facebookDomains: string[] = facebookDomains;
     invalidEmailForPlusCharacter: boolean = false;
+    
+    signUpPopupConfiguration: PopupConfiguration = new PopupConfiguration();
+    isSignUpPopupVisible: boolean = false;
+    protected readonly env = env;
+    protected readonly countryCodes = countryCodes;
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -93,12 +100,16 @@ export class SignUpComponent {
     ngOnInit() {
         this.setReferralUrl();
         this.setLanguageByCountryCode();
+        this.initializeSignUpPopup();
         this.isLoading = true;
         this.countryService.getActiveCountries().subscribe(
             ( countries: CountryDetail[] ) => {
                 this.countries = countries;
                 this.isLoading = false;
                 this.setCountryCodeByParameter();
+                if (env.countryCode === countryCodes.indonesia) {
+                    this.showSignUpPopup();
+                }
             },
             error => {
                 this.isFailed = true;
@@ -471,5 +482,28 @@ export class SignUpComponent {
 
     saveSingleSignOn() {
         this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
+    }
+
+    initializeSignUpPopup() {
+        this.signUpPopupConfiguration.title = "Registration no longer available";
+        this.signUpPopupConfiguration.message = "Registration restriction message";
+        this.signUpPopupConfiguration.actionConfirmationButtonName = "Register for Indonesia";
+        this.signUpPopupConfiguration.actionCancellationButtonName = "Close";
+        this.signUpPopupConfiguration.isActionConfirmationButtonLeft = false;
+    }
+
+    showSignUpPopup() {
+        if (env.countryCode === countryCodes.indonesia) {
+            this.isSignUpPopupVisible = true;
+        }
+    }
+
+    onSignUpPopupConfirmed(isConfirmed: boolean) {
+        this.isSignUpPopupVisible = false;
+        if (isConfirmed) {
+            window.open(indonesiaRegistrationUrl, '_blank');
+        } else {
+            this.router.navigate(['/sign-in']);
+        }
     }
 }

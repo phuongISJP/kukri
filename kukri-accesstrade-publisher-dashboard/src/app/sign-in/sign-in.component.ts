@@ -7,11 +7,13 @@ import {
     globalSignInCountries,
     countryCodes,
     EMPTY,
+    indonesiaRegistrationUrl,
     Item,
     ItemGroup,
     JwtService,
     localStorageName,
     LocalStorageService,
+    PopupConfiguration,
     ResponseStatusCodes,
     SignIn,
     Site,
@@ -37,6 +39,11 @@ export class SignInComponent {
     langAvailable: {};
     countries = globalSignInCountries;
     selectedCountry: Item = new Item();
+    
+    isSignUpPopupVisible: boolean = false;
+    signUpPopupConfiguration: PopupConfiguration = new PopupConfiguration();
+    protected readonly env = env;
+    protected readonly countryCodes = countryCodes;
 
 
     constructor( private authService: AuthService,
@@ -44,6 +51,9 @@ export class SignInComponent {
                  private router: Router, private siteService: SiteService,
                  private localStorageService: LocalStorageService ) {
         this.setCurrentCountry();
+        if (env.countryCode === countryCodes.indonesia) {
+            this.initializeSignUpPopup();
+        }
     }
 
     ngOnInit() {
@@ -144,7 +154,27 @@ export class SignInComponent {
         }
 
     }
+    
+    initializeSignUpPopup() {
+        this.signUpPopupConfiguration.title = "Registration no longer available";
+        this.signUpPopupConfiguration.message = "Registration restriction message";
+        this.signUpPopupConfiguration.actionConfirmationButtonName = "Register for Indonesia";
+        this.signUpPopupConfiguration.actionCancellationButtonName = "Close";
+        this.signUpPopupConfiguration.isActionConfirmationButtonLeft = false;
+    }
 
-    protected readonly env = env;
-    protected readonly countryCodes = countryCodes;
+    showSignUpPopup() {
+        if (env.countryCode === countryCodes.indonesia) {
+            this.isSignUpPopupVisible = true;
+        } else {
+            this.router.navigate(['/sign-up']);
+        }
+    }
+
+    onSignUpPopupConfirmed(isConfirmed: boolean) {
+        this.isSignUpPopupVisible = false;
+        if (isConfirmed) {
+            window.open(indonesiaRegistrationUrl, '_blank');
+        }
+    }
 }

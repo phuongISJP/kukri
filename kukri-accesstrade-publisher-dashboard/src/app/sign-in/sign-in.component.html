@@ -38,7 +38,7 @@
             <div class="clearfix text-center medium">
               <p>
                 <span class="pr5">{{"Don't have an account?" | translate}}</span>
-                <a routerLink="/sign-up">{{"Sign up now" | translate}}</a>
+                <a href="javascript:void(0)" (click)="showSignUpPopup()">{{"Sign up now" | translate}}</a>
               </p>
               <p>
                 <span class="pr5">{{"Forgot your password?" | translate}}</span>
@@ -57,3 +57,8 @@
 </div>
 
 <app-loader [isLoaderVisible]="isLoading"></app-loader>
+
+<at-popup *ngIf="env.countryCode === countryCodes.indonesia" 
+          [isVisible]="isSignUpPopupVisible" 
+          [popupConfiguration]="signUpPopupConfiguration"
+          (confirmPopup)="onSignUpPopupConfirmed($event)"></at-popup>

@@ -1108,5 +1108,10 @@
   "Send Link": "Kirim Link",
   "Your report will not be saved.": "Laporanmu tidak akan disimpan",
   "This month": "Bulan Ini",
-  "Last month": "Bulan Lalu"
+  "Last month": "Bulan Lalu",
+  
+  "__REGISTRATION_RESTRICTION__": "Pembatasan registrasi untuk MY/SG",
+  "Registration no longer available": "Registrasi tidak lagi tersedia",
+  "Registration restriction message": "Kami tidak lagi mendukung pendaftaran akun publisher baru untuk Malaysia dan Singapura. Silakan daftar untuk akun Indonesia.",
+  "Register for Indonesia": "Daftar untuk Indonesia"
 }

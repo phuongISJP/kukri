@@ -1094,5 +1094,10 @@
   "Send Link": "リンクを送信します",
   "Your report will not be saved.": "レポートは保存されません",
   "This month": "今月",
-  "Last month": "先月"
+  "Last month": "先月",
+
+  "__REGISTRATION_RESTRICTION__": "MY/SGの登録制限",
+  "Registration no longer available": "登録は利用できません",
+  "Registration restriction message": "マレーシアとシンガポールでの新しいパブリッシャーアカウントの登録はサポートしておりません。代わりにインドネシアアカウントにご登録ください。",
+  "Register for Indonesia": "インドネシアに登録"
 }

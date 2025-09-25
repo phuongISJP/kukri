@@ -8,13 +8,13 @@ import {
     LocalStorageService,
     Site,
     SiteService,
-    siteStatus
+    siteStatus,
 } from '../../app';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { SignInComponent } from "../../app/sign-in/sign-in.component";
 import { of, throwError } from "rxjs";
-
+import { env } from '../../environments/environment';
 export class MockRouter {
     navigate(): void { }
 };
@@ -305,4 +305,92 @@ describe( 'SignInComponent Test', () => {
         //then
         expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('selectedCountry');
     });
+
+    it("Method showSignUpPopup SHOULD set popup visibility to true WHEN country code is ID", () => {
+        // given
+        underTest.isSignUpPopupVisible = false;
+        const originalCountryCode = env.countryCode;
+        (env as any).countryCode = 'ID';
+
+        // when
+        underTest.showSignUpPopup();
+
+        // then
+        expect(underTest.isSignUpPopupVisible).toBeTruthy();
+        expect(mockRouter.navigate).not.toHaveBeenCalled();
+        
+        (env as any).countryCode = originalCountryCode;
+    });
+
+    it("Method showSignUpPopup SHOULD navigate to sign-up WHEN country code is VN", () => {
+        // given
+        underTest.isSignUpPopupVisible = false;
+        const originalCountryCode = env.countryCode;
+        (env as any).countryCode = 'VN';
+
+        // when
+        underTest.showSignUpPopup();
+
+        // then
+        expect(underTest.isSignUpPopupVisible).toBeFalsy();
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/sign-up']);
+        
+        (env as any).countryCode = originalCountryCode;
+    });
+
+    it("Method showSignUpPopup SHOULD navigate to sign-up WHEN country code is TH", () => {
+        // given
+        underTest.isSignUpPopupVisible = false;
+        const originalCountryCode = env.countryCode;
+        (env as any).countryCode = 'TH';
+
+        // when
+        underTest.showSignUpPopup();
+
+        // then
+        expect(underTest.isSignUpPopupVisible).toBeFalsy();
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/sign-up']);
+        
+        (env as any).countryCode = originalCountryCode;
+    });
+
+    it("Method onSignUpPopupConfirmed SHOULD hide popup and redirect to Indonesia registration WHEN confirmed", () => {
+        // given
+        const expectedUrl = 'https://accesstrade.co.id/publisher/register';
+        underTest.isSignUpPopupVisible = true;
+        spyOn(window, 'open').and.stub();
+
+        // when
+        underTest.onSignUpPopupConfirmed(true);
+
+        // then
+        expect(underTest.isSignUpPopupVisible).toBeFalsy();
+        expect(window.open).toHaveBeenCalledWith(expectedUrl, '_blank');
+    });
+
+    it("Method onSignUpPopupConfirmed SHOULD hide popup and not redirect WHEN cancelled", () => {
+        // given
+        underTest.isSignUpPopupVisible = true;
+        spyOn(window, 'open').and.stub();
+
+        // when
+        underTest.onSignUpPopupConfirmed(false);
+
+        // then
+        expect(underTest.isSignUpPopupVisible).toBeFalsy();
+        expect(window.open).not.toHaveBeenCalled();
+    });
+
+    it("Method initializeSignUpPopup SHOULD set correct popup configuration WHEN called", () => {
+        // when
+        underTest.initializeSignUpPopup();
+
+        // then
+        expect(underTest.signUpPopupConfiguration.title).toBe('Registration no longer available');
+        expect(underTest.signUpPopupConfiguration.message).toBe('Registration restriction message');
+        expect(underTest.signUpPopupConfiguration.actionConfirmationButtonName).toBe('Register for Indonesia');
+        expect(underTest.signUpPopupConfiguration.actionCancellationButtonName).toBe('Close');
+        expect(underTest.signUpPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
+    });
+
 });
