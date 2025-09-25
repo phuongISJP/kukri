@@ -20,6 +20,7 @@ import {
     CampaignService,
     CampaignsSearchComponent,
     campaignTabName,
+    campaignSelectorTypes,
     CountCampaignSummariesRequest,
     CreativeService,
     deviceBreakPoints,
@@ -139,16 +140,18 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     delayTime = 500;
 
     campaignSelectors: { selector: any, type: string }[] = [
-        { selector: selectUnaffiliatedCampaigns, type: 'unaffiliatedCampaigns' },
-        { selector: selectAppliedCampaigns, type: 'appliedCampaigns' },
-        { selector: selectAffiliatedCampaigns, type: 'affiliatedCampaigns' },
-        { selector: selectPausedCampaigns, type: 'pausedCampaigns' },
-        { selector: selectRejectedCampaigns, type: 'rejectedCampaigns' },
-        { selector: selectTerminatedCampaigns, type: 'terminatedCampaigns' }
+        { selector: selectUnaffiliatedCampaigns, type: campaignSelectorTypes.unaffiliatedCampaigns },
+        { selector: selectAppliedCampaigns, type: campaignSelectorTypes.appliedCampaigns },
+        { selector: selectAffiliatedCampaigns, type: campaignSelectorTypes.affiliatedCampaigns },
+        { selector: selectPausedCampaigns, type: campaignSelectorTypes.pausedCampaigns },
+        { selector: selectRejectedCampaigns, type: campaignSelectorTypes.rejectedCampaigns },
+        { selector: selectTerminatedCampaigns, type: campaignSelectorTypes.terminatedCampaigns }
     ];
 
-    private checkContentTimeout: any = null;
-    private initialLoadCheckTimeout: any = null;
+    private scrollTimeout: any = null;
+    private isLoadingMoreCampaigns = false;
+    private failedPageAttempts: Set<number> = new Set();
+    private maxFailedAttempts = 3;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -178,34 +181,38 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     ngAfterViewInit() {
-        this.initialLoadCheckTimeout = setTimeout( () => {
-            this.startIndex = this.loadMoreCampaignCount;
-            if ( this.conditions ) {
-                this.checkAndLoadMoreContent();
-            }
-        }, this.delayTime );
+        setTimeout(() => this.autoLoadIfNeeded(), 1000);
     }
 
-    shouldLoadMoreContent(): boolean {
-        if ( this.loadMoreCampaignCount >= this.totalCampaignCount || !this.checkForceLoadCampaign() ||  this.isFetchingMoreCampaigns ) {
-            return false;
-        }
+    private canLoadMore(): boolean {
+        if (!this.conditions) return false;
+        
+        const currentPage = Math.floor(this.conditions.startIndex / this.loadMoreCampaignCount) + 1;
+        const totalFailedAttempts = this.failedPageAttempts.size;
+        
+        return this.conditions.startIndex < this.totalCampaignCount && 
+               !this.isLoadingMoreCampaigns && 
+               !this.isFetchingMoreCampaigns && 
+               !this.isLoadingMore &&
+               totalFailedAttempts < this.maxFailedAttempts;
+    }
 
-        const viewportHeight = window.innerHeight;
+    private autoLoadIfNeeded(): void {
+        if (!this.canLoadMore()) return;
+        
         const contentHeight = document.body.scrollHeight;
-
-        return contentHeight * 0.9 < viewportHeight && this.isCampaignStillAvailable();
+        const viewportHeight = window.innerHeight;
+        
+        if (contentHeight < viewportHeight * 2) {
+            this.triggerLoadMore();
+        }
     }
 
     ngOnDestroy() {
         this.subscriptions.forEach( subscription => subscription.unsubscribe() );
-
-        if ( this.checkContentTimeout ) {
-            clearTimeout( this.checkContentTimeout );
-        }
-
-        if ( this.initialLoadCheckTimeout ) {
-            clearTimeout( this.initialLoadCheckTimeout );
+        
+        if ( this.scrollTimeout ) {
+            clearTimeout( this.scrollTimeout );
         }
     }
 
@@ -269,7 +276,14 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this.selectApplyCampaignLoading$.subscribe( result => this.isApplyCampaignLoading = result ),
             this.selectIsFailed$.subscribe( result => {
                 this.isFailed = result;
+                
+                // If API failed during loadMore, attempt to continue with next page
+                if (result && this.isLoadingMoreCampaigns) {
+                    this.handleLoadMoreFailure();
+                }
+                
                 this.isFetchingMoreCampaigns = false;
+                this.isLoadingMoreCampaigns = false;
                 this.isVisibleConfirmPopup = false;
                 this.selectedCampaigns = {};
                 this.countSelectedCampaign = 0;
@@ -296,7 +310,9 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             if ( this.getCurrentTab() === this.recommendTab ) {
                 this.updateRecommendedCampaigns( campaignIds );
             } else {
-                this.campaigns = this.campaigns.filter( campaign => !campaignIds.includes( campaign.id ) );
+                this.synchronizeCampaignState( campaignIds );
+                
+                this.totalCampaignCount = Math.max(0, this.totalCampaignCount - campaignIds.length);
             }
             this.applyingCampaignIds = [];
         } ) );
@@ -354,46 +370,51 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     setCampaigns( campaigns: Campaign[], type: string ) {
+        
+        this.isFetchingMoreCampaigns = false;
+        this.isLoadingMoreCampaigns = false;
+        
         if ( campaigns.length === 0 ) return;
 
-        if ( campaigns.length < this.totalCampaignCount ) {
+        let filteredCampaigns = campaigns;
+        if (type === campaignSelectorTypes.unaffiliatedCampaigns && this.appliedIds.length > 0) {
+            filteredCampaigns = campaigns.filter(campaign => !this.appliedIds.includes(campaign.id));
+        }
+
+        const isLoadMoreRequest = this[type].length > 0;
+        
+        if ( isLoadMoreRequest ) {
             const currentIds = this[type].map( campaign => campaign.id );
-            const newCampaigns = campaigns.filter( newCampaign => !currentIds.includes( newCampaign.id ) );
+            const newCampaigns = filteredCampaigns.filter( newCampaign => !currentIds.includes( newCampaign.id ) );
 
             if ( newCampaigns.length > 0 ) {
-                this[type] = this[type].concat( newCampaigns );
-                this.isFetchingMoreCampaigns = false;
-
-                this.conditions = {
-                    ...this.conditions,
-                    startIndex: this.conditions.startIndex + newCampaigns.length
-                };
-                this.startIndex = this.conditions.startIndex;
-                this.campaigns = this[type];
-                if ( this.checkContentTimeout ) {
-                    clearTimeout( this.checkContentTimeout );
-                }
-                this.checkContentTimeout = setTimeout( () => {
-                    if ( this.shouldLoadMoreContent() ) {
-                        if ( !this.isFetchingMoreCampaigns && this.conditions.startIndex < this.totalCampaignCount ) {
-                            this.isFetchingMoreCampaigns = true;
-                            this.loadCampaigns( true );
-                        }
-                    }
-                }, this.delayTime );
-            } else {
-                this.isFetchingMoreCampaigns = false;
+                this[type] = [...this[type], ...newCampaigns];
             }
+            
+            this.conditions = {
+                ...this.conditions,
+                startIndex: this.conditions.startIndex + campaigns.length
+            };
         } else {
-            this[type] = campaigns;
+            this[type] = filteredCampaigns;
+            this.conditions = {
+                ...this.conditions,
+                startIndex: campaigns.length
+            };
+        }
+        
+        this.startIndex = this.conditions.startIndex;
+        
+        if (type === campaignSelectorTypes.unaffiliatedCampaigns) {
+            this.campaigns = this[type].filter(campaign => !this.appliedIds.includes(campaign.id));
+        } else {
             this.campaigns = this[type];
-            this.checkContentTimeout = setTimeout( () => {
-                this.checkAndLoadMoreContent();
-            }, this.delayTime );
         }
 
         this.setAppliedCampaigns( this.campaigns );
         this.campaigns = this.setLatestCampaigns( this.campaigns );
+        
+        setTimeout(() => this.autoLoadIfNeeded(), 500);
     }
 
     countSelectedCheckBox( campaign: Campaign ) {
@@ -502,23 +523,63 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     @HostListener( 'window:scroll', [] )
     onScroll() {
-        const currentScrollPosition: number = this.viewportScroller.getScrollPosition()[1] + window.innerHeight;
-        const pageHeight: number = document.getElementsByTagName( 'body' )[0].scrollHeight;
-        if ( this.isCampaignStillAvailable() && this.isScrolledToBottom( currentScrollPosition, pageHeight )
-            && !this.isFetchingMoreCampaigns ) {
-            this.isFetchingMoreCampaigns = true;
-            this.loadCampaigns( true );
+        if (this.scrollTimeout) {
+            clearTimeout(this.scrollTimeout);
         }
-        this.lastScrollPosition = currentScrollPosition;
+        
+        this.scrollTimeout = setTimeout(() => {
+            this.checkScrollForLoadMore();
+        }, 200);
+    }
+    
+    private checkScrollForLoadMore(): void {
+        if (!this.canLoadMore()) return;
+        
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+        
+        const scrollPercentage = (scrollY + windowHeight) / documentHeight;
+        
+        if (scrollPercentage >= 0.8) {
+            this.triggerLoadMore();
+        }
+    }
+    
+    private triggerLoadMore(): void {
+        const currentPage = this.conditions ? Math.floor(this.conditions.startIndex / this.loadMoreCampaignCount) + 1 : 1;
+        
+        this.isLoadingMoreCampaigns = true;
+        this.isFetchingMoreCampaigns = true;
+        this.loadCampaigns(true);
+    }
+    
+    private handleLoadMoreFailure(): void {
+        if (!this.conditions) return;
+        
+        const currentPage = Math.floor(this.conditions.startIndex / this.loadMoreCampaignCount) + 1;
+        
+        this.failedPageAttempts.add(currentPage);
+        
+        this.conditions = {
+            ...this.conditions,
+            startIndex: this.conditions.startIndex + this.loadMoreCampaignCount
+        };
+        this.startIndex = this.conditions.startIndex;
+        
+        this.isLoadingMoreCampaigns = false;
+        this.isFetchingMoreCampaigns = false;
+        
+        if (this.canLoadMore()) {
+            
+            setTimeout(() => {
+                if (this.canLoadMore()) {
+                    this.triggerLoadMore();
+                }
+            }, 1000);
+        } 
     }
 
-    isScrolledToBottom( currentScrollPosition: number, pageHeight: number ) {
-        return this.isScrollingDown( currentScrollPosition ) && (currentScrollPosition * 1.2) >= pageHeight;
-    }
-
-    isScrollingDown( currentScrollPosition: number ) {
-        return this.lastScrollPosition < currentScrollPosition;
-    }
 
     isCampaignStillAvailable() {
         return this.conditions && this.conditions.startIndex < this.totalCampaignCount;
@@ -570,7 +631,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     checkForceLoadCampaign() {
-        return window.innerWidth > deviceBreakPoints.largePC && this.isCampaignStillAvailable();
+        return this.isCampaignStillAvailable();
     }
 
     getCurrentTab() {
@@ -598,6 +659,12 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.pausedCampaigns = [];
         this.rejectedCampaigns = [];
         this.terminatedCampaigns = [];
+        this.appliedIds = [];
+        this.isFetchingMoreCampaigns = false;
+        this.isLoadingMoreCampaigns = false;
+        
+        this.failedPageAttempts.clear();
+        
         this.store.dispatch( resetCampaign() );
         this.selectedCampaigns = {};
         this.countSelectedCampaign = 0;
@@ -622,10 +689,22 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         campaigns = updatedCampaigns;
     }
 
-    private checkAndLoadMoreContent() {
-        if ( this.shouldLoadMoreContent() ) {
-            this.isFetchingMoreCampaigns = true;
-            this.loadCampaigns( true );
+
+   
+    private synchronizeCampaignState(appliedCampaignIds: number[]): void {
+        this.unaffiliatedCampaigns = this.unaffiliatedCampaigns.filter(campaign => 
+            !appliedCampaignIds.includes(campaign.id)
+        );
+        
+        if (this.selectedTabName === campaignTabName.available) {
+            this.campaigns = this.unaffiliatedCampaigns.filter(campaign => 
+                !this.appliedIds.includes(campaign.id)
+            );
+        }
+        
+        if (this.conditions) {
+            this.conditions.startIndex = Math.max(0, this.conditions.startIndex - appliedCampaignIds.length);
+            this.startIndex = this.conditions.startIndex;
         }
     }
 }
