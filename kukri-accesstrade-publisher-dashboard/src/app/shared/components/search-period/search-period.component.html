@@ -1,6 +1,6 @@
 <div class="d-flex flex-column gap5 {{ customClass }}">
-  <div class="font-size-16 font-weight-500">{{ selectorName | translate }}</div>
-  <div [id]="elementId">
+  <div *ngIf="selectorName" class="font-size-16 font-weight-500">{{ selectorName | translate }}</div>
+  <div [id]="elementId" [style.display]="hideInput ? 'none' : 'block'">
     <mat-form-field class="w100" appearance="outline">
       <input matInput
              appDateRangePicker

@@ -285,11 +285,127 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.isFailed).toBe(true);
     });
 
+    it('Method getSelectedCount SHOULD return correct count of completed campaigns WHEN called', () => {
+        // given
+        const campaign1 = createConversionCampaignSummary(100);
+        campaign1.completed = true;
+        const campaign2 = createConversionCampaignSummary(200);
+        campaign2.completed = false;
+        const campaign3 = createConversionCampaignSummary(300);
+        campaign3.completed = true;
+        underTest.currentPageData = [campaign1, campaign2, campaign3];
+
+        // when
+        const result = underTest.getSelectedCount();
+
+        // then
+        expect(result).toBe(2);
+    });
+
+    it('Method getSelectedCount SHOULD return 0 WHEN currentPageData is null', () => {
+        // given
+        underTest.currentPageData = null;
+
+        // when
+        const result = underTest.getSelectedCount();
+
+        // then
+        expect(result).toBe(0);
+    });
+
+    it('Method getTotalConversions SHOULD return sum of conversion counts for completed campaigns WHEN called', () => {
+        // given
+        const campaign1 = createConversionCampaignSummary(100);
+        campaign1.completed = true;
+        campaign1.conversionCount = 10;
+        const campaign2 = createConversionCampaignSummary(200);
+        campaign2.completed = false;
+        campaign2.conversionCount = 5;
+        const campaign3 = createConversionCampaignSummary(300);
+        campaign3.completed = true;
+        campaign3.conversionCount = 15;
+        underTest.currentPageData = [campaign1, campaign2, campaign3];
+
+        // when
+        const result = underTest.getTotalConversions();
+
+        // then
+        expect(result).toBe(25);
+    });
+
+    it('Method getTotalReward SHOULD return sum of total rewards for completed campaigns WHEN called', () => {
+        // given
+        const campaign1 = createConversionCampaignSummary(100);
+        campaign1.completed = true;
+        const campaign2 = createConversionCampaignSummary(200);
+        campaign2.completed = false;
+        const campaign3 = createConversionCampaignSummary(300);
+        campaign3.completed = true;
+        underTest.currentPageData = [campaign1, campaign2, campaign3];
+
+        // when
+        const result = underTest.getTotalReward();
+
+        // then
+        expect(result).toBe(400);
+    });
+
+    it('Method clearAllSelections SHOULD set all campaigns completed to false WHEN called', () => {
+        // given
+        const campaign1 = createConversionCampaignSummary(100);
+        campaign1.completed = true;
+        const campaign2 = createConversionCampaignSummary(200);
+        campaign2.completed = true;
+        underTest.currentPageData = [campaign1, campaign2];
+        spyOn(underTest, 'updateAllComplete').and.stub();
+
+        // when
+        underTest.clearAllSelections();
+
+        // then
+        expect(campaign1.completed).toBe(false);
+        expect(campaign2.completed).toBe(false);
+        expect(underTest.updateAllComplete).toHaveBeenCalled();
+    });
+
+    it('Method downloadSingleCampaign SHOULD export single campaign and restore original state WHEN called', () => {
+        // given
+        const campaign = createConversionCampaignSummary(100);
+        campaign.completed = false;
+        const originalData = [campaign, createConversionCampaignSummary(200)];
+        underTest.data = originalData;
+        spyOn(underTest, 'exportConversionReportDataToCSV').and.stub();
+        const mockEvent = { stopPropagation: jasmine.createSpy('stopPropagation') } as any;
+
+        // when
+        underTest.downloadSingleCampaign(campaign, mockEvent);
+
+        // then
+        expect(mockEvent.stopPropagation).toHaveBeenCalled();
+        expect(underTest.exportConversionReportDataToCSV).toHaveBeenCalled();
+        expect(underTest.data).toEqual(originalData);
+        expect(campaign.completed).toBe(false);
+    });
+
+    it('Method trackByCampaignId SHOULD return campaign ID WHEN called', () => {
+        // given
+        const campaign = createConversionCampaignSummary(100);
+        campaign.campaignId = 123;
+
+        // when
+        const result = underTest.trackByCampaignId(0, campaign);
+
+        // then
+        expect(result).toBe(123);
+    });
+
     function createConversionCampaignSummary(reward: number): CampaignSummary {
         const conversion: CampaignSummary = new CampaignSummary();
         conversion.totalReward = reward;
         conversion.campaignName = 'campaignName';
         conversion.completed = true;
+        conversion.campaignId = Math.floor(Math.random() * 1000);
+        conversion.conversionCount = 0;
         return conversion;
     }
 });

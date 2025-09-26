@@ -18,3 +18,4 @@ export * from './custom-error-handler.service';
 export * from './currency.service';
 export * from './device.service';
 export * from './pages.service';
+export * from './accessibility.service';

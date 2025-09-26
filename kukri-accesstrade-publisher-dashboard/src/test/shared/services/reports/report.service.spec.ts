@@ -27,6 +27,7 @@ import {
 
 import { Observable, of } from 'rxjs';
 import * as moment from 'moment';
+import * as momentTz from 'moment-timezone';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -527,7 +528,8 @@ describe( 'ReportService Test', () => {
         // given
         const dateTime = '2020-01-21T01:02:03';
         const expected = '2020-01-22T01:02:03+0800';
-        spyOn( mockMomentService, 'addDaysWithTimezone').and.returnValue(moment.tz(dateTime, zoneId).add( 1, 'days') );
+        const mockMoment = momentTz.tz(dateTime, zoneId).add( 1, 'days');
+        spyOn( mockMomentService, 'addDaysWithTimezone').and.returnValue(mockMoment);
 
         // when
         const actual = underTest.createDateForDays( dateTime, zoneId, 1 );

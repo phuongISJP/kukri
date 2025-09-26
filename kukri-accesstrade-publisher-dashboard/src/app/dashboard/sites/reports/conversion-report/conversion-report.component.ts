@@ -1,16 +1,19 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { DatePipe } from '@angular/common';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {ActivatedRoute} from '@angular/router';
+import {DatePipe} from '@angular/common';
 
-import { Store } from '@ngrx/store';
-import { Observable, Subscription } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
-import { forkJoin } from 'rxjs';
+import {Store} from '@ngrx/store';
+import {forkJoin, Observable, Subscription} from 'rxjs';
+import {takeUntil} from 'rxjs/operators';
 
 import {
+    AlertsService,
     apiParamValueSeparator,
     AuthService,
     CampaignService,
+    cancel,
+    ConfirmDialogComponent,
+    conversionLocalizationMessages,
     ConversionReportConditions,
     conversionStatus,
     ConversionSummary,
@@ -23,6 +26,7 @@ import {
     GoogleChartsService,
     Item,
     ItemGroup,
+    ItemValuesPipe,
     LocalizationService,
     localStorageName,
     MomentService,
@@ -30,25 +34,20 @@ import {
     PopupConfiguration,
     PublisherAccountService,
     ReferralService,
+    reportLeave,
     ReportService,
     ResponseStatusCodes,
     SiteService,
     supportPage,
-    ItemValuesPipe,
-    AlertsService,
-    conversionLocalizationMessages,
-    reportLeave,
-    cancel,
-    ConfirmDialogComponent,
 } from '../../../../shared';
-import { DateBasedReportComponent } from '../date-based-report.component';
-import { AppState } from '../../../../store/app.state';
-import { selectIsLoadingLargeReport } from '../../../../store/selectors/report.selectors';
-import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../store/actions/report.actions';
-import { CanComponentDeactivate } from '../../../../shared/guards/large-report.guard';
-import { TakeUntilDestroy } from '../../../../shared/decorators';
-import { MatDialog } from "@angular/material/dialog";
-import { selectPublisherCurrency } from "../../../../store/selectors/account.selectors";
+import {DateBasedReportComponent} from '../date-based-report.component';
+import {AppState} from '../../../../store/app.state';
+import {selectIsLoadingLargeReport} from '../../../../store/selectors/report.selectors';
+import {updateIsLoadedReport, updateIsLoadingLargeReport} from '../../../../store/actions/report.actions';
+import {CanComponentDeactivate} from '../../../../shared/guards/large-report.guard';
+import {TakeUntilDestroy} from '../../../../shared/decorators';
+import {MatDialog} from "@angular/material/dialog";
+import {selectPublisherCurrency} from "../../../../store/selectors/account.selectors";
 
 const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
@@ -57,7 +56,7 @@ const LARGE_REPORT_TIME_OUT = 15000;
 
 @Component({
     templateUrl: 'conversion-report.component.html',
-    styleUrls: ['./conversion-report.component.css'],
+    styleUrls: ['./conversion-report.component.scss'],
 })
 @TakeUntilDestroy
 export class ConversionReportComponent extends DateBasedReportComponent implements OnInit, OnDestroy, CanComponentDeactivate {

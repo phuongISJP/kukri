@@ -1,82 +1,508 @@
-.download-btn {
-    background-color: #ffffff;
-    border: solid 1px #e0e0e0;
-    border-radius: 40px;
-}
-.table-action {
-    display: flex;
-    justify-content: space-between;
-    padding-top: 16px;
+
+.cv-container {
+  background: white;
 }
 
-.report-bottom {
-    max-width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    min-height: 200px;
+.unified-content-container {
+  background: white;
+  border-radius: 0 0 12px 12px;
+  border: 1px solid #e5e7eb;
+  border-top: none;
+  overflow: hidden;
+}
+
+.pagination-section {
+  background-color: #ffffff;
+  border-top: 1px solid #f3f4f6;
+}
+
+.loading {
+  position: relative;
+  min-height: 200px;
 }
 
 .no-data {
-    padding: 10px 14px;
-    font-size: 18px;
-    color: #767676;
-    align-self: center;
-    margin: 0 auto;
-    flex-grow: 1;
-    min-height: 450px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  padding: 40px;
+  text-align: center;
+  color: #767676;
+  font-size: 16px;
 }
 
-@media screen and (max-width: 767px) {
-    .sticky-column-mobile {
-        position: sticky;
-        right: -30;
-        background-color: white;
-        z-index: 1;
-    }
+.alert {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 4px;
 }
 
-.empty-data {
-    font-size: 18px;
-    color: #767676;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-    text-align: center;
-}
-
-.report-content {
-}
-
-.height-content {
-    min-height: calc(100vh - 280px) !important;
+.alert-danger {
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+  color: #721c24;
 }
 
 .large-report-wrapper {
-    width: 100%;
-    margin-top: 48px;
+  width: 100%;
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+
+  .large-report-message {
+    max-width: 346px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 10px;
     align-items: center;
+    text-align: center;
+  }
 
-    .large-report-message {
-        max-width: 346px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        align-items: center;
-        text-align: center;
+  .large-report-download {
+    max-width: 419px;
+    border: 1px solid #e0e0e0;
+    padding: 16px;
+    border-radius: 10px;
+  }
+}
+
+.report-content {
+  background: white;
+}
+
+.cv-table-header {
+  background: #f9fafb;
+  padding: 16px 24px;
+  border: 1px solid #e5e7eb;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: flex-end;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+
+  .table-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .cv-download-btn,
+    .cv-column-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #f9fafb;
+        border-color: #9ca3af;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+
+.cv-table-wrapper {
+  position: relative;
+  background: white;
+  width: 100%;
+}
+
+.cv-table-container {
+  background: white;
+  overflow-x: auto;
+  position: relative;
+
+  scroll-behavior: smooth;
+
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+
+  .cv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+
+    thead {
+      .table-header-row {
+        border-bottom: 1px solid #e5e7eb;
+
+        th {
+          padding: 16px;
+          text-align: left;
+          font-weight: 600;
+          color: #111827;
+          font-size: 14px;
+          background: white;
+
+          &.checkbox-column {
+            width: 48px;
+            position: sticky;
+            left: 0;
+            z-index: 30;
+            background: white !important;
+            background-color: white !important;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15), 4px 0 12px rgba(0, 0, 0, 0.08);
+
+            &::before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              background: white;
+              z-index: -1;
+            }
+          }
+
+          &.campaign-column {
+            min-width: 300px;
+
+            .campaign-header-content {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            }
+          }
+
+          &.conversions-column {
+            min-width: 120px;
+            text-align: right;
+          }
+
+          &.reward-column {
+            min-width: 120px;
+            text-align: right;
+          }
+
+          &.actions-column {
+            width: 80px;
+            text-align: center;
+          }
+        }
+      }
     }
 
-    .large-report-download {
-        max-width: 419px;
-        border: 1px solid var(--grey-07);
-        padding: 16px;
-        border-radius: 10px;
+    tbody {
+      .table-row {
+        border-bottom: 1px solid #f3f4f6;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+          background: #f9fafb;
+
+          .checkbox-cell {
+            background: #f9fafb !important;
+            background-color: #f9fafb !important;
+
+            &::before {
+              background: #f9fafb;
+            }
+          }
+
+          .campaign-cell {
+            background: #f9fafb !important;
+            background-color: #f9fafb !important;
+          }
+        }
+
+        td {
+          padding: 16px;
+          vertical-align: middle;
+
+          &.checkbox-cell {
+            width: 48px;
+            position: sticky;
+            left: 0;
+            z-index: 20;
+            background: white !important;
+            background-color: white !important;
+
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15), 4px 0 12px rgba(0, 0, 0, 0.08);
+
+            &::before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              background: white;
+              z-index: -1;
+            }
+
+
+          }
+
+          &.campaign-cell {
+            min-width: 300px;
+
+            .campaign-info {
+              display: flex;
+              align-items: center;
+
+              .campaign-name {
+                font-weight: 500;
+                color: #111827;
+              }
+            }
+          }
+
+          &.conversions-cell {
+            text-align: right;
+            color: #111827;
+          }
+
+          &.reward-cell {
+            text-align: right;
+            color: #059669; 
+            font-weight: 500;
+          }
+
+          &.actions-cell {
+            text-align: center;
+
+            .action-buttons {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 4px;
+              padding-top: 0px!important;
+
+              .action-btn {
+                width: 32px;
+                height: 32px;
+                border: none;
+                background: #f3f4f6;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                color: #6b7280;
+                transition: all 0.2s ease;
+
+                &:hover {
+                  background: #10b981;
+                  color: white;
+                }
+
+                svg {
+                  width: 16px;
+                  height: 16px;
+                }
+
+                &.view-details-btn {
+                  background: #f3f4f6;
+                  color: #6b7280;
+
+                  &:hover {
+                    background: #f97316;
+                    color: white;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
+  }
+}
+
+
+
+
+
+.cv-checkbox {
+  ::ng-deep {
+    .mat-checkbox-frame {
+      border-color: #d1d5db;
+      border-width: 2px;
+      border-radius: 4px;
+    }
+
+    .mat-checkbox-checked .mat-checkbox-background {
+      background-color: #f97316;
+    }
+
+    .mat-checkbox-indeterminate .mat-checkbox-background {
+      background-color: #f97316;
+    }
+
+    .mat-checkbox:hover .mat-checkbox-frame {
+      border-color: #f97316;
+    }
+
+    .mat-checkbox-ripple .mat-ripple-element {
+      background-color: rgba(249, 115, 22, 0.2);
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .cv-table-header {
+    padding: 12px 16px;
+
+    .table-actions-right {
+      gap: 8px;
+
+      .cv-download-btn,
+      .cv-column-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+    }
+  }
+
+
+  .cv-table-container {
+    .cv-table {
+      thead .table-header-row th {
+        padding: 12px;
+        font-size: 13px;
+
+        &.checkbox-column {
+          position: static; 
+          left: auto;
+          z-index: auto;
+          background: transparent !important;
+          box-shadow: none;
+
+          &::before {
+            display: none;
+          }
+        }
+
+        &.campaign-column {
+          position: static; 
+          left: auto;
+          min-width: 250px;
+          z-index: auto;
+          background: transparent !important;
+          box-shadow: none;
+
+          &::before {
+            display: none;
+          }
+
+          .campaign-header-content {
+            .sticky-indicator {
+              display: none; 
+            }
+          }
+        }
+      }
+
+      tbody .table-row td {
+        padding: 12px;
+
+        &.checkbox-cell {
+          position: static; 
+          left: auto;
+          z-index: auto;
+          background: transparent !important;
+          box-shadow: none;
+
+          &::before {
+            display: none;
+          }
+        }
+
+        &.campaign-cell {
+          position: static; 
+          min-width: 250px;
+          left: auto;
+          z-index: auto;
+          background: transparent !important;
+          box-shadow: none;
+
+          &::before {
+            display: none;
+          }
+
+          .campaign-info {
+            gap: 8px;
+
+            .campaign-name {
+              font-size: 13px;
+            }
+          }
+        }
+
+        &.actions-cell .action-buttons .action-btn {
+          width: 28px;
+          height: 28px;
+          border-radius: 5px;
+
+          &.view-details-btn {
+            background: #f3f4f6;
+            color: #6b7280;
+
+            &:hover {
+              background: #f97316;
+              color: white;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .cv-pagination-container {
+    padding: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .cv-table-container {
+    font-size: 13px;
+  }
+
+  .cv-table-header {
+    .table-actions-right {
+      flex-direction: column;
+      gap: 6px;
+
+      .cv-download-btn,
+      .cv-column-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
 }

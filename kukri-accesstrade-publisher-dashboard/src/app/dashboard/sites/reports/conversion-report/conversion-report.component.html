@@ -1,19 +1,14 @@
 <ng-container *ngIf="conversionSummary">
-    <div class="d-flex mobile-flex-column gap16 border-radius-10">
-        <div class="first-panel col-md-9 border-radius-10">
-            <div class="d-flex justify-content-between align-items-center">
-                <h4 class="header-text pdb0">{{ "Conversion Report" | translate }}</h4>
-                <app-conversion-report-search [conditions]="conditions"
-                                              [campaignsForSelector]="campaignsForSelector"
-                                              [conversionStatuses]="conversionStatuses"
-                                              (updateConditions)="onUpdateConditions($event)"
-                                              (showReport)="onShowReport()"></app-conversion-report-search>
+    <div class="conversion-report-container border-radius-10">
+        <div class="first-panel border-radius-10">
+            <div class="conversion-report-search-wrapper">
+                <app-conversion-report-search [conditions]="conditions" [campaignsForSelector]="campaignsForSelector"
+                    [conversionStatuses]="conversionStatuses" (updateConditions)="onUpdateConditions($event)"
+                    (showReport)="onShowReport()"></app-conversion-report-search>
             </div>
-            <div class="mt10 mb16">
-                <app-item-tags [items]="selectedSelectors" [isShowRemoveItem]="false"></app-item-tags>
-            </div>
-            <div *ngIf="!isNoData && !isLoadingLargeReport" class="d-flex justify-content-center gap16">
-                <div class="panel conversion-area col-xs-12">
+
+            <div *ngIf="!isLoadingLargeReport" class="stats-grid">
+                <div class="panel conversion-area">
                     <p class="text-left number-conversions pb16">
                         {{ totalConversionsCount }}</p>
                     <div class="conversion-reward-title">
@@ -21,7 +16,7 @@
                     </div>
                     <span class="badge-uploaded rounded-pill bg-success">Occurred</span>
                 </div>
-                <div class="panel reward-area col-xs-12">
+                <div class="panel reward-area">
                     <div class="d-flex justify-content-between pb16 gap5">
                         <p class="text-left reward-last-month">
                             {{ totalReward | thousandsSeparator }}</p>
@@ -32,72 +27,63 @@
                     <div class="conversion-reward-title">
                         {{ "Reward" | translate }}
                     </div>
+                    <span class="badge-uploaded rounded-pill bg-success">Approved</span>
+                </div>
+                <div class="panel conversion-area">
+                    <p class="text-left number-conversions pb16">
+                        {{ conversionSummary.countConversionOccurredThisMonth | thousandsSeparator }}</p>
+                    <div class="conversion-reward-title">
+                        <p class="mb0">{{ "Conversions" | translate }}
+                            <span>({{ "This month" | translate }})</span>
+                        </p>
+                    </div>
+                    <span class="badge-uploaded rounded-pill bg-success">Occurred</span>
+                </div>
+                <div class="panel reward-area">
+                    <div class="d-flex justify-content-between pb16 gap5">
+                        <p class="text-left reward-last-month">
+                            {{ conversionSummary.rewardApprovedLastMonth | thousandsSeparator }}</p>
+                        <p class="text-right">
+                            {{ conversionSummary.currencyCode }}
+                        </p>
+                    </div>
+                    <div class="conversion-reward-title">
+                        <p class="mb0">{{ "Reward" | translate }}
+                            <span>({{ "Last month" | translate }})</span>
+                        </p>
+                    </div>
+                    <span class="badge-uploaded rounded-pill bg-success">Approved</span>
                 </div>
             </div>
             <div class="switch-table">
                 <div class="campaign-summary" [class.panel-hidden]="!isShowCampaignSummary">
-                    <app-campaign-summary [conditions]="conditions"
-                                          [isDefaultResult]="isDefaultResult"
-                                          [campaignCount]="campaignCount"
-                                          (onDetails)="redirectTo($event)"
-                                          (isEmptyData)="isEmptyData($event)"
-                                          (onChangeSummaryCount)="onChangeSummaryCount($event)"
-                                          (downloadAllReport)="downloadAllReport()"></app-campaign-summary>
+                    <app-campaign-summary [conditions]="conditions" [isDefaultResult]="isDefaultResult"
+                        [campaignCount]="campaignCount" (onDetails)="redirectTo($event)"
+                        (isEmptyData)="isEmptyData($event)" (onChangeSummaryCount)="onChangeSummaryCount($event)"
+                        (downloadAllReport)="downloadAllReport()"></app-campaign-summary>
                 </div>
                 <div class="campaign-conversion" [class.panel-show]="isShowCampaignConversion"
-                     *ngIf="isShowCampaignConversion">
+                    *ngIf="isShowCampaignConversion">
                     <app-campaign-conversion [conditions]="conditions" [campaignId]="campaignId"
-                                             [customerType]="customerType"
-                                             (backPage)="back($event)"></app-campaign-conversion>
+                        [customerType]="customerType" (backPage)="back($event)"></app-campaign-conversion>
                 </div>
             </div>
         </div>
-        <div class = "col-md-3 p0">
-            <div class="first-panel border-radius-10 d-flex flex-column">
-                <div class="conversion-occurred">
-                    <div class="number-conversions">
-                        {{ conversionSummary.countConversionOccurredThisMonth | thousandsSeparator }}
-                        <div class="conversion-reward-title">
-                            <p class="mb0">{{ "Conversions" | translate }}
-                                <span>({{ "This month" | translate }})</span></p>
-                        </div>
-                        <span class="badge-uploaded rounded-pill bg-success">Occurred</span>
-                    </div>
-                </div>
-                <div class="reward-approved p0">
-                    <div class="conversion-occurred">
-                        <div class="reward-last-month d-flex justify-content-between">
-                            {{ conversionSummary.rewardApprovedLastMonth | thousandsSeparator }}
-                            <p class="text-right">
-                                {{ conversionSummary.currencyCode }}
-                            </p>
-                        </div>
-                        <div class="conversion-reward-title">
-                            <p class="mb0">{{ "Reward" | translate }}
-                                <span>({{ "Last month" | translate }})</span></p>
-                        </div>
-                        <span class="badge-uploaded rounded-pill bg-success">Approved</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+
     </div>
 </ng-container>
 
-<at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration"
-          (confirmPopup)="confirmDownloadProcess($event)"
-          [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
+<at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)"
+    [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
 <at-popup [popupConfiguration]="downloadInformationPopupConfiguration"
-          (confirmPopup)="confirmDownloadInformationPopup()"
-          [isVisible]="isShowDownloadInformationPopup"></at-popup>
+    (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
 <at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration"
-                             (confirmPopup)="resendActivationLinkEmail()"
-                             [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>
+    (confirmPopup)="resendActivationLinkEmail()"
+    [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>
 <app-alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest"
-       messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></app-alert>
+    messages="{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></app-alert>
 <app-alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isIncorrectEmail"
-       messages="{{'No account was found for this email address.' | translate}}"></app-alert>
-<app-alert [alertClassName]="'alert-success alert-center-top'"
-       [alertSwitch]="isResendActivationLinkSuccess"
-       messages="{{'We have sent the activation link to your email address.' | translate}}"></app-alert>
+    messages="{{'No account was found for this email address.' | translate}}"></app-alert>
+<app-alert [alertClassName]="'alert-success alert-center-top'" [alertSwitch]="isResendActivationLinkSuccess"
+    messages="{{'We have sent the activation link to your email address.' | translate}}"></app-alert>
 <app-loader [isLoaderVisible]="isLoading"></app-loader>

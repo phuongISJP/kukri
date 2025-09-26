@@ -1,18 +1,19 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {
-  CampaignDetails,
-  ConversionProduct,
-  ConversionReport,
-  ConversionReportConditions,
-  CountryService,
-  ReportService,
-  SiteService
+    CampaignDetails,
+    ConversionProduct,
+    ConversionReport,
+    ConversionReportConditions,
+    CountryService,
+    ReportService,
+    SiteService
 } from 'src/app/shared';
-import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
-import { ConversionDetailsComponent } from '../conversion-details/conversion-details.component';
-import { first } from "rxjs/operators";
+import {BasePaginationComponent} from 'src/app/shared/components/base-pagination.component';
+import {ConversionDetailsComponent} from '../conversion-details/conversion-details.component';
+import {first} from "rxjs/operators";
 import {DropdownPosition} from "@ng-select/ng-select";
-import { MatDialog } from "@angular/material/dialog";
+import {MatDialog} from "@angular/material/dialog";
+import {AccessibilityService} from '../../../../../shared/services/common/accessibility.service';
 
 @Component({
   selector: 'app-campaign-conversion',
@@ -37,7 +38,8 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     private countryService: CountryService,
     private reportService: ReportService,
     private siteService: SiteService,
-    private dialog: MatDialog) {
+    private dialog: MatDialog,
+    private accessibilityService: AccessibilityService) {
     super();
   }
 
@@ -87,17 +89,20 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
         conversionReport.status, campaignId, conversionReport.confirmationTime,
         conversionReport.conversionTime, this.zoneId )
         .subscribe( ( conversionProducts: ConversionProduct[] ) => {
-          this.dialog.open(ConversionDetailsComponent, {
+          const dialogConfig = {
             data: {
               campaignName,
               transactionId: conversionReport.verificationId,
-              conversionProducts
+              conversionProducts,
+              conversionReport
             },
-            width: '930px',
-            height: '80%',
+            width: '1200px',
             disableClose: false,
             panelClass: 'flexible-screen-dialog'
-          });
+          };
+
+          const accessibleConfig = this.accessibilityService.configureAccessibleDialog(dialogConfig);
+          this.dialog.open(ConversionDetailsComponent, accessibleConfig);
           this.isLoadingPopup = false;
         }, error => {
           this.isLoadingPopup = false;
@@ -107,6 +112,14 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   pageChanged($event: number) {
     this.conditions.page = $event;
     this.setPage($event);
+  }
+
+  onPageSizeChanged($event: number) {
+    this.currentPageSize = $event;
+    this.selectedPageSize = $event;
+    this.currentPage = 1;
+    this.conditions.page = 1;
+    this.setPage(1);
   }
 
   loadZoneId() {

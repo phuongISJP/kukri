@@ -14,6 +14,7 @@ import {
     ConversionDetailsComponent
 } from "../../../../../../app/dashboard/sites/reports/conversion-report/conversion-details/conversion-details.component";
 import { MatDialog } from "@angular/material/dialog";
+import { AccessibilityService } from "../../../../../../app/shared/services/common/accessibility.service";
 
 class MockReportService {
 
@@ -37,12 +38,27 @@ class MockSiteService {
 class MockDialog {
     open(): void { };
 }
+
+class MockAccessibilityService {
+    configureAccessibleDialog(config: any): any {
+        return {
+            ...config,
+            ariaModal: true,
+            restoreFocus: true,
+            autoFocus: 'first-tabbable',
+            hasBackdrop: true,
+            disableClose: false,
+            role: 'dialog'
+        };
+    }
+}
 describe('Test CampaignConversionComponent: ', () => {
     let underTest: CampaignConversionComponent;
     const mockReportService: MockReportService = new MockReportService();
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockSiteService: MockSiteService = new MockSiteService();
     const mockDialog = new MockDialog();
+    const mockAccessibilityService = new MockAccessibilityService();
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
@@ -50,22 +66,25 @@ describe('Test CampaignConversionComponent: ', () => {
                 { provide: ReportService, useValue: mockReportService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: MatDialog, useValue: mockDialog },
+                { provide: AccessibilityService, useValue: mockAccessibilityService },
             ]
         });
     });
 
-    beforeEach(inject([CountryService, ReportService, SiteService, MatDialog],
+    beforeEach(inject([CountryService, ReportService, SiteService, MatDialog, AccessibilityService],
         (
             countryService: CountryService,
             reportService: ReportService,
             siteService: SiteService,
             dialog: MatDialog,
+            accessibilityService: AccessibilityService,
         ) => {
             underTest = new CampaignConversionComponent(
                 countryService,
                 reportService,
                 siteService,
-                dialog);
+                dialog,
+                accessibilityService);
         }));
 
     it('Method ngOnInit SHOULD set correct campaign conversion reports WHEN called', () => {
@@ -121,20 +140,57 @@ describe('Test CampaignConversionComponent: ', () => {
 
         spyOn(mockReportService, 'getConversionProducts').and.returnValue(of(mockConversionProducts));
         spyOn(mockDialog, 'open').and.stub();
+        spyOn(mockAccessibilityService, 'configureAccessibleDialog').and.callThrough();
 
         underTest.showConversionDetails(mockCampaignName, mockConversionReport, mockCampaignId);
 
+        expect(mockAccessibilityService.configureAccessibleDialog).toHaveBeenCalledWith({
+            data: {
+                campaignName: mockCampaignName,
+                transactionId: mockConversionReport.verificationId,
+                conversionProducts: mockConversionProducts,
+                conversionReport: mockConversionReport
+            },
+            width: '1200px',
+            disableClose: false,
+            panelClass: 'flexible-screen-dialog'
+        });
         expect(mockDialog.open).toHaveBeenCalledWith(ConversionDetailsComponent, {
             data: {
                 campaignName: mockCampaignName,
                 transactionId: mockConversionReport.verificationId,
                 conversionProducts: mockConversionProducts,
+                conversionReport: mockConversionReport
             },
-            width: '930px',
-            height: '80%',
+            width: '1200px',
             disableClose: false,
-            panelClass: 'flexible-screen-dialog'
+            panelClass: 'flexible-screen-dialog',
+            ariaModal: true,
+            restoreFocus: true,
+            autoFocus: 'first-tabbable',
+            hasBackdrop: true,
+            role: 'dialog'
         });
+    });
+
+    it('Method onPageSizeChanged SHOULD update page size and reset to first page WHEN called', () => {
+        // given
+        const newPageSize = 25;
+        underTest.currentPage = 3;
+        underTest.currentPageSize = 10;
+        underTest.selectedPageSize = 10;
+        underTest.conditions = { page: 3 } as any;
+        spyOn(underTest, 'setPage').and.stub();
+
+        // when
+        underTest.onPageSizeChanged(newPageSize);
+
+        // then
+        expect(underTest.currentPageSize).toBe(newPageSize);
+        expect(underTest.selectedPageSize).toBe(newPageSize);
+        expect(underTest.currentPage).toBe(1);
+        expect(underTest.conditions.page).toBe(1);
+        expect(underTest.setPage).toHaveBeenCalledWith(1);
     });
 
     function createConversion(reward: number): ConversionReport {

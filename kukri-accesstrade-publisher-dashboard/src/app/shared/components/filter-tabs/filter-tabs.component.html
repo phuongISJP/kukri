@@ -1,0 +1,12 @@
+<!-- Filter tabs section -->
+<div class="filter-tabs-section" #filterTabsSection>
+    <div class="filter-tabs">
+        <button
+            *ngFor="let filterTab of filterTabs"
+            class="filter-tab"
+            [class.active]="filterTab.selected"
+            (click)="onFilterTabClick(filterTab)">
+            {{filterTab.name}}
+        </button>
+    </div>
+</div>

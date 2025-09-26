@@ -1,54 +1,108 @@
 <div class="table-overflow-hidden-thumb d-flex flex-column">
-    <div class="row">
-        <div class="col-xs-11 col-md-11">
-            <span class="transaction-label">{{"Transaction ID" | translate}}</span>
-            <div class="d-flex gap5">
-                <span class="transaction-value">{{transactionId}}</span>
+    <div class="header-section">
+        <div class="header-top">
+            <div class="header-title-section">
+                <h3 class="dialog-title">{{"Transaction ID" | translate}}</h3>
+                <div class="campaign-info">
+                    <span class="campaign-name">{{campaignName}}</span>
+                    <span class="separator">•</span>
+                    <span class="transaction-id-small">{{transactionId}}</span>
+                </div>
+            </div>
+            <button type="button" class="close-button" mat-dialog-close>
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="header-main">
+            <div class="transaction-id-large">{{transactionId}}</div>
+            <div class="filter-controls">
+                <span class="filter-count" *ngIf="selectedFiltersCount > 0">{{selectedFiltersCount}} filter{{selectedFiltersCount !== 1 ? 's' : ''}} selected</span>
+                <button class="filter-btn clear-btn" (click)="onClearFilters()">{{"Clear" | translate}}</button>
+                <button class="filter-btn save-btn" (click)="onSaveFilters([])">{{"Save Filters" | translate}}</button>
             </div>
         </div>
-        <button type="button" class="close col-xs-1 col-md-1 icon-close" mat-dialog-close>
-            <span class="material-symbols-outlined">close</span>
-        </button>
     </div>
-    <hr>
     <mat-dialog-content class="mobile-content">
-    <table class="table table-striped font-size-14">
-        <thead>
-        <tr>
-            <th class="text-left">{{"Category ID" | translate}}</th>
-            <th class="text-left">{{"Product ID" | translate}}</th>
-            <th class="text-right">{{"Quantity" | translate}}</th>
-            <th class="text-right">{{"Unit Price" | translate}}</th>
-            <th class="text-right">{{"Reward" | translate}}</th>
-        </tr>
-        </thead>
-        <tbody>
-        <ng-container *ngFor="let conversionProduct of conversionProducts">
-            <tr>
-                <td class="text-left">
-                    <ng-container *ngIf="conversionProduct.categoryId">
-                        {{conversionProduct.categoryId}}
-                    </ng-container>
-                    <ng-container *ngIf="!conversionProduct.categoryId">-</ng-container>
-                </td>
-                <td class="text-left">
-                    <ng-container *ngIf="conversionProduct.productId">
-                        {{conversionProduct.productId}}
-                    </ng-container>
-                    <ng-container *ngIf="!conversionProduct.productId">-</ng-container>
-                </td>
-                <td class="text-right">
-                    {{conversionProduct.quantity}}
-                </td>
-                <td class="text-right">
-                    {{conversionProduct.unitPrice | thousandsSeparator}}
-                </td>
-                <td class="text-right">
-                    {{conversionProduct.reward | thousandsSeparator}}
-                </td>
-            </tr>
-        </ng-container>
-        </tbody>
-    </table>
+        <div class="unified-content-container">
+            <app-filter-tabs
+                [filterTabs]="filterTabs"
+                (filterTabClick)="onFilterTabClick($event)">
+            </app-filter-tabs>
+            <div class="cv-table-wrapper">
+                <div class="cv-table-container">
+                    <table class="cv-table">
+                        <thead>
+                            <tr class="table-header-row">
+                                <th class="category-column">
+                                    {{"Category ID" | translate}}
+                                </th>
+                                <th class="product-column">
+                                    {{"Product ID" | translate}}
+                                </th>
+                                <th class="quantity-column">
+                                    {{"Quantity" | translate}}
+                                </th>
+                                <th class="unit-price-column">
+                                    {{"Unit Price" | translate}}
+                                </th>
+                                <th class="reward-column">
+                                    {{"Reward" | translate}}
+                                </th>
+                                <th class="browser-column">
+                                    {{"Browser" | translate}}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let conversionProduct of paginatedProducts" class="table-row">
+                                <td class="category-cell">
+                                    <ng-container *ngIf="conversionProduct.categoryId">
+                                        {{conversionProduct.categoryId}}
+                                    </ng-container>
+                                    <ng-container *ngIf="!conversionProduct.categoryId">-</ng-container>
+                                </td>
+                                <td class="product-cell">
+                                    <div class="truncated-text" [title]="conversionProduct.productId?.toString() || '-'">
+                                        <ng-container *ngIf="conversionProduct.productId">
+                                            {{conversionProduct.productId}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.productId">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="quantity-cell">
+                                    {{conversionProduct.quantity}}
+                                </td>
+                                <td class="unit-price-cell">
+                                    {{conversionProduct.unitPrice | thousandsSeparator}}
+                                </td>
+                                <td class="reward-cell">
+                                    {{conversionProduct.reward | thousandsSeparator}}
+                                </td>
+                                <td class="browser-cell">
+                                    <ng-container *ngIf="conversionReport.browser">
+                                        {{conversionReport.browser}}
+                                    </ng-container>
+                                    <ng-container *ngIf="!conversionReport.browser">-</ng-container>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="pagination-section">
+                <custom-pagination
+                    *ngIf="totalItems > 0"
+                    [currentPage]="currentPage"
+                    [totalItems]="totalItems"
+                    [pageSize]="pageSize"
+                    [pageSizeOptions]="[10, 20, 50]"
+                    [itemLabel]="'items'"
+                    (pageChange)="onPageChange($event)"
+                    (pageSizeChange)="onPageSizeChange($event)">
+                </custom-pagination>
+            </div>
+        </div>
     </mat-dialog-content>
 </div>

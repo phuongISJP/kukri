@@ -1,34 +1,33 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 
-import { DropdownPosition } from '@ng-select/ng-select';
-import { Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
-import { forkJoin } from 'rxjs';
+import {DropdownPosition} from '@ng-select/ng-select';
+import {Store} from '@ngrx/store';
+import {forkJoin, Observable} from 'rxjs';
+import {takeUntil} from 'rxjs/operators';
 
 import {
-  accepted,
-  apiParamValueSeparator,
-  CampaignSummary,
-  cancel,
-  ConfirmDialogComponent,
-  ConversionReportConditions,
-  ConversionReportDetails,
-  CountryService,
-  exportFileLocalizationNames,
-  LocalizationService,
-  localStorageName,
-  periodExportLocalizationNames,
-  PublisherAccountService,
-  ReportService,
-  SiteService,
+    accepted,
+    apiParamValueSeparator,
+    CampaignSummary,
+    cancel,
+    ConfirmDialogComponent,
+    ConversionReportConditions,
+    ConversionReportDetails,
+    CountryService,
+    exportFileLocalizationNames,
+    LocalizationService,
+    localStorageName,
+    periodExportLocalizationNames,
+    PublisherAccountService,
+    ReportService,
+    SiteService,
 } from 'src/app/shared';
-import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
-import { AppState } from '../../../../../store/app.state';
-import { selectIsLoadingLargeReport } from '../../../../../store/selectors/report.selectors';
-import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../../store/actions/report.actions';
-import { TakeUntilDestroy } from '../../../../../shared/decorators';
-import { MatDialog } from "@angular/material/dialog";
+import {BasePaginationComponent} from 'src/app/shared/components/base-pagination.component';
+import {AppState} from '../../../../../store/app.state';
+import {selectIsLoadingLargeReport} from '../../../../../store/selectors/report.selectors';
+import {updateIsLoadedReport, updateIsLoadingLargeReport} from '../../../../../store/actions/report.actions';
+import {TakeUntilDestroy} from '../../../../../shared/decorators';
+import {MatDialog} from "@angular/material/dialog";
 
 @Component({
   selector: 'app-campaign-summary',
@@ -69,6 +68,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     private readonly store: Store<AppState>,
   ) {
     super();
+    this.selectedPageSize = this.currentPageSize;
   }
 
   ngOnInit() {
@@ -122,6 +122,14 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   pageChanged($event) {
     this.conditions.page = $event;
     this.setPage($event);
+  }
+
+  onPageSizeChanged($event: number) {
+    this.currentPageSize = $event;
+    this.selectedPageSize = $event;
+    this.currentPage = 1;
+    this.conditions.page = 1;
+    this.setPage(1);
   }
 
   exportConversionReportDataToCSV() {
@@ -206,5 +214,53 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   onSendLink() {
     this.isLoading = false;
     this.downloadAllReport.emit();
+  }
+
+  getSelectedCount(): number {
+    if (!this.currentPageData) return 0;
+    return this.currentPageData.filter(campaign => campaign.completed).length;
+  }
+
+
+
+  getTotalConversions(): number {
+    if (!this.currentPageData) return 0;
+    return this.currentPageData
+      .filter(campaign => campaign.completed)
+      .reduce((total, campaign) => total + (campaign.conversionCount || 0), 0);
+  }
+
+  getTotalReward(): number {
+    if (!this.currentPageData) return 0;
+    return this.currentPageData
+      .filter(campaign => campaign.completed)
+      .reduce((total, campaign) => total + (campaign.totalReward || 0), 0);
+  }
+
+
+
+  trackByCampaignId(_index: number, campaign: CampaignSummary): number {
+    return campaign.campaignId;
+  }
+
+  clearAllSelections(): void {
+    if (this.currentPageData) {
+      this.currentPageData.forEach(campaign => campaign.completed = false);
+      this.updateAllComplete();
+    }
+  }
+
+  downloadSingleCampaign(campaign: CampaignSummary, event: Event): void {
+    event.stopPropagation();
+    const originalData = this.data;
+    const originalCompleted = campaign.completed;
+
+    this.data = [campaign];
+    campaign.completed = true;
+
+    this.exportConversionReportDataToCSV();
+
+    this.data = originalData;
+    campaign.completed = originalCompleted;
   }
 }

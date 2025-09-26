@@ -11,6 +11,7 @@
     border: 1px solid #f7f7f7;
     padding: 16px 16px;
     border-color: #eaeaea;
+    min-height: calc(100vh - 200px);
 }
 
 .summary {
@@ -112,9 +113,17 @@ td[colspan="8"] {
 
 
 .no-data {
-    background-color: #eef2fa;
-    color: #2e5aac;
-    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    color: #6c757d;
+    padding: 60px 20px;
+    min-height: 300px;
+    text-align: center;
+    font-size: 14px;
 }
 
 
@@ -198,4 +207,42 @@ input.form-control[disabled]{
 
 .background-report {
     border-bottom: solid 1px #e0e0e0;
+}
+
+.conversion-report-search-wrapper {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    margin-bottom: 16px;
+
+    @media screen and (max-width: 768px) {
+        justify-content: end;
+    }
+}
+
+// Container chính không còn dùng flex 2 cột
+.conversion-report-container {
+    width: 100%;
+}
+
+// Layout grid 4x1 cho các thống kê
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+
+    @media screen and (max-width: 1200px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media screen and (max-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .panel {
+        min-height: auto;
+        height: fit-content;
+    }
 }

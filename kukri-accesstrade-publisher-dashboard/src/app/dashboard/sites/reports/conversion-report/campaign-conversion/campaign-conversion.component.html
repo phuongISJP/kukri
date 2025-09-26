@@ -1,71 +1,144 @@
-<ng-container>
-    <div *ngIf="isLoading && !data" class="loading">
-        <ngx-loading [show]="isLoading"></ngx-loading>
-    </div>
-</ng-container>
-<div *ngIf="data" class="conversion-report panel background mb20 table-responsive height-content">
-    <div class="panel-heading d-flex align-items-center pb8" #tableReport>
-        <a (click)="back()" class="back-btn mr-2">
-            <span class="material-symbols-outlined">arrow_left_alt</span>
-        </a>
-        <span class="font-size-16 font-weight-700">{{ campaignName }}</span>
-    </div>
-    <ng-container>
-        <div *ngIf="isLoading" class="loading">
-            <ngx-loading [show]="isLoading"></ngx-loading>
-        </div>
-    </ng-container>
-    <div *ngIf="!isLoading" class="panel-body table-responsive table-overflow-hidden-thumb pt0">
-        <table class="table table-detail">
-            <thead>
-            <tr>
-                <th class="text-left sticky-th">{{ "Transaction ID" | translate }}</th>
-                <th class="text-left sticky-th">{{ "Customer Type" | translate }}</th>
-                <th class="text-left sticky-th">{{ "Click Time" | translate }}</th>
-                <th class="text-left sticky-th">{{ "Conversion Time" | translate }}</th>
-                <th class="text-left sticky-th">{{ "Validated Time" | translate }}</th>
-                <th class="text-right sticky-th">{{ "Reward" | translate }}</th>
-                <th class="text-left sticky-th">{{ "Status" | translate }}</th>
-                <th class="text-left sticky-column"></th>
-            </tr>
-            </thead>
-            <ng-container>
-                <tbody>
-                <ng-container
-                        *ngFor="let conversionReport of data; let conversionReportIndex = index">
-                    <tr>
-                        <td class="text-left">{{ conversionReport.verificationId }}</td>
-                        <td class="text-left">{{ conversionReport.customerType }}</td>
-                        <td class="text-left">{{ conversionReport.clickTime }}</td>
-                        <td class="text-left">{{ conversionReport.conversionTime }}</td>
-                        <td class="text-left">{{ conversionReport.confirmationTime }}</td>
-                        <td class="text-right">{{ conversionReport.reward | thousandsSeparator }}</td>
-                        <td class="text-left">
-                            <button type="button"
-                                    class="btn-status {{conversionReport.status | conversionStatusIconClass}}">{{ conversionReport.status | translate }}
-                            </button>
-                        </td>
-                        <td class="text-left sticky-column"><a href="javascript:void(0);"
-                                                           (click)="showConversionDetails(campaignName,
-                                        conversionReport, campaignId)">{{ "Details" | translate}}</a></td>
-                    </tr>
-                </ng-container>
-                </tbody>
-            </ng-container>
-        </table>
-    </div>
-    <div class="report-bottom">
-        <at-pagination
-                *ngIf="!isLoading"
-                [allItemsCount]="allItemsCount"
-                [currentPageSize]="currentPageSize"
-                [maxSize]="5"
-                [simplePagination]="true"
-                [currentPage]="currentPage"
-                [dropdownPosition]="dropdownPosition"
-                (onPageSizeChange)="onPageSizeChanged($event)"
-                (onPageChange)="pageChanged($event)">
-        </at-pagination>
-    </div>
+<div *ngIf="isLoading && !data" class="loading">
+  <ngx-loading [show]="isLoading"></ngx-loading>
 </div>
+
+<div *ngIf="isFailed" class="alert alert-danger no-data">
+  {{ "Failed to show conversion report." | translate }} {{ "Please try again." | translate }}
+</div>
+
+<div class="cv-container">
+  <ng-container *ngIf="data; else noDataTemplate">
+    <div class="cv-header" #tableReport>
+      <div class="cv-header-content">
+        <div class="cv-header-left">
+          <button (click)="back()" class="cv-back-btn">
+            <span class="material-symbols-outlined">
+              arrow_back
+            </span>
+          </button>
+
+          <div class="cv-campaign-title">
+            <span class="cv-campaign-name">{{ campaignName }}</span>
+          </div>
+        </div>
+
+        <div class="cv-header-right">
+         
+        </div>
+      </div>
+    </div>
+
+    <div class="report-content mt-15">
+      <div class="unified-content-container">
+        <div *ngIf="!isLoading && data && data.length > 0">
+          <div class="cv-table-wrapper">
+            <div class="cv-table-container">
+              <table class="cv-table">
+                <thead>
+                  <tr class="table-header-row">
+                    <th class="transaction-column">
+                      <div class="transaction-header-content">
+                        <span>{{ "Transaction ID" | translate }}</span>
+                        <div class="sticky-indicator" title="Sticky column"></div>
+                      </div>
+                    </th>
+                    <th class="customer-type-column">
+                      {{ "Customer Type" | translate }}
+                    </th>
+                    <th class="click-time-column">
+                      {{ "Click Time" | translate }}
+                    </th>
+                    <th class="conversion-time-column">
+                      {{ "Conversion Time" | translate }}
+                    </th>
+                    <th class="validated-time-column">
+                      {{ "Validated Time" | translate }}
+                    </th>
+                    <th class="reward-column">
+                      {{ "Reward" | translate }}
+                    </th>
+                    <th class="status-column">
+                      {{ "Status" | translate }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let conversionReport of data; let i = index"
+                      class="table-row clickable-row"
+                      (click)="showConversionDetails(campaignName, conversionReport, campaignId)">
+
+                    <td class="transaction-cell">
+                      <div class="transaction-info">
+                        <span class="transaction-id">
+                          {{ conversionReport.verificationId }}
+                        </span>
+                      </div>
+                    </td>
+
+                    <td class="customer-type-cell">
+                      {{ conversionReport.customerType }}
+                    </td>
+
+                    <td class="click-time-cell">
+                      {{ conversionReport.clickTime }}
+                    </td>
+
+                    <td class="conversion-time-cell">
+                      {{ conversionReport.conversionTime }}
+                    </td>
+
+                    <td class="validated-time-cell">
+                      {{ conversionReport.confirmationTime }}
+                    </td>
+
+                    <td class="reward-cell">
+                      <span class="reward-amount">
+                        {{ conversionReport.reward | thousandsSeparator }}
+                      </span>
+                    </td>
+
+                    <td class="status-cell">
+                      <span class="status-badge" [ngClass]="conversionReport.status.toLowerCase()">
+                        {{ conversionReport.status | translate }}
+                      </span>
+                    </td>
+
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="isLoading" class="loading">
+          <ngx-loading [show]="isLoading"></ngx-loading>
+        </div>
+
+        <div *ngIf="!isLoading && data && data.length === 0"
+             class="d-flex justify-content-center align-items-center">
+          <div class="no-data">{{ "There is no data available at the moment." | translate }}</div>
+        </div>
+
+        <div class="pagination-section">
+          <custom-pagination
+            *ngIf="allItemsCount > 0"
+            [currentPage]="currentPage"
+            [totalItems]="allItemsCount"
+            [pageSize]="currentPageSize"
+            [itemLabel]="'transactions'"
+            (pageChange)="pageChanged($event)"
+            (pageSizeChange)="onPageSizeChanged($event)">
+          </custom-pagination>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #noDataTemplate>
+    <div *ngIf="!isLoading" class="d-flex justify-content-center align-items-center nodata-wrapper">
+      <div class="no-data">{{ "There is no data available at the moment." | translate }}</div>
+    </div>
+  </ng-template>
+</div>
+
 <app-loader [isLoaderVisible]="isLoadingPopup"></app-loader>
