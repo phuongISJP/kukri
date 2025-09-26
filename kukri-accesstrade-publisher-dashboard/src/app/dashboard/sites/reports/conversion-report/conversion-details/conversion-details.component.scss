@@ -247,13 +247,42 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             font-weight: 600;
             color: $text-secondary;
             font-size: 14px;
+            white-space: nowrap;
 
-            &.category-column {
+            &.brand-name-column {
                 min-width: 120px;
             }
 
-            &.product-column {
+            &.store-name-column {
+                min-width: 120px;
+            }
+
+            &.product-name-column {
                 min-width: 200px;
+            }
+
+            &.product-id-column {
+                min-width: 120px;
+            }
+
+            &.product-url-column {
+                min-width: 150px;
+            }
+
+            &.category-id-column {
+                min-width: 120px;
+            }
+
+            &.category-level1-column {
+                min-width: 150px;
+            }
+
+            &.category-level2-column {
+                min-width: 150px;
+            }
+
+            &.category-level3-column {
+                min-width: 150px;
             }
 
             &.quantity-column {
@@ -262,6 +291,11 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             }
 
             &.unit-price-column {
+                min-width: 120px;
+                text-align: right;
+            }
+
+            &.total-price-column {
                 min-width: 120px;
                 text-align: right;
             }
@@ -296,14 +330,50 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             font-size: 14px;
             line-height: 1.5;
 
-            &.category-cell {
+            &.brand-name-cell {
                 font-weight: 500;
                 color: $text-secondary;
             }
 
-            &.product-cell {
+            &.store-name-cell {
+                font-weight: 500;
+                color: $text-secondary;
+            }
+
+            &.product-name-cell {
                 font-weight: 400;
                 color: $text-primary;
+            }
+
+            &.product-id-cell {
+                font-weight: 400;
+                color: $text-primary;
+            }
+
+            &.product-url-cell {
+                font-weight: 400;
+                color: $text-primary;
+
+                a {
+                    color: $primary-color;
+                    text-decoration: none;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+
+            &.category-id-cell {
+                font-weight: 500;
+                color: $text-secondary;
+            }
+
+            &.category-level1-cell,
+            &.category-level2-cell,
+            &.category-level3-cell {
+                font-weight: 400;
+                color: $text-secondary;
             }
 
             &.quantity-cell {
@@ -312,7 +382,8 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
                 color: $text-primary;
             }
 
-            &.unit-price-cell {
+            &.unit-price-cell,
+            &.total-price-cell {
                 text-align: right;
                 font-weight: 500;
                 color: $text-primary;
@@ -389,22 +460,36 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             padding: 12px;
             font-size: 13px;
 
-            &.category-column {
+            &.brand-name-column,
+            &.store-name-column {
                 min-width: 100px;
             }
 
-            &.product-column {
+            &.product-name-column {
                 min-width: 150px;
+            }
+
+            &.product-id-column,
+            &.category-id-column {
+                min-width: 100px;
+            }
+
+            &.product-url-column {
+                min-width: 120px;
+            }
+
+            &.category-level1-column,
+            &.category-level2-column,
+            &.category-level3-column {
+                min-width: 120px;
             }
 
             &.quantity-column {
                 min-width: 80px;
             }
 
-            &.unit-price-column {
-                min-width: 100px;
-            }
-
+            &.unit-price-column,
+            &.total-price-column,
             &.reward-column {
                 min-width: 100px;
             }
@@ -488,17 +573,30 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             padding: 8px;
             font-size: 12px;
 
-            &.category-column,
-            &.browser-column {
+            &.brand-name-column,
+            &.store-name-column,
+            &.category-id-column {
                 min-width: 70px;
             }
 
-            &.product-column {
+            &.product-name-column {
                 min-width: 120px;
+            }
+
+            &.product-id-column,
+            &.product-url-column {
+                min-width: 90px;
+            }
+
+            &.category-level1-column,
+            &.category-level2-column,
+            &.category-level3-column {
+                min-width: 100px;
             }
 
             &.quantity-column,
             &.unit-price-column,
+            &.total-price-column,
             &.reward-column {
                 min-width: 70px;
             }

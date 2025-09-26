@@ -17,19 +17,6 @@ export class ConversionDetailsComponent implements OnInit {
   pageSize: number = 10;
   totalItems: number = 0;
 
-  filterTabs: FilterTab[] = [
-    { name: 'Brand Name', key: 'brandName', selected: false },
-    { name: 'Browser', key: 'browser', selected: true },
-    { name: 'City', key: 'city', selected: false },
-    { name: 'Click User Agent', key: 'clickUserAgent', selected: false },
-    { name: 'Clicked Affiliation Link', key: 'clickedAffiliationLink', selected: false },
-    { name: 'Confirmation Time', key: 'confirmationTime', selected: false },
-    { name: 'Country', key: 'country', selected: false },
-    { name: 'Custom Sub ID', key: 'customSubId', selected: false },
-    { name: 'Device Brand', key: 'deviceBrand', selected: false },
-    { name: 'Device Type', key: 'deviceType', selected: false }
-  ];
-
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any) {
     this.conversionProducts = data.conversionProducts;
@@ -57,23 +44,6 @@ export class ConversionDetailsComponent implements OnInit {
   onPageSizeChange(newPageSize: number): void {
     this.pageSize = newPageSize;
     this.currentPage = 1;
-  }
-
-  get selectedFiltersCount(): number {
-    return this.filterTabs.filter(tab => tab.selected).length;
-  }
-
-  onFilterTabClick(filterTab: FilterTab): void {
-  }
-
-  onClearFilters(): void {
-    this.filterTabs.forEach(tab => {
-      tab.selected = false;
-    });
-  }
-
-  onSaveFilters(selectedFilters: FilterTab[]): void {
-    const selected = this.filterTabs.filter(tab => tab.selected);
   }
 
 }

@@ -23,13 +23,21 @@
         </div>
 
         <div class="cv-header-right">
-         
+          <div class="filter-controls">
+            <span class="filter-count" *ngIf="selectedFiltersCount > 0">{{selectedFiltersCount}} filter{{selectedFiltersCount !== 1 ? 's' : ''}} selected</span>
+            <button class="filter-btn clear-btn" (click)="onClearFilters()">{{"Clear" | translate}}</button>
+            <button class="filter-btn save-btn" (click)="onSaveFilters([])">{{"Save Filters" | translate}}</button>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="report-content mt-15">
       <div class="unified-content-container">
+        <app-filter-tabs
+          [filterTabs]="filterTabs"
+          (filterTabClick)="onFilterTabClick($event)">
+        </app-filter-tabs>
         <div *ngIf="!isLoading && data && data.length > 0">
           <div class="cv-table-wrapper">
             <div class="cv-table-container">
@@ -39,7 +47,6 @@
                     <th class="transaction-column">
                       <div class="transaction-header-content">
                         <span>{{ "Transaction ID" | translate }}</span>
-                        <div class="sticky-indicator" title="Sticky column"></div>
                       </div>
                     </th>
                     <th class="customer-type-column">
@@ -57,6 +64,9 @@
                     <th class="reward-column">
                       {{ "Reward" | translate }}
                     </th>
+                    <ng-container *ngFor="let tab of selectedFilterTabs">
+                      <th class="dynamic-column">{{ tab.name }}</th>
+                    </ng-container>
                     <th class="status-column">
                       {{ "Status" | translate }}
                     </th>
@@ -65,7 +75,8 @@
                 <tbody>
                   <tr *ngFor="let conversionReport of data; let i = index"
                       class="table-row clickable-row"
-                      (click)="showConversionDetails(campaignName, conversionReport, campaignId)">
+                      (click)="showConversionDetails(campaignName, conversionReport, campaignId)"
+                      style="cursor: pointer;">
 
                     <td class="transaction-cell">
                       <div class="transaction-info">
@@ -97,12 +108,17 @@
                       </span>
                     </td>
 
+                    <ng-container *ngFor="let tab of selectedFilterTabs">
+                      <td class="dynamic-cell">
+                        {{ getColumnValue(conversionReport, tab.key) }}
+                      </td>
+                    </ng-container>
+
                     <td class="status-cell">
                       <span class="status-badge" [ngClass]="conversionReport.status.toLowerCase()">
                         {{ conversionReport.status | translate }}
                       </span>
                     </td>
-
                   </tr>
                 </tbody>
               </table>
