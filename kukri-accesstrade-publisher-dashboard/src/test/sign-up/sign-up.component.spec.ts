@@ -1329,6 +1329,47 @@ describe( 'SignUpComponent Test', () => {
         expect( actual ).toBeTruthy();
     } );
 
+    it('Method initializeSignUpPopup SHOULD initialize popup configuration with correct translation keys', () => {
+        // when
+        underTest.initializeSignUpPopup();
+
+        // then
+        expect(underTest.signUpPopupConfiguration.title).toBe('Registration no longer available');
+        expect(underTest.signUpPopupConfiguration.message).toBe('Registration restriction message');
+        expect(underTest.signUpPopupConfiguration.actionConfirmationButtonName).toBe('Register for Indonesia');
+        expect(underTest.signUpPopupConfiguration.actionCancellationButtonName).toBe('Close');
+        expect(underTest.signUpPopupConfiguration.isActionConfirmationButtonLeft).toBe(false);
+    });
+
+    it('Method onSignUpPopupConfirmed SHOULD open Indonesia registration in new tab WHEN isConfirmed is true', () => {
+        // given
+        const expectedUrl = 'https://accesstrade.co.id/publisher/register';
+        spyOn(window, 'open').and.stub();
+        underTest.isSignUpPopupVisible = true;
+
+        // when
+        underTest.onSignUpPopupConfirmed(true);
+
+        // then
+        expect(underTest.isSignUpPopupVisible).toBe(false);
+        expect(window.open).toHaveBeenCalledWith(expectedUrl, '_blank');
+        expect(mockRouter.navigate).not.toHaveBeenCalled();
+    });
+
+    it('Method onSignUpPopupConfirmed SHOULD redirect to sign-in page WHEN isConfirmed is false', () => {
+        // given
+        spyOn(window, 'open').and.stub();
+        underTest.isSignUpPopupVisible = true;
+
+        // when
+        underTest.onSignUpPopupConfirmed(false);
+
+        // then
+        expect(underTest.isSignUpPopupVisible).toBe(false);
+        expect(window.open).not.toHaveBeenCalled();
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/sign-in']);
+    });
+
     function setUpSignUpCorporation() {
         underTest.corporateName = corporateName;
         underTest.siteName = siteName;

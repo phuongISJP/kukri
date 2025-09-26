@@ -1086,5 +1086,10 @@
   "Send Link": "發送連結",
   "Your report will not be saved.": "您的報告將不會被儲存",
   "This month": "本月",
-  "Last month": "上個月"
+  "Last month": "上個月",
+
+  "__REGISTRATION_RESTRICTION__": "MY/SG登錄限制",
+  "Registration no longer available": "登錄不再可用",
+  "Registration restriction message": "我們不再支援馬來西亞和新加坡的新發佈者帳戶登錄。請改為登錄印尼帳戶。",
+  "Register for Indonesia": "登錄印尼帳戶"
 }

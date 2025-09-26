@@ -36,3 +36,8 @@ Thumbs.db
 RemoteSystemsTempFiles/
 
 /.run/
+.vscode
+
+
+# Environment variables
+.env.local

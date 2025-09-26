@@ -357,9 +357,19 @@ describe( 'BaseCampaignsListingComponent', () => {
             [new Campaign( 1, 'Featured Campaign' )],
             [new Campaign( 2, 'Top Campaign' )],
             [new Campaign( 3, 'Fastest Growing Campaign' )] );
-        underTest.selectRecommendedCampaigns$ = of( response );
-        spyOn( underTest, 'setLatestCampaigns' ).and.callFake( ( campaigns ) => campaigns );
-        spyOn( mockStore, 'select' ).and.returnValue( of( response ) );
+        const featuredCampaigns = [new Campaign( 1, 'Featured Campaign' )];
+        const topCampaigns = [new Campaign( 2, 'Top Campaign' )];
+        const fastestGrowingCampaigns = [new Campaign( 3, 'Fastest Growing Campaign' )];
+
+        spyOn( underTest, 'setLatestCampaigns' ).and.returnValues( featuredCampaigns, topCampaigns, fastestGrowingCampaigns );
+
+        const mockSubscription = {
+            unsubscribe: jasmine.createSpy('unsubscribe')
+        };
+        spyOn( underTest.selectRecommendedCampaigns$, 'subscribe' ).and.callFake( ( callback ) => {
+            callback( response );
+            return mockSubscription;
+        } );
 
         // when
         underTest.handleRecommendedCampaigns();
@@ -371,9 +381,9 @@ describe( 'BaseCampaignsListingComponent', () => {
         expect( underTest.recommendedCampaignsCount ).toBe( 3 );
         expect( underTest.isCampaignNotExist ).toBeFalsy();
         expect( underTest.recommendedCampaigns ).toEqual( [
-            new CampaignGroup( campaignGroupName.featureCampaign, response.featuredCampaigns ),
-            new CampaignGroup( campaignGroupName.topCampaign, response.topCampaigns ),
-            new CampaignGroup( campaignGroupName.fastestCampaign, response.fastestGrowingCampaigns )
+            new CampaignGroup( campaignGroupName.featureCampaign, featuredCampaigns ),
+            new CampaignGroup( campaignGroupName.topCampaign, topCampaigns ),
+            new CampaignGroup( campaignGroupName.fastestCampaign, fastestGrowingCampaigns )
         ] );
     } );
 
@@ -382,9 +392,15 @@ describe( 'BaseCampaignsListingComponent', () => {
         const response = new RecommendedCampaigns(
             [], [], []
         );
-        underTest.selectRecommendedCampaigns$ = of( response );
-        spyOn( underTest, 'setLatestCampaigns' ).and.callFake( ( campaigns ) => campaigns );
-        spyOn( mockStore, 'select' ).and.returnValue( of( response ) );
+        spyOn( underTest, 'setLatestCampaigns' ).and.returnValues( [], [], [] );
+
+        const mockSubscription = {
+            unsubscribe: jasmine.createSpy('unsubscribe')
+        };
+        spyOn( underTest.selectRecommendedCampaigns$, 'subscribe' ).and.callFake( ( callback ) => {
+            callback( response );
+            return mockSubscription;
+        } );
 
         // when
         underTest.handleRecommendedCampaigns();
@@ -396,18 +412,24 @@ describe( 'BaseCampaignsListingComponent', () => {
         expect( underTest.recommendedCampaignsCount ).toBe( 0 );
         expect( underTest.isCampaignNotExist ).toBeTruthy();
         expect( underTest.recommendedCampaigns ).toEqual( [
-            new CampaignGroup( campaignGroupName.featureCampaign, response.featuredCampaigns ),
-            new CampaignGroup( campaignGroupName.topCampaign, response.topCampaigns ),
-            new CampaignGroup( campaignGroupName.fastestCampaign, response.fastestGrowingCampaigns )
+            new CampaignGroup( campaignGroupName.featureCampaign, [] ),
+            new CampaignGroup( campaignGroupName.topCampaign, [] ),
+            new CampaignGroup( campaignGroupName.fastestCampaign, [] )
         ] );
     } );
 
     it( 'Method handleRecommendedCampaigns SHOULD handle null response correctly WHEN handleRecommendedCampaigns is called', () => {
         // given
-        const response = new RecommendedCampaigns([], [], []);
-        underTest.selectRecommendedCampaigns$ = of( response );
-        spyOn( underTest, 'setLatestCampaigns' ).and.callFake( ( campaigns ) => campaigns );
-        spyOn( mockStore, 'select' ).and.returnValue( of( response ) );
+        const response = new RecommendedCampaigns( [], [], [] )
+        spyOn( underTest, 'setLatestCampaigns' ).and.returnValues( [], [], [] );
+
+        const mockSubscription = {
+            unsubscribe: jasmine.createSpy('unsubscribe')
+        };
+        spyOn( underTest.selectRecommendedCampaigns$, 'subscribe' ).and.callFake( ( callback ) => {
+            callback( response );
+            return mockSubscription;
+        } );
 
         // when
         underTest.handleRecommendedCampaigns();
@@ -555,21 +577,34 @@ describe( 'BaseCampaignsListingComponent', () => {
     it( 'Method handleAfterApplyCampaignSuccess SHOULD filter out applied campaigns WHEN current tab is not recommendTab', () => {
         // given
         const campaignIds = [1, 2, 3];
-        const campaigns = [new Campaign( 1, 'Campaign 1' ), new Campaign( 4, 'Campaign 4' )];
+        const initialCampaigns = [new Campaign( 1, 'Campaign 1' ), new Campaign( 4, 'Campaign 4' )];
         underTest.applyingCampaignIds = campaignIds;
-        underTest.campaigns = campaigns;
-        underTest.selectApplyCampaignSuccess$ = of( campaignIds );
+        underTest.campaigns = initialCampaigns;
+        underTest.unaffiliatedCampaigns = initialCampaigns;
+        underTest.totalCampaignCount = 10;
+
+        const mockSubscription = {
+            unsubscribe: jasmine.createSpy('unsubscribe')
+        };
+        spyOn( underTest.selectApplyCampaignSuccess$, 'subscribe' ).and.callFake( ( callback ) => {
+            callback( campaignIds );
+            return mockSubscription;
+        } );
+
         spyOn( underTest, 'countCampaignSummary' ).and.stub();
         spyOn( underTest, 'getCurrentTab' ).and.returnValue( 'someTab' );
         spyOn( underTest, 'updateRecommendedCampaigns' ).and.stub();
-        spyOn( mockStore, 'select' ).and.returnValue( of( campaigns ) );
+        spyOn( underTest as any, 'resetSelectedCampaigns' ).and.stub();
+        spyOn( underTest as any, 'synchronizeCampaignState' ).and.stub();
 
         // when
         underTest.handleAfterApplyCampaignSuccess();
 
         // then
-        expect( underTest.campaigns ).toEqual( [new Campaign( 4, 'Campaign 4' )] );
         expect( underTest.applyingCampaignIds ).toEqual( [] );
+        expect( underTest.countCampaignSummary ).toHaveBeenCalled();
+        expect( (underTest as any).synchronizeCampaignState ).toHaveBeenCalledWith( campaignIds );
+        expect( underTest.totalCampaignCount ).toBe( 7 ); // 10 - 3 applied campaigns
     } );
 
     it( 'Method handleAfterApplyCampaignSuccess SHOULD do nothing WHEN applyingCampaignIds is empty', () => {
@@ -683,7 +718,7 @@ describe( 'BaseCampaignsListingComponent', () => {
         );
     } );
 
-    it( 'Method setCampaigns SHOULD set campaigns correctly WHEN campaigns are provided', () => {
+    it( 'Method setCampaigns SHOULD set campaigns correctly WHEN campaigns are provided', fakeAsync(() => {
         // given
         underTest.conditions = new FindCampaignListRequest(
             underTest.siteId,
@@ -694,10 +729,13 @@ describe( 'BaseCampaignsListingComponent', () => {
         underTest.totalCampaignCount = 5;
         const type = 'unaffiliatedCampaigns';
         underTest.unaffiliatedCampaigns = [];
-        spyOn( underTest, 'removeDuplicateData' ).and.returnValue( campaigns );
+        spyOn( underTest, 'setLatestCampaigns' ).and.returnValue( campaigns );
+        spyOn( underTest as any, 'setAppliedCampaigns' ).and.stub();
+        spyOn( underTest as any, 'autoLoadIfNeeded' ).and.stub();
 
         // when
         underTest.setCampaigns( campaigns, type );
+        tick(500);
 
         // then
         expect( underTest.unaffiliatedCampaigns ).toEqual( campaigns );
@@ -705,9 +743,10 @@ describe( 'BaseCampaignsListingComponent', () => {
         expect( underTest.conditions.startIndex ).toBe( campaigns.length );
         expect( underTest.startIndex ).toBe( campaigns.length );
         expect( underTest.campaigns ).toEqual( campaigns );
-    } );
+        expect( underTest['autoLoadIfNeeded'] ).toHaveBeenCalled();
+    } ));
 
-    it( 'Method setCampaigns SHOULD handle empty campaigns correctly WHEN setCampaigns is called', () => {
+    it( 'Method setCampaigns SHOULD handle empty campaigns correctly and return early WHEN campaigns are empty', () => {
         // given
         underTest.conditions = new FindCampaignListRequest(
             underTest.siteId,
@@ -716,44 +755,24 @@ describe( 'BaseCampaignsListingComponent', () => {
             'country1|country2', 0, 10 );
         const campaigns: Campaign[] = [];
         const type = 'unaffiliatedCampaigns';
-        underTest.unaffiliatedCampaigns = [];
-        spyOn( underTest, 'removeDuplicateData' ).and.returnValue( campaigns );
+        underTest.unaffiliatedCampaigns = [new Campaign(1, 'Existing')];
+        spyOn( underTest, 'setLatestCampaigns' ).and.stub();
+        spyOn( underTest as any, 'setAppliedCampaigns' ).and.stub();
+        spyOn( underTest as any, 'autoLoadIfNeeded' ).and.stub();
 
         // when
         underTest.setCampaigns( campaigns, type );
 
-        // then
-        expect( underTest.unaffiliatedCampaigns ).toEqual( campaigns );
         expect( underTest.isFetchingMoreCampaigns ).toBe( false );
-        expect( underTest.conditions.startIndex ).toBe( 0 );
-        expect( underTest.startIndex ).toBe( 0 );
-        expect( underTest.campaigns ).toEqual( campaigns );
+        expect( underTest['isLoadingMoreCampaigns'] ).toBe( false );
+        expect( underTest.unaffiliatedCampaigns ).toEqual( [new Campaign(1, 'Existing')] ); // Should remain unchanged
+        expect( underTest.setLatestCampaigns ).not.toHaveBeenCalled();
+        expect( (underTest as any).setAppliedCampaigns ).not.toHaveBeenCalled();
+        expect( (underTest as any).autoLoadIfNeeded ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method setCampaigns SHOULD handle empty campaigns correctly WHEN setCampaigns is called', () => {
-        // given
-        underTest.conditions = new FindCampaignListRequest(
-            underTest.siteId,
-            'testKeyword', '1|2',
-            'type1|type2', 'app1|app2',
-            'country1|country2', 0, 10 );
-        const campaigns: Campaign[] = [];
-        const type = 'unaffiliatedCampaigns';
-        underTest.unaffiliatedCampaigns = [];
-        spyOn( underTest, 'removeDuplicateData' ).and.returnValue( [] );
 
-        // when
-        underTest.setCampaigns( campaigns, type );
-
-        // then
-        expect( underTest.unaffiliatedCampaigns ).toEqual( [] );
-        expect( underTest.isFetchingMoreCampaigns ).toBe( false );
-        expect( underTest.conditions.startIndex ).toBe( 0 );
-        expect( underTest.startIndex ).toBe( 0);
-        expect( underTest.campaigns ).toEqual( [] );
-    } );
-
-    it( 'Method setCampaigns SHOULD concatenate new campaigns with existing ones WHEN setCampaigns is called', () => {
+    it( 'Method setCampaigns SHOULD concatenate new campaigns with existing ones WHEN setCampaigns is called', fakeAsync(() => {
         // given
         underTest.conditions = new FindCampaignListRequest(
             underTest.siteId, 'testKeyword',
@@ -764,10 +783,13 @@ describe( 'BaseCampaignsListingComponent', () => {
         const type = 'unaffiliatedCampaigns';
         underTest.unaffiliatedCampaigns = existingCampaigns;
         underTest.totalCampaignCount = 5;
-        spyOn( underTest, 'removeDuplicateData' ).and.returnValue( [...existingCampaigns, ...newCampaigns] );
+        spyOn( underTest, 'setLatestCampaigns' ).and.returnValue( [...existingCampaigns, ...newCampaigns] );
+        spyOn( underTest as any, 'setAppliedCampaigns' ).and.stub();
+        spyOn( underTest as any, 'autoLoadIfNeeded' ).and.stub();
 
         // when
         underTest.setCampaigns( newCampaigns, type );
+        tick(500);
 
         // then
         expect( underTest.unaffiliatedCampaigns ).toEqual( [...existingCampaigns, ...newCampaigns] );
@@ -775,7 +797,8 @@ describe( 'BaseCampaignsListingComponent', () => {
         expect( underTest.conditions.startIndex ).toBe( existingCampaigns.length + newCampaigns.length );
         expect( underTest.startIndex ).toBe( existingCampaigns.length + newCampaigns.length );
         expect( underTest.campaigns ).toEqual( [...existingCampaigns, ...newCampaigns] );
-    } );
+        expect( underTest['autoLoadIfNeeded'] ).toHaveBeenCalled();
+    } ));
 
     it( 'Method displayCheckbox SHOULD return true WHEN affiliationStatusCheck is unaffiliated', () => {
         // when
@@ -1139,9 +1162,8 @@ describe( 'BaseCampaignsListingComponent', () => {
         expect( actual ).toEqual( [campaign] );
     } );
 
-    it( 'Method checkForceLoadCampaign SHOULD return true WHEN window.innerWidth is greater than 1920 and campaigns are still available', () => {
+    it( 'Method checkForceLoadCampaign SHOULD return true WHEN campaigns are still available', () => {
         // given
-        spyOnProperty( window, 'innerWidth', 'get' ).and.returnValue( 1921 );
         spyOn( underTest, 'isCampaignStillAvailable' ).and.returnValue( true );
 
         // when
@@ -1151,22 +1173,9 @@ describe( 'BaseCampaignsListingComponent', () => {
         expect( result ).toBeTruthy();
     } );
 
-    it( 'Method checkForceLoadCampaign SHOULD return false WHEN window.innerWidth is less than 1920 and campaigns are still available', () => {
-        // given
-        spyOnProperty( window, 'innerWidth' ).and.returnValue( 1000 );
-        spyOn( underTest, 'isCampaignStillAvailable' ).and.returnValue( true );
-
-        // when
-        const result = underTest.checkForceLoadCampaign();
-
-        // then
-        expect( result ).toBeFalsy();
-    } );
-
     it( 'Method checkForceLoadCampaign SHOULD return false WHEN campaigns are not available', () => {
         // given
-        spyOnProperty( window, 'innerWidth' ).and.returnValue( 1000 );
-        spyOn( underTest, 'isCampaignStillAvailable' ).and.returnValue( true );
+        spyOn( underTest, 'isCampaignStillAvailable' ).and.returnValue( false );
 
         // when
         const result = underTest.checkForceLoadCampaign();
@@ -1175,18 +1184,20 @@ describe( 'BaseCampaignsListingComponent', () => {
         expect( result ).toBeFalsy();
     } );
     
-    it( 'Method ngAfterViewInit SHOULD set timeout to call checkAndLoadMoreContent and update startIndex WHEN called', fakeAsync(() => {
+    it( 'Method ngAfterViewInit SHOULD set timeout to call autoLoadIfNeeded WHEN called', fakeAsync(() => {
         // given
         underTest.conditions = new FindCampaignListRequest(
             underTest.siteId, 'testKeyword',
             '1|2', 'type1|type2', 'app1|app2',
             'country1|country2', 0, 10 );
+        spyOn(underTest as any, 'autoLoadIfNeeded').and.stub();
 
+        // when
         underTest.ngAfterViewInit();
-        tick(500); 
+        tick(1000);
 
         // then
-        expect( underTest.startIndex ).toBe( underTest.loadMoreCampaignCount );
+        expect( (underTest as any).autoLoadIfNeeded ).toHaveBeenCalled();
     }));
     
     it( 'Method ngAfterViewInit SHOULD properly store the timeout reference for cleanup WHEN called', fakeAsync(() => {
@@ -1197,10 +1208,257 @@ describe( 'BaseCampaignsListingComponent', () => {
         underTest.ngAfterViewInit();
         
         // then
-        expect( window.setTimeout ).toHaveBeenCalledWith( jasmine.any(Function), 500 );
+        expect( window.setTimeout ).toHaveBeenCalledWith( jasmine.any(Function), 1000 );
         
-        tick(500); 
+        tick(1000);
         discardPeriodicTasks(); 
     }));
-    
+
+    describe('Load More Resilient Functionality', () => {
+        beforeEach(() => {
+            underTest.conditions = new FindCampaignListRequest(
+                underTest.siteId, 'testKeyword',
+                '1|2', 'type1|type2', 'app1|app2',
+                'country1|country2', 0, 10 );
+            underTest.totalCampaignCount = 100;
+            underTest.loadMoreCampaignCount = 18;
+        });
+
+        it('Method canLoadMore SHOULD return true WHEN conditions are met and no failed pages exceed limit', () => {
+            // given
+            underTest.conditions.startIndex = 18;
+            underTest['failedPageAttempts'] = new Set([1]); // Only 1 failed attempt
+            underTest['isLoadingMoreCampaigns'] = false;
+            underTest.isFetchingMoreCampaigns = false;
+            underTest.isLoadingMore = false;
+
+            // when
+            const result = underTest['canLoadMore']();
+
+            // then
+            expect(result).toBeTruthy();
+        });
+
+        it('Method canLoadMore SHOULD return false WHEN too many pages have failed', () => {
+            // given
+            underTest.conditions.startIndex = 18;
+            underTest['failedPageAttempts'] = new Set([1, 2, 3, 4]); // Exceeds maxFailedAttempts (3)
+            underTest['isLoadingMoreCampaigns'] = false;
+            underTest.isFetchingMoreCampaigns = false;
+            underTest.isLoadingMore = false;
+
+            // when
+            const result = underTest['canLoadMore']();
+
+            // then
+            expect(result).toBeFalsy();
+        });
+
+        it('Method canLoadMore SHOULD return false WHEN already loading more campaigns', () => {
+            // given
+            underTest.conditions.startIndex = 18;
+            underTest['failedPageAttempts'] = new Set();
+            underTest['isLoadingMoreCampaigns'] = true; // Already loading
+            underTest.isFetchingMoreCampaigns = false;
+            underTest.isLoadingMore = false;
+
+            // when
+            const result = underTest['canLoadMore']();
+
+            // then
+            expect(result).toBeFalsy();
+        });
+
+        it('Method handleLoadMoreFailure SHOULD add current page to failed attempts and increment startIndex', () => {
+            // given
+            underTest.conditions.startIndex = 18; // This means we're on page 2 (18/18 + 1 = 2)
+            underTest['failedPageAttempts'] = new Set();
+            spyOn(underTest as any, 'canLoadMore').and.returnValue(false);
+
+            // when
+            (underTest as any).handleLoadMoreFailure();
+
+            // then
+            expect((underTest as any).failedPageAttempts.has(2)).toBeTruthy(); // Page 2 should be added
+            expect(underTest.conditions.startIndex).toBe(36); // Should skip to next page (18 + 18)
+            expect(underTest.startIndex).toBe(36);
+            expect((underTest as any).isLoadingMoreCampaigns).toBeFalsy();
+            expect(underTest.isFetchingMoreCampaigns).toBeFalsy();
+        });
+
+        it('Method handleLoadMoreFailure SHOULD retry after delay when canLoadMore returns true', fakeAsync(() => {
+            // given
+            underTest.conditions.startIndex = 18;
+            (underTest as any).failedPageAttempts = new Set();
+            spyOn(underTest as any, 'canLoadMore').and.returnValues(true, true); // Can load more both times
+            spyOn(underTest as any, 'triggerLoadMore').and.stub();
+
+            // when
+            (underTest as any).handleLoadMoreFailure();
+            tick(1000); // Wait for the retry timeout
+
+            // then
+            expect((underTest as any).triggerLoadMore).toHaveBeenCalled();
+        }));
+
+        it('Method triggerLoadMore SHOULD set loading flags and call loadCampaigns with true', () => {
+            // given
+            underTest.conditions.startIndex = 18;
+            spyOn(underTest, 'loadCampaigns').and.stub();
+
+            // when
+            (underTest as any).triggerLoadMore();
+
+            // then
+            expect((underTest as any).isLoadingMoreCampaigns).toBeTruthy();
+            expect(underTest.isFetchingMoreCampaigns).toBeTruthy();
+            expect(underTest.loadCampaigns).toHaveBeenCalledWith(true);
+        });
+
+        it('Method resetAllCampaigns SHOULD clear failedPageAttempts and reset all states', () => {
+            // given
+            underTest['failedPageAttempts'] = new Set([1, 2, 3]);
+            underTest.startIndex = 36;
+            underTest.campaigns = [new Campaign(1, 'Test')];
+            underTest.selectedCampaigns = { 1: true };
+            underTest.countSelectedCampaign = 1;
+            underTest.isFetchingMoreCampaigns = true;
+            underTest['isLoadingMoreCampaigns'] = true;
+            spyOn(mockStore, 'dispatch').and.stub();
+
+            // when
+            underTest['resetAllCampaigns']();
+
+            // then
+            expect(underTest['failedPageAttempts'].size).toBe(0);
+            expect(underTest.startIndex).toBe(0);
+            expect(underTest.campaigns).toEqual([]);
+            expect(underTest.selectedCampaigns).toEqual({});
+            expect(underTest.countSelectedCampaign).toBe(0);
+            expect(underTest.isFetchingMoreCampaigns).toBeFalsy();
+            expect(underTest['isLoadingMoreCampaigns']).toBeFalsy();
+            expect(mockStore.dispatch).toHaveBeenCalled();
+        });
+
+        it('Method handleResponseStatus SHOULD call handleLoadMoreFailure WHEN isFailed is true and isLoadingMoreCampaigns is true', () => {
+            // given
+            spyOn(underTest as any, 'handleLoadMoreFailure').and.stub();
+            (underTest as any).isLoadingMoreCampaigns = true;
+            underTest.selectIsFailed$ = of(true);
+            spyOn(mockStore, 'select').and.returnValue(of(true));
+
+            // when
+            underTest.handleResponseStatus();
+
+            // then
+            expect((underTest as any).handleLoadMoreFailure).toHaveBeenCalled();
+        });
+
+        it('Method handleResponseStatus SHOULD NOT call handleLoadMoreFailure WHEN isFailed is true but isLoadingMoreCampaigns is false', () => {
+            // given
+            spyOn(underTest as any, 'handleLoadMoreFailure').and.stub();
+            (underTest as any).isLoadingMoreCampaigns = false;
+            underTest.selectIsFailed$ = of(true);
+            spyOn(mockStore, 'select').and.returnValue(of(true));
+
+            // when
+            underTest.handleResponseStatus();
+
+            // then
+            expect((underTest as any).handleLoadMoreFailure).not.toHaveBeenCalled();
+        });
+
+        it('Method checkScrollForLoadMore SHOULD call triggerLoadMore WHEN scroll percentage is >= 0.8', () => {
+            // given
+            spyOn(underTest as any, 'canLoadMore').and.returnValue(true);
+            spyOn(underTest as any, 'triggerLoadMore').and.stub();
+
+            Object.defineProperty(window, 'pageYOffset', { value: 800, configurable: true });
+            Object.defineProperty(window, 'innerHeight', { value: 600, configurable: true });
+            Object.defineProperty(document.documentElement, 'scrollTop', { value: 800, configurable: true });
+            Object.defineProperty(document.documentElement, 'scrollHeight', { value: 1750, configurable: true }); // (800 + 600) / 1750 = 0.8
+
+            // when
+            (underTest as any).checkScrollForLoadMore();
+
+            // then
+            expect((underTest as any).triggerLoadMore).toHaveBeenCalled();
+        });
+
+        it('Method checkScrollForLoadMore SHOULD NOT call triggerLoadMore WHEN scroll percentage is < 0.8', () => {
+            // given
+            spyOn(underTest as any, 'canLoadMore').and.returnValue(true);
+            spyOn(underTest as any, 'triggerLoadMore').and.stub();
+
+            Object.defineProperty(window, 'pageYOffset', { value: 400, configurable: true });
+            Object.defineProperty(window, 'innerHeight', { value: 600, configurable: true });
+            Object.defineProperty(document.documentElement, 'scrollTop', { value: 400, configurable: true });
+            Object.defineProperty(document.documentElement, 'scrollHeight', { value: 1500, configurable: true }); // (400 + 600) / 1500 = 0.67
+
+            // when
+            (underTest as any).checkScrollForLoadMore();
+
+            // then
+            expect((underTest as any).triggerLoadMore).not.toHaveBeenCalled();
+        });
+
+        it('Method onScroll SHOULD debounce scroll events and call checkScrollForLoadMore', fakeAsync(() => {
+            // given
+            spyOn(underTest as any, 'checkScrollForLoadMore').and.stub();
+
+            underTest.onScroll();
+            underTest.onScroll();
+            underTest.onScroll();
+            tick(200);
+
+            // then
+            expect((underTest as any).checkScrollForLoadMore).toHaveBeenCalledTimes(1);
+        }));
+
+        it('Method autoLoadIfNeeded SHOULD call triggerLoadMore WHEN content height is less than 2x viewport height and canLoadMore returns true', () => {
+            // given
+            spyOn(underTest as any, 'canLoadMore').and.returnValue(true);
+            spyOn(underTest as any, 'triggerLoadMore').and.stub();
+
+            Object.defineProperty(document.body, 'scrollHeight', { value: 1000, configurable: true });
+            Object.defineProperty(window, 'innerHeight', { value: 600, configurable: true }); // 600 * 2 = 1200, so 1000 < 1200
+
+            // when
+            (underTest as any).autoLoadIfNeeded();
+
+            // then
+            expect((underTest as any).triggerLoadMore).toHaveBeenCalled();
+        });
+
+        it('Method autoLoadIfNeeded SHOULD NOT call triggerLoadMore WHEN content height is greater than 2x viewport height', () => {
+            // given
+            spyOn(underTest as any, 'canLoadMore').and.returnValue(true);
+            spyOn(underTest as any, 'triggerLoadMore').and.stub();
+
+            Object.defineProperty(document.body, 'scrollHeight', { value: 1500, configurable: true });
+            Object.defineProperty(window, 'innerHeight', { value: 600, configurable: true }); // 600 * 2 = 1200, so 1500 > 1200
+
+            // when
+            (underTest as any).autoLoadIfNeeded();
+
+            // then
+            expect((underTest as any).triggerLoadMore).not.toHaveBeenCalled();
+        });
+
+        it('Method autoLoadIfNeeded SHOULD NOT call triggerLoadMore WHEN canLoadMore returns false', () => {
+            // given
+            spyOn(underTest as any, 'canLoadMore').and.returnValue(false);
+            spyOn(underTest as any, 'triggerLoadMore').and.stub();
+
+            Object.defineProperty(document.body, 'scrollHeight', { value: 1000, configurable: true });
+            Object.defineProperty(window, 'innerHeight', { value: 600, configurable: true });
+
+            // when
+            (underTest as any).autoLoadIfNeeded();
+
+            // then
+            expect((underTest as any).triggerLoadMore).not.toHaveBeenCalled();
+        });
+    });
+
 } );

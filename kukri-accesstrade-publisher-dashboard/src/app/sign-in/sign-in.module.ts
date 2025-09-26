@@ -9,6 +9,7 @@ import { SignInComponent } from './sign-in.component';
 import {
     BaseModule,
     LanguageSwitchModule,
+    PopupModule,
     SingleSelectorModule
 } from '../shared/modules';
 
@@ -20,6 +21,7 @@ import {
         ResetPasswordModule,
         SuperSignInModule,
         LanguageSwitchModule,
+        PopupModule,
         SingleSelectorModule
     ],
     providers: [StringService, AuthService],

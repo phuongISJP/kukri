@@ -1091,5 +1091,10 @@
   "Send Link": "Gửi đường dẫn",
   "Your report will not be saved.": "Báo cáo của bạn sẽ không được lưu lại.",
   "This month": "Tháng này",
-  "Last month": "Tháng trước"
+  "Last month": "Tháng trước",
+
+  "__REGISTRATION_RESTRICTION__": "Hạn chế đăng ký cho MY/SG",
+  "Registration no longer available": "Đăng ký không còn khả dụng",
+  "Registration restriction message": "Chúng tôi không còn hỗ trợ đăng ký tài khoản publisher mới cho Malaysia và Singapore. Vui lòng đăng ký tài khoản Indonesia thay thế.",
+  "Register for Indonesia": "Đăng ký cho Indonesia"
 }

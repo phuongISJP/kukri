@@ -3,7 +3,7 @@ import { Item, ItemGroup } from '../models';
 /**
  *  Reward types
  */
-export module rewardType {
+export namespace rewardType {
     export const cpc: string = 'CPC';
     export const cpaFixed: string = 'CPA_FIXED';
     export const cpaSales: string = 'CPA_SALES';
@@ -21,21 +21,21 @@ export const campaignTypes: ItemGroup[] =[
 /**
  *  Affiliation statues
  */
-export module affiliationStatus {
+export namespace affiliationStatus {
     export const unaffiliated: string = 'NEW';
     export const approved: string = 'APPROVED';
     export const applying: string = 'APPLYING';
     export const rejected: string = 'REJECTED';
 };
 export const affiliationStatuses: string[] = [affiliationStatus.unaffiliated, affiliationStatus.approved, affiliationStatus.applying, affiliationStatus.rejected];
-export module affiliationStatusLocalization{
+export namespace affiliationStatusLocalization{
     export const NEW: string = 'Available';
     export const APPROVED: string = 'Affiliated';
     export const APPLYING: string = 'Applied';
     export const REJECTED: string = 'Rejected';
 }
 
-export module affiliationStatusIconClass {
+export namespace affiliationStatusIconClass {
     export const unaffiliated: string = 'btn-success ion ion-star';
     export const applying: string = 'btn-primary ion-ios-clock';
     export const approved: string = 'btn-info ion-checkmark';
@@ -45,7 +45,7 @@ export module affiliationStatusIconClass {
 /**
  *  Campaign tabs
  */
-export module campaignTab {
+export namespace campaignTab {
     export const details: string = 'details';
     export const banners: string = 'banners';
     export const textLinks: string = 'text-links';
@@ -67,7 +67,7 @@ export const campaignTabs: string[] = [
 /**
  *  Self conversion restrictions
  */
-export module selfConversionRestriction {
+export namespace selfConversionRestriction {
     export const allowed: string = 'ALLOWED';
     export const allowedOnce: string = 'ALLOWED_ONCE';
     export const notAllowed: string = 'NOT_ALLOWED';
@@ -76,7 +76,7 @@ export module selfConversionRestriction {
 /**
  *  Budget types
  */
-export module budgetType {
+export namespace budgetType {
     export const conversionCount: string = 'CONVERSION_COUNT';
     export const conversionTotalCommission: string = 'CONVERSION_TOTAL_COMMISSION';
     export const clickCount: string = 'CLICK_COUNT';
@@ -93,14 +93,14 @@ export const defaultAcceptedLandingUrlsPattern: string = ".*";
  */
 export const publisherRegistrationCampaign = "PUBLISHER_REGISTRATION";
 
-export module campaignStatus {
+export namespace campaignStatus {
     export const terminated: string = 'TERMINATED';
     export const running: string = 'RUNNING';
 };
 
 export const campaignPlaceHolder = "Campaigns";
 
-export module campaignTabName {
+export namespace campaignTabName {
     export const recommended: string = 'Recommended';
     export const available: string = 'Available';
     export const applied: string = 'Applied';
@@ -110,7 +110,7 @@ export module campaignTabName {
     export const terminated: string = 'Terminated';
 };
 
-export module campaignGroupName{
+export namespace campaignGroupName{
     export const featureCampaign: string = 'Featured Campaigns of the Week';
     export const fastestCampaign: string = 'Fastest Growing Campaigns';
     export const topCampaign: string = 'Top Campaigns';
@@ -118,7 +118,7 @@ export module campaignGroupName{
 
 export const campaignDateFormat: string = 'MMM DD';
 
-export module campaignTabDescription{
+export namespace campaignTabDescription{
     export const available: string = 'Select and apply the campaigns you are interested in'; 
     export const applied: string = 'The campaigns which are waiting for approval';
     export const affiliated: string = 'The campaigns which have been approved and ready for promotion now';
@@ -130,17 +130,17 @@ export module campaignTabDescription{
 /**
  *  Status typed
  */
-export module statusType {
+export namespace statusType {
     export const approved: string = 'APPROVED';
     export const rejected: string = 'REJECTED';
 };
 
-export module customCreativeTabName{
+export namespace customCreativeTabName{
     export const customCreative: string = 'Custom Creatives';
     export const editCreative: string = 'Edit Creatives';
 }
 
-export module creativeType {
+export namespace creativeType {
     export const image: number = 1;
     export const text: number = 2;
     export const quickLink: number = 11;
@@ -224,3 +224,21 @@ export enum TrafficRestrictionsTooltips {
 }
 
 export const campaignDetailsPath = '/dashboard/sites/campaigns/details/';
+
+export namespace campaignSelectorTypes {
+    export const unaffiliatedCampaigns: string = 'unaffiliatedCampaigns';
+    export const appliedCampaigns: string = 'appliedCampaigns';
+    export const affiliatedCampaigns: string = 'affiliatedCampaigns';
+    export const pausedCampaigns: string = 'pausedCampaigns';
+    export const rejectedCampaigns: string = 'rejectedCampaigns';
+    export const terminatedCampaigns: string = 'terminatedCampaigns';
+}
+
+export const campaignSelectorTypesList: string[] = [
+    campaignSelectorTypes.unaffiliatedCampaigns,
+    campaignSelectorTypes.appliedCampaigns,
+    campaignSelectorTypes.affiliatedCampaigns,
+    campaignSelectorTypes.pausedCampaigns,
+    campaignSelectorTypes.rejectedCampaigns,
+    campaignSelectorTypes.terminatedCampaigns
+];

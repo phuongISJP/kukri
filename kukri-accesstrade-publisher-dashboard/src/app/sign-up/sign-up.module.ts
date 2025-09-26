@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CustomFormsModule } from 'ng2-validation'
 
-import { BaseModule } from '../shared/modules';
+import { BaseModule, PopupModule } from '../shared/modules';
 import { SignUpComponent } from './sign-up.component';
 import { CountryService, CryptoService } from '../shared';
 import { LanguageSwitchModule } from "../shared/modules/";
@@ -12,7 +12,8 @@ import { LanguageSwitchModule } from "../shared/modules/";
         BaseModule,
         FormsModule,
         CustomFormsModule,
-        LanguageSwitchModule
+        LanguageSwitchModule,
+        PopupModule
     ],
     providers: [CountryService, CryptoService],
     declarations: [SignUpComponent],
