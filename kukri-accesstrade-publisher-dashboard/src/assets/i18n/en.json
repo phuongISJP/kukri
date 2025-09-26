@@ -1127,5 +1127,10 @@
   "Custom Period": "Custom Period",
   "Search campaign": "Search campaign",
   "Clear selection": "Clear selection",
-  "of": "of"
+  "of": "of",
+
+  "__REGISTRATION_RESTRICTION__": "Registration restriction for MY/SG",
+  "Registration no longer available": "Registration no longer available",
+  "Registration restriction message": "We no longer support registering new publisher accounts for Malaysia and Singapore. Please register for an Indonesia account instead.",
+  "Register for Indonesia": "Register for Indonesia"
 }

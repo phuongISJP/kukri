@@ -1103,5 +1103,10 @@
   "Custom Period": "自定義期間",
   "Search campaign": "搜索活動",
   "Clear selection": "清除選擇",
-  "of": "共"
+  "of": "共",
+
+  "__REGISTRATION_RESTRICTION__": "MY/SG登錄限制",
+  "Registration no longer available": "登錄不再可用",
+  "Registration restriction message": "我們不再支援馬來西亞和新加坡的新發佈者帳戶登錄。請改為登錄印尼帳戶。",
+  "Register for Indonesia": "登錄印尼帳戶"
 }

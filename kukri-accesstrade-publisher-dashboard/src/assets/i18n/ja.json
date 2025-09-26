@@ -1111,5 +1111,10 @@
   "Custom Period": "カスタム期間",
   "Search campaign": "キャンペーンを検索",
   "Clear selection": "選択をクリア",
-  "of": "の"
+  "of": "の",
+
+  "__REGISTRATION_RESTRICTION__": "MY/SGの登録制限",
+  "Registration no longer available": "登録は利用できません",
+  "Registration restriction message": "マレーシアとシンガポールでの新しいパブリッシャーアカウントの登録はサポートしておりません。代わりにインドネシアアカウントにご登録ください。",
+  "Register for Indonesia": "インドネシアに登録"
 }

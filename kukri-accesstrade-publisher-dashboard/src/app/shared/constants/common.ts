@@ -2,6 +2,7 @@ import {Item, ItemGroup} from "../models";
 
 export const termsOfServicePath: string = '/assets/tos/';
 export const facebookUrl: string = 'https://facebook.com/';
+export const indonesiaRegistrationUrl: string = 'https://accesstrade.co.id/publisher/register';
 export const datePipeMonthFormat: string = 'MMM y';
 export const datePipeDateFormat: string = 'MMM dd, y';
 export const yearMonthPipeFormat: string = 'MMM YYYY';
