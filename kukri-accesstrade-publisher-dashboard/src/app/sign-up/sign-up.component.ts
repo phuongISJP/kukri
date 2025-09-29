@@ -501,7 +501,7 @@ export class SignUpComponent {
     onSignUpPopupConfirmed(isConfirmed: boolean) {
         this.isSignUpPopupVisible = false;
         if (isConfirmed) {
-            window.open(indonesiaRegistrationUrl, '_blank');
+            window.location.href = indonesiaRegistrationUrl;
         } else {
             this.router.navigate(['/sign-in']);
         }
