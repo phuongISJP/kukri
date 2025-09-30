@@ -15,6 +15,7 @@ import {
     ConversionReportDetails,
     CountryService,
     exportFileLocalizationNames,
+    FileService,
     LocalizationService,
     localStorageName,
     periodExportLocalizationNames,
@@ -66,6 +67,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     private readonly dialog: MatDialog,
     private readonly publisherAccountService: PublisherAccountService,
     private readonly store: Store<AppState>,
+    private readonly fileService: FileService,
   ) {
     super();
     this.selectedPageSize = this.currentPageSize;
@@ -250,17 +252,44 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     }
   }
 
+  /**
+   * Generate a CSV file locally for a single campaign
+   * @param campaign The campaign to export
+   * @param event The click event
+   */
   downloadSingleCampaign(campaign: CampaignSummary, event: Event): void {
     event.stopPropagation();
-    const originalData = this.data;
-    const originalCompleted = campaign.completed;
+    this.exportSingleCampaignToCSV(campaign);
+  }
 
-    this.data = [campaign];
-    campaign.completed = true;
+  /**
+   * Export a single campaign to CSV locally without making an API call
+   * @param campaign The campaign data to export
+   */
+  exportSingleCampaignToCSV(campaign: CampaignSummary): void {
+    const headers = [
+      'Campaign ID',
+      'Campaign Name',
+      'Conversions',
+      'Reward'
+    ];
 
-    this.exportConversionReportDataToCSV();
+    const dataRow = [
+      campaign.campaignId?.toString() || '-',
+      campaign.campaignName || '-',
+      campaign.conversionCount?.toString() || '0',
+      campaign.totalReward?.toFixed(2) || '0.00'
+    ];
 
-    this.data = originalData;
-    campaign.completed = originalCompleted;
+    const csvData = [headers, dataRow];
+
+    const localizationParameters: { [key: string]: string } = {};
+    localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
+    localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+
+    const sanitizedCampaignName = (campaign.campaignName || '').replace(/[^a-zA-Z0-9]/g, '_');
+    const filename = `${sanitizedCampaignName}_report_${this.conditions.fromDate}_to_${this.conditions.toDate}`;
+
+    this.fileService.downloadCSVFile(csvData, filename);
   }
 }

@@ -77,7 +77,6 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
     border: 1px solid $border-color;
     border-bottom: none;
     border-radius: 10px 10px 0 0;
-    box-shadow: $shadow-sm;
 }
 
 .transaction-id-large {
@@ -110,53 +109,7 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
     }
 }
 
-.filter-controls {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
 
-.filter-count {
-    font-size: 14px;
-    color: $text-muted;
-    font-weight: 400;
-    border: 1px solid #FFB5224D;
-    background: #FFB5220D;
-    border-radius: 40px;
-    padding: 4px 12px;
-}
-
-.filter-btn {
-    padding: 8px 16px;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    min-height: 36px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-
-    &.clear-btn {
-        color: $primary-color;
-        background: transparent;
-        border-color: transparent;
-    }
-
-    &.save-btn {
-        color: $primary-color;
-        background-color: $background-light;
-    }
-
-    &:hover {
-        background-color: #fff7ed;
-        color: $primary-color;
-        border-radius: 40px;
-    }
-}
 
 .table-overflow-hidden-thumb {
     display: flex;
@@ -304,10 +257,6 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
                 min-width: 120px;
                 text-align: right;
             }
-
-            &.browser-column {
-                min-width: 100px;
-            }
         }
     }
 
@@ -394,11 +343,6 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
                 color: #059669;
                 font-weight: 600;
             }
-
-            &.browser-cell {
-                font-weight: 400;
-                color: $text-secondary;
-            }
         }
     }
 }
@@ -430,11 +374,6 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
         flex-direction: column;
         gap: 12px;
         align-items: stretch;
-    }
-
-    .filter-controls {
-        justify-content: space-between;
-        gap: 12px;
     }
 
     .dialog-title {
@@ -494,14 +433,20 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
                 min-width: 100px;
             }
 
-            &.browser-column {
-                min-width: 80px;
+            &.dynamic-column {
+                min-width: 120px;
             }
         }
 
         tbody .table-row td {
             padding: 12px;
             font-size: 13px;
+
+            &.dynamic-cell {
+                max-width: 120px;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
         }
     }
 }
@@ -540,20 +485,6 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             max-width: 100px;
             font-size: 13px;
         }
-    }
-
-    .filter-controls {
-        gap: 6px;
-    }
-
-    .filter-btn {
-        padding: 4px 8px;
-        font-size: 11px;
-        min-height: 28px;
-    }
-
-    .filter-count {
-        font-size: 12px;
     }
 
     .close-button {
@@ -600,11 +531,21 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             &.reward-column {
                 min-width: 70px;
             }
+
+            &.dynamic-column {
+                min-width: 90px;
+            }
         }
 
         tbody .table-row td {
             padding: 8px;
             font-size: 12px;
+
+            &.dynamic-cell {
+                max-width: 90px;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
         }
     }
 

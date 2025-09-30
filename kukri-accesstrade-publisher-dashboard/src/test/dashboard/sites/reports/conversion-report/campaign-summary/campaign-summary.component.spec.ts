@@ -8,6 +8,7 @@ import {
     ConversionReportConditions,
     ConversionReportDetails,
     CountryService,
+    FileService,
     LocalizationService,
     localStorageName,
     PublisherAccountService,
@@ -37,6 +38,9 @@ class MockReportService {
 
     exportConversionReportData() { }
 
+    setCampaignDetail(details: any) {
+    }
+
 }
 
 
@@ -50,6 +54,15 @@ class MockCountryService {
     isPendingFormerchantPayment() { }
     isMerchantPaymentApprovedEnable() { }
     loadZoneId() { }
+    getZoneId(): Observable<string> {
+        return of('test-zone-id');
+    }
+}
+
+class MockFileService {
+    downloadCSVFile(data: any, filename: string): void {
+        // Mock implementation for testing
+    }
 }
 
 class MockSiteService {
@@ -85,6 +98,7 @@ describe('Test CampaignSummaryComponent: ', () => {
     const mockDialog = new MockDialog();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockStore = new MockStore();
+    const mockFileService = new MockFileService();
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
@@ -95,11 +109,12 @@ describe('Test CampaignSummaryComponent: ', () => {
                 { provide: MatDialog, useValue: mockDialog },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: Store, useValue: mockStore },
+                { provide: FileService, useValue: mockFileService },
             ]
         });
     });
 
-    beforeEach(inject([SiteService, ReportService, LocalizationService, CountryService, MatDialog, PublisherAccountService, Store],
+    beforeEach(inject([SiteService, ReportService, LocalizationService, CountryService, MatDialog, PublisherAccountService, Store, FileService],
         (
             siteService: SiteService,
             reportService: ReportService,
@@ -108,6 +123,7 @@ describe('Test CampaignSummaryComponent: ', () => {
             dialog: MatDialog,
             publisherAccountService: PublisherAccountService,
             store: Store<AppState>,
+            fileService: FileService,
         ) => {
             underTest = new CampaignSummaryComponent(
                 reportService,
@@ -117,6 +133,7 @@ describe('Test CampaignSummaryComponent: ', () => {
                 dialog,
                 publisherAccountService,
                 store,
+                fileService,
             );
         }));
 
@@ -368,13 +385,11 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.updateAllComplete).toHaveBeenCalled();
     });
 
-    it('Method downloadSingleCampaign SHOULD export single campaign and restore original state WHEN called', () => {
+    it('Method downloadSingleCampaign SHOULD call exportLocalCampaignToCSV and stop event propagation WHEN called', () => {
         // given
         const campaign = createConversionCampaignSummary(100);
         campaign.completed = false;
-        const originalData = [campaign, createConversionCampaignSummary(200)];
-        underTest.data = originalData;
-        spyOn(underTest, 'exportConversionReportDataToCSV').and.stub();
+        spyOn(underTest, 'exportSingleCampaignToCSV').and.stub();
         const mockEvent = { stopPropagation: jasmine.createSpy('stopPropagation') } as any;
 
         // when
@@ -382,7 +397,426 @@ describe('Test CampaignSummaryComponent: ', () => {
 
         // then
         expect(mockEvent.stopPropagation).toHaveBeenCalled();
-        expect(underTest.exportConversionReportDataToCSV).toHaveBeenCalled();
+        expect(underTest.exportSingleCampaignToCSV).toHaveBeenCalledWith(campaign);
+    });
+
+    it('Method trackByCampaignId SHOULD return campaign ID WHEN called', () => {
+        // given
+        const campaign = createConversionCampaignSummary(100);
+        campaign.campaignId = 123;
+
+        // when
+        const result = underTest.trackByCampaignId(0, campaign);
+
+        // then
+        expect(result).toBe(123);
+    });
+
+    it('Method exportSingleCampaignToCSV SHOULD call fileService downloadCSVFile with correct data WHEN called', () => {
+        // given
+        const campaign = createConversionCampaignSummary(100);
+        campaign.campaignId = 123;
+        campaign.campaignName = 'Test Campaign';
+        campaign.conversionCount = 50;
+        campaign.totalReward = 250.75;
+        underTest.conditions = new ConversionReportConditions();
+        underTest.conditions.fromDate = '2023-01-01';
+        underTest.conditions.toDate = '2023-01-31';
+        spyOn(mockFileService, 'downloadCSVFile').and.stub();
+
+        const expectedHeaders = ['Campaign ID', 'Campaign Name', 'Conversions', 'Reward'];
+        const expectedDataRow = ['123', 'Test Campaign', '50', '250.75'];
+        const expectedCsvData = [expectedHeaders, expectedDataRow];
+        const expectedFilename = 'Test_Campaign_report_2023-01-01_to_2023-01-31';
+
+        // when
+        underTest.exportSingleCampaignToCSV(campaign);
+
+        // then
+        expect(mockFileService.downloadCSVFile).toHaveBeenCalledWith(expectedCsvData, expectedFilename);
+    });
+
+    it('Method exportSingleCampaignToCSV SHOULD handle null values correctly WHEN campaign has null data', () => {
+        // given
+        const campaign = new CampaignSummary();
+        campaign.campaignId = null;
+        campaign.campaignName = null;
+        campaign.conversionCount = null;
+        campaign.totalReward = null;
+        underTest.conditions = new ConversionReportConditions();
+        underTest.conditions.fromDate = '2023-01-01';
+        underTest.conditions.toDate = '2023-01-31';
+        spyOn(mockFileService, 'downloadCSVFile').and.stub();
+
+        const expectedHeaders = ['Campaign ID', 'Campaign Name', 'Conversions', 'Reward'];
+        const expectedDataRow = ['-', '-', '0', '0.00'];
+        const expectedCsvData = [expectedHeaders, expectedDataRow];
+        const expectedFilename = '_report_2023-01-01_to_2023-01-31';
+
+        // when
+        underTest.exportSingleCampaignToCSV(campaign);
+
+        // then
+        expect(mockFileService.downloadCSVFile).toHaveBeenCalledWith(expectedCsvData, expectedFilename);
+    });
+
+    it('Method pageChanged SHOULD update conditions page and call setPage WHEN called', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions();
+        spyOn(underTest, 'setPage').and.stub();
+        const newPage = 3;
+
+        // when
+        underTest.pageChanged(newPage);
+
+        // then
+        expect(underTest.conditions.page).toBe(newPage);
+        expect(underTest.setPage).toHaveBeenCalledWith(newPage);
+    });
+
+    it('Method onPageSizeChanged SHOULD update page size and reset to page 1 WHEN called', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions();
+        underTest.conditions.page = 5;
+        spyOn(underTest, 'setPage').and.stub();
+        const newPageSize = 50;
+
+        // when
+        underTest.onPageSizeChanged(newPageSize);
+
+        // then
+        expect(underTest.currentPageSize).toBe(newPageSize);
+        expect(underTest.selectedPageSize).toBe(newPageSize);
+        expect(underTest.currentPage).toBe(1);
+        expect(underTest.conditions.page).toBe(1);
+        expect(underTest.setPage).toHaveBeenCalledWith(1);
+    });
+
+    it('Method ngOnDestroy SHOULD complete the component destruction WHEN called', () => {
+        // given
+        // ngOnDestroy is currently empty but should be tested for future cleanup
+
+        // when
+        underTest.ngOnDestroy();
+
+        // then
+        // No specific expectations as the method is currently empty
+        // This test ensures the method exists and can be called without errors
+        expect(true).toBe(true);
+    });
+
+    it('Method redirectTo SHOULD set campaign details and emit onDetails event WHEN called', () => {
+        // given
+        const campaignId = 123;
+        const customerType = 'INDIVIDUAL';
+        const campaignName = 'Test Campaign';
+        spyOn(mockReportService, 'setCampaignDetail').and.stub();
+        spyOn(underTest.onDetails, 'emit').and.stub();
+
+        // when
+        underTest.redirectTo(campaignId, customerType, campaignName);
+
+        // then
+        expect(mockReportService.setCampaignDetail).toHaveBeenCalledWith({
+            campaignId,
+            customerType,
+            campaignName
+        });
+        expect(underTest.onDetails.emit).toHaveBeenCalledWith({ campaignId, customerType });
+    });
+
+    it('Method loadZoneId SHOULD set zoneId WHEN getZoneId is successful', () => {
+        // given
+        const expectedZoneId = 'test-zone-123';
+        spyOn(mockCountryService, 'getZoneId').and.returnValue(of(expectedZoneId));
+
+        // when
+        underTest.loadZoneId();
+
+        // then
+        expect(mockCountryService.getZoneId).toHaveBeenCalled();
+        expect(underTest.zoneId).toBe(expectedZoneId);
+        expect(underTest.isFailed).toBeFalsy();
+    });
+
+    it('Method loadZoneId SHOULD set isFailed to true WHEN getZoneId fails', () => {
+        // given
+        spyOn(mockCountryService, 'getZoneId').and.returnValue(throwError(() => new Error('Zone ID error')));
+        underTest.isFailed = false;
+
+        // when
+        underTest.loadZoneId();
+
+        // then
+        expect(mockCountryService.getZoneId).toHaveBeenCalled();
+        expect(underTest.isFailed).toBe(true);
+    });
+
+    it('Method setCurrentPageData SHOULD set isFailed to true and isLoading to false WHEN API call fails', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions();
+        underTest.conditions.page = 1;
+        underTest.conditions.limit = 10;
+        spyOn(mockReportService, 'getConversionCampaignSummaryReport').and.returnValue(throwError(() => new Error('API Error')));
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(123);
+        underTest.isLoading = true;
+        underTest.isFailed = false;
+
+        // when
+        underTest.setCurrentPageData();
+
+        // then
+        expect(mockReportService.getConversionCampaignSummaryReport).toHaveBeenCalled();
+        expect(underTest.isFailed).toBe(true);
+        expect(underTest.isLoading).toBe(false);
+    });
+
+    it('Method setCurrentPageData SHOULD emit isEmptyData with true WHEN data is empty', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions();
+        const expectedReportDetails = new ConversionReportDetails([], 0, 0, false, 0, 'USD');
+        spyOn(mockReportService, 'getConversionCampaignSummaryReport').and.returnValue(of(expectedReportDetails));
+        spyOn(underTest.isEmptyData, 'emit').and.stub();
+        spyOn(underTest.onChangeSummaryCount, 'emit').and.stub();
+
+        // when
+        underTest.setCurrentPageData();
+
+        // then
+        expect(underTest.isEmptyData.emit).toHaveBeenCalledWith(true);
+        expect(underTest.data).toEqual([]);
+        expect(underTest.currentPageData).toEqual([]);
+    });
+
+    it('Method ngOnInit SHOULD subscribe to store selectors and publisher email WHEN called', () => {
+        // given
+        const testEmail = 'test@example.com';
+        spyOn(mockReportService, 'onTriggerCampaignSummary').and.returnValue(of(false));
+        spyOn(mockPublisherAccountService, 'getEmail').and.returnValue(of(testEmail));
+        spyOn(mockStore, 'select').and.returnValue(of(false));
+        spyOn(underTest, 'setPage').and.stub();
+        spyOn(underTest, 'loadZoneId').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(mockPublisherAccountService.getEmail).toHaveBeenCalled();
+        expect(mockStore.select).toHaveBeenCalled();
+        expect(underTest.email).toBe(testEmail);
+    });
+
+    it('Method setCurrentPageData SHOULD dispatch store actions WHEN successful', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions();
+        const expectedReportDetails = new ConversionReportDetails([], 0, 0, false, 0, 'USD');
+        spyOn(mockReportService, 'getConversionCampaignSummaryReport').and.returnValue(of(expectedReportDetails));
+        spyOn(mockStore, 'dispatch').and.stub();
+
+        // when
+        underTest.setCurrentPageData();
+
+        // then
+        expect(mockStore.dispatch).toHaveBeenCalledTimes(2); // updateIsLoadedReport and updateIsLoadingLargeReport
+    });
+
+    it('Method getTotalConversions SHOULD return 0 WHEN currentPageData is null or undefined', () => {
+        // given
+        underTest.currentPageData = null;
+
+        // when
+        const resultWithNull = underTest.getTotalConversions();
+        underTest.currentPageData = undefined;
+        const resultWithUndefined = underTest.getTotalConversions();
+
+        // then
+        expect(resultWithNull).toBe(0);
+        expect(resultWithUndefined).toBe(0);
+    });
+
+    it('Method getTotalReward SHOULD return 0 WHEN currentPageData is null or undefined', () => {
+        // given
+        underTest.currentPageData = null;
+
+        // when
+        const resultWithNull = underTest.getTotalReward();
+        underTest.currentPageData = undefined;
+        const resultWithUndefined = underTest.getTotalReward();
+
+        // then
+        expect(resultWithNull).toBe(0);
+        expect(resultWithUndefined).toBe(0);
+    });
+
+    it('Method getTotalConversions SHOULD handle null conversionCount values WHEN campaigns have null counts', () => {
+        // given
+        const campaign1 = createConversionCampaignSummary(100);
+        campaign1.completed = true;
+        campaign1.conversionCount = null;
+        const campaign2 = createConversionCampaignSummary(200);
+        campaign2.completed = true;
+        campaign2.conversionCount = undefined;
+        const campaign3 = createConversionCampaignSummary(300);
+        campaign3.completed = true;
+        campaign3.conversionCount = 15;
+        underTest.currentPageData = [campaign1, campaign2, campaign3];
+
+        // when
+        const result = underTest.getTotalConversions();
+
+        // then
+        expect(result).toBe(15); // Only campaign3's count should be included
+    });
+
+    it('Method getTotalReward SHOULD handle null totalReward values WHEN campaigns have null rewards', () => {
+        // given
+        const campaign1 = createConversionCampaignSummary(100);
+        campaign1.completed = true;
+        campaign1.totalReward = null;
+        const campaign2 = createConversionCampaignSummary(200);
+        campaign2.completed = true;
+        campaign2.totalReward = undefined;
+        const campaign3 = createConversionCampaignSummary(300);
+        campaign3.completed = true;
+        campaign3.totalReward = 250;
+        underTest.currentPageData = [campaign1, campaign2, campaign3];
+
+        // when
+        const result = underTest.getTotalReward();
+
+        // then
+        expect(result).toBe(250); // Only campaign3's reward should be included
+    });
+
+    it('Method clearAllSelections SHOULD handle null currentPageData gracefully WHEN currentPageData is null', () => {
+        // given
+        underTest.currentPageData = null;
+        spyOn(underTest, 'updateAllComplete').and.stub();
+
+        // when
+        underTest.clearAllSelections();
+
+        // then
+        expect(underTest.updateAllComplete).not.toHaveBeenCalled();
+        // Should not throw an error
+        expect(true).toBe(true);
+    });
+
+    it('Method exportConversionReportDataToCSV SHOULD return early and set showLoadingBtn to false WHEN data is null', () => {
+        // given
+        underTest.data = null;
+        underTest.showLoadingBtn = true;
+        spyOn(mockReportService, 'exportConversionReportData').and.stub();
+
+        // when
+        underTest.exportConversionReportDataToCSV();
+
+        // then
+        expect(underTest.showLoadingBtn).toBe(false);
+        expect(mockReportService.exportConversionReportData).not.toHaveBeenCalled();
+    });
+
+    it('Method getSelectedCount SHOULD return correct count of completed campaigns WHEN called', () => {
+        // given
+        const campaign1 = createConversionCampaignSummary(100);
+        campaign1.completed = true;
+        const campaign2 = createConversionCampaignSummary(200);
+        campaign2.completed = false;
+        const campaign3 = createConversionCampaignSummary(300);
+        campaign3.completed = true;
+        underTest.currentPageData = [campaign1, campaign2, campaign3];
+
+        // when
+        const result = underTest.getSelectedCount();
+
+        // then
+        expect(result).toBe(2);
+    });
+
+    it('Method getSelectedCount SHOULD return 0 WHEN currentPageData is null', () => {
+        // given
+        underTest.currentPageData = null;
+
+        // when
+        const result = underTest.getSelectedCount();
+
+        // then
+        expect(result).toBe(0);
+    });
+
+    it('Method getTotalConversions SHOULD return sum of conversion counts for completed campaigns WHEN called', () => {
+        // given
+        const campaign1 = createConversionCampaignSummary(100);
+        campaign1.completed = true;
+        campaign1.conversionCount = 10;
+        const campaign2 = createConversionCampaignSummary(200);
+        campaign2.completed = false;
+        campaign2.conversionCount = 5;
+        const campaign3 = createConversionCampaignSummary(300);
+        campaign3.completed = true;
+        campaign3.conversionCount = 15;
+        underTest.currentPageData = [campaign1, campaign2, campaign3];
+
+        // when
+        const result = underTest.getTotalConversions();
+
+        // then
+        expect(result).toBe(25);
+    });
+
+    it('Method getTotalReward SHOULD return sum of total rewards for completed campaigns WHEN called', () => {
+        // given
+        const campaign1 = createConversionCampaignSummary(100);
+        campaign1.completed = true;
+        const campaign2 = createConversionCampaignSummary(200);
+        campaign2.completed = false;
+        const campaign3 = createConversionCampaignSummary(300);
+        campaign3.completed = true;
+        underTest.currentPageData = [campaign1, campaign2, campaign3];
+
+        // when
+        const result = underTest.getTotalReward();
+
+        // then
+        expect(result).toBe(400);
+    });
+
+    it('Method clearAllSelections SHOULD set all campaigns completed to false WHEN called', () => {
+        // given
+        const campaign1 = createConversionCampaignSummary(100);
+        campaign1.completed = true;
+        const campaign2 = createConversionCampaignSummary(200);
+        campaign2.completed = true;
+        underTest.currentPageData = [campaign1, campaign2];
+        spyOn(underTest, 'updateAllComplete').and.stub();
+
+        // when
+        underTest.clearAllSelections();
+
+        // then
+        expect(campaign1.completed).toBe(false);
+        expect(campaign2.completed).toBe(false);
+        expect(underTest.updateAllComplete).toHaveBeenCalled();
+    });
+
+    it('Method downloadSingleCampaign SHOULD export single campaign and restore original state WHEN called', () => {
+        // given
+        const campaign = createConversionCampaignSummary(100);
+        campaign.completed = false;
+        const originalData = [campaign, createConversionCampaignSummary(200)];
+        underTest.data = originalData;
+        underTest.conditions = new ConversionReportConditions();
+        underTest.conditions.fromDate = '2023-01-01';
+        underTest.conditions.toDate = '2023-01-31';
+        spyOn(underTest, 'exportSingleCampaignToCSV').and.stub();
+        const mockEvent = { stopPropagation: jasmine.createSpy('stopPropagation') } as any;
+
+        // when
+        underTest.downloadSingleCampaign(campaign, mockEvent);
+
+        // then
+        expect(mockEvent.stopPropagation).toHaveBeenCalled();
+        expect(underTest.exportSingleCampaignToCSV).toHaveBeenCalledWith(campaign);
         expect(underTest.data).toEqual(originalData);
         expect(campaign.completed).toBe(false);
     });

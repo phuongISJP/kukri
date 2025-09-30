@@ -205,14 +205,13 @@ export class ReportService {
             `page=${conditions.page || 1}`,
             `limit=${conditions.limit || 10}`,
         ];
-        if (conditions.selectedConversionStatus != conversionStatus.all) {
-            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
-                parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
-                parameters.push(`isMerchantPaymentApproved=true`);
-            } else {
-                parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
-            }
+
+        if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+            parameters.push(`isPendingForMerchantPayment=true`);
+        } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+            parameters.push(`isMerchantPaymentApproved=true`);
+        } else if (conditions.selectedConversionStatus != conversionStatus.all) {
+            parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
         }
 
         if (conditions.invoiceNumber) {

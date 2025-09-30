@@ -1,4 +1,5 @@
 import { ItemGroup } from "../../models/common/item-group.model";
+import { FilterTab } from "../../components/filter-tabs/filter-tabs.component";
 
 
 export module conversionStatusIconClass {
@@ -204,4 +205,24 @@ export const pageSizes: ItemGroup[] = [
     new ItemGroup('30', 30),
     new ItemGroup('50', 50),
     new ItemGroup('100', 100)
+];
+
+// Filter Tab Constants
+export const CAMPAIGN_CONVERSION_FILTER_TABS: FilterTab[] = [
+  { name: 'Browser', key: 'browser', selected: false },
+  { name: 'City', key: 'city', selected: false },
+  { name: 'Click User Agent', key: 'clickUserAgent', selected: false },
+  { name: 'Clicked Affiliation Link', key: 'clickedAffiliationLink', selected: false },
+  { name: 'Confirmation Time', key: 'confirmationTime', selected: false },
+  { name: 'Country', key: 'country', selected: false },
+  { name: 'Custom Sub ID', key: 'customSubId', selected: false },
+  { name: 'Device Brand', key: 'deviceBrand', selected: false },
+  { name: 'Device Type', key: 'deviceType', selected: false },
+  { name: 'IP Address', key: 'ipAddress', selected: false },
+  { name: 'OTP Sub ID', key: 'otpSubId', selected: false },
+  { name: 'Referral Domain', key: 'referralDomain', selected: false },
+  { name: 'Referral URL', key: 'referralUrl', selected: false },
+  { name: 'Target Sub ID', key: 'targetSubId', selected: false },
+  { name: 'User Agent', key: 'userAgent', selected: false },
+  { name: 'UTM Sub ID', key: 'utmSubId', selected: false }
 ];

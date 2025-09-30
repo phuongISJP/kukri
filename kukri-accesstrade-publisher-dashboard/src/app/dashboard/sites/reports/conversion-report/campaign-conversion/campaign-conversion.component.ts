@@ -1,11 +1,13 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {
-    CampaignDetails,
-    ConversionProduct,
-    ConversionReport,
-    ConversionReportConditions,
-    CountryService,
-    ReportService,
+    CAMPAIGN_CONVERSION_FILTER_TABS,
+  CampaignDetails,
+  ConversionProduct,
+  ConversionReport,
+  ConversionReportConditions,
+  CountryService,
+  ReportService,
+  sessionStorageName,
     SiteService
 } from 'src/app/shared';
 import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
@@ -35,24 +37,8 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   campaignName: string;
   dropdownPosition: DropdownPosition = 'top';
 
-  filterTabs: FilterTab[] = [
-    { name: 'Browser', key: 'browser', selected: false },
-    { name: 'City', key: 'city', selected: false },
-    { name: 'Click User Agent', key: 'clickUserAgent', selected: false },
-    { name: 'Clicked Affiliation Link', key: 'clickedAffiliationLink', selected: false },
-    { name: 'Confirmation Time', key: 'confirmationTime', selected: false },
-    { name: 'Country', key: 'country', selected: false },
-    { name: 'Custom Sub ID', key: 'customSubId', selected: false },
-    { name: 'Device Brand', key: 'deviceBrand', selected: false },
-    { name: 'Device Type', key: 'deviceType', selected: false },
-    { name: 'IP Address', key: 'ipAddress', selected: false },
-    { name: 'OTP Sub ID', key: 'otpSubId', selected: false },
-    { name: 'Referral Domain', key: 'referralDomain', selected: false },
-    { name: 'Referral URL', key: 'referralUrl', selected: false },
-    { name: 'Target Sub ID', key: 'targetSubId', selected: false },
-    { name: 'User Agent', key: 'userAgent', selected: false },
-    { name: 'UTM Sub ID', key: 'utmSubId', selected: false }
-  ];
+  filterTabs: FilterTab[] = CAMPAIGN_CONVERSION_FILTER_TABS
+  sessionStorageName = sessionStorageName;
 
   constructor(
     private countryService: CountryService,
@@ -64,6 +50,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   }
 
   ngOnInit() {
+    this.loadSelectedTabsFromSessionStorage();
     this.loadZoneId();
     this.setPage(1);
     this.reportService.campaignDetail$.pipe(first()).subscribe((campaignDetails: CampaignDetails) => {
@@ -173,10 +160,12 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     this.filterTabs.forEach(tab => {
       tab.selected = false;
     });
+    sessionStorage.removeItem(sessionStorageName.campaignConversionFilterTabsKey);
   }
 
   onSaveFilters(selectedFilters: FilterTab[]): void {
     const selected = this.filterTabs.filter(tab => tab.selected);
+    this.saveSelectedTabsToSessionStorage();
   }
 
   getColumnValue(report: ConversionReport, key: string): string | number {
@@ -185,7 +174,6 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     const aliasMap: { [k: string]: keyof ConversionReport } = {
       browser: 'browser',
       city: 'city',
-      // Both 'clickUserAgent' and 'userAgent' map to the same property for compatibility with different naming conventions.
       clickUserAgent: 'userAgent',
       confirmationTime: 'confirmationTime',
       country: 'country',
@@ -214,5 +202,51 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
       }
     }
     return '';
+  }
+
+  /**
+   * Save selected filter tabs to sessionStorage
+   */
+  private saveSelectedTabsToSessionStorage(): void {
+    try {
+      const selectedTabs = this.filterTabs
+        .filter(tab => tab.selected)
+        .map(tab => ({ name: tab.name, key: tab.key, selected: tab.selected }));
+
+      sessionStorage.setItem(sessionStorageName.campaignConversionFilterTabsKey, JSON.stringify(selectedTabs));
+    } catch (error) {
+      console.warn('Failed to save filter tabs to sessionStorage:', error);
+    }
+  }
+
+  /**
+   * Load selected filter tabs from sessionStorage and restore selection state
+   */
+  private loadSelectedTabsFromSessionStorage(): void {
+    try {
+      const savedTabs = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
+      if (savedTabs && savedTabs.trim() !== '') {
+        const selectedTabs: FilterTab[] = JSON.parse(savedTabs);
+
+        // Validate that selectedTabs is an array
+        if (Array.isArray(selectedTabs)) {
+          // Restore selection state for matching tabs
+          this.filterTabs.forEach(tab => {
+            const savedTab = selectedTabs.find(saved =>
+              saved &&
+              typeof saved === 'object' &&
+              saved.key === tab.key &&
+              typeof saved.selected === 'boolean'
+            );
+            if (savedTab) {
+              tab.selected = savedTab.selected;
+            }
+          });
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to load filter tabs from sessionStorage:', error);
+      sessionStorage.removeItem(sessionStorageName.campaignConversionFilterTabsKey);
+    }
   }
 }

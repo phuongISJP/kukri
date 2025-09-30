@@ -42,13 +42,13 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        border-radius: 40px !important;
         min-width: 50px;
         padding: 6px 10px;
         font-size: 14px;
         color: #111827;
         background: #fff;
         border: 1px solid #d1d5db;
+        border-radius: 40px;
         cursor: pointer;
         transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
       }

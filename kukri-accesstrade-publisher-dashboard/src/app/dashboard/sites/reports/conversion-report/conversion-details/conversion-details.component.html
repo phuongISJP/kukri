@@ -64,6 +64,9 @@
                                 <th class="reward-column">
                                     {{"Reward" | translate}}
                                 </th>
+                                <th *ngFor="let filterTab of selectedFilterTabs" class="dynamic-column">
+                                    {{filterTab.name | translate}}
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -141,6 +144,13 @@
                                 </td>
                                 <td class="reward-cell">
                                     {{conversionProduct.reward | thousandsSeparator}}
+                                </td>
+                                <!-- Dynamic cells based on selected filter tabs -->
+                                <td *ngFor="let filterTab of selectedFilterTabs" class="dynamic-cell">
+                                    <ng-container *ngIf="getColumnValue(filterTab.key)">
+                                        {{getColumnValue(filterTab.key)}}
+                                    </ng-container>
+                                    <ng-container *ngIf="!getColumnValue(filterTab.key) || getColumnValue(filterTab.key) === ''">-</ng-container>
                                 </td>
                             </tr>
                         </tbody>

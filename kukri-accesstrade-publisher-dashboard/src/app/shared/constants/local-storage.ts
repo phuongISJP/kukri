@@ -1,4 +1,4 @@
-export module localStorageName {
+export namespace localStorageName {
     export const accountId: string = 'accountId';
     export const accountName: string = 'accountName';
     export const userUid: string = 'userUid';
@@ -13,9 +13,9 @@ export module localStorageName {
     export const conversionReport: string = 'conversionReport';
     export const campaignReport: string = 'campaignReport';
     export const creativeReport: string = 'creativeReport';
-    export const dailyCreativeReport: string ='dailyCreativeReport';
+    export const dailyCreativeReport: string = 'dailyCreativeReport';
     export const monthlyDeviceReport: string = 'monthlyDeviceReport';
-    export const dailyDeviceReport: string ='dailyDeviceReport';
+    export const dailyDeviceReport: string = 'dailyDeviceReport';
     export const summaryReport: string = 'summaryReport';
     export const paymentReport: string = 'paymentReport';
     export const refereeReport: string = 'refereeReport';
@@ -37,4 +37,10 @@ export module localStorageName {
     export const selectedCountry: string = 'selectedCountry';
 
     export const otpToken: string = 'otpToken';
+
 };
+
+export namespace sessionStorageName {
+    export const campaignConversionFilterTabsKey = 'campaignConversionFilterTabs';
+    export const filterTabsState: string = 'filter-tabs-state';
+}

@@ -36,6 +36,7 @@
       <div class="unified-content-container">
         <app-filter-tabs
           [filterTabs]="filterTabs"
+          [sessionStorageKey]="sessionStorageName.campaignConversionFilterTabsKey"
           (filterTabClick)="onFilterTabClick($event)">
         </app-filter-tabs>
         <div *ngIf="!isLoading && data && data.length > 0">

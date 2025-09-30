@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, AfterViewInit, ElementRef, ViewChild, OnDestroy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, AfterViewInit, ElementRef, ViewChild, OnDestroy, OnInit } from '@angular/core';
 
 export interface FilterTab {
   name: string;
@@ -11,7 +11,7 @@ export interface FilterTab {
   templateUrl: './filter-tabs.component.html',
   styleUrls: ['./filter-tabs.component.scss']
 })
-export class FilterTabsComponent implements AfterViewInit, OnDestroy {
+export class FilterTabsComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('filterTabsSection', { static: false }) filterTabsSection!: ElementRef;
   
   @Input() filterTabs: FilterTab[] = [];
@@ -21,7 +21,7 @@ export class FilterTabsComponent implements AfterViewInit, OnDestroy {
   @Input() showSaveButton: boolean = true;
   @Input() clearButtonText: string = 'Clear';
   @Input() saveButtonText: string = 'Save Filters';
-  
+  @Input() sessionStorageKey: string = 'selectedFilterTabs';
   @Output() filterTabClick = new EventEmitter<FilterTab>();
   @Output() clearFilters = new EventEmitter<void>();
   @Output() saveFilters = new EventEmitter<FilterTab[]>();
@@ -29,6 +29,10 @@ export class FilterTabsComponent implements AfterViewInit, OnDestroy {
   private isDragging = false;
   private startX = 0;
   private scrollLeft = 0;
+
+  ngOnInit() {
+    this.loadSelectedTabsFromSessionStorage();
+  }
 
   ngAfterViewInit() {
     if (this.enableDragScroll) {
@@ -55,6 +59,7 @@ export class FilterTabsComponent implements AfterViewInit, OnDestroy {
 
   onFilterTabClick(filterTab: FilterTab): void {
     filterTab.selected = !filterTab.selected;
+    this.saveSelectedTabsToSessionStorage();
     this.filterTabClick.emit(filterTab);
   }
 
@@ -62,6 +67,7 @@ export class FilterTabsComponent implements AfterViewInit, OnDestroy {
     this.filterTabs.forEach(tab => {
       tab.selected = false;
     });
+    this.saveSelectedTabsToSessionStorage();
     this.clearFilters.emit();
   }
 
@@ -126,5 +132,52 @@ export class FilterTabsComponent implements AfterViewInit, OnDestroy {
     const x = e.touches[0].pageX - this.filterTabsSection.nativeElement.offsetLeft;
     const walk = (x - this.startX) * 2;
     this.filterTabsSection.nativeElement.scrollLeft = this.scrollLeft - walk;
+  }
+
+  /**
+   * Save selected filter tabs to sessionStorage
+   */
+  private saveSelectedTabsToSessionStorage(): void {
+    try {
+      const selectedTabs = this.filterTabs
+        .filter(tab => tab.selected)
+        .map(tab => ({ name: tab.name, key: tab.key, selected: tab.selected }));
+
+      sessionStorage.setItem(this.sessionStorageKey, JSON.stringify(selectedTabs));
+    } catch (error) {
+      console.warn('Failed to save filter tabs to sessionStorage:', error);
+    }
+  }
+
+  /**
+   * Load selected filter tabs from sessionStorage and restore selection state
+   */
+  private loadSelectedTabsFromSessionStorage(): void {
+    try {
+      const savedTabs = sessionStorage.getItem(this.sessionStorageKey);
+      if (savedTabs && savedTabs.trim() !== '') {
+        const selectedTabs: FilterTab[] = JSON.parse(savedTabs);
+
+        // Validate that selectedTabs is an array
+        if (Array.isArray(selectedTabs)) {
+          // Restore selection state for matching tabs
+          this.filterTabs.forEach(tab => {
+            const savedTab = selectedTabs.find(saved =>
+              saved &&
+              typeof saved === 'object' &&
+              saved.key === tab.key &&
+              typeof saved.selected === 'boolean'
+            );
+            if (savedTab) {
+              tab.selected = savedTab.selected;
+            }
+          });
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to load filter tabs from sessionStorage:', error);
+      // Clear corrupted data
+      sessionStorage.removeItem(this.sessionStorageKey);
+    }
   }
 }

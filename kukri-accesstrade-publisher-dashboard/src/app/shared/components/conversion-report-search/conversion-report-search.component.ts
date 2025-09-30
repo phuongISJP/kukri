@@ -153,8 +153,8 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
 
       if (this.conversionStatuses && this.conversionStatuses.length > 0) {
         if (!this.conditions.selectedConversionStatus) {
-          this.selectedConversionStatusValue = 'APPROVED';
-          this.conditions.selectedConversionStatus = 'APPROVED';
+          this.selectedConversionStatusValue = conversionStatus.all;
+          this.conditions.selectedConversionStatus = conversionStatus.all;
         } else {
           this.selectedConversionStatusValue = this.conditions.selectedConversionStatus;
         }
@@ -188,6 +188,11 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
   ngOnDestroy() {
     if (this.isMobileSubscription) {
       this.isMobileSubscription.unsubscribe();
+    }
+
+    if (this.pendingOpenTimeout) {
+      clearTimeout(this.pendingOpenTimeout);
+      this.pendingOpenTimeout = null;
     }
   }
 
@@ -479,10 +484,10 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
     if (!this.conditions.fromDate || !this.conditions.toDate) {
       return false;
     }
-    
+
     const defaultFromDate = this.momentService.getDateDaysBefore(defaultPeriodForDailyReport);
     const defaultToDate = this.momentService.getDateToday();
-    
+
     return !(this.conditions.fromDate === defaultFromDate && this.conditions.toDate === defaultToDate);
   }
 
@@ -619,7 +624,7 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
 
   isSelectedQuickPeriod(period: any): boolean {
     if (!this.conditions.fromDate || !this.conditions.toDate) {
-      return period.days === 7; 
+      return period.days === 7;
     }
 
     const now = new Date();
@@ -672,7 +677,7 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
       ...dateRangePickerData.options,
       linkedCalendars: true,
       showCustomRangeLabel: true,
-      alwaysShowCalendars: true,  
+      alwaysShowCalendars: true,
       opens: 'left',
       drops: 'down',
       autoApply: true,
@@ -691,14 +696,23 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
     this.isAdvancedFormChanged = true;
   }
 
+  private pendingOpenTimeout: any = null;
+
   onPeriodDropdownToggle(): void {
+    if (this.pendingOpenTimeout) {
+      clearTimeout(this.pendingOpenTimeout);
+      this.pendingOpenTimeout = null;
+    }
+
     if (this.isDateRangePickerOpen) {
       this.closeDateRangePicker();
+      return;
     } else {
-      setTimeout(() => {
-        if (this.dateRangeInput && this.dateRangeInput.nativeElement) {
+      this.pendingOpenTimeout = setTimeout(() => {
+        if (this.dateRangeInput && this.dateRangeInput.nativeElement && !this.isDateRangePickerOpen) {
           this.dateRangeInput.nativeElement.click();
         }
+        this.pendingOpenTimeout = null;
       }, 100);
     }
   }
@@ -710,9 +724,14 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
   }
 
   onDateRangePickerClosed(): void {
-    setTimeout(() => {
-      this.isDateRangePickerOpen = false;
-    }, 50);
+    // Update flag immediately to prevent race conditions
+    this.isDateRangePickerOpen = false;
+
+    // Clear any pending open timeout when picker is closed
+    if (this.pendingOpenTimeout) {
+      clearTimeout(this.pendingOpenTimeout);
+      this.pendingOpenTimeout = null;
+    }
   }
 
   private closeDateRangePicker(): void {
@@ -803,8 +822,8 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
     if (this.conditions.selectedPeriodBase !== periodBase.paidDate) {
       this.invoiceNumber = '';
       this.conditions.invoiceNumber = '';
-      this.selectedConversionStatus = new ItemGroup(conversionStatus.approved, conversionStatus.approved);
-      this.selectedConversionStatusValue = conversionStatus.approved;
+      this.selectedConversionStatus = new ItemGroup(conversionStatus.all, conversionStatus.all);
+      this.selectedConversionStatusValue = conversionStatus.all;
     }
   }
 }

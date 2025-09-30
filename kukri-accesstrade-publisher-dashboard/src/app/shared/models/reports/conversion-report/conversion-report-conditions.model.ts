@@ -16,6 +16,6 @@ export class ConversionReportConditions {
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.selectedPeriodBase = periodBase.conversionDate;
-        this.selectedConversionStatus = conversionStatus.approved;
+        this.selectedConversionStatus = conversionStatus.all;
     }
 }
