@@ -1341,7 +1341,7 @@ describe( 'SignUpComponent Test', () => {
         expect(underTest.signUpPopupConfiguration.isActionConfirmationButtonLeft).toBe(false);
     });
 
-    it('Method onSignUpPopupConfirmed SHOULD open Indonesia registration in new tab WHEN isConfirmed is true', () => {
+    it('Method onSignUpPopupConfirmed SHOULD open Indonesia registration in current tab WHEN isConfirmed is true', () => {
         // given
         const expectedUrl = 'https://accesstrade.co.id/publisher/register';
         spyOn(window, 'open').and.stub();
@@ -1352,7 +1352,7 @@ describe( 'SignUpComponent Test', () => {
 
         // then
         expect(underTest.isSignUpPopupVisible).toBe(false);
-        expect(window.open).toHaveBeenCalledWith(expectedUrl, '_blank');
+        expect(window.open).toHaveBeenCalledWith(expectedUrl, '_self');
         expect(mockRouter.navigate).not.toHaveBeenCalled();
     });
 
