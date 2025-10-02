@@ -1114,5 +1114,17 @@
   "__REGISTRATION_RESTRICTION__": "ข้อจำกัดการลงทะเบียน MY/SG",
   "Registration no longer available": "การลงทะเบียนไม่พร้อมใช้งานแล้ว",
   "Registration restriction message": "เราไม่สนับสนุนการลงทะเบียนบัญชี publisher ใหม่สำหรับมาเลเซียและสิงคโปร์อีกต่อไป กรุณาลงทะเบียนบัญชีอินโดนีเซียแทน",
-  "Register for Indonesia": "ลงทะเบียนสำหรับอินโดนีเซีย"
+  "Register for Indonesia": "ลงทะเบียนสำหรับอินโดนีเซีย",
+
+  "__SAVE_FILTER_MODAL__": "save-filter-modal.component.html",
+  "Save filter preferences": "บันทึกการตั้งค่าตัวกรอง",
+  "Save your current filter settings. These preferences will be automatically applied when you return to this page.": "บันทึกการตั้งค่าตัวกรองปัจจุบันของคุณ การตั้งค่าเหล่านี้จะถูกนำไปใช้โดยอัตโนมัติเมื่อคุณกลับมาที่หน้านี้",
+  "Additional Columns": "คอลัมน์เพิ่มเติม",
+  "selected": "เลือกแล้ว",
+  "Failed to save filter preferences. Please try again.": "ไม่สามารถบันทึกการตั้งค่าตัวกรองได้ กรุณาลองอีกครั้ง",
+  "Save": "บันทึก",
+
+  "__FILTER_TABS__": "filter-tabs.component.html",
+  "Clear": "ล้าง",
+  "Save Filters": "บันทึกตัวกรอง"
 }

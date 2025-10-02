@@ -1,5 +1,5 @@
 import {Component, Inject, OnInit} from '@angular/core';
-import {ConversionProduct, ConversionReport, sessionStorageName} from 'src/app/shared';
+import {ConversionProduct, ConversionReport, sessionStorageName, CAMPAIGN_CONVERSION_FILTER_TABS} from 'src/app/shared';
 import {MAT_DIALOG_DATA} from "@angular/material/dialog";
 import {FilterTab} from 'src/app/shared/components/filter-tabs/filter-tabs.component';
 
@@ -51,12 +51,24 @@ export class ConversionDetailsComponent implements OnInit {
      */
     private loadSelectedTabsFromSessionStorage(): void {
         try {
-            const savedTabs = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
-            if (savedTabs && savedTabs.trim() !== '') {
-                const selectedTabs: FilterTab[] = JSON.parse(savedTabs);
+            const savedFieldNames = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
+            if (savedFieldNames && savedFieldNames.trim() !== '') {
+                const fieldNames: string[] = JSON.parse(savedFieldNames);
 
-                if (Array.isArray(selectedTabs)) {
-                    this.selectedFilterTabs = selectedTabs.filter(tab => tab.selected);
+                if (Array.isArray(fieldNames) && fieldNames.every(name => typeof name === 'string')) {
+                    this.selectedFilterTabs = fieldNames.map(fieldName => {
+                        const tabInfo = CAMPAIGN_CONVERSION_FILTER_TABS.find(tab => tab.key === fieldName);
+                        return {
+                            name: tabInfo ? tabInfo.name : fieldName,
+                            key: fieldName,
+                            selected: true
+                        };
+                    });
+                } else {
+                    const selectedTabs: FilterTab[] = fieldNames as any;
+                    if (Array.isArray(selectedTabs) && selectedTabs.every(tab => tab && typeof tab === 'object' && tab.selected)) {
+                        this.selectedFilterTabs = selectedTabs.filter(tab => tab.selected);
+                    }
                 }
             }
         } catch (error) {
@@ -71,38 +83,18 @@ export class ConversionDetailsComponent implements OnInit {
     getColumnValue(key: string): string | number {
         if (!this.conversionReport) return '';
 
-        const aliasMap: { [k: string]: keyof ConversionReport } = {
-            browser: 'browser',
-            city: 'city',
-            clickUserAgent: 'userAgent',
-            confirmationTime: 'confirmationTime',
-            country: 'country',
-            customSubId: 'opt1',
-            deviceBrand: 'deviceBrand',
-            deviceType: 'deviceType',
-            ipAddress: 'ipAddress',
-            otpSubId: 'opt2',
-            referralDomain: 'referralDomain',
-            referralUrl: 'referralUrl',
-            sessionId: 'sessionId',
-            utmCampaign: 'utmCampaign',
-            utmContent: 'utmContent',
-            utmMedium: 'utmMedium',
-            utmSource: 'utmSource',
-            utmTerm: 'utmTerm'
-        };
-
-        const mappedKey = aliasMap[key] || key as keyof ConversionReport;
-        const value = this.conversionReport[mappedKey];
-
-        if (value === null || value === undefined) {
-            return '-';
+        const directValue = this.conversionReport[key as keyof ConversionReport];
+        if (typeof directValue === 'string' || typeof directValue === 'number') {
+            return directValue;
         }
 
-        if (key === 'confirmationTime' && value instanceof Date) {
-            return value.toLocaleString();
+        if (this.conversionReport.parameters && Array.isArray(this.conversionReport.parameters)) {
+            const param = this.conversionReport.parameters.find(p => p.name === key);
+            if (param && (typeof param.value === 'string' || typeof param.value === 'number')) {
+                return param.value;
+            }
         }
 
-        return value.toString();
+        return '';
     }
 }

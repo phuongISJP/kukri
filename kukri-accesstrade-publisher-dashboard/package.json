@@ -14,9 +14,9 @@
     "build.production.vn": "ng build -c prod.vn",
     "build.production.id": "ng build -c prod.id",
     "build.production.th": "ng build -c prod.th",
-    "test.once": "ng test --watch=false",
+    "test.once": "ng test --watch=false --browsers=ChromeHeadless",
     "test": "ng test",
-    "test.coverage": "ng test --code-coverage --watch=false",
+    "test.coverage": "npx ng test --watch=false --code-coverage --browsers=ChromeHeadless",
     "lint": "ng lint",
     "e2e": "ng e2e"
   },

@@ -1113,5 +1113,17 @@
   "__REGISTRATION_RESTRICTION__": "Hạn chế đăng ký cho MY/SG",
   "Registration no longer available": "Đăng ký không còn khả dụng",
   "Registration restriction message": "Chúng tôi không còn hỗ trợ đăng ký tài khoản publisher mới cho Malaysia và Singapore. Vui lòng đăng ký tài khoản Indonesia thay thế.",
-  "Register for Indonesia": "Đăng ký cho Indonesia"
+  "Register for Indonesia": "Đăng ký cho Indonesia",
+
+  "__SAVE_FILTER_MODAL__": "save-filter-modal.component.html",
+  "Save filter preferences": "Lưu tùy chọn bộ lọc",
+  "Save your current filter settings. These preferences will be automatically applied when you return to this page.": "Lưu cài đặt bộ lọc hiện tại của bạn. Những tùy chọn này sẽ được tự động áp dụng khi bạn quay lại trang này.",
+  "Additional Columns": "Cột bổ sung",
+  "selected": "đã chọn",
+  "Failed to save filter preferences. Please try again.": "Không thể lưu tùy chọn bộ lọc. Vui lòng thử lại.",
+  "Save": "Lưu",
+
+  "__FILTER_TABS__": "filter-tabs.component.html",
+  "Clear": "Xóa",
+  "Save Filters": "Lưu bộ lọc"
 }

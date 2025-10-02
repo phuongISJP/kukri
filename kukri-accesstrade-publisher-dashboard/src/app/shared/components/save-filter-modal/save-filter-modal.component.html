@@ -1,0 +1,52 @@
+  <!-- Header -->
+  <div class="filter-modal-header">
+    <h4 class="modal-title">Save filter preferences</h4>
+    <button class="close-button" (click)="onClose()" type="button">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+
+  <!-- Body -->
+  <div class="modal-body">
+    <p class="modal-description">
+      Save your current filter settings. These preferences will be automatically applied when you return to this page.
+    </p>
+
+    <div class="filters-section" *ngIf="hasSelectedFilters">
+      <div class="filters-label">
+        Additional Columns ({{ selectedFiltersCount }}&nbsp;selected)
+      </div>
+
+      <div class="filters-container">
+        <div class="filter-tags">
+          <div class="filter-tag" *ngFor="let filter of data.selectedFilters">
+            {{ filter.name }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error message -->
+    <div class="error-message" *ngIf="error">
+      {{ error }}
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="modal-footer">
+    <button 
+      class="btn btn-cancel" 
+      (click)="onClose()" 
+      type="button"
+      [disabled]="isLoading">
+      Cancel
+    </button>
+    <button 
+      class="btn btn-save" 
+      (click)="onSave()" 
+      type="button"
+      [disabled]="isLoading">
+      <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+      Save
+    </button>
+  </div>

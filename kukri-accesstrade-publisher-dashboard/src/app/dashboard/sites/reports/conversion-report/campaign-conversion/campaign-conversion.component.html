@@ -25,8 +25,20 @@
         <div class="cv-header-right">
           <div class="filter-controls">
             <span class="filter-count" *ngIf="selectedFiltersCount > 0">{{selectedFiltersCount}} filter{{selectedFiltersCount !== 1 ? 's' : ''}} selected</span>
-            <button class="filter-btn clear-btn" (click)="onClearFilters()">{{"Clear" | translate}}</button>
-            <button class="filter-btn save-btn" (click)="onSaveFilters([])">{{"Save Filters" | translate}}</button>
+            <button class="filter-btn clear-btn"
+                    *ngIf="selectedFiltersCount > 0"
+                    (click)="onClearFilters()"
+                    [disabled]="isClearingFilters">
+              <span *ngIf="isClearingFilters" class="spinner-border spinner-border-sm me-2" role="status"></span>
+              {{"Clear" | translate}}
+            </button>
+            <button class="filter-btn save-btn"
+                    *ngIf="hasUnsavedChanges"
+                    (click)="onSaveFilters([])"
+                    [disabled]="isSavingFilters">
+              <span *ngIf="isSavingFilters" class="spinner-border spinner-border-sm me-2" role="status"></span>
+              {{"Save Filters" | translate}}
+            </button>
           </div>
         </div>
       </div>
@@ -35,9 +47,13 @@
     <div class="report-content mt-15">
       <div class="unified-content-container">
         <app-filter-tabs
+          #filterTabsComponent
           [filterTabs]="filterTabs"
           [sessionStorageKey]="sessionStorageName.campaignConversionFilterTabsKey"
-          (filterTabClick)="onFilterTabClick($event)">
+          [showSaveButton]="false"
+          [showClearButton]="false"
+          (filterTabClick)="onFilterTabClick($event)"
+          (saveFilters)="onSaveFilters($event)">
         </app-filter-tabs>
         <div *ngIf="!isLoading && data && data.length > 0">
           <div class="cv-table-wrapper">

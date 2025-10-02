@@ -175,7 +175,6 @@ describe( 'ReportService Test', () => {
         const conditions = new ConversionReportConditions();
         conditions.fromDate = '2023-07-01';
         conditions.toDate = '2023-08-01';
-        // selectedConversionStatus defaults to conversionStatus.all ('ALL STATUS')
         const expectedFromDate = '2023-07-01T00:00:00.000Z';
         const expectedToDate = '2023-08-01T00:00:00.000Z';
         const campaignId = 456;
@@ -189,7 +188,6 @@ describe( 'ReportService Test', () => {
             `campaignId=${campaignId}`,
             `page=1`,
             `limit=10`
-            // Note: conversionStatuses parameter should NOT be included when status is 'ALL STATUS'
         ];
 
         const mockResponse = {
@@ -217,7 +215,7 @@ describe( 'ReportService Test', () => {
         const conditions = new ConversionReportConditions();
         conditions.fromDate = '2023-07-01';
         conditions.toDate = '2023-08-01';
-        conditions.selectedConversionStatus = conversionStatus.approved; // Set to specific status
+        conditions.selectedConversionStatus = conversionStatus.approved;
         const expectedFromDate = '2023-07-01T00:00:00.000Z';
         const expectedToDate = '2023-08-01T00:00:00.000Z';
         const campaignId = 456;
@@ -346,7 +344,7 @@ describe( 'ReportService Test', () => {
         conditions.selectedPeriodBase = periodBase.conversionDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
         conversionAsyncExport.campaignIds.push(campaignId);
-        // conversionStatuses should be empty for 'ALL STATUS' (no filtering)
+
 
         spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
                                                 .withArgs( toDate, zoneId, 1 ).and.returnValue( '2020-01-20' );
@@ -379,7 +377,6 @@ describe( 'ReportService Test', () => {
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
         conversionAsyncExport.invoiceNumber = invoiceNo;
         conversionAsyncExport.campaignIds.push(campaignId);
-        // conversionStatuses should be empty for 'ALL STATUS' (no filtering)
         spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
                                                 .withArgs( toDate, zoneId, 1 ).and.returnValue( '2020-01-20' );
         spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
@@ -409,7 +406,6 @@ describe( 'ReportService Test', () => {
         conditions.selectedPeriodBase = periodBase.paidDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
         conversionAsyncExport.invoiceNumber = invoiceNo;
-        // conversionStatuses should be empty for 'ALL STATUS' (no filtering)
 
         spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
                                                 .withArgs( toDate, zoneId, 1 ).and.returnValue( '2020-01-20' );
@@ -469,7 +465,6 @@ describe( 'ReportService Test', () => {
         conditions.selectedPeriodBase = periodBase.conversionDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
         conversionAsyncExport.campaignIds.push(campaignId);
-        // conversionStatuses should be empty for 'ALL STATUS' (no filtering)
 
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
@@ -498,7 +493,7 @@ describe( 'ReportService Test', () => {
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-19', siteId, conditions.selectedPeriodBase, locale );
         conversionAsyncExport.invoiceNumber = invoiceNo;
         conversionAsyncExport.campaignIds.push(campaignId);
-        // conversionStatuses should be empty for 'ALL STATUS' (no filtering)
+
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
@@ -524,7 +519,6 @@ describe( 'ReportService Test', () => {
         conditions.selectedPeriodBase = periodBase.paidDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
         conversionAsyncExport.invoiceNumber = invoiceNo;
-        // conversionStatuses should be empty for 'ALL STATUS' (no filtering)
 
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
@@ -579,6 +573,22 @@ describe( 'ReportService Test', () => {
 
         // then
         expect( expected ).toBe( actual );
+    });
+
+    it('encodeURIComponent SHOULD percent-encode special characters', () => {
+        const input = " -_.!~*'()";
+        const output = underTest.encodeURIComponent(input);
+        expect(output).toBe('%20%2d%5f%2e%21%7e%2a%27%28%29'.toLowerCase());
+    });
+
+    it('triggerCampaignSummaryPage/onTriggerCampaignSummary SHOULD emit true', (done) => {
+        underTest.onTriggerCampaignSummary().subscribe(v => {
+            if (v === true) {
+                expect(v).toBeTruthy();
+                done();
+            }
+        });
+        underTest.triggerCampaignSummaryPage();
     });
 
     function createRefereeReportConditions( fromDate: string, toDate: string, periodBase: string, conversionStatus: string, campaignId: string, refereeType: string ): RefereeReportConditions {

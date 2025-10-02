@@ -1108,5 +1108,17 @@
   "__REGISTRATION_RESTRICTION__": "MY/SG登錄限制",
   "Registration no longer available": "登錄不再可用",
   "Registration restriction message": "我們不再支援馬來西亞和新加坡的新發佈者帳戶登錄。請改為登錄印尼帳戶。",
-  "Register for Indonesia": "登錄印尼帳戶"
+  "Register for Indonesia": "登錄印尼帳戶",
+
+  "__SAVE_FILTER_MODAL__": "save-filter-modal.component.html",
+  "Save filter preferences": "保存篩選器偏好設置",
+  "Save your current filter settings. These preferences will be automatically applied when you return to this page.": "保存您當前的篩選器設置。當您返回此頁面時，這些偏好設置將自動應用。",
+  "Additional Columns": "附加列",
+  "selected": "已選擇",
+  "Failed to save filter preferences. Please try again.": "保存篩選器偏好設置失敗。請重試。",
+  "Save": "保存",
+
+  "__FILTER_TABS__": "filter-tabs.component.html",
+  "Clear": "清除",
+  "Save Filters": "保存篩選器"
 }

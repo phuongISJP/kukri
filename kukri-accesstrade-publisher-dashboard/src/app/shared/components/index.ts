@@ -46,3 +46,4 @@ export * from './single-item-search-mobile-dialog/single-item-search-mobile-dial
 export * from './radio-button-selector/radio-button-selector.component';
 export * from './quick-date-range-selector/quick-date-range-selector.component';
 export * from './quick-date-range-selector/quick-date-range-mobile-dialog/quick-date-range-mobile-dialog.component';
+export * from './save-filter-modal/save-filter-modal.component';

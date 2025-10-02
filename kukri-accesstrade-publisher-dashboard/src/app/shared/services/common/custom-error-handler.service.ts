@@ -7,7 +7,7 @@ import {
     appReloadingMessage,
     localStorageName
 } from '../../constants';
-import { ErrorLogService } from "../";
+import { ErrorLogService } from '../logs/error-log.service';
 
 @Injectable()
 export class CustomErrorHandler implements ErrorHandler {

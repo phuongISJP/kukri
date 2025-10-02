@@ -3,7 +3,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, mergeMap } from 'rxjs/operators';
-import {apiRequestHeader, countryCodes, localStorageName} from '../../constants';
+import { Store } from '@ngrx/store';
+import {apiRequestHeader, countryCodes, localStorageName, sessionStorageName} from '../../constants';
+import { AppState } from '../../../store/app.state';
+import * as FilterPreferencesActions from '../../../store/actions/filter-preferences.actions';
 import {
     ActivatedAccount,
     EmailCountryCode,
@@ -19,7 +22,13 @@ import { env } from '../../../../environments/environment';
 export class AuthService {
     private initialUrl: string = "";
 
-    constructor( private http: HttpClient, private apiService: ApiService, private stringService: StringService, private errorLogService: ErrorLogService ) { }
+    constructor( 
+        private http: HttpClient, 
+        private apiService: ApiService, 
+        private stringService: StringService, 
+        private errorLogService: ErrorLogService,
+        private store: Store<AppState>
+    ) { }
 
     get getInitialUrl(): string {
         return this.initialUrl;
@@ -116,6 +125,9 @@ export class AuthService {
         localStorage.removeItem( localStorageName.refereeReport );
         localStorage.removeItem( localStorageName.urlsShowing );
         localStorage.removeItem( localStorageName.otpToken);
+        
+        // Clear session storage for filter preferences via NgRx
+        this.store.dispatch(FilterPreferencesActions.clearSessionStorage());
     }
 
     /**

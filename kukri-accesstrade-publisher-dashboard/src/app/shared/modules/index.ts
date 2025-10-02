@@ -41,3 +41,4 @@ export * from './radio-button-selector.module';
 export * from './single-item-search-mobile-dialog.module';
 export * from './quick-date-range-selector.module';
 export * from './quick-date-range-mobile-dialog.module';
+export * from './save-filter-modal.module';

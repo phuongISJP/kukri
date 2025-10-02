@@ -8,7 +8,8 @@ import {
   CountryService,
   ReportService,
   sessionStorageName,
-    SiteService
+    SiteService,
+    FilterPreferencesService
 } from 'src/app/shared';
 import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
 import { ConversionDetailsComponent } from '../conversion-details/conversion-details.component';
@@ -16,7 +17,9 @@ import { first } from "rxjs/operators";
 import { DropdownPosition } from "@ng-select/ng-select";
 import { MatDialog } from "@angular/material/dialog";
 import { AccessibilityService } from '../../../../../shared/services/common/accessibility.service';
-import { FilterTab } from 'src/app/shared/components/filter-tabs/filter-tabs.component';
+
+import { FilterTab, FilterTabsComponent } from 'src/app/shared/components/filter-tabs/filter-tabs.component';
+import { SaveFilterModalComponent, SaveFilterModalData } from 'src/app/shared/components/save-filter-modal/save-filter-modal.component';
 
 @Component({
   selector: 'app-campaign-conversion',
@@ -25,6 +28,7 @@ import { FilterTab } from 'src/app/shared/components/filter-tabs/filter-tabs.com
 })
 export class CampaignConversionComponent extends BasePaginationComponent<ConversionReport> implements OnInit, AfterViewInit {
   @ViewChild('tableReport') tableReport: ElementRef
+  @ViewChild('filterTabsComponent') filterTabsComponent: FilterTabsComponent
   @Input() conditions: ConversionReportConditions = new ConversionReportConditions();
   @Output() backPage = new EventEmitter();
   @Input() customerType: string;
@@ -39,18 +43,31 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
 
   filterTabs: FilterTab[] = CAMPAIGN_CONVERSION_FILTER_TABS
   sessionStorageName = sessionStorageName;
+  isSavingFilters = false;
+  isClearingFilters = false;
+  private savedFieldNames: string[] = [];
+
+  get hasUnsavedChanges(): boolean {
+    const currentFieldNames = this.filterTabs
+      .filter(tab => tab.selected)
+      .map(tab => tab.key)
+      .sort();
+    const savedFieldNames = [...this.savedFieldNames].sort();
+    return JSON.stringify(currentFieldNames) !== JSON.stringify(savedFieldNames);
+  }
 
   constructor(
     private countryService: CountryService,
     private reportService: ReportService,
     private siteService: SiteService,
     private dialog: MatDialog,
-    private accessibilityService: AccessibilityService) {
+    private accessibilityService: AccessibilityService,
+    private filterPreferencesService: FilterPreferencesService) {
     super();
   }
 
   ngOnInit() {
-    this.loadSelectedTabsFromSessionStorage();
+    this.loadFilterPreferences();
     this.loadZoneId();
     this.setPage(1);
     this.reportService.campaignDetail$.pipe(first()).subscribe((campaignDetails: CampaignDetails) => {
@@ -153,44 +170,63 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
 
   onFilterTabClick(filterTab: FilterTab): void {
     // Selection state is toggled inside the child component, so here we can trigger change-related logic if needed.
-    // For now, nothing else is required because the table binds to selectedFilterTabs getter.
+    // The hasUnsavedChanges getter will automatically detect changes when the template re-evaluates
+    // No additional logic needed as the getter compares current vs saved state dynamically
   }
 
   onClearFilters(): void {
+    this.filterPreferencesService.clearFilterPreferences();
+    this.saveFieldNamesToSessionStorage([]);
+
     this.filterTabs.forEach(tab => {
       tab.selected = false;
     });
-    sessionStorage.removeItem(sessionStorageName.campaignConversionFilterTabsKey);
+
+    if (this.filterTabsComponent) {
+      this.filterTabsComponent.restoreSelectionFromFieldNames([]);
+    }
+
+    this.savedFieldNames = [];
   }
 
   onSaveFilters(selectedFilters: FilterTab[]): void {
-    const selected = this.filterTabs.filter(tab => tab.selected);
-    this.saveSelectedTabsToSessionStorage();
+    const selectedFilterTabs = this.filterTabs.filter(tab => tab.selected);
+
+    const modalData: SaveFilterModalData = {
+      selectedFilters: selectedFilterTabs,
+      onSave: async () => {
+        const fieldNames = selectedFilterTabs.map(tab => tab.key);
+
+        this.filterPreferencesService.saveCampaignConversionFilters(fieldNames);
+        this.saveFieldNamesToSessionStorage(fieldNames);
+
+        if (fieldNames.length === 0) {
+          this.filterPreferencesService.deleteFilterPreferences();
+        } else {
+          this.filterPreferencesService.updateFilterPreferences(fieldNames);
+        }
+
+        this.savedFieldNames = [...fieldNames];
+      }
+    };
+
+    const dialogConfig = {
+      data: modalData,
+      width: '690px',
+      disableClose: false,
+      panelClass: 'save-filter-modal-dialog'
+    };
+
+    const accessibleConfig = this.accessibilityService.configureAccessibleDialog(dialogConfig);
+    const dialogRef = this.dialog.open(SaveFilterModalComponent, accessibleConfig);
+
+    dialogRef.afterClosed().subscribe(result => {});
   }
 
   getColumnValue(report: ConversionReport, key: string): string | number {
     if (!report) return '';
 
-    const aliasMap: { [k: string]: keyof ConversionReport } = {
-      browser: 'browser',
-      city: 'city',
-      clickUserAgent: 'userAgent',
-      confirmationTime: 'confirmationTime',
-      country: 'country',
-      customSubId: 'opt1',
-      deviceBrand: 'deviceBrand',
-      deviceType: 'deviceType',
-      ipAddress: 'ipAddress',
-      otpSubId: 'opt2',
-      referralDomain: 'referralDomain',
-      referralUrl: 'referralUrl',
-      targetSubId: 'opt3',
-      userAgent: 'userAgent',
-      utmSubId: 'utmSource'
-    };
-
-    const directKey = aliasMap[key] || (key as keyof ConversionReport);
-    const directValue = report[directKey];
+    const directValue = report[key as keyof ConversionReport];
     if (typeof directValue === 'string' || typeof directValue === 'number') {
       return directValue;
     }
@@ -205,48 +241,91 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   }
 
   /**
-   * Save selected filter tabs to sessionStorage
+   * Save field names to sessionStorage
    */
-  private saveSelectedTabsToSessionStorage(): void {
+  private saveFieldNamesToSessionStorage(fieldNames: string[]): void {
     try {
-      const selectedTabs = this.filterTabs
-        .filter(tab => tab.selected)
-        .map(tab => ({ name: tab.name, key: tab.key, selected: tab.selected }));
-
-      sessionStorage.setItem(sessionStorageName.campaignConversionFilterTabsKey, JSON.stringify(selectedTabs));
+      sessionStorage.setItem(this.sessionStorageName.campaignConversionFilterTabsKey, JSON.stringify(fieldNames));
     } catch (error) {
-      console.warn('Failed to save filter tabs to sessionStorage:', error);
+      console.warn('Failed to save field names to sessionStorage:', error);
     }
   }
 
   /**
-   * Load selected filter tabs from sessionStorage and restore selection state
+   * Load field names from sessionStorage
    */
-  private loadSelectedTabsFromSessionStorage(): void {
+  private loadFieldNamesFromSessionStorage(): string[] {
     try {
-      const savedTabs = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
-      if (savedTabs && savedTabs.trim() !== '') {
-        const selectedTabs: FilterTab[] = JSON.parse(savedTabs);
-
-        // Validate that selectedTabs is an array
-        if (Array.isArray(selectedTabs)) {
-          // Restore selection state for matching tabs
-          this.filterTabs.forEach(tab => {
-            const savedTab = selectedTabs.find(saved =>
-              saved &&
-              typeof saved === 'object' &&
-              saved.key === tab.key &&
-              typeof saved.selected === 'boolean'
-            );
-            if (savedTab) {
-              tab.selected = savedTab.selected;
-            }
-          });
-        }
+      const data = sessionStorage.getItem(this.sessionStorageName.campaignConversionFilterTabsKey);
+      if (data) {
+        return JSON.parse(data);
       }
+      return [];
     } catch (error) {
-      console.warn('Failed to load filter tabs from sessionStorage:', error);
-      sessionStorage.removeItem(sessionStorageName.campaignConversionFilterTabsKey);
+      console.warn('Failed to load field names from sessionStorage:', error);
+      sessionStorage.removeItem(this.sessionStorageName.campaignConversionFilterTabsKey);
+      return [];
+    }
+  }
+
+  /**
+   * Check if sessionStorage has data
+   */
+  private hasSessionStorageData(): boolean {
+    try {
+      const data = sessionStorage.getItem(this.sessionStorageName.campaignConversionFilterTabsKey);
+      return !!(data && data.trim());
+    } catch (error) {
+      return false;
+    }
+  }
+
+  /**
+   * Load filter preferences from sessionStorage first, then API
+   */
+  private loadFilterPreferences(): void {
+    const sessionFieldNames = this.loadFieldNamesFromSessionStorage();
+    this.restoreSelectionFromFieldNames(sessionFieldNames);
+
+    const hasSessionData = this.hasSessionStorageData();
+
+    if (hasSessionData) {
+      this.savedFieldNames = [...sessionFieldNames];
+    } else {
+      this.filterPreferencesService.initializeFilterPreferences();
+    }
+
+    this.filterPreferencesService.filterPreferences$.subscribe(fieldNames => {
+      if (!hasSessionData) {
+        this.restoreSelectionFromFieldNames(fieldNames);
+        this.savedFieldNames = [...fieldNames];
+      }
+    });
+
+    // Subscribe to updating and deleting states
+    this.filterPreferencesService.isUpdating$.subscribe(isUpdating => {
+      this.isSavingFilters = isUpdating;
+    });
+
+    this.filterPreferencesService.isDeleting$.subscribe(isDeleting => {
+      this.isSavingFilters = this.isSavingFilters || isDeleting;
+    });
+
+    this.filterPreferencesService.isClearing$.subscribe(isClearing => {
+      this.isClearingFilters = isClearing;
+    });
+  }
+
+  /**
+   * Restore selection state from field names
+   */
+  private restoreSelectionFromFieldNames(fieldNames: string[]): void {
+    this.filterTabs.forEach(tab => {
+      tab.selected = fieldNames.includes(tab.key);
+    });
+
+    if (this.filterTabsComponent) {
+      this.filterTabsComponent.restoreSelectionFromFieldNames(fieldNames);
     }
   }
 }

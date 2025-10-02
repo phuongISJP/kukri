@@ -57,6 +57,16 @@ export class FilterTabsComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.filterTabs.filter(tab => tab.selected).length;
   }
 
+  /**
+   * Restore selection state from field names (called from parent component)
+   * @param fieldNames Array of field names to select
+   */
+  restoreSelectionFromFieldNames(fieldNames: string[]): void {
+    this.filterTabs.forEach(tab => {
+      tab.selected = fieldNames.includes(tab.key);
+    });
+  }
+
   onFilterTabClick(filterTab: FilterTab): void {
     filterTab.selected = !filterTab.selected;
     this.saveSelectedTabsToSessionStorage();
@@ -135,48 +145,38 @@ export class FilterTabsComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   /**
-   * Save selected filter tabs to sessionStorage
+   * Save selected filter tabs to sessionStorage in simple array format
    */
   private saveSelectedTabsToSessionStorage(): void {
     try {
-      const selectedTabs = this.filterTabs
+      const selectedFieldNames = this.filterTabs
         .filter(tab => tab.selected)
-        .map(tab => ({ name: tab.name, key: tab.key, selected: tab.selected }));
+        .map(tab => tab.key);
 
-      sessionStorage.setItem(this.sessionStorageKey, JSON.stringify(selectedTabs));
+      sessionStorage.setItem(this.sessionStorageKey, JSON.stringify(selectedFieldNames));
     } catch (error) {
       console.warn('Failed to save filter tabs to sessionStorage:', error);
     }
   }
+
 
   /**
    * Load selected filter tabs from sessionStorage and restore selection state
    */
   private loadSelectedTabsFromSessionStorage(): void {
     try {
-      const savedTabs = sessionStorage.getItem(this.sessionStorageKey);
-      if (savedTabs && savedTabs.trim() !== '') {
-        const selectedTabs: FilterTab[] = JSON.parse(savedTabs);
+      const savedFieldNames = sessionStorage.getItem(this.sessionStorageKey);
+      if (savedFieldNames && savedFieldNames.trim() !== '') {
+        const fieldNames: string[] = JSON.parse(savedFieldNames);
 
-        // Validate that selectedTabs is an array
-        if (Array.isArray(selectedTabs)) {
-          // Restore selection state for matching tabs
+        if (Array.isArray(fieldNames) && fieldNames.every(name => typeof name === 'string')) {
           this.filterTabs.forEach(tab => {
-            const savedTab = selectedTabs.find(saved =>
-              saved &&
-              typeof saved === 'object' &&
-              saved.key === tab.key &&
-              typeof saved.selected === 'boolean'
-            );
-            if (savedTab) {
-              tab.selected = savedTab.selected;
-            }
+            tab.selected = fieldNames.includes(tab.key);
           });
         }
       }
     } catch (error) {
       console.warn('Failed to load filter tabs from sessionStorage:', error);
-      // Clear corrupted data
       sessionStorage.removeItem(this.sessionStorageKey);
     }
   }

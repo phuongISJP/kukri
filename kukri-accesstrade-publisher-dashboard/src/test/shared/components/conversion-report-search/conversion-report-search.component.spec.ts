@@ -332,7 +332,6 @@ describe('ConversionReportSearchComponent Test', () => {
 
         // then
         expect(underTest.keyword).toBe('');
-        // Note: onClearKeyword doesn't emit updateConditions, it only clears keyword and calls searchCampaign
     });
 
     it('Method onRemoveSelectedItem SHOULD remove item from selected campaigns WHEN called', () => {
@@ -348,5 +347,224 @@ describe('ConversionReportSearchComponent Test', () => {
 
         // then
         expect(underTest.change).toHaveBeenCalledWith(itemToRemove);
+    });
+
+    it('Method ngOnDestroy SHOULD clear pendingOpenTimeout WHEN called', () => {
+        // given
+        const mockTimeoutId = 12345;
+        (underTest as any).pendingOpenTimeout = mockTimeoutId;
+        spyOn(window, 'clearTimeout').and.stub();
+
+        // when
+        underTest.ngOnDestroy();
+
+        // then
+        expect(window.clearTimeout).toHaveBeenCalledWith(mockTimeoutId);
+        expect((underTest as any).pendingOpenTimeout).toBeNull();
+    });
+
+    it('Method ngOnDestroy SHOULD handle null pendingOpenTimeout gracefully WHEN called', () => {
+        // given
+        (underTest as any).pendingOpenTimeout = null;
+        spyOn(window, 'clearTimeout').and.stub();
+
+        // when
+        underTest.ngOnDestroy();
+
+        // then
+        expect(window.clearTimeout).not.toHaveBeenCalled();
+        expect((underTest as any).pendingOpenTimeout).toBeNull();
+    });
+
+    it('Method onPeriodDropdownToggle SHOULD clear existing timeout and close picker WHEN picker is open', () => {
+        // given
+        underTest.isDateRangePickerOpen = true;
+        (underTest as any).pendingOpenTimeout = 12345;
+        spyOn(window, 'clearTimeout').and.stub();
+        spyOn(underTest as any, 'closeDateRangePicker').and.stub();
+
+        // when
+        underTest.onPeriodDropdownToggle();
+
+        // then
+        expect(window.clearTimeout).toHaveBeenCalledWith(12345);
+        expect((underTest as any).pendingOpenTimeout).toBeNull();
+        expect((underTest as any).closeDateRangePicker).toHaveBeenCalled();
+    });
+
+    it('Method onPeriodDropdownToggle SHOULD open picker with timeout WHEN picker is closed', (done) => {
+        // given
+        underTest.isDateRangePickerOpen = false;
+        (underTest as any).pendingOpenTimeout = null;
+        underTest.dateRangeInput = { nativeElement: { click: jasmine.createSpy('click') } } as any;
+        spyOn(window, 'setTimeout').and.callFake((callback: Function) => {
+            callback();
+            return 123 as any;
+        });
+
+        // when
+        underTest.onPeriodDropdownToggle();
+
+        // then
+        expect(window.setTimeout).toHaveBeenCalledWith(jasmine.any(Function), 100);
+        expect(underTest.dateRangeInput.nativeElement.click).toHaveBeenCalled();
+        expect((underTest as any).pendingOpenTimeout).toBe(123);
+        done();
+    });
+
+    it('Method onPeriodDropdownToggle SHOULD not open picker WHEN dateRangeInput is null', () => {
+        // given
+        underTest.isDateRangePickerOpen = false;
+        (underTest as any).pendingOpenTimeout = null;
+        underTest.dateRangeInput = null;
+        spyOn(window, 'setTimeout').and.callFake((callback: Function) => {
+            callback();
+            return 123 as any;
+        });
+
+        // when
+        underTest.onPeriodDropdownToggle();
+
+        // then
+        expect(window.setTimeout).toHaveBeenCalledWith(jasmine.any(Function), 100);
+        expect((underTest as any).pendingOpenTimeout).toBe(123);
+    });
+
+    it('Method onPeriodDropdownToggle SHOULD not open picker WHEN dateRangeInput.nativeElement is null', () => {
+        // given
+        underTest.isDateRangePickerOpen = false;
+        (underTest as any).pendingOpenTimeout = null;
+        underTest.dateRangeInput = { nativeElement: null } as any;
+        spyOn(window, 'setTimeout').and.callFake((callback: Function) => {
+            callback();
+            return 123 as any;
+        });
+
+        // when
+        underTest.onPeriodDropdownToggle();
+
+        // then
+        expect(window.setTimeout).toHaveBeenCalledWith(jasmine.any(Function), 100);
+        expect((underTest as any).pendingOpenTimeout).toBe(123);
+    });
+
+    it('Method onPeriodDropdownToggle SHOULD not open picker WHEN picker is already open', () => {
+        // given
+        underTest.isDateRangePickerOpen = true;
+        (underTest as any).pendingOpenTimeout = null;
+        spyOn(window, 'setTimeout').and.stub();
+
+        // when
+        underTest.onPeriodDropdownToggle();
+
+        // then
+        expect(window.setTimeout).not.toHaveBeenCalled();
+    });
+
+    it('Method onDateRangePickerClosed SHOULD update flag immediately and clear timeout WHEN called', () => {
+        // given
+        underTest.isDateRangePickerOpen = true;
+        (underTest as any).pendingOpenTimeout = 12345;
+        spyOn(window, 'clearTimeout').and.stub();
+
+        // when
+        underTest.onDateRangePickerClosed();
+
+        // then
+        expect(underTest.isDateRangePickerOpen).toBe(false);
+        expect(window.clearTimeout).toHaveBeenCalledWith(12345);
+        expect((underTest as any).pendingOpenTimeout).toBeNull();
+    });
+
+    it('Method onDateRangePickerClosed SHOULD handle null timeout gracefully WHEN called', () => {
+        // given
+        underTest.isDateRangePickerOpen = true;
+        (underTest as any).pendingOpenTimeout = null;
+        spyOn(window, 'clearTimeout').and.stub();
+
+        // when
+        underTest.onDateRangePickerClosed();
+
+        // then
+        expect(underTest.isDateRangePickerOpen).toBe(false);
+        expect(window.clearTimeout).not.toHaveBeenCalled();
+        expect((underTest as any).pendingOpenTimeout).toBeNull();
+    });
+
+    it('Method onPeriodDropdownToggle SHOULD clear existing timeout before setting new one WHEN called multiple times', () => {
+        // given
+        underTest.isDateRangePickerOpen = false;
+        (underTest as any).pendingOpenTimeout = 12345;
+        spyOn(window, 'clearTimeout').and.stub();
+        spyOn(window, 'setTimeout').and.returnValue(456 as any);
+
+        // when
+        underTest.onPeriodDropdownToggle();
+
+        // then
+        expect(window.clearTimeout).toHaveBeenCalledWith(12345);
+        expect(window.setTimeout).toHaveBeenCalledWith(jasmine.any(Function), 100);
+        expect((underTest as any).pendingOpenTimeout).toBe(456);
+    });
+
+    it('Method onPeriodDropdownToggle SHOULD handle timeout callback when picker becomes open during timeout', () => {
+        // given
+        underTest.isDateRangePickerOpen = false;
+        (underTest as any).pendingOpenTimeout = null;
+        underTest.dateRangeInput = { nativeElement: { click: jasmine.createSpy('click') } } as any;
+        
+        spyOn(window, 'setTimeout').and.callFake((callback: Function) => {
+            underTest.isDateRangePickerOpen = true;
+            callback();
+            return 789 as any;
+        });
+
+        // when
+        underTest.onPeriodDropdownToggle();
+
+        // then
+        expect(window.setTimeout).toHaveBeenCalledWith(jasmine.any(Function), 100);
+        expect(underTest.dateRangeInput.nativeElement.click).not.toHaveBeenCalled();
+        expect((underTest as any).pendingOpenTimeout).toBe(789);
+    });
+
+    it('Method onPeriodDropdownToggle SHOULD handle timeout callback when dateRangeInput becomes null during timeout', () => {
+        // given
+        underTest.isDateRangePickerOpen = false;
+        (underTest as any).pendingOpenTimeout = null;
+        underTest.dateRangeInput = { nativeElement: { click: jasmine.createSpy('click') } } as any;
+        
+        spyOn(window, 'setTimeout').and.callFake((callback: Function) => {
+            underTest.dateRangeInput = null;
+            callback();
+            return 101 as any;
+        });
+
+        // when
+        underTest.onPeriodDropdownToggle();
+
+        // then
+        expect(window.setTimeout).toHaveBeenCalledWith(jasmine.any(Function), 100);
+        expect((underTest as any).pendingOpenTimeout).toBe(101);
+    });
+
+    it('Method onPeriodDropdownToggle SHOULD handle timeout callback when nativeElement becomes null during timeout', () => {
+        // given
+        underTest.isDateRangePickerOpen = false;
+        (underTest as any).pendingOpenTimeout = null;
+        underTest.dateRangeInput = { nativeElement: { click: jasmine.createSpy('click') } } as any;
+        
+        spyOn(window, 'setTimeout').and.callFake((callback: Function) => {
+            underTest.dateRangeInput.nativeElement = null;
+            callback();
+            return 202 as any;
+        });
+
+        // when
+        underTest.onPeriodDropdownToggle();
+
+        // then
+        expect(window.setTimeout).toHaveBeenCalledWith(jasmine.any(Function), 100);
+        expect((underTest as any).pendingOpenTimeout).toBe(202);
     });
 });

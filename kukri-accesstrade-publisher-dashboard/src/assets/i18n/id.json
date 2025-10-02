@@ -1130,5 +1130,17 @@
   "__REGISTRATION_RESTRICTION__": "Pembatasan registrasi untuk MY/SG",
   "Registration no longer available": "Registrasi tidak lagi tersedia",
   "Registration restriction message": "Kami tidak lagi mendukung pendaftaran akun publisher baru untuk Malaysia dan Singapura. Silakan daftar untuk akun Indonesia.",
-  "Register for Indonesia": "Daftar untuk Indonesia"
+  "Register for Indonesia": "Daftar untuk Indonesia",
+
+  "__SAVE_FILTER_MODAL__": "save-filter-modal.component.html",
+  "Save filter preferences": "Simpan preferensi filter",
+  "Save your current filter settings. These preferences will be automatically applied when you return to this page.": "Simpan pengaturan filter saat ini. Preferensi ini akan otomatis diterapkan saat Anda kembali ke halaman ini.",
+  "Additional Columns": "Kolom Tambahan",
+  "selected": "dipilih",
+  "Failed to save filter preferences. Please try again.": "Gagal menyimpan preferensi filter. Silakan coba lagi.",
+  "Save": "Simpan",
+
+  "__FILTER_TABS__": "filter-tabs.component.html",
+  "Clear": "Hapus",
+  "Save Filters": "Simpan Filter"
 }

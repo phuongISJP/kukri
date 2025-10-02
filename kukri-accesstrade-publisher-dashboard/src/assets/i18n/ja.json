@@ -1116,5 +1116,17 @@
   "__REGISTRATION_RESTRICTION__": "MY/SGの登録制限",
   "Registration no longer available": "登録は利用できません",
   "Registration restriction message": "マレーシアとシンガポールでの新しいパブリッシャーアカウントの登録はサポートしておりません。代わりにインドネシアアカウントにご登録ください。",
-  "Register for Indonesia": "インドネシアに登録"
+  "Register for Indonesia": "インドネシアに登録",
+
+  "__SAVE_FILTER_MODAL__": "save-filter-modal.component.html",
+  "Save filter preferences": "フィルター設定を保存",
+  "Save your current filter settings. These preferences will be automatically applied when you return to this page.": "現在のフィルター設定を保存します。これらの設定は、このページに戻ったときに自動的に適用されます。",
+  "Additional Columns": "追加列",
+  "selected": "選択済み",
+  "Failed to save filter preferences. Please try again.": "フィルター設定の保存に失敗しました。もう一度お試しください。",
+  "Save": "保存",
+
+  "__FILTER_TABS__": "filter-tabs.component.html",
+  "Clear": "クリア",
+  "Save Filters": "フィルターを保存"
 }

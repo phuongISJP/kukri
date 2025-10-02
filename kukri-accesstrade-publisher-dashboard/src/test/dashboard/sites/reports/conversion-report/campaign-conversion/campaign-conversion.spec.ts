@@ -5,7 +5,8 @@ import {
     ConversionReport,
     CountryService,
     ReportService,
-    SiteService
+    SiteService,
+    FilterPreferencesService
 } from "src/app";
 import {
     CampaignConversionComponent
@@ -15,6 +16,8 @@ import {
 } from "../../../../../../app/dashboard/sites/reports/conversion-report/conversion-details/conversion-details.component";
 import { MatDialog } from "@angular/material/dialog";
 import { AccessibilityService } from "../../../../../../app/shared/services/common/accessibility.service";
+import { FilterTab } from "../../../../../../app/shared/components/filter-tabs/filter-tabs.component";
+import { SaveFilterModalComponent } from "../../../../../../app/shared/components/save-filter-modal/save-filter-modal.component";
 
 class MockReportService {
 
@@ -36,7 +39,11 @@ class MockSiteService {
 }
 
 class MockDialog {
-    open(): void { };
+    open(): any {
+        return {
+            afterClosed: () => of(true)
+        };
+    }
 }
 
 class MockAccessibilityService {
@@ -52,6 +59,24 @@ class MockAccessibilityService {
         };
     }
 }
+
+class MockFilterPreferencesService {
+    filterPreferences$ = of([]);
+    isSaving$ = of(false);
+    isClearing$ = of(false);
+
+    initializeFilterPreferences() {
+        return of([]);
+    }
+
+    clearFilterPreferences() {
+        return of(true);
+    }
+
+    saveFilterPreferences(fieldNames: string[]) {
+        return of(true);
+    }
+}
 describe('Test CampaignConversionComponent: ', () => {
     let underTest: CampaignConversionComponent;
     const mockReportService: MockReportService = new MockReportService();
@@ -59,6 +84,8 @@ describe('Test CampaignConversionComponent: ', () => {
     const mockSiteService: MockSiteService = new MockSiteService();
     const mockDialog = new MockDialog();
     const mockAccessibilityService = new MockAccessibilityService();
+    const mockFilterPreferencesService = new MockFilterPreferencesService();
+    
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
@@ -67,24 +94,44 @@ describe('Test CampaignConversionComponent: ', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: MatDialog, useValue: mockDialog },
                 { provide: AccessibilityService, useValue: mockAccessibilityService },
+                { provide: FilterPreferencesService, useValue: mockFilterPreferencesService },
             ]
         });
     });
 
-    beforeEach(inject([CountryService, ReportService, SiteService, MatDialog, AccessibilityService],
+    afterEach(() => {
+        if (underTest) {
+            underTest.isLoading = false;
+            underTest.isFailed = false;
+            underTest.isLoadingPopup = false;
+            underTest.isSavingFilters = false;
+            underTest.isClearingFilters = false;
+            underTest.filterTabs = [];
+        }
+        
+        try {
+            sessionStorage.clear();
+        } catch (e) {
+        }
+        // Avoid manipulating Jasmine clock here; it interferes with Zone.js async tests
+    });
+
+    beforeEach(inject([CountryService, ReportService, SiteService, MatDialog, AccessibilityService, FilterPreferencesService],
         (
             countryService: CountryService,
             reportService: ReportService,
             siteService: SiteService,
             dialog: MatDialog,
             accessibilityService: AccessibilityService,
+            filterPreferencesService: FilterPreferencesService,
         ) => {
             underTest = new CampaignConversionComponent(
                 countryService,
                 reportService,
                 siteService,
                 dialog,
-                accessibilityService);
+                accessibilityService,
+                filterPreferencesService);
         }));
 
     it('Method ngOnInit SHOULD set correct campaign conversion reports WHEN called', () => {
@@ -92,11 +139,13 @@ describe('Test CampaignConversionComponent: ', () => {
         spyOn(underTest, 'loadZoneId').and.stub();
         spyOn(underTest, 'setPage').and.stub();
         spyOn(mockReportService.campaignDetail$, 'subscribe').and.stub();
+        spyOn(underTest as any, 'loadFilterPreferences').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect((underTest as any).loadFilterPreferences).toHaveBeenCalled();
         expect(mockReportService.campaignDetail$.subscribe).toHaveBeenCalled();
         expect(underTest.loadZoneId).toHaveBeenCalled();
         expect(underTest.setPage).toHaveBeenCalled();
@@ -191,6 +240,76 @@ describe('Test CampaignConversionComponent: ', () => {
         expect(underTest.currentPage).toBe(1);
         expect(underTest.conditions.page).toBe(1);
         expect(underTest.setPage).toHaveBeenCalledWith(1);
+    });
+
+    it('Method onClearFilters SHOULD call filterPreferencesService and clear local filter state WHEN called', () => {
+        // given
+        underTest.filterTabs = [
+            { name: 'Browser', key: 'browser', selected: true },
+            { name: 'City', key: 'city', selected: true },
+            { name: 'Country', key: 'country', selected: false }
+        ];
+        spyOn(mockFilterPreferencesService, 'clearFilterPreferences').and.stub();
+
+        // when
+        underTest.onClearFilters();
+
+        // then
+        expect(mockFilterPreferencesService.clearFilterPreferences).toHaveBeenCalled();
+        expect(underTest.filterTabs[0].selected).toBe(false);
+        expect(underTest.filterTabs[1].selected).toBe(false);
+        expect(underTest.filterTabs[2].selected).toBe(false);
+    });
+
+    it('Method onSaveFilters SHOULD open save filter modal and handle save operation WHEN called', () => {
+        // given
+        spyOn(mockDialog, 'open').and.returnValue({
+            afterClosed: () => of(true)
+        });
+        spyOn(mockAccessibilityService, 'configureAccessibleDialog').and.callFake((config) => config);
+        underTest.filterTabs = [
+            { name: 'Browser', key: 'browser', selected: true },
+            { name: 'City', key: 'city', selected: false },
+            { name: 'Country', key: 'country', selected: true }
+        ];
+
+        // when
+        underTest.onSaveFilters([]);
+
+        // then
+        expect(mockDialog.open).toHaveBeenCalledWith(SaveFilterModalComponent, jasmine.any(Object));
+        expect(mockAccessibilityService.configureAccessibleDialog).toHaveBeenCalled();
+    });
+
+    it('Getter selectedFiltersCount SHOULD return correct count of selected filters WHEN called', () => {
+        // given
+        underTest.filterTabs = [
+            { name: 'Browser', key: 'browser', selected: true },
+            { name: 'City', key: 'city', selected: false },
+            { name: 'Country', key: 'country', selected: true },
+            { name: 'Device', key: 'device', selected: true }
+        ];
+
+        // when
+        const result = underTest.selectedFiltersCount;
+
+        // then
+        expect(result).toBe(3);
+    });
+
+    it('Getter selectedFilterTabs SHOULD return only selected filters WHEN called', () => {
+        // given
+        const browserTab = { name: 'Browser', key: 'browser', selected: true };
+        const cityTab = { name: 'City', key: 'city', selected: false };
+        const countryTab = { name: 'Country', key: 'country', selected: true };
+        underTest.filterTabs = [browserTab, cityTab, countryTab];
+
+        // when
+        const result = underTest.selectedFilterTabs;
+
+        // then
+        expect(result).toEqual([browserTab, countryTab]);
+        expect(result.length).toBe(2);
     });
 
     function createConversion(reward: number): ConversionReport {

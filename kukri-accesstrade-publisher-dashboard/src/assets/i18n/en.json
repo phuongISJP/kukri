@@ -1132,5 +1132,17 @@
   "__REGISTRATION_RESTRICTION__": "Registration restriction for MY/SG",
   "Registration no longer available": "Registration no longer available",
   "Registration restriction message": "We no longer support registering new publisher accounts for Malaysia and Singapore. Please register for an Indonesia account instead.",
-  "Register for Indonesia": "Register for Indonesia"
+  "Register for Indonesia": "Register for Indonesia",
+
+  "__SAVE_FILTER_MODAL__": "save-filter-modal.component.html",
+  "Save filter preferences": "Save filter preferences",
+  "Save your current filter settings. These preferences will be automatically applied when you return to this page.": "Save your current filter settings. These preferences will be automatically applied when you return to this page.",
+  "Additional Columns": "Additional Columns",
+  "selected": "selected",
+  "Failed to save filter preferences. Please try again.": "Failed to save filter preferences. Please try again.",
+  "Save": "Save",
+
+  "__FILTER_TABS__": "filter-tabs.component.html",
+  "Clear": "Clear",
+  "Save Filters": "Save Filters"
 }
