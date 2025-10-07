@@ -287,7 +287,7 @@ export class ReportService {
             parameters.push(`invoiceNumber=${conditions.invoiceNumber}`);
         }
         return this.apiService.getBinaryFileData(`/v1/publishers/me/reports/conversion/download-report?${parameters.join(apiParamSeparator)}`, fileName, csvFileMIMEType).pipe(
-            timeout(30000),
+            timeout(300000),
             catchError(error => {
                 return throwError(error);
             })
