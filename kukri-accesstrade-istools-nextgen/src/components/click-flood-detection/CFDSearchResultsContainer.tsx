@@ -10,6 +10,8 @@ interface CFDSearchResultsContainerProps {
   onRuleUpdate?: (ruleId: number, updates: Partial<CFDRule>) => void;
   onBulkAction?: (action: 'enable' | 'disable', ruleIds: number[]) => void;
   onRefresh?: () => void;
+  onAddRule?: () => void;
+  onEditRule?: (rule: CFDRuleWithInheritance) => void;
   className?: string;
 }
 
@@ -19,6 +21,8 @@ const CFDSearchResultsContainer: React.FC<CFDSearchResultsContainerProps> = ({
   error,
   onRuleUpdate,
   onBulkAction,
+  onAddRule,
+  onEditRule,
   className
 }) => {
 
@@ -47,6 +51,8 @@ const CFDSearchResultsContainer: React.FC<CFDSearchResultsContainerProps> = ({
         loading={loading}
         onRuleUpdate={onRuleUpdate}
         onBulkAction={onBulkAction}
+        onAddRule={onAddRule}
+        onEditRule={onEditRule}
       />
 
 

@@ -6,12 +6,16 @@ interface ClickFloodDetectionDataTableProps {
   className?: string;
   initialData?: CFDRuleWithInheritance[];
   onDataChange?: (data: CFDRuleWithInheritance[]) => void;
+  onAddRule?: () => void;
+  onEditRule?: (rule: CFDRuleWithInheritance) => void;
 }
 
 const ClickFloodDetectionDataTable: React.FC<ClickFloodDetectionDataTableProps> = ({
   className,
   initialData = [],
-  onDataChange
+  onDataChange,
+  onAddRule,
+  onEditRule
 }) => {
   const [data, setData] = useState<CFDRuleWithInheritance[]>(initialData);
   const [loading, setLoading] = useState(false);
@@ -95,6 +99,8 @@ const ClickFloodDetectionDataTable: React.FC<ClickFloodDetectionDataTableProps> 
         onRuleUpdate={handleRuleUpdate}
         onBulkAction={handleBulkAction}
         onRefresh={handleRefresh}
+        onAddRule={onAddRule}
+        onEditRule={onEditRule}
       />
     </div>
   );

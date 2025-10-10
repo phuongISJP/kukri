@@ -42,7 +42,7 @@ export const useCFDRuleSearch = (initialData: CFDRuleWithInheritance[] = []): Us
       if (filters.siteIds) {
         const siteIds = filters.siteIds.split(',').map(id => parseInt(id.trim(), 10));
         filtered = filtered.filter(rule =>
-          rule.site_id !== null && siteIds.includes(rule.site_id)
+          rule.site_id !== null && rule.site_id.some(id => siteIds.includes(id))
         );
       }
 

@@ -50,7 +50,7 @@ export default async function ClickFloodDetectionPage() {
 
   return (
     <PageContainer>
-      <PageTitle>Click Flood Detection Rules</PageTitle>
+      <PageTitle>Click Flood Detection</PageTitle>
       <ClickFloodDetectionClient rulesData={rulesData} />
     </PageContainer>
   );

@@ -74,7 +74,7 @@ export const buildInheritanceChain = (rule: CFDRule): number[] => {
   } else if (rule.config_level === 'CAMPAIGN_SITE') {
     // Add global, campaign, and site to chain
     if (rule.campaign_id) chain.push(rule.campaign_id);
-    if (rule.site_id) chain.push(rule.site_id);
+    if (rule.site_id && rule.site_id.length > 0) chain.push(...rule.site_id);
     chain.push(rule.id);
   }
 

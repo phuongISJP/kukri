@@ -5,12 +5,15 @@ import { CFDRule, CFDRuleWithInheritance, CFDTableState, ViewMode } from '@/type
 import { StatusToggle } from './StatusToggle';
 import Pagination from '@/components/ui/Pagination';
 import ViewModeToggle from './ViewModeToggle';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 interface CFDDataTableProps {
   data: CFDRuleWithInheritance[];
   loading?: boolean;
   onRuleUpdate?: (ruleId: number, updates: Partial<CFDRule>) => void;
   onBulkAction?: (action: 'enable' | 'disable', ruleIds: number[]) => void;
+  onAddRule?: () => void;
+  onEditRule?: (rule: CFDRuleWithInheritance) => void;
   className?: string;
 }
 
@@ -19,6 +22,8 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
   loading = false,
   onRuleUpdate,
   onBulkAction,
+  onAddRule,
+  onEditRule,
   className
 }) => {
   const [tableState, setTableState] = useState<CFDTableState>({
@@ -39,6 +44,16 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
       return rules.sort((a, b) => {
         let comparison = 0;
         switch (tableState.sortBy) {
+          case 'campaign_id':
+            const aCampaign = a.campaign_id || 0;
+            const bCampaign = b.campaign_id || 0;
+            comparison = aCampaign - bCampaign;
+            break;
+          case 'site_id':
+            const aSite = a.site_id && a.site_id.length > 0 ? a.site_id[0] : 0;
+            const bSite = b.site_id && b.site_id.length > 0 ? b.site_id[0] : 0;
+            comparison = aSite - bSite;
+            break;
           case 'name':
             comparison = (a.name || '').localeCompare(b.name || '');
             break;
@@ -46,6 +61,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
             comparison = Number(b.status) - Number(a.status);
             break;
           case 'lastModified':
+          case 'created_at':
           default:
             comparison = new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
             break;
@@ -201,11 +217,11 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
       );
     }
     return tableState.sortDirection === 'asc' ? (
-      <svg className="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-4 h-4 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
       </svg>
     ) : (
-      <svg className="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-4 h-4 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
       </svg>
     );
@@ -217,7 +233,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
       key={rule.id}
       className={cn(
         'bg-white hover:bg-gray-50 border-b border-gray-100',
-        tableState.selectedRules.has(rule.id) && 'bg-blue-50'
+        tableState.selectedRules.has(rule.id) && 'bg-primary-50'
       )}
     >
       <td className="px-3 py-4 whitespace-nowrap">
@@ -225,7 +241,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
           type="checkbox"
           checked={tableState.selectedRules.has(rule.id)}
           onChange={(e) => handleSelectRule(rule.id, e.target.checked)}
-          className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 disabled:bg-gray-200 disabled:cursor-not-allowed"
+          className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 disabled:bg-gray-200 disabled:cursor-not-allowed"
           disabled={rule.config_level === 'GLOBAL'}
         />
       </td>
@@ -246,12 +262,12 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
         {rule.campaign_id || '-'}
       </td>
       <td className="px-3 py-4 whitespace-nowrap text-sm text-green-600 font-medium">
-        {rule.site_id || '-'}
+        {rule.site_id && rule.site_id.length > 0 ? rule.site_id.join(', ') : '-'}
       </td>
       <td className="px-3 py-4 whitespace-nowrap">
         <div className="flex flex-col gap-1">
           {rule.inheritedThresholds.minute.value && (
-            <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+            <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-primary-800">
               Min: {rule.inheritedThresholds.minute.value}
             </span>
           )}
@@ -280,11 +296,21 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
       </td>
       <td className="px-3 py-4 whitespace-nowrap text-sm font-medium">
         <div className="flex items-center gap-2">
-          <button className="text-blue-600 hover:text-blue-900" title="Edit rule">
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-            </svg>
-          </button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                onClick={() => onEditRule?.(rule)}
+                className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
+              >
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </button>
+            </TooltipTrigger>
+            <TooltipContent className="bg-gray-900 text-white border-gray-900">
+              <p>Edit configuration</p>
+            </TooltipContent>
+          </Tooltip>
         </div>
       </td>
     </tr>
@@ -299,7 +325,8 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
   }
 
   return (
-    <div className={cn('space-y-4', className)}>
+    <TooltipProvider delayDuration={0}>
+      <div className={cn('space-y-4', className)}>
       {/* Action Bar */}
       <div className="flex items-center justify-between bg-white border border-gray-200 rounded-lg px-4 py-3">
         <div className="flex items-center gap-4">
@@ -332,6 +359,19 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
             </>
           )}
 
+          {/* Add Rule Button */}
+          {onAddRule && (
+            <button
+              onClick={onAddRule}
+              className="px-3 py-1.5 text-sm font-medium text-white bg-primary-600 border border-primary-600 rounded-md hover:bg-primary-700 flex items-center gap-1"
+            >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
+              Add Configuration
+            </button>
+          )}
+
           {/* View Mode Toggle */}
           <ViewModeToggle
             viewMode={tableState.viewMode}
@@ -362,21 +402,33 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                 </th>
                 <th
                   className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
-                  onClick={() => handleSort('name')}
+                  onClick={() => handleSort('campaign_id')}
                 >
                   <div className="flex items-center gap-1">
                     Campaign ID
-                    {getSortIcon('name')}
+                    {getSortIcon('campaign_id')}
                   </div>
                 </th>
-                <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Site ID
+                <th
+                  className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                  onClick={() => handleSort('site_id')}
+                >
+                  <div className="flex items-center gap-1">
+                    Site ID
+                    {getSortIcon('site_id')}
+                  </div>
                 </th>
                 <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Thresholds
                 </th>
-                <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Status
+                <th
+                  className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                  onClick={() => handleSort('status')}
+                >
+                  <div className="flex items-center gap-1">
+                    Status
+                    {getSortIcon('status')}
+                  </div>
                 </th>
                 <th
                   className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
@@ -498,6 +550,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
 
 
     </div>
+    </TooltipProvider>
   );
 };
 

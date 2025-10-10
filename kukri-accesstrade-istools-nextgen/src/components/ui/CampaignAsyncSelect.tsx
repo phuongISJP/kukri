@@ -240,22 +240,30 @@ const CampaignAsyncSelect: React.FC<CampaignAsyncSelectProps> = ({
     noOptionsMessage: (provided: Record<string, unknown>) => ({
       ...provided,
       color: '#6b7280'
+    }),
+    menu: (provided: Record<string, unknown>) => ({
+      ...provided,
+      zIndex: 9999
+    }),
+    menuPortal: (provided: Record<string, unknown>) => ({
+      ...provided,
+      zIndex: 9999
     })
   };
 
   return (
     <div className={className}>
       <AsyncSelect<SelectOption<string>>
-        key={`campaign-select-${countryCode}-${refreshCounter}`} 
+        key={`campaign-select-${countryCode}-${refreshCounter}`}
         value={selectedValue}
         onChange={handleChange}
         loadOptions={loadOptionsWithCountry}
-        defaultOptions={initialCampaigns}  
-        cacheOptions={true}               
+        defaultOptions={initialCampaigns}
+        cacheOptions={true}
         placeholder={placeholder}
-        noOptionsMessage={({ inputValue }) => 
-          !inputValue || inputValue.length < 3 
-            ? hasLoadedInitial 
+        noOptionsMessage={({ inputValue }) =>
+          !inputValue || inputValue.length < 3
+            ? hasLoadedInitial
               ? 'Select a campaign or type to search...'
               : 'Loading campaigns...'
             : `No campaigns found for "${inputValue}"`
@@ -265,8 +273,7 @@ const CampaignAsyncSelect: React.FC<CampaignAsyncSelectProps> = ({
         isDisabled={disabled}
         isClearable
         isSearchable
-        menuPosition="fixed"
-        menuPortalTarget={document.body}
+        menuPlacement="bottom"
         classNamePrefix="campaign-select"
         aria-label="Campaign selection"
         aria-required={required}
