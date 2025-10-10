@@ -41,3 +41,55 @@
 
 /* Tailwind is now properly set up and ready to use! */
 
+/* shadcn/ui animations */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .animate-out {
+    @apply transition-all duration-200 ease-in;
+  }
+
+  .fade-in-0 {
+    @apply opacity-100;
+  }
+
+  .fade-out-0 {
+    @apply opacity-0;
+  }
+
+  .zoom-in-95 {
+    @apply scale-95;
+  }
+
+  .zoom-out-95 {
+    @apply scale-95;
+  }
+
+  .slide-in-from-left-1\/2 {
+    @apply translate-x-0;
+  }
+
+  .slide-in-from-top-48 {
+    @apply translate-y-0;
+  }
+
+  .slide-out-to-left-1\/2 {
+    @apply -translate-x-1/2;
+  }
+
+  .slide-out-to-top-48 {
+    @apply -translate-y-12;
+  }
+}
+

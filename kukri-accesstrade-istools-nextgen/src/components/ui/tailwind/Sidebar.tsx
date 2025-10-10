@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   Search,
   LogOut,
+  Shield,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useSidebar } from '@/contexts/SidebarContext';
@@ -30,21 +31,28 @@ export interface SidebarProps {
 
 // Default navigation items for istools
 const defaultNavigationItems: NavigationItem[] = [
-  { 
-    id: "dashboard", 
-    name: "Dashboard", 
-    icon: Home, 
+  {
+    id: "dashboard",
+    name: "Dashboard",
+    icon: Home,
     href: "/istools",
     description: "Main dashboard overview"
   },
-  { 
-    id: "rank-history", 
-    name: "Rank History Report", 
-    icon: BarChart3, 
+  {
+    id: "rank-history",
+    name: "Rank History Report",
+    icon: BarChart3,
     href: "/istools/rank-history-report",
     description: "Publisher ranking reports"
   },
-  
+  {
+    id: "click-flood-detection",
+    name: "Click Flood Detection",
+    icon: Shield,
+    href: "/istools/click-flood-detection",
+    description: "Monitor and detect click fraud patterns"
+  },
+
 ];
 
 export function Sidebar({ className = "", navigationItems = defaultNavigationItems }: SidebarProps) {

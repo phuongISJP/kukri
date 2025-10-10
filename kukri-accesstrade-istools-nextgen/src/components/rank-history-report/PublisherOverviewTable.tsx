@@ -1,9 +1,9 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
 import { LoadingSpinner } from '@/components/ui/tailwind';
-import StatusBadge from './tailwind/StatusBadge';
-import MonthlyRecordsTable from './MonthlyRecordsTable';
-import Pagination from './Pagination';
+import StatusBadge from '../ui/tailwind/StatusBadge';
+import MonthlyRecordsTable from '../ui/MonthlyRecordsTable';
+import Pagination from '../ui/Pagination';
 import type { PublisherTableProps, Publisher, MonthlyRecord } from '@/types/publisher';
 
 const getRecentChangesText = (recentChanges: number): string => {
