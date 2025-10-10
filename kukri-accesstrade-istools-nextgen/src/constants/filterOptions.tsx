@@ -55,3 +55,16 @@ export const publisherStatusOptions: SelectOption<PublisherStatus>[] = [
   { value: 'DENIED', label: 'Denied' },
 ];
 
+export const cfdConfigLevelOptions: SelectOption<string>[] = [
+  { value: 'ALL', label: 'All Levels' },
+  { value: 'GLOBAL', label: 'Global' },
+  { value: 'CAMPAIGN', label: 'Campaign' },
+  { value: 'CAMPAIGN_SITE', label: 'Campaign Site' },
+];
+
+export const cfdStatusOptions: SelectOption<string>[] = [
+  { value: 'ALL', label: 'All' },
+  { value: 'ENABLE', label: 'Enable' },
+  { value: 'DISABLE', label: 'Disable' },
+];
+

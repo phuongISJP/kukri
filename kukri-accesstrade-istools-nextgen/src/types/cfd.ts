@@ -76,3 +76,10 @@ export interface CFDRulesData {
   orphanedRules: CFDRule[];
   conflictRules: CFDRule[];
 }
+
+export interface CFDFilters {
+  configLevel?: 'GLOBAL' | 'CAMPAIGN' | 'CAMPAIGN_SITE' | 'ALL';
+  campaignId?: string | null;
+  siteIds?: string;
+  status?: 'ENABLE' | 'DISABLE' | 'ALL';
+}
