@@ -6,25 +6,27 @@ import ClickFloodDetectionClient from '@/components/click-flood-detection/ClickF
 import { PageContainer } from '@/components/ui/PageContainer';
 import { PageTitle } from '@/components/ui/PageTitle';
 
-// This is a server component, so we can fetch data directly
+/**
+ * Load CFD rules data from mock file
+ * This is a server component, so we can read files directly
+ *
+ * Note: API integration is ready in CFDService, but temporarily using mock data
+ */
 async function getRulesData(): Promise<CFDRulesData> {
   const filePath = path.join(process.cwd(), 'public', 'mocks', 'rules.json');
   try {
     const fileContents = await fs.readFile(filePath, 'utf8');
-    const response = JSON.parse(fileContents);
-    
-    // Transform the flat array into categorized rules
-    const rules = response.data || [];
-    
-    const globalRules = rules.filter((rule: { config_level: string }) => rule.config_level === 'GLOBAL');
-    const campaignRules = rules.filter((rule: { config_level: string }) => rule.config_level === 'CAMPAIGN');
-    const siteRules = rules.filter((rule: { config_level: string }) => rule.config_level === 'CAMPAIGN_SITE');
+    const rules = JSON.parse(fileContents);
 
-    // For now, we'll treat all rules as non-orphaned and non-conflicting
-    // In a real implementation, these would be calculated based on business logic
+    const rulesArray = Array.isArray(rules) ? rules : [];
+
+    const globalRules = rulesArray.filter((rule: { config_level: string }) => rule.config_level === 'GLOBAL');
+    const campaignRules = rulesArray.filter((rule: { config_level: string }) => rule.config_level === 'CAMPAIGN');
+    const siteRules = rulesArray.filter((rule: { config_level: string }) => rule.config_level === 'CAMPAIGN_SITE');
+
     const orphanedRules: never[] = [];
     const conflictRules: never[] = [];
-    
+
     return {
       globalRules,
       campaignRules,
@@ -34,7 +36,6 @@ async function getRulesData(): Promise<CFDRulesData> {
     };
   } catch (error) {
     console.error('Failed to read or parse mock data:', error);
-    // Return empty structure in case of error
     return {
       globalRules: [],
       campaignRules: [],

@@ -6,9 +6,6 @@ import { ThresholdSource } from '@/types/cfd';
 import { Badge } from '@/components/ui/badge';
 import { getTestIdValue } from '@/utils/testId';
 
-/**
- * Shared interfaces
- */
 interface BaseThresholdProps {
   ruleId: string;
   hasConflict?: boolean;
@@ -27,9 +24,6 @@ interface MultipleThresholdsProps extends BaseThresholdProps {
   };
 }
 
-/**
- * Shared utility functions
- */
 const formatValue = (value: number | null): string => {
   if (value === null) return '-';
   return value.toLocaleString();
@@ -63,9 +57,6 @@ const getTooltipContent = (label: string, threshold: ThresholdSource, hasConflic
   return content;
 };
 
-/**
- * ThresholdBadge - Display threshold as a badge (compact)
- */
 export const ThresholdBadge: React.FC<SingleThresholdProps> = ({
   ruleId,
   type,
@@ -116,9 +107,6 @@ export const ThresholdBadge: React.FC<SingleThresholdProps> = ({
   );
 };
 
-/**
- * ThresholdCell - Display single threshold in table cell format
- */
 export const ThresholdCell: React.FC<SingleThresholdProps> = ({
   ruleId,
   type,
@@ -181,9 +169,6 @@ export const ThresholdCell: React.FC<SingleThresholdProps> = ({
   );
 };
 
-/**
- * ThresholdsCell - Display all three thresholds as badges
- */
 export const ThresholdsCell: React.FC<MultipleThresholdsProps> = ({
   ruleId,
   thresholds,

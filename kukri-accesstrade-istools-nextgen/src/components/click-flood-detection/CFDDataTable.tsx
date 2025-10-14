@@ -6,10 +6,13 @@ import { StatusToggle } from './StatusToggle';
 import Pagination from '@/components/ui/Pagination';
 import ViewModeToggle from './ViewModeToggle';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { SearchX } from 'lucide-react';
 
 interface CFDDataTableProps {
   data: CFDRuleWithInheritance[];
   loading?: boolean;
+  hasSearched?: boolean;
+  isBulkActionInProgress?: boolean;
   onRuleUpdate?: (ruleId: number, updates: Partial<CFDRule>) => void;
   onBulkAction?: (action: 'enable' | 'disable', ruleIds: number[]) => void;
   onAddRule?: () => void;
@@ -20,6 +23,8 @@ interface CFDDataTableProps {
 const CFDDataTable: React.FC<CFDDataTableProps> = ({
   data,
   loading = false,
+  hasSearched = false,
+  isBulkActionInProgress = false,
   onRuleUpdate,
   onBulkAction,
   onAddRule,
@@ -36,6 +41,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
 
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
+  const [hasSearchedPrev, setHasSearchedPrev] = useState(false);
 
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
 
@@ -53,9 +59,6 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
             const aSite = a.site_id && a.site_id.length > 0 ? a.site_id[0] : 0;
             const bSite = b.site_id && b.site_id.length > 0 ? b.site_id[0] : 0;
             comparison = aSite - bSite;
-            break;
-          case 'name':
-            comparison = (a.name || '').localeCompare(b.name || '');
             break;
           case 'status':
             comparison = Number(b.status) - Number(a.status);
@@ -82,19 +85,14 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
   const filteredAndSortedData = useMemo(() => {
     const flattened: CFDRuleWithInheritance[] = [];
 
-    // In List View, show all rules regardless of collapse state
-    // In Group View, respect collapse state
     const isListView = tableState.viewMode === 'list';
 
-    // Always include global rules
     flattened.push(...groupedData.global);
 
-    // Include campaign rules
     if (isListView || !collapsedGroups.has('campaign')) {
       flattened.push(...groupedData.campaign);
     }
 
-    // Include site rules
     if (isListView || !collapsedGroups.has('site')) {
       flattened.push(...groupedData.site);
     }
@@ -102,6 +100,15 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
     return flattened;
   }, [groupedData, collapsedGroups, tableState.viewMode]);
 
+  // Reset page when a new search is performed (hasSearched changes from false to true)
+  useEffect(() => {
+    if (hasSearched && !hasSearchedPrev) {
+      setCurrentPage(1);
+    }
+    setHasSearchedPrev(hasSearched);
+  }, [hasSearched, hasSearchedPrev]);
+
+  // Reset page when data length changes (for data refresh scenarios)
   useEffect(() => {
     setCurrentPage(1);
   }, [data.length, collapsedGroups]);
@@ -128,6 +135,27 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
       site: paginatedData.filter(rule => rule.config_level === 'CAMPAIGN_SITE')
     };
   }, [paginatedData]);
+
+  // Calculate selected rules statistics for smart button states
+  const selectedRulesStats = useMemo(() => {
+    const selectedIds = Array.from(tableState.selectedRules);
+    
+    // Defensive: Filter out any rules that don't exist in current data
+    // and exclude GLOBAL rules (shouldn't be selectable but defensive check)
+    const selectedRulesData = data.filter(rule => 
+      selectedIds.includes(rule.id) && rule.config_level !== 'GLOBAL'
+    );
+    
+    const enabledCount = selectedRulesData.filter(rule => rule.status === true).length;
+    const disabledCount = selectedRulesData.filter(rule => rule.status === false).length;
+    
+    return {
+      total: selectedIds.length,
+      validCount: selectedRulesData.length,  // Actual actionable items
+      enabledCount,   // Items currently enabled (can be disabled)
+      disabledCount   // Items currently disabled (can be enabled)
+    };
+  }, [tableState.selectedRules, data]);
 
   const handleSort = useCallback((column: CFDTableState['sortBy']) => {
     setTableState(prev => ({
@@ -157,16 +185,31 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
   }, [paginatedData]);
 
   const handleStatusToggle = useCallback((ruleId: number, status: boolean) => {
+    // Prevent calls during bulk action
+    if (isBulkActionInProgress) {
+      return;
+    }
     onRuleUpdate?.(ruleId, { status });
-  }, [onRuleUpdate]);
+  }, [onRuleUpdate, isBulkActionInProgress]);
 
-  const handleBulkAction = useCallback((action: 'enable' | 'disable' ) => {
+  const handleBulkAction = useCallback((action: 'enable' | 'disable') => {
     const selectedIds = Array.from(tableState.selectedRules);
-    if (selectedIds.length > 0) {
-      onBulkAction?.(action, selectedIds);
+    
+    // Filter to only send IDs that need the action
+    const targetStatus = action === 'enable';
+    const relevantIds = data
+      .filter(rule => 
+        selectedIds.includes(rule.id) && 
+        rule.config_level !== 'GLOBAL' &&
+        rule.status !== targetStatus  // Only send items that need status change
+      )
+      .map(rule => rule.id);
+    
+    if (relevantIds.length > 0) {
+      onBulkAction?.(action, relevantIds);
       setTableState(prev => ({ ...prev, selectedRules: new Set() }));
     }
-  }, [tableState.selectedRules, onBulkAction]);
+  }, [tableState.selectedRules, data, onBulkAction]);
 
   const toggleGroup = useCallback((groupType: string) => {
     setCollapsedGroups(prev => {
@@ -185,7 +228,6 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
       ...prev,
       viewMode: mode
     }));
-    // Reset to first page when changing view mode
     setCurrentPage(1);
   }, []);
 
@@ -200,13 +242,33 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
     });
   };
 
-  // Helper function to get global index for a rule
-  const getGlobalIndex = (ruleId: number): number => {
-    const indexInFiltered = filteredAndSortedData.findIndex(rule => rule.id === ruleId);
-    return indexInFiltered + 1;
+  const formatSiteIds = (siteIds: number[] | null, maxDisplay = 2) => {
+    if (!siteIds) {
+      return { display: '-', full: null, hasMore: false, remaining: 0 };
+    }
+
+    // siteIds is guaranteed to be number[] here by type
+    const idsArray = siteIds;
+
+    if (idsArray.length === 0) {
+      return { display: '-', full: null, hasMore: false, remaining: 0 };
+    }
+
+    const displayIds = idsArray.slice(0, maxDisplay);
+    const remaining = idsArray.length - maxDisplay;
+
+    return {
+      display: displayIds.join(', '),
+      full: idsArray.join(', '),
+      hasMore: remaining > 0,
+      remaining
+    };
   };
 
-
+  const getGlobalIndex = useCallback((ruleId: number): number => {
+    const indexInFiltered = filteredAndSortedData.findIndex(rule => rule.id === ruleId);
+    return indexInFiltered + 1;
+  }, [filteredAndSortedData]);
 
   const getSortIcon = (column: CFDTableState['sortBy']) => {
     if (tableState.sortBy !== column) {
@@ -227,8 +289,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
     );
   };
 
-  // Helper function to render a single rule row
-  const renderRuleRow = (rule: CFDRuleWithInheritance) => (
+  const renderRuleRow = useCallback((rule: CFDRuleWithInheritance) => (
     <tr
       key={rule.id}
       className={cn(
@@ -262,7 +323,38 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
         {rule.campaign_id || '-'}
       </td>
       <td className="px-3 py-4 whitespace-nowrap text-sm text-green-600 font-medium">
-        {rule.site_id && rule.site_id.length > 0 ? rule.site_id.join(', ') : '-'}
+        {(() => {
+          const siteIdInfo = formatSiteIds(rule.site_id);
+
+          if (!siteIdInfo.full) {
+            return '-';
+          }
+
+          if (!siteIdInfo.hasMore) {
+            return siteIdInfo.display;
+          }
+
+          return (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="cursor-help">
+                  {siteIdInfo.display}
+                  <span className="ml-1 text-xs text-gray-500 font-normal">
+                    +{siteIdInfo.remaining} more
+                  </span>
+                </span>
+              </TooltipTrigger>
+              <TooltipContent className="bg-gray-900 text-white border-gray-900 max-w-md">
+                <div className="text-sm">
+                  <div className="font-semibold mb-2">All Site IDs:</div>
+                  <div className="whitespace-normal break-words leading-relaxed">
+                    {rule.site_id?.join(', ')}
+                  </div>
+                </div>
+              </TooltipContent>
+            </Tooltip>
+          );
+        })()}
       </td>
       <td className="px-3 py-4 whitespace-nowrap">
         <div className="flex flex-col gap-1">
@@ -288,7 +380,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
           id={rule.id.toString()}
           checked={rule.status}
           onChange={(checked) => handleStatusToggle(rule.id, checked)}
-          disabled={rule.config_level === 'GLOBAL'}
+          disabled={rule.config_level === 'GLOBAL' || isBulkActionInProgress}
         />
       </td>
       <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-600">
@@ -314,12 +406,12 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
         </div>
       </td>
     </tr>
-  );
+  ), [handleSelectRule, handleStatusToggle, onEditRule, tableState.selectedRules, isBulkActionInProgress, getGlobalIndex]);
 
   if (loading) {
     return (
       <div className="flex justify-center items-center py-12">
-        <LoadingSpinner size="lg" />
+        <LoadingSpinner size="lg" message='Searching...' />
       </div>
     );
   }
@@ -327,229 +419,291 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
   return (
     <TooltipProvider delayDuration={0}>
       <div className={cn('space-y-4', className)}>
-      {/* Action Bar */}
-      <div className="flex items-center justify-between bg-white border border-gray-200 rounded-lg px-4 py-3">
-        <div className="flex items-center gap-4">
-          <span className="text-sm text-gray-600">
-            {filteredAndSortedData.length.toLocaleString()} rules found
-            {tableState.selectedRules.size > 0 && (
-              <span className="ml-2 text-blue-600">
-                ({tableState.selectedRules.size} selected)
+        {/* Action Bar - Only show when there are results */}
+        {filteredAndSortedData.length > 0 && (
+          <div className="flex items-center justify-between bg-white border border-gray-200 rounded-lg px-4 py-3">
+            <div className="flex items-center gap-4">
+              <span className="text-sm text-gray-600">
+                {filteredAndSortedData.length.toLocaleString()} rules found
+                {tableState.selectedRules.size > 0 && (
+                  <span className="ml-2 text-blue-600">
+                    ({tableState.selectedRules.size} selected)
+                  </span>
+                )}
               </span>
-            )}
-          </span>
-        </div>
+            </div>
 
-        <div className="flex items-center gap-2">
-          {/* Bulk Actions */}
-          {tableState.selectedRules.size > 0 && (
-            <>
-              <button
-                onClick={() => handleBulkAction('enable')}
-                className="px-3 py-1.5 text-sm font-medium text-green-700 bg-green-50 border border-green-200 rounded-md hover:bg-green-100"
-              >
-                Enable ({tableState.selectedRules.size})
-              </button>
-              <button
-                onClick={() => handleBulkAction('disable')}
-                className="px-3 py-1.5 text-sm font-medium text-orange-700 bg-orange-50 border border-orange-200 rounded-md hover:bg-orange-100"
-              >
-                Disable ({tableState.selectedRules.size})
-              </button>
-            </>
-          )}
-
-          {/* Add Rule Button */}
-          {onAddRule && (
-            <button
-              onClick={onAddRule}
-              className="px-3 py-1.5 text-sm font-medium text-white bg-primary-600 border border-primary-600 rounded-md hover:bg-primary-700 flex items-center gap-1"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-              </svg>
-              Add Configuration
-            </button>
-          )}
-
-          {/* View Mode Toggle */}
-          <ViewModeToggle
-            viewMode={tableState.viewMode}
-            onViewModeChange={handleViewModeChange}
-          />
-        </div>
-      </div>
-
-      {/* Main Table */}
-      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-3 py-3 text-left">
-                  <input
-                    type="checkbox"
-                    checked={paginatedData.filter(rule => rule.config_level !== 'GLOBAL').length > 0 && paginatedData.filter(rule => rule.config_level !== 'GLOBAL').every(rule => tableState.selectedRules.has(rule.id))}
-                    onChange={(e) => handleSelectAll(e.target.checked)}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                  />
-                </th>
-                <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  ID
-                </th>
-                <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Level
-                </th>
-                <th
-                  className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
-                  onClick={() => handleSort('campaign_id')}
-                >
-                  <div className="flex items-center gap-1">
-                    Campaign ID
-                    {getSortIcon('campaign_id')}
-                  </div>
-                </th>
-                <th
-                  className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
-                  onClick={() => handleSort('site_id')}
-                >
-                  <div className="flex items-center gap-1">
-                    Site ID
-                    {getSortIcon('site_id')}
-                  </div>
-                </th>
-                <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Thresholds
-                </th>
-                <th
-                  className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
-                  onClick={() => handleSort('status')}
-                >
-                  <div className="flex items-center gap-1">
-                    Status
-                    {getSortIcon('status')}
-                  </div>
-                </th>
-                <th
-                  className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
-                  onClick={() => handleSort('lastModified')}
-                >
-                  <div className="flex items-center gap-1">
-                    Updated
-                    {getSortIcon('lastModified')}
-                  </div>
-                </th>
-                <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white">
-              {tableState.viewMode === 'group' ? (
+            <div className="flex items-center gap-2">
+              {/* Bulk Actions */}
+              {tableState.selectedRules.size > 0 && (
                 <>
-                  {/* GROUP VIEW MODE */}
-                  {/* Global Rules Group */}
-                  {paginatedGroupedData.global.length > 0 && (
-                    <>
-                      <tr className="bg-purple-50 border-b border-purple-200">
-                        <td colSpan={9} className="px-3 py-3">
-                          <div className="flex items-center gap-2 text-sm font-medium text-purple-700">
-                            Global
-                          </div>
-                        </td>
-                      </tr>
-                      {paginatedGroupedData.global.map(renderRuleRow)}
-                    </>
-                  )}
-
-                  {/* Campaign Rules Group */}
-                  {groupedData.campaign.length > 0 && (
-                    <>
-                      <tr className="bg-blue-50 border-b border-blue-200">
-                        <td colSpan={9} className="px-3 py-3">
-                          <button
-                            onClick={() => toggleGroup('campaign')}
-                            className="flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900"
-                          >
-                            <svg
-                              className={cn(
-                                "w-4 h-4 transition-transform",
-                                collapsedGroups.has('campaign') ? 'rotate-0' : 'rotate-90'
-                              )}
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                            </svg>
-                            Campaign ({groupedData.campaign.length})
-                          </button>
-                        </td>
-                      </tr>
-                      {!collapsedGroups.has('campaign') && paginatedGroupedData.campaign.map(renderRuleRow)}
-                    </>
-                  )}
-
-                  {/* Campaign Site Rules Group */}
-                  {groupedData.site.length > 0 && (
-                    <>
-                      <tr className="bg-green-50 border-b border-green-200">
-                        <td colSpan={9} className="px-3 py-3">
-                          <button
-                            onClick={() => toggleGroup('site')}
-                            className="flex items-center gap-2 text-sm font-medium text-green-700 hover:text-green-900"
-                          >
-                            <svg
-                              className={cn(
-                                "w-4 h-4 transition-transform",
-                                collapsedGroups.has('site') ? 'rotate-0' : 'rotate-90'
-                              )}
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                            </svg>
-                            Campaign Site ({groupedData.site.length})
-                          </button>
-                        </td>
-                      </tr>
-                      {!collapsedGroups.has('site') && paginatedGroupedData.site.map(renderRuleRow)}
-                    </>
-                  )}
-                </>
-              ) : (
-                <>
-                  {/* LIST VIEW MODE - Flat list of all rules */}
-                  {paginatedData.map(renderRuleRow)}
+                  <button
+                    onClick={() => handleBulkAction('enable')}
+                    disabled={selectedRulesStats.disabledCount === 0}
+                    className={cn(
+                      "px-3 py-1.5 text-sm font-medium rounded-md border transition-colors",
+                      selectedRulesStats.disabledCount === 0
+                        ? "text-gray-400 bg-gray-50 border-gray-200 cursor-not-allowed opacity-60"
+                        : "text-green-700 bg-green-50 border-green-200 hover:bg-green-100"
+                    )}
+                    title={
+                      selectedRulesStats.disabledCount === 0 
+                        ? "No disabled rules selected" 
+                        : `Enable ${selectedRulesStats.disabledCount} rule(s)`
+                    }
+                  >
+                    Enable {selectedRulesStats.disabledCount > 0 && `(${selectedRulesStats.disabledCount})`}
+                  </button>
+                  <button
+                    onClick={() => handleBulkAction('disable')}
+                    disabled={selectedRulesStats.enabledCount === 0}
+                    className={cn(
+                      "px-3 py-1.5 text-sm font-medium rounded-md border transition-colors",
+                      selectedRulesStats.enabledCount === 0
+                        ? "text-gray-400 bg-gray-50 border-gray-200 cursor-not-allowed opacity-60"
+                        : "text-orange-700 bg-orange-50 border-orange-200 hover:bg-orange-100"
+                    )}
+                    title={
+                      selectedRulesStats.enabledCount === 0 
+                        ? "No enabled rules selected" 
+                        : `Disable ${selectedRulesStats.enabledCount} rule(s)`
+                    }
+                  >
+                    Disable {selectedRulesStats.enabledCount > 0 && `(${selectedRulesStats.enabledCount})`}
+                  </button>
                 </>
               )}
-            </tbody>
-          </table>
-        </div>
 
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="px-4 py-3 border-t border-gray-200">
-            <Pagination
-              pagination={{
-                currentPage: validCurrentPage,
-                totalPages,
-                pageSize,
-                totalRecords: filteredAndSortedData.length
-              }}
-              onPageChange={(page, size) => {
-                setCurrentPage(page);
-                setPageSize(size);
-              }}
-              itemName="rules"
-            />
+              {/* Add Rule Button */}
+              {onAddRule && (
+                <button
+                  onClick={onAddRule}
+                  className="px-3 py-1.5 text-sm font-medium text-white bg-primary-600 border border-primary-600 rounded-md hover:bg-primary-700 flex items-center gap-1"
+                >
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                  Add Configuration
+                </button>
+              )}
+              {/* View Mode Toggle */}
+              <ViewModeToggle
+                viewMode={tableState.viewMode}
+                onViewModeChange={handleViewModeChange}
+              />
+            </div>
           </div>
         )}
+
+        {/* Empty State - Only show after search has been performed */}
+        {filteredAndSortedData.length === 0 && !loading && hasSearched && (
+          <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+            <div className="text-center py-12">
+              <SearchX className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+              <div className="text-gray-400 text-lg mb-2">
+                No rules found
+              </div>
+              <div className="text-gray-500 text-sm mb-6">
+                Try adjusting your search filters or criteria
+              </div>
+              {onAddRule && (
+                <button
+                  onClick={onAddRule}
+                  className="px-4 py-2 text-sm font-medium text-white bg-primary-600 border border-primary-600 rounded-md hover:bg-primary-700 flex items-center gap-2 mx-auto"
+                >
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                  Add Configuration
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Initial State - Show before any search is performed */}
+        {filteredAndSortedData.length === 0 && !loading && !hasSearched && (
+          <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+            <div className="text-center py-12">
+              <div className="text-gray-400 text-lg mb-2">
+                No search criteria applied
+              </div>
+              <div className="text-gray-500 text-sm">
+                Use the filter panel above to search for rules
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Main Table */}
+        {filteredAndSortedData.length > 0 && (
+          <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-3 py-3 text-left">
+                      <input
+                        type="checkbox"
+                        checked={paginatedData.filter(rule => rule.config_level !== 'GLOBAL').length > 0 && paginatedData.filter(rule => rule.config_level !== 'GLOBAL').every(rule => tableState.selectedRules.has(rule.id))}
+                        onChange={(e) => handleSelectAll(e.target.checked)}
+                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                      />
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      ID
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      Level
+                    </th>
+                    <th
+                      className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                      onClick={() => handleSort('campaign_id')}
+                    >
+                      <div className="flex items-center gap-1">
+                        Campaign ID
+                        {getSortIcon('campaign_id')}
+                      </div>
+                    </th>
+                    <th
+                      className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                      onClick={() => handleSort('site_id')}
+                    >
+                      <div className="flex items-center gap-1">
+                        Site ID{getSortIcon('site_id')}
+                      </div>
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      Thresholds
+                    </th>
+                    <th
+                      className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                      onClick={() => handleSort('status')}
+                    >
+                      <div className="flex items-center gap-1">
+                        Status
+                        {getSortIcon('status')}
+                      </div>
+                    </th>
+                    <th
+                      className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                      onClick={() => handleSort('lastModified')}
+                    >
+                      <div className="flex items-center gap-1">
+                        Updated
+                        {getSortIcon('lastModified')}
+                      </div>
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white">
+                  {tableState.viewMode === 'group' ? (
+                    <>
+                      {/* GROUP VIEW MODE */}
+                      {/* Global Rules Group */}
+                      {paginatedGroupedData.global.length > 0 && (
+                        <>
+                          <tr className="bg-purple-50 border-b border-purple-200">
+                            <td colSpan={9} className="px-3 py-3">
+                              <div className="flex items-center gap-2 text-sm font-medium text-purple-700">
+                                Global
+                              </div>
+                            </td>
+                          </tr>
+                          {paginatedGroupedData.global.map(renderRuleRow)}
+                        </>
+                      )}
+
+                      {/* Campaign Rules Group */}
+                      {groupedData.campaign.length > 0 && (
+                        <>
+                          <tr className="bg-blue-50 border-b border-blue-200">
+                            <td colSpan={9} className="px-3 py-3">
+                              <button
+                                onClick={() => toggleGroup('campaign')}
+                                className="flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900"
+                              >
+                                <svg
+                                  className={cn(
+                                    "w-4 h-4 transition-transform",
+                                    collapsedGroups.has('campaign') ? 'rotate-0' : 'rotate-90'
+                                  )}
+                                  fill="none"
+                                  viewBox="0 0 24 24"
+                                  stroke="currentColor"
+                                >
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                </svg>
+                                Campaign ({groupedData.campaign.length})
+                              </button>
+                            </td>
+                          </tr>
+                          {!collapsedGroups.has('campaign') && paginatedGroupedData.campaign.map(renderRuleRow)}
+                        </>
+                      )}
+
+                      {/* Campaign Site Rules Group */}
+                      {groupedData.site.length > 0 && (
+                        <>
+                          <tr className="bg-green-50 border-b border-green-200">
+                            <td colSpan={9} className="px-3 py-3">
+                              <button
+                                onClick={() => toggleGroup('site')}
+                                className="flex items-center gap-2 text-sm font-medium text-green-700 hover:text-green-900"
+                              >
+                                <svg
+                                  className={cn(
+                                    "w-4 h-4 transition-transform",
+                                    collapsedGroups.has('site') ? 'rotate-0' : 'rotate-90'
+                                  )}
+                                  fill="none"
+                                  viewBox="0 0 24 24"
+                                  stroke="currentColor"
+                                >
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                </svg>
+                                Campaign Site ({groupedData.site.length})
+                              </button>
+                            </td>
+                          </tr>
+                          {!collapsedGroups.has('site') && paginatedGroupedData.site.map(renderRuleRow)}
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      {/* LIST VIEW MODE - Flat list of all rules */}
+                      {paginatedData.map(renderRuleRow)}
+                    </>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Pagination */}
+            <div className="px-4 py-3 border-t border-gray-200">
+              <Pagination
+                pageSizeOptions={[10, 20, 50, 100]}
+                pagination={{
+                  currentPage: validCurrentPage,
+                  totalPages,
+                  pageSize,
+                  totalRecords: filteredAndSortedData.length
+                }}
+                onPageChange={(page, size) => {
+                  setCurrentPage(page);
+                  setPageSize(size);
+                }}
+                itemName="rules"
+              />
+            </div>
+          </div>
+        )}
+
       </div>
-
-
-    </div>
     </TooltipProvider>
   );
 };

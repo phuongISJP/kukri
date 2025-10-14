@@ -15,6 +15,7 @@ export interface CFDRule {
   created_by: string;
   name?: string;
   lastModified?: string;
+  children?: number[];
 }
 
 export interface CFDRuleWithInheritance extends CFDRule {
@@ -43,14 +44,15 @@ export type ViewMode = 'group' | 'list';
 
 export interface CFDTableState {
   selectedRules: Set<number>;
-  expandedRules: Set<string>;
+  expandedRules: Set<number>;
   sortBy: 'created_at' | 'config_level' | 'campaign_id' | 'site_id' | 'status' | 'lastModified';
   sortDirection: 'asc' | 'desc';
   viewMode: ViewMode;
+  filter?: CFDFilters;
 }
 
 export interface BulkAction {
-  type: 'enable' | 'disable' | 'delete';
+  type: 'enable' | 'disable';
   ruleIds: number[];
 }
 
@@ -115,4 +117,5 @@ export interface CFDRuleFormModalProps {
   mode: CFDFormMode;
   rule?: CFDRule | null;
   onSubmit: (rule: Partial<CFDRule>) => Promise<void>;
+  allRules?: CFDRule[];
 }

@@ -233,6 +233,73 @@ const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 ## Current Features
 
 1. **Rank History Report** - Publisher ranking history analysis
-2. **Click Flood Detection** - Fraud detection and rule management
+2. **Click Flood Detection** - Fraud detection and rule management with full CRUD operations
 3. **Multi-country Support** - Switchable country selection (ID/VN/TH)
 4. **Authentication** - Super sign-in with AES encryption
+
+## Click Flood Detection (CFD) Feature
+
+### API Endpoints
+
+The CFD feature integrates with the following API endpoints:
+
+```typescript
+// Fetch all CFD rules
+GET /api/click-flood-detection/rules
+Response: { data: CFDRule[] }
+
+// Create new CFD rule
+POST /api/click-flood-detection/rules
+Body: Partial<CFDRule>
+Response: { data: CFDRule, message: string }
+
+// Update existing CFD rule
+PUT /api/click-flood-detection/rules/:id
+Body: Partial<CFDRule>
+Response: { data: CFDRule, message: string }
+
+// Toggle single rule status
+PATCH /api/click-flood-detection/rules/:id/status
+Body: { status: boolean }
+Response: { data: { id: number, status: boolean }, message: string }
+
+// Bulk toggle status
+PATCH /api/click-flood-detection/rules/bulk/status
+Body: { ruleIds: number[], status: boolean }
+Response: { data: { updated: number }, message: string }
+```
+
+### CFD Services and Hooks
+
+**CFDService** (`src/services/CFDService.ts`):
+- `fetchRules()` - Fetch all CFD rules
+- `createRule(data)` - Create new rule
+- `updateRule(id, data)` - Update existing rule
+- `toggleRuleStatus(id, status)` - Toggle single rule status
+- `bulkToggleStatus(ruleIds, status)` - Bulk toggle status
+
+**useCFDRulesApi** (`src/hooks/useCFDRulesApi.ts`):
+- Custom React hook wrapping CFDService
+- Provides loading states and error handling
+- Supports optimistic updates
+
+**useCFDData** (`src/hooks/useCFDData.ts`):
+- Manages CFD rules data with inheritance calculation
+- Integrates with CFDService for API calls
+- Provides `refresh()`, `updateRule()`, and `bulkAction()` methods
+
+### Important Notes
+
+- **No Delete Functionality**: CFD rules cannot be deleted, only enabled/disabled via status toggle
+- **Mobile Responsive**: All CFD components are fully responsive (320px+)
+- **Optimistic Updates**: Status changes update UI immediately before API confirmation
+- **Error Handling**: Comprehensive error handling with user-friendly messages
+- **Loading States**: Loading indicators during all API operations
+
+### CFD Components
+
+- `CFDRuleFormModal` - Multi-step wizard for creating/editing rules with draft autosave
+- `CFDFilterPanel` - Mobile-responsive filter panel for searching rules
+- `CFDDataTable` - Responsive table with sorting, selection, and status toggle
+- `BulkActionsPanel` - Mobile-optimized bulk enable/disable actions (no delete)
+- `ClickFloodDetectionClient` - Main client component orchestrating all CFD functionality

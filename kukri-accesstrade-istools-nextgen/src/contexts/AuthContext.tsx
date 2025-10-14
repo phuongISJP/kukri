@@ -271,7 +271,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
       const correlationId = stringService.generateUuid();
       return await jwtService.generateRequestHeaders(correlationId);
-    } catch (error) {
+    } catch {
       throw new Error('Failed to generate authentication headers');
     }
   };

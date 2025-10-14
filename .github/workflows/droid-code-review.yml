@@ -189,14 +189,14 @@ jobs:
           echo "Running code review analysis..."
           droid exec --auto high -f prompt.txt
           
-          if [ ! -f comments.json ]; then
-            echo "❌ ERROR: droid exec did not create comments.json"
+          if [ ! -f review.json ]; then
+            echo "❌ ERROR: droid exec did not create review.json"
             echo "This usually indicates the review run failed (e.g. missing FACTORY_API_KEY or runtime error)."
             exit 1
           fi
           
           echo "=== Review Results ==="
-          cat comments.json
+          cat review.json
 
       - name: Submit inline review comments
         uses: actions/github-script@v7
@@ -205,52 +205,62 @@ jobs:
             const fs = require('fs');
             const prNumber = context.payload.pull_request.number;
             
-            if (!fs.existsSync('comments.json')) {
-              core.info('comments.json missing; skipping review submission');
+            if (!fs.existsSync('review.json')) {
+              core.info('review.json missing; skipping review submission');
               return;
             }
             
-            const comments = JSON.parse(fs.readFileSync('comments.json', 'utf8'));
+            const reviewData = JSON.parse(fs.readFileSync('review.json', 'utf8'));
+            const { score = 0, strengths = [], comments = [] } = reviewData;
             
-            if (!Array.isArray(comments) || comments.length === 0) {
-              // Check if we already have a "no issues" comment
-              const existing = await github.paginate(github.rest.issues.listComments, {
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: prNumber,
-                per_page: 100
-              });
+            // Build comprehensive summary
+            let summaryBody = `## 🤖 Automated Code Review\n\n**Quality Score:** ${score}/10\n\n`;
             
-              const hasNoIssuesComment = existing.some(c => 
-                c.user.login.includes('[bot]') && 
-                /no issues found|lgtm|✅/i.test(c.body || '')
-              );
-            
-              if (!hasNoIssuesComment) {
-                await github.rest.pulls.createReview({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  pull_number: prNumber,
-                  event: 'COMMENT',
-                  body: '✅ No issues found in the current changes.'
-                });
-              }
-              return;
+            if (strengths.length > 0) {
+              summaryBody += `### ✨ Strengths\n${strengths.map(s => `- ${s}`).join('\n')}\n\n`;
             }
             
-            // Submit review with inline comments
-            const summary = `Found ${comments.length} potential issue${comments.length === 1 ? '' : 's'} that should be addressed.`;
+            if (comments.length > 0) {
+              summaryBody += `### ⚠️ Issues Found\nFound ${comments.length} issue(s) that should be addressed - see inline comments below.`;
+            } else {
+              summaryBody += `### ✅ No Critical Issues Found\nNo critical issues detected in this PR.`;
+            }
             
-            await github.rest.pulls.createReview({
+            // Check if we already have a review comment from this bot
+            const existing = await github.paginate(github.rest.issues.listComments, {
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: prNumber,
-              event: 'COMMENT',
-              body: summary,
-              comments: comments
+              issue_number: prNumber,
+              per_page: 100
             });
             
-            core.info(`Submitted review with ${comments.length} inline comments`);
+            const hasReviewComment = existing.some(c => 
+              c.user.login.includes('[bot]') && 
+              /Automated Code Review|Quality Score/i.test(c.body || '')
+            );
+            
+            // Submit review with inline comments and summary
+            if (comments.length > 0) {
+              await github.rest.pulls.createReview({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: prNumber,
+                event: 'COMMENT',
+                body: summaryBody,
+                comments: comments
+              });
+              core.info(`Submitted review with ${comments.length} inline comments and summary`);
+            } else if (!hasReviewComment) {
+              // Only post summary if no previous review comment exists
+              await github.rest.pulls.createReview({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: prNumber,
+                event: 'COMMENT',
+                body: summaryBody
+              });
+              core.info('Submitted review summary with no issues found');
+            }
 
       - name: Upload debug artifacts on failure
         if: ${{ failure() }}
@@ -262,7 +272,7 @@ jobs:
             files.json
             existing_comments.json
             prompt.txt
-            comments.json
+            review.json
             ${{ runner.home }}/.factory/logs/droid-log-single.log
             ${{ runner.home }}/.factory/logs/console.log
           if-no-files-found: ignore

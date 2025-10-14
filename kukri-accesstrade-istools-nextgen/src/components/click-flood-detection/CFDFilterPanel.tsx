@@ -26,6 +26,7 @@ interface CFDFilterPanelProps {
     data: CFDRuleWithInheritance[];
     loading: boolean;
     error: string | null;
+    hasSearched: boolean;
     search: (filters: CFDFilters) => Promise<void>;
     clearResults: () => void;
   };
@@ -92,7 +93,7 @@ export default function CFDFilterPanel({ searchHook }: CFDFilterPanelProps = {})
 
   useEffect(() => {
     const newErrors: { [key: string]: string } = {};
-    newErrors.siteIds = validateCommaSeparatedIds(siteIds, 100, 'Site IDs');
+    newErrors.siteIds = validateCommaSeparatedIds(siteIds, 1000, 'Site IDs');
     setErrors(newErrors);
   }, [siteIds]);
 
@@ -102,8 +103,8 @@ export default function CFDFilterPanel({ searchHook }: CFDFilterPanelProps = {})
     control: (provided: Record<string, unknown>, state: { isFocused: boolean }) => ({
       ...provided,
       minHeight: '48px',
-      borderColor: state.isFocused ? '#3b82f6' : '#d1d5db',
-      boxShadow: state.isFocused ? '0 0 0 1px #3b82f6' : 'none',
+      borderColor: state.isFocused ? '#45a049' : '#d1d5db',
+      boxShadow: state.isFocused ? '0 0 0 1px #45a049' : 'none',
       '&:hover': {
         borderColor: '#9ca3af'
       },
@@ -111,7 +112,7 @@ export default function CFDFilterPanel({ searchHook }: CFDFilterPanelProps = {})
     option: (provided: Record<string, unknown>, state: { isSelected: boolean; isFocused: boolean }) => ({
       ...provided,
       backgroundColor: state.isSelected
-        ? '#3b82f6'
+        ? '#45a049'
         : state.isFocused
         ? '#eff6ff'
         : 'white',
@@ -132,86 +133,82 @@ export default function CFDFilterPanel({ searchHook }: CFDFilterPanelProps = {})
       {/* Form Content */}
       <div className="px-4 py-6 sm:px-6 relative">
         <Form onSubmit={handleSubmit} className="space-y-6">
-          {/* Mobile-first responsive grid */}
+          {/* Row 1: Configuration Level & Site ID(s) */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+            {/* Config Level */}
+            <FormGroup>
+              <label htmlFor="configLevel" className="block text-sm font-medium text-gray-700 mb-2">
+                Configuration Level
+              </label>
+              <Select<SelectOption<string>>
+                id="configLevel"
+                value={cfdConfigLevelOptions.find(opt => opt.value === configLevel)}
+                onChange={(option) => setConfigLevel(option?.value || 'ALL')}
+                options={cfdConfigLevelOptions}
+                placeholder="Select level..."
+                isSearchable={false}
+                styles={customSelectStyles}
+                menuPosition="fixed"
+                menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
+              />
+            </FormGroup>
 
-            {/* Column 1 - Primary Filters */}
-            <div className="space-y-6">
-              {/* Config Level */}
-              <FormGroup>
-                <label htmlFor="configLevel" className="block text-sm font-medium text-gray-700 mb-2">
-                  Configuration Level
-                </label>
-                <Select<SelectOption<string>>
-                  id="configLevel"
-                  value={cfdConfigLevelOptions.find(opt => opt.value === configLevel)}
-                  onChange={(option) => setConfigLevel(option?.value || 'ALL')}
-                  options={cfdConfigLevelOptions}
-                  placeholder="Select level..."
-                  isSearchable={false}
-                  styles={customSelectStyles}
-                  menuPosition="fixed"
-                  menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
-                />
-              </FormGroup>
+            {/* Site ID(s) */}
+            <FormGroup>
+              <label htmlFor="siteIds" className="block text-sm font-medium text-gray-700 mb-2">
+                Site ID(s)
+              </label>
+              <Input
+                type="text"
+                id="siteIds"
+                value={siteIds}
+                onChange={(e) => setSiteIds(e.target.value)}
+                placeholder="e.g., 1234, 5678, ..."
+                error={!!errors.siteIds}
+                inputSize="lg"
+              />
+              {errors.siteIds && (
+                <FormErrorText>{errors.siteIds}</FormErrorText>
+              )}
+            </FormGroup>
+          </div>
 
-              {/* Campaign */}
-              <FormGroup>
-                <label htmlFor="campaignId" className="block text-sm font-medium text-gray-700 mb-2">
-                  Campaign
-                </label>
-                <CampaignAsyncSelect
-                  value={campaignId}
-                  onChange={(v) => setCampaignId(v as string | null)}
-                  countryCode={currentEnv.defaultSelectedCountryCode}
-                  placeholder="Search and select a campaign..."
-                  required={false}
-                  error={false}
-                  disabled={false}
-                  className=""
-                />
-              </FormGroup>
-            </div>
+          {/* Row 2: Campaign & Status */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+            {/* Campaign */}
+            <FormGroup>
+              <label htmlFor="campaignId" className="block text-sm font-medium text-gray-700 mb-2">
+                Campaign
+              </label>
+              <CampaignAsyncSelect
+                value={campaignId}
+                onChange={(v) => setCampaignId(v as string | null)}
+                countryCode={currentEnv.defaultSelectedCountryCode}
+                placeholder="Search and select a campaign..."
+                required={false}
+                error={false}
+                disabled={false}
+                className=""
+              />
+            </FormGroup>
 
-            {/* Column 2 - Secondary Filters */}
-            <div className="space-y-6">
-              {/* Site ID(s) */}
-              <FormGroup>
-                <label htmlFor="siteIds" className="block text-sm font-medium text-gray-700 mb-2">
-                  Site ID(s)
-                </label>
-                <Input
-                  type="text"
-                  id="siteIds"
-                  value={siteIds}
-                  onChange={(e) => setSiteIds(e.target.value)}
-                  placeholder="e.g., 1234, 5678, ..."
-                  error={!!errors.siteIds}
-                  inputSize="lg"
-                />
-                {errors.siteIds && (
-                  <FormErrorText>{errors.siteIds}</FormErrorText>
-                )}
-              </FormGroup>
-
-              {/* Status */}
-              <FormGroup>
-                <label htmlFor="status" className="block text-sm font-medium text-gray-700 mb-2">
-                  Status
-                </label>
-                <Select<SelectOption<string>>
-                  id="status"
-                  value={cfdStatusOptions.find(opt => opt.value === status)}
-                  onChange={(option) => setStatus(option?.value || 'ALL')}
-                  options={cfdStatusOptions}
-                  placeholder="Select status..."
-                  isSearchable={false}
-                  styles={customSelectStyles}
-                  menuPosition="fixed"
-                  menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
-                />
-              </FormGroup>
-            </div>
+            {/* Status */}
+            <FormGroup>
+              <label htmlFor="status" className="block text-sm font-medium text-gray-700 mb-2">
+                Status
+              </label>
+              <Select<SelectOption<string>>
+                id="status"
+                value={cfdStatusOptions.find(opt => opt.value === status)}
+                onChange={(option) => setStatus(option?.value || 'ALL')}
+                options={cfdStatusOptions}
+                placeholder="Select status..."
+                isSearchable={false}
+                styles={customSelectStyles}
+                menuPosition="fixed"
+                menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
+              />
+            </FormGroup>
           </div>
 
           {/* Action Buttons and Info */}

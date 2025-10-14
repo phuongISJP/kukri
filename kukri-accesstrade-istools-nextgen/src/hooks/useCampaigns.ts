@@ -87,7 +87,8 @@ export function useCampaigns(options: UseCampaignsOptions = {}): UseCampaignsRet
       hasInitializedRef.current = true;
       fetchCampaigns({ searchKeyword, countryCode });
     }
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Run only on mount, dependencies managed via ref
 
   const campaignOptions: SelectOption<string>[] = useMemo(() => {
     return campaigns.map(campaign => {

@@ -5,7 +5,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { AuthCredentials } from '@/types/auth';
-import { LoadingSpinner, Input, Button, Form, FormGroup } from '@/components/ui/tailwind';
+import { Input, Button, Form, FormGroup } from '@/components/ui/tailwind';
 import { AUTH_ROUTES } from '@/constants/auth';
 
 interface SignInFormProps {

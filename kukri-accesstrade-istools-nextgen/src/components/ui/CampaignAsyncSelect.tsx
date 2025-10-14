@@ -121,7 +121,8 @@ const CampaignAsyncSelect: React.FC<CampaignAsyncSelectProps> = ({
     if (!hasLoadedInitial && !isLoadingInitial && initialCampaigns.length === 0) {
       loadInitialCampaigns();
     }
-  }, []); 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Run only on mount 
 
   
 
@@ -206,10 +207,10 @@ const CampaignAsyncSelect: React.FC<CampaignAsyncSelectProps> = ({
       borderColor: error 
         ? '#ef4444' 
         : state.isFocused 
-        ? '#3b82f6' 
+        ? '#45a049' 
         : '#d1d5db',
       boxShadow: state.isFocused 
-        ? (error ? '0 0 0 1px #ef4444' : '0 0 0 1px #3b82f6')
+        ? (error ? '0 0 0 1px #ef4444' : '0 0 0 1px #45a049')
         : 'none',
       '&:hover': {
         borderColor: error ? '#ef4444' : '#9ca3af'
@@ -220,13 +221,13 @@ const CampaignAsyncSelect: React.FC<CampaignAsyncSelectProps> = ({
     option: (provided: Record<string, unknown>, state: { isSelected: boolean; isFocused: boolean }) => ({
       ...provided,
       backgroundColor: state.isSelected 
-        ? '#3b82f6' 
+        ? '#45a049' 
         : state.isFocused 
         ? '#eff6ff' 
         : 'white',
       color: state.isSelected ? 'white' : '#374151',
       '&:hover': {
-        backgroundColor: state.isSelected ? '#3b82f6' : '#eff6ff'
+        backgroundColor: state.isSelected ? '#45a049' : '#eff6ff'
       }
     }),
     placeholder: (provided: Record<string, unknown>) => ({

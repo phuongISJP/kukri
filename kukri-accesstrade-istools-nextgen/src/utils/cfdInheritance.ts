@@ -1,4 +1,4 @@
-import { CFDRule, CFDRuleWithInheritance, ThresholdSource } from '@/types/cfd';
+import { CFDRule, CFDRuleWithInheritance } from '@/types/cfd';
 
 /**
  * Calculate effective thresholds with proper inheritance chain
@@ -159,4 +159,115 @@ export const validateRule = (rule: CFDRuleWithInheritance): string[] => {
   }
 
   return warnings;
+};
+
+/**
+ * Get default values for a new rule based on inheritance
+ *
+ * Inheritance Rules:
+ * - GLOBAL: No inheritance (returns empty defaults)
+ * - CAMPAIGN: Inherits from GLOBAL rule if exists
+ * - CAMPAIGN_SITE:
+ *   - First priority: Inherit from matching CAMPAIGN rule (same campaign_id)
+ *   - Second priority: Inherit from GLOBAL rule if no matching campaign rule
+ */
+export interface InheritedDefaults {
+  threshold_minute: string;
+  enable_detect_minute: boolean;
+  threshold_hour: string;
+  enable_detect_hour: boolean;
+  threshold_day: string;
+  enable_detect_day: boolean;
+  email_recipients: string;
+  inheritanceSource?: 'GLOBAL' | 'CAMPAIGN' | null;
+  inheritedFromRuleId?: number | null;
+}
+
+export const getDefaultValuesForLevel = (
+  configLevel: 'GLOBAL' | 'CAMPAIGN' | 'CAMPAIGN_SITE',
+  campaignId: number | null,
+  allRules: CFDRule[]
+): InheritedDefaults => {
+  // Default empty values
+  const emptyDefaults: InheritedDefaults = {
+    threshold_minute: '',
+    enable_detect_minute: false,
+    threshold_hour: '',
+    enable_detect_hour: false,
+    threshold_day: '',
+    enable_detect_day: false,
+    email_recipients: '',
+    inheritanceSource: null,
+    inheritedFromRuleId: null,
+  };
+
+  // GLOBAL level - no inheritance
+  if (configLevel === 'GLOBAL') {
+    return emptyDefaults;
+  }
+
+  // Find global rule
+  const globalRule = allRules.find(rule => rule.config_level === 'GLOBAL');
+
+  // CAMPAIGN level - inherit from GLOBAL
+  if (configLevel === 'CAMPAIGN') {
+    if (!globalRule) {
+      return emptyDefaults;
+    }
+
+    return {
+      threshold_minute: globalRule.threshold_minute?.toString() || '',
+      enable_detect_minute: globalRule.enable_detect_minute || false,
+      threshold_hour: globalRule.threshold_hour?.toString() || '',
+      enable_detect_hour: globalRule.enable_detect_hour || false,
+      threshold_day: globalRule.threshold_day?.toString() || '',
+      enable_detect_day: globalRule.enable_detect_day || false,
+      email_recipients: globalRule.email_recipients?.join(', ') || '',
+      inheritanceSource: 'GLOBAL',
+      inheritedFromRuleId: globalRule.id,
+    };
+  }
+
+  // CAMPAIGN_SITE level - inherit from CAMPAIGN (if matching campaign_id) or GLOBAL
+  if (configLevel === 'CAMPAIGN_SITE') {
+    // Try to find matching campaign rule first
+    if (campaignId) {
+      const campaignRule = allRules.find(
+        rule => rule.config_level === 'CAMPAIGN' && rule.campaign_id === campaignId
+      );
+
+      if (campaignRule) {
+        return {
+          threshold_minute: campaignRule.threshold_minute?.toString() || '',
+          enable_detect_minute: campaignRule.enable_detect_minute || false,
+          threshold_hour: campaignRule.threshold_hour?.toString() || '',
+          enable_detect_hour: campaignRule.enable_detect_hour || false,
+          threshold_day: campaignRule.threshold_day?.toString() || '',
+          enable_detect_day: campaignRule.enable_detect_day || false,
+          email_recipients: campaignRule.email_recipients?.join(', ') || '',
+          inheritanceSource: 'CAMPAIGN',
+          inheritedFromRuleId: campaignRule.id,
+        };
+      }
+    }
+
+    // Fall back to global rule if no matching campaign rule
+    if (globalRule) {
+      return {
+        threshold_minute: globalRule.threshold_minute?.toString() || '',
+        enable_detect_minute: globalRule.enable_detect_minute || false,
+        threshold_hour: globalRule.threshold_hour?.toString() || '',
+        enable_detect_hour: globalRule.enable_detect_hour || false,
+        threshold_day: globalRule.threshold_day?.toString() || '',
+        enable_detect_day: globalRule.enable_detect_day || false,
+        email_recipients: globalRule.email_recipients?.join(', ') || '',
+        inheritanceSource: 'GLOBAL',
+        inheritedFromRuleId: globalRule.id,
+      };
+    }
+
+    return emptyDefaults;
+  }
+
+  return emptyDefaults;
 };

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback, useRef, useEffect } from 'react';
 import { Switch } from '@/components/ui/switch';
 import { getTestIdValue } from '@/utils/testId';
 
@@ -12,17 +12,35 @@ interface StatusToggleProps {
   'data-testid'?: string;
 }
 
-export const StatusToggle: React.FC<StatusToggleProps> = ({
+const StatusToggleComponent: React.FC<StatusToggleProps> = ({
   id,
   checked,
   onChange,
   disabled = false,
   'data-testid': testId,
 }) => {
-  const handleToggle = (newChecked: boolean) => {
+  // Track the current checked value to prevent redundant calls
+  const checkedRef = useRef(checked);
+  
+  // Update ref when checked changes
+  useEffect(() => {
+    checkedRef.current = checked;
+  }, [checked]);
+
+  const handleToggle = useCallback((newChecked: boolean) => {
+    // Guard: Only call onChange if value actually changed
+    // This prevents duplicate calls from controlled component re-renders
+    if (newChecked === checkedRef.current) {
+      return; // Value hasn't changed, ignore
+    }
+
+    // Update ref immediately to prevent race conditions
+    checkedRef.current = newChecked;
+    
+    // Call parent onChange
     onChange(newChecked);
 
-    // Test helper for E2E tests
+    // Test console logging
     if (typeof window !== 'undefined') {
       const win = window as Window & { testConsoleMessages?: string[] };
       if (win.testConsoleMessages) {
@@ -31,7 +49,7 @@ export const StatusToggle: React.FC<StatusToggleProps> = ({
         );
       }
     }
-  };
+  }, [onChange, id]);
 
   return (
     <Switch
@@ -46,3 +64,16 @@ export const StatusToggle: React.FC<StatusToggleProps> = ({
     />
   );
 };
+
+// Memoize component to prevent unnecessary re-renders
+// Only re-render if id, checked, disabled, or onChange reference changes
+export const StatusToggle = React.memo(StatusToggleComponent, (prevProps, nextProps) => {
+  return (
+    prevProps.id === nextProps.id &&
+    prevProps.checked === nextProps.checked &&
+    prevProps.disabled === nextProps.disabled &&
+    prevProps.onChange === nextProps.onChange
+  );
+});
+
+StatusToggle.displayName = 'StatusToggle';

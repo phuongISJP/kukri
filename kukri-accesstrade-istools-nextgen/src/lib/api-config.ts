@@ -1,4 +1,4 @@
-import { ApiServiceConfig, EnvironmentApiConfig } from '@/types/api';
+import { ApiServiceConfig } from '@/types/api';
 import { currentEnv, EnvironmentConfig } from '@/lib/environment';
 
 /**

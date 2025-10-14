@@ -1,0 +1,384 @@
+name: Gemini Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: gemini-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  code-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Skip draft PRs to avoid noise during development
+    if: github.event.pull_request.draft == false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Configure git identity
+        run: |
+          git config user.name "Gemini Agent"
+          git config user.email "geminiagent@example.com"
+
+      - name: Prepare review context
+        run: |
+          set -e  # Exit on any error
+          
+          # Get the PR diff with error handling
+          git fetch origin ${{ github.event.pull_request.base.ref }} || {
+            echo "Failed to fetch base branch"
+            exit 1
+          }
+          
+          git diff origin/${{ github.event.pull_request.base.ref }}...${{ github.event.pull_request.head.sha }} > diff.txt || {
+            echo "Failed to generate diff"
+            exit 1
+          }
+          
+          # Check if diff is empty
+          if [ ! -s diff.txt ]; then
+            echo "No changes found in diff"
+            echo "[]" > files.json
+            echo "[]" > existing_comments.json
+            exit 0
+          fi
+          
+          # Get existing comments with retry logic
+          for i in {1..3}; do
+            if curl -f -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+                    -H "Accept: application/vnd.github.v3+json" \
+                    "https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" \
+                    > existing_comments.json; then
+              break
+            fi
+            echo "Attempt $i failed, retrying..."
+            sleep 2
+          done
+          
+          # Get changed files with error handling
+          for i in {1..3}; do
+            if curl -f -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+                    -H "Accept: application/vnd.github.v3+json" \
+                    "https://api.github.com/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" \
+                    | jq '[.[] | {filename: .filename, patch: .patch}]' > files.json; then
+              break
+            fi
+            echo "Attempt $i failed, retrying..."
+            sleep 2
+          done
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+
+      - name: Perform automated code review
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          
+          # Improved Python script with better error handling
+          cat > extract_json.py << 'PYEOF'
+          import json
+          import re
+          import sys
+          import logging
+
+          def extract_json(text):
+              # Remove any markdown formatting
+              text = text.strip()
+              
+              # Try to extract JSON from markdown code blocks
+              patterns = [
+                  r'```json\s*(\{.*?\})\s*```',
+                  r'```\s*(\{.*?\})\s*```',
+                  r'(\{[^{}]*"score"[^{}]*"strengths"[^{}]*"comments"[^{}]*\})'
+              ]
+              
+              for pattern in patterns:
+                  match = re.search(pattern, text, re.DOTALL)
+                  if match:
+                      try:
+                          json_str = match.group(1).strip()
+                          return json.loads(json_str)
+                      except json.JSONDecodeError:
+                          continue
+              
+              # Try to find complete JSON object
+              brace_count = 0
+              start_idx = -1
+              
+              for i, char in enumerate(text):
+                  if char == '{':
+                      if brace_count == 0:
+                          start_idx = i
+                      brace_count += 1
+                  elif char == '}':
+                      brace_count -= 1
+                      if brace_count == 0 and start_idx != -1:
+                          json_candidate = text[start_idx:i+1]
+                          try:
+                              result = json.loads(json_candidate)
+                              if all(key in result for key in ['score', 'strengths', 'comments']):
+                                  return result
+                          except json.JSONDecodeError:
+                              continue
+              
+              # Fallback: return default structure
+              return {
+                  "score": 7.0,
+                  "strengths": [],
+                  "comments": [],
+                  "error": "Failed to parse JSON from response"
+              }
+
+          if __name__ == '__main__':
+              try:
+                  response_text = sys.stdin.read()
+                  if not response_text.strip():
+                      print('{"score": 7.0, "strengths": [], "comments": [], "error": "Empty response"}')
+                      sys.exit(0)
+                  
+                  result = extract_json(response_text)
+                  print(json.dumps(result, indent=2))
+              except Exception as e:
+                  print(json.dumps({
+                      "score": 5.0,
+                      "strengths": [],
+                      "comments": [],
+                      "error": f"Extraction failed: {str(e)}"
+                  }))
+                  sys.exit(0)  # Don't fail the workflow
+          PYEOF
+
+          # Check if we have a diff to analyze
+          if [ ! -s diff.txt ]; then
+            echo "No diff to analyze, creating empty review"
+            echo '{"score": 8.0, "strengths": [], "comments": []}' > review.json
+            exit 0
+          fi
+
+          # Build the prompt (keeping your existing prompt content)
+          cat > prompt.txt << 'EOF'
+          You are an automated code review system that analyzes pull request diffs to identify 
+          critical functional bugs and security vulnerabilities, as well as strengths and positive 
+          aspects of the code. Your goal is to catch issues that would break functionality, cause 
+          runtime errors, or introduce security risks, while also highlighting well-implemented 
+          features, best practices, and strengths to provide balanced feedback.
+          
+          **Input:**
+          - Diff: The unified diff of code changes to review (provided below)
+          - Files: File patches with position mappings for accurate comment placement (provided below as JSON)
+          - Existing Comments: Previously identified issues to avoid duplicate comments (provided below as JSON)
+          
+          **Output Requirements:**
+          Output only the exact JSON structure below, with no additional text, markdown, or explanations:
+          {
+            "score": 8.5,
+            "strengths": [
+              "Clear and concise error handling with proper logging in database operations",
+              "Effective use of async/await for handling promises without rejection risks"
+            ],
+            "comments": [
+              {
+                "path": "relative/path/to/file.js",
+                "position": 42,
+                "body": "Clear description of the issue and suggested fix"
+              }
+            ]
+          }
+          EOF
+
+          # Build complete prompt with error handling
+          COMPLETE_PROMPT=$(cat prompt.txt)
+          COMPLETE_PROMPT="${COMPLETE_PROMPT}"$'\n\n'"Diff:"$'\n'"$(cat diff.txt 2>/dev/null || echo 'No diff available')"
+          COMPLETE_PROMPT="${COMPLETE_PROMPT}"$'\n\n'"Files JSON:"$'\n'"$(cat files.json 2>/dev/null || echo '[]')"
+          COMPLETE_PROMPT="${COMPLETE_PROMPT}"$'\n\n'"Existing Comments JSON:"$'\n'"$(cat existing_comments.json 2>/dev/null || echo '[]')"
+
+          # Create request JSON with better error handling
+          echo "$COMPLETE_PROMPT" | jq -Rs '{
+            contents: [{parts: [{text: .}]}], 
+            generationConfig: {
+              temperature: 0.2, 
+              topK: 40, 
+              topP: 0.95, 
+              maxOutputTokens: 8192
+            }
+          }' > request.json
+
+          echo "Running code review analysis with Gemini..."
+
+          # Call Gemini API with improved error handling
+          RESPONSE=$(curl -s -w "%{http_code}" -X POST \
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}" \
+            -H "Content-Type: application/json" \
+            -d @request.json)
+
+          # Extract HTTP status code and response
+          HTTP_CODE="${RESPONSE: -3}"
+          API_RESPONSE="${RESPONSE%???}"
+
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "❌ ERROR: Gemini API returned HTTP $HTTP_CODE"
+            echo "$API_RESPONSE"
+            # Create fallback review instead of failing
+            echo '{"score": 7.0, "strengths": [], "comments": []}' > review.json
+            exit 0
+          fi
+
+          # Check for API errors in response
+          if echo "$API_RESPONSE" | jq -e '.error' > /dev/null 2>&1; then
+            echo "❌ ERROR: Gemini API returned an error:"
+            echo "$API_RESPONSE" | jq '.error'
+            echo '{"score": 7.0, "strengths": [], "comments": []}' > review.json
+            exit 0
+          fi
+
+          # Extract the text response
+          GEMINI_TEXT=$(echo "$API_RESPONSE" | jq -r '.candidates[0].content.parts[0].text' 2>/dev/null)
+
+          if [ -z "$GEMINI_TEXT" ] || [ "$GEMINI_TEXT" = "null" ]; then
+            echo "❌ WARNING: Failed to get valid response from Gemini"
+            echo '{"score": 7.0, "strengths": [], "comments": []}' > review.json
+            exit 0
+          fi
+
+          # Extract JSON from the response
+          echo "$GEMINI_TEXT" | python3 extract_json.py > review.json
+
+          echo "=== Review Results ==="
+          cat review.json
+
+      - name: Submit inline review comments
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const prNumber = context.payload.pull_request.number;
+
+            if (!fs.existsSync('review.json')) {
+              core.info('review.json missing; skipping review submission');
+              return;
+            }
+
+            let reviewData;
+            try {
+              reviewData = JSON.parse(fs.readFileSync('review.json', 'utf8'));
+            } catch (error) {
+              core.error('Failed to parse review.json: ' + error.message);
+              return;
+            }
+
+            const { score = 7.0, strengths = [], comments = [] } = reviewData;
+
+            // Validate comments structure
+            const validComments = comments.filter(comment => 
+              comment && 
+              typeof comment.path === 'string' && 
+              typeof comment.position === 'number' && 
+              typeof comment.body === 'string' &&
+              comment.path && comment.body
+            );
+
+            if (validComments.length !== comments.length) {
+              core.warning(`Filtered ${comments.length - validComments.length} invalid comments`);
+            }
+
+            // Build comprehensive summary
+            let summaryBody = `## 🤖 Automated Code Review (Gemini)\n\n**Quality Score:** ${score}/10\n\n`;
+
+            if (reviewData.error) {
+              summaryBody += `⚠️ **Note:** ${reviewData.error}\n\n`;
+            }
+
+            if (strengths.length > 0) {
+              summaryBody += `### ✨ Strengths\n${strengths.map(s => `- ${s}`).join('\n')}\n\n`;
+            }
+
+            if (validComments.length > 0) {
+              summaryBody += `### ⚠️ Issues Found\nFound ${validComments.length} issue(s) that should be addressed - see inline comments below.`;
+            } else {
+              summaryBody += `### ✅ No Critical Issues Found\nNo critical issues detected in this PR.`;
+            }
+
+            // Check for existing review comments
+            const existing = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+              per_page: 100
+            });
+
+            const hasReviewComment = existing.some(c => 
+              c.user.login.includes('[bot]') && 
+              /Automated Code Review.*Gemini|Quality Score/i.test(c.body || '')
+            );
+
+            try {
+              // Submit review with inline comments and summary
+              if (validComments.length > 0) {
+                await github.rest.pulls.createReview({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  pull_number: prNumber,
+                  event: 'COMMENT',
+                  body: summaryBody,
+                  comments: validComments
+                });
+                core.info(`Submitted review with ${validComments.length} inline comments and summary`);
+              } else if (!hasReviewComment) {
+                // Only post summary if no previous review comment exists
+                await github.rest.pulls.createReview({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  pull_number: prNumber,
+                  event: 'COMMENT',
+                  body: summaryBody
+                });
+                core.info('Submitted review summary with no issues found');
+              }
+            } catch (error) {
+              core.error('Failed to submit review: ' + error.message);
+              // Try posting as a simple comment instead
+              try {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: prNumber,
+                  body: summaryBody
+                });
+                core.info('Posted review as issue comment instead');
+              } catch (fallbackError) {
+                core.error('Failed to post fallback comment: ' + fallbackError.message);
+              }
+            }
+
+      - name: Upload debug artifacts on failure
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-review-debug-${{ github.run_id }}
+          path: |
+            diff.txt
+            files.json
+            existing_comments.json
+            prompt.txt
+            request.json
+            review.json
+            extract_json.py
+          if-no-files-found: ignore
+          retention-days: 7

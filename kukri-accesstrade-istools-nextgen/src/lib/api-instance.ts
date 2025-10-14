@@ -86,7 +86,7 @@ async function getAuthHeadersFromContext(): Promise<Record<string, string> | nul
       const headers = await getAuthHeaders();
       return headers ? { ...headers } : null;
     }
-  } catch (error) {
+  } catch {
   }
   return null;
 }

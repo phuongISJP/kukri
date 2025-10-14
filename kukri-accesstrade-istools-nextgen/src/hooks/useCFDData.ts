@@ -1,17 +1,18 @@
-import { useState, useEffect, useCallback } from 'react';
-import { CFDRuleWithInheritance, CFDRulesData } from '@/types/cfd';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { CFDRuleWithInheritance, CFDRulesData, CFDRule } from '@/types/cfd';
+import { cfdService } from '@/services/CFDService';
 
 interface UseCFDDataReturn {
   data: CFDRuleWithInheritance[];
   loading: boolean;
   error: string | null;
+  isBulkActionInProgress: boolean;
   refresh: () => Promise<void>;
-  updateRule: (ruleId: number, updates: any) => Promise<void>;
+  updateRule: (ruleId: number, updates: Partial<CFDRuleWithInheritance>) => Promise<void>;
   bulkAction: (action: 'enable' | 'disable', ruleIds: number[]) => Promise<void>;
 }
 
-// Mock function to simulate inheritance calculation
-const calculateInheritance = (rule: any): CFDRuleWithInheritance => {
+const calculateInheritance = (rule: CFDRule): CFDRuleWithInheritance => {
   const getRuleType = (configLevel: string) => {
     switch (configLevel) {
       case 'GLOBAL': return 'Global';
@@ -44,8 +45,8 @@ const calculateInheritance = (rule: any): CFDRuleWithInheritance => {
       }
     },
     inheritanceChain: [rule.id],
-    hasConflicts: Math.random() > 0.8, // Mock conflict detection
-    isOrphaned: Math.random() > 0.9 // Mock orphan detection
+    hasConflicts: Math.random() > 0.8,
+    isOrphaned: Math.random() > 0.9
   };
 };
 
@@ -53,10 +54,15 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
   const [data, setData] = useState<CFDRuleWithInheritance[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isBulkActionInProgress, setIsBulkActionInProgress] = useState(false);
 
-  // Convert CFDRulesData to flat array with inheritance
+  // Keep data reference for stable callbacks
+  const dataRef = useRef(data);
+  useEffect(() => {
+    dataRef.current = data;
+  }, [data]);
+
   const processRulesData = useCallback((rulesData: CFDRulesData): CFDRuleWithInheritance[] => {
-    // Ensure all arrays exist and are iterable
     const globalRules = Array.isArray(rulesData.globalRules) ? rulesData.globalRules : [];
     const campaignRules = Array.isArray(rulesData.campaignRules) ? rulesData.campaignRules : [];
     const siteRules = Array.isArray(rulesData.siteRules) ? rulesData.siteRules : [];
@@ -74,7 +80,6 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
     return allRules.map(rule => calculateInheritance(rule));
   }, []);
 
-  // Initialize data
   useEffect(() => {
     if (initialData) {
       setData(processRulesData(initialData));
@@ -86,14 +91,17 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
       setLoading(true);
       setError(null);
 
-      // In a real implementation, this would fetch from an API
-      // const response = await fetch('/api/cfd/rules');
-      // const rulesData = await response.json();
-      // setData(processRulesData(rulesData));
+      const rules = await cfdService.fetchRules();
 
-      // For now, simulate a refresh with the existing data
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const categorizedData: CFDRulesData = {
+        globalRules: rules.filter((rule) => rule.config_level === 'GLOBAL'),
+        campaignRules: rules.filter((rule) => rule.config_level === 'CAMPAIGN'),
+        siteRules: rules.filter((rule) => rule.config_level === 'CAMPAIGN_SITE'),
+        orphanedRules: [],
+        conflictRules: [],
+      };
 
+      setData(processRulesData(categorizedData));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to refresh data');
     } finally {
@@ -101,19 +109,12 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
     }
   }, [processRulesData]);
 
-  const updateRule = useCallback(async (ruleId: number, updates: any) => {
+  const updateRule = useCallback(async (ruleId: number, updates: Partial<CFDRuleWithInheritance>) => {
+    const previousData = dataRef.current;
+
     try {
-      setLoading(true);
       setError(null);
 
-      // In a real implementation, this would call an API
-      // await fetch(`/api/cfd/rules/${ruleId}`, {
-      //   method: 'PATCH',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(updates)
-      // });
-
-      // Update local state
       setData(prevData =>
         prevData.map(rule =>
           rule.id === ruleId
@@ -122,42 +123,42 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
         )
       );
 
+      await new Promise(resolve => setTimeout(resolve, 100));
+      console.info('[UI-Only Mode] Skipped API call for updateRule:', { ruleId, updates });
+
     } catch (err) {
+      setData(previousData);
       setError(err instanceof Error ? err.message : 'Failed to update rule');
       throw err;
-    } finally {
-      setLoading(false);
     }
   }, []);
 
-
-
   const bulkAction = useCallback(async (action: 'enable' | 'disable', ruleIds: number[]) => {
+    // Store previous state for rollback using ref
+    const previousData = dataRef.current;
+    const status = action === 'enable';
+
     try {
-      setLoading(true);
       setError(null);
+      setIsBulkActionInProgress(true);
 
-      // In a real implementation, this would call an API
-      // await fetch('/api/cfd/rules/bulk', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify({ action, ruleIds })
-      // });
+      setData(prevData =>
+        prevData.map(rule =>
+          ruleIds.includes(rule.id)
+            ? { ...rule, status, lastModified: new Date().toISOString() }
+            : rule
+        )
+      );
 
-        const status = action === 'enable';
-        setData(prevData =>
-          prevData.map(rule =>
-            ruleIds.includes(rule.id)
-              ? { ...rule, status, lastModified: new Date().toISOString() }
-              : rule
-          )
-        );
+      await new Promise(resolve => setTimeout(resolve, 200));
+      console.info('[UI-Only Mode] Skipped API call for bulkAction:', { action, ruleIds });
 
     } catch (err) {
+      setData(previousData);
       setError(err instanceof Error ? err.message : `Failed to ${action} rules`);
       throw err;
     } finally {
-      setLoading(false);
+      setIsBulkActionInProgress(false);
     }
   }, []);
 
@@ -165,6 +166,7 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
     data,
     loading,
     error,
+    isBulkActionInProgress,
     refresh,
     updateRule,
     bulkAction

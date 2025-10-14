@@ -1,5 +1,4 @@
 import { API_REQUEST_HEADERS } from '@/constants/auth';
-import { ApiRequestHeaders } from '@/types/auth';
 
 /**
  * Gets authentication headers for API requests
@@ -41,7 +40,7 @@ export async function getAuthHeaders(): Promise<Record<string, string> | null> {
     };
 
     return headers;
-  } catch (error) {
+  } catch {
     return null;
   }
 }

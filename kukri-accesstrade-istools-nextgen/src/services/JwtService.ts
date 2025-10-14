@@ -21,7 +21,7 @@ export class JwtService {
     try {
       this.userUid = localStorage.getItem(LOCAL_STORAGE_KEYS.userUid);
       this.secretKey = localStorage.getItem(LOCAL_STORAGE_KEYS.secretKey);
-    } catch (error) {
+    } catch {
       this.userUid = null;
       this.secretKey = null;
     }
@@ -50,7 +50,7 @@ export class JwtService {
         'X-Accesstrade-User-Type': API_REQUEST_HEADERS.userType,
         'X-Correlation-Id': correlationId,
       };
-    } catch (error) {
+    } catch {
       throw new Error('Failed to generate authentication headers');
     }
   }

@@ -107,7 +107,8 @@ export function useApi<T = unknown>(
     if (options?.immediate && config) {
       execute();
     }
-  }, [options?.immediate, config, execute, ...(options?.dependencies ?? [])]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [options?.immediate, config, execute, ...(options?.dependencies ?? [])]); // Dynamic dependencies spread is intentional
 
   useEffect(() => {
     return () => {

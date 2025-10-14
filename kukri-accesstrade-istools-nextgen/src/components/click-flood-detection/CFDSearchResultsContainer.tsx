@@ -7,6 +7,7 @@ interface CFDSearchResultsContainerProps {
   data: CFDRuleWithInheritance[];
   loading?: boolean;
   error?: string;
+  hasSearched?: boolean;
   onRuleUpdate?: (ruleId: number, updates: Partial<CFDRule>) => void;
   onBulkAction?: (action: 'enable' | 'disable', ruleIds: number[]) => void;
   onRefresh?: () => void;
@@ -19,6 +20,7 @@ const CFDSearchResultsContainer: React.FC<CFDSearchResultsContainerProps> = ({
   data,
   loading = false,
   error,
+  hasSearched = false,
   onRuleUpdate,
   onBulkAction,
   onAddRule,
@@ -28,9 +30,6 @@ const CFDSearchResultsContainer: React.FC<CFDSearchResultsContainerProps> = ({
 
   return (
     <div className={cn('space-y-4', className)}>
-     
-
-      {/* Error State */}
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-4">
           <div className="flex items-center">
@@ -45,7 +44,6 @@ const CFDSearchResultsContainer: React.FC<CFDSearchResultsContainerProps> = ({
         </div>
       )}
 
-      {/* Main Data Table */}
       <CFDDataTable
         data={data}
         loading={loading}
@@ -53,9 +51,8 @@ const CFDSearchResultsContainer: React.FC<CFDSearchResultsContainerProps> = ({
         onBulkAction={onBulkAction}
         onAddRule={onAddRule}
         onEditRule={onEditRule}
+        hasSearched={hasSearched}
       />
-
-
     </div>
   );
 };

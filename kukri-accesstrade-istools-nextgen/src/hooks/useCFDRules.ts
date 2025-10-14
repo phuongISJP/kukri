@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo, useCallback } from 'react';
-import { CFDRulesData, CFDRule, CFDRuleHierarchy, CFDRuleWithInheritance, CFDTableState, BulkAction, ThresholdSource } from '@/types/cfd';
+import { CFDRulesData, CFDRule, CFDRuleHierarchy, CFDRuleWithInheritance, CFDTableState } from '@/types/cfd';
 import { processRuleWithInheritance } from '@/utils/cfdInheritance';
 
 export const useCFDRules = (initialData: CFDRulesData) => {
@@ -10,6 +10,7 @@ export const useCFDRules = (initialData: CFDRulesData) => {
     expandedRules: new Set(),
     sortBy: 'lastModified',
     sortDirection: 'desc',
+    viewMode: 'group',
     filter: {},
   });
 
@@ -25,7 +26,7 @@ export const useCFDRules = (initialData: CFDRulesData) => {
       ...initialData.conflictRules,
     ];
 
-    const rulesMap = new Map<string, CFDRule>(allRules.map(r => [r.id, r]));
+    const rulesMap = new Map<number, CFDRule>(allRules.map(r => [r.id, r]));
 
     const buildHierarchyLevel = (
       rules: CFDRule[],
@@ -37,7 +38,7 @@ export const useCFDRules = (initialData: CFDRulesData) => {
         const processedRule = processRuleWithInheritance(rule, parentRule, grandParentRule);
         
         const children = (rule.children || [])
-          .map(childId => rulesMap.get(childId))
+          .map((childId: number) => rulesMap.get(childId))
           .filter((r): r is CFDRule => !!r);
 
         return {
@@ -50,10 +51,10 @@ export const useCFDRules = (initialData: CFDRulesData) => {
     };
 
     return buildHierarchyLevel(initialData.globalRules, 0);
-  }, [initialData, tableState.expandedRules, processRuleWithInheritance]);
+  }, [initialData, tableState.expandedRules]);
 
   // Toggle expansion state
-  const toggleExpand = useCallback((ruleId: string) => {
+  const toggleExpand = useCallback((ruleId: number) => {
     setTableState(prev => {
       const newExpanded = new Set(prev.expandedRules);
       if (newExpanded.has(ruleId)) {
@@ -66,7 +67,7 @@ export const useCFDRules = (initialData: CFDRulesData) => {
   }, []);
 
   // Toggle selection state
-  const toggleSelect = useCallback((ruleId: string, isSelected: boolean) => {
+  const toggleSelect = useCallback((ruleId: number, isSelected: boolean) => {
     setTableState(prev => {
       const newSelected = new Set(prev.selectedRules);
       if (isSelected) {
@@ -80,7 +81,7 @@ export const useCFDRules = (initialData: CFDRulesData) => {
 
   // Select all visible rules
   const toggleSelectAll = useCallback((isSelected: boolean) => {
-    const getAllVisibleRuleIds = (items: CFDRuleHierarchy[]): string[] => {
+    const getAllVisibleRuleIds = (items: CFDRuleHierarchy[]): number[] => {
       return items.flatMap(item => [
         item.rule.id,
         ...(item.isExpanded ? getAllVisibleRuleIds(item.children) : [])
@@ -93,30 +94,23 @@ export const useCFDRules = (initialData: CFDRulesData) => {
     }));
   }, [hierarchy]);
 
-  // Handle status changes
-  const handleStatusChange = useCallback((ruleId: string, newStatus: boolean) => {
-    // In a real implementation, this would make an API call
-    console.log(`Changing rule ${ruleId} status to: ${newStatus ? 'enabled' : 'disabled'}`);
-
-    // For now, we'll just log the change as the BDD scenarios expect
-    if (typeof window !== 'undefined' && (window as any).testConsoleMessages) {
-      (window as any).testConsoleMessages = (window as any).testConsoleMessages || [];
-      (window as any).testConsoleMessages.push(
-        `Rule ${ruleId} status changed to: ${newStatus ? 'enabled' : 'disabled'}`
-      );
+  const handleStatusChange = useCallback((ruleId: number, newStatus: boolean) => {
+    if (typeof window !== 'undefined') {
+      const win = window as Window & { testConsoleMessages?: string[] };
+      if (win.testConsoleMessages) {
+        win.testConsoleMessages = win.testConsoleMessages || [];
+        win.testConsoleMessages.push(
+          `Rule ${ruleId} status changed to: ${newStatus ? 'enabled' : 'disabled'}`
+        );
+      }
     }
   }, []);
 
   // Handle bulk actions
-  const handleBulkAction = useCallback((action: BulkAction) => {
-    const selectedIds = Array.from(tableState.selectedRules);
-
-    // In a real implementation, this would make API calls
-    console.log(`Performing ${action.type} on rules:`, selectedIds);
-
+  const handleBulkAction = useCallback(() => {
     // Clear selection after action
     setTableState(prev => ({ ...prev, selectedRules: new Set() }));
-  }, [tableState.selectedRules]);
+  }, []);
 
   return {
     hierarchy,

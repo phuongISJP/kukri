@@ -7,6 +7,7 @@ interface UseCFDRuleSearchReturn {
   data: CFDRuleWithInheritance[];
   loading: boolean;
   error: string | null;
+  hasSearched: boolean;
   search: (filters: CFDFilters) => Promise<void>;
   clearResults: () => void;
 }
@@ -15,11 +16,13 @@ export const useCFDRuleSearch = (initialData: CFDRuleWithInheritance[] = []): Us
   const [data, setData] = useState<CFDRuleWithInheritance[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const search = useCallback(async (filters: CFDFilters) => {
     try {
       setLoading(true);
       setError(null);
+      setHasSearched(true);
 
       // Simulate API call delay
       await new Promise(resolve => setTimeout(resolve, 500));
@@ -64,12 +67,14 @@ export const useCFDRuleSearch = (initialData: CFDRuleWithInheritance[] = []): Us
   const clearResults = useCallback(() => {
     setData([]);
     setError(null);
+    setHasSearched(false);
   }, []);
 
   return {
     data,
     loading,
     error,
+    hasSearched,
     search,
     clearResults,
   };

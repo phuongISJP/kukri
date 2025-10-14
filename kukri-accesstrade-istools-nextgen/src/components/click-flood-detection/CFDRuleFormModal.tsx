@@ -42,12 +42,14 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
   mode,
   rule,
   onSubmit,
+  allRules = [],
 }) => {
   const {
     formData,
     errors,
     currentStep,
     hasChanges,
+    inheritanceInfo,
     setFieldValue,
     validateStep,
     nextStep,
@@ -57,7 +59,8 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
     loadDraft,
     clearDraft,
     markAsInitial,
-  } = useCFDRuleForm(mode, rule);
+    applyInheritedDefaults,
+  } = useCFDRuleForm(mode, rule, allRules);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showDraftNotification, setShowDraftNotification] = useState(false);
@@ -70,14 +73,14 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
     if (open && mode === 'create' && !hasInitializedRef.current) {
       hasInitializedRef.current = true;
       setIsDraftLoading(true);
-      
+
       // Use setTimeout to avoid blocking render
       setTimeout(() => {
         const hasDraft = loadDraft();
         if (hasDraft) {
           setShowDraftNotification(true);
           setTimeout(() => setShowDraftNotification(false), 5000);
-          
+
           // Mark as initial after draft is loaded
           setTimeout(() => {
             markAsInitial();
@@ -88,13 +91,14 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
         }
       }, 0);
     }
-    
+
     // Reset ref when modal closes
     if (!open) {
       hasInitializedRef.current = false;
       setIsDraftLoading(false);
+      goToStep(0);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, mode]); // Intentionally exclude functions to prevent loops
   const handleClose = () => {
     // For edit mode, show warning if there are unsaved changes
@@ -135,21 +139,23 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
 
     setIsSubmitting(true);
     try {
+      // Parse and clean email recipients before submit
+      const emailRecipients = formData.email_recipients
+        .split(',')
+        .map(e => e.trim())
+        .filter(e => e.length > 0);
+
       const ruleData: Partial<CFDRule> = {
         config_level: formData.config_level,
-        campaign_id: formData.campaign_id ? parseInt(formData.campaign_id) : null,
-        site_id: formData.site_id
-          ? formData.site_id.split(',').map(id => parseInt(id.trim())).filter(id => !isNaN(id))
-          : null,
-        threshold_minute: formData.threshold_minute ? parseInt(formData.threshold_minute) : null,
+        campaign_id: formData.campaign_id,
+        site_id: formData.site_id,
+        threshold_minute: formData.threshold_minute,
         enable_detect_minute: formData.enable_detect_minute,
-        threshold_hour: formData.threshold_hour ? parseInt(formData.threshold_hour) : null,
+        threshold_hour: formData.threshold_hour,
         enable_detect_hour: formData.enable_detect_hour,
-        threshold_day: formData.threshold_day ? parseInt(formData.threshold_day) : null,
+        threshold_day: formData.threshold_day,
         enable_detect_day: formData.enable_detect_day,
-        email_recipients: formData.email_recipients
-          ? formData.email_recipients.split(',').map(e => e.trim()).filter(e => e)
-          : [],
+        email_recipients: emailRecipients,
         status: formData.status,
       };
 
@@ -163,6 +169,9 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
       onClose();
     } catch (error) {
       console.error('Failed to submit configuration:', error);
+      if (mode === 'create') {
+        clearDraft();
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -190,8 +199,14 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
           </DialogHeader>
 
           {/* Draft Notification */}
-          {showDraftNotification && (
-            <div className="mt-3 p-2 sm:p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center gap-2">
+          <div
+            className={`mt-3 overflow-hidden transition-all duration-500 ease-in-out ${
+              showDraftNotification
+                ? 'max-h-24 opacity-100'
+                : 'max-h-0 opacity-0'
+            }`}
+          >
+            <div className="p-2 sm:p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center gap-2">
               <AlertCircle className="h-4 w-4 sm:h-5 sm:w-5 text-blue-600 flex-shrink-0" />
               <div className="flex-1 min-w-0">
                 <span className="text-xs sm:text-sm font-medium text-blue-900">Draft Restored</span>
@@ -200,7 +215,7 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
                 </p>
               </div>
             </div>
-          )}
+          </div>
 
           {/* Progress Stepper */}
           <div className="mt-4 sm:mt-5">
@@ -259,7 +274,13 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
                         name="config_level"
                         value={option.value}
                         checked={formData.config_level === option.value}
-                        onChange={(e) => setFieldValue('config_level', e.target.value)}
+                        onChange={(e) => {
+                          const newLevel = e.target.value as 'GLOBAL' | 'CAMPAIGN' | 'CAMPAIGN_SITE';
+                          setFieldValue('config_level', newLevel);
+                          if (mode === 'create') {
+                            applyInheritedDefaults();
+                          }
+                        }}
                         className="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500"
                       />
                       <span className={`ml-3 text-sm font-medium ${
@@ -278,8 +299,13 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
                     Campaign <span className="text-red-500">*</span>
                   </label>
                   <CampaignAsyncSelect
-                    value={formData.campaign_id}
-                    onChange={(v) => setFieldValue('campaign_id', v)}
+                    value={formData.campaign_id ? formData.campaign_id.toString() : null}
+                    onChange={(v) => {
+                      setFieldValue('campaign_id', v ? parseInt(v) : null);
+                      if (mode === 'create' && formData.config_level === 'CAMPAIGN_SITE') {
+                        applyInheritedDefaults();
+                      }
+                    }}
                     countryCode={currentEnv.defaultSelectedCountryCode}
                     placeholder="Search and select a campaign..."
                     error={!!errors.campaign_id}
@@ -295,8 +321,12 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
                   </label>
                   <textarea
                     id="site_id"
-                    value={formData.site_id}
-                    onChange={(e) => setFieldValue('site_id', e.target.value)}
+                    value={formData.site_id ? formData.site_id.join(', ') : ''}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      const siteIds = value ? value.split(',').map(id => parseInt(id.trim())).filter(id => !isNaN(id)) : null;
+                      setFieldValue('site_id', siteIds);
+                    }}
                     placeholder="Enter site IDs separated by commas (e.g., 1,2,3)"
                     rows={3}
                     className={`block w-full rounded-md shadow-sm px-3 py-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -318,6 +348,23 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
           {/* Step 1: Thresholds */}
           {currentStep === 1 && (
             <div className="space-y-5">
+              {/* Inheritance Info Banner */}
+              {mode === 'create' && inheritanceInfo && (inheritanceInfo.minute.inherited || inheritanceInfo.hour.inherited || inheritanceInfo.day.inherited) && (
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 sm:p-4">
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-blue-900">
+                        Inheriting from {formData.config_level === 'GLOBAL' ? 'Global' : `Campaign ${formData.campaign_id}`} Configuration
+                      </p>
+                      <p className="text-xs text-blue-700 mt-1">
+                        Default values have been pre-filled. You can modify them as needed.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Minute Threshold */}
               <FormGroup>
                 <label htmlFor="threshold_minute" className="block text-sm font-medium text-gray-700 mb-2">
@@ -328,8 +375,8 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
                     <Input
                       type="number"
                       id="threshold_minute"
-                      value={formData.threshold_minute}
-                      onChange={(e) => setFieldValue('threshold_minute', e.target.value)}
+                      value={formData.threshold_minute ? formData.threshold_minute.toString() : ''}
+                      onChange={(e) => setFieldValue('threshold_minute', e.target.value ? parseInt(e.target.value) : null)}
                       placeholder="e.g., 100"
                       disabled={!formData.enable_detect_minute}
                       error={!!errors.threshold_minute}
@@ -359,8 +406,8 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
                     <Input
                       type="number"
                       id="threshold_hour"
-                      value={formData.threshold_hour}
-                      onChange={(e) => setFieldValue('threshold_hour', e.target.value)}
+                      value={formData.threshold_hour ? formData.threshold_hour.toString() : ''}
+                      onChange={(e) => setFieldValue('threshold_hour', e.target.value ? parseInt(e.target.value) : null)}
                       placeholder="e.g., 1000"
                       disabled={!formData.enable_detect_hour}
                       error={!!errors.threshold_hour}
@@ -390,8 +437,8 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
                     <Input
                       type="number"
                       id="threshold_day"
-                      value={formData.threshold_day}
-                      onChange={(e) => setFieldValue('threshold_day', e.target.value)}
+                      value={formData.threshold_day ? formData.threshold_day.toString() : ''}
+                      onChange={(e) => setFieldValue('threshold_day', e.target.value ? parseInt(e.target.value) : null)}
                       placeholder="e.g., 10000"
                       disabled={!formData.enable_detect_day}
                       error={!!errors.threshold_day}
@@ -472,8 +519,8 @@ const CFDRuleFormModal: React.FC<CFDRuleFormModalProps> = ({
 
                 {formData.site_id && (
                   <div>
-                    <span className="text-sm text-gray-600">Site ID{formData.site_id.includes(',') ? 's' : ''}:</span>
-                    <span className="ml-2 text-sm font-medium text-gray-900">{formData.site_id}</span>
+                    <span className="text-sm text-gray-600">Site ID{formData.site_id.length > 1 ? 's' : ''}:</span>
+                    <span className="ml-2 text-sm font-medium text-gray-900">{formData.site_id.join(', ')}</span>
                   </div>
                 )}
 
