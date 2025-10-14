@@ -1,4 +1,4 @@
-import { CFDRule, CFDRuleWithInheritance } from '@/types/cfd';
+import {CFDRule, CFDRuleWithInheritance} from '@/types/cfd';
 
 /**
  * Calculate effective thresholds with proper inheritance chain
@@ -68,11 +68,11 @@ export const buildInheritanceChain = (rule: CFDRule): number[] => {
   if (rule.config_level === 'GLOBAL') {
     chain.push(rule.id);
   } else if (rule.config_level === 'CAMPAIGN') {
-    // Add global and campaign to chain
+
     if (rule.campaign_id) chain.push(rule.campaign_id);
     chain.push(rule.id);
   } else if (rule.config_level === 'CAMPAIGN_SITE') {
-    // Add global, campaign, and site to chain
+
     if (rule.campaign_id) chain.push(rule.campaign_id);
     if (rule.site_id && rule.site_id.length > 0) chain.push(...rule.site_id);
     chain.push(rule.id);
@@ -188,7 +188,7 @@ export const getDefaultValuesForLevel = (
   campaignId: number | null,
   allRules: CFDRule[]
 ): InheritedDefaults => {
-  // Default empty values
+
   const emptyDefaults: InheritedDefaults = {
     threshold_minute: '',
     enable_detect_minute: false,
@@ -201,15 +201,15 @@ export const getDefaultValuesForLevel = (
     inheritedFromRuleId: null,
   };
 
-  // GLOBAL level - no inheritance
+
   if (configLevel === 'GLOBAL') {
     return emptyDefaults;
   }
 
-  // Find global rule
+
   const globalRule = allRules.find(rule => rule.config_level === 'GLOBAL');
 
-  // CAMPAIGN level - inherit from GLOBAL
+
   if (configLevel === 'CAMPAIGN') {
     if (!globalRule) {
       return emptyDefaults;
@@ -228,9 +228,9 @@ export const getDefaultValuesForLevel = (
     };
   }
 
-  // CAMPAIGN_SITE level - inherit from CAMPAIGN (if matching campaign_id) or GLOBAL
+
   if (configLevel === 'CAMPAIGN_SITE') {
-    // Try to find matching campaign rule first
+
     if (campaignId) {
       const campaignRule = allRules.find(
         rule => rule.config_level === 'CAMPAIGN' && rule.campaign_id === campaignId
@@ -251,7 +251,7 @@ export const getDefaultValuesForLevel = (
       }
     }
 
-    // Fall back to global rule if no matching campaign rule
+
     if (globalRule) {
       return {
         threshold_minute: globalRule.threshold_minute?.toString() || '',

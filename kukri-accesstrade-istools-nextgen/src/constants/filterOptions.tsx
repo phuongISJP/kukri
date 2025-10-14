@@ -1,6 +1,6 @@
-import { SelectOption } from '@/types/select';
-import { currentEnv } from '@/lib/environment';
-import { PublisherStatus } from '@/types/publisher';
+import {SelectOption} from '@/types/select';
+import {currentEnv} from '@/lib/environment';
+import {PublisherStatus} from '@/types/publisher';
 
 export const dateRangeOptions: SelectOption<string>[] = [
   { value: 'thismonth', label: 'This Month' },

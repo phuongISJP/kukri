@@ -1,6 +1,6 @@
 import React from 'react';
 import SearchResultsContainer from './SearchResultsContainer';
-import { usePublisherRankSearch } from '@/hooks/usePublisherRankSearch';
+import {usePublisherRankSearch} from '@/hooks/usePublisherRankSearch';
 
 interface RankHistoryDataTableProps {
   className?: string;

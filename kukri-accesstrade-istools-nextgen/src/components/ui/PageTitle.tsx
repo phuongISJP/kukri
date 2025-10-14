@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Text } from '@/components/ui/tailwind';
+import {Text} from '@/components/ui/tailwind';
 
 interface PageTitleProps {
   children: React.ReactNode;

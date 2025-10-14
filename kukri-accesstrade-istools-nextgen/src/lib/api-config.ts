@@ -1,5 +1,5 @@
-import { ApiServiceConfig } from '@/types/api';
-import { currentEnv, EnvironmentConfig } from '@/lib/environment';
+import {ApiServiceConfig} from '@/types/api';
+import {currentEnv, EnvironmentConfig} from '@/lib/environment';
 
 /**
  * Creates API service configuration based on environment

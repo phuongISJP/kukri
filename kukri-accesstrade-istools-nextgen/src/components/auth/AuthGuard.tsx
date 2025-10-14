@@ -1,8 +1,8 @@
 'use client';
 
-import React, { ReactNode } from 'react';
-import { useAuth } from '@/hooks/useAuth';
-import { LoadingSpinner } from '@/components/ui/tailwind';
+import React, {ReactNode} from 'react';
+import {useAuth} from '@/hooks/useAuth';
+import {LoadingSpinner} from '@/components/ui/tailwind';
 
 interface AuthGuardProps {
   children: ReactNode;
@@ -25,7 +25,7 @@ export default function AuthGuard({
     return fallback || <LoadingSpinner message="Checking authentication..." />;
   }
 
-  if (requireAuth && !isSignedIn) {
+  if (requireAuth && !isSignedIn()) {
     return fallback || null;
   }
 

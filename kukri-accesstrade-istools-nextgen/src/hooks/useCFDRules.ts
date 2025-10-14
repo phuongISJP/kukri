@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useMemo, useCallback } from 'react';
-import { CFDRulesData, CFDRule, CFDRuleHierarchy, CFDRuleWithInheritance, CFDTableState } from '@/types/cfd';
-import { processRuleWithInheritance } from '@/utils/cfdInheritance';
+import {useCallback, useMemo, useState} from 'react';
+import {BulkAction, CFDRule, CFDRuleHierarchy, CFDRulesData, CFDRuleWithInheritance, CFDTableState} from '@/types/cfd';
+import {processRuleWithInheritance} from '@/utils/cfdInheritance';
 
 export const useCFDRules = (initialData: CFDRulesData) => {
   const [tableState, setTableState] = useState<CFDTableState>({
@@ -14,9 +14,9 @@ export const useCFDRules = (initialData: CFDRulesData) => {
     filter: {},
   });
 
-  // Use the utility function for processing rules with inheritance
 
-  // Build the complete hierarchy with inheritance
+
+
   const hierarchy = useMemo(() => {
     const allRules = [
       ...initialData.globalRules,
@@ -53,7 +53,7 @@ export const useCFDRules = (initialData: CFDRulesData) => {
     return buildHierarchyLevel(initialData.globalRules, 0);
   }, [initialData, tableState.expandedRules]);
 
-  // Toggle expansion state
+
   const toggleExpand = useCallback((ruleId: number) => {
     setTableState(prev => {
       const newExpanded = new Set(prev.expandedRules);
@@ -66,7 +66,7 @@ export const useCFDRules = (initialData: CFDRulesData) => {
     });
   }, []);
 
-  // Toggle selection state
+
   const toggleSelect = useCallback((ruleId: number, isSelected: boolean) => {
     setTableState(prev => {
       const newSelected = new Set(prev.selectedRules);
@@ -79,7 +79,7 @@ export const useCFDRules = (initialData: CFDRulesData) => {
     });
   }, []);
 
-  // Select all visible rules
+
   const toggleSelectAll = useCallback((isSelected: boolean) => {
     const getAllVisibleRuleIds = (items: CFDRuleHierarchy[]): number[] => {
       return items.flatMap(item => [
@@ -106,9 +106,9 @@ export const useCFDRules = (initialData: CFDRulesData) => {
     }
   }, []);
 
-  // Handle bulk actions
+
   const handleBulkAction = useCallback(() => {
-    // Clear selection after action
+  
     setTableState(prev => ({ ...prev, selectedRules: new Set() }));
   }, []);
 

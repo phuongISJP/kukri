@@ -24,7 +24,7 @@ export class CFDService {
       return response.data.data;
     } catch (error) {
       if (error instanceof ApiError) {
-        throw error;
+        throw new ApiError(`Failed to fetch CFD rules: ${error.message}`, error.status);
       }
       throw new Error('Failed to fetch CFD rules');
     }
@@ -175,5 +175,5 @@ export class CFDService {
   }
 }
 
-// Export singleton instance
+
 export const cfdService = new CFDService();

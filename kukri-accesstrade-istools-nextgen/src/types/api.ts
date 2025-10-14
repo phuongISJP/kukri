@@ -100,8 +100,8 @@ export interface LoggingConfig {
 
 export interface CacheConfig {
   enabled: boolean;
-  ttl: number; // Time to live in milliseconds
-  maxSize: number; // Maximum number of cached responses
+  ttl: number;
+  maxSize: number;
   keyGenerator?: (config: ApiRequestConfig) => string;
   storage?: 'memory' | 'localStorage' | 'sessionStorage' | 'custom';
   customStorage?: {
@@ -130,7 +130,7 @@ export interface ApiServiceConfig {
 }
 
 export interface ApiServiceInstance {
-  // HTTP methods
+
   get<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
   post<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
   put<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
@@ -139,30 +139,30 @@ export interface ApiServiceInstance {
   head<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
   options<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
 
-  // Generic request method
+
   request<T = unknown>(config: ApiRequestConfig): Promise<ApiResponse<T>>;
 
-  // Interceptor management
+
   addRequestInterceptor(interceptor: RequestInterceptor): string;
   removeRequestInterceptor(id: string): boolean;
   addResponseInterceptor(interceptor: ResponseInterceptor): string;
   removeResponseInterceptor(id: string): boolean;
   clearInterceptors(): void;
 
-  // Configuration management
+
   setConfig(config: Partial<ApiServiceConfig>): void;
   getConfig(): ApiServiceConfig;
 
-  // Authentication methods
+
   setAuthToken(token: string): void;
   clearAuthToken(): void;
   refreshAuthToken(): Promise<void>;
 
-  // Cache management
+
   clearCache(): void;
   getCacheSize(): number;
 
-  // Utility methods
+
   isRetryableError(error: ApiError): boolean;
   createCancelToken(): AbortController;
   getUri(config: ApiRequestConfig): string;
@@ -197,14 +197,14 @@ export interface LogEntry {
   correlationId?: string;
 }
 
-// Environment-specific configuration
+
 export interface EnvironmentApiConfig {
   development: ApiServiceConfig;
   staging: ApiServiceConfig;
   production: ApiServiceConfig;
 }
 
-// Hook-specific types for React integration
+
 export interface UseApiServiceOptions {
   immediate?: boolean;
   onSuccess?: (data: unknown) => void;
@@ -221,7 +221,7 @@ export interface UseApiServiceReturn<T = unknown> {
   cancel: () => void;
 }
 
-// Utility types
+
 export type ApiMethod<T = unknown> = (url: string, config?: ApiRequestConfig) => Promise<ApiResponse<T>>;
 export type ApiMethodWithData<T = unknown> = (url: string, data?: unknown, config?: ApiRequestConfig) => Promise<ApiResponse<T>>;
 

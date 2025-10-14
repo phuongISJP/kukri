@@ -7,8 +7,7 @@ export interface EnvironmentConfig {
     defaultSelectedCountryCode: string;
 }
 
-// Define environment configuration directly from process.env
-// This ensures consistency across server and client, and uses Next.js's built-in env handling.
+
 export const currentEnv: EnvironmentConfig = {
     isProduction: process.env.NODE_ENV === 'production',
     apiUrl: process.env.NEXT_PUBLIC_API_URL || 'https://gurkha-staging.accesstrade.co.id',

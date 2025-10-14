@@ -1,5 +1,6 @@
 import React from 'react';
-import { cn } from '@/lib/utils';
+import {cn} from '@/lib/utils';
+import {getTestId} from '@/utils/testId';
 
 interface PaginationInfo {
   currentPage: number;
@@ -14,6 +15,7 @@ interface PaginationProps {
   itemName: string;
   pageSizeOptions?: number[];
   className?: string;
+  'data-testid'?: string;
 }
 
 const Pagination: React.FC<PaginationProps> = ({
@@ -21,7 +23,8 @@ const Pagination: React.FC<PaginationProps> = ({
   onPageChange,
   itemName = 'items',
   pageSizeOptions = [10, 25, 50, 100],
-  className
+  className,
+  'data-testid': testId,
 }) => {
   const actualTotalPages = Math.max(1, Math.ceil(pagination.totalRecords / pagination.pageSize));
   const adjustedPagination = {
@@ -29,7 +32,7 @@ const Pagination: React.FC<PaginationProps> = ({
     totalPages: actualTotalPages,
     currentPage: Math.min(pagination.currentPage, actualTotalPages) 
   };
-  
+
   const showNavigationControls = adjustedPagination.totalPages > 1;
   const getPageNumbers = () => {
     const delta = 2; 
@@ -85,17 +88,17 @@ const Pagination: React.FC<PaginationProps> = ({
         </div>
 
         {/* Row 2: Navigation Controls - Right side on desktop, full width on mobile */}
-        {showNavigationControls && (
         <div className="flex items-center justify-between sm:justify-end gap-2">
-          {/* Range info - Hidden on mobile and tablet, visible on desktop */}
-          <div className="hidden lg:flex text-sm text-gray-600 mr-2">
-            {((adjustedPagination.currentPage - 1) * adjustedPagination.pageSize) + 1} - {Math.min(adjustedPagination.currentPage * adjustedPagination.pageSize, adjustedPagination.totalRecords)} of {adjustedPagination.totalRecords.toLocaleString()}
-          </div>
-
           {/* Page info - Always visible but compact on mobile */}
           <div className="text-xs sm:text-sm text-gray-600 whitespace-nowrap">
             Page {adjustedPagination.currentPage} of {adjustedPagination.totalPages}
           </div>
+
+          {showNavigationControls && (
+          <div className="hidden lg:flex text-sm text-gray-600 mr-2">
+            {((adjustedPagination.currentPage - 1) * adjustedPagination.pageSize) + 1} - {Math.min(adjustedPagination.currentPage * adjustedPagination.pageSize, adjustedPagination.totalRecords)} of {adjustedPagination.totalRecords.toLocaleString()}
+          </div>
+          )}
 
           {/* Navigation buttons - Larger touch targets on mobile */}
           <div className="flex items-center gap-1">
@@ -113,6 +116,7 @@ const Pagination: React.FC<PaginationProps> = ({
 
             {/* Previous page */}
             <button
+              {...getTestId(testId ? `${testId}-previous` : 'pagination-previous')}
               onClick={() => onPageChange(adjustedPagination.currentPage - 1, adjustedPagination.pageSize)}
               disabled={adjustedPagination.currentPage <= 1}
               className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation"
@@ -123,9 +127,10 @@ const Pagination: React.FC<PaginationProps> = ({
               </svg>
             </button>
 
-            {/* Page numbers - Hidden on mobile, visible on tablet+ */}
+            {/* Page numbers - Hidden on mobile, visible on tablet+, only shown when multiple pages */}
+            {showNavigationControls && (
             <div className="hidden sm:flex items-center gap-1">
-              {adjustedPagination.totalPages > 1 && getPageNumbers().map((page, index) => {
+              {getPageNumbers().map((page, index) => {
               if (page === '...') {
                 return (
                   <span key={`dots-${index}`} className="px-2 text-gray-400">
@@ -153,9 +158,11 @@ const Pagination: React.FC<PaginationProps> = ({
               );
               })}
             </div>
+            )}
 
             {/* Next page */}
             <button
+              {...getTestId(testId ? `${testId}-next` : 'pagination-next')}
               onClick={() => onPageChange(adjustedPagination.currentPage + 1, adjustedPagination.pageSize)}
               disabled={adjustedPagination.currentPage >= adjustedPagination.totalPages}
               className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation"
@@ -179,7 +186,6 @@ const Pagination: React.FC<PaginationProps> = ({
             </button>
           </div>
         </div>
-        )}
       </div>
     </div>
   );

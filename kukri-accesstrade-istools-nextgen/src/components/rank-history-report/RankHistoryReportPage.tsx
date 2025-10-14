@@ -1,9 +1,9 @@
 import React from 'react';
-import { cn } from '@/lib/utils';
+import {cn} from '@/lib/utils';
 import RankHistoryFilterPanel from './RankHistoryFilterPanel';
 import SearchResultsContainer from './SearchResultsContainer';
-import { usePublisherRankSearchWithPagination } from '@/hooks/useRankHistoryData';
-import type { ExportConfig } from '@/types/publisher';
+import {usePublisherRankSearchWithPagination} from '@/hooks/useRankHistoryData';
+import type {ExportConfig} from '@/types/publisher';
 
 interface RankHistoryReportPageProps {
   className?: string;

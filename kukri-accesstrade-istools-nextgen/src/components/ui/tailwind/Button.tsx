@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { cn } from '@/lib/utils';
-import { Loader2 } from 'lucide-react';
+import {cn} from '@/lib/utils';
+import {Loader2} from 'lucide-react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   appearance?: 'default' | 'primary' | 'secondary' | 'link' | 'ghost' | 'subtle';
@@ -11,6 +11,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
   block?: boolean;
+  fullWidth?: boolean;
   variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
 }
 
@@ -23,6 +24,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     startIcon,
     endIcon,
     block = false,
+    fullWidth = false,
     variant,
     disabled,
     children,
@@ -68,7 +70,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           },
           
           {
-            'w-full': block,
+            'w-full': block || fullWidth,
           },
           
           className

@@ -1,16 +1,16 @@
 import {
-  ApiServiceConfig,
-  ApiServiceInstance,
-  ApiRequestConfig,
-  ApiResponse,
-  RequestInterceptor,
-  ResponseInterceptor,
-  ApiError as ApiErrorInterface,
+    ApiError as ApiErrorInterface,
+    ApiRequestConfig,
+    ApiResponse,
+    ApiServiceConfig,
+    ApiServiceInstance,
+    RequestInterceptor,
+    ResponseInterceptor,
 } from '@/types/api';
-import { ApiError } from '@/lib/api-error';
-import { ApiCache } from '@/lib/api-cache';
-import { ApiLogger } from '@/lib/api-logger';
-import { InterceptorManager } from '@/lib/api-interceptors';
+import {ApiError} from '@/lib/api-error';
+import {ApiCache} from '@/lib/api-cache';
+import {ApiLogger} from '@/lib/api-logger';
+import {InterceptorManager} from '@/lib/api-interceptors';
 
 export class ApiService implements ApiServiceInstance {
   private config: ApiServiceConfig;

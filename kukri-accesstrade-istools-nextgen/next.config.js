@@ -6,6 +6,14 @@ const nextConfig = {
   },
   experimental: {
   },
+  eslint: {
+    // Allow warnings during build (only fail on errors)
+    ignoreDuringBuilds: false,
+  },
+  typescript: {
+    // Allow warnings during build
+    ignoreBuildErrors: false,
+  },
   output: 'standalone',
   images: {
     remotePatterns: [

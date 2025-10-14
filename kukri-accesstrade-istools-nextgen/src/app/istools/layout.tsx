@@ -2,8 +2,8 @@
 
 import React from 'react';
 import ProtectedRoute from '@/components/auth/ProtectedRoute';
-import { Sidebar } from '@/components/ui/tailwind';
-import { SidebarProvider } from '@/contexts/SidebarContext';
+import {Sidebar} from '@/components/ui/tailwind';
+import {SidebarProvider} from '@/contexts/SidebarContext';
 import SidebarLayout from '@/components/layout/SidebarLayout';
 import { Toaster } from 'sonner';
 

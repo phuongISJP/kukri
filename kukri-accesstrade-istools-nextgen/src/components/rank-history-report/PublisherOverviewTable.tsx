@@ -1,10 +1,11 @@
 import React from 'react';
-import { cn } from '@/lib/utils';
-import { LoadingSpinner } from '@/components/ui/tailwind';
+import {cn} from '@/lib/utils';
+import {LoadingSpinner} from '@/components/ui/tailwind';
 import StatusBadge from '../ui/tailwind/StatusBadge';
 import MonthlyRecordsTable from '../ui/MonthlyRecordsTable';
 import Pagination from '../ui/Pagination';
-import type { PublisherTableProps, Publisher, MonthlyRecord } from '@/types/publisher';
+import type {MonthlyRecord, Publisher, PublisherTableProps} from '@/types/publisher';
+import {getTestId} from '@/utils/testId';
 
 const getRecentChangesText = (recentChanges: number): string => {
   if (recentChanges === 0) {
@@ -67,6 +68,7 @@ const PublisherRow: React.FC<PublisherRowProps> = ({
         </td>
         <td className="px-3 py-4 whitespace-nowrap">
           <button
+            {...getTestId(`publisher-expand-${publisher.id}`)}
             onClick={() => onToggleExpand(publisher.id)}
             className="flex items-center justify-center w-6 h-6 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors"
             aria-label={isExpanded ? 'Collapse' : 'Expand'}
@@ -154,7 +156,7 @@ const PublisherOverviewTable: React.FC<PublisherTableProps & { hasSearchResults?
     return (
       <div className="text-center py-12">
         <div className="text-gray-400 text-lg mb-2">
-          {hasSearchResults ? 'No publishers found' : 'No search performed yet'}
+          {hasSearchResults ? 'No publishers found' : 'No search performed'}
         </div>
         <div className="text-gray-500 text-sm">
           {hasSearchResults
@@ -230,6 +232,7 @@ const PublisherOverviewTable: React.FC<PublisherTableProps & { hasSearchResults?
         pagination={pagination}
         onPageChange={onPageChange}
         itemName="publishers"
+        {...getTestId('publisher-pagination')}
       />
 
       {/* Loading overlay for table refresh */}

@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useCallback } from 'react';
-import { CFDRuleWithInheritance, CFDFilters } from '@/types/cfd';
+import {useCallback, useState} from 'react';
+import {CFDFilters, CFDRuleWithInheritance} from '@/types/cfd';
 
 interface UseCFDRuleSearchReturn {
   data: CFDRuleWithInheritance[];
@@ -24,24 +24,24 @@ export const useCFDRuleSearch = (initialData: CFDRuleWithInheritance[] = []): Us
       setError(null);
       setHasSearched(true);
 
-      // Simulate API call delay
+
       await new Promise(resolve => setTimeout(resolve, 500));
 
-      // Filter logic
+
       let filtered = [...initialData];
 
-      // Filter by config level
+
       if (filters.configLevel && filters.configLevel !== 'ALL') {
         filtered = filtered.filter(rule => rule.config_level === filters.configLevel);
       }
 
-      // Filter by campaign ID
+
       if (filters.campaignId) {
         const campaignId = parseInt(filters.campaignId, 10);
         filtered = filtered.filter(rule => rule.campaign_id === campaignId);
       }
 
-      // Filter by site IDs
+
       if (filters.siteIds) {
         const siteIds = filters.siteIds.split(',').map(id => parseInt(id.trim(), 10));
         filtered = filtered.filter(rule =>
@@ -49,7 +49,7 @@ export const useCFDRuleSearch = (initialData: CFDRuleWithInheritance[] = []): Us
         );
       }
 
-      // Filter by status
+
       if (filters.status && filters.status !== 'ALL') {
         const isEnabled = filters.status === 'ENABLE';
         filtered = filtered.filter(rule => rule.status === isEnabled);

@@ -1,4 +1,4 @@
-import { API_REQUEST_HEADERS } from '@/constants/auth';
+import {API_REQUEST_HEADERS} from '@/constants/auth';
 
 /**
  * Gets authentication headers for API requests

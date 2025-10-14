@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { useAuth } from '@/hooks/useAuth';
-import { useSidebar } from '@/contexts/SidebarContext';
-import { User } from 'lucide-react';
+import {useAuth} from '@/hooks/useAuth';
+import {useSidebar} from '@/contexts/SidebarContext';
+import {User} from 'lucide-react';
 
 interface SidebarLayoutProps {
   children: React.ReactNode;

@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useCallback } from 'react';
-import { AlertType } from '@/components/ui/AlertDialog';
+import {useCallback, useState} from 'react';
+import {AlertType} from '@/components/ui/AlertDialog';
 
 export interface AlertState {
   open: boolean;
@@ -37,7 +37,7 @@ export const useAlert = () => {
     }));
   }, []);
 
-  // Helper methods for common alert types
+
   const showSuccess = useCallback((title: string, message: string, confirmText = 'OK') => {
     showAlert({
       title,

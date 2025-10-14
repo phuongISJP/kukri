@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect, useState, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useAuth } from '@/hooks/useAuth';
-import { LoadingSpinner } from '@/components/ui/tailwind';
-import { AUTH_ROUTES } from '@/constants/auth';
+import React, {Suspense, useEffect, useState} from 'react';
+import {useRouter, useSearchParams} from 'next/navigation';
+import {useAuth} from '@/hooks/useAuth';
+import {LoadingSpinner} from '@/components/ui/tailwind';
+import {AUTH_ROUTES} from '@/constants/auth';
 
 function SuperSignInPageContent() {
   const [isProcessing, setIsProcessing] = useState(true);
@@ -75,7 +75,7 @@ function SuperSignInPageContent() {
         <div className="max-w-md w-full space-y-8">
           <div className="text-center">
             <div className="mx-auto h-12 w-12 text-red-600">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" data-testid="error-icon">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
               </svg>
             </div>

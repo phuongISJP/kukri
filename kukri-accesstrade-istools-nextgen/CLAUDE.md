@@ -16,12 +16,74 @@ AccessTrade ISTools NextGen is a Next.js 15 application for internal staff tools
 - `npm test` - Run Jest test suite
 - `npm run test:watch` - Run Jest in watch mode
 
-### Testing
+### Unit Testing (Jest)
 - Test files use Jest with React Testing Library
 - Tests are located alongside source files with `.test.ts` or `.test.tsx` extensions
 - Run specific test: `npm test -- path/to/test.test.ts`
 - Test setup file: `jest.setup.js`
 - Coverage: `npm test -- --coverage`
+- Watch mode: `npm run test:watch`
+- CI mode: `npm run test:ci`
+
+### E2E Testing (Playwright)
+- E2E tests use Playwright with Page Object Model (POM) pattern
+- Test directory: `e2e/` (excluded from Jest via `testPathIgnorePatterns`)
+- Run E2E tests: `npm run test:e2e`
+- Interactive UI mode: `npm run test:e2e:ui`
+- Debug mode: `npm run test:e2e:debug`
+- Headed mode: `npm run test:e2e:headed`
+- View reports: `npm run test:e2e:report`
+
+**E2E Test Structure (Feature-Based):**
+Tests are organized by feature for better maintainability and discoverability:
+
+- `e2e/tests/authentication.spec.ts` (55 tests)
+  - Sign-in flows (regular and super sign-in)
+  - Sign-out functionality
+  - Route protection and middleware
+  - Session persistence
+
+- `e2e/tests/cfd.spec.ts` (100 tests)
+  - Rule CRUD operations
+  - Status management (single & bulk toggle)
+  - Filter and search functionality
+  - Table interactions (sorting, pagination)
+  - Inheritance logic
+  - End-to-end workflows
+
+- `e2e/tests/rank-history.spec.ts` (52 tests)
+  - Search and filter functionality
+  - Form validation
+  - Table display and interactions
+  - Export functionality
+
+- `e2e/tests/navigation.spec.ts` (8 tests)
+  - Sidebar navigation
+  - Mobile responsive behavior
+  - URL persistence
+  - Page titles
+
+- `e2e/tests/user-journeys.spec.ts` (5 tests)
+  - Complete end-to-end user workflows
+  - Cross-feature integration tests
+
+**Supporting Infrastructure:**
+- `e2e/pages/*.page.ts` - Page Object Models for reusability
+- `e2e/fixtures/*.fixture.ts` - Test data fixtures (auth, CFD, campaigns)
+- `e2e/global-setup.ts` - Pre-authenticates test user and saves state to `e2e/.auth/user.json`
+- `e2e/global-teardown.ts` - Cleanup after all tests
+
+**E2E Environment Variables:**
+- `TEST_USER_ID` - Test user ID for authentication
+- `TEST_USER_PASSWORD` - Test user password
+- Set these in `.env.local` for E2E tests to authenticate automatically
+
+**E2E Configuration:**
+- Base URL: `http://localhost:3800`
+- Automatically starts dev server before tests via `webServer` config
+- Screenshots and videos on failure only
+- Runs on Chromium by default (other browsers commented out)
+- Total test count: 220 tests across all features
 
 ## Architecture
 
@@ -211,10 +273,25 @@ const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
 ### Testing Patterns
 
+**Unit Testing:**
 - Use `@testing-library/react` for component tests
 - Use `@testing-library/jest-dom` for matchers
 - Mock API calls using Jest mocks
 - Use `data-testid` attributes via `testId()` utility from `@/utils/testId.ts`
+
+**Coverage Thresholds:**
+- Global minimum: 70% lines, 70% statements, 60% branches, 65% functions
+- Services (`src/services/**`): 80% lines, 75% branches, 80% functions
+- Lib utilities (`src/lib/**`): 80% lines, 75% branches, 80% functions
+- Utils (`src/utils/**`): 70% lines, 65% branches, 70% functions
+
+**E2E Testing:**
+- Use Page Object Model (POM) pattern for reusability and maintainability
+- Page objects in `e2e/pages/` encapsulate selectors and interactions
+- Use fixtures (`e2e/fixtures/`) for test data
+- Leverage `data-testid` attributes for stable selectors
+- Tests are organized by priority (high-priority/ vs medium-priority/)
+- Authentication state is pre-configured via global-setup for faster test execution
 
 ## Code Quality
 

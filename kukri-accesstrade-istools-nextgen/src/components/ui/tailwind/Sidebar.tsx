@@ -1,19 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
-import {
-  Home,
-  BarChart3,
-  Menu,
-  X,
-  ChevronLeft,
-  Search,
-  LogOut,
-  Shield,
-} from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
-import { useSidebar } from '@/contexts/SidebarContext';
+import React, {useState} from 'react';
+import {usePathname, useRouter} from 'next/navigation';
+import {BarChart3, ChevronLeft, Home, LogOut, Menu, Search, Shield, X,} from 'lucide-react';
+import {useAuth} from '@/hooks/useAuth';
+import {useSidebar} from '@/contexts/SidebarContext';
+import {getTestId} from '@/utils/testId';
 
 export interface NavigationItem {
   id: string;
@@ -29,7 +21,7 @@ export interface SidebarProps {
   navigationItems?: NavigationItem[];
 }
 
-// Default navigation items for istools
+
 const defaultNavigationItems: NavigationItem[] = [
   {
     id: "dashboard",
@@ -63,7 +55,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
   const { signOut } = useAuth();
   const { isOpen, isCollapsed, isMobile, toggleSidebar, toggleCollapse, closeSidebar } = useSidebar();
 
-  // Prevent body scroll when mobile sidebar is open
+
   React.useEffect(() => {
     if (isMobile && isOpen) {
       document.body.style.overflow = 'hidden';
@@ -71,7 +63,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
       document.body.style.overflow = 'unset';
     }
 
-    // Cleanup on unmount
+
     return () => {
       document.body.style.overflow = 'unset';
     };
@@ -93,7 +85,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
     }
   };
 
-  // Filter navigation items based on search
+
   const filteredItems = navigationItems.filter(item =>
     item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     item.description?.toLowerCase().includes(searchQuery.toLowerCase())
@@ -169,7 +161,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
             title={isCollapsed ? 'Expand sidebar (Ctrl+B)' : 'Collapse sidebar (Ctrl+B)'}
           >
             {isCollapsed ? (
-              // eslint-disable-next-line @next/next/no-img-element
+
               <img src="/logo-mini.svg" alt="Expand sidebar" className="h-6 w-auto" />
             ) : (
               <ChevronLeft className="h-4 w-4 text-gray-500" />
@@ -209,6 +201,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
               return (
                 <li key={item.id} role="none">
                   <button
+                    {...getTestId(`nav-${item.id}`)}
                     onClick={() => handleNavigation(item.href)}
                     className={`
                       w-full flex items-center space-x-3 px-3 py-2.5 rounded-md text-left transition-all duration-200 group relative

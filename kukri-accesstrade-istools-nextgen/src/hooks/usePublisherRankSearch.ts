@@ -1,11 +1,7 @@
-import { useState, useCallback } from 'react';
-import { useLegacyApi } from './useApi';
-import { API_ENDPOINTS } from '@/constants/api';
-import {
-  PublisherRankSearchRequest,
-  PublisherRankSearchResponse,
-  PublisherRankFilters
-} from '@/types/publisher-rank';
+import {useCallback, useState} from 'react';
+import {useLegacyApi} from './useApi';
+import {API_ENDPOINTS} from '@/constants/api';
+import {PublisherRankFilters, PublisherRankSearchRequest, PublisherRankSearchResponse} from '@/types/publisher-rank';
 
 interface UsePublisherRankSearchReturn {
   data: PublisherRankSearchResponse | null;

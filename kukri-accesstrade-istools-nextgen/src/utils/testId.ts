@@ -4,6 +4,14 @@
  */
 
 /**
+ * Helper function to check if we're in production environment
+ * This is separated to make testing easier and avoid module caching issues
+ */
+export function _isProduction(): boolean {
+  return process.env.NODE_ENV === 'production';
+}
+
+/**
  * Returns test id props only in development/staging environments
  * In production, returns empty object to remove data-testid attributes
  *
@@ -11,12 +19,12 @@
  * @returns Object with data-testid prop or empty object
  *
  * @example
- * // In dev/staging: returns { 'data-testid': 'my-button' }
- * // In production: returns {}
+ *
+ *
  * <button {...getTestId('my-button')}>Click me</button>
  */
 export function getTestId(testId: string): { 'data-testid': string } | Record<string, never> {
-  if (process.env.NODE_ENV === 'production') {
+  if (_isProduction()) {
     return {};
   }
 
@@ -36,7 +44,7 @@ export function getTestId(testId: string): { 'data-testid': string } | Record<st
  * <button data-testid={getTestIdValue('my-button')}>Click me</button>
  */
 export function getTestIdValue(testId: string): string | undefined {
-  if (process.env.NODE_ENV === 'production') {
+  if (_isProduction()) {
     return undefined;
   }
 

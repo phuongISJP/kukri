@@ -56,7 +56,7 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
   const [error, setError] = useState<string | null>(null);
   const [isBulkActionInProgress, setIsBulkActionInProgress] = useState(false);
 
-  // Keep data reference for stable callbacks
+
   const dataRef = useRef(data);
   useEffect(() => {
     dataRef.current = data;
@@ -115,6 +115,7 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
     try {
       setError(null);
 
+      // Optimistic update
       setData(prevData =>
         prevData.map(rule =>
           rule.id === ruleId
@@ -123,10 +124,11 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
         )
       );
 
-      await new Promise(resolve => setTimeout(resolve, 100));
-      console.info('[UI-Only Mode] Skipped API call for updateRule:', { ruleId, updates });
+      // Call API
+      await cfdService.updateRule(ruleId, updates);
 
     } catch (err) {
+      // Revert optimistic update on error
       setData(previousData);
       setError(err instanceof Error ? err.message : 'Failed to update rule');
       throw err;
@@ -134,7 +136,7 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
   }, []);
 
   const bulkAction = useCallback(async (action: 'enable' | 'disable', ruleIds: number[]) => {
-    // Store previous state for rollback using ref
+
     const previousData = dataRef.current;
     const status = action === 'enable';
 
@@ -142,6 +144,7 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
       setError(null);
       setIsBulkActionInProgress(true);
 
+      // Optimistic update
       setData(prevData =>
         prevData.map(rule =>
           ruleIds.includes(rule.id)
@@ -150,10 +153,11 @@ export const useCFDData = (initialData?: CFDRulesData): UseCFDDataReturn => {
         )
       );
 
-      await new Promise(resolve => setTimeout(resolve, 200));
-      console.info('[UI-Only Mode] Skipped API call for bulkAction:', { action, ruleIds });
+      // Call API
+      await cfdService.bulkToggleStatus(ruleIds, status);
 
     } catch (err) {
+      // Revert optimistic update on error
       setData(previousData);
       setError(err instanceof Error ? err.message : `Failed to ${action} rules`);
       throw err;

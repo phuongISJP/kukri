@@ -1,7 +1,7 @@
-import { LOCAL_STORAGE_KEYS, CRYPTO_CONFIG, API_REQUEST_HEADERS } from '@/constants/auth';
-import { ApiRequestHeaders } from '@/types/auth';
-import { currentEnv } from '@/lib/environment';
-import { StringService } from './StringService';
+import {API_REQUEST_HEADERS, CRYPTO_CONFIG, LOCAL_STORAGE_KEYS} from '@/constants/auth';
+import {ApiRequestHeaders} from '@/types/auth';
+import {currentEnv} from '@/lib/environment';
+import {StringService} from './StringService';
 
 export class JwtService {
   private stringService: StringService;

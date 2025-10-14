@@ -2,12 +2,12 @@
 
 import React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { X } from 'lucide-react';
-import { Button } from '@/components/ui/tailwind';
-import { AlertCircle, CheckCircle, XCircle, Info } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import {AlertCircle, CheckCircle, Info, X, XCircle} from 'lucide-react';
+import {Button} from '@/components/ui/tailwind';
+import {cn} from '@/lib/utils';
+import {getTestId} from '@/utils/testId';
 
-// Custom Dialog components with higher z-index for alerts
+
 const AlertDialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
@@ -120,7 +120,7 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <AlertDialogContent className="sm:max-w-md">
+      <AlertDialogContent {...getTestId('alert-dialog')} className="sm:max-w-md">
         <div className="flex flex-col space-y-1.5 text-center sm:text-left">
           <div className="flex items-center gap-3">
             <div className={`flex-shrink-0 p-2 rounded-full ${config.bgColor}`}>

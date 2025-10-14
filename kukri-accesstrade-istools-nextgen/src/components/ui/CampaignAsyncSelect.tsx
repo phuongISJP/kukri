@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useCallback, useMemo, useState, useEffect, useRef } from 'react';
+import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import AsyncSelect from 'react-select/async';
-import { AlertCircle } from 'lucide-react';
-import { SelectOption } from '@/types/select';
-import { CampaignApiResponse } from '@/types/campaign';
-import { useLegacyApi } from '@/hooks/useApi';
-import { API_ENDPOINTS } from '@/constants/api';
+import {AlertCircle} from 'lucide-react';
+import {SelectOption} from '@/types/select';
+import {CampaignApiResponse} from '@/types/campaign';
+import {useLegacyApi} from '@/hooks/useApi';
+import {API_ENDPOINTS} from '@/constants/api';
 
 export interface CampaignAsyncSelectProps {
   value: string | null;

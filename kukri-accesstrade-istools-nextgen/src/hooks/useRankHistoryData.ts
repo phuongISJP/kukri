@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { usePublisherRankSearch } from './usePublisherRankSearch';
-import type { Publisher, MonthlyRecord, SearchFilters, PaginationConfig, SortConfig } from '@/types/publisher';
-import type { PublisherRankData, PublisherRankFilters } from '@/types/publisher-rank';
-import { 
-  transformApiResponseToPublishers, 
-  transformApiMonthlyRecords, 
-  transformPagination,
-  type ApiResponse 
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {usePublisherRankSearch} from './usePublisherRankSearch';
+import type {MonthlyRecord, PaginationConfig, Publisher, SearchFilters, SortConfig} from '@/types/publisher';
+import type {PublisherRankData, PublisherRankFilters} from '@/types/publisher-rank';
+import {
+    type ApiResponse,
+    transformApiMonthlyRecords,
+    transformApiResponseToPublishers,
+    transformPagination
 } from '@/utils/publisherRankAdapter';
 
 export interface RankHistoryDataState {
@@ -175,9 +175,11 @@ export function useRankHistoryData(externalHook?: ReturnType<typeof usePublisher
           publishers,
           pagination,
           monthlyRecords,
-          hasSearchResults: true, // Search was performed, regardless of results count
+          hasSearchResults: true,
           loading: false,
-          error: null
+          error: null,
+          selectedPublisherIds: [], // Clear selections on new search
+          expandedPublisherIds: [] // Clear expansions on new search
         };
         
         return newState;

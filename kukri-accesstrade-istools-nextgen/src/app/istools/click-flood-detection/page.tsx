@@ -1,10 +1,10 @@
 import React from 'react';
-import { promises as fs } from 'fs';
+import {promises as fs} from 'fs';
 import path from 'path';
-import { CFDRulesData } from '@/types/cfd';
+import {CFDRulesData} from '@/types/cfd';
 import ClickFloodDetectionClient from '@/components/click-flood-detection/ClickFloodDetectionClient';
-import { PageContainer } from '@/components/ui/PageContainer';
-import { PageTitle } from '@/components/ui/PageTitle';
+import {PageContainer} from '@/components/ui/PageContainer';
+import {PageTitle} from '@/components/ui/PageTitle';
 
 /**
  * Load CFD rules data from mock file

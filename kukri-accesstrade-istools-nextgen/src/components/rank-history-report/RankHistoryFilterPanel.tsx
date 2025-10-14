@@ -1,26 +1,18 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { Filter, Info, Search, RotateCcw, AlertCircle } from 'lucide-react';
-import { 
-  Input, 
-  Button, 
-  Form, 
-  FormGroup, 
-  FormErrorText, 
-  MonthRangePicker,
-} from '@/components/ui/tailwind';
+import React, {useEffect, useState} from 'react';
+import {AlertCircle, Filter, Info, RotateCcw, Search} from 'lucide-react';
+import {Button, Form, FormErrorText, FormGroup, Input, MonthRangePicker,} from '@/components/ui/tailwind';
 
-import { type MonthRange } from '@/components/ui/tailwind/MonthRangePicker';
+import {type MonthRange} from '@/components/ui/tailwind/MonthRangePicker';
 import dayjs from 'dayjs';
-import {
-  countryOptions
-} from '@/constants/filterOptions';
+import {countryOptions} from '@/constants/filterOptions';
 import CampaignAsyncSelect from '@/components/ui/CampaignAsyncSelect';
 import CountrySelect from '@/components/ui/CountrySelect';
-import { usePublisherRankSearch } from '@/hooks/usePublisherRankSearch';
-import { PublisherRankFilters } from '@/types/publisher-rank';
-import { currentEnv } from '@/lib/environment';
+import {usePublisherRankSearch} from '@/hooks/usePublisherRankSearch';
+import {PublisherRankFilters} from '@/types/publisher-rank';
+import {currentEnv} from '@/lib/environment';
+import {getTestId} from '@/utils/testId';
 
 interface RankHistoryFilterPanelProps {
   searchHook?: ReturnType<typeof usePublisherRankSearch> | {
@@ -153,7 +145,7 @@ export default function RankHistoryFilterPanel({ searchHook }: RankHistoryFilter
   const isSearchDisabled = !campaignId || Object.values(errors).some(Boolean) || campaignsLoading || searchLoading;
 
   return (
-    <div className="bg-white shadow-sm border border-gray-200 rounded-lg overflow-visible">
+    <div {...getTestId('rank-history-filter-panel')} className="bg-white shadow-sm border border-gray-200 rounded-lg overflow-visible">
       {/* Header */}
       <div className="px-4 py-4 sm:px-6 sm:py-5 border-b border-gray-200">
         <div className="flex items-center space-x-3">
@@ -179,6 +171,7 @@ export default function RankHistoryFilterPanel({ searchHook }: RankHistoryFilter
                   value={dateRange}
                   onChange={setDateRange}
                   placeholder="Select date range..."
+                  {...getTestId('rank-history-date-range-range-picker')}
                 />
               </div>
               {/* Campaign - Required Field */}
@@ -322,6 +315,7 @@ export default function RankHistoryFilterPanel({ searchHook }: RankHistoryFilter
                 appearance={!isSearchDisabled ? 'primary' : 'default'}
                 disabled={isSearchDisabled}
                 className="sm:w-auto"
+                {...getTestId('rank-history-search-button')}
               >
                 <Search className="h-5 w-5 mr-2 sm:h-4 sm:w-4" />
                 {searchLoading ? 'Searching...' : 'Search'}

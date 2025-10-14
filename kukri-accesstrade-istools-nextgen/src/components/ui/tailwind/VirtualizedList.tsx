@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useMemo } from 'react';
+import React, {useMemo, useRef, useState} from 'react';
 
 export interface VirtualizedListProps<T> {
   items: T[];

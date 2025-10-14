@@ -1,5 +1,5 @@
-import { CHANGE_TYPE_MAPPING, PUBLISHER_STATUS_MAPPING } from '@/constants/publishers';
-import type { Publisher, MonthlyRecord, ChangeType, PublisherStatus } from '@/types/publisher';
+import {CHANGE_TYPE_MAPPING, PUBLISHER_STATUS_MAPPING} from '@/constants/publishers';
+import type {ChangeType, MonthlyRecord, Publisher, PublisherStatus} from '@/types/publisher';
 
 export interface ApiPublisher {
   publisherId: number;

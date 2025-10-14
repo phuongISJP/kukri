@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useCallback } from 'react';
-import { cfdService } from '@/services/CFDService';
-import { CFDRule } from '@/types/cfd';
-import { ApiError } from '@/lib/api-error';
+import {useCallback, useState} from 'react';
+import {cfdService} from '@/services/CFDService';
+import {CFDRule} from '@/types/cfd';
+import {ApiError} from '@/lib/api-error';
 
 interface UseCFDRulesApiReturn {
   createRule: (data: Partial<CFDRule>) => Promise<CFDRule>;

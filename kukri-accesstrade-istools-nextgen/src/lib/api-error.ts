@@ -1,4 +1,4 @@
-import { ApiError as ApiErrorInterface, ApiResponse, ApiRequestConfig } from '@/types/api';
+import {ApiError as ApiErrorInterface, ApiRequestConfig, ApiResponse} from '@/types/api';
 
 export class ApiError extends Error implements ApiErrorInterface {
   public name = 'ApiError' as const;

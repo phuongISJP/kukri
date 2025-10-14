@@ -1,4 +1,4 @@
-// Publisher-related types for rank history and data management
+
 
 export type PublisherStatus = 'ACTIVATED' | 'NOT_ACTIVATED' | 'DENIED';
 

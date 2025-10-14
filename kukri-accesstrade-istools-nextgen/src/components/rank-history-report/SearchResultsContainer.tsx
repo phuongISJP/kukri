@@ -1,13 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useCallback } from 'react';
-import { cn } from '@/lib/utils';
+import React, {useCallback} from 'react';
+import {cn} from '@/lib/utils';
 import PublisherOverviewTable from './PublisherOverviewTable';
-import { exportToCSV, type ExportData } from '@/utils/csvExport';
-import { useRankHistoryData } from '@/hooks/useRankHistoryData';
-import { usePublisherRankSearch } from '@/hooks/usePublisherRankSearch';
-import type {
-  ExportConfig
-} from '@/types/publisher';
+import {type ExportData, exportToCSV} from '@/utils/csvExport';
+import {useRankHistoryData} from '@/hooks/useRankHistoryData';
+import {usePublisherRankSearch} from '@/hooks/usePublisherRankSearch';
+import type {ExportConfig} from '@/types/publisher';
+import {getTestId} from '@/utils/testId';
 
 interface EnhancedSearchHook extends ReturnType<typeof usePublisherRankSearch> {
   onPageChange?: (page: number, pageSize: number) => Promise<void>;
@@ -127,6 +126,7 @@ const SearchResultsContainer: React.FC<SearchResultsContainerProps> = ({
         <div className="flex items-center gap-2">
           {/* Export Button */}
           <button
+            {...getTestId('rank-history-export-button')}
             onClick={() => handleExport({ format: 'csv', includeFilters: true })}
             disabled={shouldDisableExport}
             className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
