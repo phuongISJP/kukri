@@ -18,13 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
+    # Skip draft PRs to avoid noise during development
     if: github.event.pull_request.draft == false
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # Full history for accurate diffs
+          fetch-depth: 0  # Full history for accurate diffs
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Install Droid CLI
@@ -32,30 +33,27 @@ jobs:
           curl -fsSL https://app.factory.ai/cli | sh
           echo "$HOME/.local/bin" >> $GITHUB_PATH
           "$HOME/.local/bin/droid" --version
-
       - name: Configure git identity
         run: |
           git config user.name "Droid Agent"
           git config user.email "droidagent@factory.ai"
-
       - name: Prepare review context
         run: |
           # Get the PR diff
           git fetch origin ${{ github.event.pull_request.base.ref }}
           git diff origin/${{ github.event.pull_request.base.ref }}...${{ github.event.pull_request.head.sha }} > diff.txt
-
+          
           # Get existing comments using GitHub API
           curl -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
                -H "Accept: application/vnd.github.v3+json" \
                "https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" \
                > existing_comments.json
-
+          
           # Get changed files with patches for positioning
           curl -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
                -H "Accept: application/vnd.github.v3+json" \
                "https://api.github.com/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" \
                | jq '[.[] | {filename: .filename, patch: .patch}]' > files.json
-
       - name: Perform automated code review
         env:
           FACTORY_API_KEY: ${{ secrets.FACTORY_API_KEY }}
@@ -67,12 +65,12 @@ jobs:
           aspects of the code. Your goal is to catch issues that would break functionality, cause 
           runtime errors, or introduce security risks, while also highlighting well-implemented 
           features, best practices, and strengths to provide balanced feedback.
-
+          
           **Input Files (located in current working directory):**
           - diff.txt: Contains the unified diff of code changes to review
           - files.json: Contains file patches with position mappings for accurate comment placement
           - existing_comments.json: Contains previously identified issues to avoid duplicate comments
-
+          
           **Output Requirements:**
           Create a file named review.json with this exact JSON structure:
           {
@@ -96,16 +94,16 @@ jobs:
             of issues (deduct points for critical bugs/security risks), balanced by strengths 
             (add points for secure practices, efficient code, etc.). Provide a brief rationale 
             for the score in your internal reasoning, but not in the output JSON.
-
+          
           **Critical Issues to Identify:**
-
+          
           **Control Flow & Logic Errors:**
           - Dead/unreachable code: if (false), while (false), code after return/throw/break/continue
           - Missing break statements in switch cases causing unintended fallthrough
           - Incorrect boolean logic: && vs ||, ! operator misuse
           - Off-by-one errors in loops (i <= array.length instead of i < array.length)
           - Missing base cases or incorrect termination conditions in recursive functions
-
+          
           **JavaScript/TypeScript Specific:**
           - Async/await mistakes: missing await keyword, .then() without return, unhandled promise rejections
           - Incorrect operator usage: == vs ===, assignment = in conditional expressions
@@ -113,22 +111,22 @@ jobs:
           - Null/undefined dereferences without proper checks
           - Array/object mutations in React components, Redux reducers, or immutable contexts
           - React useEffect dependency array issues: missing dependencies, incorrect dependencies, infinite loops
-
+          
           **Security Vulnerabilities:**
           - SQL injection: unsanitized user input in database queries
           - XSS vulnerabilities: unescaped user content in DOM manipulation
           - Environment variable access without validation or fallback defaults
           - Regex patterns vulnerable to catastrophic backtracking (ReDoS)
-
+          
           **Resource Management:**
           - Memory leaks: unclosed file handles, database connections, event listeners
           - Integer overflow/underflow in mathematical calculations
           - Concurrency issues: race conditions, improper async handling
-
+          
           **Error Handling:**
           - Missing error handling for critical operations (file I/O, network requests, database operations)
           - Swallowed exceptions without proper logging or recovery
-
+          
           **Strengths to Identify:**
           - Robust error handling: Comprehensive try-catch blocks, proper logging, and graceful recovery
           - Secure practices: Input sanitization, use of prepared statements, escaping outputs to prevent injections/XSS
@@ -137,39 +135,39 @@ jobs:
           - Proactive resource management: Explicit cleanup of resources, avoidance of leaks in event-driven code
           - Strong type safety (in TypeScript): Effective use of types/interfaces to prevent runtime errors
           - Only highlight definitive strengths that demonstrate good engineering; avoid generic praise
-
-          **Comment Format Requirements:**
-           **Issue Description**: Start with a clear statement of what's wrong
+          
+          **Comment Format Requirements (for issues only):**
+          1. **Issue Description**: Start with a clear statement of what's wrong
              - Example: "This code is unreachable because the condition if (false) will never be true"
-           **Impact Explanation**: Explain why this is problematic
+          2. **Impact Explanation**: Explain why this is problematic
              - Example: "This will cause a TypeError at runtime if user is null"
-           **Concrete Fix**: Provide specific remediation steps
+          3. **Concrete Fix**: Provide specific remediation steps
              - Example: "Add a null check before accessing user.name"
-           **Code Suggestion** (when applicable): Use suggestion format for exact fixes
+          4. **Code Suggestion** (when applicable): Use suggestion format for exact fixes
           ```
           if (user && user.name) {
             return user.name;
           }
           ```
-
+          
           **Strength Format Requirements (in "strengths" array):**
           - Each strength should be a concise, specific string describing the positive aspect and its benefit
           - Example: "Strong null checks prevent potential TypeErrors and improve runtime stability"
           - Limit to maximum 5 strengths to focus on the most notable ones
           - Be technical and evidence-based, referencing specific code patterns or practices
-
+          
           **Positioning Rules (for issue comments):**
           - Use the position field from files.json patches (this is the diff line number, NOT the file line number)
           - Only comment on lines that were actually changed in the diff
           - Ensure position numbers correspond exactly to modified lines
-
+          
           **Exclusions (DO NOT comment on or identify as strengths/issues):**
           - Performance optimizations unless they cause functional issues
           - Architectural patterns or design decisions
           - Test coverage gaps (unless tests are demonstrably broken)
           - Documentation or comment quality
           - Style or formatting issues (e.g., linting rules)
-
+          
           **Output Format Guidelines:**
           - Prioritize issue comments by severity (runtime errors > security > logic bugs)
           - Limit to maximum 10 issue comments to focus on most critical issues
@@ -177,54 +175,53 @@ jobs:
           - For strengths, prioritize by impact (security strengths > error handling > efficiency)
           - Calculate the score holistically: Start at 10, deduct 1-3 points per critical issue based on severity, 
             add 0.5-1 point per notable strength
-
+          
           **Quality Standards:**
           - Use clear, technical language without emojis or casual expressions
           - Be specific about the exact problem/solution for issues, or benefit for strengths
           - Avoid vague statements like "this might cause issues" or "this looks good"
           - Focus on definitive bugs/strengths rather than potential improvements or minor positives
           EOF
-
+          
           echo "Running code review analysis..."
           droid exec --auto high -f prompt.txt
-
+          
           if [ ! -f review.json ]; then
             echo "❌ ERROR: droid exec did not create review.json"
             echo "This usually indicates the review run failed (e.g. missing FACTORY_API_KEY or runtime error)."
             exit 1
           fi
-
+          
           echo "=== Review Results ==="
           cat review.json
-
       - name: Submit inline review comments
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
             const prNumber = context.payload.pull_request.number;
-
+            
             if (!fs.existsSync('review.json')) {
               core.info('review.json missing; skipping review submission');
               return;
             }
-
+            
             const reviewData = JSON.parse(fs.readFileSync('review.json', 'utf8'));
             const { score = 0, strengths = [], comments = [] } = reviewData;
-
+            
             // Build comprehensive summary
             let summaryBody = `## 🤖 Automated Code Review\n\n**Quality Score:** ${score}/10\n\n`;
-
+            
             if (strengths.length > 0) {
               summaryBody += `### ✨ Strengths\n${strengths.map(s => `- ${s}`).join('\n')}\n\n`;
             }
-
+            
             if (comments.length > 0) {
               summaryBody += `### ⚠️ Issues Found\nFound ${comments.length} issue(s) that should be addressed - see inline comments below.`;
             } else {
               summaryBody += `### ✅ No Critical Issues Found\nNo critical issues detected in this PR.`;
             }
-
+            
             // Check if we already have a review comment from this bot
             const existing = await github.paginate(github.rest.issues.listComments, {
               owner: context.repo.owner,
@@ -232,12 +229,12 @@ jobs:
               issue_number: prNumber,
               per_page: 100
             });
-
+            
             const hasReviewComment = existing.some(c => 
               c.user.login.includes('[bot]') && 
               /Automated Code Review|Quality Score/i.test(c.body || '')
             );
-
+            
             // Submit review with inline comments and summary
             if (comments.length > 0) {
               await github.rest.pulls.createReview({
@@ -260,7 +257,6 @@ jobs:
               });
               core.info('Submitted review summary with no issues found');
             }
-
       - name: Upload debug artifacts on failure
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
