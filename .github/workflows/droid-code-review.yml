@@ -33,12 +33,10 @@ jobs:
           curl -fsSL https://app.factory.ai/cli | sh
           echo "$HOME/.local/bin" >> $GITHUB_PATH
           "$HOME/.local/bin/droid" --version
-
       - name: Configure git identity
         run: |
           git config user.name "Droid Agent"
           git config user.email "droidagent@factory.ai"
-
       - name: Prepare review context
         run: |
           # Get the PR diff
@@ -56,148 +54,81 @@ jobs:
                -H "Accept: application/vnd.github.v3+json" \
                "https://api.github.com/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" \
                | jq '[.[] | {filename: .filename, patch: .patch}]' > files.json
-
       - name: Perform automated code review
         env:
           FACTORY_API_KEY: ${{ secrets.FACTORY_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cat > prompt.txt << 'EOF'
-          You are an automated code review system that analyzes pull request diffs to identify 
-          critical functional bugs and security vulnerabilities, as well as strengths and positive 
-          aspects of the code. Your goal is to catch issues that would break functionality, cause 
-          runtime errors, or introduce security risks, while also highlighting well-implemented 
-          features, best practices, and strengths to provide balanced feedback.
-          
-          **Input Files (located in current working directory):**
-          - diff.txt: Contains the unified diff of code changes to review
-          - files.json: Contains file patches with position mappings for accurate comment placement
-          - existing_comments.json: Contains previously identified issues to avoid duplicate comments
-          
-          **Output Requirements:**
-          Create a file named comments.json with this exact JSON structure:
-          {
-            "score": 8.5, // Overall code quality score out of 10 (float value; higher score 
-                          // indicates fewer issues, stronger security, better logic, and more strengths)
-            "strengths": [
-              "Clear and concise error handling with proper logging in database operations",
-              "Effective use of async/await for handling promises without rejection risks"
-            ],
-            "comments": [
-              {
-                "path": "relative/path/to/file.js",
-                "position": 42,
-                "body": "Clear description of the issue and suggested fix"
-              }
-            ]
-          }
-          - Return empty array [] for "comments" if no critical issues are found
-          - Return empty array [] for "strengths" if no notable strengths are identified
-          - The "score" should be a float between 0 and 10, calculated based on severity and number 
-            of issues (deduct points for critical bugs/security risks), balanced by strengths 
-            (add points for secure practices, efficient code, etc.). Provide a brief rationale 
-            for the score in your internal reasoning, but not in the output JSON.
-          
-          **Critical Issues to Identify:**
-          
-          **Control Flow & Logic Errors:**
-          - Dead/unreachable code: if (false), while (false), code after return/throw/break/continue
-          - Missing break statements in switch cases causing unintended fallthrough
-          - Incorrect boolean logic: && vs ||, ! operator misuse
-          - Off-by-one errors in loops (i <= array.length instead of i < array.length)
-          - Missing base cases or incorrect termination conditions in recursive functions
-          
-          **JavaScript/TypeScript Specific:**
-          - Async/await mistakes: missing await keyword, .then() without return, unhandled promise rejections
-          - Incorrect operator usage: == vs ===, assignment = in conditional expressions
-          - Type coercion bugs that change intended behavior
-          - Null/undefined dereferences without proper checks
-          - Array/object mutations in React components, Redux reducers, or immutable contexts
-          - React useEffect dependency array issues: missing dependencies, incorrect dependencies, infinite loops
-          
-          **Security Vulnerabilities:**
-          - SQL injection: unsanitized user input in database queries
-          - XSS vulnerabilities: unescaped user content in DOM manipulation
-          - Environment variable access without validation or fallback defaults
-          - Regex patterns vulnerable to catastrophic backtracking (ReDoS)
-          
-          **Resource Management:**
-          - Memory leaks: unclosed file handles, database connections, event listeners
-          - Integer overflow/underflow in mathematical calculations
-          - Concurrency issues: race conditions, improper async handling
-          
-          **Error Handling:**
-          - Missing error handling for critical operations (file I/O, network requests, database operations)
-          - Swallowed exceptions without proper logging or recovery
-          
-          **Strengths to Identify:**
-          - Robust error handling: Comprehensive try-catch blocks, proper logging, and graceful recovery
-          - Secure practices: Input sanitization, use of prepared statements, escaping outputs to prevent injections/XSS
-          - Efficient and clean logic: Optimal use of data structures, avoidance of unnecessary computations, readable control flow
-          - Best use of language features: Proper async patterns, strict equality checks, immutable data handling in appropriate contexts
-          - Proactive resource management: Explicit cleanup of resources, avoidance of leaks in event-driven code
-          - Strong type safety (in TypeScript): Effective use of types/interfaces to prevent runtime errors
-          - Only highlight definitive strengths that demonstrate good engineering; avoid generic praise
-          
-          **Comment Format Requirements (for issues only):**
-          1. **Issue Description**: Start with a clear statement of what's wrong
-             - Example: "This code is unreachable because the condition if (false) will never be true"
-          2. **Impact Explanation**: Explain why this is problematic
-             - Example: "This will cause a TypeError at runtime if user is null"
-          3. **Concrete Fix**: Provide specific remediation steps
-             - Example: "Add a null check before accessing user.name"
-          4. **Code Suggestion** (when applicable): Use suggestion format for exact fixes
-          ```
-          if (user && user.name) {
-            return user.name;
-          }
-          ```
-          
-          **Strength Format Requirements (in "strengths" array):**
-          - Each strength should be a concise, specific string describing the positive aspect and its benefit
-          - Example: "Strong null checks prevent potential TypeErrors and improve runtime stability"
-          - Limit to maximum 5 strengths to focus on the most notable ones
-          - Be technical and evidence-based, referencing specific code patterns or practices
-          
-          **Positioning Rules (for issue comments):**
-          - Use the position field from files.json patches (this is the diff line number, NOT the file line number)
-          - Only comment on lines that were actually changed in the diff
-          - Ensure position numbers correspond exactly to modified lines
-          
-          **Exclusions (DO NOT comment on or identify as strengths/issues):**
-          - Performance optimizations unless they cause functional issues
-          - Architectural patterns or design decisions
-          - Test coverage gaps (unless tests are demonstrably broken)
-          - Documentation or comment quality
-          - Style or formatting issues (e.g., linting rules)
-          
-          **Output Format Guidelines:**
-          - Prioritize issue comments by severity (runtime errors > security > logic bugs)
-          - Limit to maximum 10 issue comments to focus on most critical issues
-          - Each issue comment must be actionable and specific about required changes
-          - For strengths, prioritize by impact (security strengths > error handling > efficiency)
-          - Calculate the score holistically: Start at 10, deduct 1-3 points per critical issue based on severity, 
-            add 0.5-1 point per notable strength
-          
-          **Quality Standards:**
-          - Use clear, technical language without emojis or casual expressions
-          - Be specific about the exact problem/solution for issues, or benefit for strengths
-          - Avoid vague statements like "this might cause issues" or "this looks good"
-          - Focus on definitive bugs/strengths rather than potential improvements or minor positives
-          EOF
-          
-          echo "Running code review analysis..."
-          droid exec --auto high -f prompt.txt
-          
-          if [ ! -f comments.json ]; then
-            echo "❌ ERROR: droid exec did not create comments.json"
-            echo "This usually indicates the review run failed (e.g. missing FACTORY_API_KEY or runtime error)."
-            exit 1
-          fi
-          
-          echo "=== Review Results ==="
-          cat comments.json
-
+            cat > prompt.txt << 'EOF'
+            You are an automated code review system. Review the PR diff and identify clear issues that need to be fixed.
+            
+            Input files (already in current directory):
+            - diff.txt: the code changes to review
+            - files.json: file patches with line numbers for positioning comments
+            - existing_comments.json: skip issues already mentioned here
+            
+            Task: Create a file called comments.json with this exact format:
+            [{ "path": "path/to/file.js", "position": 42, "body": "Your comment here" }]
+            
+            Focus on these types of issues:
+            - Dead/unreachable code (if (false), while (false), code after return/throw/break)
+            - Broken control flow (missing break in switch, fallthrough bugs)
+            - Async/await mistakes (missing await, .then without return, unhandled promise rejections)
+            - Array/object mutations in React components or reducers
+            - UseEffect dependency array problems (missing deps, incorrect deps)
+            - Incorrect operator usage (== vs ===, && vs ||, = in conditions)
+            - Off-by-one errors in loops or array indexing
+            - Integer overflow/underflow in calculations
+            - Regex catastrophic backtracking vulnerabilities
+            - Missing base cases in recursive functions
+            - Incorrect type coercion that changes behavior
+            - Environment variable access without defaults or validation
+            - Null/undefined dereferences
+            - Resource leaks (unclosed files or connections)
+            - SQL/XSS injection vulnerabilities
+            - Concurrency/race conditions
+            - Missing error handling for critical operations
+            
+            Comment format:
+            - Clearly describe the issue: "This code block is unreachable due to the if (false) condition"
+            - Provide a concrete fix: "Remove this entire if block as it will never execute"
+            - When possible, suggest the exact code change:
+              ```suggestion
+              // Remove the unreachable code
+              ```
+            - Be specific about why it's a problem: "This will cause a TypeError if input is null"
+            - No emojis, just clear technical language
+            
+            Skip commenting on:
+            - Code style, formatting, or naming conventions
+            - Minor performance optimizations
+            - Architectural decisions or design patterns
+            - Features or functionality (unless broken)
+            - Test coverage (unless tests are clearly broken)
+            
+            Position calculation:
+            - Use the "position" field from files.json patches
+            - This is the line number in the diff, not the file
+            - Comments must align with exact changed lines only
+            
+            Output: 
+            - Empty array [] if no issues found
+            - Otherwise array of comment objects with path, position, body
+            - Each comment should be actionable and clear about what needs to be fixed
+            - Prioritize the most critical issues
+            EOF
+            
+            echo "Running code review analysis..."
+            droid exec --auto high -f prompt.txt
+            
+            if [ ! -f comments.json ]; then
+              echo "❌ ERROR: droid exec did not create comments.json"
+              echo "This usually indicates the review run failed (e.g. missing FACTORY_API_KEY or runtime error)."
+              exit 1
+            fi
+            
+            echo "=== Review Results ==="
+            cat comments.json
       - name: Submit inline review comments
         uses: actions/github-script@v7
         with:
@@ -251,7 +182,6 @@ jobs:
             });
             
             core.info(`Submitted review with ${comments.length} inline comments`);
-
       - name: Upload debug artifacts on failure
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
