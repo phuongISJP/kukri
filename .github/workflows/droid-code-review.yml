@@ -75,7 +75,7 @@ jobs:
           - existing_comments.json: Contains previously identified issues to avoid duplicate comments
           
           **Output Requirements:**
-          Create a file named review.json with this exact JSON structure:
+          Create a file named comments.json with this exact JSON structure:
           {
             "score": 8.5, // Overall code quality score out of 10 (float value; higher score 
                           // indicates fewer issues, stronger security, better logic, and more strengths)
