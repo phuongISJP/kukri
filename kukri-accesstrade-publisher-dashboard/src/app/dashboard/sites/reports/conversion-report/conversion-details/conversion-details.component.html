@@ -145,7 +145,6 @@
                                 <td class="reward-cell">
                                     {{conversionProduct.reward | thousandsSeparator}}
                                 </td>
-                                <!-- Dynamic cells based on selected filter tabs -->
                                 <td *ngFor="let filterTab of selectedFilterTabs" class="dynamic-cell">
                                     <ng-container *ngIf="getColumnValue(filterTab.key)">
                                         {{getColumnValue(filterTab.key)}}

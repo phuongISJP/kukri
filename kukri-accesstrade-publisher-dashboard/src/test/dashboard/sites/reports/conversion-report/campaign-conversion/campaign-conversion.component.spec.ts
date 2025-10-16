@@ -2,23 +2,9 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-
-import {
-    CampaignDetails,
-    ConversionProduct,
-    ConversionReport,
-    ConversionReportConditions,
-    CountryService,
-    ReportService,
-    SiteService,
-    FilterPreferencesService,
-    sessionStorageName,
-    CAMPAIGN_CONVERSION_FILTER_TABS
-} from 'src/app/shared';
-import { CampaignConversionComponent } from 'src/app/dashboard/sites/reports/conversion-report/campaign-conversion/campaign-conversion.component';
-import { AccessibilityService } from 'src/app/shared/services/common/accessibility.service';
+import { CountryService, ReportService, SiteService, AccessibilityService, FilterPreferencesService, CAMPAIGN_CONVERSION_FILTER_TABS, sessionStorageName, SaveFilterModalComponent, ConversionReport, ConversionProduct } from '../../../../../../app';
+import { CampaignConversionComponent } from '../../../../../../app/dashboard/sites/reports/conversion-report/campaign-conversion/campaign-conversion.component';
 import { AppState } from '../../../../../../app/store/app.state';
-import { SaveFilterModalComponent, SaveFilterModalData } from 'src/app/shared/components/save-filter-modal/save-filter-modal.component';
 
 class MockReportService {
     getConversionReport() {}
@@ -74,7 +60,7 @@ class MockFilterPreferencesService {
     updateFilterPreferences() {}
     deleteFilterPreferences() {}
     clearFilterPreferences() {}
-    initializeFilterPreferences() {}
+    initializeFilterPreferences(reportType: any) {}
     getSessionFilterPreferences() { return ['browser', 'city']; }
     updateSessionStorage() {}
     clearSessionStorage() {}

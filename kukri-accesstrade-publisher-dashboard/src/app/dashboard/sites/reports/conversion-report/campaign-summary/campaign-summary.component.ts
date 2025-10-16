@@ -1,34 +1,16 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 
-import {DropdownPosition} from '@ng-select/ng-select';
-import {Store} from '@ngrx/store';
-import {forkJoin, Observable} from 'rxjs';
-import {takeUntil} from 'rxjs/operators';
-
-import {
-    accepted,
-    apiParamValueSeparator,
-    CampaignSummary,
-    cancel,
-    ConfirmDialogComponent,
-    ConversionReportConditions,
-    ConversionReportDetails,
-    CountryService,
-    exportFileLocalizationNames,
-    FileService,
-    LocalizationService,
-    localStorageName,
-    periodExportLocalizationNames,
-    PublisherAccountService,
-    ReportService,
-    SiteService,
-} from 'src/app/shared';
-import {BasePaginationComponent} from 'src/app/shared/components/base-pagination.component';
-import {AppState} from '../../../../../store/app.state';
-import {selectIsLoadingLargeReport} from '../../../../../store/selectors/report.selectors';
-import {updateIsLoadedReport, updateIsLoadingLargeReport} from '../../../../../store/actions/report.actions';
-import {TakeUntilDestroy} from '../../../../../shared/decorators';
-import {MatDialog} from "@angular/material/dialog";
+import { DropdownPosition } from '@ng-select/ng-select';
+import { Store } from '@ngrx/store';
+import { forkJoin, Observable } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { AppState } from '../../../../../store/app.state';
+import { selectIsLoadingLargeReport } from '../../../../../store/selectors/report.selectors';
+import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../../store/actions/report.actions';
+import { TakeUntilDestroy } from '../../../../../shared/decorators';
+import { MatDialog } from "@angular/material/dialog";
+import { accepted, apiParamValueSeparator, CampaignSummary, cancel, ConfirmDialogComponent, ConversionReportConditions, ConversionReportDetails, CountryService, exportFileLocalizationNames, FileService, LocalizationService, localStorageName, periodExportLocalizationNames, PublisherAccountService, ReportService, SiteService } from '../../../../../shared';
+import { BasePaginationComponent } from '../../../../../shared/components/base-pagination.component';
 
 @Component({
   selector: 'app-campaign-summary',
@@ -56,7 +38,6 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   email = '';
   isLoadingLargeReport = false;
   isTimeOutExportCsv = false;
-
   private componentDestroy: () => Observable<unknown>;
 
   constructor(
@@ -74,6 +55,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   ngOnInit() {
+
     this.reportService.onTriggerCampaignSummary().subscribe(isTrigger => {
       if (isTrigger) {
         this.currentPageData = [];
@@ -147,26 +129,26 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
     localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
     this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
-        fileName => {
-          this.reportService.exportConversionReportData(
-              this.siteService.getCurrentSiteId(),
-              this.conditions,
-              conversionCampaignIdsSelected.join(apiParamValueSeparator),
+      fileName => {
+        this.reportService.exportConversionReportData(
+          this.siteService.getCurrentSiteId(),
+          this.conditions,
+          conversionCampaignIdsSelected.join(apiParamValueSeparator),
 
-              this.zoneId,
-              localStorage.getItem(localStorageName.locale), fileName).subscribe(
-              success => {
-                this.showLoadingBtn = false;
-              },
-              error => {
-                if (error.name === 'TimeoutError') {
-                  this.isTimeOutExportCsv = true;
-                } else {
-                  this.isFailed = true;
-                }
-                this.showLoadingBtn = false;
-              });
-        });
+          this.zoneId,
+          localStorage.getItem(localStorageName.locale), fileName).subscribe(
+            success => {
+              this.showLoadingBtn = false;
+            },
+            error => {
+              if (error.name === 'TimeoutError') {
+                this.isTimeOutExportCsv = true;
+              } else {
+                this.isFailed = true;
+              }
+              this.showLoadingBtn = false;
+            });
+      });
   }
 
   onDownloadAll() {
@@ -209,7 +191,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   redirectTo(campaignId: number, customerType: string, campaignName: string) {
-    this.reportService.setCampaignDetail({campaignId, customerType, campaignName})
+    this.reportService.setCampaignDetail({ campaignId, customerType, campaignName })
     this.onDetails.emit({ campaignId, customerType });
   }
 

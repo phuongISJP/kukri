@@ -1,19 +1,16 @@
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import {
+    AffiliationLinkUrlsModule,
+    BaseModule,
+    CampaignsSearchModule,
     DirectivesModule,
     ItemTagsModule,
-    PipesModule
+    PipesModule,
+    SearchCheckboxModule
 } from '../../../../shared/modules';
 import { NgModule } from '@angular/core';
 import { CampaignsListingComponent } from './campaigns-listing.component';
 import { FormsModule } from '@angular/forms';
-import {
-    AffiliationLinkUrlsModule,
-    BaseModule,
-    CampaignsSearchModule,
-    SearchCheckboxModule
-} from 'src/app/shared/modules';
-import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { RecommendedCampaignsComponent } from './recommended-campaigns';
 import { AvailableCampaignsComponent } from './available-campaigns';
@@ -31,6 +28,7 @@ import {
 } from '../../../../shared/modules/campaigns-group-block.module';
 import { MatExpansionModule } from "@angular/material/expansion";
 import { BaseCampaignsListingComponent } from "./base-campaigns-listing.component";
+import { CampaignService } from '../../../../shared';
 
 @NgModule( {
     declarations: [

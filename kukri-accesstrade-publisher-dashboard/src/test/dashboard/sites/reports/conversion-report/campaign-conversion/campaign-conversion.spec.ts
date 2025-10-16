@@ -1,23 +1,14 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { of } from "rxjs";
 import {
-    ConversionProduct,
-    ConversionReport,
-    CountryService,
-    ReportService,
-    SiteService,
-    FilterPreferencesService
-} from "src/app";
-import {
-    CampaignConversionComponent
-} from "src/app/dashboard/sites/reports/conversion-report/campaign-conversion/campaign-conversion.component";
-import {
     ConversionDetailsComponent
 } from "../../../../../../app/dashboard/sites/reports/conversion-report/conversion-details/conversion-details.component";
 import { MatDialog } from "@angular/material/dialog";
 import { AccessibilityService } from "../../../../../../app/shared/services/common/accessibility.service";
 import { FilterTab } from "../../../../../../app/shared/components/filter-tabs/filter-tabs.component";
 import { SaveFilterModalComponent } from "../../../../../../app/shared/components/save-filter-modal/save-filter-modal.component";
+import { SiteService, ReportService, CountryService, FilterPreferencesService, ConversionReport, ConversionProduct } from "../../../../../../app";
+import { CampaignConversionComponent } from "../../../../../../app/dashboard/sites/reports/conversion-report/campaign-conversion/campaign-conversion.component";
 
 class MockReportService {
 
@@ -65,7 +56,7 @@ class MockFilterPreferencesService {
     isSaving$ = of(false);
     isClearing$ = of(false);
 
-    initializeFilterPreferences() {
+    initializeFilterPreferences(reportType: any) {
         return of([]);
     }
 

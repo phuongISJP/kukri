@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { env } from 'src/environments/environment';
 import { DecisionTreeConstants } from '../../constants/google-charts/decision-tree';
 import { ApiService, MomentService } from '../common';
 import { Observable } from 'rxjs';
@@ -9,6 +8,7 @@ import {
 import {
     AiOptimizerConditions
 } from '../../models';
+import { env } from '../../../../environments/environment';
 
 declare var google: any;
 

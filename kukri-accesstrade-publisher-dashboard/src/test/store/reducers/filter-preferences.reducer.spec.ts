@@ -1,6 +1,8 @@
-import { filterPreferencesReducer } from 'src/app/store/reducers/filter-preferences.reducer';
-import { FilterPreferencesState, initialState } from 'src/app/store/states/filter-preferences.state';
-import * as FilterPreferencesActions from 'src/app/store/actions/filter-preferences.actions';
+import * as FilterPreferencesActions from '../../../app/store/actions/filter-preferences.actions';
+import { ReportType } from '../../../app';
+import { initialState } from '../../../app/store/states/filter-preferences.state';
+import { FilterPreferencesState } from '../../../app/store/states/filter-preferences.state';
+import { filterPreferencesReducer } from '../../../app/store/reducers/filter-preferences.reducer';
 
 describe('FilterPreferencesReducer Test', () => {
     let state: FilterPreferencesState;
@@ -32,7 +34,7 @@ describe('FilterPreferencesReducer Test', () => {
     describe('Load Filter Preferences', () => {
         it('SHOULD set isLoading to true and clear error WHEN loadFilterPreferences action is dispatched', () => {
             // given
-            const action = FilterPreferencesActions.loadFilterPreferences();
+            const action = FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT });
             const currentState = { ...state, error: 'Previous error' };
 
             // when
@@ -335,7 +337,7 @@ describe('FilterPreferencesReducer Test', () => {
 
         it('SHOULD preserve other state properties WHEN loadFilterPreferences action is dispatched', () => {
             // given
-            const action = FilterPreferencesActions.loadFilterPreferences();
+            const action = FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT });
             const currentState = { 
                 ...state, 
                 fieldNames: ['existing'],

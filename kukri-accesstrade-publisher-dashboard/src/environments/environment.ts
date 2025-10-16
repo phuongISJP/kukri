@@ -1,4 +1,4 @@
-export module env {
+export namespace env {
     export const isProduction: boolean = false;
     export const apiUrl: string = '';
     export const countryCode: string = '';

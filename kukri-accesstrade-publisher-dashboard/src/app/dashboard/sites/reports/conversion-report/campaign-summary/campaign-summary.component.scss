@@ -3,6 +3,124 @@
   background: white;
 }
 
+.cv-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 4px;
+
+  .table-actions-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .table-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cv-download-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: #0056b3;
+    }
+
+    &:disabled {
+      background: #6c757d;
+      cursor: not-allowed;
+    }
+
+    .material-symbols-outlined {
+      font-size: 18px;
+    }
+  }
+}
+
+// Dynamic column styling
+.cv-table {
+  .transaction-id-column,
+  .transaction-id-cell {
+    min-width: 120px;
+  }
+
+  .customer-type-column,
+  .customer-type-cell {
+    min-width: 100px;
+  }
+
+  .click-time-column,
+  .click-time-cell,
+  .conversion-time-column,
+  .conversion-time-cell,
+  .validated-time-column,
+  .validated-time-cell {
+    min-width: 140px;
+  }
+
+  .reward-column,
+  .reward-cell {
+    min-width: 100px;
+    text-align: right;
+  }
+
+  .affiliation-link-column,
+  .affiliation-link-cell {
+    min-width: 180px;
+  }
+
+  .custom-sub-id-column,
+  .custom-sub-id-cell {
+    min-width: 120px;
+  }
+}
+
+// Loading state for field preferences
+.field-preferences-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  color: #6c757d;
+  font-size: 14px;
+
+  .mat-progress-spinner {
+    width: 16px !important;
+    height: 16px !important;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .cv-table-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+
+    .table-actions-left,
+    .table-actions-right {
+      justify-content: center;
+    }
+  }
+}
+
 .unified-content-container {
   background: white;
   border-radius: 0 0 12px 12px;

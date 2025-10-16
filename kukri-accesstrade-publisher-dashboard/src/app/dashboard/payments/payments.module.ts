@@ -12,14 +12,12 @@ import {
 } from '../../shared/modules';
 import { PaymentsService, ThousandsSeparatorPipe } from '../../shared';
 import {
-    InvoiceDetailsModule
-} from 'src/app/dashboard/payments/invoice-details/invoice-details.module';
-import {
     ProcessStageDetailsModule
 } from './process-stage-details/process-stage-details.module';
 import { NgxLoadingModule } from 'ngx-loading';
 import { InvoiceSearchModule } from './invoice-search/invoice-search.module';
 import { AtNoticeModule } from '../../shared/modules/at-notice.module';
+import { InvoiceDetailsModule } from './invoice-details/invoice-details.module';
 
 @NgModule( {
     imports: [

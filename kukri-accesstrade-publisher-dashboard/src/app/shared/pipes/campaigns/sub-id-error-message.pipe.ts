@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform, Injectable } from '@angular/core';
-import { SubIdErrorMessage } from 'src/app/shared/models/campaigns/creatives/sub-id-error-message.model';
+import { SubIdErrorMessage } from '../../models';
 /**
  * Show sub id error messages.
  */

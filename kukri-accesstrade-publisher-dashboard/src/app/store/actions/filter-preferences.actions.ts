@@ -1,8 +1,10 @@
 import { createAction, props } from '@ngrx/store';
+import { ReportType } from '../../shared/constants/reports/common-report';
 
 // Load filter preferences
 export const loadFilterPreferences = createAction(
-  '[Filter Preferences] Load Filter Preferences'
+  '[Filter Preferences] Load Filter Preferences',
+  props<{ reportType: ReportType }>()
 );
 
 export const loadFilterPreferencesSuccess = createAction(

@@ -1,10 +1,10 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Store } from '@ngrx/store';
 import { of } from 'rxjs';
-
-import { FilterPreferencesService } from 'src/app/shared/services/reports/filter-preferences.service';
-import { sessionStorageName } from 'src/app/shared/constants/local-storage';
-import { SessionFilterPreferences } from 'src/app/shared/models/reports/conversion-report/filter-preferences.model';
+import { FilterPreferencesService } from '../../../../app/shared/services/reports/filter-preferences.service';
+import { sessionStorageName } from '../../../../app/shared/constants/local-storage';
+import { SessionFilterPreferences } from '../../../../app/shared/models/reports/conversion-report/filter-preferences.model';
+import { ReportType } from '../../../../app/shared/constants/reports/common-report';
 import { AppState } from '../../../../app/store/app.state';
 import * as FilterPreferencesActions from '../../../../app/store/actions/filter-preferences.actions';
 
@@ -82,11 +82,11 @@ describe('FilterPreferencesService Test', () => {
 
     it('Method loadFilterPreferences SHOULD dispatch load action WHEN called', () => {
         // when
-        underTest.loadFilterPreferences();
+        underTest.loadFilterPreferences(ReportType.CONVERSION_REPORT);
 
         // then
         expect(mockStore.dispatch).toHaveBeenCalledWith(
-            FilterPreferencesActions.loadFilterPreferences()
+            FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT })
         );
     });
 
@@ -184,7 +184,7 @@ describe('FilterPreferencesService Test', () => {
         spyOn(underTest as any, 'hasSessionStorageData').and.returnValue(true);
 
         // when
-        underTest.initializeFilterPreferences();
+        underTest.initializeFilterPreferences(ReportType.CONVERSION_REPORT);
 
         // then
         expect(mockStore.dispatch).toHaveBeenCalledWith(
@@ -199,7 +199,7 @@ describe('FilterPreferencesService Test', () => {
         spyOn(underTest, 'loadFilterPreferences').and.stub();
 
         // when
-        underTest.initializeFilterPreferences();
+        underTest.initializeFilterPreferences(ReportType.CONVERSION_REPORT);
 
         // then
         expect(underTest.loadFilterPreferences).toHaveBeenCalled();
@@ -375,7 +375,7 @@ describe('FilterPreferencesService Test', () => {
         spyOn(underTest as any, 'hasSessionStorageData').and.returnValue(true);
 
         // when
-        underTest.initializeFilterPreferences();
+        underTest.initializeFilterPreferences(ReportType.CONVERSION_REPORT);
 
         // then
         expect(mockStore.dispatch).toHaveBeenCalledWith(

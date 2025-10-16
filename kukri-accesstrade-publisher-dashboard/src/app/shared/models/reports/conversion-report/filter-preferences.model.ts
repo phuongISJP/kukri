@@ -1,8 +1,11 @@
+import { ReportType } from '../../../constants/reports/common-report';
+
 /**
  * Model for filter preferences API request/response
  */
 export interface FilterPreferences {
     fieldNames: string[];
+    reportType?: ReportType;
 }
 
 /**
@@ -10,6 +13,7 @@ export interface FilterPreferences {
  */
 export interface SaveFilterPreferencesRequest {
     fieldNames: string[];
+    reportType?: ReportType;
 }
 
 /**
@@ -17,6 +21,7 @@ export interface SaveFilterPreferencesRequest {
  */
 export interface FilterPreferencesResponse {
     fieldNames: string[];
+    reportType?: ReportType;
 }
 
 /**
@@ -25,4 +30,5 @@ export interface FilterPreferencesResponse {
 export interface SessionFilterPreferences {
     fieldNames: string[];
     lastUpdated: string;
+    reportType?: ReportType;
 }

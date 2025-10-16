@@ -62,8 +62,10 @@ export class FilterTabsComponent implements OnInit, AfterViewInit, OnDestroy {
    * @param fieldNames Array of field names to select
    */
   restoreSelectionFromFieldNames(fieldNames: string[]): void {
+    const validFieldNames = Array.isArray(fieldNames) ? fieldNames : [];
+    
     this.filterTabs.forEach(tab => {
-      tab.selected = fieldNames.includes(tab.key);
+      tab.selected = validFieldNames.includes(tab.key);
     });
   }
 

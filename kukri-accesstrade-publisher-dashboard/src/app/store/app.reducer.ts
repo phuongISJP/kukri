@@ -14,5 +14,5 @@ export const appReducer = combineReducers({
     properties: propertiesReducer,
     report: reportReducer,
     campaigns: campaignsReducer,
-    filterPreferences: filterPreferencesReducer
+    filterPreferences: filterPreferencesReducer,
 });

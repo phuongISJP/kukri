@@ -1,7 +1,7 @@
 import {Component, Inject, OnInit} from '@angular/core';
-import {ConversionProduct, ConversionReport, sessionStorageName, CAMPAIGN_CONVERSION_FILTER_TABS} from 'src/app/shared';
+import {ConversionProduct, ConversionReport, sessionStorageName, CAMPAIGN_CONVERSION_FILTER_TABS} from '../../../../../shared';
 import {MAT_DIALOG_DATA} from "@angular/material/dialog";
-import {FilterTab} from 'src/app/shared/components/filter-tabs/filter-tabs.component';
+import {FilterTab} from '../../../../../shared/components/filter-tabs/filter-tabs.component';
 
 @Component({
     selector: 'app-conversion-details',

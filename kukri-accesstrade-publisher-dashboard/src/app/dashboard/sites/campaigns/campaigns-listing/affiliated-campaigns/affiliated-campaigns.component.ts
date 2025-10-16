@@ -14,8 +14,8 @@ import {
 } from '../../../../../shared';
 import { BaseCampaignsListingComponent } from '../base-campaigns-listing.component';
 import { Store } from "@ngrx/store";
-import { loadListAffiliatedCampaigns } from 'src/app/store/actions/campaigns.actions';
-import { AppState } from 'src/app/store/app.state';
+import { loadListAffiliatedCampaigns } from '../../../../../store/actions/campaigns.actions';
+import { AppState } from '../../../../../store/app.state';
 
 @Component( {
     selector: 'app-affiliated-campaigns',

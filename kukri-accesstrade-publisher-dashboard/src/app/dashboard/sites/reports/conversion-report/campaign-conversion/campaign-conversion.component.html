@@ -24,18 +24,15 @@
 
         <div class="cv-header-right">
           <div class="filter-controls">
-            <span class="filter-count" *ngIf="selectedFiltersCount > 0">{{selectedFiltersCount}} filter{{selectedFiltersCount !== 1 ? 's' : ''}} selected</span>
-            <button class="filter-btn clear-btn"
-                    *ngIf="selectedFiltersCount > 0"
-                    (click)="onClearFilters()"
-                    [disabled]="isClearingFilters">
+            <span class="filter-count" *ngIf="selectedFiltersCount > 0">{{selectedFiltersCount}}
+              filter{{selectedFiltersCount !== 1 ? 's' : ''}} selected</span>
+            <button class="filter-btn clear-btn" *ngIf="selectedFiltersCount > 0" (click)="onClearFilters()"
+              [disabled]="isClearingFilters">
               <span *ngIf="isClearingFilters" class="spinner-border spinner-border-sm me-2" role="status"></span>
               {{"Clear" | translate}}
             </button>
-            <button class="filter-btn save-btn"
-                    *ngIf="hasUnsavedChanges"
-                    (click)="onSaveFilters([])"
-                    [disabled]="isSavingFilters">
+            <button class="filter-btn save-btn" *ngIf="hasUnsavedChanges" (click)="onSaveFilters([])"
+              [disabled]="isSavingFilters">
               <span *ngIf="isSavingFilters" class="spinner-border spinner-border-sm me-2" role="status"></span>
               {{"Save Filters" | translate}}
             </button>
@@ -46,14 +43,9 @@
 
     <div class="report-content mt-15">
       <div class="unified-content-container">
-        <app-filter-tabs
-          #filterTabsComponent
-          [filterTabs]="filterTabs"
-          [sessionStorageKey]="sessionStorageName.campaignConversionFilterTabsKey"
-          [showSaveButton]="false"
-          [showClearButton]="false"
-          (filterTabClick)="onFilterTabClick($event)"
-          (saveFilters)="onSaveFilters($event)">
+        <app-filter-tabs #filterTabsComponent [filterTabs]="filterTabs"
+          [sessionStorageKey]="sessionStorageName.campaignConversionFilterTabsKey" [showSaveButton]="false"
+          [showClearButton]="false" (filterTabClick)="onFilterTabClick($event)" (saveFilters)="onSaveFilters($event)">
         </app-filter-tabs>
         <div *ngIf="!isLoading && data && data.length > 0">
           <div class="cv-table-wrapper">
@@ -81,19 +73,18 @@
                     <th class="reward-column">
                       {{ "Reward" | translate }}
                     </th>
-                    <ng-container *ngFor="let tab of selectedFilterTabs">
-                      <th class="dynamic-column">{{ tab.name }}</th>
-                    </ng-container>
                     <th class="status-column">
                       {{ "Status" | translate }}
                     </th>
+                    <ng-container *ngFor="let tab of selectedFilterTabs">
+                      <th class="dynamic-column">{{ tab.name }}</th>
+                    </ng-container>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let conversionReport of data; let i = index"
-                      class="table-row clickable-row"
-                      (click)="showConversionDetails(campaignName, conversionReport, campaignId)"
-                      style="cursor: pointer;">
+                  <tr *ngFor="let conversionReport of data; let i = index" class="table-row clickable-row"
+                    (click)="showConversionDetails(campaignName, conversionReport, campaignId)"
+                    style="cursor: pointer;">
 
                     <td class="transaction-cell">
                       <div class="transaction-info">
@@ -124,18 +115,16 @@
                         {{ conversionReport.reward | thousandsSeparator }}
                       </span>
                     </td>
-
-                    <ng-container *ngFor="let tab of selectedFilterTabs">
-                      <td class="dynamic-cell">
-                        {{ getColumnValue(conversionReport, tab.key) }}
-                      </td>
-                    </ng-container>
-
                     <td class="status-cell">
                       <span class="status-badge" [ngClass]="conversionReport.status.toLowerCase()">
                         {{ conversionReport.status | translate }}
                       </span>
                     </td>
+                    <ng-container *ngFor="let tab of selectedFilterTabs">
+                      <td class="dynamic-cell">
+                        {{ getColumnValue(conversionReport, tab.key) }}
+                      </td>
+                    </ng-container>
                   </tr>
                 </tbody>
               </table>
@@ -147,19 +136,13 @@
           <ngx-loading [show]="isLoading"></ngx-loading>
         </div>
 
-        <div *ngIf="!isLoading && data && data.length === 0"
-             class="d-flex justify-content-center align-items-center">
+        <div *ngIf="!isLoading && data && data.length === 0" class="d-flex justify-content-center align-items-center">
           <div class="no-data">{{ "There is no data available at the moment." | translate }}</div>
         </div>
 
         <div class="pagination-section">
-          <custom-pagination
-            *ngIf="allItemsCount > 0"
-            [currentPage]="currentPage"
-            [totalItems]="allItemsCount"
-            [pageSize]="currentPageSize"
-            [itemLabel]="'transactions'"
-            (pageChange)="pageChanged($event)"
+          <custom-pagination *ngIf="allItemsCount > 0" [currentPage]="currentPage" [totalItems]="allItemsCount"
+            [pageSize]="currentPageSize" [itemLabel]="'transactions'" (pageChange)="pageChanged($event)"
             (pageSizeChange)="onPageSizeChanged($event)">
           </custom-pagination>
         </div>

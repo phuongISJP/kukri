@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { AppState } from '../../../store/app.state';
 import { sessionStorageName } from '../../constants/local-storage';
 import { SessionFilterPreferences } from '../../models/reports/conversion-report/filter-preferences.model';
+import { ReportType } from '../../constants/reports/common-report';
 import * as FilterPreferencesActions from '../../../store/actions/filter-preferences.actions';
 import * as FilterPreferencesSelectors from '../../../store/selectors/filter-preferences.selectors';
 
@@ -50,8 +51,8 @@ export class FilterPreferencesService {
     /**
      * Load filter preferences from the backend
      */
-    loadFilterPreferences(): void {
-        this.store.dispatch(FilterPreferencesActions.loadFilterPreferences());
+    loadFilterPreferences(reportType: ReportType): void {
+        this.store.dispatch(FilterPreferencesActions.loadFilterPreferences({ reportType }));
     }
 
     /**
@@ -85,14 +86,14 @@ export class FilterPreferencesService {
      * Initialize filter preferences on component load
      * Loads from session storage first, then from API if not available
      */
-    initializeFilterPreferences(): void {
+    initializeFilterPreferences(reportType: ReportType): void {
         const sessionPrefs = this.getSessionFilterPreferences();
         const hasSessionData = this.hasSessionStorageData();
-        
+
         if (hasSessionData) {
             this.store.dispatch(FilterPreferencesActions.initializeFromSessionStorage({ fieldNames: sessionPrefs }));
         } else {
-            this.loadFilterPreferences();
+            this.loadFilterPreferences(reportType);
         }
     }
 

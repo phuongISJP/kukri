@@ -1,25 +1,12 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {
-    CAMPAIGN_CONVERSION_FILTER_TABS,
-  CampaignDetails,
-  ConversionProduct,
-  ConversionReport,
-  ConversionReportConditions,
-  CountryService,
-  ReportService,
-  sessionStorageName,
-    SiteService,
-    FilterPreferencesService
-} from 'src/app/shared';
-import { BasePaginationComponent } from 'src/app/shared/components/base-pagination.component';
+import { MatDialog } from '@angular/material/dialog';
+import { DropdownPosition } from '@ng-select/ng-select';
+import { first } from 'rxjs';
+import { ConversionReport, ConversionReportConditions, CAMPAIGN_CONVERSION_FILTER_TABS, sessionStorageName, CountryService, ReportService, SiteService, AccessibilityService, FilterPreferencesService, CampaignDetails, ConversionProduct, SaveFilterModalData, SaveFilterModalComponent } from '../../../../../shared';
+import { ReportType } from '../../../../../shared/constants/reports/common-report';
+import { BasePaginationComponent } from '../../../../../shared/components/base-pagination.component';
+import { FilterTabsComponent, FilterTab } from '../../../../../shared/components/filter-tabs/filter-tabs.component';
 import { ConversionDetailsComponent } from '../conversion-details/conversion-details.component';
-import { first } from "rxjs/operators";
-import { DropdownPosition } from "@ng-select/ng-select";
-import { MatDialog } from "@angular/material/dialog";
-import { AccessibilityService } from '../../../../../shared/services/common/accessibility.service';
-
-import { FilterTab, FilterTabsComponent } from 'src/app/shared/components/filter-tabs/filter-tabs.component';
-import { SaveFilterModalComponent, SaveFilterModalData } from 'src/app/shared/components/save-filter-modal/save-filter-modal.component';
 
 @Component({
   selector: 'app-campaign-conversion',
@@ -95,14 +82,17 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     this.conditions.page = this.currentPage;
     this.conditions.limit = this.selectedPageSize;
     this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.campaignId
-    ).subscribe(conversionReportDetails => {
-      this.data = conversionReportDetails.content;
-      this.allItemsCount = conversionReportDetails.totalItems;
-      this.isLoading = false;
-      this.setPagination();
-    }, error => {
-      this.isFailed = true;
-      this.isLoading = false;
+    ).subscribe({
+      next: (conversionReportDetails) => {
+        this.data = conversionReportDetails.content;
+        this.allItemsCount = conversionReportDetails.totalItems;
+        this.isLoading = false;
+        this.setPagination();
+      },
+      error: () => {
+        this.isFailed = true;
+        this.isLoading = false;
+      }
     });
   }
 
@@ -112,24 +102,27 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     this.reportService.getConversionProducts(conversionReport.verificationId,
       conversionReport.status, campaignId, conversionReport.confirmationTime,
       conversionReport.conversionTime, this.zoneId)
-      .subscribe((conversionProducts: ConversionProduct[]) => {
-        const dialogConfig = {
-          data: {
-            campaignName,
-            transactionId: conversionReport.verificationId,
-            conversionProducts,
-              conversionReport
-          },
-          width: '1200px',
-          disableClose: false,
-          panelClass: 'flexible-screen-dialog'
-        };
+      .subscribe({
+        next: (conversionProducts: ConversionProduct[]) => {
+          const dialogConfig = {
+            data: {
+              campaignName,
+              transactionId: conversionReport.verificationId,
+              conversionProducts,
+                conversionReport
+            },
+            width: '1200px',
+            disableClose: false,
+            panelClass: 'flexible-screen-dialog'
+          };
 
-        const accessibleConfig = this.accessibilityService.configureAccessibleDialog(dialogConfig);
-        this.dialog.open(ConversionDetailsComponent, accessibleConfig);
-        this.isLoadingPopup = false;
-      }, error => {
-        this.isLoadingPopup = false;
+          const accessibleConfig = this.accessibilityService.configureAccessibleDialog(dialogConfig);
+          this.dialog.open(ConversionDetailsComponent, accessibleConfig);
+          this.isLoadingPopup = false;
+        },
+        error: (error) => {
+          this.isLoadingPopup = false;
+        }
       });
   }
 
@@ -147,13 +140,14 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   }
 
   loadZoneId() {
-    this.countryService.getZoneId().subscribe(
-      (zoneId: string) => {
+    this.countryService.getZoneId().subscribe({
+      next: (zoneId: string) => {
         this.zoneId = zoneId;
       },
-      error => {
+      error: () => {
         this.isFailed = true;
-      });
+      }
+    });
   }
 
   back() {
@@ -168,7 +162,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     return this.filterTabs.filter(tab => tab.selected);
   }
 
-  onFilterTabClick(filterTab: FilterTab): void {
+  onFilterTabClick(_filterTab: FilterTab): void {
     // Selection state is toggled inside the child component, so here we can trigger change-related logic if needed.
     // The hasUnsavedChanges getter will automatically detect changes when the template re-evaluates
     // No additional logic needed as the getter compares current vs saved state dynamically
@@ -189,7 +183,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     this.savedFieldNames = [];
   }
 
-  onSaveFilters(selectedFilters: FilterTab[]): void {
+  onSaveFilters(_selectedFilters: FilterTab[]): void {
     const selectedFilterTabs = this.filterTabs.filter(tab => tab.selected);
 
     const modalData: SaveFilterModalData = {
@@ -220,7 +214,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     const accessibleConfig = this.accessibilityService.configureAccessibleDialog(dialogConfig);
     const dialogRef = this.dialog.open(SaveFilterModalComponent, accessibleConfig);
 
-    dialogRef.afterClosed().subscribe(result => {});
+    dialogRef.afterClosed().subscribe(() => {});
   }
 
   getColumnValue(report: ConversionReport, key: string): string | number {
@@ -258,7 +252,10 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     try {
       const data = sessionStorage.getItem(this.sessionStorageName.campaignConversionFilterTabsKey);
       if (data) {
-        return JSON.parse(data);
+        const parsed = JSON.parse(data);
+        if (Array.isArray(parsed) && parsed.every(item => typeof item === 'string')) {
+          return parsed;
+        }
       }
       return [];
     } catch (error) {
@@ -274,7 +271,11 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   private hasSessionStorageData(): boolean {
     try {
       const data = sessionStorage.getItem(this.sessionStorageName.campaignConversionFilterTabsKey);
-      return !!(data && data.trim());
+      if (!data || !data.trim()) {
+        return false;
+      }
+      const parsed = JSON.parse(data);
+      return Array.isArray(parsed) && parsed.length > 0;
     } catch (error) {
       return false;
     }
@@ -292,17 +293,17 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     if (hasSessionData) {
       this.savedFieldNames = [...sessionFieldNames];
     } else {
-      this.filterPreferencesService.initializeFilterPreferences();
+      this.filterPreferencesService.initializeFilterPreferences(ReportType.CONVERSION_REPORT);
     }
 
     this.filterPreferencesService.filterPreferences$.subscribe(fieldNames => {
       if (!hasSessionData) {
-        this.restoreSelectionFromFieldNames(fieldNames);
-        this.savedFieldNames = [...fieldNames];
+        const validFieldNames = Array.isArray(fieldNames) ? fieldNames : [];
+        this.restoreSelectionFromFieldNames(validFieldNames);
+        this.savedFieldNames = [...validFieldNames];
       }
     });
 
-    // Subscribe to updating and deleting states
     this.filterPreferencesService.isUpdating$.subscribe(isUpdating => {
       this.isSavingFilters = isUpdating;
     });
@@ -320,12 +321,14 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
    * Restore selection state from field names
    */
   private restoreSelectionFromFieldNames(fieldNames: string[]): void {
+    const validFieldNames = Array.isArray(fieldNames) ? fieldNames : [];
+    
     this.filterTabs.forEach(tab => {
-      tab.selected = fieldNames.includes(tab.key);
+      tab.selected = validFieldNames.includes(tab.key);
     });
 
     if (this.filterTabsComponent) {
-      this.filterTabsComponent.restoreSelectionFromFieldNames(fieldNames);
+      this.filterTabsComponent.restoreSelectionFromFieldNames(validFieldNames);
     }
   }
 }

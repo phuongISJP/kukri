@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { map, catchError, switchMap, tap } from 'rxjs/operators';
 import { ApiService } from '../../shared/services/common/api.service';
 import { sessionStorageName } from '../../shared/constants/local-storage';
-import { FilterPreferencesResponse, SessionFilterPreferences } from '../../shared/models/reports/conversion-report/filter-preferences.model';
+import { SessionFilterPreferences } from '../../shared/models/reports/conversion-report/filter-preferences.model';
 import * as FilterPreferencesActions from '../actions/filter-preferences.actions';
 
 @Injectable()
@@ -18,16 +18,16 @@ export class FilterPreferencesEffects {
   loadFilterPreferences$ = createEffect(() =>
     this.actions$.pipe(
       ofType(FilterPreferencesActions.loadFilterPreferences),
-      switchMap(() =>
-        this.apiService.getData('/v1/publishers/me/field-preferences').pipe(
-          map((response: FilterPreferencesResponse) => {
-            const fieldNames = response?.fieldNames || [];
+      switchMap(({ reportType }) =>
+        this.apiService.getData(`/v1/publishers/me/field-preferences?reportType=${reportType}`).pipe(
+          map((response: any) => {
+            const fieldNames = response?.selectedFields || [];
             return FilterPreferencesActions.loadFilterPreferencesSuccess({ fieldNames });
           }),
           catchError((error) => {
             console.error('Failed to load filter preferences:', error);
-            return of(FilterPreferencesActions.loadFilterPreferencesFailure({ 
-              error: error.message || 'Failed to load filter preferences' 
+            return of(FilterPreferencesActions.loadFilterPreferencesFailure({
+              error: error.message || 'Failed to load filter preferences'
             }));
           })
         )

@@ -4,6 +4,7 @@ import { Observable, of, throwError } from 'rxjs';
 import { FilterPreferencesEffects } from '../../../app/store/effects/filter-preferences.effects';
 import { ApiService } from '../../../app/shared/services/common/api.service';
 import { sessionStorageName } from '../../../app/shared/constants/local-storage';
+import { ReportType } from '../../../app/shared/constants/reports/common-report';
 import { FilterPreferencesResponse, SessionFilterPreferences } from '../../../app/shared/models/reports/conversion-report/filter-preferences.model';
 import * as FilterPreferencesActions from '../../../app/store/actions/filter-preferences.actions';
 
@@ -37,24 +38,24 @@ describe('FilterPreferencesEffects Test', () => {
     it('Effect loadFilterPreferences$ SHOULD return loadFilterPreferencesSuccess action WHEN API call succeeds', (done) => {
         // given
         const fieldNames = ['browser', 'city'];
-        const response: FilterPreferencesResponse = { fieldNames };
+        const response = { selectedFields: fieldNames };
         mockApiService.getData.and.returnValue(of(response));
-        actions$ = of(FilterPreferencesActions.loadFilterPreferences());
+        actions$ = of(FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT }));
 
         // when
         effects.loadFilterPreferences$.subscribe(action => {
             // then
             expect(action).toEqual(FilterPreferencesActions.loadFilterPreferencesSuccess({ fieldNames }));
-            expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/field-preferences');
+            expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/field-preferences?reportType=CONVERSION_REPORT');
             done();
         });
     });
 
-    it('Effect loadFilterPreferences$ SHOULD return loadFilterPreferencesSuccess with empty array WHEN API returns null fieldNames', (done) => {
+    it('Effect loadFilterPreferences$ SHOULD return loadFilterPreferencesSuccess with empty array WHEN API returns null selectedFields', (done) => {
         // given
-        const response: FilterPreferencesResponse = { fieldNames: null as any };
+        const response = { selectedFields: null };
         mockApiService.getData.and.returnValue(of(response));
-        actions$ = of(FilterPreferencesActions.loadFilterPreferences());
+        actions$ = of(FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT }));
 
         // when
         effects.loadFilterPreferences$.subscribe(action => {
@@ -67,7 +68,7 @@ describe('FilterPreferencesEffects Test', () => {
     it('Effect loadFilterPreferences$ SHOULD return loadFilterPreferencesSuccess with empty array WHEN API returns empty response', (done) => {
         // given
         mockApiService.getData.and.returnValue(of({}));
-        actions$ = of(FilterPreferencesActions.loadFilterPreferences());
+        actions$ = of(FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT }));
 
         // when
         effects.loadFilterPreferences$.subscribe(action => {
@@ -81,7 +82,7 @@ describe('FilterPreferencesEffects Test', () => {
         // given
         const error = new Error('API Error');
         mockApiService.getData.and.returnValue(throwError(error));
-        actions$ = of(FilterPreferencesActions.loadFilterPreferences());
+        actions$ = of(FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT }));
         spyOn(console, 'error');
 
         // when
@@ -96,7 +97,7 @@ describe('FilterPreferencesEffects Test', () => {
     it('Effect loadFilterPreferences$ SHOULD return loadFilterPreferencesFailure with default message WHEN API call fails without message', (done) => {
         // given
         mockApiService.getData.and.returnValue(throwError({}));
-        actions$ = of(FilterPreferencesActions.loadFilterPreferences());
+        actions$ = of(FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT }));
         spyOn(console, 'error');
 
         // when

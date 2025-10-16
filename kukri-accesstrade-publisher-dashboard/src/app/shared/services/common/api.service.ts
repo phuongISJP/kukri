@@ -25,7 +25,7 @@ export class ApiService {
      * @param {string} path - API url path.
      * @return {Observable<any>}
      */
-    getData( path: string ): Observable<any> {
+    getData(path: string): Observable<any> {
         const correlationId = uuid.v4();
         return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( ( requestOptions: any ) => {
@@ -310,7 +310,7 @@ export class ApiService {
      * @param {string} path - API url path.
      * @return {Observable<any>}
      */
-    deleteData( path: string ): Observable<any> {
+    deleteData(path: string): Observable<any> {
         const correlationId = this.getCorrelationId();
         return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( requestOptions => {

@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { env } from '../../../environments/environment';
 import { TranslateService } from '@ngx-translate/core';
-import { FAQ, FaqDetails  } from '../../shared/models';
+import { FAQ, FaqDetails  } from '../../shared';
 import { CountryService, LocalizationService, PagesService } from '../../shared/services';
-import { countryCodes, faqAnswer, faqNewbie, faqQuestion } from 'src/app/shared';
+import { countryCodes, faqAnswer, faqNewbie, faqQuestion } from '../../shared';
 
 @Component( {
     templateUrl: 'faq.component.html',
