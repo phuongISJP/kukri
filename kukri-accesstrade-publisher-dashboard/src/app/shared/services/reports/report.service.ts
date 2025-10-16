@@ -8,9 +8,9 @@ import {
     CampaignReport,
     CampaignReportConditions,
     ConversionProduct,
-    ConversionReport,
     ConversionReportConditions,
     ConversionReportDetails,
+    ConversionReportDetailsResponse,
     CreativeReport,
     CreativeReportConditions,
     CustomReportConditions,
@@ -195,7 +195,7 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/campaign-summary?${parameters.join(apiParamSeparator)}`);
     }
 
-    getConversionReportDetails(siteId: number, conditions: ConversionReportConditions, zoneId: string, campaignId: number): Observable<{content: ConversionReport[], totalItems: number}> {
+    getConversionReportDetails(siteId: number, conditions: ConversionReportConditions, zoneId: string, campaignId: number): Observable<ConversionReportDetailsResponse> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays(conditions.fromDate, zoneId),
@@ -244,7 +244,7 @@ export class ReportService {
         conditionsForDownload.siteIds.push(siteId);
         conditionsForDownload.periodBase = conditions.selectedPeriodBase;
         conditionsForDownload.locale = locale;
-        if (conditions.selectedConversionStatus != conversionStatus.all) {
+        if (conditions.selectedConversionStatus && conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 conditionsForDownload.isPendingForMerchantPayment = true;
             } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
@@ -267,12 +267,15 @@ export class ReportService {
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays(conditions.fromDate, zoneId),
             `toDate=` + this.createDateParameterForDays(conditions.toDate, zoneId, 1),
-            `periodBase=${conditions.selectedPeriodBase}`,
             `campaignIds=${campaignIds}`,
             `locale=${locale}`
         ];
 
-        if (conditions.selectedConversionStatus != conversionStatus.all) {
+        if (conditions.selectedPeriodBase) {
+            parameters.push(`periodBase=${conditions.selectedPeriodBase}`);
+        }
+
+        if (conditions.selectedConversionStatus && conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
             }  else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {

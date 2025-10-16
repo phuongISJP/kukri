@@ -65,7 +65,13 @@
                                     {{"Reward" | translate}}
                                 </th>
                                 <th *ngFor="let filterTab of selectedFilterTabs" class="dynamic-column">
-                                    {{filterTab.name | translate}}
+                                    <ng-container *ngIf="!isArrayField(filterTab.key)">
+                                        {{filterTab.name | translate}}
+                                    </ng-container>
+                                </th>
+                                <!-- Dynamic columns for array fields -->
+                                <th *ngFor="let column of dynamicColumns" class="dynamic-column">
+                                    {{column.name}}
                                 </th>
                             </tr>
                         </thead>
@@ -146,10 +152,19 @@
                                     {{conversionProduct.reward | thousandsSeparator}}
                                 </td>
                                 <td *ngFor="let filterTab of selectedFilterTabs" class="dynamic-cell">
-                                    <ng-container *ngIf="getColumnValue(filterTab.key)">
-                                        {{getColumnValue(filterTab.key)}}
+                                    <ng-container *ngIf="!isArrayField(filterTab.key)">
+                                        <ng-container *ngIf="getColumnValue(filterTab.key)">
+                                            {{getColumnValue(filterTab.key)}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!getColumnValue(filterTab.key) || getColumnValue(filterTab.key) === ''">-</ng-container>
                                     </ng-container>
-                                    <ng-container *ngIf="!getColumnValue(filterTab.key) || getColumnValue(filterTab.key) === ''">-</ng-container>
+                                </td>
+                                <!-- Dynamic cells for array fields -->
+                                <td *ngFor="let column of dynamicColumns" class="dynamic-cell">
+                                    <ng-container *ngIf="getColumnValue(column.key)">
+                                        {{getColumnValue(column.key)}}
+                                    </ng-container>
+                                    <ng-container *ngIf="!getColumnValue(column.key) || getColumnValue(column.key) === ''">-</ng-container>
                                 </td>
                             </tr>
                         </tbody>

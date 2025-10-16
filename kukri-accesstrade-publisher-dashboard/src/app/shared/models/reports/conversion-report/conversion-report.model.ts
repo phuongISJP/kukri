@@ -1,59 +1,104 @@
-import { Item } from '../../common';
-import { ConversionProduct } from './conversion-product.model';
+import { CampaignSummary } from '../../';
 
-export class ConversionReport {
-    
-    public campaignName: string;
-    public creativeName: string;
-    public verificationId: string;
-    public clickTime: Date;
-    public conversionTime: Date;
-    public confirmationTime: Date;
-    public status: string;
-    public reward: number;
-    public transactionAmount: number;
-    public sessionId: string;
-    public parameters: Item[] = [];
-    public products: ConversionProduct[] = [];
-    public customerType: string;
-    public ipAddress: string;
-    public country: string;
-    public city: string;
-    public userAgent: string;
-    public deviceType: string;
-    public deviceBrand: string;
-    public browser: string;
-    public language: string;
-    public referralDomain: string;
-    public referralUrl: string;
-    public utmSource: string;
-    public utmMedium: string;
-    public utmContent: string;
-    public utmCampaign: string;
-    public utmTerm: string;
-    public targetAge: string;
-    public targetGender: string;
-    public targetInterest: string;
-    public targetMaritalStatus: string;
-    public targetParentalStatus: string;
-    public targetEducation: string;
-    public targetEmployment: string;
-    public targetLifeEvent: string;
-    public targetHomeownership: string;
-    public targetIncome: string;
-    public opt1: string;
-    public opt2: string;
-    public opt3: string;
-    public opt4: string;
-    public opt5: string;
-    public opt6: string;
-    public opt7: string;
-    public opt8: string;
-    public opt9: string;
-    public opt10: string;
+export enum ReportQueryPeriodBase {
+    CONVERSION_DATE = 'CONVERSION_DATE',
+    CONFIRMATION_DATE = 'CONFIRMATION_DATE',
+    POSTBACK_ERROR_DATE = 'POSTBACK_ERROR_DATE',
+    UPDATED_DATE = 'UPDATED_DATE',
+    PAID_DATE = 'PAID_DATE'
+}
+
+export enum DeviceType {
+    DESKTOP = 'DESKTOP',
+    MOBILE = 'MOBILE',
+    TABLET = 'TABLET'
+}
+
+export enum ConversionStatus {
+    PENDING = 'PENDING',
+    APPROVED = 'APPROVED',
+    REJECTED = 'REJECTED'
+}
+
+export interface ClickParameter {
+    name: string;
+    value: string;
+}
+
+export interface ConversionReportDetail {
+    verificationId: string;
+    status: ConversionStatus;
+    clickTime: string;
+    conversionTime: string;
+    confirmationTime: string;
+    customerType: string;
+    reward: number;
+    hasProduct: boolean;
+    deviceType: DeviceType;
+    brandName: string;
+    ipAddress: string;
+    country: string;
+    city: string;
+    userAgent: string;
+    deviceBrand: string;
+    browser: string;
+    referrerDomain: string;
+    referrerUrl: string;
+    utmSubId: ClickParameter[];
+    targetSubId: ClickParameter[];
+    optSubId: ClickParameter[];
+    customSubId: ClickParameter[];
+    clickUserAgent: string;
+    clickedAffiliationLink: string;
+}
+
+export interface ConversionReportDetailsResponse {
+    totalItems: number;
+    content: ConversionReportDetail[];
+}
+
+export class ConversionReportConditions {
+    public fromDate?: string;
+    public toDate?: string;
+    public siteId?: number;
+    public campaignId?: number;
+    public invoiceNumber?: string;
+    public conversionStatuses?: ConversionStatus[];
+    public periodBase?: ReportQueryPeriodBase;
+    public isPendingForMerchantPayment?: boolean;
+    public isMerchantPaymentApproved?: boolean;
+    public customerType?: string;
+    public selectedPeriodBase?: string;
+    public selectedConversionStatus?: string;
+    public selectedCampaignIds?: string;
+    public selectedCampaignNames?: string[];
+    public selectedCampaignId?: string;
+    public selectedCreativeId?: string;
+    public selectedDeviceType?: string;
+    public compareFromDate?: string;
+    public compareToDate?: string;
+    public fromMonth?: string;
+    public toMonth?: string;
+    public compareFromMonth?: string;
+    public compareToMonth?: string;
+    public page?: number;
+    public limit?: number;
+}
+
+export class ConversionReportDetails {
+    public campaignSummaries: CampaignSummary[];
+    public totalReward: number;
+    public conversionCount: number;
+    public currencyCode: string;
+    public campaignCount: number;
     public isPostbackEnabled: boolean;
-    public postbackStatus: number;
-    public postbackErrorCount: number;
-    public lastedPostbackTime: number;
-    public postbackUrl: number;
+
+    constructor(campaignSummaries: CampaignSummary[], totalReward: number, totalConversionsCount: number, isPostbackEnabled: boolean, campaignCount: number, currencyCode: string) {
+        this.campaignSummaries = campaignSummaries;
+        this.totalReward = totalReward;
+        this.conversionCount = totalConversionsCount;
+        this.isPostbackEnabled = isPostbackEnabled;
+        this.campaignCount = campaignCount;
+        this.currencyCode = currencyCode;
+    }
 }

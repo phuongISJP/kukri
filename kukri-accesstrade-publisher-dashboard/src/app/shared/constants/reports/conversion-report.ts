@@ -207,7 +207,6 @@ export const pageSizes: ItemGroup[] = [
     new ItemGroup('100', 100)
 ];
 
-// Filter Tab Constants - Using camelCase to match API format
 export const CAMPAIGN_CONVERSION_FILTER_TABS: FilterTab[] = [
   { name: 'Browser', key: 'browser', selected: false },
   { name: 'City', key: 'city', selected: false },
@@ -219,10 +218,13 @@ export const CAMPAIGN_CONVERSION_FILTER_TABS: FilterTab[] = [
   { name: 'Device Brand', key: 'deviceBrand', selected: false },
   { name: 'Device Type', key: 'deviceType', selected: false },
   { name: 'IP Address', key: 'ipAddress', selected: false },
-  { name: 'OTP Sub ID', key: 'otpSubId', selected: false },
+  { name: 'OPT Sub ID', key: 'optSubId', selected: false },
   { name: 'Referral Domain', key: 'referralDomain', selected: false },
   { name: 'Referral URL', key: 'referralUrl', selected: false },
   { name: 'Target Sub ID', key: 'targetSubId', selected: false },
   { name: 'User Agent', key: 'userAgent', selected: false },
   { name: 'UTM Sub ID', key: 'utmSubId', selected: false }
 ];
+
+/* Array fields that can generate dynamic columns */
+export const ARRAY_FIELD_KEYS: string[] = ['utmSubId', 'targetSubId', 'optSubId', 'customSubId'];

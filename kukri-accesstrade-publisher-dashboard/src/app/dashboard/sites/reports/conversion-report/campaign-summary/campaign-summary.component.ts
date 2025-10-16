@@ -77,6 +77,8 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
 
   setCurrentPageData() {
     this.isLoading = true;
+    this.conditions.page = this.currentPage;
+    this.conditions.limit = this.currentPageSize;
     this.reportService.getConversionCampaignSummaryReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.currentPage, this.currentPageSize).subscribe(
       (conversionReportDetails: ConversionReportDetails) => {
         this.store.dispatch(updateIsLoadedReport({ isLoadedReport: true }));
@@ -128,6 +130,9 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     const localizationParameters: { [key: string]: string } = {};
     localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
     localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+
+    this.conditions.siteId = this.siteService.getCurrentSiteId();
+
     this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
       fileName => {
         this.reportService.exportConversionReportData(

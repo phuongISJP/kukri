@@ -5,6 +5,8 @@
             *ngFor="let filterTab of filterTabs"
             class="filter-tab"
             [class.active]="filterTab.selected"
+            [class.disabled]="filterTab.disabled"
+            [disabled]="filterTab.disabled"
             (click)="onFilterTabClick(filterTab)">
             {{filterTab.name}}
         </button>

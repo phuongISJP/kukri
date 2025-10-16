@@ -367,10 +367,34 @@ export class ApiService {
     }
 
     /**
+     * Send request by GET method and parse response to json.
+     * @param {string} path - API url path.
+     * @return {Observable<any>}
+     */
+    getMockData(path: string): Observable<any> {
+        const correlationId = uuid.v4();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
+            mergeMap( ( requestOptions: any ) => {
+                return this.http.get<any>( this.getMockBaseApiUrl() + path, requestOptions ).pipe(
+                    map( this.extractBody ),
+                    catchError( response => this.handleError( response, correlationId ) )
+                );
+            } )
+        )
+    }
+
+    /**
      * Made public for testing.
      */
     getBaseApiUrl(): string {
         return env.apiUrl;
+    }
+
+    /**
+     * Made public for testing.
+     */
+    getMockBaseApiUrl(): string {
+        return env.mockApiUrl;
     }
 
     /**

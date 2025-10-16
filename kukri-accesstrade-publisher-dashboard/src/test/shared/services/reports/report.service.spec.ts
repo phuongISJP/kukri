@@ -10,7 +10,7 @@ import {
 import {
     CampaignSummary,
     ConversionProduct,
-    ConversionReport,
+    ConversionReportDetail,
     ConversionReportConditions,
     ConversionReportDetails,
     ConversionSummary,
@@ -175,6 +175,8 @@ describe( 'ReportService Test', () => {
         const conditions = new ConversionReportConditions();
         conditions.fromDate = '2023-07-01';
         conditions.toDate = '2023-08-01';
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.all;
         const expectedFromDate = '2023-07-01T00:00:00.000Z';
         const expectedToDate = '2023-08-01T00:00:00.000Z';
         const campaignId = 456;
@@ -184,7 +186,7 @@ describe( 'ReportService Test', () => {
             `siteId=${siteId}`,
             `fromDate=${expectedFromDate}`,
             `toDate=${expectedToDate}`,
-            `periodBase=${conditions.selectedPeriodBase}`,
+            `periodBase=${periodBase.conversionDate}`,
             `campaignId=${campaignId}`,
             `page=1`,
             `limit=10`
@@ -215,6 +217,7 @@ describe( 'ReportService Test', () => {
         const conditions = new ConversionReportConditions();
         conditions.fromDate = '2023-07-01';
         conditions.toDate = '2023-08-01';
+        conditions.selectedPeriodBase = periodBase.conversionDate;
         conditions.selectedConversionStatus = conversionStatus.approved;
         const expectedFromDate = '2023-07-01T00:00:00.000Z';
         const expectedToDate = '2023-08-01T00:00:00.000Z';
@@ -225,7 +228,7 @@ describe( 'ReportService Test', () => {
             `siteId=${siteId}`,
             `fromDate=${expectedFromDate}`,
             `toDate=${expectedToDate}`,
-            `periodBase=${conditions.selectedPeriodBase}`,
+            `periodBase=${periodBase.conversionDate}`,
             `campaignId=${campaignId}`,
             `page=1`,
             `limit=10`,
@@ -474,7 +477,7 @@ describe( 'ReportService Test', () => {
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&campaignIds=1&locale=en&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&campaignIds=1&locale=en&periodBase=CONVERSION_DATE&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -502,7 +505,7 @@ describe( 'ReportService Test', () => {
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&campaignIds=1&locale=en&periodBase=PAID_DATE&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -528,7 +531,7 @@ describe( 'ReportService Test', () => {
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=null&locale=en&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&campaignIds=null&locale=en&periodBase=PAID_DATE&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -557,7 +560,7 @@ describe( 'ReportService Test', () => {
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&invoiceNumber=InvoiceNo',
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&campaignIds=1&locale=en&periodBase=PAID_DATE&invoiceNumber=InvoiceNo',
             excelFileName, csvFileMIMEType);
     });
 
@@ -607,9 +610,13 @@ describe( 'ReportService Test', () => {
     }
 
     function createConversionReportConditions( fromDate: string, toDate: string, campaignIds: string, invoiceNumber: string ): ConversionReportConditions {
-        const conditions: ConversionReportConditions = new ConversionReportConditions( fromDate, toDate );
+        const conditions: ConversionReportConditions = new ConversionReportConditions();
+        conditions.fromDate = fromDate;
+        conditions.toDate = toDate;
         conditions.selectedCampaignIds = campaignIds;
         conditions.invoiceNumber = invoiceNumber;
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.all;
         conditions.page = 1;
         conditions.limit = 10;
         return conditions;
@@ -623,10 +630,33 @@ describe( 'ReportService Test', () => {
         return conversionAsyncExport;
     }
     
-    function createConversion( reward: number ): ConversionReport {
-        let conversion: ConversionReport = new ConversionReport();
-        conversion.reward = reward;
-        conversion.campaignName = 'campaignName';
+    function createConversion( reward: number ): ConversionReportDetail {
+        let conversion: ConversionReportDetail = {
+            verificationId: 'test-verification-id',
+            status: 'APPROVED' as any,
+            clickTime: '2023-01-01T00:00:00Z',
+            conversionTime: '2023-01-01T00:00:00Z',
+            confirmationTime: '2023-01-01T00:00:00Z',
+            customerType: 'test-customer',
+            reward: reward,
+            hasProduct: false,
+            deviceType: 'DESKTOP' as any,
+            brandName: 'test-brand',
+            ipAddress: '127.0.0.1',
+            country: 'US',
+            city: 'Test City',
+            userAgent: 'test-user-agent',
+            deviceBrand: 'test-device',
+            browser: 'test-browser',
+            referrerDomain: 'test.com',
+            referrerUrl: 'https://test.com',
+            utmSubId: [],
+            targetSubId: [],
+            optSubId: [],
+            customSubId: [],
+            clickUserAgent: 'test-click-user-agent',
+            clickedAffiliationLink: 'https://test.com/link'
+        };
         return conversion;
     }
 

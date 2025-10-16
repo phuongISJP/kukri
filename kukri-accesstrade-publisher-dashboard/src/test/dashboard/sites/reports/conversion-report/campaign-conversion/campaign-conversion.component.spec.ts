@@ -2,20 +2,22 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { CountryService, ReportService, SiteService, AccessibilityService, FilterPreferencesService, CAMPAIGN_CONVERSION_FILTER_TABS, sessionStorageName, SaveFilterModalComponent, ConversionReport, ConversionProduct } from '../../../../../../app';
+import { CountryService, ReportService, SiteService, AccessibilityService, FilterPreferencesService, CAMPAIGN_CONVERSION_FILTER_TABS, sessionStorageName, SaveFilterModalComponent, ConversionReportDetail, ConversionProduct } from '../../../../../../app';
 import { ReportType } from '../../../../../../app/shared/constants/reports/common-report';
+import { ConversionDetailsComponent } from '../../../../../../app/dashboard/sites/reports/conversion-report/conversion-details/conversion-details.component';
 import { CampaignConversionComponent } from '../../../../../../app/dashboard/sites/reports/conversion-report/campaign-conversion/campaign-conversion.component';
 import { AppState } from '../../../../../../app/store/app.state';
 
 class MockReportService {
-    getConversionReport() {}
+    getConversionReport() { }
     getConversionProducts() { return of([]); }
-    setCampaignDetail(details: any) {}
+    getConversionReportDetails() { return of({ content: [], totalItems: 0 }); }
+    setCampaignDetail(details: any) { }
     campaignDetail$ = of({ campaignId: 123, campaignName: 'Test Campaign' });
 }
 
 class MockCountryService {
-    loadZoneId() {}
+    loadZoneId() { }
     getZoneId(): Observable<string> {
         return of('test-zone-id');
     }
@@ -29,22 +31,31 @@ class MockSiteService {
 
 class MockDialog {
     private lastConfig: any;
-    
+
     open(component: any, config: any): any {
         this.lastConfig = config;
         return {
             afterClosed: () => of(true)
         };
     }
-    
+
     getLastConfig(): any {
         return this.lastConfig;
     }
 }
 
 class MockAccessibilityService {
-    announceToScreenReader() {}
-    configureAccessibleDialog(config: any) { return config; }
+    announceToScreenReader() { }
+    configureAccessibleDialog(config: any) {
+        return {
+            ...config,
+            ariaModal: true,
+            restoreFocus: true,
+            autoFocus: 'first-tabbable',
+            hasBackdrop: true,
+            role: 'dialog'
+        };
+    }
 }
 
 class MockFilterPreferencesService {
@@ -56,23 +67,26 @@ class MockFilterPreferencesService {
     error$ = of(null);
     lastUpdated$ = of('2023-01-01T00:00:00Z');
     isAnyOperationInProgress$ = of(false);
-    
-    saveFilterPreferences() {}
-    updateFilterPreferences(reportType: ReportType, fieldNames: string[]) {}
-    deleteFilterPreferences() {}
-    clearFilterPreferences() {}
-    initializeFilterPreferences(reportType: ReportType) {}
+
+    saveFilterPreferences() { }
+    updateFilterPreferences(reportType: ReportType, fieldNames: string[]) { }
+    deleteFilterPreferences() { }
+    clearFilterPreferences() { }
+    initializeFilterPreferences(reportType: ReportType) { }
     getSessionFilterPreferences() { return ['browser', 'city']; }
-    updateSessionStorage() {}
-    clearSessionStorage() {}
-    saveCampaignConversionFilters() {}
+    updateSessionStorage() { }
+    clearSessionStorage() { }
+    saveCampaignConversionFilters() { }
     loadCampaignConversionFilters() { return ['browser', 'city']; }
     hasCampaignConversionData() { return true; }
-    clearCampaignConversionFilters() {}
+    clearCampaignConversionFilters() { }
+    isArrayField(key: string): boolean { return false; }
+    generateDynamicColumns() { return []; }
+    updateFilterTabsDisabledState(filterTabs: any[], data: any[]) { return filterTabs; }
 }
 
 class MockStore {
-    dispatch() {}
+    dispatch() { }
     select() {
         return of(null);
     }
@@ -103,10 +117,10 @@ describe('CampaignConversionComponent Test', () => {
     });
 
     beforeEach(inject([
-        CountryService, 
-        ReportService, 
-        SiteService, 
-        MatDialog, 
+        CountryService,
+        ReportService,
+        SiteService,
+        MatDialog,
         AccessibilityService,
         FilterPreferencesService,
         Store
@@ -137,7 +151,7 @@ describe('CampaignConversionComponent Test', () => {
             underTest.isSavingFilters = false;
             underTest.isClearingFilters = false;
         }
-        
+
         try {
             sessionStorage.clear();
         } catch (e) {
@@ -356,11 +370,32 @@ describe('CampaignConversionComponent Test', () => {
 
     it('Method getColumnValue SHOULD return direct value WHEN report has the property', () => {
         // given
-        const report: ConversionReport = {
-            browser: 'Chrome',
+        const report: ConversionReportDetail = {
+            verificationId: 'test-verification-id',
+            status: 'APPROVED' as any,
+            clickTime: '2023-01-01T00:00:00Z',
+            conversionTime: '2023-01-01T00:00:00Z',
+            confirmationTime: '2023-01-01T00:00:00Z',
+            customerType: 'test-customer',
+            reward: 100,
+            hasProduct: false,
+            deviceType: 'DESKTOP' as any,
+            brandName: 'test-brand',
+            ipAddress: '127.0.0.1',
+            country: 'Japan',
             city: 'Tokyo',
-            country: 'Japan'
-        } as ConversionReport;
+            userAgent: 'test-user-agent',
+            deviceBrand: 'test-device',
+            browser: 'Chrome',
+            referrerDomain: 'test.com',
+            referrerUrl: 'https://test.com',
+            utmSubId: [],
+            targetSubId: [],
+            optSubId: [],
+            customSubId: [],
+            clickUserAgent: 'test-click-user-agent',
+            clickedAffiliationLink: 'https://test.com/link'
+        };
         underTest.data = [report];
 
         // when
@@ -383,9 +418,32 @@ describe('CampaignConversionComponent Test', () => {
 
     it('Method getColumnValue SHOULD return empty string WHEN property does not exist', () => {
         // given
-        const report: ConversionReport = {
-            browser: 'Chrome'
-        } as ConversionReport;
+        const report: ConversionReportDetail = {
+            verificationId: 'test-verification-id',
+            status: 'APPROVED' as any,
+            clickTime: '2023-01-01T00:00:00Z',
+            conversionTime: '2023-01-01T00:00:00Z',
+            confirmationTime: '2023-01-01T00:00:00Z',
+            customerType: 'test-customer',
+            reward: 100,
+            hasProduct: false,
+            deviceType: 'DESKTOP' as any,
+            brandName: 'test-brand',
+            ipAddress: '127.0.0.1',
+            country: 'US',
+            city: 'Test City',
+            userAgent: 'test-user-agent',
+            deviceBrand: 'test-device',
+            browser: 'Chrome',
+            referrerDomain: 'test.com',
+            referrerUrl: 'https://test.com',
+            utmSubId: [],
+            targetSubId: [],
+            optSubId: [],
+            customSubId: [],
+            clickUserAgent: 'test-click-user-agent',
+            clickedAffiliationLink: 'https://test.com/link'
+        };
         underTest.data = [report];
 
         // when
@@ -618,14 +676,32 @@ describe('CampaignConversionComponent Test', () => {
 
     it('Method showConversionDetails SHOULD open conversion details dialog WHEN called', () => {
         // given
-        const conversionReport: ConversionReport = {
-            transactionId: '123',
-            campaignName: 'Test Campaign',
-            verificationId: 'VER123',
-            status: 'approved',
+        const conversionReport: ConversionReportDetail = {
+            verificationId: '123',
+            status: 'APPROVED' as any,
+            clickTime: '2023-01-01T00:00:00Z',
+            conversionTime: '2023-01-01T00:00:00Z',
             confirmationTime: '2023-01-01T00:00:00Z',
-            conversionTime: '2023-01-01T01:00:00Z'
-        } as any;
+            customerType: 'test-customer',
+            reward: 100,
+            hasProduct: false,
+            deviceType: 'DESKTOP' as any,
+            brandName: 'Test Campaign',
+            ipAddress: '127.0.0.1',
+            country: 'US',
+            city: 'Test City',
+            userAgent: 'test-user-agent',
+            deviceBrand: 'test-device',
+            browser: 'test-browser',
+            referrerDomain: 'test.com',
+            referrerUrl: 'https://test.com',
+            utmSubId: [],
+            targetSubId: [],
+            optSubId: [],
+            customSubId: [],
+            clickUserAgent: 'test-click-user-agent',
+            clickedAffiliationLink: 'https://test.com/link'
+        };
         const conversionProducts: ConversionProduct[] = [];
         const dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
         spyOn(mockDialog, 'open').and.returnValue(dialogRef);
@@ -641,22 +717,68 @@ describe('CampaignConversionComponent Test', () => {
 
     it('Method getColumnValue SHOULD return number value WHEN report property is a number', () => {
         // given
-        const report: ConversionReport = {
-            conversionCount: 5
+        const report: ConversionReportDetail = {
+            verificationId: 'test-verification-id',
+            status: 'APPROVED' as any,
+            clickTime: '2023-01-01T00:00:00Z',
+            conversionTime: '2023-01-01T00:00:00Z',
+            confirmationTime: '2023-01-01T00:00:00Z',
+            customerType: 'test-customer',
+            reward: 100,
+            hasProduct: false,
+            deviceType: 'DESKTOP' as any,
+            brandName: 'test-brand',
+            ipAddress: '127.0.0.1',
+            country: 'US',
+            city: 'Test City',
+            userAgent: 'test-user-agent',
+            deviceBrand: 'test-device',
+            browser: 'test-browser',
+            referrerDomain: 'test.com',
+            referrerUrl: 'https://test.com',
+            utmSubId: [],
+            targetSubId: [],
+            optSubId: [],
+            customSubId: [],
+            clickUserAgent: 'test-click-user-agent',
+            clickedAffiliationLink: 'https://test.com/link'
         } as any;
         underTest.data = [report];
 
         // when
-        const result = underTest.getColumnValue(report, 'conversionCount');
+        const result = underTest.getColumnValue(report, 'reward');
 
         // then
-        expect(result).toBe(5);
+        expect(result).toBe(100);
     });
 
     it('Method getColumnValue SHOULD return string value WHEN report property is a string', () => {
         // given
-        const report: ConversionReport = {
-            browser: 'Firefox'
+        const report: ConversionReportDetail = {
+            verificationId: 'test-verification-id',
+            status: 'APPROVED' as any,
+            clickTime: '2023-01-01T00:00:00Z',
+            conversionTime: '2023-01-01T00:00:00Z',
+            confirmationTime: '2023-01-01T00:00:00Z',
+            customerType: 'test-customer',
+            reward: 100,
+            hasProduct: false,
+            deviceType: 'DESKTOP' as any,
+            brandName: 'test-brand',
+            ipAddress: '127.0.0.1',
+            country: 'US',
+            city: 'Test City',
+            userAgent: 'test-user-agent',
+            deviceBrand: 'test-device',
+            browser: 'Firefox',
+            referrerDomain: 'test.com',
+            referrerUrl: 'https://test.com',
+            utmSubId: [],
+            targetSubId: [],
+            optSubId: [],
+            customSubId: [],
+            clickUserAgent: 'test-click-user-agent',
+            clickedAffiliationLink: 'https://test.com/link'
         } as any;
         underTest.data = [report];
 
@@ -767,4 +889,215 @@ describe('CampaignConversionComponent Test', () => {
         // Method should not throw an error and should complete successfully
         expect(true).toBe(true);
     });
+
+    it('Method ngOnInit SHOULD set correct campaign conversion reports WHEN called', () => {
+        // given
+        spyOn(underTest, 'loadZoneId').and.stub();
+        spyOn(underTest, 'setPage').and.stub();
+        spyOn(mockReportService.campaignDetail$, 'subscribe').and.stub();
+        spyOn(underTest as any, 'loadFilterPreferences').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect((underTest as any).loadFilterPreferences).toHaveBeenCalled();
+        expect(mockReportService.campaignDetail$.subscribe).toHaveBeenCalled();
+        expect(underTest.loadZoneId).toHaveBeenCalled();
+        expect(underTest.setPage).toHaveBeenCalled();
+    });
+
+    it('Method setCurrentPageData SHOULD set correct campaign conversion reports and call method setPagination WHEN get conversions report successfully', (done) => {
+        // given
+        underTest.isLoading = true;
+        const siteId = 123;
+        const conversion1: ConversionReportDetail = createConversion(123);
+        const conversion2: ConversionReportDetail = createConversion(412);
+        const expected = {
+            content: [conversion1, conversion2],
+            totalItems: 2
+        };
+        const conversionCount = 2;
+
+        spyOn(mockReportService, 'getConversionReportDetails').and.returnValue(of(expected));
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
+        spyOn(underTest, 'setPagination').and.stub();
+
+        // when
+        underTest.setCurrentPageData();
+
+        // then
+        setTimeout(() => {
+            expect(underTest.data).toEqual(expected.content);
+            expect(underTest.allItemsCount).toBe(conversionCount);
+            expect(underTest.isLoading).toBeFalsy();
+            expect(underTest.setPagination).toHaveBeenCalled();
+            done();
+        }, 0);
+    });
+
+    it('Method showConversionDetails SHOULD open the ConversionDetailsComponent dialog with correct data', () => {
+        const mockCampaignName = 'Sample Campaign';
+        const mockCampaignId = 123;
+        const mockConversionReport = createConversion(123);
+
+        const mockConversionProducts: ConversionProduct[] = [
+            new ConversionProduct(),
+            new ConversionProduct(),
+        ];
+
+        spyOn(mockReportService, 'getConversionProducts').and.returnValue(of(mockConversionProducts));
+        spyOn(mockDialog, 'open').and.stub();
+        spyOn(mockAccessibilityService, 'configureAccessibleDialog').and.callThrough();
+
+        underTest.showConversionDetails(mockCampaignName, mockConversionReport, mockCampaignId);
+
+        expect(mockAccessibilityService.configureAccessibleDialog).toHaveBeenCalledWith({
+            data: {
+                campaignName: mockCampaignName,
+                transactionId: mockConversionReport.verificationId,
+                conversionProducts: mockConversionProducts,
+                conversionReport: mockConversionReport
+            },
+            width: '1200px',
+            disableClose: false,
+            panelClass: 'flexible-screen-dialog'
+        });
+        expect(mockDialog.open).toHaveBeenCalledWith(ConversionDetailsComponent, {
+            data: {
+                campaignName: mockCampaignName,
+                transactionId: mockConversionReport.verificationId,
+                conversionProducts: mockConversionProducts,
+                conversionReport: mockConversionReport
+            },
+            width: '1200px',
+            disableClose: false,
+            panelClass: 'flexible-screen-dialog',
+            ariaModal: true,
+            restoreFocus: true,
+            autoFocus: 'first-tabbable',
+            hasBackdrop: true,
+            role: 'dialog'
+        });
+    });
+
+    it('Method onPageSizeChanged SHOULD update page size and reset to first page WHEN called', () => {
+        // given
+        const newPageSize = 25;
+        underTest.currentPage = 3;
+        underTest.currentPageSize = 10;
+        underTest.selectedPageSize = 10;
+        underTest.conditions = { page: 3 } as any;
+        spyOn(underTest, 'setPage').and.stub();
+
+        // when
+        underTest.onPageSizeChanged(newPageSize);
+
+        // then
+        expect(underTest.currentPageSize).toBe(newPageSize);
+        expect(underTest.selectedPageSize).toBe(newPageSize);
+        expect(underTest.currentPage).toBe(1);
+        expect(underTest.conditions.page).toBe(1);
+        expect(underTest.setPage).toHaveBeenCalledWith(1);
+    });
+
+    it('Method onClearFilters SHOULD call filterPreferencesService and clear local filter state WHEN called', () => {
+        // given
+        underTest.filterTabs = [
+            { name: 'Browser', key: 'browser', selected: true },
+            { name: 'City', key: 'city', selected: true },
+            { name: 'Country', key: 'country', selected: false }
+        ];
+        spyOn(mockFilterPreferencesService, 'clearFilterPreferences').and.stub();
+
+        // when
+        underTest.onClearFilters();
+
+        // then
+        expect(mockFilterPreferencesService.clearFilterPreferences).toHaveBeenCalled();
+        expect(underTest.filterTabs[0].selected).toBe(false);
+        expect(underTest.filterTabs[1].selected).toBe(false);
+        expect(underTest.filterTabs[2].selected).toBe(false);
+    });
+
+    it('Method onSaveFilters SHOULD open save filter modal and handle save operation WHEN called', () => {
+        // given
+        spyOn(mockDialog, 'open').and.returnValue({
+            afterClosed: () => of(true)
+        });
+        spyOn(mockAccessibilityService, 'configureAccessibleDialog').and.callFake((config) => config);
+        underTest.filterTabs = [
+            { name: 'Browser', key: 'browser', selected: true },
+            { name: 'City', key: 'city', selected: false },
+            { name: 'Country', key: 'country', selected: true }
+        ];
+
+        // when
+        underTest.onSaveFilters([]);
+
+        // then
+        expect(mockDialog.open).toHaveBeenCalledWith(SaveFilterModalComponent, jasmine.any(Object));
+        expect(mockAccessibilityService.configureAccessibleDialog).toHaveBeenCalled();
+    });
+
+    it('Getter selectedFiltersCount SHOULD return correct count of selected filters WHEN called', () => {
+        // given
+        underTest.filterTabs = [
+            { name: 'Browser', key: 'browser', selected: true },
+            { name: 'City', key: 'city', selected: false },
+            { name: 'Country', key: 'country', selected: true },
+            { name: 'Device', key: 'device', selected: true }
+        ];
+
+        // when
+        const result = underTest.selectedFiltersCount;
+
+        // then
+        expect(result).toBe(3);
+    });
+
+    it('Getter selectedFilterTabs SHOULD return only selected filters WHEN called', () => {
+        // given
+        const browserTab = { name: 'Browser', key: 'browser', selected: true };
+        const cityTab = { name: 'City', key: 'city', selected: false };
+        const countryTab = { name: 'Country', key: 'country', selected: true };
+        underTest.filterTabs = [browserTab, cityTab, countryTab];
+
+        // when
+        const result = underTest.selectedFilterTabs;
+
+        // then
+        expect(result).toEqual([browserTab, countryTab]);
+        expect(result.length).toBe(2);
+    });
+
+    function createConversion(reward: number): ConversionReportDetail {
+        const conversion: ConversionReportDetail = {
+            verificationId: 'test-verification-id',
+            status: 'APPROVED' as any,
+            clickTime: '2023-01-01T00:00:00Z',
+            conversionTime: '2023-01-01T00:00:00Z',
+            confirmationTime: '2023-01-01T00:00:00Z',
+            customerType: 'test-customer',
+            reward: reward,
+            hasProduct: false,
+            deviceType: 'DESKTOP' as any,
+            brandName: 'test-brand',
+            ipAddress: '127.0.0.1',
+            country: 'US',
+            city: 'Test City',
+            userAgent: 'test-user-agent',
+            deviceBrand: 'test-device',
+            browser: 'test-browser',
+            referrerDomain: 'test.com',
+            referrerUrl: 'https://test.com',
+            utmSubId: [],
+            targetSubId: [],
+            optSubId: [],
+            customSubId: [],
+            clickUserAgent: 'test-click-user-agent',
+            clickedAffiliationLink: 'https://test.com/link'
+        };
+        return conversion;
+    }
 });

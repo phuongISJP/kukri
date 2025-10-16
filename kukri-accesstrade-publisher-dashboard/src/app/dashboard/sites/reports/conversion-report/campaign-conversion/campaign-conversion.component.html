@@ -77,7 +77,13 @@
                       {{ "Status" | translate }}
                     </th>
                     <ng-container *ngFor="let tab of selectedFilterTabs">
-                      <th class="dynamic-column">{{ tab.name }}</th>
+                      <ng-container *ngIf="!isArrayField(tab.key)">
+                        <th class="dynamic-column">{{ tab.name }}</th>
+                      </ng-container>
+                    </ng-container>
+                    <!-- Dynamic columns for array fields -->
+                    <ng-container *ngFor="let column of dynamicColumns">
+                      <th class="dynamic-column">{{ column.name }}</th>
                     </ng-container>
                   </tr>
                 </thead>
@@ -121,8 +127,16 @@
                       </span>
                     </td>
                     <ng-container *ngFor="let tab of selectedFilterTabs">
+                      <ng-container *ngIf="!isArrayField(tab.key)">
+                        <td class="dynamic-cell">
+                          {{ getColumnValue(conversionReport, tab.key) }}
+                        </td>
+                      </ng-container>
+                    </ng-container>
+                    <!-- Dynamic cells for array fields -->
+                    <ng-container *ngFor="let column of dynamicColumns">
                       <td class="dynamic-cell">
-                        {{ getColumnValue(conversionReport, tab.key) }}
+                        {{ getColumnValue(conversionReport, column.key) }}
                       </td>
                     </ng-container>
                   </tr>

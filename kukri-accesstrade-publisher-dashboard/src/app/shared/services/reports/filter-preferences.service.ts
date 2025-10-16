@@ -5,6 +5,9 @@ import { AppState } from '../../../store/app.state';
 import { sessionStorageName } from '../../constants/local-storage';
 import { SessionFilterPreferences } from '../../models/reports/conversion-report/filter-preferences.model';
 import { ReportType } from '../../constants/reports/common-report';
+import { ConversionReportDetail } from '../../models/reports/conversion-report/conversion-report.model';
+import { FilterTab, DynamicColumn } from '../../models/reports/conversion-report/filter-tab.model';
+import { ARRAY_FIELD_KEYS } from '../../constants/reports/conversion-report';
 import * as FilterPreferencesActions from '../../../store/actions/filter-preferences.actions';
 import * as FilterPreferencesSelectors from '../../../store/selectors/filter-preferences.selectors';
 
@@ -23,7 +26,7 @@ export class FilterPreferencesService {
     public lastUpdated$ = this.store.select(FilterPreferencesSelectors.selectLastUpdated);
     public isAnyOperationInProgress$ = this.store.select(FilterPreferencesSelectors.selectIsAnyOperationInProgress);
 
-    constructor(private store: Store<AppState>) {}
+    constructor(private store: Store<AppState>) { }
 
 
     /**
@@ -35,7 +38,7 @@ export class FilterPreferencesService {
     updateFilterPreferences(reportType: ReportType, fieldNames: string[]): void {
         this.store.dispatch(FilterPreferencesActions.updateFilterPreferences({ reportType, fieldNames }));
     }
-    
+
     /**
      * Delete filter preferences from the backend (DELETE)
      */
@@ -66,11 +69,11 @@ export class FilterPreferencesService {
             const stored = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
             if (stored && stored.trim() !== '') {
                 const fieldNames: string[] = JSON.parse(stored);
-                
+
                 if (Array.isArray(fieldNames) && fieldNames.every(name => typeof name === 'string')) {
                     return fieldNames;
                 }
-                
+
                 const sessionPrefs: SessionFilterPreferences = fieldNames as any;
                 if (sessionPrefs && Array.isArray(sessionPrefs.fieldNames)) {
                     const validFieldNames = sessionPrefs.fieldNames.filter(name => typeof name === 'string');
@@ -208,5 +211,107 @@ export class FilterPreferencesService {
 
     clearCampaignConversionFilters(): void {
         this.clearData(sessionStorageName.campaignConversionFilterTabsKey);
+    }
+
+    /**
+     * Generate dynamic columns based on array fields in the conversion report
+     */
+    generateDynamicColumns(
+        conversionReport: ConversionReportDetail,
+        selectedFilterTabs: FilterTab[]
+    ): DynamicColumn[] {
+        if (!conversionReport) {
+            return [];
+        }
+
+        const uniqueColumns = new Set<string>();
+        const dynamicColumns: DynamicColumn[] = [];
+
+        const selectedArrayFields = selectedFilterTabs
+            .filter(tab => ARRAY_FIELD_KEYS.includes(tab.key))
+            .map(tab => tab.key);
+
+        if (selectedArrayFields.length === 0) {
+            return [];
+        }
+
+        for (const fieldKey of selectedArrayFields) {
+            const fieldValue = conversionReport[fieldKey as keyof ConversionReportDetail];
+            if (Array.isArray(fieldValue)) {
+                for (const param of fieldValue) {
+                    if (param && param.name && !uniqueColumns.has(param.name)) {
+                        uniqueColumns.add(param.name);
+                        dynamicColumns.push({
+                            name: param.name,
+                            key: param.name,
+                            sourceField: fieldKey
+                        });
+                    }
+                }
+            }
+        }
+
+        dynamicColumns.sort((a, b) => a.name.localeCompare(b.name));
+        return dynamicColumns;
+    }
+
+    /**
+     * Check if a field key represents an array field
+     */
+    isArrayField(key: string): boolean {
+        return ARRAY_FIELD_KEYS.includes(key);
+    }
+
+    /**
+     * Update filter tabs disabled state based on data availability
+     */
+    updateFilterTabsDisabledState(
+        filterTabs: FilterTab[],
+        data: ConversionReportDetail[] | null
+    ): FilterTab[] {
+        const updatedTabs = [...filterTabs];
+
+        if (!data || data.length === 0) {
+            updatedTabs.forEach(tab => {
+                if (this.isArrayField(tab.key)) {
+                    tab.disabled = true;
+                }
+            });
+            return this.sortFilterTabs(updatedTabs);
+        }
+
+        ARRAY_FIELD_KEYS.forEach(fieldKey => {
+            const hasData = data.some(report => {
+                const fieldValue = report[fieldKey as keyof ConversionReportDetail];
+                return Array.isArray(fieldValue) && fieldValue.length > 0;
+            });
+
+            const filterTab = updatedTabs.find(tab => tab.key === fieldKey);
+            if (filterTab) {
+                filterTab.disabled = !hasData;
+                if (filterTab.disabled && filterTab.selected) {
+                    filterTab.selected = false;
+                }
+            }
+        });
+
+        return this.sortFilterTabs(updatedTabs);
+    }
+
+    /**
+     * Sort filter tabs to move disabled tabs to the end
+     */
+    sortFilterTabs(filterTabs: FilterTab[]): FilterTab[] {
+        const tabs = [...filterTabs];
+        tabs.sort((a, b) => {
+            if (a.disabled && !b.disabled) {
+                return 1;
+            }
+            if (!a.disabled && b.disabled) {
+                return -1;
+            }
+            return 0;
+        });
+        return tabs;
     }
 }

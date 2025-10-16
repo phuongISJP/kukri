@@ -3,6 +3,7 @@ import {availableLanguages} from "../app/shared/constants/common";
 export namespace env {
     export const isProduction: boolean = true;
     export const apiUrl: string = 'https://gurkha-staging.accesstrade.in.th';
+    export const mockApiUrl: string = 'https://mock.apidog.com/m1/1087940-1080403-default';
     export const countryCode: string = 'TH';
     export const googleAnalyticsTrackingId: string = 'UA-98899313-2';
     export const isBankPassbookEnabled: boolean = true;
@@ -11,7 +12,7 @@ export namespace env {
     export const isVATNumberEnabled: boolean = true;
     export const isChatEnabled: boolean = false;
     export const isCountrySelectionEnabled: boolean = false;
-    export const isShowAcademyMenu : boolean = false;
+    export const isShowAcademyMenu: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
     export const availableLanguagesByCountry = { TH: availableLanguages };
     export const siteKey: string = '6LcSac0UAAAAAIN-M3kfftNbBnzvojo2XaMr-SE8';

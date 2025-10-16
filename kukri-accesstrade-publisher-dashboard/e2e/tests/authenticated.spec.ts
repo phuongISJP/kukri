@@ -133,7 +133,7 @@ test.describe('Authenticated User - API Integration', () => {
     // expect(responses.length).toBeGreaterThan(0);
   });
 
-  test.skip('SHOULD handle API errors gracefully WHEN API returns error', async ({ authenticatedPage }) => {
+  test('SHOULD handle API errors gracefully WHEN API returns error', async ({ authenticatedPage }) => {
     // given
     await authenticatedPage.route('**/api/**', (route) => {
       route.fulfill({
@@ -162,7 +162,7 @@ test.describe('Non-Authenticated User - Access Control', () => {
 
     // then
     const url = page.url();
-    // Depending on your app's behavior, it might redirect to login
+    // Depending on your app's behavior, it might redirect to log in
     // Adjust this assertion based on your app's actual behavior
     // expect(url).toContain('login');
   });

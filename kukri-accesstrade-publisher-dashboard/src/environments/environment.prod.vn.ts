@@ -3,6 +3,7 @@ import {availableLanguages} from "../app/shared/constants/common";
 export namespace env {
     export const isProduction: boolean = true;
     export const apiUrl: string = 'https://gurkha.accesstrade.vn';
+    export const mockApiUrl: string = '';
     export const countryCode: string = 'VN';
     export const googleAnalyticsTrackingId: string = 'UA-99603987-3';
     export const isBankPassbookEnabled: boolean = false;

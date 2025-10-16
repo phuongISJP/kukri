@@ -1,8 +1,8 @@
-import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DropdownPosition } from '@ng-select/ng-select';
 import { first } from 'rxjs';
-import { ConversionReport, ConversionReportConditions, CAMPAIGN_CONVERSION_FILTER_TABS, sessionStorageName, CountryService, ReportService, SiteService, AccessibilityService, FilterPreferencesService, CampaignDetails, ConversionProduct, SaveFilterModalData, SaveFilterModalComponent } from '../../../../../shared';
+import { ConversionReportConditions, CAMPAIGN_CONVERSION_FILTER_TABS, sessionStorageName, CountryService, ReportService, SiteService, AccessibilityService, FilterPreferencesService, CampaignDetails, ConversionProduct, SaveFilterModalData, SaveFilterModalComponent, ConversionReportDetail, ARRAY_FIELD_KEYS } from '../../../../../shared';
 import { ReportType } from '../../../../../shared/constants/reports/common-report';
 import { BasePaginationComponent } from '../../../../../shared/components/base-pagination.component';
 import { FilterTabsComponent, FilterTab } from '../../../../../shared/components/filter-tabs/filter-tabs.component';
@@ -13,10 +13,16 @@ import { ConversionDetailsComponent } from '../conversion-details/conversion-det
   templateUrl: './campaign-conversion.component.html',
   styleUrls: ['./campaign-conversion.component.scss']
 })
-export class CampaignConversionComponent extends BasePaginationComponent<ConversionReport> implements OnInit, AfterViewInit {
+export class CampaignConversionComponent extends BasePaginationComponent<ConversionReportDetail> implements OnInit, AfterViewInit {
   @ViewChild('tableReport') tableReport: ElementRef
   @ViewChild('filterTabsComponent') filterTabsComponent: FilterTabsComponent
-  @Input() conditions: ConversionReportConditions = new ConversionReportConditions();
+  @Input() conditions: ConversionReportConditions = {
+    fromDate: '',
+    toDate: '',
+    siteId: 0,
+    page: 0,
+    limit: 10
+  };
   @Output() backPage = new EventEmitter();
   @Input() customerType: string;
   @Input() campaignId: number;
@@ -33,6 +39,8 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   isSavingFilters = false;
   isClearingFilters = false;
   private savedFieldNames: string[] = [];
+
+  dynamicColumns: { name: string; key: string; sourceField: string }[] = [];
 
   get hasUnsavedChanges(): boolean {
     const currentFieldNames = this.filterTabs
@@ -86,6 +94,8 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
       next: (conversionReportDetails) => {
         this.data = conversionReportDetails.content;
         this.allItemsCount = conversionReportDetails.totalItems;
+        this.updateFilterTabsDisabledState();
+        this.generateDynamicColumns();
         this.isLoading = false;
         this.setPagination();
       },
@@ -96,12 +106,12 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     });
   }
 
-  showConversionDetails(campaignName: string, conversionReport: ConversionReport,
+  showConversionDetails(campaignName: string, conversionReport: ConversionReportDetail,
     campaignId: number) {
     this.isLoadingPopup = true;
     this.reportService.getConversionProducts(conversionReport.verificationId,
-      conversionReport.status, campaignId, conversionReport.confirmationTime,
-      conversionReport.conversionTime, this.zoneId)
+      conversionReport.status, campaignId, new Date(conversionReport.confirmationTime),
+      new Date(conversionReport.conversionTime), this.zoneId)
       .subscribe({
         next: (conversionProducts: ConversionProduct[]) => {
           const dialogConfig = {
@@ -163,9 +173,12 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   }
 
   onFilterTabClick(_filterTab: FilterTab): void {
-    // Selection state is toggled inside the child component, so here we can trigger change-related logic if needed.
-    // The hasUnsavedChanges getter will automatically detect changes when the template re-evaluates
-    // No additional logic needed as the getter compares current vs saved state dynamically
+
+    if (this.filterPreferencesService.isArrayField(_filterTab.key)) {
+      setTimeout(() => {
+        this.generateDynamicColumns();
+      }, 0);
+    }
   }
 
   onClearFilters(): void {
@@ -181,6 +194,8 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     }
 
     this.savedFieldNames = [];
+
+    this.dynamicColumns = [];
   }
 
   onSaveFilters(_selectedFilters: FilterTab[]): void {
@@ -214,24 +229,80 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     const accessibleConfig = this.accessibilityService.configureAccessibleDialog(dialogConfig);
     const dialogRef = this.dialog.open(SaveFilterModalComponent, accessibleConfig);
 
-    dialogRef.afterClosed().subscribe(() => {});
+    dialogRef.afterClosed().subscribe(() => { });
   }
 
-  getColumnValue(report: ConversionReport, key: string): string | number {
+  getColumnValue(report: ConversionReportDetail, key: string): string | number {
     if (!report) return '';
 
-    const directValue = report[key as keyof ConversionReport];
+    const directValue = report[key as keyof ConversionReportDetail];
     if (typeof directValue === 'string' || typeof directValue === 'number') {
       return directValue;
     }
 
-    if (report.parameters && Array.isArray(report.parameters)) {
-      const param = report.parameters.find(p => p.name === key);
-      if (param && (typeof param.value === 'string' || typeof param.value === 'number')) {
-        return param.value;
+    const parameterArrays = ARRAY_FIELD_KEYS.map(fieldKey =>
+      report[fieldKey as keyof ConversionReportDetail]
+    );
+    for (const paramArray of parameterArrays) {
+      if (Array.isArray(paramArray)) {
+        const param = paramArray.find(p => p.name === key);
+        if (param && (typeof param.value === 'string' || typeof param.value === 'number')) {
+          return param.value;
+        }
       }
     }
     return '';
+  }
+
+  /**
+   * Generate dynamic columns based on array fields in the data
+   */
+  generateDynamicColumns(): void {
+    this.dynamicColumns = [];
+
+    if (!this.data || this.data.length === 0) {
+      return;
+    }
+
+    const selectedArrayFields = this.selectedFilterTabs
+      .filter(tab => this.filterPreferencesService.isArrayField(tab.key));
+
+    if (selectedArrayFields.length === 0) {
+      return;
+    }
+
+    const combinedReport: Partial<ConversionReportDetail> = {};
+
+    ARRAY_FIELD_KEYS.forEach(fieldKey => {
+      if (selectedArrayFields.some(tab => tab.key === fieldKey)) {
+        const key = fieldKey as keyof ConversionReportDetail;
+        const allParams: any[] = [];
+        this.data.forEach(report => {
+          const fieldValue = report[key];
+          if (Array.isArray(fieldValue)) {
+            allParams.push(...fieldValue);
+          }
+        });
+        (combinedReport as any)[key] = allParams;
+      }
+    });
+
+    this.dynamicColumns = this.filterPreferencesService.generateDynamicColumns(
+      combinedReport as ConversionReportDetail,
+      selectedArrayFields
+    );
+  }
+
+
+
+  /**
+   * Update filter tabs disabled state based on data availability
+   */
+  updateFilterTabsDisabledState(): void {
+    this.filterTabs = this.filterPreferencesService.updateFilterTabsDisabledState(
+      this.filterTabs,
+      this.data
+    );
   }
 
   /**
@@ -322,7 +393,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
    */
   private restoreSelectionFromFieldNames(fieldNames: string[]): void {
     const validFieldNames = Array.isArray(fieldNames) ? fieldNames : [];
-    
+
     this.filterTabs.forEach(tab => {
       tab.selected = validFieldNames.includes(tab.key);
     });
@@ -330,5 +401,17 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     if (this.filterTabsComponent) {
       this.filterTabsComponent.restoreSelectionFromFieldNames(validFieldNames);
     }
+
+    const hasArrayFields = validFieldNames.some(fieldName => this.filterPreferencesService.isArrayField(fieldName));
+    if (hasArrayFields && this.data && this.data.length > 0) {
+      this.generateDynamicColumns();
+    }
+  }
+
+  /**
+   * Check if a field key represents an array field
+   */
+  isArrayField(key: string): boolean {
+    return this.filterPreferencesService.isArrayField(key);
   }
 }

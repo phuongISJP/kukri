@@ -4,6 +4,7 @@ export interface FilterTab {
   name: string;
   key: string;
   selected: boolean;
+  disabled?: boolean;
 }
 
 @Component({
@@ -70,6 +71,10 @@ export class FilterTabsComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onFilterTabClick(filterTab: FilterTab): void {
+    if (filterTab.disabled) {
+      return;
+    }
+
     filterTab.selected = !filterTab.selected;
     this.saveSelectedTabsToSessionStorage();
     this.filterTabClick.emit(filterTab);
@@ -77,7 +82,9 @@ export class FilterTabsComponent implements OnInit, AfterViewInit, OnDestroy {
 
   onClearFilters(): void {
     this.filterTabs.forEach(tab => {
-      tab.selected = false;
+      if (!tab.disabled) {
+        tab.selected = false;
+      }
     });
     this.saveSelectedTabsToSessionStorage();
     this.clearFilters.emit();
