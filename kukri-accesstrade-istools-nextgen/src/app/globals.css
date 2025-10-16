@@ -200,3 +200,186 @@
   }
 }
 
+/* shadcn/ui animations */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .animate-out {
+    @apply transition-all duration-200 ease-in;
+  }
+
+  .fade-in-0 {
+    @apply opacity-100;
+  }
+
+  .fade-out-0 {
+    @apply opacity-0;
+  }
+
+  .zoom-in-95 {
+    @apply scale-95;
+  }
+
+  .zoom-out-95 {
+    @apply scale-95;
+  }
+
+  .slide-in-from-left-1\/2 {
+    @apply -translate-x-1/2;
+  }
+
+  .slide-in-from-top-48 {
+    @apply -translate-y-1/2;
+  }
+
+  .slide-out-to-left-1\/2 {
+    @apply -translate-x-1/2;
+  }
+
+  .slide-out-to-top-48 {
+    @apply -translate-y-1/2;
+  }
+
+  /* Dialog centering utilities */
+  .dialog-center {
+    @apply fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2;
+  }
+
+  .dialog-overlay {
+    @apply fixed inset-0 z-[9998] bg-black/80;
+  }
+
+  /* Ensure proper centering on all screen sizes */
+  @media (max-width: 640px) {
+    .dialog-center {
+      @apply mx-4 w-[calc(100vw-2rem)] max-w-lg;
+    }
+  }
+}
+
+/* Custom styles for radio buttons and checkboxes */
+@layer base {
+  /* Radio buttons */
+  input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+    background-color: white;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+
+  input[type="radio"]:hover {
+    border-color: #4CAF50;
+  }
+
+  input[type="radio"]:checked {
+    border-color: #4CAF50;
+    background-color: white;
+  }
+
+  input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background-color: #4CAF50;
+  }
+
+  input[type="radio"]:focus {
+    outline: none;
+  }
+
+  input[type="radio"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Checkboxes */
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid #d1d5db;
+    border-radius: 0.25rem;
+    background-color: white;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+
+  input[type="checkbox"]:hover {
+    border-color: #4CAF50;
+  }
+
+  input[type="checkbox"]:checked {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+  }
+
+  input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 0.25rem;
+    height: 0.5rem;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+  }
+
+  input[type="checkbox"]:focus {
+    outline: none;
+  }
+
+  input[type="checkbox"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
