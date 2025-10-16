@@ -3,6 +3,7 @@ import { Observable, of, throwError } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { CountryService, ReportService, SiteService, AccessibilityService, FilterPreferencesService, CAMPAIGN_CONVERSION_FILTER_TABS, sessionStorageName, SaveFilterModalComponent, ConversionReport, ConversionProduct } from '../../../../../../app';
+import { ReportType } from '../../../../../../app/shared/constants/reports/common-report';
 import { CampaignConversionComponent } from '../../../../../../app/dashboard/sites/reports/conversion-report/campaign-conversion/campaign-conversion.component';
 import { AppState } from '../../../../../../app/store/app.state';
 
@@ -57,10 +58,10 @@ class MockFilterPreferencesService {
     isAnyOperationInProgress$ = of(false);
     
     saveFilterPreferences() {}
-    updateFilterPreferences() {}
+    updateFilterPreferences(reportType: ReportType, fieldNames: string[]) {}
     deleteFilterPreferences() {}
     clearFilterPreferences() {}
-    initializeFilterPreferences(reportType: any) {}
+    initializeFilterPreferences(reportType: ReportType) {}
     getSessionFilterPreferences() { return ['browser', 'city']; }
     updateSessionStorage() {}
     clearSessionStorage() {}
@@ -316,7 +317,8 @@ describe('CampaignConversionComponent Test', () => {
 
         // then
         const expectedFieldNames = ['browser', 'country'];
-        expect(mockFilterPreferencesService.updateFilterPreferences).toHaveBeenCalledWith(expectedFieldNames);
+        const expectedReportType = ReportType.CONVERSION_REPORT;
+        expect(mockFilterPreferencesService.updateFilterPreferences).toHaveBeenCalledWith(expectedReportType, expectedFieldNames);
         expect(mockFilterPreferencesService.saveCampaignConversionFilters).toHaveBeenCalledWith(expectedFieldNames);
         expect((underTest as any).saveFieldNamesToSessionStorage).toHaveBeenCalledWith(expectedFieldNames);
         expect((underTest as any).savedFieldNames).toEqual(expectedFieldNames);
@@ -349,7 +351,7 @@ describe('CampaignConversionComponent Test', () => {
 
         // then
         expect(mockFilterPreferencesService.saveFilterPreferences).not.toHaveBeenCalled();
-        expect(mockFilterPreferencesService.updateFilterPreferences).toHaveBeenCalledWith(['browser']);
+        expect(mockFilterPreferencesService.updateFilterPreferences).toHaveBeenCalledWith(ReportType.CONVERSION_REPORT, ['browser']);
     });
 
     it('Method getColumnValue SHOULD return direct value WHEN report has the property', () => {

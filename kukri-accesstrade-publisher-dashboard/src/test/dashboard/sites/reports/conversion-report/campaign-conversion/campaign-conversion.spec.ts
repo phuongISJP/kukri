@@ -8,6 +8,7 @@ import { AccessibilityService } from "../../../../../../app/shared/services/comm
 import { FilterTab } from "../../../../../../app/shared/components/filter-tabs/filter-tabs.component";
 import { SaveFilterModalComponent } from "../../../../../../app/shared/components/save-filter-modal/save-filter-modal.component";
 import { SiteService, ReportService, CountryService, FilterPreferencesService, ConversionReport, ConversionProduct } from "../../../../../../app";
+import { ReportType } from "../../../../../../app/shared/constants/reports/common-report";
 import { CampaignConversionComponent } from "../../../../../../app/dashboard/sites/reports/conversion-report/campaign-conversion/campaign-conversion.component";
 
 class MockReportService {
@@ -61,6 +62,10 @@ class MockFilterPreferencesService {
     }
 
     clearFilterPreferences() {
+        return of(true);
+    }
+
+    updateFilterPreferences(reportType: ReportType, fieldNames: string[]) {
         return of(true);
     }
 

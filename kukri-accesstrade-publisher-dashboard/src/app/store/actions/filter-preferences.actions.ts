@@ -20,7 +20,7 @@ export const loadFilterPreferencesFailure = createAction(
 
 export const updateFilterPreferences = createAction(
   '[Filter Preferences] Update Filter Preferences',
-  props<{ fieldNames: string[] }>()
+  props<{ reportType: ReportType; fieldNames: string[] }>()
 );
 
 export const updateFilterPreferencesSuccess = createAction(

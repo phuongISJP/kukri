@@ -28,10 +28,12 @@ export class FilterPreferencesService {
 
     /**
      * Update filter preferences to the backend (PUT)
-     * @param fieldNames Array of selected field names
+     * @param reportType The report type (e.g., CONVERSION_REPORT)
+     * @param fieldNames Array of selected field names.
+     *                   Note: This parameter is mapped to the `selectedFields` property in the API payload.
      */
-    updateFilterPreferences(fieldNames: string[]): void {
-        this.store.dispatch(FilterPreferencesActions.updateFilterPreferences({ fieldNames }));
+    updateFilterPreferences(reportType: ReportType, fieldNames: string[]): void {
+        this.store.dispatch(FilterPreferencesActions.updateFilterPreferences({ reportType, fieldNames }));
     }
     
     /**

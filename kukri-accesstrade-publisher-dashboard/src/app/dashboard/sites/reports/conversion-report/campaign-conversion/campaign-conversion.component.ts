@@ -197,7 +197,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
         if (fieldNames.length === 0) {
           this.filterPreferencesService.deleteFilterPreferences();
         } else {
-          this.filterPreferencesService.updateFilterPreferences(fieldNames);
+          this.filterPreferencesService.updateFilterPreferences(ReportType.CONVERSION_REPORT, fieldNames);
         }
 
         this.savedFieldNames = [...fieldNames];

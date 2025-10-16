@@ -38,8 +38,11 @@ export class FilterPreferencesEffects {
   updateFilterPreferences$ = createEffect(() =>
     this.actions$.pipe(
       ofType(FilterPreferencesActions.updateFilterPreferences),
-      switchMap(({ fieldNames }) =>
-        this.apiService.putDataAndExtractResult('/v1/publishers/me/field-preferences', { fieldNames }).pipe(
+      switchMap(({ reportType, fieldNames }) =>
+        this.apiService.putDataAndExtractResult('/v1/publishers/me/field-preferences', { 
+          reportType, 
+          selectedFields: fieldNames 
+        }).pipe(
           map((success: boolean) => {
             if (success) {
               return FilterPreferencesActions.updateFilterPreferencesSuccess({ fieldNames });
