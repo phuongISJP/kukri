@@ -44,3 +44,9 @@ export const selectIsAnyOperationInProgress = createSelector(
   selectFilterPreferencesState,
   (state: FilterPreferencesState) => state.isLoading || state.isUpdating || state.isDeleting || state.isClearing
 );
+
+
+export const selectShouldShowSaveFilter = createSelector(
+  selectFilterPreferencesState,
+  (state: FilterPreferencesState) => state.shouldShowSaveFilter
+);

@@ -6,6 +6,7 @@ import { ApiService } from '../../shared/services/common/api.service';
 import { sessionStorageName } from '../../shared/constants/local-storage';
 import { SessionFilterPreferences } from '../../shared/models/reports/conversion-report/filter-preferences.model';
 import * as FilterPreferencesActions from '../actions/filter-preferences.actions';
+import {ReportType} from "src/app";
 
 @Injectable()
 export class FilterPreferencesEffects {
@@ -67,8 +68,8 @@ export class FilterPreferencesEffects {
   deleteFilterPreferences$ = createEffect(() =>
     this.actions$.pipe(
       ofType(FilterPreferencesActions.deleteFilterPreferences),
-      switchMap(() =>
-        this.apiService.deleteData('/v1/publishers/me/field-preferences').pipe(
+      switchMap(({ reportType }) =>
+        this.apiService.deleteData(`/v1/publishers/me/field-preferences?reportType=${reportType}`).pipe(
           map((success: boolean) => {
             if (success) {
               return FilterPreferencesActions.deleteFilterPreferencesSuccess();
@@ -95,6 +96,29 @@ export class FilterPreferencesEffects {
       map(() => {
         return FilterPreferencesActions.clearFilterPreferencesSuccess();
       })
+    )
+  );
+
+  clearFiltersButtonClicked$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(FilterPreferencesActions.clearFiltersButtonClicked),
+      switchMap(() =>
+        this.apiService.getData(`/v1/publishers/me/field-preferences?reportType=${ReportType.CONVERSION_REPORT}`).pipe(
+          switchMap((response: any) => {
+            const serverFieldNames = response?.selectedFields || [];
+            const shouldShow = serverFieldNames.length > 0;
+            return [
+              FilterPreferencesActions.setShouldShowSaveFilter({ shouldShow }),
+            ];
+          }),
+          catchError((error) => {
+            console.error('Failed to load filter preferences after clear:', error);
+            return of(FilterPreferencesActions.loadFilterPreferencesFailure({
+              error: error.message || 'Failed to load filter preferences after clear'
+            }));
+          })
+        )
+      )
     )
   );
 

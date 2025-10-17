@@ -15,7 +15,8 @@ module.exports = function (config) {
             jasmine: {
                 random: false
             },
-            clearContext: false
+            clearContext: false,
+            captureConsole: false
         },
         reporters: ['mocha', 'coverage-istanbul'],
         mochaReporter: {
@@ -54,7 +55,10 @@ module.exports = function (config) {
                 flags: [
                     '--headless',
                     '--no-sandbox',
-                    '--disable-gpu'
+                    '--disable-gpu',
+                    '--disable-web-security',
+                    '--disable-features=VizDisplayCompositor',
+                    '--remote-debugging-port=9222'
                 ]
             }
         },

@@ -34,7 +34,8 @@ export const updateFilterPreferencesFailure = createAction(
 );
 
 export const deleteFilterPreferences = createAction(
-  '[Filter Preferences] Delete Filter Preferences'
+  '[Filter Preferences] Delete Filter Preferences',
+  props<{ reportType: ReportType }>()
 );
 
 export const deleteFilterPreferencesSuccess = createAction(
@@ -86,4 +87,14 @@ export const saveFilterPreferencesSuccess = createAction(
 export const saveFilterPreferencesFailure = createAction(
   '[Filter Preferences] Save Filter Preferences Failure',
   props<{ error: string }>()
+);
+
+
+export const clearFiltersButtonClicked = createAction(
+  '[Filter Preferences] Clear Filters Button Clicked'
+);
+
+export const setShouldShowSaveFilter = createAction(
+  '[Filter Preferences] Set Should Show Save Filter',
+  props<{ shouldShow: boolean }>()
 );

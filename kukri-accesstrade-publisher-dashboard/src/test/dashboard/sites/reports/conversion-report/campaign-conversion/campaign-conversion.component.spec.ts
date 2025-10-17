@@ -14,6 +14,7 @@ class MockReportService {
     getConversionReportDetails() { return of({ content: [], totalItems: 0 }); }
     setCampaignDetail(details: any) { }
     campaignDetail$ = of({ campaignId: 123, campaignName: 'Test Campaign' });
+    getCampaignConversionReports() { return of({ reports: [], pagination: { total_records: 0, current_page: 1, per_page: 50 } }); }
 }
 
 class MockCountryService {
@@ -21,12 +22,14 @@ class MockCountryService {
     getZoneId(): Observable<string> {
         return of('test-zone-id');
     }
+    getCountryList() { return of([]); }
 }
 
 class MockSiteService {
     getCurrentSiteId() {
         return 123;
     }
+    getSiteList() { return of([]); }
 }
 
 class MockDialog {
@@ -56,6 +59,7 @@ class MockAccessibilityService {
             role: 'dialog'
         };
     }
+    getAccessibilityInfo() { return of({}); }
 }
 
 class MockFilterPreferencesService {
@@ -67,10 +71,11 @@ class MockFilterPreferencesService {
     error$ = of(null);
     lastUpdated$ = of('2023-01-01T00:00:00Z');
     isAnyOperationInProgress$ = of(false);
+    shouldShowSaveFilter$ = of(false);
 
     saveFilterPreferences() { }
     updateFilterPreferences(reportType: ReportType, fieldNames: string[]) { }
-    deleteFilterPreferences() { }
+    deleteFilterPreferences(reportType: any) {}
     clearFilterPreferences() { }
     initializeFilterPreferences(reportType: ReportType) { }
     getSessionFilterPreferences() { return ['browser', 'city']; }
@@ -80,9 +85,12 @@ class MockFilterPreferencesService {
     loadCampaignConversionFilters() { return ['browser', 'city']; }
     hasCampaignConversionData() { return true; }
     clearCampaignConversionFilters() { }
+    clearFiltersButtonClicked() { }
+    setShouldShowSaveFilter(status: boolean) { }
     isArrayField(key: string): boolean { return false; }
     generateDynamicColumns() { return []; }
     updateFilterTabsDisabledState(filterTabs: any[], data: any[]) { return filterTabs; }
+    getFilterPreferences() { return of(['browser', 'city']); }
 }
 
 class MockStore {
@@ -189,21 +197,26 @@ describe('CampaignConversionComponent Test', () => {
 
     it('Method onClearFilters SHOULD clear filter preferences and reset filter tabs WHEN called', () => {
         // given
-        spyOn(mockFilterPreferencesService, 'clearFilterPreferences').and.stub();
-        spyOn(underTest as any, 'saveFieldNamesToSessionStorage').and.stub();
+        spyOn(mockFilterPreferencesService, 'clearFiltersButtonClicked').and.stub();
         underTest.filterTabs = [
             { name: 'Browser', key: 'browser', selected: true },
             { name: 'City', key: 'city', selected: true }
         ];
+        underTest.dynamicColumns = [{ name: 'Test', key: 'test', sourceField: 'utmSubId' }];
+        const mockFilterTabsComponent = {
+            restoreSelectionFromFieldNames: jasmine.createSpy('restoreSelectionFromFieldNames')
+        };
+        underTest.filterTabsComponent = mockFilterTabsComponent as any;
 
         // when
         underTest.onClearFilters();
 
         // then
-        expect(mockFilterPreferencesService.clearFilterPreferences).toHaveBeenCalled();
-        expect((underTest as any).saveFieldNamesToSessionStorage).toHaveBeenCalledWith([]);
+        expect(mockFilterPreferencesService.clearFiltersButtonClicked).toHaveBeenCalled();
         expect(underTest.filterTabs[0].selected).toBe(false);
         expect(underTest.filterTabs[1].selected).toBe(false);
+        expect(underTest.dynamicColumns).toEqual([]);
+        expect(mockFilterTabsComponent.restoreSelectionFromFieldNames).toHaveBeenCalledWith([]);
     });
 
     it('Method onSaveFilters SHOULD open save filter modal and handle save operation WHEN called', () => {
@@ -284,7 +297,6 @@ describe('CampaignConversionComponent Test', () => {
         spyOn(mockAccessibilityService, 'configureAccessibleDialog').and.callFake((config) => config);
         spyOn(mockFilterPreferencesService, 'deleteFilterPreferences').and.stub();
         spyOn(mockFilterPreferencesService, 'saveCampaignConversionFilters').and.stub();
-        spyOn(underTest as any, 'saveFieldNamesToSessionStorage').and.stub();
 
         underTest.filterTabs = [
             { name: 'Browser', key: 'browser', selected: false },
@@ -297,9 +309,9 @@ describe('CampaignConversionComponent Test', () => {
         await capturedModalData.onSave();
 
         // then
-        expect(mockFilterPreferencesService.deleteFilterPreferences).toHaveBeenCalled();
+        const expectedReportType = ReportType.CONVERSION_REPORT;
+        expect(mockFilterPreferencesService.deleteFilterPreferences).toHaveBeenCalledWith(expectedReportType);
         expect(mockFilterPreferencesService.saveCampaignConversionFilters).toHaveBeenCalledWith([]);
-        expect((underTest as any).saveFieldNamesToSessionStorage).toHaveBeenCalledWith([]);
         expect((underTest as any).savedFieldNames).toEqual([]);
     });
 
@@ -316,7 +328,6 @@ describe('CampaignConversionComponent Test', () => {
         spyOn(mockAccessibilityService, 'configureAccessibleDialog').and.callFake((config) => config);
         spyOn(mockFilterPreferencesService, 'updateFilterPreferences').and.stub();
         spyOn(mockFilterPreferencesService, 'saveCampaignConversionFilters').and.stub();
-        spyOn(underTest as any, 'saveFieldNamesToSessionStorage').and.stub();
 
         underTest.filterTabs = [
             { name: 'Browser', key: 'browser', selected: true },
@@ -334,7 +345,6 @@ describe('CampaignConversionComponent Test', () => {
         const expectedReportType = ReportType.CONVERSION_REPORT;
         expect(mockFilterPreferencesService.updateFilterPreferences).toHaveBeenCalledWith(expectedReportType, expectedFieldNames);
         expect(mockFilterPreferencesService.saveCampaignConversionFilters).toHaveBeenCalledWith(expectedFieldNames);
-        expect((underTest as any).saveFieldNamesToSessionStorage).toHaveBeenCalledWith(expectedFieldNames);
         expect((underTest as any).savedFieldNames).toEqual(expectedFieldNames);
     });
 
@@ -352,7 +362,6 @@ describe('CampaignConversionComponent Test', () => {
         spyOn(mockFilterPreferencesService, 'saveFilterPreferences').and.stub();
         spyOn(mockFilterPreferencesService, 'updateFilterPreferences').and.stub();
         spyOn(mockFilterPreferencesService, 'saveCampaignConversionFilters').and.stub();
-        spyOn(underTest as any, 'saveFieldNamesToSessionStorage').and.stub();
 
         underTest.filterTabs = [
             { name: 'Browser', key: 'browser', selected: true }
@@ -453,49 +462,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(result).toBe('');
     });
 
-    it('Method saveFieldNamesToSessionStorage SHOULD save to sessionStorage WHEN called', () => {
-        // given
-        const fieldNames = ['browser', 'city'];
-        spyOn(sessionStorage, 'setItem').and.stub();
 
-        // when
-        (underTest as any).saveFieldNamesToSessionStorage(fieldNames);
-
-        // then
-        expect(sessionStorage.setItem).toHaveBeenCalledWith(
-            sessionStorageName.campaignConversionFilterTabsKey,
-            JSON.stringify(fieldNames)
-        );
-    });
-
-    it('Method saveFieldNamesToSessionStorage SHOULD handle sessionStorage errors gracefully WHEN sessionStorage fails', () => {
-        // given
-        const fieldNames = ['browser', 'city'];
-        spyOn(sessionStorage, 'setItem').and.throwError('Storage error');
-        spyOn(console, 'warn').and.stub();
-
-        // when
-        (underTest as any).saveFieldNamesToSessionStorage(fieldNames);
-
-        // then
-        expect(console.warn).toHaveBeenCalledWith('Failed to save field names to sessionStorage:', jasmine.any(Error));
-    });
-
-    it('Method loadFilterPreferences SHOULD load from sessionStorage and initialize preferences WHEN called', () => {
-        // given
-        spyOn(underTest as any, 'loadFieldNamesFromSessionStorage').and.returnValue(['browser', 'city']);
-        spyOn(underTest as any, 'restoreSelectionFromFieldNames').and.stub();
-        spyOn(underTest as any, 'hasSessionStorageData').and.returnValue(false);
-        spyOn(mockFilterPreferencesService, 'initializeFilterPreferences').and.stub();
-
-        // when
-        (underTest as any).loadFilterPreferences();
-
-        // then
-        expect((underTest as any).loadFieldNamesFromSessionStorage).toHaveBeenCalled();
-        expect((underTest as any).restoreSelectionFromFieldNames).toHaveBeenCalledWith(['browser', 'city']);
-        expect(mockFilterPreferencesService.initializeFilterPreferences).toHaveBeenCalled();
-    });
 
     it('Method restoreSelectionFromFieldNames SHOULD update filter tabs selection WHEN called', () => {
         // given
@@ -515,101 +482,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.filterTabs[2].selected).toBe(true);
     });
 
-    it('Method loadFieldNamesFromSessionStorage SHOULD return parsed field names WHEN valid data exists', () => {
-        // given
-        const fieldNames = ['browser', 'city'];
-        spyOn(sessionStorage, 'getItem').and.returnValue(JSON.stringify(fieldNames));
 
-        // when
-        const result = (underTest as any).loadFieldNamesFromSessionStorage();
-
-        // then
-        expect(result).toEqual(fieldNames);
-    });
-
-    it('Method loadFieldNamesFromSessionStorage SHOULD return empty array WHEN no data exists', () => {
-        // given
-        spyOn(sessionStorage, 'getItem').and.returnValue(null);
-
-        // when
-        const result = (underTest as any).loadFieldNamesFromSessionStorage();
-
-        // then
-        expect(result).toEqual([]);
-    });
-
-    it('Method loadFieldNamesFromSessionStorage SHOULD handle invalid JSON gracefully WHEN sessionStorage contains invalid data', () => {
-        // given
-        spyOn(sessionStorage, 'getItem').and.returnValue('invalid json');
-        spyOn(sessionStorage, 'removeItem').and.stub();
-        spyOn(console, 'warn').and.stub();
-
-        // when
-        const result = (underTest as any).loadFieldNamesFromSessionStorage();
-
-        // then
-        expect(result).toEqual([]);
-        expect(sessionStorage.removeItem).toHaveBeenCalledWith(sessionStorageName.campaignConversionFilterTabsKey);
-        expect(console.warn).toHaveBeenCalledWith('Failed to load field names from sessionStorage:', jasmine.any(Error));
-    });
-
-    it('Method hasSessionStorageData SHOULD return true WHEN sessionStorage has data', () => {
-        // given
-        spyOn(sessionStorage, 'getItem').and.returnValue('["browser", "city"]');
-
-        // when
-        const result = (underTest as any).hasSessionStorageData();
-
-        // then
-        expect(result).toBe(true);
-    });
-
-    it('Method hasSessionStorageData SHOULD return false WHEN sessionStorage is empty', () => {
-        // given
-        spyOn(sessionStorage, 'getItem').and.returnValue('');
-
-        // when
-        const result = (underTest as any).hasSessionStorageData();
-
-        // then
-        expect(result).toBe(false);
-    });
-
-    it('Method hasSessionStorageData SHOULD return false WHEN sessionStorage is null', () => {
-        // given
-        spyOn(sessionStorage, 'getItem').and.returnValue(null);
-
-        // when
-        const result = (underTest as any).hasSessionStorageData();
-
-        // then
-        expect(result).toBe(false);
-    });
-
-    it('Method hasSessionStorageData SHOULD handle sessionStorage errors gracefully WHEN sessionStorage fails', () => {
-        // given
-        spyOn(sessionStorage, 'getItem').and.throwError('Storage error');
-
-        // when
-        const result = (underTest as any).hasSessionStorageData();
-
-        // then
-        expect(result).toBe(false);
-    });
-
-    it('Method loadFilterPreferences SHOULD subscribe to filter preferences observables WHEN called', () => {
-        // given
-        spyOn(underTest as any, 'loadFieldNamesFromSessionStorage').and.returnValue([]);
-        spyOn(underTest as any, 'restoreSelectionFromFieldNames').and.stub();
-        spyOn(underTest as any, 'hasSessionStorageData').and.returnValue(false);
-        spyOn(mockFilterPreferencesService, 'initializeFilterPreferences').and.stub();
-
-        // when
-        (underTest as any).loadFilterPreferences();
-
-        // then
-        expect(mockFilterPreferencesService.initializeFilterPreferences).toHaveBeenCalled();
-    });
 
     it('Method onFilterTabClick SHOULD emit filter tab click event WHEN called', () => {
         // given
@@ -1008,16 +881,23 @@ describe('CampaignConversionComponent Test', () => {
             { name: 'City', key: 'city', selected: true },
             { name: 'Country', key: 'country', selected: false }
         ];
-        spyOn(mockFilterPreferencesService, 'clearFilterPreferences').and.stub();
+        underTest.dynamicColumns = [{ name: 'Test', key: 'test', sourceField: 'utmSubId' }];
+        const mockFilterTabsComponent = {
+            restoreSelectionFromFieldNames: jasmine.createSpy('restoreSelectionFromFieldNames')
+        };
+        underTest.filterTabsComponent = mockFilterTabsComponent as any;
+        spyOn(mockFilterPreferencesService, 'clearFiltersButtonClicked').and.stub();
 
         // when
         underTest.onClearFilters();
 
         // then
-        expect(mockFilterPreferencesService.clearFilterPreferences).toHaveBeenCalled();
+        expect(mockFilterPreferencesService.clearFiltersButtonClicked).toHaveBeenCalled();
         expect(underTest.filterTabs[0].selected).toBe(false);
         expect(underTest.filterTabs[1].selected).toBe(false);
         expect(underTest.filterTabs[2].selected).toBe(false);
+        expect(underTest.dynamicColumns).toEqual([]);
+        expect(mockFilterTabsComponent.restoreSelectionFromFieldNames).toHaveBeenCalledWith([]);
     });
 
     it('Method onSaveFilters SHOULD open save filter modal and handle save operation WHEN called', () => {

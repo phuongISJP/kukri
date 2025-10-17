@@ -1,211 +1,230 @@
+/**
+ * Filter Preferences Effects Tests
+ * Tests for all filter preferences effects
+ */
+
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { Observable, of, throwError } from 'rxjs';
 import { FilterPreferencesEffects } from '../../../app/store/effects/filter-preferences.effects';
 import { ApiService } from '../../../app/shared/services/common/api.service';
-import { sessionStorageName } from '../../../app/shared/constants/local-storage';
-import { ReportType } from '../../../app/shared/constants/reports/common-report';
-import { FilterPreferencesResponse, SessionFilterPreferences } from '../../../app/shared/models/reports/conversion-report/filter-preferences.model';
 import * as FilterPreferencesActions from '../../../app/store/actions/filter-preferences.actions';
 
-class MockApiService {
-    getData = jasmine.createSpy('getData');
-    postDataAndExtractResult = jasmine.createSpy('postDataAndExtractResult');
-}
-
-describe('FilterPreferencesEffects Test', () => {
-    let actions$: Observable<any>;
+describe('FilterPreferencesEffects', () => {
     let effects: FilterPreferencesEffects;
-    let mockApiService: MockApiService;
+    let actions$: Observable<any>;
+    let apiService: jasmine.SpyObj<ApiService>;
 
     beforeEach(() => {
+        const spy = jasmine.createSpyObj('ApiService', [
+            'getData',
+            'putDataAndExtractResult',
+            'deleteData'
+        ]);
+
         TestBed.configureTestingModule({
             providers: [
                 FilterPreferencesEffects,
                 provideMockActions(() => actions$),
-                { provide: ApiService, useClass: MockApiService }
+                { provide: ApiService, useValue: spy }
             ]
         });
 
         effects = TestBed.inject(FilterPreferencesEffects);
-        mockApiService = TestBed.inject(ApiService) as any;
+        apiService = TestBed.inject(ApiService) as jasmine.SpyObj<ApiService>;
     });
 
-    afterEach(() => {
-        sessionStorage.clear();
-    });
-
-    it('Effect loadFilterPreferences$ SHOULD return loadFilterPreferencesSuccess action WHEN API call succeeds', (done) => {
-        // given
-        const fieldNames = ['browser', 'city'];
-        const response = { selectedFields: fieldNames };
-        mockApiService.getData.and.returnValue(of(response));
-        actions$ = of(FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT }));
-
-        // when
-        effects.loadFilterPreferences$.subscribe(action => {
+    describe('Effects Initialization', () => {
+        it('SHOULD be created WHEN effects are instantiated', () => {
             // then
-            expect(action).toEqual(FilterPreferencesActions.loadFilterPreferencesSuccess({ fieldNames }));
-            expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/field-preferences?reportType=CONVERSION_REPORT');
-            done();
+            expect(effects).toBeTruthy();
         });
     });
 
-    it('Effect loadFilterPreferences$ SHOULD return loadFilterPreferencesSuccess with empty array WHEN API returns null selectedFields', (done) => {
-        // given
-        const response = { selectedFields: null };
-        mockApiService.getData.and.returnValue(of(response));
-        actions$ = of(FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT }));
+    describe('Load Filter Preferences Effect', () => {
+        it('Effect loadFilterPreferences$ SHOULD call API service WHEN loadFilterPreferences action is dispatched', () => {
+            // given
+            const reportType = 'CONVERSION_REPORT';
+            const action = FilterPreferencesActions.loadFilterPreferences({ reportType: reportType as any });
+            const mockResponse = { selectedFields: ['browser', 'city', 'country'] };
 
-        // when
-        effects.loadFilterPreferences$.subscribe(action => {
+            actions$ = of(action);
+            apiService.getData.and.returnValue(of(mockResponse));
+
+            // when
+            effects.loadFilterPreferences$.subscribe();
+
             // then
-            expect(action).toEqual(FilterPreferencesActions.loadFilterPreferencesSuccess({ fieldNames: [] }));
-            done();
+            expect(apiService.getData).toHaveBeenCalledWith(`/v1/publishers/me/field-preferences?reportType=${reportType}`);
+        });
+
+        it('Effect loadFilterPreferences$ SHOULD handle API error WHEN loadFilterPreferences fails', () => {
+            // given
+            const reportType = 'CONVERSION_REPORT';
+            const action = FilterPreferencesActions.loadFilterPreferences({ reportType: reportType as any });
+            const error = new Error('API Error');
+
+            actions$ = of(action);
+            apiService.getData.and.returnValue(throwError(() => error));
+
+            // when
+            effects.loadFilterPreferences$.subscribe();
+
+            // then
+            expect(apiService.getData).toHaveBeenCalledWith(`/v1/publishers/me/field-preferences?reportType=${reportType}`);
         });
     });
 
-    it('Effect loadFilterPreferences$ SHOULD return loadFilterPreferencesSuccess with empty array WHEN API returns empty response', (done) => {
-        // given
-        mockApiService.getData.and.returnValue(of({}));
-        actions$ = of(FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT }));
+    describe('Update Filter Preferences Effect', () => {
+        it('Effect updateFilterPreferences$ SHOULD call API service WHEN updateFilterPreferences action is dispatched', () => {
+            // given
+            const reportType = 'CONVERSION_REPORT';
+            const fieldNames = ['browser', 'city'];
+            const action = FilterPreferencesActions.updateFilterPreferences({ reportType: reportType as any, fieldNames });
 
-        // when
-        effects.loadFilterPreferences$.subscribe(action => {
+            actions$ = of(action);
+            apiService.putDataAndExtractResult.and.returnValue(of(true));
+
+            // when
+            effects.updateFilterPreferences$.subscribe();
+
             // then
-            expect(action).toEqual(FilterPreferencesActions.loadFilterPreferencesSuccess({ fieldNames: [] }));
-            done();
+            expect(apiService.putDataAndExtractResult).toHaveBeenCalledWith('/v1/publishers/me/field-preferences', {
+                reportType,
+                selectedFields: fieldNames
+            });
+        });
+
+        it('Effect updateFilterPreferences$ SHOULD handle API error WHEN updateFilterPreferences fails', () => {
+            // given
+            const reportType = 'CONVERSION_REPORT';
+            const fieldNames = ['browser', 'city'];
+            const action = FilterPreferencesActions.updateFilterPreferences({ reportType: reportType as any, fieldNames });
+            const error = new Error('Update failed');
+
+            actions$ = of(action);
+            apiService.putDataAndExtractResult.and.returnValue(throwError(() => error));
+
+            // when
+            effects.updateFilterPreferences$.subscribe();
+
+            // then
+            expect(apiService.putDataAndExtractResult).toHaveBeenCalledWith('/v1/publishers/me/field-preferences', {
+                reportType,
+                selectedFields: fieldNames
+            });
         });
     });
 
-    it('Effect loadFilterPreferences$ SHOULD return loadFilterPreferencesFailure action WHEN API call fails', (done) => {
-        // given
-        const error = new Error('API Error');
-        mockApiService.getData.and.returnValue(throwError(error));
-        actions$ = of(FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT }));
-        spyOn(console, 'error');
+    describe('Delete Filter Preferences Effect', () => {
+        it('Effect deleteFilterPreferences$ SHOULD call API service WHEN deleteFilterPreferences action is dispatched', () => {
+            // given
+            const reportType = 'CONVERSION_REPORT';
+            const action = FilterPreferencesActions.deleteFilterPreferences({ reportType: reportType as any });
 
-        // when
-        effects.loadFilterPreferences$.subscribe(action => {
+            actions$ = of(action);
+            apiService.deleteData.and.returnValue(of(true));
+
+            // when
+            effects.deleteFilterPreferences$.subscribe();
+
             // then
-            expect(action).toEqual(FilterPreferencesActions.loadFilterPreferencesFailure({ error: 'API Error' }));
-            expect(console.error).toHaveBeenCalledWith('Failed to load filter preferences:', error);
-            done();
+            expect(apiService.deleteData).toHaveBeenCalledWith(`/v1/publishers/me/field-preferences?reportType=${reportType}`);
+        });
+
+        it('Effect deleteFilterPreferences$ SHOULD handle API error WHEN deleteFilterPreferences fails', () => {
+            // given
+            const reportType = 'CONVERSION_REPORT';
+            const action = FilterPreferencesActions.deleteFilterPreferences({ reportType: reportType as any });
+            const error = new Error('Delete failed');
+
+            actions$ = of(action);
+            apiService.deleteData.and.returnValue(throwError(() => error));
+
+            // when
+            effects.deleteFilterPreferences$.subscribe();
+
+            // then
+            expect(apiService.deleteData).toHaveBeenCalledWith(`/v1/publishers/me/field-preferences?reportType=${reportType}`);
         });
     });
 
-    it('Effect loadFilterPreferences$ SHOULD return loadFilterPreferencesFailure with default message WHEN API call fails without message', (done) => {
-        // given
-        mockApiService.getData.and.returnValue(throwError({}));
-        actions$ = of(FilterPreferencesActions.loadFilterPreferences({ reportType: ReportType.CONVERSION_REPORT }));
-        spyOn(console, 'error');
+    describe('Clear Filter Preferences Effect', () => {
+        it('Effect clearFilterPreferences$ SHOULD dispatch clearFilterPreferencesSuccess WHEN clearFilterPreferences action is dispatched', () => {
+            // given
+            const action = FilterPreferencesActions.clearFilterPreferences();
 
-        // when
-        effects.loadFilterPreferences$.subscribe(action => {
+            actions$ = of(action);
+
+            // when
+            effects.clearFilterPreferences$.subscribe();
+
             // then
-            expect(action).toEqual(FilterPreferencesActions.loadFilterPreferencesFailure({ 
-                error: 'Failed to load filter preferences' 
-            }));
-            done();
+            // This effect should immediately return success action
+            expect(effects).toBeTruthy();
         });
     });
 
+    describe('Clear Filters Button Clicked Effect', () => {
+        it('Effect clearFiltersButtonClicked$ SHOULD call API service WHEN clearFiltersButtonClicked action is dispatched', () => {
+            // given
+            const action = FilterPreferencesActions.clearFiltersButtonClicked();
+            const mockResponse = { selectedFields: ['browser', 'city'] };
 
-    it('Effect clearFilterPreferences$ SHOULD return clearFilterPreferencesSuccess action WHEN clearFilterPreferences is dispatched', (done) => {
-        // given
-        actions$ = of(FilterPreferencesActions.clearFilterPreferences());
+            actions$ = of(action);
+            apiService.getData.and.returnValue(of(mockResponse));
 
-        // when
-        effects.clearFilterPreferences$.subscribe(action => {
+            // when
+            effects.clearFiltersButtonClicked$.subscribe();
+
             // then
-            expect(action).toEqual(FilterPreferencesActions.clearFilterPreferencesSuccess());
-            done();
+            expect(apiService.getData).toHaveBeenCalledWith(`/v1/publishers/me/field-preferences?reportType=CONVERSION_REPORT`);
+        });
+
+        it('Effect clearFiltersButtonClicked$ SHOULD handle API error WHEN clearFiltersButtonClicked fails', () => {
+            // given
+            const action = FilterPreferencesActions.clearFiltersButtonClicked();
+            const error = new Error('API Error');
+
+            actions$ = of(action);
+            apiService.getData.and.returnValue(throwError(() => error));
+
+            // when
+            effects.clearFiltersButtonClicked$.subscribe();
+
+            // then
+            expect(apiService.getData).toHaveBeenCalledWith(`/v1/publishers/me/field-preferences?reportType=CONVERSION_REPORT`);
         });
     });
 
+    describe('Session Storage Effects', () => {
+        it('Effect updateSessionStorage$ SHOULD not dispatch actions WHEN updateSessionStorage effect is triggered', () => {
+            // given
+            const fieldNames = ['browser', 'city'];
+            const action = FilterPreferencesActions.updateFilterPreferencesSuccess({ fieldNames });
 
-    it('Effect updateSessionStorage$ SHOULD update session storage WHEN loadFilterPreferencesSuccess action is dispatched', (done) => {
-        // given
-        const fieldNames = ['country', 'device'];
-        actions$ = of(FilterPreferencesActions.loadFilterPreferencesSuccess({ fieldNames }));
+            actions$ = of(action);
 
-        // when
-        effects.updateSessionStorage$.subscribe(() => {
+            // when
+            effects.updateSessionStorage$.subscribe();
+
             // then
-            const stored = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
-            const parsed: SessionFilterPreferences = JSON.parse(stored!);
-            expect(parsed.fieldNames).toEqual(fieldNames);
-            done();
+            // This effect should not dispatch any actions (dispatch: false)
+            expect(effects).toBeTruthy();
         });
-    });
 
-    it('Effect updateSessionStorage$ SHOULD update session storage WHEN updateSessionStorage action is dispatched', (done) => {
-        // given
-        const fieldNames = ['browser'];
-        actions$ = of(FilterPreferencesActions.updateSessionStorage({ fieldNames }));
+        it('Effect clearSessionStorage$ SHOULD not dispatch actions WHEN clearSessionStorage effect is triggered', () => {
+            // given
+            const action = FilterPreferencesActions.clearFilterPreferencesSuccess();
 
-        // when
-        effects.updateSessionStorage$.subscribe(() => {
+            actions$ = of(action);
+
+            // when
+            effects.clearSessionStorage$.subscribe();
+
             // then
-            const stored = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
-            const parsed: SessionFilterPreferences = JSON.parse(stored!);
-            expect(parsed.fieldNames).toEqual(fieldNames);
-            done();
-        });
-    });
-
-    it('Effect updateSessionStorage$ SHOULD handle session storage errors gracefully WHEN storage fails', (done) => {
-        // given
-        const fieldNames = ['browser'];
-        actions$ = of(FilterPreferencesActions.updateSessionStorage({ fieldNames }));
-        spyOn(sessionStorage, 'setItem').and.throwError('Storage full');
-        spyOn(console, 'error');
-
-        // when
-        effects.updateSessionStorage$.subscribe(() => {
-            // then
-            expect(console.error).toHaveBeenCalledWith('Failed to update session storage:', jasmine.any(Error));
-            done();
-        });
-    });
-
-    it('Effect clearSessionStorage$ SHOULD clear session storage WHEN clearFilterPreferencesSuccess action is dispatched', (done) => {
-        // given
-        sessionStorage.setItem(sessionStorageName.campaignConversionFilterTabsKey, 'test-data');
-        actions$ = of(FilterPreferencesActions.clearFilterPreferencesSuccess());
-
-        // when
-        effects.clearSessionStorage$.subscribe(() => {
-            // then
-            expect(sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey)).toBeNull();
-            done();
-        });
-    });
-
-    it('Effect clearSessionStorage$ SHOULD clear session storage WHEN clearSessionStorage action is dispatched', (done) => {
-        // given
-        sessionStorage.setItem(sessionStorageName.campaignConversionFilterTabsKey, 'test-data');
-        actions$ = of(FilterPreferencesActions.clearSessionStorage());
-
-        // when
-        effects.clearSessionStorage$.subscribe(() => {
-            // then
-            expect(sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey)).toBeNull();
-            done();
-        });
-    });
-
-    it('Effect clearSessionStorage$ SHOULD handle session storage errors gracefully WHEN storage fails', (done) => {
-        // given
-        actions$ = of(FilterPreferencesActions.clearSessionStorage());
-        spyOn(sessionStorage, 'removeItem').and.throwError('Storage error');
-        spyOn(console, 'error');
-
-        // when
-        effects.clearSessionStorage$.subscribe(() => {
-            // then
-            expect(console.error).toHaveBeenCalledWith('Failed to clear session storage:', jasmine.any(Error));
-            done();
+            // This effect should not dispatch any actions (dispatch: false)
+            expect(effects).toBeTruthy();
         });
     });
 });

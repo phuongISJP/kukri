@@ -1,3 +1,8 @@
+/**
+ * Filter Preferences Selectors Tests
+ * Tests for all filter preferences selectors
+ */
+
 import { FilterPreferencesState } from '../../../app/store/states/filter-preferences.state';
 import * as FilterPreferencesSelectors from '../../../app/store/selectors/filter-preferences.selectors';
 
@@ -9,7 +14,8 @@ describe('FilterPreferences Selectors Test', () => {
         isDeleting: false,
         isClearing: false,
         error: null,
-        lastUpdated: null
+        lastUpdated: null,
+        shouldShowSaveFilter: false
     };
 
     const mockState = {
@@ -20,7 +26,8 @@ describe('FilterPreferences Selectors Test', () => {
             isDeleting: false,
             isClearing: true,
             error: 'Test error',
-            lastUpdated: '2023-12-01T10:00:00.000Z'
+            lastUpdated: '2023-12-01T10:00:00.000Z',
+            shouldShowSaveFilter: true
         }
     };
 
@@ -157,6 +164,60 @@ describe('FilterPreferences Selectors Test', () => {
     it('Selector selectIsAnyOperationInProgress SHOULD return false WHEN no operations in progress', () => {
         // when
         const result = FilterPreferencesSelectors.selectIsAnyOperationInProgress.projector(initialState);
+
+        // then
+        expect(result).toBe(false);
+    });
+
+    it('Selector selectIsUpdating SHOULD return isUpdating from state WHEN state has isUpdating true', () => {
+        // given
+        const updatingState = { ...initialState, isUpdating: true };
+
+        // when
+        const result = FilterPreferencesSelectors.selectIsUpdating.projector(updatingState);
+
+        // then
+        expect(result).toBe(true);
+    });
+
+    it('Selector selectIsUpdating SHOULD return false WHEN not updating', () => {
+        // when
+        const result = FilterPreferencesSelectors.selectIsUpdating.projector(initialState);
+
+        // then
+        expect(result).toBe(false);
+    });
+
+    it('Selector selectIsDeleting SHOULD return isDeleting from state WHEN state has isDeleting true', () => {
+        // given
+        const deletingState = { ...initialState, isDeleting: true };
+
+        // when
+        const result = FilterPreferencesSelectors.selectIsDeleting.projector(deletingState);
+
+        // then
+        expect(result).toBe(true);
+    });
+
+    it('Selector selectIsDeleting SHOULD return false WHEN not deleting', () => {
+        // when
+        const result = FilterPreferencesSelectors.selectIsDeleting.projector(initialState);
+
+        // then
+        expect(result).toBe(false);
+    });
+
+    it('Selector selectShouldShowSaveFilter SHOULD return shouldShowSaveFilter from state WHEN state has shouldShowSaveFilter true', () => {
+        // when
+        const result = FilterPreferencesSelectors.selectShouldShowSaveFilter.projector(mockState.filterPreferences);
+
+        // then
+        expect(result).toBe(true);
+    });
+
+    it('Selector selectShouldShowSaveFilter SHOULD return false WHEN shouldShowSaveFilter is false', () => {
+        // when
+        const result = FilterPreferencesSelectors.selectShouldShowSaveFilter.projector(initialState);
 
         // then
         expect(result).toBe(false);

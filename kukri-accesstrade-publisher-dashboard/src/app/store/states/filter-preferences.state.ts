@@ -8,6 +8,7 @@ export interface FilterPreferencesState {
   isClearing: boolean;
   error: string | null;
   lastUpdated: string | null;
+  shouldShowSaveFilter: boolean;
 }
 
 export const initialState: FilterPreferencesState = {
@@ -18,4 +19,5 @@ export const initialState: FilterPreferencesState = {
   isClearing: false,
   error: null,
   lastUpdated: null,
+  shouldShowSaveFilter: false,
 };

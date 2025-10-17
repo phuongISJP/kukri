@@ -31,7 +31,7 @@
               <span *ngIf="isClearingFilters" class="spinner-border spinner-border-sm me-2" role="status"></span>
               {{"Clear" | translate}}
             </button>
-            <button class="filter-btn save-btn" *ngIf="hasUnsavedChanges" (click)="onSaveFilters([])"
+            <button class="filter-btn save-btn" *ngIf="hasUnsavedChanges || (shouldShowSaveFilter$ | async)" (click)="onSaveFilters([])"
               [disabled]="isSavingFilters">
               <span *ngIf="isSavingFilters" class="spinner-border spinner-border-sm me-2" role="status"></span>
               {{"Save Filters" | translate}}

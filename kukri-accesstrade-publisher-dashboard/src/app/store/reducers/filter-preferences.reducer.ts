@@ -4,13 +4,13 @@ import { FilterPreferencesState, initialState } from '../states/filter-preferenc
 
 const _filterPreferencesReducer = createReducer(
   initialState,
-  
+
   on(FilterPreferencesActions.loadFilterPreferences, (state) => ({
     ...state,
     isLoading: true,
     error: null,
   })),
-  
+
   on(FilterPreferencesActions.loadFilterPreferencesSuccess, (state, { fieldNames }) => ({
     ...state,
     fieldNames,
@@ -18,7 +18,7 @@ const _filterPreferencesReducer = createReducer(
     error: null,
     lastUpdated: new Date().toISOString(),
   })),
-  
+
   on(FilterPreferencesActions.loadFilterPreferencesFailure, (state, { error }) => ({
     ...state,
     isLoading: false,
@@ -64,13 +64,13 @@ const _filterPreferencesReducer = createReducer(
     isDeleting: false,
     error,
   })),
-  
+
   on(FilterPreferencesActions.clearFilterPreferences, (state) => ({
     ...state,
     isClearing: true,
     error: null,
   })),
-  
+
   on(FilterPreferencesActions.clearFilterPreferencesSuccess, (state) => ({
     ...state,
     fieldNames: [],
@@ -78,21 +78,21 @@ const _filterPreferencesReducer = createReducer(
     error: null,
     lastUpdated: new Date().toISOString(),
   })),
-  
+
   on(FilterPreferencesActions.clearFilterPreferencesFailure, (state, { error }) => ({
     ...state,
     isClearing: false,
     error,
   })),
-  
+
   on(FilterPreferencesActions.initializeFromSessionStorage, (state, { fieldNames }) => ({
     ...state,
     fieldNames,
     lastUpdated: new Date().toISOString(),
   })),
-  
+
   on(FilterPreferencesActions.updateSessionStorage, (state) => state),
-  
+
   on(FilterPreferencesActions.clearSessionStorage, (state) => ({
     ...initialState,
   })),
@@ -115,6 +115,11 @@ const _filterPreferencesReducer = createReducer(
     ...state,
     isUpdating: false,
     error,
+  })),
+
+  on(FilterPreferencesActions.setShouldShowSaveFilter, (state, { shouldShow }) => ({
+    ...state,
+    shouldShowSaveFilter: shouldShow,
   })),
 );
 

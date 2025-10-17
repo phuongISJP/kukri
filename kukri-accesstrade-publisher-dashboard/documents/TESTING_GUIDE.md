@@ -228,9 +228,9 @@ describe('AuthService', () => {
 
 ## Testing Angular Components
 
-### Basic Component Rendering
+### Basic Component Setup with inject() Pattern
 ```typescript
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
@@ -246,50 +246,107 @@ import { Observable, of } from 'rxjs';
   `
 })
 export class SignInComponent {
-  constructor(private authService: AuthService, private router: Router) {}
+  account = { name: '', password: '' };
+  isLoading = false;
+  isAccountAuthFailed = false;
+
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private jwtService: JwtService
+  ) {}
 
   signIn(): void {
-    // Component logic here
+    this.isLoading = true;
+    this.authService.signIn(this.account.name, this.account.password).subscribe({
+      next: () => {
+        this.jwtService.loadAuthInfo();
+        this.router.navigate(['/dashboard']);
+        this.isLoading = false;
+      },
+      error: (err) => {
+        this.isAccountAuthFailed = true;
+        this.isLoading = false;
+      }
+    });
   }
 }
 
-// Complete mock classes for actionable example
+// Complete mock classes - exported for reusability
 export class MockAuthService {
   signIn(username: string, password: string): Observable<any> {
-    return of({ token: 'mock-token' });
+    return null; // Will be mocked with spy in tests
   }
+
+  signOut(): void {}
+
   get isAuthenticated(): boolean { return true; }
 }
 
 export class MockRouter {
-  navigate(commands: any[]): Promise<boolean> {
-    return Promise.resolve(true);
-  }
+  navigate(): void {}
 }
 
-describe('SignInComponent', () => {
-  let component: SignInComponent;
-  let fixture: ComponentFixture<SignInComponent>;
+export class MockJwtService {
+  loadAuthInfo(): void {}
+}
+
+describe('SignInComponent Test', () => {
+  let underTest: SignInComponent;
+  let mockRouter = new MockRouter();
+  const mockAuthService = new MockAuthService();
+  const mockJwtService = new MockJwtService();
 
   beforeEach(() => {
+    // Setup spy objects for mockRouter
+    mockRouter = {
+      navigate: jasmine.createSpy('navigate'),
+    };
+
     TestBed.configureTestingModule({
-      declarations: [SignInComponent],
       providers: [
-        { provide: AuthService, useClass: MockAuthService },
-        { provide: Router, useClass: MockRouter }
+        { provide: Router, useValue: mockRouter },
+        { provide: AuthService, useValue: mockAuthService },
+        { provide: JwtService, useValue: mockJwtService }
       ]
     });
-    fixture = TestBed.createComponent(SignInComponent);
-    component = fixture.componentInstance;
   });
 
-  it('SHOULD render component WHEN mounted', () => {
+  beforeEach(inject([AuthService, JwtService, Router],
+    (authService: AuthService, jwtService: JwtService, router: Router) => {
+      underTest = new SignInComponent(authService, jwtService, router);
+    }));
+
+  it('Method ngOnInit SHOULD initialize component state WHEN called', () => {
+    // given
+    spyOn(mockAuthService, 'signOut').and.stub();
+
     // when
-    fixture.detectChanges();
+    underTest.ngOnInit();
 
     // then
-    expect(component).toBeTruthy();
-    expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Sign In');
+    expect(mockAuthService.signOut).toHaveBeenCalled();
+  });
+
+  it('Method signIn SHOULD forward correct URL WHEN authentication succeeds', () => {
+    // given
+    underTest.account.name = 'Publisher1';
+    underTest.account.password = '1234';
+    spyOn(mockAuthService, 'signIn').and.returnValue(of(''));
+    spyOn(mockJwtService, 'loadAuthInfo').and.stub();
+
+    // when
+    underTest.signIn();
+
+    // then
+    expect(mockAuthService.signIn).toHaveBeenCalledWith(
+      underTest.account.name,
+      underTest.account.password
+    );
+    expect(mockJwtService.loadAuthInfo).toHaveBeenCalled();
+    expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard']);
+    expect(underTest.isAccountAuthFailed).toBeFalsy();
+    expect(underTest.isLoading).toBeFalsy();
   });
 });
 ```
@@ -508,49 +565,116 @@ describe('AuthReducer', () => {
 
 ## Mocking Strategies
 
-### Mocking Services
+### Mocking Services (Best Practice Pattern)
 ```typescript
+// Export mock class for reusability across test files
 export class MockAuthService {
-  signIn(username: string, password: string): Observable<any> {
-    return of({ token: 'mock-token' });
-  }
+  initialUrl = '';
 
   signOut(): void {}
 
-  get isAuthenticated(): boolean {
-    return true;
+  signIn(id: string, password: string): Observable<any> {
+    return null; // Will be stubbed with spyOn in tests
+  }
+
+  get getInitialUrl(): string {
+    return this.initialUrl;
+  }
+
+  set setInitialUrl(value: string) {
+    this.initialUrl = value;
   }
 }
 
-// Usage in test
-beforeEach(() => {
-  TestBed.configureTestingModule({
-    providers: [
-      { provide: AuthService, useClass: MockAuthService }
-    ]
+// Usage in test with proper spy setup
+describe('ComponentTest', () => {
+  const mockAuthService = new MockAuthService();
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: AuthService, useValue: mockAuthService }
+      ]
+    });
+  });
+
+  it('Method signIn SHOULD call service WHEN credentials are valid', () => {
+    // given
+    const username = 'test@example.com';
+    const password = 'password123';
+    spyOn(mockAuthService, 'signIn').and.returnValue(of({ token: 'abc' }));
+
+    // when
+    component.signIn(username, password);
+
+    // then
+    expect(mockAuthService.signIn).toHaveBeenCalledWith(username, password);
   });
 });
 ```
 
-### Mocking Angular Router
+### Mocking Angular Router (Best Practice Pattern)
 ```typescript
+// Export mock class
 export class MockRouter {
-  navigate(commands: any[]): Promise<boolean> {
-    return Promise.resolve(true);
-  }
+  navigate(): void {}
 }
 
-// Usage with spies
-beforeEach(() => {
-  const mockRouter = {
-    navigate: jasmine.createSpy('navigate')
-  };
+// Usage with jasmine.createSpy() - recommended pattern
+describe('ComponentTest', () => {
+  let mockRouter = new MockRouter();
 
-  TestBed.configureTestingModule({
-    providers: [
-      { provide: Router, useValue: mockRouter }
-    ]
+  beforeEach(() => {
+    mockRouter = {
+      navigate: jasmine.createSpy('navigate'),
+    };
+
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: Router, useValue: mockRouter }
+      ]
+    });
   });
+
+  it('Method redirect SHOULD navigate to dashboard WHEN called', () => {
+    // given
+    const expectedUrl = '/dashboard';
+
+    // when
+    component.redirect();
+
+    // then
+    expect(mockRouter.navigate).toHaveBeenCalledWith([expectedUrl]);
+  });
+});
+```
+
+### Mocking Services with Multiple Methods
+```typescript
+export class MockSiteService {
+  listSites(): Observable<Site[]> {
+    return null; // Will be stubbed in tests
+  }
+
+  setCurrentSiteId(id: number): void {}
+}
+
+// Usage in test
+it('Method setCurrentSite SHOULD call setCurrentSiteId WHEN sites are available', () => {
+  // given
+  const site1: Site = new Site();
+  site1.id = 1;
+  site1.status = siteStatus.approved;
+
+  const sites: Site[] = [site1];
+  spyOn(mockSiteService, 'listSites').and.returnValue(of(sites));
+  spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
+
+  // when
+  underTest.setCurrentSite();
+
+  // then
+  expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledWith(site1.id);
 });
 ```
 
@@ -628,19 +752,44 @@ it('SHOULD set loading to true WHEN request is in progress', () => {
 });
 ```
 
-### Testing Error Handling
+### Testing Error Handling with HTTP Status Codes
 ```typescript
-it('SHOULD handle errors WHEN API call fails', () => {
+it('Method signIn SHOULD set auth failed flag WHEN authorization fails with 401', () => {
   // given
-  const errorMessage = 'API failed';
-  spyOn(service, 'fetchData').and.returnValue(throwError(() => new Error(errorMessage)));
+  underTest.account.name = 'Publisher1';
+  underTest.account.password = '1234';
+  const responseMock = { status: 401 };
+  spyOn(mockAuthService, 'signIn').and.returnValue(throwError(() => responseMock));
+  spyOn(mockJwtService, 'loadAuthInfo').and.stub();
 
   // when
-  component.loadData();
+  underTest.signIn();
 
   // then
-  expect(component.errorMessage).toBe(errorMessage);
-  expect(component.isLoading).toBe(false);
+  expect(mockAuthService.signIn).toHaveBeenCalled();
+  expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
+  expect(underTest.isAccountAuthFailed).toBeTruthy();
+  expect(underTest.isSystemError).toBeFalsy();
+  expect(underTest.isLoading).toBeFalsy();
+});
+
+it('Method signIn SHOULD set system error flag WHEN server error occurs', () => {
+  // given
+  underTest.account.name = 'Publisher1';
+  underTest.account.password = '1234';
+  const responseMock = { status: 500 };
+  spyOn(mockAuthService, 'signIn').and.returnValue(throwError(() => responseMock));
+  spyOn(mockJwtService, 'loadAuthInfo').and.stub();
+
+  // when
+  underTest.signIn();
+
+  // then
+  expect(mockAuthService.signIn).toHaveBeenCalled();
+  expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
+  expect(underTest.isAccountAuthFailed).toBeFalsy();
+  expect(underTest.isSystemError).toBeTruthy();
+  expect(underTest.isLoading).toBeFalsy();
 });
 ```
 
@@ -663,15 +812,236 @@ it('SHOULD call callback WHEN action succeeds', () => {
 
 ### Testing Component State Updates
 ```typescript
-it('SHOULD update component property WHEN method is called', () => {
+it('Method onCountryChanged SHOULD set selected country WHEN called', () => {
   // given
-  component.counter = 0;
+  const selectedCountry = new ItemGroup('Malaysia', 'MY');
+  spyOn(underTest, 'setCurrentCountry').and.stub();
 
   // when
-  component.increment();
+  underTest.onCountryChanged(selectedCountry);
 
   // then
-  expect(component.counter).toBe(1);
+  expect(underTest.setCurrentCountry).toHaveBeenCalledWith('Malaysia');
+  expect(underTest.selectedCountry).toEqual(selectedCountry);
+});
+
+it('Method setCurrentCountry SHOULD set country in localStorage WHEN countryName is provided', () => {
+  // given
+  const countryName = 'Malaysia';
+  spyOn(mockLocalStorageService, 'setItem').and.stub();
+
+  // when
+  underTest.setCurrentCountry(countryName);
+
+  // then
+  expect(mockLocalStorageService.setItem).toHaveBeenCalledWith('selectedCountry', countryName);
+});
+```
+
+## Real-World Testing Patterns (Based on Project Standards)
+
+### Testing localStorage Integration
+```typescript
+export class MockLocalStorageService {
+  getStringItem(key: string): string | null {
+    return null;
+  }
+
+  setItem(key: string, value: string): void {}
+
+  setBooleanItem(key: string, value: boolean): void {}
+}
+
+it('Method ngOnInit SHOULD load saved account name WHEN remembered', () => {
+  // given
+  spyOn(mockAuthService, 'signOut').and.stub();
+  localStorage.setItem(localStorageName.accountName, 'Publisher1');
+
+  // when
+  underTest.ngOnInit();
+
+  // then
+  expect(underTest.account.name).toBe(localStorage.getItem(localStorageName.accountName));
+  expect(underTest.isRemembered).toBeTruthy();
+});
+```
+
+### Testing Navigation with Router
+```typescript
+it('Method redirect SHOULD navigate to target URL WHEN targetUrl is valid', () => {
+  // given
+  const expectedTargetUrl: string = 'google.com';
+  mockAuthService.setInitialUrl = expectedTargetUrl;
+
+  // when
+  underTest.redirect();
+
+  // then
+  expect(mockRouter.navigate).toHaveBeenCalledWith([expectedTargetUrl]);
+  expect(mockAuthService.getInitialUrl).toEqual(EMPTY);
+});
+
+it('Method redirect SHOULD navigate to dashboard WHEN targetUrl is empty', () => {
+  // given
+  mockAuthService.setInitialUrl = '';
+
+  // when
+  underTest.redirect();
+
+  // then
+  expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard']);
+  expect(mockAuthService.getInitialUrl).toEqual(EMPTY);
+});
+```
+
+### Testing Environment Variables
+```typescript
+it('Method showSignUpPopup SHOULD set popup visibility WHEN country code is ID', () => {
+  // given
+  underTest.isSignUpPopupVisible = false;
+  const originalCountryCode = env.countryCode;
+  (env as any).countryCode = 'ID';
+
+  // when
+  underTest.showSignUpPopup();
+
+  // then
+  expect(underTest.isSignUpPopupVisible).toBeTruthy();
+  expect(mockRouter.navigate).not.toHaveBeenCalled();
+
+  // cleanup - restore original value
+  (env as any).countryCode = originalCountryCode;
+});
+
+it('Method showSignUpPopup SHOULD navigate to sign-up WHEN country code is VN', () => {
+  // given
+  underTest.isSignUpPopupVisible = false;
+  const originalCountryCode = env.countryCode;
+  (env as any).countryCode = 'VN';
+
+  // when
+  underTest.showSignUpPopup();
+
+  // then
+  expect(underTest.isSignUpPopupVisible).toBeFalsy();
+  expect(mockRouter.navigate).toHaveBeenCalledWith(['/sign-up']);
+
+  // cleanup
+  (env as any).countryCode = originalCountryCode;
+});
+```
+
+### Testing Window Object Methods
+```typescript
+it('Method onSignUpPopupConfirmed SHOULD open external URL WHEN confirmed', () => {
+  // given
+  const expectedUrl = 'https://accesstrade.co.id/publisher/register';
+  underTest.isSignUpPopupVisible = true;
+  spyOn(window, 'open').and.stub();
+
+  // when
+  underTest.onSignUpPopupConfirmed(true);
+
+  // then
+  expect(underTest.isSignUpPopupVisible).toBeFalsy();
+  expect(window.open).toHaveBeenCalledWith(expectedUrl, '_blank');
+});
+
+it('Method onSignUpPopupConfirmed SHOULD not open URL WHEN cancelled', () => {
+  // given
+  underTest.isSignUpPopupVisible = true;
+  spyOn(window, 'open').and.stub();
+
+  // when
+  underTest.onSignUpPopupConfirmed(false);
+
+  // then
+  expect(underTest.isSignUpPopupVisible).toBeFalsy();
+  expect(window.open).not.toHaveBeenCalled();
+});
+```
+
+### Testing Complex Observable Chains
+```typescript
+it('Method signIn SHOULD execute all steps WHEN authentication succeeds', () => {
+  // given
+  underTest.account.name = 'Publisher1';
+  underTest.account.password = '1134';
+  underTest.isRemembered = true;
+  const correlationId = 'correlationId';
+  const countryCode = null;
+  const isGlobal = false;
+  spyOn(mockAuthService, 'signIn').and.returnValue(of(''));
+  spyOn(mockJwtService, 'loadAuthInfo').and.stub();
+  spyOn(underTest, 'setCurrentSite').and.stub();
+  spyOn(underTest, 'saveSingleSignOn').and.stub();
+  spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
+
+  // when
+  underTest.signIn();
+
+  // then
+  expect(mockAuthService.signIn).toHaveBeenCalledWith(
+    underTest.account.name,
+    underTest.account.password,
+    correlationId,
+    countryCode,
+    isGlobal
+  );
+  expect(mockJwtService.loadAuthInfo).toHaveBeenCalled();
+  expect(underTest.setCurrentSite).toHaveBeenCalled();
+  expect(underTest.saveSingleSignOn).toHaveBeenCalled();
+  expect(underTest.isAccountAuthFailed).toBeFalsy();
+  expect(underTest.isSystemError).toBeFalsy();
+  expect(underTest.isLoading).toBeFalsy();
+});
+```
+
+### Testing Conditional Logic with Data
+```typescript
+it('Method setCurrentSite SHOULD call setCurrentSiteId WHEN active site exists', () => {
+  // given
+  let site1: Site = new Site();
+  site1.id = 1;
+  site1.status = siteStatus.reviewing;
+  let site2: Site = new Site();
+  site2.id = 2;
+  site2.status = siteStatus.approved;
+
+  const sites: Site[] = [site1, site2];
+  spyOn(mockSiteService, 'listSites').and.returnValue(of(sites));
+  spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
+  spyOn(underTest, 'redirect').and.stub();
+
+  // when
+  underTest.setCurrentSite();
+
+  // then
+  expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledWith(site2.id);
+  expect(underTest.redirect).toHaveBeenCalled();
+});
+
+it('Method setCurrentSite SHOULD redirect to dashboard WHEN no active site exists', () => {
+  // given
+  let site1: Site = new Site();
+  site1.id = 1;
+  site1.status = siteStatus.reviewing;
+  let site2: Site = new Site();
+  site2.id = 2;
+  site2.status = siteStatus.reviewing;
+
+  const sites: Site[] = [site1, site2];
+  spyOn(mockSiteService, 'listSites').and.returnValue(of(sites));
+  spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
+  spyOn(underTest, 'redirect').and.stub();
+
+  // when
+  underTest.setCurrentSite();
+
+  // then
+  expect(mockSiteService.setCurrentSiteId).not.toHaveBeenCalled();
+  expect(underTest.redirect).not.toHaveBeenCalled();
+  expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard']);
 });
 ```
 
@@ -855,7 +1225,144 @@ thresholds: {
 }
 ```
 
+## Unit Testing Best Practices (Project Standards)
+
+### 1. Naming Variables in Tests
+- Use `underTest` for the component/service being tested (instead of `component` or `service`)
+- Use descriptive mock variable names: `mockAuthService`, `mockRouter`, etc.
+- Prefix test data with clear descriptions: `expectedUrl`, `responseMock`, `mockData`
+
+### 2. Setting Up Spies
+- Use `jasmine.createSpy('methodName')` for Router and similar services
+- Use `spyOn(service, 'method').and.returnValue()` for Observable returns
+- Use `.and.stub()` when you don't need a return value
+- Always verify spy calls with `.toHaveBeenCalled()` or `.toHaveBeenCalledWith()`
+
+### 3. Testing Observable Chains
+- Use `of()` for successful responses
+- Use `throwError(() => errorObject)` for error responses
+- Test both success and error paths in separate tests
+- Verify all side effects (loading states, flags, etc.)
+
+### 4. Environment Variable Testing
+- Save original value before changing: `const originalValue = env.property;`
+- Cast to `any` to modify: `(env as any).property = newValue;`
+- Always restore in cleanup: `(env as any).property = originalValue;`
+- Place cleanup at the end of the test
+
+### 5. Testing Navigation
+- Mock Router with `jasmine.createSpy('navigate')`
+- Verify navigation calls with exact arguments: `.toHaveBeenCalledWith(['/path'])`
+- Test both conditional navigation paths (success vs. failure)
+
+### 6. localStorage Testing
+- Create a dedicated MockLocalStorageService
+- Test both setting and getting values
+- Use real localStorage in tests when needed (as shown in sign-in example)
+- Clean up localStorage after tests if needed
+
+### 7. Component Instance Creation
+- Prefer `inject()` pattern over `TestBed.createComponent()` for direct instantiation
+- Inject dependencies in `beforeEach(inject([...], (...) => {...}))`
+- This gives more control and matches project patterns
+
+### 8. Test Method Naming Convention
+**MANDATORY**: Follow this exact pattern:
+```typescript
+it('Method [methodName] SHOULD [expected behavior] WHEN [condition]', () => {
+  // test implementation
+});
+```
+
+Examples from the standard file:
+- ✅ `Method ngOnInit SHOULD call correct method WHEN called`
+- ✅ `Method signIn SHOULD forward correct URL WHEN called`
+- ✅ `Method setCurrentSite SHOULD call setCurrentSiteId and redirect WHEN can get the listSites`
+
+### 9. Test Structure (Given-When-Then)
+Always use these three comment blocks:
+```typescript
+it('Method example SHOULD do something WHEN condition', () => {
+  // given - setup test data and spies
+  const mockData = { ... };
+  spyOn(service, 'method').and.returnValue(of(mockData));
+
+  // when - execute the method being tested
+  underTest.methodUnderTest();
+
+  // then - verify expectations
+  expect(service.method).toHaveBeenCalled();
+  expect(underTest.result).toEqual(expected);
+});
+```
+
+### 10. Verifying Method Calls
+- Verify method was called: `expect(service.method).toHaveBeenCalled()`
+- Verify with specific arguments: `expect(service.method).toHaveBeenCalledWith(arg1, arg2)`
+- Verify method was NOT called: `expect(service.method).not.toHaveBeenCalled()`
+- Verify call count: `expect(service.method).toHaveBeenCalledTimes(1)`
+
+### 11. Testing Multiple Scenarios
+Create separate tests for each scenario:
+- Success case
+- Error cases (by error type/status code)
+- Edge cases (empty data, null values)
+- Different conditional paths
+
+Example from sign-in:
+- Authentication success → verify all success steps
+- 401 error → verify auth failed flag
+- 500 error → verify system error flag
+
+### 12. When to Use fixture.detectChanges()
+- NOT needed when using `inject()` pattern and direct instantiation
+- Only use when testing DOM interactions or template bindings
+- Most component logic tests don't need it
+
 ## Unit Testing Quick Reference Templates
+
+### Component Testing Template (Project Standard)
+```typescript
+import { inject, TestBed } from '@angular/core/testing';
+
+export class MockServiceName {
+  methodName(): any {
+    return null; // Will be stubbed with spyOn
+  }
+}
+
+describe('ComponentName Test', () => {
+  let underTest: ComponentName;
+  let mockService = new MockServiceName();
+
+  beforeEach(() => {
+    mockService = {
+      methodName: jasmine.createSpy('methodName'),
+    };
+
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: ServiceName, useValue: mockService }
+      ]
+    });
+  });
+
+  beforeEach(inject([ServiceName], (service: ServiceName) => {
+    underTest = new ComponentName(service);
+  }));
+
+  it('Method exampleMethod SHOULD do something WHEN condition', () => {
+    // given
+    spyOn(mockService, 'method').and.returnValue(of(mockData));
+
+    // when
+    underTest.exampleMethod();
+
+    // then
+    expect(mockService.method).toHaveBeenCalled();
+  });
+});
+```
 
 ### Service Testing Template
 ```typescript
@@ -891,8 +1398,10 @@ describe('AuthService', () => {
 });
 ```
 
-### Component Testing Template
+### Alternative: DOM Testing Template (when fixture is needed)
 ```typescript
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
 describe('SignInComponent', () => {
   let component: SignInComponent;
   let fixture: ComponentFixture<SignInComponent>;
@@ -909,17 +1418,26 @@ describe('SignInComponent', () => {
   });
 
   it('SHOULD render WHEN mounted', () => {
+    // given
+    // (setup if needed)
+
+    // when
     fixture.detectChanges();
+
+    // then
     expect(component).toBeTruthy();
   });
 
   it('SHOULD handle interaction WHEN user acts', () => {
+    // given
     spyOn(component, 'signIn').and.stub();
     fixture.detectChanges();
-
     const button = fixture.nativeElement.querySelector('button');
+
+    // when
     button.click();
 
+    // then
     expect(component.signIn).toHaveBeenCalled();
   });
 });

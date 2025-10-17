@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DropdownPosition } from '@ng-select/ng-select';
 import { first } from 'rxjs';
@@ -13,7 +13,7 @@ import { ConversionDetailsComponent } from '../conversion-details/conversion-det
   templateUrl: './campaign-conversion.component.html',
   styleUrls: ['./campaign-conversion.component.scss']
 })
-export class CampaignConversionComponent extends BasePaginationComponent<ConversionReportDetail> implements OnInit, AfterViewInit {
+export class CampaignConversionComponent extends BasePaginationComponent<ConversionReportDetail> implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('tableReport') tableReport: ElementRef
   @ViewChild('filterTabsComponent') filterTabsComponent: FilterTabsComponent
   @Input() conditions: ConversionReportConditions = {
@@ -40,7 +40,10 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   isClearingFilters = false;
   private savedFieldNames: string[] = [];
 
+
+
   dynamicColumns: { name: string; key: string; sourceField: string }[] = [];
+  shouldShowSaveFilter$ = this.filterPreferencesService.shouldShowSaveFilter$;
 
   get hasUnsavedChanges(): boolean {
     const currentFieldNames = this.filterTabs
@@ -130,7 +133,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
           this.dialog.open(ConversionDetailsComponent, accessibleConfig);
           this.isLoadingPopup = false;
         },
-        error: (error) => {
+        error: () => {
           this.isLoadingPopup = false;
         }
       });
@@ -182,9 +185,6 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   }
 
   onClearFilters(): void {
-    this.filterPreferencesService.clearFilterPreferences();
-    this.saveFieldNamesToSessionStorage([]);
-
     this.filterTabs.forEach(tab => {
       tab.selected = false;
     });
@@ -193,9 +193,9 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
       this.filterTabsComponent.restoreSelectionFromFieldNames([]);
     }
 
-    this.savedFieldNames = [];
-
     this.dynamicColumns = [];
+
+    this.filterPreferencesService.clearFiltersButtonClicked();
   }
 
   onSaveFilters(_selectedFilters: FilterTab[]): void {
@@ -207,15 +207,18 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
         const fieldNames = selectedFilterTabs.map(tab => tab.key);
 
         this.filterPreferencesService.saveCampaignConversionFilters(fieldNames);
-        this.saveFieldNamesToSessionStorage(fieldNames);
+        this.filterPreferencesService.setShouldShowSaveFilter(false);
 
         if (fieldNames.length === 0) {
-          this.filterPreferencesService.deleteFilterPreferences();
+          this.filterPreferencesService.deleteFilterPreferences(ReportType.CONVERSION_REPORT);
+          this.isSavingFilters = false
+
         } else {
           this.filterPreferencesService.updateFilterPreferences(ReportType.CONVERSION_REPORT, fieldNames);
         }
 
         this.savedFieldNames = [...fieldNames];
+        
       }
     };
 
@@ -306,60 +309,13 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   }
 
   /**
-   * Save field names to sessionStorage
-   */
-  private saveFieldNamesToSessionStorage(fieldNames: string[]): void {
-    try {
-      sessionStorage.setItem(this.sessionStorageName.campaignConversionFilterTabsKey, JSON.stringify(fieldNames));
-    } catch (error) {
-      console.warn('Failed to save field names to sessionStorage:', error);
-    }
-  }
-
-  /**
-   * Load field names from sessionStorage
-   */
-  private loadFieldNamesFromSessionStorage(): string[] {
-    try {
-      const data = sessionStorage.getItem(this.sessionStorageName.campaignConversionFilterTabsKey);
-      if (data) {
-        const parsed = JSON.parse(data);
-        if (Array.isArray(parsed) && parsed.every(item => typeof item === 'string')) {
-          return parsed;
-        }
-      }
-      return [];
-    } catch (error) {
-      console.warn('Failed to load field names from sessionStorage:', error);
-      sessionStorage.removeItem(this.sessionStorageName.campaignConversionFilterTabsKey);
-      return [];
-    }
-  }
-
-  /**
-   * Check if sessionStorage has data
-   */
-  private hasSessionStorageData(): boolean {
-    try {
-      const data = sessionStorage.getItem(this.sessionStorageName.campaignConversionFilterTabsKey);
-      if (!data || !data.trim()) {
-        return false;
-      }
-      const parsed = JSON.parse(data);
-      return Array.isArray(parsed) && parsed.length > 0;
-    } catch (error) {
-      return false;
-    }
-  }
-
-  /**
    * Load filter preferences from sessionStorage first, then API
    */
   private loadFilterPreferences(): void {
-    const sessionFieldNames = this.loadFieldNamesFromSessionStorage();
+    const sessionFieldNames = this.filterPreferencesService.loadCampaignConversionFilters();
     this.restoreSelectionFromFieldNames(sessionFieldNames);
 
-    const hasSessionData = this.hasSessionStorageData();
+    const hasSessionData = this.filterPreferencesService.hasCampaignConversionData();
 
     if (hasSessionData) {
       this.savedFieldNames = [...sessionFieldNames];
@@ -368,11 +324,11 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     }
 
     this.filterPreferencesService.filterPreferences$.subscribe(fieldNames => {
+      const validFieldNames = Array.isArray(fieldNames) ? fieldNames : [];
       if (!hasSessionData) {
-        const validFieldNames = Array.isArray(fieldNames) ? fieldNames : [];
         this.restoreSelectionFromFieldNames(validFieldNames);
-        this.savedFieldNames = [...validFieldNames];
       }
+      this.savedFieldNames = [...validFieldNames];
     });
 
     this.filterPreferencesService.isUpdating$.subscribe(isUpdating => {
@@ -414,4 +370,6 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   isArrayField(key: string): boolean {
     return this.filterPreferencesService.isArrayField(key);
   }
+
+  ngOnDestroy(): void {}
 }

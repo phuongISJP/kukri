@@ -26,6 +26,7 @@ export class FilterPreferencesService {
     public lastUpdated$ = this.store.select(FilterPreferencesSelectors.selectLastUpdated);
     public isAnyOperationInProgress$ = this.store.select(FilterPreferencesSelectors.selectIsAnyOperationInProgress);
 
+    public shouldShowSaveFilter$ = this.store.select(FilterPreferencesSelectors.selectShouldShowSaveFilter);
     constructor(private store: Store<AppState>) { }
 
 
@@ -41,9 +42,17 @@ export class FilterPreferencesService {
 
     /**
      * Delete filter preferences from the backend (DELETE)
+     * @param reportType The report type (e.g., CONVERSION_REPORT)
      */
-    deleteFilterPreferences(): void {
-        this.store.dispatch(FilterPreferencesActions.deleteFilterPreferences());
+    deleteFilterPreferences(reportType: ReportType): void {
+        this.store.dispatch(FilterPreferencesActions.deleteFilterPreferences({ reportType }));
+    }
+
+    /**     * Set whether to show the "Save Filter" option
+         * @param status boolean indicating whether to show or hide
+         */
+    setShouldShowSaveFilter(status: boolean): void {
+        this.store.dispatch(FilterPreferencesActions.setShouldShowSaveFilter({ shouldShow: status }))
     }
 
     /**
@@ -59,6 +68,14 @@ export class FilterPreferencesService {
     loadFilterPreferences(reportType: ReportType): void {
         this.store.dispatch(FilterPreferencesActions.loadFilterPreferences({ reportType }));
     }
+
+    /**
+     * Dispatch clear filters button clicked action
+     */
+    clearFiltersButtonClicked(): void {
+        this.store.dispatch(FilterPreferencesActions.clearFiltersButtonClicked());
+    }
+
 
     /**
      * Get current filter preferences from session storage
