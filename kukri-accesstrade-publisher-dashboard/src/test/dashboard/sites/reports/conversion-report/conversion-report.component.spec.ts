@@ -694,6 +694,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( fromDate ).toBe( underTest.conditions.fromDate );
         expect( toDate ).toBe( underTest.conditions.toDate );
+        expect( periodBase.conversionDate ).toBe( underTest.conditions.selectedPeriodBase );
 
         expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( defaultPeriodForDailyReport );
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();

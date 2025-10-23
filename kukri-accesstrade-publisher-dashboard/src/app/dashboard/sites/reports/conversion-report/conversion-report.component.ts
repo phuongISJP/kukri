@@ -211,6 +211,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.conditions = new ConversionReportConditions();
         this.conditions.fromDate = fromDate;
         this.conditions.toDate = toDate;
+        this.conditions.selectedPeriodBase = periodBase.conversionDate;
     }
 
     onShowReport() {
