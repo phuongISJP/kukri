@@ -9,7 +9,7 @@ import {
     ConversionProduct,
     ConversionReportDetail,
     sessionStorageName,
-    CAMPAIGN_CONVERSION_FILTER_TABS
+    CAMPAIGN_CONVERSION_FILTER_TAB_GROUPS
 } from 'src/app/shared';
 import { ConversionDetailsComponent } from 'src/app/dashboard/sites/reports/conversion-report/conversion-details/conversion-details.component';
 import { FilterTab } from 'src/app/shared/components/filter-tabs/filter-tabs.component';
@@ -26,7 +26,7 @@ describe('ConversionDetailsComponent Test', () => {
                 quantity: 1,
                 unitPrice: 10.50,
                 categoryId: '1',
-                productId: 1
+                productId: '1'
             } as ConversionProduct,
             {
                 id: '2',
@@ -34,7 +34,7 @@ describe('ConversionDetailsComponent Test', () => {
                 quantity: 1,
                 unitPrice: 25.00,
                 categoryId: '2',
-                productId: 2
+                productId: '2'
             } as ConversionProduct
         ],
         campaignName: 'Test Campaign',
@@ -396,7 +396,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result).toBe('');
     });
 
-    it('Method loadSelectedTabsFromSessionStorage SHOULD handle field names that do not exist in CAMPAIGN_CONVERSION_FILTER_TABS', () => {
+    it('Method loadSelectedTabsFromSessionStorage SHOULD handle field names that do not exist in CAMPAIGN_CONVERSION_FILTER_TAB_GROUPS', () => {
         // given
         const fieldNames = ['browser', 'nonexistent_field', 'city'];
         spyOn(sessionStorage, 'getItem').and.returnValue(JSON.stringify(fieldNames));
@@ -525,9 +525,8 @@ describe('ConversionDetailsComponent - Enhanced Tests', () => {
             quantity: 2,
             unitPrice: 12.75,
             categoryId: 'electronics',
-            productId: 101,
-            productName: 'Smartphone',
-            categoryName: 'Electronics'
+            productId: '101',
+            productName: 'Smartphone'
         } as ConversionProduct,
         {
             id: '2',
@@ -535,9 +534,8 @@ describe('ConversionDetailsComponent - Enhanced Tests', () => {
             quantity: 1,
             unitPrice: 15.00,
             categoryId: 'books',
-            productId: 102,
-            productName: 'Programming Book',
-            categoryName: 'Books'
+            productId: '102',
+            productName: 'Programming Book'
         } as ConversionProduct,
         {
             id: '3',
@@ -545,9 +543,8 @@ describe('ConversionDetailsComponent - Enhanced Tests', () => {
             quantity: 3,
             unitPrice: 10.08,
             categoryId: 'electronics',
-            productId: 103,
-            productName: 'USB Cable',
-            categoryName: 'Electronics'
+            productId: '103',
+            productName: 'USB Cable'
         } as ConversionProduct
     ];
 

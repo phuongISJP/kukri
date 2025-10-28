@@ -220,17 +220,16 @@ input.form-control[disabled]{
     }
 }
 
-// Container chính không còn dùng flex 2 cột
 .conversion-report-container {
     width: 100%;
 }
 
-// Layout grid 4x1 cho các thống kê
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin-bottom: 16px;
+    align-items: stretch; 
 
     @media screen and (max-width: 1200px) {
         grid-template-columns: repeat(2, 1fr);
@@ -242,7 +241,117 @@ input.form-control[disabled]{
     }
 
     .panel {
-        min-height: auto;
-        height: fit-content;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+
+.conversion-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #E7E7E7;
+    border-radius: 10px;
+    padding: 16px;
+    gap: 12px;
+    background: #fff;
+    height: 140px;
+    min-height: 140px;
+
+    .card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        min-height: 32px;
+
+        .card-icon-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            background: rgba(255, 181, 34, 0.1);
+            border: 1px solid rgba(255, 181, 34, 0.3);
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+
+            .card-icon {
+                font-size: 20px;
+                color: #FFB522;
+                width: 20px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        .card-badge {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2px 6px;
+            border-radius: 9999px;
+            font-family: 'Metropolis', sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.33;
+            letter-spacing: 2.5%;
+            height: 20px;
+
+            &.badge-success {
+                background: rgba(26, 170, 85, 0.15);
+                border: 1px solid rgba(26, 170, 85, 0.3);
+                color: #1AAA55;
+            }
+        }
+    }
+
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+        justify-content: flex-start;
+
+        .card-number {
+            font-family: 'Metropolis', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 1.2;
+            color: #464646;
+            margin: 0;
+        }
+
+        .card-label {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+
+            .label-text {
+                font-family: 'Metropolis', sans-serif;
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 1.5;
+                color: #464646;
+                margin: 0;
+            }
+
+            .label-subtitle {
+                font-family: 'Metropolis', sans-serif;
+                font-weight: 500;
+                font-size: 12px;
+                line-height: 1.33;
+                letter-spacing: 2.5%;
+                color: #767676;
+                margin: 0;
+            }
+        }
+    }
+
+    &.card-highlighted {
+        background: #FFFFFF;
+        border: 1px solid #E7E7E7;
     }
 }

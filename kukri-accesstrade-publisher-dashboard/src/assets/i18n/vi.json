@@ -663,6 +663,7 @@
   "No report data is available for these criteria at the moment.": "Không có báo cáo nào.",
   "Failed to show conversion report.": "Lỗi hiển thị thông tin báo cáo",
   "Transaction ID": "Mã giao dịch",
+  "Additional fields": "Trường bổ sung",
   "Click Time": "Số lần Click",
   "Conversion Time": "Thời gian phát sinh CV",
   "Confirmation Time": "Thời gian xác nhận",

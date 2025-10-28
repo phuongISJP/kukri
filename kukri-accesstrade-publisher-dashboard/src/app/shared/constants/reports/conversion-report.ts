@@ -1,5 +1,5 @@
 import { ItemGroup } from "../../models/common/item-group.model";
-import { FilterTab } from "../../components/filter-tabs/filter-tabs.component";
+import { FilterTab, GroupFilterTab } from "../../components/filter-tabs/filter-tabs.component";
 
 
 export namespace conversionStatusIconClass {
@@ -207,24 +207,38 @@ export const pageSizes: ItemGroup[] = [
     new ItemGroup('100', 100)
 ];
 
-export const CAMPAIGN_CONVERSION_FILTER_TABS: FilterTab[] = [
-  { name: 'Browser', key: 'browser', selected: false },
-  { name: 'City', key: 'city', selected: false },
-  { name: 'Click User Agent', key: 'clickUserAgent', selected: false },
-  { name: 'Clicked Affiliation Link', key: 'clickedAffiliationLink', selected: false },
-  { name: 'Confirmation Time', key: 'confirmationTime', selected: false },
-  { name: 'Country', key: 'country', selected: false },
-  { name: 'Custom Sub ID', key: 'customSubId', selected: false },
-  { name: 'Device Brand', key: 'deviceBrand', selected: false },
-  { name: 'Device Type', key: 'deviceType', selected: false },
-  { name: 'IP Address', key: 'ipAddress', selected: false },
-  { name: 'OPT Sub ID', key: 'optSubId', selected: false },
-  { name: 'Referral Domain', key: 'referralDomain', selected: false },
-  { name: 'Referral URL', key: 'referralUrl', selected: false },
-  { name: 'Target Sub ID', key: 'targetSubId', selected: false },
-  { name: 'User Agent', key: 'userAgent', selected: false },
-  { name: 'UTM Sub ID', key: 'utmSubId', selected: false }
+export const CAMPAIGN_CONVERSION_FILTER_TAB_GROUPS: GroupFilterTab[] = [
+    { groupName: 'Confirmation Time', groupKey: 'confirmationTime', selected: false, items: [] },
+    {
+        groupName: 'Device', groupKey: 'device', selected: false, items: [
+            { name: 'Browser', key: 'browser', selected: false },
+            { name: 'Device Brand', key: 'deviceBrand', selected: false },
+            { name: 'Device Type', key: 'deviceType', selected: false },
+            { name: 'User Agent', key: 'userAgent', selected: false }
+        ]
+    },
+    {
+        groupName: 'Location', groupKey: 'location', selected: false, items: [
+            { name: 'City', key: 'city', selected: false },
+            { name: 'Country', key: 'country', selected: false },
+            { name: 'IP Address', key: 'ipAddress', selected: false }
+        ]
+    },
+    {
+        groupName: 'Parameters', groupKey: 'parameters', selected: false, items: [
+            { name: 'Custom Sub ID', key: 'customSubId', selected: false },
+            { name: 'OPT Sub ID', key: 'optSubId', selected: false },
+            { name: 'Target Sub ID', key: 'targetSubId', selected: false },
+            { name: 'UTM Sub ID', key: 'utmSubId', selected: false }
+        ]
+    },
+    {
+        groupName: 'Referral', groupKey: 'referral', selected: false, items: [
+            { name: 'Clicked Affiliation Link', key: 'clickedAffiliationLink', selected: false },
+            { name: 'Referral Domain', key: 'referralDomain', selected: false },
+            { name: 'Referral URL', key: 'referralUrl', selected: false }
+        ]
+    }
 ];
 
-/* Array fields that can generate dynamic columns */
 export const ARRAY_FIELD_KEYS: string[] = ['utmSubId', 'targetSubId', 'optSubId', 'customSubId'];

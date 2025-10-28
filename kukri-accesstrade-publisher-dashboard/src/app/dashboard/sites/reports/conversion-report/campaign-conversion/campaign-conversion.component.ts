@@ -1,11 +1,11 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DropdownPosition } from '@ng-select/ng-select';
-import { first } from 'rxjs';
-import { ConversionReportConditions, CAMPAIGN_CONVERSION_FILTER_TABS, sessionStorageName, CountryService, ReportService, SiteService, AccessibilityService, FilterPreferencesService, CampaignDetails, ConversionProduct, SaveFilterModalData, SaveFilterModalComponent, ConversionReportDetail, ARRAY_FIELD_KEYS } from '../../../../../shared';
+import { combineLatest, first, Subscription } from 'rxjs';
+import { ConversionReportConditions, CAMPAIGN_CONVERSION_FILTER_TAB_GROUPS, sessionStorageName, CountryService, ReportService, SiteService, AccessibilityService, FilterPreferencesService, CampaignDetails, ConversionProduct, SaveFilterModalData, SaveFilterModalComponent, ConversionReportDetail, ARRAY_FIELD_KEYS } from '../../../../../shared';
 import { ReportType } from '../../../../../shared/constants/reports/common-report';
 import { BasePaginationComponent } from '../../../../../shared/components/base-pagination.component';
-import { FilterTabsComponent, FilterTab } from '../../../../../shared/components/filter-tabs/filter-tabs.component';
+import { FilterTabsComponent, FilterTab, GroupFilterTab } from '../../../../../shared/components/filter-tabs/filter-tabs.component';
 import { ConversionDetailsComponent } from '../conversion-details/conversion-details.component';
 
 @Component({
@@ -34,25 +34,17 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   campaignName: string;
   dropdownPosition: DropdownPosition = 'top';
 
-  filterTabs: FilterTab[] = CAMPAIGN_CONVERSION_FILTER_TABS
+  groupFilterTabs: GroupFilterTab[] = CAMPAIGN_CONVERSION_FILTER_TAB_GROUPS;
   sessionStorageName = sessionStorageName;
   isSavingFilters = false;
   isClearingFilters = false;
-  private savedFieldNames: string[] = [];
+  hasUnsavedChanges = false;
 
-
+  private serverFieldNames: string[] = [];
+  private subscriptions = new Subscription();
 
   dynamicColumns: { name: string; key: string; sourceField: string }[] = [];
   shouldShowSaveFilter$ = this.filterPreferencesService.shouldShowSaveFilter$;
-
-  get hasUnsavedChanges(): boolean {
-    const currentFieldNames = this.filterTabs
-      .filter(tab => tab.selected)
-      .map(tab => tab.key)
-      .sort();
-    const savedFieldNames = [...this.savedFieldNames].sort();
-    return JSON.stringify(currentFieldNames) !== JSON.stringify(savedFieldNames);
-  }
 
   constructor(
     private countryService: CountryService,
@@ -60,12 +52,13 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     private siteService: SiteService,
     private dialog: MatDialog,
     private accessibilityService: AccessibilityService,
-    private filterPreferencesService: FilterPreferencesService) {
+    private filterPreferencesService: FilterPreferencesService,
+    private cdr: ChangeDetectorRef
+  ) {
     super();
   }
 
   ngOnInit() {
-    this.loadFilterPreferences();
     this.loadZoneId();
     this.setPage(1);
     this.reportService.campaignDetail$.pipe(first()).subscribe((campaignDetails: CampaignDetails) => {
@@ -76,6 +69,8 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   }
 
   ngAfterViewInit() {
+    this.loadFilterPreferencesFromSession();
+    
     setTimeout(() => {
       if (this.tableReport) {
         const elementPosition = this.tableReport.nativeElement.getBoundingClientRect().top;
@@ -112,8 +107,9 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   showConversionDetails(campaignName: string, conversionReport: ConversionReportDetail,
     campaignId: number) {
     this.isLoadingPopup = true;
+    let confirmationTime = conversionReport.confirmationTime ? new Date(conversionReport.confirmationTime) : null;
     this.reportService.getConversionProducts(conversionReport.verificationId,
-      conversionReport.status, campaignId, new Date(conversionReport.confirmationTime),
+      conversionReport.status, campaignId, confirmationTime,
       new Date(conversionReport.conversionTime), this.zoneId)
       .subscribe({
         next: (conversionProducts: ConversionProduct[]) => {
@@ -168,11 +164,26 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   }
 
   get selectedFiltersCount(): number {
-    return this.filterTabs.filter(tab => tab.selected).length;
+    return this.groupFilterTabs.reduce((count, group) => {
+      if (group.items.length === 0) {
+        return count + (group.selected ? 1 : 0);
+      }
+      return count + group.items.filter(item => item.selected).length;
+    }, 0);
   }
 
   get selectedFilterTabs(): FilterTab[] {
-    return this.filterTabs.filter(tab => tab.selected);
+    const selected: FilterTab[] = [];
+    this.groupFilterTabs.forEach(group => {
+      if (group.items.length === 0) {
+        if (group.selected) {
+          selected.push({ name: group.groupName, key: group.groupKey, selected: true });
+        }
+      } else {
+        selected.push(...group.items.filter(item => item.selected));
+      }
+    });
+    return selected;
   }
 
   onFilterTabClick(_filterTab: FilterTab): void {
@@ -182,24 +193,31 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
         this.generateDynamicColumns();
       }, 0);
     }
+
+    this.updateSaveButtonVisibility();
   }
 
   onClearFilters(): void {
-    this.filterTabs.forEach(tab => {
-      tab.selected = false;
+    this.groupFilterTabs.forEach(group => {
+      if (group.items.length === 0) {
+        group.selected = false;
+      } else {
+        group.items.forEach(item => {
+          item.selected = false;
+        });
+      }
     });
 
-    if (this.filterTabsComponent) {
-      this.filterTabsComponent.restoreSelectionFromFieldNames([]);
-    }
 
     this.dynamicColumns = [];
 
     this.filterPreferencesService.clearFiltersButtonClicked();
+
+    this.updateSaveButtonVisibility();
   }
 
   onSaveFilters(_selectedFilters: FilterTab[]): void {
-    const selectedFilterTabs = this.filterTabs.filter(tab => tab.selected);
+    const selectedFilterTabs = this.selectedFilterTabs;
 
     const modalData: SaveFilterModalData = {
       selectedFilters: selectedFilterTabs,
@@ -211,14 +229,13 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
 
         if (fieldNames.length === 0) {
           this.filterPreferencesService.deleteFilterPreferences(ReportType.CONVERSION_REPORT);
-          this.isSavingFilters = false
-
         } else {
           this.filterPreferencesService.updateFilterPreferences(ReportType.CONVERSION_REPORT, fieldNames);
         }
 
-        this.savedFieldNames = [...fieldNames];
-        
+        this.serverFieldNames = [...fieldNames];
+        this.hasUnsavedChanges = false;
+        this.cdr.markForCheck();
       }
     };
 
@@ -257,9 +274,6 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     return '';
   }
 
-  /**
-   * Generate dynamic columns based on array fields in the data
-   */
   generateDynamicColumns(): void {
     this.dynamicColumns = [];
 
@@ -298,65 +312,108 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
 
 
 
-  /**
-   * Update filter tabs disabled state based on data availability
-   */
   updateFilterTabsDisabledState(): void {
-    this.filterTabs = this.filterPreferencesService.updateFilterTabsDisabledState(
-      this.filterTabs,
-      this.data
-    );
+    this.groupFilterTabs.forEach(group => {
+      if (group.items.length === 0) {
+        const hasData = this.data && this.data.length > 0;
+        group.disabled = !hasData;
+      } else {
+        group.items.forEach(item => {
+          // Check data availability for current page using .some() for optimal performance
+          item.disabled = !this.hasDataForField(item.key);
+        });
+      }
+    });
   }
 
   /**
-   * Load filter preferences from sessionStorage first, then API
+   * Check if any record in current page has a non-empty value for the given field
+   * Uses Array.some() for optimal performance - stops at first match
+   * @param fieldKey The field key to check
+   * @returns true if at least one record has a value for this field
    */
-  private loadFilterPreferences(): void {
+  private hasDataForField(fieldKey: string): boolean {
+    if (!this.data || this.data.length === 0) {
+      return false;
+    }
+
+    return this.data.some(record => {
+      if (ARRAY_FIELD_KEYS.includes(fieldKey)) {
+        const arrayField = record[fieldKey as keyof ConversionReportDetail];
+        if (Array.isArray(arrayField) && arrayField.length > 0) {
+          return true;
+        }
+        return false;
+      }
+
+      const value = record[fieldKey as keyof ConversionReportDetail];
+      return value !== null && value !== undefined && value !== '';
+    });
+  }
+
+  private loadFilterPreferencesFromSession(): void {
     const sessionFieldNames = this.filterPreferencesService.loadCampaignConversionFilters();
     this.restoreSelectionFromFieldNames(sessionFieldNames);
 
-    const hasSessionData = this.filterPreferencesService.hasCampaignConversionData();
+    this.filterPreferencesService.loadFilterPreferences(ReportType.CONVERSION_REPORT);
 
-    if (hasSessionData) {
-      this.savedFieldNames = [...sessionFieldNames];
-    } else {
-      this.filterPreferencesService.initializeFilterPreferences(ReportType.CONVERSION_REPORT);
-    }
+    this.loadFilterPreferences();
 
-    this.filterPreferencesService.filterPreferences$.subscribe(fieldNames => {
-      const validFieldNames = Array.isArray(fieldNames) ? fieldNames : [];
-      if (!hasSessionData) {
-        this.restoreSelectionFromFieldNames(validFieldNames);
-      }
-      this.savedFieldNames = [...validFieldNames];
-    });
-
-    this.filterPreferencesService.isUpdating$.subscribe(isUpdating => {
-      this.isSavingFilters = isUpdating;
-    });
-
-    this.filterPreferencesService.isDeleting$.subscribe(isDeleting => {
-      this.isSavingFilters = this.isSavingFilters || isDeleting;
-    });
-
-    this.filterPreferencesService.isClearing$.subscribe(isClearing => {
-      this.isClearingFilters = isClearing;
-    });
   }
 
-  /**
-   * Restore selection state from field names
-   */
+  private updateSaveButtonVisibility(): void {
+    const sessionFieldNames = this.filterPreferencesService.loadCampaignConversionFilters().sort();
+    const serverFieldNames = [...this.serverFieldNames].sort();
+    this.hasUnsavedChanges = JSON.stringify(sessionFieldNames) !== JSON.stringify(serverFieldNames);
+    this.cdr.markForCheck();
+  }
+
+  private loadFilterPreferences(): void {
+    this.subscriptions.add(
+      this.filterPreferencesService.filterPreferences$.subscribe(fieldNames => {
+        const validFieldNames = Array.isArray(fieldNames) ? fieldNames : [];
+        const hasSessionData = this.filterPreferencesService.hasCampaignConversionData();
+
+        this.serverFieldNames = [...validFieldNames];
+
+        if (!hasSessionData) {
+          this.restoreSelectionFromFieldNames(validFieldNames);
+        }
+
+        this.updateSaveButtonVisibility();
+      })
+    );
+
+    this.subscriptions.add(
+      combineLatest([
+        this.filterPreferencesService.isUpdating$,
+        this.filterPreferencesService.isDeleting$
+      ]).subscribe(([isUpdating, isDeleting]) => {
+        this.isSavingFilters = isUpdating || isDeleting;
+        this.cdr.markForCheck();
+      })
+    );
+
+    this.subscriptions.add(
+      this.filterPreferencesService.isClearing$.subscribe(isClearing => {
+        this.isClearingFilters = isClearing;
+      })
+    );
+  }
+
   private restoreSelectionFromFieldNames(fieldNames: string[]): void {
     const validFieldNames = Array.isArray(fieldNames) ? fieldNames : [];
 
-    this.filterTabs.forEach(tab => {
-      tab.selected = validFieldNames.includes(tab.key);
+    this.groupFilterTabs.forEach(group => {
+      if (group.items.length === 0) {
+        group.selected = validFieldNames.includes(group.groupKey);
+      } else {
+        group.items.forEach(item => {
+          item.selected = validFieldNames.includes(item.key);
+        });
+      }
     });
 
-    if (this.filterTabsComponent) {
-      this.filterTabsComponent.restoreSelectionFromFieldNames(validFieldNames);
-    }
 
     const hasArrayFields = validFieldNames.some(fieldName => this.filterPreferencesService.isArrayField(fieldName));
     if (hasArrayFields && this.data && this.data.length > 0) {
@@ -364,12 +421,11 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     }
   }
 
-  /**
-   * Check if a field key represents an array field
-   */
   isArrayField(key: string): boolean {
     return this.filterPreferencesService.isArrayField(key);
   }
 
-  ngOnDestroy(): void {}
+  ngOnDestroy(): void {
+    this.subscriptions.unsubscribe();
+  }
 }

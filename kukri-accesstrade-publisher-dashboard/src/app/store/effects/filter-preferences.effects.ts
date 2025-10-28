@@ -4,7 +4,6 @@ import { of } from 'rxjs';
 import { map, catchError, switchMap, tap } from 'rxjs/operators';
 import { ApiService } from '../../shared/services/common/api.service';
 import { sessionStorageName } from '../../shared/constants/local-storage';
-import { SessionFilterPreferences } from '../../shared/models/reports/conversion-report/filter-preferences.model';
 import * as FilterPreferencesActions from '../actions/filter-preferences.actions';
 import {ReportType} from "src/app";
 
@@ -125,19 +124,13 @@ export class FilterPreferencesEffects {
   updateSessionStorage$ = createEffect(() =>
     this.actions$.pipe(
       ofType(
-        FilterPreferencesActions.updateFilterPreferencesSuccess,
-        FilterPreferencesActions.loadFilterPreferencesSuccess,
         FilterPreferencesActions.updateSessionStorage
       ),
       tap(({ fieldNames }) => {
         try {
-          const sessionData: SessionFilterPreferences = {
-            fieldNames,
-            lastUpdated: new Date().toISOString()
-          };
           sessionStorage.setItem(
             sessionStorageName.campaignConversionFilterTabsKey,
-            JSON.stringify(sessionData)
+            JSON.stringify(fieldNames)
           );
         } catch (error) {
           console.error('Failed to update session storage:', error);

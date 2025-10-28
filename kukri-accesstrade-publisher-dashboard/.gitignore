@@ -51,4 +51,5 @@ RemoteSystemsTempFiles/
 /bun.lockb
 /.run/
 .augment
+.env.test
 

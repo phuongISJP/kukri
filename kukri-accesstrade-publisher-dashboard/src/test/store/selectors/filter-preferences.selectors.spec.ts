@@ -63,7 +63,6 @@ describe('FilterPreferences Selectors Test', () => {
         expect(result).toBe(false);
     });
 
-
     it('Selector selectIsClearing SHOULD return isClearing from state WHEN state has isClearing true', () => {
         // when
         const result = FilterPreferencesSelectors.selectIsClearing.projector(mockState.filterPreferences);

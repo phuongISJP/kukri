@@ -200,10 +200,10 @@
         justify-content: center;
         width: 40px;
         height: 40px;
-        border: 1px solid #e0e0e0;
+        border: 1px solid #e7e7e7;
         border-radius: 50%;
         background: white;
-        color: #666;
+        color: #464646;
         font-size: 14px;
         font-weight: 500;
         cursor: pointer;
@@ -216,11 +216,6 @@
           font-size: 15px;
         }
 
-        &:hover:not(:disabled) {
-          border-color: #ccc;
-          background: #f9f9f9;
-        }
-
         &:disabled {
           background: #f5f5f5;
           color: #ccc;
@@ -228,13 +223,10 @@
           border-color: #e0e0e0;
         }
 
-        &.active {
+        &.active, &:hover:not(:disabled) {
           background: #FFB522;
           border-color: #FFB522;
           color: white;
-          font-weight: 600;
-
-          
         }
 
         &.nav-btn {

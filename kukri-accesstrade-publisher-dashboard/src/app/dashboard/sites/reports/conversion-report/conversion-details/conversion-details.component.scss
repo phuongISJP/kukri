@@ -7,6 +7,11 @@ $background-light: #f9fafb;
 $background-white: #ffffff;
 $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 
+:host ::ng-deep .mat-dialog-container {
+    max-width: 95vw !important;
+    width: 95vw !important;
+}
+
 .header-section {
     background-color: $background-white;
     border-bottom: 1px solid $border-color;
@@ -74,9 +79,6 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
     align-items: center;
     padding: 12px 16px;
     background: $background-light;
-    border: 1px solid $border-color;
-    border-bottom: none;
-    border-radius: 10px 10px 0 0;
 }
 
 .transaction-id-large {
@@ -85,6 +87,52 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
     color: #464646;
     line-height: 1.2;
     letter-spacing: -0.025em;
+}
+
+.additional-fields-section {
+    padding: 16px;
+    background: #F2F2F2;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    .additional-field {
+        border: 1px solid #FFB5224D;
+        background: #FFB5220D;
+        border-radius: 20px;
+        padding: 4px 8px;
+        text-wrap-mode: nowrap;
+    }
+
+    .additional-field-items {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 0;
+        background: transparent;
+        overflow-x: auto;
+        
+        /* Hide scrollbar for WebKit browsers (Chrome, Safari, Edge) */
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Hide scrollbar for Firefox */
+        scrollbar-width: none;
+        
+        /* Hide scrollbar for IE and Edge */
+        -ms-overflow-style: none;
+
+        .field-label {
+            font-weight: 400;
+            color: $text-secondary;
+            list-style: none;
+            text-wrap-mode: nowrap;
+        }
+    }
 }
 
 .close-button {
@@ -142,10 +190,7 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 
 .unified-content-container {
     background: $background-white;
-    border-radius: 0 0 12px 12px;
-    border: 1px solid $border-color;
     overflow: hidden;
-    box-shadow: $shadow-sm;
 }
 
 .pagination-section {
@@ -197,7 +242,7 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
         th {
             padding: 16px 20px;
             text-align: left;
-            font-weight: 600;
+            font-weight: 500;
             color: $text-secondary;
             font-size: 14px;
             white-space: nowrap;
@@ -256,6 +301,16 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             &.reward-column {
                 min-width: 120px;
                 text-align: right;
+            }
+
+            &.status-column {
+                min-width: 120px;
+                text-align: center;
+            }
+
+            &.status-column {
+                min-width: 120px;
+                text-align: center;
             }
         }
     }
@@ -340,8 +395,68 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 
             &.reward-cell {
                 text-align: right;
-                color: #059669;
-                font-weight: 600;
+                font-weight: 500;
+
+                &.reward-success {
+                    color: #1AAA55;
+                }
+
+                &.reward-warning {
+                    color: #F59E0B;
+                }
+
+                &.reward-error {
+                    color: #EF4444;
+                }
+
+                &.reward-default {
+                    color: #6B7280;
+                }
+            }
+
+            &.status-cell {
+                text-align: center;
+
+                .status-badge {
+                    display: inline-block;
+                    padding: 4px 12px;
+                    border-radius: 12px;
+                    font-size: 12px;
+                    font-weight: 500;
+                    line-height: 1.2;
+                    text-align: center;
+                    white-space: nowrap;
+
+                    &.status-approved {
+                        background-color: #1AAA5526;
+                        color: #1AAA55;
+                        border: 1px solid #1AAA554D;
+                    }
+
+                    &.status-pending {
+                        background: #FC940326;
+                        color: #FC9403;
+                        border: 1px solid #FC94034D;
+                    }
+
+                    &.status-rejected {
+                        background-color: #FEE2E2;
+                        color: #991B1B;
+                        border: 1px solid #FECACA;
+                    }
+
+                    &.status-cancelled {
+                        background: #DB3B2126;
+                        color: #DB3B21;
+                        border: 1px solid #DB3B214D;
+                    }
+
+                    &.status-default {
+                        background-color: #F3F4F6;
+                        color: #374151;
+                        border: 1px solid #D1D5DB;
+                    }
+                }
             }
         }
     }
@@ -394,6 +509,10 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
         }
     }
 
+    .additional-fields-section {
+        padding: 12px 16px;
+    }
+
     .cv-table {
         thead .table-header-row th {
             padding: 12px;
@@ -429,7 +548,8 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 
             &.unit-price-column,
             &.total-price-column,
-            &.reward-column {
+            &.reward-column,
+            &.status-column {
                 min-width: 100px;
             }
 
@@ -446,6 +566,13 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
                 max-width: 120px;
                 word-wrap: break-word;
                 overflow-wrap: break-word;
+            }
+
+            &.status-cell {
+                .status-badge {
+                    font-size: 11px;
+                    padding: 3px 8px;
+                }
             }
         }
     }
@@ -497,6 +624,14 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
         }
     }
 
+    .additional-fields-section {
+        padding: 8px 12px;
+
+        .additional-fields-list {
+            gap: 6px;
+        }
+    }
+
     .cv-table {
         font-size: 12px;
 
@@ -528,7 +663,8 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             &.quantity-column,
             &.unit-price-column,
             &.total-price-column,
-            &.reward-column {
+            &.reward-column,
+            &.status-column {
                 min-width: 70px;
             }
 
@@ -545,6 +681,13 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
                 max-width: 90px;
                 word-wrap: break-word;
                 overflow-wrap: break-word;
+            }
+
+            &.status-cell {
+                .status-badge {
+                    font-size: 10px;
+                    padding: 2px 6px;
+                }
             }
         }
     }

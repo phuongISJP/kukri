@@ -14,8 +14,12 @@
             </button>
         </div>
 
-        <div class="header-main">
-            <div class="transaction-id-large">{{transactionId}}</div>
+        <div class="additional-fields-section" *ngIf="getAdditionalFields().length > 0">
+            <span class="additional-field">{{"Additional field" | translate}}: {{getAdditionalFields().length}}</span>
+            <div class="additional-field-items">
+                <div class="field-label" *ngFor="let field of getAdditionalFields(); let i = index">{{field.label}}
+                </div>
+            </div>
         </div>
     </div>
     <mat-dialog-content class="mobile-content">
@@ -104,7 +108,8 @@
                                     <ng-container *ngIf="!transactionId">-</ng-container>
                                 </td>
                                 <td class="product-id-cell">
-                                    <div class="truncated-text" [title]="conversionProduct.productId?.toString() || '-'">
+                                    <div class="truncated-text"
+                                        [title]="conversionProduct.productId?.toString() || '-'">
                                         <ng-container *ngIf="conversionProduct.productId">
                                             {{conversionProduct.productId}}
                                         </ng-container>
@@ -132,14 +137,16 @@
                                     {{conversionProduct.unitPrice | thousandsSeparator}}
                                 </td>
                                 <td class="total-price-cell">
-                                    {{conversionProduct.totalPrice | thousandsSeparator}}
+                                    {{conversionProduct.transactionAmount | thousandsSeparator}}
                                 </td>
-                                <td class="reward-cell">
+                                <td class="reward-cell" [ngClass]="getRewardColorClass()">
                                     {{conversionProduct.reward | thousandsSeparator}}
                                 </td>
                                 <td class="status-cell">
                                     <ng-container *ngIf="conversionReport?.status">
-                                        {{conversionReport.status}}
+                                        <span class="status-badge"
+                                            [ngClass]="getStatusBadgeClass()">{{conversionReport.status |
+                                            titlecase}}</span>
                                     </ng-container>
                                     <ng-container *ngIf="!conversionReport?.status">-</ng-container>
                                 </td>
@@ -150,27 +157,28 @@
                                     <ng-container *ngIf="!conversionProduct.storeName">-</ng-container>
                                 </td>
                                 <td class="category-level1-cell">
-                                    <ng-container *ngIf="conversionProduct.categoryLevel1">
-                                        {{conversionProduct.categoryLevel1}}
+                                    <ng-container *ngIf="conversionProduct.productCategoryLevel1">
+                                        {{conversionProduct.productCategoryLevel1}}
                                     </ng-container>
-                                    <ng-container *ngIf="!conversionProduct.categoryLevel1">-</ng-container>
+                                    <ng-container *ngIf="!conversionProduct.productCategoryLevel1">-</ng-container>
                                 </td>
                                 <td class="category-level2-cell">
-                                    <ng-container *ngIf="conversionProduct.categoryLevel2">
-                                        {{conversionProduct.categoryLevel2}}
+                                    <ng-container *ngIf="conversionProduct.productCategoryLevel2">
+                                        {{conversionProduct.productCategoryLevel2}}
                                     </ng-container>
-                                    <ng-container *ngIf="!conversionProduct.categoryLevel2">-</ng-container>
+                                    <ng-container *ngIf="!conversionProduct.productCategoryLevel2">-</ng-container>
                                 </td>
                                 <td class="category-level3-cell">
-                                    <ng-container *ngIf="conversionProduct.categoryLevel3">
-                                        {{conversionProduct.categoryLevel3}}
+                                    <ng-container *ngIf="conversionProduct.productCategoryLevel3">
+                                        {{conversionProduct.productCategoryLevel3}}
                                     </ng-container>
-                                    <ng-container *ngIf="!conversionProduct.categoryLevel3">-</ng-container>
+                                    <ng-container *ngIf="!conversionProduct.productCategoryLevel3">-</ng-container>
                                 </td>
                                 <td class="product-url-cell">
                                     <div class="truncated-text" [title]="conversionProduct.productUrl || '-'">
                                         <ng-container *ngIf="conversionProduct.productUrl">
-                                            <a [href]="conversionProduct.productUrl" target="_blank" rel="noopener noreferrer">
+                                            <a [href]="conversionProduct.productUrl" target="_blank"
+                                                rel="noopener noreferrer">
                                                 {{conversionProduct.productUrl}}
                                             </a>
                                         </ng-container>
@@ -182,7 +190,8 @@
                                         <ng-container *ngIf="getColumnValue(filterTab.key)">
                                             {{getColumnValue(filterTab.key)}}
                                         </ng-container>
-                                        <ng-container *ngIf="!getColumnValue(filterTab.key) || getColumnValue(filterTab.key) === ''">-</ng-container>
+                                        <ng-container
+                                            *ngIf="!getColumnValue(filterTab.key) || getColumnValue(filterTab.key) === ''">-</ng-container>
                                     </ng-container>
                                 </td>
                                 <!-- Dynamic cells for array fields -->
@@ -190,7 +199,8 @@
                                     <ng-container *ngIf="getColumnValue(column.key)">
                                         {{getColumnValue(column.key)}}
                                     </ng-container>
-                                    <ng-container *ngIf="!getColumnValue(column.key) || getColumnValue(column.key) === ''">-</ng-container>
+                                    <ng-container
+                                        *ngIf="!getColumnValue(column.key) || getColumnValue(column.key) === ''">-</ng-container>
                                 </td>
                             </tr>
                         </tbody>
@@ -199,15 +209,9 @@
             </div>
 
             <div class="pagination-section">
-                <custom-pagination
-                    *ngIf="totalItems > 0"
-                    [currentPage]="currentPage"
-                    [totalItems]="totalItems"
-                    [pageSize]="pageSize"
-                    [pageSizeOptions]="[10, 20, 50]"
-                    [itemLabel]="'items'"
-                    (pageChange)="onPageChange($event)"
-                    (pageSizeChange)="onPageSizeChange($event)">
+                <custom-pagination *ngIf="totalItems > 0" [currentPage]="currentPage" [totalItems]="totalItems"
+                    [pageSize]="pageSize" [pageSizeOptions]="[10, 20, 50]" [itemLabel]="'items'"
+                    (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
                 </custom-pagination>
             </div>
         </div>

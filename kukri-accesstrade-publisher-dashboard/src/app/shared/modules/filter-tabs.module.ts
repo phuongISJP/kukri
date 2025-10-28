@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
+import { OverlayModule } from '@angular/cdk/overlay';
+import { PortalModule } from '@angular/cdk/portal';
 import { FilterTabsComponent } from '../components/filter-tabs/filter-tabs.component';
 
 @NgModule({
@@ -9,7 +11,9 @@ import { FilterTabsComponent } from '../components/filter-tabs/filter-tabs.compo
   ],
   imports: [
     CommonModule,
-    TranslateModule
+    TranslateModule,
+    OverlayModule,
+    PortalModule
   ],
   exports: [
     FilterTabsComponent

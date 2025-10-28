@@ -1,4 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 import { FilterTabsComponent, FilterTab } from '../../../../app/shared/components/filter-tabs/filter-tabs.component';
 
 class MockElementRef {
@@ -24,7 +25,12 @@ describe('FilterTabsComponent Test', () => {
   });
 
   beforeEach(inject([], () => {
-    underTest = new FilterTabsComponent();
+    const mockOverlay = jasmine.createSpyObj('Overlay', ['position', 'create', 'scrollStrategies']);
+    const mockViewContainerRef = jasmine.createSpyObj('ViewContainerRef', ['createComponent']);
+    const mockRouter = jasmine.createSpyObj('Router', ['navigate']);
+    mockRouter.events = of();
+
+    underTest = new FilterTabsComponent(mockOverlay, mockViewContainerRef, mockRouter);
     underTest.filterTabsSection = mockElementRef as any;
   }));
 
@@ -429,13 +435,14 @@ describe('FilterTabsComponent Test', () => {
 
   it('Method ngOnInit SHOULD call loadSelectedTabsFromSessionStorage WHEN called', () => {
     // given
-    spyOn(underTest as any, 'loadSelectedTabsFromSessionStorage').and.stub();
+    underTest.filterTabs = [{ name: 'Tab 1', key: 'tab1', selected: false }];
+    spyOn(underTest as any, 'restoreSelectionFromSessionStorage').and.stub();
 
     // when
     underTest.ngOnInit();
 
     // then
-    expect((underTest as any).loadSelectedTabsFromSessionStorage).toHaveBeenCalled();
+    expect((underTest as any).restoreSelectionFromSessionStorage).toHaveBeenCalled();
   });
 
   it('Method onFilterTabClick SHOULD call saveSelectedTabsToSessionStorage WHEN called', () => {
@@ -516,7 +523,7 @@ describe('FilterTabsComponent Test', () => {
     spyOn(sessionStorage, 'getItem').and.returnValue(JSON.stringify(fieldNames));
 
     // when
-    (underTest as any).loadSelectedTabsFromSessionStorage();
+    (underTest as any).restoreSelectionFromSessionStorage();
 
     // then
     expect(underTest.filterTabs[0].selected).toBe(true);
@@ -533,7 +540,7 @@ describe('FilterTabsComponent Test', () => {
     spyOn(sessionStorage, 'getItem').and.returnValue(null);
 
     // when
-    (underTest as any).loadSelectedTabsFromSessionStorage();
+    (underTest as any).restoreSelectionFromSessionStorage();
 
     // then
     expect(underTest.filterTabs[0].selected).toBe(true);
@@ -549,7 +556,7 @@ describe('FilterTabsComponent Test', () => {
     spyOn(sessionStorage, 'getItem').and.returnValue('');
 
     // when
-    (underTest as any).loadSelectedTabsFromSessionStorage();
+    (underTest as any).restoreSelectionFromSessionStorage();
 
     // then
     expect(underTest.filterTabs[0].selected).toBe(true);
@@ -568,11 +575,11 @@ describe('FilterTabsComponent Test', () => {
     spyOn(console, 'warn').and.stub();
 
     // when
-    (underTest as any).loadSelectedTabsFromSessionStorage();
+    (underTest as any).restoreSelectionFromSessionStorage();
 
     // then
     expect(sessionStorage.removeItem).toHaveBeenCalledWith('test-key');
-    expect(console.warn).toHaveBeenCalledWith('Failed to load filter tabs from sessionStorage:', jasmine.any(Error));
+    expect(console.warn).toHaveBeenCalledWith('Failed to restore filter tabs selection:', jasmine.any(Error));
     expect(underTest.filterTabs[0].selected).toBe(true);
     expect(underTest.filterTabs[1].selected).toBe(true);
   });
@@ -586,7 +593,7 @@ describe('FilterTabsComponent Test', () => {
     spyOn(sessionStorage, 'getItem').and.returnValue('"not an array"');
 
     // when
-    (underTest as any).loadSelectedTabsFromSessionStorage();
+    (underTest as any).restoreSelectionFromSessionStorage();
 
     // then
     expect(underTest.filterTabs[0].selected).toBe(true);
@@ -603,7 +610,7 @@ describe('FilterTabsComponent Test', () => {
     spyOn(sessionStorage, 'getItem').and.returnValue(JSON.stringify(invalidFieldNames));
 
     // when
-    (underTest as any).loadSelectedTabsFromSessionStorage();
+    (underTest as any).restoreSelectionFromSessionStorage();
 
     // then
     expect(underTest.filterTabs[0].selected).toBe(true);
@@ -619,7 +626,7 @@ describe('FilterTabsComponent Test', () => {
     spyOn(sessionStorage, 'getItem').and.returnValue('   ');
 
     // when
-    (underTest as any).loadSelectedTabsFromSessionStorage();
+    (underTest as any).restoreSelectionFromSessionStorage();
 
     // then
     expect(underTest.filterTabs[0].selected).toBe(true);
@@ -655,10 +662,10 @@ describe('FilterTabsComponent Test', () => {
     spyOn(console, 'warn').and.stub();
 
     // when
-    (underTest as any).loadSelectedTabsFromSessionStorage();
+    (underTest as any).restoreSelectionFromSessionStorage();
 
     // then
-    expect(console.warn).toHaveBeenCalledWith('Failed to load filter tabs from sessionStorage:', jasmine.any(Error));
+    expect(console.warn).toHaveBeenCalledWith('Failed to restore filter tabs selection:', jasmine.any(Error));
     expect(underTest.filterTabs[0].selected).toBe(true);
     expect(underTest.filterTabs[1].selected).toBe(true);
   });
@@ -673,7 +680,7 @@ describe('FilterTabsComponent Test', () => {
     spyOn(sessionStorage, 'getItem').and.returnValue(JSON.stringify(emptyArray));
 
     // when
-    (underTest as any).loadSelectedTabsFromSessionStorage();
+    (underTest as any).restoreSelectionFromSessionStorage();
 
     // then
     expect(underTest.filterTabs[0].selected).toBe(false);

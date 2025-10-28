@@ -1,4 +1,7 @@
 .filter-tabs-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     padding: 12px 16px;
     border-bottom: 1px solid #e5e7eb;
     background-color: #ffffff;
@@ -19,7 +22,7 @@
 
 .filter-tabs {
     display: flex;
-    gap: 12px;
+    gap: 8px;
     flex-wrap: nowrap;
     min-width: max-content;
     padding-bottom: 4px;
@@ -28,36 +31,39 @@
 
 .filter-tab {
     padding: 8px 12px;
-    border: 1px solid #d1d5db;
-    background: white;
-    border-radius: 20px;
+    border: 1px solid #E7E7E7;
+    background: #FFFFFF;
+    border-radius: 9999px;
     font-size: 12px;
     font-weight: 500;
+    font-family: 'Metropolis', sans-serif;
     cursor: pointer;
     transition: all 0.15s ease;
-    color: #6b7280;
+    color: #464646;
     white-space: nowrap;
-    min-height: 36px;
+    min-height: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     user-select: none;
+    letter-spacing: 0.025em;
 }
 
 .filter-tab:hover {
-    border-color: #FFB5224D;
-    color: #374151;
+    border-color: #E7E7E7;
+    color: #464646;
 }
 
 .filter-tab.active {
-    background: #FFB5224D;
-    border-color: #FFB5224D;
+    background: rgba(255, 181, 34, 0.3);
+    border-color: rgba(255, 181, 34, 0.3);
+    color: #464646;
     font-weight: 500;
 }
 
 .filter-tab.disabled {
     background: #f9fafb;
-    border-color: #e5e7eb;
+    border-color: #F2F2F2;
     color: #9ca3af;
     cursor: not-allowed;
     opacity: 0.6;
@@ -65,8 +71,171 @@
 
 .filter-tab.disabled:hover {
     background: #f9fafb;
-    border-color: #e5e7eb;
+    border-color: #F2F2F2;
     color: #9ca3af;
+}
+
+/* Clear button */
+.clear-btn {
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Metropolis', sans-serif;
+    color: #EF6507;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clear-btn:hover {
+    background: rgba(239, 101, 7, 0.1);
+}
+
+.clear-btn:active {
+    background: rgba(239, 101, 7, 0.15);
+}
+
+/* Filter tab group (for dropdown) */
+.filter-tab-group {
+    display: inline-block;
+}
+
+.filter-tab-group.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.filter-tab-dropdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding-right: 8px;
+    justify-content: center;
+}
+
+.filter-tab-dropdown .filter-tab-text {
+    flex: 1;
+}
+
+.filter-tab-dropdown .filter-count {
+    font-size: 12px;
+    font-weight: 500;
+    color: inherit;
+    margin-left: 4px;
+}
+
+.filter-tab-dropdown .chevron-icon {
+    font-size: 16px;
+    margin-left: 0;
+    transition: transform 0.2s ease;
+}
+
+.filter-tab-dropdown.open .chevron-icon {
+    transform: rotate(0deg);
+}
+
+/* Dropdown menu - rendered via CDK Overlay */
+.filter-dropdown-menu {
+    background: white;
+    border: 1px solid #F2F2F2;
+    border-radius: 12px;
+    box-shadow: 0px 4px 6px -2px rgba(0, 0, 0, 0.05), 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
+    padding: 12px;
+    animation: dropdownFadeIn 0.2s ease-out;
+}
+
+/* Container for horizontal layout of dropdown items */
+.filter-dropdown-items-container {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Global styles for CDK Overlay backdrop */
+::ng-deep .cdk-overlay-transparent-backdrop {
+    background: transparent;
+}
+
+::ng-deep .cdk-overlay-pane {
+    z-index: 9999 !important;
+}
+
+.filter-dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 12px;
+    background: #FFFFFF;
+    border: 1px solid #E7E7E7;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Metropolis', sans-serif;
+    color: #464646;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+    min-height: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.filter-dropdown-item:hover {
+    border-color: #E7E7E7;
+    color: #464646;
+}
+
+.filter-dropdown-item.active {
+    background: rgba(255, 181, 34, 0.3);
+    border-color: rgba(255, 181, 34, 0.3);
+    color: #464646;
+    font-weight: 500;
+}
+
+.filter-dropdown-item.disabled {
+    background: #f9fafb;
+    border-color: #F2F2F2;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.filter-dropdown-item.disabled:hover {
+    background: #f9fafb;
+    border-color: #F2F2F2;
+    color: #9ca3af;
+}
+
+.filter-dropdown-item-text {
+    flex: 1;
+}
+
+.filter-dropdown-item .check-icon {
+    font-size: 16px;
+    color: #464646;
+    margin-left: 4px;
 }
 
 /* Responsive design */
@@ -86,6 +255,25 @@
         margin-bottom: 6px;
         min-height: 32px;
     }
+
+    .clear-btn {
+        font-size: 13px;
+        padding: 6px 10px;
+        height: 32px;
+    }
+
+    .filter-dropdown-menu {
+        min-width: 160px;
+    }
+
+    .filter-dropdown-items-container {
+        gap: 6px;
+    }
+
+    .filter-dropdown-item {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
 }
 
 @media screen and (max-width: 480px) {
@@ -102,5 +290,24 @@
         padding: 4px 8px;
         font-size: 11px;
         margin-bottom: 4px;
+    }
+
+    .clear-btn {
+        font-size: 12px;
+        padding: 4px 8px;
+        height: 28px;
+    }
+
+    .filter-dropdown-menu {
+        min-width: 140px;
+    }
+
+    .filter-dropdown-items-container {
+        gap: 4px;
+    }
+
+    .filter-dropdown-item {
+        padding: 4px 8px;
+        font-size: 10px;
     }
 }

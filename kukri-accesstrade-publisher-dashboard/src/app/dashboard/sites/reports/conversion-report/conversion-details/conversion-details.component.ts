@@ -1,8 +1,8 @@
-import {Component, Inject, OnInit} from '@angular/core';
-import {ConversionProduct, ConversionReportDetail, sessionStorageName, CAMPAIGN_CONVERSION_FILTER_TABS} from '../../../../../shared';
-import {MAT_DIALOG_DATA} from "@angular/material/dialog";
-import {FilterTab} from '../../../../../shared/components/filter-tabs/filter-tabs.component';
-import {FilterPreferencesService} from '../../../../../shared/services/reports/filter-preferences.service';
+import { Component, Inject, OnInit } from '@angular/core';
+import { CAMPAIGN_CONVERSION_FILTER_TAB_GROUPS, ConversionProduct, ConversionReportDetail, sessionStorageName } from '../../../../../shared';
+import { MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { FilterTab } from '../../../../../shared/components/filter-tabs/filter-tabs.component';
+import { FilterPreferencesService } from '../../../../../shared/services/reports/filter-preferences.service';
 
 @Component({
     selector: 'app-conversion-details',
@@ -52,9 +52,6 @@ export class ConversionDetailsComponent implements OnInit {
         this.currentPage = 1;
     }
 
-    /**
-     * Load selected filter tabs from sessionStorage to determine which additional columns to show
-     */
     private loadSelectedTabsFromSessionStorage(): void {
         try {
             const savedFieldNames = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
@@ -62,13 +59,39 @@ export class ConversionDetailsComponent implements OnInit {
                 const fieldNames: string[] = JSON.parse(savedFieldNames);
 
                 if (Array.isArray(fieldNames) && fieldNames.every(name => typeof name === 'string')) {
-                    this.selectedFilterTabs = fieldNames.map(fieldName => {
-                        const tabInfo = CAMPAIGN_CONVERSION_FILTER_TABS.find(tab => tab.key === fieldName);
-                        return {
-                            name: tabInfo ? tabInfo.name : fieldName,
-                            key: fieldName,
-                            selected: true
-                        };
+                    this.selectedFilterTabs = [];
+
+                    fieldNames.forEach(fieldName => {
+                        let groupInfo = CAMPAIGN_CONVERSION_FILTER_TAB_GROUPS.find(group => group.groupKey === fieldName);
+                        if (groupInfo && groupInfo.items.length === 0) {
+                            this.selectedFilterTabs.push({
+                                name: groupInfo.groupName,
+                                key: groupInfo.groupKey,
+                                selected: true
+                            });
+                        } else {
+                            let found = false;
+                            for (const group of CAMPAIGN_CONVERSION_FILTER_TAB_GROUPS) {
+                                const itemInfo = group.items.find(item => item.key === fieldName);
+                                if (itemInfo) {
+                                    this.selectedFilterTabs.push({
+                                        name: itemInfo.name,
+                                        key: itemInfo.key,
+                                        selected: true
+                                    });
+                                    found = true;
+                                    break;
+                                }
+                            }
+
+                            if (!found) {
+                                this.selectedFilterTabs.push({
+                                    name: fieldName,
+                                    key: fieldName,
+                                    selected: true
+                                });
+                            }
+                        }
                     });
                 } else {
                     const selectedTabs: FilterTab[] = fieldNames as any;
@@ -83,9 +106,6 @@ export class ConversionDetailsComponent implements OnInit {
         }
     }
 
-    /**
-     * Get the value for a specific column key from the conversion report
-     */
     getColumnValue(key: string): string | number {
         if (!this.conversionReport) return '';
 
@@ -96,19 +116,16 @@ export class ConversionDetailsComponent implements OnInit {
 
         const parameterArrays = [this.conversionReport.utmSubId, this.conversionReport.targetSubId, this.conversionReport.optSubId, this.conversionReport.customSubId];
         for (const paramArray of parameterArrays) {
-          if (Array.isArray(paramArray)) {
-            const param = paramArray.find(p => p.name === key);
-            if (param && (typeof param.value === 'string' || typeof param.value === 'number')) {
-              return param.value;
+            if (Array.isArray(paramArray)) {
+                const param = paramArray.find(p => p.name === key);
+                if (param && (typeof param.value === 'string' || typeof param.value === 'number')) {
+                    return param.value;
+                }
             }
-          }
         }
         return '';
     }
 
-    /**
-     * Generate dynamic columns based on array fields in the conversion report
-     */
     generateDynamicColumns(): void {
         if (!this.conversionReport) {
             this.dynamicColumns = [];
@@ -127,9 +144,6 @@ export class ConversionDetailsComponent implements OnInit {
 
 
 
-    /**
-     * Update filter tabs disabled state based on data availability in the conversion report
-     */
     updateFilterTabsDisabledState(): void {
         const dataArray = this.conversionReport ? [this.conversionReport] : null;
         this.selectedFilterTabs = this.filterPreferencesService.updateFilterTabsDisabledState(
@@ -138,10 +152,71 @@ export class ConversionDetailsComponent implements OnInit {
         );
     }
 
-    /**
-     * Check if a field key represents an array field
-     */
     isArrayField(key: string): boolean {
         return this.filterPreferencesService.isArrayField(key);
+    }
+
+    getRewardColorClass(): string {
+        if (!this.conversionReport?.status) {
+            return 'reward-default';
+        }
+
+        const status = this.conversionReport.status.toLowerCase();
+
+        switch (status) {
+            case 'approved':
+            case 'confirmed':
+            case 'completed':
+                return 'reward-success';
+            case 'pending':
+            case 'processing':
+                return 'reward-warning';
+            case 'rejected':
+            case 'cancelled':
+            case 'failed':
+                return 'reward-error';
+            default:
+                return 'reward-default';
+        }
+    }
+
+    getStatusBadgeClass(): string {
+        if (!this.conversionReport?.status) {
+            return 'status-default';
+        }
+
+        const status = this.conversionReport.status.toLowerCase();
+
+        switch (status) {
+            case 'approved':
+            case 'confirmed':
+            case 'completed':
+                return 'status-approved';
+            case 'pending':
+            case 'processing':
+                return 'status-pending';
+            case 'rejected':
+            case 'cancelled':
+            case 'failed':
+                return 'status-rejected';
+            default:
+                return 'status-default';
+        }
+    }
+
+    getAdditionalFields(): Array<{ label: string }> {
+        if (!this.conversionReport) {
+            return [];
+        }
+
+        const additionalFields: Array<{ label: string }> = [];
+
+        this.selectedFilterTabs.forEach(tab => {
+            additionalFields.push({
+                label: tab.name,
+            });
+        });
+
+        return additionalFields;
     }
 }

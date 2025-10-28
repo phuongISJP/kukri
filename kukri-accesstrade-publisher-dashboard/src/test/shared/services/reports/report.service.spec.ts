@@ -25,21 +25,25 @@ import {
     ReportService
 } from '../../../../app/shared/services';
 
-import { Observable, of } from 'rxjs';
+import { Observable, of, firstValueFrom } from 'rxjs';
 import * as moment from 'moment';
 import * as momentTz from 'moment-timezone';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
-        return null;
+        return of({});
+    }
+
+    getMockData( path: string ): Observable<any> {
+        return of({});
     }
 
     getBinaryFileData( path: string, fileName: string, fileType: string  ): Observable<any> {
-        return null;
+        return of({});
     }
 
     putDataAndExtractResult( path: string, body: any): Observable<any> {
-        return null;
+        return of({});
     }
 }
 
@@ -49,13 +53,13 @@ export class MockLocalizationService {
 
 export class MockMomentService {
     addDaysWithTimezone() {
-        return null;
+        return moment;
     }
 }
 
 describe( 'ReportService Test', () => {
     let underTest: ReportService;
-    const mockApiService = new MockApiService();
+    let mockApiService: MockApiService;
     const mockMomentService = new MockMomentService();
 
     const zoneId: string = "Asia/Kuala_Lumpur";
@@ -65,6 +69,7 @@ describe( 'ReportService Test', () => {
     const csvFileMIMEType :string = 'text/csv';
 
     beforeEach( () => {
+        mockApiService = new MockApiService();
         TestBed.configureTestingModule( {
             providers: [
                 { provide: ApiService, useValue: mockApiService },
@@ -79,6 +84,7 @@ describe( 'ReportService Test', () => {
             apiService: ApiService,
             localizationService: LocalizationService,
             momentService: MomentService) => {
+                mockApiService = apiService as any;
                 underTest = new ReportService(
                         apiService,
                         localizationService,
@@ -201,7 +207,7 @@ describe( 'ReportService Test', () => {
         spyOn(underTest, 'createDateParameterForDays').and.returnValues(expectedFromDate, expectedToDate);
 
         // when
-        const result = await underTest.getConversionReportDetails(siteId, conditions, zoneId, campaignId).toPromise();
+        const result = await firstValueFrom(underTest.getConversionReportDetails(siteId, conditions, zoneId, campaignId));
 
         // then
         expect(result).toEqual(mockResponse);
@@ -244,7 +250,7 @@ describe( 'ReportService Test', () => {
         spyOn(underTest, 'createDateParameterForDays').and.returnValues(expectedFromDate, expectedToDate);
 
         // when
-        const result = await underTest.getConversionReportDetails(siteId, conditions, zoneId, campaignId).toPromise();
+        const result = await firstValueFrom(underTest.getConversionReportDetails(siteId, conditions, zoneId, campaignId));
 
         // then
         expect(result).toEqual(mockResponse);
@@ -663,11 +669,11 @@ describe( 'ReportService Test', () => {
     function createConversionProducts(): ConversionProduct[] {
         let conversion1: ConversionProduct = new ConversionProduct();
         conversion1.categoryId = "finance";
-        conversion1.productId = 12;
+        conversion1.productId = "12";
         conversion1.quantity = 30;
         let conversion2: ConversionProduct = new ConversionProduct();
         conversion2.categoryId = "house";
-        conversion2.productId = 4;
+        conversion2.productId = "4";
         conversion2.quantity = 20;
         return [conversion1, conversion2];
     }

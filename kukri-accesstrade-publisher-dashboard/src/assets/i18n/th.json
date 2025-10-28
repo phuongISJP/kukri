@@ -663,6 +663,7 @@
   "No report data is available for these criteria at the moment.": "ไม่พบการรายงานข้อมูลในขณะนี้",
   "Failed to show conversion report.": "การแสดงการเปลี่ยนแปลงล้มเหลว",
   "Transaction ID": "Transaction ID",
+  "Additional fields": "ช่องเพิ่มเติม",
   "Click Time": "เวลาคลิก",
   "Conversion Time": "เวลาที่เกิดผล",
   "Confirmation Time": "เวลาการอนุมัติ",

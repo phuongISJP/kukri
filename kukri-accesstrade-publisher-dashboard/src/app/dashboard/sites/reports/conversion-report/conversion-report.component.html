@@ -8,51 +8,88 @@
             </div>
 
             <div *ngIf="!isLoadingLargeReport" class="stats-grid">
-                <div class="panel conversion-area">
-                    <p class="text-left number-conversions pb16">
-                        {{ totalConversionsCount }}</p>
-                    <div class="conversion-reward-title">
-                        {{ "Conversions" | translate }}
+                <div class="conversion-card">
+                    <div class="card-top">
+                        <div class="card-icon-container">
+                            <span class="material-symbols-outlined card-icon">
+                                bar_chart_4_bars
+                            </span>
+                        </div>
                     </div>
-                    <span class="badge-uploaded rounded-pill bg-success">Occurred</span>
+                    <div class="card-body">
+                        <div class="card-number">
+                            {{ totalConversionsCount }}
+                        </div>
+                        <div class="card-label">
+                            <div class="label-text">{{ "Conversions" | translate }}</div>
+                            <div class="label-subtitle">{{ summaryPeriodText | translate }}</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="panel reward-area">
-                    <div class="d-flex justify-content-between pb16 gap5">
-                        <p class="text-left reward-last-month">
-                            {{ totalReward | thousandsSeparator }}</p>
-                        <p class="text-right">
-                            {{ conversionSummary.currencyCode }}
-                        </p>
+
+                <div class="conversion-card">
+                    <div class="card-top">
+                        <div class="card-icon-container">
+                            <span class="material-symbols-outlined card-icon">
+                                attach_money
+                            </span>
+                        </div>
                     </div>
-                    <div class="conversion-reward-title">
-                        {{ "Reward" | translate }}
+                    <div class="card-body">
+                        <div class="card-number">
+                            {{ totalReward | thousandsSeparator }}{{ conversionSummary.currencyCode }}
+                        </div>
+                        <div class="card-label">
+                            <div class="label-text">{{ "Reward" | translate }}</div>
+                            <div class="label-subtitle">{{ summaryPeriodText | translate }}</div>
+                        </div>
                     </div>
-                    <span class="badge-uploaded rounded-pill bg-success">Approved</span>
                 </div>
-                <div class="panel conversion-area">
-                    <p class="text-left number-conversions pb16">
-                        {{ conversionSummary.countConversionOccurredThisMonth | thousandsSeparator }}</p>
-                    <div class="conversion-reward-title">
-                        <p class="mb0">{{ "Conversions" | translate }}
-                            <span>({{ "This month" | translate }})</span>
-                        </p>
+
+                <!-- Conversions This Month Card -->
+                <div class="conversion-card card-highlighted">
+                    <div class="card-top">
+                        <div class="card-icon-container">
+                            <span class="material-symbols-outlined card-icon">
+                                bar_chart_4_bars
+                            </span>
+                        </div>
+                        <div class="card-badge badge-success">
+                            {{ "Occurred" | translate }}
+                        </div>
                     </div>
-                    <span class="badge-uploaded rounded-pill bg-success">Occurred</span>
+                    <div class="card-body">
+                        <div class="card-number">
+                            {{ conversionSummary.countConversionOccurredThisMonth | thousandsSeparator }}
+                        </div>
+                        <div class="card-label">
+                            <div class="label-text">{{ "Conversions" | translate }}</div>
+                            <div class="label-subtitle">{{ "This month" | translate }}</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="panel reward-area">
-                    <div class="d-flex justify-content-between pb16 gap5">
-                        <p class="text-left reward-last-month">
-                            {{ conversionSummary.rewardApprovedLastMonth | thousandsSeparator }}</p>
-                        <p class="text-right">
-                            {{ conversionSummary.currencyCode }}
-                        </p>
+
+                <!-- Reward Last Month Card -->
+                <div class="conversion-card card-highlighted">
+                    <div class="card-top">
+                        <div class="card-icon-container">
+                            <span class="material-symbols-outlined card-icon">
+                                attach_money
+                            </span>
+                        </div>
+                        <div class="card-badge badge-success">
+                            {{ "Approved" | translate }}
+                        </div>
                     </div>
-                    <div class="conversion-reward-title">
-                        <p class="mb0">{{ "Reward" | translate }}
-                            <span>({{ "Last month" | translate }})</span>
-                        </p>
+                    <div class="card-body">
+                        <div class="card-number">
+                            {{ conversionSummary.rewardApprovedLastMonth | thousandsSeparator }}{{ conversionSummary.currencyCode }}
+                        </div>
+                        <div class="card-label">
+                            <div class="label-text">{{ "Reward" | translate }}</div>
+                            <div class="label-subtitle">{{ "Last month" | translate }}</div>
+                        </div>
                     </div>
-                    <span class="badge-uploaded rounded-pill bg-success">Approved</span>
                 </div>
             </div>
             <div class="switch-table">

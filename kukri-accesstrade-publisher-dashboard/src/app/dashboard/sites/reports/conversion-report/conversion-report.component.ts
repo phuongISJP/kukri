@@ -67,6 +67,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     totalConversionsCount = 0;
     campaignCount = 0;
     totalReward = 0;
+    summaryPeriodText = 'Last 7 days';
 
     currencyCode = '';
     paymentDate = '';
@@ -138,6 +139,9 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.checkAccountActivated();
         this.invoiceNumber = this.conditions.invoiceNumber;
         this.getEmailCountryCode();
+
+        this.updateSummaryPeriodText();
+        this.showReport();
 
         const isLoadingLargeReportSub = this.store.select(selectIsLoadingLargeReport)
             .pipe(takeUntil(this.componentDestroy()))
@@ -214,6 +218,28 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.conditions.selectedPeriodBase = periodBase.conversionDate;
     }
 
+    updateSummaryPeriodText() {
+        if (this.conditions && this.conditions.fromDate && this.conditions.toDate) {
+            const fromDate = this.momentService.getMomentDate(this.conditions.fromDate);
+            const toDate = this.momentService.getMomentDate(this.conditions.toDate);
+            const daysDiff = toDate.diff(fromDate, 'days') + 1;
+
+            if (daysDiff === 1) {
+                this.summaryPeriodText = 'Today';
+            } else if (daysDiff === 7) {
+                this.summaryPeriodText = 'Last 7 days';
+            } else if (daysDiff === 14) {
+                this.summaryPeriodText = 'Last 14 days';
+            } else if (daysDiff === 30) {
+                this.summaryPeriodText = 'Last 30 days';
+            } else {
+                this.summaryPeriodText = `Last ${daysDiff} days`;
+            }
+        } else {
+            this.summaryPeriodText = 'Last 7 days';
+        }
+    }
+
     onShowReport() {
         if (this.isLoadingLargeReport) {
             const dialogConfig = {
@@ -237,6 +263,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     showReport() {
         this.isDefaultResult = false;
+        this.updateSummaryPeriodText();
         if (this.conditions && this.conditions.invoiceNumber
             && this.conditions.selectedPeriodBase === periodBase.paidDate) {
             this.findDatePeriodsBy(this.conditions.invoiceNumber);
@@ -523,6 +550,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         }
         this.invoiceNumber = this.conditions.invoiceNumber;
         this.changeConversionStatusSelector();
+        this.updateSummaryPeriodText();
     }
 
     resetConversionStatusSelector() {
