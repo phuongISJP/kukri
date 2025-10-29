@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Observable, Subscription } from 'rxjs';
+import { Observable, Subscription, of } from 'rxjs';
 import { forkJoin } from 'rxjs';
 import {
     AuthService,
@@ -39,7 +39,7 @@ import {
 } from '../../shared';
 import { TutorialContainingPageBaseComponent } from '../tutorial-containing-page-base';
 import { Router } from '@angular/router';
-import { map, mergeMap, switchMap } from "rxjs/operators";
+import { map, mergeMap, switchMap, tap } from "rxjs/operators";
 import { AppState } from "../../store/app.state";
 import { selectPublisherCurrency } from "../../store/selectors/account.selectors";
 import { Store } from "@ngrx/store";
@@ -145,47 +145,28 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
     ngOnInit() {
         this.isFailed = false;
         this.isLoading = true;
-        this.currentSiteId = this.siteService.getCurrentSiteId();
-        this.findCampaignListConditions.siteId = this.currentSiteId;
         this.popupConfiguration = new PopupConfiguration();
         this.emailVerificationPopupConfiguration = new PopupConfiguration();
         this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
-        this.checkSite();
         this.endApplyCampaignTutorial();
         this.getPublisherCountryCode();
-        forkJoin( [
-            this.notificationService.listNotifications(),
-            this.campaignService.getLatestCampaigns(),
-            this.campaignService.getPromotedCampaigns(),
-            this.countryService.getZoneId(),
-            this.checkAccount(),
-            this.campaignService.listFeaturedCampaigns( this.findCampaignListConditions ),
-            this.campaignService.listFastestGrowingCampaigns( this.findCampaignListConditions ),
-            this.campaignService.listTopCampaigns( this.findCampaignListConditions )]
-        ).pipe( mergeMap( data => {
-            this.notifications = data[0];
-            if ( this.notifications.length > 0 ) {
-                this.activeNotificationId = this.notifications[0].id;
-            }
-            this.defaultNotifications = this.notifications.filter( notification =>  notification.style.startsWith(notificationStyle.default_style) );
-            this.carouselNotifications = this.notifications.filter( notification =>  !this.defaultNotifications.includes( notification ) );
-
-            this.latestCampaigns = data[1];
-            this.promotedCampaigns = data[2];
-            this.zoneId = data[3].toString();
-            this.featuredCampaigns = data[5];
-            this.fastestCampaigns = data[6];
-            this.topCampaigns = data[7];
-            return this.reportService.getSummaryReport( this.conditions, this.zoneId );
-        } ) ).subscribe( { next: ( summaryReports: SummaryReports ) => {
-            this.summaryReports = summaryReports;
-            this.isLoading = false;
-        }, error: () => {
-            this.isFailed = true;
-            this.isLoading = false;
-        } });
+        
+        this.loadAndCheckSites()
+            .pipe(
+                mergeMap(() => this.loadCampaignDataAndReports())
+            )
+            .subscribe({
+                next: (summaryReports: SummaryReports) => {
+                    this.summaryReports = summaryReports;
+                    this.isLoading = false;
+                },
+                error: () => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            });
 
         this.setCurrency();
         this.getEmailCountryCode();
@@ -294,6 +275,78 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
                     this.enableScrollingForBody();
                 }
             }
+        );
+    }
+
+    private loadAndCheckSites(): Observable<Site[] | null> {
+        const currentSiteId = this.siteService.getCurrentSiteId();
+        
+        if (currentSiteId && currentSiteId > 0) {
+            this.currentSiteId = currentSiteId;
+            this.findCampaignListConditions.siteId = this.currentSiteId;
+            this.allSitesHaveBeenRejected = false;
+            this.hasApprovedSite = true;
+            return of(null);
+        }
+        
+        return this.siteService.listSites().pipe(
+            tap((sites: Site[]) => this.handleSitesResponse(sites))
+        );
+    }
+
+    private handleSitesResponse(sites: Site[]): void {
+        if (sites && sites.length) {
+            this.allSitesHaveBeenRejected = true;
+            for (let i = 0; i < sites.length; i++) {
+                if (sites[i].status !== siteStatus.rejected) {
+                    this.allSitesHaveBeenRejected = false;
+                }
+                if (sites[i].status === siteStatus.approved) {
+                    this.siteService.setCurrentSiteId(sites[i].id);
+                    this.currentSiteId = sites[i].id;
+                    this.findCampaignListConditions.siteId = this.currentSiteId;
+                    this.hasApprovedSite = true;
+                    return;
+                }
+            }
+            this.setPopupConfiguration();
+            this.isShowEmailVerificationPopup = false;
+            this.enableScrollingForBody();
+        }
+    }
+
+    private loadCampaignDataAndReports(): Observable<SummaryReports> {
+        return forkJoin([
+            this.notificationService.listNotifications(),
+            this.campaignService.getLatestCampaigns(),
+            this.campaignService.getPromotedCampaigns(),
+            this.countryService.getZoneId(),
+            this.checkAccount(),
+            this.campaignService.listFeaturedCampaigns(this.findCampaignListConditions),
+            this.campaignService.listFastestGrowingCampaigns(this.findCampaignListConditions),
+            this.campaignService.listTopCampaigns(this.findCampaignListConditions)
+        ]).pipe(
+            mergeMap(data => {
+                this.notifications = data[0];
+                if (this.notifications.length > 0) {
+                    this.activeNotificationId = this.notifications[0].id;
+                }
+                this.defaultNotifications = this.notifications.filter(notification =>
+                    notification.style.startsWith(notificationStyle.default_style)
+                );
+                this.carouselNotifications = this.notifications.filter(notification =>
+                    !this.defaultNotifications.includes(notification)
+                );
+
+                this.latestCampaigns = data[1];
+                this.promotedCampaigns = data[2];
+                this.zoneId = data[3].toString();
+                this.featuredCampaigns = data[5];
+                this.fastestCampaigns = data[6];
+                this.topCampaigns = data[7];
+
+                return this.reportService.getSummaryReport(this.conditions, this.zoneId);
+            })
         );
     }
 
