@@ -1,0 +1,271 @@
+.download-confirmation-modal {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0px 4px 6px -2px rgba(0, 0, 0, 0.05), 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
+  width: 490px;
+  max-width: 90vw;
+  overflow: hidden;
+  font-family: 'Metropolis', sans-serif;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 0 16px 0;
+  border-bottom: none;
+  margin: 0;
+
+  .header-content {
+    flex: 1;
+    margin-right: 16px;
+
+    .modal-title {
+      font-family: 'Metropolis', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1.2em;
+      color: #464646;
+      margin: 0 0 4px 0;
+    }
+
+    .modal-subtitle {
+      font-family: 'Metropolis', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.5em;
+      color: #464646;
+      margin: 0;
+    }
+  }
+
+  .close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+
+    .material-symbols-outlined {
+      font-size: 24px;
+      color: #6b7280;
+    }
+  }
+}
+
+.modal-body {
+  padding: 0 0 16px 0;
+  margin-bottom: 8px;
+
+  .info-box {
+    background: rgba(31, 120, 209, 0.1);
+    border: 1px solid rgba(31, 120, 209, 0.3);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .main-question {
+      font-family: 'Metropolis', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.5em;
+      color: #464646;
+      margin: 0;
+    }
+
+    .email-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+
+      .email-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .email-text {
+        font-family: 'Metropolis', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.4285714285714286em;
+        color: #464646;
+        margin: 0;
+        flex: 1;
+
+        .email-address {
+          font-weight: 500;
+          color: #464646;
+        }
+      }
+    }
+  }
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0px;
+  padding: 0px;
+  border-top: none;
+
+  .cancel-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    height: 36px;
+    border: none;
+    background: none;
+    border-radius: 9999px;
+    font-family: 'Metropolis', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.4285714285714286em;
+    color: #EF6507;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(239, 101, 7, 0.1);
+    }
+
+    &:active {
+      background-color: rgba(239, 101, 7, 0.2);
+    }
+  }
+
+  .confirm-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    height: 36px;
+    border: none;
+    background: #EF6507;
+    border-radius: 9999px;
+    font-family: 'Metropolis', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.4285714285714286em;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: #d4560a;
+    }
+
+    &:active {
+      background: #c04e08;
+    }
+
+    &:disabled {
+      background: #6c757d;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .download-confirmation-modal {
+    width: 100%;
+    max-width: 95vw;
+    margin: 16px;
+  }
+
+  .modal-header {
+    padding: 12px;
+
+    .header-content {
+      margin-right: 12px;
+
+      .modal-title {
+        font-size: 18px;
+      }
+
+      .modal-subtitle {
+        font-size: 14px;
+      }
+    }
+
+    .close-button {
+      width: 28px;
+      height: 28px;
+
+      .material-symbols-outlined {
+        font-size: 20px;
+      }
+    }
+  }
+
+  .modal-body {
+    padding: 0 12px;
+
+    .info-box {
+      padding: 10px;
+
+      .warning-text {
+        font-size: 14px;
+      }
+
+      .email-info {
+        .info-icon {
+          width: 28px;
+          height: 28px;
+
+          .material-symbols-outlined {
+            font-size: 20px;
+          }
+        }
+
+        .email-text {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+
+  .modal-footer {
+    padding: 12px;
+    gap: 12px;
+
+    .cancel-button,
+    .confirm-button {
+      padding: 6px 10px;
+      height: 32px;
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+
+    .cancel-button,
+    .confirm-button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

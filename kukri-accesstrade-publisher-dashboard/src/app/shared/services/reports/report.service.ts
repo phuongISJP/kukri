@@ -288,6 +288,10 @@ export class ReportService {
         if (conditions.invoiceNumber) {
             parameters.push(`invoiceNumber=${conditions.invoiceNumber}`);
         }
+
+        if (conditions.selectedFields && Array.isArray(conditions.selectedFields) && conditions.selectedFields.length > 0) {
+            parameters.push(`selectedFields=${conditions.selectedFields.join('|')}`);
+        }
         return this.apiService.getBinaryFileData(`/v1/publishers/me/reports/conversion/download-report?${parameters.join(apiParamSeparator)}`, fileName, csvFileMIMEType).pipe(
             timeout(300000),
             catchError(error => {

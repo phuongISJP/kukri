@@ -33,16 +33,33 @@
       <div *ngIf="!isLoading && currentPageData && currentPageData.length > 0">
         <div class="cv-table-header">
           <div class="table-actions-right">
+            <!-- Selected items display and Clear button -->
+            <div class="selection-controls" *ngIf="getSelectedCount() > 0">
+              <div class="selected-items-indicator">
+                {{ (getSelectedCount() === 1 ? 'CAMPAIGN_SELECTED_SINGULAR' : 'CAMPAIGN_SELECTED_PLURAL') | translate: { count: getSelectedCount() } }}
+              </div>
+              <button class="clear-button" (click)="clearAllSelections()">
+                {{ "Clear" | translate }}
+              </button>
+            </div>
+
             <button [showLoading]="showLoadingBtn"
-                    [disabled]="!allComplete && !someComplete()"
+                    [disabled]="showLoadingBtn"
                     type="button"
-                    (click)="exportConversionReportDataToCSV()"
-                    class="cv-download-btn">
+                    #downloadButton
+                    class="cv-download-btn"
+                    (click)="onDownloadButtonClick($event)">
               <span *ngIf="!showLoadingBtn" class="material-symbols-outlined">
                 download
               </span>
               {{ "Download" | translate }}
             </button>
+
+            <app-download-menu
+              #downloadMenu
+              [selectedCount]="getSelectedCount()"
+              (downloadOptionSelected)="onDownloadOptionSelected($event)">
+            </app-download-menu>
           </div>
         </div>
         <div class="unified-content-container">
@@ -111,10 +128,14 @@
                     <div class="action-buttons">
                       <button class="action-btn"
                               (click)="downloadSingleCampaign(campaignSummary, $event)"
+                              [disabled]="isCampaignDownloading(campaignSummary.campaignId)"
                               [title]="'Download this campaign' | translate">
-                        <span class="material-symbols-outlined">
-                          download
-                        </span>
+                        <ng-container *ngIf="!isCampaignDownloading(campaignSummary.campaignId); else rowLoading">
+                          <span class="material-symbols-outlined">download</span>
+                        </ng-container>
+                        <ng-template #rowLoading>
+                          <mat-progress-spinner mode="indeterminate" diameter="16" strokeWidth="2"></mat-progress-spinner>
+                        </ng-template>
                       </button>
                     </div>
                   </td>

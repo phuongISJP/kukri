@@ -186,52 +186,64 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(localStorage.setItem).toHaveBeenCalledWith(localStorageName.conversionReport, JSON.stringify(underTest.conditions));
     });
 
-    it('Method onDownloadAll SHOULD set open ConfirmDialogComponent and emit downloadAllReport WHEN confirmed', () => {
+    it('Method onDownloadAll SHOULD open download confirmation dialog and emit downloadAllReport WHEN confirmed', () => {
         // given
         underTest.email = 'test@email.com';
         underTest.campaignCount = 1;
-        const dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        const dialogRef: any = {
+            componentInstance: {
+                confirmed: { subscribe: (cb: Function) => { cb(); return { unsubscribe() { } }; } },
+                cancelled: { subscribe: (_cb: Function) => ({ unsubscribe() { } }) }
+            },
+            close: jasmine.createSpy('close'),
+        };
         spyOn(mockDialog, 'open').and.returnValue(dialogRef);
-        dialogRef.afterClosed.and.returnValue(of(true));
         spyOn(underTest.downloadAllReport, 'emit').and.stub();
 
         // when
         underTest.onDownloadAll();
 
         // then
-        expect(mockDialog.open).toHaveBeenCalledWith(ConfirmDialogComponent, {
+        expect(mockDialog.open).toHaveBeenCalledWith(jasmine.any(Function), {
             data: {
-                title: '',
-                description: '',
-                cancelText: cancel,
-                confirmText: accepted,
+                modalTitle: '',
+                email: underTest.email,
             },
-            width: '450px',
+            width: '490px',
+            maxWidth: '90vw',
+            disableClose: false,
+            panelClass: 'download-confirmation-dialog',
         });
         expect(underTest.downloadAllReport.emit).toHaveBeenCalled();
     });
 
-    it('Method onDownloadAll SHOULD set open ConfirmDialogComponent and not emit downloadAllReport WHEN canceled', () => {
+    it('Method onDownloadAll SHOULD open download confirmation dialog and not emit downloadAllReport WHEN canceled', () => {
         // given
         underTest.email = 'test@email.com';
         underTest.campaignCount = 1;
-        const dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        const dialogRef: any = {
+            componentInstance: {
+                confirmed: { subscribe: (_cb: Function) => ({ unsubscribe() { } }) },
+                cancelled: { subscribe: (cb: Function) => { cb(); return { unsubscribe() { } }; } }
+            },
+            close: jasmine.createSpy('close'),
+        };
         spyOn(mockDialog, 'open').and.returnValue(dialogRef);
-        dialogRef.afterClosed.and.returnValue(of(false));
         spyOn(underTest.downloadAllReport, 'emit').and.stub();
 
         // when
         underTest.onDownloadAll();
 
         // then
-        expect(mockDialog.open).toHaveBeenCalledWith(ConfirmDialogComponent, {
+        expect(mockDialog.open).toHaveBeenCalledWith(jasmine.any(Function), {
             data: {
-                title: '',
-                description: '',
-                cancelText: cancel,
-                confirmText: accepted,
+                modalTitle: '',
+                email: underTest.email,
             },
-            width: '450px',
+            width: '490px',
+            maxWidth: '90vw',
+            disableClose: false,
+            panelClass: 'download-confirmation-dialog',
         });
         expect(underTest.downloadAllReport.emit).not.toHaveBeenCalled();
     });
@@ -412,7 +424,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(123);
     });
 
-    it('Method exportSingleCampaignToCSV SHOULD call fileService downloadCSVFile with correct data WHEN called', () => {
+    it('Method exportSingleCampaignToCSV SHOULD call localization and exportConversionReportData WHEN called', () => {
         // given
         const campaign = createConversionCampaignSummary(100);
         campaign.campaignId = 123;
@@ -422,21 +434,25 @@ describe('Test CampaignSummaryComponent: ', () => {
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.fromDate = '2023-01-01';
         underTest.conditions.toDate = '2023-01-31';
-        spyOn(mockFileService, 'downloadCSVFile').and.stub();
-
-        const expectedHeaders = ['Campaign ID', 'Campaign Name', 'Conversions', 'Reward'];
-        const expectedDataRow = ['123', 'Test Campaign', '50', '250.75'];
-        const expectedCsvData = [expectedHeaders, expectedDataRow];
-        const expectedFilename = 'Test_Campaign_report_2023-01-01_to_2023-01-31';
+        spyOn(mockLocalizationService, 'localizeWithParameters').and.returnValue(of('localized_string'));
+        spyOn(mockReportService, 'exportConversionReportData').and.returnValue(of({}));
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(123);
 
         // when
         underTest.exportSingleCampaignToCSV(campaign);
 
         // then
-        expect(mockFileService.downloadCSVFile).toHaveBeenCalledWith(expectedCsvData, expectedFilename);
+        expect(mockLocalizationService.localizeWithParameters).toHaveBeenCalledWith(
+            jasmine.any(String),
+            jasmine.objectContaining({
+                periodFrom: '2023-01-01',
+                periodTo: '2023-01-31'
+            })
+        );
+        expect(mockReportService.exportConversionReportData).toHaveBeenCalled();
     });
 
-    it('Method exportSingleCampaignToCSV SHOULD handle null values correctly WHEN campaign has null data', () => {
+    it('Method exportSingleCampaignToCSV SHOULD return early WHEN campaign has null campaignId', () => {
         // given
         const campaign = new CampaignSummary();
         campaign.campaignId = null;
@@ -446,18 +462,15 @@ describe('Test CampaignSummaryComponent: ', () => {
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.fromDate = '2023-01-01';
         underTest.conditions.toDate = '2023-01-31';
-        spyOn(mockFileService, 'downloadCSVFile').and.stub();
-
-        const expectedHeaders = ['Campaign ID', 'Campaign Name', 'Conversions', 'Reward'];
-        const expectedDataRow = ['-', '-', '0', '0.00'];
-        const expectedCsvData = [expectedHeaders, expectedDataRow];
-        const expectedFilename = '_report_2023-01-01_to_2023-01-31';
+        spyOn(mockLocalizationService, 'localizeWithParameters').and.returnValue(of('localized_string'));
+        spyOn(mockReportService, 'exportConversionReportData').and.returnValue(of({}));
 
         // when
         underTest.exportSingleCampaignToCSV(campaign);
 
         // then
-        expect(mockFileService.downloadCSVFile).toHaveBeenCalledWith(expectedCsvData, expectedFilename);
+        expect(mockLocalizationService.localizeWithParameters).not.toHaveBeenCalled();
+        expect(mockReportService.exportConversionReportData).not.toHaveBeenCalled();
     });
 
     it('Method pageChanged SHOULD update conditions page and call setPage WHEN called', () => {

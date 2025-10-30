@@ -104,7 +104,6 @@
   "Recover now": "今すぐ再設定",
   "Please enter the email address of your ACCESSTRADE account. We will send a password recovery code to that address.": "AccessTradeのアカウントのEメールアドレスを入力して下さい。ご登録のEメールアドレスに、パスワードのリカバリーコードを送信します。",
   "No account was found for this email address.": "ご入力したEメールアドレスのアカウントは見つかりませんでした",
-  "Send Email": "メール送信",
 
   "___RESET PASSWORD___": "reset-password.component.html",
   "We have sent the recovery code to your email address. Please check your email and enter the recovery code here.": "指定のEメールアドレスに、リカバリーコードをお送りしました。再度、Eメールアドレスとリカバリーコードを確認して下さい。",
@@ -693,6 +692,7 @@
   "Postback URL": "ポストバック送信URL",
   "entries": "アイテム",
   "All Status": "すべてのステータス",
+  "All status": "すべてのステータス",
   "Showing {} to {} of {} entries": "全{{allItemsCount}}件中　{{showFrom}}件から{{showTo}}件までを表示",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
@@ -931,7 +931,6 @@
   "Please add it to your site and lead site visitors to click and purchase on merchant site.":"それをサイトに追加し、サイト訪問者がマーチャントサイトで購入するよう導いて下さい",
   "Congratulations!": "おめでとうございます!",
   
-  "Traffic": "トラフィック",
   "Lead Generation": "リードジェネレーション",
 
   "TOOLS": "ツール",
@@ -952,6 +951,18 @@
   "All Campaigns": "すべてのキャンペーン",
   "All campaigns": "すべてのキャンペーン",
   "campaigns selected": "キャンペーンが選択されました",
+  "CAMPAIGN_SELECTED_SINGULAR": "1キャンペーンが選択されました",
+  "CAMPAIGN_SELECTED_PLURAL": "{{count}}キャンペーンが選択されました",
+  "Download Options": "ダウンロードオプション",
+  "DOWNLOAD_SELECTED": "選択したキャンペーンをダウンロード",
+  "DOWNLOAD_SELECTED_DESCRIPTION": "選択した{{count}}キャンペーンをすぐにダウンロード（選択したフィールドでカスタマイズ）",
+  "DOWNLOAD_ALL": "すべてダウンロード",
+  "DOWNLOAD_ALL_DESCRIPTION": "すべてのキャンペーンをメールで受け取る（すべてのフィールドを含む）",
+  "Large report export": "大きなレポートのエクスポート",
+  "A download link will be sent to your email address": "ダウンロードリンクがあなたのメールアドレスに送信されます",
+  "when the report is ready.": "レポートが準備できたとき。",
+  "Send Email": "メールを送信",
+  "Download all": "すべてダウンロード",
   "All Types": "すべてのタイプ",
   "Codes": "クーポンコード",
   "CAT-0001": "旅行・ホテル",

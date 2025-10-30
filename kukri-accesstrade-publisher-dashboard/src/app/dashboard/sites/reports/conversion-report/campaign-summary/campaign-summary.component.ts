@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 
 import { DropdownPosition } from '@ng-select/ng-select';
 import { Store } from '@ngrx/store';
@@ -9,7 +9,7 @@ import { selectIsLoadingLargeReport } from '../../../../../store/selectors/repor
 import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../../store/actions/report.actions';
 import { TakeUntilDestroy } from '../../../../../shared/decorators';
 import { MatDialog } from "@angular/material/dialog";
-import { accepted, apiParamValueSeparator, CampaignSummary, cancel, ConfirmDialogComponent, ConversionReportConditions, ConversionReportDetails, CountryService, exportFileLocalizationNames, FileService, LocalizationService, localStorageName, periodExportLocalizationNames, PublisherAccountService, ReportService, SiteService } from '../../../../../shared';
+import { apiParamValueSeparator, CampaignSummary, ConversionReportConditions, ConversionReportDetails, CountryService, exportFileLocalizationNames, FileService, LocalizationService, localStorageName, periodExportLocalizationNames, PublisherAccountService, ReportService, SiteService, DownloadOption, DownloadMenuComponent, DownloadConfirmationModalComponent, sessionStorageName } from '../../../../../shared';
 import { BasePaginationComponent } from '../../../../../shared/components/base-pagination.component';
 
 @Component({
@@ -19,7 +19,7 @@ import { BasePaginationComponent } from '../../../../../shared/components/base-p
 
 })
 @TakeUntilDestroy
-export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSummary> implements OnInit, OnDestroy {
+export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSummary> implements OnInit, OnDestroy, AfterViewInit {
   @Input() conditions: ConversionReportConditions;
   @Input() isDefaultResult: boolean;
   @Input() campaignCount: number;
@@ -33,11 +33,14 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   isLoading: boolean;
   isFailed: boolean = false;
   zoneId: string;
-  dropdownPosition: DropdownPosition = 'top';
+  storedFields = ''
+  private downloadingCampaignIds: Set<number> = new Set<number>();
 
   email = '';
   isLoadingLargeReport = false;
   isTimeOutExportCsv = false;
+  @ViewChild('downloadButton', { static: false }) downloadButton: ElementRef;
+  @ViewChild('downloadMenu', { static: false }) downloadMenu: DownloadMenuComponent;
   private componentDestroy: () => Observable<unknown>;
 
   constructor(
@@ -70,6 +73,12 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     this.store.select(selectIsLoadingLargeReport).subscribe(isLoadingLargeReport => {
       this.isLoadingLargeReport = isLoadingLargeReport;
     });
+  }
+
+  ngAfterViewInit() {
+    if (this.downloadMenu && this.downloadButton) {
+      this.downloadMenu.triggerElement = this.downloadButton.nativeElement;
+    }
   }
 
   ngOnDestroy() {
@@ -118,42 +127,84 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     this.setPage(1);
   }
 
-  exportConversionReportDataToCSV() {
-    this.showLoadingBtn = true;
-    this.isTimeOutExportCsv = false;
-    if (this.data == null) {
-      this.showLoadingBtn = false;
-      return;
+  /**
+   * Unified method to export conversion report data for single or multiple campaigns
+   * @param campaignIds Array of campaign IDs to export, or null for selected campaigns
+   * @param options
+   */
+  private exportConversionReportData(campaignIds?: number[], options?: { suppressGlobalLoading?: boolean, onFinally?: () => void }): void {
+    if (!options?.suppressGlobalLoading) {
+      this.showLoadingBtn = true;
     }
-    const conversionCampaignIdsSelected = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
-    const customerTypes = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType ? campaignSummary.customerType : 'EMPTY');
+    this.isTimeOutExportCsv = false;
+    
+    let campaignsToExport: number[];
+    if (campaignIds) {
+      campaignsToExport = campaignIds;
+    } else {
+      if (this.data == null) {
+        if (!options?.suppressGlobalLoading) {
+          this.showLoadingBtn = false;
+        }
+        options?.onFinally && options.onFinally();
+        return;
+      }
+      campaignsToExport = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
+    }
+
     const localizationParameters: { [key: string]: string } = {};
     localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
     localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
-
     this.conditions.siteId = this.siteService.getCurrentSiteId();
+
+    try {
+      this.storedFields = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
+      if (this.storedFields && this.storedFields.trim() !== '') {
+        const fieldNames = JSON.parse(this.storedFields);
+        if (Array.isArray(fieldNames) && fieldNames.length > 0) {
+          this.conditions.selectedFields = fieldNames;
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to load selectedFields from sessionStorage:', error);
+    }
 
     this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
       fileName => {
         this.reportService.exportConversionReportData(
           this.siteService.getCurrentSiteId(),
           this.conditions,
-          conversionCampaignIdsSelected.join(apiParamValueSeparator),
-
+          campaignsToExport.join(apiParamValueSeparator),
           this.zoneId,
-          localStorage.getItem(localStorageName.locale), fileName).subscribe(
-            success => {
+          localStorage.getItem(localStorageName.locale), 
+          fileName
+        ).subscribe(
+          success => {
+            delete this.conditions.selectedFields;
+            if (!options?.suppressGlobalLoading) {
               this.showLoadingBtn = false;
-            },
-            error => {
-              if (error.name === 'TimeoutError') {
-                this.isTimeOutExportCsv = true;
-              } else {
-                this.isFailed = true;
-              }
+            }
+            options?.onFinally && options.onFinally();
+          },
+          error => {
+            delete this.conditions.selectedFields;
+            if (error.name === 'TimeoutError') {
+              this.isTimeOutExportCsv = true;
+            } else {
+              this.isFailed = true;
+            }
+            if (!options?.suppressGlobalLoading) {
               this.showLoadingBtn = false;
-            });
-      });
+            }
+            options?.onFinally && options.onFinally();
+          }
+        );
+      }
+    );
+  }
+
+  exportConversionReportDataToCSV() {
+    this.exportConversionReportData();
   }
 
   onDownloadAll() {
@@ -170,17 +221,23 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     ]).subscribe(([description, title]) => {
       const dialogConfig = {
         data: {
-          title,
-          description,
-          cancelText: cancel,
-          confirmText: accepted,
+          modalTitle: title,
+          email: this.email,
         },
-        width: '450px',
+        width: '490px',
+        maxWidth: '90vw',
+        disableClose: false,
+        panelClass: 'download-confirmation-dialog'
       };
-      this.dialog.open(ConfirmDialogComponent, dialogConfig).afterClosed().subscribe(data => {
-        if (data) {
-          this.downloadAllReport.emit();
-        }
+      const dialogRef = this.dialog.open(DownloadConfirmationModalComponent, dialogConfig);
+
+      dialogRef.componentInstance.confirmed.subscribe(() => {
+        this.downloadAllReport.emit();
+        dialogRef.close();
+      });
+
+      dialogRef.componentInstance.cancelled.subscribe(() => {
+        dialogRef.close();
       });
     });
   }
@@ -206,21 +263,21 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   getSelectedCount(): number {
-    if (!this.currentPageData) return 0;
+    if (!this.currentPageData) { return 0; }
     return this.currentPageData.filter(campaign => campaign.completed).length;
   }
 
 
 
   getTotalConversions(): number {
-    if (!this.currentPageData) return 0;
+    if (!this.currentPageData) { return 0; }
     return this.currentPageData
       .filter(campaign => campaign.completed)
       .reduce((total, campaign) => total + (campaign.conversionCount || 0), 0);
   }
 
   getTotalReward(): number {
-    if (!this.currentPageData) return 0;
+    if (!this.currentPageData) { return 0; }
     return this.currentPageData
       .filter(campaign => campaign.completed)
       .reduce((total, campaign) => total + (campaign.totalReward || 0), 0);
@@ -228,6 +285,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
 
 
 
+  // tslint:disable-next-line:variable-name
   trackByCampaignId(_index: number, campaign: CampaignSummary): number {
     return campaign.campaignId;
   }
@@ -240,7 +298,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   /**
-   * Generate a CSV file locally for a single campaign
+   * Generate a CSV file for a single campaign via API call
    * @param campaign The campaign to export
    * @param event The click event
    */
@@ -250,33 +308,81 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   /**
-   * Export a single campaign to CSV locally without making an API call
+   * Export a single campaign to CSV via API call
    * @param campaign The campaign data to export
    */
   exportSingleCampaignToCSV(campaign: CampaignSummary): void {
-    const headers = [
-      'Campaign ID',
-      'Campaign Name',
-      'Conversions',
-      'Reward'
-    ];
+    if (!campaign || !campaign.campaignId) {
+      return;
+    }
+    this.downloadingCampaignIds.add(campaign.campaignId);
+    this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, {
+      [periodExportLocalizationNames.periodFrom]: this.conditions.fromDate,
+      [periodExportLocalizationNames.periodTo]: this.conditions.toDate,
+    }).subscribe(() => {
+      this.exportConversionReportData([campaign.campaignId], { 
+        suppressGlobalLoading: true,
+        onFinally: () => this.downloadingCampaignIds.delete(campaign.campaignId)
+      });
+    }, () => {
+      this.downloadingCampaignIds.delete(campaign.campaignId);
+    });
+  }
 
-    const dataRow = [
-      campaign.campaignId?.toString() || '-',
-      campaign.campaignName || '-',
-      campaign.conversionCount?.toString() || '0',
-      campaign.totalReward?.toFixed(2) || '0.00'
-    ];
+  isCampaignDownloading(campaignId: number): boolean {
+    return this.downloadingCampaignIds.has(campaignId);
+  }
 
-    const csvData = [headers, dataRow];
 
-    const localizationParameters: { [key: string]: string } = {};
-    localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
-    localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
 
-    const sanitizedCampaignName = (campaign.campaignName || '').replace(/[^a-zA-Z0-9]/g, '_');
-    const filename = `${sanitizedCampaignName}_report_${this.conditions.fromDate}_to_${this.conditions.toDate}`;
+  /**
+   * Handle download option selection from the menu
+   * @param option The selected download option
+   */
+  onDownloadOptionSelected(option: DownloadOption): void {
+    switch (option.id) {
+      case 'selected':
+        this.exportConversionReportDataToCSV();
+        break;
+      case 'all':
+        this.onDownloadAll();
+        break;
+      default:
+        console.warn('Unknown download option:', option.id);
+    }
+  }
 
-    this.fileService.downloadCSVFile(csvData, filename);
+  onDownloadButtonClick(event: Event): void {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (!this.tryToggleDownloadMenu()) {
+      setTimeout(() => {
+        if (!this.tryToggleDownloadMenu()) {
+          console.error('Download menu or button component is not available', {
+            downloadMenu: !!this.downloadMenu,
+            downloadButton: !!this.downloadButton,
+            hasToggleMethod: this.downloadMenu && typeof this.downloadMenu.toggle === 'function'
+          });
+        }
+      }, 100);
+    }
+  }
+
+  private tryToggleDownloadMenu(): boolean {
+    if (this.downloadMenu && this.downloadButton && typeof this.downloadMenu.toggle === 'function') {
+      if (!this.downloadMenu.triggerElement) {
+        this.downloadMenu.triggerElement = this.downloadButton.nativeElement;
+      }
+
+      try {
+        this.downloadMenu.toggle();
+        return true;
+      } catch (error) {
+        console.error('Error toggling download menu:', error);
+        return false;
+      }
+    }
+    return false;
   }
 }

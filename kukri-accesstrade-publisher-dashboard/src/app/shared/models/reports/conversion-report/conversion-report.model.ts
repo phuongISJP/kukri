@@ -81,6 +81,7 @@ export class ConversionReportConditions {
     public toMonth?: string;
     public compareFromMonth?: string;
     public compareToMonth?: string;
+    public selectedFields?: string[];
     public page?: number;
     public limit?: number;
 }
