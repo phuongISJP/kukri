@@ -1,8 +1,8 @@
 'use client';
 
-import React, { createContext, useContext, useReducer, useEffect, ReactNode, useCallback } from 'react';
-import { AuthState, AuthContextType, AuthCredentials, User, ApiRequestHeaders } from '@/types/auth';
-import { LOCAL_STORAGE_KEYS } from '@/constants/auth';
+import React, {createContext, ReactNode, useCallback, useContext, useEffect, useReducer} from 'react';
+import {ApiRequestHeaders, AuthContextType, AuthCredentials, AuthState, User} from '@/types/auth';
+import {LOCAL_STORAGE_KEYS} from '@/constants/auth';
 
 const setCookie = (name: string, value: string, days: number = 7) => {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -271,7 +271,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
       const correlationId = stringService.generateUuid();
       return await jwtService.generateRequestHeaders(correlationId);
-    } catch (error) {
+    } catch {
       throw new Error('Failed to generate authentication headers');
     }
   };

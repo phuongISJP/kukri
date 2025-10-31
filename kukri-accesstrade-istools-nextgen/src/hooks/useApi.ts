@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useCallback, useRef, useEffect } from 'react';
-import type { DependencyList } from 'react';
-import { ApiRequestConfig, ApiResponse, HttpMethod } from '@/types/api';
-import { ApiError } from '@/lib/api-error';
-import { getApiService } from '@/lib/api-instance';
-import { isAuthenticated } from '@/lib/auth-helpers';
+import type {DependencyList} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {ApiRequestConfig, ApiResponse, HttpMethod} from '@/types/api';
+import {ApiError} from '@/lib/api-error';
+import {getApiService} from '@/lib/api-instance';
+import {isAuthenticated} from '@/lib/auth-helpers';
 
 export interface UseApiOptions<T = unknown> {
   immediate?: boolean;
@@ -107,7 +107,8 @@ export function useApi<T = unknown>(
     if (options?.immediate && config) {
       execute();
     }
-  }, [options?.immediate, config, execute, ...(options?.dependencies ?? [])]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [options?.immediate, config, execute, ...(options?.dependencies ?? [])]); // Dynamic dependencies spread is intentional
 
   useEffect(() => {
     return () => {

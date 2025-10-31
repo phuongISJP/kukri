@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
-import { cn } from '@/lib/utils';
-import { LoadingSpinner } from '@/components/ui/tailwind';
-import { RankComparison } from './ChangeIndicator';
-import type { MonthlyRecordsTableProps, MonthlyRecord } from '@/types/publisher';
+import React, {useMemo} from 'react';
+import {cn} from '@/lib/utils';
+import {LoadingSpinner} from '@/components/ui/tailwind';
+import {RankComparison} from './ChangeIndicator';
+import type {MonthlyRecord, MonthlyRecordsTableProps} from '@/types/publisher';
 
 const MonthlyRecordsTable: React.FC<MonthlyRecordsTableProps> = ({
   data,

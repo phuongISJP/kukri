@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
-import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import React, {useEffect, useRef, useState} from 'react';
+import {Calendar, ChevronLeft, ChevronRight} from 'lucide-react';
+import {cn} from '@/lib/utils';
 import dayjs from 'dayjs';
+import {getTestId} from '@/utils/testId';
 
 export type MonthRange = [dayjs.Dayjs, dayjs.Dayjs];
 
@@ -12,6 +13,7 @@ interface MonthRangePickerProps {
   onChange: (value: MonthRange | null) => void;
   placeholder?: string;
   className?: string;
+  'data-testid'?: string;
 }
 
 const MonthRangePicker: React.FC<MonthRangePickerProps> = ({
@@ -19,6 +21,7 @@ const MonthRangePicker: React.FC<MonthRangePickerProps> = ({
   onChange,
   placeholder = 'Select date range...',
   className,
+  'data-testid': testId,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [startDate, setStartDate] = useState<dayjs.Dayjs | null>(value?.[0] || null);
@@ -154,6 +157,7 @@ const MonthRangePicker: React.FC<MonthRangePickerProps> = ({
     <div ref={containerRef} className={cn('relative z-10', className)}>
       <button
         type="button"
+        {...(testId ? getTestId(testId) : {})}
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center justify-between w-full px-4 py-3 text-base text-left bg-white border border-gray-300 rounded-md shadow-sm hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary h-12"
       >

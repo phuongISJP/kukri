@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useCallback, useMemo, useState, useEffect, useRef } from 'react';
+import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import AsyncSelect from 'react-select/async';
-import { AlertCircle } from 'lucide-react';
-import { SelectOption } from '@/types/select';
-import { CampaignApiResponse } from '@/types/campaign';
-import { useLegacyApi } from '@/hooks/useApi';
-import { API_ENDPOINTS } from '@/constants/api';
+import {AlertCircle} from 'lucide-react';
+import {SelectOption} from '@/types/select';
+import {CampaignApiResponse} from '@/types/campaign';
+import {useLegacyApi} from '@/hooks/useApi';
+import {API_ENDPOINTS} from '@/constants/api';
 
 export interface CampaignAsyncSelectProps {
   value: string | null;
@@ -121,7 +121,8 @@ const CampaignAsyncSelect: React.FC<CampaignAsyncSelectProps> = ({
     if (!hasLoadedInitial && !isLoadingInitial && initialCampaigns.length === 0) {
       loadInitialCampaigns();
     }
-  }, []); 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Run only on mount 
 
   
 
@@ -206,10 +207,10 @@ const CampaignAsyncSelect: React.FC<CampaignAsyncSelectProps> = ({
       borderColor: error 
         ? '#ef4444' 
         : state.isFocused 
-        ? '#3b82f6' 
+        ? '#45a049' 
         : '#d1d5db',
       boxShadow: state.isFocused 
-        ? (error ? '0 0 0 1px #ef4444' : '0 0 0 1px #3b82f6')
+        ? (error ? '0 0 0 1px #ef4444' : '0 0 0 1px #45a049')
         : 'none',
       '&:hover': {
         borderColor: error ? '#ef4444' : '#9ca3af'
@@ -220,13 +221,13 @@ const CampaignAsyncSelect: React.FC<CampaignAsyncSelectProps> = ({
     option: (provided: Record<string, unknown>, state: { isSelected: boolean; isFocused: boolean }) => ({
       ...provided,
       backgroundColor: state.isSelected 
-        ? '#3b82f6' 
+        ? '#45a049' 
         : state.isFocused 
         ? '#eff6ff' 
         : 'white',
       color: state.isSelected ? 'white' : '#374151',
       '&:hover': {
-        backgroundColor: state.isSelected ? '#3b82f6' : '#eff6ff'
+        backgroundColor: state.isSelected ? '#45a049' : '#eff6ff'
       }
     }),
     placeholder: (provided: Record<string, unknown>) => ({
@@ -240,22 +241,30 @@ const CampaignAsyncSelect: React.FC<CampaignAsyncSelectProps> = ({
     noOptionsMessage: (provided: Record<string, unknown>) => ({
       ...provided,
       color: '#6b7280'
+    }),
+    menu: (provided: Record<string, unknown>) => ({
+      ...provided,
+      zIndex: 9999
+    }),
+    menuPortal: (provided: Record<string, unknown>) => ({
+      ...provided,
+      zIndex: 9999
     })
   };
 
   return (
     <div className={className}>
       <AsyncSelect<SelectOption<string>>
-        key={`campaign-select-${countryCode}-${refreshCounter}`} 
+        key={`campaign-select-${countryCode}-${refreshCounter}`}
         value={selectedValue}
         onChange={handleChange}
         loadOptions={loadOptionsWithCountry}
-        defaultOptions={initialCampaigns}  
-        cacheOptions={true}               
+        defaultOptions={initialCampaigns}
+        cacheOptions={true}
         placeholder={placeholder}
-        noOptionsMessage={({ inputValue }) => 
-          !inputValue || inputValue.length < 3 
-            ? hasLoadedInitial 
+        noOptionsMessage={({ inputValue }) =>
+          !inputValue || inputValue.length < 3
+            ? hasLoadedInitial
               ? 'Select a campaign or type to search...'
               : 'Loading campaigns...'
             : `No campaigns found for "${inputValue}"`
@@ -265,8 +274,7 @@ const CampaignAsyncSelect: React.FC<CampaignAsyncSelectProps> = ({
         isDisabled={disabled}
         isClearable
         isSearchable
-        menuPosition="fixed"
-        menuPortalTarget={document.body}
+        menuPlacement="bottom"
         classNamePrefix="campaign-select"
         aria-label="Campaign selection"
         aria-required={required}

@@ -4,7 +4,7 @@
 FROM node:20-alpine AS build
 
 # Define build argument for the build command
-ARG BUILD_COMMAND=build
+ARG BUILD_COMMAND=build:docker
 
 # Install Python and build tools for node-sass
 RUN apk add --no-cache python3 py3-pip py3-setuptools make g++ \

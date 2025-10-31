@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { AuthProvider } from "@/contexts/AuthContext";
+import type {Metadata} from "next";
+import {Inter} from "next/font/google";
+import {AuthProvider} from "@/contexts/AuthContext";
+import {ReduxProvider} from "@/contexts/ReduxProvider";
 import AuthSync from "@/components/auth/AuthSync";
 import ClientOnly from "@/components/ClientOnly";
 import "./globals.css";
@@ -27,12 +28,14 @@ export default function RootLayout({
         className={`${inter.variable} font-sans antialiased`}
         suppressHydrationWarning={true}
       >
-        <AuthProvider>
-          <ClientOnly>
-            <AuthSync />
-          </ClientOnly>
-          {children}
-        </AuthProvider>
+        <ReduxProvider>
+          <AuthProvider>
+            <ClientOnly>
+              <AuthSync />
+            </ClientOnly>
+            {children}
+          </AuthProvider>
+        </ReduxProvider>
       </body>
     </html>
   );

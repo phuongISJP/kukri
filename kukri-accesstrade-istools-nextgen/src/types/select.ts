@@ -1,4 +1,4 @@
-import { ReactNode, CSSProperties } from 'react';
+import {CSSProperties, ReactNode} from 'react';
 
 export interface SelectOption<T = unknown> {
   value: T;

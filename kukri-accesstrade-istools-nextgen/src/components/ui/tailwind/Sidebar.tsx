@@ -1,18 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
-import {
-  Home,
-  BarChart3,
-  Menu,
-  X,
-  ChevronLeft,
-  Search,
-  LogOut,
-} from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
-import { useSidebar } from '@/contexts/SidebarContext';
+import React, {useState} from 'react';
+import {usePathname, useRouter} from 'next/navigation';
+import {BarChart3, ChevronLeft, Home, LogOut, Menu, Search, Shield, X,} from 'lucide-react';
+import {useAuth} from '@/hooks/useAuth';
+import {useSidebar} from '@/contexts/SidebarContext';
+import {getTestId} from '@/utils/testId';
 
 export interface NavigationItem {
   id: string;
@@ -28,23 +21,30 @@ export interface SidebarProps {
   navigationItems?: NavigationItem[];
 }
 
-// Default navigation items for istools
+
 const defaultNavigationItems: NavigationItem[] = [
-  { 
-    id: "dashboard", 
-    name: "Dashboard", 
-    icon: Home, 
+  {
+    id: "dashboard",
+    name: "Dashboard",
+    icon: Home,
     href: "/istools",
     description: "Main dashboard overview"
   },
-  { 
-    id: "rank-history", 
-    name: "Rank History Report", 
-    icon: BarChart3, 
+  {
+    id: "rank-history",
+    name: "Rank History Report",
+    icon: BarChart3,
     href: "/istools/rank-history-report",
     description: "Publisher ranking reports"
   },
-  
+  {
+    id: "click-flood-detection",
+    name: "Click Flood Detection",
+    icon: Shield,
+    href: "/istools/click-flood-detection",
+    description: "Monitor and detect click fraud patterns"
+  },
+
 ];
 
 export function Sidebar({ className = "", navigationItems = defaultNavigationItems }: SidebarProps) {
@@ -55,7 +55,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
   const { signOut } = useAuth();
   const { isOpen, isCollapsed, isMobile, toggleSidebar, toggleCollapse, closeSidebar } = useSidebar();
 
-  // Prevent body scroll when mobile sidebar is open
+
   React.useEffect(() => {
     if (isMobile && isOpen) {
       document.body.style.overflow = 'hidden';
@@ -63,7 +63,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
       document.body.style.overflow = 'unset';
     }
 
-    // Cleanup on unmount
+
     return () => {
       document.body.style.overflow = 'unset';
     };
@@ -85,7 +85,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
     }
   };
 
-  // Filter navigation items based on search
+
   const filteredItems = navigationItems.filter(item =>
     item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     item.description?.toLowerCase().includes(searchQuery.toLowerCase())
@@ -93,19 +93,18 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
 
   return (
     <>
-      {/* Mobile hamburger button */}
-      <button
-        onClick={toggleSidebar}
-        className="fixed top-4 left-4 z-50 p-3 rounded-lg bg-white shadow-lg border border-gray-200 md:hidden hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200"
-        aria-label={isOpen ? "Close sidebar" : "Open sidebar"}
-        aria-expanded={isOpen}
-        aria-controls="sidebar-navigation"
-      >
-        {isOpen ?
-          <X className="h-5 w-5 text-gray-600" /> :
+      {/* Mobile hamburger button - only show when sidebar is closed on mobile */}
+      {!isOpen && (
+        <button
+          onClick={toggleSidebar}
+          className="fixed top-4 left-4 z-50 p-3 rounded-lg bg-white shadow-lg border border-gray-200 md:hidden hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200"
+          aria-label="Open sidebar"
+          aria-expanded={isOpen}
+          aria-controls="sidebar-navigation"
+        >
           <Menu className="h-5 w-5 text-gray-600" />
-        }
-      </button>
+        </button>
+      )}
 
       {/* Mobile overlay */}
       {isOpen && (
@@ -134,6 +133,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-white h-[81px]">
           {!isCollapsed && (
             <div className="flex items-center space-x-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/AT_logo.png"
                 alt="AccessTrade Logo"
@@ -142,7 +142,14 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
             </div>
           )}
 
-
+          {/* Mobile close button - top right of sidebar */}
+          <button
+            onClick={closeSidebar}
+            className="md:hidden p-2 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200"
+            aria-label="Close sidebar"
+          >
+            <X className="h-5 w-5 text-gray-600" />
+          </button>
 
           {/* Desktop collapse button */}
           <button
@@ -154,6 +161,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
             title={isCollapsed ? 'Expand sidebar (Ctrl+B)' : 'Collapse sidebar (Ctrl+B)'}
           >
             {isCollapsed ? (
+
               <img src="/logo-mini.svg" alt="Expand sidebar" className="h-6 w-auto" />
             ) : (
               <ChevronLeft className="h-4 w-4 text-gray-500" />
@@ -193,6 +201,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
               return (
                 <li key={item.id} role="none">
                   <button
+                    {...getTestId(`nav-${item.id}`)}
                     onClick={() => handleNavigation(item.href)}
                     className={`
                       w-full flex items-center space-x-3 px-3 py-2.5 rounded-md text-left transition-all duration-200 group relative

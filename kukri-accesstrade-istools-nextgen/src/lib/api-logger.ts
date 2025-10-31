@@ -1,4 +1,4 @@
-import { LoggingConfig, LogEntry, ApiRequestConfig, ApiResponse, ApiError } from '@/types/api';
+import {ApiError, ApiRequestConfig, ApiResponse, LogEntry, LoggingConfig} from '@/types/api';
 
 export class ApiLogger {
   private config: LoggingConfig;

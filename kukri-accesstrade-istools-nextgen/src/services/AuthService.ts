@@ -1,9 +1,8 @@
-
-import { AuthCredentials, AuthResponse, AuthError } from '@/types/auth';
-import { LOCAL_STORAGE_KEYS, API_ENDPOINTS, AUTH_ERRORS } from '@/constants/auth';
-import { currentEnv } from '@/lib/environment';
-import { CryptoService } from './CryptoService';
-import { StringService } from './StringService';
+import {AuthCredentials, AuthError, AuthResponse} from '@/types/auth';
+import {API_ENDPOINTS, AUTH_ERRORS, LOCAL_STORAGE_KEYS} from '@/constants/auth';
+import {currentEnv} from '@/lib/environment';
+import {CryptoService} from './CryptoService';
+import {StringService} from './StringService';
 
 export class AuthService {
   private stringService: StringService;

@@ -1,10 +1,10 @@
 'use client';
 
-import { useContext } from 'react';
-import { useRouter } from 'next/navigation';
-import { AuthContext } from '@/contexts/AuthContext';
-import { AuthContextType } from '@/types/auth';
-import { AUTH_ROUTES } from '@/constants/auth';
+import {useContext} from 'react';
+import {useRouter} from 'next/navigation';
+import {AuthContext} from '@/contexts/AuthContext';
+import {AuthContextType} from '@/types/auth';
+import {AUTH_ROUTES} from '@/constants/auth';
 
 export function useAuth(): AuthContextType {
   const context = useContext(AuthContext);
