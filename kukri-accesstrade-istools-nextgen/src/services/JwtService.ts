@@ -7,7 +7,7 @@ export class JwtService {
   private stringService: StringService;
   private userUid: string | null = null;
   private secretKey: string | null = null;
-  readonly timestampCacheExpirationInSeconds: number = 3;
+  readonly timestampCacheExpirationInSeconds: number = 300;
 
   constructor() {
     this.stringService = new StringService();

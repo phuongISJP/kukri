@@ -1,10 +1,10 @@
 import '@testing-library/jest-dom';
 
 // Set NODE_ENV to test to avoid production React issues
-process.env.NODE_ENV = 'test';
+process.env.NEXT_PUBLIC_NODE_ENV = 'test';
 
 // Suppress React warnings in test environment
-process.env.NODE_ENV = 'test';
+process.env.NEXT_PUBLIC_NODE_ENV = 'test';
 
 // Mock React's internal warning functions to suppress warnings
 const originalWarn = console.warn;

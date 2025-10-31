@@ -90,12 +90,12 @@ const Pagination: React.FC<PaginationProps> = ({
         {/* Row 2: Navigation Controls - Right side on desktop, full width on mobile */}
         <div className="flex items-center justify-between sm:justify-end gap-2">
           {/* Page info - Always visible but compact on mobile */}
-          <div className="text-xs sm:text-sm text-gray-600 whitespace-nowrap">
+          <div className="text-xs sm:text-sm text-gray-600 whitespace-nowrap transition-all duration-300 ease-in-out">
             Page {adjustedPagination.currentPage} of {adjustedPagination.totalPages}
           </div>
 
           {showNavigationControls && (
-          <div className="hidden lg:flex text-sm text-gray-600 mr-2">
+          <div className="hidden lg:flex text-sm text-gray-600 mr-2 transition-all duration-300 ease-in-out">
             {((adjustedPagination.currentPage - 1) * adjustedPagination.pageSize) + 1} - {Math.min(adjustedPagination.currentPage * adjustedPagination.pageSize, adjustedPagination.totalRecords)} of {adjustedPagination.totalRecords.toLocaleString()}
           </div>
           )}
@@ -106,7 +106,7 @@ const Pagination: React.FC<PaginationProps> = ({
             <button
               onClick={() => onPageChange(1, adjustedPagination.pageSize)}
               disabled={adjustedPagination.currentPage <= 1}
-              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation"
+              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation transition-all duration-200 ease-in-out hover:scale-105 active:scale-95"
               title="First page"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -119,7 +119,7 @@ const Pagination: React.FC<PaginationProps> = ({
               {...getTestId(testId ? `${testId}-previous` : 'pagination-previous')}
               onClick={() => onPageChange(adjustedPagination.currentPage - 1, adjustedPagination.pageSize)}
               disabled={adjustedPagination.currentPage <= 1}
-              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation"
+              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation transition-all duration-200 ease-in-out hover:scale-105 active:scale-95"
               title="Previous page"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -147,10 +147,10 @@ const Pagination: React.FC<PaginationProps> = ({
                   key={pageNum}
                   onClick={() => onPageChange(pageNum, adjustedPagination.pageSize)}
                   className={cn(
-                    "w-8 h-8 flex items-center justify-center text-sm border rounded transition-colors",
+                    "w-8 h-8 flex items-center justify-center text-sm border rounded transition-all duration-300 ease-in-out",
                     isCurrent
-                      ? "bg-primary-600 border-primary-600 text-white"
-                      : "border-gray-300 hover:bg-gray-50 text-gray-700"
+                      ? "bg-primary-600 border-primary-600 text-white scale-110"
+                      : "border-gray-300 hover:bg-gray-50 text-gray-700 hover:scale-105"
                   )}
                 >
                   {pageNum}
@@ -165,7 +165,7 @@ const Pagination: React.FC<PaginationProps> = ({
               {...getTestId(testId ? `${testId}-next` : 'pagination-next')}
               onClick={() => onPageChange(adjustedPagination.currentPage + 1, adjustedPagination.pageSize)}
               disabled={adjustedPagination.currentPage >= adjustedPagination.totalPages}
-              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation"
+              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation transition-all duration-200 ease-in-out hover:scale-105 active:scale-95"
               title="Next page"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -177,7 +177,7 @@ const Pagination: React.FC<PaginationProps> = ({
             <button
               onClick={() => onPageChange(adjustedPagination.totalPages, adjustedPagination.pageSize)}
               disabled={adjustedPagination.currentPage >= adjustedPagination.totalPages}
-              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation"
+              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation transition-all duration-200 ease-in-out hover:scale-105 active:scale-95"
               title="Last page"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

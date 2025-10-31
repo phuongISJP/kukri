@@ -8,7 +8,7 @@
  * This is separated to make testing easier and avoid module caching issues
  */
 export function _isProduction(): boolean {
-  return process.env.NODE_ENV === 'production';
+  return process.env.NEXT_PUBLIC_NODE_ENV === 'production';
 }
 
 /**

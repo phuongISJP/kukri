@@ -33,7 +33,7 @@ describe('SignInForm', () => {
   const mockSignIn = jest.fn();
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    jest.resetAllMocks();
     mockPush.mockClear();
     mockSearchParamsGet.mockClear();
 
@@ -343,7 +343,8 @@ describe('SignInForm', () => {
     it('SHOULD handle sign in error WHEN signIn fails WHEN condition is met', async () => {
       // given
       const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
-      mockSignIn.mockRejectedValue(new Error('Authentication failed'));
+      mockSignIn.mockRejectedValueOnce(new Error('Authentication failed'));
+      mockSearchParamsGet.mockReturnValue(null);
       render(<SignInForm />);
       const userIdInput = screen.getByLabelText(/user id/i);
       const passwordInput = screen.getByLabelText(/password/i);
@@ -359,7 +360,6 @@ describe('SignInForm', () => {
         expect(mockSignIn).toHaveBeenCalled();
       });
 
-      // Wait for error handling to complete
       await waitFor(() => {
         expect(consoleError).toHaveBeenCalledWith('Sign in failed:', expect.any(Error));
       });

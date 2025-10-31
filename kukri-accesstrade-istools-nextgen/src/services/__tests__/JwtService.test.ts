@@ -261,7 +261,7 @@ describe('JwtService', () => {
   describe('timestamp caching', () => {
     it('SHOULD respect timestampCacheExpirationInSeconds property WHEN service is initialized WHEN condition is met', () => {
       // given/when/then
-      expect(jwtService.timestampCacheExpirationInSeconds).toBe(3);
+      expect(jwtService.timestampCacheExpirationInSeconds).toBe(300);
     });
 
     it('SHOULD invalidate cache WHEN expiration time has passed WHEN condition is met', async () => {

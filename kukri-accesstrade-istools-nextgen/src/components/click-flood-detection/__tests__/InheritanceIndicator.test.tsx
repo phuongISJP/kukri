@@ -26,11 +26,12 @@ jest.mock('lucide-react', () => ({
 
 jest.mock('@/utils/testId', () => ({
     getTestIdValue: (value: string) => value,
+    getTestId: (value: string) => ({ 'data-testid': value }),
 }));
 
 describe('InheritanceIndicator', () => {
     const defaultProps = {
-        ruleId: 'rule-123',
+        configurationId: 'rule-123',
         inheritanceChain: ['Global', 'Campaign', 'Rule'],
     };
 
@@ -144,7 +145,7 @@ describe('InheritanceIndicator', () => {
 
             // then
             const tooltip = screen.getByTestId('warning-tooltip');
-            expect(tooltip).toHaveTextContent('⚠️ Missing parent rule');
+            expect(tooltip).toHaveTextContent('⚠️ Missing parent configuration');
         });
 
         it('SHOULD display conflict warning in tooltip WHEN condition is met', () => {
@@ -174,7 +175,7 @@ describe('InheritanceIndicator', () => {
             const tooltip = screen.getByTestId('warning-tooltip');
             expect(tooltip).toHaveTextContent('Inheritance chain: Global → Campaign → Rule');
             expect(tooltip).toHaveTextContent('• Custom warning');
-            expect(tooltip).toHaveTextContent('⚠️ Missing parent rule');
+            expect(tooltip).toHaveTextContent('⚠️ Missing parent configuration');
             expect(tooltip).toHaveTextContent('⚠️ Threshold conflicts detected');
         });
     });
@@ -222,7 +223,7 @@ describe('InheritanceIndicator', () => {
 
         it('SHOULD handle special characters in rule ID WHEN condition is met', () => {
             // when
-            render(<InheritanceIndicator {...defaultProps} ruleId="rule@123#special"/>);
+            render(<InheritanceIndicator {...defaultProps} configurationId="rule@123#special"/>);
 
             // then
             expect(screen.getByTestId('inheritance-chain-rule@123#special')).toBeInTheDocument();

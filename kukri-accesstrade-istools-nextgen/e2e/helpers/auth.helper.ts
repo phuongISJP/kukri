@@ -1,4 +1,5 @@
 import CryptoJS from 'crypto-js';
+import { createHash } from 'crypto';
 
 /**
  * Authentication Helper Utilities for E2E Tests
@@ -76,11 +77,9 @@ export async function hashMd5(input: string): Promise<string> {
  * Generate SHA256 hash of a string (for authorization)
  */
 export async function hashSha256(input: string): Promise<string> {
-  const encoder = new TextEncoder();
-  const data = encoder.encode(input);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  const hash = createHash('sha256');
+  hash.update(input);
+  return hash.digest('hex');
 }
 
 /**
@@ -185,8 +184,8 @@ export interface TestCredentials {
  * Get test credentials from environment
  */
 export function getTestCredentials(): TestCredentials {
-  const userId = process.env.TEST_USER_ID;
-  const password = process.env.TEST_USER_PASSWORD;
+  const userId = process.env.NEXT_PUBLIC_TEST_USER_ID;
+  const password = process.env.NEXT_PUBLIC_TEST_USER_PASSWORD;
 
   if (!userId || !password) {
     throw new Error(
@@ -204,7 +203,7 @@ export function getTestCredentials(): TestCredentials {
  * Check if test credentials are available
  */
 export function hasTestCredentials(): boolean {
-  return !!(process.env.TEST_USER_ID && process.env.TEST_USER_PASSWORD);
+  return !!(process.env.NEXT_PUBLIC_TEST_USER_ID && process.env.NEXT_PUBLIC_TEST_USER_PASSWORD);
 }
 
 /**

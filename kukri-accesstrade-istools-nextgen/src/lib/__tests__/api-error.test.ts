@@ -60,12 +60,18 @@ describe('ApiError', () => {
       // when
       const error500 = new ApiError('Error', 500);
       const error502 = new ApiError('Error', 502);
+      const error503 = new ApiError('Error', 503);
+      const error504 = new ApiError('Error', 504);
+      const error429 = new ApiError('Error', 429);
       const error599 = new ApiError('Error', 599);
 
       // then
-      expect(error500.isRetryable).toBe(true);
+      expect(error500.isRetryable).toBe(false);
       expect(error502.isRetryable).toBe(true);
-      expect(error599.isRetryable).toBe(true);
+      expect(error503.isRetryable).toBe(true);
+      expect(error504.isRetryable).toBe(true);
+      expect(error429.isRetryable).toBe(true);
+      expect(error599.isRetryable).toBe(false);
     });
 
     it('SHOULD set isRetryable to false WHEN status is 4xx WHEN condition is met', () => {
@@ -137,12 +143,13 @@ describe('ApiError', () => {
   });
 
   describe('checkIfRetryable', () => {
-    it('SHOULD return true for status 500 WHEN checkIfRetryable is called WHEN condition is met', () => {
+    it('SHOULD return false for status 500 WHEN checkIfRetryable is called WHEN condition is met', () => {
       // when
       const error = new ApiError('Error', 500);
 
       // then
-      expect(error.isRetryable).toBe(true);
+      // 500 Internal Server Error is NOT retryable (application error)
+      expect(error.isRetryable).toBe(false);
     });
 
     it('SHOULD return true for status 503 WHEN checkIfRetryable is called WHEN condition is met', () => {
@@ -221,7 +228,7 @@ describe('ApiError', () => {
         statusText: 'Internal Server Error',
         code: 'TEST_CODE',
         correlationId: 'test-123',
-        isRetryable: true,
+        isRetryable: false,
         retryCount: 2,
         timestamp: error.timestamp,
         config: undefined,
@@ -592,6 +599,434 @@ describe('ApiError', () => {
     });
   });
 
+  describe('extractErrorMessage', () => {
+    it('SHOULD extract original message WHEN error has message property', () => {
+      // given
+      const error = { message: 'Original error message' };
+      const response: ApiResponse = {
+        data: { errorMessage: 'API error message' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('Original error message');
+    });
+
+    it('SHOULD extract errorMessage from response WHEN no original message', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: { errorMessage: 'API error message' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('API error message');
+    });
+
+    it('SHOULD extract message from response WHEN errorMessage not available', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: { message: 'API message' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('API message');
+    });
+
+    it('SHOULD extract error from response WHEN message not available', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: { error: 'API error' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('API error');
+    });
+
+    it('SHOULD extract string response data WHEN object data not available', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: 'String error message',
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('String error message');
+    });
+
+    it('SHOULD return fallback message WHEN no data available', () => {
+      // given
+      const error = { message: '' };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle empty string response data WHEN response data is empty', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: '',
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle null response data WHEN response data is null', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: null,
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle non-object response data WHEN response data is not object', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: 123,
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle error with null message WHEN error message is null', () => {
+      // given
+      const error = { message: null };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle error with undefined message WHEN error message is undefined', () => {
+      // given
+      const error = {};
+
+      // when
+      const result = ApiError['extractErrorMessage'](error);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle error with whitespace message WHEN error message is whitespace', () => {
+      // given
+      const error = { message: '   ' };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle response data with whitespace strings WHEN response data has whitespace', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: { errorMessage: '   ', message: '   ', error: '   ' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+  });
+
+  describe('extractErrorMessage', () => {
+    it('SHOULD extract original message WHEN error has message property', () => {
+      // given
+      const error = { message: 'Original error message' };
+      const response: ApiResponse = {
+        data: { errorMessage: 'Response error message' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('Original error message');
+    });
+
+    it('SHOULD extract errorMessage from response WHEN no original message', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: { errorMessage: 'Response error message' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('Response error message');
+    });
+
+    it('SHOULD extract message from response WHEN errorMessage not available', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: { message: 'Response message' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('Response message');
+    });
+
+    it('SHOULD extract error from response WHEN message not available', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: { error: 'Response error' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('Response error');
+    });
+
+    it('SHOULD extract string response data WHEN object data not available', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: 'String error message',
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('String error message');
+    });
+
+    it('SHOULD return fallback message WHEN no data available', () => {
+      // given
+      const error = { message: '' };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle empty string response data WHEN response data is empty', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: '',
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle null response data WHEN response data is null', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: null,
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle non-object response data WHEN response data is not object', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: 123,
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+
+    it('SHOULD handle error with null message WHEN error message is null', () => {
+      // given
+      const error = { message: null };
+      const response: ApiResponse = {
+        data: { errorMessage: 'Response error message' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('Response error message');
+    });
+
+    it('SHOULD handle error with undefined message WHEN error message is undefined', () => {
+      // given
+      const error = { message: undefined };
+      const response: ApiResponse = {
+        data: { errorMessage: 'Response error message' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('Response error message');
+    });
+
+    it('SHOULD handle error with whitespace message WHEN error message is whitespace', () => {
+      // given
+      const error = { message: '   ' };
+      const response: ApiResponse = {
+        data: { errorMessage: 'Response error message' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('Response error message');
+    });
+
+    it('SHOULD handle response data with whitespace strings WHEN response data has whitespace', () => {
+      // given
+      const error = { message: '' };
+      const response: ApiResponse = {
+        data: { errorMessage: '   ', message: '   ', error: '   ' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: {},
+      };
+
+      // when
+      const result = ApiError['extractErrorMessage'](error, response);
+
+      // then
+      expect(result).toBe('An unexpected error occurred');
+    });
+  });
+
   describe('integration scenarios', () => {
     it('SHOULD create complete error object for 500 error WHEN server fails WHEN condition is met', () => {
       // given
@@ -615,7 +1050,7 @@ describe('ApiError', () => {
       // then
       expect(error.message).toBe('Server error occurred');
       expect(error.status).toBe(500);
-      expect(error.isRetryable).toBe(true);
+      expect(error.isRetryable).toBe(false); // 500 is not retryable - only 502/503/504/429 or no status
       expect(error.correlationId).toBe('abc-123');
       expect(error.config).toEqual(config);
       expect(error.response).toEqual(response);

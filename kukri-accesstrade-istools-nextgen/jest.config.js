@@ -14,7 +14,7 @@ const customJestConfig = {
   
   // Ensure tests run in development mode
   globals: {
-    'process.env.NODE_ENV': 'test',
+    'process.env.NEXT_PUBLIC_NODE_ENV': 'test',
   },
 
   // Module resolution

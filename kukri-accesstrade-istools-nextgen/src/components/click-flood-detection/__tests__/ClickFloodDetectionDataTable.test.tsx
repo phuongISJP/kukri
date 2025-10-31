@@ -6,44 +6,45 @@
 import React from 'react';
 import { render, screen, waitFor, act } from '@testing-library/react';
 import ClickFloodDetectionDataTable from '../ClickFloodDetectionDataTable';
-import { CFDRuleWithInheritance } from '@/types/cfd';
+import { CFDConfigurationWithInheritance } from '@/types/cfd';
 
 jest.mock('../CFDSearchResultsContainer', () => ({
   __esModule: true,
-  default: ({ data, loading, error, onRuleUpdate, onBulkAction, onRefresh, onAddRule, onEditRule, hasSearched }: any) => (
+  default: ({ data, loading, error, onConfigurationUpdate, onBulkAction, onRefresh, onAddConfiguration, onEditConfiguration, hasSearched }: any) => (
     <div data-testid="cfd-search-results">
       <div>Data count: {data.length}</div>
       <div>Loading: {loading ? 'yes' : 'no'}</div>
       {error && <div>Error: {error}</div>}
-      {onRuleUpdate && <button onClick={() => onRuleUpdate(1, { status: true })}>Update Rule</button>}
+      {onConfigurationUpdate && <button onClick={() => onConfigurationUpdate(1, { status: true })}>Update Rule</button>}
       {onBulkAction && <button onClick={() => onBulkAction('enable', [1, 2])}>Bulk Action</button>}
       {onRefresh && <button onClick={onRefresh}>Refresh</button>}
-      {onAddRule && <button onClick={onAddRule}>Add</button>}
-      {onEditRule && <button onClick={() => onEditRule({} as any)}>Edit</button>}
+      {onAddConfiguration && <button onClick={onAddConfiguration}>Add</button>}
+      {onEditConfiguration && <button onClick={() => onEditConfiguration({} as any)}>Edit</button>}
       <div>HasSearched: {hasSearched ? 'yes' : 'no'}</div>
     </div>
   ),
 }));
 
-const createMockRule = (id: number): CFDRuleWithInheritance => ({
+const createMockRule = (id: number): CFDConfigurationWithInheritance => ({
   id,
-  config_level: 'CAMPAIGN',
-  campaign_id: 123,
-  site_id: [1],
-  threshold_minute: 100,
-  threshold_hour: 1000,
-  threshold_day: 10000,
-  enable_detect_minute: true,
-  enable_detect_hour: true,
-  enable_detect_day: true,
-  email_recipients: ['test@example.com'],
+  configLevel: 'CAMPAIGN',
+  campaignId: 123,
+  siteIds: [1],
+  minuteThreshold: 100,
+  hourThreshold: 1000,
+  dayThreshold: 10000,
+  enableDetectMinute: true,
+  enableDetectHour: true,
+  enableDetectDay: true,
+  enableNotification: true,
+  emailRecipients: ['test@example.com'],
   status: true,
-  created_at: '2024-01-01T00:00:00Z',
-  created_by: 'admin',
+  updatedOn: '2024-01-01T00:00:00Z',
+  createdBy: 'admin',
   inheritedThresholds: {
-    minute: { value: 100, source: 'GLOBAL', inherited: false, enabled: true },
-    hour: { value: 1000, source: 'GLOBAL', inherited: false, enabled: true },
-    day: { value: 10000, source: 'GLOBAL', inherited: false, enabled: true },
+    minuteThreshold: { value: 100, source: 'GLOBAL', inherited: false, enabled: true },
+    hourThreshold: { value: 1000, source: 'GLOBAL', inherited: false, enabled: true },
+    dayThreshold: { value: 10000, source: 'GLOBAL', inherited: false, enabled: true },
   },
   inheritanceChain: [],
   hasConflicts: false,
@@ -51,7 +52,6 @@ const createMockRule = (id: number): CFDRuleWithInheritance => ({
 });
 
 describe('ClickFloodDetectionDataTable', () => {
-  const mockOnDataChange = jest.fn();
   const mockOnAddRule = jest.fn();
   const mockOnEditRule = jest.fn();
 
@@ -60,15 +60,15 @@ describe('ClickFloodDetectionDataTable', () => {
   });
 
   describe('Initial data rendering', () => {
-    it('SHOULD render with initialData  ', () => {
+    it('SHOULD render with data  ', () => {
       
       // given
       // No setup required
 
       // when
-      const initialData = [createMockRule(1), createMockRule(2)];
+      const data = [createMockRule(1), createMockRule(2)];
 
-      render(<ClickFloodDetectionDataTable initialData={initialData} />);
+      render(<ClickFloodDetectionDataTable data={data} />);
 
       expect(screen.getByText('Data count: 2')).toBeInTheDocument();
     });
@@ -87,7 +87,7 @@ render(<ClickFloodDetectionDataTable />);
     
     });
 
-    it('SHOULD update data WHEN initialData changes  ', () => {
+    it('SHOULD update data WHEN data changes  ', () => {
       
       // given
       // No setup required
@@ -98,13 +98,13 @@ const { rerender
       // then
       // Add assertions here
      } = render(
-        <ClickFloodDetectionDataTable initialData={[createMockRule(1)]} />
+        <ClickFloodDetectionDataTable data={[createMockRule(1)]} />
       );
 
       expect(screen.getByText('Data count: 1')).toBeInTheDocument();
 
       rerender(
-        <ClickFloodDetectionDataTable initialData={[createMockRule(1), createMockRule(2), createMockRule(3)]} />
+        <ClickFloodDetectionDataTable data={[createMockRule(1), createMockRule(2), createMockRule(3)]} />
       );
 
       expect(screen.getByText('Data count: 3')).toBeInTheDocument();
@@ -112,13 +112,13 @@ const { rerender
   });
 
   describe('Loading state', () => {
-    it('SHOULD pass searchLoading to container  ', () => {
+    it('SHOULD pass loading to container  ', () => {
       
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionDataTable searchLoading={true
+render(<ClickFloodDetectionDataTable loading={true
 
       // then
       // Add assertions here
@@ -204,7 +204,7 @@ render(<ClickFloodDetectionDataTable />);
       // No setup required
 
       // when
-      render(<ClickFloodDetectionDataTable initialData={[createMockRule(1)]} />);
+      render(<ClickFloodDetectionDataTable data={[createMockRule(1)]} />);
 
       const updateButton = screen.getByText('Update Rule');
       
@@ -250,7 +250,7 @@ render(<ClickFloodDetectionDataTable />);
       // No setup required
 
       // when
-      render(<ClickFloodDetectionDataTable initialData={[createMockRule(1)]} />);
+      render(<ClickFloodDetectionDataTable data={[createMockRule(1)]} />);
 
       const bulkButton = screen.getByText('Bulk Action');
       
@@ -271,7 +271,7 @@ render(<ClickFloodDetectionDataTable />);
       // No setup required
 
       // when
-      render(<ClickFloodDetectionDataTable initialData={[createMockRule(1)]} />);
+      render(<ClickFloodDetectionDataTable data={[createMockRule(1)]} />);
 
       const refreshButton = screen.getByText('Refresh');
       
@@ -286,7 +286,7 @@ render(<ClickFloodDetectionDataTable />);
   });
 
   describe('Callback props', () => {
-    it('SHOULD pass onAddRule to container WHEN condition is met', () => {
+    it('SHOULD pass onAddConfiguration to container WHEN condition is met', () => {
       
       // given
       // No setup required
@@ -294,7 +294,7 @@ render(<ClickFloodDetectionDataTable />);
       // when
 render(
         <ClickFloodDetectionDataTable
-          onAddRule={mockOnAddRule
+          onAddConfiguration={mockOnAddRule
 
       // then
       // Add assertions here
@@ -306,7 +306,7 @@ render(
       expect(addButton).toBeInTheDocument();
     });
 
-    it('SHOULD pass onEditRule to container WHEN condition is met', () => {
+    it('SHOULD pass onEditConfiguration to container WHEN condition is met', () => {
       
       // given
       // No setup required
@@ -314,7 +314,7 @@ render(
       // when
 render(
         <ClickFloodDetectionDataTable
-          onEditRule={mockOnEditRule
+          onEditConfiguration={mockOnEditRule
 
       // then
       // Add assertions here
@@ -332,7 +332,7 @@ render(
       // No setup required
 
       // when
-const initialData = [createMockRule(1)];
+const initialData = [createMockRule(1), createMockRule(2), createMockRule(3)];
 
       const { rerender
 
@@ -340,24 +340,20 @@ const initialData = [createMockRule(1)];
       // Add assertions here
      } = render(
         <ClickFloodDetectionDataTable
-          initialData={initialData}
-          onDataChange={mockOnDataChange}
+          data={initialData}
         />
       );
 
-      await waitFor(() => {
-        expect(mockOnDataChange).toHaveBeenCalled();
-      });
+      expect(screen.getByText('Data count: 3')).toBeInTheDocument();
 
       rerender(
         <ClickFloodDetectionDataTable
-          initialData={[createMockRule(1), createMockRule(2)]}
-          onDataChange={mockOnDataChange}
+          data={[createMockRule(1), createMockRule(2)]}
         />
       );
 
       await waitFor(() => {
-        expect(mockOnDataChange).toHaveBeenCalledTimes(2);
+        expect(screen.getByText('Data count: 2')).toBeInTheDocument();
       });
     });
   });

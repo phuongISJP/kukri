@@ -10,6 +10,7 @@ import {
   hasTestCredentials
 } from '../helpers/auth.helper';
 import * as fs from 'fs';
+import * as path from 'path';
 
 /**
  * Authentication Feature Test Suite
@@ -22,7 +23,7 @@ import * as fs from 'fs';
  * - Cookie/localStorage synchronization
  */
 
-const hasAuthState = fs.existsSync('e2e/.auth/user.json');
+const hasAuthState = fs.existsSync(path.resolve(process.cwd(), 'e2e/.auth/user.json'));
 
 test.describe('Authentication Feature', () => {
 
@@ -370,8 +371,8 @@ test.describe('Authentication Feature', () => {
       await signInPage.signIn(credentials.userId, credentials.password);
       await signInPage.waitForSignInSuccess();
 
-      // Try to access sign-in page again
-      await signInPage.goto();
+      // Try to access sign-in page again - should redirect immediately
+      await page.goto('/sign-in');
       await page.waitForURL(/\/istools/, { timeout: 5000 });
       expect(page.url()).toContain('/istools');
     });
@@ -1231,8 +1232,9 @@ test.describe('Authentication Feature', () => {
       expect(page.url()).toContain('returnUrl');
       expect(page.url()).toContain('click-flood-detection');
 
-      await signInPage.fillUserId(process.env.TEST_USER_ID || '');
-      await signInPage.fillPassword(process.env.TEST_USER_PASSWORD || '');
+      const credentials = getTestCredentials();
+      await signInPage.fillUserId(credentials.userId);
+      await signInPage.fillPassword(credentials.password);
       await signInPage.clickSignIn();
 
       await expect(page).toHaveURL(/click-flood-detection/, { timeout: 10000 });
@@ -1616,8 +1618,8 @@ test.describe('Authentication Feature', () => {
       expect(returnUrl).toContain('click-flood-detection');
 
       await signInPage.signIn(
-        process.env.TEST_USER_ID || 'test-user-id',
-        process.env.TEST_USER_PASSWORD || 'testpassword'
+        process.env.NEXT_PUBLIC_TEST_USER_ID || 'test-user-id',
+        process.env.NEXT_PUBLIC_TEST_USER_PASSWORD || 'testpassword'
       );
 
       await expect(page).toHaveURL(/\/istools\/click-flood-detection/, { timeout: 10000 });

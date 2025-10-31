@@ -1,59 +1,115 @@
-export interface CFDRule {
+import {
+  CFDConfigLevel,
+  CFDStatusFilter,
+  CFDActionType,
+  CFDFormMode,
+  CFDViewMode,
+  CFDSortField,
+  CFDDisplayLabel,
+} from '@/constants/cfd';
+
+export interface ClickFloodDetectionConfigRequest {
+  configLevel: CFDConfigLevel;
+  campaignId: number | null;
+  siteIds: number[] | null;
+  minuteThreshold: number;
+  enableDetectMinute: boolean;
+  hourThreshold: number;
+  enableDetectHour: boolean;
+  dayThreshold: number;
+  enableDetectDay: boolean;
+  enableNotification: boolean;
+  emailRecipients: string[] | null;
+}
+
+export interface UpdateClickFloodConfigStatusRequest {
+  cfcIds: number[];  
+  status: boolean;   
+}
+
+export interface ClickFloodDetectionConfigApiResponse {
   id: number;
-  config_level: 'GLOBAL' | 'CAMPAIGN' | 'CAMPAIGN_SITE';
-  campaign_id: number | null;
-  site_id: number[] | null;
-  threshold_minute: number | null;
-  enable_detect_minute: boolean;
-  threshold_hour: number | null;
-  enable_detect_hour: boolean;
-  threshold_day: number | null;
-  enable_detect_day: boolean;
+  configLevel: CFDConfigLevel;
+  campaignId: number | null;
+  siteIds: number[] | null;
+  minuteThreshold: number;
+  enableDetectMinute: boolean;
+  hourThreshold: number;
+  enableDetectHour: boolean;
+  dayThreshold: number;
+  enableDetectDay: boolean;
+  enableNotification: boolean;
+  emailRecipients: string | string[] | null;
+  status?: boolean;
+  createdOn?: string;
+  createdBy?: string;
+  updatedOn: string;
+  updatedBy?: string | null;
+}
+
+export interface ClickFloodDetectionConfigResponse {
+  id: number;
+  configLevel: CFDConfigLevel;
+  campaignId: number | null;
+  siteIds: number[] | null;
+  minuteThreshold: number;
+  enableDetectMinute: boolean;
+  hourThreshold: number;
+  enableDetectHour: boolean;
+  dayThreshold: number;
+  enableDetectDay: boolean;
+  enableNotification: boolean;
+  emailRecipients: string[];
   status: boolean;
-  email_recipients: string[];
-  created_at: string;
-  created_by: string;
+  updatedOn: string;
+  createdOn?: string;
+  createdBy?: string;
+  updatedBy?: string | null;
+}
+
+export interface CFDConfiguration extends ClickFloodDetectionConfigResponse {
+  createdBy?: string;
   name?: string;
   lastModified?: string;
   children?: number[];
 }
 
-export interface CFDRuleWithInheritance extends CFDRule {
+export interface CFDConfigurationWithInheritance extends CFDConfiguration {
   inheritedThresholds: {
-    minute: { value: number | null; source: string; inherited: boolean; enabled: boolean };
-    hour: { value: number | null; source: string; inherited: boolean; enabled: boolean };
-    day: { value: number | null; source: string; inherited: boolean; enabled: boolean };
+    minuteThreshold: { value: number | null; source: string; inherited: boolean; enabled: boolean };
+    hourThreshold: { value: number | null; source: string; inherited: boolean; enabled: boolean };
+    dayThreshold: { value: number | null; source: string; inherited: boolean; enabled: boolean };
   };
   inheritanceChain: number[];
   hasConflicts: boolean;
   isOrphaned: boolean;
 }
 
-export interface CFDRuleHierarchy {
-  rule: CFDRuleWithInheritance;
-  children: CFDRuleHierarchy[];
+export interface CFDConfigurationHierarchy {
+  configuration: CFDConfigurationWithInheritance;
+  children: CFDConfigurationHierarchy[];
   isExpanded: boolean;
   level: number;
 }
 
-export interface CFDRulesResponse {
-  data: CFDRule[];
+export type CFDConfigurationsResponse = ClickFloodDetectionConfigResponse[];
+
+export interface CFDConfigurationsResponseWrapper {
+  data: CFDConfiguration[];
 }
 
-export type ViewMode = 'group' | 'list';
-
 export interface CFDTableState {
-  selectedRules: Set<number>;
-  expandedRules: Set<number>;
-  sortBy: 'created_at' | 'config_level' | 'campaign_id' | 'site_id' | 'status' | 'lastModified';
+  selectedConfigurations: Set<number>;
+  expandedConfigurations: Set<number>;
+  sortBy: CFDSortField;
   sortDirection: 'asc' | 'desc';
-  viewMode: ViewMode;
+  viewMode: CFDViewMode;
   filter?: CFDFilters;
 }
 
 export interface BulkAction {
-  type: 'enable' | 'disable';
-  ruleIds: number[];
+  type: CFDActionType;
+  configurationIds: number[];
 }
 
 export interface CFDValidationResult {
@@ -62,60 +118,61 @@ export interface CFDValidationResult {
   conflicts: string[];
 }
 
-export type CFDRuleSource = 'Global' | 'Campaign' | 'Site-Specific';
+export type CFDConfigurationSource = CFDDisplayLabel;
 
 export interface ThresholdSource {
   value: number | null;
-  source: CFDRuleSource;
+  source: CFDConfigurationSource;
   inherited: boolean;
-  ruleId?: string;
+  configurationId?: string;
 }
 
-export interface CFDRulesData {
-  globalRules: CFDRule[];
-  campaignRules: CFDRule[];
-  siteRules: CFDRule[];
-  orphanedRules: CFDRule[];
-  conflictRules: CFDRule[];
+export interface CFDConfigurationsData {
+  globalConfigurations: CFDConfiguration[];
+  campaignConfigurations: CFDConfiguration[];
+  siteConfigurations: CFDConfiguration[];
+  orphanedConfigurations: CFDConfiguration[];
+  conflictConfigurations: CFDConfiguration[];
 }
 
 export interface CFDFilters {
-  configLevel?: 'GLOBAL' | 'CAMPAIGN' | 'CAMPAIGN_SITE' | 'ALL';
+  configLevel?: CFDConfigLevel | CFDStatusFilter;
   campaignId?: string | null;
   siteIds?: string;
-  status?: 'ENABLE' | 'DISABLE' | 'ALL';
+  status?: CFDStatusFilter;
 }
 
-export interface CFDRuleFormData {
-  config_level: 'GLOBAL' | 'CAMPAIGN' | 'CAMPAIGN_SITE';
-  campaign_id: string | null;
-  site_id: string;
-  threshold_minute: string;
-  enable_detect_minute: boolean;
-  threshold_hour: string;
-  enable_detect_hour: boolean;
-  threshold_day: string;
-  enable_detect_day: boolean;
-  email_recipients: string;
+export interface CFDConfigurationFormData {
+  configLevel: CFDConfigLevel;
+  campaignId: string | null;
+  siteIds: string;
+  minuteThreshold: string;
+  enableDetectMinute: boolean;
+  hourThreshold: string;
+  enableDetectHour: boolean;
+  dayThreshold: string;
+  enableDetectDay: boolean;
+  enableNotification: boolean;
+  emailRecipients: string;
   status: boolean;
 }
 
-export interface CFDRuleFormErrors {
-  campaign_id?: string;
-  site_id?: string;
-  threshold_minute?: string;
-  threshold_hour?: string;
-  threshold_day?: string;
-  email_recipients?: string;
+export interface CFDConfigurationFormErrors {
+  campaignId?: string;
+  siteIds?: string;
+  minuteThreshold?: string;
+  hourThreshold?: string;
+  dayThreshold?: string;
+  emailRecipients?: string;
 }
 
-export type CFDFormMode = 'create' | 'edit';
-
-export interface CFDRuleFormModalProps {
+export interface CFDConfigurationFormModalProps {
   open: boolean;
   onClose: () => void;
   mode: CFDFormMode;
-  rule?: CFDRule | null;
-  onSubmit: (rule: Partial<CFDRule>) => Promise<void>;
-  allRules?: CFDRule[];
+  configuration?: CFDConfiguration | null;
+  onSubmit: (configuration: Partial<CFDConfiguration>) => Promise<void>;
+  allConfigurations?: CFDConfiguration[];
 }
+
+export type { CFDFormMode };

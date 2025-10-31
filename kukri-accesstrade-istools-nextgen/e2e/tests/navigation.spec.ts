@@ -1,5 +1,6 @@
 import { expect, test } from '../fixtures/auth.fixture';
 import * as fs from 'fs';
+import * as path from 'path';
 
 /**
  * Navigation & Layout Feature Test Suite
@@ -13,7 +14,7 @@ import * as fs from 'fs';
  * - Protected route behavior
  */
 
-const hasAuthState = fs.existsSync('e2e/.auth/user.json');
+const hasAuthState = fs.existsSync(path.resolve(process.cwd(), 'e2e/.auth/user.json'));
 
 test.describe('Navigation & Layout Tests', () => {
   test.beforeEach(async ({ authenticatedPage }) => {

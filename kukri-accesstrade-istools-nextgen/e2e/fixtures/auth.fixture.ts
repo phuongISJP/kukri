@@ -1,5 +1,6 @@
 import {Page, test as base} from '@playwright/test';
 import * as fs from 'fs';
+import * as path from 'path';
 
 /**
  * Authentication fixture for E2E tests
@@ -21,8 +22,8 @@ export interface AuthFixtures {
  */
 export async function signIn(
   page: Page,
-  userId: string = process.env.TEST_USER_ID || 'test-user-id',
-  password: string = process.env.TEST_USER_PASSWORD || 'testpassword'
+  userId: string = process.env.NEXT_PUBLIC_TEST_USER_ID || 'test-user-id',
+  password: string = process.env.NEXT_PUBLIC_TEST_USER_PASSWORD || 'testpassword'
 ) {
   await page.goto('/sign-in');
   await page.fill('[data-testid="user-id-input"]', userId);
@@ -60,36 +61,28 @@ export async function getAuthCookies(page: Page) {
 export const test = base.extend<AuthFixtures>({
   // Provide an authenticated page that uses saved storage state
   authenticatedPage: async ({ browser }, use) => {
-    const authStatePath = 'e2e/.auth/user.json';
+    // Use absolute path to match global-setup
+    const authStatePath = path.resolve(process.cwd(), 'e2e/.auth/user.json');
 
     // Check if auth state file exists
     if (!fs.existsSync(authStatePath)) {
-      const userId = process.env.TEST_USER_ID;
-      const password = process.env.TEST_USER_PASSWORD;
-      if (userId && password) {
-        // Try to sign in and create auth state file
-        const tempContext = await browser.newContext();
-        const tempPage = await tempContext.newPage();
-        try {
-          await signIn(tempPage, userId, password);
-          await tempContext.storageState({ path: authStatePath });
-          await tempContext.close();
-          console.log('✅ Auth state file created for E2E tests.');
-        } catch (err) {
-          await tempContext.close();
-          throw new Error(
-            `Failed to create authentication state file. Please check TEST_USER_ID and TEST_USER_PASSWORD in your .env file.\nError: ${err instanceof Error ? err.message : String(err)}`
-          );
-        }
-      } else {
-        throw new Error(
-          'Authentication state file not found and TEST_USER_ID/TEST_USER_PASSWORD are missing.\n' +
-          'Please set these environment variables in your .env file for E2E authentication.\n' +
-          'Example:\n  TEST_USER_ID=your-test-user@example.com\n  TEST_USER_PASSWORD=your-password\nSee .env.example for reference.'
-        );
-      }
+      throw new Error(
+        `Authentication state file not found at ${authStatePath}\n\n` +
+        'This file should be created by global-setup.ts before tests run.\n' +
+        'Please ensure:\n' +
+        '  1. NEXT_PUBLIC_TEST_USER_ID is set in your .env file\n' +
+        '  2. NEXT_PUBLIC_TEST_USER_PASSWORD is set in your .env file\n' +
+        '  3. The dev server is running on http://localhost:3800\n' +
+        '  4. Run tests normally - global-setup will create the auth state automatically\n\n' +
+        'If the error persists:\n' +
+        '  - Check your credentials are correct in .env\n' +
+        '  - Ensure the dev server is accessible\n' +
+        '  - Try deleting e2e/.auth/user.json and re-running tests\n\n' +
+        'See .env.example for reference.'
+      );
     }
 
+    // Create authenticated context from saved state
     const context = await browser.newContext({
       storageState: authStatePath,
     });
@@ -132,17 +125,16 @@ export const test = base.extend<AuthFixtures>({
       });
     });
 
-    // Ensure cookies are set and match expected values
+    // Verify cookies are present
     const cookies = await context.cookies();
     const accountIdCookie = cookies.find(c => c.name === 'accountId');
     if (!accountIdCookie || !accountIdCookie.value) {
-      throw new Error('Authenticated context missing accountId cookie. Check global setup and storage state.');
+      throw new Error(
+        'Authenticated context missing accountId cookie.\n' +
+        'The auth state file may be corrupted or invalid.\n' +
+        'Try deleting e2e/.auth/user.json and re-running tests to regenerate it.'
+      );
     }
-
-    // Optionally sync localStorage if needed
-    // await page.evaluate(() => {
-    //   localStorage.setItem('accountId', document.cookie.replace(/(?:(?:^|.*;\s*)accountId\s*\=\s*([^;]*).*$)|^.*$/, "$1"));
-    // });
 
     await use(page);
     await context.close();
@@ -150,21 +142,26 @@ export const test = base.extend<AuthFixtures>({
 
   // Provide authenticated user details
   authenticatedUser: async ({ browser }, use) => {
-    // Use authenticated context for cookie retrieval
-    const authStatePath = 'e2e/.auth/user.json';
+    // Use absolute path to match global-setup
+    const authStatePath = path.resolve(process.cwd(), 'e2e/.auth/user.json');
+    
+    if (!fs.existsSync(authStatePath)) {
+      throw new Error(`Authentication state file not found at ${authStatePath}. Run global-setup first.`);
+    }
+
     const context = await browser.newContext({
       storageState: authStatePath,
     });
     const page = await context.newPage();
-
     const cookies = await getAuthCookies(page);
 
     await use({
-      userId: process.env.TEST_USER_ID || 'test-user-id',
+      userId: process.env.NEXT_PUBLIC_TEST_USER_ID || 'test-user-id',
       accountId: cookies.accountId || '',
       userUid: cookies.userUid || '',
     });
 
+    await page.close();
     await context.close();
   },
 });

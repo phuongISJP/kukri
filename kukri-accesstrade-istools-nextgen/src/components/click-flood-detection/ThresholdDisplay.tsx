@@ -1,13 +1,13 @@
 'use client';
 
 import React from 'react';
-import {Tooltip, TooltipContent, TooltipProvider, TooltipTrigger} from '@/components/ui/tooltip';
-import {ThresholdSource} from '@/types/cfd';
-import {Badge} from '@/components/ui/badge';
-import {getTestIdValue} from '@/utils/testId';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { ThresholdSource } from '@/types/cfd';
+import { Badge } from '@/components/ui/badge';
+import { getTestId } from '@/utils/testId';
 
 interface BaseThresholdProps {
-    ruleId: string;
+    configurationId: string;
     hasConflict?: boolean;
 }
 
@@ -46,8 +46,8 @@ const getTooltipContent = (label: string, threshold: ThresholdSource, hasConflic
     let content = `${label}: ${formatValue(threshold.value)}`;
     content += `\nSource: ${getSourceIndicator(threshold)}`;
 
-    if (threshold.ruleId) {
-        content += `\nRule ID: ${threshold.ruleId}`;
+    if (threshold.configurationId) {
+        content += `\nConfiguration ID: ${threshold.configurationId}`;
     }
 
     if (hasConflict) {
@@ -58,11 +58,11 @@ const getTooltipContent = (label: string, threshold: ThresholdSource, hasConflic
 };
 
 export const ThresholdBadge: React.FC<SingleThresholdProps> = ({
-                                                                   ruleId,
-                                                                   type,
-                                                                   threshold,
-                                                                   hasConflict = false,
-                                                               }) => {
+    configurationId,
+    type,
+    threshold,
+    hasConflict = false,
+}) => {
     const label = type === 'minute' ? 'Min' : type === 'hour' ? 'Hour' : 'Day';
 
     return (
@@ -76,29 +76,29 @@ export const ThresholdBadge: React.FC<SingleThresholdProps> = ({
               ${hasConflict ? 'border-red-500' : ''}
               cursor-help
             `}
-                        data-testid={getTestIdValue(`threshold-${type}-${ruleId}`)}
+                        {...getTestId(`threshold-${type}-${configurationId}`)}
                     >
-            <span className="font-mono text-xs">
-              {label}: {formatValue(threshold.value)}
-            </span>
+                        <span className="font-mono text-xs">
+                            {label}: {formatValue(threshold.value)}
+                        </span>
                         {hasConflict && (
                             <span
                                 className="ml-1"
-                                data-testid={getTestIdValue(`conflict-indicator-${ruleId}`)}
+                                {...getTestId(`conflict-indicator-${configurationId}`)}
                             >
-                ⚠️
-              </span>
+                                ⚠️
+                            </span>
                         )}
                     </Badge>
                 </TooltipTrigger>
                 <TooltipContent
                     className="max-w-xs whitespace-pre-line"
-                    data-testid={getTestIdValue(hasConflict ? 'conflict-tooltip' : 'threshold-tooltip')}
+                    {...getTestId(hasConflict ? 'conflict-tooltip' : 'threshold-tooltip')}
                 >
                     <div className="space-y-1">
                         <p className="font-semibold">{getTooltipContent(label, threshold, hasConflict)}</p>
                         <p className="text-xs text-muted-foreground"
-                           data-testid={getTestIdValue(`source-indicator-${ruleId}`)}>
+                            {...getTestId(`source-indicator-${configurationId}`)}>
                             {getSourceIndicator(threshold)}
                         </p>
                     </div>
@@ -109,11 +109,11 @@ export const ThresholdBadge: React.FC<SingleThresholdProps> = ({
 };
 
 export const ThresholdCell: React.FC<SingleThresholdProps> = ({
-                                                                  ruleId,
-                                                                  type,
-                                                                  threshold,
-                                                                  hasConflict = false,
-                                                              }) => {
+    configurationId,
+    type,
+    threshold,
+    hasConflict = false,
+}) => {
     const getCellClasses = () => {
         const baseClasses = 'px-3 py-2 text-sm';
 
@@ -136,32 +136,32 @@ export const ThresholdCell: React.FC<SingleThresholdProps> = ({
                 <TooltipTrigger asChild>
                     <div
                         className={getCellClasses()}
-                        data-testid={getTestIdValue(`threshold-${type}-${ruleId}`)}
+                        {...getTestId(`threshold-${type}-${configurationId}`)}
                     >
                         <div className="flex flex-col">
-              <span className="font-mono">
-                {formatValue(threshold.value)}
-              </span>
+                            <span className="font-mono">
+                                {formatValue(threshold.value)}
+                            </span>
                             <span
                                 className="text-xs text-gray-500 mt-1"
-                                data-testid={getTestIdValue(`source-indicator-${ruleId}`)}
+                                {...getTestId(`source-indicator-${configurationId}`)}
                             >
-                {getSourceIndicator(threshold)}
-              </span>
+                                {getSourceIndicator(threshold)}
+                            </span>
                         </div>
                         {hasConflict && (
                             <span
                                 className="text-red-500 text-xs font-bold ml-1"
-                                data-testid={getTestIdValue(`conflict-indicator-${ruleId}`)}
+                                {...getTestId(`conflict-indicator-${configurationId}`)}
                             >
-                ⚠️
-              </span>
+                                ⚠️
+                            </span>
                         )}
                     </div>
                 </TooltipTrigger>
                 <TooltipContent
                     className="max-w-xs whitespace-pre-line"
-                    data-testid={getTestIdValue(hasConflict ? 'conflict-tooltip' : 'threshold-tooltip')}
+                    {...getTestId(hasConflict ? 'conflict-tooltip' : 'threshold-tooltip')}
                 >
                     {getTooltipContent(label, threshold, hasConflict)}
                 </TooltipContent>
@@ -171,26 +171,26 @@ export const ThresholdCell: React.FC<SingleThresholdProps> = ({
 };
 
 export const ThresholdsCell: React.FC<MultipleThresholdsProps> = ({
-                                                                      ruleId,
-                                                                      thresholds,
-                                                                      hasConflict = false,
-                                                                  }) => {
+    configurationId,
+    thresholds,
+    hasConflict = false,
+}) => {
     return (
-        <div className="flex flex-wrap gap-2" data-testid={getTestIdValue(`thresholds-cell-${ruleId}`)}>
+        <div className="flex flex-wrap gap-2" {...getTestId(`thresholds-cell-${configurationId}`)}>
             <ThresholdBadge
-                ruleId={ruleId}
+                configurationId={configurationId}
                 type="minute"
                 threshold={thresholds.minute}
                 hasConflict={hasConflict}
             />
             <ThresholdBadge
-                ruleId={ruleId}
+                configurationId={configurationId}
                 type="hour"
                 threshold={thresholds.hour}
                 hasConflict={hasConflict}
             />
             <ThresholdBadge
-                ruleId={ruleId}
+                configurationId={configurationId}
                 type="day"
                 threshold={thresholds.day}
                 hasConflict={hasConflict}

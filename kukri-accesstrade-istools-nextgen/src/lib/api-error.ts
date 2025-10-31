@@ -40,7 +40,9 @@ export class ApiError extends Error implements ApiErrorInterface {
 
   private checkIfRetryable(): boolean {
     if (!this.status) return true;
-    if (this.status >= 500 && this.status <= 599) return true;
+    if (this.status === 502 || this.status === 503 || this.status === 504 || this.status === 429) {
+      return true;
+    }
 
     return false;
   }
@@ -67,6 +69,52 @@ export class ApiError extends Error implements ApiErrorInterface {
   }
 
   /**
+   * Extracts error message from API response data
+   * Prioritizes original error message over response data fields
+   */
+  private static extractErrorMessage(error: unknown, response?: ApiResponse): string {
+    // First, try to get the original error message
+    const originalMessage = typeof error === 'object' && error !== null && 'message' in error
+      ? (error as { message: string }).message
+      : null;
+
+    if (originalMessage && originalMessage.trim()) {
+      return originalMessage.trim();
+    }
+
+    // If no original message, try to extract from response data
+    if (response?.data) {
+      const responseData = response.data;
+
+      // Check for errorMessage field (case-sensitive)
+      if (typeof responseData === 'object' && responseData !== null) {
+        const data = responseData as Record<string, unknown>;
+
+        // Priority order: errorMessage, message, error
+        if (typeof data.errorMessage === 'string' && data.errorMessage.trim()) {
+          return data.errorMessage.trim();
+        }
+
+        if (typeof data.message === 'string' && data.message.trim()) {
+          return data.message.trim();
+        }
+
+        if (typeof data.error === 'string' && data.error.trim()) {
+          return data.error.trim();
+        }
+      }
+
+      // If response data is a string, use it directly
+      if (typeof responseData === 'string' && responseData.trim()) {
+        return responseData.trim();
+      }
+    }
+
+    // Final fallback
+    return 'An unexpected error occurred';
+  }
+
+  /**
    * Creates an ApiError instance from a generic error object.
    * This is useful for handling errors from underlying libraries like axios or fetch.
    */
@@ -87,8 +135,8 @@ export class ApiError extends Error implements ApiErrorInterface {
       };
     }
 
-    const message =
-      typeof error === 'object' && error !== null && 'message' in error ? (error as { message: string }).message : 'An unexpected error occurred';
+    // Extract the proper error message using the new method
+    const message = this.extractErrorMessage(error, response);
     const status = response?.status;
     const statusText = response?.statusText;
     const request =

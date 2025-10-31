@@ -7,9 +7,9 @@ import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import CFDFilterPanel from '../CFDFilterPanel';
-import { useCFDRuleSearch } from '@/hooks/useCFDRuleSearch';
+import { useCFDConfigurationSearch } from '@/hooks/useCFDConfigurationSearch';
 
-jest.mock('@/hooks/useCFDRuleSearch');
+jest.mock('@/hooks/useCFDConfigurationSearch');
 jest.mock('@/components/ui/CampaignAsyncSelect', () => ({
   __esModule: true,
   default: ({ value, onChange, placeholder }: any) => (
@@ -25,7 +25,7 @@ jest.mock('@/components/ui/CampaignAsyncSelect', () => ({
   ),
 }));
 
-const mockUseCFDRuleSearch = useCFDRuleSearch as jest.MockedFunction<typeof useCFDRuleSearch>;
+const mockuseCFDConfigurationSearch = useCFDConfigurationSearch as jest.MockedFunction<typeof useCFDConfigurationSearch>;
 
 describe('CFDFilterPanel', () => {
   const mockSearch = jest.fn();
@@ -33,12 +33,13 @@ describe('CFDFilterPanel', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockUseCFDRuleSearch.mockReturnValue({
+    mockuseCFDConfigurationSearch.mockReturnValue({
       data: [],
       loading: false,
       error: null,
       hasSearched: false,
       search: mockSearch,
+      setFilters: jest.fn(),
       clearResults: mockClearResults,
     });
   });
@@ -75,7 +76,7 @@ render(<CFDFilterPanel />);
     
     });
 
-    it('SHOULD render action buttons WHEN condition is met', () => {
+    it('SHOULD render Reset button WHEN condition is met', () => {
       
       // given
       // No setup required
@@ -87,7 +88,6 @@ render(<CFDFilterPanel />);
       // then
       expect(screen.getByRole('button', { name: /Reset/i
      })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Search/i })).toBeInTheDocument();
     });
 
     it('SHOULD render Filter icon in header WHEN condition is met', () => {
@@ -99,7 +99,6 @@ render(<CFDFilterPanel />);
 const { container
 
       // then
-      // Add assertions here
      } = render(<CFDFilterPanel />);
 
 
@@ -399,134 +398,101 @@ const user = userEvent.setup();
     });
   });
 
-  describe('Search button', () => {
-    it('SHOULD call search with filters WHEN clicked WHEN condition is met', async () => {
+  describe('Auto-search functionality', () => {
+    it('SHOULD call setFilters with debounced filters WHEN input changes WHEN condition is met', async () => {
       
       // given
-      // No setup required
+      const mockSetFilters = jest.fn();
+      const mockSearch = jest.fn().mockResolvedValue(undefined);
+      mockuseCFDConfigurationSearch.mockReturnValue({
+        data: [],
+        loading: false,
+        error: null,
+        hasSearched: false,
+        search: mockSearch,
+        setFilters: mockSetFilters,
+        clearResults: mockClearResults,
+      });
 
       // when
-const user = userEvent.setup();
+      const user = userEvent.setup();
       render(<CFDFilterPanel />);
 
       const siteIdsInput = screen.getByLabelText('Site ID(s)');
       await user.type(siteIdsInput, '123');
 
-      const searchButton = screen.getByRole('button', { name: /Search/i
-
-      // then
-      // Add assertions here
-     });
-      fireEvent.click(searchButton);
-
+      // Wait for debounce (500ms)
       await waitFor(() => {
-        expect(mockSearch).toHaveBeenCalledWith(
+        expect(mockSetFilters).toHaveBeenCalledWith(
           expect.objectContaining({
             configLevel: 'ALL',
             siteIds: '123',
             status: 'ALL',
           })
         );
-      });
+      }, { timeout: 1000 });
     });
 
-    it('SHOULD be disabled WHEN validation errors exist WHEN condition is met', async () => {
+    it('SHOULD not call setFilters or search WHEN validation errors exist WHEN condition is met', async () => {
       
       // given
-      // No setup required
+      const mockSetFilters = jest.fn();
+      const mockSearch = jest.fn().mockResolvedValue(undefined);
+      mockuseCFDConfigurationSearch.mockReturnValue({
+        data: [],
+        loading: false,
+        error: null,
+        hasSearched: false,
+        search: mockSearch,
+        setFilters: mockSetFilters,
+        clearResults: mockClearResults,
+      });
 
       // when
-const user = userEvent.setup();
+      const user = userEvent.setup();
       render(<CFDFilterPanel />);
 
       const siteIdsInput = screen.getByLabelText('Site ID(s)');
       await user.type(siteIdsInput, 'invalid');
 
-      await waitFor(() => {
-        const searchButton = screen.getByRole('button', { name: /Search/i
+      // Wait for debounce period
+      await new Promise(resolve => setTimeout(resolve, 600));
 
-      // then
-      // Add assertions here
-     });
-        expect(searchButton).toBeDisabled();
-      });
-    });
-
-    it('SHOULD be disabled WHEN loading WHEN condition is met', () => {
-      
-      // given
-      // No setup required
-
-      // when
-mockUseCFDRuleSearch.mockReturnValue({
-        data: [],
-        loading: true,
-        error: null,
-        hasSearched: false,
-        search: mockSearch,
-        clearResults: mockClearResults,
-
-      // then
-      // Add assertions here
-    
-      });
-
-      render(<CFDFilterPanel />);
-
-      const searchButton = screen.getByRole('button', { name: /Searching/i });
-      expect(searchButton).toBeDisabled();
-    });
-
-    it('SHOULD show "Searching..." text WHEN loading', () => {
-      
-      // given
-      // No setup required
-
-      // when
-mockUseCFDRuleSearch.mockReturnValue({
-        data: [],
-        loading: true,
-        error: null,
-        hasSearched: false,
-        search: mockSearch,
-        clearResults: mockClearResults,
-
-      // then
-      // Add assertions here
-    
-      });
-
-      render(<CFDFilterPanel />);
-
-      expect(screen.getByText('Searching...')).toBeInTheDocument();
+      // then - setFilters and search should not be called due to validation error
+      expect(mockSetFilters).not.toHaveBeenCalled();
+      expect(mockSearch).not.toHaveBeenCalled();
     });
 
     it('SHOULD trim siteIds before sending WHEN condition is met', async () => {
       
       // given
-      // No setup required
+      const mockSetFilters = jest.fn();
+      const mockSearch = jest.fn().mockResolvedValue(undefined);
+      mockuseCFDConfigurationSearch.mockReturnValue({
+        data: [],
+        loading: false,
+        error: null,
+        hasSearched: false,
+        search: mockSearch,
+        setFilters: mockSetFilters,
+        clearResults: mockClearResults,
+      });
 
       // when
-const user = userEvent.setup();
+      const user = userEvent.setup();
       render(<CFDFilterPanel />);
 
       const siteIdsInput = screen.getByLabelText('Site ID(s)');
       await user.type(siteIdsInput, '  123  ');
 
-      const searchButton = screen.getByRole('button', { name: /Search/i
-
       // then
-      // Add assertions here
-     });
-      fireEvent.click(searchButton);
-
       await waitFor(() => {
-        expect(mockSearch).toHaveBeenCalledWith(
+        expect(mockSetFilters).toHaveBeenCalledWith(
           expect.objectContaining({
             siteIds: '123',
           })
         );
-      });
+      }, { timeout: 1000 });
     });
   });
 
@@ -551,17 +517,14 @@ render(<CFDFilterPanel />);
       // No setup required
 
       // when
-mockUseCFDRuleSearch.mockReturnValue({
+      mockuseCFDConfigurationSearch.mockReturnValue({
         data: [],
         loading: false,
         error: 'Failed to search rules',
         hasSearched: true,
         search: mockSearch,
+        setFilters: jest.fn(),
         clearResults: mockClearResults,
-
-      // then
-      // Add assertions here
-    
       });
 
       render(<CFDFilterPanel />);
@@ -576,17 +539,14 @@ mockUseCFDRuleSearch.mockReturnValue({
       // No setup required
 
       // when
-mockUseCFDRuleSearch.mockReturnValue({
+mockuseCFDConfigurationSearch.mockReturnValue({
         data: [],
         loading: false,
         error: 'Error message',
         hasSearched: true,
         search: mockSearch,
+        setFilters: jest.fn(),
         clearResults: mockClearResults,
-
-      // then
-      // Add assertions here
-    
       });
 
       const { container } = render(<CFDFilterPanel />);
@@ -603,17 +563,14 @@ mockUseCFDRuleSearch.mockReturnValue({
       // No setup required
 
       // when
-mockUseCFDRuleSearch.mockReturnValue({
+mockuseCFDConfigurationSearch.mockReturnValue({
         data: [],
         loading: false,
         error: 'Error message',
         hasSearched: true,
         search: mockSearch,
+        setFilters: jest.fn(),
         clearResults: mockClearResults,
-
-      // then
-      // Add assertions here
-    
       });
 
       const { container } = render(<CFDFilterPanel />);
@@ -632,6 +589,7 @@ mockUseCFDRuleSearch.mockReturnValue({
 
       // when
 const customSearch = jest.fn();
+      const customSetFilters = jest.fn();
       const customClearResults = jest.fn();
       const customHook = {
         data: [],
@@ -639,6 +597,7 @@ const customSearch = jest.fn();
         error: null,
         hasSearched: false,
         search: customSearch,
+        setFilters: customSetFilters,
         clearResults: customClearResults,
 
       // then
@@ -673,80 +632,38 @@ render(<CFDFilterPanel />);
     });
   });
 
-  describe('Form submission', () => {
-    it('SHOULD prevent default form submission WHEN condition is met', async () => {
+  describe('Auto-search with filters', () => {
+    it('SHOULD call setFilters with correct filter structure WHEN inputs change WHEN condition is met', async () => {
       
       // given
-      // No setup required
+      const mockSetFilters = jest.fn();
+      const mockSearch = jest.fn().mockResolvedValue(undefined);
+      mockuseCFDConfigurationSearch.mockReturnValue({
+        data: [],
+        loading: false,
+        error: null,
+        hasSearched: false,
+        search: mockSearch,
+        setFilters: mockSetFilters,
+        clearResults: mockClearResults,
+      });
 
       // when
-render(<CFDFilterPanel />);
-
-      const form = screen.getByRole('button', { name: /Search/i
-
-      // then
-      // Add assertions here
-     }).closest('form');
-      const submitEvent = new Event('submit', { bubbles: true, cancelable: true });
-      const preventDefaultSpy = jest.spyOn(submitEvent, 'preventDefault');
-
-      form?.dispatchEvent(submitEvent);
-
-      expect(preventDefaultSpy).toHaveBeenCalled();
-    });
-
-    it('SHOULD call search with correct filter structure WHEN condition is met', async () => {
-      
-      // given
-      // No setup required
-
-      // when
-const user = userEvent.setup();
+      const user = userEvent.setup();
       render(<CFDFilterPanel />);
 
       const siteIdsInput = screen.getByLabelText('Site ID(s)');
       await user.type(siteIdsInput, '123, 456');
 
-      const searchButton = screen.getByRole('button', { name: /Search/i
-
-      // then
-      // Add assertions here
-     });
-      fireEvent.click(searchButton);
-
+      // Wait for debounce
       await waitFor(() => {
-        expect(mockSearch).toHaveBeenCalledWith({
+        expect(mockSetFilters).toHaveBeenCalledWith({
           configLevel: 'ALL',
           campaignId: null,
           siteIds: '123, 456',
           status: 'ALL',
         });
-      });
-    });
-
-    it('SHOULD handle search errors gracefully WHEN condition is met', async () => {
-      
-      // given
-      // No setup required
-
-      // when
-const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
-      mockSearch.mockRejectedValue(new Error('Search failed'));
-
-      render(<CFDFilterPanel />);
-
-      const searchButton = screen.getByRole('button', { name: /Search/i
-
-      // then
-      // Add assertions here
-     });
-      fireEvent.click(searchButton);
-
-      await waitFor(() => {
-        expect(consoleSpy).toHaveBeenCalledWith('❌ Search failed:', expect.any(Error));
-      });
-
-      consoleSpy.mockRestore();
+      }, { timeout: 1000 });
     });
   });
 
@@ -785,48 +702,21 @@ const { container
     });
   });
 
-  describe('Integration with useCFDRuleSearch', () => {
-    it('SHOULD display loading state from hook WHEN condition is met', () => {
-      
-      // given
-      // No setup required
-
-      // when
-mockUseCFDRuleSearch.mockReturnValue({
-        data: [],
-        loading: true,
-        error: null,
-        hasSearched: false,
-        search: mockSearch,
-        clearResults: mockClearResults,
-
-      // then
-      // Add assertions here
-    
-      });
-
-      render(<CFDFilterPanel />);
-
-      expect(screen.getByText('Searching...')).toBeInTheDocument();
-    });
-
+  describe('Integration with useCFDConfigurationSearch', () => {
     it('SHOULD display error from hook WHEN condition is met', () => {
       
       // given
       // No setup required
 
       // when
-mockUseCFDRuleSearch.mockReturnValue({
+mockuseCFDConfigurationSearch.mockReturnValue({
         data: [],
         loading: false,
         error: 'Hook error',
         hasSearched: true,
         search: mockSearch,
+        setFilters: jest.fn(),
         clearResults: mockClearResults,
-
-      // then
-      // Add assertions here
-    
       });
 
       render(<CFDFilterPanel />);

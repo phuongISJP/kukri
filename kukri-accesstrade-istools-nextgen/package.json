@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack --port 3800",
     "build": "next build --turbopack",
+    "build:docker": "next build",
     "start": "next start --port 3900",
     "lint": "eslint",
     "test": "jest",
@@ -25,6 +26,7 @@
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-switch": "^1.2.6",
     "@radix-ui/react-tooltip": "^1.2.8",
+    "@reduxjs/toolkit": "^2.9.2",
     "@types/lodash": "^4.17.20",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.0",
@@ -37,6 +39,7 @@
     "next": "^15.5.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-redux": "^9.2.0",
     "react-select": "^5.10.2",
     "sonner": "^2.0.7",
     "tailwind-merge": "^2.2.0",

@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 AccessTrade ISTools NextGen is a Next.js 15 application for internal staff tools supporting multi-country operations (ID, VN, TH). The application uses the App Router pattern with TypeScript, Tailwind CSS, and a custom API service layer.
 
+**Node.js Version**: v22.19.0 (see `.nvmrc`)
+
 ## Development Commands
 
 ### Core Commands
@@ -74,8 +76,8 @@ Tests are organized by feature for better maintainability and discoverability:
 - `e2e/global-teardown.ts` - Cleanup after all tests
 
 **E2E Environment Variables:**
-- `TEST_USER_ID` - Test user ID for authentication
-- `TEST_USER_PASSWORD` - Test user password
+- `NEXT_PUBLIC_TEST_USER_ID` - Test user ID for authentication
+- `NEXT_PUBLIC_TEST_USER_PASSWORD` - Test user password
 - Set these in `.env.local` for E2E tests to authenticate automatically
 
 **E2E Configuration:**
@@ -86,6 +88,69 @@ Tests are organized by feature for better maintainability and discoverability:
 - Total test count: 220 tests across all features
 
 ## Architecture
+
+### State Management with Redux Toolkit
+
+The application uses **Redux Toolkit (RTK)** with **RTK Query** for centralized state management and API operations:
+
+1. **Store Structure** (`src/store/`):
+   - `index.ts` - Redux store configuration with all reducers and middleware
+   - `hooks.ts` - Typed Redux hooks (`useAppDispatch`, `useAppSelector`, `useAppStore`)
+   - `api/baseQuery.ts` - Custom base query wrapping existing ApiService
+   - `features/` - Feature-specific slices organized by domain
+
+2. **API Slices (RTK Query)**:
+   - **CFD API** (`src/store/features/cfd/cfdApi.ts`):
+     - `getConfigurations` - Fetch all CFD configurations
+     - `createConfiguration` - Create with optimistic temp ID
+     - `updateConfiguration` - Update with optimistic UI updates
+     - `bulkToggleStatus` - Bulk status changes with optimistic updates
+     - `toggleSingleStatus` - Single status toggle wrapper
+
+   - **Auth API** (`src/store/features/auth/authApi.ts`):
+     - `signIn` - User authentication
+     - `signOut` - User sign-out
+     - `authenticate` - Token-based authentication
+     - `superSignIn` - Super sign-in with encrypted token
+
+   - **Rank History API** (`src/store/features/rankHistory/rankHistoryApi.ts`):
+     - `searchRankHistory` - Search publisher rank history
+     - `getRankHistoryById` - Get specific rank history entry
+     - `exportRankHistory` - Export data to file
+
+3. **Regular Slices**:
+   - **Auth Slice** (`src/store/features/auth/authSlice.ts`):
+     - Manages authentication state (user, credentials, loading, error)
+     - Syncs state with localStorage and cookies for middleware
+     - Actions: `setCredentials`, `clearCredentials`, `restoreAuth`, `setLoading`, `setError`
+
+4. **Key Features**:
+   - **Optimistic Updates**: Immediate UI updates with automatic rollback on error
+   - **Hybrid API Layer**: Uses existing ApiService for interceptors, retry logic, logging
+   - **Automatic Cache Invalidation**: Tag-based system for smart cache management
+   - **Type-Safe**: Full TypeScript support with typed hooks
+   - **Centralized State**: Single source of truth for application state
+
+5. **Usage Pattern**:
+   ```tsx
+   // Fetching data
+   const { data, isLoading, error } = useGetConfigurationsQuery();
+
+   // Mutations with optimistic updates
+   const [createConfig] = useCreateConfigurationMutation();
+   await createConfig(data).unwrap();
+
+   // Accessing Redux state
+   const auth = useAppSelector(state => state.auth);
+   const dispatch = useAppDispatch();
+   ```
+
+6. **Provider Setup**:
+   - `ReduxProvider` wraps the app in `src/app/layout.tsx`
+   - Creates new store instance per request (Next.js App Router pattern)
+   - Enables `refetchOnFocus` and `refetchOnReconnect` behaviors
+
+For detailed usage examples and best practices, see `src/store/README.md`.
 
 ### Multi-Country Environment System
 
@@ -157,12 +222,13 @@ The application uses a sophisticated custom API service instead of Axios:
    - `src/lib/api-error.ts` - ApiError class with retry logic
    - `src/lib/api-logger.ts` - Request/response logging
    - `src/lib/api-interceptors.ts` - Interceptor management
-   - `src/lib/api-instance.ts` - Singleton API instance
+   - `src/lib/api-instance.ts` - Singleton API instance (`getApiService()`)
 
 3. **Usage Pattern**:
    - Custom hooks (`useApi.ts`, `useCampaigns.ts`, etc.) wrap ApiService
    - Hooks manage loading states, error handling, and data transformation
    - Services use ApiService directly for authentication and business logic
+   - Access singleton via `getApiService()` from `@/lib/api-instance`
 
 ### Type System
 
@@ -203,7 +269,7 @@ TypeScript types are organized by domain:
 - `useCampaigns()` - Fetch campaign data
 - `useRankHistoryData()` - Publisher rank history data
 - `useCFDRules()` - Click Flood Detection rules
-- `useCFDData()` - Click Flood Detection data
+- `useCFDData()` - ⚠️ Deprecated - Click Flood Detection data (use RTK Query hooks instead)
 - `useSelect()` - Generic select state management
 
 ### Services Layer
@@ -276,7 +342,7 @@ const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 **Unit Testing:**
 - Use `@testing-library/react` for component tests
 - Use `@testing-library/jest-dom` for matchers
-- Mock API calls using Jest mocks
+- Mock API calls using Jest mocks or MSW (Mock Service Worker)
 - Use `data-testid` attributes via `testId()` utility from `@/utils/testId.ts`
 
 **Coverage Thresholds:**
@@ -346,24 +412,26 @@ Body: { ruleIds: number[], status: boolean }
 Response: { data: { updated: number }, message: string }
 ```
 
-### CFD Services and Hooks
+### CFD State Management (Redux Toolkit Query)
 
-**CFDService** (`src/services/CFDService.ts`):
-- `fetchRules()` - Fetch all CFD rules
-- `createRule(data)` - Create new rule
-- `updateRule(id, data)` - Update existing rule
-- `toggleRuleStatus(id, status)` - Toggle single rule status
-- `bulkToggleStatus(ruleIds, status)` - Bulk toggle status
+**cfdApi** (`src/store/features/cfd/cfdApi.ts`) - RTK Query API slice:
+- `useGetConfigurationsQuery()` - Fetch all CFD configurations with automatic caching
+- `useCreateConfigurationMutation()` - Create new configuration with optimistic updates
+- `useUpdateConfigurationMutation()` - Update existing configuration with optimistic updates
+- `useBulkToggleStatusMutation()` - Bulk status toggle with optimistic updates
+- `useToggleSingleStatusMutation()` - Single status toggle (wrapper around bulk)
 
-**useCFDRulesApi** (`src/hooks/useCFDRulesApi.ts`):
-- Custom React hook wrapping CFDService
-- Provides loading states and error handling
-- Supports optimistic updates
+**Key Features**:
+- **Automatic Caching**: RTK Query manages cache automatically with tag-based invalidation
+- **Optimistic Updates**: UI updates immediately before API confirmation, auto-rollback on error
+- **Retry Prevention**: Create, update, and bulk operations have `retries: 0` to prevent duplicates
+- **Type Safety**: Full TypeScript support with typed hooks
+- **Loading States**: Automatic loading state management via `isLoading` flags
 
-**useCFDData** (`src/hooks/useCFDData.ts`):
-- Manages CFD rules data with inheritance calculation
-- Integrates with CFDService for API calls
-- Provides `refresh()`, `updateRule()`, and `bulkAction()` methods
+**Legacy Hooks (Deprecated)**:
+- `useCFDData()` - ⚠️ Deprecated, use RTK Query hooks instead
+- `useCFDConfigurationsApi()` - ⚠️ Deprecated, use RTK Query mutations instead
+- These hooks remain for backward compatibility but should not be used in new code
 
 ### Important Notes
 

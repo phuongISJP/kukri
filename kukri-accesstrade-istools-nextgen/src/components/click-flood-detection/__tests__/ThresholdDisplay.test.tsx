@@ -7,6 +7,7 @@ import React from 'react';
 import {render, screen, within} from '@testing-library/react';
 import {ThresholdBadge, ThresholdCell, ThresholdsCell} from '../ThresholdDisplay';
 import {ThresholdSource} from '@/types/cfd';
+import type { CFDDisplayLabel } from '@/constants/cfd';
 
 
 jest.mock('@/components/ui/tooltip', () => ({
@@ -29,6 +30,7 @@ jest.mock('@/components/ui/badge', () => ({
 
 
 jest.mock('@/utils/testId', () => ({
+    getTestId: (value: string) => ({ 'data-testid': value }),
     getTestIdValue: (value: string) => value,
 }));
 
@@ -37,11 +39,10 @@ describe('ThresholdBadge', () => {
         value: 100,
         source: 'Global',
         inherited: false,
-        ruleId: 'rule-123',
     };
 
     const defaultProps = {
-        ruleId: 'test-rule',
+        configurationId: 'test-rule',
         type: 'minute' as const,
         threshold: defaultThreshold,
     };
@@ -155,7 +156,6 @@ describe('ThresholdBadge', () => {
             const tooltip = screen.getByTestId('threshold-tooltip');
             expect(tooltip).toHaveTextContent('Min: 100');
             expect(tooltip).toHaveTextContent('Source: Global Override');
-            expect(tooltip).toHaveTextContent('Rule ID: rule-123');
         });
 
         it('SHOULD display inherited source in tooltip WHEN condition is met', () => {
@@ -164,7 +164,7 @@ describe('ThresholdBadge', () => {
                 value: 200,
                 source: 'Campaign',
                 inherited: true,
-                ruleId: 'campaign-456',
+                configurationId: 'campaign-456',
             };
 
             // when
@@ -186,7 +186,7 @@ describe('ThresholdBadge', () => {
 
         it('SHOULD not display rule ID WHEN not provided WHEN condition is met', () => {
             // given
-            const thresholdWithoutRuleId = {...defaultThreshold, ruleId: undefined};
+            const thresholdWithoutRuleId = {...defaultThreshold, configurationId: undefined};
 
             // when
             render(<ThresholdBadge {...defaultProps} threshold={thresholdWithoutRuleId}/>);
@@ -203,11 +203,11 @@ describe('ThresholdCell', () => {
         value: 500,
         source: 'Global',
         inherited: false,
-        ruleId: 'global-123',
+        configurationId: 'global-123',
     };
 
     const defaultProps = {
-        ruleId: 'cell-rule',
+        configurationId: 'cell-rule',
         type: 'hour' as const,
         threshold: defaultThreshold,
     };
@@ -266,11 +266,11 @@ describe('ThresholdCell', () => {
 });
 
 describe('ThresholdsCell', () => {
-    const createThreshold = (value: number, source: string, inherited: boolean = false): ThresholdSource => ({
+    const createThreshold = (value: number, source: CFDDisplayLabel, inherited: boolean = false): ThresholdSource => ({
         value,
         source,
         inherited,
-        ruleId: `${source.toLowerCase()}-id`,
+        configurationId: `${source.toLowerCase()}-id`,
     });
 
     const defaultThresholds = {
@@ -280,7 +280,7 @@ describe('ThresholdsCell', () => {
     };
 
     const defaultProps = {
-        ruleId: 'multi-rule',
+        configurationId: 'multi-rule',
         thresholds: defaultThresholds,
     };
 
@@ -341,7 +341,7 @@ describe('ThresholdsCell', () => {
         it('SHOULD handle null values in thresholds WHEN condition is met', () => {
             // given
             const nullThresholds = {
-                minute: {...createThreshold(0, 'Rule'), value: null},
+                minute: {...createThreshold(0, 'Site-Specific'), value: null},
                 hour: {...createThreshold(0, 'Campaign'), value: null},
                 day: {...createThreshold(0, 'Global'), value: null},
             };
@@ -362,7 +362,7 @@ describe('ThresholdsCell', () => {
         it('SHOULD handle zero values correctly WHEN condition is met', () => {
             // given
             const zeroThresholds = {
-                minute: createThreshold(0, 'Rule'),
+                minute: createThreshold(0, 'Site-Specific'),
                 hour: createThreshold(0, 'Campaign'),
                 day: createThreshold(0, 'Global'),
             };
@@ -382,7 +382,7 @@ describe('ThresholdsCell', () => {
 
         it('SHOULD handle special characters in rule ID WHEN condition is met', () => {
             // when
-            render(<ThresholdsCell {...defaultProps} ruleId="rule@123#special"/>);
+            render(<ThresholdsCell {...defaultProps} configurationId="rule@123#special"/>);
 
             // then
             expect(screen.getByTestId('thresholds-cell-rule@123#special')).toBeInTheDocument();

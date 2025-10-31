@@ -5,487 +5,423 @@
 
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { Message } from '../Message';
 
 describe('Message', () => {
+  let underTest: typeof Message;
+
+  beforeEach(() => {
+    underTest = Message;
+  });
+
   describe('Message Types', () => {
-    it('renders info message with correct styles', () => {
-      
+    it('SHOULD render info message with correct styles WHEN type is info', () => {
       // given
-      // No setup required
+      const messageText = 'Info message';
 
       // when
-render(<Message type="info">Info message</Message>);
+      render(<Message type="info">{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
       expect(message).toBeInTheDocument();
       expect(message).toHaveClass('bg-blue-50', 'text-blue-800');
-      expect(screen.getByText('Info message')).toBeInTheDocument();
-    
+      expect(screen.getByText(messageText)).toBeInTheDocument();
     });
 
-    it('renders success message with correct styles', () => {
-      
+    it('SHOULD render success message with correct styles WHEN type is success', () => {
       // given
-      // No setup required
+      const messageText = 'Success message';
 
       // when
-render(<Message type="success">Success message</Message>);
+      render(<Message type="success">{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
       expect(message).toHaveClass('bg-green-50', 'text-green-800');
-      expect(screen.getByText('Success message')).toBeInTheDocument();
-    
+      expect(screen.getByText(messageText)).toBeInTheDocument();
     });
 
-    it('renders warning message with correct styles', () => {
-      
+    it('SHOULD render warning message with correct styles WHEN type is warning', () => {
       // given
-      // No setup required
+      const messageText = 'Warning message';
 
       // when
-render(<Message type="warning">Warning message</Message>);
+      render(<Message type="warning">{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
       expect(message).toHaveClass('bg-yellow-50', 'text-yellow-800');
-      expect(screen.getByText('Warning message')).toBeInTheDocument();
-    
+      expect(screen.getByText(messageText)).toBeInTheDocument();
     });
 
-    it('renders error message with correct styles', () => {
-      
+    it('SHOULD render error message with correct styles WHEN type is error', () => {
       // given
-      // No setup required
+      const messageText = 'Error message';
 
       // when
-render(<Message type="error">Error message</Message>);
+      render(<Message type="error">{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
       expect(message).toHaveClass('bg-red-50', 'text-red-800');
-      expect(screen.getByText('Error message')).toBeInTheDocument();
-    
+      expect(screen.getByText(messageText)).toBeInTheDocument();
     });
 
-    it('defaults to info type when no type specified', () => {
-      
+    it('SHOULD default to info type WHEN no type is specified', () => {
       // given
-      // No setup required
+      const messageText = 'Default message';
 
       // when
-render(<Message>Default message</Message>);
+      render(<Message>{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
       expect(message).toHaveClass('bg-blue-50', 'text-blue-800');
-    
     });
   });
 
   describe('Icon Display', () => {
-    it('does not show icon by default', () => {
-      
+    it('SHOULD not show icon WHEN showIcon is false', () => {
       // given
-      // No setup required
+      const messageText = 'Message without icon';
 
       // when
-const { container
+      const { container } = render(<Message>{messageText}</Message>);
 
       // then
-      // Add assertions here
-     } = render(<Message>Message without icon</Message>);
       const icons = container.querySelectorAll('svg');
       expect(icons.length).toBe(0);
     });
 
-    it('shows info icon when showIcon is true for info type', () => {
-      
+    it('SHOULD show info icon WHEN showIcon is true for info type', () => {
       // given
-      // No setup required
+      const messageText = 'Info with icon';
 
       // when
-const { container
+      const { container } = render(<Message type="info" showIcon>{messageText}</Message>);
 
       // then
-      // Add assertions here
-     } = render(<Message type="info" showIcon>Info with icon</Message>);
       const icons = container.querySelectorAll('svg');
       expect(icons.length).toBeGreaterThan(0);
     });
 
-    it('shows success icon when showIcon is true for success type', () => {
-      
+    it('SHOULD show success icon WHEN showIcon is true for success type', () => {
       // given
-      // No setup required
+      const messageText = 'Success with icon';
 
       // when
-const { container
+      const { container } = render(<Message type="success" showIcon>{messageText}</Message>);
 
       // then
-      // Add assertions here
-     } = render(<Message type="success" showIcon>Success with icon</Message>);
       const icons = container.querySelectorAll('svg');
       expect(icons.length).toBeGreaterThan(0);
     });
 
-    it('shows warning icon when showIcon is true for warning type', () => {
-      
+    it('SHOULD show warning icon WHEN showIcon is true for warning type', () => {
       // given
-      // No setup required
+      const messageText = 'Warning with icon';
 
       // when
-const { container
+      const { container } = render(<Message type="warning" showIcon>{messageText}</Message>);
 
       // then
-      // Add assertions here
-     } = render(<Message type="warning" showIcon>Warning with icon</Message>);
       const icons = container.querySelectorAll('svg');
       expect(icons.length).toBeGreaterThan(0);
     });
 
-    it('shows error icon when showIcon is true for error type', () => {
-      
+    it('SHOULD show error icon WHEN showIcon is true for error type', () => {
       // given
-      // No setup required
+      const messageText = 'Error with icon';
 
       // when
-const { container
+      const { container } = render(<Message type="error" showIcon>{messageText}</Message>);
 
       // then
-      // Add assertions here
-     } = render(<Message type="error" showIcon>Error with icon</Message>);
       const icons = container.querySelectorAll('svg');
       expect(icons.length).toBeGreaterThan(0);
     });
 
-    it('applies correct icon color for each type', () => {
-      
+    it('SHOULD apply correct icon color WHEN showIcon is true for each type', () => {
       // given
-      // No setup required
+      const messageText = 'Message with icon';
 
-      // when
-const { container: infoContainer
-
-      // then
-      // Add assertions here
-     } = render(<Message type="info" showIcon>Info</Message>);
+      // when & then
+      const { container: infoContainer } = render(<Message type="info" showIcon>{messageText}</Message>);
       expect(infoContainer.querySelector('.text-blue-500')).toBeInTheDocument();
 
-      const { container: successContainer } = render(<Message type="success" showIcon>Success</Message>);
+      const { container: successContainer } = render(<Message type="success" showIcon>{messageText}</Message>);
       expect(successContainer.querySelector('.text-green-500')).toBeInTheDocument();
 
-      const { container: warningContainer } = render(<Message type="warning" showIcon>Warning</Message>);
+      const { container: warningContainer } = render(<Message type="warning" showIcon>{messageText}</Message>);
       expect(warningContainer.querySelector('.text-yellow-500')).toBeInTheDocument();
 
-      const { container: errorContainer } = render(<Message type="error" showIcon>Error</Message>);
+      const { container: errorContainer } = render(<Message type="error" showIcon>{messageText}</Message>);
       expect(errorContainer.querySelector('.text-red-500')).toBeInTheDocument();
     });
   });
 
   describe('Closable Functionality', () => {
-    it('does not show close button by default', () => {
-      
+    it('SHOULD not show close button WHEN closable is false', () => {
       // given
-      // No setup required
+      const messageText = 'Not closable';
 
       // when
-render(<Message>Not closable</Message>);
+      render(<Message>{messageText}</Message>);
 
       // then
       expect(screen.queryByLabelText('Dismiss')).not.toBeInTheDocument();
-    
     });
 
-    it('shows close button when closable is true', () => {
-      
+    it('SHOULD show close button WHEN closable is true', () => {
       // given
-      // No setup required
+      const messageText = 'Closable message';
 
       // when
-render(<Message closable>Closable message</Message>);
+      render(<Message closable>{messageText}</Message>);
 
       // then
       expect(screen.getByLabelText('Dismiss')).toBeInTheDocument();
-    
     });
 
-    it('calls onClose when close button is clicked', () => {
-      
+    it('SHOULD call onClose WHEN close button is clicked', async () => {
       // given
-      // No setup required
+      const onClose = jest.fn();
+      const user = userEvent.setup();
+      const messageText = 'Closable message';
 
       // when
-const onClose = jest.fn();
-      render(<Message closable onClose={onClose
+      render(<Message closable onClose={onClose}>{messageText}</Message>);
+      const closeButton = screen.getByLabelText('Dismiss');
+      await user.click(closeButton);
 
       // then
-      // Add assertions here
-    }>Closable message</Message>);
-      
-      const closeButton = screen.getByLabelText('Dismiss');
-      fireEvent.click(closeButton);
-      
       expect(onClose).toHaveBeenCalledTimes(1);
     });
 
-    it('does not call onClose if not provided', () => {
-      
+    it('SHOULD not throw error WHEN close button is clicked without onClose handler', async () => {
       // given
-      // No setup required
+      const user = userEvent.setup();
+      const messageText = 'Closable without handler';
 
       // when
-render(<Message closable>Closable without handler</Message>);
+      render(<Message closable>{messageText}</Message>);
       const closeButton = screen.getByLabelText('Dismiss');
-      
-      expect(() => fireEvent.click(closeButton)).not.toThrow();
 
       // then
-      // Add assertions here
-    
+      expect(async () => await user.click(closeButton)).not.toThrow();
     });
   });
 
   describe('Border Styling', () => {
-    it('does not have border by default', () => {
-      
+    it('SHOULD not have border WHEN bordered is false', () => {
       // given
-      // No setup required
+      const messageText = 'No border';
 
       // when
-const { container
+      const { container } = render(<Message>{messageText}</Message>);
 
       // then
-      // Add assertions here
-     } = render(<Message>No border</Message>);
       const message = container.querySelector('.border');
       expect(message).not.toBeInTheDocument();
     });
 
-    it('applies border when bordered is true', () => {
-      
+    it('SHOULD apply border WHEN bordered is true', () => {
       // given
-      // No setup required
+      const messageText = 'Bordered message';
 
       // when
-render(<Message bordered>Bordered message</Message>);
+      render(<Message bordered>{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
       expect(message).toHaveClass('border');
-    
     });
 
-    it('applies correct border color for info type', () => {
-      
+    it('SHOULD apply correct border color WHEN bordered is true for info type', () => {
       // given
-      // No setup required
+      const messageText = 'Info bordered';
 
       // when
-render(<Message type="info" bordered>Info bordered</Message>);
+      render(<Message type="info" bordered>{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
       expect(message).toHaveClass('border-blue-200');
-    
     });
 
-    it('applies correct border color for success type', () => {
-      
+    it('SHOULD apply correct border color WHEN bordered is true for success type', () => {
       // given
-      // No setup required
+      const messageText = 'Success bordered';
 
       // when
-render(<Message type="success" bordered>Success bordered</Message>);
+      render(<Message type="success" bordered>{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
       expect(message).toHaveClass('border-green-200');
-    
     });
 
-    it('applies correct border color for warning type', () => {
-      
+    it('SHOULD apply correct border color WHEN bordered is true for warning type', () => {
       // given
-      // No setup required
+      const messageText = 'Warning bordered';
 
       // when
-render(<Message type="warning" bordered>Warning bordered</Message>);
+      render(<Message type="warning" bordered>{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
       expect(message).toHaveClass('border-yellow-200');
-    
     });
 
-    it('applies correct border color for error type', () => {
-      
+    it('SHOULD apply correct border color WHEN bordered is true for error type', () => {
       // given
-      // No setup required
+      const messageText = 'Error bordered';
 
       // when
-render(<Message type="error" bordered>Error bordered</Message>);
+      render(<Message type="error" bordered>{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
       expect(message).toHaveClass('border-red-200');
-    
     });
   });
 
   describe('Custom Styling', () => {
-    it('applies custom className', () => {
-      
+    it('SHOULD apply custom className WHEN className prop is provided', () => {
       // given
-      // No setup required
+      const messageText = 'Custom styled';
+      const customClass = 'custom-class';
 
       // when
-render(<Message className="custom-class">Custom styled</Message>);
+      render(<Message className={customClass}>{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
-      expect(message).toHaveClass('custom-class');
-    
+      expect(message).toHaveClass(customClass);
     });
 
-    it('maintains base classes with custom className', () => {
-      
+    it('SHOULD maintain base classes WHEN custom className is provided', () => {
       // given
-      // No setup required
+      const messageText = 'Custom styled';
+      const customClass = 'custom-class';
 
       // when
-render(<Message className="custom-class">Custom styled</Message>);
+      render(<Message className={customClass}>{messageText}</Message>);
       const message = screen.getByRole('alert');
 
       // then
-      expect(message).toHaveClass('custom-class', 'p-4', 'rounded-lg');
-    
+      expect(message).toHaveClass(customClass, 'p-4', 'rounded-lg');
     });
   });
 
   describe('Content Rendering', () => {
-    it('renders text content', () => {
-      
+    it('SHOULD render text content WHEN simple text is provided', () => {
       // given
-      // No setup required
+      const messageText = 'Simple text';
 
       // when
-render(<Message>Simple text</Message>);
+      render(<Message>{messageText}</Message>);
 
       // then
-      expect(screen.getByText('Simple text')).toBeInTheDocument();
-    
+      expect(screen.getByText(messageText)).toBeInTheDocument();
     });
 
-    it('renders complex children', () => {
-      
+    it('SHOULD render complex children WHEN JSX elements are provided', () => {
       // given
-      // No setup required
+      const titleText = 'Title';
+      const descriptionText = 'Description';
 
       // when
-render(
+      render(
         <Message>
           <div>
-            <h3>Title</h3>
-            <p>Description</p>
+            <h3>{titleText}</h3>
+            <p>{descriptionText}</p>
           </div>
         </Message>
       );
 
       // then
-      expect(screen.getByText('Title')).toBeInTheDocument();
-      expect(screen.getByText('Description')).toBeInTheDocument();
-    
+      expect(screen.getByText(titleText)).toBeInTheDocument();
+      expect(screen.getByText(descriptionText)).toBeInTheDocument();
     });
 
-    it('renders with all props combined', () => {
-      
+    it('SHOULD render with all props WHEN all props are combined', () => {
       // given
-      // No setup required
+      const onClose = jest.fn();
+      const messageText = 'Full featured message';
+      const customClass = 'custom';
 
       // when
-const onClose = jest.fn();
       render(
         <Message
           type="success"
           showIcon
           closable
           bordered
-          className="custom"
-          onClose={onClose
-
-      // then
-      // Add assertions here
-    }
+          className={customClass}
+          onClose={onClose}
         >
-          Full featured message
+          {messageText}
         </Message>
       );
 
+      // then
       const message = screen.getByRole('alert');
-      expect(message).toHaveClass('custom', 'bg-green-50', 'border');
+      expect(message).toHaveClass(customClass, 'bg-green-50', 'border');
       expect(screen.getByLabelText('Dismiss')).toBeInTheDocument();
-      expect(screen.getByText('Full featured message')).toBeInTheDocument();
+      expect(screen.getByText(messageText)).toBeInTheDocument();
     });
   });
 
   describe('Accessibility', () => {
-    it('has role alert', () => {
-      
+    it('SHOULD have role alert WHEN message is rendered', () => {
       // given
-      // No setup required
+      const messageText = 'Accessible message';
 
       // when
-render(<Message>Accessible message</Message>);
+      render(<Message>{messageText}</Message>);
 
       // then
       expect(screen.getByRole('alert')).toBeInTheDocument();
-    
     });
 
-    it('close button has proper aria-label', () => {
-      
+    it('SHOULD have proper aria-label WHEN close button is rendered', () => {
       // given
-      // No setup required
+      const messageText = 'Closable';
 
       // when
-render(<Message closable>Closable</Message>);
+      render(<Message closable>{messageText}</Message>);
 
       // then
       expect(screen.getByLabelText('Dismiss')).toBeInTheDocument();
-    
     });
 
-    it('close button has proper type', () => {
-      
+    it('SHOULD have proper type WHEN close button is rendered', () => {
       // given
-      // No setup required
+      const messageText = 'Closable';
 
       // when
-render(<Message closable>Closable</Message>);
+      render(<Message closable>{messageText}</Message>);
       const closeButton = screen.getByLabelText('Dismiss');
 
       // then
       expect(closeButton).toHaveAttribute('type', 'button');
-    
     });
   });
 
   describe('Ref Forwarding', () => {
-    it('forwards ref correctly', () => {
-      
+    it('SHOULD forward ref correctly WHEN ref is provided', () => {
       // given
-      // No setup required
+      const ref = React.createRef<HTMLDivElement>();
+      const messageText = 'Message with ref';
 
       // when
-const ref = React.createRef<HTMLDivElement>();
-      render(<Message ref={ref
+      render(<Message ref={ref}>{messageText}</Message>);
 
       // then
-      // Add assertions here
-    }>Message with ref</Message>);
       expect(ref.current).toBeInstanceOf(HTMLDivElement);
     });
   });

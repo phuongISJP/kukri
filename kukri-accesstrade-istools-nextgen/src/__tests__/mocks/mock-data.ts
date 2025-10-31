@@ -1,5 +1,5 @@
 import {AuthResponse} from '@/types/auth';
-import {CFDRule} from '@/types/cfd';
+import {CFDConfiguration, ClickFloodDetectionConfigApiResponse} from '@/types/cfd';
 
 /**
  * Mock Data Factories
@@ -20,58 +20,61 @@ export const mockAuthCredentials = {
 };
 
 
-export const mockGlobalCFDRule: CFDRule = {
+export const mockGlobalCFDRule: CFDConfiguration = {
   id: 1,
-  config_level: 'GLOBAL',
-  campaign_id: null,
-  site_id: [],
-  threshold_minute: 100,
-  threshold_hour: 500,
-  threshold_day: 2000,
-  enable_detect_minute: true,
-  enable_detect_hour: true,
-  enable_detect_day: true,
-  email_recipients: ['admin@accesstrade.com'],
+  configLevel: 'GLOBAL',
+  campaignId: null,
+  siteIds: [],
+  minuteThreshold: 100,
+  hourThreshold: 500,
+  dayThreshold: 2000,
+  enableDetectMinute: true,
+  enableDetectHour: true,
+  enableDetectDay: true,
+  enableNotification: true,
+  emailRecipients: ['admin@accesstrade.com'],
   status: true,
-  created_at: '2024-01-01T00:00:00Z',
-  created_by: 'admin@accesstrade.com',
+  updatedOn: '2024-01-01T00:00:00Z',
+  createdBy: 'admin@accesstrade.com',
 };
 
-export const mockCampaignCFDRule: CFDRule = {
+export const mockCampaignCFDRule: CFDConfiguration = {
   id: 2,
-  config_level: 'CAMPAIGN',
-  campaign_id: 100,
-  site_id: [],
-  threshold_minute: 50,
-  threshold_hour: null,
-  threshold_day: null,
-  enable_detect_minute: true,
-  enable_detect_hour: false,
-  enable_detect_day: false,
-  email_recipients: ['campaign@accesstrade.com'],
+  configLevel: 'CAMPAIGN',
+  campaignId: 100,
+  siteIds: [],
+  minuteThreshold: 50,
+  hourThreshold: 0, 
+  dayThreshold: 0, 
+  enableDetectMinute: true,
+  enableDetectHour: false,
+  enableDetectDay: false,
+  enableNotification: true,
+  emailRecipients: ['campaign@accesstrade.com'],
   status: true,
-  created_at: '2024-01-02T00:00:00Z',
-  created_by: 'campaign@accesstrade.com',
+  updatedOn: '2024-01-02T00:00:00Z',
+  createdBy: 'campaign@accesstrade.com',
 };
 
-export const mockSiteCFDRule: CFDRule = {
+export const mockSiteCFDRule: CFDConfiguration = {
   id: 3,
-  config_level: 'CAMPAIGN_SITE',
-  campaign_id: 100,
-  site_id: [200],
-  threshold_minute: null,
-  threshold_hour: 300,
-  threshold_day: null,
-  enable_detect_minute: false,
-  enable_detect_hour: true,
-  enable_detect_day: false,
-  email_recipients: ['site@accesstrade.com'],
+  configLevel: 'CAMPAIGN_SITE',
+  campaignId: 100,
+  siteIds: [200],
+  minuteThreshold: 0,
+  hourThreshold: 300,
+  dayThreshold: 0, 
+  enableDetectMinute: false,
+  enableDetectHour: true,
+  enableDetectDay: false,
+  enableNotification: true,
+  emailRecipients: ['site@accesstrade.com'],
   status: false,
-  created_at: '2024-01-03T00:00:00Z',
-  created_by: 'site@accesstrade.com',
+  updatedOn: '2024-01-03T00:00:00Z',
+  createdBy: 'site@accesstrade.com',
 };
 
-export const mockCFDRules: CFDRule[] = [
+export const mockCFDRules: CFDConfiguration[] = [
   mockGlobalCFDRule,
   mockCampaignCFDRule,
   mockSiteCFDRule,
@@ -85,21 +88,22 @@ export const mockCampaigns = [
 ];
 
 
-export const createMockCFDRule = (overrides: Partial<CFDRule> = {}): CFDRule => ({
+export const createMockCFDRule = (overrides: Partial<CFDConfiguration> = {}): CFDConfiguration => ({
   id: Date.now(),
-  config_level: 'GLOBAL',
-  campaign_id: null,
-  site_id: [],
-  threshold_minute: null,
-  threshold_hour: null,
-  threshold_day: null,
-  enable_detect_minute: false,
-  enable_detect_hour: false,
-  enable_detect_day: false,
-  email_recipients: [],
+  configLevel: 'GLOBAL',
+  campaignId: null,
+  siteIds: [],
+  minuteThreshold: 0, // Required field, use 0 as default
+  hourThreshold: 0, // Required field, use 0 as default
+  dayThreshold: 0, // Required field, use 0 as default
+  enableDetectMinute: false,
+  enableDetectHour: false,
+  enableDetectDay: false,
+  enableNotification: true,
+  emailRecipients: [],
   status: true,
-  created_at: new Date().toISOString(),
-  created_by: 'test@accesstrade.com',
+  updatedOn: new Date().toISOString(),
+  createdBy: 'test@accesstrade.com',
   ...overrides,
 });
 
@@ -108,3 +112,35 @@ export const createMockAuthResponse = (overrides: Partial<AuthResponse> = {}): A
   ...mockAuthResponse,
   ...overrides,
 });
+
+/**
+ * Convert internal CFDRule to API response format for testing
+ * Transforms field names to match API contract
+ */
+export const toApiResponseFormat = (rule: CFDConfiguration): ClickFloodDetectionConfigApiResponse => ({
+  id: rule.id,
+  configLevel: rule.configLevel,
+  campaignId: rule.campaignId,
+  siteIds: rule.siteIds,
+  minuteThreshold: rule.minuteThreshold ?? 0,
+  enableDetectMinute: rule.enableDetectMinute,
+  hourThreshold: rule.hourThreshold ?? 0,
+  enableDetectHour: rule.enableDetectHour,
+  dayThreshold: rule.dayThreshold ?? 0,
+  enableDetectDay: rule.enableDetectDay,
+  enableNotification: rule.enableNotification,
+  emailRecipients: rule.emailRecipients.join(','),
+  status: rule.status ?? true, 
+  createdOn: rule.createdOn || rule.updatedOn,
+  createdBy: rule.createdBy || 'test@accesstrade.com',
+  updatedOn: rule.updatedOn,
+  updatedBy: 'test@accesstrade.com',
+});
+
+/**
+ * Create mock API response for testing CFDService
+ */
+export const createMockApiCFDRule = (overrides: Partial<CFDConfiguration> = {}): ClickFloodDetectionConfigApiResponse => {
+  const internalRule = createMockCFDRule(overrides);
+  return toApiResponseFormat(internalRule);
+};

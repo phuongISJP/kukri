@@ -73,7 +73,7 @@ export class RankHistoryPage {
     this.nextPageButton = page.locator('[data-testid="publisher-pagination-next"]').or(page.locator('button:has-text("Next")').or(page.locator('button[aria-label*="next"]')));
     this.prevPageButton = page.locator('[data-testid="publisher-pagination-previous"]').or(page.locator('button:has-text("Previous")').or(page.locator('button[aria-label*="previous"]')));
     this.pageSizeSelect = page.locator('select').filter({ hasText: /10|25|50|100/ });
-    this.pageInfo = page.locator('text=/Page \\d+ of \\d+/i');
+    this.pageInfo = page.locator('text=/Page \d+ of \d+/i');
 
     // Loading
     this.loadingSpinner = page.locator('[data-testid="loading-spinner"]').or(page.locator('.animate-spin'));
@@ -90,8 +90,8 @@ export class RankHistoryPage {
     this.errorMessage = page.locator('[role="alert"]').or(page.locator('.bg-red-50'));
 
     // Results counter
-    this.resultsCounter = page.locator('text=/\\d+ publishers? found/i');
-    this.selectedCounter = page.locator('text=/\\d+ selected/i');
+    this.resultsCounter = page.locator('text=/\d+ publishers? found/i');
+    this.selectedCounter = page.locator('text=/\d+ selected/i');
   }
 
   /**
@@ -183,7 +183,6 @@ export class RankHistoryPage {
     const publisherData = await this.getPublisherData(index);
     const expandButton = this.page.locator(`[data-testid="publisher-expand-${publisherData.publisherId}"]`);
     await expandButton.click();
-    await this.page.waitForTimeout(300); // Wait for expansion animation
   }
 
   /**
@@ -193,7 +192,6 @@ export class RankHistoryPage {
     const publisherData = await this.getPublisherData(index);
     const expandButton = this.page.locator(`[data-testid="publisher-expand-${publisherData.publisherId}"]`);
     await expandButton.click();
-    await this.page.waitForTimeout(300); // Wait for collapse animation
   }
 
   /**

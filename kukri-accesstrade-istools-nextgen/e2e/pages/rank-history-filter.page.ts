@@ -1,4 +1,4 @@
-import {Locator, Page} from '@playwright/test';
+import {expect, Locator, Page} from '@playwright/test';
 
 /**
  * Page Object Model for Rank History Report Filter Panel
@@ -96,15 +96,30 @@ export class RankHistoryFilterPage {
     await this.campaignInput.fill('');
     await this.campaignInput.fill(searchTerm);
 
-    // Wait for dropdown options
-    await this.page.waitForTimeout(1000); // Wait for async search
+    // Wait for dropdown options - try multiple selectors for React Select
+    const optionSelectors = [
+      '[class*="option"]',
+      '[id^="react-select"][id$="option"]',
+      'div[role="option"]',
+      '[class*="menu"] > div > div'
+    ];
 
-    if (selectFirst) {
-      // Select first option
-      const firstOption = this.page.locator('[class*="option"]').first();
-      if (await firstOption.isVisible({ timeout: 2000 }).catch(() => false)) {
-        await firstOption.click();
+    let optionLocator;
+    for (const selector of optionSelectors) {
+      const locator = this.page.locator(selector).first();
+      if (await locator.isVisible({ timeout: 3000 }).catch(() => false)) {
+        optionLocator = locator;
+        break;
       }
+    }
+
+    if (selectFirst && optionLocator) {
+      await optionLocator.click();
+      // Wait for the selection to register and form validation to update
+      await this.page.waitForTimeout(1000);
+      
+      // Verify the campaign was selected by checking if search button is enabled
+      await this.waitForSearchEnabled(5000);
     }
   }
 
@@ -141,6 +156,21 @@ export class RankHistoryFilterPage {
    */
   async clickSearch() {
     await this.searchButton.click();
+  }
+
+  /**
+   * Wait for search button to be enabled
+   */
+  async waitForSearchEnabled(timeout: number = 10000) {
+    await this.searchButton.waitFor({ state: 'visible', timeout });
+    await this.page.waitForFunction(
+      (selector) => {
+        const button = document.querySelector(selector);
+        return button && !button.hasAttribute('disabled');
+      },
+      '[data-testid="rank-history-search-button"]',
+      { timeout }
+    );
   }
 
   /**
@@ -262,7 +292,9 @@ export class RankHistoryFilterPage {
    */
   async resetForm() {
     await this.clickReset();
-    await this.page.waitForTimeout(300); // Wait for form to reset
+    await expect(this.publisherIdsInput).toBeEmpty();
+    await expect(this.siteIdsInput).toBeEmpty();
+    await expect(this.rankInput).toBeEmpty();
   }
 
   /**

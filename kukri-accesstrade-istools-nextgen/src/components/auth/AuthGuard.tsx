@@ -1,6 +1,7 @@
 'use client';
 
-import React, {ReactNode} from 'react';
+import React, {ReactNode, useEffect} from 'react';
+import {useRouter, useSearchParams} from 'next/navigation';
 import {useAuth} from '@/hooks/useAuth';
 import {LoadingSpinner} from '@/components/ui/tailwind';
 
@@ -20,20 +21,29 @@ export default function AuthGuard({
   requireAuth = true 
 }: AuthGuardProps) {
   const { authState, isSignedIn } = useAuth();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (!requireAuth && !authState.loading && isSignedIn()) {
+      const returnUrl = searchParams.get('returnUrl') || '/istools';
+      router.replace(returnUrl);
+    }
+  }, [requireAuth, authState.loading, isSignedIn, router, searchParams]);
 
   if (authState.loading) {
     return fallback || <LoadingSpinner message="Checking authentication..." />;
+  }
+
+  if (!requireAuth && isSignedIn()) {
+    return fallback || <LoadingSpinner message="Redirecting..." />;
   }
 
   if (requireAuth && !isSignedIn()) {
     return fallback || null;
   }
 
-  if (!requireAuth || isSignedIn()) {
-    return <>{children}</>;
-  }
-
-  return null;
+  return <>{children}</>;
 }
 
 export function RequireAuth({ children, fallback }: { children: ReactNode; fallback?: ReactNode }) {

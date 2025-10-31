@@ -1,73 +1,65 @@
 import {Page, Route} from '@playwright/test';
-import {CFDRule} from '@/types/cfd';
+import {CFDConfiguration, ClickFloodDetectionConfigApiResponse} from '@/types/cfd';
 import {CampaignApiResponse} from '@/types/campaign';
 import {
-    mockAllRules,
-    mockBulkToggleResponse,
-    mockCreateRuleResponse,
-    mockToggleStatusResponse,
-    mockUpdateRuleResponse,
-} from '../fixtures/cfd-data.fixture';
+    mockAllConfigurations,
+    mockCreateConfigurationResponse,
+    mockUpdateConfigurationResponse,
+    toMockApiResponseFormat,
+} from '../fixtures/click-flood-mock-data.fixture';
 import {createMockCampaignResponse} from '../fixtures/campaign-data.fixture';
 
 /**
  * API mocking utilities for E2E tests
+ * Updated to match actual API endpoints from cfdApi.ts
+ * 
+ * STATEFUL MOCK DATA: This module maintains in-memory mock data that persists
+ * across API calls within a test session. Call resetMockData() in beforeEach to reset.
  */
+
+// Stateful mock data store - persists across API calls within a test
+let mockDataStore: CFDConfiguration[] = [];
 
 /**
- * Mock the GET /api/click-flood-detection/rules endpoint
+ * Initialize mock data store with default configurations
  */
-export async function mockGetRulesApi(page: Page, rules: CFDRule[] = mockAllRules) {
-  await page.route('**/api/click-flood-detection/rules**', async (route: Route) => {
+export function initializeMockData() {
+  mockDataStore = JSON.parse(JSON.stringify(mockAllConfigurations)); // Deep clone
+}
+
+/**
+ * Reset mock data to initial state
+ * Call this in test beforeEach to ensure clean state
+ */
+export function resetMockData() {
+  initializeMockData();
+}
+
+/**
+ * Get current mock data (for testing/debugging)
+ */
+export function getMockData(): CFDConfiguration[] {
+  return [...mockDataStore];
+}
+
+// Initialize on module load
+initializeMockData();
+
+/**
+ * Mock the GET /v1/staff/click-flood-detection-configs endpoint
+ * Matches actual RTK Query endpoint
+ * Uses stateful mock data store
+ * Note: Returns all configurations - filtering is done client-side
+ */
+export async function mockGetConfigurationsApi(page: Page, configurations?: CFDConfiguration[]) {
+  const dataSource = configurations || mockDataStore;
+  
+  await page.route('**/v1/staff/click-flood-detection-configs**', async (route: Route) => {
     if (route.request().method() === 'GET') {
-      const url = new URL(route.request().url());
-      const configLevel = url.searchParams.get('configLevel');
-      const status = url.searchParams.get('status');
-      const campaignId = url.searchParams.get('campaignId');
-      const siteIds = url.searchParams.get('siteIds');
-
-      let filteredRules = rules;
-
-      if (configLevel) {
-        filteredRules = filteredRules.filter(rule => rule.config_level === configLevel);
-      }
-
-      if (status) {
-        const isEnabled = status === 'ENABLE';
-        filteredRules = filteredRules.filter(rule => rule.status === isEnabled);
-      }
-
-      if (campaignId) {
-        filteredRules = filteredRules.filter(rule => rule.campaign_id === parseInt(campaignId, 10));
-      }
-
-      if (siteIds) {
-        const siteIdList = siteIds.split(',').map(id => id.trim());
-        filteredRules = filteredRules.filter(rule => {
-          if (!rule.site_id) return false;
-
-          // Handle both array and single value site_id
-          const ruleSiteIds = Array.isArray(rule.site_id)
-            ? rule.site_id.map(id => String(id))
-            : [String(rule.site_id)];
-
-          return siteIdList.some(searchId =>
-            ruleSiteIds.some(ruleSiteId => ruleSiteId.includes(searchId))
-          );
-        });
-      }
-
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({ data: filteredRules }),
-      });
-    } else if (route.request().method() === 'POST' || route.request().method() === 'PUT') {
-      // Handle POST (create) and PUT (update) requests
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({ message: 'Success' }),
+        body: JSON.stringify(mockDataStore.map(config => toMockApiResponseFormat(config))),
       });
     } else {
       await route.continue();
@@ -75,19 +67,22 @@ export async function mockGetRulesApi(page: Page, rules: CFDRule[] = mockAllRule
   });
 }
 
+export const mockGetRulesApi = mockGetConfigurationsApi;
+
 /**
- * Mock the POST /api/click-flood-detection/rules endpoint (Create)
+ * Mock the POST /v1/staff/campaigns/click-flood-configs/create endpoint (Create)
+ * Matches actual RTK Query endpoint
  */
-export async function mockCreateRuleApi(page: Page, responseRule?: Partial<CFDRule>) {
-  await page.route('**/api/click-flood-detection/rules', async (route: Route) => {
+export async function mockCreateConfigurationApi(page: Page, responseConfiguration?: Partial<CFDConfiguration>) {
+  await page.route('**/v1/staff/campaigns/click-flood-configs/create', async (route: Route) => {
     if (route.request().method() === 'POST') {
       const requestBody = route.request().postDataJSON();
-      const response = mockCreateRuleResponse({ ...requestBody, ...responseRule });
-
+      const response = mockCreateConfigurationResponse({ ...requestBody, ...responseConfiguration });
+      
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify(response),
+        body: JSON.stringify(response.data), // Direct format
       });
     } else {
       await route.continue();
@@ -95,19 +90,22 @@ export async function mockCreateRuleApi(page: Page, responseRule?: Partial<CFDRu
   });
 }
 
+export const mockCreateRuleApi = mockCreateConfigurationApi;
+
 /**
- * Mock the PUT /api/click-flood-detection/rules/:id endpoint (Update)
+ * Mock the PUT /v1/staff/click-flood-detection-configs/:id endpoint (Update)
+ * Matches actual RTK Query endpoint
  */
-export async function mockUpdateRuleApi(page: Page, id: number) {
-  await page.route(`**/api/click-flood-detection/rules/${id}`, async (route: Route) => {
+export async function mockUpdateConfigurationApi(page: Page, id: number) {
+  await page.route(`**/v1/staff/click-flood-detection-configs/${id}`, async (route: Route) => {
     if (route.request().method() === 'PUT') {
       const requestBody = route.request().postDataJSON();
-      const response = mockUpdateRuleResponse(id, requestBody);
-
+      const response = mockUpdateConfigurationResponse(id, requestBody);
+      
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify(response),
+        body: JSON.stringify(response.data),
       });
     } else {
       await route.continue();
@@ -115,19 +113,35 @@ export async function mockUpdateRuleApi(page: Page, id: number) {
   });
 }
 
+export const mockUpdateRuleApi = mockUpdateConfigurationApi;
+
 /**
- * Mock the PATCH /api/click-flood-detection/rules/:id/status endpoint (Toggle Status)
+ * Mock the PUT /v1/staff/campaigns/click-flood-configs/update-status endpoint (Toggle Status)
+ * Matches actual RTK Query endpoint for single toggle
+ * Updates stateful mock data store
  */
 export async function mockToggleStatusApi(page: Page, id: number) {
-  await page.route(`**/api/click-flood-detection/rules/${id}/status`, async (route: Route) => {
-    if (route.request().method() === 'PATCH') {
+  await page.route('**/v1/staff/campaigns/click-flood-configs/update-status', async (route: Route) => {
+    if (route.request().method() === 'PUT') {
       const requestBody = route.request().postDataJSON();
-      const response = mockToggleStatusResponse(id, requestBody.status);
-
+      const cfcIds = requestBody.cfcIds || [id];
+      const status = requestBody.status;
+      
+      cfcIds.forEach((configId: number) => {
+        const config = mockDataStore.find(c => c.id === configId);
+        if (config) {
+          config.status = status;
+          config.updatedOn = new Date().toISOString();
+        }
+      });
+      
+      // Small delay to simulate API latency
+      await new Promise(resolve => setTimeout(resolve, 150));
+      
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify(response),
+        body: JSON.stringify({}), // API returns empty object
       });
     } else {
       await route.continue();
@@ -136,22 +150,32 @@ export async function mockToggleStatusApi(page: Page, id: number) {
 }
 
 /**
- * Mock all status toggle endpoints with a wildcard pattern
+ * Mock all status toggle endpoints
+ * Handles both actual API and legacy endpoints
+ * Updates stateful mock data store
  */
 export async function mockAllStatusToggleApis(page: Page) {
-  await page.route('**/api/click-flood-detection/rules/*/status', async (route: Route) => {
-    if (route.request().method() === 'PATCH') {
-      const url = route.request().url();
-      const idMatch = url.match(/\/rules\/(\d+)\/status/);
-      const id = idMatch ? parseInt(idMatch[1], 10) : 1;
-
+  await page.route('**/*update-status*', async (route: Route) => {
+    if (route.request().method() === 'PUT') {
       const requestBody = route.request().postDataJSON();
-      const response = mockToggleStatusResponse(id, requestBody?.status ?? true);
-
+      const cfcIds = requestBody.cfcIds || [];
+      const status = requestBody.status;
+      
+      cfcIds.forEach((configId: number) => {
+        const config = mockDataStore.find(c => c.id === configId);
+        if (config) {
+          config.status = status;
+          config.updatedOn = new Date().toISOString();
+        }
+      });
+      
+      // Small delay to simulate API latency
+      await new Promise(resolve => setTimeout(resolve, 150));
+      
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify(response),
+        body: JSON.stringify({}), // API returns empty object
       });
     } else {
       await route.continue();
@@ -160,18 +184,32 @@ export async function mockAllStatusToggleApis(page: Page) {
 }
 
 /**
- * Mock the PATCH /api/click-flood-detection/rules/bulk/status endpoint (Bulk Toggle)
+ * Mock the PUT /v1/staff/campaigns/click-flood-configs/update-status endpoint (Bulk Toggle)
+ * Matches actual RTK Query endpoint - same as single toggle but with multiple IDs
+ * Updates stateful mock data store
  */
 export async function mockBulkToggleApi(page: Page) {
-  await page.route('**/api/click-flood-detection/rules/bulk/status', async (route: Route) => {
-    if (route.request().method() === 'PATCH') {
+  await page.route('**/v1/staff/campaigns/click-flood-configs/update-status', async (route: Route) => {
+    if (route.request().method() === 'PUT') {
       const requestBody = route.request().postDataJSON();
-      const response = mockBulkToggleResponse(requestBody.ruleIds.length);
-
+      const cfcIds = requestBody.cfcIds || [];
+      const status = requestBody.status;
+      
+      cfcIds.forEach((configId: number) => {
+        const config = mockDataStore.find(c => c.id === configId);
+        if (config) {
+          config.status = status;
+          config.updatedOn = new Date().toISOString();
+        }
+      });
+      
+      // Small delay to simulate API latency
+      await new Promise(resolve => setTimeout(resolve, 150));
+      
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify(response),
+        body: JSON.stringify({}), // API returns empty object
       });
     } else {
       await route.continue();
@@ -206,14 +244,14 @@ export async function mock404Error(page: Page, urlPattern: string) {
  * Mock 409 Conflict error
  */
 export async function mock409Error(page: Page, urlPattern: string) {
-  await mockApiError(page, urlPattern, 409, 'A rule with this configuration already exists');
+  await mockApiError(page, urlPattern, 409, 'A configuration with this setup already exists');
 }
 
 /**
  * Mock 422 Validation error
  */
 export async function mock422Error(page: Page, urlPattern: string) {
-  await mockApiError(page, urlPattern, 422, 'Invalid rule configuration. Please check your inputs.');
+  await mockApiError(page, urlPattern, 422, 'Invalid configuration. Please check your inputs.');
 }
 
 /**
@@ -235,26 +273,27 @@ export async function mockNetworkTimeout(page: Page, urlPattern: string, delay: 
 
 /**
  * Mock all CFD API endpoints with default responses
+ * Uses stateful mock data store
  */
-export async function mockAllCfdApis(page: Page, rules: CFDRule[] = mockAllRules) {
+export async function mockAllCfdApis(page: Page, configurations?: CFDConfiguration[]) {
+  if (configurations) {
+    mockDataStore = JSON.parse(JSON.stringify(configurations));
+  }
 
-  await mockGetRulesApi(page, rules);
+  await mockGetConfigurationsApi(page);
 
-
-  await mockCreateRuleApi(page);
-
+  await mockCreateConfigurationApi(page);
 
   await mockBulkToggleApi(page);
 
-  // Mock campaigns API for filter panel
   await mockGetCampaignsApi(page);
   await mockCampaignsApi(page);
 
   // Mock all status toggle endpoints with wildcard
   await mockAllStatusToggleApis(page);
 
-  for (const rule of rules) {
-    await mockUpdateRuleApi(page, rule.id);
+  for (const configuration of mockDataStore) {
+    await mockUpdateConfigurationApi(page, configuration.id);
   }
 }
 
@@ -272,7 +311,6 @@ export async function mockCampaignsApi(page: Page) {
       { id: 54321, name: 'Test Campaign 54321', status: 'active' },
     ];
 
-    // Filter by search keyword if provided
     if (searchKeyword) {
       campaigns = campaigns.filter(campaign =>
         campaign.name.toLowerCase().includes(searchKeyword.toLowerCase()) ||
@@ -297,32 +335,7 @@ export async function clearApiMocks(page: Page) {
   await page.unroute('**/*');
 }
 
-/**
- * Wait for specific API call and get request data
- */
-export async function captureApiRequest(page: Page, urlPattern: string | RegExp) {
-  return new Promise<{
-    url: string;
-    method: string;
-    headers: Record<string, string>;
-    body: unknown;
-  }>((resolve) => {
-    page.on('request', (request) => {
-      const url = request.url();
-      const matches =
-        typeof urlPattern === 'string' ? url.includes(urlPattern) : urlPattern.test(url);
 
-      if (matches) {
-        resolve({
-          url,
-          method: request.method(),
-          headers: request.headers(),
-          body: request.postDataJSON(),
-        });
-      }
-    });
-  });
-}
 export async function mockGetCampaignsApi(page: Page, campaigns?: CampaignApiResponse) {
   await page.route("**/api/**/campaigns/names-ids", async (route: Route) => {
     if (route.request().method() === "GET") {

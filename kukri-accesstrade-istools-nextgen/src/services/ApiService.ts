@@ -67,7 +67,22 @@ export class ApiService implements ApiServiceInstance {
       maxBodyLength: 10 * 1024 * 1024,
     };
 
-    return { ...defaults, ...config } as ApiServiceConfig;
+    // Deep merge for nested objects like retry, timeout, logging, cache
+    const merged = { ...defaults, ...config };
+    if (config.retry && defaults.retry) {
+      merged.retry = { ...defaults.retry, ...config.retry };
+    }
+    if (config.timeout && defaults.timeout) {
+      merged.timeout = { ...defaults.timeout, ...config.timeout };
+    }
+    if (config.logging && defaults.logging) {
+      merged.logging = { ...defaults.logging, ...config.logging };
+    }
+    if (config.cache && defaults.cache) {
+      merged.cache = { ...defaults.cache, ...config.cache };
+    }
+
+    return merged as ApiServiceConfig;
   }
 
   /**
@@ -188,24 +203,33 @@ export class ApiService implements ApiServiceInstance {
       clearTimeout(timeoutId);
 
       let responseData: T;
-      switch (responseType) {
-        case 'json':
-          responseData = await response.json();
-          break;
-        case 'text':
-          responseData = await response.text() as unknown as T;
-          break;
-        case 'blob':
-          responseData = await response.blob() as unknown as T;
-          break;
-        case 'arrayBuffer':
-          responseData = await response.arrayBuffer() as unknown as T;
-          break;
-        case 'formData':
-          responseData = await response.formData() as unknown as T;
-          break;
-        default:
-          responseData = await response.json();
+      
+      // Handle 204 No Content and empty responses
+      const contentLength = response.headers.get?.('content-length');
+      if (response.status === 204 || contentLength === '0') {
+        responseData = null as unknown as T;
+      } else {
+        switch (responseType) {
+          case 'json':
+            const text = await response.text();
+            responseData = text ? JSON.parse(text) : null as unknown as T;
+            break;
+          case 'text':
+            responseData = await response.text() as unknown as T;
+            break;
+          case 'blob':
+            responseData = await response.blob() as unknown as T;
+            break;
+          case 'arrayBuffer':
+            responseData = await response.arrayBuffer() as unknown as T;
+            break;
+          case 'formData':
+            responseData = await response.formData() as unknown as T;
+            break;
+          default:
+            const defaultText = await response.text();
+            responseData = defaultText ? JSON.parse(defaultText) : null as unknown as T;
+        }
       }
 
       if (this.config.transformResponse) {
@@ -223,8 +247,11 @@ export class ApiService implements ApiServiceInstance {
       const isValidStatus = this.config.validateStatus ? this.config.validateStatus(response.status) : (response.status >= 200 && response.status < 300);
 
       if (!isValidStatus) {
+        // Extract errorMessage from API response body
+        const errorMessage = this.extractErrorMessage(responseData);
+
         throw new ApiError(
-          `Request failed with status ${response.status}`,
+          errorMessage || `Request failed with status ${response.status}`,
           response.status,
           response.statusText,
           config,
@@ -294,6 +321,56 @@ export class ApiService implements ApiServiceInstance {
    */
   public options<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
     return this.request<T>({ ...config, method: 'OPTIONS', url });
+  }
+
+  /**
+   * Mock API GET method
+   */
+  public getMock<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (!this.config.mockBaseUrl) {
+      throw new ApiError('Mock API URL not configured. Set NEXT_PUBLIC_MOCK_API_URL in environment variables.');
+    }
+    return this.request<T>({ ...config, method: 'GET', url, baseURL: this.config.mockBaseUrl });
+  }
+
+  /**
+   * Mock API POST method
+   */
+  public postMock<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (!this.config.mockBaseUrl) {
+      throw new ApiError('Mock API URL not configured. Set NEXT_PUBLIC_MOCK_API_URL in environment variables.');
+    }
+    return this.request<T>({ ...config, method: 'POST', url, data, baseURL: this.config.mockBaseUrl });
+  }
+
+  /**
+   * Mock API PUT method
+   */
+  public putMock<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (!this.config.mockBaseUrl) {
+      throw new ApiError('Mock API URL not configured. Set NEXT_PUBLIC_MOCK_API_URL in environment variables.');
+    }
+    return this.request<T>({ ...config, method: 'PUT', url, data, baseURL: this.config.mockBaseUrl });
+  }
+
+  /**
+   * Mock API PATCH method
+   */
+  public patchMock<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (!this.config.mockBaseUrl) {
+      throw new ApiError('Mock API URL not configured. Set NEXT_PUBLIC_MOCK_API_URL in environment variables.');
+    }
+    return this.request<T>({ ...config, method: 'PATCH', url, data, baseURL: this.config.mockBaseUrl });
+  }
+
+  /**
+   * Mock API DELETE method
+   */
+  public deleteMock<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (!this.config.mockBaseUrl) {
+      throw new ApiError('Mock API URL not configured. Set NEXT_PUBLIC_MOCK_API_URL in environment variables.');
+    }
+    return this.request<T>({ ...config, method: 'DELETE', url, baseURL: this.config.mockBaseUrl });
   }
 
   public addRequestInterceptor(interceptor: Omit<RequestInterceptor, 'id'>): string {
@@ -457,6 +534,22 @@ export class ApiService implements ApiServiceInstance {
   }
 
   /**
+   * Extracts error message from API response body
+   * Supports common error response formats with errorMessage or message fields
+   */
+  private extractErrorMessage(data: unknown): string | null {
+    if (data && typeof data === 'object') {
+      const errorData = data as {
+        errorMessage?: string;
+        message?: string;
+        error?: string;
+      };
+      return errorData.errorMessage || errorData.message || errorData.error || null;
+    }
+    return null;
+  }
+
+  /**
    * Generates a unique correlation ID for request tracking
    */
   private generateCorrelationId(): string {
@@ -471,10 +564,18 @@ export class ApiService implements ApiServiceInstance {
       return false;
     }
 
-    const { retries, retryCondition } = this.config.retry;
+    // Check for request-level retries config first (takes precedence over global config)
+    const requestRetries = error.config?.retries;
+    const maxRetries = requestRetries !== undefined ? requestRetries : this.config.retry.retries;
     const currentRetryCount = error.retryCount || 0;
 
-    return currentRetryCount < retries && retryCondition(error);
+    // If request-level retries is 0, don't retry
+    if (requestRetries === 0) {
+      return false;
+    }
+
+    const { retryCondition } = this.config.retry;
+    return currentRetryCount < maxRetries && retryCondition(error);
   }
 
   /**
@@ -488,15 +589,25 @@ export class ApiService implements ApiServiceInstance {
     const { retryDelay, exponentialBackoff, maxRetryDelay } = this.config.retry;
     const retryCount = (error.retryCount || 0) + 1;
 
+    // Check if we should retry before proceeding
+    const retryConfig = { ...error.config } as ApiRequestConfig & { retryCount?: number };
+    retryConfig.retryCount = retryCount;
+    
+    // Create a temporary error with the new retry count to check if we should retry
+    const tempError = new ApiError(error.message, error.status, error.statusText, retryConfig, error.request, error.response);
+    tempError.retryCount = retryCount;
+    tempError.isRetryable = error.isRetryable;
+    
+    if (!this.shouldRetry(tempError)) {
+      throw error; // Don't retry if we've exceeded the limit
+    }
+
     let delay = retryDelay;
     if (exponentialBackoff) {
       delay = Math.min(retryDelay * Math.pow(2, retryCount - 1), maxRetryDelay || 10000);
     }
 
     await new Promise(resolve => setTimeout(resolve, delay));
-
-    const retryConfig = { ...error.config } as ApiRequestConfig & { retryCount?: number };
-    retryConfig.retryCount = retryCount;
 
     try {
       return await this.request<T>(retryConfig);

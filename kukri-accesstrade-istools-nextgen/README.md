@@ -125,7 +125,7 @@ export interface EnvironmentConfig {
 }
 
 export const currentEnv: EnvironmentConfig = {
-    isProduction: process.env.NODE_ENV === 'production',
+    isProduction: process.env.NEXT_PUBLIC_NODE_ENV === 'production',
     apiUrl: process.env.NEXT_PUBLIC_API_URL || 'https://gurkha-staging.accesstrade.co.id',
     istoolsUrl: process.env.NEXT_PUBLIC_ISTOOLS_URL || 'http://st-istools-id.asean-accesstrade.net/istools-id',
     countryCode: process.env.COUNTRY_CODE || 'ID',

@@ -1,75 +1,55 @@
 import {expect, Locator, Page} from '@playwright/test';
 
-/**
- * Page Object Model for Click Flood Detection main page
- */
 export class CFDPage {
   readonly page: Page;
 
-  // Page elements
   readonly pageTitle: Locator;
   readonly filterPanel: Locator;
   readonly rulesTable: Locator;
   readonly addRuleButton: Locator;
   readonly viewModeToggle: Locator;
   readonly bulkActionsPanel: Locator;
-
-  // Table elements
   readonly tableHeaders: Locator;
   readonly tableRows: Locator;
   readonly selectAllCheckbox: Locator;
   readonly ruleCheckboxes: Locator;
-
-  // Bulk action buttons
   readonly bulkEnableButton: Locator;
   readonly bulkDisableButton: Locator;
-
-  // Pagination
   readonly pagination: Locator;
   readonly nextPageButton: Locator;
   readonly prevPageButton: Locator;
   readonly pageSizeSelect: Locator;
-
-  // Loading state
   readonly loadingSpinner: Locator;
-
-  // Empty states
   readonly noSearchCriteriaMessage: Locator;
   readonly noResultsMessage: Locator;
 
   constructor(page: Page) {
     this.page = page;
 
-    // Initialize locators
     this.pageTitle = page.locator('h1:has-text("Click Flood Detection")');
     this.filterPanel = page.locator('[data-testid="cfd-filter-panel"]').or(page.locator('form:has(h3:has-text("Filter Criteria"))'));
-    this.rulesTable = page.locator('table');
+    this.rulesTable = page.locator('table').first();
     this.addRuleButton = page.locator('button:has-text("Add Configuration")');
     this.viewModeToggle = page.locator('[data-testid="view-mode-toggle"]').or(page.locator('button[aria-label*="view mode"]'));
     this.bulkActionsPanel = page.locator('[data-testid="bulk-actions-panel"]');
 
-    // Table elements
     this.tableHeaders = page.locator('thead th');
     this.tableRows = page.locator('tbody tr').filter({ hasNot: page.locator('td[colspan]') });
-    this.selectAllCheckbox = page.locator('thead input[type="checkbox"]');
-    this.ruleCheckboxes = page.locator('tbody input[type="checkbox"]');
+    this.selectAllCheckbox = page.locator('div.overflow-x-auto table thead input[type="checkbox"]').first();
+    this.ruleCheckboxes = page.locator('input[type="checkbox"]').filter({ hasNot: page.locator('[disabled]') });
 
-    // Bulk actions
     this.bulkEnableButton = page.locator('[data-testid="bulk-enable-button"]').or(page.locator('button:has-text("Enable")').filter({ has: page.locator('svg') }));
     this.bulkDisableButton = page.locator('[data-testid="bulk-disable-button"]').or(page.locator('button:has-text("Disable")').filter({ has: page.locator('svg') }));
 
-    // Pagination
     this.pagination = page.locator('[data-testid="pagination"]').or(page.locator('nav').filter({ hasText: 'Page' }));
     this.nextPageButton = page.locator('button:has-text("Next")').or(page.locator('[aria-label="Next page"]'));
     this.prevPageButton = page.locator('button:has-text("Previous")').or(page.locator('[aria-label="Previous page"]'));
     this.pageSizeSelect = page.locator('select[name="pageSize"]').or(page.locator('[data-testid="page-size-select"]'));
 
-    // Loading
     this.loadingSpinner = page.locator('[data-testid="loading-spinner"]').or(page.locator('.loading-spinner'));
 
-    // Empty states
     this.noSearchCriteriaMessage = page.locator('text=No search criteria applied');
-    this.noResultsMessage = page.locator('text=No rules found');
+    this.noResultsMessage = page.locator('text=No configuration(s) found');
   }
 
   /**
@@ -78,14 +58,71 @@ export class CFDPage {
   async goto() {
     await this.page.goto('/istools/click-flood-detection');
     await this.page.waitForLoadState('networkidle');
+
+    const currentUrl = this.page.url();
+    if (!currentUrl.includes('/istools/click-flood-detection')) {
+      console.log(`Navigation failed. Expected URL to contain '/istools/click-flood-detection', but got: ${currentUrl}`);
+      await this.page.goto('/istools/click-flood-detection', { waitUntil: 'networkidle' });
+    }
   }
 
   /**
    * Wait for page to load
    */
   async waitForLoad() {
-    await expect(this.pageTitle).toBeVisible({ timeout: 10000 });
+    const currentUrl = this.page.url();
+    if (!currentUrl.includes('/istools/click-flood-detection')) {
+      console.log(`Wrong page detected. Current URL: ${currentUrl}`);
+      await this.page.goto('/istools/click-flood-detection', { waitUntil: 'networkidle' });
+    }
+
+    try {
+      await expect(this.pageTitle).toBeVisible({ timeout: 15000 });
+    } catch (error) {
+      const errorElement = this.page.locator('text=Error Loading Configurations');
+      const loadingElement = this.page.locator('[data-testid="loading-spinner"], .loading-spinner');
+
+      console.log('Page title not found, checking for error or loading states...');
+
+      if (await errorElement.isVisible({ timeout: 1000 }).catch(() => false)) {
+        throw new Error('Page loaded with error state: Error Loading Configurations');
+      }
+
+      if (await loadingElement.isVisible({ timeout: 1000 }).catch(() => false)) {
+        console.log('Loading spinner found, waiting for it to disappear...');
+        await expect(loadingElement).toBeHidden({ timeout: 10000 });
+        await expect(this.pageTitle).toBeVisible({ timeout: 5000 });
+      } else {
+        const anyH1 = await this.page.locator('h1').textContent();
+        console.log('Any h1 found:', anyH1);
+        console.log('Current URL:', this.page.url());
+
+        throw error;
+      }
+    }
+
     await this.page.waitForLoadState('networkidle');
+
+    try {
+      await Promise.race([
+        expect(this.rulesTable).toBeVisible({ timeout: 5000 }),
+        expect(this.noSearchCriteriaMessage).toBeVisible({ timeout: 5000 }),
+        expect(this.noResultsMessage).toBeVisible({ timeout: 5000 }),
+      ]);
+    } catch (error) {
+      console.log('Neither table nor empty state found, checking if data is still loading...');
+      const loadingElement = this.page.locator('[data-testid="loading-spinner"], .loading-spinner');
+      if (await loadingElement.isVisible({ timeout: 1000 }).catch(() => false)) {
+        await expect(loadingElement).toBeHidden({ timeout: 10000 });
+        await Promise.race([
+          expect(this.rulesTable).toBeVisible({ timeout: 3000 }),
+          expect(this.noSearchCriteriaMessage).toBeVisible({ timeout: 3000 }),
+          expect(this.noResultsMessage).toBeVisible({ timeout: 3000 }),
+        ]).catch(() => {
+          console.log('Warning: Neither table nor empty state visible after loading completed');
+        });
+      }
+    }
   }
 
   /**
@@ -100,13 +137,6 @@ export class CFDPage {
    */
   getRuleRow(index: number): Locator {
     return this.tableRows.nth(index);
-  }
-
-  /**
-   * Get rule by ID
-   */
-  getRuleById(id: number): Locator {
-    return this.page.locator(`tr:has-text("${id}")`).first();
   }
 
   /**
@@ -129,7 +159,7 @@ export class CFDPage {
         return i;
       }
     }
-    return -1; // No selectable rules found
+    return -1;
   }
 
   /**
@@ -142,14 +172,18 @@ export class CFDPage {
 
     const isDisabled = await checkbox.isDisabled();
     if (isDisabled) {
-      console.log(`Skipping disabled checkbox at index ${index} (likely a GLOBAL rule)`);
       return;
     }
 
     if (!(await checkbox.isChecked())) {
       await checkbox.check({ force: true });
-      // Wait for checkbox state to update
-      await this.page.waitForTimeout(500);
+      await this.page.waitForTimeout(400);
+      
+      const isNowChecked = await checkbox.isChecked();
+      if (!isNowChecked) {
+        await checkbox.check({ force: true });
+        await this.page.waitForTimeout(400);
+      }
     }
   }
 
@@ -161,15 +195,19 @@ export class CFDPage {
     const checkbox = row.locator('td').first().locator('input[type="checkbox"]');
     await checkbox.waitFor({ state: 'visible', timeout: 5000 });
 
-    // Check if checkbox is disabled (GLOBAL rules cannot be selected)
     const isDisabled = await checkbox.isDisabled();
     if (isDisabled) {
-      console.log(`Skipping disabled checkbox at index ${index} (likely a GLOBAL rule)`);
+      return;
+    }
+
+    const isChecked = await checkbox.isChecked();
+    if (!isChecked) {
       return;
     }
 
     await checkbox.uncheck({ force: true });
-    await this.page.waitForTimeout(800); // Increased wait for bulk panel to hide
+    
+    await this.page.waitForTimeout(200);
   }
 
   /**
@@ -178,19 +216,25 @@ export class CFDPage {
   async selectRules(indices: number[]) {
     for (const index of indices) {
       await this.selectRule(index);
+      await this.page.waitForTimeout(200);
     }
   }
 
   /**
-   * Select all rules
+   * Select all rules - automatically switches to List View
    */
   async selectAllRules() {
-    await this.selectAllCheckbox.check();
-
-    // Wait for all checkboxes to be checked
+    await this.switchToListView();
     await this.page.waitForTimeout(500);
 
-    // Wait for bulk actions panel to appear
+    await this.selectAllCheckbox.waitFor({ state: 'visible', timeout: 5000 });
+    
+    await expect(this.selectAllCheckbox).toBeEnabled({ timeout: 10000 });
+
+    await this.selectAllCheckbox.check();
+
+    await this.page.waitForTimeout(500);
+
     await this.page.waitForFunction(
       () => {
         const panel = document.querySelector('[data-testid="bulk-actions-panel"]');
@@ -198,24 +242,23 @@ export class CFDPage {
       },
       { timeout: 3000 }
     ).catch(() => {
-      // Panel might not appear if all rules are GLOBAL
-      console.log('Bulk actions panel did not appear (may be all GLOBAL rules)');
     });
   }
 
   /**
-   * Deselect all rules
+   * Deselect all rules - automatically switches to List View
    */
   async deselectAllRules() {
-    // First try using the select-all checkbox
+    await this.switchToListView();
+    await this.page.waitForTimeout(500);
+
     try {
       await this.selectAllCheckbox.uncheck();
       await this.page.waitForTimeout(500);
     } catch (error) {
-      console.log('Select-all checkbox uncheck failed, trying individual deselection');
+      // Ignore errors from unchecking select-all
     }
 
-    // Manually uncheck all individual checkboxes to ensure they're deselected
     const rows = await this.tableRows.all();
     for (const row of rows) {
       try {
@@ -227,15 +270,12 @@ export class CFDPage {
           await checkbox.uncheck({ force: true });
         }
       } catch (error) {
-        // Skip if checkbox interaction fails
         continue;
       }
     }
 
-    // Wait for selection state to clear
     await this.page.waitForTimeout(1000);
 
-    // Wait for bulk actions panel to disappear
     await this.page.waitForFunction(
       () => {
         const panel = document.querySelector('[data-testid="bulk-actions-panel"]');
@@ -243,10 +283,8 @@ export class CFDPage {
       },
       { timeout: 3000 }
     ).catch(() => {
-      console.log('Bulk actions panel visibility check timeout');
     });
 
-    // Additional wait for React state to settle
     await this.page.waitForTimeout(500);
   }
 
@@ -254,7 +292,6 @@ export class CFDPage {
    * Get selected rule count
    */
   async getSelectedCount(): Promise<number> {
-    // Count checked checkboxes in table rows (excluding disabled ones)
     const rows = await this.tableRows.all();
     let count = 0;
 
@@ -272,66 +309,23 @@ export class CFDPage {
   }
 
   /**
-   * Click bulk enable button and wait for API
+   * Click bulk enable button
    */
   async clickBulkEnable() {
+    await this.bulkEnableButton.waitFor({ state: 'visible', timeout: 3000 });
     await this.bulkEnableButton.click();
-    await this.page.waitForTimeout(500); // Wait for confirmation modal
+    await this.page.waitForTimeout(200);
   }
 
   /**
-   * Click bulk disable button and wait for API
+   * Click bulk disable button
    */
   async clickBulkDisable() {
+    await this.bulkDisableButton.waitFor({ state: 'visible', timeout: 3000 });
     await this.bulkDisableButton.click();
-    await this.page.waitForTimeout(500); // Wait for confirmation modal
+    await this.page.waitForTimeout(200);
   }
-
-  /**
-   * Confirm bulk action in modal and wait for API
-   */
-  async confirmBulkAction() {
-    const confirmButton = this.page.locator('[data-testid="confirm-bulk-action"]').or(this.page.locator('button:has-text("Confirm")'));
-
-    // Wait for bulk status API response
-    const responsePromise = this.page.waitForResponse(
-      (response) =>
-        response.url().includes('/api/click-flood-detection/rules') &&
-        response.url().includes('bulk/status') &&
-        (response.status() === 200 || response.status() >= 400),
-      { timeout: 15000 }
-    );
-
-    await confirmButton.click();
-
-    try {
-      await responsePromise;
-
-      // Wait for UI to update and for selection to be cleared
-      await this.page.waitForTimeout(1500);
-
-      // Wait for network to be idle (ensures all state updates are done)
-      await this.page.waitForLoadState('networkidle');
-
-      // Additional small wait for React state to fully propagate
-      await this.page.waitForTimeout(500);
-    } catch {
-      // API might not respond, continue anyway with longer wait
-      await this.page.waitForTimeout(2000);
-    }
-  }
-
-  /**
-   * Cancel bulk action in modal
-   */
-  async cancelBulkAction() {
-    const cancelButton = this.page.locator('[data-testid="cancel-bulk-action"]').or(this.page.locator('button:has-text("Cancel")'));
-    await cancelButton.click();
-  }
-
-  /**
-   * Toggle status of a rule by row index
-   */
+  
   async toggleRuleStatus(index: number) {
     const row = this.getRuleRow(index);
     const statusToggle = row.locator('[role="switch"]');
@@ -340,40 +334,36 @@ export class CFDPage {
     const initialStatus = await statusToggle.getAttribute('aria-checked') === 'true';
     const expectedStatus = !initialStatus;
 
-    // Click the toggle with force to ensure it's clicked
     await statusToggle.click({ force: true });
 
-    // Wait for optimistic UI update
-    await this.page.waitForTimeout(500);
-
-    // Try to wait for API response but don't fail if it doesn't come
     try {
       await this.page.waitForResponse(
         response =>
-          response.url().includes('/api/click-flood-detection/rules') &&
-          response.url().includes('/status'),
-        { timeout: 5000 }
+          response.url().includes('/click-flood-configs/update-status') ||
+          (response.url().includes('/api/click-flood-detection/rules') &&
+           response.url().includes('/status')),
+        { timeout: 2000 }
       );
     } catch (e) {
-      console.warn('Status toggle API response timeout, continuing with optimistic update');
+      // Mock API may not be intercepted, continue
     }
 
-    // Verify the status changed with a more flexible approach
+    await this.page.waitForTimeout(800);
+
     let statusChanged = false;
     for (let attempt = 0; attempt < 5; attempt++) {
-      await this.page.waitForTimeout(500);
       const currentStatus = await statusToggle.getAttribute('aria-checked') === 'true';
       if (currentStatus === expectedStatus) {
         statusChanged = true;
         break;
       }
+      await this.page.waitForTimeout(300);
     }
 
     if (!statusChanged) {
-      console.warn(`Status toggle may not have updated in UI, but continuing test`);
+      // Force a page state check - might be React rendering delay
+      await this.page.waitForTimeout(500);
     }
-
-    await this.page.waitForLoadState('networkidle');
   }
 
   /**
@@ -387,6 +377,7 @@ export class CFDPage {
 
   /**
    * Get rule data from row
+   * Uses targeted selectors instead of column indices for reliability
    */
   async getRuleData(index: number): Promise<{
     configLevel: string;
@@ -395,17 +386,24 @@ export class CFDPage {
     status: boolean;
   }> {
     const row = this.getRuleRow(index);
+    
     const cells = row.locator('td');
-
-    // Status toggle is a Switch component with role="switch" and aria-checked attribute
+    
+    const levelCell = cells.nth(2);
+    const configLevelBadge = levelCell.locator('span[class*="rounded-full"]').first();
+    const configLevelText = (await configLevelBadge.textContent() || '').trim();
+    
+    const campaignIdText = (await cells.nth(3).textContent() || '').trim();
+    const siteIdText = (await cells.nth(4).textContent() || '').trim();
+    
     const statusSwitch = row.locator('[role="switch"]');
     await statusSwitch.waitFor({ state: 'visible', timeout: 5000 });
     const ariaChecked = await statusSwitch.getAttribute('aria-checked');
-
+    
     return {
-      configLevel: (await cells.nth(2).textContent() || '').trim(),
-      campaignId: (await cells.nth(3).textContent() || '').trim(),
-      siteId: (await cells.nth(4).textContent() || '').trim(),
+      configLevel: configLevelText,
+      campaignId: campaignIdText,
+      siteId: siteIdText,
       status: ariaChecked === 'true',
     };
   }
@@ -414,16 +412,26 @@ export class CFDPage {
    * Switch to list view mode
    */
   async switchToListView() {
-    const listViewButton = this.page.locator('button[aria-label*="list"]').or(this.page.locator('button:has-text("List")'));
-    await listViewButton.click();
+    const listViewButton = this.page.locator('button:has-text("List")');
+    const isVisible = await listViewButton.isVisible().catch(() => false);
+    
+    if (isVisible) {
+      await listViewButton.click({ timeout: 5000 });
+      await this.page.waitForTimeout(300);
+    }
   }
 
   /**
    * Switch to group view mode
    */
   async switchToGroupView() {
-    const groupViewButton = this.page.locator('button[aria-label*="group"]').or(this.page.locator('button:has-text("Group")'));
-    await groupViewButton.click();
+    const groupViewButton = this.page.locator('button:has-text("Group")');
+    const isVisible = await groupViewButton.isVisible().catch(() => false);
+    
+    if (isVisible) {
+      await groupViewButton.click({ timeout: 5000 });
+      await this.page.waitForTimeout(300);
+    }
   }
 
   /**
@@ -451,54 +459,23 @@ export class CFDPage {
   }
 
   /**
-   * Sort table by column
-   */
-  async sortByColumn(columnName: string) {
-    const header = this.page.locator(`th:has-text("${columnName}")`);
-    await header.click();
-    await this.page.waitForLoadState('networkidle');
-  }
-
-  /**
-   * Check if table is sorted ascending
-   */
-  async isSortedAscending(columnName: string): Promise<boolean> {
-    const header = this.page.locator(`th:has-text("${columnName}")`);
-    const sortIcon = header.locator('svg').or(header.locator('[class*="sort"]'));
-    const className = await sortIcon.getAttribute('class');
-    return className?.includes('asc') || false;
-  }
-
-  /**
-   * Wait for loading to finish
-   */
-  async waitForLoading() {
-    await expect(this.loadingSpinner).toBeHidden({ timeout: 10000 });
-  }
-
-  /**
    * Check if bulk actions panel is visible
    */
   async isBulkActionsPanelVisible(): Promise<boolean> {
-    return await this.bulkActionsPanel.isVisible();
-  }
-
-  /**
-   * Expand/collapse group (in group view mode)
-   */
-  async toggleGroup(groupName: string) {
-    const groupHeader = this.page.locator(`tr:has-text("${groupName}")`).first();
-    await groupHeader.click();
+    try {
+      return await this.bulkActionsPanel.isVisible({ timeout: 2000 });
+    } catch {
+      return false;
+    }
   }
 
   /**
    * Check if empty state is shown
    */
   async isEmptyStateShown(): Promise<boolean> {
-    // Check for various empty state messages
     const emptyStateSelectors = [
       'text=No search criteria applied',
-      'text=No rules found',
+      'text=No configuration(s) found',
       'text=No results found',
       'text=No data available',
       '[data-testid="empty-state"]',
@@ -521,15 +498,6 @@ export class CFDPage {
   }
 
   /**
-   * Get total rules count from UI (e.g., "150 rules found")
-   */
-  async getTotalRulesCount(): Promise<number> {
-    const countText = await this.page.locator('text=/\\d+ rules? found/i').textContent();
-    const match = countText?.match(/(\d+)/);
-    return match ? parseInt(match[1], 10) : 0;
-  }
-
-  /**
    * Get all rule data from visible rows
    */
   async getAllRuleData(): Promise<Array<{
@@ -546,7 +514,6 @@ export class CFDPage {
         const ruleData = await this.getRuleData(i);
         rules.push(ruleData);
       } catch (error) {
-        console.log(`Failed to get data for rule ${i}:`, error);
       }
     }
 
@@ -569,7 +536,6 @@ export class CFDPage {
           selectableCount++;
         }
       } catch (error) {
-        console.log(`Failed to check selectability for rule ${i}:`, error);
       }
     }
 

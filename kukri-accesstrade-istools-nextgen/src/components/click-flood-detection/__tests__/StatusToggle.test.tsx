@@ -25,12 +25,13 @@ jest.mock('@/components/ui/switch', () => ({
 
 
 jest.mock('@/utils/testId', () => ({
+    getTestId: (value: string) => ({ 'data-testid': value }),
     getTestIdValue: (value: string) => value,
 }));
 
 describe('StatusToggle', () => {
     const defaultProps = {
-        id: 'test-rule-1',
+        id: 'test-configuration-1',
         checked: false,
         onChange: jest.fn(),
     };
@@ -49,7 +50,7 @@ describe('StatusToggle', () => {
             render(<StatusToggle {...defaultProps} />);
 
             // then
-            const toggle = screen.getByTestId('status-toggle-test-rule-1');
+            const toggle = screen.getByTestId('status-toggle-test-configuration-1');
             expect(toggle).toBeInTheDocument();
             expect(toggle).toHaveTextContent('OFF');
             expect(toggle).toHaveAttribute('aria-checked', 'false');
@@ -60,7 +61,7 @@ describe('StatusToggle', () => {
             render(<StatusToggle {...defaultProps} checked={true}/>);
 
             // then
-            const toggle = screen.getByTestId('status-toggle-test-rule-1');
+            const toggle = screen.getByTestId('status-toggle-test-configuration-1');
             expect(toggle).toHaveTextContent('ON');
             expect(toggle).toHaveAttribute('aria-checked', 'true');
         });
@@ -70,7 +71,7 @@ describe('StatusToggle', () => {
             render(<StatusToggle {...defaultProps} disabled={true}/>);
 
             // then
-            const toggle = screen.getByTestId('status-toggle-test-rule-1');
+            const toggle = screen.getByTestId('status-toggle-test-configuration-1');
             expect(toggle).toBeDisabled();
             expect(toggle).toHaveClass('cursor-not-allowed');
         });
@@ -80,9 +81,30 @@ describe('StatusToggle', () => {
             render(<StatusToggle {...defaultProps} disabled={false}/>);
 
             // then
-            const toggle = screen.getByTestId('status-toggle-test-rule-1');
+            const toggle = screen.getByTestId('status-toggle-test-configuration-1');
             expect(toggle).not.toBeDisabled();
             expect(toggle).toHaveClass('cursor-pointer');
+        });
+
+        it('SHOULD apply disabled and opacity-50 WHEN loading prop is true WHEN condition is met', () => {
+            // when
+            render(<StatusToggle {...defaultProps} loading={true}/>);
+
+            // then
+            const toggle = screen.getByTestId('status-toggle-test-configuration-1');
+            expect(toggle).toBeDisabled();
+            expect(toggle).toHaveClass('cursor-not-allowed');
+            expect(toggle).toHaveClass('opacity-50');
+        });
+
+        it('SHOULD not show loading spinner WHEN loading is true WHEN condition is met', () => {
+            // when
+            const { container } = render(<StatusToggle {...defaultProps} loading={true}/>);
+
+            // then - Should still render switch, not spinner
+            const toggle = screen.getByTestId('status-toggle-test-configuration-1');
+            expect(toggle).toBeInTheDocument();
+            expect(container.querySelector('svg')).not.toBeInTheDocument(); // No spinner SVG
         });
 
         it('SHOULD use custom test id WHEN provided WHEN condition is met', () => {
@@ -101,7 +123,7 @@ describe('StatusToggle', () => {
             render(<StatusToggle {...defaultProps} onChange={onChange}/>);
 
             // when
-            fireEvent.click(screen.getByTestId('status-toggle-test-rule-1'));
+            fireEvent.click(screen.getByTestId('status-toggle-test-configuration-1'));
 
             // then
             expect(onChange).toHaveBeenCalledTimes(1);
@@ -114,7 +136,7 @@ describe('StatusToggle', () => {
             render(<StatusToggle {...defaultProps} checked={true} onChange={onChange}/>);
 
             // when
-            fireEvent.click(screen.getByTestId('status-toggle-test-rule-1'));
+            fireEvent.click(screen.getByTestId('status-toggle-test-configuration-1'));
 
             // then
             expect(onChange).toHaveBeenCalledTimes(1);
@@ -127,7 +149,7 @@ describe('StatusToggle', () => {
             render(<StatusToggle {...defaultProps} disabled={true} onChange={onChange}/>);
 
             // when
-            fireEvent.click(screen.getByTestId('status-toggle-test-rule-1'));
+            fireEvent.click(screen.getByTestId('status-toggle-test-configuration-1'));
 
             // then
             expect(onChange).not.toHaveBeenCalled();
@@ -141,11 +163,11 @@ describe('StatusToggle', () => {
             render(<StatusToggle {...defaultProps} />);
 
             // when
-            fireEvent.click(screen.getByTestId('status-toggle-test-rule-1'));
+            fireEvent.click(screen.getByTestId('status-toggle-test-configuration-1'));
 
             // then
             expect((window as any).testConsoleMessages).toContain(
-                'Rule test-rule-1 status changed to: enabled'
+                'Configuration test-configuration-1 status changed to: enabled'
             );
         });
 
@@ -155,11 +177,11 @@ describe('StatusToggle', () => {
             render(<StatusToggle {...defaultProps} checked={true}/>);
 
             // when
-            fireEvent.click(screen.getByTestId('status-toggle-test-rule-1'));
+            fireEvent.click(screen.getByTestId('status-toggle-test-configuration-1'));
 
             // then
             expect((window as any).testConsoleMessages).toContain(
-                'Rule test-rule-1 status changed to: disabled'
+                'Configuration test-configuration-1 status changed to: disabled'
             );
         });
 
@@ -170,7 +192,7 @@ describe('StatusToggle', () => {
 
             // when & then - should not throw
             expect(() => {
-                fireEvent.click(screen.getByTestId('status-toggle-test-rule-1'));
+                fireEvent.click(screen.getByTestId('status-toggle-test-configuration-1'));
             }).not.toThrow();
         });
     });
@@ -180,7 +202,7 @@ describe('StatusToggle', () => {
             // given
             const onChange = jest.fn();
             render(<StatusToggle {...defaultProps} onChange={onChange}/>);
-            const toggle = screen.getByTestId('status-toggle-test-rule-1');
+            const toggle = screen.getByTestId('status-toggle-test-configuration-1');
 
             // when - rapid clicks
             fireEvent.click(toggle);
@@ -204,10 +226,10 @@ describe('StatusToggle', () => {
 
         it('SHOULD handle special characters in id WHEN condition is met', () => {
             // when
-            render(<StatusToggle {...defaultProps} id="rule@123#special"/>);
+            render(<StatusToggle {...defaultProps} id="configuration@123#special"/>);
 
             // then
-            expect(screen.getByTestId('status-toggle-rule@123#special')).toBeInTheDocument();
+            expect(screen.getByTestId('status-toggle-configuration@123#special')).toBeInTheDocument();
         });
     });
 });

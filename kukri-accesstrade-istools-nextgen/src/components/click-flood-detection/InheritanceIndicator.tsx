@@ -1,12 +1,12 @@
 'use client';
 
 import React from 'react';
-import {Tooltip, TooltipContent, TooltipProvider, TooltipTrigger} from '@/components/ui/tooltip';
-import {AlertTriangle, Info} from 'lucide-react';
-import {getTestIdValue} from '@/utils/testId';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { AlertTriangle, Info } from 'lucide-react';
+import { getTestId, getTestIdValue } from '@/utils/testId';
 
 interface InheritanceIndicatorProps {
-    ruleId: string;
+    configurationId: string;
     inheritanceChain: string[];
     hasConflicts?: boolean;
     isOrphaned?: boolean;
@@ -14,19 +14,19 @@ interface InheritanceIndicatorProps {
 }
 
 export const InheritanceIndicator: React.FC<InheritanceIndicatorProps> = ({
-                                                                              ruleId,
-                                                                              inheritanceChain,
-                                                                              hasConflicts = false,
-                                                                              isOrphaned = false,
-                                                                              warnings = [],
-                                                                          }) => {
+    configurationId,
+    inheritanceChain,
+    hasConflicts = false,
+    isOrphaned = false,
+    warnings = [],
+}) => {
     const chainText = inheritanceChain.join(' → ');
 
     const getIndicatorIcon = () => {
         if (isOrphaned || hasConflicts) {
-            return <AlertTriangle className="h-4 w-4 text-amber-500"/>;
+            return <AlertTriangle className="h-4 w-4 text-amber-500" />;
         }
-        return <Info className="h-4 w-4 text-blue-500"/>;
+        return <Info className="h-4 w-4 text-blue-500" />;
     };
 
     const getTooltipContent = () => {
@@ -37,7 +37,7 @@ export const InheritanceIndicator: React.FC<InheritanceIndicatorProps> = ({
         }
 
         if (isOrphaned) {
-            content += '\n\n⚠️ Missing parent rule';
+            content += '\n\n⚠️ Missing parent configuration';
         }
 
         if (hasConflicts) {
@@ -53,25 +53,25 @@ export const InheritanceIndicator: React.FC<InheritanceIndicatorProps> = ({
                 <TooltipTrigger asChild>
                     <div
                         className="flex items-center space-x-1 cursor-help"
-                        data-testid={getTestIdValue(`inheritance-chain-${ruleId}`)}
+                        {...getTestId(`inheritance-chain-${configurationId}`)}
                     >
                         {getIndicatorIcon()}
                         <span className="text-xs text-gray-600 font-mono">
-              {chainText}
-            </span>
+                            {chainText}
+                        </span>
                         {(isOrphaned || hasConflicts) && (
                             <span
                                 className="text-xs text-amber-600 font-semibold"
-                                data-testid={getTestIdValue(`warning-indicator-${ruleId}`)}
+                                {...getTestId(`warning-indicator-${configurationId}`)}
                             >
-                !
-              </span>
+                                !
+                            </span>
                         )}
                     </div>
                 </TooltipTrigger>
                 <TooltipContent
                     className="max-w-xs whitespace-pre-line"
-                    data-testid={getTestIdValue(isOrphaned ? 'warning-tooltip' : hasConflicts ? 'conflict-tooltip' : 'inheritance-tooltip')}
+                    {...getTestId(isOrphaned ? 'warning-tooltip' : hasConflicts ? 'conflict-tooltip' : 'inheritance-tooltip')}
                 >
                     {getTooltipContent()}
                 </TooltipContent>

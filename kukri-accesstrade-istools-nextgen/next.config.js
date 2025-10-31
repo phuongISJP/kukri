@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   env: {
-    ENV_TYPE: process.env.ENV_TYPE,
+    ENV_TYPE: process.env.NEXT_PUBLIC_ENV_TYPE,
     COUNTRY_CODE: process.env.COUNTRY_CODE,
   },
   experimental: {

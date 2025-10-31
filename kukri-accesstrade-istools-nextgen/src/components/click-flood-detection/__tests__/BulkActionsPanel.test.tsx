@@ -1,6 +1,6 @@
 /**
  * BulkActionsPanel Tests
- * Tests bulk action panel functionality for CFD rules including enable/disable operations
+ * Tests bulk action panel functionality for CFD configurations including enable/disable operations
  */
 
 import React from 'react';
@@ -25,7 +25,7 @@ describe('BulkActionsPanel', () => {
       );
 
       // then
-      expect(screen.getByText('3 rules selected')).toBeInTheDocument();
+      expect(screen.getByText('3 configurations selected')).toBeInTheDocument();
     });
 
     it('SHOULD return null WHEN selectedCount is 0 WHEN condition is met', () => {
@@ -79,7 +79,7 @@ describe('BulkActionsPanel', () => {
       );
 
       // then
-      expect(screen.getByText('1 rule selected')).toBeInTheDocument();
+      expect(screen.getByText('1 configuration selected')).toBeInTheDocument();
     });
 
     it('SHOULD display plural text WHEN selectedCount > 1 WHEN condition is met', () => {
@@ -92,7 +92,7 @@ describe('BulkActionsPanel', () => {
       );
 
       // then
-      expect(screen.getByText('5 rules selected')).toBeInTheDocument();
+      expect(screen.getByText('5 configurations selected')).toBeInTheDocument();
     });
 
     it('SHOULD update count WHEN selectedCount changes WHEN condition is met', () => {
@@ -104,7 +104,7 @@ describe('BulkActionsPanel', () => {
         />
       );
 
-      expect(screen.getByText('2 rules selected')).toBeInTheDocument();
+      expect(screen.getByText('2 configurations selected')).toBeInTheDocument();
 
       // when
       rerender(
@@ -115,7 +115,7 @@ describe('BulkActionsPanel', () => {
       );
 
       // then
-      expect(screen.getByText('10 rules selected')).toBeInTheDocument();
+      expect(screen.getByText('10 configurations selected')).toBeInTheDocument();
     });
   });
 
@@ -135,10 +135,10 @@ describe('BulkActionsPanel', () => {
 
       // then
       expect(screen.getByText('Confirm Bulk Action')).toBeInTheDocument();
-      expect(screen.getByText('Enable 3 selected rules?')).toBeInTheDocument();
+      expect(screen.getByText('Enable 3 selected configurations?')).toBeInTheDocument();
     });
 
-    it('SHOULD show singular confirmation WHEN enabling 1 rule WHEN condition is met', () => {
+    it('SHOULD show singular confirmation WHEN enabling 1 configuration WHEN condition is met', () => {
       // given
       render(
         <BulkActionsPanel
@@ -152,7 +152,7 @@ describe('BulkActionsPanel', () => {
       fireEvent.click(enableButton);
 
       // then
-      expect(screen.getByText('Enable 1 selected rule?')).toBeInTheDocument();
+      expect(screen.getByText('Enable 1 selected configuration?')).toBeInTheDocument();
     });
 
     it('SHOULD call onBulkAction with enable WHEN confirmed WHEN condition is met', async () => {
@@ -174,7 +174,7 @@ describe('BulkActionsPanel', () => {
       await waitFor(() => {
         expect(mockOnBulkAction).toHaveBeenCalledWith({
           type: 'enable',
-          ruleIds: [],
+          configurationIds: [],
         });
       });
     });
@@ -217,10 +217,10 @@ describe('BulkActionsPanel', () => {
 
       // then
       expect(screen.getByText('Confirm Bulk Action')).toBeInTheDocument();
-      expect(screen.getByText('Disable 3 selected rules?')).toBeInTheDocument();
+      expect(screen.getByText('Disable 3 selected configurations?')).toBeInTheDocument();
     });
 
-    it('SHOULD show singular confirmation WHEN disabling 1 rule WHEN condition is met', () => {
+    it('SHOULD show singular confirmation WHEN disabling 1 configuration WHEN condition is met', () => {
       // given
       render(
         <BulkActionsPanel
@@ -234,7 +234,7 @@ describe('BulkActionsPanel', () => {
       fireEvent.click(disableButton);
 
       // then
-      expect(screen.getByText('Disable 1 selected rule?')).toBeInTheDocument();
+      expect(screen.getByText('Disable 1 selected configuration?')).toBeInTheDocument();
     });
 
     it('SHOULD call onBulkAction with disable WHEN confirmed WHEN condition is met', async () => {
@@ -256,7 +256,7 @@ describe('BulkActionsPanel', () => {
       await waitFor(() => {
         expect(mockOnBulkAction).toHaveBeenCalledWith({
           type: 'disable',
-          ruleIds: [],
+          configurationIds: [],
         });
       });
     });
@@ -344,7 +344,7 @@ describe('BulkActionsPanel', () => {
       fireEvent.click(disableButton);
 
       // then
-      expect(screen.getByText('Disable 3 selected rules?')).toBeInTheDocument();
+      expect(screen.getByText('Disable 3 selected configurations?')).toBeInTheDocument();
     });
   });
 
@@ -510,7 +510,7 @@ describe('BulkActionsPanel', () => {
         />
       );
       fireEvent.click(screen.getByTestId('bulk-enable-button'));
-      expect(screen.getByText('Enable 4 selected rules?')).toBeInTheDocument();
+      expect(screen.getByText('Enable 4 selected configurations?')).toBeInTheDocument();
 
       // when
       fireEvent.click(screen.getByTestId('confirm-bulk-action'));
@@ -519,7 +519,7 @@ describe('BulkActionsPanel', () => {
       await waitFor(() => {
         expect(mockOnBulkAction).toHaveBeenCalledWith({
           type: 'enable',
-          ruleIds: [],
+          configurationIds: [],
         });
         expect(screen.queryByText('Confirm Bulk Action')).not.toBeInTheDocument();
       });
@@ -534,7 +534,7 @@ describe('BulkActionsPanel', () => {
         />
       );
       fireEvent.click(screen.getByTestId('bulk-disable-button'));
-      expect(screen.getByText('Disable 4 selected rules?')).toBeInTheDocument();
+      expect(screen.getByText('Disable 4 selected configurations?')).toBeInTheDocument();
 
       // when
       fireEvent.click(screen.getByTestId('confirm-bulk-action'));
@@ -543,7 +543,7 @@ describe('BulkActionsPanel', () => {
       await waitFor(() => {
         expect(mockOnBulkAction).toHaveBeenCalledWith({
           type: 'disable',
-          ruleIds: [],
+          configurationIds: [],
         });
       });
     });

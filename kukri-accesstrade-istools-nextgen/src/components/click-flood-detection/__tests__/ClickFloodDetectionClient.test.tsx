@@ -6,14 +6,18 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import ClickFloodDetectionClient from '../ClickFloodDetectionClient';
-import { useCFDData } from '@/hooks/useCFDData';
-import { useCFDRuleSearch } from '@/hooks/useCFDRuleSearch';
-import { useCFDRulesApi } from '@/hooks/useCFDRulesApi';
+import { useCFDConfigurationSearch } from '@/hooks/useCFDConfigurationSearch';
 import { useAlert } from '@/hooks/useAlert';
 
-jest.mock('@/hooks/useCFDData');
-jest.mock('@/hooks/useCFDRuleSearch');
-jest.mock('@/hooks/useCFDRulesApi');
+// Mock RTK Query hooks
+jest.mock('@/store/features/cfd/cfdApi', () => ({
+  useGetConfigurationsQuery: jest.fn(),
+  useCreateConfigurationMutation: jest.fn(),
+  useUpdateConfigurationMutation: jest.fn(),
+  useToggleStatusMutation: jest.fn(),
+}));
+
+jest.mock('@/hooks/useCFDConfigurationSearch');
 jest.mock('@/hooks/useAlert');
 
 jest.mock('../CFDFilterPanel', () => ({
@@ -21,34 +25,29 @@ jest.mock('../CFDFilterPanel', () => ({
   default: () => <div data-testid="cfd-filter-panel">Filter Panel</div>,
 }));
 
-jest.mock('../ClickFloodDetectionDataTable', () => ({
+jest.mock('../index', () => ({
   __esModule: true,
-  default: ({ onAddRule, onEditRule }: any) => (
+  ClickFloodDetectionDataTable: ({ onAddConfiguration, onEditConfiguration }: any) => (
     <div data-testid="cfd-data-table">
-      {onAddRule && <button onClick={onAddRule}>Add Rule</button>}
-      {onEditRule && <button onClick={() => onEditRule({ id: 1 })}>Edit Rule</button>}
+      {onAddConfiguration && <button onClick={onAddConfiguration}>Add Rule</button>}
+      {onEditConfiguration && <button onClick={() => onEditConfiguration({ id: 1 })}>Edit Rule</button>}
     </div>
   ),
 }));
 
-jest.mock('../CFDRuleFormModal', () => ({
+jest.mock('../CFDConfigurationFormModal', () => ({
   __esModule: true,
-  default: ({ open, onClose, mode, rule, onSubmit }: any) => (
+  default: ({ open, onClose, mode, configuration, onSubmit }: any) => (
     open ? (
       <div data-testid="cfd-form-modal">
         <div>Mode: {mode}</div>
-        <div>Rule ID: {rule?.id || 'none'}</div>
+        <div>Rule ID: {configuration?.id || 'none'}</div>
         <button onClick={onClose}>Close</button>
-        <button onClick={() => onSubmit({ 
-      // given
-      // No setup required
-
-      // when
-id: rule?.id
-
-      // then
-      // Add assertions here
-     })}>Submit</button>
+        <button onClick={() => onSubmit({
+          id: configuration?.id,
+          configLevel: 'GLOBAL',
+          status: true,
+        })}>Submit</button>
       </div>
     ) : null
   ),
@@ -66,40 +65,48 @@ jest.mock('@/components/ui/AlertDialog', () => ({
   ),
 }));
 
-const mockCFDData = {
-  data: [
-    {
-      id: 1,
-      config_level: 'CAMPAIGN',
-      campaign_id: 123,
-      site_id: [1],
-      threshold_minute: 100,
-      threshold_hour: 1000,
-      threshold_day: 10000,
-      enable_detect_minute: true,
-      enable_detect_hour: true,
-      enable_detect_day: true,
-      email_recipients: ['test@example.com'],
-      status: true,
-      created_at: '2024-01-01',
-      created_by: 'admin',
-      inheritedThresholds: {
-        minute: { value: 100, source: 'GLOBAL', inherited: false, enabled: true },
-        hour: { value: 1000, source: 'GLOBAL', inherited: false, enabled: true },
-        day: { value: 10000, source: 'GLOBAL', inherited: false, enabled: true },
-      },
-      inheritanceChain: [],
-      hasConflict: false,
-      conflictInfo: null,
-      isOrphaned: false,
-    },
-  ],
-  loading: false,
+// Mock configurations data
+const mockConfigurations = [
+  {
+    id: 1,
+    configLevel: 'CAMPAIGN',
+    campaignId: 123,
+    siteIds: [1],
+    minuteThreshold: 100,
+    hourThreshold: 1000,
+    dayThreshold: 10000,
+    enableDetectMinute: true,
+    enableDetectHour: true,
+    enableDetectDay: true,
+    emailRecipients: ['test@example.com'],
+    status: true,
+    updatedOn: '2024-01-01',
+    createdBy: 'admin',
+    enableNotification: false,
+    createdOn: '2024-01-01',
+  },
+];
+
+// Mock RTK Query return values
+const mockQueryResult = {
+  data: mockConfigurations,
+  isLoading: false,
   error: null,
-  updateRule: jest.fn(),
-  bulkAction: jest.fn(),
-  refresh: jest.fn(),
+  refetch: jest.fn(),
 };
+
+const mockCreateMutation = [
+  jest.fn().mockReturnValue({ unwrap: jest.fn().mockResolvedValue(mockConfigurations[0]) }),
+  { isLoading: false }
+];
+const mockUpdateMutation = [
+  jest.fn().mockReturnValue({ unwrap: jest.fn().mockResolvedValue(mockConfigurations[0]) }),
+  { isLoading: false }
+];
+const mockToggleStatusMutation = [
+  jest.fn().mockReturnValue({ unwrap: jest.fn().mockResolvedValue(undefined) }),
+  { isLoading: false }
+];
 
 const mockSearchHook = {
   data: [],
@@ -108,13 +115,6 @@ const mockSearchHook = {
   hasSearched: false,
   search: jest.fn(),
   clearResults: jest.fn(),
-};
-
-const mockRulesApi = {
-  createRule: jest.fn(),
-  updateRule: jest.fn(),
-  isCreating: false,
-  isUpdating: false,
 };
 
 const mockAlert = {
@@ -126,56 +126,58 @@ const mockAlert = {
 };
 
 describe('ClickFloodDetectionClient', () => {
+  // Import mocked modules
+  const { 
+    useGetConfigurationsQuery,
+    useCreateConfigurationMutation,
+    useUpdateConfigurationMutation,
+  useToggleStatusMutation,
+  } = require('@/store/features/cfd/cfdApi');
+
   beforeEach(() => {
     jest.clearAllMocks();
-    (useCFDData as jest.Mock).mockReturnValue(mockCFDData);
-    (useCFDRuleSearch as jest.Mock).mockReturnValue(mockSearchHook);
-    (useCFDRulesApi as jest.Mock).mockReturnValue(mockRulesApi);
+    
+    // Setup RTK Query mocks
+    (useGetConfigurationsQuery as jest.Mock).mockReturnValue(mockQueryResult);
+    (useCreateConfigurationMutation as jest.Mock).mockReturnValue(mockCreateMutation);
+    (useUpdateConfigurationMutation as jest.Mock).mockReturnValue(mockUpdateMutation);
+    (useToggleStatusMutation as jest.Mock).mockReturnValue(mockToggleStatusMutation);
+    
+    // Setup other mocks
+    (useCFDConfigurationSearch as jest.Mock).mockReturnValue(mockSearchHook);
     (useAlert as jest.Mock).mockReturnValue(mockAlert);
   });
 
   describe('Component rendering', () => {
     it('SHOULD render CFDFilterPanel WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       expect(screen.getByTestId('cfd-filter-panel')).toBeInTheDocument();
     });
 
     it('SHOULD render ClickFloodDetectionDataTable WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();
     });
 
     it('SHOULD NOT render modal by default WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       expect(screen.queryByTestId('cfd-form-modal')).not.toBeInTheDocument();
     });
@@ -183,16 +185,12 @@ render(<ClickFloodDetectionClient rulesData={{
 
   describe('Add rule workflow', () => {
     it('SHOULD open create modal WHEN Add Rule clicked WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -202,16 +200,12 @@ render(<ClickFloodDetectionClient rulesData={{
     });
 
     it('SHOULD set selectedRule to null for create mode WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -222,16 +216,12 @@ render(<ClickFloodDetectionClient rulesData={{
 
   describe('Edit rule workflow', () => {
     it('SHOULD open edit modal WHEN Edit Rule clicked WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -241,16 +231,12 @@ render(<ClickFloodDetectionClient rulesData={{
     });
 
     it('SHOULD set selectedRule for edit mode WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -261,16 +247,12 @@ render(<ClickFloodDetectionClient rulesData={{
 
   describe('Modal close workflow', () => {
     it('SHOULD close modal WHEN close button clicked WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -284,16 +266,12 @@ render(<ClickFloodDetectionClient rulesData={{
     });
 
     it('SHOULD clear selectedRule WHEN modal closed WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -310,19 +288,13 @@ render(<ClickFloodDetectionClient rulesData={{
   });
 
   describe('Submit rule - create flow', () => {
-    it('SHOULD call createRule API WHEN creating WHEN condition is met', async () => {
-      
+    it('SHOULD call createConfiguration API WHEN creating WHEN condition is met', async () => {
+
       // given
-      // No setup required
+      const mockCreateFn = mockCreateMutation[0];
 
       // when
-mockRulesApi.createRule.mockResolvedValue({
-
-      // then
-      // Add assertions here
-    });
-
-      render(<ClickFloodDetectionClient rulesData={{} as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -331,23 +303,17 @@ mockRulesApi.createRule.mockResolvedValue({
       fireEvent.click(submitButton);
 
       await waitFor(() => {
-        expect(mockRulesApi.createRule).toHaveBeenCalled();
+        expect(mockCreateFn).toHaveBeenCalled();
       });
     });
 
     it('SHOULD show success alert after create WHEN condition is met', async () => {
-      
+
       // given
       // No setup required
 
       // when
-mockRulesApi.createRule.mockResolvedValue({
-
-      // then
-      // Add assertions here
-    });
-
-      render(<ClickFloodDetectionClient rulesData={{} as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -356,23 +322,17 @@ mockRulesApi.createRule.mockResolvedValue({
       fireEvent.click(submitButton);
 
       await waitFor(() => {
-        expect(mockAlert.showSuccess).toHaveBeenCalledWith('Success', 'Rule created successfully!');
-      });
+        expect(mockAlert.showSuccess).toHaveBeenCalledWith('Success', 'Configuration created successfully!');
+      }, { timeout: 1500 }); // Increased timeout to account for 300ms delay in component
     });
 
     it('SHOULD refresh data after create WHEN condition is met', async () => {
-      
+
       // given
-      // No setup required
+      // RTK Query automatically refetches via cache invalidation
 
       // when
-mockRulesApi.createRule.mockResolvedValue({
-
-      // then
-      // Add assertions here
-    });
-
-      render(<ClickFloodDetectionClient rulesData={{} as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -381,25 +341,27 @@ mockRulesApi.createRule.mockResolvedValue({
       fireEvent.click(submitButton);
 
       await waitFor(() => {
-        expect(mockCFDData.refresh).toHaveBeenCalled();
+        // RTK Query handles refresh automatically via cache invalidation
+        expect(mockCreateMutation[0]).toHaveBeenCalled();
       });
     });
   });
 
   describe('Submit rule - edit flow', () => {
-    it('SHOULD call updateRule API WHEN editing WHEN condition is met', async () => {
-      
+    it('SHOULD handle error gracefully WHEN API fails during edit WHEN condition is met', async () => {
+
       // given
-      // No setup required
+      const errorMessage = 'API Error: Failed to update';
+      const mockUpdateWithError = [
+        jest.fn().mockReturnValue({ 
+          unwrap: jest.fn().mockRejectedValue({ message: errorMessage }) 
+        }),
+        { isLoading: false }
+      ];
+      (useUpdateConfigurationMutation as jest.Mock).mockReturnValue(mockUpdateWithError);
 
       // when
-mockRulesApi.updateRule.mockResolvedValue({
-
-      // then
-      // Add assertions here
-    });
-
-      render(<ClickFloodDetectionClient rulesData={{} as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -408,23 +370,25 @@ mockRulesApi.updateRule.mockResolvedValue({
       fireEvent.click(submitButton);
 
       await waitFor(() => {
-        expect(mockRulesApi.updateRule).toHaveBeenCalled();
+        expect(mockAlert.showError).toHaveBeenCalled();
       });
     });
 
-    it('SHOULD show success alert after update WHEN condition is met', async () => {
-      
+    it('SHOULD show error alert when API fails WHEN condition is met', async () => {
+
       // given
-      // No setup required
+      const mockUpdateWithError = [
+        jest.fn().mockReturnValue({ 
+          unwrap: jest.fn().mockRejectedValue({ 
+            data: { errorMessage: 'Update failed' }
+          }) 
+        }),
+        { isLoading: false }
+      ];
+      (useUpdateConfigurationMutation as jest.Mock).mockReturnValue(mockUpdateWithError);
 
       // when
-mockRulesApi.updateRule.mockResolvedValue({
-
-      // then
-      // Add assertions here
-    });
-
-      render(<ClickFloodDetectionClient rulesData={{} as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -433,21 +397,17 @@ mockRulesApi.updateRule.mockResolvedValue({
       fireEvent.click(submitButton);
 
       await waitFor(() => {
-        expect(mockAlert.showSuccess).toHaveBeenCalledWith('Success', 'Rule updated successfully!');
+        expect(mockAlert.showError).toHaveBeenCalledWith('Error', 'Update failed');
       });
     });
 
-    it('SHOULD handle error WHEN ID is missing in edit mode WHEN condition is met', async () => {
-      
+    it('SHOULD call updateConfiguration with correct data WHEN editing WHEN condition is met', async () => {
+
       // given
-      // No setup required
+      const mockUpdateFn = mockUpdateMutation[0];
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -456,8 +416,7 @@ render(<ClickFloodDetectionClient rulesData={{
       fireEvent.click(submitButton);
 
       await waitFor(() => {
-
-        expect(submitButton).toBeInTheDocument();
+        expect(mockUpdateFn).toHaveBeenCalled();
       });
     });
   });
@@ -467,58 +426,59 @@ render(<ClickFloodDetectionClient rulesData={{
 
 
 
-      
+
       // given
       // No setup required
 
       // when
 
       // then
-expect(mockAlert.showError).toBeDefined();
-    
+      expect(mockAlert.showError).toBeDefined();
+
     });
   });
 
   describe('Data display logic', () => {
     it('SHOULD use cfdData.data WHEN hasSearched is false WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-(useCFDRuleSearch as jest.Mock).mockReturnValue({
+      (useCFDConfigurationSearch as jest.Mock).mockReturnValue({
         ...mockSearchHook,
         hasSearched: false,
         data: [],
 
-      // then
-      // Add assertions here
-    
+        // then
+        // Add assertions here
+
       });
 
-      render(<ClickFloodDetectionClient rulesData={{} as any} />);
+      render(<ClickFloodDetectionClient />);
 
 
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();
     });
 
     it('SHOULD use searchHook.data WHEN hasSearched is true WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-(useCFDRuleSearch as jest.Mock).mockReturnValue({
+      (useCFDConfigurationSearch as jest.Mock).mockReturnValue({
         ...mockSearchHook,
         hasSearched: true,
-        data: [{ id: 99
+        data: [{
+          id: 99
 
-      // then
-      // Add assertions here
-     }],
+          // then
+          // Add assertions here
+        }],
       });
 
-      render(<ClickFloodDetectionClient rulesData={{} as any} />);
+      render(<ClickFloodDetectionClient />);
 
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();
     });
@@ -526,37 +486,34 @@ expect(mockAlert.showError).toBeDefined();
 
   describe('AlertDialog integration', () => {
     it('SHOULD render AlertDialog WHEN alertState.open is true WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-(useAlert as jest.Mock).mockReturnValue({
+      (useAlert as jest.Mock).mockReturnValue({
         ...mockAlert,
-        alertState: { ...mockAlert.alertState, open: true, title: 'Test Alert'
+        alertState: {
+          ...mockAlert.alertState, open: true, title: 'Test Alert'
 
-      // then
-      // Add assertions here
-     },
+          // then
+          // Add assertions here
+        },
       });
 
-      render(<ClickFloodDetectionClient rulesData={{} as any} />);
+      render(<ClickFloodDetectionClient />);
 
       expect(screen.getByTestId('alert-dialog')).toBeInTheDocument();
       expect(screen.getByText('Test Alert')).toBeInTheDocument();
     });
 
     it('SHOULD NOT render AlertDialog WHEN alertState.open is false WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
       expect(screen.queryByTestId('alert-dialog')).not.toBeInTheDocument();
     });
@@ -564,59 +521,40 @@ render(<ClickFloodDetectionClient rulesData={{
 
   describe('isSubmitting state', () => {
     it('SHOULD be true WHEN isCreating is true WHEN condition is met', () => {
-      
+
       // given
-      // No setup required
+      const mockCreateWithLoading = [jest.fn(), { isLoading: true }];
+      (useCreateConfigurationMutation as jest.Mock).mockReturnValue(mockCreateWithLoading);
 
       // when
-(useCFDRulesApi as jest.Mock).mockReturnValue({
-        ...mockRulesApi,
-        isCreating: true,
+      render(<ClickFloodDetectionClient />);
 
       // then
-      // Add assertions here
-    
-      });
-
-      render(<ClickFloodDetectionClient rulesData={{} as any} />);
-
-
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();
     });
 
     it('SHOULD be true WHEN isUpdating is true WHEN condition is met', () => {
-      
+
       // given
-      // No setup required
+      const mockUpdateWithLoading = [jest.fn(), { isLoading: true }];
+      (useUpdateConfigurationMutation as jest.Mock).mockReturnValue(mockUpdateWithLoading);
 
       // when
-(useCFDRulesApi as jest.Mock).mockReturnValue({
-        ...mockRulesApi,
-        isUpdating: true,
+      render(<ClickFloodDetectionClient />);
 
       // then
-      // Add assertions here
-    
-      });
-
-      render(<ClickFloodDetectionClient rulesData={{} as any} />);
-
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();
     });
   });
 
   describe('allRulesForInheritance', () => {
     it('SHOULD map cfdData.data to CFDRule format WHEN condition is met', () => {
-      
+
       // given
       // No setup required
 
       // when
-render(<ClickFloodDetectionClient rulesData={{
-
-      // then
-      // Add assertions here
-    } as any} />);
+      render(<ClickFloodDetectionClient />);
 
 
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();

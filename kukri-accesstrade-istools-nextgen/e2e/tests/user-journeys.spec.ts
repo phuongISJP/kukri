@@ -4,7 +4,9 @@ import { CFDPage } from '../pages/cfd.page';
 import { RankHistoryPage } from '../pages/rank-history.page';
 import { RankHistoryFilterPage } from '../pages/rank-history-filter.page';
 import { getTestCredentials, hasTestCredentials } from '../helpers/auth.helper';
+import { mockGetCampaignsApi } from '../utils/mock-api';
 import * as fs from 'fs';
+import * as path from 'path';
 
 /**
  * User Journeys Feature Test Suite
@@ -17,7 +19,7 @@ import * as fs from 'fs';
  * - Error recovery and resilience
  */
 
-const hasAuthState = fs.existsSync('e2e/.auth/user.json');
+const hasAuthState = fs.existsSync(path.resolve(process.cwd(), 'e2e/.auth/user.json'));
 
 test.describe('Complete User Journey Tests', () => {
   test('SHOULD complete full CFD workflow: Sign in → View rules → Navigate → Sign out  ', async ({
@@ -71,48 +73,45 @@ test.describe('Complete User Journey Tests', () => {
     // No setup required
 
     // when
-    page
+    authenticatedPage
 
     // then
     // Add assertions here
   }) => {
-    test.skip(!hasTestCredentials(), 'Requires TEST_USER_ID and TEST_USER_PASSWORD');
+    test.skip(!hasAuthState, 'Requires valid test credentials');
 
-    const signInPage = new SignInPage(page);
-    const rankHistoryPage = new RankHistoryPage(page);
-    const filterPage = new RankHistoryFilterPage(page);
+    const rankHistoryPage = new RankHistoryPage(authenticatedPage);
+    const filterPage = new RankHistoryFilterPage(authenticatedPage);
 
-    // Step 1: Sign in
-    await signInPage.goto();
-    const credentials = getTestCredentials();
-    await signInPage.signIn(credentials.userId, credentials.password);
-    await signInPage.waitForSignInSuccess();
+    // Mock campaigns API for campaign selection
+    await mockGetCampaignsApi(authenticatedPage);
 
-    // Step 2: Navigate to Rank History
+    // Step 1: Navigate to Rank History (already authenticated via fixture)
     await rankHistoryPage.goto();
     await rankHistoryPage.waitForLoad();
 
-    // Step 3: Perform search
+    // Step 2: Perform search
     await filterPage.selectCampaign('test', true);
-    await page.waitForTimeout(1000);
+    // Wait for campaign selection to complete and search button to be enabled
+    await filterPage.waitForSearchEnabled(10000);
     await filterPage.clickSearch();
-    await page.waitForTimeout(2000);
+    await authenticatedPage.waitForTimeout(2000);
 
-    // Step 4: Verify results or error
+    // Step 3: Verify results or error
     const hasResults = await rankHistoryPage.hasResults();
     const hasError = await rankHistoryPage.isErrorShown();
     expect(hasResults || hasError).toBeTruthy();
 
-    // Step 5: Navigate away and back
-    await page.goto('/istools');
-    await page.goto('/istools/rank-history-report');
+    // Step 4: Navigate away and back
+    await authenticatedPage.goto('/istools');
+    await authenticatedPage.goto('/istools/rank-history-report');
     await rankHistoryPage.waitForLoad();
 
-    // Step 6: Sign out
-    const signOutButton = page.locator('button:has-text("Sign Out")');
+    // Step 5: Sign out
+    const signOutButton = authenticatedPage.locator('button:has-text("Sign Out")');
     if (await signOutButton.isVisible({ timeout: 3000 })) {
       await signOutButton.click();
-      await page.waitForURL(/sign-in/, { timeout: 5000 });
+      await authenticatedPage.waitForURL(/sign-in/, { timeout: 5000 });
     }
   });
 

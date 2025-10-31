@@ -22,57 +22,29 @@ describe('environment', () => {
   describe('currentEnv', () => {
     it('SHOULD detect production environment WHEN NODE_ENV is production WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: 'production',
-        writable: true,
-        configurable: true
-      });
+      process.env.NEXT_PUBLIC_NODE_ENV = 'production';
 
       // when
       const { currentEnv } = require('../environment');
 
       // then
       expect(currentEnv.isProduction).toBe(true);
-
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: originalNodeEnv,
-        writable: true,
-        configurable: true
-      });
     });
 
     it('SHOULD detect development environment WHEN NODE_ENV is development WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: 'development',
-        writable: true,
-        configurable: true
-      });
+      process.env.NEXT_PUBLIC_NODE_ENV = 'development';
 
       // when
       const { currentEnv } = require('../environment');
 
       // then
       expect(currentEnv.isProduction).toBe(false);
-
-      // cleanup
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: originalNodeEnv,
-        writable: true,
-        configurable: true
-      });
     });
 
     it('SHOULD detect development environment WHEN NODE_ENV is not set WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: undefined,
-        writable: true,
-        configurable: true
-      });
+      delete process.env.NEXT_PUBLIC_NODE_ENV;
 
       // when
       const { currentEnv } = require('../environment');
@@ -127,7 +99,7 @@ describe('environment', () => {
 
     it('SHOULD use provided country code WHEN COUNTRY_CODE is set WHEN condition is met', () => {
       // given
-      process.env.COUNTRY_CODE = 'VN';
+      process.env.NEXT_PUBLIC_COUNTRY_CODE = 'VN';
 
       // when
       const { currentEnv } = require('../environment');
@@ -138,7 +110,7 @@ describe('environment', () => {
 
     it('SHOULD use default country code ID WHEN COUNTRY_CODE is not set WHEN condition is met', () => {
       // given
-      delete process.env.COUNTRY_CODE;
+      delete process.env.NEXT_PUBLIC_COUNTRY_CODE;
 
       // when
       const { currentEnv } = require('../environment');
@@ -204,17 +176,13 @@ describe('environment', () => {
 
     it('SHOULD configure Indonesia environment WHEN ID variables are set WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: 'production',
-        writable: true,
-        configurable: true
-      });
+      process.env.NEXT_PUBLIC_NODE_ENV = 'production';
       process.env.NEXT_PUBLIC_API_URL = 'https://api-id.accesstrade.co.id';
       process.env.NEXT_PUBLIC_ISTOOLS_URL = 'https://istools-id.accesstrade.co.id';
-      process.env.COUNTRY_CODE = 'ID';
+      process.env.NEXT_PUBLIC_COUNTRY_CODE = 'ID';
       process.env.NEXT_PUBLIC_DEFAULT_SELECTED_COUNTRY_CODE = 'ID';
       process.env.NEXT_PUBLIC_IS_COUNTRY_SELECTION_ENABLED = 'false';
+      delete process.env.NEXT_PUBLIC_MOCK_API_URL;
 
       // when
       const { currentEnv } = require('../environment');
@@ -227,22 +195,19 @@ describe('environment', () => {
         countryCode: 'ID',
         isCountrySelectionEnabled: false,
         defaultSelectedCountryCode: 'ID',
+        mockApiUrl: undefined,
       });
     });
 
     it('SHOULD configure Vietnam environment WHEN VN variables are set WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: 'production',
-        writable: true,
-        configurable: true
-      });
+      process.env.NEXT_PUBLIC_NODE_ENV = 'production';
       process.env.NEXT_PUBLIC_API_URL = 'https://api-vn.accesstrade.vn';
       process.env.NEXT_PUBLIC_ISTOOLS_URL = 'https://istools-vn.accesstrade.vn';
-      process.env.COUNTRY_CODE = 'VN';
+      process.env.NEXT_PUBLIC_COUNTRY_CODE = 'VN';
       process.env.NEXT_PUBLIC_DEFAULT_SELECTED_COUNTRY_CODE = 'VN';
       process.env.NEXT_PUBLIC_IS_COUNTRY_SELECTION_ENABLED = 'false';
+      delete process.env.NEXT_PUBLIC_MOCK_API_URL;
 
       // when
       const { currentEnv } = require('../environment');
@@ -255,22 +220,19 @@ describe('environment', () => {
         countryCode: 'VN',
         isCountrySelectionEnabled: false,
         defaultSelectedCountryCode: 'VN',
+        mockApiUrl: undefined,
       });
     });
 
     it('SHOULD configure Thailand environment WHEN TH variables are set WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: 'production',
-        writable: true,
-        configurable: true
-      });
+      process.env.NEXT_PUBLIC_NODE_ENV = 'production';
       process.env.NEXT_PUBLIC_API_URL = 'https://api-th.accesstrade.co.th';
       process.env.NEXT_PUBLIC_ISTOOLS_URL = 'https://istools-th.accesstrade.co.th';
-      process.env.COUNTRY_CODE = 'TH';
+      process.env.NEXT_PUBLIC_COUNTRY_CODE = 'TH';
       process.env.NEXT_PUBLIC_DEFAULT_SELECTED_COUNTRY_CODE = 'TH';
       process.env.NEXT_PUBLIC_IS_COUNTRY_SELECTION_ENABLED = 'false';
+      delete process.env.NEXT_PUBLIC_MOCK_API_URL;
 
       // when
       const { currentEnv } = require('../environment');
@@ -283,20 +245,16 @@ describe('environment', () => {
         countryCode: 'TH',
         isCountrySelectionEnabled: false,
         defaultSelectedCountryCode: 'TH',
+        mockApiUrl: undefined,
       });
     });
 
     it('SHOULD configure multi-country environment WHEN country selection is enabled WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: 'development',
-        writable: true,
-        configurable: true
-      });
+      process.env.NEXT_PUBLIC_NODE_ENV = 'development';
       process.env.NEXT_PUBLIC_API_URL = 'https://api-dev.accesstrade.com';
       process.env.NEXT_PUBLIC_ISTOOLS_URL = 'https://istools-dev.accesstrade.com';
-      process.env.COUNTRY_CODE = 'ID';
+      process.env.NEXT_PUBLIC_COUNTRY_CODE = 'ID';
       process.env.NEXT_PUBLIC_IS_COUNTRY_SELECTION_ENABLED = 'true';
       process.env.NEXT_PUBLIC_DEFAULT_SELECTED_COUNTRY_CODE = 'VN';
 
@@ -313,7 +271,7 @@ describe('environment', () => {
       // given
       process.env.NEXT_PUBLIC_API_URL = '';
       process.env.NEXT_PUBLIC_ISTOOLS_URL = '';
-      process.env.COUNTRY_CODE = '';
+      process.env.NEXT_PUBLIC_COUNTRY_CODE = '';
       process.env.NEXT_PUBLIC_DEFAULT_SELECTED_COUNTRY_CODE = '';
 
       // when
@@ -329,12 +287,7 @@ describe('environment', () => {
 
     it('SHOULD handle test environment WHEN NODE_ENV is test WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: 'test',
-        writable: true,
-        configurable: true
-      });
+      process.env.NEXT_PUBLIC_NODE_ENV = 'test';
 
       // when
       const { currentEnv } = require('../environment');
@@ -354,7 +307,7 @@ describe('environment', () => {
 
     it('SHOULD provide consistent config WHEN accessed multiple times WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
+      const originalNodeEnv = process.env.NEXT_PUBLIC_NODE_ENV;
       Object.defineProperty(process.env, 'NODE_ENV', {
         value: 'production',
         writable: true,
@@ -373,12 +326,7 @@ describe('environment', () => {
 
     it('SHOULD handle staging environment WHEN staging variables are set WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: 'production',
-        writable: true,
-        configurable: true
-      });
+      process.env.NEXT_PUBLIC_NODE_ENV = 'production';
       process.env.NEXT_PUBLIC_API_URL = 'https://gurkha-staging.accesstrade.co.id';
       process.env.NEXT_PUBLIC_ISTOOLS_URL = 'http://st-istools-id.asean-accesstrade.net/istools-id';
 
@@ -392,15 +340,10 @@ describe('environment', () => {
 
     it('SHOULD handle local development WHEN minimal env is set WHEN condition is met', () => {
       // given
-      const originalNodeEnv = process.env.NODE_ENV;
-      Object.defineProperty(process.env, 'NODE_ENV', {
-        value: 'development',
-        writable: true,
-        configurable: true
-      });
+      process.env.NEXT_PUBLIC_NODE_ENV = 'development';
       delete process.env.NEXT_PUBLIC_API_URL;
       delete process.env.NEXT_PUBLIC_ISTOOLS_URL;
-      delete process.env.COUNTRY_CODE;
+      delete process.env.NEXT_PUBLIC_COUNTRY_CODE;
       delete process.env.NEXT_PUBLIC_IS_COUNTRY_SELECTION_ENABLED;
       delete process.env.NEXT_PUBLIC_DEFAULT_SELECTED_COUNTRY_CODE;
 
@@ -424,24 +367,19 @@ describe('environment', () => {
 
       // when
 process.env.NEXT_PUBLIC_IS_COUNTRY_SELECTION_ENABLED = 'true';
-      let { currentEnv
+      let { currentEnv } = require('../environment');
 
       // then
       // Add assertions here
-     } = require('../environment');
       expect(currentEnv.isCountrySelectionEnabled).toBe(true);
 
-
       jest.resetModules();
-
 
       process.env.NEXT_PUBLIC_IS_COUNTRY_SELECTION_ENABLED = 'yes';
       ({ currentEnv } = require('../environment'));
       expect(currentEnv.isCountrySelectionEnabled).toBe(false);
 
-
       jest.resetModules();
-
 
       process.env.NEXT_PUBLIC_IS_COUNTRY_SELECTION_ENABLED = '1';
       ({ currentEnv } = require('../environment'));

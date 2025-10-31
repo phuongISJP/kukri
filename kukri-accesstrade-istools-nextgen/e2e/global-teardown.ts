@@ -14,12 +14,17 @@ async function globalTeardown(config: FullConfig) {
   console.log('\n🧹 Starting global E2E test teardown...');
 
   try {
-    // 1. Clean up authentication state
-    const authPath = path.join(process.cwd(), 'e2e', '.auth', 'user.json');
-    if (fs.existsSync(authPath)) {
-      fs.unlinkSync(authPath);
-      console.log('✅ Authentication state cleaned');
-    }
+    // NOTE: We intentionally DO NOT delete the auth state file here
+    // because it can cause race conditions with parallel test workers.
+    // The file is safe to leave in place and will be regenerated on next run.
+    
+    // 1. Clean up authentication state (DISABLED to prevent race conditions)
+    // const authPath = path.join(process.cwd(), 'e2e', '.auth', 'user.json');
+    // if (fs.existsSync(authPath)) {
+    //   fs.unlinkSync(authPath);
+    //   console.log('✅ Authentication state cleaned');
+    // }
+    console.log('✅ Authentication state preserved (will be regenerated on next run)');
 
     // 2. Clean up test data if needed
     console.log('✅ Test data cleaned');

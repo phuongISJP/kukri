@@ -1,50 +1,54 @@
-import {CFDRule, CFDRuleWithInheritance} from '@/types/cfd';
+import { CFD_CONFIG_LEVELS, CFD_DISPLAY_LABELS, CFD_THRESHOLD_FIELDS, CFDConfigLevel, CFDDisplayLabel } from '@/constants/cfd';
+import {CFDConfiguration, CFDConfigurationWithInheritance} from '@/types/cfd';
 
 /**
  * Calculate effective thresholds with proper inheritance chain
  */
 export const calculateInheritedThresholds = (
-  rule: CFDRule,
-  parentRule?: CFDRuleWithInheritance,
-  grandParentRule?: CFDRuleWithInheritance
-): CFDRuleWithInheritance['inheritedThresholds'] => {
-  const inheritedThresholds: CFDRuleWithInheritance['inheritedThresholds'] = {
-    minute: { value: null, source: 'Global', inherited: false, enabled: false },
-    hour: { value: null, source: 'Global', inherited: false, enabled: false },
-    day: { value: null, source: 'Global', inherited: false, enabled: false },
+  rule: CFDConfiguration,
+  parentRule?: CFDConfigurationWithInheritance,
+  grandParentRule?: CFDConfigurationWithInheritance
+): CFDConfigurationWithInheritance['inheritedThresholds'] => {
+  const inheritedThresholds: CFDConfigurationWithInheritance['inheritedThresholds'] = {
+    minuteThreshold: { value: null, source: CFD_DISPLAY_LABELS.GLOBAL, inherited: false, enabled: false },
+    hourThreshold: { value: null, source: CFD_DISPLAY_LABELS.GLOBAL, inherited: false, enabled: false },
+    dayThreshold: { value: null, source: CFD_DISPLAY_LABELS.GLOBAL, inherited: false, enabled: false },
   };
 
   const thresholdMap = {
-    minute: { value: rule.threshold_minute, enabled: rule.enable_detect_minute },
-    hour: { value: rule.threshold_hour, enabled: rule.enable_detect_hour },
-    day: { value: rule.threshold_day, enabled: rule.enable_detect_day },
+    minuteThreshold: { value: rule.minuteThreshold, enabled: rule.enableDetectMinute },
+    hourThreshold: { value: rule.hourThreshold, enabled: rule.enableDetectHour },
+    dayThreshold: { value: rule.dayThreshold, enabled: rule.enableDetectDay },
   } as const;
 
-  const getRuleType = (level: string): 'Global' | 'Campaign' | 'Site-Specific' => {
-    if (level === 'GLOBAL') return 'Global';
-    if (level === 'CAMPAIGN') return 'Campaign';
-    return 'Site-Specific';
+  const getRuleType = (level: string): CFDDisplayLabel => {
+    if (level === CFD_CONFIG_LEVELS.GLOBAL) return CFD_DISPLAY_LABELS.GLOBAL;
+    if (level === CFD_CONFIG_LEVELS.CAMPAIGN) return CFD_DISPLAY_LABELS.CAMPAIGN;
+    return CFD_DISPLAY_LABELS.SITE_SPECIFIC;
   };
 
-  (['minute', 'hour', 'day'] as const).forEach(thresholdType => {
-    let effectiveValue = thresholdMap[thresholdType].value;
+  ([CFD_THRESHOLD_FIELDS.MINUTE, CFD_THRESHOLD_FIELDS.HOUR, CFD_THRESHOLD_FIELDS.DAY] as const).forEach(thresholdType => {
+    let effectiveValue: number | null = thresholdMap[thresholdType].value;
     let effectiveEnabled = thresholdMap[thresholdType].enabled;
-    let source: 'Global' | 'Campaign' | 'Site-Specific' = getRuleType(rule.config_level);
+    let source: CFDDisplayLabel = getRuleType(rule.configLevel);
     let inherited = false;
 
-    if (effectiveValue === null && parentRule) {
+    // Inherit if value is null OR if value is 0 and detection is disabled
+    const shouldInherit = effectiveValue === null || (effectiveValue === 0 && !effectiveEnabled);
+
+    if (shouldInherit && parentRule) {
       const parentThreshold = parentRule.inheritedThresholds[thresholdType];
       effectiveValue = parentThreshold.value;
       effectiveEnabled = parentThreshold.enabled;
-      source = parentThreshold.source as 'Global' | 'Campaign' | 'Site-Specific';
+      source = parentThreshold.source as CFDDisplayLabel;
       inherited = true;
     }
 
-    if (effectiveValue === null && grandParentRule) {
+    if (shouldInherit && !inherited && grandParentRule) {
       const grandParentThreshold = grandParentRule.inheritedThresholds[thresholdType];
       effectiveValue = grandParentThreshold.value;
       effectiveEnabled = grandParentThreshold.enabled;
-      source = grandParentThreshold.source as 'Global' | 'Campaign' | 'Site-Specific';
+      source = grandParentThreshold.source as CFDDisplayLabel;
       inherited = true;
     }
 
@@ -62,19 +66,19 @@ export const calculateInheritedThresholds = (
 /**
  * Build inheritance chain for display
  */
-export const buildInheritanceChain = (rule: CFDRule): number[] => {
+export const buildInheritanceChain = (rule: CFDConfiguration): number[] => {
   const chain: number[] = [];
 
-  if (rule.config_level === 'GLOBAL') {
+  if (rule.configLevel === CFD_CONFIG_LEVELS.GLOBAL) {
     chain.push(rule.id);
-  } else if (rule.config_level === 'CAMPAIGN') {
+  } else if (rule.configLevel === CFD_CONFIG_LEVELS.CAMPAIGN) {
 
-    if (rule.campaign_id) chain.push(rule.campaign_id);
+    if (rule.campaignId) chain.push(rule.campaignId);
     chain.push(rule.id);
-  } else if (rule.config_level === 'CAMPAIGN_SITE') {
+  } else if (rule.configLevel === CFD_CONFIG_LEVELS.CAMPAIGN_SITE) {
 
-    if (rule.campaign_id) chain.push(rule.campaign_id);
-    if (rule.site_id && rule.site_id.length > 0) chain.push(...rule.site_id);
+    if (rule.campaignId) chain.push(rule.campaignId);
+    if (rule.siteIds && rule.siteIds.length > 0) chain.push(...rule.siteIds);
     chain.push(rule.id);
   }
 
@@ -85,11 +89,11 @@ export const buildInheritanceChain = (rule: CFDRule): number[] => {
  * Detect threshold conflicts (minute should be <= hour <= day)
  */
 export const detectThresholdConflicts = (
-  inheritedThresholds: CFDRuleWithInheritance['inheritedThresholds']
+  inheritedThresholds: CFDConfigurationWithInheritance['inheritedThresholds']
 ): boolean => {
-  const minute = inheritedThresholds.minute.value;
-  const hour = inheritedThresholds.hour.value;
-  const day = inheritedThresholds.day.value;
+  const minute = inheritedThresholds.minuteThreshold.value;
+  const hour = inheritedThresholds.hourThreshold.value;
+  const day = inheritedThresholds.dayThreshold.value;
 
   if (minute !== null && hour !== null && minute > hour) {
     return true;
@@ -107,19 +111,19 @@ export const detectThresholdConflicts = (
 };
 
 /**
- * Process a rule with full inheritance logic
+ * Process a configuration with full inheritance logic
  */
-export const processRuleWithInheritance = (
-  rule: CFDRule,
-  parentRule?: CFDRuleWithInheritance,
-  grandParentRule?: CFDRuleWithInheritance
-): CFDRuleWithInheritance => {
-  const inheritedThresholds = calculateInheritedThresholds(rule, parentRule, grandParentRule);
-  const inheritanceChain = buildInheritanceChain(rule);
+export const processConfigurationWithInheritance = (
+  configuration: CFDConfiguration,
+  parentConfiguration?: CFDConfigurationWithInheritance,
+  grandParentConfiguration?: CFDConfigurationWithInheritance
+): CFDConfigurationWithInheritance => {
+  const inheritedThresholds = calculateInheritedThresholds(configuration, parentConfiguration, grandParentConfiguration);
+  const inheritanceChain = buildInheritanceChain(configuration);
   const hasThresholdConflicts = detectThresholdConflicts(inheritedThresholds);
 
   return {
-    ...rule,
+    ...configuration,
     inheritedThresholds,
     inheritanceChain,
     hasConflicts: hasThresholdConflicts,
@@ -130,17 +134,17 @@ export const processRuleWithInheritance = (
 /**
  * Validate rule configuration and return warnings
  */
-export const validateRule = (rule: CFDRuleWithInheritance): string[] => {
+export const validateRule = (configuration: CFDConfigurationWithInheritance): string[] => {
   const warnings: string[] = [];
 
-  if (rule.isOrphaned) {
+  if (configuration.isOrphaned) {
     warnings.push('Missing parent rule in hierarchy');
   }
 
-  if (rule.hasConflicts) {
-    const minute = rule.inheritedThresholds.minute.value;
-    const hour = rule.inheritedThresholds.hour.value;
-    const day = rule.inheritedThresholds.day.value;
+  if (configuration.hasConflicts) {
+    const minute = configuration.inheritedThresholds.minuteThreshold.value;
+    const hour = configuration.inheritedThresholds.hourThreshold.value;
+    const day = configuration.inheritedThresholds.dayThreshold.value;
 
     if (minute !== null && hour !== null && minute > hour) {
       warnings.push('Minute threshold exceeds hour threshold');
@@ -153,7 +157,7 @@ export const validateRule = (rule: CFDRuleWithInheritance): string[] => {
     }
   }
 
-  const hasAnyThreshold = Object.values(rule.inheritedThresholds).some(t => t.value !== null);
+  const hasAnyThreshold = Object.values(configuration.inheritedThresholds).some(t => t.value !== null);
   if (!hasAnyThreshold) {
     warnings.push('No thresholds defined for this rule');
   }
@@ -168,101 +172,101 @@ export const validateRule = (rule: CFDRuleWithInheritance): string[] => {
  * - GLOBAL: No inheritance (returns empty defaults)
  * - CAMPAIGN: Inherits from GLOBAL rule if exists
  * - CAMPAIGN_SITE:
- *   - First priority: Inherit from matching CAMPAIGN rule (same campaign_id)
+ *   - First priority: Inherit from matching CAMPAIGN rule (same campaignId)
  *   - Second priority: Inherit from GLOBAL rule if no matching campaign rule
  */
 export interface InheritedDefaults {
-  threshold_minute: string;
-  enable_detect_minute: boolean;
-  threshold_hour: string;
-  enable_detect_hour: boolean;
-  threshold_day: string;
-  enable_detect_day: boolean;
-  email_recipients: string;
+  minuteThreshold: string;
+  enableDetectMinute: boolean;
+  hourThreshold: string;
+  enableDetectHour: boolean;
+  dayThreshold: string;
+  enableDetectDay: boolean;
+  emailRecipients: string;
   inheritanceSource?: 'GLOBAL' | 'CAMPAIGN' | null;
   inheritedFromRuleId?: number | null;
 }
 
 export const getDefaultValuesForLevel = (
-  configLevel: 'GLOBAL' | 'CAMPAIGN' | 'CAMPAIGN_SITE',
+  configLevel: CFDConfigLevel,
   campaignId: number | null,
-  allRules: CFDRule[]
+  allRules: CFDConfiguration[]
 ): InheritedDefaults => {
 
   const emptyDefaults: InheritedDefaults = {
-    threshold_minute: '',
-    enable_detect_minute: false,
-    threshold_hour: '',
-    enable_detect_hour: false,
-    threshold_day: '',
-    enable_detect_day: false,
-    email_recipients: '',
+    minuteThreshold: '',
+    enableDetectMinute: false,
+    hourThreshold: '',
+    enableDetectHour: false,
+    dayThreshold: '',
+    enableDetectDay: false,
+    emailRecipients: '',
     inheritanceSource: null,
     inheritedFromRuleId: null,
   };
 
 
-  if (configLevel === 'GLOBAL') {
+  if (configLevel === CFD_CONFIG_LEVELS.GLOBAL) {
     return emptyDefaults;
   }
 
 
-  const globalRule = allRules.find(rule => rule.config_level === 'GLOBAL');
+  const globalConfiguration = allRules.find(configuration => configuration.configLevel === CFD_CONFIG_LEVELS.GLOBAL);
 
 
-  if (configLevel === 'CAMPAIGN') {
-    if (!globalRule) {
+  if (configLevel === CFD_CONFIG_LEVELS.CAMPAIGN) {
+    if (!globalConfiguration) {
       return emptyDefaults;
     }
 
     return {
-      threshold_minute: globalRule.threshold_minute?.toString() || '',
-      enable_detect_minute: globalRule.enable_detect_minute || false,
-      threshold_hour: globalRule.threshold_hour?.toString() || '',
-      enable_detect_hour: globalRule.enable_detect_hour || false,
-      threshold_day: globalRule.threshold_day?.toString() || '',
-      enable_detect_day: globalRule.enable_detect_day || false,
-      email_recipients: globalRule.email_recipients?.join(', ') || '',
-      inheritanceSource: 'GLOBAL',
-      inheritedFromRuleId: globalRule.id,
+      minuteThreshold: globalConfiguration.minuteThreshold?.toString() || '',
+      enableDetectMinute: globalConfiguration.enableDetectMinute || false,
+      hourThreshold: globalConfiguration.hourThreshold?.toString() || '',
+      enableDetectHour: globalConfiguration.enableDetectHour || false,
+      dayThreshold: globalConfiguration.dayThreshold?.toString() || '',
+      enableDetectDay: globalConfiguration.enableDetectDay || false,
+      emailRecipients: globalConfiguration.emailRecipients?.join(', ') || '',
+      inheritanceSource: CFD_CONFIG_LEVELS.GLOBAL,
+      inheritedFromRuleId: globalConfiguration.id,
     };
   }
 
 
-  if (configLevel === 'CAMPAIGN_SITE') {
+  if (configLevel === CFD_CONFIG_LEVELS.CAMPAIGN_SITE) {
 
     if (campaignId) {
       const campaignRule = allRules.find(
-        rule => rule.config_level === 'CAMPAIGN' && rule.campaign_id === campaignId
+        rule => rule.configLevel === CFD_CONFIG_LEVELS.CAMPAIGN && rule.campaignId === campaignId
       );
 
       if (campaignRule) {
         return {
-          threshold_minute: campaignRule.threshold_minute?.toString() || '',
-          enable_detect_minute: campaignRule.enable_detect_minute || false,
-          threshold_hour: campaignRule.threshold_hour?.toString() || '',
-          enable_detect_hour: campaignRule.enable_detect_hour || false,
-          threshold_day: campaignRule.threshold_day?.toString() || '',
-          enable_detect_day: campaignRule.enable_detect_day || false,
-          email_recipients: campaignRule.email_recipients?.join(', ') || '',
-          inheritanceSource: 'CAMPAIGN',
+          minuteThreshold: campaignRule.minuteThreshold?.toString() || '',
+          enableDetectMinute: campaignRule.enableDetectMinute || false,
+          hourThreshold: campaignRule.hourThreshold?.toString() || '',
+          enableDetectHour: campaignRule.enableDetectHour || false,
+          dayThreshold: campaignRule.dayThreshold?.toString() || '',
+          enableDetectDay: campaignRule.enableDetectDay || false,
+          emailRecipients: campaignRule.emailRecipients?.join(', ') || '',
+          inheritanceSource: CFD_CONFIG_LEVELS.CAMPAIGN,
           inheritedFromRuleId: campaignRule.id,
         };
       }
     }
 
 
-    if (globalRule) {
+    if (globalConfiguration) {
       return {
-        threshold_minute: globalRule.threshold_minute?.toString() || '',
-        enable_detect_minute: globalRule.enable_detect_minute || false,
-        threshold_hour: globalRule.threshold_hour?.toString() || '',
-        enable_detect_hour: globalRule.enable_detect_hour || false,
-        threshold_day: globalRule.threshold_day?.toString() || '',
-        enable_detect_day: globalRule.enable_detect_day || false,
-        email_recipients: globalRule.email_recipients?.join(', ') || '',
-        inheritanceSource: 'GLOBAL',
-        inheritedFromRuleId: globalRule.id,
+        minuteThreshold: globalConfiguration.minuteThreshold?.toString() || '',
+        enableDetectMinute: globalConfiguration.enableDetectMinute || false,
+        hourThreshold: globalConfiguration.hourThreshold?.toString() || '',
+        enableDetectHour: globalConfiguration.enableDetectHour || false,
+        dayThreshold: globalConfiguration.dayThreshold?.toString() || '',
+        enableDetectDay: globalConfiguration.enableDetectDay || false,
+        emailRecipients: globalConfiguration.emailRecipients?.join(', ') || '',
+        inheritanceSource: CFD_CONFIG_LEVELS.GLOBAL,
+        inheritedFromRuleId: globalConfiguration.id,
       };
     }
 

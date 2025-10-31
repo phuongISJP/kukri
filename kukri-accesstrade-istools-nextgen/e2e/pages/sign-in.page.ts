@@ -103,7 +103,25 @@ export class SignInPage {
    * Wait for sign-in to complete and redirect
    */
   async waitForSignInSuccess(expectedUrl: string = '/istools') {
-    await this.page.waitForURL(new RegExp(expectedUrl), { timeout: 10000 });
+    try {
+      // First try waiting for URL change
+      await this.page.waitForURL(new RegExp(expectedUrl), { timeout: 15000 });
+    } catch (urlError) {
+      // If URL wait fails, try waiting for navigation to complete
+      console.log('URL wait failed, trying navigation wait...');
+      await this.page.waitForLoadState('networkidle', { timeout: 15000 });
+      
+      // Check if we're on the right page
+      const currentUrl = this.page.url();
+      if (!currentUrl.includes(expectedUrl)) {
+        // Try waiting a bit more and check again
+        await this.page.waitForTimeout(2000);
+        const finalUrl = this.page.url();
+        if (!finalUrl.includes(expectedUrl)) {
+          throw new Error(`Expected to be redirected to ${expectedUrl}, but current URL is: ${finalUrl}`);
+        }
+      }
+    }
   }
 
   /**

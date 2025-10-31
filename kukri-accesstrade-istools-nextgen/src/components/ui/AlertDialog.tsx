@@ -132,9 +132,9 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
           </div>
         </div>
 
-        <div className="py-4">
-          <p className="text-sm text-gray-600 leading-relaxed">{message}</p>
-        </div>
+        <DialogPrimitive.Description className="py-4 text-sm text-gray-600 leading-relaxed">
+          {message}
+        </DialogPrimitive.Description>
 
         <div className="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 gap-2">
           {showCancelButton && (

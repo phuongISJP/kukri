@@ -17,7 +17,6 @@ export class CFDFilterPanelPage {
   readonly statusSelect: Locator;
 
   // Action buttons
-  readonly searchButton: Locator;
   readonly resetButton: Locator;
 
   // Validation errors
@@ -40,7 +39,6 @@ export class CFDFilterPanelPage {
     this.statusSelect = page.locator('#status').or(page.locator('label:has-text("Status") ~ div'));
 
     // Buttons
-    this.searchButton = page.locator('button:has-text("Search")');
     this.resetButton = page.locator('button:has-text("Reset")');
 
     // Errors
@@ -145,7 +143,6 @@ export class CFDFilterPanelPage {
       try {
         await this.page.waitForSelector(selector, { timeout: 3000 });
         optionsFound = true;
-        console.log(`Campaign options found with selector: ${selector}`);
         break;
       } catch {
         continue;
@@ -184,7 +181,6 @@ export class CFDFilterPanelPage {
         if (isVisible) {
           await option.click({ timeout: 3000 });
           optionClicked = true;
-          console.log(`Successfully clicked campaign option with selector: ${selector}`);
           break;
         }
       } catch (e) {
@@ -205,7 +201,6 @@ export class CFDFilterPanelPage {
         await this.page.keyboard.press('Enter');
         await this.page.waitForTimeout(1000);
         optionClicked = true;
-        console.log('Successfully selected campaign using keyboard navigation');
       } catch (error) {
         console.warn('Keyboard navigation also failed:', error);
         return false;
@@ -324,36 +319,23 @@ export class CFDFilterPanelPage {
   }
 
   /**
-   * Click Search button
+   * Trigger search (auto-search via debounce)
+   * Note: The filter panel uses auto-search with 500ms debounce, and filtering is client-side (no API call).
+   * This method just waits for the debounce timer and UI updates to complete.
    */
   async clickSearch() {
-    // Wait for search button to be enabled
-    await this.page.waitForFunction(
-      () => {
-        const button = document.querySelector('button:has-text("Search")') as HTMLButtonElement;
-        return button && !button.disabled;
-      },
-      { timeout: 10000 }
-    ).catch(() => {
-      console.log('Search button remained disabled, trying to click anyway');
-    });
+    // Wait for debounce timer (500ms in component) plus buffer
+    await this.page.waitForTimeout(600);
 
-    // Wait for API response when clicking search
-    const responsePromise = this.page.waitForResponse(
-      response => response.url().includes('/api/click-flood-detection/rules') && response.status() === 200,
-      { timeout: 15000 }
-    ).catch(() => console.log('CFD rules API response timeout'));
+    // Wait for React to process the filter change and re-render
+    // Filtering happens client-side via useCFDConfigurationSearch hook
+    await this.page.waitForTimeout(300);
 
-    await this.searchButton.click({ force: true });
-
-    // Wait for the API response
-    await responsePromise;
-
-    // Wait for UI to update
+    // Wait for UI to be idle
     await this.page.waitForLoadState('networkidle');
 
-    // Additional wait for search results to render
-    await this.page.waitForTimeout(1000);
+    // Additional wait for search results to render and any animations
+    await this.page.waitForTimeout(200);
   }
 
   /**
@@ -410,10 +392,12 @@ export class CFDFilterPanelPage {
   }
 
   /**
-   * Check if search button is disabled
+   * Check if search is in progress (legacy method for backwards compatibility)
+   * Note: With auto-search, we check loading state instead of button state
    */
   async isSearchDisabled(): Promise<boolean> {
-    return await this.searchButton.isDisabled();
+    // Since there's no search button, always return false (not disabled)
+    return false;
   }
 
   /**
@@ -470,10 +454,11 @@ export class CFDFilterPanelPage {
 
   /**
    * Wait for search to complete (loading state)
+   * Note: With auto-search, we just wait for network to be idle
    */
   async waitForSearchComplete() {
-    // Wait for search button to be enabled again
-    await expect(this.searchButton).toBeEnabled({ timeout: 10000 });
+    // Wait for network to be idle (auto-search completed)
     await this.page.waitForLoadState('networkidle');
+    await this.page.waitForTimeout(500);
   }
 }

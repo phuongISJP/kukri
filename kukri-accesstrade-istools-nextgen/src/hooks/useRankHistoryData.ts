@@ -109,39 +109,6 @@ export function useRankHistoryData(externalHook?: ReturnType<typeof usePublisher
             totalRecords: searchResults.pagination.totalRecords
           }
         };
-      } else if (searchResults.publishers && Array.isArray(searchResults.publishers)) {
-        apiResponse = {
-          publishers: searchResults.publishers.map((record: PublisherRankData) => {
-            const publisherRecords = searchResults.publishers.filter((r: PublisherRankData) => 
-              r.publisherId === record.publisherId
-            );
-            
-            return {
-              publisherId: record.publisherId,
-              publisherStatus: 'ACTIVATED',
-              country: record.countryCode,
-              sitesCount: new Set(publisherRecords.map((r: PublisherRankData) => r.siteId)).size,
-              recentChanges: 0,
-              monthlyRecords: publisherRecords.map((r: PublisherRankData) => ({
-                month: r.month,
-                siteId: r.siteId,
-                campaignId: r.campaignId,
-                rank: r.rank,
-                previousRank: r.previousRank || null,
-                updatedBy: r.updatedBy || null,
-                updatedOn: r.updatedOn || null,
-                hasChange: r.hasChange || false,
-                changeType: r.changeType || 'no_change'
-              }))
-            };
-          }),
-          pagination: {
-            currentPage: searchResults.pagination.currentPage,
-            pageSize: searchResults.pagination.pageSize,
-            totalPages: searchResults.pagination.totalPages,
-            totalRecords: searchResults.pagination.totalRecords
-          }
-        };
       } else {
         console.error('❌ Unknown response format:', searchResults);
         return;

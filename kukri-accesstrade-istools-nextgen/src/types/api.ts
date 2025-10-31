@@ -114,6 +114,7 @@ export interface CacheConfig {
 
 export interface ApiServiceConfig {
   baseURL: string;
+  mockBaseUrl?: string;
   timeout?: TimeoutConfig;
   headers?: Record<string, string>;
   auth?: AuthConfig;
@@ -139,6 +140,11 @@ export interface ApiServiceInstance {
   head<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
   options<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
 
+  getMock<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
+  postMock<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
+  putMock<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
+  patchMock<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
+  deleteMock<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
 
   request<T = unknown>(config: ApiRequestConfig): Promise<ApiResponse<T>>;
 

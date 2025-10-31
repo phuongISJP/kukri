@@ -1,4 +1,6 @@
 import {chromium, FullConfig} from '@playwright/test';
+import * as path from 'path';
+import * as fs from 'fs';
 
 /**
  * Global setup that runs once before all tests
@@ -13,6 +15,9 @@ async function globalSetup(config: FullConfig) {
 
   // Get baseURL from the first project's use configuration
   const baseURL = config.projects?.[0]?.use?.baseURL || 'http://localhost:3800';
+  
+  // Use absolute path for auth state file
+  const authStatePath = path.resolve(process.cwd(), 'e2e/.auth/user.json');
 
   // Launch browser for setup tasks
   const browser = await chromium.launch();
@@ -25,93 +30,140 @@ async function globalSetup(config: FullConfig) {
     console.log('✅ Server is running');
 
     // 2. Pre-authenticate test user and save state (optional)
-    const userId = process.env.TEST_USER_ID;
-    const password = process.env.TEST_USER_PASSWORD;
+    const userId = process.env.NEXT_PUBLIC_TEST_USER_ID;
+    const password = process.env.NEXT_PUBLIC_TEST_USER_PASSWORD;
 
     if (!userId || !password) {
-      console.error('❌ TEST_USER_ID or TEST_USER_PASSWORD environment variables are missing.');
+      console.error('❌ NEXT_PUBLIC_TEST_USER_ID or NEXT_PUBLIC_TEST_USER_PASSWORD environment variables are missing.');
       console.error('   Please set these in your .env file for E2E authentication to work.');
       console.error('   Example:');
-      console.error('     TEST_USER_ID=your-test-user@example.com');
-      console.error('     TEST_USER_PASSWORD=your-password');
+      console.error('     NEXT_PUBLIC_TEST_USER_ID=your-test-user@example.com');
+      console.error('     NEXT_PUBLIC_TEST_USER_PASSWORD=your-password');
       console.error('   See .env.example for reference.');
       console.log('⚠️  Skipping authentication. Tests will need to handle authentication individually.');
     } else {
       console.log('🔐 Authenticating test user...');
-      try {
-        // Navigate to sign-in page
-        await page.goto(`${baseURL}/sign-in`);
+      
+      // Create .auth directory if it doesn't exist (use absolute path)
+      const authDir = path.resolve(process.cwd(), 'e2e/.auth');
+      if (!fs.existsSync(authDir)) {
+        fs.mkdirSync(authDir, { recursive: true });
+        console.log(`📁 Created directory: ${authDir}`);
+      }
+      
+      console.log(`📍 Auth state will be saved to: ${authStatePath}`);
 
-        // Wait for form to be visible
-        await page.waitForSelector('[data-testid="user-id-input"]', { timeout: 5000 });
+      let authSuccess = false;
+      const maxRetries = 3;
+      
+      for (let attempt = 1; attempt <= maxRetries && !authSuccess; attempt++) {
+        try {
+          if (attempt > 1) {
+            console.log(`🔄 Retry attempt ${attempt}/${maxRetries}...`);
+          }
 
-        // Fill sign-in form
-        await page.fill('[data-testid="user-id-input"]', userId);
-        await page.fill('[data-testid="password-input"]', password);
-        await page.click('[data-testid="sign-in-button"]');
+          // Navigate to sign-in page
+          await page.goto(`${baseURL}/sign-in`, { waitUntil: 'networkidle' });
 
-        // Wait for successful authentication
-        await page.waitForURL(`${baseURL}/istools`, { timeout: 10000 });
+          // Wait for form to be visible
+          await page.waitForSelector('[data-testid="user-id-input"]', { timeout: 10000 });
 
-        // Save authenticated state
-        await page.context().storageState({ path: 'e2e/.auth/user.json' });
-        console.log('✅ Authentication state saved at e2e/.auth/user.json');
+          // Fill sign-in form
+          await page.fill('[data-testid="user-id-input"]', userId);
+          await page.fill('[data-testid="password-input"]', password);
+          await page.click('[data-testid="sign-in-button"]');
 
-        // 🎭 Mock campaign API for tests
-        console.log('🎭 Mocking campaign API for tests...');
-        await page.addInitScript(() => {
-          // Intercept fetch calls to campaign API
-          const originalFetch = window.fetch;
-          (window as any).fetch = function(...args: any[]) {
-            const url = args[0]?.toString() || '';
-
-            // Mock campaign names/IDs endpoint
-            if (url.includes('/api/campaign-names-ids') || url.includes('api/campaigns')) {
-              return Promise.resolve({
-                ok: true,
-                status: 200,
-                json: () => Promise.resolve([
-                  {
-                    id: 12345,
-                    value: 12345,
-                    name: 'Test Campaign 12345',
-                    campaign_id: '12345',
-                    campaign_name: 'Test Campaign 12345',
-                    merchant_id: '1001',
-                    status: 'ACTIVE'
-                  },
-                  {
-                    id: 67890,
-                    value: 67890,
-                    name: 'Test Campaign 67890',
-                    campaign_id: '67890',
-                    campaign_name: 'Test Campaign 67890',
-                    merchant_id: '1002',
-                    status: 'ACTIVE'
-                  },
-                  {
-                    id: 11111,
-                    value: 11111,
-                    name: 'Test Campaign 11111',
-                    campaign_id: '11111',
-                    campaign_name: 'Test Campaign 11111',
-                    merchant_id: '1003',
-                    status: 'ACTIVE'
-                  }
-                ])
-              } as Response);
+          // Wait for successful authentication - try multiple approaches
+          try {
+            // First try waiting for URL change
+            await page.waitForURL(`${baseURL}/istools`, { timeout: 10000 });
+          } catch (urlError) {
+            // If URL wait fails, try waiting for navigation to complete
+            console.log('URL wait failed, trying navigation wait...');
+            await page.waitForLoadState('networkidle', { timeout: 10000 });
+            
+            // Check if we're on the right page
+            const currentUrl = page.url();
+            if (!currentUrl.includes('/istools')) {
+              // Try waiting a bit more and check again
+              await page.waitForTimeout(2000);
+              const finalUrl = page.url();
+              if (!finalUrl.includes('/istools')) {
+                throw new Error(`Expected to be redirected to /istools, but current URL is: ${finalUrl}`);
+              }
             }
+          }
+          
+          // Wait a bit more to ensure cookies are set
+          await page.waitForTimeout(1000);
 
-            return originalFetch.apply(this, args);
-          };
-        });
-        console.log('✅ Campaign API mocked with test data');
+          // Save authenticated state
+          console.log(`💾 Saving auth state to: ${authStatePath}`);
+          await page.context().storageState({ path: authStatePath });
+          
+          // Wait a moment for file system to flush
+          await page.waitForTimeout(500);
+          
+          // Validate the state file was created
+          if (!fs.existsSync(authStatePath)) {
+            throw new Error(`Auth state file was not created at ${authStatePath}`);
+          }
+          
+          // Validate the state file has required cookies
+          const stateContent = JSON.parse(fs.readFileSync(authStatePath, 'utf-8'));
+          const hasAccountId = stateContent.cookies?.some((c: any) => c.name === 'accountId');
+          const hasUserUid = stateContent.cookies?.some((c: any) => c.name === 'userUid');
+          
+          if (!hasAccountId || !hasUserUid) {
+            throw new Error('Auth state missing required cookies (accountId or userUid)');
+          }
+          
+          // Verify file size is reasonable
+          const stats = fs.statSync(authStatePath);
+          if (stats.size < 100) {
+            throw new Error(`Auth state file is too small (${stats.size} bytes), may be corrupted`);
+          }
+          
+          console.log(`✅ Authentication state saved at ${authStatePath} (${stats.size} bytes)`);
+          console.log(`✅ Validated cookies: accountId=${hasAccountId}, userUid=${hasUserUid}`);
+          authSuccess = true;
 
-      } catch (authError) {
-        console.error('❌ Authentication failed. Auth state file was NOT created.');
-        console.error('   Please check your credentials and server status.');
-        console.error('   Error:', authError instanceof Error ? authError.message : String(authError));
-        console.error('   To run authenticated tests, fix credentials and re-run setup.');
+        } catch (authError) {
+          console.error(`❌ Authentication attempt ${attempt} failed:`, authError instanceof Error ? authError.message : String(authError));
+          
+          // Take a screenshot for debugging
+          try {
+            await page.screenshot({ path: `test-results/auth-attempt-${attempt}-failed.png` });
+            console.log(`📸 Screenshot saved: test-results/auth-attempt-${attempt}-failed.png`);
+          } catch (screenshotError) {
+            console.log('Could not save screenshot:', screenshotError);
+          }
+          
+          // Log current page state
+          const currentUrl = page.url();
+          const pageTitle = await page.title().catch(() => 'Unknown');
+          console.log(`📍 Current URL: ${currentUrl}`);
+          console.log(`📄 Page title: ${pageTitle}`);
+          
+          if (attempt === maxRetries) {
+            console.error('\n❌ All authentication attempts failed. Auth state file was NOT created.');
+            console.error('   Troubleshooting steps:');
+            console.error('   1. Verify NEXT_PUBLIC_TEST_USER_ID and NEXT_PUBLIC_TEST_USER_PASSWORD in .env');
+            console.error('   2. Ensure the dev server is running on http://localhost:3800');
+            console.error('   3. Try signing in manually at http://localhost:3800/sign-in');
+            console.error('   4. Check server logs for authentication errors');
+            console.error(`   5. Current credentials: userId=${userId}`);
+            console.error(`   6. Check screenshots in test-results/ directory`);
+          } else {
+            // Wait before retry
+            await page.waitForTimeout(2000);
+          }
+        }
+      }
+      
+      if (!authSuccess) {
+        console.error('\n❌ Failed to create valid authentication state after all retries.');
+        console.error('   Tests requiring authentication will be skipped.');
       }
     }
 

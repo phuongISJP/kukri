@@ -77,20 +77,20 @@ export class CFDFormModalPage {
     this.globalLevelRadio = this.modal.locator('input[value="GLOBAL"]');
     this.campaignLevelRadio = this.modal.locator('input[value="CAMPAIGN"]');
     this.campaignSiteLevelRadio = this.modal.locator('input[value="CAMPAIGN_SITE"]');
-    this.campaignSelect = this.modal.locator('[id="campaign_id"]').or(this.modal.locator('label:has-text("Campaign") + div'));
-    this.siteIdInput = this.modal.locator('#site_id').or(this.modal.locator('textarea[id="site_id"]'));
+    this.campaignSelect = this.modal.locator('[id="campaignId"]').or(this.modal.locator('label:has-text("Campaign") + div'));
+    this.siteIdInput = this.modal.locator('#siteIds').or(this.modal.locator('textarea[id="siteIds"]'));
 
     // Step 1 fields
-    this.minuteThresholdInput = this.modal.locator('#threshold_minute');
+    this.minuteThresholdInput = this.modal.locator('#minuteThreshold');
     this.minuteEnableCheckbox = this.modal.locator('[data-testid="cfd-threshold-minute-enable"]');
-    this.hourThresholdInput = this.modal.locator('#threshold_hour');
+    this.hourThresholdInput = this.modal.locator('#hourThreshold');
     this.hourEnableCheckbox = this.modal.locator('[data-testid="cfd-threshold-hour-enable"]');
-    this.dayThresholdInput = this.modal.locator('#threshold_day');
+    this.dayThresholdInput = this.modal.locator('#dayThreshold');
     this.dayEnableCheckbox = this.modal.locator('[data-testid="cfd-threshold-day-enable"]');
     this.inheritanceBanner = this.modal.locator('[class*="blue-50"]:has-text("Inheriting")');
 
     // Step 2 fields
-    this.emailRecipientsInput = this.modal.locator('#email_recipients').or(this.modal.locator('textarea[id="email_recipients"]'));
+    this.emailRecipientsInput = this.modal.locator('#emailRecipients').or(this.modal.locator('textarea[id="emailRecipients"]'));
     this.statusCheckbox = this.modal.locator('label:has-text("Enable Email Notifications") input[type="checkbox"]');
 
     // Step 3 review - look for elements containing these texts (use first() to get innermost element)
@@ -156,8 +156,6 @@ export class CFDFormModalPage {
     try {
       await expect(this.modal).toBeHidden({ timeout: 30000 });
     } catch (error) {
-      console.log('Modal close timeout, checking if it actually closed');
-      // Check if modal is actually hidden now
       const isHidden = !(await this.modal.isVisible());
       if (isHidden) {
         console.log('Modal is actually hidden, continuing');
@@ -320,28 +318,13 @@ export class CFDFormModalPage {
       }, stepNumber);
 
       if (success) {
-        console.log(`Successfully forced navigation to step ${stepNumber} via React state`);
-        // Wait for UI to update and verify the step change
         await this.page.waitForTimeout(2000);
-
-        // Force a re-render by triggering a resize event
         await this.page.evaluate(() => {
           window.dispatchEvent(new Event('resize'));
         });
-
         await this.page.waitForTimeout(500);
-
-        // Verify the step actually changed
-        const newStep = await this.getCurrentStep();
-        if (newStep === stepNumber) {
-          console.log(`Step navigation confirmed: now on step ${newStep}`);
-        } else {
-          console.log(`Step navigation may not have fully completed: expected ${stepNumber}, got ${newStep}`);
-        }
         return;
       } else {
-        console.log(`Force navigation failed, falling back to clickNext() approach`);
-        // If we can't force navigate and it's a forward step, use clickNext
         if (stepNumber > currentStep) {
           for (let i = currentStep; i < stepNumber; i++) {
             await this.clickNext();
@@ -639,41 +622,28 @@ export class CFDFormModalPage {
     const input = this.campaignSelect.locator('input');
     await input.waitFor({ state: 'visible', timeout: 5000 });
 
-    // Click input to focus and open dropdown
+    // Start waiting for the campaign API response BEFORE interacting with the input
+    const responsePromise = this.page.waitForResponse('**/api/**/campaigns/names-ids**', { timeout: 10000 });
+
+    // Click input to focus, clear, and type
     await input.click();
-    await this.page.waitForTimeout(500);
-
-    // Clear any existing value
     await input.clear();
-    await this.page.waitForTimeout(200);
+    await input.pressSequentially(searchText, { delay: 50 });
 
-    // Type the search text character by character for more realistic interaction
-    await input.pressSequentially(searchText, { delay: 100 });
-
-    // Wait for async options to load (campaigns need to be fetched from API)
-    await this.page.waitForTimeout(4000);
-
-    // Wait for react-select options to appear with multiple selectors
-    const optionSelectors = [
-      '[class*="campaign-select__option"]',
-      '[class*="react-select__option"]',
-      'div[role="option"]',
-      '[class*="option"]:visible'
-    ];
-
-    let optionsFound = false;
-    for (const selector of optionSelectors) {
-      try {
-        await this.page.waitForSelector(selector, { timeout: 3000 });
-        optionsFound = true;
-        console.log(`Campaign options found with selector: ${selector}`);
-        break;
-      } catch (error) {
-        console.log(`No options found with selector: ${selector}`);
-      }
+    // Wait for the API call to complete
+    try {
+      await responsePromise;
+      console.log('Campaign API response received.');
+    } catch (error) {
+      console.warn('Campaign API response not detected, continuing with option check.');
     }
 
-    if (!optionsFound) {
+    // Wait for react-select options to appear
+    const optionSelector = '[class*="react-select__option"], div[role="option"]';
+    try {
+      await this.page.waitForSelector(optionSelector, { timeout: 5000 });
+      console.log('Campaign options appeared in the dropdown.');
+    } catch (error) {
       console.warn('No campaign options appeared after typing search text');
     }
   }

@@ -165,14 +165,40 @@ describe('useRankHistoryData', () => {
     it('SHOULD update state WHEN search results are received WHEN condition is met', () => {
       // given
       const mockSearchResults = {
+        success: true,
         publishers: [
           {
+            id: 1,
             publisherId: 1,
+            siteId: 100,
+            campaignId: '123',
+            rank: 5,
+            previousRank: 3,
+            month: '2024-01',
+            countryCode: 'ID',
+            hasChange: true,
+            changeType: 'DOWN',
+            updatedBy: 'test-user',
+            updatedOn: '2024-01-15T10:00:00Z',
+            createdAt: '2024-01-01T00:00:00Z',
+            updatedAt: '2024-01-15T10:00:00Z',
             publisherStatus: 'ACTIVATED',
-            country: 'ID',
             sitesCount: 5,
-            recentChanges: 2,
-            monthlyRecords: [],
+            recentChanges: [],
+            country: 'ID',
+            monthlyRecords: [
+              {
+                month: '2024-01',
+                siteId: 100,
+                campaignId: '123',
+                rank: 5,
+                previousRank: 3,
+                updatedBy: 'test-user',
+                updatedOn: '2024-01-15T10:00:00Z',
+                hasChange: true,
+                changeType: 'DOWN',
+              },
+            ],
           },
         ],
         pagination: {

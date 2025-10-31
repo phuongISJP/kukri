@@ -10,6 +10,7 @@ export function createApiConfig(envConfig: EnvironmentConfig): ApiServiceConfig 
 
   return {
     baseURL: envConfig.apiUrl,
+    mockBaseUrl: envConfig.mockApiUrl,
     environment,
     timeout: {
       request: 30000,

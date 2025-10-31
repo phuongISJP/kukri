@@ -11,6 +11,15 @@ import {useAuth} from '@/hooks/useAuth';
 
 jest.mock('@/hooks/useAuth');
 
+jest.mock('next/navigation', () => ({
+  useRouter: jest.fn(() => ({
+    replace: jest.fn(),
+    push: jest.fn(),
+  })),
+  useSearchParams: jest.fn(() => ({
+    get: jest.fn(() => null),
+  })),
+}));
 
 jest.mock('@/components/ui/tailwind', () => ({
   LoadingSpinner: ({ message }: { message?: string }) => (
@@ -194,7 +203,7 @@ describe('AuthGuard', () => {
       expect(screen.getByText('Guest Content')).toBeInTheDocument();
     });
 
-    it('SHOULD render children WHEN user is authenticated and requireAuth is false WHEN condition is met', () => {
+    it('SHOULD not render children WHEN user is authenticated and requireAuth is false WHEN condition is met', () => {
       // given
       mockUseAuth.mockReturnValue({
         authState: {
@@ -217,7 +226,8 @@ describe('AuthGuard', () => {
       );
 
       // then
-      expect(screen.getByText('Guest Content')).toBeInTheDocument();
+      expect(screen.queryByText('Guest Content')).not.toBeInTheDocument();
+      expect(screen.getByText('Redirecting...')).toBeInTheDocument();
     });
   });
 
@@ -359,7 +369,7 @@ describe('AuthGuard', () => {
       expect(screen.getByText('Guest Only Content')).toBeInTheDocument();
     });
 
-    it('SHOULD render children WHEN authenticated WHEN condition is met', () => {
+    it('SHOULD not render children and show redirecting message WHEN authenticated WHEN condition is met', () => {
       // given
       mockUseAuth.mockReturnValue({
         authState: {
@@ -382,7 +392,8 @@ describe('AuthGuard', () => {
       );
 
       // then
-      expect(screen.getByText('Guest Only Content')).toBeInTheDocument();
+      expect(screen.queryByText('Guest Only Content')).not.toBeInTheDocument();
+      expect(screen.getByText('Redirecting...')).toBeInTheDocument();
     });
 
     it('SHOULD show fallback WHEN loading WHEN condition is met', () => {

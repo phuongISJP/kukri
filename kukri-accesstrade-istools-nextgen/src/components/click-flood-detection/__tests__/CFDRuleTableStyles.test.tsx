@@ -9,10 +9,10 @@ import {
   cfdTableStyles,
   ResponsiveTableWrapper,
   AccessibleExpandButton,
-  AccessibleRuleCheckbox,
+  AccessibleConfigurationCheckbox,
   ScreenReaderAnnouncement,
   CFDTableSkeleton,
-} from '../CFDRuleTableStyles';
+} from '../CFDConfigurationTableStyles';
 
 describe('CFDRuleTableStyles', () => {
   describe('cfdTableStyles object', () => {
@@ -188,15 +188,15 @@ const mockOnClick = jest.fn();
       // Add assertions here
     }
           onClick={mockOnClick}
-          ruleId="123"
-          ruleName="Test Rule"
+          configurationId="123"
+          configurationName="Test Configuration"
         />
       );
 
       const button = screen.getByTestId('expand-chevron-123');
       expect(button).toBeInTheDocument();
       expect(button).toHaveAttribute('aria-expanded', 'false');
-      expect(button).toHaveAttribute('aria-label', 'Expand Test Rule');
+      expect(button).toHaveAttribute('aria-label', 'Expand Test Configuration');
     });
 
     it('SHOULD call onClick WHEN clicked WHEN condition is met', () => {
@@ -215,7 +215,7 @@ const mockOnClick = jest.fn();
       // Add assertions here
     }
           onClick={mockOnClick}
-          ruleId="123"
+          configurationId="123"
         />
       );
 
@@ -239,12 +239,12 @@ render(
       // Add assertions here
     }
           onClick={jest.fn()}
-          ruleId="123"
-          ruleName="Test Rule"
+          configurationId="123"
+          configurationName="Test Configuration"
         />
       );
 
-      const button = screen.getByLabelText('Collapse Test Rule');
+      const button = screen.getByLabelText('Collapse Test Configuration');
       expect(button).toBeInTheDocument();
       expect(button).toHaveAttribute('aria-expanded', 'true');
     });
@@ -263,12 +263,12 @@ render(
       // Add assertions here
     }
           onClick={jest.fn()}
-          ruleId="123"
-          ruleName="Test Rule"
+          configurationId="123"
+          configurationName="Test Configuration"
         />
       );
 
-      const button = screen.getByLabelText('Expand Test Rule');
+      const button = screen.getByLabelText('Expand Test Configuration');
       expect(button).toBeInTheDocument();
     });
 
@@ -286,7 +286,7 @@ const { container, rerender
         <AccessibleExpandButton
           isExpanded={false}
           onClick={jest.fn()}
-          ruleId="123"
+          configurationId="123"
         />
       );
 
@@ -297,7 +297,7 @@ const { container, rerender
         <AccessibleExpandButton
           isExpanded={true}
           onClick={jest.fn()}
-          ruleId="123"
+          configurationId="123"
         />
       );
 
@@ -305,7 +305,7 @@ const { container, rerender
     });
   });
 
-  describe('AccessibleRuleCheckbox', () => {
+  describe('AccessibleConfigurationCheckbox', () => {
     it('SHOULD render checkbox with correct state WHEN condition is met', () => {
       
       // given
@@ -313,21 +313,21 @@ const { container, rerender
 
       // when
 render(
-        <AccessibleRuleCheckbox
+        <AccessibleConfigurationCheckbox
           checked={true
 
       // then
       // Add assertions here
     }
           onChange={jest.fn()}
-          ruleId="456"
-          ruleName="Test Rule"
+          configurationId="456"
+          configurationName="Test Configuration"
         />
       );
 
-      const checkbox = screen.getByTestId('rule-checkbox-456') as HTMLInputElement;
+      const checkbox = screen.getByTestId('configuration-checkbox-456') as HTMLInputElement;
       expect(checkbox).toBeChecked();
-      expect(checkbox).toHaveAttribute('aria-label', 'Select Test Rule');
+      expect(checkbox).toHaveAttribute('aria-label', 'Select Test Configuration');
     });
 
     it('SHOULD call onChange WHEN clicked WHEN condition is met', () => {
@@ -339,18 +339,18 @@ render(
 const mockOnChange = jest.fn();
 
       render(
-        <AccessibleRuleCheckbox
+        <AccessibleConfigurationCheckbox
           checked={false
 
       // then
       // Add assertions here
     }
           onChange={mockOnChange}
-          ruleId="456"
+          configurationId="456"
         />
       );
 
-      const checkbox = screen.getByTestId('rule-checkbox-456');
+      const checkbox = screen.getByTestId('configuration-checkbox-456');
       fireEvent.click(checkbox);
 
       expect(mockOnChange).toHaveBeenCalledWith(true);
@@ -363,18 +363,18 @@ const mockOnChange = jest.fn();
 
       // when
 render(
-        <AccessibleRuleCheckbox
+        <AccessibleConfigurationCheckbox
           checked={false
 
       // then
       // Add assertions here
     }
           onChange={jest.fn()}
-          ruleId="456"
+          configurationId="456"
         />
       );
 
-      const checkbox = screen.getByLabelText('Select rule');
+      const checkbox = screen.getByLabelText('Select configuration');
       expect(checkbox).toBeInTheDocument();
     });
   });
