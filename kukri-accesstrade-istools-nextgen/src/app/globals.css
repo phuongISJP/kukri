@@ -91,6 +91,18 @@
   .slide-out-to-top-48 {
     @apply -translate-y-1/2;
   }
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
 
   /* Dialog centering utilities */
   .dialog-center {
@@ -359,18 +371,6 @@
   }
 }
 
-.animate-float {
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
-}
 .animate-float {
     animation: float 3s ease-in-out infinite;
 }
