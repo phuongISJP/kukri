@@ -1,4 +1,4 @@
-import { RequestInterceptor, ResponseInterceptor, ApiRequestConfig, ApiResponse, ApiError } from '@/types/api';
+import {ApiError, ApiRequestConfig, ApiResponse, RequestInterceptor, ResponseInterceptor} from '@/types/api';
 
 export class InterceptorManager {
   private requestInterceptors: Map<string, RequestInterceptor> = new Map();

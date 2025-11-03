@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { useAuth } from '@/hooks/useAuth';
-import { useSidebar } from '@/contexts/SidebarContext';
-import { Bell, User } from 'lucide-react';
+import {useAuth} from '@/hooks/useAuth';
+import {useSidebar} from '@/contexts/SidebarContext';
+import {User} from 'lucide-react';
 
 interface SidebarLayoutProps {
   children: React.ReactNode;
@@ -11,7 +11,7 @@ interface SidebarLayoutProps {
 
 export function SidebarLayout({ children }: SidebarLayoutProps) {
   const { authState } = useAuth();
-  const { isCollapsed, isMobile, isOpen } = useSidebar();
+  const { isCollapsed, isMobile } = useSidebar();
 
   return (
     <div className="min-h-screen bg-gray-50">

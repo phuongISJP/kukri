@@ -1,5 +1,5 @@
-import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
-import { SelectOption, SelectGroup, UseSelectProps, UseSelectReturn, SelectState } from '@/types/select';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {SelectGroup, SelectOption, SelectState, UseSelectProps, UseSelectReturn} from '@/types/select';
 
 function isGroup<T>(item: SelectOption<T> | SelectGroup<T>): item is SelectGroup<T> {
   return 'options' in item;
@@ -60,14 +60,24 @@ export function useSelect<T = unknown>(props: UseSelectProps<T>): UseSelectRetur
     return [];
   }, [value, defaultValue, isMulti, flatOptions, getOptionValue]);
 
-  const [state, setState] = useState<SelectState<T>>({
-    isOpen: false,
-    inputValue: '',
-    focusedOption: null,
-    selectedOptions: getInitialSelectedOptions(),
-    filteredOptions: flatOptions,
-    isLoading: false,
-    error: null,
+  const [state, setState] = useState<SelectState<T>>(() => {
+    const initialSelectedOptions = getInitialSelectedOptions();
+    let initialFilteredOptions = flatOptions;
+    
+    if (hideSelectedOptions && initialSelectedOptions.length > 0) {
+      const selectedValues = new Set(initialSelectedOptions.map(getOptionValue));
+      initialFilteredOptions = flatOptions.filter(option => !selectedValues.has(getOptionValue(option)));
+    }
+    
+    return {
+      isOpen: false,
+      inputValue: '',
+      focusedOption: null,
+      selectedOptions: initialSelectedOptions,
+      filteredOptions: initialFilteredOptions,
+      isLoading: false,
+      error: null,
+    };
   });
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -76,6 +86,9 @@ export function useSelect<T = unknown>(props: UseSelectProps<T>): UseSelectRetur
     new Set(state.selectedOptions.map(getOptionValue)),
     [state.selectedOptions, getOptionValue]
   );
+
+  const getOptionLabelMemo = useCallback(getOptionLabel, []);
+  const getOptionValueMemo = useCallback(getOptionValue, []);
 
   const performSearch = useCallback(async (searchTerm: string) => {
     if (isAsync && loadOptions) {
@@ -96,21 +109,30 @@ export function useSelect<T = unknown>(props: UseSelectProps<T>): UseSelectRetur
       }
     } else {
       const filtered = flatOptions.filter(option => {
-        if (hideSelectedOptions && selectedOptionValues.has(getOptionValue(option))) {
+        if (hideSelectedOptions && selectedOptionValues.has(getOptionValueMemo(option))) {
           return false;
         }
 
         if (searchTerm.length < minSearchLength) return true;
 
-        return getOptionLabel(option).toLowerCase().includes(searchTerm.toLowerCase());
+        return getOptionLabelMemo(option).toLowerCase().includes(searchTerm.toLowerCase());
       });
 
-      setState(prev => ({ ...prev, filteredOptions: filtered }));
+      setState(prev => {
+
+        const hasChanged = prev.filteredOptions.length !== filtered.length ||
+          prev.filteredOptions.some((opt, i) => opt !== filtered[i]);
+        
+        if (hasChanged) {
+          return { ...prev, filteredOptions: filtered };
+        }
+        return prev;
+      });
     }
 
     onSearch?.(searchTerm);
   }, [isAsync, loadOptions, flatOptions, hideSelectedOptions, selectedOptionValues,
-      minSearchLength, getOptionLabel, getOptionValue, onSearch]);
+      minSearchLength, getOptionLabelMemo, getOptionValueMemo, onSearch]);
 
   const debouncedSearch = useCallback((searchTerm: string) => {
     if (debounceRef.current) {
@@ -123,37 +145,14 @@ export function useSelect<T = unknown>(props: UseSelectProps<T>): UseSelectRetur
   }, [performSearch, debounceMs]);
 
   useEffect(() => {
-    setState(prev => ({ ...prev, filteredOptions: flatOptions }));
-  }, [flatOptions]);
-
-  useEffect(() => {
     if (isSearchable && state.inputValue.length >= minSearchLength) {
       debouncedSearch(state.inputValue);
-    } else if (state.inputValue === '') {
+    } else if (state.inputValue === '' && isSearchable) {
       performSearch('');
     }
   }, [state.inputValue, isSearchable, debouncedSearch, performSearch, minSearchLength]);
 
-  useEffect(() => {
-    if (hideSelectedOptions) {
-      const filtered = flatOptions.filter(option =>
-        !selectedOptionValues.has(getOptionValue(option))
-      );
-      setState(prev => {
-        if (prev.filteredOptions.length !== filtered.length) {
-          return { ...prev, filteredOptions: filtered };
-        }
-        return prev;
-      });
-    } else if (!isSearchable || state.inputValue === '') {
-      setState(prev => {
-        if (prev.filteredOptions.length !== flatOptions.length) {
-          return { ...prev, filteredOptions: flatOptions };
-        }
-        return prev;
-      });
-    }
-  }, [selectedOptionValues, hideSelectedOptions, flatOptions, isSearchable, state.inputValue, getOptionValue]);
+
 
   useEffect(() => {
     if (value !== undefined) {
@@ -171,13 +170,19 @@ export function useSelect<T = unknown>(props: UseSelectProps<T>): UseSelectRetur
 
   const openMenu = useCallback(() => {
     if (isDisabled) return;
+    
+    const newFilteredOptions = hideSelectedOptions
+      ? flatOptions.filter(option => !selectedOptionValues.has(getOptionValue(option)))
+      : flatOptions;
+    
     setState(prev => ({
       ...prev,
       isOpen: true,
-      inputValue: isSearchable ? '' : prev.inputValue
+      inputValue: isSearchable ? '' : prev.inputValue,
+      filteredOptions: newFilteredOptions
     }));
     onFocus?.();
-  }, [isDisabled, isSearchable, onFocus]);
+  }, [isDisabled, isSearchable, onFocus, hideSelectedOptions, flatOptions, selectedOptionValues, getOptionValue]);
 
   const closeMenu = useCallback(() => {
     setState(prev => ({ 
@@ -221,12 +226,20 @@ export function useSelect<T = unknown>(props: UseSelectProps<T>): UseSelectRetur
       newSelectedOptions = [option];
     }
 
-    setState(prev => ({ 
-      ...prev, 
-      selectedOptions: newSelectedOptions,
-      isOpen: closeMenuOnSelect ? false : prev.isOpen,
-      inputValue: closeMenuOnSelect && !isMulti ? getOptionLabel(option) : '',
-    }));
+    setState(prev => {
+      const newFilteredOptions = hideSelectedOptions && isMulti
+        ? prev.filteredOptions.filter(opt => !newSelectedOptions.some(sel => 
+            getOptionValue(sel) === getOptionValue(opt)))
+        : prev.filteredOptions;
+      
+      return { 
+        ...prev, 
+        selectedOptions: newSelectedOptions,
+        isOpen: closeMenuOnSelect ? false : prev.isOpen,
+        inputValue: closeMenuOnSelect && !isMulti ? getOptionLabel(option) : '',
+        filteredOptions: newFilteredOptions,
+      };
+    });
 
     const newValue = isMulti 
       ? newSelectedOptions.map(opt => getOptionValue(opt))
@@ -243,23 +256,47 @@ export function useSelect<T = unknown>(props: UseSelectProps<T>): UseSelectRetur
       getOptionValue(selected) !== getOptionValue(option)
     );
 
-    setState(prev => ({ ...prev, selectedOptions: newSelectedOptions }));
+    setState(prev => {
+      const newFilteredOptions = hideSelectedOptions && !prev.filteredOptions.some(opt => 
+        getOptionValue(opt) === getOptionValue(option))
+        ? [...prev.filteredOptions, option].sort((a, b) => 
+            flatOptions.indexOf(a) - flatOptions.indexOf(b))
+        : prev.filteredOptions;
+      
+      return { 
+        ...prev, 
+        selectedOptions: newSelectedOptions,
+        filteredOptions: newFilteredOptions
+      };
+    });
 
     const newValue = isMulti 
       ? newSelectedOptions.map(opt => getOptionValue(opt))
       : null;
     
     onChange?.(newValue as T[] | null);
-  }, [state.selectedOptions, isMulti, getOptionValue, onChange]);
+  }, [state.selectedOptions, isMulti, getOptionValue, onChange, hideSelectedOptions, flatOptions]);
 
   const clearSelection = useCallback(() => {
-    setState(prev => ({ ...prev, selectedOptions: [], inputValue: '' }));
+    setState(prev => ({ 
+      ...prev, 
+      selectedOptions: [], 
+      inputValue: '',
+      filteredOptions: flatOptions
+    }));
     onChange?.(isMulti ? [] as T[] : null);
-  }, [isMulti, onChange]);
+  }, [isMulti, onChange, flatOptions]);
 
   const setInputValue = useCallback((value: string) => {
-    setState(prev => ({ ...prev, inputValue: value }));
-  }, []);
+    setState(prev => {
+      const shouldLoad = isAsync && loadOptions && isSearchable && value.length >= minSearchLength;
+      return { 
+        ...prev, 
+        inputValue: value,
+        isLoading: shouldLoad ? true : prev.isLoading
+      };
+    });
+  }, [isAsync, loadOptions, isSearchable, minSearchLength]);
 
   const setFocusedOption = useCallback((option: SelectOption<T> | null) => {
     setState(prev => ({ ...prev, focusedOption: option }));

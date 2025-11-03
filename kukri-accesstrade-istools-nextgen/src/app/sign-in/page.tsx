@@ -1,11 +1,11 @@
 'use client';
 
-import React, { Suspense } from 'react';
+import React, {Suspense} from 'react';
 import Image from 'next/image';
-import { useSearchParams } from 'next/navigation';
-import { RequireGuest } from '@/components/auth/AuthGuard';
+import {useSearchParams} from 'next/navigation';
+import {RequireGuest} from '@/components/auth/AuthGuard';
 import SignInForm from '@/components/auth/SignInForm';
-import { LoadingSpinner } from '@/components/ui/tailwind';
+import {LoadingSpinner} from '@/components/ui/tailwind';
 
 function SignInPageContent() {
   const searchParams = useSearchParams();

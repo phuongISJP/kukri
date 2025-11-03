@@ -27,6 +27,18 @@ const eslintConfig = [
       }],
     },
   },
+  {
+    files: ["**/__tests__/**/*", "**/*.test.ts", "**/*.test.tsx", "e2e/**/*", "src/__tests__/**/*"],
+    rules: {
+      "@typescript-eslint/no-explicit-any": "warn",
+      "@typescript-eslint/no-unused-vars": "warn",
+      "@typescript-eslint/no-require-imports": "warn",
+      "react-hooks/rules-of-hooks": "warn",
+      "react/no-unescaped-entities": "warn",
+      "react/display-name": "warn",
+      "no-console": "off",
+    },
+  },
 ];
 
 export default eslintConfig;

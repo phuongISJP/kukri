@@ -1,4 +1,4 @@
-import type { Publisher, MonthlyRecord, SearchFilters, ExportConfig } from '@/types/publisher';
+import type {ExportConfig, MonthlyRecord, Publisher, SearchFilters} from '@/types/publisher';
 
 export interface ExportData {
   publishers: Publisher[];
@@ -157,33 +157,33 @@ export const generateFilename = (filters: SearchFilters, config: ExportConfig): 
 const formatToMonthString = (dateStr: string): string => {
   if (!dateStr) return '';
   
-  // If already in YYYY-MM format, return as is
+
   if (/^\d{4}-\d{2}$/.test(dateStr)) {
     return dateStr;
   }
   
-  // If in YYYY-MM-DD format, extract YYYY-MM
+
   if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
-    return dateStr.substring(0, 7); // Get YYYY-MM part
+    return dateStr.substring(0, 7);
   }
   
-  // For ISO dates or other formats, extract YYYY-MM from the string first if possible
+
   const isoMatch = dateStr.match(/^(\d{4}-\d{2})-\d{2}T/);
   if (isoMatch) {
-    return isoMatch[1]; // Return the YYYY-MM part
+    return isoMatch[1];
   }
   
-  // Try to parse as date and format to YYYY-MM (as fallback)
+
   try {
     const date = new Date(dateStr);
     if (isNaN(date.getTime())) {
-      return dateStr; // Return original if can't parse
+      return dateStr;
     }
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     return `${year}-${month}`;
   } catch {
-    return dateStr; // Fallback to original string
+    return dateStr;
   }
 };
 

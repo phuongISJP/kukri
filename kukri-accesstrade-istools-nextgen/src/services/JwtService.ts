@@ -1,13 +1,13 @@
-import { LOCAL_STORAGE_KEYS, CRYPTO_CONFIG, API_REQUEST_HEADERS } from '@/constants/auth';
-import { ApiRequestHeaders } from '@/types/auth';
-import { currentEnv } from '@/lib/environment';
-import { StringService } from './StringService';
+import {API_REQUEST_HEADERS, CRYPTO_CONFIG, LOCAL_STORAGE_KEYS} from '@/constants/auth';
+import {ApiRequestHeaders} from '@/types/auth';
+import {currentEnv} from '@/lib/environment';
+import {StringService} from './StringService';
 
 export class JwtService {
   private stringService: StringService;
   private userUid: string | null = null;
   private secretKey: string | null = null;
-  readonly timestampCacheExpirationInSeconds: number = 3;
+  readonly timestampCacheExpirationInSeconds: number = 300;
 
   constructor() {
     this.stringService = new StringService();
@@ -21,7 +21,7 @@ export class JwtService {
     try {
       this.userUid = localStorage.getItem(LOCAL_STORAGE_KEYS.userUid);
       this.secretKey = localStorage.getItem(LOCAL_STORAGE_KEYS.secretKey);
-    } catch (error) {
+    } catch {
       this.userUid = null;
       this.secretKey = null;
     }
@@ -50,7 +50,7 @@ export class JwtService {
         'X-Accesstrade-User-Type': API_REQUEST_HEADERS.userType,
         'X-Correlation-Id': correlationId,
       };
-    } catch (error) {
+    } catch {
       throw new Error('Failed to generate authentication headers');
     }
   }

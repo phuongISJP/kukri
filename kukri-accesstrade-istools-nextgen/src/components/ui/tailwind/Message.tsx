@@ -1,14 +1,8 @@
 'use client';
 
 import React from 'react';
-import { cn } from '@/lib/utils';
-import { 
-  CheckCircle, 
-  AlertCircle, 
-  AlertTriangle, 
-  Info, 
-  X 
-} from 'lucide-react';
+import {cn} from '@/lib/utils';
+import {AlertCircle, AlertTriangle, CheckCircle, Info, X} from 'lucide-react';
 
 interface MessageProps {
   type?: 'info' | 'success' | 'warning' | 'error';

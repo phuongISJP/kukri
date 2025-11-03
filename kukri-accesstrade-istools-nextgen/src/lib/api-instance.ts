@@ -1,6 +1,6 @@
-import { ApiService } from '@/services/ApiService';
-import { getCurrentApiConfig, createCustomApiConfig } from '@/lib/api-config';
-import { ApiServiceConfig, ApiRequestConfig } from '@/types/api';
+import {ApiService} from '@/services/ApiService';
+import {createCustomApiConfig, getCurrentApiConfig} from '@/lib/api-config';
+import {ApiRequestConfig, ApiServiceConfig} from '@/types/api';
 
 let apiServiceInstance: ApiService | null = null;
 
@@ -86,7 +86,7 @@ async function getAuthHeadersFromContext(): Promise<Record<string, string> | nul
       const headers = await getAuthHeaders();
       return headers ? { ...headers } : null;
     }
-  } catch (error) {
+  } catch {
   }
   return null;
 }

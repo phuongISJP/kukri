@@ -1,6 +1,6 @@
 import React from 'react';
-import { cn } from '@/lib/utils';
-import type { PublisherStatus } from '@/types/publisher';
+import {cn} from '@/lib/utils';
+import type {PublisherStatus} from '@/types/publisher';
 
 interface StatusBadgeProps {
   status: PublisherStatus;

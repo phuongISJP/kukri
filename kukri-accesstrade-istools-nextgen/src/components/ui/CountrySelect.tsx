@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, {useMemo} from 'react';
 import Select from 'react-select';
-import { SelectOption } from '@/types/select';
+import {SelectOption} from '@/types/select';
 
 export interface CountrySelectProps {
   value: string | null;
