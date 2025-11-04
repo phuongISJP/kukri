@@ -1130,14 +1130,17 @@
   "Register for Indonesia": "ลงทะเบียนสำหรับอินโดนีเซีย",
 
   "__SAVE_FILTER_MODAL__": "save-filter-modal.component.html",
-  "Save filter preferences": "บันทึกการตั้งค่าตัวกรอง",
-  "Save your current filter settings. These preferences will be automatically applied when you return to this page.": "บันทึกการตั้งค่าตัวกรองปัจจุบันของคุณ การตั้งค่าเหล่านี้จะถูกนำไปใช้โดยอัตโนมัติเมื่อคุณกลับมาที่หน้านี้",
-  "Additional Columns": "คอลัมน์เพิ่มเติม",
+  "Save field preferences": "บันทึกการตั้งค่าฟิลด์",
+  "This will clear any previously saved field preferences and only the default fields will be shown. These preferences will be automatically applied when you return to this page.": "การทำเช่นนี้จะเป็นการล้างค่าที่เคยบันทึกไว้ทั้งหมด และจะแสดงเฉพาะค่าเริ่มต้นเท่านั้น การตั้งค่าเหล่านี้จะถูกนำไปใช้โดยอัตโนมัติเมื่อคุณกลับมาที่หน้านี้",
+  "Save your current field settings. These preferences will be automatically applied when you return to this page.": "บันทึกการตั้งค่าฟิลด์ปัจจุบันของคุณ การตั้งค่าเหล่านี้จะถูกนำไปใช้โดยอัตโนมัติเมื่อคุณกลับมาที่หน้านี้",
+  "Additional Field": "ฟิลด์เพิ่มเติม",
   "selected": "เลือกแล้ว",
   "Failed to save filter preferences. Please try again.": "ไม่สามารถบันทึกการตั้งค่าตัวกรองได้ กรุณาลองอีกครั้ง",
   "Save": "บันทึก",
 
   "__FILTER_TABS__": "filter-tabs.component.html",
   "Clear": "ล้าง",
-  "Save Filters": "บันทึกตัวกรอง"
+  "Save Fields": "บันทึกฟิลด์",
+  "field_selected_singular": "เลือก {{count}} ฟิลด์แล้ว",
+  "field_selected_plural": "เลือก {{count}} ฟิลด์แล้ว"
 }

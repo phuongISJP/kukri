@@ -1123,14 +1123,17 @@
   "Register for Indonesia": "登錄印尼帳戶",
 
   "__SAVE_FILTER_MODAL__": "save-filter-modal.component.html",
-  "Save filter preferences": "保存篩選器偏好設置",
-  "Save your current filter settings. These preferences will be automatically applied when you return to this page.": "保存您當前的篩選器設置。當您返回此頁面時，這些偏好設置將自動應用。",
-  "Additional Columns": "附加列",
+  "Save field preferences": "保存字段偏好設置",
+  "This will clear any previously saved field preferences and only the default fields will be shown. These preferences will be automatically applied when you return to this page.": "這將清除以前保存的所有字段偏好設置，僅顯示默認字段。當您返回此頁面時，這些偏好設置將自動應用。",
+  "Save your current field settings. These preferences will be automatically applied when you return to this page.": "保存您當前的字段設置。當您返回此頁面時，這些偏好設置將自動應用。",
+  "Additional Field": "附加字段",
   "selected": "已選擇",
   "Failed to save filter preferences. Please try again.": "保存篩選器偏好設置失敗。請重試。",
   "Save": "保存",
 
   "__FILTER_TABS__": "filter-tabs.component.html",
   "Clear": "清除",
-  "Save Filters": "保存篩選器"
+  "Save Fields": "保存字段",
+  "field_selected_singular": "已選擇 {{count}} 個字段",
+  "field_selected_plural": "已選擇 {{count}} 個字段"
 }

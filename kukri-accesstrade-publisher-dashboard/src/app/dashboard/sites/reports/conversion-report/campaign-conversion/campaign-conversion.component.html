@@ -24,12 +24,13 @@
 
         <div class="cv-header-right">
           <div class="filter-controls">
-            <span class="filter-count" *ngIf="selectedFiltersCount > 0">{{selectedFiltersCount}}
-              filter{{selectedFiltersCount !== 1 ? 's' : ''}} selected</span>
+            <span class="filter-count" *ngIf="selectedFiltersCount > 0">
+              {{ (selectedFiltersCount === 1 ? 'field_selected_singular' : 'field_selected_plural') | translate: {count: selectedFiltersCount} }}
+            </span>
             <button class="filter-btn save-btn" *ngIf="hasUnsavedChanges || (shouldShowSaveFilter$ | async)" (click)="onSaveFilters([])"
               [disabled]="isSavingFilters">
               <span *ngIf="isSavingFilters" class="spinner-border spinner-border-sm me-2" role="status"></span>
-              {{"Save Filters" | translate}}
+              {{"Save Fields" | translate}}
             </button>
           </div>
         </div>

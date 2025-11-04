@@ -241,7 +241,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
 
     const dialogConfig = {
       data: modalData,
-      width: '690px',
+      width: '450px',
       disableClose: false,
       panelClass: 'save-filter-modal-dialog'
     };

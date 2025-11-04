@@ -1129,14 +1129,17 @@
   "Register for Indonesia": "Đăng ký cho Indonesia",
 
   "__SAVE_FILTER_MODAL__": "save-filter-modal.component.html",
-  "Save filter preferences": "Lưu tùy chọn bộ lọc",
-  "Save your current filter settings. These preferences will be automatically applied when you return to this page.": "Lưu cài đặt bộ lọc hiện tại của bạn. Những tùy chọn này sẽ được tự động áp dụng khi bạn quay lại trang này.",
-  "Additional Columns": "Cột bổ sung",
+  "Save field preferences": "Lưu tùy chọn trường",
+  "This will clear any previously saved field preferences and only the default fields will be shown. These preferences will be automatically applied when you return to this page.": "Điều này sẽ xóa tất cả tùy chọn trường đã lưu trước đó và chỉ hiển thị các trường mặc định. Những tùy chọn này sẽ được tự động áp dụng khi bạn quay lại trang này.",
+  "Save your current field settings. These preferences will be automatically applied when you return to this page.": "Lưu cài đặt trường hiện tại của bạn. Những tùy chọn này sẽ được tự động áp dụng khi bạn quay lại trang này.",
+  "Additional Field": "Trường bổ sung",
   "selected": "đã chọn",
   "Failed to save filter preferences. Please try again.": "Không thể lưu tùy chọn bộ lọc. Vui lòng thử lại.",
   "Save": "Lưu",
 
   "__FILTER_TABS__": "filter-tabs.component.html",
   "Clear": "Xóa",
-  "Save Filters": "Lưu bộ lọc"
+  "Save Fields": "Lưu các trường",
+  "field_selected_singular": "{{count}} trường đã chọn",
+  "field_selected_plural": "{{count}} trường đã chọn"
 }

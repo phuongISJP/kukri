@@ -163,12 +163,12 @@
   "Enter the 6-digit verification code we sent to {}": "Masukkan 6 digit kode verifikasi yang kami kirimkan ke <b>{{userEmail}}</b>",
   "Verification Code": "Kode verifikasi",
   "Verify": "Memeriksa",
-  "Didn’t receive the code?": "Tidak menerima kode?",
+  "Didn?t receive the code?": "Tidak menerima kode?",
   "Resend OTP": "Kirim ulang OTP",
   "Incorrect OTP. Please try again": "OTP salah. Silakan coba lagi",
   "A new OTP has been sent.": "OTP baru telah dikirim",
   "OTP from ACCESSTRADE": "OTP dari ACCESSTRADE",
-  "It will expire in 5 minutes.Don’t share it with anyone.": "Ini akan berakhir dalam 5 menit. Jangan berbagi dengan siapa pun.",
+  "It will expire in 5 minutes.Don?t share it with anyone.": "Ini akan berakhir dalam 5 menit. Jangan berbagi dengan siapa pun.",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "Update akun bank tidak berhasil",
@@ -862,7 +862,7 @@
   "How do you generate leads?": "Bagaimana cara anda mendapatkan leads?",
   "Finish": "Selesai",
 
-  "EMPTY": " ",
+  "EMPTY": "?",
   "BLOG": "Blog",
   "COUPON": "Kupon",
   "CASHBACK": "Cashback",
@@ -1146,14 +1146,17 @@
   "Register for Indonesia": "Daftar untuk Indonesia",
 
   "__SAVE_FILTER_MODAL__": "save-filter-modal.component.html",
-  "Save filter preferences": "Simpan preferensi filter",
-  "Save your current filter settings. These preferences will be automatically applied when you return to this page.": "Simpan pengaturan filter saat ini. Preferensi ini akan otomatis diterapkan saat Anda kembali ke halaman ini.",
-  "Additional Columns": "Kolom Tambahan",
+  "Save field preferences": "Simpan preferensi bidang",
+  "This will clear any previously saved field preferences and only the default fields will be shown. These preferences will be automatically applied when you return to this page.": "Ini akan menghapus semua preferensi field yang tersimpan sebelumnya dan hanya field default yang akan ditampilkan. Preferensi ini akan otomatis diterapkan saat Anda kembali ke halaman ini.",
+  "Save your current field settings. These preferences will be automatically applied when you return to this page.": "Simpan pengaturan bidang Anda saat ini. Preferensi ini akan diterapkan secara otomatis saat Anda kembali ke halaman ini.",
+  "Additional Field": "Bidang Tambahan",
   "selected": "dipilih",
   "Failed to save filter preferences. Please try again.": "Gagal menyimpan preferensi filter. Silakan coba lagi.",
   "Save": "Simpan",
 
   "__FILTER_TABS__": "filter-tabs.component.html",
   "Clear": "Hapus",
-  "Save Filters": "Simpan Filter"
+  "Save Fields": "Simpan Bidang",
+  "field_selected_singular": "{{count}} bidang dipilih",
+  "field_selected_plural": "{{count}} bidang dipilih"
 }

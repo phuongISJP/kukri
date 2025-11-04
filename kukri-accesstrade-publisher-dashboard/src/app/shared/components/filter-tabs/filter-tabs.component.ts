@@ -35,7 +35,7 @@ export class FilterTabsComponent implements OnInit, OnChanges, AfterViewInit, On
   @Input() showClearButton: boolean = true;
   @Input() showSaveButton: boolean = true;
   @Input() clearButtonText: string = 'Clear';
-  @Input() saveButtonText: string = 'Save Filters';
+  @Input() saveButtonText: string = 'Save Fields';
   @Input() sessionStorageKey: string = 'selectedFilterTabs';
   @Output() filterTabClick = new EventEmitter<FilterTab>();
   @Output() clearFilters = new EventEmitter<void>();
