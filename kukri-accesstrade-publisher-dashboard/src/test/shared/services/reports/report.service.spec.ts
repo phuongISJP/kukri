@@ -8,6 +8,7 @@ import {
     refereeType
 } from '../../../../app/shared/constants';
 import {
+    CampaignDetails,
     CampaignSummary,
     ConversionProduct,
     ConversionReportDetail,
@@ -598,6 +599,342 @@ describe( 'ReportService Test', () => {
             }
         });
         underTest.triggerCampaignSummaryPage();
+    });
+
+    it('Method setCampaignDetail SHOULD update campaign detail subject WHEN called', (done) => {
+        // given
+        const campaignDetail: CampaignDetails = {
+            campaignId: 123,
+            campaignName: 'Test Campaign',
+            customerType: 'NEW'
+        } as CampaignDetails;
+
+        // when
+        underTest.setCampaignDetail(campaignDetail);
+
+        // then
+        underTest.campaignDetail$.subscribe(value => {
+            expect(value).toEqual(campaignDetail);
+            done();
+        });
+    });
+
+    it('Method getConversionReportDetails SHOULD call correct API request with isPendingForMerchantPayment WHEN status is approvedAndPendingForMerchant', async () => {
+        // given
+        const siteId = 123;
+        const reward = 100;
+        const conditions = new ConversionReportConditions();
+        conditions.fromDate = '2023-07-01';
+        conditions.toDate = '2023-08-01';
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.approvedAndPendingForMerchant;
+        const expectedFromDate = '2023-07-01T00:00:00.000Z';
+        const expectedToDate = '2023-08-01T00:00:00.000Z';
+        const campaignId = 456;
+        const zoneId = 'your-mock-zone-id';
+
+        const expectedParameters = [
+            `siteId=${siteId}`,
+            `fromDate=${expectedFromDate}`,
+            `toDate=${expectedToDate}`,
+            `periodBase=${periodBase.conversionDate}`,
+            `campaignId=${campaignId}`,
+            `page=1`,
+            `limit=10`,
+            `isPendingForMerchantPayment=true`
+        ];
+
+        const mockResponse = {
+            content: [createConversion(reward)],
+            totalItems: 1,
+        };
+
+        spyOn(mockApiService, 'getData').and.returnValue(of(mockResponse));
+        spyOn(underTest, 'createDateParameterForDays').and.returnValues(expectedFromDate, expectedToDate);
+
+        // when
+        const result = await firstValueFrom(underTest.getConversionReportDetails(siteId, conditions, zoneId, campaignId));
+
+        // then
+        expect(result).toEqual(mockResponse);
+        expect(mockApiService.getData).toHaveBeenCalledWith(`/v1/publishers/me/reports/conversion/detail?${expectedParameters.join('&')}`);
+    });
+
+    it('Method getConversionReportDetails SHOULD call correct API request with isMerchantPaymentApproved WHEN status is merchantPaymentApproved', async () => {
+        // given
+        const siteId = 123;
+        const reward = 100;
+        const conditions = new ConversionReportConditions();
+        conditions.fromDate = '2023-07-01';
+        conditions.toDate = '2023-08-01';
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.merchantPaymentApproved;
+        const expectedFromDate = '2023-07-01T00:00:00.000Z';
+        const expectedToDate = '2023-08-01T00:00:00.000Z';
+        const campaignId = 456;
+        const zoneId = 'your-mock-zone-id';
+
+        const expectedParameters = [
+            `siteId=${siteId}`,
+            `fromDate=${expectedFromDate}`,
+            `toDate=${expectedToDate}`,
+            `periodBase=${periodBase.conversionDate}`,
+            `campaignId=${campaignId}`,
+            `page=1`,
+            `limit=10`,
+            `isMerchantPaymentApproved=true`
+        ];
+
+        const mockResponse = {
+            content: [createConversion(reward)],
+            totalItems: 1,
+        };
+
+        spyOn(mockApiService, 'getData').and.returnValue(of(mockResponse));
+        spyOn(underTest, 'createDateParameterForDays').and.returnValues(expectedFromDate, expectedToDate);
+
+        // when
+        const result = await firstValueFrom(underTest.getConversionReportDetails(siteId, conditions, zoneId, campaignId));
+
+        // then
+        expect(result).toEqual(mockResponse);
+        expect(mockApiService.getData).toHaveBeenCalledWith(`/v1/publishers/me/reports/conversion/detail?${expectedParameters.join('&')}`);
+    });
+
+    it('Method getConversionReportDetails SHOULD call correct API request with invoiceNumber WHEN invoiceNumber is provided', async () => {
+        // given
+        const siteId = 123;
+        const reward = 100;
+        const conditions = new ConversionReportConditions();
+        conditions.fromDate = '2023-07-01';
+        conditions.toDate = '2023-08-01';
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.approved;
+        conditions.invoiceNumber = 'INV-12345';
+        const expectedFromDate = '2023-07-01T00:00:00.000Z';
+        const expectedToDate = '2023-08-01T00:00:00.000Z';
+        const campaignId = 456;
+        const zoneId = 'your-mock-zone-id';
+
+        const expectedParameters = [
+            `siteId=${siteId}`,
+            `fromDate=${expectedFromDate}`,
+            `toDate=${expectedToDate}`,
+            `periodBase=${periodBase.conversionDate}`,
+            `campaignId=${campaignId}`,
+            `page=1`,
+            `limit=10`,
+            `conversionStatuses=${conditions.selectedConversionStatus}`,
+            `invoiceNumber=INV-12345`
+        ];
+
+        const mockResponse = {
+            content: [createConversion(reward)],
+            totalItems: 1,
+        };
+
+        spyOn(mockApiService, 'getData').and.returnValue(of(mockResponse));
+        spyOn(underTest, 'createDateParameterForDays').and.returnValues(expectedFromDate, expectedToDate);
+
+        // when
+        const result = await firstValueFrom(underTest.getConversionReportDetails(siteId, conditions, zoneId, campaignId));
+
+        // then
+        expect(result).toEqual(mockResponse);
+        expect(mockApiService.getData).toHaveBeenCalledWith(`/v1/publishers/me/reports/conversion/detail?${expectedParameters.join('&')}`);
+    });
+
+    it('Method exportConversionReportData SHOULD include selectedFields parameter WHEN selectedFields is provided', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignIds = "1";
+        const locale = 'en';
+        const excelFileName = 'excelFileName';
+        let conditions: ConversionReportConditions = createConversionReportConditions(fromDate, toDate, campaignIds, invoiceNo);
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedFields = ['browser', 'city', 'country'];
+
+        spyOn(underTest, 'createDateParameterForDays').and.returnValue('2020-01-19');
+        spyOn(mockApiService, 'getBinaryFileData').and.returnValue(of());
+
+        // when
+        underTest.exportConversionReportData(siteId, conditions, campaignIds, zoneId, locale, excelFileName);
+
+        // then
+        expect(mockApiService.getBinaryFileData).toHaveBeenCalledWith(
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&campaignIds=1&locale=en&periodBase=CONVERSION_DATE&invoiceNumber=InvoiceNo&selectedFields=browser|city|country',
+            excelFileName, csvFileMIMEType);
+    });
+
+    it('Method exportConversionReportData SHOULD handle approvedAndPendingForMerchant status WHEN status is approvedAndPendingForMerchant', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignIds = "1";
+        const locale = 'en';
+        const excelFileName = 'excelFileName';
+        let conditions: ConversionReportConditions = createConversionReportConditions(fromDate, toDate, campaignIds, invoiceNo);
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.approvedAndPendingForMerchant;
+
+        spyOn(underTest, 'createDateParameterForDays').and.returnValue('2020-01-19');
+        spyOn(mockApiService, 'getBinaryFileData').and.returnValue(of());
+
+        // when
+        underTest.exportConversionReportData(siteId, conditions, campaignIds, zoneId, locale, excelFileName);
+
+        // then
+        expect(mockApiService.getBinaryFileData).toHaveBeenCalledWith(
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&campaignIds=1&locale=en&periodBase=CONVERSION_DATE&isPendingForMerchantPayment=true&invoiceNumber=InvoiceNo',
+            excelFileName, csvFileMIMEType);
+    });
+
+    it('Method exportConversionReportData SHOULD handle merchantPaymentApproved status WHEN status is merchantPaymentApproved', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignIds = "1";
+        const locale = 'en';
+        const excelFileName = 'excelFileName';
+        let conditions: ConversionReportConditions = createConversionReportConditions(fromDate, toDate, campaignIds, invoiceNo);
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.merchantPaymentApproved;
+
+        spyOn(underTest, 'createDateParameterForDays').and.returnValue('2020-01-19');
+        spyOn(mockApiService, 'getBinaryFileData').and.returnValue(of());
+
+        // when
+        underTest.exportConversionReportData(siteId, conditions, campaignIds, zoneId, locale, excelFileName);
+
+        // then
+        expect(mockApiService.getBinaryFileData).toHaveBeenCalledWith(
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&campaignIds=1&locale=en&periodBase=CONVERSION_DATE&isMerchantPaymentApproved=true&invoiceNumber=InvoiceNo',
+            excelFileName, csvFileMIMEType);
+    });
+
+    it('Method exportConversionReportData SHOULD handle specific conversion status WHEN status is not all, approvedAndPendingForMerchant, or merchantPaymentApproved', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignIds = "1";
+        const locale = 'en';
+        const excelFileName = 'excelFileName';
+        let conditions: ConversionReportConditions = createConversionReportConditions(fromDate, toDate, campaignIds, invoiceNo);
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.approved;
+
+        spyOn(underTest, 'createDateParameterForDays').and.returnValue('2020-01-19');
+        spyOn(mockApiService, 'getBinaryFileData').and.returnValue(of());
+
+        // when
+        underTest.exportConversionReportData(siteId, conditions, campaignIds, zoneId, locale, excelFileName);
+
+        // then
+        expect(mockApiService.getBinaryFileData).toHaveBeenCalledWith(
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&campaignIds=1&locale=en&periodBase=CONVERSION_DATE&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
+            excelFileName, csvFileMIMEType);
+    });
+
+    it('Method requestConversionReportForAsyncExport SHOULD handle approvedAndPendingForMerchant status WHEN status is approvedAndPendingForMerchant', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignId = 1;
+        const campaignIds = "1";
+        const locale = 'en';
+        const expected = 'ok';
+        let conditions: ConversionReportConditions = createConversionReportConditions(fromDate, toDate, campaignIds, invoiceNo);
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.approvedAndPendingForMerchant;
+        let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport('2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale);
+        conversionAsyncExport.campaignIds.push(campaignId);
+        conversionAsyncExport.isPendingForMerchantPayment = true;
+
+        spyOn(underTest, 'createDateForDays').withArgs(fromDate, zoneId).and.returnValue('2020-01-19')
+            .withArgs(toDate, zoneId, 1).and.returnValue('2020-01-20');
+        spyOn(mockApiService, 'putDataAndExtractResult').and.returnValue(of(expected));
+
+        // when
+        const actual = underTest.requestConversionReportForAsyncExport(siteId, conditions, zoneId, locale);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expected);
+        });
+        expect(mockApiService.putDataAndExtractResult).toHaveBeenCalledWith('/v1/publishers/me/reports/conversion/async-export', conversionAsyncExport);
+    });
+
+    it('Method requestConversionReportForAsyncExport SHOULD handle merchantPaymentApproved status WHEN status is merchantPaymentApproved', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignId = 1;
+        const campaignIds = "1";
+        const locale = 'en';
+        const expected = 'ok';
+        let conditions: ConversionReportConditions = createConversionReportConditions(fromDate, toDate, campaignIds, invoiceNo);
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.merchantPaymentApproved;
+        let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport('2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale);
+        conversionAsyncExport.campaignIds.push(campaignId);
+        conversionAsyncExport.isMerchantPaymentApproved = true;
+
+        spyOn(underTest, 'createDateForDays').withArgs(fromDate, zoneId).and.returnValue('2020-01-19')
+            .withArgs(toDate, zoneId, 1).and.returnValue('2020-01-20');
+        spyOn(mockApiService, 'putDataAndExtractResult').and.returnValue(of(expected));
+
+        // when
+        const actual = underTest.requestConversionReportForAsyncExport(siteId, conditions, zoneId, locale);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expected);
+        });
+        expect(mockApiService.putDataAndExtractResult).toHaveBeenCalledWith('/v1/publishers/me/reports/conversion/async-export', conversionAsyncExport);
+    });
+
+    it('Method requestConversionReportForAsyncExport SHOULD add specific conversion status WHEN status is not all, approvedAndPendingForMerchant, or merchantPaymentApproved', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignId = 1;
+        const campaignIds = "1";
+        const locale = 'en';
+        const expected = 'ok';
+        let conditions: ConversionReportConditions = createConversionReportConditions(fromDate, toDate, campaignIds, invoiceNo);
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        conditions.selectedConversionStatus = conversionStatus.approved;
+        let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport('2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale);
+        conversionAsyncExport.campaignIds.push(campaignId);
+        conversionAsyncExport.conversionStatuses.push(conversionStatus.approved);
+
+        spyOn(underTest, 'createDateForDays').withArgs(fromDate, zoneId).and.returnValue('2020-01-19')
+            .withArgs(toDate, zoneId, 1).and.returnValue('2020-01-20');
+        spyOn(mockApiService, 'putDataAndExtractResult').and.returnValue(of(expected));
+
+        // when
+        const actual = underTest.requestConversionReportForAsyncExport(siteId, conditions, zoneId, locale);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expected);
+        });
+        expect(mockApiService.putDataAndExtractResult).toHaveBeenCalledWith('/v1/publishers/me/reports/conversion/async-export', conversionAsyncExport);
     });
 
     function createRefereeReportConditions( fromDate: string, toDate: string, periodBase: string, conversionStatus: string, campaignId: string, refereeType: string ): RefereeReportConditions {

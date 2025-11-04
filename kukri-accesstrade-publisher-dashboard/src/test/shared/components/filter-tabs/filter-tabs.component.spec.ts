@@ -42,7 +42,7 @@ describe('FilterTabsComponent Test', () => {
       underTest.showClearButton = true;
       underTest.showSaveButton = true;
       underTest.clearButtonText = 'Clear';
-      underTest.saveButtonText = 'Save Filters';
+      underTest.saveButtonText = 'Save Fields';
       underTest.sessionStorageKey = 'selectedFilterTabs';
     }
     
@@ -71,7 +71,7 @@ describe('FilterTabsComponent Test', () => {
     expect(underTest.showClearButton).toBe(true);
     expect(underTest.showSaveButton).toBe(true);
     expect(underTest.clearButtonText).toBe('Clear');
-    expect(underTest.saveButtonText).toBe('Save Filters');
+    expect(underTest.saveButtonText).toBe('Save Fields');
   });
 
   it('Method selectedFiltersCount SHOULD return 0 WHEN no filters are selected', () => {

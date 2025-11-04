@@ -64,9 +64,6 @@
                     <th class="conversion-time-column">
                       {{ "Conversion Time" | translate }}
                     </th>
-                    <th class="validated-time-column">
-                      {{ "Validated Time" | translate }}
-                    </th>
                     <th class="reward-column">
                       {{ "Reward" | translate }}
                     </th>
@@ -108,11 +105,6 @@
                     <td class="conversion-time-cell">
                       {{ conversionReport.conversionTime }}
                     </td>
-
-                    <td class="validated-time-cell">
-                      {{ conversionReport.confirmationTime }}
-                    </td>
-
                     <td class="reward-cell">
                       <span class="reward-amount" [ngClass]="conversionReport.status.toLowerCase()">
                         {{ conversionReport.reward | thousandsSeparator }}
