@@ -5,8 +5,9 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { AuthCredentials } from '@/types/auth';
-import { LoadingSpinner, Input, Button, Form, FormGroup } from '@/components/ui/tailwind';
+import { Input, Button, Form, FormGroup } from '@/components/ui/tailwind';
 import { AUTH_ROUTES } from '@/constants/auth';
+import { getTestId } from '@/utils/testId';
 
 interface SignInFormProps {
   returnUrl?: string;
@@ -48,7 +49,6 @@ export default function SignInForm({ returnUrl }: SignInFormProps) {
       router.push(destination);
     } catch (error) {
       console.error('Sign in failed:', error);
-    } finally {
       setIsSubmitting(false);
     }
   };
@@ -78,6 +78,7 @@ export default function SignInForm({ returnUrl }: SignInFormProps) {
             onChange={handleInputChange}
             disabled={isSubmitting}
             className="mt-1"
+            {...getTestId('user-id-input')}
           />
         </FormGroup>
 
@@ -96,6 +97,7 @@ export default function SignInForm({ returnUrl }: SignInFormProps) {
               onChange={handleInputChange}
               disabled={isSubmitting}
               className="pr-10"
+              {...getTestId('password-input')}
             />
             <button
               type="button"
@@ -114,7 +116,7 @@ export default function SignInForm({ returnUrl }: SignInFormProps) {
       </div>
 
       {authState.error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded relative">
+        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded relative" role="alert">
           <span className="block sm:inline">{authState.error}</span>
         </div>
       )}
@@ -127,6 +129,7 @@ export default function SignInForm({ returnUrl }: SignInFormProps) {
           block
           appearance="primary"
           size="lg"
+          {...getTestId('sign-in-button')}
         >
           {isSubmitting ? 'Signing In...' : 'Sign In'}
         </Button>

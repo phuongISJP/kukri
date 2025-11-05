@@ -1,6 +1,6 @@
 import React from 'react';
-import { cn } from '@/lib/utils';
-import type { ChangeType } from '@/types/publisher';
+import {cn} from '@/lib/utils';
+import type {ChangeType} from '@/types/publisher';
 
 interface ChangeIndicatorProps {
   changeType: ChangeType;

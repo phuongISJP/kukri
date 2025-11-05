@@ -1,5 +1,5 @@
-import { ApiServiceConfig, EnvironmentApiConfig } from '@/types/api';
-import { currentEnv, EnvironmentConfig } from '@/lib/environment';
+import {ApiServiceConfig} from '@/types/api';
+import {currentEnv, EnvironmentConfig} from '@/lib/environment';
 
 /**
  * Creates API service configuration based on environment
@@ -10,6 +10,7 @@ export function createApiConfig(envConfig: EnvironmentConfig): ApiServiceConfig 
 
   return {
     baseURL: envConfig.apiUrl,
+    mockBaseUrl: envConfig.mockApiUrl,
     environment,
     timeout: {
       request: 30000,

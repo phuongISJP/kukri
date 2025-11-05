@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { usePublisherRankSearch } from './usePublisherRankSearch';
-import type { Publisher, MonthlyRecord, SearchFilters, PaginationConfig, SortConfig } from '@/types/publisher';
-import type { PublisherRankData, PublisherRankFilters } from '@/types/publisher-rank';
-import { 
-  transformApiResponseToPublishers, 
-  transformApiMonthlyRecords, 
-  transformPagination,
-  type ApiResponse 
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {usePublisherRankSearch} from './usePublisherRankSearch';
+import type {MonthlyRecord, PaginationConfig, Publisher, SearchFilters, SortConfig} from '@/types/publisher';
+import type {PublisherRankData, PublisherRankFilters} from '@/types/publisher-rank';
+import {
+    type ApiResponse,
+    transformApiMonthlyRecords,
+    transformApiResponseToPublishers,
+    transformPagination
 } from '@/utils/publisherRankAdapter';
 
 export interface RankHistoryDataState {
@@ -109,39 +109,6 @@ export function useRankHistoryData(externalHook?: ReturnType<typeof usePublisher
             totalRecords: searchResults.pagination.totalRecords
           }
         };
-      } else if (searchResults.publishers && Array.isArray(searchResults.publishers)) {
-        apiResponse = {
-          publishers: searchResults.publishers.map((record: PublisherRankData) => {
-            const publisherRecords = searchResults.publishers.filter((r: PublisherRankData) => 
-              r.publisherId === record.publisherId
-            );
-            
-            return {
-              publisherId: record.publisherId,
-              publisherStatus: 'ACTIVATED',
-              country: record.countryCode,
-              sitesCount: new Set(publisherRecords.map((r: PublisherRankData) => r.siteId)).size,
-              recentChanges: 0,
-              monthlyRecords: publisherRecords.map((r: PublisherRankData) => ({
-                month: r.month,
-                siteId: r.siteId,
-                campaignId: r.campaignId,
-                rank: r.rank,
-                previousRank: r.previousRank || null,
-                updatedBy: r.updatedBy || null,
-                updatedOn: r.updatedOn || null,
-                hasChange: r.hasChange || false,
-                changeType: r.changeType || 'no_change'
-              }))
-            };
-          }),
-          pagination: {
-            currentPage: searchResults.pagination.currentPage,
-            pageSize: searchResults.pagination.pageSize,
-            totalPages: searchResults.pagination.totalPages,
-            totalRecords: searchResults.pagination.totalRecords
-          }
-        };
       } else {
         console.error('❌ Unknown response format:', searchResults);
         return;
@@ -175,9 +142,11 @@ export function useRankHistoryData(externalHook?: ReturnType<typeof usePublisher
           publishers,
           pagination,
           monthlyRecords,
-          hasSearchResults: true, // Search was performed, regardless of results count
+          hasSearchResults: true,
           loading: false,
-          error: null
+          error: null,
+          selectedPublisherIds: [], // Clear selections on new search
+          expandedPublisherIds: [] // Clear expansions on new search
         };
         
         return newState;

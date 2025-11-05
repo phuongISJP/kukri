@@ -1,4 +1,4 @@
-import { ChangeType } from "@/types/publisher";
+import {ChangeType} from "@/types/publisher";
 
 export const CHANGE_TYPE_MAPPING: Record<string, ChangeType> = {
     'NO_CHANGE': 'NO_CHANGE',

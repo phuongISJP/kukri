@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
-import { useLegacyApi } from '@/hooks/useApi';
-import { API_ENDPOINTS } from '@/constants/api';
-import { SelectOption } from '@/types/select';
-import { Campaign, CampaignApiResponse, CampaignFilters } from '@/types/campaign';
-import { debounce } from 'lodash';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {useLegacyApi} from '@/hooks/useApi';
+import {API_ENDPOINTS} from '@/constants/api';
+import {SelectOption} from '@/types/select';
+import {Campaign, CampaignApiResponse, CampaignFilters} from '@/types/campaign';
+import {debounce} from 'lodash';
 
 export interface AsyncSearchOptions {
   inputValue: string;
@@ -87,6 +87,7 @@ export function useCampaigns(options: UseCampaignsOptions = {}): UseCampaignsRet
       hasInitializedRef.current = true;
       fetchCampaigns({ searchKeyword, countryCode });
     }
+
   }, []);
 
   const campaignOptions: SelectOption<string>[] = useMemo(() => {

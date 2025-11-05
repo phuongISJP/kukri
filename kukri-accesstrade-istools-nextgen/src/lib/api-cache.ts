@@ -1,4 +1,4 @@
-import { CacheConfig, CacheItem, ApiRequestConfig } from '@/types/api';
+import {ApiRequestConfig, CacheConfig, CacheItem} from '@/types/api';
 
 export class ApiCache {
   private cache: Map<string, CacheItem> = new Map();

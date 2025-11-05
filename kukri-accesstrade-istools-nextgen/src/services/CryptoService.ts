@@ -1,4 +1,4 @@
-import { SUPER_SIGN_IN_CONFIG } from '@/constants/auth';
+import {SUPER_SIGN_IN_CONFIG} from '@/constants/auth';
 import CryptoJS from 'crypto-js';
 
 export class CryptoService {

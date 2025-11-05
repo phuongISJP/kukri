@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect, ReactNode } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
-import { useAuth } from '@/hooks/useAuth';
-import { AUTH_ROUTES } from '@/constants/auth';
-import { LoadingSpinner } from '@/components/ui/tailwind';
+import React, {ReactNode, useEffect} from 'react';
+import {usePathname, useRouter} from 'next/navigation';
+import {useAuth} from '@/hooks/useAuth';
+import {AUTH_ROUTES} from '@/constants/auth';
+import {LoadingSpinner} from '@/components/ui/tailwind';
 
 interface ProtectedRouteProps {
   children: ReactNode;

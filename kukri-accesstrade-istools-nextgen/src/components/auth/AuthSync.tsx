@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { LOCAL_STORAGE_KEYS } from '@/constants/auth';
+import {useEffect, useState} from 'react';
+import {LOCAL_STORAGE_KEYS} from '@/constants/auth';
 
 /**
  * Component that syncs localStorage authentication data with cookies
