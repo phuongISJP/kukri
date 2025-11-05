@@ -68,11 +68,91 @@ The CFD feature aims to:
 The CFD feature integrates with:
 
 - **Authentication System**: Uses `AuthContext` for user authentication and authorization
+- **Permission System**: Uses `usePermission` hook to check `click_flood:read` and `click_flood:write` permissions
 - **Campaign Management**: Pulls campaign data via `CampaignAsyncSelect` component
 - **Publisher System**: Links to publisher/site identifiers for site-level rules
 - **Email Notification Service**: Sends alerts when thresholds are exceeded
 - **Audit Logging**: Tracks all configuration changes and status updates
 - **API Gateway**: Communicates with backend services through a centralized RTK Query API slice.
+
+### 1.6 Permission-Based Access Control
+
+The CFD feature implements comprehensive permission-based access control to ensure secure and controlled access:
+
+#### Permission Types
+
+| Permission | Description | Required For |
+|-----------|-------------|--------------|
+| **`click_flood:read`** | View and access CFD feature | - Viewing CFD page<br>- Seeing CFD menu in sidebar<br>- Viewing configurations |
+| **`click_flood:write`** | Modify CFD configurations | - Creating new rules<br>- Editing existing rules<br>- Toggling rule status<br>- Bulk operations |
+
+#### Security Layers
+
+The feature implements **defense-in-depth** with multiple security layers:
+
+1. **UI Layer (Sidebar)**
+   - Hides CFD menu item for users without `click_flood:read` permission
+   - Provides seamless UX by not showing unavailable features
+
+2. **Route Layer (Page Component)**
+   - Checks `click_flood:read` permission on page load
+   - Shows loading state while checking permissions
+   - Displays access denied message and redirects to dashboard if unauthorized
+   - Prevents direct URL access to protected pages
+
+3. **Component Layer (Action Buttons)**
+   - Disables "Add Configuration" button without `click_flood:write` permission
+   - Disables "Edit" and "Toggle Status" actions without `click_flood:write` permission
+   - Shows appropriate tooltips explaining permission requirements
+
+4. **API Layer (Backend)**
+   - Ultimate authority for permission validation
+   - Validates permissions on every API request
+   - Returns 403 Forbidden for unauthorized requests
+
+#### Permission Check Flow
+
+```
+User Authentication
+    ↓
+Load Application
+    ↓
+Sidebar Component → usePermission('click_flood:read')
+    ↓
+API: GET /v1/staff/permission/check/click_flood:read
+    ↓
+Backend validates user permissions
+    ↓
+Returns true/false
+    ↓
+┌─────────────────┬─────────────────┐
+│ Has Permission  │ No Permission   │
+│ - Show menu     │ - Hide menu     │
+│ - Allow access  │ - Block access  │
+└─────────────────┴─────────────────┘
+```
+
+#### Implementation Example
+
+```typescript
+// Page-level permission check
+const { hasPermission, loading } = usePermission(PERMISSIONS.CLICK_FLOOD.READ);
+
+if (loading) return <LoadingSpinner />;
+if (!hasPermission) {
+  // Show access denied and redirect
+  return <AccessDenied />;
+}
+
+// Component-level permission check for actions
+const { hasPermission: canWrite } = usePermission(PERMISSIONS.CLICK_FLOOD.WRITE);
+
+<Button disabled={!canWrite} onClick={handleCreate}>
+  Add Configuration
+</Button>
+```
+
+**Note:** All permission implementation details, including technical architecture, testing strategies, and code examples, are documented in this section. For E2E test implementation, see the test files in `e2e/tests/click-flood-detection/`.
 
 ---
 

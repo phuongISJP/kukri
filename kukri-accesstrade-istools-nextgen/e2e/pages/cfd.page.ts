@@ -367,6 +367,30 @@ export class CFDPage {
   }
 
   /**
+   * Get status toggle locator for a rule by row index
+   */
+  getStatusToggle(index: number): Locator {
+    const row = this.getRuleRow(index);
+    return row.locator('[role="switch"]');
+  }
+
+  /**
+   * Check if status toggle is disabled for a rule by row index
+   */
+  async isStatusToggleDisabled(index: number): Promise<boolean> {
+    const statusToggle = this.getStatusToggle(index);
+    await statusToggle.waitFor({ state: 'visible', timeout: 5000 });
+    return await statusToggle.isDisabled();
+  }
+
+  /**
+   * Get all status toggles on the page
+   */
+  getAllStatusToggles(): Locator {
+    return this.page.locator('[role="switch"]');
+  }
+
+  /**
    * Click edit button for a rule by row index
    */
   async clickEditRule(index: number) {
@@ -559,5 +583,110 @@ export class CFDPage {
     }
 
     return selectableIndices;
+  }
+
+  /**
+   * Check if Add Configuration button is disabled
+   */
+  async isAddButtonDisabled(): Promise<boolean> {
+    try {
+      return await this.addRuleButton.isDisabled();
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Check if Add Configuration button is enabled
+   */
+  async isAddButtonEnabled(): Promise<boolean> {
+    try {
+      return await this.addRuleButton.isEnabled();
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Get Add Configuration button classes
+   */
+  async getAddButtonClasses(): Promise<string> {
+    return (await this.addRuleButton.getAttribute('class')) || '';
+  }
+
+  /**
+   * Get Add Configuration button tooltip/title
+   */
+  async getAddButtonTooltip(): Promise<string> {
+    return (await this.addRuleButton.getAttribute('title')) || '';
+  }
+
+  /**
+   * Check if Edit button is disabled for a specific rule
+   */
+  async isEditButtonDisabled(index: number): Promise<boolean> {
+    const row = this.getRuleRow(index);
+    const editButton = row.locator('button').filter({ has: this.page.locator('svg') }).last();
+    try {
+      return await editButton.isDisabled();
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Check if Edit button is enabled for a specific rule
+   */
+  async isEditButtonEnabled(index: number): Promise<boolean> {
+    const row = this.getRuleRow(index);
+    const editButton = row.locator('button').filter({ has: this.page.locator('svg') }).last();
+    try {
+      return await editButton.isEnabled();
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Get Edit button classes for a specific rule
+   */
+  async getEditButtonClasses(index: number): Promise<string> {
+    const row = this.getRuleRow(index);
+    const editButton = row.locator('button').filter({ has: this.page.locator('svg') }).last();
+    return (await editButton.getAttribute('class')) || '';
+  }
+
+  /**
+   * Hover over Edit button to trigger tooltip
+   */
+  async hoverEditButton(index: number) {
+    const row = this.getRuleRow(index);
+    const editButton = row.locator('button').filter({ has: this.page.locator('svg') }).last();
+    await editButton.hover();
+    await this.page.waitForTimeout(500);
+  }
+
+  /**
+   * Hover over Add Configuration button to trigger tooltip
+   */
+  async hoverAddButton() {
+    await this.addRuleButton.hover();
+    await this.page.waitForTimeout(500);
+  }
+
+  /**
+   * Get all Edit buttons from table rows
+   */
+  async getAllEditButtons(): Promise<Locator[]> {
+    const ruleCount = await this.getRuleCount();
+    const editButtons: Locator[] = [];
+
+    for (let i = 0; i < ruleCount; i++) {
+      const row = this.getRuleRow(i);
+      const editButton = row.locator('button').filter({ has: this.page.locator('svg') }).last();
+      editButtons.push(editButton);
+    }
+
+    return editButtons;
   }
 }
