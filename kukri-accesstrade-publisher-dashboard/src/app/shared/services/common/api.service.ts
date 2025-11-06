@@ -394,7 +394,9 @@ export class ApiService {
      * Made public for testing.
      */
     getMockBaseApiUrl(): string {
-        return env.mockApiUrl;
+        // Safe guard for environments where mockApiUrl might not be defined
+        // (e.g., when environment files are generated from AWS Secrets Manager)
+        return (env as any).mockApiUrl || '';
     }
 
     /**
