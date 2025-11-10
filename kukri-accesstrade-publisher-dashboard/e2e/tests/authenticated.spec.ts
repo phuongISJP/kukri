@@ -1,5 +1,5 @@
 import { expect, test, verifyLocalStorage } from '../fixtures/authenticated.fixture';
-import { ID_ENVIRONMENT_DATA } from '../fixtures/test-data';
+import { getEnvironmentData } from '../fixtures/test-data/environment.data';
 
 /**
  * Authenticated User E2E Tests
@@ -8,12 +8,15 @@ import { ID_ENVIRONMENT_DATA } from '../fixtures/test-data';
  * following BDD principles and the SHOULD...WHEN pattern
  */
 test.describe('Authenticated User - Local Storage', () => {
-  test('SHOULD have valid localStorage configuration WHEN user is authenticated', async ({ authenticatedPage }) => {
+  test('SHOULD have valid localStorage configuration WHEN user is authenticated', async ({ authenticatedPage }, testInfo) => {
     // given
+    const projectName = testInfo.project.name;
+    const environmentData = getEnvironmentData(projectName);
+
     const expectedData = {
-      accountId: ID_ENVIRONMENT_DATA.accountId,
-      currentSiteId: ID_ENVIRONMENT_DATA.currentSiteId,
-      userUid: ID_ENVIRONMENT_DATA.userUid,
+      accountId: environmentData.accountId,
+      currentSiteId: environmentData.currentSiteId,
+      userUid: environmentData.userUid,
     };
 
     // when
@@ -60,8 +63,9 @@ test.describe('Authenticated User - Navigation', () => {
     // Authenticated user
 
     // when
-    await authenticatedPage.goto('/dashboard');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.goto('/dashboard', { waitUntil: 'domcontentloaded' });
+    // Wait for dashboard to be visible
+    await authenticatedPage.waitForSelector('#site-head', { state: 'visible', timeout: 30000 });
 
     // then
     const url = authenticatedPage.url();
@@ -124,8 +128,9 @@ test.describe('Authenticated User - API Integration', () => {
     });
 
     // when
-    await authenticatedPage.goto('/dashboard');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.goto('/dashboard', { waitUntil: 'domcontentloaded' });
+    // Wait for dashboard to be visible
+    await authenticatedPage.waitForSelector('#site-head', { state: 'visible', timeout: 30000 });
     await authenticatedPage.waitForTimeout(2000);
 
     // then
@@ -151,19 +156,4 @@ test.describe('Authenticated User - API Integration', () => {
   });
 });
 
-test.describe('Non-Authenticated User - Access Control', () => {
-  test('SHOULD redirect to login page WHEN non-authenticated user accesses dashboard', async ({ page }) => {
-    // given
-    // Non-authenticated user (regular page fixture)
 
-    // when
-    await page.goto('/dashboard');
-    await page.waitForLoadState('networkidle');
-
-    // then
-    const url = page.url();
-    // Depending on your app's behavior, it might redirect to log in
-    // Adjust this assertion based on your app's actual behavior
-    // expect(url).toContain('login');
-  });
-});

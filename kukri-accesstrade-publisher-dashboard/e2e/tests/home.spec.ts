@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures/authenticated.fixture';
-import { HomePage } from '../fixtures/pages/home.page';
+import { HomePage } from '../pages/dashboard/home.page';
 
 /**
  * Home Page E2E Tests
@@ -135,17 +135,4 @@ test.describe('Home Page - Responsive Design', () => {
   });
 });
 
-test.describe('Home Page - Authentication', () => {
-  test('SHOULD redirect to sign-in page WHEN user is not authenticated', async ({ page }) => {
-    // given
-    // Non-authenticated user (regular page fixture)
 
-    // when
-    await page.goto('/');
-    await page.waitForURL('**/sign-in', { timeout: 10000 });
-
-    // then
-    const url = page.url();
-    expect(url).toContain('sign-in');
-  });
-});

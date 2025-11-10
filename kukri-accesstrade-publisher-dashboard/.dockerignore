@@ -30,8 +30,11 @@ coverage/
 # E2E testing
 e2e/*.js
 e2e/*.map
+e2e/.auth/*.json
 playwright-report/
 test-results/
+.env.test
+.env.test.local
 
 # Git
 .git/

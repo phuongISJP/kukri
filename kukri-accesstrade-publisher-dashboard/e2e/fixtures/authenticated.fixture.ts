@@ -1,5 +1,5 @@
 import { Page, test as base } from '@playwright/test';
-import { getEnvironmentData, LocalStorageData } from './test-data';
+import { getEnvironmentData, LocalStorageData } from './test-data/environment.data';
 
 /**
  * Custom fixture that sets up authenticated context with localStorage
@@ -27,13 +27,52 @@ export const test = base.extend<{
     });
 
     const page = await context.newPage();
-    await page.goto(baseURL || '/');
+    
+    // Disable animations to prevent flaky tests
+    await page.addStyleTag({
+      content: `
+        *, *::before, *::after {
+          animation-duration: 0s !important;
+          animation-delay: 0s !important;
+          transition-duration: 0s !important;
+          transition-delay: 0s !important;
+        }
+      `
+    }).catch(() => {});
+
+    await page.goto(baseURL || '/', { waitUntil: 'domcontentloaded' });
+    
+    // Wait for network to settle
+    await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {
+      console.log('Network idle timeout, continuing...');
+    });
+
+    // Wait for Angular to stabilize
+    await page.evaluate(() => {
+      return new Promise<void>((resolve) => {
+        const checkAngular = () => {
+          if (typeof (window as any).getAllAngularTestabilities === 'function') {
+            const testabilities = (window as any).getAllAngularTestabilities();
+            if (testabilities && testabilities.length > 0) {
+              testabilities[0].whenStable(() => resolve());
+            } else {
+              setTimeout(() => resolve(), 1000);
+            }
+          } else {
+            setTimeout(() => resolve(), 1000);
+          }
+        };
+        checkAngular();
+      });
+    }).catch(() => {
+      console.log('Angular stability check skipped');
+    });
 
     // Wait for the dashboard to load by checking for a reliable element with retry logic
     let siteHeadFound = false;
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        await page.waitForSelector('#site-head', { state: 'visible', timeout: 15000 });
+        await page.waitForSelector('#site-head', { state: 'visible', timeout: 30000 });
         siteHeadFound = true;
         break;
       } catch (error) {

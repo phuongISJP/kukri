@@ -52,4 +52,8 @@ RemoteSystemsTempFiles/
 /.run/
 .augment
 .env.test
+.env.test.docker
+.env.test.local
 
+# Docker volumes
+.docker-volumes/

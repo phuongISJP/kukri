@@ -1,0 +1,113 @@
+version: '3.8'
+
+services:
+  # Angular Dev Server - Indonesia (ID)
+  angular-id:
+    build:
+      context: .
+      dockerfile: Dockerfile.angular-dev
+    container_name: angular-id-staging
+    command: bun run "start ID staging"
+    ports:
+      - "4301:4301"
+    volumes:
+      - ./src:/app/src
+      - ./angular.json:/app/angular.json
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./tsconfig.app.json:/app/tsconfig.app.json
+    environment:
+      - NODE_ENV=staging
+      - COUNTRY_CODE=id
+    networks:
+      - e2e-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4301"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  # Angular Dev Server - Vietnam (VN)
+  angular-vn:
+    build:
+      context: .
+      dockerfile: Dockerfile.angular-dev
+    container_name: angular-vn-staging
+    command: bun run "start VN staging"
+    ports:
+      - "4201:4201"
+    volumes:
+      - ./src:/app/src
+      - ./angular.json:/app/angular.json
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./tsconfig.app.json:/app/tsconfig.app.json
+    environment:
+      - NODE_ENV=staging
+      - COUNTRY_CODE=vn
+    networks:
+      - e2e-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4201"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  # Angular Dev Server - Thailand (TH)
+  angular-th:
+    build:
+      context: .
+      dockerfile: Dockerfile.angular-dev
+    container_name: angular-th-staging
+    command: bun run "start TH staging"
+    ports:
+      - "4401:4401"
+    volumes:
+      - ./src:/app/src
+      - ./angular.json:/app/angular.json
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./tsconfig.app.json:/app/tsconfig.app.json
+    environment:
+      - NODE_ENV=staging
+      - COUNTRY_CODE=th
+    networks:
+      - e2e-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4401"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  # Playwright E2E Tests
+  playwright:
+    build:
+      context: .
+      dockerfile: Dockerfile.e2e
+    container_name: playwright-e2e
+    depends_on:
+      angular-id:
+        condition: service_healthy
+      angular-vn:
+        condition: service_healthy
+      angular-th:
+        condition: service_healthy
+    env_file:
+      - .env.test
+    environment:
+      - CI=true
+      - BASE_URL=http://angular-id:4301
+      - VN_BASE_URL=http://angular-vn:4201
+      - TH_BASE_URL=http://angular-th:4401
+    volumes:
+      - ./e2e:/app/e2e
+      - ./playwright.config.ts:/app/playwright.config.ts
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
+    networks:
+      - e2e-network
+    command: bun run test:e2e
+
+networks:
+  e2e-network:
+    driver: bridge

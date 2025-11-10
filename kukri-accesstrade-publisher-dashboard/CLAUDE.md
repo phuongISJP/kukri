@@ -8,58 +8,70 @@ The Kukri AccessTrade Publisher Dashboard is an Angular 14 application that prov
 
 ## Development Commands
 
+**Note:** This project uses [Bun](https://bun.sh) as the package manager and runtime. All commands use `bun run` instead of `npm run`.
+
 ### Starting the Development Server
 
 The application is multi-region, with each region running on a different port:
 
 ```bash
 # Vietnam (port 4200)
-npm run "start VN dev"
+bun run "start VN dev"
 
 # Indonesia (port 4300)
-npm run "start ID dev"
+bun run "start ID dev"
 
 # Thailand (port 4400)
-npm run "start TH dev"
+bun run "start TH dev"
 ```
 
 For staging environments:
 ```bash
-npm run "start VN staging"  # port 4201
-npm run "start ID staging"  # port 4301
-npm run "start TH staging"  # port 4401
+bun run "start VN staging"  # port 4201
+bun run "start ID staging"  # port 4301
+bun run "start TH staging"  # port 4401
 ```
 
 ### Building
 
 ```bash
 # Staging builds
-npm run build.staging.vn
-npm run build.staging.id
-npm run build.staging.th
+bun run build.staging.vn
+bun run build.staging.id
+bun run build.staging.th
 
 # Production builds
-npm run build.production.vn
-npm run build.production.id
-npm run build.production.th
+bun run build.production.vn
+bun run build.production.id
+bun run build.production.th
 ```
 
 ### Testing
 
 ```bash
 # Unit tests (Karma + Jasmine)
-npm test              # Watch mode
-npm run test.once     # Run once in headless Chrome
-npm run test.coverage # Generate coverage report
+bun test              # Watch mode
+bun run test.once     # Run once in headless Chrome
+bun run test.coverage # Generate coverage report
 
-# E2E tests (Playwright)
-npm run test:e2e           # Run all E2E tests
-npm run test:e2e:ui        # Run with Playwright UI
-npm run test:e2e:debug     # Run in debug mode
-npm run test:e2e:headed    # Run with visible browser
-npm run test:e2e:vn        # Run tests for Vietnam region
-npm run test:e2e:id        # Run tests for Indonesia region
-npm run test:e2e:th        # Run tests for Thailand region
+# E2E tests (Playwright) - Local
+bun run test:e2e           # Run all E2E tests
+bun run test:e2e:ui        # Run with Playwright UI
+bun run test:e2e:debug     # Run in debug mode
+bun run test:e2e:headed    # Run with visible browser
+bun run test:e2e:vn        # Run tests for Vietnam region
+bun run test:e2e:id        # Run tests for Indonesia region
+bun run test:e2e:th        # Run tests for Thailand region
+
+# E2E tests (Playwright) - Docker
+bun run docker:e2e         # Run all E2E tests in Docker
+bun run docker:e2e:id      # Run Indonesia tests in Docker
+bun run docker:e2e:vn      # Run Vietnam tests in Docker
+bun run docker:e2e:th      # Run Thailand tests in Docker
+bun run docker:e2e:build   # Build Docker images
+bun run docker:e2e:cleanup # Run tests and cleanup containers
+bun run docker:e2e:down    # Stop Docker containers
+bun run docker:e2e:logs    # View logs from all containers
 ```
 
 Coverage thresholds are set to 40% for statements, branches, functions, and lines.
@@ -67,7 +79,7 @@ Coverage thresholds are set to 40% for statements, branches, functions, and line
 ### Linting
 
 ```bash
-npm run lint
+bun run lint
 ```
 
 ## Architecture
@@ -247,8 +259,41 @@ Playwright is configured for:
 - Video recording on failure
 - Trace collection on first retry
 - HTML, JSON, and list reporters
+- Docker environment support
 
-The webServer configuration automatically starts the Indonesia staging environment on port 4301 for local E2E test runs.
+The webServer configuration automatically starts the Angular dev servers for local E2E test runs.
+
+### E2E Testing in Docker
+
+The application supports running E2E tests in Docker for consistent testing environments:
+
+```bash
+# Run all E2E tests in Docker
+npm run docker:e2e
+
+# Run tests for specific region
+npm run docker:e2e:id
+npm run docker:e2e:vn
+npm run docker:e2e:th
+
+# View logs
+npm run docker:e2e:logs
+```
+
+The Docker setup includes:
+- Three Angular dev servers (VN, ID, TH) running simultaneously
+- Playwright test runner in isolated container
+- Automatic health checks and service dependencies
+- Volume mounts for test results and source code
+
+For detailed documentation, see [documents/DOCKER_E2E_TESTING.md](documents/DOCKER_E2E_TESTING.md).
+
+**Setup required:**
+1. Copy `.env.test.docker.example` to `.env.test`
+2. Fill in test credentials and environment data
+3. Run `npm run docker:e2e:build` for first-time setup
+
+Docker testing is recommended for CI/CD pipelines and pre-commit validation.
 
 ## Git Workflow
 

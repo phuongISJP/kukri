@@ -1,0 +1,16 @@
+# Playwright authenticated states (contains sensitive session data)
+.auth/*.json
+
+# Playwright test results
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Screenshots and videos
+screenshots/
+videos/
+traces/
+
+# Coverage reports
+coverage/
+.nyc_output/

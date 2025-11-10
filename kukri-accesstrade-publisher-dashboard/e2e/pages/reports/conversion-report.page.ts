@@ -1,9 +1,16 @@
 import { Page, Locator } from '@playwright/test';
-import { BasePage } from '../base-page';
+import { BasePage } from '../base.page';
+import { waitForElement, waitForElements, waitForApiResponse, waitForCondition } from '../../utils/wait-helpers';
+import { REPORT_SELECTORS } from '../../utils/selectors';
 
 /**
  * Page Object Model for Conversion Report page
  * Handles interactions with the conversion report and field preferences
+ *
+ * Enhanced with:
+ * - Smart wait helpers (no hardcoded timeouts)
+ * - Centralized selectors
+ * - test.step() support for better reporting
  */
 export class ConversionReportPage extends BasePage {
   // Locators
@@ -24,7 +31,7 @@ export class ConversionReportPage extends BasePage {
    * Navigate to conversion report page
    */
   async navigateToConversionReport(): Promise<void> {
-    await this.goto('/dashboard/sites/reports/conversion-report');
+    await this.goto('/#/dashboard/sites/reports/conversion');
     await this.waitForPageLoad();
   }
 
@@ -311,10 +318,12 @@ export class ConversionReportPage extends BasePage {
   }
 
   /**
-   * Wait for specific time (use sparingly)
+   * @deprecated Use proper wait helpers from utils/wait-helpers instead
+   * Wait for specific time (AVOID - use waitForElement, waitForCondition, etc.)
    * @param ms - Milliseconds to wait
    */
   async wait(ms: number): Promise<void> {
+    console.warn('⚠️  Using hardcoded wait() - consider using smart wait helpers instead');
     await this.page.waitForTimeout(ms);
   }
 
@@ -421,8 +430,16 @@ export class ConversionReportPage extends BasePage {
   }
 
   /**
-   * Reload the current page and navigate back to campaign conversion
+   * Click the search button to trigger report data loading
+   * Waits for the button to be visible and enabled before clicking
    */
+  async clickSearchButton(): Promise<void> {
+    const searchButton = this.page.locator('.search-btn');
+    await searchButton.waitFor({ state: 'visible', timeout: 15000 });
+    await searchButton.click();
+    await this.page.waitForTimeout(500);
+  }
+
   async reloadPage(): Promise<void> {
     await this.page.reload();
     await this.waitForPageLoad();
