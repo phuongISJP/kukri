@@ -9,6 +9,7 @@ import { setupListeners } from '@reduxjs/toolkit/query';
 import { cfdApi } from './features/cfd/cfdApi';
 import { authApi } from './features/auth/authApi';
 import { rankHistoryApi } from './features/rankHistory/rankHistoryApi';
+import { sessionApi } from './features/session/sessionApi';
 
 import authReducer from './features/auth/authSlice';
 
@@ -21,6 +22,7 @@ export const makeStore = () => {
       [cfdApi.reducerPath]: cfdApi.reducer,
       [authApi.reducerPath]: authApi.reducer,
       [rankHistoryApi.reducerPath]: rankHistoryApi.reducer,
+      [sessionApi.reducerPath]: sessionApi.reducer,
 
       auth: authReducer,
     },
@@ -33,7 +35,8 @@ export const makeStore = () => {
         // Add RTK Query middleware
         .concat(cfdApi.middleware)
         .concat(authApi.middleware)
-        .concat(rankHistoryApi.middleware),
+        .concat(rankHistoryApi.middleware)
+        .concat(sessionApi.middleware),
   });
 
   // Setup listeners for refetchOnFocus and refetchOnReconnect behaviors
