@@ -463,6 +463,39 @@ export async function setupConversionReportEmptyMocks(page: Page): Promise<void>
 }
 
 /**
+ * Mock field preferences API with error
+ */
+export function mockFieldPreferencesError(page: Page, statusCode: number = 500): Promise<void> {
+  page.unroute('**/v1/publishers/me/field-preferences*');
+
+  return page.route(
+    '**/v1/publishers/me/field-preferences*',
+    async (route: Route) => {
+      await route.fulfill({
+        status: statusCode,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'Field preferences API error' }),
+      });
+    },
+    { times: Infinity }
+  );
+}
+
+/**
+ * Setup mocks for field preferences testing
+ */
+export async function setupFieldPreferencesMocks(page: Page, fieldNames: string[] = ['browser', 'city', 'deviceType']): Promise<void> {
+  await mockFieldPreferences(page, fieldNames);
+}
+
+/**
+ * Setup mocks for field preferences error testing
+ */
+export async function setupFieldPreferencesErrorMocks(page: Page, statusCode: number = 500): Promise<void> {
+  await mockFieldPreferencesError(page, statusCode);
+}
+
+/**
  * Setup mocks for error state testing
  */
 export async function setupConversionReportErrorMocks(page: Page, statusCode: number = 500): Promise<void> {

@@ -359,17 +359,17 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 
             .reward-amount {
               font-weight: 500;
-              
+
               &.approved {
-                color: #1AAA55; 
+                color: #1AAA55;
               }
-              
+
               &.pending {
-                color: #FC9403; 
+                color: #FC9403;
               }
-              
+
               &.rejected {
-                color: #DB3B21; 
+                color: #DB3B21;
               }
             }
           }
@@ -451,9 +451,44 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
               }
             }
           }
+
+          &.dynamic-cell {
+            .truncated-text {
+              max-width: 200px;
+            }
+          }
         }
       }
     }
+  }
+}
+
+.truncated-text {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  position: relative;
+
+  &:hover {
+    z-index: 1000;
+  }
+
+  a {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
   }
 }
 
@@ -549,6 +584,10 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             .transaction-id {
               font-size: 13px;
             }
+
+            .truncated-text {
+              max-width: 180px;
+            }
           }
         }
 
@@ -556,6 +595,12 @@ $shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
           width: 28px;
           height: 28px;
           border-radius: 5px;
+        }
+
+        &.dynamic-cell {
+          .truncated-text {
+            max-width: 150px;
+          }
         }
       }
     }

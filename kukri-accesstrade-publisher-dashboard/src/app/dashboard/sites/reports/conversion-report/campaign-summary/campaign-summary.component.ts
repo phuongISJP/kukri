@@ -9,7 +9,7 @@ import { selectIsLoadingLargeReport } from '../../../../../store/selectors/repor
 import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../../store/actions/report.actions';
 import { TakeUntilDestroy } from '../../../../../shared/decorators';
 import { MatDialog } from "@angular/material/dialog";
-import { apiParamValueSeparator, CampaignSummary, ConversionReportConditions, ConversionReportDetails, CountryService, exportFileLocalizationNames, FileService, LocalizationService, localStorageName, periodExportLocalizationNames, PublisherAccountService, ReportService, SiteService, DownloadOption, DownloadMenuComponent, DownloadConfirmationModalComponent, sessionStorageName } from '../../../../../shared';
+import { AlertsService, apiParamValueSeparator, CampaignSummary, ConversionReportConditions, ConversionReportDetails, CountryService, exportFileLocalizationNames, FileService, LocalizationService, localStorageName, periodExportLocalizationNames, PublisherAccountService, ReportService, SiteService, DownloadOption, DownloadMenuComponent, DownloadConfirmationModalComponent, sessionStorageName } from '../../../../../shared';
 import { BasePaginationComponent } from '../../../../../shared/components/base-pagination.component';
 
 @Component({
@@ -52,6 +52,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     private readonly publisherAccountService: PublisherAccountService,
     private readonly store: Store<AppState>,
     private readonly fileService: FileService,
+    private readonly alertService: AlertsService,
   ) {
     super();
     this.selectedPageSize = this.currentPageSize;
@@ -183,6 +184,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
             delete this.conditions.selectedFields;
             if (!options?.suppressGlobalLoading) {
               this.showLoadingBtn = false;
+              this.alertService.showSuccess('', this.localizationService.localize('REPORT_DOWNLOADED'));
             }
             options?.onFinally && options.onFinally();
           },
@@ -195,6 +197,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
             }
             if (!options?.suppressGlobalLoading) {
               this.showLoadingBtn = false;
+              this.alertService.showError('', this.localizationService.localize('REPORT_DOWNLOAD_FAILED'));
             }
             options?.onFinally && options.onFinally();
           }
@@ -243,13 +246,14 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   loadZoneId() {
-    this.countryService.getZoneId().subscribe(
-      (zoneId: string) => {
+    this.countryService.getZoneId().subscribe({
+      next: (zoneId: string) => {
         this.zoneId = zoneId;
       },
-      error => {
+      error: () => {
         this.isFailed = true;
-      })
+      }
+    });
   }
 
   redirectTo(campaignId: number, customerType: string, campaignName: string) {
@@ -285,7 +289,6 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
 
 
 
-  // tslint:disable-next-line:variable-name
   trackByCampaignId(_index: number, campaign: CampaignSummary): number {
     return campaign.campaignId;
   }
@@ -319,13 +322,20 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, {
       [periodExportLocalizationNames.periodFrom]: this.conditions.fromDate,
       [periodExportLocalizationNames.periodTo]: this.conditions.toDate,
-    }).subscribe(() => {
-      this.exportConversionReportData([campaign.campaignId], { 
-        suppressGlobalLoading: true,
-        onFinally: () => this.downloadingCampaignIds.delete(campaign.campaignId)
-      });
-    }, () => {
-      this.downloadingCampaignIds.delete(campaign.campaignId);
+    }).subscribe({
+      next: () => {
+        this.exportConversionReportData([campaign.campaignId], {
+          suppressGlobalLoading: true,
+          onFinally: () => {
+            this.downloadingCampaignIds.delete(campaign.campaignId)
+            this.alertService.showSuccess('', this.localizationService.localize('REPORT_DOWNLOADED'));
+          }
+        });
+      },
+      error: () => {
+        this.downloadingCampaignIds.delete(campaign.campaignId);
+        this.alertService.showError('', this.localizationService.localize('REPORT_DOWNLOAD_FAILED'));
+      }
     });
   }
 

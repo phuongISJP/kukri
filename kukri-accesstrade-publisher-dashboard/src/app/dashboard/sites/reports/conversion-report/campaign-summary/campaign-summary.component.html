@@ -58,6 +58,7 @@
             <app-download-menu
               #downloadMenu
               [selectedCount]="getSelectedCount()"
+              [totalCampaigns]="campaignCount"
               (downloadOptionSelected)="onDownloadOptionSelected($event)">
             </app-download-menu>
           </div>

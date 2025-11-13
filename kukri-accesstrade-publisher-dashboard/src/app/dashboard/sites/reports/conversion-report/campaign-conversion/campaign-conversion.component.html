@@ -72,60 +72,82 @@
                     </th>
                     <ng-container *ngFor="let tab of selectedFilterTabs">
                       <ng-container *ngIf="!isArrayField(tab.key)">
-                        <th class="dynamic-column">{{ tab.name }}</th>
+                        <th class="dynamic-column">{{ tab.name | translate }}</th>
                       </ng-container>
                     </ng-container>
                     <!-- Dynamic columns for array fields -->
                     <ng-container *ngFor="let column of dynamicColumns">
-                      <th class="dynamic-column">{{ column.name }}</th>
+                      <th class="dynamic-column">{{ column.name | translate }}</th>
                     </ng-container>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let conversionReport of data; let i = index" class="table-row clickable-row"
-                    (click)="showConversionDetails(campaignName, conversionReport, campaignId)"
-                    style="cursor: pointer;">
+                  <tr *ngFor="let conversionReport of data; let i = index" class="table-row clickable-row">
 
-                    <td class="transaction-cell">
+                    <td class="transaction-cell" (click)="showConversionDetails(campaignName, conversionReport, campaignId)" style="cursor: pointer;">
                       <div class="transaction-info">
-                        <span class="transaction-id">
-                          {{ conversionReport.verificationId }}
-                        </span>
+                        <div class="truncated-text"
+                             [title]="conversionReport.verificationId || '-'">
+                          <span class="transaction-id">
+                            {{ conversionReport.verificationId }}
+                          </span>
+                        </div>
                       </div>
                     </td>
 
-                    <td class="customer-type-cell">
-                      {{ conversionReport.customerType }}
+                    <td class="customer-type-cell" (click)="showConversionDetails(campaignName, conversionReport, campaignId)" style="cursor: pointer;">
+                      <div class="truncated-text"
+                           [title]="conversionReport.customerType || '-'">
+                        {{ conversionReport.customerType }}
+                      </div>
                     </td>
 
-                    <td class="click-time-cell">
-                      {{ conversionReport.clickTime }}
+                    <td class="click-time-cell" (click)="showConversionDetails(campaignName, conversionReport, campaignId)" style="cursor: pointer;">
+                      <div class="truncated-text"
+                           [title]="conversionReport.clickTime || '-'">
+                        {{ conversionReport.clickTime }}
+                      </div>
                     </td>
 
-                    <td class="conversion-time-cell">
-                      {{ conversionReport.conversionTime }}
+                    <td class="conversion-time-cell" (click)="showConversionDetails(campaignName, conversionReport, campaignId)" style="cursor: pointer;">
+                      <div class="truncated-text"
+                           [title]="conversionReport.conversionTime || '-'">
+                        {{ conversionReport.conversionTime }}
+                      </div>
                     </td>
-                    <td class="reward-cell">
-                      <span class="reward-amount" [ngClass]="conversionReport.status.toLowerCase()">
-                        {{ conversionReport.reward | thousandsSeparator }}
-                      </span>
+                    <td class="reward-cell" (click)="showConversionDetails(campaignName, conversionReport, campaignId)" style="cursor: pointer;">
+                      <div class="truncated-text"
+                           [title]="(conversionReport.reward | thousandsSeparator) || '-'">
+                        <span class="reward-amount" [ngClass]="conversionReport.status.toLowerCase()">
+                          {{ conversionReport.reward | thousandsSeparator }}
+                        </span>
+                      </div>
                     </td>
-                    <td class="status-cell">
-                      <span class="status-badge" [ngClass]="conversionReport.status.toLowerCase()">
-                        {{ conversionReport.status | translate }}
-                      </span>
+                    <td class="status-cell" (click)="showConversionDetails(campaignName, conversionReport, campaignId)" style="cursor: pointer;">
+                      <div class="truncated-text"
+                           [title]="(conversionReport.status | translate) || '-'">
+                        <span class="status-badge" [ngClass]="conversionReport.status.toLowerCase()">
+                          {{ conversionReport.status | translate }}
+                        </span>
+                      </div>
                     </td>
                     <ng-container *ngFor="let tab of selectedFilterTabs">
                       <ng-container *ngIf="!isArrayField(tab.key)">
-                        <td class="dynamic-cell">
-                          {{ getColumnValue(conversionReport, tab.key) }}
+                        <td class="dynamic-cell" (click)="showConversionDetails(campaignName, conversionReport, campaignId)" style="cursor: pointer;">
+                          <div class="truncated-text"
+                               [title]="getColumnValue(conversionReport, tab.key) || '-'">
+                            {{ getColumnValue(conversionReport, tab.key) }}
+                          </div>
                         </td>
                       </ng-container>
                     </ng-container>
                     <!-- Dynamic cells for array fields -->
                     <ng-container *ngFor="let column of dynamicColumns">
-                      <td class="dynamic-cell">
-                        {{ getColumnValue(conversionReport, column.key) }}
+                      <td class="dynamic-cell" (click)="showConversionDetails(campaignName, conversionReport, campaignId)" style="cursor: pointer;">
+                        <div class="truncated-text"
+                             [title]="getColumnValue(conversionReport, column.key) || '-'">
+                          {{ getColumnValue(conversionReport, column.key) }}
+                        </div>
                       </td>
                     </ng-container>
                   </tr>

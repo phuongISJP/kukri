@@ -1,4 +1,4 @@
-:host >>> .dropdown-select-button {
+:host ::ng-deep .dropdown-select-button {
     border: none;
     border-bottom: 1px solid #E0E0E0;
     box-shadow: none;
@@ -128,10 +128,10 @@ td[colspan="8"] {
 
 
 
-:host >>> .dropdown-menu .ui-select-choices-row .ui-select-choices-row-inner{
+:host ::ng-deep .dropdown-menu .ui-select-choices-row .ui-select-choices-row-inner{
     white-space: normal;
 }
-:host >>> .ui-select-match-text > span{
+:host ::ng-deep .ui-select-match-text > span{
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -139,7 +139,7 @@ td[colspan="8"] {
     display: inline-block;
 }
 
-:host >>> .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
+:host ::ng-deep .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -177,11 +177,11 @@ input.form-control[disabled]{
         flex-direction: column-reverse;
     }
 
-    :host >>> .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
+    :host ::ng-deep .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
         max-width: 250px;
     }
 
-    :host >>> .ng-select .ng-arrow-wrapper {
+    :host ::ng-deep .ng-select .ng-arrow-wrapper {
         right: 5px;
     }
 

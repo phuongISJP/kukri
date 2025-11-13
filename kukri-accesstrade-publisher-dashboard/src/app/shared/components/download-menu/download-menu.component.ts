@@ -11,6 +11,7 @@ import { DownloadOption } from '../../models/download-option.model';
 export class DownloadMenuComponent implements OnDestroy {
   @Input() triggerElement: HTMLElement;
   @Input() selectedCount: number = 0;
+  @Input() totalCampaigns: number = 0;
   @Output() downloadOptionSelected = new EventEmitter<DownloadOption>();
 
   @ViewChild('downloadMenuTemplate', { static: true }) downloadMenuTemplate: TemplateRef<any>;
@@ -21,7 +22,6 @@ export class DownloadMenuComponent implements OnDestroy {
   get downloadOptions(): DownloadOption[] {
     const options: DownloadOption[] = [];
 
-    // Only show "Download Selected" if there are selected campaigns
     if (this.selectedCount > 0) {
       options.push({
         id: 'selected',
@@ -32,12 +32,12 @@ export class DownloadMenuComponent implements OnDestroy {
       });
     }
 
-    // Always show "Download All"
     options.push({
       id: 'all',
       label: 'DOWNLOAD_ALL',
       icon: 'attach_email',
-      description: 'DOWNLOAD_ALL_DESCRIPTION'
+      description: 'DOWNLOAD_ALL_DESCRIPTION',
+      descriptionParams: { totalCampaigns: this.totalCampaigns }
     });
 
     return options;
@@ -102,7 +102,6 @@ export class DownloadMenuComponent implements OnDestroy {
     this.overlayRef.attach(portal);
     this.isMenuOpen = true;
 
-    // Close menu when backdrop is clicked
     this.overlayRef.backdropClick().subscribe(() => {
       this.closeMenu();
     });

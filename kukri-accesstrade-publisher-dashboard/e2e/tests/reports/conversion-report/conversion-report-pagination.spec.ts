@@ -1,6 +1,7 @@
 import { expect, test } from '../../../fixtures/authenticated.fixture';
 import { ConversionReportPage } from '../../../pages/reports/conversion-report.page';
 import { mockConversionReportPaginated, ensureZoneIdInLocalStorage, mockConversionReportDetails, mockConversionProducts, mockFieldPreferences, mockDatePeriods } from '../../../fixtures/api-mocks/conversion-report.mock';
+import { waitForElement, waitForCondition } from '../../../utils/wait-helpers';
 
 /**
  * Conversion Report - Pagination E2E Tests
@@ -29,24 +30,24 @@ test.describe('Conversion Report - Pagination Controls', () => {
 
     await conversionReportPage.navigateToConversionReport();
     await conversionReportPage.waitForPageLoad();
-    
-    const searchButton = authenticatedPage.locator('.search-btn');
-    if (await searchButton.isVisible().catch(() => false)) {
-      await searchButton.click();
-    }
 
-    await authenticatedPage.waitForSelector('.cv-table', { state: 'visible', timeout: 15000 }).catch(() => null);
-    await authenticatedPage.waitForTimeout(1000);
+    // Use smart wait instead of hardcoded timeout
+    await conversionReportPage.clickSearchButton();
+
+    // Wait for table to be visible using smart wait
+    await waitForElement(authenticatedPage, '.cv-table tbody tr.table-row', 'visible', 15000);
   });
 
   test('SHOULD display pagination controls WHEN data exceeds page limit', async ({ authenticatedPage }) => {
     await test.step('Verify pagination controls exist', async () => {
       // when
       const paginationControls = authenticatedPage.locator('.pagination, .paginator, .page-navigation, at-pagination');
-      const controlsVisible = await paginationControls.first().isVisible().catch(() => false);
+      const controlsExist = await paginationControls.count();
+      const controlsVisible = controlsExist > 0 && await paginationControls.first().isVisible().catch(() => false);
 
       // then
-      expect(typeof controlsVisible).toBe('boolean');
+      // Either pagination controls exist, or data doesn't exceed page limit (both are valid)
+      expect(controlsExist > 0 || controlsVisible).toBeTruthy();
     });
   });
 

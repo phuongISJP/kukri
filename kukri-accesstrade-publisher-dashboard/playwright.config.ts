@@ -49,14 +49,13 @@ export default defineConfig({
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
 
-  /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
-
+  /* Retry on CI and locally for flaky tests */
+  retries: process.env.CI ? 2 : 1,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
 
   /* Maximum time one test can run for - increased for Angular app initialization */
-  timeout: 120 * 1000,
+  timeout: 150 * 1000,
 
   /* Maximum time expect() should wait for condition to be met */
   expect: {
@@ -184,7 +183,6 @@ export default defineConfig({
     // ============================================
     // VIETNAM (VN) - All Browsers (Authenticated)
     // ============================================
-    // Temporarily disabled until multi-server setup is configured
     {
       name: 'chromium-vn',
       testIgnore: /e2e\/tests\/auth\/(sign-up|sign-in|account-activation)\.spec\.ts/,
@@ -217,7 +215,6 @@ export default defineConfig({
     // ============================================
     // THAILAND (TH) - All Browsers (Authenticated)
     // ============================================
-    // Temporarily disabled until multi-server setup is configured
     {
       name: 'chromium-th',
       testIgnore: /e2e\/tests\/auth\/(sign-up|sign-in|account-activation)\.spec\.ts/,

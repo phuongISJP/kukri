@@ -261,11 +261,19 @@ test.describe('Conversion Report - Campaign Filter', () => {
         const checkboxCount = await campaignCheckboxes.count();
         
         if (checkboxCount > 0) {
-          await campaignCheckboxes.first().click({ force: true });
+          // First checkbox - wait for visible and scroll into view
+          const firstCheckbox = campaignCheckboxes.first();
+          await firstCheckbox.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+          await firstCheckbox.scrollIntoViewIfNeeded().catch(() => {});
+          await firstCheckbox.click();
           await authenticatedPage.waitForTimeout(300);
           
           if (checkboxCount > 1) {
-            await campaignCheckboxes.nth(1).click({ force: true });
+            // Second checkbox - wait for visible and scroll into view
+            const secondCheckbox = campaignCheckboxes.nth(1);
+            await secondCheckbox.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+            await secondCheckbox.scrollIntoViewIfNeeded().catch(() => {});
+            await secondCheckbox.click();
             await authenticatedPage.waitForTimeout(300);
           }
         }

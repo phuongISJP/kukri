@@ -77,35 +77,44 @@
                                 <th class="product-url-column">
                                     {{"Product URL" | translate}}
                                 </th>
+                                <th class="store-name-column">
+                                    {{"Brand Name" | translate}}
+                                </th>
                                 <th *ngFor="let filterTab of selectedFilterTabs" class="dynamic-column">
                                     <ng-container *ngIf="!isArrayField(filterTab.key)">
                                         {{filterTab.name | translate}}
                                     </ng-container>
                                 </th>
                                 <th *ngFor="let column of dynamicColumns" class="dynamic-column">
-                                    {{column.name}}
+                                    {{column.name | translate}}
                                 </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let conversionProduct of paginatedProducts" class="table-row">
                                 <td class="click-time-cell">
-                                    <ng-container *ngIf="conversionReport?.clickTime">
-                                        {{conversionReport.clickTime}}
-                                    </ng-container>
-                                    <ng-container *ngIf="!conversionReport?.clickTime">-</ng-container>
+                                    <div class="truncated-text" [title]="conversionReport?.clickTime || '-'">
+                                        <ng-container *ngIf="conversionReport?.clickTime">
+                                            {{conversionReport.clickTime}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionReport?.clickTime">-</ng-container>
+                                    </div>
                                 </td>
                                 <td class="conversion-time-cell">
-                                    <ng-container *ngIf="conversionReport?.conversionTime">
-                                        {{conversionReport.conversionTime}}
-                                    </ng-container>
-                                    <ng-container *ngIf="!conversionReport?.conversionTime">-</ng-container>
+                                    <div class="truncated-text" [title]="conversionReport?.conversionTime || '-'">
+                                        <ng-container *ngIf="conversionReport?.conversionTime">
+                                            {{conversionReport.conversionTime}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionReport?.conversionTime">-</ng-container>
+                                    </div>
                                 </td>
                                 <td class="transaction-id-cell">
-                                    <ng-container *ngIf="transactionId">
-                                        {{transactionId}}
-                                    </ng-container>
-                                    <ng-container *ngIf="!transactionId">-</ng-container>
+                                    <div class="truncated-text" [title]="transactionId || '-'">
+                                        <ng-container *ngIf="transactionId">
+                                            {{transactionId}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!transactionId">-</ng-container>
+                                    </div>
                                 </td>
                                 <td class="product-id-cell">
                                     <div class="truncated-text"
@@ -117,10 +126,13 @@
                                     </div>
                                 </td>
                                 <td class="category-id-cell">
-                                    <ng-container *ngIf="conversionProduct.categoryId">
-                                        {{conversionProduct.categoryId}}
-                                    </ng-container>
-                                    <ng-container *ngIf="!conversionProduct.categoryId">-</ng-container>
+                                    <div class="truncated-text"
+                                        [title]="conversionProduct.categoryId?.toString() || '-'">
+                                        <ng-container *ngIf="conversionProduct.categoryId">
+                                            {{conversionProduct.categoryId}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.categoryId">-</ng-container>
+                                    </div>
                                 </td>
                                 <td class="product-name-cell">
                                     <div class="truncated-text" [title]="conversionProduct.productName || '-'">
@@ -151,28 +163,39 @@
                                     <ng-container *ngIf="!conversionReport?.status">-</ng-container>
                                 </td>
                                 <td class="store-name-cell">
-                                    <ng-container *ngIf="conversionProduct.storeName">
-                                        {{conversionProduct.storeName}}
-                                    </ng-container>
-                                    <ng-container *ngIf="!conversionProduct.storeName">-</ng-container>
+                                    <div class="truncated-text" [title]="conversionProduct.storeName || '-'">
+                                        <ng-container *ngIf="conversionProduct.storeName">
+                                            {{conversionProduct.storeName}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.storeName">-</ng-container>
+                                    </div>
                                 </td>
                                 <td class="category-level1-cell">
-                                    <ng-container *ngIf="conversionProduct.productCategoryLevel1">
-                                        {{conversionProduct.productCategoryLevel1}}
-                                    </ng-container>
-                                    <ng-container *ngIf="!conversionProduct.productCategoryLevel1">-</ng-container>
+                                    <div class="truncated-text"
+                                        [title]="conversionProduct.productCategoryLevel1 || '-'">
+                                        <ng-container *ngIf="conversionProduct.productCategoryLevel1">
+                                            {{conversionProduct.productCategoryLevel1}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.productCategoryLevel1">-</ng-container>
+                                    </div>
                                 </td>
                                 <td class="category-level2-cell">
-                                    <ng-container *ngIf="conversionProduct.productCategoryLevel2">
-                                        {{conversionProduct.productCategoryLevel2}}
-                                    </ng-container>
-                                    <ng-container *ngIf="!conversionProduct.productCategoryLevel2">-</ng-container>
+                                    <div class="truncated-text"
+                                        [title]="conversionProduct.productCategoryLevel2 || '-'">
+                                        <ng-container *ngIf="conversionProduct.productCategoryLevel2">
+                                            {{conversionProduct.productCategoryLevel2}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.productCategoryLevel2">-</ng-container>
+                                    </div>
                                 </td>
                                 <td class="category-level3-cell">
-                                    <ng-container *ngIf="conversionProduct.productCategoryLevel3">
-                                        {{conversionProduct.productCategoryLevel3}}
-                                    </ng-container>
-                                    <ng-container *ngIf="!conversionProduct.productCategoryLevel3">-</ng-container>
+                                    <div class="truncated-text"
+                                        [title]="conversionProduct.productCategoryLevel3 || '-'">
+                                        <ng-container *ngIf="conversionProduct.productCategoryLevel3">
+                                            {{conversionProduct.productCategoryLevel3}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.productCategoryLevel3">-</ng-container>
+                                    </div>
                                 </td>
                                 <td class="product-url-cell">
                                     <div class="truncated-text" [title]="conversionProduct.productUrl || '-'">
@@ -185,22 +208,34 @@
                                         <ng-container *ngIf="!conversionProduct.productUrl">-</ng-container>
                                     </div>
                                 </td>
+                                <td class="brand-name-cell">
+                                    <div class="truncated-text" [title]="conversionProduct.brandName || '-'">
+                                        <ng-container *ngIf="conversionProduct.brandName">
+                                            {{conversionProduct.brandName}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.brandName">-</ng-container>
+                                    </div>
+                                </td>
                                 <td *ngFor="let filterTab of selectedFilterTabs" class="dynamic-cell">
                                     <ng-container *ngIf="!isArrayField(filterTab.key)">
-                                        <ng-container *ngIf="getColumnValue(filterTab.key)">
-                                            {{getColumnValue(filterTab.key)}}
-                                        </ng-container>
-                                        <ng-container
-                                            *ngIf="!getColumnValue(filterTab.key) || getColumnValue(filterTab.key) === ''">-</ng-container>
+                                        <div class="truncated-text" [title]="getColumnValue(filterTab.key) || '-'">
+                                            <ng-container *ngIf="getColumnValue(filterTab.key)">
+                                                {{getColumnValue(filterTab.key)}}
+                                            </ng-container>
+                                            <ng-container
+                                                *ngIf="!getColumnValue(filterTab.key) || getColumnValue(filterTab.key) === ''">-</ng-container>
+                                        </div>
                                     </ng-container>
                                 </td>
                                 <!-- Dynamic cells for array fields -->
                                 <td *ngFor="let column of dynamicColumns" class="dynamic-cell">
-                                    <ng-container *ngIf="getColumnValue(column.key)">
-                                        {{getColumnValue(column.key)}}
-                                    </ng-container>
-                                    <ng-container
-                                        *ngIf="!getColumnValue(column.key) || getColumnValue(column.key) === ''">-</ng-container>
+                                    <div class="truncated-text" [title]="getColumnValue(column.key) || '-'">
+                                        <ng-container *ngIf="getColumnValue(column.key)">
+                                            {{getColumnValue(column.key)}}
+                                        </ng-container>
+                                        <ng-container
+                                            *ngIf="!getColumnValue(column.key) || getColumnValue(column.key) === ''">-</ng-container>
+                                    </div>
                                 </td>
                             </tr>
                         </tbody>

@@ -12,7 +12,7 @@
                     [class.disabled]="group.disabled"
                     [disabled]="group.disabled"
                     (click)="onGroupFilterTabClick(group)">
-                    {{group.groupName}}
+                    {{group.groupName | translate }}
                 </button>
 
                 <!-- Group with items (dropdown) -->
@@ -26,7 +26,7 @@
                         [disabled]="group.disabled"
                         (click)="toggleGroupDropdown(group, triggerButton, $event)">
                         <span class="filter-tab-text">
-                            {{group.groupName}}
+                            {{group.groupName | translate}}
                             <span *ngIf="getGroupSelectedCount(group) > 0" class="filter-count">+{{getGroupSelectedCount(group)}}</span>
                         </span>
                         <span class="material-symbols-outlined chevron-icon">
@@ -46,7 +46,7 @@
                 [class.disabled]="filterTab.disabled"
                 [disabled]="filterTab.disabled"
                 (click)="onFilterTabClick(filterTab)">
-                {{filterTab.name}}
+                {{filterTab.name | translate }}
             </button>
         </ng-container>
     </div>
@@ -71,7 +71,7 @@
                 [class.disabled]="item.disabled"
                 [disabled]="item.disabled"
                 (click)="onGroupItemClick(currentDropdownGroup!, item, $event)">
-                <span class="filter-dropdown-item-text">{{item.name}}</span>
+                <span class="filter-dropdown-item-text">{{item.name | translate }}</span>
             </button>
         </div>
     </div>

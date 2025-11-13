@@ -18,7 +18,7 @@ import {
 import {
     CampaignSummaryComponent
 } from 'src/app/dashboard/sites/reports/conversion-report/campaign-summary/campaign-summary.component';
-import { accepted, cancel } from 'src/app/shared';
+import { AlertsService } from 'src/app/shared';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../../../../app/store/app.state';
 import { MatDialog } from "@angular/material/dialog";
@@ -47,6 +47,9 @@ class MockReportService {
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
         return of('');
+    }
+    localize(_localizationString: string): string {
+        return '';
     }
 }
 
@@ -89,6 +92,11 @@ class MockStore {
     }
 }
 
+class MockAlertsService {
+    showSuccess(): void { }
+    showError(): void { }
+}
+
 describe('Test CampaignSummaryComponent: ', () => {
     let underTest: CampaignSummaryComponent;
     const mockReportService: MockReportService = new MockReportService();
@@ -99,6 +107,7 @@ describe('Test CampaignSummaryComponent: ', () => {
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockStore = new MockStore();
     const mockFileService = new MockFileService();
+    const mockAlertsService = new MockAlertsService();
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
@@ -110,11 +119,12 @@ describe('Test CampaignSummaryComponent: ', () => {
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: Store, useValue: mockStore },
                 { provide: FileService, useValue: mockFileService },
+                { provide: AlertsService, useValue: mockAlertsService },
             ]
         });
     });
 
-    beforeEach(inject([SiteService, ReportService, LocalizationService, CountryService, MatDialog, PublisherAccountService, Store, FileService],
+    beforeEach(inject([SiteService, ReportService, LocalizationService, CountryService, MatDialog, PublisherAccountService, Store, FileService, AlertsService],
         (
             siteService: SiteService,
             reportService: ReportService,
@@ -124,6 +134,7 @@ describe('Test CampaignSummaryComponent: ', () => {
             publisherAccountService: PublisherAccountService,
             store: Store<AppState>,
             fileService: FileService,
+            alertService: AlertsService,
         ) => {
             underTest = new CampaignSummaryComponent(
                 reportService,
@@ -134,6 +145,7 @@ describe('Test CampaignSummaryComponent: ', () => {
                 publisherAccountService,
                 store,
                 fileService,
+                alertService,
             );
         }));
 
