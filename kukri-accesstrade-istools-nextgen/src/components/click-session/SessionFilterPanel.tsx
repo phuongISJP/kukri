@@ -7,7 +7,6 @@ import {Button} from '@/components/ui/tailwind/Button';
 import {Search, RotateCcw, Filter, Info} from 'lucide-react';
 import CampaignAsyncSelect from '@/components/ui/CampaignAsyncSelect';
 import {currentEnv} from '@/lib/environment';
-import {generateSessionIds} from '@/utils/sessionUtils';
 import {getTestId} from '@/utils/testId';
 
 interface SessionFilterPanelProps {

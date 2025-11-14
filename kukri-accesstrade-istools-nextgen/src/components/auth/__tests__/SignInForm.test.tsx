@@ -357,13 +357,17 @@ describe('SignInForm', () => {
 
       // then
       await waitFor(() => {
-        expect(mockSignIn).toHaveBeenCalled();
+        expect(mockSignIn).toHaveBeenCalledWith({
+          id: 'testuser',
+          password: 'wrongpass'
+        });
       });
 
       await waitFor(() => {
         expect(consoleError).toHaveBeenCalledWith('Sign in failed:', expect.any(Error));
       });
 
+      // Ensure router.push is not called on error
       expect(mockPush).not.toHaveBeenCalled();
       consoleError.mockRestore();
     });

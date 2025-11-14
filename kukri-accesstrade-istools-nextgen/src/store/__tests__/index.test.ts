@@ -7,6 +7,7 @@ import { makeStore } from '../index';
 import { cfdApi } from '../features/cfd/cfdApi';
 import { authApi } from '../features/auth/authApi';
 import { rankHistoryApi } from '../features/rankHistory/rankHistoryApi';
+import { sessionApi } from '../features/session/sessionApi';
 import authReducer from '../features/auth/authSlice';
 
 // Mock the API slices
@@ -29,6 +30,14 @@ jest.mock('../features/auth/authApi', () => ({
 jest.mock('../features/rankHistory/rankHistoryApi', () => ({
   rankHistoryApi: {
     reducerPath: 'rankHistoryApi',
+    reducer: jest.fn(() => ({})),
+    middleware: jest.fn(() => (next: any) => (action: any) => next(action)),
+  },
+}));
+
+jest.mock('../features/session/sessionApi', () => ({
+  sessionApi: {
+    reducerPath: 'sessionApi',
     reducer: jest.fn(() => ({})),
     middleware: jest.fn(() => (next: any) => (action: any) => next(action)),
   },
