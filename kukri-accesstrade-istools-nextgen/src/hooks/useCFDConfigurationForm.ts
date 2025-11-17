@@ -128,7 +128,6 @@ export const useCFDConfigurationForm = (
 
 
   useEffect(() => {
-    // Only auto-save draft in CREATE mode when there are actual changes
     if (mode !== CFD_FORM_MODES.CREATE || typeof window === 'undefined' || !hasChanges) return;
 
     const timer = setTimeout(() => {
@@ -144,147 +143,87 @@ export const useCFDConfigurationForm = (
 
 
   useEffect(() => {
-    const newErrors: CFDFormErrors = { ...errors };
+    const timeoutId = setTimeout(() => {
+      const newErrors: CFDFormErrors = {};
 
-    const minuteVal = formData.minuteThreshold ? parseFloat(formData.minuteThreshold) : 0;
-    const hourVal = formData.hourThreshold ? parseFloat(formData.hourThreshold) : 0;
-    const dayVal = formData.dayThreshold ? parseFloat(formData.dayThreshold) : 0;
+      const minuteVal = formData.minuteThreshold ? parseFloat(formData.minuteThreshold) : 0;
+      const hourVal = formData.hourThreshold ? parseFloat(formData.hourThreshold) : 0;
+      const dayVal = formData.dayThreshold ? parseFloat(formData.dayThreshold) : 0;
 
-    if (touchedFields.has('minuteThreshold')) {
-      if (formData.enableDetectMinute) {
-        if (!formData.minuteThreshold || formData.minuteThreshold.trim() === '') {
-          newErrors.minuteThreshold = 'Minute threshold is required';
-        } else {
-          const val = parseFloat(formData.minuteThreshold);
-          if (val <= 0) {
-            newErrors.minuteThreshold = 'Minute threshold must be greater than 0';
-          } else if (!Number.isInteger(val)) {
-            newErrors.minuteThreshold = 'Minute threshold must be a whole number';
-          } else if (val > CFD_THRESHOLD_LIMITS.MINUTE.MAX) {
-            newErrors.minuteThreshold = `Minute threshold must not exceed ${CFD_THRESHOLD_LIMITS.MINUTE.MAX.toLocaleString()}`;
-          } else {
-            delete newErrors.minuteThreshold;
-          }
-        }
-      } else {
-        if (!formData.minuteThreshold || formData.minuteThreshold.trim() === '') {
-          newErrors.minuteThreshold = 'Minute threshold is required';
-        } else {
-          const val = parseFloat(formData.minuteThreshold);
-          if (val < 0) {
-            newErrors.minuteThreshold = 'Minute threshold must be 0 or greater';
-          } else if (!Number.isInteger(val)) {
-            newErrors.minuteThreshold = 'Minute threshold must be a whole number';
-          } else if (val > CFD_THRESHOLD_LIMITS.MINUTE.MAX) {
-            newErrors.minuteThreshold = `Minute threshold must not exceed ${CFD_THRESHOLD_LIMITS.MINUTE.MAX.toLocaleString()}`;
+      if (touchedFields.has('minuteThreshold')) {
+        if (formData.enableDetectMinute) {
+          if (!formData.minuteThreshold || minuteVal <= 0 || !Number.isInteger(minuteVal) || minuteVal > CFD_THRESHOLD_LIMITS.MINUTE.MAX) {
+            newErrors.minuteThreshold = 'Must be a positive integer';
           } else {
             delete newErrors.minuteThreshold;
           }
         }
       }
-    }
 
-    if (touchedFields.has('hourThreshold')) {
-      if (formData.enableDetectHour) {
-        if (!formData.hourThreshold || formData.hourThreshold.trim() === '') {
-          newErrors.hourThreshold = 'Hour threshold is required';
-        } else {
-          const val = parseFloat(formData.hourThreshold);
-          if (val <= 0) {
-            newErrors.hourThreshold = 'Hour threshold must be greater than 0';
-          } else if (!Number.isInteger(val)) {
-            newErrors.hourThreshold = 'Hour threshold must be a whole number';
-          } else if (val > CFD_THRESHOLD_LIMITS.HOUR.MAX) {
-            newErrors.hourThreshold = `Hour threshold must not exceed ${CFD_THRESHOLD_LIMITS.HOUR.MAX.toLocaleString()}`;
-          } else if (formData.enableDetectMinute && minuteVal > 0 && val <= minuteVal) {
-            newErrors.hourThreshold = 'Hour threshold must be greater than minute threshold';
-          } else {
-            delete newErrors.hourThreshold;
-          }
-        }
-      } else {
-        if (!formData.hourThreshold || formData.hourThreshold.trim() === '') {
-          newErrors.hourThreshold = 'Hour threshold is required';
-        } else {
-          const val = parseFloat(formData.hourThreshold);
-          if (val < 0) {
-            newErrors.hourThreshold = 'Hour threshold must be 0 or greater';
-          } else if (!Number.isInteger(val)) {
-            newErrors.hourThreshold = 'Hour threshold must be a whole number';
-          } else if (val > CFD_THRESHOLD_LIMITS.HOUR.MAX) {
-            newErrors.hourThreshold = `Hour threshold must not exceed ${CFD_THRESHOLD_LIMITS.HOUR.MAX.toLocaleString()}`;
+      if (touchedFields.has('hourThreshold')) {
+        if (formData.enableDetectHour) {
+          if (!formData.hourThreshold || hourVal <= 0 || !Number.isInteger(hourVal) || hourVal > CFD_THRESHOLD_LIMITS.HOUR.MAX) {
+            newErrors.hourThreshold = 'Must be a positive integer';
+          } else if (formData.enableDetectMinute && minuteVal > 0 && hourVal <= minuteVal) {
+            newErrors.hourThreshold = 'Must be greater than minute threshold';
           } else {
             delete newErrors.hourThreshold;
           }
         }
       }
-    }
 
-    if (touchedFields.has('dayThreshold')) {
-      if (formData.enableDetectDay) {
-        if (!formData.dayThreshold || formData.dayThreshold.trim() === '') {
-          newErrors.dayThreshold = 'Day threshold is required';
-        } else {
-          const val = parseFloat(formData.dayThreshold);
-          if (val <= 0) {
-            newErrors.dayThreshold = 'Day threshold must be greater than 0';
-          } else if (!Number.isInteger(val)) {
-            newErrors.dayThreshold = 'Day threshold must be a whole number';
-          } else if (val > CFD_THRESHOLD_LIMITS.DAY.MAX) {
-            newErrors.dayThreshold = `Day threshold must not exceed ${CFD_THRESHOLD_LIMITS.DAY.MAX.toLocaleString()}`;
-          } else if (formData.enableDetectHour && hourVal > 0 && val <= hourVal) {
-            newErrors.dayThreshold = 'Day threshold must be greater than hour threshold';
-          } else if (formData.enableDetectMinute && minuteVal > 0 && val <= minuteVal) {
-            newErrors.dayThreshold = 'Day threshold must be greater than minute threshold';
-          } else {
-            delete newErrors.dayThreshold;
-          }
-        }
-      } else {
-        if (!formData.dayThreshold || formData.dayThreshold.trim() === '') {
-          newErrors.dayThreshold = 'Day threshold is required';
-        } else {
-          const val = parseFloat(formData.dayThreshold);
-          if (val < 0) {
-            newErrors.dayThreshold = 'Day threshold must be 0 or greater';
-          } else if (!Number.isInteger(val)) {
-            newErrors.dayThreshold = 'Day threshold must be a whole number';
-          } else if (val > CFD_THRESHOLD_LIMITS.DAY.MAX) {
-            newErrors.dayThreshold = `Day threshold must not exceed ${CFD_THRESHOLD_LIMITS.DAY.MAX.toLocaleString()}`;
+      if (touchedFields.has('dayThreshold')) {
+        if (formData.enableDetectDay) {
+          if (!formData.dayThreshold || dayVal <= 0 || !Number.isInteger(dayVal) || dayVal > CFD_THRESHOLD_LIMITS.DAY.MAX) {
+            newErrors.dayThreshold = 'Must be a positive integer';
+          } else if (formData.enableDetectHour && hourVal > 0 && dayVal <= hourVal) {
+            newErrors.dayThreshold = 'Must be greater than hour threshold';
+          } else if (formData.enableDetectMinute && minuteVal > 0 && dayVal <= minuteVal) {
+            newErrors.dayThreshold = 'Must be greater than minute threshold';
           } else {
             delete newErrors.dayThreshold;
           }
         }
       }
-    }
 
-    if (touchedFields.has('minuteThreshold') || touchedFields.has('hourThreshold')) {
-      if (formData.enableDetectMinute && formData.enableDetectHour && minuteVal > 0 && hourVal > 0 && hourVal <= minuteVal) {
-        if (!newErrors.hourThreshold) {
-          newErrors.hourThreshold = 'Hour threshold must be greater than minute threshold';
+      if (touchedFields.has('siteIds') && formData.configLevel === CFD_CONFIG_LEVELS.CAMPAIGN_SITE && formData.siteIds) {
+        const siteIds = formData.siteIds.split(/[\n,]+/).map(id => id.trim()).filter(id => id.length > 0);
+        const validIds = siteIds.filter(id => {
+          const numId = parseInt(id, 10);
+          return !isNaN(numId) && numId > 0 && numId <= 9999999;
+        });
+
+        if (siteIds.length > 0 && validIds.length === 0) {
+          newErrors.siteIds = 'No valid Site IDs found';
+        } else if (validIds.length > 0) {
+          delete newErrors.siteIds;
         }
       }
-    }
 
-    if (touchedFields.has('minuteThreshold') || touchedFields.has('dayThreshold')) {
-      if (formData.enableDetectMinute && formData.enableDetectDay && minuteVal > 0 && dayVal > 0 && dayVal <= minuteVal) {
-        if (!newErrors.dayThreshold) {
-          newErrors.dayThreshold = 'Day threshold must be greater than minute threshold';
+      if (touchedFields.has('emailRecipients') || touchedFields.has('enableNotification')) {
+        if (!formData.enableNotification) {
+          delete newErrors.emailRecipients;
+        } else if (formData.emailRecipients && formData.emailRecipients.trim()) {
+          const emails = formData.emailRecipients
+            .split(/[\n,]+/)
+            .map(e => e.trim())
+            .filter(e => e.length > 0);
+
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          const invalidEmails = emails.filter(email => !emailRegex.test(email));
+
+          if (invalidEmails.length === 0 && emails.length > 0) {
+            delete newErrors.emailRecipients;
+          }
         }
       }
-    }
 
-    if (touchedFields.has('hourThreshold') || touchedFields.has('dayThreshold')) {
-      if (formData.enableDetectHour && formData.enableDetectDay && hourVal > 0 && dayVal > 0 && dayVal <= hourVal) {
-        if (!newErrors.dayThreshold) {
-          newErrors.dayThreshold = 'Day threshold must be greater than hour threshold';
-        }
-      }
-    }
-
-    if (JSON.stringify(newErrors) !== JSON.stringify(errors)) {
-      setErrors(newErrors);
-    }
+      setErrors(prev => {
+        const hasChanges = JSON.stringify(prev) !== JSON.stringify(newErrors);
+        return hasChanges ? newErrors : prev;
+      });
+    }, 300); 
+    return () => clearTimeout(timeoutId);
   }, [
     formData.minuteThreshold,
     formData.enableDetectMinute,
@@ -292,8 +231,10 @@ export const useCFDConfigurationForm = (
     formData.enableDetectHour,
     formData.dayThreshold,
     formData.enableDetectDay,
+    formData.siteIds,
+    formData.enableNotification,
+    formData.emailRecipients,
     touchedFields,
-    errors,
   ]);
 
 
@@ -314,7 +255,7 @@ export const useCFDConfigurationForm = (
       });
     }
 
-    if (field === 'minuteThreshold' || field === 'hourThreshold' || field === 'dayThreshold') {
+    if (field === 'minuteThreshold' || field === 'hourThreshold' || field === 'dayThreshold' || field === 'siteIds' || field === 'emailRecipients' || field === 'enableNotification') {
       setTouchedFields(prev => new Set(prev).add(field));
     }
 
@@ -324,6 +265,14 @@ export const useCFDConfigurationForm = (
         newTouched.add('minuteThreshold');
         newTouched.add('hourThreshold');
         newTouched.add('dayThreshold');
+        return newTouched;
+      });
+    }
+
+    if (field === 'enableNotification') {
+      setTouchedFields(prev => {
+        const newTouched = new Set(prev);
+        newTouched.add('emailRecipients');
         return newTouched;
       });
     }
@@ -346,8 +295,22 @@ export const useCFDConfigurationForm = (
             newErrors.siteIds = 'Campaign and sites are required for campaign-site-level configurations';
           } else if (typeof formData.siteIds === 'string') {
             const siteIds = formData.siteIds.split(/[\n,]+/).map(id => id.trim()).filter(id => id.length > 0);
-            if (siteIds.length > CFD_FORM_CONSTRAINTS.MAX_SITE_IDS) {
+
+            if (siteIds.length === 0) {
+              newErrors.siteIds = 'At least one valid Site ID is required';
+            } else if (siteIds.length > CFD_FORM_CONSTRAINTS.MAX_SITE_IDS) {
               newErrors.siteIds = `Maximum of ${CFD_FORM_CONSTRAINTS.MAX_SITE_IDS.toLocaleString()} Site IDs allowed`;
+            } else {
+              const validIds = siteIds.filter(id => {
+                const numId = parseInt(id, 10);
+                return !isNaN(numId) && numId > 0 && numId <= 9999999;
+              });
+
+              if (validIds.length === 0) {
+                newErrors.siteIds = 'No valid Site IDs found. Site IDs must be positive integers between 1 and 9,999,999.';
+              } else if (validIds.length !== siteIds.length) {
+                newErrors.siteIds = 'Invalid or out-of-range Site IDs detected. Please check your input.';
+              }
             }
           }
         }
@@ -359,39 +322,26 @@ export const useCFDConfigurationForm = (
         const dayVal = formData.dayThreshold ? parseFloat(formData.dayThreshold) : 0;
 
         if (!formData.enableDetectMinute && !formData.enableDetectHour && !formData.enableDetectDay) {
-          setErrors(newErrors);
-          return false;
+          newErrors.thresholds = 'At least one threshold must be enabled';
         }
 
         if (formData.enableDetectMinute) {
-          if (!formData.minuteThreshold || minuteVal <= 0) {
+          if (!formData.minuteThreshold || minuteVal <= 0 || !Number.isInteger(minuteVal) || minuteVal > CFD_THRESHOLD_LIMITS.MINUTE.MAX) {
             newErrors.minuteThreshold = 'Minute threshold must be a positive integer';
-          } else if (!Number.isInteger(minuteVal)) {
-            newErrors.minuteThreshold = 'Minute threshold must be a whole number';
-          } else if (minuteVal > CFD_THRESHOLD_LIMITS.MINUTE.MAX) {
-            newErrors.minuteThreshold = `Minute threshold must not exceed ${CFD_THRESHOLD_LIMITS.MINUTE.MAX.toLocaleString()}`;
           }
         }
 
         if (formData.enableDetectHour) {
-          if (!formData.hourThreshold || hourVal <= 0) {
+          if (!formData.hourThreshold || hourVal <= 0 || !Number.isInteger(hourVal) || hourVal > CFD_THRESHOLD_LIMITS.HOUR.MAX) {
             newErrors.hourThreshold = 'Hour threshold must be a positive integer';
-          } else if (!Number.isInteger(hourVal)) {
-            newErrors.hourThreshold = 'Hour threshold must be a whole number';
-          } else if (hourVal > CFD_THRESHOLD_LIMITS.HOUR.MAX) {
-            newErrors.hourThreshold = `Hour threshold must not exceed ${CFD_THRESHOLD_LIMITS.HOUR.MAX.toLocaleString()}`;
           } else if (formData.enableDetectMinute && minuteVal > 0 && hourVal <= minuteVal) {
             newErrors.hourThreshold = 'Hour threshold must be greater than minute threshold';
           }
         }
 
         if (formData.enableDetectDay) {
-          if (!formData.dayThreshold || dayVal <= 0) {
+          if (!formData.dayThreshold || dayVal <= 0 || !Number.isInteger(dayVal) || dayVal > CFD_THRESHOLD_LIMITS.DAY.MAX) {
             newErrors.dayThreshold = 'Day threshold must be a positive integer';
-          } else if (!Number.isInteger(dayVal)) {
-            newErrors.dayThreshold = 'Day threshold must be a whole number';
-          } else if (dayVal > CFD_THRESHOLD_LIMITS.DAY.MAX) {
-            newErrors.dayThreshold = `Day threshold must not exceed ${CFD_THRESHOLD_LIMITS.DAY.MAX.toLocaleString()}`;
           } else if (formData.enableDetectHour && hourVal > 0 && dayVal <= hourVal) {
             newErrors.dayThreshold = 'Day threshold must be greater than hour threshold';
           } else if (formData.enableDetectMinute && minuteVal > 0 && dayVal <= minuteVal) {
@@ -401,41 +351,38 @@ export const useCFDConfigurationForm = (
         break;
 
       case 2:
+        if (formData.enableNotification) {
+          const emailString = formData.emailRecipients.trim();
 
-        const emailString = formData.emailRecipients.trim();
-
-        if (!emailString) {
-          newErrors.emailRecipients = 'At least one email recipient is required';
-        } else {
-
-          const emails = emailString
-            .split(/[\n,]+/)
-            .map(e => e.trim())
-            .filter(e => e.length > 0);
-
-          if (emails.length === 0) {
-            newErrors.emailRecipients = 'At least one valid email recipient is required';
+          if (!emailString) {
+            newErrors.emailRecipients = 'At least one email recipient is required when notifications are enabled';
           } else {
+            const emails = emailString
+              .split(/[\n,]+/)
+              .map(e => e.trim())
+              .filter(e => e.length > 0);
 
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            const invalidEmails = emails.filter(email => !emailRegex.test(email));
+            if (emails.length === 0) {
+              newErrors.emailRecipients = 'At least one valid email recipient is required';
+            } else {
+              const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              const invalidEmails = emails.filter(email => !emailRegex.test(email));
 
-            if (invalidEmails.length > 0) {
-              newErrors.emailRecipients = `Invalid email format: ${invalidEmails.slice(0, 3).join(', ')}${invalidEmails.length > 3 ? '...' : ''}`;
+              if (invalidEmails.length > 0) {
+                newErrors.emailRecipients = `Invalid email format: ${invalidEmails.slice(0, 3).join(', ')}${invalidEmails.length > 3 ? '...' : ''}`;
+              }
             }
           }
         }
         break;
 
       case 3:
-
         break;
     }
 
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  }, [formData]);
+  }, [formData, CFD_CONFIG_LEVELS, CFD_FORM_CONSTRAINTS, CFD_THRESHOLD_LIMITS]);
 
 
   const nextStep = useCallback(() => {
@@ -483,15 +430,49 @@ export const useCFDConfigurationForm = (
             newErrors.siteIds = 'Sites are required for campaign-site-level configurations';
           } else if (typeof formData.siteIds === 'string') {
             const siteIds = formData.siteIds.split(/[\n,]+/).map(id => id.trim()).filter(id => id.length > 0);
-            
 
-            const invalidIds = siteIds.filter(id => !/^\d+$/.test(id) || parseInt(id, 10) <= 0);
-            if (invalidIds.length > 0) {
-              newErrors.siteIds = 'Site IDs must be positive integers separated by commas or new lines';
+            if (siteIds.length === 0) {
+              newErrors.siteIds = 'At least one valid Site ID is required';
             } else if (siteIds.length > 1000) {
               newErrors.siteIds = 'Maximum of 1,000 Site IDs allowed';
             } else {
-              delete newErrors.siteIds;
+              const validIds: number[] = [];
+              const invalidIds: string[] = [];
+              const duplicateIds: number[] = [];
+              const outOfRangeIds: number[] = [];
+              const seen = new Set<number>();
+
+              siteIds.forEach(id => {
+                const numId = parseInt(id, 10);
+                if (!isNaN(numId) && numId > 0) {
+                  if (seen.has(numId)) {
+                    if (!duplicateIds.includes(numId)) {
+                      duplicateIds.push(numId);
+                    }
+                  } else {
+                    seen.add(numId);
+                    if (numId > 0 && numId <= 9999999) {
+                      validIds.push(numId);
+                    } else {
+                      outOfRangeIds.push(numId);
+                    }
+                  }
+                } else {
+                  invalidIds.push(id);
+                }
+              });
+
+              if (invalidIds.length > 0) {
+                newErrors.siteIds = `Invalid Site IDs detected: ${invalidIds.slice(0, 3).join(', ')}${invalidIds.length > 3 ? '...' : ''}. Site IDs must be positive integers.`;
+              } else if (outOfRangeIds.length > 0) {
+                newErrors.siteIds = `Site IDs out of range (1-9,999,999): ${outOfRangeIds.slice(0, 3).join(', ')}${outOfRangeIds.length > 3 ? '...' : ''}`;
+              } else if (duplicateIds.length > 0) {
+                newErrors.siteIds = `Duplicate Site IDs found: ${duplicateIds.slice(0, 3).join(', ')}${duplicateIds.length > 3 ? '...' : ''}. Duplicates will be removed automatically.`;
+              } else if (validIds.length === 0) {
+                newErrors.siteIds = 'No valid Site IDs found';
+              } else {
+                delete newErrors.siteIds;
+              }
             }
           }
         } else {
@@ -572,22 +553,26 @@ export const useCFDConfigurationForm = (
         break;
         
       case 'emailRecipients':
-        const emailString = formData.emailRecipients.trim();
-        if (!emailString) {
-          newErrors.emailRecipients = 'At least one email recipient is required';
-        } else {
-          const emails = emailString.split(/[\n,]+/).map(e => e.trim()).filter(e => e.length > 0);
-          if (emails.length === 0) {
-            newErrors.emailRecipients = 'At least one valid email recipient is required';
+        if (formData.enableNotification) {
+          const emailString = formData.emailRecipients.trim();
+          if (!emailString) {
+            newErrors.emailRecipients = 'At least one email recipient is required when notifications are enabled';
           } else {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            const invalidEmails = emails.filter(email => !emailRegex.test(email));
-            if (invalidEmails.length > 0) {
-              newErrors.emailRecipients = `Invalid email format: ${invalidEmails.slice(0, 3).join(', ')}`;
+            const emails = emailString.split(/[\n,]+/).map(e => e.trim()).filter(e => e.length > 0);
+            if (emails.length === 0) {
+              newErrors.emailRecipients = 'At least one valid email recipient is required';
             } else {
-              delete newErrors.emailRecipients;
+              const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              const invalidEmails = emails.filter(email => !emailRegex.test(email));
+              if (invalidEmails.length > 0) {
+                newErrors.emailRecipients = `Invalid email format: ${invalidEmails.slice(0, 3).join(', ')}`;
+              } else {
+                delete newErrors.emailRecipients;
+              }
             }
           }
+        } else {
+          delete newErrors.emailRecipients;
         }
         break;
     }

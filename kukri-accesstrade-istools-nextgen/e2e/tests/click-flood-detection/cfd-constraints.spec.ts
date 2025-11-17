@@ -29,6 +29,10 @@ test.describe('CFD - Configuration Update Constraints', () => {
     await underTest.goto();
     await underTest.waitForLoad();
 
+    // Switch to List View for consistent table structure
+    await underTest.switchToListView();
+    await underTest.waitForLoad();
+
     // Wait for page to be fully interactive and network idle
     await authenticatedPage.waitForLoadState('networkidle');
   });
@@ -57,7 +61,7 @@ test.describe('CFD - Configuration Update Constraints', () => {
       await expect(toastLocator).toBeVisible({ timeout: 8000 });
       const toastText = await toastLocator.textContent();
       expect(toastText).toMatch(/Configuration (enabled|disabled) successfully|Status updated|success/i);
-    } catch (error) {
+    } catch {
       // If toast didn't appear, verify the status actually changed as an alternative validation
       console.log('Toast notification not found, verifying status changed via UI instead');
       const updatedRuleData = await underTest.getRuleData(0);
@@ -132,7 +136,7 @@ test.describe('CFD - Configuration Update Constraints', () => {
     
     try {
       await expect(toastLocator).toBeVisible({ timeout: 8000 });
-    } catch (error) {
+    } catch {
       // If toast didn't appear, verify the bulk action completed by checking bulk actions panel
       console.log('Toast notification not found, verifying bulk action completed via UI state');
       // Check if bulk actions panel is visible (would be hidden if no selections)

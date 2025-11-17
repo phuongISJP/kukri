@@ -266,7 +266,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
             if (onBulkAction) {
                 await onBulkAction(action, relevantIds);
             }
-
+            await new Promise(resolve => setTimeout(resolve, 100));
             setTableState(prev => ({ ...prev, selectedConfigurations: new Set() }));
         } catch (error) {
             throw error;
@@ -681,7 +681,8 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                                                         type="checkbox"
                                                         checked={paginatedData.filter(rule => rule.configLevel !== 'GLOBAL').length > 0 && paginatedData.filter(rule => rule.configLevel !== 'GLOBAL').every(rule => tableState.selectedConfigurations.has(rule.id))}
                                                         onChange={(e) => handleSelectAll(e.target.checked)}
-                                                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                                        disabled={paginatedData.filter(rule => rule.configLevel !== 'GLOBAL').length === 0}
+                                                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 disabled:bg-gray-200 disabled:cursor-not-allowed"
                                                     />
                                                 </th>
                                                 <th

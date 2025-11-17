@@ -386,4 +386,193 @@ process.env.NEXT_PUBLIC_IS_COUNTRY_SELECTION_ENABLED = 'true';
       expect(currentEnv.isCountrySelectionEnabled).toBe(false);
     });
   });
+
+  describe('Mock API Configuration', () => {
+    it('SHOULD set mock API URL WHEN NEXT_PUBLIC_MOCK_API_URL is provided', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_API_URL = 'https://mock.apidog.com/m1/123456';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockApiUrl).toBe('https://mock.apidog.com/m1/123456');
+    });
+
+    it('SHOULD set mockApiUrl to undefined WHEN NEXT_PUBLIC_MOCK_API_URL is not set', () => {
+      // given
+      delete process.env.NEXT_PUBLIC_MOCK_API_URL;
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockApiUrl).toBeUndefined();
+    });
+
+    it('SHOULD parse mock delay as number WHEN NEXT_PUBLIC_MOCK_DELAY is provided', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_DELAY = '1500';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockDelay).toBe(1500);
+      expect(typeof currentEnv.mockDelay).toBe('number');
+    });
+
+    it('SHOULD set mockDelay to undefined WHEN NEXT_PUBLIC_MOCK_DELAY is not set', () => {
+      // given
+      delete process.env.NEXT_PUBLIC_MOCK_DELAY;
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockDelay).toBeUndefined();
+    });
+
+    it('SHOULD parse mock endpoints as array WHEN NEXT_PUBLIC_MOCK_ENDPOINTS is provided', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_ENDPOINTS = '/api/campaigns,/api/users,/api/reports/*';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockEndpoints).toEqual(['/api/campaigns', '/api/users', '/api/reports/*']);
+      expect(Array.isArray(currentEnv.mockEndpoints)).toBe(true);
+      expect(currentEnv.mockEndpoints).toHaveLength(3);
+    });
+
+    it('SHOULD trim whitespace from mock endpoints WHEN parsing comma-separated list', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_ENDPOINTS = '/api/campaigns , /api/users , /api/reports/*';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockEndpoints).toEqual(['/api/campaigns', '/api/users', '/api/reports/*']);
+    });
+
+    it('SHOULD set mockEndpoints to undefined WHEN NEXT_PUBLIC_MOCK_ENDPOINTS is not set', () => {
+      // given
+      delete process.env.NEXT_PUBLIC_MOCK_ENDPOINTS;
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockEndpoints).toBeUndefined();
+    });
+
+    it('SHOULD parse mock error rate as number WHEN NEXT_PUBLIC_MOCK_ERROR_RATE is provided', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_ERROR_RATE = '15.5';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockErrorRate).toBe(15.5);
+      expect(typeof currentEnv.mockErrorRate).toBe('number');
+    });
+
+    it('SHOULD set mockErrorRate to undefined WHEN NEXT_PUBLIC_MOCK_ERROR_RATE is not set', () => {
+      // given
+      delete process.env.NEXT_PUBLIC_MOCK_ERROR_RATE;
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockErrorRate).toBeUndefined();
+    });
+
+    it('SHOULD configure complete mock environment WHEN all mock variables are set', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_API_URL = 'https://mock.apidog.com/m1/123456';
+      process.env.NEXT_PUBLIC_MOCK_DELAY = '2000';
+      process.env.NEXT_PUBLIC_MOCK_ENDPOINTS = '/api/campaigns,/api/users';
+      process.env.NEXT_PUBLIC_MOCK_ERROR_RATE = '10';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockApiUrl).toBe('https://mock.apidog.com/m1/123456');
+      expect(currentEnv.mockDelay).toBe(2000);
+      expect(currentEnv.mockEndpoints).toEqual(['/api/campaigns', '/api/users']);
+      expect(currentEnv.mockErrorRate).toBe(10);
+    });
+
+    it('SHOULD handle zero mock delay WHEN NEXT_PUBLIC_MOCK_DELAY is 0', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_DELAY = '0';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockDelay).toBe(0);
+    });
+
+    it('SHOULD handle zero mock error rate WHEN NEXT_PUBLIC_MOCK_ERROR_RATE is 0', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_ERROR_RATE = '0';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockErrorRate).toBe(0);
+    });
+
+    it('SHOULD handle single mock endpoint WHEN NEXT_PUBLIC_MOCK_ENDPOINTS has one value', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_ENDPOINTS = '/api/campaigns';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockEndpoints).toEqual(['/api/campaigns']);
+      expect(currentEnv.mockEndpoints).toHaveLength(1);
+    });
+
+    it('SHOULD handle empty string for mock API URL WHEN NEXT_PUBLIC_MOCK_API_URL is empty', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_API_URL = '';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockApiUrl).toBe('');
+    });
+
+    it('SHOULD handle NaN for mock delay WHEN NEXT_PUBLIC_MOCK_DELAY is invalid', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_DELAY = 'invalid';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockDelay).toBeNaN();
+    });
+
+    it('SHOULD handle NaN for mock error rate WHEN NEXT_PUBLIC_MOCK_ERROR_RATE is invalid', () => {
+      // given
+      process.env.NEXT_PUBLIC_MOCK_ERROR_RATE = 'invalid';
+
+      // when
+      const { currentEnv } = require('../environment');
+
+      // then
+      expect(currentEnv.mockErrorRate).toBeNaN();
+    });
+  });
 });

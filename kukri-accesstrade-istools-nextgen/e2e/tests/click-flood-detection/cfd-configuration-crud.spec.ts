@@ -280,9 +280,11 @@ test.describe('CFD - Configuration CRUD Operations', () => {
     await formModal.clickNext();
     await authenticatedPage.waitForTimeout(1000);
 
-    // when: User enters invalid email format
-    await formModal.fillEmailRecipients('invalid-email-format');
-    await formModal.setStatus(true);
+    // when: User enables email notifications and enters invalid email format
+    await formModal.fillStepNotifications({
+      emailRecipients: 'invalid-email-format',
+      status: true
+    });
     await formModal.clickNext();
 
     // then: Should show validation error or stay on step 2
@@ -440,13 +442,17 @@ test.describe('CFD - Configuration CRUD Operations', () => {
     await formModal.clickNext();
     await authenticatedPage.waitForTimeout(500);
 
+    // Ensure we're on step 3 (review step)
+    const currentStep = await formModal.getCurrentStep();
+    expect(currentStep).toBe(3);
+
     // when: User reaches review step
     const reviewSummary = await formModal.getReviewSummary();
 
     // then: Review should show all data
     expect(reviewSummary.configLevel).toBeTruthy();
     expect(reviewSummary.status).toBeTruthy();
-    await expect(formModal.reviewSummary).toBeVisible();
+    await expect(formModal.reviewSummary).toBeVisible({ timeout: 10000 });
   });
 
   test('SHOULD handle form submission errors gracefully WHEN submission fails', async ({
@@ -469,17 +475,40 @@ test.describe('CFD - Configuration CRUD Operations', () => {
     await formModal.fillThreshold('minute', 999999, true);
     await formModal.clickNext();
 
-    await formModal.fillEmailRecipients('test@example.com');
-    await formModal.setStatus(true);
+    await formModal.fillStepNotifications({
+      emailRecipients: 'test@example.com',
+      status: true,
+    });
     await formModal.clickNext();
+
+    // Ensure we're on review step before submitting
+    const currentStep = await formModal.getCurrentStep();
+    expect(currentStep).toBe(3);
 
     // when: User attempts to submit
     await formModal.clickSubmit();
-    await authenticatedPage.waitForTimeout(2000);
+    
+    // Wait for either modal to close (success) or error to appear (failure)
+    // Use a reasonable timeout to avoid hanging
+    try {
+      await Promise.race([
+        formModal.modal.waitFor({ state: 'hidden', timeout: 10000 }),
+        authenticatedPage.waitForTimeout(3000).then(() => {
+          // After 3 seconds, check for errors
+          return formModal.hasValidationError();
+        })
+      ]);
+    } catch (error) {
+      // Timeout is acceptable - just check the state
+    }
+
+    await authenticatedPage.waitForTimeout(1000);
 
     // then: Should either show error or close modal
     const hasError = await formModal.hasValidationError();
-    const isModalOpen = await formModal.modal.isVisible();
-    expect(hasError || !isModalOpen).toBeDefined();
+    const isModalOpen = await formModal.modal.isVisible().catch(() => false);
+    
+    // Test passes if either error is shown OR modal is closed
+    expect(hasError || !isModalOpen).toBeTruthy();
   });
 });
