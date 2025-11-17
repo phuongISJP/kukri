@@ -1,11 +1,13 @@
 'use client';
 
-import React, {useState} from 'react';
+import React, {useMemo, useState} from 'react';
 import {usePathname, useRouter} from 'next/navigation';
 import {BarChart3, ChevronLeft, Home, LogOut, Menu, Search, Shield, X,} from 'lucide-react';
 import {useAuth} from '@/hooks/useAuth';
 import {useSidebar} from '@/contexts/SidebarContext';
 import {getTestId} from '@/utils/testId';
+import {usePermission} from '@/hooks/usePermission';
+import {PERMISSIONS} from '@/constants/permissions';
 
 export interface NavigationItem {
   id: string;
@@ -61,6 +63,9 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
   const pathname = usePathname();
   const { signOut } = useAuth();
   const { isOpen, isCollapsed, isMobile, toggleSidebar, toggleCollapse, closeSidebar } = useSidebar();
+  
+  // Check permission for Click Flood Detection feature
+  const { hasPermission: hasClickFloodPermission, loading: permissionLoading } = usePermission(PERMISSIONS.CLICK_FLOOD.READ);
 
 
   React.useEffect(() => {
@@ -92,8 +97,23 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
     }
   };
 
+  // Filter navigation items based on permissions
+  const permissionFilteredItems = useMemo(() => {
+    if (permissionLoading) {
+      // While loading, show all items except CFD
+      return navigationItems.filter(item => item.id !== 'click-flood-detection');
+    }
 
-  const filteredItems = navigationItems.filter(item =>
+    return navigationItems.filter(item => {
+      // Filter out Click Flood Detection if user doesn't have permission
+      if (item.id === 'click-flood-detection' && !hasClickFloodPermission) {
+        return false;
+      }
+      return true;
+    });
+  }, [navigationItems, hasClickFloodPermission, permissionLoading]);
+
+  const filteredItems = permissionFilteredItems.filter(item =>
     item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     item.description?.toLowerCase().includes(searchQuery.toLowerCase())
   );

@@ -11,6 +11,14 @@ import {ApiError} from '@/lib/api-error';
 import {ApiCache} from '@/lib/api-cache';
 import {ApiLogger} from '@/lib/api-logger';
 import {InterceptorManager} from '@/lib/api-interceptors';
+import {
+    applyMockDelay,
+    shouldSimulateError,
+    getSimulatedErrorStatus,
+    generateMockErrorResponse,
+    shouldUseMock,
+    isMockEnabled
+} from '@/utils/mock.utils';
 
 export class ApiService implements ApiServiceInstance {
   private config: ApiServiceConfig;
@@ -371,6 +379,126 @@ export class ApiService implements ApiServiceInstance {
       throw new ApiError('Mock API URL not configured. Set NEXT_PUBLIC_MOCK_API_URL in environment variables.');
     }
     return this.request<T>({ ...config, method: 'DELETE', url, baseURL: this.config.mockBaseUrl });
+  }
+
+  /**
+   * Enhanced Mock API GET method with delay and error simulation
+   */
+  public async getMockWithDelay<T = unknown>(url: string, config?: ApiRequestConfig & { mockDelay?: number }): Promise<ApiResponse<T>> {
+    if (!this.config.mockBaseUrl) {
+      throw new ApiError('Mock API URL not configured. Set NEXT_PUBLIC_MOCK_API_URL in environment variables.');
+    }
+
+    // Apply mock delay before making the request
+    await applyMockDelay(config?.mockDelay);
+
+    // Simulate error if configured
+    if (shouldSimulateError()) {
+      const errorStatus = getSimulatedErrorStatus(url);
+      const errorResponse = generateMockErrorResponse(errorStatus, url);
+      throw new ApiError(
+        errorResponse.errorMessage,
+        errorStatus,
+        'Mock Error Simulation',
+        { ...config, method: 'GET', url },
+        null,
+        { data: errorResponse, status: errorStatus, statusText: 'Mock Error', headers: {}, config }
+      );
+    }
+
+    return this.request<T>({ ...config, method: 'GET', url, baseURL: this.config.mockBaseUrl });
+  }
+
+  /**
+   * Enhanced Mock API POST method with delay and error simulation
+   */
+  public async postMockWithDelay<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig & { mockDelay?: number }): Promise<ApiResponse<T>> {
+    if (!this.config.mockBaseUrl) {
+      throw new ApiError('Mock API URL not configured. Set NEXT_PUBLIC_MOCK_API_URL in environment variables.');
+    }
+
+    // Apply mock delay before making the request
+    await applyMockDelay(config?.mockDelay);
+
+    // Simulate error if configured
+    if (shouldSimulateError()) {
+      const errorStatus = getSimulatedErrorStatus(url);
+      const errorResponse = generateMockErrorResponse(errorStatus, url);
+      throw new ApiError(
+        errorResponse.errorMessage,
+        errorStatus,
+        'Mock Error Simulation',
+        { ...config, method: 'POST', url, data },
+        null,
+        { data: errorResponse, status: errorStatus, statusText: 'Mock Error', headers: {}, config }
+      );
+    }
+
+    return this.request<T>({ ...config, method: 'POST', url, data, baseURL: this.config.mockBaseUrl });
+  }
+
+  /**
+   * Smart method that automatically chooses between real API and mock API based on configuration
+   */
+  public async getWithOverride<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (isMockEnabled() && shouldUseMock(url)) {
+      return this.getMock<T>(url, config);
+    }
+    return this.get<T>(url, config);
+  }
+
+  /**
+   * Smart method that automatically chooses between real API and mock API based on configuration
+   */
+  public async postWithOverride<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (isMockEnabled() && shouldUseMock(url)) {
+      return this.postMock<T>(url, data, config);
+    }
+    return this.post<T>(url, data, config);
+  }
+
+  /**
+   * Smart method that automatically chooses between real API and mock API based on configuration
+   */
+  public async putWithOverride<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (isMockEnabled() && shouldUseMock(url)) {
+      return this.putMock<T>(url, data, config);
+    }
+    return this.put<T>(url, data, config);
+  }
+
+  /**
+   * Smart method that automatically chooses between real API and mock API based on configuration
+   */
+  public async patchWithOverride<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (isMockEnabled() && shouldUseMock(url)) {
+      return this.patchMock<T>(url, data, config);
+    }
+    return this.patch<T>(url, data, config);
+  }
+
+  /**
+   * Smart method that automatically chooses between real API and mock API based on configuration
+   */
+  public async deleteWithOverride<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (isMockEnabled() && shouldUseMock(url)) {
+      return this.deleteMock<T>(url, config);
+    }
+    return this.delete<T>(url, config);
+  }
+
+  /**
+   * Universal smart request method that automatically routes to mock or real API based on configuration
+   */
+  public async requestWithOverride<T = unknown>(config: ApiRequestConfig): Promise<ApiResponse<T>> {
+    const url = config.url || '';
+
+    if (isMockEnabled() && shouldUseMock(url)) {
+      const mockConfig = { ...config, baseURL: this.config.mockBaseUrl };
+      return this.request<T>(mockConfig);
+    }
+
+    return this.request<T>(config);
   }
 
   public addRequestInterceptor(interceptor: Omit<RequestInterceptor, 'id'>): string {

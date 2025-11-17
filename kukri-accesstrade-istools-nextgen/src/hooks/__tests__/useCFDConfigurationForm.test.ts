@@ -210,7 +210,8 @@ describe('useCFDConfigurationForm', () => {
 
         act(() => {
           result.current.setFieldValue('configLevel', 'CAMPAIGN_SITE');
-          result.current.setFieldValue('siteIds', '1, -2, abc');
+          result.current.setFieldValue('campaignId', '123'); // Required for CAMPAIGN_SITE
+          result.current.setFieldValue('siteIds', '-2, abc'); // Only invalid IDs
         });
 
         // when
@@ -346,6 +347,7 @@ describe('useCFDConfigurationForm', () => {
         const { result } = renderHook(() => useCFDConfigurationForm('create'));
 
         act(() => {
+          result.current.setFieldValue('enableNotification', true); // Enable notifications first
           result.current.setFieldValue('emailRecipients', 'valid@example.com, invalid-email');
         });
 
@@ -420,6 +422,7 @@ describe('useCFDConfigurationForm', () => {
       const { result } = renderHook(() => useCFDConfigurationForm('create'));
 
       act(() => {
+        result.current.setFieldValue('enableNotification', true); // Enable notifications first
         result.current.setFieldValue('emailRecipients', 'invalid-email');
       });
 

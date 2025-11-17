@@ -17,7 +17,12 @@ import {
 } from '@/store/features/cfd/cfdApi';
 import CFDConfigurationFormModal from './CFDConfigurationFormModal';
 import { LoadingSpinner } from '@/components/ui/tailwind';
-const ClickFloodDetectionClient: React.FC = () => {
+
+interface ClickFloodDetectionClientProps {
+  hasWritePermission: boolean;
+}
+
+const ClickFloodDetectionClient: React.FC<ClickFloodDetectionClientProps> = ({ hasWritePermission }) => {
   const [viewMode, setViewMode] = useState<CFDViewMode>(CFD_VIEW_MODES.GROUP);
   const { 
     data: configurations = [], 
@@ -228,6 +233,7 @@ const ClickFloodDetectionClient: React.FC = () => {
           error={errorMessage}
           onRetry={refetch}
           isBulkActionInProgress={isToggling}
+          hasWritePermission={hasWritePermission}
         />
       </div>
       <CFDConfigurationFormModal

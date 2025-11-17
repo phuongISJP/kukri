@@ -42,6 +42,7 @@ interface CFDDataTableProps {
     onAddConfiguration?: () => void;
     onEditConfiguration?: (configuration: CFDConfigurationWithInheritance) => void;
     onViewModeChange?: (mode: CFDViewMode) => void;
+    hasWritePermission?: boolean;
     className?: string;
 }
 
@@ -57,6 +58,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
     onAddConfiguration,
     onEditConfiguration,
     onViewModeChange,
+    hasWritePermission = false,
     className
 }) => {
     const [tableState, setTableState] = useState<CFDTableState>({
@@ -264,7 +266,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
             if (onBulkAction) {
                 await onBulkAction(action, relevantIds);
             }
-
+            await new Promise(resolve => setTimeout(resolve, 100));
             setTableState(prev => ({ ...prev, selectedConfigurations: new Set() }));
         } catch (error) {
             throw error;
@@ -422,6 +424,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                     checked={rule.status}
                     onChange={(checked) => handleStatusToggle(rule.id, checked)}
                     disabled={
+                        !hasWritePermission ||
                         rule.configLevel === CFD_CONFIG_LEVELS.GLOBAL || 
                         updatingRules.has(rule.id) || 
                         bulkUpdatingRules.has(rule.id)
@@ -437,8 +440,13 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <button
-                                onClick={() => onEditConfiguration?.(rule)}
-                                className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
+                                onClick={() => hasWritePermission && onEditConfiguration?.(rule)}
+                                disabled={!hasWritePermission}
+                                className={`p-2 rounded-md transition-colors ${
+                                    hasWritePermission 
+                                        ? 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' 
+                                        : 'text-gray-300 cursor-not-allowed'
+                                }`}
                             >
                                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -447,7 +455,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                             </button>
                         </TooltipTrigger>
                         <TooltipContent className="bg-gray-900 text-white border-gray-900">
-                            <p>Edit configuration</p>
+                            <p>{hasWritePermission ? 'Edit configuration' : 'You do not have permission to edit configurations'}</p>
                         </TooltipContent>
                     </Tooltip>
                 </div>
@@ -482,8 +490,8 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                         </div>
 
                         <div className="flex items-center gap-2">
-                            {/* Bulk Actions */}
-                            {tableState.selectedConfigurations.size > 0 && (
+                            {/* Bulk Actions - Only show when user has write permission */}
+                            {tableState.selectedConfigurations.size > 0 && hasWritePermission && (
                                 <>
                                     <button
                                         {...getTestId('bulk-enable-button')}
@@ -544,7 +552,13 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                             {onAddConfiguration && (
                                 <button
                                     onClick={onAddConfiguration}
-                                    className="px-3 py-1.5 text-sm font-medium text-white bg-primary-600 border border-primary-600 rounded-md hover:bg-primary-700 flex items-center gap-1"
+                                    disabled={!hasWritePermission}
+                                    className={`px-3 py-1.5 text-sm font-medium flex items-center gap-1 rounded-md ${
+                                        hasWritePermission 
+                                            ? 'text-white bg-primary-600 border border-primary-600 hover:bg-primary-700' 
+                                            : 'text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed'
+                                    }`}
+                                    title={!hasWritePermission ? 'You do not have permission to add configurations' : undefined}
                                 >
                                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -609,7 +623,13 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                             {onAddConfiguration && (
                                 <button
                                     onClick={onAddConfiguration}
-                                    className="px-4 py-2 text-sm font-medium text-white bg-primary-600 border border-primary-600 rounded-md hover:bg-primary-700 flex items-center gap-2 mx-auto"
+                                    disabled={!hasWritePermission}
+                                    className={`px-4 py-2 text-sm font-medium flex items-center gap-2 mx-auto rounded-md ${
+                                        hasWritePermission 
+                                            ? 'text-white bg-primary-600 border border-primary-600 hover:bg-primary-700' 
+                                            : 'text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed'
+                                    }`}
+                                    title={!hasWritePermission ? 'You do not have permission to add configurations' : undefined}
                                 >
                                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -648,6 +668,7 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                                 onSelectRule={handleSelectRule}
                                 onStatusToggle={handleStatusToggle}
                                 onEditConfiguration={onEditConfiguration}
+                                hasWritePermission={hasWritePermission}
                             />
                         ) : (
                             <div className="bg-white border border-gray-200 rounded-lg">
@@ -660,7 +681,8 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                                                         type="checkbox"
                                                         checked={paginatedData.filter(rule => rule.configLevel !== 'GLOBAL').length > 0 && paginatedData.filter(rule => rule.configLevel !== 'GLOBAL').every(rule => tableState.selectedConfigurations.has(rule.id))}
                                                         onChange={(e) => handleSelectAll(e.target.checked)}
-                                                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                                        disabled={paginatedData.filter(rule => rule.configLevel !== 'GLOBAL').length === 0}
+                                                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 disabled:bg-gray-200 disabled:cursor-not-allowed"
                                                     />
                                                 </th>
                                                 <th

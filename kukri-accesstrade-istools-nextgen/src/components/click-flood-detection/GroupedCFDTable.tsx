@@ -13,6 +13,7 @@ interface GroupedCFDTableProps {
   onSelectRule: (ruleId: number, selected: boolean) => void;
   onStatusToggle: (ruleId: number, status: boolean) => Promise<void>;
   onEditConfiguration?: (configuration: CFDConfigurationWithInheritance) => void;
+  hasWritePermission?: boolean;
   className?: string;
 }
 
@@ -24,6 +25,7 @@ const GroupedCFDTable: React.FC<GroupedCFDTableProps> = ({
   onSelectRule,
   onStatusToggle,
   onEditConfiguration,
+  hasWritePermission = false,
   className
 }) => {
   const groupedData = useMemo(() => {
@@ -47,6 +49,7 @@ const GroupedCFDTable: React.FC<GroupedCFDTableProps> = ({
           onSelectRule={onSelectRule}
           onStatusToggle={onStatusToggle}
           onEditConfiguration={onEditConfiguration}
+          hasWritePermission={hasWritePermission}
         />
 
         {/* Campaign Level Panel */}
@@ -59,6 +62,7 @@ const GroupedCFDTable: React.FC<GroupedCFDTableProps> = ({
           onSelectRule={onSelectRule}
           onStatusToggle={onStatusToggle}
           onEditConfiguration={onEditConfiguration}
+          hasWritePermission={hasWritePermission}
         />
 
         {/* Campaign Site Level Panel */}
@@ -71,6 +75,7 @@ const GroupedCFDTable: React.FC<GroupedCFDTableProps> = ({
           onSelectRule={onSelectRule}
           onStatusToggle={onStatusToggle}
           onEditConfiguration={onEditConfiguration}
+          hasWritePermission={hasWritePermission}
         />
       </div>
     </TooltipProvider>

@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { BulkAction } from '@/types/cfd';
 import { Power, PowerOff } from 'lucide-react';
-import {getTestId, getTestIdValue} from '@/utils/testId';
+import {getTestId} from '@/utils/testId';
 import { Button } from '../ui/tailwind';
 import { CFD_ACTION_TYPES } from '@/constants/cfd';
 

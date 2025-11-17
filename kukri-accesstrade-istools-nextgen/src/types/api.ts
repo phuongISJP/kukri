@@ -146,7 +146,17 @@ export interface ApiServiceInstance {
   patchMock<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
   deleteMock<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
 
+  getMockWithDelay<T = unknown>(url: string, config?: ApiRequestConfig & { mockDelay?: number }): Promise<ApiResponse<T>>;
+  postMockWithDelay<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig & { mockDelay?: number }): Promise<ApiResponse<T>>;
+
+  getWithOverride<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
+  postWithOverride<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
+  putWithOverride<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
+  patchWithOverride<T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
+  deleteWithOverride<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>>;
+
   request<T = unknown>(config: ApiRequestConfig): Promise<ApiResponse<T>>;
+  requestWithOverride<T = unknown>(config: ApiRequestConfig): Promise<ApiResponse<T>>;
 
 
   addRequestInterceptor(interceptor: RequestInterceptor): string;
