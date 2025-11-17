@@ -38,7 +38,7 @@ export const makeStore = () => {
         .concat(cfdApi.middleware)
         .concat(authApi.middleware)
         .concat(rankHistoryApi.middleware)
-        .concat(sessionApi.middleware),
+        .concat(sessionApi.middleware)
         .concat(permissionApi.middleware),
   });
 

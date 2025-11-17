@@ -257,6 +257,18 @@ export const useCFDConfigurationForm = (
 
     if (field === 'minuteThreshold' || field === 'hourThreshold' || field === 'dayThreshold' || field === 'siteIds' || field === 'emailRecipients' || field === 'enableNotification') {
       setTouchedFields(prev => new Set(prev).add(field));
+
+      // Clear threshold field errors immediately when valid values are set
+      if (field === 'minuteThreshold' || field === 'hourThreshold' || field === 'dayThreshold') {
+        const val = typeof value === 'string' ? parseFloat(value) : 0;
+        if (val > 0 && Number.isInteger(val)) {
+          setErrors(prev => {
+            const newErrors = { ...prev };
+            delete newErrors[field];
+            return newErrors;
+          });
+        }
+      }
     }
 
     if (field === 'enableDetectMinute' || field === 'enableDetectHour' || field === 'enableDetectDay') {
@@ -322,7 +334,10 @@ export const useCFDConfigurationForm = (
         const dayVal = formData.dayThreshold ? parseFloat(formData.dayThreshold) : 0;
 
         if (!formData.enableDetectMinute && !formData.enableDetectHour && !formData.enableDetectDay) {
-          newErrors.thresholds = 'At least one threshold must be enabled';
+          // Don't set specific field errors when no thresholds are enabled
+          // Just return false to indicate validation failure
+          setErrors(newErrors);
+          return false;
         }
 
         if (formData.enableDetectMinute) {
