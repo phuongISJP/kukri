@@ -12,7 +12,7 @@ export const availableLanguages: Item[] = [
     new Item("ja", "日本語 - JA"),
     new Item("th", "ภาษาไทย - TH"),
     new Item("vi", "Tiếng Việt - VI"),
-    new Item("zh_TW", "繁體中文 - ZH")
+    new Item("zh", "繁體中文 - ZH")
 ];
 
 export const defaultLanguageByCountryCode: Item[] = [
@@ -21,7 +21,7 @@ export const defaultLanguageByCountryCode: Item[] = [
     new Item("id", "id"),
     new Item("sg", "en"),
     new Item("my", "en"),
-    new Item("tw", "zh_TW")
+    new Item("tw", "zh")
 ];
 export const languageCodeSeparator: string = '-';
 export const agencyIdParam: string = 'agency_id';
