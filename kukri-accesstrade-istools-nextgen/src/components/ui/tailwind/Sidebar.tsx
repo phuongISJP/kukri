@@ -46,6 +46,13 @@ const defaultNavigationItems: NavigationItem[] = [
     href: "/istools/click-flood-detection",
     description: "Monitor and detect click fraud patterns"
   },
+  {
+    id: "click-session",
+    name: "Click Session",
+    icon: Search,
+    href: "/istools/click-session",
+    description: "Search and view click session data"
+  },
 
 ];
 

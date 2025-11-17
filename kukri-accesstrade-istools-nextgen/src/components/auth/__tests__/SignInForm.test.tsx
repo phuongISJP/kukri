@@ -345,7 +345,7 @@ describe('SignInForm', () => {
       const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
       mockSignIn.mockRejectedValue(new Error('Authentication failed'));
       mockSearchParamsGet.mockReturnValue(null);
-      
+
       render(<SignInForm />);
       const userIdInput = screen.getByLabelText(/user id/i);
       const passwordInput = screen.getByLabelText(/password/i);
@@ -358,13 +358,16 @@ describe('SignInForm', () => {
 
       // then - wait for sign in to be called and error to be logged
       await waitFor(() => {
-        expect(mockSignIn).toHaveBeenCalled();
+        expect(mockSignIn).toHaveBeenCalledWith({
+          id: 'testuser',
+          password: 'wrongpass'
+        });
         expect(consoleError).toHaveBeenCalledWith('Sign in failed:', expect.any(Error));
       });
 
-      // then - button should not be in loading state (error was handled)
+      expect(mockPush).not.toHaveBeenCalled();
       expect(signInButton).not.toBeDisabled();
-      
+
       consoleError.mockRestore();
     });
 
