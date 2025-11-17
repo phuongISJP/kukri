@@ -61,8 +61,8 @@ export async function getAuthCookies(page: Page) {
 export const test = base.extend<AuthFixtures>({
   // Provide an authenticated page that uses saved storage state
   authenticatedPage: async ({ browser }, use) => {
-    // Use absolute path to match global-setup
-    const authStatePath = path.resolve(process.cwd(), 'e2e/.auth/user.json');
+    // Use absolute path relative to this file's location
+    const authStatePath = path.resolve(__dirname, '../.auth/user.json');
 
     // Check if auth state file exists
     if (!fs.existsSync(authStatePath)) {
@@ -142,8 +142,8 @@ export const test = base.extend<AuthFixtures>({
 
   // Provide authenticated user details
   authenticatedUser: async ({ browser }, use) => {
-    // Use absolute path to match global-setup
-    const authStatePath = path.resolve(process.cwd(), 'e2e/.auth/user.json');
+    // Use absolute path relative to this file's location
+    const authStatePath = path.resolve(__dirname, '../.auth/user.json');
     
     if (!fs.existsSync(authStatePath)) {
       throw new Error(`Authentication state file not found at ${authStatePath}. Run global-setup first.`);
