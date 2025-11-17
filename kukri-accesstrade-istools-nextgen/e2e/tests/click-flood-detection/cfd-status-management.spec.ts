@@ -58,13 +58,16 @@ test.describe('CFD - Configuration Status Management', () => {
 
     // when: User toggles status
     await underTest.toggleRuleStatus(targetIndex);
-    
-    // Wait for mock API to process
-    await authenticatedPage.waitForTimeout(500);
-    
+
+    // Wait longer for mock API and React state to process
+    await authenticatedPage.waitForTimeout(1500);
+
     // Reload page to fetch updated data from mock (RTK Query cache doesn't auto-refetch)
     await authenticatedPage.reload();
     await underTest.waitForLoad();
+
+    // Additional wait after page reload to ensure data is fully loaded
+    await authenticatedPage.waitForTimeout(1000);
 
     // then: Status should change
     const updatedData = await underTest.getRuleData(targetIndex);
@@ -94,13 +97,16 @@ test.describe('CFD - Configuration Status Management', () => {
 
     // when: User toggles status
     await underTest.toggleRuleStatus(targetIndex);
-    
-    // Wait for mock API to process
-    await authenticatedPage.waitForTimeout(500);
+
+    // Wait longer for mock API and React state to process
+    await authenticatedPage.waitForTimeout(1500);
     
     // Reload page to fetch updated data from mock (RTK Query cache doesn't auto-refetch)
     await authenticatedPage.reload();
     await underTest.waitForLoad();
+
+    // Additional wait after page reload to ensure data is fully loaded
+    await authenticatedPage.waitForTimeout(1000);
 
     // then: Status should change
     const updatedData = await underTest.getRuleData(targetIndex);
@@ -286,13 +292,13 @@ test.describe('CFD - Configuration Status Management', () => {
     test.skip(ruleCount === 0, 'No rules available for testing');
 
     await underTest.selectAllRules();
-    await authenticatedPage.waitForTimeout(300);
+    await authenticatedPage.waitForTimeout(1000);
     let selectedCount = await underTest.getSelectedCount();
     expect(selectedCount).toBeGreaterThan(0);
 
     // when: User clicks select-all again to deselect
     await underTest.deselectAllRules();
-    await authenticatedPage.waitForTimeout(300);
+    await authenticatedPage.waitForTimeout(1000);
 
     // then: All configurations should be deselected
     selectedCount = await underTest.getSelectedCount();

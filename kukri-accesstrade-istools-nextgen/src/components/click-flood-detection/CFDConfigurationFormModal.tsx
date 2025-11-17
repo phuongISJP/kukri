@@ -14,6 +14,110 @@ import AlertDialog from '@/components/ui/AlertDialog';
 import { getTestId } from '@/utils/testId';
 
 import { CFD_FORM_MODES, CFD_CONFIG_LEVELS, CFD_FORM_STEPS, CFD_FORM_STEP_INDEX, CFD_DRAFT_NOTIFICATION_TIMEOUT } from '@/constants/cfd';
+
+// SiteID Validation Summary Component
+const SiteIDValidationSummary: React.FC<{ siteIds: string }> = ({ siteIds }) => {
+    const parseSiteIds = (input: string) => {
+        return input
+            .split(/[\n,]+/)
+            .map(id => id.trim())
+            .filter(id => id.length > 0);
+    };
+
+    const validateSiteIds = (siteIdArray: string[]) => {
+        const validIds: number[] = [];
+        const invalidIds: string[] = [];
+        const duplicateIds: number[] = [];
+        const outOfRangeIds: number[] = [];
+
+        const seen = new Set<number>();
+
+        siteIdArray.forEach(id => {
+            const numId = parseInt(id, 10);
+            if (!isNaN(numId) && numId > 0) {
+                if (seen.has(numId)) {
+                    if (!duplicateIds.includes(numId)) {
+                        duplicateIds.push(numId);
+                    }
+                } else {
+                    seen.add(numId);
+                    // Check if ID is within reasonable range (1 to 9,999,999)
+                    if (numId <= 9999999) {
+                        validIds.push(numId);
+                    } else {
+                        outOfRangeIds.push(numId);
+                    }
+                }
+            } else {
+                invalidIds.push(id);
+            }
+        });
+
+        return { validIds, invalidIds, duplicateIds, outOfRangeIds };
+    };
+
+    const siteIdArray = parseSiteIds(siteIds);
+    const { validIds, invalidIds, duplicateIds, outOfRangeIds } = validateSiteIds(siteIdArray);
+
+    if (siteIdArray.length === 0) {
+        return null;
+    }
+
+    const hasIssues = invalidIds.length > 0 || duplicateIds.length > 0 || outOfRangeIds.length > 0;
+
+    return (
+        <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-3 text-xs">
+                <div className="flex items-center gap-1">
+                    <div className={`w-2 h-2 rounded-full ${validIds.length > 0 ? 'bg-green-500' : 'bg-gray-300'}`} />
+                    <span className="text-gray-600">{validIds.length} valid</span>
+                </div>
+                {invalidIds.length > 0 && (
+                    <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-red-500" />
+                        <span className="text-red-600">{invalidIds.length} invalid</span>
+                    </div>
+                )}
+                {outOfRangeIds.length > 0 && (
+                    <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-orange-500" />
+                        <span className="text-orange-600">{outOfRangeIds.length} out of range</span>
+                    </div>
+                )}
+                {duplicateIds.length > 0 && (
+                    <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-yellow-500" />
+                        <span className="text-yellow-600">{duplicateIds.length} duplicates</span>
+                    </div>
+                )}
+            </div>
+
+            {/* Show detailed validation feedback */}
+            {hasIssues && (
+                <div className="text-xs space-y-1">
+                    {invalidIds.length > 0 && (
+                        <div className="text-red-600">
+                            Invalid: {invalidIds.slice(0, 3).join(', ')}
+                            {invalidIds.length > 3 && ` +${invalidIds.length - 3} more`}
+                        </div>
+                    )}
+                    {outOfRangeIds.length > 0 && (
+                        <div className="text-orange-600">
+                            Out of range (1-9,999,999): {outOfRangeIds.slice(0, 3).join(', ')}
+                            {outOfRangeIds.length > 3 && ` +${outOfRangeIds.length - 3} more`}
+                        </div>
+                    )}
+                    {duplicateIds.length > 0 && (
+                        <div className="text-yellow-600">
+                            Duplicates: {duplicateIds.slice(0, 3).join(', ')}
+                            {duplicateIds.length > 3 && ` +${duplicateIds.length - 3} more`}
+                        </div>
+                    )}
+                </div>
+            )}
+        </div>
+    );
+};
 const configLevelOptions: SelectOption<string>[] = [
     { value: CFD_CONFIG_LEVELS.GLOBAL, label: 'Global' },
     { value: CFD_CONFIG_LEVELS.CAMPAIGN, label: 'Campaign' },
@@ -60,7 +164,7 @@ const CFDConfigurationFormModal: React.FC<CFDConfigurationFormModalProps> = ({
             hasInitializedRef.current = true;
             setIsDraftLoading(true);
 
-            const timeoutId = setTimeout(() => {
+            setTimeout(() => {
                 const hasDraft = loadDraft();
                 if (hasDraft) {
                     setShowDraftNotification(true);
@@ -108,7 +212,8 @@ const CFDConfigurationFormModal: React.FC<CFDConfigurationFormModalProps> = ({
     };
 
     const handleNext = () => {
-        if (validateStep(currentStep)) {
+        const isValid = validateStep(currentStep);
+        if (isValid) {
             nextStep();
         }
     };
@@ -125,17 +230,21 @@ const CFDConfigurationFormModal: React.FC<CFDConfigurationFormModalProps> = ({
                 .map(e => e.trim())
                 .filter(e => e.length > 0);
 
-            const siteIds = formData.siteIds && typeof formData.siteIds === 'string'
-                ? formData.siteIds
-                    .split(/[\n,]+/)
-                    .map(id => parseInt(id.trim(), 10))
-                    .filter(id => !isNaN(id))
-                : [];
+            let siteIds: number[] | null = null;
+            if (formData.configLevel === CFD_CONFIG_LEVELS.CAMPAIGN_SITE) {
+                siteIds = formData.siteIds && typeof formData.siteIds === 'string'
+                    ? formData.siteIds
+                        .split(/[\n,]+/)
+                        .map(id => parseInt(id.trim(), 10))
+                        .filter(id => !isNaN(id))
+                    : [];
+                siteIds = siteIds.length > 0 ? siteIds : null;
+            }
 
             const configurationData: Partial<CFDConfiguration> = {
                 configLevel: formData.configLevel,
                 campaignId: formData.campaignId ? parseInt(formData.campaignId) : null,
-                siteIds: siteIds.length > 0 ? siteIds : null,
+                siteIds: siteIds,
                 minuteThreshold: formData.minuteThreshold ? parseInt(formData.minuteThreshold) : 0,
                 enableDetectMinute: formData.enableDetectMinute,
                 hourThreshold: formData.hourThreshold ? parseInt(formData.hourThreshold) : 0,
@@ -375,17 +484,27 @@ const CFDConfigurationFormModal: React.FC<CFDConfigurationFormModalProps> = ({
                                             <textarea
                                                 id="siteIds"
                                                 value={formData.siteIds || ''}
-                                                onChange={(e) => setFieldValue('siteIds', e.target.value)}
-                                                placeholder={"Enter Site IDs separated by commas or new lines (e.g.,\n1,2,3)"}
-                                                rows={3}
-                                                className={`block w-full rounded-md shadow-sm px-3 py-2 focus:ring-primary-500 focus:border-primary-500 
+                                                onChange={(e) => {
+                                                    // Allow all characters but validate them
+                                                    setFieldValue('siteIds', e.target.value);
+                                                }}
+                                                placeholder={"Enter Site IDs separated by commas or new lines\n\nValid examples:\n• 1,2,3\n• 1, 2, 3\n• 1\n2\n3\n\nOnly positive integers are accepted as valid Site IDs"}
+                                                rows={4}
+                                                className={`block w-full rounded-md shadow-sm px-3 py-2 focus:ring-primary-500 focus:border-primary-500 font-mono text-sm
                                                     ${errors.siteIds ? 'border-red-300' : 'border-gray-300'}`}
                                             />
                                             {errors.siteIds && <FormErrorText>{errors.siteIds}</FormErrorText>}
                                             {!errors.siteIds && (
-                                                <p className="text-sm text-gray-500 mt-1">
-                                                    Enter multiple Site IDs using commas or one per line
-                                                </p>
+                                                <div className="mt-1">
+                                                    <p className="text-sm text-gray-500">
+                                                        Enter multiple Site IDs using commas or new lines. Only numbers are allowed.
+                                                    </p>
+                                                    {formData.siteIds && formData.siteIds.trim() && (
+                                                        <div className="mt-1 flex items-center gap-2">
+                                                            <SiteIDValidationSummary siteIds={formData.siteIds} />
+                                                        </div>
+                                                    )}
+                                                </div>
                                             )}
                                         </FormGroup>
                                     )}
@@ -558,36 +677,40 @@ const CFDConfigurationFormModal: React.FC<CFDConfigurationFormModalProps> = ({
                             {currentStep === CFD_FORM_STEP_INDEX.NOTIFICATIONS && (
                                 <div className="space-y-4">
                                     <FormGroup>
+                                        <label className="flex items-center cursor-pointer mb-3">
+                                            <input
+                                                type="checkbox"
+                                                checked={formData.enableNotification}
+                                                onChange={(e) => setFieldValue('enableNotification', e.target.checked)}
+                                                className="w-4 h-4 mr-2 rounded border-gray-300 text-green-600 focus:ring-green-500"
+                                            />
+                                            <span className="text-sm font-medium text-gray-700">Enable Email Notifications</span>
+                                        </label>
+                                    </FormGroup>
+
+                                    <FormGroup>
                                         <label htmlFor="emailRecipients"
-                                            className="block text-sm font-medium text-gray-700 mb-2">
-                                            Email Recipients
+                                            className={`block text-sm font-medium text-gray-700 mb-2 ${!formData.enableNotification ? 'text-gray-400' : ''}`}>
+                                            Email Recipients {formData.enableNotification && <span className="text-red-500">*</span>}
                                         </label>
                                         <textarea
                                             id="emailRecipients"
                                             value={formData.emailRecipients}
                                             onChange={(e) => setFieldValue('emailRecipients', e.target.value)}
-                                            placeholder={"Enter emails separated by commas or new lines (e.g.,\nadmin@example.com, fraud@example.com)"}
+                                            placeholder={formData.enableNotification
+                                                ? "Enter emails separated by commas or new lines (e.g.,\nadmin@example.com, fraud@example.com)"
+                                                : "Email recipients are optional when notifications are disabled"}
                                             rows={4}
-                                            className={`block w-full rounded-md shadow-sm px-3 py-2 focus:ring-green-500 focus:border-green-500 ${errors.emailRecipients ? 'border-red-300' : 'border-gray-300'
-                                                }`}
+                                            disabled={!formData.enableNotification}
+                                            className={`block w-full rounded-md shadow-sm px-3 py-2 focus:ring-green-500 focus:border-green-500 ${errors.emailRecipients ? 'border-red-300' : 'border-gray-300'} ${!formData.enableNotification ? 'bg-gray-50 text-gray-400 cursor-not-allowed' : ''}`}
                                         />
                                         {errors.emailRecipients &&
                                             <FormErrorText>{errors.emailRecipients}</FormErrorText>}
-                                        <p className="text-sm text-gray-500 mt-1">
-                                            Separate emails with commas or by placing each on a new line
+                                        <p className={`text-sm mt-1 ${!formData.enableNotification ? 'text-gray-400' : 'text-gray-500'}`}>
+                                            {formData.enableNotification
+                                                ? "Separate emails with commas or by placing each on a new line"
+                                                : "Email notifications are disabled. Email addresses are optional and won't be used."}
                                         </p>
-                                    </FormGroup>
-
-                                    <FormGroup>
-                                        <label className="flex items-center cursor-pointer">
-                                            <input
-                                                type="checkbox"
-                                                checked={formData.status}
-                                                onChange={(e) => setFieldValue('status', e.target.checked)}
-                                                className="w-4 h-4 mr-2 rounded border-gray-300 text-green-600 focus:ring-green-500"
-                                            />
-                                            <span className="text-sm font-medium text-gray-700">Enable Email Notifications</span>
-                                        </label>
                                     </FormGroup>
                                 </div>
                             )}
@@ -667,11 +790,12 @@ const CFDConfigurationFormModal: React.FC<CFDConfigurationFormModalProps> = ({
                                         )}
 
                                         <div className="border-t border-gray-200 pt-3 mt-3">
-                                            <span className="text-sm text-gray-600">Status:</span>
-                                            <span
-                                                className={`ml-2 text-sm font-medium ${formData.status ? 'text-green-600' : 'text-gray-500'}`}>
-                                                {formData.status ? 'Enabled' : 'Disabled'}
-                                            </span>
+                                            <div className="flex items-center justify-start gap-2">
+                                                <span className="text-sm text-gray-600">Notification:</span>
+                                                <span className={`text-sm font-medium ${formData.enableNotification ? 'text-green-600' : 'text-gray-500'}`}>
+                                                    {formData.enableNotification ? 'Enabled' : 'Disabled'}
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

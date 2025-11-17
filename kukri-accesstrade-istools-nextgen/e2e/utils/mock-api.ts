@@ -79,10 +79,19 @@ export async function mockCreateConfigurationApi(page: Page, responseConfigurati
       const requestBody = route.request().postDataJSON();
       const response = mockCreateConfigurationResponse({ ...requestBody, ...responseConfiguration });
       
+      // Add the new configuration to the mock data store
+      // response.data is already a CFDConfiguration, so we can add it directly
+      if (response.data && typeof response.data === 'object' && 'id' in response.data) {
+        mockDataStore.push(response.data as CFDConfiguration);
+      }
+      
+      // Convert to API response format for the response
+      const apiResponse = toMockApiResponseFormat(response.data);
+      
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify(response.data), // Direct format
+        body: JSON.stringify(apiResponse), // API response format
       });
     } else {
       await route.continue();
@@ -93,19 +102,32 @@ export async function mockCreateConfigurationApi(page: Page, responseConfigurati
 export const mockCreateRuleApi = mockCreateConfigurationApi;
 
 /**
- * Mock the PUT /v1/staff/click-flood-detection-configs/:id endpoint (Update)
+ * Mock the PUT /v1/staff/campaigns/click-flood-configs/update/:id endpoint (Update)
  * Matches actual RTK Query endpoint
  */
 export async function mockUpdateConfigurationApi(page: Page, id: number) {
-  await page.route(`**/v1/staff/click-flood-detection-configs/${id}`, async (route: Route) => {
+  // Match the actual API endpoint pattern
+  await page.route(`**/v1/staff/campaigns/click-flood-configs/update/${id}`, async (route: Route) => {
     if (route.request().method() === 'PUT') {
       const requestBody = route.request().postDataJSON();
       const response = mockUpdateConfigurationResponse(id, requestBody);
       
+      // Update the mock data store
+      const configIndex = mockDataStore.findIndex(c => c.id === id);
+      if (configIndex !== -1) {
+        mockDataStore[configIndex] = response.data;
+      } else {
+        // If not found, add it
+        mockDataStore.push(response.data);
+      }
+      
+      // Convert to API response format
+      const apiResponse = toMockApiResponseFormat(response.data);
+      
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify(response.data),
+        body: JSON.stringify(apiResponse),
       });
     } else {
       await route.continue();
@@ -135,13 +157,22 @@ export async function mockToggleStatusApi(page: Page, id: number) {
         }
       });
       
-      // Small delay to simulate API latency
-      await new Promise(resolve => setTimeout(resolve, 150));
-      
+      // Longer delay to simulate realistic API latency and ensure test reliability
+      await new Promise(resolve => setTimeout(resolve, 300));
+
+      // Return proper response format matching real API
+      const updatedConfigs = cfcIds.map(configId => {
+        const config = mockDataStore.find(c => c.id === configId);
+        return config ? toMockApiResponseFormat(config) : null;
+      }).filter(Boolean);
+
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({}), // API returns empty object
+        body: JSON.stringify({
+          data: updatedConfigs,
+          message: `${cfcIds.length} configuration(s) updated successfully`
+        }),
       });
     } else {
       await route.continue();
@@ -155,27 +186,41 @@ export async function mockToggleStatusApi(page: Page, id: number) {
  * Updates stateful mock data store
  */
 export async function mockAllStatusToggleApis(page: Page) {
-  await page.route('**/*update-status*', async (route: Route) => {
+  await page.route('**/v1/staff/campaigns/click-flood-configs/update-status', async (route: Route) => {
     if (route.request().method() === 'PUT') {
       const requestBody = route.request().postDataJSON();
       const cfcIds = requestBody.cfcIds || [];
       const status = requestBody.status;
-      
+
+      console.log(`[Mock API] Status toggle request: ${JSON.stringify({ cfcIds, status })}`);
+
       cfcIds.forEach((configId: number) => {
         const config = mockDataStore.find(c => c.id === configId);
         if (config) {
+          console.log(`[Mock API] Updating config ${configId} status from ${config.status} to ${status}`);
           config.status = status;
           config.updatedOn = new Date().toISOString();
         }
       });
-      
-      // Small delay to simulate API latency
-      await new Promise(resolve => setTimeout(resolve, 150));
-      
+
+      // Longer delay to simulate realistic API latency and ensure test reliability
+      await new Promise(resolve => setTimeout(resolve, 300));
+
+      // Return proper response format matching real API
+      const updatedConfigs = cfcIds.map(configId => {
+        const config = mockDataStore.find(c => c.id === configId);
+        return config ? toMockApiResponseFormat(config) : null;
+      }).filter(Boolean);
+
+      console.log(`[Mock API] Status toggle response: ${JSON.stringify(updatedConfigs.map(c => ({ id: c.id, status: c.status })))}`);
+
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({}), // API returns empty object
+        body: JSON.stringify({
+          data: updatedConfigs,
+          message: `${cfcIds.length} configuration(s) updated successfully`
+        }),
       });
     } else {
       await route.continue();
@@ -203,13 +248,22 @@ export async function mockBulkToggleApi(page: Page) {
         }
       });
       
-      // Small delay to simulate API latency
-      await new Promise(resolve => setTimeout(resolve, 150));
-      
+      // Longer delay to simulate realistic API latency and ensure test reliability
+      await new Promise(resolve => setTimeout(resolve, 300));
+
+      // Return proper response format matching real API
+      const updatedConfigs = cfcIds.map(configId => {
+        const config = mockDataStore.find(c => c.id === configId);
+        return config ? toMockApiResponseFormat(config) : null;
+      }).filter(Boolean);
+
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({}), // API returns empty object
+        body: JSON.stringify({
+          data: updatedConfigs,
+          message: `${cfcIds.length} configuration(s) updated successfully`
+        }),
       });
     } else {
       await route.continue();
@@ -292,6 +346,43 @@ export async function mockAllCfdApis(page: Page, configurations?: CFDConfigurati
   // Mock all status toggle endpoints with wildcard
   await mockAllStatusToggleApis(page);
 
+  // Mock update endpoint with wildcard pattern to handle any ID
+  await page.route('**/v1/staff/campaigns/click-flood-configs/update/*', async (route: Route) => {
+    if (route.request().method() === 'PUT') {
+      const url = route.request().url();
+      const idMatch = url.match(/\/update\/(\d+)/);
+      const id = idMatch ? parseInt(idMatch[1], 10) : null;
+      
+      if (id) {
+        const requestBody = route.request().postDataJSON();
+        const response = mockUpdateConfigurationResponse(id, requestBody);
+        
+        // Update the mock data store
+        const configIndex = mockDataStore.findIndex(c => c.id === id);
+        if (configIndex !== -1) {
+          mockDataStore[configIndex] = response.data;
+        } else {
+          // If not found, add it
+          mockDataStore.push(response.data);
+        }
+        
+        // Convert to API response format
+        const apiResponse = toMockApiResponseFormat(response.data);
+        
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(apiResponse),
+        });
+      } else {
+        await route.continue();
+      }
+    } else {
+      await route.continue();
+    }
+  });
+
+  // Also mock individual update endpoints for existing configurations
   for (const configuration of mockDataStore) {
     await mockUpdateConfigurationApi(page, configuration.id);
   }

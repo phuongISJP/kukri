@@ -32,7 +32,7 @@ const eslintConfig = [
     rules: {
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/no-unused-vars": "warn",
-      "@typescript-eslint/no-require-imports": "warn",
+      "@typescript-eslint/no-require-imports": "off",
       "react-hooks/rules-of-hooks": "warn",
       "react/no-unescaped-entities": "warn",
       "react/display-name": "warn",
