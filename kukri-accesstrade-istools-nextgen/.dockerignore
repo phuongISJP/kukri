@@ -3,6 +3,7 @@ node_modules
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+# bun.lockb - Keep this for dependency resolution
 
 # Build outputs
 dist
@@ -41,8 +42,12 @@ e2e/videos
 
 # Docker
 Dockerfile
+Dockerfile.dev
 .dockerignore
 docker-compose.yml
+docker-compose.dev.yml
+Makefile
+.env.docker
 
 # Logs
 logs

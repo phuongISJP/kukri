@@ -161,7 +161,7 @@ export async function mockToggleStatusApi(page: Page, id: number) {
       await new Promise(resolve => setTimeout(resolve, 300));
 
       // Return proper response format matching real API
-      const updatedConfigs = cfcIds.map(configId => {
+      const updatedConfigs = cfcIds.map((configId: number) => {
         const config = mockDataStore.find(c => c.id === configId);
         return config ? toMockApiResponseFormat(config) : null;
       }).filter(Boolean);
@@ -207,12 +207,12 @@ export async function mockAllStatusToggleApis(page: Page) {
       await new Promise(resolve => setTimeout(resolve, 300));
 
       // Return proper response format matching real API
-      const updatedConfigs = cfcIds.map(configId => {
+      const updatedConfigs = cfcIds.map((configId: number) => {
         const config = mockDataStore.find(c => c.id === configId);
         return config ? toMockApiResponseFormat(config) : null;
       }).filter(Boolean);
 
-      console.log(`[Mock API] Status toggle response: ${JSON.stringify(updatedConfigs.map(c => ({ id: c.id, status: c.status })))}`);
+      console.log(`[Mock API] Status toggle response: ${JSON.stringify(updatedConfigs.map((c: any) => ({ id: c.id, status: c.status })))}`);
 
       await route.fulfill({
         status: 200,
@@ -252,7 +252,7 @@ export async function mockBulkToggleApi(page: Page) {
       await new Promise(resolve => setTimeout(resolve, 300));
 
       // Return proper response format matching real API
-      const updatedConfigs = cfcIds.map(configId => {
+      const updatedConfigs = cfcIds.map((configId: number) => {
         const config = mockDataStore.find(c => c.id === configId);
         return config ? toMockApiResponseFormat(config) : null;
       }).filter(Boolean);
