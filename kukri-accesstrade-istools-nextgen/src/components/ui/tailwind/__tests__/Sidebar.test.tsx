@@ -5,6 +5,8 @@
 
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { Provider } from 'react-redux';
+import { makeStore } from '@/store';
 import { Sidebar, NavigationItem } from '../Sidebar';
 import { useAuth } from '@/hooks/useAuth';
 import { useSidebar } from '@/contexts/SidebarContext';
@@ -15,6 +17,23 @@ jest.mock('@/contexts/SidebarContext');
 jest.mock('next/navigation', () => ({
   useRouter: jest.fn(),
   usePathname: jest.fn(),
+}));
+
+// Mock the permission API
+jest.mock('@/store/features/permission/permissionApi', () => ({
+  permissionApi: {
+    reducerPath: 'permissionApi',
+    reducer: (state: any = {}) => state,
+    middleware: (store: any) => (next: any) => (action: any) => next(action),
+    endpoints: {},
+    util: {},
+  },
+  useCheckPermissionQuery: jest.fn(() => ({
+    data: { hasPermission: true },
+    isLoading: false,
+    error: null,
+    refetch: jest.fn(),
+  })),
 }));
 
 const mockUseAuth = useAuth as jest.MockedFunction<typeof useAuth>;
@@ -40,12 +59,27 @@ const mockNavigationItems: NavigationItem[] = [
   },
 ];
 
+// Helper function to create render wrapper with Redux Provider
+const createWrapper = () => {
+  const store = makeStore();
+  return ({ children }: { children: React.ReactNode }) => (
+    <Provider store={store}>{children}</Provider>
+  );
+};
+
+// Helper function to render with Redux Provider
+const renderWithProviders = (ui: React.ReactElement) => {
+  const Wrapper = createWrapper();
+  return render(ui, { wrapper: Wrapper });
+};
+
 describe('Sidebar', () => {
   const mockPush = jest.fn();
   const mockSignOut = jest.fn();
   const mockToggleSidebar = jest.fn();
   const mockToggleCollapse = jest.fn();
   const mockCloseSidebar = jest.fn();
+  const mockSetCollapsed = jest.fn();
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -74,6 +108,7 @@ describe('Sidebar', () => {
       toggleCollapse: mockToggleCollapse,
       closeSidebar: mockCloseSidebar,
       openSidebar: jest.fn(),
+      setCollapsed: mockSetCollapsed,
     });
 
     Object.defineProperty(document.body.style, 'overflow', {
@@ -89,7 +124,7 @@ describe('Sidebar', () => {
       // No setup required
 
       // when
-render(<Sidebar navigationItems={mockNavigationItems
+renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -104,7 +139,7 @@ render(<Sidebar navigationItems={mockNavigationItems
       // No setup required
 
       // when
-render(<Sidebar />);
+renderWithProviders(<Sidebar />);
 
       // then
       expect(screen.getByText('Dashboard')).toBeInTheDocument();
@@ -123,7 +158,7 @@ const { container
 
       // then
       // Add assertions here
-     } = render(<Sidebar />);
+     } = renderWithProviders(<Sidebar />);
       const logo = container.querySelector('img[alt="AccessTrade Logo"]');
       expect(logo).toBeInTheDocument();
     });
@@ -148,7 +183,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      const { container } = render(<Sidebar />);
+      const { container } = renderWithProviders(<Sidebar />);
       const logo = container.querySelector('img[alt="AccessTrade Logo"]');
       expect(logo).not.toBeInTheDocument();
     });
@@ -159,7 +194,7 @@ mockUseSidebar.mockReturnValue({
       // No setup required
 
       // when
-render(<Sidebar navigationItems={mockNavigationItems
+renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -173,7 +208,7 @@ render(<Sidebar navigationItems={mockNavigationItems
       // No setup required
 
       // when
-render(<Sidebar navigationItems={mockNavigationItems
+renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -190,7 +225,7 @@ render(<Sidebar navigationItems={mockNavigationItems
       // No setup required
 
       // when
-render(<Sidebar navigationItems={mockNavigationItems
+renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -207,7 +242,7 @@ render(<Sidebar navigationItems={mockNavigationItems
 
       // when
 mockUsePathname.mockReturnValue('/istools/reports');
-      render(<Sidebar navigationItems={mockNavigationItems
+      renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -237,7 +272,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      render(<Sidebar navigationItems={mockNavigationItems} />);
+      renderWithProviders(<Sidebar navigationItems={mockNavigationItems} />);
       const dashboardButton = screen.getByText('Dashboard').closest('button');
       fireEvent.click(dashboardButton!);
       
@@ -251,7 +286,7 @@ mockUseSidebar.mockReturnValue({
       // No setup required
 
       // when
-render(<Sidebar navigationItems={mockNavigationItems
+renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -271,7 +306,7 @@ render(<Sidebar navigationItems={mockNavigationItems
       // No setup required
 
       // when
-render(<Sidebar navigationItems={mockNavigationItems
+renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -285,7 +320,7 @@ render(<Sidebar navigationItems={mockNavigationItems
       // No setup required
 
       // when
-render(<Sidebar navigationItems={mockNavigationItems
+renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -304,7 +339,7 @@ render(<Sidebar navigationItems={mockNavigationItems
       // No setup required
 
       // when
-render(<Sidebar navigationItems={mockNavigationItems
+renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -323,7 +358,7 @@ render(<Sidebar navigationItems={mockNavigationItems
       // No setup required
 
       // when
-render(<Sidebar navigationItems={mockNavigationItems
+renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -358,7 +393,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      render(<Sidebar navigationItems={mockNavigationItems} />);
+      renderWithProviders(<Sidebar navigationItems={mockNavigationItems} />);
       expect(screen.queryByPlaceholderText('Search navigation...')).not.toBeInTheDocument();
     });
   });
@@ -370,7 +405,7 @@ mockUseSidebar.mockReturnValue({
       // No setup required
 
       // when
-render(<Sidebar />);
+renderWithProviders(<Sidebar />);
       const collapseButton = screen.getByTitle(/Collapse sidebar/);
       fireEvent.click(collapseButton);
 
@@ -399,7 +434,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      const { container } = render(<Sidebar />);
+      const { container } = renderWithProviders(<Sidebar />);
       const sidebar = container.querySelector('aside');
       expect(sidebar).toHaveClass('w-20');
     });
@@ -414,7 +449,7 @@ const { container
 
       // then
       // Add assertions here
-     } = render(<Sidebar />);
+     } = renderWithProviders(<Sidebar />);
       const sidebar = container.querySelector('aside');
       expect(sidebar).toHaveClass('w-80');
     });
@@ -439,7 +474,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      render(<Sidebar navigationItems={mockNavigationItems} />);
+      renderWithProviders(<Sidebar navigationItems={mockNavigationItems} />);
       const dashboardButton = screen.getByRole('menuitem', { name: /Dashboard/i });
       expect(dashboardButton).toHaveAttribute('title', 'Dashboard');
     });
@@ -466,7 +501,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      render(<Sidebar />);
+      renderWithProviders(<Sidebar />);
       const hamburger = screen.getByLabelText('Open sidebar');
       expect(hamburger).toBeInTheDocument();
     });
@@ -491,7 +526,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      render(<Sidebar />);
+      renderWithProviders(<Sidebar />);
       const hamburger = screen.getByLabelText('Open sidebar');
       fireEvent.click(hamburger);
       expect(mockToggleSidebar).toHaveBeenCalled();
@@ -517,7 +552,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      const { container } = render(<Sidebar />);
+      const { container } = renderWithProviders(<Sidebar />);
       const overlay = container.querySelector('.bg-black\\/40');
       expect(overlay).toBeInTheDocument();
     });
@@ -542,7 +577,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      const { container } = render(<Sidebar />);
+      const { container } = renderWithProviders(<Sidebar />);
       const overlay = container.querySelector('.bg-black\\/40');
       fireEvent.click(overlay!);
       expect(mockToggleSidebar).toHaveBeenCalled();
@@ -568,7 +603,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      render(<Sidebar />);
+      renderWithProviders(<Sidebar />);
       const closeButton = screen.getByLabelText('Close sidebar');
       expect(closeButton).toBeInTheDocument();
     });
@@ -593,7 +628,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      render(<Sidebar />);
+      renderWithProviders(<Sidebar />);
       const closeButton = screen.getByLabelText('Close sidebar');
       fireEvent.click(closeButton);
       expect(mockCloseSidebar).toHaveBeenCalled();
@@ -619,7 +654,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      render(<Sidebar />);
+      renderWithProviders(<Sidebar />);
       expect(document.body.style.overflow).toBe('hidden');
     });
 
@@ -643,7 +678,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      render(<Sidebar />);
+      renderWithProviders(<Sidebar />);
       expect(document.body.style.overflow).toBe('unset');
     });
   });
@@ -655,7 +690,7 @@ mockUseSidebar.mockReturnValue({
       // No setup required
 
       // when
-render(<Sidebar />);
+renderWithProviders(<Sidebar />);
 
       // then
       expect(screen.getByText('Sign Out')).toBeInTheDocument();
@@ -668,7 +703,7 @@ render(<Sidebar />);
       // No setup required
 
       // when
-render(<Sidebar />);
+renderWithProviders(<Sidebar />);
       const signOutButton = screen.getByText('Sign Out').closest('button');
       fireEvent.click(signOutButton!);
       
@@ -694,7 +729,7 @@ const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation();
     
       });
 
-      render(<Sidebar />);
+      renderWithProviders(<Sidebar />);
       const signOutButton = screen.getByText('Sign Out').closest('button');
       
       expect(() => fireEvent.click(signOutButton!)).not.toThrow();
@@ -711,7 +746,7 @@ const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation();
       // No setup required
 
       // when
-render(<Sidebar />);
+renderWithProviders(<Sidebar />);
 
       // then
       expect(screen.getByRole('navigation')).toHaveAttribute('aria-label', 'Main navigation');
@@ -728,7 +763,7 @@ const { container
 
       // then
       // Add assertions here
-     } = render(<Sidebar />);
+     } = renderWithProviders(<Sidebar />);
       const sidebar = container.querySelector('#sidebar-navigation');
       expect(sidebar).toHaveAttribute('aria-label', 'Main navigation');
       expect(sidebar).toHaveAttribute('aria-hidden', 'false');
@@ -754,7 +789,7 @@ mockUseSidebar.mockReturnValue({
     
       });
 
-      const { container } = render(<Sidebar />);
+      const { container } = renderWithProviders(<Sidebar />);
       const sidebar = container.querySelector('#sidebar-navigation');
       expect(sidebar).toHaveAttribute('aria-hidden', 'true');
     });
@@ -766,7 +801,7 @@ mockUseSidebar.mockReturnValue({
 
       // when
 mockUsePathname.mockReturnValue('/istools');
-      render(<Sidebar navigationItems={mockNavigationItems
+      renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -782,7 +817,7 @@ mockUsePathname.mockReturnValue('/istools');
       // No setup required
 
       // when
-render(<Sidebar navigationItems={mockNavigationItems
+renderWithProviders(<Sidebar navigationItems={mockNavigationItems
 
       // then
       // Add assertions here
@@ -797,7 +832,7 @@ render(<Sidebar navigationItems={mockNavigationItems
       // No setup required
 
       // when
-render(<Sidebar />);
+renderWithProviders(<Sidebar />);
       const searchInput = screen.getByPlaceholderText('Search navigation...');
 
       // then
@@ -818,7 +853,7 @@ const { container
 
       // then
       // Add assertions here
-     } = render(<Sidebar className="custom-sidebar" />);
+     } = renderWithProviders(<Sidebar className="custom-sidebar" />);
       const sidebar = container.querySelector('aside');
       expect(sidebar).toHaveClass('custom-sidebar');
     });
@@ -842,9 +877,12 @@ const customItems: NavigationItem[] = [
         },
       ];
 
-      render(<Sidebar navigationItems={customItems} />);
+      renderWithProviders(<Sidebar navigationItems={customItems} />);
       expect(screen.getByText('Custom Page')).toBeInTheDocument();
       expect(screen.queryByText('Dashboard')).not.toBeInTheDocument();
     });
   });
 });
+
+
+

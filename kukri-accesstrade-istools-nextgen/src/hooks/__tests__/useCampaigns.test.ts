@@ -446,7 +446,6 @@ describe('useCampaigns', () => {
         await result.current.loadOptions('test', 'VN');
       });
 
-
       await waitFor(() => {
         expect(mockGet).toHaveBeenCalled();
       }, { timeout: 1000 });

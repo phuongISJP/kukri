@@ -22,6 +22,7 @@ interface LevelPanelProps {
   onSelectRule: (ruleId: number, selected: boolean) => void;
   onStatusToggle: (ruleId: number, status: boolean) => Promise<void>;
   onEditConfiguration?: (configuration: CFDConfigurationWithInheritance) => void;
+  hasWritePermission?: boolean;
   className?: string;
 }
 
@@ -64,6 +65,7 @@ const LevelPanel: React.FC<LevelPanelProps> = ({
   onSelectRule,
   onStatusToggle,
   onEditConfiguration,
+  hasWritePermission = false,
   className
 }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -334,6 +336,7 @@ const LevelPanel: React.FC<LevelPanelProps> = ({
                         checked={rule.status}
                         onChange={(checked) => onStatusToggle(rule.id, checked)}
                         disabled={
+                          !hasWritePermission ||
                           isGlobal || 
                           updatingRules.has(rule.id) || 
                           bulkUpdatingRules.has(rule.id)
@@ -348,8 +351,13 @@ const LevelPanel: React.FC<LevelPanelProps> = ({
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <button
-                            onClick={() => onEditConfiguration?.(rule)}
-                            className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
+                            onClick={() => hasWritePermission && onEditConfiguration?.(rule)}
+                            disabled={!hasWritePermission}
+                            className={`p-2 rounded-md transition-colors ${
+                              hasWritePermission 
+                                ? 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' 
+                                : 'text-gray-300 cursor-not-allowed'
+                            }`}
                           >
                             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -358,7 +366,7 @@ const LevelPanel: React.FC<LevelPanelProps> = ({
                           </button>
                         </TooltipTrigger>
                         <TooltipContent className="bg-gray-900 text-white border-gray-900">
-                          <p>Edit configuration</p>
+                          <p>{hasWritePermission ? 'Edit configuration' : 'You do not have permission to edit configurations'}</p>
                         </TooltipContent>
                       </Tooltip>
                     </td>

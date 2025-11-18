@@ -309,6 +309,187 @@ TypeScript paths are configured with `@/` prefix:
 3. Handle loading, error, and success states
 4. Use the hook in components
 
+### Mock API Support with Apidog Integration
+
+The application includes comprehensive mock API support designed for seamless Apidog integration. Mock functionality allows developers to work with realistic API responses without relying on backend services.
+
+#### Environment Configuration
+
+Mock API is configured via environment variables:
+
+```bash
+# Mock API URL (Apidog endpoint)
+NEXT_PUBLIC_MOCK_API_URL=https://mock.apidog.com/m1/1087940-1086149-914196
+
+# Artificial delay in milliseconds (simulates network latency)
+NEXT_PUBLIC_MOCK_DELAY=1000
+
+# Comma-separated list of endpoints to mock (per-endpoint control)
+NEXT_PUBLIC_MOCK_ENDPOINTS=/api/campaigns,/api/users,/api/reports
+
+# Error simulation rate (0-100%, for testing error handling)
+NEXT_PUBLIC_MOCK_ERROR_RATE=10
+```
+
+#### Usage Patterns
+
+**1. Direct Mock API Calls**
+```typescript
+// Basic mock calls (already available)
+const campaigns = await apiService.getMock<Campaign[]>('/api/campaigns');
+const result = await apiService.postMock<Campaign>('/api/campaigns', campaignData);
+```
+
+**2. Enhanced Mock with Delay and Error Simulation**
+```typescript
+// Mock with artificial delay for realistic simulation
+const campaigns = await apiService.getMockWithDelay<Campaign[]>('/api/campaigns', { mockDelay: 2000 });
+
+// Mock with 10% chance of simulated error (configured globally)
+const result = await apiService.postMockWithDelay<Campaign>('/api/campaigns', data, { mockDelay: 1500 });
+```
+
+**3. Smart Auto-Switching (Recommended)**
+```typescript
+// Automatically switches between mock and real API based on configuration
+const campaigns = await apiService.getWithOverride<Campaign[]>('/api/campaigns');
+const result = await apiService.postWithOverride<Campaign>('/api/campaigns', data);
+
+// Universal smart request method
+const response = await apiService.requestWithOverride<Campaign[]>({
+  method: 'GET',
+  url: '/api/campaigns'
+});
+```
+
+**4. React Hook Integration**
+```typescript
+import { useApi, useSmartApi, useMockApi } from '@/hooks/useApi';
+
+// Standard API call (uses smart override)
+const { data, loading, error } = useSmartApi<Campaign[]>({
+  url: '/api/campaigns'
+});
+
+// Force mock API usage
+const { data, loading, error } = useMockApi<Campaign[]>({
+  url: '/api/campaigns'
+}, { mockDelay: 1000 });
+
+// Advanced configuration with mock options
+const { data, loading, error } = useApiWithMock<Campaign[]>({
+  url: '/api/campaigns'
+}, {
+  useMock: true,
+  mockDelay: 1500,
+  onError: (error) => console.error('API Error:', error)
+});
+```
+
+#### Per-Endpoint Mock Control
+
+Configure specific endpoints to use mock API:
+
+```typescript
+// In your .env.local
+NEXT_PUBLIC_MOCK_ENDPOINTS=/api/campaigns,/api/users,/api/reports
+
+// Now only these endpoints will use mock API when using smart methods
+const campaigns = await apiService.getWithOverride<Campaign[]>('/api/campaigns'); // Uses mock
+const settings = await apiService.getWithOverride<Settings>('/api/settings'); // Uses real API
+```
+
+#### Mock Features
+
+**✅ Realistic Simulation**
+- Configurable artificial delay with random variation (±25%)
+- Error rate simulation (configurable 0-100%)
+- Realistic HTTP status codes and error messages
+
+**✅ Per-Endpoint Control**
+- Mock only specific endpoints or all endpoints
+- Environment-based configuration
+- Runtime switching capability
+
+**✅ Type Safety**
+- Full TypeScript support maintained
+- Same interfaces as real API methods
+- Compile-time type checking
+
+**✅ Advanced Features**
+- Retry logic works with mock APIs
+- Caching and interceptors supported
+- Error handling and correlation IDs
+
+**✅ Zero Breaking Changes**
+- Existing code continues to work unchanged
+- Opt-in functionality only
+- Backward compatible
+
+#### Apidog Integration
+
+The system is designed to work seamlessly with Apidog mock APIs:
+
+1. **Setup your Apidog project** and configure mock endpoints
+2. **Get your Apidog mock URL** (format: `https://mock.apidog.com/m1/{project-id}`)
+3. **Configure environment variable** `NEXT_PUBLIC_MOCK_API_URL`
+4. **Start using mock methods** or smart override functionality
+
+#### Error Simulation
+
+Test error handling with realistic error responses:
+
+```typescript
+// Set 10% error rate in environment
+NEXT_PUBLIC_MOCK_ERROR_RATE=10
+
+// Or simulate errors programmatically
+import { shouldSimulateError, getSimulatedErrorStatus } from '@/utils/mock.utils';
+
+if (shouldSimulateError()) {
+  const errorStatus = getSimulatedErrorStatus('/api/campaigns');
+  // Returns realistic HTTP error codes (404, 500, 503, etc.)
+}
+```
+
+#### Mock Helper Utilities
+
+Access advanced mock functionality:
+
+```typescript
+import {
+  shouldUseMock,
+  applyMockDelay,
+  isMockEnabled,
+  getMockEndpointsList
+} from '@/utils/mock.utils';
+
+// Check if endpoint should use mock
+if (shouldUseMock('/api/campaigns')) {
+  await applyMockDelay(1000); // Apply 1-second delay
+}
+
+// Check if mock is properly configured
+if (isMockEnabled()) {
+  console.log('Mock endpoints:', getMockEndpointsList());
+}
+```
+
+#### Production Safety
+
+Mock functionality is automatically disabled in production:
+- Mock methods throw clear errors if `NEXT_PUBLIC_MOCK_API_URL` is not set
+- Smart override methods prefer real API in production
+- Environment-based switching prevents accidental mock usage in production
+
+#### Best Practices
+
+1. **Use Smart Override Methods** - `getWithOverride()`, `postWithOverride()`, etc. for automatic switching
+2. **Configure Per-Endpoint Mocking** - Use `NEXT_PUBLIC_MOCK_ENDPOINTS` to mock only necessary APIs
+3. **Set Realistic Delays** - Use `NEXT_PUBLIC_MOCK_DELAY=1000` for 1-second average delay
+4. **Test Error Scenarios** - Configure `NEXT_PUBLIC_MOCK_ERROR_RATE=10` for 10% error rate
+5. **Use React Hooks** - `useSmartApi()` for components, `useMockApi()` for forced mock usage
+
 ### Adding New Pages
 
 1. Create page in `src/app/istools/[feature]/page.tsx`

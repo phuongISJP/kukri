@@ -17,6 +17,7 @@ interface ClickFloodDetectionDataTableProps {
     error?: string;
     onRetry?: () => void;
     isBulkActionInProgress?: boolean;
+    hasWritePermission?: boolean;
 }
 
 const ClickFloodDetectionDataTable: React.FC<ClickFloodDetectionDataTableProps> = ({
@@ -32,7 +33,8 @@ const ClickFloodDetectionDataTable: React.FC<ClickFloodDetectionDataTableProps> 
     isInitialLoad = false,
     error,
     onRetry,
-    isBulkActionInProgress = false
+    isBulkActionInProgress = false,
+    hasWritePermission = false
 }) => {
     // Pass through configuration update handler
     const handleConfigurationUpdate = useCallback(async (configurationId: number, updates: Partial<CFDConfiguration>) => {
@@ -67,6 +69,7 @@ const ClickFloodDetectionDataTable: React.FC<ClickFloodDetectionDataTableProps> 
                 hasSearched={hasSearched}
                 isInitialLoad={isInitialLoad}
                 isBulkActionInProgress={isBulkActionInProgress}
+                hasWritePermission={hasWritePermission}
             />
         </div>
     );

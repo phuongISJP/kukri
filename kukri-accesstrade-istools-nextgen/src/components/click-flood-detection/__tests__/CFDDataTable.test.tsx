@@ -246,21 +246,13 @@ render(
     });
 
     it('SHOULD call onAddConfiguration WHEN add button clicked in empty state WHEN condition is met', () => {
-      
-      // given
-      // No setup required
-
-      // when
-render(
+      render(
         <CFDDataTable
-          data={[]
-
-      // then
-      // Add assertions here
-    }
+          data={[]}
           loading={false}
           hasSearched={true}
           onAddConfiguration={mockOnAddRule}
+          hasWritePermission={true}
         />
       );
 
@@ -712,6 +704,7 @@ const data = [createMockRule({ configLevel: 'CAMPAIGN'
           loading={false}
           hasSearched={true}
           onBulkAction={mockOnBulkAction}
+          hasWritePermission={true}
         />
       );
 
@@ -733,6 +726,7 @@ const data = [createMockRule({ configLevel: 'CAMPAIGN'
           loading={false}
           hasSearched={true}
           onBulkAction={mockOnBulkAction}
+          hasWritePermission={true}
         />
       );
 
@@ -754,6 +748,7 @@ const data = [createMockRule({ configLevel: 'CAMPAIGN'
           loading={false}
           hasSearched={true}
           onBulkAction={mockOnBulkAction}
+          hasWritePermission={true}
         />
       );
 
@@ -778,6 +773,7 @@ const data = [createMockRule({ configLevel: 'CAMPAIGN'
           loading={false}
           hasSearched={true}
           onBulkAction={mockOnBulkAction}
+          hasWritePermission={true}
         />
       );
 
@@ -802,6 +798,7 @@ const data = [createMockRule({ configLevel: 'CAMPAIGN'
           loading={false}
           hasSearched={true}
           onBulkAction={mockOnBulkAction}
+          hasWritePermission={true}
         />
       );
 
@@ -851,6 +848,7 @@ const data = [createMockRule({ configLevel: 'CAMPAIGN'
           loading={false}
           hasSearched={true}
           onConfigurationUpdate={mockOnRuleUpdate}
+          hasWritePermission={true}
         />
       );
 
@@ -1235,23 +1233,15 @@ const data = [createMockRule({ configLevel: 'CAMPAIGN'
 
   describe('Add rule button', () => {
     it('SHOULD render Add Configuration button WHEN onAddConfiguration provided WHEN condition is met', () => {
-      
-      // given
-      // No setup required
-
-      // when
-const data = [createMockRule()];
+      const data = [createMockRule()];
 
       render(
         <CFDDataTable
-          data={data
-
-      // then
-      // Add assertions here
-    }
+          data={data}
           loading={false}
           hasSearched={true}
           onAddConfiguration={mockOnAddRule}
+          hasWritePermission={true}
         />
       );
 
@@ -1259,23 +1249,15 @@ const data = [createMockRule()];
     });
 
     it('SHOULD call onAddConfiguration WHEN button clicked WHEN condition is met', () => {
-      
-      // given
-      // No setup required
-
-      // when
-const data = [createMockRule()];
+      const data = [createMockRule()];
 
       render(
         <CFDDataTable
-          data={data
-
-      // then
-      // Add assertions here
-    }
+          data={data}
           loading={false}
           hasSearched={true}
           onAddConfiguration={mockOnAddRule}
+          hasWritePermission={true}
         />
       );
 
@@ -1286,20 +1268,11 @@ const data = [createMockRule()];
     });
 
     it('SHOULD not render button WHEN onAddConfiguration not provided WHEN condition is met', () => {
-      
-      // given
-      // No setup required
-
-      // when
-const data = [createMockRule()];
+      const data = [createMockRule()];
 
       render(
         <CFDDataTable
-          data={data
-
-      // then
-      // Add assertions here
-    }
+          data={data}
           loading={false}
           hasSearched={true}
         />

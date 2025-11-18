@@ -19,6 +19,7 @@ interface CFDSearchResultsContainerProps {
     onConfigurationUpdate?: (configurationId: number, updates: Partial<CFDConfiguration>) => Promise<void>;
     onViewModeChange?: (mode: CFDViewMode) => void;
     isBulkActionInProgress?: boolean;
+    hasWritePermission?: boolean;
     className?: string;
 }
 
@@ -36,6 +37,7 @@ const CFDSearchResultsContainer: React.FC<CFDSearchResultsContainerProps> = ({
     onConfigurationUpdate,
     onViewModeChange,
     isBulkActionInProgress = false,
+    hasWritePermission = false,
     className
 }) => {
 
@@ -54,6 +56,7 @@ const CFDSearchResultsContainer: React.FC<CFDSearchResultsContainerProps> = ({
                 hasSearched={hasSearched}
                 isInitialLoad={isInitialLoad}
                 isBulkActionInProgress={isBulkActionInProgress}
+                hasWritePermission={hasWritePermission}
             />
         </div>
     );

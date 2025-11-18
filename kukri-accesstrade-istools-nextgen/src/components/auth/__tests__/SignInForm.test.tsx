@@ -343,8 +343,9 @@ describe('SignInForm', () => {
     it('SHOULD handle sign in error WHEN signIn fails WHEN condition is met', async () => {
       // given
       const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
-      mockSignIn.mockRejectedValueOnce(new Error('Authentication failed'));
+      mockSignIn.mockRejectedValue(new Error('Authentication failed'));
       mockSearchParamsGet.mockReturnValue(null);
+
       render(<SignInForm />);
       const userIdInput = screen.getByLabelText(/user id/i);
       const passwordInput = screen.getByLabelText(/password/i);
@@ -355,16 +356,18 @@ describe('SignInForm', () => {
       fireEvent.change(passwordInput, { target: { value: 'wrongpass' } });
       fireEvent.click(signInButton);
 
-      // then
+      // then - wait for sign in to be called and error to be logged
       await waitFor(() => {
-        expect(mockSignIn).toHaveBeenCalled();
-      });
-
-      await waitFor(() => {
+        expect(mockSignIn).toHaveBeenCalledWith({
+          id: 'testuser',
+          password: 'wrongpass'
+        });
         expect(consoleError).toHaveBeenCalledWith('Sign in failed:', expect.any(Error));
       });
 
       expect(mockPush).not.toHaveBeenCalled();
+      expect(signInButton).not.toBeDisabled();
+
       consoleError.mockRestore();
     });
 

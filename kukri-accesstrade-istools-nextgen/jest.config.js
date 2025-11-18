@@ -12,6 +12,10 @@ const customJestConfig = {
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   testTimeout: 10000, // 10 second timeout for tests
   
+  // Memory management
+  maxWorkers: process.env.CI ? 2 : '50%', // Use fewer workers to reduce memory usage
+  workerIdleMemoryLimit: '500MB', // Kill workers that exceed this memory limit
+  
   // Ensure tests run in development mode
   globals: {
     'process.env.NEXT_PUBLIC_NODE_ENV': 'test',

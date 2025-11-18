@@ -33,34 +33,27 @@ const StatusToggleComponent: React.FC<StatusToggleProps> = ({
   }, [checked, id]);
 
   const handleToggle = useCallback((newChecked: boolean) => {
-    // Prevent multiple rapid clicks only if already processing
     if (isProcessing || disabled || loading) {
       return;
     }
 
-    // Check if the value has actually changed
-    if (newChecked === checkedRef.current) {
+    if (newChecked === checked) {
       return;
     }
 
-    // Clear any existing debounce timeout
     if (debounceTimeoutRef.current) {
       clearTimeout(debounceTimeoutRef.current);
     }
 
-    // Update the ref immediately
-    checkedRef.current = newChecked;
-
-    // Set processing state briefly to prevent rapid clicks
     setIsProcessing(true);
 
-    // Call onChange immediately (no debounce for better UX)
     onChange(newChecked);
 
-    // Reset processing state quickly to keep toggle responsive
+    checkedRef.current = newChecked;
+
     setTimeout(() => {
       setIsProcessing(false);
-    }, 100);
+    }, 300);
 
     if (typeof window !== 'undefined') {
       const win = window as Window & { testConsoleMessages?: string[] };
@@ -70,9 +63,8 @@ const StatusToggleComponent: React.FC<StatusToggleProps> = ({
         );
       }
     }
-  }, [onChange, id, isProcessing, disabled, loading]);
+  }, [onChange, id, isProcessing, disabled, loading, checked]);
 
-  // Cleanup timeout on unmount
   useEffect(() => {
     return () => {
       if (debounceTimeoutRef.current) {

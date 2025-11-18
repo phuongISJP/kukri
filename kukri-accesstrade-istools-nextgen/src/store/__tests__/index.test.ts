@@ -7,6 +7,7 @@ import { makeStore } from '../index';
 import { cfdApi } from '../features/cfd/cfdApi';
 import { authApi } from '../features/auth/authApi';
 import { rankHistoryApi } from '../features/rankHistory/rankHistoryApi';
+import { sessionApi } from '../features/session/sessionApi';
 import authReducer from '../features/auth/authSlice';
 
 // Mock the API slices
@@ -29,6 +30,14 @@ jest.mock('../features/auth/authApi', () => ({
 jest.mock('../features/rankHistory/rankHistoryApi', () => ({
   rankHistoryApi: {
     reducerPath: 'rankHistoryApi',
+    reducer: jest.fn(() => ({})),
+    middleware: jest.fn(() => (next: any) => (action: any) => next(action)),
+  },
+}));
+
+jest.mock('../features/session/sessionApi', () => ({
+  sessionApi: {
+    reducerPath: 'sessionApi',
     reducer: jest.fn(() => ({})),
     middleware: jest.fn(() => (next: any) => (action: any) => next(action)),
   },
@@ -231,14 +240,16 @@ describe('Store Configuration', () => {
 
       // Dispatch first action
       store.dispatch({ type: 'test/action1', payload: 'test1' });
-      expect(callCount).toBe(1);
+      const initialCallCount = callCount;
+      expect(initialCallCount).toBeGreaterThanOrEqual(1);
 
       // Unsubscribe
       unsubscribe();
 
       // Dispatch second action
       store.dispatch({ type: 'test/action2', payload: 'test2' });
-      expect(callCount).toBe(1); // Should not have increased
+      // Should not have increased after unsubscribe
+      expect(callCount).toBe(initialCallCount);
     });
   });
 

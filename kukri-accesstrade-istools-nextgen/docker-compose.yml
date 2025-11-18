@@ -1,0 +1,137 @@
+services:
+  # Next.js Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILD_COMMAND: build:docker
+        NODE_ENV: production
+      cache_from:
+        - type=local,src=/tmp/.buildx-cache
+      cache_to:
+        - type=local,dest=/tmp/.buildx-cache
+    container_name: kukri-istools-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # Environment Configuration
+      - NODE_ENV=production
+      - ENV_TYPE=production
+
+      # Country Configuration
+      - COUNTRY_CODE=ID
+      - NEXT_PUBLIC_IS_COUNTRY_SELECTION_ENABLED=true
+      - NEXT_PUBLIC_DEFAULT_SELECTED_COUNTRY_CODE=ID
+
+      # API Endpoints (Production URLs)
+      - NEXT_PUBLIC_API_URL=https://gurkha.accesstrade.co.id
+      - NEXT_PUBLIC_ISTOOLS_URL=https://istools-id.accesstrade.co.id
+
+      # Authentication
+      - NEXT_PUBLIC_SUPER_SIGN_IN_AES256_KEY=${SUPER_SIGN_IN_AES256_KEY}
+      - NEXT_PUBLIC_SUPER_SIGN_IN_AES256_IV=${SUPER_SIGN_IN_AES256_IV}
+
+      # Application Port
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    # volumes:
+    #   # Optional: Mount for logs or persistent data if needed
+    #   - ./logs:/app/logs
+    networks:
+      - kukri-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Nginx Reverse Proxy (Optional - for production)
+  nginx:
+    image: nginx:alpine
+    container_name: kukri-istools-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - app
+    networks:
+      - kukri-network
+    profiles:
+      - with-nginx
+
+  # Redis for caching (Optional)
+  redis:
+    image: redis:7-alpine
+    container_name: kukri-istools-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - kukri-network
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-redis123}
+    profiles:
+      - with-redis
+
+  # Monitoring with Prometheus (Optional)
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: kukri-istools-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+    networks:
+      - kukri-network
+    profiles:
+      - monitoring
+
+  # Grafana for visualization (Optional)
+  grafana:
+    image: grafana/grafana:latest
+    container_name: kukri-istools-grafana
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin123}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+    depends_on:
+      - prometheus
+    networks:
+      - kukri-network
+    profiles:
+      - monitoring
+
+networks:
+  kukri-network:
+    driver: bridge
+    name: kukri-istools-network
+
+volumes:
+  redis_data:
+    name: kukri-istools-redis-data
+  prometheus_data:
+    name: kukri-istools-prometheus-data
+  grafana_data:
+    name: kukri-istools-grafana-data
