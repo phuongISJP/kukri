@@ -1,7 +1,7 @@
 <div class="header-language-container">
     <div ngbDropdown class="d-inline-block cursor-pointer" id="language-menu-wrapper">
         <div ngbDropdownToggle class="d-flex justify-content-between" (click)="openMenu()">
-            <div class="text-uppercase language-code"> {{currentLanguageCode}}</div>
+            <div class="text-uppercase language-code"> {{currentLanguageCode === 'zh_TW' ? 'zh' : currentLanguageCode}}</div>
             <span class="material-symbols-outlined">stat_minus_1</span>
         </div>
         <div ngbDropdownMenu aria-labelledby="dropdownMenu" id="menu-panel" class="language-menu-list d-flex flex-column">

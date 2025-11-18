@@ -319,7 +319,6 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
         group.disabled = !hasData;
       } else {
         group.items.forEach(item => {
-          // Check data availability for current page using .some() for optimal performance
           item.disabled = !this.hasDataForField(item.key);
         });
       }
@@ -372,13 +371,15 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     this.subscriptions.add(
       this.filterPreferencesService.filterPreferences$.subscribe(fieldNames => {
         const validFieldNames = Array.isArray(fieldNames) ? fieldNames : [];
-        const hasSessionData = this.filterPreferencesService.hasCampaignConversionData();
-
+        const hasSessionData = this.filterPreferencesService.hasCampaignConversionData();        
         this.serverFieldNames = [...validFieldNames];
 
-        if (!hasSessionData) {
+        setTimeout(() => {
+          if (!hasSessionData) {
           this.restoreSelectionFromFieldNames(validFieldNames);
-        }
+          this.hasUnsavedChanges = false;
+          this.cdr.markForCheck();
+        }}, 100);
 
         this.updateSaveButtonVisibility();
       })
