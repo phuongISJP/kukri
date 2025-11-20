@@ -11,11 +11,15 @@ export class DownloadConfirmationModalComponent {
   @Output() cancelled = new EventEmitter<void>();
 
   modalTitle: string = '';
+  modalSubtitle: string = '';
   email: string = '';
+  isDownloadAll = false;
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: any) {
     this.modalTitle = data?.modalTitle || '';
-    this.email = data?.email || '';
+    this.modalSubtitle = data?.modalSubtitle || '';
+    this.email = data?.email || '';  
+    this.isDownloadAll = data?.isDownloadAll || false;  
   }
 
   onConfirm(): void {

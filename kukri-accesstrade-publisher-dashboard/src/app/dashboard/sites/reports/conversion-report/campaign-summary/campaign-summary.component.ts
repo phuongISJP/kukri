@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, E
 import { DropdownPosition } from '@ng-select/ng-select';
 import { Store } from '@ngrx/store';
 import { forkJoin, Observable } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { takeUntil, tap } from 'rxjs/operators';
 import { AppState } from '../../../../../store/app.state';
 import { selectIsLoadingLargeReport } from '../../../../../store/selectors/report.selectors';
 import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../../store/actions/report.actions';
@@ -42,6 +42,8 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   @ViewChild('downloadButton', { static: false }) downloadButton: ElementRef;
   @ViewChild('downloadMenu', { static: false }) downloadMenu: DownloadMenuComponent;
   private componentDestroy: () => Observable<unknown>;
+  private timeoutId: any;
+  private readonly MAX_CAMPAIGN_IDS = 100;
 
   constructor(
     private reportService: ReportService,
@@ -57,7 +59,6 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     super();
     this.selectedPageSize = this.currentPageSize;
   }
-
   ngOnInit() {
 
     this.reportService.onTriggerCampaignSummary().subscribe(isTrigger => {
@@ -83,6 +84,10 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   ngOnDestroy() {
+    this.downloadingCampaignIds.clear();
+    if (this.timeoutId) {
+      clearTimeout(this.timeoutId);
+    }
   }
 
   setCurrentPageData() {
@@ -138,7 +143,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
       this.showLoadingBtn = true;
     }
     this.isTimeOutExportCsv = false;
-    
+
     let campaignsToExport: number[];
     if (campaignIds) {
       campaignsToExport = campaignIds;
@@ -153,22 +158,18 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
       campaignsToExport = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
     }
 
+    if (campaignsToExport && campaignsToExport.length > 0) {
+      this.conditions.selectedCampaignIds = campaignsToExport.join(apiParamValueSeparator);
+    } else {
+      console.warn('No campaign IDs to store for export');
+    }
+
     const localizationParameters: { [key: string]: string } = {};
     localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
     localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
     this.conditions.siteId = this.siteService.getCurrentSiteId();
 
-    try {
-      this.storedFields = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
-      if (this.storedFields && this.storedFields.trim() !== '') {
-        const fieldNames = JSON.parse(this.storedFields);
-        if (Array.isArray(fieldNames) && fieldNames.length > 0) {
-          this.conditions.selectedFields = fieldNames;
-        }
-      }
-    } catch (error) {
-      console.warn('Failed to load selectedFields from sessionStorage:', error);
-    }
+    this.loadSelectedFieldsFromStorage();
 
     this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
       fileName => {
@@ -177,7 +178,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
           this.conditions,
           campaignsToExport.join(apiParamValueSeparator),
           this.zoneId,
-          localStorage.getItem(localStorageName.locale), 
+          localStorage.getItem(localStorageName.locale),
           fileName
         ).subscribe(
           success => {
@@ -189,17 +190,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
             options?.onFinally && options.onFinally();
           },
           error => {
-            delete this.conditions.selectedFields;
-            if (error.name === 'TimeoutError') {
-              this.isTimeOutExportCsv = true;
-            } else {
-              this.isFailed = true;
-            }
-            if (!options?.suppressGlobalLoading) {
-              this.showLoadingBtn = false;
-              this.alertService.showError('', this.localizationService.localize('REPORT_DOWNLOAD_FAILED'));
-            }
-            options?.onFinally && options.onFinally();
+            this.handleExportError(error, options);
           }
         );
       }
@@ -213,18 +204,14 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   onDownloadAll() {
     localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
     forkJoin([
-      this.localizationService.localizeWithParameters(
-        exportFileLocalizationNames.downloadAllDescription,
-        { email: this.email },
-      ),
-      this.localizationService.localizeWithParameters(
-        exportFileLocalizationNames.downloadAllTitle,
-        { number: this.campaignCount },
-      ),
-    ]).subscribe(([description, title]) => {
+      this.localizationService.localizeWithParameters(exportFileLocalizationNames.downloadAllSubtitle, {
+        number: this.campaignCount
+      }),
+    ]).subscribe(([modalSubtitle]) => {
       const dialogConfig = {
         data: {
-          modalTitle: title,
+          isDownloadAll: true,
+          modalSubtitle,
           email: this.email,
         },
         width: '490px',
@@ -367,7 +354,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
     event.stopPropagation();
 
     if (!this.tryToggleDownloadMenu()) {
-      setTimeout(() => {
+      this.timeoutId = setTimeout(() => {
         if (!this.tryToggleDownloadMenu()) {
           console.error('Download menu or button component is not available', {
             downloadMenu: !!this.downloadMenu,
@@ -394,5 +381,120 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
       }
     }
     return false;
+  }
+
+  private requestAsyncExport(): void {
+    this.loadSelectedFieldsFromStorage();
+
+    this.reportService.requestConversionReportForAsyncExport(
+      this.siteService.getCurrentSiteId(),
+      this.conditions,
+      this.zoneId,
+      localStorage.getItem(localStorageName.locale)
+    ).subscribe(
+      success => {
+        delete this.conditions.selectedFields;
+
+        this.store.dispatch(updateIsLoadedReport({ isLoadedReport: false }));
+        this.store.dispatch(updateIsLoadingLargeReport({ isLoadingLargeReport: false }));
+        this.alertService.showInfo(
+          this.localizationService.localize('ASYNC_EXPORT_SUCCESS_TITLE'),
+          this.localizationService.localize('ASYNC_EXPORT_SUCCESS_MESSAGE')
+        );
+      },
+      error => {
+        delete this.conditions.selectedFields;
+
+        this.alertService.showError('', this.localizationService.localize('ASYNC_EXPORT_FAILED'));
+      }
+    );
+  }
+
+
+
+  /**
+   * Handle export error with enhanced RxJS operators for better error handling
+   * @param error The error object
+   * @param options Export options
+   */
+  private handleExportError(error: any, options?: { suppressGlobalLoading?: boolean, onFinally?: () => void }): void {
+    this.reportService.handleExportErrorDetectionObservable(error).pipe(
+      tap(isConversionLimitError => {
+        if (isConversionLimitError) {
+          this.showConversionLimitModal();
+        } else {
+          delete this.conditions.selectedFields;
+          this.handleGenericError(options);
+        }
+      })
+    ).subscribe();
+  }
+
+  /**
+   * Handle generic error (non-conversion limit errors)
+   * @param options Export options
+   */
+  private handleGenericError(options?: { suppressGlobalLoading?: boolean, onFinally?: () => void }): void {
+    this.isFailed = true;
+    if (!options?.suppressGlobalLoading) {
+      this.alertService.showError('', this.localizationService.localize('REPORT_DOWNLOAD_FAILED'));
+    }
+    if (!options?.suppressGlobalLoading) {
+      this.showLoadingBtn = false;
+    }
+    options?.onFinally && options.onFinally();
+  }
+
+  private showConversionLimitModal(): void {
+
+    this.downloadingCampaignIds.clear();
+
+    const selectedCount = this.getSelectedCount();
+
+    forkJoin([
+      this.localizationService.localizeWithParameters(
+        'CONVERSION_COUNT_LIMIT_TITLE_WITH_COUNT',
+        { count: selectedCount || 1 }
+      ),
+      this.localizationService.localizeWithParameters('CONVERSION_COUNT_LIMIT_SUBTITLE', {})
+    ]).subscribe(([modalTitle, modalSubtitle]) => {
+      const dialogConfig = {
+        data: {
+          modalTitle,
+          modalSubtitle,
+          email: this.email,
+        },
+        width: '490px',
+        maxWidth: '90vw',
+        disableClose: false,
+        panelClass: 'download-confirmation-dialog'
+      };
+      const dialogRef = this.dialog.open(DownloadConfirmationModalComponent, dialogConfig);
+
+      dialogRef.componentInstance.confirmed.subscribe(() => {
+        this.requestAsyncExport();
+        dialogRef.close();
+      });
+
+      dialogRef.componentInstance.cancelled.subscribe(() => {
+        dialogRef.close();
+      });
+
+      this.showLoadingBtn = false;
+    });
+  }
+
+  private loadSelectedFieldsFromStorage(): void {
+    try {
+      const storedFields = sessionStorage.getItem(sessionStorageName.campaignConversionFilterTabsKey);
+      if (storedFields && storedFields.trim() !== '') {
+        const fieldNames = JSON.parse(storedFields);
+        if (Array.isArray(fieldNames) && fieldNames.length > 0) {
+          this.conditions.selectedFields = [...fieldNames];
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to load selectedFields from sessionStorage:', error);
+    }
   }
 }

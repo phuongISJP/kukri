@@ -14,7 +14,7 @@ import { LocalStorageService } from '../../services';
 
 export class PopupEmailVerificationComponent {
     isVisible: boolean = false;
-    @Input() popupConfiguration: PopupConfiguration;
+    @Input() popupConfiguration: PopupConfiguration = new PopupConfiguration();
 
     @Input( 'isVisible' )
     set setVisible( isVisible: boolean ) {

@@ -9,14 +9,10 @@ export const test = base.extend<{
 }>({
   authenticatedPage: async ({ browser, baseURL }, use, testInfo) => {
     const projectName = testInfo.project.name;
-    console.log(`[${projectName}] Setting up authenticated page for test: ${testInfo.title}`);
 
     const environmentData = getEnvironmentData(projectName);
 
-    // Log environment data (without sensitive values)
     const envKeys = Object.keys(environmentData);
-    console.log(`[${projectName}] Environment data keys: ${envKeys.join(', ')}`);
-    console.log(`[${projectName}] Has secretKey: ${!!environmentData.secretKey}, Has userUid: ${!!environmentData.userUid}`);
 
     const context = await browser.newContext({
       storageState: {

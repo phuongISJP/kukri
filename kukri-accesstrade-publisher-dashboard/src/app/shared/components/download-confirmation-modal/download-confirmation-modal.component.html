@@ -1,11 +1,11 @@
   <!-- Header -->
   <div class="modal-header">
     <div class="header-content">
-      <h2 class="modal-title">{{ "Download all" | translate }}</h2>
+      <h2 class="modal-title">{{ isDownloadAll ? ('Download all' | translate) : modalTitle }}</h2>
       <p class="modal-subtitle">{{ 'Large report export' | translate }}</p>
     </div>
-    <button 
-      class="close-button" 
+    <button
+      class="close-button"
       (click)="onCancel()"
       type="button"
       aria-label="Close">
@@ -17,7 +17,7 @@
   <div class="modal-body">
     <div class="info-box">
       <p class="main-question">
-        {{ modalTitle | translate }}
+        {{ modalSubtitle }}
       </p>
       
       <div class="email-info">

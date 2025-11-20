@@ -2,7 +2,7 @@ import {availableLanguages} from "../app/shared/constants/common";
 
 export namespace env {
     export const isProduction: boolean = true;
-    export const apiUrl: string = 'https://gurkha-staging.accesstrade.co.id';
+    export const apiUrl: string = 'https://dev-gurkha-id.asean-accesstrade.net';
     export const mockApiUrl: string = 'https://mock.apidog.com/m1/1087940-1077304-default';
     export const countryCode: string = 'ID';
     export const googleAnalyticsTrackingId: string = 'UA-98899313-1';

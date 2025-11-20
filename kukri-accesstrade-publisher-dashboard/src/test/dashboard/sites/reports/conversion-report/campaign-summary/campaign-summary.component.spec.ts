@@ -8,6 +8,7 @@ import {
     ConversionReportConditions,
     ConversionReportDetails,
     CountryService,
+    DownloadConfirmationModalComponent,
     FileService,
     LocalizationService,
     localStorageName,
@@ -41,11 +42,42 @@ class MockReportService {
     setCampaignDetail(details: any) {
     }
 
+    handleExportErrorDetection(error: any, callback: (isConversionLimitError: boolean) => void): void {
+        // Mock implementation for testing error handling
+        if (error.name === 'TimeoutError') {
+            callback(false);
+        } else if (error.name === 'HttpErrorResponse') {
+            callback(false);
+        } else {
+            callback(false);
+        }
+    }
+
+    handleExportErrorDetectionObservable(error: any): Observable<boolean> {
+        return of(false); 
+    }
+
+    handleExportTimeoutDetection(error: any, callback: (isTimeoutError: boolean) => void): void {
+        // Mock implementation for testing timeout error handling
+        if (error.name === 'TimeoutError') {
+            callback(true);
+        } else {
+            callback(false);
+        }
+    }
+
 }
 
 
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
+        // Return specific localized strings for download dialog tests
+        if (localizationString === 'downloadAllTitle') {
+            return of('');
+        }
+        if (localizationString === 'downloadAllSubtitle') {
+            return of('');
+        }
         return of('');
     }
     localize(_localizationString: string): string {
@@ -75,7 +107,15 @@ class MockSiteService {
 }
 
 class MockDialog {
-    open(): void { }
+    open(component: any, config?: any): any {
+        return {
+            componentInstance: {
+                confirmed: { subscribe: () => {} },
+                cancelled: { subscribe: () => {} }
+            },
+            close: () => {}
+        };
+    }
 }
 
 class MockPublisherAccountService {
@@ -198,7 +238,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(localStorage.setItem).toHaveBeenCalledWith(localStorageName.conversionReport, JSON.stringify(underTest.conditions));
     });
 
-    it('Method onDownloadAll SHOULD open download confirmation dialog and emit downloadAllReport WHEN confirmed', () => {
+    it('Method onDownloadAll SHOULD open download confirmation dialog and emit downloadAllReport WHEN confirmed', (done) => {
         // given
         underTest.email = 'test@email.com';
         underTest.campaignCount = 1;
@@ -215,21 +255,25 @@ describe('Test CampaignSummaryComponent: ', () => {
         // when
         underTest.onDownloadAll();
 
-        // then
-        expect(mockDialog.open).toHaveBeenCalledWith(jasmine.any(Function), {
-            data: {
-                modalTitle: '',
-                email: underTest.email,
-            },
-            width: '490px',
-            maxWidth: '90vw',
-            disableClose: false,
-            panelClass: 'download-confirmation-dialog',
-        });
-        expect(underTest.downloadAllReport.emit).toHaveBeenCalled();
+        // then - wait for async localization calls to complete
+        setTimeout(() => {
+            expect(mockDialog.open).toHaveBeenCalledWith(DownloadConfirmationModalComponent, {
+                data: {
+                    isDownloadAll: true,
+                    modalSubtitle: '',
+                    email: underTest.email,
+                },
+                width: '490px',
+                maxWidth: '90vw',
+                disableClose: false,
+                panelClass: 'download-confirmation-dialog',
+            });
+            expect(underTest.downloadAllReport.emit).toHaveBeenCalled();
+            done();
+        }, 0);
     });
 
-    it('Method onDownloadAll SHOULD open download confirmation dialog and not emit downloadAllReport WHEN canceled', () => {
+    it('Method onDownloadAll SHOULD open download confirmation dialog and not emit downloadAllReport WHEN canceled', (done) => {
         // given
         underTest.email = 'test@email.com';
         underTest.campaignCount = 1;
@@ -246,18 +290,22 @@ describe('Test CampaignSummaryComponent: ', () => {
         // when
         underTest.onDownloadAll();
 
-        // then
-        expect(mockDialog.open).toHaveBeenCalledWith(jasmine.any(Function), {
-            data: {
-                modalTitle: '',
-                email: underTest.email,
-            },
-            width: '490px',
-            maxWidth: '90vw',
-            disableClose: false,
-            panelClass: 'download-confirmation-dialog',
-        });
-        expect(underTest.downloadAllReport.emit).not.toHaveBeenCalled();
+        // then - wait for async localization calls to complete
+        setTimeout(() => {
+            expect(mockDialog.open).toHaveBeenCalledWith(DownloadConfirmationModalComponent, {
+                data: {
+                    isDownloadAll: true,
+                    modalSubtitle: '',
+                    email: underTest.email,
+                },
+                width: '490px',
+                maxWidth: '90vw',
+                disableClose: false,
+                panelClass: 'download-confirmation-dialog',
+            });
+            expect(underTest.downloadAllReport.emit).not.toHaveBeenCalled();
+            done();
+        }, 0);
     });
 
     it('Method onSendLink SHOULD set update isLoading and emit downloadAllReport WHEN called', () => {
@@ -290,10 +338,11 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.isFailed).toBeFalsy();
     });
 
-    it('Method exportConversionReportData SHOULD set isTimeOutExportCsv to true WHEN TimeoutError', () => {
+    it('Method exportConversionReportData SHOULD set isFailed to true WHEN TimeoutError', () => {
         // given
         const timeoutError = { name: 'TimeoutError' };
         spyOn(mockReportService, 'exportConversionReportData').and.returnValue(throwError(() => timeoutError));
+        spyOn(mockReportService, 'handleExportErrorDetectionObservable').and.returnValue(of(false));
         underTest.data = [];
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.fromDate = '2023-01-01';
@@ -304,14 +353,14 @@ describe('Test CampaignSummaryComponent: ', () => {
 
         // then
         expect(underTest.showLoadingBtn).toBe(false);
-        expect(underTest.isTimeOutExportCsv).toBe(true);
-        expect(underTest.isFailed).toBe(false);
+        expect(underTest.isFailed).toBe(true);
     });
 
     it('Method exportConversionReportData SHOULD set isFailed to true WHEN generic error', () => {
         // given
         const genericError = { name: 'HttpErrorResponse' };
         spyOn(mockReportService, 'exportConversionReportData').and.returnValue(throwError(() => genericError));
+        spyOn(mockReportService, 'handleExportErrorDetectionObservable').and.returnValue(of(false));
         underTest.data = [];
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.fromDate = '2023-01-01';
