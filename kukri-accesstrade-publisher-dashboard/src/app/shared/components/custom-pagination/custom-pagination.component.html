@@ -1,0 +1,49 @@
+<div class="custom-pagination-container" *ngIf="totalItems > 0">
+  <div class="custom-pagination">
+    <div class="pagination-left" *ngIf="showPageSizeSelector">
+      <div class="page-size-dropdown" [class.open]="pageSizeOpen">
+        <button type="button" class="page-size-trigger" (click)="togglePageSizeDropdown()"
+          [attr.aria-expanded]="pageSizeOpen">
+          {{ pageSize }}
+          <span class="chevron"></span>
+        </button>
+        <div class="page-size-menu" *ngIf="pageSizeOpen">
+          <button type="button" class="page-size-option" *ngFor="let option of pageSizeOptions"
+            [class.selected]="option === pageSize" (click)="onSelectPageSize(option)">
+            <span class="option-label">{{ option }}</span>
+          </button>
+        </div>
+      </div>
+      <span class="items-info">{{getFromIndex()}} - {{getToIndex()}} of {{totalItems}}</span>
+    </div>
+
+    <div class="pagination-right">
+      <div class="pagination-buttons">
+        <button class="pagination-btn nav-btn first-btn" [disabled]="isFirstPage()" (click)="goToFirstPage()"
+          title="First page">
+          <span class="material-symbols-outlined">first_page</span>
+        </button>
+
+        <button class="pagination-btn nav-btn prev-btn" [disabled]="isFirstPage()" (click)="goToPreviousPage()"
+          title="Previous page">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+
+        <button *ngFor="let page of getVisiblePages()" class="pagination-btn page-btn"
+          [class.active]="page === currentPage" (click)="goToPage(page)">
+          {{page}}
+        </button>
+
+        <button class="pagination-btn nav-btn next-btn" [disabled]="isLastPage()" (click)="goToNextPage()"
+          title="Next page">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+
+        <button class="pagination-btn nav-btn last-btn" [disabled]="isLastPage()" (click)="goToLastPage()"
+          title="Last page">
+          <span class="material-symbols-outlined">last_page</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

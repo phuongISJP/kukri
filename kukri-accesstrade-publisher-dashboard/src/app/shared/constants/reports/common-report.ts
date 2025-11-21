@@ -24,3 +24,12 @@ export const numberOfElementComparisonReportGroup: number = 4;
 
 export const accepted = 'OK';
 export const cancel = 'Cancel';
+
+/**
+ * Report type enum for field preferences API
+ */
+export enum ReportType {
+    CONVERSION_REPORT = 'CONVERSION_REPORT',
+    DAILY_REPORT = 'DAILY_REPORT',
+    MONTHLY_REPORT = 'MONTHLY_REPORT'
+}

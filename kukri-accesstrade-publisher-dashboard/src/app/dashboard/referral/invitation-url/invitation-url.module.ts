@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BaseModule, PipesModule } from '../../../shared/modules';
 import { InvitationUrlComponent } from './invitation-url.component';
-import { PublisherAccountService, ReferralService, CampaignService, CampaignTabService } from 'src/app/shared';
+import { PublisherAccountService, ReferralService, CampaignService } from '../../../shared';
 
 @NgModule( {
     imports: [

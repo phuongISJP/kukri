@@ -1,0 +1,30 @@
+<ng-template #downloadMenuTemplate>
+  <div class="download-menu">
+    <div class="download-menu-header">
+      <span class="menu-title">{{ 'Download Options' | translate }}</span>
+    </div>
+    
+    <div class="download-menu-content">
+      <ng-container *ngFor="let option of downloadOptions; let i = index">
+        <div
+          class="download-option"
+          [class.disabled]="option.disabled"
+          (click)="onOptionClick(option)">
+
+          <div class="option-icon">
+            <span class="material-symbols-outlined">{{ option.icon }}</span>
+          </div>
+
+          <div class="option-content">
+            <div class="option-label">{{ option.label | translate }}</div>
+            <div *ngIf="option.description" class="option-description">
+              {{ option.description | translate: option.descriptionParams }}
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="i < downloadOptions.length - 1" class="option-separator"></div>
+      </ng-container>
+    </div>
+  </div>
+</ng-template>

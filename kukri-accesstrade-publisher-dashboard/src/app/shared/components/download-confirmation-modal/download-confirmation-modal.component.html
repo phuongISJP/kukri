@@ -1,0 +1,50 @@
+  <!-- Header -->
+  <div class="modal-header">
+    <div class="header-content">
+      <h2 class="modal-title">{{ isDownloadAll ? ('Download all' | translate) : modalTitle }}</h2>
+      <p class="modal-subtitle">{{ 'Large report export' | translate }}</p>
+    </div>
+    <button
+      class="close-button"
+      (click)="onCancel()"
+      type="button"
+      aria-label="Close">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+
+  <!-- Body -->
+  <div class="modal-body">
+    <div class="info-box">
+      <p class="main-question">
+        {{ modalSubtitle }}
+      </p>
+      
+      <div class="email-info">
+        <div class="email-icon">
+          <span class="material-symbols-outlined">attach_email</span>
+        </div>
+        <p class="email-text">
+          {{ 'A download link will be sent to your email address' | translate }} 
+          <span class="email-address"><b>{{ email }}</b></span> 
+          {{ 'when the report is ready.' | translate }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="modal-footer">
+    <button 
+      class="cancel-button" 
+      (click)="onCancel()"
+      type="button">
+      {{ 'Cancel' | translate }}
+    </button>
+    <button 
+      class="confirm-button" 
+      (click)="onConfirm()"
+      type="button">
+      {{ 'Send Email' | translate }}
+    </button>
+  </div>

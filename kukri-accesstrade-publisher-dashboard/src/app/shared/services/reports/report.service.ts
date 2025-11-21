@@ -1,16 +1,16 @@
 import { Injectable } from '@angular/core';
 
-import { BehaviorSubject, Observable, throwError } from 'rxjs';
-import { catchError, timeout } from 'rxjs/operators';
+import { BehaviorSubject, Observable, throwError, of } from 'rxjs';
+import { catchError, timeout, map } from 'rxjs/operators';
 import { ApiService, LocalizationService, MomentService } from '../common';
 import {
     CampaignDetails,
     CampaignReport,
     CampaignReportConditions,
     ConversionProduct,
-    ConversionReport,
     ConversionReportConditions,
     ConversionReportDetails,
+    ConversionReportDetailsResponse,
     CreativeReport,
     CreativeReportConditions,
     CustomReportConditions,
@@ -32,6 +32,7 @@ import {
 } from '../../models';
 import {
     apiParamSeparator,
+    apiParamValueSeparator,
     conversionStatus,
     csvFileMIMEType,
     deviceType,
@@ -195,7 +196,7 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/campaign-summary?${parameters.join(apiParamSeparator)}`);
     }
 
-    getConversionReportDetails(siteId: number, conditions: ConversionReportConditions, zoneId: string, campaignId: number): Observable<{content: ConversionReport[], totalItems: number}> {
+    getConversionReportDetails(siteId: number, conditions: ConversionReportConditions, zoneId: string, campaignId: number): Observable<ConversionReportDetailsResponse> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays(conditions.fromDate, zoneId),
@@ -205,14 +206,13 @@ export class ReportService {
             `page=${conditions.page || 1}`,
             `limit=${conditions.limit || 10}`,
         ];
-        if (conditions.selectedConversionStatus != conversionStatus.all) {
-            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
-                parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
-                parameters.push(`isMerchantPaymentApproved=true`);
-            } else {
-                parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
-            }
+
+        if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+            parameters.push(`isPendingForMerchantPayment=true`);
+        } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
+            parameters.push(`isMerchantPaymentApproved=true`);
+        } else if (conditions.selectedConversionStatus != conversionStatus.all) {
+            parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
         }
 
         if (conditions.invoiceNumber) {
@@ -223,7 +223,7 @@ export class ReportService {
     }
 
     getConversionProducts(verificationId: string, status: string, campaignId: number,
-                          confirmationtime: Date, conversionTime: Date,
+                          confirmationTime: Date, conversionTime: Date,
                           zoneId: string): Observable<ConversionProduct[]> {
         const conversionTimeDate = this.createDateParameterForDays(conversionTime, zoneId);
         const parameters: string[] = [
@@ -232,8 +232,8 @@ export class ReportService {
             `campaignId=${campaignId}`,
             `conversionTime=${conversionTimeDate}`
         ];
-        if (confirmationtime) {
-            const date = this.createDateParameterForDays(confirmationtime, zoneId);
+        if (confirmationTime) {
+            const date = this.createDateParameterForDays(confirmationTime, zoneId);
             parameters.push(`confirmationTime=${date}`);
         }
 
@@ -245,7 +245,8 @@ export class ReportService {
         conditionsForDownload.siteIds.push(siteId);
         conditionsForDownload.periodBase = conditions.selectedPeriodBase;
         conditionsForDownload.locale = locale;
-        if (conditions.selectedConversionStatus != conversionStatus.all) {
+
+        if (conditions.selectedConversionStatus && conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 conditionsForDownload.isPendingForMerchantPayment = true;
             } else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
@@ -254,12 +255,25 @@ export class ReportService {
                 conditionsForDownload.conversionStatuses.push(conditions.selectedConversionStatus);
             }
         }
-        if (conditions.selectedCampaignIds && Number(conditions.selectedCampaignIds) > 0) {
-            conditionsForDownload.campaignIds.push(Number(conditions.selectedCampaignIds));
+
+        if (conditions.selectedCampaignIds && conditions.selectedCampaignIds.trim() !== '') {
+            const campaignIdArray = conditions.selectedCampaignIds.split(apiParamValueSeparator);
+            const validCampaignIds = campaignIdArray
+                .map(id => Number(id))
+                .filter(id => !isNaN(id) && id > 0);
+            if (validCampaignIds.length > 0) {
+                conditionsForDownload.campaignIds.push(...validCampaignIds);
+            }
         }
+
+        if (conditions.selectedFields && Array.isArray(conditions.selectedFields) && conditions.selectedFields.length > 0) {
+            conditionsForDownload.selectedFields = [...conditions.selectedFields];
+        }
+
         if (conditions.invoiceNumber && conditions.selectedPeriodBase == periodBase.paidDate) {
             conditionsForDownload.invoiceNumber = conditions.invoiceNumber;
         }
+
         return this.apiService.putDataAndExtractResult(`/v1/publishers/me/reports/conversion/async-export`, conditionsForDownload);
     }
 
@@ -268,12 +282,15 @@ export class ReportService {
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays(conditions.fromDate, zoneId),
             `toDate=` + this.createDateParameterForDays(conditions.toDate, zoneId, 1),
-            `periodBase=${conditions.selectedPeriodBase}`,
             `campaignIds=${campaignIds}`,
             `locale=${locale}`
         ];
 
-        if (conditions.selectedConversionStatus != conversionStatus.all) {
+        if (conditions.selectedPeriodBase) {
+            parameters.push(`periodBase=${conditions.selectedPeriodBase}`);
+        }
+
+        if (conditions.selectedConversionStatus && conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
             }  else if (conditions.selectedConversionStatus == conversionStatus.merchantPaymentApproved) {
@@ -285,6 +302,10 @@ export class ReportService {
 
         if (conditions.invoiceNumber) {
             parameters.push(`invoiceNumber=${conditions.invoiceNumber}`);
+        }
+
+        if (conditions.selectedFields && Array.isArray(conditions.selectedFields) && conditions.selectedFields.length > 0) {
+            parameters.push(`selectedFields=${conditions.selectedFields.join('|')}`);
         }
         return this.apiService.getBinaryFileData(`/v1/publishers/me/reports/conversion/download-report?${parameters.join(apiParamSeparator)}`, fileName, csvFileMIMEType).pipe(
             timeout(300000),
@@ -656,5 +677,142 @@ export class ReportService {
 
     public onTriggerCampaignSummary() {
         return this.triggerCampaignSummary.asObservable();
+    }
+
+    /**
+     * Check error message for conversion limit keywords
+     * @param errorMessage The error message to check
+     * @returns boolean indicating if it's a conversion limit error
+     */
+    public checkErrorMessage(errorMessage: string): boolean {
+        const hasConversionKeyword = errorMessage.includes('conversion');
+        const hasCountKeyword = errorMessage.includes('count');
+        const hasExceedsKeyword = errorMessage.includes('exceeds');
+        const hasLimitKeyword = errorMessage.includes('limit') || errorMessage.includes('maximum');
+
+        if (hasConversionKeyword && hasCountKeyword && hasExceedsKeyword && hasLimitKeyword) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Process Blob error content asynchronously and determine error type (Observable version)
+     * @param errorBlob The Blob error content
+     * @returns Observable<boolean> indicating if it's a conversion limit error
+     */
+    public processBlobErrorObservable(errorBlob: Blob): Observable<boolean> {
+        return new Observable<boolean>(observer => {
+            try {
+                const reader = new FileReader();
+
+                reader.onload = (event: any) => {
+                    const errorText = event.target.result;
+
+                    let errorData: any;
+                    try {
+                        errorData = JSON.parse(errorText);
+                    } catch (parseError) {
+                        const errorMessage = errorText.toLowerCase();
+                        const isLimitError = this.checkErrorMessage(errorMessage);
+                        observer.next(isLimitError);
+                        observer.complete();
+                        return;
+                    }
+
+                    if (errorData.errorMessage && typeof errorData.errorMessage === 'string') {
+                        const errorMessage = errorData.errorMessage.toLowerCase();
+                        const isLimitError = this.checkErrorMessage(errorMessage);
+                        observer.next(isLimitError);
+                    } else {
+                        observer.next(false);
+                    }
+                    observer.complete();
+                };
+
+                reader.onerror = () => {
+                    observer.next(false);
+                    observer.complete();
+                };
+
+                reader.readAsText(errorBlob);
+            } catch (error) {
+                observer.next(false);
+                observer.complete();
+            }
+        });
+    }
+
+    /**
+     * Process Blob error content asynchronously and determine error type (Legacy callback version)
+     * @param errorBlob The Blob error content
+     * @param callback Callback function to handle the result (isConversionLimitError: boolean)
+     */
+    public processBlobError(errorBlob: Blob, callback: (isConversionLimitError: boolean) => void): void {
+        try {
+            const reader = new FileReader();
+
+            reader.onload = (event: any) => {
+                const errorText = event.target.result;
+
+                let errorData: any;
+                try {
+                    errorData = JSON.parse(errorText);
+                } catch (parseError) {
+                    const errorMessage = errorText.toLowerCase();
+                    const isLimitError = this.checkErrorMessage(errorMessage);
+                    callback(isLimitError);
+                    return;
+                }
+
+                if (errorData.errorMessage && typeof errorData.errorMessage === 'string') {
+                    const errorMessage = errorData.errorMessage.toLowerCase();
+                    const isLimitError = this.checkErrorMessage(errorMessage);
+                    callback(isLimitError);
+                } else {
+                    callback(false);
+                }
+            };
+
+            reader.onerror = () => {
+                callback(false);
+            };
+
+            reader.readAsText(errorBlob);
+        } catch (error) {
+            callback(false);
+        }
+    }
+
+    /**
+     * Handle export error detection for conversion limit errors (Observable version)
+     * @param error The error object to check
+     * @returns Observable<boolean> indicating if it's a conversion limit error
+     */
+    public handleExportErrorDetectionObservable(error: any): Observable<boolean> {
+        if (error.status === 400) {
+            if (error.error && error.error instanceof Blob) {
+                return this.processBlobErrorObservable(error.error);
+            }
+            else if (error.errorMessage && typeof error.errorMessage === 'string') {
+                const errorMessage = error.errorMessage.toLowerCase();
+                return of(this.checkErrorMessage(errorMessage));
+            }
+            else if (error.error && typeof error.error === 'string') {
+                const errorMessage = error.error.toLowerCase();
+                return of(this.checkErrorMessage(errorMessage));
+            }
+        }
+
+        return of(false);
+    }
+
+    /**
+     * Handle export error detection for conversion limit errors (Legacy callback version)
+     * @param error The error object to check
+     * @param callback Callback function to handle the result (isConversionLimitError: boolean)
+     */
+    public handleExportErrorDetection(error: any, callback: (isConversionLimitError: boolean) => void): void {
+        this.handleExportErrorDetectionObservable(error).subscribe(callback);
     }
 }

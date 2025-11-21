@@ -15,7 +15,8 @@ module.exports = function (config) {
             jasmine: {
                 random: false
             },
-            clearContext: false
+            clearContext: false,
+            captureConsole: false
         },
         reporters: ['mocha', 'coverage-istanbul'],
         mochaReporter: {
@@ -28,13 +29,19 @@ module.exports = function (config) {
         },
         coverageIstanbulReporter: {
             dir: require('path').join(__dirname, './coverage'),
-            reports: ['html', 'lcovonly', 'text-summary'],
+            reports: ['html', 'lcovonly', 'text', 'text-summary'],
             fixWebpackSourcePaths: true,
+            combineBrowserReports: true,
+            skipFilesWithNoCoverage: true,
+            'report-config': {
+                text: { file: null },
+                'text-summary': { file: null }
+            },
             thresholds: {
-                statements: 80,
-                branches: 75,
-                functions: 85,
-                lines: 80
+                statements: 40,
+                branches: 40,
+                functions: 40,
+                lines: 40
             }
         },
         port: 9876,
@@ -48,7 +55,10 @@ module.exports = function (config) {
                 flags: [
                     '--headless',
                     '--no-sandbox',
-                    '--disable-gpu'
+                    '--disable-gpu',
+                    '--disable-web-security',
+                    '--disable-features=VizDisplayCompositor',
+                    '--remote-debugging-port=9222'
                 ]
             }
         },

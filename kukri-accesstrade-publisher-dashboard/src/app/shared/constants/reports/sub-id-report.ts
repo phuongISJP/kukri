@@ -1,6 +1,5 @@
-import { reportChartSeriesBySubID } from "src/app";
-import { Item, ItemGroup} from "../../models";
-import { reportChartSeriesByConfirmationDate, reportChartSeriesNames, reportColumnName, reportTableColumnNames } from "./report-columns";
+import {ItemGroup} from "../../models";
+import {reportChartSeriesBySubID, reportColumnName} from "./report-columns";
 
 export const subIdTypes: ItemGroup[] = [
     new ItemGroup("UTM_SOURCE"),

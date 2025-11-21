@@ -34,7 +34,7 @@
                         [ngTemplateOutletContext]="{
                           selectorName: 'Status',
                           placeholder: conversionStatusPlaceholder,
-                          itemGroups: data?.conversionStatuses,
+                          itemGroups: dynamicConversionStatuses,
                           formControl: conversionStatusFormControl,
                           isShowSearchBox: false
                         }"></ng-container>
@@ -85,8 +85,8 @@
              [placeholder]="placeholder"
              [readonly]="true"
              (click)="onOpenCheckboxSearchBoxMobileDialog(selectorName, formArray, isShowSearchBox, isShowSelectedItemGroup)">
-      <span class="material-symbols-outlined advanced-search-icon cursor-pointer arrow-down"
-            matSuffix>chevron_right</span>
+      <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+            matSuffix>keyboard_arrow_down</span>
     </mat-form-field>
   </div>
 </ng-template>
@@ -107,8 +107,8 @@
              [placeholder]="placeholder"
              [readonly]="true"
              (click)="onOpenRadioSearchBoxMobileDialog(selectorName, itemGroups, formControl, isShowSearchBox)">
-      <span class="material-symbols-outlined advanced-search-icon cursor-pointer arrow-down"
-            matSuffix>chevron_right</span>
+      <span class="material-symbols-outlined advanced-search-icon cursor-pointer"
+            matSuffix>keyboard_arrow_down</span>
     </mat-form-field>
   </div>
 </ng-template>

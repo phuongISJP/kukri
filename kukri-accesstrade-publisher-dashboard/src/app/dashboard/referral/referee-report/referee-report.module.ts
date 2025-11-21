@@ -6,7 +6,7 @@ import {
     DateRangePickerModule,
     SingleAutocompleteModule,
     SingleSelectorModule
-} from 'src/app/shared/modules';
+} from '../../../shared/modules';
 import { RefereeReportComponent } from './referee-report.component';
 import { DirectivesModule } from '../../../shared/modules';
 import {

@@ -15,6 +15,7 @@ export class SearchPeriodComponent implements OnInit, OnChanges {
   @Input() elementId = '';
   @Input() selectorName = '';
   @Input() customClass = '';
+  @Input() hideInput = false;
   @Output() changePeriod: EventEmitter<any> = new EventEmitter<any>();
 
   dateRangePicker: any;

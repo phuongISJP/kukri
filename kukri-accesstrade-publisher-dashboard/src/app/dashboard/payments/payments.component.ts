@@ -35,10 +35,10 @@ import {
     ProcessStageComponent as ProcessStageDetailsComponent
 } from './process-stage-details/process-stage-details.component';
 import { TranslateService } from '@ngx-translate/core';
-import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
 import * as moment from 'moment';
 import { Subscription } from 'rxjs';
 import { MatDialog } from "@angular/material/dialog";
+import { PaymentProcessType } from '../../shared/models/payments/payment-process.model';
 
 const localizationStringEmailVerificationMessage = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName = 'supportPage';

@@ -132,7 +132,7 @@ export class MomentService {
      * @param numberOfDaysBefore number of days before
      */
     getMomentDateDaysBefore( numberOfDaysBefore: number ): any {
-        return this.getMoment().subtract( numberOfDaysBefore, this.days );
+        return this.getMoment().clone().subtract( numberOfDaysBefore, this.days );
     }
 
     /**
@@ -140,7 +140,7 @@ export class MomentService {
      * @return Date time of start day of this week with type 'moment'.
      */
     getMomentStartDateOfThisWeek(): any {
-        return this.getMoment().startOf( this.week );
+        return this.getMoment().clone().startOf( this.week );
     }
 
     /**
@@ -148,7 +148,7 @@ export class MomentService {
      * @return Date time of end day of this week with type 'moment'.
      */
     getMomentEndDateOfThisWeek(): any {
-        return this.getMoment().endOf( this.week );
+        return this.getMoment().clone().endOf( this.week );
     }
 
     /**
@@ -157,7 +157,7 @@ export class MomentService {
      * @param numberOfLatestWeeks number of latest weeks
      */
     getMomentStartDateOfLatestWeeks( numberOfLatestWeeks: number ): any {
-        return this.getMoment().subtract( numberOfLatestWeeks, this.week ).startOf( this.week );
+        return this.getMoment().clone().subtract( numberOfLatestWeeks, this.week ).startOf( this.week );
     }
 
     /**
@@ -166,7 +166,7 @@ export class MomentService {
      * @param numberOfLatestWeeks number of latest weeks
      */
     getMomentEndDateOfLatestWeeks( numberOfLatestWeeks: number ): any {
-        return this.getMoment().subtract( numberOfLatestWeeks, this.week ).endOf( this.week );
+        return this.getMoment().clone().subtract( numberOfLatestWeeks, this.week ).endOf( this.week );
     }
 
     /**
@@ -174,7 +174,7 @@ export class MomentService {
      * @return Date of a day with type 'moment'.
      */
     getMomentStartDateOfThisMonth(): any {
-        return this.getMoment().startOf( this.month );
+        return this.getMoment().clone().startOf( this.month );
     }
 
     /**
@@ -182,7 +182,7 @@ export class MomentService {
      * @return Date of a day with type 'moment'.
      */
     getMomentEndDateOfThisMonth(): any {
-        return this.getMoment().endOf( this.month );
+        return this.getMoment().clone().endOf( this.month );
     }
 
     /**
@@ -200,7 +200,7 @@ export class MomentService {
      * @param numberOfLatestMonths number of latest months
      */
     getMomentStartDateOfLatestMonths( numberOfLatestMonths: number ): any {
-        return this.getMoment().subtract( numberOfLatestMonths, this.month ).startOf( this.month );
+        return this.getMoment().clone().subtract( numberOfLatestMonths, this.month ).startOf( this.month );
     }
 
     /**
@@ -209,7 +209,7 @@ export class MomentService {
      * @param numberOfLatestMonths number of latest months
      */
     getMomentEndDateOfLatestMonths( numberOfLatestMonths: number ): any {
-        return this.getMoment().subtract( numberOfLatestMonths, this.month ).endOf( this.month );
+        return this.getMoment().clone().subtract( numberOfLatestMonths, this.month ).endOf( this.month );
     }
 
     /**
@@ -218,7 +218,7 @@ export class MomentService {
      * @param numberOfNextMonths number of next months
      */
     getMomentEndDateOfNextMonths( numberOfNextMonths: number ): any {
-        return this.getMoment().add( numberOfNextMonths, this.month ).endOf( this.month );
+        return this.getMoment().clone().add( numberOfNextMonths, this.month ).endOf( this.month );
     }
 
     /**
@@ -226,7 +226,7 @@ export class MomentService {
      * @return Start date of this year with type 'moment'.
      */
     getMomentStartDateOfThisYear(): any {
-        return this.getMoment().startOf( this.year );
+        return this.getMoment().clone().startOf( this.year );
     }
 
     /**
@@ -234,7 +234,7 @@ export class MomentService {
      * @return End date of this year with type 'moment'.
      */
     getMomentEndDateOfThisYear(): any {
-        return this.getMoment().endOf( this.year );
+        return this.getMoment().clone().endOf( this.year );
     }
 
     /**
@@ -243,7 +243,7 @@ export class MomentService {
      * @param numberOfLatestYears number of latest years
      */
     getMomentStartDateOfLatestYears( numberOfLatestYears: number ): any {
-        return this.getMoment().subtract( numberOfLatestYears, this.year ).startOf( this.year );
+        return this.getMoment().clone().subtract( numberOfLatestYears, this.year ).startOf( this.year );
     }
 
     /**
@@ -252,7 +252,7 @@ export class MomentService {
      * @param numberOfLatestYears number of latest years
      */
     getMomentEndDateOfLatestYears( numberOfLatestYears: number ): any {
-        return this.getMoment().subtract( numberOfLatestYears, this.year ).endOf( this.year );
+        return this.getMoment().clone().subtract( numberOfLatestYears, this.year ).endOf( this.year );
     }
 
     /**
@@ -269,7 +269,7 @@ export class MomentService {
      * @return Month of today in default format.
      */
     getMonthToday(): string {
-        return this.formatMonth( this.getMoment() );
+        return this.formatMonth( this.getMoment().clone() );
     }
 
     /**

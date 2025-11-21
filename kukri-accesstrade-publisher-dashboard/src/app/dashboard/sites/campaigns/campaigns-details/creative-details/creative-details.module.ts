@@ -2,17 +2,11 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import {
-    BaseModule,
-    CampaignsSearchModule,
-    PipesModule,
-    SearchCheckboxModule
-} from 'src/app/shared/modules';
 import { CampaignService } from '../../../../../shared';
 import { CreativeDetailsComponent } from './creative-details.component';
 import { CreativeTabsModule } from './creative-tabs/creative-tabs.module';
 import { NgImageSliderModule } from 'ng-image-slider';
-import { DirectivesModule } from '../../../../../shared/modules';
+import { BaseModule, CampaignsSearchModule, DirectivesModule, PipesModule, SearchCheckboxModule } from '../../../../../shared/modules';
 import {
     AffiliateLinksTabModule
 } from './creative-tabs/affiliate-links-tab/affiliate-links-tab.module';

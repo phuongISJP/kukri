@@ -5,6 +5,7 @@ import { devicesReducer } from './reducers/devices.reducer';
 import { propertiesReducer } from './reducers/properties.reducer';
 import { reportReducer } from './reducers/report.reducer';
 import { campaignsReducer } from './reducers/campaigns.reducer';
+import { filterPreferencesReducer } from './reducers/filter-preferences.reducer';
 
 export const appReducer = combineReducers({
     devices: devicesReducer,
@@ -12,5 +13,6 @@ export const appReducer = combineReducers({
     country: countryReducer,
     properties: propertiesReducer,
     report: reportReducer,
-    campaigns: campaignsReducer
+    campaigns: campaignsReducer,
+    filterPreferences: filterPreferencesReducer,
 });

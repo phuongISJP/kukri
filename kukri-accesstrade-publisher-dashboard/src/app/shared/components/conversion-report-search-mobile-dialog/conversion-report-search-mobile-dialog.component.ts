@@ -1,7 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { UntypedFormArray, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { forkJoin } from 'rxjs';
 
-import { LocalizationService, MomentService } from '../../services';
+import { LocalizationService, MomentService, CountryService } from '../../services';
 import { SearchCheckboxMobileDialogComponent } from '../search-checkbox-mobile-dialog/search-checkbox-mobile-dialog.component';
 import { ItemGroup } from '../../models';
 import { SearchRadioMobileDialogComponent } from '../search-radio-mobile-dialog/search-radio-mobile-dialog.component';
@@ -34,6 +35,14 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
   toDate: string;
 
   periodBase = periodBase;
+
+  isPendingAndApprovedForMerchantPayment = false;
+  isMerchantPaymentApproved = false;
+  isSelectedCampaignsChanged = false;
+  isAdvancedFormChanged = false;
+  isFirstLoad = true;
+
+  dynamicConversionStatuses: ItemGroup[] = [];
 
   get campaignsFormArray(): UntypedFormArray {
     return this.conversionReportSearchForm && this.conversionReportSearchForm.controls['campaigns'] as UntypedFormArray;
@@ -76,7 +85,8 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
       return this.dateTypeFormControl.value === periodBase.conversionDate
         && this.fromDateFormControl.value === this.momentService.getDateDaysBefore(defaultPeriodForDailyReport)
         && this.toDateFormControl.value === this.momentService.getDateToday()
-        && this.conversionStatusFormControl.value === conversionStatus.approved;
+        && this.conversionStatusFormControl.value === conversionStatus.all
+        && this._getSelectedItemGroups(this.campaignsFormArray).length === 0;
     }
     return this.dateTypeFormControl.value === periodBase.conversionDate
       && this.fromDateFormControl.value === this.momentService.getDateDaysBefore(defaultPeriodForDailyReport)
@@ -89,7 +99,7 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
   }
 
   get isDisabledSearchButton() {
-    return !this.data.isFirstLoad && !this.isFormChanged || (this.isDefaultAdvancedForm && !this.isFormChanged);
+    return !this.isFirstLoad && !this.isAdvancedFormChanged && !this.isSelectedCampaignsChanged;
   }
 
   constructor(
@@ -99,9 +109,12 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
     private readonly formBuilder: UntypedFormBuilder,
     private readonly localizationService: LocalizationService,
     private readonly momentService: MomentService,
+    private readonly countryService: CountryService,
   ) { }
 
   ngOnInit() {
+    this.isFirstLoad = this.data.isFirstLoad;
+    this.initConversionStatusFlags();
     this._buildForm();
     this.fromDate = this.data.fromDate;
     this.toDate = this.data.toDate;
@@ -133,6 +146,7 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
       if (selectedItemGroups) {
         formArray.patchValue(this._getItemGroupsFormArrayValue(formArray, selectedItemGroups), { emitEvent: false });
         this.isFormChanged = true;
+        this.isSelectedCampaignsChanged = true;
       }
     });
   }
@@ -143,11 +157,13 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
     formControl: UntypedFormControl,
     isShowSearchBox: boolean,
   ) {
+    const actualItemGroups = selectorName === 'Status' ? this.dynamicConversionStatuses : itemGroups;
+
     const heightConfig = isShowSearchBox ? { height: '80%' } : { maxHeight: '80%' };
     const dialogConfig = {
       data: {
         selectorName,
-        itemGroups,
+        itemGroups: actualItemGroups,
         selectedItemGroup: new ItemGroup(formControl.value, formControl.value),
         isShowSearchBox,
       },
@@ -161,13 +177,27 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
     };
     this.dialog.open(SearchRadioMobileDialogComponent, dialogConfig).afterClosed().subscribe(selectedItemGroup => {
       if (selectedItemGroup) {
+        const previousValue = formControl.value;
         formControl.patchValue(selectedItemGroup.value, { emitEvent: false });
+
+        if (selectorName === 'Date Type' && previousValue !== selectedItemGroup.value) {
+          this.onDateTypeChanged(selectedItemGroup);
+        }
+
+        if (selectorName === 'Status') {
+          this.onConversionStatusChanged(selectedItemGroup.value);
+        }
+
         this.isFormChanged = true;
+        this.isAdvancedFormChanged = true;
       }
     });
   }
 
   onPeriodChanged(event: any) {
+    this.isFirstLoad = false;
+    this.isAdvancedFormChanged = true;
+
     this.fromDateFormControl.patchValue(event.fromDate, { emitEvent: false });
     this.toDateFormControl.patchValue(event.toDate, { emitEvent: false });
     this.fromDate = event.fromDate;
@@ -176,16 +206,22 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
   }
 
   onReset() {
+    this.isAdvancedFormChanged = true;
+    this.isSelectedCampaignsChanged = true;
+
     this.conversionReportSearchForm.patchValue({
       campaigns: this._getResetItemGroupsFormArrayValue(this.data.campaigns),
       dateType: periodBase.conversionDate,
-      conversionStatus: conversionStatus.approved,
+      conversionStatus: conversionStatus.all,
       fromDate: this.momentService.getDateDaysBefore(defaultPeriodForDailyReport),
       toDate: this.momentService.getDateToday(),
       invoiceNumber: '',
     }, { emitEvent: false });
     this.fromDate = this.momentService.getDateDaysBefore(defaultPeriodForDailyReport);
     this.toDate = this.momentService.getDateToday();
+
+    this.changeConversionStatusSelector();
+
     this.isFormChanged = true;
   }
 
@@ -202,6 +238,19 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
 
   onClose() {
     this.dialogRef.close();
+  }
+
+  onDateTypeChanged(selectedItemGroup: ItemGroup) {
+    this.isFirstLoad = false;
+    this.isAdvancedFormChanged = true;
+
+    this.changeConversionStatusSelector();
+    this.resetConversionStatusCheckboxes();
+  }
+
+  onConversionStatusChanged(statusValue: string) {
+    this.isFirstLoad = false;
+    this.isAdvancedFormChanged = true;
   }
 
   private _buildForm(): void {
@@ -314,5 +363,77 @@ export class ConversionReportSearchMobileDialogComponent  implements OnInit {
         };
       })
       : [];
+  }
+
+  private initConversionStatusFlags() {
+    forkJoin([
+      this.countryService.isPendingFormerchantPayment(),
+      this.countryService.isMerchantPaymentApprovedEnable()
+    ]).subscribe(
+      ([isPendingAndApprovedForMerchantPayment, isMerchantPaymentApproved]: [boolean, boolean]) => {
+        this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
+        this.isMerchantPaymentApproved = isMerchantPaymentApproved;
+
+        this.changeConversionStatusSelector();
+      }
+    );
+  }
+
+  private changeConversionStatusSelector() {
+    if (this.dateTypeFormControl.value === periodBase.conversionDate) {
+      this.changeConversionStatusSelectorForConversionDate();
+    } else if (this.dateTypeFormControl.value === periodBase.confirmationDate) {
+      this.changeConversionStatusSelectorForConfirmationDate();
+      this.changePendingStatusToAll();
+    } else if (this.dateTypeFormControl.value === periodBase.paidDate) {
+      this.changeConversionStatusSelectorForPaidDate();
+    }
+  }
+
+  private changeConversionStatusSelectorForConversionDate() {
+    this.dynamicConversionStatuses = [];
+    this.dynamicConversionStatuses.push(new ItemGroup(conversionStatus.all, conversionStatus.all));
+    this.dynamicConversionStatuses.push(new ItemGroup(conversionStatus.approved, conversionStatus.approved));
+    if (this.isPendingAndApprovedForMerchantPayment) {
+      this.dynamicConversionStatuses.push(
+        new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
+      );
+    }
+    this.dynamicConversionStatuses.push(new ItemGroup(conversionStatus.pending, conversionStatus.pending));
+    this.dynamicConversionStatuses.push(new ItemGroup(conversionStatus.rejected, conversionStatus.rejected));
+  }
+
+  private changeConversionStatusSelectorForConfirmationDate() {
+    this.dynamicConversionStatuses = [];
+    this.dynamicConversionStatuses.push(new ItemGroup(conversionStatus.all, conversionStatus.all));
+    this.dynamicConversionStatuses.push(new ItemGroup(conversionStatus.approved, conversionStatus.approved));
+    if (this.isPendingAndApprovedForMerchantPayment) {
+      this.dynamicConversionStatuses.push(
+        new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
+      );
+    }
+    if (this.isMerchantPaymentApproved) {
+      this.dynamicConversionStatuses.push(new ItemGroup(conversionStatus.merchantPaymentApproved, conversionStatus.merchantPaymentApproved));
+    }
+    this.dynamicConversionStatuses.push(new ItemGroup(conversionStatus.rejected, conversionStatus.rejected));
+  }
+
+  private changeConversionStatusSelectorForPaidDate() {
+    this.dynamicConversionStatuses = [];
+    this.dynamicConversionStatuses.push(new ItemGroup(conversionStatus.approved, conversionStatus.approved));
+    this.conversionStatusFormControl.patchValue(conversionStatus.approved, { emitEvent: false });
+  }
+
+  private changePendingStatusToAll() {
+    if (this.conversionStatusFormControl.value === conversionStatus.pending) {
+      this.conversionStatusFormControl.patchValue(conversionStatus.all, { emitEvent: false });
+    }
+  }
+
+  private resetConversionStatusCheckboxes() {
+    if (this.dateTypeFormControl.value !== periodBase.paidDate) {
+      this.invoiceNumberFormControl.patchValue('', { emitEvent: false });
+      this.conversionStatusFormControl.patchValue(conversionStatus.approved, { emitEvent: false });
+    }
   }
 }

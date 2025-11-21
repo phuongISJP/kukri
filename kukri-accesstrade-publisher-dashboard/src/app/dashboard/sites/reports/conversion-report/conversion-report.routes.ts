@@ -1,7 +1,7 @@
-import { Routes } from '@angular/router';
+import {Routes} from '@angular/router';
 
-import { ConversionReportComponent } from './conversion-report.component';
-import { LargeReportGuard } from '../../../../shared/guards/large-report.guard';
+import {ConversionReportComponent} from './conversion-report.component';
+import {LargeReportGuard} from '../../../../shared/guards/large-report.guard';
 
 export const ConversionReportRoutes: Routes = [
   {

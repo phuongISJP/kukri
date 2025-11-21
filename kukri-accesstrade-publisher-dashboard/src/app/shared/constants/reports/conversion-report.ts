@@ -1,7 +1,8 @@
 import { ItemGroup } from "../../models/common/item-group.model";
+import { FilterTab, GroupFilterTab } from "../../components/filter-tabs/filter-tabs.component";
 
 
-export module conversionStatusIconClass {
+export namespace conversionStatusIconClass {
     export const approved: string = 'badge-success';
     export const pending: string = 'badge-warning';
     export const rejected: string = 'badge-danger';
@@ -205,3 +206,39 @@ export const pageSizes: ItemGroup[] = [
     new ItemGroup('50', 50),
     new ItemGroup('100', 100)
 ];
+
+export const CAMPAIGN_CONVERSION_FILTER_TAB_GROUPS: GroupFilterTab[] = [
+    { groupName: 'Confirmation Time', groupKey: 'confirmationTime', selected: false, items: [] },
+    {
+        groupName: 'Device', groupKey: 'device', selected: false, items: [
+            { name: 'Browser', key: 'browser', selected: false },
+            { name: 'Device Brand', key: 'deviceBrand', selected: false },
+            { name: 'Device Type', key: 'deviceType', selected: false },
+            { name: 'User Agent', key: 'userAgent', selected: false }
+        ]
+    },
+    {
+        groupName: 'Location', groupKey: 'location', selected: false, items: [
+            { name: 'City', key: 'city', selected: false },
+            { name: 'Country', key: 'country', selected: false },
+            { name: 'IP Address', key: 'ipAddress', selected: false }
+        ]
+    },
+    {
+        groupName: 'Parameters', groupKey: 'parameters', selected: false, items: [
+            { name: 'Custom Sub ID', key: 'customSubId', selected: false },
+            { name: 'OPT Sub ID', key: 'optSubId', selected: false },
+            { name: 'Target Sub ID', key: 'targetSubId', selected: false },
+            { name: 'UTM Sub ID', key: 'utmSubId', selected: false }
+        ]
+    },
+    {
+        groupName: 'Referral', groupKey: 'referral', selected: false, items: [
+            { name: 'Clicked Affiliation Link', key: 'clickedAffiliationLink', selected: false },
+            { name: 'Referral Domain', key: 'referralDomain', selected: false },
+            { name: 'Referral URL', key: 'referralUrl', selected: false }
+        ]
+    }
+];
+
+export const ARRAY_FIELD_KEYS: string[] = ['utmSubId', 'targetSubId', 'optSubId', 'customSubId'];

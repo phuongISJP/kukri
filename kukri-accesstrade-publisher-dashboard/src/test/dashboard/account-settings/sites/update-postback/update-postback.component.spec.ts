@@ -510,7 +510,7 @@ describe( 'UpdatePostbackComponent Test', () => {
         ] );
     } );
 
-    it( 'Method removeSubId SHOULD remove an item from the controlArray and tempParameters and call groupParametersByType', async( done: DoneFn ) => {
+    it( 'Method removeSubId SHOULD remove an item from the controlArray and tempParameters and call groupParametersByType', fakeAsync(() => {
         // given
         const index = 1;
         const controlArray = new UntypedFormArray( [
@@ -529,16 +529,14 @@ describe( 'UpdatePostbackComponent Test', () => {
         spyOn( underTest, 'groupParametersByType' ).and.stub();
 
         // when
-        await underTest.removeSubId( index, controlArray );
+        underTest.removeSubId( index, controlArray );
+        tick();
 
         // then
         expect( controlArray.removeAt ).toHaveBeenCalledWith( index );
         expect( underTest.tempParameters.splice ).toHaveBeenCalledWith( index, 1 );
-        setTimeout( () => {
-            expect( underTest.groupParametersByType ).toHaveBeenCalled();
-            done();
-        }, 0 );
-    } );
+        expect( underTest.groupParametersByType ).toHaveBeenCalled();
+    }) );
 
     it( 'Method translatePostbackParameter SHOULD translate each parameter name in the PostbackParameter array', () => {
         // given

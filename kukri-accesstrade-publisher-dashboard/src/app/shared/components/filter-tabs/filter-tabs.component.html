@@ -1,0 +1,78 @@
+<!-- Filter tabs section -->
+<div class="filter-tabs-section" #filterTabsSection>
+    <div class="filter-tabs">
+        <!-- Grouped filter tabs -->
+        <ng-container *ngIf="groupFilterTabs.length > 0">
+            <ng-container *ngFor="let group of groupFilterTabs">
+                <!-- Group without items (standalone tab) -->
+                <button
+                    *ngIf="group.items.length === 0"
+                    class="filter-tab"
+                    [class.active]="group.selected"
+                    [class.disabled]="group.disabled"
+                    [disabled]="group.disabled"
+                    (click)="onGroupFilterTabClick(group)">
+                    {{group.groupName | translate }}
+                </button>
+
+                <!-- Group with items (dropdown) -->
+                <div *ngIf="group.items.length > 0" class="filter-tab-group" [class.disabled]="group.disabled">
+                    <button
+                        #triggerButton
+                        class="filter-tab filter-tab-dropdown"
+                        [class.active]="isGroupActive(group)"
+                        [class.disabled]="group.disabled"
+                        [class.open]="openedGroupKey === group.groupKey"
+                        [disabled]="group.disabled"
+                        (click)="toggleGroupDropdown(group, triggerButton, $event)">
+                        <span class="filter-tab-text">
+                            {{group.groupName | translate}}
+                            <span *ngIf="getGroupSelectedCount(group) > 0" class="filter-count">+{{getGroupSelectedCount(group)}}</span>
+                        </span>
+                        <span class="material-symbols-outlined chevron-icon">
+                            {{ openedGroupKey === group.groupKey ? 'expand_less' : 'expand_more' }}
+                        </span>
+                    </button>
+                </div>
+            </ng-container>
+        </ng-container>
+
+        <!-- Regular filter tabs (fallback for non-grouped) -->
+        <ng-container *ngIf="groupFilterTabs.length === 0">
+            <button
+                *ngFor="let filterTab of filterTabs"
+                class="filter-tab"
+                [class.active]="filterTab.selected"
+                [class.disabled]="filterTab.disabled"
+                [disabled]="filterTab.disabled"
+                (click)="onFilterTabClick(filterTab)">
+                {{filterTab.name | translate }}
+            </button>
+        </ng-container>
+    </div>
+
+    <!-- Clear button -->
+    <button
+        *ngIf="hasSelectedFilters"
+        class="clear-btn"
+        (click)="onClearFilters()">
+        {{ clearButtonText | translate }}
+    </button>
+</div>
+
+<!-- Dropdown template for CDK Overlay -->
+<ng-template #dropdownTemplate let-group="group">
+    <div class="filter-dropdown-menu">
+        <div class="filter-dropdown-items-container">
+            <button
+                *ngFor="let item of currentDropdownGroup?.items"
+                class="filter-dropdown-item"
+                [class.active]="item.selected"
+                [class.disabled]="item.disabled"
+                [disabled]="item.disabled"
+                (click)="onGroupItemClick(currentDropdownGroup!, item, $event)">
+                <span class="filter-dropdown-item-text">{{item.name | translate }}</span>
+            </button>
+        </div>
+    </div>
+</ng-template>

@@ -1,15 +1,17 @@
-import {Component} from '@angular/core';
-import {Router} from '@angular/router';
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import {
-    AuthService, countries, globalDashboardCountries,
+    AuthService,
+    countries,
     countryCodes,
     EmailCountryCode,
+    globalDashboardCountries,
     Item,
     ItemGroup,
     localStorageName,
     LocalStorageService
 } from '../../shared';
-import {env} from 'src/environments/environment';
+import { env } from '../../../environments/environment';
 import { NoticeType } from "../../shared/models/at-notice/at-nottice.model";
 
 @Component({
@@ -18,19 +20,19 @@ import { NoticeType } from "../../shared/models/at-notice/at-nottice.model";
 
 export class ForgotPasswordComponent {
     email: string;
-    isIncorrectEmail:boolean = false;
-    isShowingGuideMessage:boolean = true;
+    isIncorrectEmail: boolean = false;
+    isShowingGuideMessage: boolean = true;
     isLoading: boolean = true;
     countries = globalDashboardCountries;
     selectedCountry: Item = new Item();
     emailCountryCode: EmailCountryCode;
 
     constructor(
-        private authService:AuthService,
-        private router:Router,
+        private authService: AuthService,
+        private router: Router,
         private localStorageService: LocalStorageService,
-        ) { }
-    
+    ) { }
+
     ngOnInit() {
         this.isLoading = false;
         this.setCurrentCountry();
@@ -42,7 +44,7 @@ export class ForgotPasswordComponent {
         this.emailCountryCode = new EmailCountryCode(this.email, this.selectedCountry.value.toString());
         this.authService.sendRecoveryCodeBy(this.emailCountryCode).subscribe(
             success => {
-                this.router.navigate( ['/sign-in/reset-password'] );
+                this.router.navigate(['/sign-in/reset-password']);
             },
             error => {
                 this.isIncorrectEmail = true;
@@ -51,9 +53,9 @@ export class ForgotPasswordComponent {
         );
     }
 
-    onCountryChanged( selectedCountry: Item ) {
+    onCountryChanged(selectedCountry: Item) {
         this.selectedCountry = selectedCountry;
-        this.setCurrentCountry( selectedCountry.name);
+        this.setCurrentCountry(selectedCountry.name);
     }
 
     setCurrentCountry(countryName?: string | number) {

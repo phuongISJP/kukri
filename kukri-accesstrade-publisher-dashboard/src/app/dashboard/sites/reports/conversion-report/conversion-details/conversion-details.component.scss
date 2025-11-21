@@ -1,0 +1,740 @@
+$primary-color: var(--at-primary);
+$border-color: #e5e7eb;
+$text-primary: #111827;
+$text-secondary: #374151;
+$text-muted: #6b7280;
+$background-light: #f9fafb;
+$background-white: #ffffff;
+$shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+
+:host ::ng-deep .mat-dialog-container {
+    max-width: 95vw !important;
+    width: 95vw !important;
+}
+
+.header-section {
+    background-color: $background-white;
+    border-bottom: 1px solid $border-color;
+    flex-shrink: 0;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 0 16px 0;
+}
+
+.header-title-section {
+    flex: 1;
+    min-width: 0;
+    margin-right: 12px;
+}
+
+.dialog-title {
+    font-weight: 600;
+    font-size: 20px;
+    color: $text-primary;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+}
+
+.campaign-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+
+    .campaign-name {
+        font-weight: 500;
+        font-size: 14px;
+        color: $text-secondary;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 200px;
+    }
+
+    .separator {
+        color: #9ca3af;
+        font-weight: 400;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .transaction-id-small {
+        font-weight: 400;
+        font-size: 14px;
+        color: $text-muted;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 150px;
+    }
+}
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: $background-light;
+}
+
+.transaction-id-large {
+    font-weight: 700;
+    font-size: 16px;
+    color: #464646;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+.additional-fields-section {
+    padding: 16px;
+    background: #F2F2F2;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    .additional-field {
+        border: 1px solid #FFB5224D;
+        background: #FFB5220D;
+        border-radius: 20px;
+        padding: 4px 8px;
+        text-wrap-mode: nowrap;
+    }
+
+    .additional-field-items {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 0;
+        background: transparent;
+        overflow-x: auto;
+        
+        /* Hide scrollbar for WebKit browsers (Chrome, Safari, Edge) */
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Hide scrollbar for Firefox */
+        scrollbar-width: none;
+        
+        /* Hide scrollbar for IE and Edge */
+        -ms-overflow-style: none;
+
+        .field-label {
+            font-weight: 400;
+            color: $text-secondary;
+            list-style: none;
+            text-wrap-mode: nowrap;
+        }
+    }
+}
+
+.close-button {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: $text-muted;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        background-color: #f3f4f6;
+        color: $text-secondary;
+    }
+
+    .material-symbols-outlined {
+        font-size: 24px;
+    }
+}
+
+
+
+.table-overflow-hidden-thumb {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 90vh;
+    background: $background-white;
+    border-radius: 12px;
+    overflow: hidden;
+
+    &::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+        background-color: #DEDEDE;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        background-color: #BCB4B4;
+    }
+}
+
+.mobile-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 24px 24px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.unified-content-container {
+    background: $background-white;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.pagination-section {
+    background-color: $background-white;
+    border-top: 1px solid #f3f4f6;
+    flex-shrink: 0;
+    padding: 16px 0 0 0;
+}
+
+.cv-table-wrapper {
+    position: relative;
+    background: $background-white;
+    width: 100%;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.cv-table-container {
+    background: $background-white;
+    overflow-x: auto;
+    overflow-y: auto;
+    position: relative;
+    scroll-behavior: smooth;
+    max-height: calc(90vh - 200px);
+    flex: 1;
+
+    &::-webkit-scrollbar {
+        height: 8px;
+        width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 4px;
+
+        &:hover {
+            background: #a8a8a8;
+        }
+    }
+}
+
+.cv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.5;
+
+    thead .table-header-row {
+        border-bottom: 1px solid $border-color;
+
+        th {
+            position: sticky;
+            top: 0;
+            background: $background-white;
+            z-index: 10;
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 500;
+            color: $text-secondary;
+            font-size: 14px;
+            white-space: nowrap;
+            box-shadow: 0 1px 0 0 $border-color;
+
+            &.brand-name-column {
+                min-width: 120px;
+            }
+
+            &.store-name-column {
+                min-width: 120px;
+            }
+
+            &.product-name-column {
+                min-width: 200px;
+            }
+
+            &.product-id-column {
+                min-width: 120px;
+            }
+
+            &.product-url-column {
+                min-width: 150px;
+            }
+
+            &.category-id-column {
+                min-width: 120px;
+            }
+
+            &.category-level1-column {
+                min-width: 150px;
+            }
+
+            &.category-level2-column {
+                min-width: 150px;
+            }
+
+            &.category-level3-column {
+                min-width: 150px;
+            }
+
+            &.quantity-column {
+                min-width: 100px;
+                text-align: center;
+            }
+
+            &.unit-price-column {
+                min-width: 120px;
+                text-align: right;
+            }
+
+            &.total-price-column {
+                min-width: 120px;
+                text-align: right;
+            }
+
+            &.reward-column {
+                min-width: 120px;
+                text-align: right;
+            }
+
+            &.status-column {
+                min-width: 120px;
+                text-align: center;
+            }
+
+            &.status-column {
+                min-width: 120px;
+                text-align: center;
+            }
+        }
+    }
+
+    tbody .table-row {
+        border-bottom: 1px solid #f3f4f6;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background: $background-light;
+        }
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        td {
+            padding: 16px 20px;
+            vertical-align: middle;
+            color: $text-primary;
+            font-size: 14px;
+            line-height: 1.5;
+
+            &.brand-name-cell {
+                font-weight: 500;
+                color: $text-secondary;
+            }
+
+            &.store-name-cell {
+                font-weight: 500;
+                color: $text-secondary;
+            }
+
+            &.product-name-cell {
+                font-weight: 400;
+                color: $text-primary;
+            }
+
+            &.product-id-cell {
+                font-weight: 400;
+                color: $text-primary;
+            }
+
+            &.product-url-cell {
+                font-weight: 400;
+                color: $text-primary;
+
+                a {
+                    color: $primary-color;
+                    text-decoration: none;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+
+            &.category-id-cell {
+                font-weight: 500;
+                color: $text-secondary;
+            }
+
+            &.category-level1-cell,
+            &.category-level2-cell,
+            &.category-level3-cell {
+                font-weight: 400;
+                color: $text-secondary;
+            }
+
+            &.quantity-cell {
+                text-align: center;
+                font-weight: 500;
+                color: $text-primary;
+            }
+
+            &.unit-price-cell,
+            &.total-price-cell {
+                text-align: right;
+                font-weight: 500;
+                color: $text-primary;
+            }
+
+            &.reward-cell {
+                text-align: right;
+                font-weight: 500;
+
+                &.reward-success {
+                    color: #1AAA55;
+                }
+
+                &.reward-warning {
+                    color: #F59E0B;
+                }
+
+                &.reward-error {
+                    color: #EF4444;
+                }
+
+                &.reward-default {
+                    color: #6B7280;
+                }
+            }
+
+            &.status-cell {
+                text-align: center;
+
+                .status-badge {
+                    display: inline-block;
+                    padding: 4px 12px;
+                    border-radius: 12px;
+                    font-size: 12px;
+                    font-weight: 500;
+                    line-height: 1.2;
+                    text-align: center;
+                    white-space: nowrap;
+
+                    &.status-approved {
+                        background-color: #1AAA5526;
+                        color: #1AAA55;
+                        border: 1px solid #1AAA554D;
+                    }
+
+                    &.status-pending {
+                        background: #FC940326;
+                        color: #FC9403;
+                        border: 1px solid #FC94034D;
+                    }
+
+                    &.status-rejected {
+                        background-color: #FEE2E2;
+                        color: #991B1B;
+                        border: 1px solid #FECACA;
+                    }
+
+                    &.status-cancelled {
+                        background: #DB3B2126;
+                        color: #DB3B21;
+                        border: 1px solid #DB3B214D;
+                    }
+
+                    &.status-default {
+                        background-color: #F3F4F6;
+                        color: #374151;
+                        border: 1px solid #D1D5DB;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.truncated-text {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+    position: relative;
+
+    // Enhanced tooltip styling using native title attribute
+    &:hover {
+        z-index: 1000;
+    }
+
+    // For links within truncated text
+    a {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .mobile-content {
+        padding: 0 16px 16px 16px;
+    }
+
+    .header-top {
+        padding: 16px 16px 12px 16px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .header-main {
+        padding: 12px 16px 16px 16px;
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .dialog-title {
+        font-size: 18px;
+    }
+
+    .transaction-id-large {
+        font-size: 16px;
+    }
+
+    .campaign-info {
+        .campaign-name {
+            max-width: 150px;
+        }
+
+        .transaction-id-small {
+            max-width: 120px;
+        }
+    }
+
+    .additional-fields-section {
+        padding: 12px 16px;
+    }
+
+    .cv-table {
+        thead .table-header-row th {
+            padding: 12px;
+            font-size: 13px;
+
+            &.brand-name-column,
+            &.store-name-column {
+                min-width: 100px;
+            }
+
+            &.product-name-column {
+                min-width: 150px;
+            }
+
+            &.product-id-column,
+            &.category-id-column {
+                min-width: 100px;
+            }
+
+            &.product-url-column {
+                min-width: 120px;
+            }
+
+            &.category-level1-column,
+            &.category-level2-column,
+            &.category-level3-column {
+                min-width: 120px;
+            }
+
+            &.quantity-column {
+                min-width: 80px;
+            }
+
+            &.unit-price-column,
+            &.total-price-column,
+            &.reward-column,
+            &.status-column {
+                min-width: 100px;
+            }
+
+            &.dynamic-column {
+                min-width: 120px;
+            }
+        }
+
+        tbody .table-row td {
+            padding: 12px;
+            font-size: 13px;
+
+            &.dynamic-cell {
+                max-width: 120px;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+
+                .truncated-text {
+                    max-width: 120px;
+                }
+            }
+
+            &.status-cell {
+                .status-badge {
+                    font-size: 11px;
+                    padding: 3px 8px;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .mobile-content {
+        padding: 0 12px 12px 12px;
+    }
+
+    .header-top {
+        padding: 8px 12px 6px 12px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .header-main {
+        padding: 6px 12px 8px 12px;
+    }
+
+    .dialog-title {
+        font-size: 14px;
+    }
+
+    .transaction-id-large {
+        font-size: 14px;
+    }
+
+    .campaign-info {
+        .campaign-name {
+            max-width: 120px;
+            font-size: 13px;
+        }
+
+        .transaction-id-small {
+            max-width: 100px;
+            font-size: 13px;
+        }
+    }
+
+    .close-button {
+        min-width: 32px;
+        min-height: 32px;
+        padding: 4px;
+
+        .material-symbols-outlined {
+            font-size: 20px;
+        }
+    }
+
+    .additional-fields-section {
+        padding: 8px 12px;
+
+        .additional-fields-list {
+            gap: 6px;
+        }
+    }
+
+    .cv-table {
+        font-size: 12px;
+
+        thead .table-header-row th {
+            padding: 8px;
+            font-size: 12px;
+
+            &.brand-name-column,
+            &.store-name-column,
+            &.category-id-column {
+                min-width: 70px;
+            }
+
+            &.product-name-column {
+                min-width: 120px;
+            }
+
+            &.product-id-column,
+            &.product-url-column {
+                min-width: 90px;
+            }
+
+            &.category-level1-column,
+            &.category-level2-column,
+            &.category-level3-column {
+                min-width: 100px;
+            }
+
+            &.quantity-column,
+            &.unit-price-column,
+            &.total-price-column,
+            &.reward-column,
+            &.status-column {
+                min-width: 70px;
+            }
+
+            &.dynamic-column {
+                min-width: 90px;
+            }
+        }
+
+        tbody .table-row td {
+            padding: 8px;
+            font-size: 12px;
+
+            &.dynamic-cell {
+                max-width: 90px;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+
+                .truncated-text {
+                    max-width: 90px;
+                }
+            }
+
+            &.status-cell {
+                .status-badge {
+                    font-size: 10px;
+                    padding: 2px 6px;
+                }
+            }
+        }
+    }
+
+    .truncated-text {
+        max-width: 100px;
+    }
+}

@@ -1,22 +1,24 @@
-import { NgNavigatorShareService } from 'ng-navigator-share';
-import { NgModule } from '@angular/core';
-import { CampaignsDetailsComponent } from './campaigns-details.component';
-import { FormsModule } from '@angular/forms';
+import {NgNavigatorShareService} from 'ng-navigator-share';
+import {NgModule} from '@angular/core';
+import {CampaignsDetailsComponent} from './campaigns-details.component';
+import {FormsModule} from '@angular/forms';
+import {InfiniteScrollModule} from 'ngx-infinite-scroll';
+import {SimilarCategoryCampaignsModule} from './similar-category-campaigns/similar-category-campaigns.module';
+import {CreativeDetailsModule} from './creative-details/creative-details.module';
+import {NgxLoadingModule} from 'ngx-loading';
+import {UpsizedRewardListModule} from './upsized-reward-list/upsized-reward-list.module';
+import {CampaignTabsModule, ProductFeedTabModule} from './campaign-tabs';
 import {
-    AffiliationLinkUrlsModule, BaseModule, CampaignsSearchModule, PipesModule, ReferralCampaignLinkUrlsModule,
-    SearchCheckboxModule,
-} from 'src/app/shared/modules';
-import { CampaignService } from 'src/app/shared/services';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import {
-    SimilarCategoryCampaignsModule
-} from './similar-category-campaigns/similar-category-campaigns.module';
-import { CreativeDetailsModule } from './creative-details/creative-details.module';
-import { NgxLoadingModule } from 'ngx-loading';
-import { UpsizedRewardListModule } from './upsized-reward-list/upsized-reward-list.module';
-import { CampaignTabsModule, ProductFeedTabModule } from './campaign-tabs';
-import { DirectivesModule } from '../../../../shared/modules';
-import { MatExpansionModule } from "@angular/material/expansion";
+    AffiliationLinkUrlsModule,
+    BaseModule,
+    CampaignsSearchModule,
+    DirectivesModule,
+    PipesModule,
+    ReferralCampaignLinkUrlsModule,
+    SearchCheckboxModule
+} from '../../../../shared/modules';
+import {MatExpansionModule} from "@angular/material/expansion";
+import {CampaignService} from '../../../../shared';
 
 @NgModule({
     declarations: [CampaignsDetailsComponent],

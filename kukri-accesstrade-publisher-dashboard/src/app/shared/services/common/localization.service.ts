@@ -35,6 +35,15 @@ export class LocalizationService {
     }
 
     /**
+     * Load translation of single string synchronously
+     * @param message - a string want to be translated.
+     * @returns {string}
+     */
+    translate( message: string ): string {
+        return this.translateService.instant( message );
+    }
+
+    /**
      * load translation of 1 string contains parameters
      * @param {string} localizationString - the key in localization file (.json)
      * @param {object} parameters
