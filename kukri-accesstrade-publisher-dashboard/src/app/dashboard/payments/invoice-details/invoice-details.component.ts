@@ -5,7 +5,7 @@ import {
     HostListener, OnInit,
     ViewChild
 } from '@angular/core';
-import { InvoiceDetail } from 'src/app/shared/models/payments/invoice-detail.model';
+import { InvoiceDetail } from '../../../shared/models/payments/invoice-detail.model';
 import { datePipeMonthFormat, } from '../../../shared';
 
 @Component( {

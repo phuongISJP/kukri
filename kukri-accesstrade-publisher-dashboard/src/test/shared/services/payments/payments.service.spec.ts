@@ -11,11 +11,9 @@ import {
 } from "../../../../app";
 import { Assert } from "../../../assert";
 import * as moment from "moment";
-import { InvoiceDetail } from "src/app/shared/models/payments/invoice-detail.model";
-import {
-    CampaignRewardDetail
-} from "src/app/shared/models/payments/campaign-reward-detail.model";
-import { PaymentProcessType } from "src/app/shared/models/payments/payment-process.model";
+import { CampaignRewardDetail } from "../../../../app/shared/models/payments/campaign-reward-detail.model";
+import { InvoiceDetail } from "../../../../app/shared/models/payments/invoice-detail.model";
+import { PaymentProcessType } from "../../../../app/shared/models/payments/payment-process.model";
 
 export class MockApiService {
     getData(path: string): Observable<any> {

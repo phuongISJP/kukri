@@ -1,28 +1,28 @@
 import {
+    CampaignService,
+    FileService,
+    GoogleChartsService,
+    Item,
+    ItemGroup,
     LocalizationService,
+    localStorageName,
+    PagesService,
     Promo,
     PromoCategory,
     promoCSVColumnNames,
     promoCSVFields,
+    SiteService,
     UnescapePipe,
     VoucherConditions,
+    VoucherService,
     VoucherType
 } from '../../../../shared';
-import { NgNavigatorShareService } from 'ng-navigator-share';
-import {
-    CampaignService,
-    FileService,
-    GoogleChartsService,
-    PagesService,
-    SiteService,
-    VoucherService
-} from 'src/app/shared';
-import { Component, HostListener, OnInit } from '@angular/core';
-import { Item, ItemGroup, localStorageName } from 'src/app';
-import { maxRecordPerPage } from 'src/app/shared/constants/voucher/voucher';
-import { TranslateService } from "@ngx-translate/core";
-import { DatePipe } from "@angular/common";
-import { Clipboard } from "@angular/cdk/clipboard";
+import {NgNavigatorShareService} from 'ng-navigator-share';
+import {Component, HostListener, OnInit} from '@angular/core';
+import {TranslateService} from "@ngx-translate/core";
+import {DatePipe} from "@angular/common";
+import {Clipboard} from "@angular/cdk/clipboard";
+import {maxRecordPerPage} from '../../../../shared/constants/voucher/voucher';
 
 const maxNumberOfDocuments = 500;
 const startIndexInit = 1;

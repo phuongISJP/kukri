@@ -1,54 +1,254 @@
 <div class="table-overflow-hidden-thumb d-flex flex-column">
-    <div class="row">
-        <div class="col-xs-11 col-md-11">
-            <span class="transaction-label">{{"Transaction ID" | translate}}</span>
-            <div class="d-flex gap5">
-                <span class="transaction-value">{{transactionId}}</span>
+    <div class="header-section">
+        <div class="header-top">
+            <div class="header-title-section">
+                <h3 class="dialog-title">{{"Transaction ID" | translate}}</h3>
+                <div class="campaign-info">
+                    <span class="campaign-name">{{campaignName}}</span>
+                    <span class="separator">•</span>
+                    <span class="transaction-id-small">{{transactionId}}</span>
+                </div>
+            </div>
+            <button type="button" class="close-button" mat-dialog-close>
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="additional-fields-section" *ngIf="getAdditionalFields().length > 0">
+            <span class="additional-field">{{"Additional field" | translate}}: {{getAdditionalFields().length}}</span>
+            <div class="additional-field-items">
+                <div class="field-label" *ngFor="let field of getAdditionalFields(); let i = index">{{field.label}}
+                </div>
             </div>
         </div>
-        <button type="button" class="close col-xs-1 col-md-1 icon-close" mat-dialog-close>
-            <span class="material-symbols-outlined">close</span>
-        </button>
     </div>
-    <hr>
     <mat-dialog-content class="mobile-content">
-    <table class="table table-striped font-size-14">
-        <thead>
-        <tr>
-            <th class="text-left">{{"Category ID" | translate}}</th>
-            <th class="text-left">{{"Product ID" | translate}}</th>
-            <th class="text-right">{{"Quantity" | translate}}</th>
-            <th class="text-right">{{"Unit Price" | translate}}</th>
-            <th class="text-right">{{"Reward" | translate}}</th>
-        </tr>
-        </thead>
-        <tbody>
-        <ng-container *ngFor="let conversionProduct of conversionProducts">
-            <tr>
-                <td class="text-left">
-                    <ng-container *ngIf="conversionProduct.categoryId">
-                        {{conversionProduct.categoryId}}
-                    </ng-container>
-                    <ng-container *ngIf="!conversionProduct.categoryId">-</ng-container>
-                </td>
-                <td class="text-left">
-                    <ng-container *ngIf="conversionProduct.productId">
-                        {{conversionProduct.productId}}
-                    </ng-container>
-                    <ng-container *ngIf="!conversionProduct.productId">-</ng-container>
-                </td>
-                <td class="text-right">
-                    {{conversionProduct.quantity}}
-                </td>
-                <td class="text-right">
-                    {{conversionProduct.unitPrice | thousandsSeparator}}
-                </td>
-                <td class="text-right">
-                    {{conversionProduct.reward | thousandsSeparator}}
-                </td>
-            </tr>
-        </ng-container>
-        </tbody>
-    </table>
+        <div class="unified-content-container">
+            <div class="cv-table-wrapper">
+                <div class="cv-table-container">
+                    <table class="cv-table">
+                        <thead>
+                            <tr class="table-header-row">
+                                <th class="click-time-column">
+                                    {{"Click Time" | translate}}
+                                </th>
+                                <th class="conversion-time-column">
+                                    {{"Conversion Time" | translate}}
+                                </th>
+                                <th class="transaction-id-column">
+                                    {{"Transaction ID" | translate}}
+                                </th>
+                                <th class="product-id-column">
+                                    {{"Product ID" | translate}}
+                                </th>
+                                <th class="category-id-column">
+                                    {{"Category ID" | translate}}
+                                </th>
+                                <th class="product-name-column">
+                                    {{"Product Name" | translate}}
+                                </th>
+                                <th class="quantity-column">
+                                    {{"Quantity" | translate}}
+                                </th>
+                                <th class="unit-price-column">
+                                    {{"Unit Price" | translate}}
+                                </th>
+                                <th class="total-price-column">
+                                    {{"Total Price" | translate}}
+                                </th>
+                                <th class="reward-column">
+                                    {{"Reward" | translate}}
+                                </th>
+                                <th class="status-column">
+                                    {{"Status" | translate}}
+                                </th>
+                                <th class="store-name-column">
+                                    {{"Store Name" | translate}}
+                                </th>
+                                <th class="category-level1-column">
+                                    {{"Product Category Level 1" | translate}}
+                                </th>
+                                <th class="category-level2-column">
+                                    {{"Product Category Level 2" | translate}}
+                                </th>
+                                <th class="category-level3-column">
+                                    {{"Product Category Level 3" | translate}}
+                                </th>
+                                <th class="product-url-column">
+                                    {{"Product URL" | translate}}
+                                </th>
+                                <th class="store-name-column">
+                                    {{"Brand Name" | translate}}
+                                </th>
+                                <th *ngFor="let filterTab of selectedFilterTabs" class="dynamic-column">
+                                    <ng-container *ngIf="!isArrayField(filterTab.key)">
+                                        {{filterTab.name | translate}}
+                                    </ng-container>
+                                </th>
+                                <th *ngFor="let column of dynamicColumns" class="dynamic-column">
+                                    {{column.name | translate}}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let conversionProduct of paginatedProducts" class="table-row">
+                                <td class="click-time-cell">
+                                    <div class="truncated-text" [title]="conversionReport?.clickTime || '-'">
+                                        <ng-container *ngIf="conversionReport?.clickTime">
+                                            {{conversionReport.clickTime}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionReport?.clickTime">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="conversion-time-cell">
+                                    <div class="truncated-text" [title]="conversionReport?.conversionTime || '-'">
+                                        <ng-container *ngIf="conversionReport?.conversionTime">
+                                            {{conversionReport.conversionTime}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionReport?.conversionTime">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="transaction-id-cell">
+                                    <div class="truncated-text" [title]="transactionId || '-'">
+                                        <ng-container *ngIf="transactionId">
+                                            {{transactionId}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!transactionId">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="product-id-cell">
+                                    <div class="truncated-text"
+                                        [title]="conversionProduct.productId?.toString() || '-'">
+                                        <ng-container *ngIf="conversionProduct.productId">
+                                            {{conversionProduct.productId}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.productId">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="category-id-cell">
+                                    <div class="truncated-text"
+                                        [title]="conversionProduct.categoryId?.toString() || '-'">
+                                        <ng-container *ngIf="conversionProduct.categoryId">
+                                            {{conversionProduct.categoryId}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.categoryId">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="product-name-cell">
+                                    <div class="truncated-text" [title]="conversionProduct.productName || '-'">
+                                        <ng-container *ngIf="conversionProduct.productName">
+                                            {{conversionProduct.productName}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.productName">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="quantity-cell">
+                                    {{conversionProduct.quantity}}
+                                </td>
+                                <td class="unit-price-cell">
+                                    {{conversionProduct.unitPrice | thousandsSeparator}}
+                                </td>
+                                <td class="total-price-cell">
+                                    {{conversionProduct.transactionAmount | thousandsSeparator}}
+                                </td>
+                                <td class="reward-cell" [ngClass]="getRewardColorClass()">
+                                    {{conversionProduct.reward | thousandsSeparator}}
+                                </td>
+                                <td class="status-cell">
+                                    <ng-container *ngIf="conversionReport?.status">
+                                        <span class="status-badge"
+                                            [ngClass]="getStatusBadgeClass()">{{conversionReport.status |
+                                            titlecase}}</span>
+                                    </ng-container>
+                                    <ng-container *ngIf="!conversionReport?.status">-</ng-container>
+                                </td>
+                                <td class="store-name-cell">
+                                    <div class="truncated-text" [title]="conversionProduct.storeName || '-'">
+                                        <ng-container *ngIf="conversionProduct.storeName">
+                                            {{conversionProduct.storeName}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.storeName">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="category-level1-cell">
+                                    <div class="truncated-text"
+                                        [title]="conversionProduct.productCategoryLevel1 || '-'">
+                                        <ng-container *ngIf="conversionProduct.productCategoryLevel1">
+                                            {{conversionProduct.productCategoryLevel1}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.productCategoryLevel1">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="category-level2-cell">
+                                    <div class="truncated-text"
+                                        [title]="conversionProduct.productCategoryLevel2 || '-'">
+                                        <ng-container *ngIf="conversionProduct.productCategoryLevel2">
+                                            {{conversionProduct.productCategoryLevel2}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.productCategoryLevel2">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="category-level3-cell">
+                                    <div class="truncated-text"
+                                        [title]="conversionProduct.productCategoryLevel3 || '-'">
+                                        <ng-container *ngIf="conversionProduct.productCategoryLevel3">
+                                            {{conversionProduct.productCategoryLevel3}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.productCategoryLevel3">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="product-url-cell">
+                                    <div class="truncated-text" [title]="conversionProduct.productUrl || '-'">
+                                        <ng-container *ngIf="conversionProduct.productUrl">
+                                            <a [href]="conversionProduct.productUrl" target="_blank"
+                                                rel="noopener noreferrer">
+                                                {{conversionProduct.productUrl}}
+                                            </a>
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.productUrl">-</ng-container>
+                                    </div>
+                                </td>
+                                <td class="brand-name-cell">
+                                    <div class="truncated-text" [title]="conversionProduct.brandName || '-'">
+                                        <ng-container *ngIf="conversionProduct.brandName">
+                                            {{conversionProduct.brandName}}
+                                        </ng-container>
+                                        <ng-container *ngIf="!conversionProduct.brandName">-</ng-container>
+                                    </div>
+                                </td>
+                                <td *ngFor="let filterTab of selectedFilterTabs" class="dynamic-cell">
+                                    <ng-container *ngIf="!isArrayField(filterTab.key)">
+                                        <div class="truncated-text" [title]="getColumnValue(filterTab.key) || '-'">
+                                            <ng-container *ngIf="getColumnValue(filterTab.key)">
+                                                {{getColumnValue(filterTab.key)}}
+                                            </ng-container>
+                                            <ng-container
+                                                *ngIf="!getColumnValue(filterTab.key) || getColumnValue(filterTab.key) === ''">-</ng-container>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                                <!-- Dynamic cells for array fields -->
+                                <td *ngFor="let column of dynamicColumns" class="dynamic-cell">
+                                    <div class="truncated-text" [title]="getColumnValue(column.key) || '-'">
+                                        <ng-container *ngIf="getColumnValue(column.key)">
+                                            {{getColumnValue(column.key)}}
+                                        </ng-container>
+                                        <ng-container
+                                            *ngIf="!getColumnValue(column.key) || getColumnValue(column.key) === ''">-</ng-container>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="pagination-section">
+                <custom-pagination *ngIf="totalItems > 0" [currentPage]="currentPage" [totalItems]="totalItems"
+                    [pageSize]="pageSize" [pageSizeOptions]="[10, 20, 50]" [itemLabel]="'items'"
+                    (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+                </custom-pagination>
+            </div>
+        </div>
     </mat-dialog-content>
 </div>

@@ -1,33 +1,12 @@
 import { Component } from '@angular/core';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import {
-    CampaignService,
-    CountryService,
-    CreativeService,
-    DateRangePickerService,
-    defaultPeriodForDailyReport,
-    exportFileLocalizationNames,
-    FileService,
-    googleChartsBarChart,
-    GoogleChartsService,
-    GoogleTableOptions,
-    Item,
-    LocalizationService,
-    localStorageName,
-    MomentService,
-    periodBase,
-    periodToDateForSubIdReport,
-    PublisherAccountService,
-    reportColumnName,
-    reportColumnType,
-    ReportService,
-    SiteService
-} from 'src/app/shared';
+
 import { TranslateService } from '@ngx-translate/core';
-import { maxDaysReport, periodTo, subIdReportChartSeriesNames, subIdReportTableColumnNames, subIdTypes } from 'src/app/shared/constants/reports/sub-id-report';
-import { SubIdReportConditions } from 'src/app/shared/models/reports/sub-report/sub-id-report-conditions.model';
-import { SubIdReport } from 'src/app/shared/models/reports/sub-report/sub-id-report.model';
-import { ItemGroup, fractionalDigitCountInExportedReport, periodExportLocalizationNames } from "src/app";
+import { periodBase, Item, GoogleTableOptions, googleChartsBarChart, exportFileLocalizationNames, DateRangePickerService, MomentService, SiteService, CampaignService, CreativeService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, reportColumnName, localStorageName, defaultPeriodForDailyReport, periodToDateForSubIdReport, reportColumnType, ItemGroup, fractionalDigitCountInExportedReport, periodExportLocalizationNames } from '../../../../shared';
+import { SubIdReportConditions } from '../../../../shared/models/reports/sub-report/sub-id-report-conditions.model';
+import { SubIdReport } from '../../../../shared/models/reports/sub-report/sub-id-report.model';
+import { periodTo } from '../../../../shared/constants/ai-optimizer/ai-optimizer';
+import { subIdTypes, subIdReportTableColumnNames, subIdReportChartSeriesNames, maxDaysReport } from '../../../../shared/constants/reports/sub-id-report';
 
 @Component( {
     selector: 'app-sub-report',

@@ -1,16 +1,29 @@
-import { decisionTreeOptions, sizeWithHeader, sizeWithOneNode } from './../../../shared/constants/ai-optimizer/ai-optimizer';
-import { DecisionTreeService } from 'src/app/shared/services/common/decision-tree.service';
-import { kpiTypes, periodFrom, periodTo } from '../../../shared/constants/ai-optimizer/ai-optimizer';
-import { AiOptimizerConditions } from '../../../shared/models/ai-optimizer/ai-optimizer.model';
-import { Component, OnInit } from '@angular/core';
-import { hasCampaignChildren, localStorageName } from 'src/app/shared/constants';
-import { Item, ItemGroup } from 'src/app/shared/models/common';
-import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
+import {
+    decisionTreeOptions,
+    kpiTypes,
+    periodFrom,
+    periodTo,
+    sizeWithHeader,
+    sizeWithOneNode
+} from '../../../shared/constants/ai-optimizer/ai-optimizer';
+import {DecisionTreeService} from '../../../shared/services/common/decision-tree.service';
+import {
+    AiOptimizerConditions,
+    CampaignService,
+    DateRangePickerService,
+    hasCampaignChildren,
+    Item,
+    ItemGroup,
+    localStorageName,
+    MomentService,
+    SiteService
+} from '../../../shared';
+import {Component, OnInit} from '@angular/core';
 
-@Component( {
+@Component({
     selector: 'app-ai-optimizer',
     templateUrl: './ai-optimizer.component.html'
-} )
+})
 export class AiOptimizerComponent implements OnInit {
 
     campaignsForSelector: Item[] = [];
@@ -30,7 +43,7 @@ export class AiOptimizerComponent implements OnInit {
     decisionTreeOptions = decisionTreeOptions;
     sizeWithHeader = sizeWithHeader;
     sizeWithOneNode = sizeWithOneNode;
-    
+
     constructor(
         private siteService: SiteService,
         private campaignService: CampaignService,
@@ -43,24 +56,24 @@ export class AiOptimizerComponent implements OnInit {
 
     ngOnInit() {
         this.initConditions();
-        this.loadConditions( localStorageName.aiOptimizer );
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        this.loadConditions(localStorageName.aiOptimizer);
+        this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate);
         this.loadCampaigns();
     }
 
     initConditions() {
-        this.fromDate = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
-        this.toDate = this.momentService.formatDate( this.momentService.getMomentDateDaysBefore( 1 ) );
-        this.conditions = new AiOptimizerConditions( this.fromDate, this.toDate );
+        this.fromDate = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
+        this.toDate = this.momentService.formatDate(this.momentService.getMomentDateDaysBefore(1));
+        this.conditions = new AiOptimizerConditions(this.fromDate, this.toDate);
     }
 
-    initDateRangePicker( fromDate: string, toDate: string ) {
-        this.dateRangePicker = this.dateRangePickerService.generateDateRangePickerAiOptimizerOptions( fromDate, toDate, periodFrom, periodTo );
+    initDateRangePicker(fromDate: string, toDate: string) {
+        this.dateRangePicker = this.dateRangePickerService.generateDateRangePickerAiOptimizerOptions(fromDate, toDate, periodFrom, periodTo);
     }
 
-    onDateRangeSelected( momentRange: any ) {
-        this.fromDate = this.momentService.formatDate( momentRange.start );
-        this.toDate = this.momentService.formatDate( momentRange.end );
+    onDateRangeSelected(momentRange: any) {
+        this.fromDate = this.momentService.formatDate(momentRange.start);
+        this.toDate = this.momentService.formatDate(momentRange.end);
         this.conditions.fromDate = this.fromDate;
         this.conditions.toDate = this.toDate;
         this.isDecisionTreeDisplayed = false;
@@ -68,37 +81,37 @@ export class AiOptimizerComponent implements OnInit {
 
     loadCampaigns() {
         this.isLoading = true;
-        this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(( campaigns: ItemGroup[] ) => {
-            this.campaignsForSelector = campaigns;
-            this.isLoading = false;
-        },
+        this.campaignService.listAffiliatedCampaignsName(this.siteService.getCurrentSiteId()).subscribe((campaigns: ItemGroup[]) => {
+                this.campaignsForSelector = campaigns;
+                this.isLoading = false;
+            },
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
-            } );
+            });
     }
 
-    loadConditions( localStorageName: string ) {
-        let conditions: any = JSON.parse( localStorage.getItem( localStorageName ) );
-        if ( !conditions ) {
+    loadConditions(localStorageName: string) {
+        let conditions: any = JSON.parse(localStorage.getItem(localStorageName));
+        if (!conditions) {
             return;
         }
 
         this.conditions = conditions;
 
-        if ( this.conditions.selectedCampaignId && Number( this.conditions.selectedCampaignId ) != 0 ) {
-            this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
+        if (this.conditions.selectedCampaignId && Number(this.conditions.selectedCampaignId) != 0) {
+            this.selectedCampaign = new Item(this.conditions.selectedCampaignName, this.conditions.selectedCampaignId);
         }
     }
 
-    saveConditions( localStorageName: string ) {
-        localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
+    saveConditions(localStorageName: string) {
+        localStorage.setItem(localStorageName, JSON.stringify(this.conditions));
     }
 
-    onCampaignChanged( selectedCampaign: Item ) {
+    onCampaignChanged(selectedCampaign: Item) {
         this.selectedCampaign = selectedCampaign;
-        if ( selectedCampaign != null ) {
-            this.conditions.selectedCampaignId = Number( selectedCampaign.value );
+        if (selectedCampaign != null) {
+            this.conditions.selectedCampaignId = Number(selectedCampaign.value);
             this.conditions.selectedCampaignName = selectedCampaign.name;
         } else {
             this.conditions.selectedCampaignId = null;
@@ -111,12 +124,12 @@ export class AiOptimizerComponent implements OnInit {
         this.isLoading = true;
         this.isDecisionTreeDisplayed = false;
 
-        this.decisionTreeService.get( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
-            ( decisionTreeData: any[] ) => {
+        this.decisionTreeService.get(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId).subscribe(
+            (decisionTreeData: any[]) => {
                 this.isLoading = false;
                 this.initializeDecisionTreeData();
-                this.decisionTreeData = this.decisionTreeData.concat( decisionTreeData );
-                this.saveConditions( localStorageName.aiOptimizer );
+                this.decisionTreeData = this.decisionTreeData.concat(decisionTreeData);
+                this.saveConditions(localStorageName.aiOptimizer);
                 this.isDecisionTreeDisplayed = true;
             }
         )

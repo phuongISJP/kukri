@@ -104,6 +104,7 @@ describe('ConversionReportSearchMobileDialogComponent Test', () => {
           formBuilder,
           localizationService,
           momentService,
+          {} as any,
         );
         const formArray = new UntypedFormArray([
           new UntypedFormGroup({
@@ -132,7 +133,7 @@ describe('ConversionReportSearchMobileDialogComponent Test', () => {
     expect(underTest.conversionReportSearchForm.controls['dateType'].value).toEqual(periodBase.conversionDate);
     expect(underTest.conversionReportSearchForm.controls['fromDate'].value).toEqual('2024-10-01');
     expect(underTest.conversionReportSearchForm.controls['toDate'].value).toEqual('2024-10-07');
-    expect(underTest.conversionReportSearchForm.controls['conversionStatus'].value).toEqual(conversionStatus.approved);
+    expect(underTest.conversionReportSearchForm.controls['conversionStatus'].value).toEqual(conversionStatus.all);
     expect(underTest.conversionReportSearchForm.controls['invoiceNumber'].value).toEqual('');
   });
 

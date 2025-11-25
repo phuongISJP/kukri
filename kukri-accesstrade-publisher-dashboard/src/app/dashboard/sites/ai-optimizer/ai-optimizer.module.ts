@@ -1,6 +1,6 @@
 import {
     DecisionTreeService
-} from 'src/app/shared/services/common/decision-tree.service';
+} from '../../../shared/services/common/decision-tree.service';
 import { AiOptimizerComponent } from './ai-optimizer.component';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -13,7 +13,7 @@ import {
 } from '../../../shared/modules';
 import {
     DecisionTreeModule
-} from 'src/app/shared/components/decision-tree/decision-tree.module';
+} from '../../../shared/components/decision-tree/decision-tree.module';
 import { DirectivesModule } from '../../../shared/modules';
 import {
     CustomDateRangePickerDirective,

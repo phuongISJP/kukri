@@ -25,7 +25,7 @@ export class ApiService {
      * @param {string} path - API url path.
      * @return {Observable<any>}
      */
-    getData( path: string ): Observable<any> {
+    getData(path: string): Observable<any> {
         const correlationId = uuid.v4();
         return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( ( requestOptions: any ) => {
@@ -310,7 +310,7 @@ export class ApiService {
      * @param {string} path - API url path.
      * @return {Observable<any>}
      */
-    deleteData( path: string ): Observable<any> {
+    deleteData(path: string): Observable<any> {
         const correlationId = this.getCorrelationId();
         return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( requestOptions => {
@@ -367,10 +367,36 @@ export class ApiService {
     }
 
     /**
+     * Send request by GET method and parse response to json.
+     * @param {string} path - API url path.
+     * @return {Observable<any>}
+     */
+    getMockData(path: string): Observable<any> {
+        const correlationId = uuid.v4();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
+            mergeMap( ( requestOptions: any ) => {
+                return this.http.get<any>( this.getMockBaseApiUrl() + path, requestOptions ).pipe(
+                    map( this.extractBody ),
+                    catchError( response => this.handleError( response, correlationId ) )
+                );
+            } )
+        )
+    }
+
+    /**
      * Made public for testing.
      */
     getBaseApiUrl(): string {
         return env.apiUrl;
+    }
+
+    /**
+     * Made public for testing.
+     */
+    getMockBaseApiUrl(): string {
+        // Safe guard for environments where mockApiUrl might not be defined
+        // (e.g., when environment files are generated from AWS Secrets Manager)
+        return (env as any).mockApiUrl || '';
     }
 
     /**

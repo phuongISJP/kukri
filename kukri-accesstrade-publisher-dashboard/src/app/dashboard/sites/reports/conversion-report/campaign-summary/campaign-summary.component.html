@@ -1,13 +1,16 @@
 <div *ngIf="isLoading && !isLoadingLargeReport" class="loading">
   <ngx-loading [show]="isLoading"></ngx-loading>
 </div>
+
 <div *ngIf="isFailed && !isLoadingLargeReport" class="alert alert-danger no-data">
   {{ "Failed to show conversion report." | translate }} {{ "Please try again." | translate }}
 </div>
+
 <div *ngIf="isTimeOutExportCsv" class="mt15 toast-error">
   {{ 'TimeoutErrorMessage' | translate }}
 </div>
-<div class="panel background d-flex flex-column height-content">
+
+<div class="cv-container">
   <ng-container *ngIf="isLoading && isLoadingLargeReport; else showReportTemplate">
     <div class="large-report-wrapper">
       <div class="large-report-message">
@@ -21,81 +24,141 @@
     </div>
   </ng-container>
   <ng-template #showReportTemplate>
-    <div class="d-flex justify-content-center align-items-center"
-         *ngIf="!isLoading && !isDefaultResult && !isFailed && currentPageData && currentPageData.length == 0">
+    <div *ngIf="!isLoading && !isDefaultResult && !isFailed && currentPageData && currentPageData.length == 0"
+         class="d-flex justify-content-center align-items-center nodata-wrapper">
       <div class="no-data">{{ "There is no data available at the moment." | translate }}</div>
     </div>
-    <div class="report-content d-flex">
-      <div *ngIf="isDefaultResult || ( currentPageData && currentPageData.length > 0)"
-           class="mb20 table-responsive w100 border-0">
-        <div class="table-wrapper">
-          <div *ngIf="!isLoading && currentPageData && currentPageData.length > 0" class="table-action">
-            <div class="d-flex justify-content-start align-items-center gap16">
-              <button [showLoading]="showLoadingBtn"
-                      [disabled]="!allComplete && !someComplete()"
-                      type="button"
-                      (click)="exportConversionReportDataToCSV()"
-                      class="btn download-btn">
-                <i *ngIf="!showLoadingBtn" class="fa fa-download" aria-hidden="true"></i> {{ "Download" | translate }}
+
+    <div *ngIf="isDefaultResult || (currentPageData && currentPageData.length > 0)" class="report-content mt-15">
+      <div *ngIf="!isLoading && currentPageData && currentPageData.length > 0">
+        <div class="cv-table-header">
+          <div class="table-actions-right">
+            <!-- Selected items display and Clear button -->
+            <div class="selection-controls" *ngIf="getSelectedCount() > 0">
+              <div class="selected-items-indicator">
+                {{ (getSelectedCount() === 1 ? 'CAMPAIGN_SELECTED_SINGULAR' : 'CAMPAIGN_SELECTED_PLURAL') | translate: { count: getSelectedCount() } }}
+              </div>
+              <button class="clear-button" (click)="clearAllSelections()">
+                {{ "Clear" | translate }}
               </button>
-              <a *ngIf="allComplete || someComplete()"
-                 class="cursor-pointer"
-                 [innerHTML]="'Download all {} highlight' | translate: { number: campaignCount || 0 }"
-                 (click)="onDownloadAll()"></a>
+            </div>
+
+            <button [showLoading]="showLoadingBtn"
+                    [disabled]="showLoadingBtn"
+                    type="button"
+                    #downloadButton
+                    class="cv-download-btn"
+                    (click)="onDownloadButtonClick($event)">
+              <span *ngIf="!showLoadingBtn" class="material-symbols-outlined">
+                download
+              </span>
+              {{ "Download" | translate }}
+            </button>
+
+            <app-download-menu
+              #downloadMenu
+              [selectedCount]="getSelectedCount()"
+              [totalCampaigns]="campaignCount"
+              (downloadOptionSelected)="onDownloadOptionSelected($event)">
+            </app-download-menu>
+          </div>
+        </div>
+        <div class="unified-content-container">
+          <div class="cv-table-wrapper">
+            <div class="cv-table-container">
+            <table class="cv-table">
+              <thead>
+                <tr class="table-header-row">
+                  <th class="checkbox-column">
+                    <mat-checkbox
+                      color="primary"
+                      [checked]="allComplete"
+                      [indeterminate]="someComplete()"
+                      (change)="setAll($event.checked)"
+                      class="cv-checkbox">
+                    </mat-checkbox>
+                  </th>
+                  <th class="campaign-column">
+                    <div class="campaign-header-content">
+                      <span>{{ "Campaign Name" | translate }}</span>
+                    </div>
+                  </th>
+                  <th class="conversions-column">
+                    {{ "Conversions" | translate }}
+                  </th>
+                  <th class="reward-column">
+                    {{ "Reward" | translate }}
+                  </th>
+                  <th class="actions-column">
+                    {{ "Actions" | translate }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let campaignSummary of currentPageData; let i = index; trackBy: trackByCampaignId"
+                    class="table-row"
+                    (click)="redirectTo(campaignSummary.campaignId, campaignSummary.customerType, campaignSummary.campaignName)">
+
+                  <td class="checkbox-cell">
+                    <mat-checkbox
+                      color="primary"
+                      [(ngModel)]="campaignSummary.completed"
+                      (ngModelChange)="updateAllComplete()"
+                      (click)="$event.stopPropagation()"
+                      class="cv-checkbox">
+                    </mat-checkbox>
+                  </td>
+
+                  <td class="campaign-cell">
+                    <div class="campaign-info">
+                      <span class="campaign-name">
+                        {{ campaignSummary.campaignName }}
+                      </span>
+                    </div>
+                  </td>
+
+                  <td class="conversions-cell">
+                    {{ campaignSummary.conversionCount | thousandsSeparator }}
+                  </td>
+
+                  <td class="reward-cell">
+                    {{ campaignSummary.totalReward | thousandsSeparator }}
+                  </td>
+
+                  <td class="actions-cell">
+                    <div class="action-buttons">
+                      <button class="action-btn"
+                              (click)="downloadSingleCampaign(campaignSummary, $event)"
+                              [disabled]="isCampaignDownloading(campaignSummary.campaignId)"
+                              [title]="'Download this campaign' | translate">
+                        <ng-container *ngIf="!isCampaignDownloading(campaignSummary.campaignId); else rowLoading">
+                          <span class="material-symbols-outlined">download</span>
+                        </ng-container>
+                        <ng-template #rowLoading>
+                          <mat-progress-spinner mode="indeterminate" diameter="16" strokeWidth="2"></mat-progress-spinner>
+                        </ng-template>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
             </div>
           </div>
-          <div *ngIf="!isLoading" class="panel-body table-responsive table-overflow-hidden-thumb border-0 pb0">
-            <table class="table table-hover font-size-14">
-              <thead>
-              <tr>
-                <th class="text-left">
-                  <mat-checkbox color="primary" [checked]="allComplete" [indeterminate]="someComplete()"
-                                (change)="setAll($event.checked)">
-                  </mat-checkbox>
-                </th>
-                <th class="text-left">{{ "Campaign Name" | translate }}</th>
-                <th class="text-left">{{ "conversions" | translate }}</th>
-                <th class="text-left">{{ "Reward" | translate }}</th>
-                <th class="text-left sticky-column"></th>
-              </tr>
-              </thead>
-              <ng-container *ngIf="currentPageData && currentPageData.length > 0">
-                <tbody>
-                <ng-container *ngFor="let campaignSummary of currentPageData; let conversionIndex = index">
-                  <tr class="clickable"
-                      (click)="redirectTo(campaignSummary.campaignId, campaignSummary.customerType, campaignSummary.campaignName)">
-                    <td class="text-left">
-                      <mat-checkbox color="primary" [(ngModel)]="campaignSummary.completed"
-                                    (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
-                      </mat-checkbox>
-                    </td>
-                    <td class="text-left">{{ campaignSummary.campaignName }}</td>
-                    <td class="text-left">{{ campaignSummary.conversionCount }}</td>
-                    <td class="text-left">{{ campaignSummary.totalReward | thousandsSeparator }}</td>
-                    <td class="text-left sticky-column-mobile">
-                      <span class="material-symbols-outlined">chevron_right</span>
-                    </td>
-                  </tr>
-                </ng-container>
-                </tbody>
-              </ng-container>
-            </table>
+
+          <div class="pagination-section">
+            <custom-pagination
+              *ngIf="allItemsCount > 0"
+              [currentPage]="currentPage"
+              [totalItems]="allItemsCount"
+              [pageSize]="currentPageSize"
+              [itemLabel]="'campaigns'"
+              (pageChange)="pageChanged($event)"
+              (pageSizeChange)="onPageSizeChanged($event)">
+            </custom-pagination>
           </div>
         </div>
       </div>
-    </div>
-    <div class="report-bottom" *ngIf="currentPageData && currentPageData.length > 0">
-      <at-pagination
-        *ngIf="!isLoading"
-        [allItemsCount]="allItemsCount"
-        [currentPageSize]="currentPageSize"
-        [maxSize]="5"
-        [simplePagination]="true"
-        [dropdownPosition]="dropdownPosition"
-        [currentPage]="currentPage"
-        (onPageSizeChange)="onPageSizeChanged($event)"
-        (onPageChange)="pageChanged($event)">
-      </at-pagination>
     </div>
   </ng-template>
 

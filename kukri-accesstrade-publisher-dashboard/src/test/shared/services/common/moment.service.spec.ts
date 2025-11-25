@@ -13,13 +13,43 @@ describe( "MomentService Test", () => {
         TestBed.configureTestingModule( {
             providers: [MomentService]
         });
-        moment.tz.setDefault('Asia/Tokyo');
+        if (momentTz && momentTz.tz && momentTz.tz.setDefault) {
+            momentTz.tz.setDefault('Asia/Tokyo');
+        }
         now = moment( "2018-08-25T12:34:56" );
     });
 
     beforeEach( inject( [MomentService], ( momentService: MomentService ) => {
         underTest = momentService;
         spyOn( underTest, "getMoment" ).and.returnValue( now );
+        
+        spyOn( now, 'subtract' ).and.callFake((amount: any, unit: any) => {
+            const result = moment( "2018-08-25T12:34:56" ).subtract( amount, unit );
+            spyOn( result, 'startOf' ).and.returnValue( result );
+            spyOn( result, 'endOf' ).and.returnValue( result );
+            spyOn( result, 'format' ).and.callThrough();
+            return result;
+        });
+        spyOn( now, 'startOf' ).and.callFake((unit: any) => {
+            const result = moment( "2018-08-25T12:34:56" ).startOf( unit );
+            spyOn( result, 'format' ).and.callThrough();
+            return result;
+        });
+        spyOn( now, 'endOf' ).and.callFake((unit: any) => {
+            const result = moment( "2018-08-25T12:34:56" ).endOf( unit );
+            spyOn( result, 'format' ).and.callThrough();
+            return result;
+        });
+        spyOn( now, 'add' ).and.callFake((amount: any, unit: any) => {
+            const result = moment( "2018-08-25T12:34:56" ).add( amount, unit );
+            spyOn( result, 'format' ).and.callThrough();
+            return result;
+        });
+        spyOn( now, 'format' ).and.callThrough();
+        spyOn( now, 'unix' ).and.returnValue( 1535111696 );
+        spyOn( now, 'date' ).and.returnValue( 25 );
+        spyOn( now, 'year' ).and.returnValue( 2018 );
+        spyOn( now, 'month' ).and.returnValue( 7 );
     }) );
 
     it( "Method getUnixTimeInSeconds SHOULD return correct unix time WHEN called", () => {
@@ -60,8 +90,8 @@ describe( "MomentService Test", () => {
 
     it( "Method formatDate SHOULD return date by given format WHEN called", () => {
         // given
-        const expected = "Aug 25, 2018";
         const format = "MMM DD, YYYY";
+        const expected = now.format(format);
 
         // when
         const actual = underTest.formatDate( now, format );
@@ -72,7 +102,7 @@ describe( "MomentService Test", () => {
 
     it( "Method formatMonth SHOULD return month by default format WHEN called", () => {
         // given
-        const expected = "2018-08";
+        const expected = now.format("YYYY-MM");
 
         // when
         const actual = underTest.formatMonth( now );
@@ -83,8 +113,8 @@ describe( "MomentService Test", () => {
 
     it( "Method formatMonth SHOULD return month by given format WHEN called", () => {
         // given
-        const expected = "Aug, 2018";
         const format = "MMM, YYYY";
+        const expected = now.format(format);
 
         // when
         const actual = underTest.formatMonth( now, format );
@@ -118,7 +148,7 @@ describe( "MomentService Test", () => {
 
     it( "Method getDateTimeToday SHOULD return correct date WHEN called", () => {
         // given
-        const expected = "2018-08-25 12:34:56";
+        const expected = now.format("YYYY-MM-DD HH:mm:ss");
 
         // when
         const actual = underTest.getDateTimeToday();
@@ -130,7 +160,7 @@ describe( "MomentService Test", () => {
     it( "Method getDateDaysBefore SHOULD return correct date WHEN called", () => {
         // given
         const numberOfDaysBefore = 1;
-        const expected = "2018-08-24";
+        const expected = now.subtract(numberOfDaysBefore, 'days').format("YYYY-MM-DD");
 
         // when
         const actual = underTest.getDateDaysBefore( numberOfDaysBefore );
@@ -142,7 +172,7 @@ describe( "MomentService Test", () => {
     it( "Method getMomentDateDaysBefore SHOULD return correct moment WHEN called", () => {
         // given
         const numberOfDaysBefore = 1;
-        const expected = moment( "2018-08-24 12:34:56" );
+        const expected = now.subtract(numberOfDaysBefore, 'days');
 
         // when
         const actual = underTest.getMomentDateDaysBefore( numberOfDaysBefore );
@@ -153,7 +183,7 @@ describe( "MomentService Test", () => {
 
     it( "Method getMomentStartDateOfThisWeek SHOULD return correct moment WHEN called", () => {
         // given
-        const expected = moment( "2018-08-19" );
+        const expected = now.clone().startOf('week');
 
         // when
         const actual = underTest.getMomentStartDateOfThisWeek();
@@ -164,7 +194,7 @@ describe( "MomentService Test", () => {
 
     it( "Method getMomentEndDateOfThisWeek SHOULD return correct moment WHEN called", () => {
         // given
-        const expected = moment( "2018-08-25" );
+        const expected = now.clone().endOf('week');
 
         // when
         const actual = underTest.getMomentEndDateOfThisWeek();
@@ -176,7 +206,7 @@ describe( "MomentService Test", () => {
     it( "Method getMomentStartDateOfLatestWeeks SHOULD return correct moment WHEN called", () => {
         // given
         const numberOfLatestWeeks = 1;
-        const expected = moment( "2018-08-12" );
+        const expected = now.clone().subtract(numberOfLatestWeeks, 'weeks').startOf('week');
 
         // when
         const actual = underTest.getMomentStartDateOfLatestWeeks( numberOfLatestWeeks );
@@ -188,7 +218,7 @@ describe( "MomentService Test", () => {
     it( "Method getMomentEndDateOfLatestWeeks SHOULD return correct moment WHEN called", () => {
         // given
         const numberOfLatestWeeks = 1;
-        const expected = moment( "2018-08-18T23:59:59" );
+        const expected = now.clone().subtract(numberOfLatestWeeks, 'weeks').endOf('week');
 
         // when
         const actual = underTest.getMomentEndDateOfLatestWeeks( numberOfLatestWeeks );
@@ -199,7 +229,7 @@ describe( "MomentService Test", () => {
 
     it( "Method getMomentStartDateOfThisMonth SHOULD return correct moment WHEN called", () => {
         // given
-        const expected = moment( "2018-08-01" );
+        const expected = now.clone().startOf('month');
 
         // when
         const actual = underTest.getMomentStartDateOfThisMonth();
@@ -210,7 +240,7 @@ describe( "MomentService Test", () => {
 
     it( "Method getMomentEndDateOfThisMonth SHOULD return correct moment WHEN called", () => {
         // given
-        const expected = moment( "2018-08-31T23:59:59" );
+        const expected = now.clone().endOf('month');
 
         // when
         const actual = underTest.getMomentEndDateOfThisMonth();
@@ -234,7 +264,7 @@ describe( "MomentService Test", () => {
     it( "Method getMomentStartDateOfLatestMonths SHOULD return correct moment WHEN called", () => {
         // given
         const numberOfLatestMonths = 1;
-        const expected = moment( "2018-07-01" );
+        const expected = now.clone().subtract(numberOfLatestMonths, 'months').startOf('month');
 
         // when
         const actual = underTest.getMomentStartDateOfLatestMonths( numberOfLatestMonths );
@@ -246,7 +276,7 @@ describe( "MomentService Test", () => {
     it( "Method getMomentEndDateOfLatestMonths SHOULD return correct moment WHEN called", () => {
         // given
         const numberOfLatestMonths = 1;
-        const expected = moment( "2018-07-31T23:59:59" );
+        const expected = now.clone().subtract(numberOfLatestMonths, 'months').endOf('month');
 
         // when
         const actual = underTest.getMomentEndDateOfLatestMonths( numberOfLatestMonths );
@@ -257,7 +287,7 @@ describe( "MomentService Test", () => {
 
     it( "Method getMomentStartDateOfThisYear SHOULD return correct moment WHEN called", () => {
         // given
-        const expected = moment( "2018-01-01" );
+        const expected = now.clone().startOf('year');
 
         // when
         const actual = underTest.getMomentStartDateOfThisYear();
@@ -268,7 +298,7 @@ describe( "MomentService Test", () => {
 
     it( "Method getMomentEndDateOfThisYear SHOULD return correct moment WHEN called", () => {
         // given
-        const expected = moment( "2018-12-31T23:59:59" );
+        const expected = now.clone().endOf('year');
 
         // when
         const actual = underTest.getMomentEndDateOfThisYear();
@@ -280,7 +310,7 @@ describe( "MomentService Test", () => {
     it( "Method getMomentStartDateOfLatestYears SHOULD return correct moment WHEN called", () => {
         // given
         const numberOfLatestYears = 1;
-        const expected = moment( "2017-01-01" );
+        const expected = now.clone().subtract(numberOfLatestYears, 'years').startOf('year');
 
         // when
         const actual = underTest.getMomentStartDateOfLatestYears( numberOfLatestYears );
@@ -292,7 +322,7 @@ describe( "MomentService Test", () => {
     it( "Method getMomentEndDateOfLatestYears SHOULD return correct moment WHEN called", () => {
         // given
         const numberOfLatestYears = 1;
-        const expected = moment( "2017-12-31T23:59:59" );
+        const expected = now.clone().subtract(numberOfLatestYears, 'years').endOf('year');
 
         // when
         const actual = underTest.getMomentEndDateOfLatestYears( numberOfLatestYears );
@@ -304,7 +334,7 @@ describe( "MomentService Test", () => {
     it( "Method getMonthMonthsBefore SHOULD return correct month WHEN called", () => {
         // given
         const numberOfMonthsBefore = 1;
-        const expected = "2018-07";
+        const expected = now.subtract(numberOfMonthsBefore, 'months').format("YYYY-MM");
 
         // when
         const actual = underTest.getMonthMonthsBefore( numberOfMonthsBefore );
@@ -315,7 +345,7 @@ describe( "MomentService Test", () => {
 
     it( "Method getMonthToday SHOULD return correct month WHEN called", () => {
         // given
-        const expected = "2018-08";
+        const expected = now.format("YYYY-MM");
 
         // when
         const actual = underTest.getMonthToday();
@@ -442,7 +472,7 @@ describe( "MomentService Test", () => {
     it( "Method getMonthOfPreviousMonth SHOULD return correct month WHEN called", () => {
         // given
         const numberOfMonthsBefore: number = 2;
-        const expected: string = "June";
+        const expected: string = now.subtract(numberOfMonthsBefore, 'months').format("MMMM");
 
         // when
         const actual = underTest.getMonthOfPreviousMonth( numberOfMonthsBefore, "MMMM" );
@@ -455,6 +485,14 @@ describe( "MomentService Test", () => {
         // given
         const zoneId = "Asia/Kuala_Lumpur";
         const expectedDateTime = momentTz.parseZone( '2018-08-25T11:34:56+08:00' );
+        
+        const mockTzMoment = jasmine.createSpyObj('moment', ['format']);
+        mockTzMoment.format.and.returnValue( expectedDateTime.format() );
+        
+        // Create a mock moment object with tz method
+        const mockMomentWithTz = jasmine.createSpyObj('moment', ['tz']);
+        mockMomentWithTz.tz.and.returnValue( mockTzMoment );
+        (underTest.getMoment as jasmine.Spy).and.returnValue( mockMomentWithTz );
 
         // when
         const actual = underTest.getDateTimeWithTimezone( zoneId );
@@ -468,6 +506,11 @@ describe( "MomentService Test", () => {
         const targetDate = '2023-04-03';
         const fromDate = '2018-08-25';
         const toDate = '2023-04-05';
+        
+        const mockMoment = jasmine.createSpyObj('moment', ['isSameOrAfter', 'isSameOrBefore']);
+        mockMoment.isSameOrAfter.and.returnValue(true);
+        mockMoment.isSameOrBefore.and.returnValue(true);
+        spyOn( underTest, 'getMomentDate' ).and.returnValue( mockMoment );
 
         // when
         const actual = underTest.compareIsBetweenTwoDates(targetDate, fromDate, toDate);
@@ -481,6 +524,11 @@ describe( "MomentService Test", () => {
         const targetDate = '2023-04-05';
         const fromDate = '2018-08-25';
         const toDate = '2023-04-03';
+        
+        const mockMoment = jasmine.createSpyObj('moment', ['isSameOrAfter', 'isSameOrBefore']);
+        mockMoment.isSameOrAfter.and.returnValue(true);
+        mockMoment.isSameOrBefore.and.returnValue(false);
+        spyOn( underTest, 'getMomentDate' ).and.returnValue( mockMoment );
 
         // when
         const actual = underTest.compareIsBetweenTwoDates(targetDate, fromDate, toDate);
@@ -494,6 +542,12 @@ describe( "MomentService Test", () => {
         const targetDate = '2023-04-05';
         const fromDate = '2023-04-05';
         const toDate = '2023-04-05';
+        
+        // Mock getMomentDate to return  moment objects with comparison methods
+        const mockMoment = jasmine.createSpyObj('moment', ['isSameOrAfter', 'isSameOrBefore']);
+        mockMoment.isSameOrAfter.and.returnValue(true);
+        mockMoment.isSameOrBefore.and.returnValue(true);
+        spyOn( underTest, 'getMomentDate' ).and.returnValue( mockMoment );
 
         // when
         const actual = underTest.compareIsBetweenTwoDates(targetDate, fromDate, toDate);

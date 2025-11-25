@@ -1,8 +1,9 @@
-import { availableLanguages } from "../app/shared/constants/common";
+import {availableLanguages} from "../app/shared/constants/common";
 
-export module env {
+export namespace env {
     export const isProduction: boolean = false;
     export const apiUrl: string = 'http://localhost:8338';
+    export const mockApiUrl: string = 'https://mock.apidog.com/m1/1087940-1080403-default';
     export const countryCode: string = 'ID';
     export const googleAnalyticsTrackingId: string = 'UA-103851839-1';
     export const isBankPassbookEnabled: boolean = false;

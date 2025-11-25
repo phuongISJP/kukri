@@ -41,7 +41,7 @@ export const maximumNumberOfFutureMonths: number = 2;
 export const periodToDateForSubIdReport: number = 1;
 
 export const tablePageSizes:number[] = [10, 20, 30, 50, 100];
-export module exportFileLocalizationNames{
+export namespace exportFileLocalizationNames{
     export const dailyReport: string = "DailyReport {}";
     export const monthlyReport: string = "MonthlyReport {}";
     export const dailyDeviceReport: string = "DailyDeviceReport {}";
@@ -53,8 +53,9 @@ export module exportFileLocalizationNames{
     export const conversionReport: string = "ConversionReport {}";
     export const refereeReport: string = "RefereeReport {}";
     export const subIdReport: string = "SubIdReport {}";
-    export const downloadAllTitle = 'Download all {}';
+    export const downloadAllTitle = 'Download all';
     export const downloadAllDescription = 'Download all {} description';
+    export const downloadAllSubtitle = 'Download all {}'
 }
 export module periodExportLocalizationNames{
     export const periodFrom: string = "periodFrom";

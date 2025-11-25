@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   EventEmitter,
   HostListener,
   Input,
@@ -9,20 +10,24 @@ import {
   OnDestroy,
   OnInit,
   Output,
-  SimpleChanges
+  SimpleChanges,
+  ViewChild
 } from '@angular/core';
 
-import { Subscription } from 'rxjs';
+import { Subscription, forkJoin } from 'rxjs';
 import { delay } from 'rxjs/operators';
+import * as moment from 'moment';
 
 import { ConversionReportConditions, ItemGroup } from '../../models';
-import { DeviceService, LocalizationService, LocalStorageService, MomentService, PublisherAccountService } from '../../services';
+import { DateRangePickerService, DeviceService, LocalizationService, LocalStorageService, MomentService, PublisherAccountService, CountryService } from '../../services';
 import { apiParamValueSeparator, conversionStatus, defaultPeriodForDailyReport, periodBase } from '../../constants';
 import { ItemValuesPipe } from '../../pipes';
 import {
   ConversionReportSearchMobileDialogComponent
 } from '../conversion-report-search-mobile-dialog/conversion-report-search-mobile-dialog.component';
 import { MatDialog } from "@angular/material/dialog";
+
+declare let $: any;
 
 @Component({
   selector: 'app-conversion-report-search',
@@ -38,6 +43,8 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
   @Output() updateConditions = new EventEmitter<ConversionReportConditions>();
   @Output() showReport = new EventEmitter();
 
+  @ViewChild('campaignDropdown', { static: false }) campaignDropdown: ElementRef;
+
   keyword = '';
   placeHolder = '';
   searchedCampaigns: ItemGroup[];
@@ -50,16 +57,25 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
   ];
   selectedDateType: ItemGroup = this.dateTypes[0];
   selectedCampaigns: ItemGroup[] = [];
-  selectedConversionStatus = new ItemGroup(conversionStatus.approved, conversionStatus.approved);
+  selectedConversionStatus = new ItemGroup(conversionStatus.all, conversionStatus.all);
+  selectedConversionStatusValue = conversionStatus.all;
   invoiceNumber = '';
+
+  isPendingAndApprovedForMerchantPayment = false;
+  isMerchantPaymentApproved = false;
 
   isSelectedCampaignsChanged = false;
   isAdvancedFormChanged = false;
   isConversionReportCampaignSearchVisible = false;
   isFirstLoad = true;
+  isDateRangePickerOpen = false;
 
   isMobile = false;
   private isMobileSubscription: Subscription;
+
+  dateRangePickerOptions: any;
+
+  @ViewChild('dateRangeInput', { static: false }) dateRangeInput: ElementRef;
 
   @HostListener( 'document:click', ['$event'] )
   clickOutsideConversionReportCampaignSelectChoicesEvent() {
@@ -91,7 +107,8 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
       return this.selectedDateType.value === periodBase.conversionDate
         && this.conditions.fromDate === this.momentService.getDateDaysBefore(defaultPeriodForDailyReport)
         && this.conditions.toDate === this.momentService.getDateToday()
-        && this.selectedConversionStatus.value === conversionStatus.approved;
+        && this.selectedConversionStatus.value === conversionStatus.all
+        && this.selectedCampaigns.length === 0;
     }
     return this.selectedDateType.value === periodBase.conversionDate
       && this.conditions.fromDate === this.momentService.getDateDaysBefore(defaultPeriodForDailyReport)
@@ -104,7 +121,7 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
   }
 
   get isDisabledSearchButton() {
-    return !this.isFirstLoad && !this.isAdvancedFormChanged;
+    return !this.isFirstLoad && !this.isAdvancedFormChanged && !this.isSelectedCampaignsChanged;
   }
 
   constructor(
@@ -115,10 +132,16 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
     private readonly momentService: MomentService,
     private readonly itemValuesPipe: ItemValuesPipe,
     private readonly dialog: MatDialog,
+    private readonly dateRangePickerService: DateRangePickerService,
+    private readonly countryService: CountryService,
   ) { }
 
   ngOnInit() {
     this.updatePlaceHolder();
+    this.initializeDateRangePicker();
+    this.initConversionStatusFlags();
+    this.setupDropdownCloseListener();
+
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -127,6 +150,16 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
       this.selectedConversionStatus = new ItemGroup(this.conditions.selectedConversionStatus, this.conditions.selectedConversionStatus);
       this.invoiceNumber = this.conditions.invoiceNumber;
       this.searchCampaign();
+
+      if (this.conversionStatuses && this.conversionStatuses.length > 0) {
+        if (!this.conditions.selectedConversionStatus) {
+          this.selectedConversionStatusValue = conversionStatus.all;
+          this.conditions.selectedConversionStatus = conversionStatus.all;
+        } else {
+          this.selectedConversionStatusValue = this.conditions.selectedConversionStatus;
+        }
+      }
+
       this.selectedCampaigns = [];
       for (const campaign of this.searchedCampaigns) {
         let checked = false;
@@ -142,6 +175,7 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
         }
       }
       this.updatePlaceHolder();
+      this.initializeDateRangePicker();
     }
   }
 
@@ -154,6 +188,11 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
   ngOnDestroy() {
     if (this.isMobileSubscription) {
       this.isMobileSubscription.unsubscribe();
+    }
+
+    if (this.pendingOpenTimeout) {
+      clearTimeout(this.pendingOpenTimeout);
+      this.pendingOpenTimeout = null;
     }
   }
 
@@ -254,38 +293,44 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
 
   onClearAllCampaigns() {
     this.isSelectedCampaignsChanged = true;
-    this.selectedCampaigns = [];
     this.keyword = '';
     for (const itemGroup of this.campaignsForSelector) {
       itemGroup.checked = false;
     }
     this.searchedCampaigns = this.campaignsForSelector;
     this.updatePlaceHolder();
+    this.selectedCampaigns = []
     this.updateConditions.emit({
       ...this.conditions,
-      selectedCampaignIds: '',
+      selectedCampaignIds: null,
       selectedCampaignNames: [],
     });
   }
 
   onClearAllAdvancedForm() {
     this.isAdvancedFormChanged = true;
-    this.selectedCampaigns = [];
     this.keyword = '';
+
     for (const itemGroup of this.campaignsForSelector) {
       itemGroup.checked = false;
     }
+
+    this.selectedConversionStatusValue = conversionStatus.all;
+
     this.searchedCampaigns = this.campaignsForSelector;
     this.updatePlaceHolder();
     this.selectedDateType = this.dateTypes[0];
-    this.selectedConversionStatus = new ItemGroup(conversionStatus.approved, conversionStatus.approved);
+    this.selectedConversionStatus = new ItemGroup(conversionStatus.all, conversionStatus.all);
     this.invoiceNumber = '';
+    this.selectedCampaigns = [];
     this.updateConditions.emit({
       ...this.conditions,
+      selectedCampaignIds: null,
+      selectedCampaignNames: [],
       selectedPeriodBase: this.dateTypes[0].name,
       fromDate: this.momentService.getDateDaysBefore(defaultPeriodForDailyReport),
       toDate: this.momentService.getDateToday(),
-      selectedConversionStatus: conversionStatus.approved,
+      selectedConversionStatus: conversionStatus.all,
       invoiceNumber: '',
     });
     this.isAdvancedFormChanged = true;
@@ -342,9 +387,16 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
     this.isFirstLoad = false;
     this.isAdvancedFormChanged = true;
     this.selectedDateType = selectedItemGroup;
+
+    this.conditions.selectedPeriodBase = selectedItemGroup.value?.toString() || '';
+
+    this.changeConversionStatusSelector();
+
+    this.resetConversionStatusCheckboxes();
+
     this.updateConditions.emit({
       ...this.conditions,
-      selectedPeriodBase: selectedItemGroup.value.toString(),
+      selectedPeriodBase: selectedItemGroup.value?.toString() || '',
     });
   }
 
@@ -358,13 +410,16 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
     });
   }
 
-  onConversionStatusChanged(selectedItemGroup: ItemGroup) {
+  onConversionStatusChanged(statusValue: string) {
     this.isFirstLoad = false;
     this.isAdvancedFormChanged = true;
-    this.selectedConversionStatus = selectedItemGroup;
+
+    this.selectedConversionStatusValue = statusValue;
+    this.conditions.selectedConversionStatus = statusValue;
+
     this.updateConditions.emit({
       ...this.conditions,
-      selectedConversionStatus: selectedItemGroup.value.toString(),
+      selectedConversionStatus: statusValue,
     });
   }
 
@@ -384,7 +439,7 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
       this.placeHolder = this.localizationService.localize('Campaign Name');
     } else {
       this.placeHolder = this.selectedCampaigns.map(selectedItem => {
-        const key = selectedItem.name || selectedItem.value.toString();
+        const key = selectedItem.name || selectedItem.value?.toString() || '';
         return this.localizationService.localize(key);
       }).join(', ');
     }
@@ -392,5 +447,383 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
 
   private isExistingSearchedItemGroups(name): boolean {
     return this.searchedCampaigns.filter(item => item.name == name).length > 0;
+  }
+
+  private detectPredefinedPeriod(fromDate: string, toDate: string): string | null {
+    const ranges = this.dateRangePickerService.getDateRanges();
+
+    for (const periodName of Object.keys(ranges)) {
+      const [rangeMomentFrom, rangeMomentTo] = ranges[periodName];
+      const rangeFromFormatted = this.momentService.formatDate(rangeMomentFrom);
+      const rangeToFormatted = this.momentService.formatDate(rangeMomentTo);
+
+      if (rangeFromFormatted === fromDate && rangeToFormatted === toDate) {
+        return periodName;
+      }
+    }
+
+    return null;
+  }
+
+  getSelectedPeriodText(): string {
+    if (this.conditions.fromDate && this.conditions.toDate) {
+      const predefinedPeriod = this.detectPredefinedPeriod(this.conditions.fromDate, this.conditions.toDate);
+      if (predefinedPeriod) {
+        return this.localizationService.translate(predefinedPeriod);
+      }
+
+      const fromDate = this.momentService.formatDate(this.momentService.getMomentDate(this.conditions.fromDate), 'MMM DD, YYYY');
+      const toDate = this.momentService.formatDate(this.momentService.getMomentDate(this.conditions.toDate), 'MMM DD, YYYY');
+      return `${fromDate} - ${toDate}`;
+    }
+
+    return this.localizationService.translate('Custom Period');
+  }
+
+  hasSelectedPeriod(): boolean {
+    if (!this.conditions.fromDate || !this.conditions.toDate) {
+      return false;
+    }
+
+    const defaultFromDate = this.momentService.getDateDaysBefore(defaultPeriodForDailyReport);
+    const defaultToDate = this.momentService.getDateToday();
+
+    return !(this.conditions.fromDate === defaultFromDate && this.conditions.toDate === defaultToDate);
+  }
+
+  hasSelectedDateType(): boolean {
+    const selectedType = this.dateTypes.find(type => type.value === this.conditions.selectedPeriodBase);
+    return selectedType ? selectedType.value !== this.dateTypes[0].value : false;
+  }
+
+  hasSelectedStatus(): boolean {
+    return this.selectedConversionStatusValue && this.selectedConversionStatusValue !== conversionStatus.all;
+  }
+
+  hasSelectedCampaigns(): boolean {
+    const selectedCampaigns = this.campaignsForSelector.filter(campaign => campaign.checked);
+    return selectedCampaigns.length > 0;
+  }
+
+  getSelectedDateTypeText(): string {
+    const selectedType = this.dateTypes.find(type => type.value === this.conditions.selectedPeriodBase);
+    return selectedType ? this.localizationService.translate(selectedType.name) : this.localizationService.translate('Conversion date');
+  }
+
+  getSelectedStatusText(): string {
+    if (!this.selectedConversionStatusValue || this.selectedConversionStatusValue === conversionStatus.all) {
+      return this.localizationService.translate('All status');
+    }
+
+    const selectedStatus = this.conversionStatuses.find(status => status.name === this.selectedConversionStatusValue);
+    return selectedStatus ? this.localizationService.translate(selectedStatus.name) : this.localizationService.translate('All status');
+  }
+
+  getSelectedCampaignsText(): string {
+    const selectedCampaigns = this.selectedCampaigns || [];
+    if (selectedCampaigns.length === 0) {
+      return this.localizationService.translate('All campaigns');
+    }
+    if (selectedCampaigns.length === 1) {
+      return selectedCampaigns[0].name;
+    }
+    return `${selectedCampaigns.length} ${this.localizationService.translate('campaigns selected')}`;
+  }
+
+  getSelectedCampaignsCount(): number {
+    return this.selectedCampaigns ? this.selectedCampaigns.length : 0;
+  }
+
+  clearAllCampaigns(): void {
+    this.campaignsForSelector.forEach((campaign: ItemGroup) => campaign.checked = false);
+    this.searchedCampaigns.forEach((campaign: ItemGroup) => campaign.checked = false);
+
+    this.selectedCampaigns = [];
+
+    this.isSelectedCampaignsChanged = true;
+
+    this.selectedCampaigns = []
+    this.updateConditions.emit({
+      ...this.conditions,
+      selectedCampaignIds: null,
+      selectedCampaignNames: [],
+    });
+
+    this.searchCampaign();
+  }
+
+  onCampaignDropdownToggle(): void {
+    setTimeout(() => {
+      const dropdownElement = document.querySelector('.filter-dropdown-menu.show') as HTMLElement;
+
+      if (dropdownElement) {
+        this.positionDropdown();
+
+        setTimeout(() => this.positionDropdown(), 10);
+        setTimeout(() => this.positionDropdown(), 50);
+
+        requestAnimationFrame(() => {
+          this.positionDropdown();
+        });
+      } else {
+        this.cleanupDropdown();
+      }
+    }, 1);
+  }
+
+  private positionDropdown(): void {
+    const campaignDropdown = document.querySelector('.filter-item[ngbDropdown] .filter-pill-btn[ngbDropdownToggle]') as HTMLElement;
+    const dropdownElement = document.querySelector('.filter-dropdown-menu.show') as HTMLElement;
+
+    if (!campaignDropdown || !dropdownElement) {
+      return;
+    }
+
+    dropdownElement.style.position = 'fixed';
+    dropdownElement.style.zIndex = '999999';
+    dropdownElement.style.isolation = 'isolate';
+    dropdownElement.style.contain = 'layout style paint';
+
+    const triggerRect = campaignDropdown.getBoundingClientRect();
+
+    const top = triggerRect.bottom + 6;
+    const left = triggerRect.left;
+
+    dropdownElement.style.top = `${Math.round(top)}px`;
+    dropdownElement.style.left = `${Math.round(left)}px`;
+    dropdownElement.style.width = '320px';
+    dropdownElement.style.maxHeight = '400px';
+
+    dropdownElement.style.pointerEvents = 'auto';
+  }
+
+  private cleanupDropdown(): void {
+    const dropdownElement = document.querySelector('.filter-dropdown-menu') as HTMLElement;
+
+    if (dropdownElement) {
+      dropdownElement.style.position = '';
+      dropdownElement.style.top = '';
+      dropdownElement.style.left = '';
+      dropdownElement.style.zIndex = '';
+      dropdownElement.style.isolation = '';
+      dropdownElement.style.contain = '';
+      dropdownElement.style.pointerEvents = '';
+    }
+  }
+
+  private setupDropdownCloseListener(): void {
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        const dropdownElement = document.querySelector('.filter-dropdown-menu.show') as HTMLElement;
+        if (dropdownElement) {
+          this.cleanupDropdown();
+        }
+      }
+    });
+  }
+
+  isSelectedQuickPeriod(period: any): boolean {
+    if (!this.conditions.fromDate || !this.conditions.toDate) {
+      return period.days === 7;
+    }
+
+    const now = new Date();
+    let expectedFromDate: Date;
+    let expectedToDate: Date = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+
+    if (period.type === 'month') {
+      expectedFromDate = new Date(now.getFullYear(), now.getMonth(), 1);
+    } else if (period.type === 'lastMonth') {
+      expectedFromDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      expectedToDate = new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59);
+    } else {
+      expectedFromDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - period.days + 1);
+    }
+
+    const fromDateMatch = this.momentService.formatDate(this.momentService.getMomentDate(this.conditions.fromDate), 'YYYY-MM-DD') ===
+                         this.momentService.formatDate(moment(expectedFromDate), 'YYYY-MM-DD');
+    const toDateMatch = this.momentService.formatDate(this.momentService.getMomentDate(this.conditions.toDate), 'YYYY-MM-DD') ===
+                       this.momentService.formatDate(moment(expectedToDate), 'YYYY-MM-DD');
+
+    return fromDateMatch && toDateMatch;
+  }
+
+  selectQuickPeriod(period: any): void {
+    const now = new Date();
+    let fromDate: Date;
+    let toDate: Date = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+
+    if (period.type === 'month') {
+      fromDate = new Date(now.getFullYear(), now.getMonth(), 1);
+    } else if (period.type === 'lastMonth') {
+      fromDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      toDate = new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59);
+    } else {
+      fromDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - period.days + 1);
+    }
+
+    this.conditions.fromDate = this.momentService.formatDate(moment(fromDate));
+    this.conditions.toDate = this.momentService.formatDate(moment(toDate));
+    this.updateConditions.emit(this.conditions);
+  }
+
+  private initializeDateRangePicker(): void {
+    const dateRangePickerData = this.dateRangePickerService.generateOptionsForReportSearch(
+      this.conditions.fromDate,
+      this.conditions.toDate,
+      'period-wrapper'
+    );
+    this.dateRangePickerOptions = {
+      ...dateRangePickerData.options,
+      linkedCalendars: true,
+      showCustomRangeLabel: true,
+      alwaysShowCalendars: true,
+      opens: 'left',
+      drops: 'down',
+      autoApply: true,
+      showDropdowns: false,
+      singleDatePicker: false,
+      timePicker: false,
+      autoUpdateInput: true
+    };
+
+  }
+
+  onDateRangeSelected(momentRange: any): void {
+    this.conditions.fromDate = this.momentService.formatDate(momentRange.start);
+    this.conditions.toDate = this.momentService.formatDate(momentRange.end);
+    this.updateConditions.emit(this.conditions);
+    this.isAdvancedFormChanged = true;
+  }
+
+  private pendingOpenTimeout: any = null;
+
+  onPeriodDropdownToggle(): void {
+    if (this.pendingOpenTimeout) {
+      clearTimeout(this.pendingOpenTimeout);
+      this.pendingOpenTimeout = null;
+    }
+
+    if (this.isDateRangePickerOpen) {
+      this.closeDateRangePicker();
+      return;
+    } else {
+      this.pendingOpenTimeout = setTimeout(() => {
+        if (this.dateRangeInput && this.dateRangeInput.nativeElement && !this.isDateRangePickerOpen) {
+          this.dateRangeInput.nativeElement.click();
+        }
+        this.pendingOpenTimeout = null;
+      }, 100);
+    }
+  }
+
+  onDateRangePickerOpened(): void {
+    setTimeout(() => {
+      this.isDateRangePickerOpen = true;
+    }, 50);
+  }
+
+  onDateRangePickerClosed(): void {
+    // Update flag immediately to prevent race conditions
+    this.isDateRangePickerOpen = false;
+
+    // Clear any pending open timeout when picker is closed
+    if (this.pendingOpenTimeout) {
+      clearTimeout(this.pendingOpenTimeout);
+      this.pendingOpenTimeout = null;
+    }
+  }
+
+  private closeDateRangePicker(): void {
+    if (this.dateRangeInput && this.dateRangeInput.nativeElement) {
+      const picker = $(this.dateRangeInput.nativeElement).data('daterangepicker');
+      if (picker) {
+        picker.hide();
+      }
+    }
+  }
+
+  private initConversionStatusFlags() {
+    forkJoin([
+      this.countryService.isPendingFormerchantPayment(),
+      this.countryService.isMerchantPaymentApprovedEnable()
+    ]).subscribe(
+      ([isPendingAndApprovedForMerchantPayment, isMerchantPaymentApproved]: [boolean, boolean]) => {
+        this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
+        this.isMerchantPaymentApproved = isMerchantPaymentApproved;
+
+        this.changeConversionStatusSelector();
+      }
+    );
+  }
+
+  private changeConversionStatusSelectorForConversionDate() {
+    this.conversionStatuses = [];
+    this.conversionStatuses.push(new ItemGroup(conversionStatus.all, conversionStatus.all));
+    this.conversionStatuses.push(new ItemGroup(conversionStatus.approved, conversionStatus.approved));
+    if (this.isPendingAndApprovedForMerchantPayment) {
+      this.conversionStatuses.push(
+        new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
+      );
+    }
+    this.conversionStatuses.push(new ItemGroup(conversionStatus.pending, conversionStatus.pending));
+    this.conversionStatuses.push(new ItemGroup(conversionStatus.rejected, conversionStatus.rejected));
+  }
+
+  private changeConversionStatusSelectorForConfirmationDate() {
+    this.conversionStatuses = [];
+    this.conversionStatuses.push(new ItemGroup(conversionStatus.all, conversionStatus.all));
+    this.conversionStatuses.push(new ItemGroup(conversionStatus.approved, conversionStatus.approved));
+    if (this.isPendingAndApprovedForMerchantPayment) {
+      this.conversionStatuses.push(
+        new ItemGroup(conversionStatus.approvedAndPendingForMerchant, conversionStatus.approvedAndPendingForMerchant),
+      );
+    }
+    if (this.isMerchantPaymentApproved) {
+      this.conversionStatuses.push(new ItemGroup(conversionStatus.merchantPaymentApproved, conversionStatus.merchantPaymentApproved));
+    }
+    this.conversionStatuses.push(new ItemGroup(conversionStatus.rejected, conversionStatus.rejected));
+  }
+
+  private changeConversionStatusSelector() {
+    if (this.conditions.selectedPeriodBase === periodBase.conversionDate) {
+      this.changeConversionStatusSelectorForConversionDate();
+    } else if (this.conditions.selectedPeriodBase === periodBase.confirmationDate) {
+      this.changeConversionStatusSelectorForConfirmationDate();
+      this.changePendingStatusToAll();
+    } else if (this.conditions.selectedPeriodBase === periodBase.paidDate) {
+      this.changeConversionStatusSelectorForPaidDate();
+    }
+  }
+
+  private changeConversionStatusSelectorForPaidDate() {
+    this.conversionStatuses = [];
+    this.conversionStatuses.push(new ItemGroup(conversionStatus.approved, conversionStatus.approved));
+    this.conditions.selectedConversionStatus = conversionStatus.approved;
+    this.selectedConversionStatus = new ItemGroup(conversionStatus.approved, conversionStatus.approved);
+  }
+
+  get isPaidDateSelected(): boolean {
+    return this.conditions.selectedPeriodBase === periodBase.paidDate;
+  }
+
+  get isStatusFilterVisible(): boolean {
+    return this.conditions.selectedPeriodBase !== periodBase.paidDate;
+  }
+
+  private changePendingStatusToAll() {
+    if (this.conditions.selectedConversionStatus === conversionStatus.pending) {
+      this.conditions.selectedConversionStatus = conversionStatus.all;
+      this.selectedConversionStatus = new ItemGroup(conversionStatus.all, conversionStatus.all);
+    }
+  }
+
+  private resetConversionStatusCheckboxes() {
+    if (this.conditions.selectedPeriodBase !== periodBase.paidDate) {
+      this.invoiceNumber = '';
+      this.conditions.invoiceNumber = '';
+      this.selectedConversionStatus = new ItemGroup(conversionStatus.all, conversionStatus.all);
+      this.selectedConversionStatusValue = conversionStatus.all;
+    }
   }
 }

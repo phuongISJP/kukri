@@ -1,6 +1,7 @@
-export module env {
+export namespace env {
     export const isProduction: boolean = false;
     export const apiUrl: string = '';
+    export const mockApiUrl: string = '';
     export const countryCode: string = '';
     export const googleAnalyticsTrackingId: string = '';
     export const isBankPassbookEnabled: boolean = false;

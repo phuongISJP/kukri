@@ -18,18 +18,22 @@ import { propertiesFeatureKey } from './states/properties.state';
 import { propertiesReducer } from './reducers/properties.reducer';
 import { reportFeatureKey } from './states/report.state';
 import { reportReducer } from './reducers/report.reducer';
+import { FilterPreferencesEffects } from './effects/filter-preferences.effects';
+import { filterPreferencesFeatureKey } from './states/filter-preferences.state';
+import { filterPreferencesReducer } from './reducers/filter-preferences.reducer';
 
-@NgModule( {
+@NgModule({
     declarations: [],
     imports: [
-        NgRxStoreModule.forFeature( accountFeatureKey, accountReducer ),
-        NgRxStoreModule.forFeature( countryFeatureKey, countryReducer ),
-        NgRxStoreModule.forFeature( devicesFeatureKey, devicesReducer ),
-        NgRxStoreModule.forFeature( propertiesFeatureKey, propertiesReducer ),
+        NgRxStoreModule.forFeature(accountFeatureKey, accountReducer),
+        NgRxStoreModule.forFeature(countryFeatureKey, countryReducer),
+        NgRxStoreModule.forFeature(devicesFeatureKey, devicesReducer),
+        NgRxStoreModule.forFeature(propertiesFeatureKey, propertiesReducer),
         NgRxStoreModule.forFeature(reportFeatureKey, reportReducer),
-        NgRxStoreModule.forFeature( campaignsFeatureKey, campaignsReducer ),
-        EffectsModule.forFeature( [AccountEffects, CountryEffects, DevicesEffects, PropertiesEffects, CampaignsEffects] ),
+        NgRxStoreModule.forFeature(campaignsFeatureKey, campaignsReducer),
+        NgRxStoreModule.forFeature(filterPreferencesFeatureKey, filterPreferencesReducer),
+        EffectsModule.forFeature([AccountEffects, CountryEffects, DevicesEffects, PropertiesEffects, CampaignsEffects, FilterPreferencesEffects]),
     ]
-} )
+})
 export class StoreModule {
 }

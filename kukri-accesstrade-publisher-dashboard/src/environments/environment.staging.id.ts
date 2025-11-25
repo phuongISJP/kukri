@@ -1,8 +1,9 @@
-import { availableLanguages } from "../app/shared/constants/common";
+import {availableLanguages} from "../app/shared/constants/common";
 
-export module env {
+export namespace env {
     export const isProduction: boolean = true;
     export const apiUrl: string = 'https://gurkha-staging.accesstrade.co.id';
+    export const mockApiUrl: string = 'https://mock.apidog.com/m1/1087940-1077304-default';
     export const countryCode: string = 'ID';
     export const googleAnalyticsTrackingId: string = 'UA-98899313-1';
     export const isBankPassbookEnabled: boolean = false;

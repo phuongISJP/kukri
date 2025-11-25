@@ -1,6 +1,12 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import {affiliationStatus, Campaign, customCreativeTabName, ShowCreative} from '../../../../../shared';
-import {CreativeService, SiteService} from 'src/app/shared';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {
+    affiliationStatus,
+    Campaign,
+    CreativeService,
+    customCreativeTabName,
+    ShowCreative,
+    SiteService
+} from '../../../../../shared';
 import {ActivatedRoute, Router} from '@angular/router';
 
 @Component( {

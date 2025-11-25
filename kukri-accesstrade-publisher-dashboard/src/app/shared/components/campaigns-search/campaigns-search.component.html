@@ -66,7 +66,7 @@
                              (onItemChanged)="onCountryChanged($event)"></search-checkbox>
             <div class="d-flex justify-content-end gap10">
               <button class="btn btn-default"
-                      [class.disabled]="isDisabledClearAllButton"
+                      *ngIf="!isDisabledClearAllButton"
                       type="button"
                       (click)="onClearAll()">{{ "Clear All" | translate }}
               </button>

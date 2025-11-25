@@ -3,9 +3,7 @@ import {
     Input,
     OnInit
 } from '@angular/core';
-import {
-    CustomCreative
-} from 'src/app/shared/models';
+import { CustomCreative } from '../../../../../../../shared';
 
 @Component({
     selector: 'app-creative-customize-links-tab',

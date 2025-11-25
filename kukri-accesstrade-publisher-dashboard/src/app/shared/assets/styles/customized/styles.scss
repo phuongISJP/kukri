@@ -125,7 +125,6 @@ h4 {
 .ui-checkbox-center label {
   display: block;
   text-align: center;
-  vertical-align: middle;
 }
 .ui-checkbox-center label > span {
   padding: 0px 10px;
@@ -1227,6 +1226,25 @@ p .pr5 {
     gap: 10px;
   }
 }
+.cdk-overlay-container {
+  .mat-dialog-container {
+    &:focus-within {
+      outline: none;
+    }
+  }
+}
+
+.mat-dialog-container {
+  button:focus,
+  [tabindex]:focus,
+  input:focus,
+  textarea:focus,
+  select:focus {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
 
 @media screen and (min-width: 768px) {
   .display-mobile-only {
@@ -1969,6 +1987,15 @@ code {
         text-wrap: nowrap;
         font-weight: 700;
     }
+
+    .daterangepicker .drp-calendar.right {
+        display: none !important;
+    }
+
+    .daterangepicker .drp-calendar.left {
+        width: 100% !important;
+        float: none !important;
+    }
 }
 
 .mobile-reward-tooltip::after {
@@ -2101,6 +2128,15 @@ code {
     overflow: auto;
     text-wrap: nowrap;
     font-weight: 700;
+  }
+
+  .daterangepicker .drp-calendar.right {
+    display: none !important;
+  }
+
+  .daterangepicker .drp-calendar.left {
+    width: 100% !important;
+    float: none !important;
   }
 }
 
@@ -2569,4 +2605,10 @@ code {
       -o-animation: none !important;
       animation: none !important;
     }
+}
+
+.nodata-wrapper {
+  border-radius: 16px;
+  border: 1px solid #E7E7E7;
+  height: 50vh;
 }

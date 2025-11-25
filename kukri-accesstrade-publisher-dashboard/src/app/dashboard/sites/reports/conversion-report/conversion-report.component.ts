@@ -1,16 +1,19 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { DatePipe } from '@angular/common';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {ActivatedRoute} from '@angular/router';
+import {DatePipe} from '@angular/common';
 
-import { Store } from '@ngrx/store';
-import { Observable, Subscription } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
-import { forkJoin } from 'rxjs';
+import {Store} from '@ngrx/store';
+import {forkJoin, Observable, Subscription} from 'rxjs';
+import {takeUntil} from 'rxjs/operators';
 
 import {
+    AlertsService,
     apiParamValueSeparator,
     AuthService,
     CampaignService,
+    cancel,
+    ConfirmDialogComponent,
+    conversionLocalizationMessages,
     ConversionReportConditions,
     conversionStatus,
     ConversionSummary,
@@ -23,6 +26,7 @@ import {
     GoogleChartsService,
     Item,
     ItemGroup,
+    ItemValuesPipe,
     LocalizationService,
     localStorageName,
     MomentService,
@@ -30,25 +34,20 @@ import {
     PopupConfiguration,
     PublisherAccountService,
     ReferralService,
+    reportLeave,
     ReportService,
     ResponseStatusCodes,
     SiteService,
     supportPage,
-    ItemValuesPipe,
-    AlertsService,
-    conversionLocalizationMessages,
-    reportLeave,
-    cancel,
-    ConfirmDialogComponent,
 } from '../../../../shared';
-import { DateBasedReportComponent } from '../date-based-report.component';
-import { AppState } from '../../../../store/app.state';
-import { selectIsLoadingLargeReport } from '../../../../store/selectors/report.selectors';
-import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../../../../store/actions/report.actions';
-import { CanComponentDeactivate } from '../../../../shared/guards/large-report.guard';
-import { TakeUntilDestroy } from '../../../../shared/decorators';
-import { MatDialog } from "@angular/material/dialog";
-import { selectPublisherCurrency } from "../../../../store/selectors/account.selectors";
+import {DateBasedReportComponent} from '../date-based-report.component';
+import {AppState} from '../../../../store/app.state';
+import {selectIsLoadingLargeReport} from '../../../../store/selectors/report.selectors';
+import {updateIsLoadedReport, updateIsLoadingLargeReport} from '../../../../store/actions/report.actions';
+import {CanComponentDeactivate} from '../../../../shared/guards/large-report.guard';
+import {TakeUntilDestroy} from '../../../../shared/decorators';
+import {MatDialog} from "@angular/material/dialog";
+import {selectPublisherCurrency} from "../../../../store/selectors/account.selectors";
 
 const localizationStringEmailVerificationMessage: string = 'emailVerificationMessage';
 const localizationEmailVerificationSupportPageParameterName: string = 'supportPage';
@@ -57,7 +56,7 @@ const LARGE_REPORT_TIME_OUT = 15000;
 
 @Component({
     templateUrl: 'conversion-report.component.html',
-    styleUrls: ['./conversion-report.component.css'],
+    styleUrls: ['./conversion-report.component.scss'],
 })
 @TakeUntilDestroy
 export class ConversionReportComponent extends DateBasedReportComponent implements OnInit, OnDestroy, CanComponentDeactivate {
@@ -68,6 +67,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     totalConversionsCount = 0;
     campaignCount = 0;
     totalReward = 0;
+    summaryPeriodText = 'Last 7 days';
 
     currencyCode = '';
     paymentDate = '';
@@ -140,9 +140,20 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.invoiceNumber = this.conditions.invoiceNumber;
         this.getEmailCountryCode();
 
-        this.store.select(selectIsLoadingLargeReport).pipe(takeUntil(this.componentDestroy())).subscribe(isLoadingLargeReport => {
-            this.isLoadingLargeReport = isLoadingLargeReport;
-        });
+        this.updateSummaryPeriodText();
+        this.showReport();
+
+        const isLoadingLargeReportSub = this.store.select(selectIsLoadingLargeReport)
+            .pipe(takeUntil(this.componentDestroy()))
+            .subscribe({
+                next: (isLoadingLargeReport) => {
+                    this.isLoadingLargeReport = isLoadingLargeReport;
+                },
+                error: (error) => {
+                    console.warn('Failed to load isLoadingLargeReport from store:', error);
+                }
+            });
+        this.subscriptions.push(isLoadingLargeReportSub);
     }
 
     ngOnDestroy() {
@@ -201,7 +212,32 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     initConditions() {
         const fromDate: string = this.momentService.getDateDaysBefore(defaultPeriodForDailyReport);
         const toDate: string = this.momentService.getDateToday();
-        this.conditions = new ConversionReportConditions(fromDate, toDate);
+        this.conditions = new ConversionReportConditions();
+        this.conditions.fromDate = fromDate;
+        this.conditions.toDate = toDate;
+        this.conditions.selectedPeriodBase = periodBase.conversionDate;
+    }
+
+    updateSummaryPeriodText() {
+        if (this.conditions && this.conditions.fromDate && this.conditions.toDate) {
+            const fromDate = this.momentService.getMomentDate(this.conditions.fromDate);
+            const toDate = this.momentService.getMomentDate(this.conditions.toDate);
+            const daysDiff = toDate.diff(fromDate, 'days') + 1;
+
+            if (daysDiff === 1) {
+                this.summaryPeriodText = 'Today';
+            } else if (daysDiff === 7) {
+                this.summaryPeriodText = 'Last 7 days';
+            } else if (daysDiff === 14) {
+                this.summaryPeriodText = 'Last 14 days';
+            } else if (daysDiff === 30) {
+                this.summaryPeriodText = 'Last 30 days';
+            } else {
+                this.summaryPeriodText = `Last ${daysDiff} days`;
+            }
+        } else {
+            this.summaryPeriodText = 'Last 7 days';
+        }
     }
 
     onShowReport() {
@@ -227,11 +263,12 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     showReport() {
         this.isDefaultResult = false;
-        if (this.conditions.invoiceNumber
+        this.updateSummaryPeriodText();
+        if (this.conditions && this.conditions.invoiceNumber
             && this.conditions.selectedPeriodBase === periodBase.paidDate) {
             this.findDatePeriodsBy(this.conditions.invoiceNumber);
         } else {
-            if (this.conditions.invoiceNumber !== '') {
+            if (this.conditions && this.conditions.invoiceNumber !== '') {
                 this.invoiceNumber = this.conditions.invoiceNumber;
                 this.conditions.invoiceNumber = '';
             }
@@ -241,32 +278,40 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.isShowCampaignConversion = false;
         this.updateSelectedSelectors();
 
-        this.store.dispatch(updateIsLoadedReport({ isLoadedReport: false }));
-        this.store.dispatch(updateIsLoadingLargeReport({ isLoadingLargeReport: false }));
-        setTimeout(() => {
-            this.store.dispatch(updateIsLoadingLargeReport({ isLoadingLargeReport: true }));
-        }, LARGE_REPORT_TIME_OUT);
+        try {
+            this.store.dispatch(updateIsLoadedReport({ isLoadedReport: false }));
+            this.store.dispatch(updateIsLoadingLargeReport({ isLoadingLargeReport: false }));
+            setTimeout(() => {
+                try {
+                    this.store.dispatch(updateIsLoadingLargeReport({ isLoadingLargeReport: true }));
+                } catch (error) {
+                    console.warn('Failed to dispatch updateIsLoadingLargeReport:', error);
+                }
+            }, LARGE_REPORT_TIME_OUT);
+        } catch (error) {
+            console.warn('Failed to dispatch store actions:', error);
+        }
     }
 
     updateSelectedSelectors() {
         this.selectedSelectors = [];
-        if (this.conditions.selectedCampaignNames) {
+        if (this.conditions && this.conditions.selectedCampaignNames) {
             for (const campaignName of this.conditions.selectedCampaignNames) {
                 this.selectedSelectors.push(new ItemGroup(campaignName, campaignName));
             }
         }
-        if (this.conditions.selectedPeriodBase) {
+        if (this.conditions && this.conditions.selectedPeriodBase) {
             this.selectedSelectors.push(
                 new ItemGroup(this.localizationService.localize(this.conditions.selectedPeriodBase), this.conditions.selectedPeriodBase),
             );
         }
-        if (this.conditions.fromDate && this.conditions.toDate) {
+        if (this.conditions && this.conditions.fromDate && this.conditions.toDate) {
             const formattedFromDate = this.datePipe.transform(this.conditions.fromDate, datePipeDateFormat);
             const formattedToDate = this.datePipe.transform(this.conditions.toDate, datePipeDateFormat);
             const period = `${formattedFromDate} - ${formattedToDate}`;
             this.selectedSelectors.push(new ItemGroup(period, period));
         }
-        if (this.conditions.selectedPeriodBase !== periodBase.paidDate) {
+        if (this.conditions && this.conditions.selectedPeriodBase !== periodBase.paidDate) {
             if (this.conditions.selectedConversionStatus) {
                 this.selectedSelectors.push(
                     new ItemGroup(
@@ -276,7 +321,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 );
             }
         }
-        if (this.conditions.selectedPeriodBase === periodBase.paidDate) {
+        if (this.conditions && this.conditions.selectedPeriodBase === periodBase.paidDate) {
             if (this.conditions.invoiceNumber) {
                 this.selectedSelectors.push(new ItemGroup(this.conditions.invoiceNumber, this.conditions.invoiceNumber));
             }
@@ -313,11 +358,14 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     setCurrency(): void {
-        this.subscriptions.push(this.store.select(selectPublisherCurrency).subscribe(
-            ( currency: string ) => {
+        this.subscriptions.push(this.store.select(selectPublisherCurrency).subscribe({
+            next: ( currency: string ) => {
                 this.currencyCode = currency;
+            },
+            error: (error) => {
+                console.warn('Failed to load publisher currency from store:', error);
             }
-        ));
+        }));
     }
 
     getInvoiceNumberAndPaymentDate() {
@@ -419,7 +467,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.isLoading = true;
         this.reportService.requestConversionReportForAsyncExport(
           this.siteService.getCurrentSiteId(),
-          this.conditions,
+          this.conditions || new ConversionReportConditions(),
           this.zoneId,
           localStorage.getItem(localStorageName.locale),
         ).subscribe(
@@ -502,6 +550,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         }
         this.invoiceNumber = this.conditions.invoiceNumber;
         this.changeConversionStatusSelector();
+        this.updateSummaryPeriodText();
     }
 
     resetConversionStatusSelector() {

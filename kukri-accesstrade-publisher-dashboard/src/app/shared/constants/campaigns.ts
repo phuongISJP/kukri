@@ -146,7 +146,7 @@ export namespace creativeType {
     export const quickLink: number = 11;
 }
 
-export const campaignTargetDeviceTypes: Item[] = [
+export const campaignTargetCampaignDeviceTypes: Item[] = [
     new Item( 'PC', 'REJECTED' ),
     new Item( 'Android', 'REJECTED' ),
     new Item( 'iPhone', 'REJECTED' ),
@@ -154,7 +154,7 @@ export const campaignTargetDeviceTypes: Item[] = [
     new Item( 'iPad', 'REJECTED' )
 ];
 
-export enum DeviceType {
+export enum CampaignDeviceType {
     PC = "PC",
     ANDROID = "Android",
     IPHONE = "iPhone",
@@ -163,15 +163,15 @@ export enum DeviceType {
 }
 
 export const campaignGroupTargetDeviceTypes: ItemGroup[] = [
-    new ItemGroup('PC Browser', 'PC_BROWSER', [new Item(DeviceType.PC)]),
-    new ItemGroup('Mobile Browser', 'MOBILE_BROWSER', [new Item(DeviceType.ANDROID),
-        new Item(DeviceType.IPHONE)]),
-    new ItemGroup('Tablet Browser', 'TABLET_BROWSER', [new Item(DeviceType.ANDROID_TABLET),
-        new Item(DeviceType.IPAD)]),
-    new ItemGroup('Mobile App', 'MOBILE_APP', [new Item(DeviceType.ANDROID),
-        new Item(DeviceType.IPHONE)]),
-    new ItemGroup('Tablet App', 'TABLET_APP', [new Item(DeviceType.ANDROID_TABLET),
-        new Item(DeviceType.IPAD)])];
+    new ItemGroup('PC Browser', 'PC_BROWSER', [new Item(CampaignDeviceType.PC)]),
+    new ItemGroup('Mobile Browser', 'MOBILE_BROWSER', [new Item(CampaignDeviceType.ANDROID),
+        new Item(CampaignDeviceType.IPHONE)]),
+    new ItemGroup('Tablet Browser', 'TABLET_BROWSER', [new Item(CampaignDeviceType.ANDROID_TABLET),
+        new Item(CampaignDeviceType.IPAD)]),
+    new ItemGroup('Mobile App', 'MOBILE_APP', [new Item(CampaignDeviceType.ANDROID),
+        new Item(CampaignDeviceType.IPHONE)]),
+    new ItemGroup('Tablet App', 'TABLET_APP', [new Item(CampaignDeviceType.ANDROID_TABLET),
+        new Item(CampaignDeviceType.IPAD)])];
 
 export const isSiteChange = 'isSiteChange';
 export const allowedImageExtensions: string[] = ['jpeg', 'jpg', 'png', 'svg', 'gif', 'bmp', 'eps'];
