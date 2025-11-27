@@ -724,10 +724,8 @@ export class ConversionReportSearchComponent implements OnInit, OnChanges, After
   }
 
   onDateRangePickerClosed(): void {
-    // Update flag immediately to prevent race conditions
     this.isDateRangePickerOpen = false;
 
-    // Clear any pending open timeout when picker is closed
     if (this.pendingOpenTimeout) {
       clearTimeout(this.pendingOpenTimeout);
       this.pendingOpenTimeout = null;

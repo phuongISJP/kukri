@@ -12,6 +12,10 @@ class MockDateRangePickerService {
   generateOptions(startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel: boolean = true): any {
     return null;
   }
+
+  generateOptionsForReportSearch(startDate: string, endDate: string, parentElement?: string): any {
+    return null;
+  }
 }
 
 class MockMomentService {
@@ -42,18 +46,18 @@ describe('SearchPeriodMobileComponent Test', () => {
       },
     ));
 
-  it('Method buildDateRangePicker SHOULD call generateOptions and set correct data for dateRangePicker WHEN called', () => {
+  it('Method buildDateRangePicker SHOULD call generateOptionsForReportSearch and set correct data for dateRangePicker WHEN called', () => {
     // given
     const fromDate = '2024-12-01';
     const toDate = '2024-12-31';
     const expected = {};
-    spyOn(mockDateRangePickerService, 'generateOptions').and.returnValue(expected);
+    spyOn(mockDateRangePickerService, 'generateOptionsForReportSearch').and.returnValue(expected);
 
     // when
     underTest.buildDateRangePicker(fromDate, toDate);
 
     // then
-    expect(mockDateRangePickerService.generateOptions).toHaveBeenCalledWith(fromDate, toDate);
+    expect(mockDateRangePickerService.generateOptionsForReportSearch).toHaveBeenCalledWith(fromDate, toDate);
     expect(underTest.dateRangePicker).toBe(expected);
   });
 

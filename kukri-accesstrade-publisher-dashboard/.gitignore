@@ -57,3 +57,4 @@ RemoteSystemsTempFiles/
 
 # Docker volumes
 .docker-volumes/
+.claude-flow

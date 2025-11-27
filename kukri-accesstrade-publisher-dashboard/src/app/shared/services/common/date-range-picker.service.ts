@@ -401,7 +401,7 @@ export class DateRangePickerService {
                 startDate: this.momentService.getMomentDate( startDate ),
                 endDate: this.momentService.getMomentDate( endDate ),
                 minDate: this.momentService.getMomentDate( reportMinDate ),
-                maxDate: this.momentService.getMomentOfAfterMonths( maximumNumberOfFutureMonths ),
+                maxDate: this.momentService.getMoment(),
                 showDropdowns: false,
                 dateLimit: {
                     days: dailyReportMaxDays

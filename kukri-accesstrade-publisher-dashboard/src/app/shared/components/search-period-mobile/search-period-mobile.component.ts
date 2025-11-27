@@ -38,7 +38,7 @@ export class SearchPeriodMobileComponent implements OnInit, OnChanges {
   }
 
   buildDateRangePicker(fromDate: string, toDate: string) {
-    this.dateRangePicker = this.dateRangePickerService.generateOptions(fromDate, toDate);
+    this.dateRangePicker = this.dateRangePickerService.generateOptionsForReportSearch(fromDate, toDate);
   }
 
   onDateRangeSelected(momentRange: any) {
