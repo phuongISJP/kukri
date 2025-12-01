@@ -6,8 +6,8 @@
 |----------|-------|
 | **Document Title** | Click Session Search Feature - Technical Documentation |
 | **Creation Date** | November 10, 2025 |
-| **Last Updated** | November 10, 2025 |
-| **Document Version** | 1.0.0 |
+| **Last Updated** | November 19, 2025 |
+| **Document Version** | 1.1.0 |
 | **Author** | Development Team |
 | **Contact** | dev-team@accesstrade.vn |
 | **Review Status** | ✅ Active |
@@ -313,6 +313,126 @@ store: {
 ```typescript
 const [searchSessions, { isLoading, isError, error }] = useSearchSessionsMutation();
 ```
+
+### 2.7 Permission & Access Control
+
+**Permission System Overview:**
+
+The Click Session feature implements permission-based access control to ensure only authorized users can view and search session data. Access is controlled through the `click_session:view` permission.
+
+**Access Control Flow:**
+
+```
+User navigates to /istools/click-session
+                │
+                ▼
+┌──────────────────────────────────────────┐
+│ 1. Page Component Mounts                 │
+│    - usePermission hook initializes      │
+│    - loading = true                      │
+└──────────────────────────────────────────┘
+                │
+                ▼
+┌──────────────────────────────────────────┐
+│ 2. Permission API Call                   │
+│    GET /v1/staff/permission/check/       │
+│        click_session:view                │
+└──────────────────────────────────────────┘
+                │
+        ┌───────┴────────┐
+        │                │
+        ▼                ▼
+    [200 OK]         [403/401]
+  hasPermission     hasPermission
+    = true           = false
+        │                │
+        ▼                ▼
+┌──────────────┐   ┌──────────────────────┐
+│ 3a. Grant    │   │ 3b. Deny Access      │
+│    Access    │   │  - Show "Access      │
+│  - Show      │   │    Denied" message   │
+│    loading   │   │  - Log warning       │
+│    spinner   │   │  - Redirect to       │
+│  - Render    │   │    /istools          │
+│    page      │   └──────────────────────┘
+│    content   │
+└──────────────┘
+```
+
+**Permission Check Behavior:**
+
+| Scenario | Menu Visibility | Direct URL Access | Behavior |
+|----------|----------------|-------------------|----------|
+| User has `click_session:view` | ✅ Visible | ✅ Allowed | Full access to feature |
+| User lacks `click_session:view` | ❌ Hidden | ❌ Blocked | Redirected to dashboard |
+| Permission loading | ⏳ Hidden temporarily | ⏳ Shows spinner | Waits for API response |
+| Permission API error | ❌ Hidden | ❌ Blocked | Treats as no permission |
+
+**Permission API Endpoint:**
+
+| Property | Value |
+|----------|-------|
+| **URL** | `/v1/staff/permission/check/{permissionName}` |
+| **Method** | `GET` |
+| **Permission Name** | `click_session:view` |
+| **Response** | `boolean` (true/false) |
+| **Caching** | Enabled via usePermission hook |
+
+**Security Considerations:**
+
+1. **Frontend Protection**: Menu items hidden, routes protected
+2. **Backend Validation**: API endpoints verify permissions server-side
+3. **No Bypass**: Direct URL access also checks permissions
+4. **Graceful Degradation**: Permission errors treated as denial
+5. **Audit Trail**: Console warnings logged for denied access
+6. **Independent Permissions**: Works separately from other features (e.g., Click Flood Detection)
+
+**E2E Test Coverage:**
+
+The permission system is thoroughly tested with 15 E2E test cases:
+
+**Test File:** `e2e/tests/click-session/click-session-permissions.spec.ts`
+
+**Test Suites:**
+
+| Suite | Tests | Coverage |
+|-------|-------|----------|
+| Menu Visibility | 3 | Menu item show/hide based on permission |
+| Route Protection | 5 | Page access control and redirects |
+| Access Denied UI | 2 | Error message display |
+| Integration | 3 | Interaction with other features |
+| Error Handling | 2 | API errors and timeouts |
+
+**Running Permission Tests:**
+
+```powershell
+# Run all permission tests
+npm run test:e2e -- e2e/tests/click-session/click-session-permissions.spec.ts
+
+# Run with UI mode for debugging
+npm run test:e2e:ui -- e2e/tests/click-session/click-session-permissions.spec.ts
+
+# Run specific test suite
+npm run test:e2e -- e2e/tests/click-session/click-session-permissions.spec.ts -g "Menu Visibility"
+```
+
+**Permission Configuration Guide:**
+
+To grant users access to Click Session:
+
+1. **Database Configuration**: Add `click_session:view` permission to user role
+2. **Backend API**: Ensure permission endpoint recognizes the permission
+3. **Frontend Deployment**: Deploy updated frontend with permission checks
+4. **Verification**: Test with user account to confirm access
+
+**Troubleshooting Permission Issues:**
+
+| Issue | Possible Cause | Solution |
+|-------|---------------|----------|
+| Menu item not showing | Permission not granted | Verify user has `click_session:view` permission in database |
+| Redirect loop | Permission API error | Check network tab for API errors, verify endpoint |
+| Always shows "Access Denied" | Frontend/backend mismatch | Ensure permission name matches: `click_session:view` |
+| Loading forever | Permission API timeout | Check API endpoint availability and response time |
 
 ---
 
@@ -1473,13 +1593,75 @@ kukri-accesstrade-istools-nextgen/
 │   ├── types/
 │   │   └── session.ts
 │   │
+│   ├── constants/
+│   │   └── permissions.ts              # Permission constants
+│   │
 │   ├── app/(staff)/click-session/
-│   │   └── page.tsx
+│   │   └── page.tsx                     # With permission checks
 │   │
 │   └── lib/environment.ts
+│
+├── e2e/
+│   └── tests/
+│       └── click-session/
+│           ├── click-session-search.spec.ts
+│           ├── click-session-table.spec.ts
+│           └── click-session-permissions.spec.ts  # Permission E2E tests (15 tests)
 │
 ├── documents/
 │   └── CLICK_SESSION_TECHNICAL_DOCUMENTATION.md (this file)
 │
 └── package.json
+```
+
+---
+
+### 8.6 Permission Test Coverage
+
+**E2E Test Suite for Permissions:**
+
+**File:** `e2e/tests/click-session/click-session-permissions.spec.ts`
+
+**Total Tests:** 15 test cases across 5 test suites
+
+| Suite | Tests | Description |
+|-------|-------|-------------|
+| **Menu Visibility** | 3 | Tests sidebar menu item visibility based on `click_session:view` permission |
+| **Route Protection** | 5 | Tests page access control, redirects, and loading states |
+| **Access Denied UI** | 2 | Tests error message display and page container structure |
+| **Integration** | 3 | Tests independent operation and interaction with other features |
+| **Error Handling** | 2 | Tests API errors, timeouts, and graceful degradation |
+
+**Test Scenarios Covered:**
+
+✅ Menu item shows when user has permission  
+✅ Menu item hides when user lacks permission  
+✅ Other menu items remain visible when Click Session permission denied  
+✅ Page access allowed with permission  
+✅ Redirect to dashboard without permission  
+✅ Access denied message displays before redirect  
+✅ Loading spinner shows during permission check  
+✅ Console warning logged on access denial  
+✅ Access denied UI displays proper messages  
+✅ Page container structure maintained  
+✅ Navigation from menu works with permission  
+✅ Other features unaffected by Click Session permission  
+✅ Independent operation from Click Flood Detection permission  
+✅ Graceful handling of permission API errors  
+✅ Proper timeout handling for slow permission checks  
+
+**Running Permission Tests:**
+
+```powershell
+# All permission tests
+npm run test:e2e -- e2e/tests/click-session/click-session-permissions.spec.ts
+
+# With UI mode
+npm run test:e2e:ui -- e2e/tests/click-session/click-session-permissions.spec.ts
+
+# Specific suite
+npm run test:e2e -- e2e/tests/click-session/click-session-permissions.spec.ts -g "Route Protection"
+
+# All Click Session tests (search, table, permissions)
+npm run test:e2e -- e2e/tests/click-session/
 ```

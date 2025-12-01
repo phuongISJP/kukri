@@ -29,7 +29,7 @@ jest.mock('@/store/features/permission/permissionApi', () => ({
     util: {},
   },
   useCheckPermissionQuery: jest.fn(() => ({
-    data: { hasPermission: true },
+    data: true,
     isLoading: false,
     error: null,
     refetch: jest.fn(),
@@ -96,8 +96,22 @@ describe('Sidebar', () => {
     mockUsePathname.mockReturnValue('/istools');
 
     mockUseAuth.mockReturnValue({
+      authState: {
+        isAuthenticated: true,
+        loading: false,
+        user: null,
+        accountId: null,
+        userUid: null,
+        secretKey: null,
+        error: null,
+      },
       signOut: mockSignOut,
-      isAuthenticated: true,
+      signIn: jest.fn(),
+      authenticate: jest.fn(),
+      superSignIn: jest.fn(),
+      isSignedIn: jest.fn(() => true),
+      generateAuthHeaders: jest.fn(),
+      refreshAuth: jest.fn(),
     } as any);
 
     mockUseSidebar.mockReturnValue({

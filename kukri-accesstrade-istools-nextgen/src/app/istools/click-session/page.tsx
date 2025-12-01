@@ -1,6 +1,7 @@
 'use client';
 
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
+import {useRouter} from 'next/navigation';
 import {PageContainer} from '@/components/ui/PageContainer';
 import {PageTitle} from '@/components/ui/PageTitle';
 import SessionFilterPanel from '@/components/click-session/SessionFilterPanel';
@@ -9,11 +10,47 @@ import {useSearchSessionsMutation} from '@/store/features/session/sessionApi';
 import {transformSessionData, generateSessionIds} from '@/utils/sessionUtils';
 import {SessionTableRow} from '@/types/session';
 import {toast} from 'sonner';
+import {usePermission} from '@/hooks/usePermission';
+import {LoadingSpinner} from '@/components/ui/tailwind';
+import {PERMISSIONS} from '@/constants/permissions';
 
 export default function ClickSessionPage() {
+  const router = useRouter();
+  const { hasPermission, loading } = usePermission(PERMISSIONS.CLICK_SESSION.VIEW);
   const [searchSessions, {isLoading}] = useSearchSessionsMutation();
   const [sessionResults, setSessionResults] = useState<SessionTableRow[]>([]);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!loading && hasPermission === false) {
+      console.warn('Access denied: User does not have click_session:view permission');
+      router.replace('/istools');
+    }
+  }, [hasPermission, loading, router]);
+
+  if (loading) {
+    return (
+      <PageContainer>
+        <div className="flex items-center justify-center min-h-[400px]">
+          <LoadingSpinner size="lg" message="Checking permissions..." />
+        </div>
+      </PageContainer>
+    );
+  }
+
+  if (!hasPermission) {
+    return (
+      <PageContainer>
+        <div className="flex items-center justify-center min-h-[400px]">
+          <div className="text-center">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Access Denied</h2>
+            <p className="text-gray-600 mb-4">You don&apos;t have permission to access this feature.</p>
+            <p className="text-sm text-gray-500">Redirecting to dashboard...</p>
+          </div>
+        </div>
+      </PageContainer>
+    );
+  }
 
   const handleSearch = async (campaignNo: string, sessionIds: string[]) => {
     try {

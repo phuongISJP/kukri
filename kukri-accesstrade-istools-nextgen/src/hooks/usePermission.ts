@@ -50,14 +50,14 @@ export function usePermission(
   const {
     data,
     isLoading,
+    isUninitialized,
     error: queryError,
     refetch,
   } = useCheckPermissionQuery(permissionName, {
     skip: !enabled || !permissionName,
   });
 
-  // Transform RTK Query state to match the hook interface
-  const hasPermission = data ?? null;
+  const hasPermission = isUninitialized ? null : (data ?? null);
   const loading = isLoading;
   const error = queryError ? new Error('Permission check failed') : null;
 

@@ -61,12 +61,26 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
 
   const router = useRouter();
   const pathname = usePathname();
-  const { signOut } = useAuth();
+  const { signOut, authState } = useAuth();
   const { isOpen, isCollapsed, isMobile, toggleSidebar, toggleCollapse, closeSidebar } = useSidebar();
   
-  // Check permission for Click Flood Detection feature
-  const { hasPermission: hasClickFloodPermission, loading: permissionLoading } = usePermission(PERMISSIONS.CLICK_FLOOD.READ);
+  // Always call the permission hooks (RTK Query handles caching)
+  const { hasPermission: hasClickFloodPermission, loading: clickFloodPermissionLoading, refetch: refetchClickFlood } = usePermission(
+    PERMISSIONS.CLICK_FLOOD.READ,
+    { enabled: authState.isAuthenticated && !authState.loading }
+  );
+  const { hasPermission: hasClickSessionPermission, loading: clickSessionPermissionLoading, refetch: refetchClickSession } = usePermission(
+    PERMISSIONS.CLICK_SESSION.VIEW,
+    { enabled: authState.isAuthenticated && !authState.loading }
+  );
 
+  // Refetch permissions when authentication state becomes ready
+  React.useEffect(() => {
+    if (authState.isAuthenticated && !authState.loading) {
+      refetchClickFlood();
+      refetchClickSession();
+    }
+  }, [authState.isAuthenticated, authState.loading, refetchClickFlood, refetchClickSession]);
 
   React.useEffect(() => {
     if (isMobile && isOpen) {
@@ -99,19 +113,33 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
 
   // Filter navigation items based on permissions
   const permissionFilteredItems = useMemo(() => {
-    if (permissionLoading) {
-      // While loading, show all items except CFD
-      return navigationItems.filter(item => item.id !== 'click-flood-detection');
+    // If user is not authenticated, hide all permission-based items
+    if (!authState.isAuthenticated) {
+      return navigationItems.filter(item => 
+        item.id !== 'click-flood-detection' && item.id !== 'click-session'
+      );
     }
 
     return navigationItems.filter(item => {
-      // Filter out Click Flood Detection if user doesn't have permission
-      if (item.id === 'click-flood-detection' && !hasClickFloodPermission) {
-        return false;
+      if (item.id === 'click-flood-detection') {
+        // Hide while loading or if permission not yet determined or explicitly false
+        if (authState.loading || clickFloodPermissionLoading || hasClickFloodPermission !== true) {
+          return false;
+        }
+        return true;
       }
+      
+      if (item.id === 'click-session') {
+        // Hide while loading or if permission not yet determined or explicitly false
+        if (authState.loading || clickSessionPermissionLoading || hasClickSessionPermission !== true) {
+          return false;
+        }
+        return true;
+      }
+      
       return true;
     });
-  }, [navigationItems, hasClickFloodPermission, permissionLoading]);
+  }, [navigationItems, hasClickFloodPermission, hasClickSessionPermission, clickFloodPermissionLoading, clickSessionPermissionLoading, authState.loading, authState.isAuthenticated]);
 
   const filteredItems = permissionFilteredItems.filter(item =>
     item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

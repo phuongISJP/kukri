@@ -343,7 +343,9 @@ describe('SignInForm', () => {
     it('SHOULD handle sign in error WHEN signIn fails WHEN condition is met', async () => {
       // given
       const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
-      mockSignIn.mockRejectedValue(new Error('Authentication failed'));
+      mockSignIn.mockImplementation(() => {
+        throw new Error('Authentication failed');
+      });
       mockSearchParamsGet.mockReturnValue(null);
 
       render(<SignInForm />);
