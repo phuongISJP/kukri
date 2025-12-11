@@ -1,9 +1,9 @@
 /**
- * Middleware Tests
+ * Proxy Tests
  * Testing authentication and routing logic for protected routes
  */
 
-import {middleware} from './middleware';
+import {proxy} from './proxy';
 
 jest.mock('next/server', () => ({
   NextResponse: {
@@ -15,7 +15,7 @@ jest.mock('next/server', () => ({
 
 const mockNextResponse = require('next/server').NextResponse;
 
-describe('Middleware', () => {
+describe('Proxy', () => {
   const mockUrl = 'http://localhost:3000';
   
 
@@ -40,7 +40,7 @@ describe('Middleware', () => {
   });
 
   describe('Static files handling', () => {
-    it('SHOULD bypass middleware WHEN request is for static files', () => {
+    it('SHOULD bypass proxy WHEN request is for static files', () => {
       // given
       const staticFiles = [
         '/image.svg', '/photo.png', '/pic.jpg', '/image.jpeg',
@@ -52,7 +52,7 @@ describe('Middleware', () => {
       staticFiles.forEach(file => {
         // when
         const request = createMockRequest(`${mockUrl}${file}`);
-        const result = middleware(request);
+        const result = proxy(request);
 
         // then
         expect(result).toEqual({ type: 'next' });
@@ -61,24 +61,24 @@ describe('Middleware', () => {
   });
 
   describe('Next.js internal routes', () => {
-    it('SHOULD bypass middleware WHEN request is for _next routes', () => {
+    it('SHOULD bypass proxy WHEN request is for _next routes', () => {
       // given
       const request = createMockRequest(`${mockUrl}/_next/static/chunk.js`);
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.next).toHaveBeenCalled();
       expect(result).toEqual({ type: 'next' });
     });
 
-    it('SHOULD bypass middleware WHEN request is for API routes', () => {
+    it('SHOULD bypass proxy WHEN request is for API routes', () => {
       // given
       const request = createMockRequest(`${mockUrl}/api/auth/signin`);
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.next).toHaveBeenCalled();
@@ -92,7 +92,7 @@ describe('Middleware', () => {
       const request = createMockRequest(`${mockUrl}/`);
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();
@@ -107,7 +107,7 @@ describe('Middleware', () => {
       const request = createMockRequest(`${mockUrl}/istools`);
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();
@@ -121,7 +121,7 @@ describe('Middleware', () => {
       const request = createMockRequest(`${mockUrl}/dashboard`);
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();
@@ -135,7 +135,7 @@ describe('Middleware', () => {
       const request = createMockRequest(`${mockUrl}/istools/report?id=123&type=test`);
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();
@@ -154,7 +154,7 @@ describe('Middleware', () => {
       });
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.next).toHaveBeenCalled();
@@ -170,7 +170,7 @@ describe('Middleware', () => {
       });
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();
@@ -186,7 +186,7 @@ describe('Middleware', () => {
       });
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();
@@ -200,7 +200,7 @@ describe('Middleware', () => {
       });
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();
@@ -213,7 +213,7 @@ describe('Middleware', () => {
       const request = createMockRequest(`${mockUrl}/sign-in`);
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.next).toHaveBeenCalled();
@@ -229,7 +229,7 @@ describe('Middleware', () => {
       });
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();
@@ -246,7 +246,7 @@ describe('Middleware', () => {
       });
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();
@@ -264,7 +264,7 @@ describe('Middleware', () => {
         const request = createMockRequest(`${mockUrl}${route}`);
 
         // when
-        const result = middleware(request);
+        const result = proxy(request);
 
         // then
         expect(mockNextResponse.next).toHaveBeenCalled();
@@ -280,7 +280,7 @@ describe('Middleware', () => {
       const request = createMockRequest(`${mockUrl}/istools/click-flood-detection/rules`);
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();
@@ -294,7 +294,7 @@ describe('Middleware', () => {
       const request = createMockRequest(`${mockUrl}/istools/report?filter=test%20value&id=123`);
 
       // when
-      const result = middleware(request);
+      const result = proxy(request);
 
       // then
       expect(mockNextResponse.redirect).toHaveBeenCalled();

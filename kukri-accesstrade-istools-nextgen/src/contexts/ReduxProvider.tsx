@@ -18,7 +18,7 @@ interface ReduxProviderProps {
  * Creates a new store instance per request to avoid sharing state between requests
  */
 export function ReduxProvider({ children }: ReduxProviderProps) {
-  const storeRef = useRef<AppStore>();
+  const storeRef = useRef<AppStore | null>(null);
 
   if (!storeRef.current) {
     // Create the store instance the first time this renders

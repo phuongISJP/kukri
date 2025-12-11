@@ -40,7 +40,7 @@ test.describe('CFD - Inheritance Logic', () => {
       // when: User filters for campaign-level rules
       await filterPanel.selectConfigLevel('CAMPAIGN');
       await filterPanel.clickSearch();
-      await authenticatedPage.waitForLoadState('networkidle');
+      await authenticatedPage.waitForLoadState('domcontentloaded');
 
       const ruleCount = await underTest.getRuleCount();
       test.skip(ruleCount === 0, 'No campaign-level rules available');
@@ -62,7 +62,7 @@ test.describe('CFD - Inheritance Logic', () => {
       // when: User filters for site-level configurations
       await filterPanel.selectConfigLevel('CAMPAIGN_SITE');
       await filterPanel.clickSearch();
-      await authenticatedPage.waitForLoadState('networkidle');
+      await authenticatedPage.waitForLoadState('domcontentloaded');
 
       const configurationCount = await underTest.getRuleCount();
       test.skip(configurationCount === 0, 'No site-level configurations available');
@@ -84,7 +84,7 @@ test.describe('CFD - Inheritance Logic', () => {
       // when: User filters for global-level configurations
       await filterPanel.selectConfigLevel('GLOBAL');
       await filterPanel.clickSearch();
-      await authenticatedPage.waitForLoadState('networkidle');
+      await authenticatedPage.waitForLoadState('domcontentloaded');
 
       const configurationCount = await underTest.getRuleCount();
       test.skip(configurationCount === 0, 'No global-level configurations available');
@@ -129,7 +129,7 @@ test.describe('CFD - Inheritance Logic', () => {
       const underTest = new CFDPage(authenticatedPage);
 
       // Wait for page to be fully loaded
-      await authenticatedPage.waitForLoadState('networkidle');
+      await authenticatedPage.waitForLoadState('domcontentloaded');
       await authenticatedPage.waitForTimeout(2000); // Additional wait for data
 
       const configurationCount = await underTest.getRuleCount();
@@ -325,7 +325,7 @@ test.describe('CFD - Inheritance Logic', () => {
         await filterPanel.selectConfigLevel(level);
         await filterPanel.clickSearch();
         await authenticatedPage.waitForTimeout(1000);
-        await authenticatedPage.waitForLoadState('networkidle');
+        await authenticatedPage.waitForLoadState('domcontentloaded');
 
         const count = await underTest.getRuleCount();
         counts.push(count);
@@ -356,7 +356,7 @@ test.describe('CFD - Inheritance Logic', () => {
         await filterPanel.selectConfigLevel(level);
         await filterPanel.clickSearch();
         await authenticatedPage.waitForTimeout(1000);
-        await authenticatedPage.waitForLoadState('networkidle');
+        await authenticatedPage.waitForLoadState('domcontentloaded');
         return (await underTest.getRuleCount()) >= 0;
       };
 
@@ -380,7 +380,7 @@ test.describe('CFD - Inheritance Logic', () => {
 
       await filterPanel.selectConfigLevel('CAMPAIGN');
       await filterPanel.clickSearch();
-      await authenticatedPage.waitForLoadState('networkidle');
+      await authenticatedPage.waitForLoadState('domcontentloaded');
       await authenticatedPage.waitForTimeout(1000);
 
       const configurationCount = await underTest.getRuleCount();
@@ -410,7 +410,7 @@ test.describe('CFD - Inheritance Logic', () => {
 
       await filterPanel.selectConfigLevel('CAMPAIGN_SITE');
       await filterPanel.clickSearch();
-      await authenticatedPage.waitForLoadState('networkidle');
+      await authenticatedPage.waitForLoadState('domcontentloaded');
 
       const configurationCount = await underTest.getRuleCount();
       test.skip(configurationCount === 0, 'No site-level configurations to edit');
@@ -447,7 +447,7 @@ test.describe('CFD - Inheritance Logic', () => {
 
       await filterPanel.selectConfigLevel('GLOBAL');
       await filterPanel.clickSearch();
-      await authenticatedPage.waitForLoadState('networkidle');
+      await authenticatedPage.waitForLoadState('domcontentloaded');
       await authenticatedPage.waitForTimeout(1000);
 
       const globalCount = await underTest.getRuleCount();
@@ -464,7 +464,7 @@ test.describe('CFD - Inheritance Logic', () => {
       await formModal.waitForClose();
 
       await authenticatedPage.waitForTimeout(1000);
-      await authenticatedPage.waitForLoadState('networkidle');
+      await authenticatedPage.waitForLoadState('domcontentloaded');
 
       // then: Update should succeed and table should remain visible
       await expect(underTest.rulesTable).toBeVisible();

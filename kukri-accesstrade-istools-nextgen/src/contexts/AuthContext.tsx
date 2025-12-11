@@ -3,6 +3,7 @@
 import React, {createContext, ReactNode, useCallback, useContext, useEffect, useReducer} from 'react';
 import {ApiRequestHeaders, AuthContextType, AuthCredentials, AuthState, User} from '@/types/auth';
 import {LOCAL_STORAGE_KEYS} from '@/constants/auth';
+import {authService} from '@/services/AuthService';
 
 const setCookie = (name: string, value: string, days: number = 7) => {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -193,9 +194,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const signOut = (): void => {
     try {
-      import('@/services/AuthService').then(({ authService }) => {
-        authService.signOut();
-      });
+      // Clear auth data synchronously before state update
+      authService.signOut();
       dispatch({ type: 'AUTH_LOGOUT' });
     } catch (error) {
       console.error('Error during sign out:', error);

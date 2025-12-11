@@ -33,7 +33,7 @@ test.describe('CFD - Configuration CRUD Operations', () => {
     await underTest.waitForLoad();
 
     // Wait for page to be fully interactive and network idle
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
   });
 
   // Modal Initialization Tests

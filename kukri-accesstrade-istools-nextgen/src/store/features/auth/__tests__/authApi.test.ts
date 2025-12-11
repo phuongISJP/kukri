@@ -4,21 +4,22 @@
  */
 
 import React from 'react';
-import { renderHook, waitFor } from '@testing-library/react';
+import { renderHook, waitFor, act } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { makeStore } from '../../../index';
 import { authApi, useSignInMutation, useSignOutMutation, useAuthenticateMutation, useSuperSignInMutation } from '../authApi';
 import { AuthCredentials, AuthResponse, SuperSignInToken } from '@/types/auth';
 
 // Mock the base query
+const mockApiServiceBaseQuery = jest.fn();
 jest.mock('../../../api/baseQuery', () => ({
-  apiServiceBaseQuery: jest.fn(),
+  apiServiceBaseQuery: (...args: any[]) => mockApiServiceBaseQuery(...args),
 }));
 
 // Test wrapper component
 const createWrapper = (store: ReturnType<typeof makeStore>) => {
   return ({ children }: { children: React.ReactNode }) => {
-    return React.createElement(Provider, { store }, children);
+    return React.createElement(Provider, { store, children });
   };
 };
 
@@ -30,12 +31,12 @@ describe('Auth API', () => {
   });
 
   describe('API Configuration', () => {
-    it('SHOULD have correct reducer path WHEN authApi is created WHEN condition is met', () => {
+    it('SHOULD have correct reducer path WHEN authApi is initialized', () => {
       // then
       expect(authApi.reducerPath).toBe('authApi');
     });
 
-    it('SHOULD have correct tag types WHEN authApi is created WHEN condition is met', () => {
+    it('SHOULD have correct tag types WHEN authApi is initialized', () => {
       // then
       // The tagTypes property exists on the actual API slice
       expect(authApi).toBeDefined();
@@ -44,101 +45,115 @@ describe('Auth API', () => {
   });
 
   describe('useSignInMutation', () => {
-    it('SHOULD create sign in mutation WHEN hook is called WHEN condition is met', () => {
+    it('SHOULD execute sign in mutation correctly WHEN triggered', async () => {
       // given
+      mockApiServiceBaseQuery.mockResolvedValueOnce({ data: { token: 'token' } });
       const { result } = renderHook(() => useSignInMutation(), {
         wrapper: createWrapper(store),
       });
 
+      // when
+      const credentials: AuthCredentials = { id: 'test@example.com', password: 'password' };
+      await act(async () => {
+        await result.current[0](credentials).unwrap();
+      });
+
       // then
-      expect(result.current).toBeDefined();
-      expect(Array.isArray(result.current)).toBe(true);
-      expect(result.current[0]).toBeDefined(); // trigger function
-      expect(result.current[1]).toBeDefined(); // result object
+      expect(mockApiServiceBaseQuery).toHaveBeenCalledWith(
+        expect.objectContaining({
+          url: '/v1/auth/sign-in',
+          method: 'POST',
+          body: credentials,
+        }),
+        expect.any(Object),
+        undefined
+      );
     });
   });
 
   describe('useSignOutMutation', () => {
-    it('SHOULD create sign out mutation WHEN hook is called WHEN condition is met', () => {
+    it('SHOULD execute sign out mutation correctly WHEN triggered', async () => {
       // given
+      mockApiServiceBaseQuery.mockResolvedValueOnce({ data: null });
       const { result } = renderHook(() => useSignOutMutation(), {
         wrapper: createWrapper(store),
       });
 
+      // when
+      await act(async () => {
+        await result.current[0]().unwrap();
+      });
+
       // then
-      expect(result.current).toBeDefined();
-      expect(Array.isArray(result.current)).toBe(true);
-      expect(result.current[0]).toBeDefined(); // trigger function
-      expect(result.current[1]).toBeDefined(); // result object
+      expect(mockApiServiceBaseQuery).toHaveBeenCalledWith(
+        expect.objectContaining({
+          url: '/v1/auth/sign-out',
+          method: 'POST',
+        }),
+        expect.any(Object),
+        undefined
+      );
     });
   });
 
   describe('useAuthenticateMutation', () => {
-    it('SHOULD create authenticate mutation WHEN hook is called WHEN condition is met', () => {
+    it('SHOULD execute authenticate mutation correctly WHEN triggered', async () => {
       // given
+      mockApiServiceBaseQuery.mockResolvedValueOnce({ data: { token: 'token' } });
       const { result } = renderHook(() => useAuthenticateMutation(), {
         wrapper: createWrapper(store),
       });
 
+      // when
+      const params = { id: 'user1', authorization: 'token' };
+      await act(async () => {
+        await result.current[0](params).unwrap();
+      });
+
       // then
-      expect(result.current).toBeDefined();
-      expect(Array.isArray(result.current)).toBe(true);
-      expect(result.current[0]).toBeDefined(); // trigger function
-      expect(result.current[1]).toBeDefined(); // result object
+      expect(mockApiServiceBaseQuery).toHaveBeenCalledWith(
+        expect.objectContaining({
+          url: '/v1/auth/authenticate',
+          method: 'POST',
+          body: params,
+        }),
+        expect.any(Object),
+        undefined
+      );
     });
   });
 
   describe('useSuperSignInMutation', () => {
-    it('SHOULD create super sign in mutation WHEN hook is called WHEN condition is met', () => {
+    it('SHOULD execute super sign in mutation correctly WHEN triggered', async () => {
       // given
+      mockApiServiceBaseQuery.mockResolvedValueOnce({ data: { token: 'token' } });
       const { result } = renderHook(() => useSuperSignInMutation(), {
         wrapper: createWrapper(store),
       });
 
+      // when
+      const params = { token: 'super_token', redirectUri: 'http://localhost' };
+      await act(async () => {
+        await result.current[0](params).unwrap();
+      });
+
       // then
-      expect(result.current).toBeDefined();
-      expect(Array.isArray(result.current)).toBe(true);
-      expect(result.current[0]).toBeDefined(); // trigger function
-      expect(result.current[1]).toBeDefined(); // result object
+      expect(mockApiServiceBaseQuery).toHaveBeenCalledWith(
+        expect.objectContaining({
+          url: '/v1/auth/super-sign-in',
+          method: 'POST',
+          body: params,
+        }),
+        expect.any(Object),
+        undefined
+      );
     });
   });
 
-  describe('API Endpoints Configuration', () => {
-    it('SHOULD have signIn endpoint configured correctly WHEN authApi is created WHEN condition is met', () => {
-      // given
-      const signInEndpoint = authApi.endpoints.signIn;
 
-      // then
-      expect(signInEndpoint).toBeDefined();
-    });
-
-    it('SHOULD have signOut endpoint configured correctly WHEN authApi is created WHEN condition is met', () => {
-      // given
-      const signOutEndpoint = authApi.endpoints.signOut;
-
-      // then
-      expect(signOutEndpoint).toBeDefined();
-    });
-
-    it('SHOULD have authenticate endpoint configured correctly WHEN authApi is created WHEN condition is met', () => {
-      // given
-      const authenticateEndpoint = authApi.endpoints.authenticate;
-
-      // then
-      expect(authenticateEndpoint).toBeDefined();
-    });
-
-    it('SHOULD have superSignIn endpoint configured correctly WHEN authApi is created WHEN condition is met', () => {
-      // given
-      const superSignInEndpoint = authApi.endpoints.superSignIn;
-
-      // then
-      expect(superSignInEndpoint).toBeDefined();
-    });
-  });
 
   describe('Hook Integration', () => {
-    it('SHOULD provide all auth mutations WHEN all hooks are used together WHEN condition is met', () => {
+    it('SHOULD provide all auth mutations WHEN all hooks are used together', () => {
       // given
       const { result } = renderHook(
         () => ({
@@ -165,7 +180,7 @@ describe('Auth API', () => {
   });
 
   describe('Type Safety', () => {
-    it('SHOULD maintain type safety WHEN using mutations with correct types WHEN condition is met', () => {
+    it('SHOULD maintain type safety WHEN using mutations with valid types', () => {
       // given
       const { result } = renderHook(() => useSignInMutation(), {
         wrapper: createWrapper(store),
@@ -173,10 +188,10 @@ describe('Auth API', () => {
 
       // when
       const [trigger] = result.current;
-      
+
       // This should compile without TypeScript errors
       const credentials: AuthCredentials = {
-        email: 'test@example.com',
+        id: 'test@example.com',
         password: 'password123',
       };
 
@@ -185,7 +200,7 @@ describe('Auth API', () => {
       // Type safety is verified by TypeScript compilation
     });
 
-    it('SHOULD maintain type safety WHEN using authenticate mutation with correct types WHEN condition is met', () => {
+    it('SHOULD maintain type safety WHEN using authenticate mutation with valid types', () => {
       // given
       const { result } = renderHook(() => useAuthenticateMutation(), {
         wrapper: createWrapper(store),
@@ -193,7 +208,7 @@ describe('Auth API', () => {
 
       // when
       const [trigger] = result.current;
-      
+
       // This should compile without TypeScript errors
       const authParams = {
         id: 'user123',
@@ -205,7 +220,7 @@ describe('Auth API', () => {
       // Type safety is verified by TypeScript compilation
     });
 
-    it('SHOULD maintain type safety WHEN using super sign in mutation with correct types WHEN condition is met', () => {
+    it('SHOULD maintain type safety WHEN using super sign in mutation with valid types', () => {
       // given
       const { result } = renderHook(() => useSuperSignInMutation(), {
         wrapper: createWrapper(store),
@@ -213,7 +228,7 @@ describe('Auth API', () => {
 
       // when
       const [trigger] = result.current;
-      
+
       // This should compile without TypeScript errors
       const superSignInParams = {
         token: 'encrypted-token',

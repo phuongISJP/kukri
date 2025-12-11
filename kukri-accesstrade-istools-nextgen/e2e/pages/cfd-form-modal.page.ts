@@ -127,7 +127,7 @@ export class CFDFormModalPage {
     await expect(this.modal).toBeVisible({ timeout: 15000 });
 
     // Wait for the modal content to be loaded
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState('domcontentloaded');
 
     // Wait for step indicators to be visible
     await this.stepIndicators.first().waitFor({ state: 'visible', timeout: 10000 });
@@ -1142,7 +1142,7 @@ export class CFDFormModalPage {
     }
 
     // Wait for the thresholds section to be fully loaded
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState('domcontentloaded');
     await this.page.waitForTimeout(1000);
 
     if (data.minute) {

@@ -54,7 +54,7 @@ test.describe('Complete User Journey Tests', () => {
 
     // Step 4: Navigate back to dashboard
     await page.goto('/istools');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
     expect(page.url()).toContain('/istools');
 
     // Step 5: Sign out
@@ -208,16 +208,16 @@ test.describe('Complete User Journey Tests', () => {
 
     // Step 2: Navigate through multiple pages
     await page.goto('/istools');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     await page.goto('/istools/click-flood-detection');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     await page.goto('/istools/rank-history-report');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     await page.goto('/istools');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     // Step 3: Verify auth cookies persist
     const finalCookies = await signInPage.getAuthCookies();
@@ -227,7 +227,7 @@ test.describe('Complete User Journey Tests', () => {
 
     // Step 4: Reload and verify still authenticated
     await page.reload();
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
     expect(page.url()).toContain('/istools');
   });
 });

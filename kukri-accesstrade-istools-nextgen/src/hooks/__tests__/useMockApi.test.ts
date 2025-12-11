@@ -3,11 +3,11 @@
  * Tests for useApiWithMock, useSmartApi, and useMockApi hooks
  */
 
-import {act, cleanup, renderHook, waitFor} from '@testing-library/react';
-import {useApiWithMock, useSmartApi, useMockApi} from '../useApi';
-import {ApiError} from '@/lib/api-error';
-import {getApiService} from '@/lib/api-instance';
-import {isAuthenticated} from '@/lib/auth-helpers';
+import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
+import { useApiWithMock, useSmartApi, useMockApi } from '../useApi';
+import { ApiError } from '@/lib/api-error';
+import { getApiService } from '@/lib/api-instance';
+import { isAuthenticated } from '@/lib/auth-helpers';
 
 jest.mock('@/lib/api-instance');
 jest.mock('@/lib/auth-helpers', () => ({
@@ -754,33 +754,5 @@ describe('Mock API Hooks', () => {
       expect(() => unmount()).not.toThrow();
     });
 
-    // TODO: This test has intermittent failures due to renderHook timing issues in the test environment
-    // The hook functionality works correctly in practice, but the test environment sometimes
-    // returns null for result.current. This needs investigation into Jest/React Testing Library setup.
-    it.skip('SHOULD handle multiple rapid requests', async () => {
-      const mockResponse: MockResponse = {
-        data: { result: 'success' },
-        status: 200,
-        statusText: 'OK',
-        headers: {}
-      };
-      mockApiService.request.mockResolvedValue(mockResponse);
-
-      const { result } = renderHook(() =>
-        useApiWithMock({ method: 'GET', url: '/api/test' }, { useMock: true })
-      );
-
-      // Execute multiple requests sequentially
-      for (let i = 0; i < 3; i++) {
-        await act(async () => {
-          await result.current.execute();
-        });
-      }
-
-      expect(mockApiService.request).toHaveBeenCalledTimes(3);
-      expect(result.current.data).toEqual({ result: 'success' });
-      expect(result.current.loading).toBe(false);
-      expect(result.current.error).toBeNull();
-    });
   });
 });

@@ -94,7 +94,12 @@ export class RankHistoryFilterPage {
     // Clear and type in campaign input
     await this.campaignInput.click();
     await this.campaignInput.fill('');
-    await this.campaignInput.fill(searchTerm);
+    
+    // Type slowly to ensure API call is triggered
+    await this.campaignInput.pressSequentially(searchTerm, { delay: 100 });
+    
+    // Wait longer for API response and dropdown
+    await this.page.waitForTimeout(2000);
 
     // Wait for dropdown options - try multiple selectors for React Select
     const optionSelectors = [
@@ -107,19 +112,30 @@ export class RankHistoryFilterPage {
     let optionLocator;
     for (const selector of optionSelectors) {
       const locator = this.page.locator(selector).first();
-      if (await locator.isVisible({ timeout: 3000 }).catch(() => false)) {
+      try {
+        await locator.waitFor({ state: 'visible', timeout: 5000 });
         optionLocator = locator;
+        console.log(`Found option with selector: ${selector}`);
         break;
+      } catch (e) {
+        console.log(`Option not found with selector: ${selector}`);
+        continue;
       }
     }
 
     if (selectFirst && optionLocator) {
       await optionLocator.click();
+      console.log('Clicked option, waiting for form validation...');
+      
       // Wait for the selection to register and form validation to update
-      await this.page.waitForTimeout(1000);
+      await this.page.waitForTimeout(2000);
       
       // Verify the campaign was selected by checking if search button is enabled
-      await this.waitForSearchEnabled(5000);
+      // Use longer timeout as campaign selection may trigger API calls
+      await this.waitForSearchEnabled(20000);
+    } else if (selectFirst) {
+      console.error('No option found to select');
+      throw new Error(`No dropdown option found with search term: ${searchTerm}`);
     }
   }
 
@@ -163,14 +179,24 @@ export class RankHistoryFilterPage {
    */
   async waitForSearchEnabled(timeout: number = 10000) {
     await this.searchButton.waitFor({ state: 'visible', timeout });
-    await this.page.waitForFunction(
-      (selector) => {
-        const button = document.querySelector(selector);
-        return button && !button.hasAttribute('disabled');
-      },
-      '[data-testid="rank-history-search-button"]',
-      { timeout }
-    );
+    
+    // Wait for button to be enabled with better error handling
+    try {
+      await this.page.waitForFunction(
+        () => {
+          const button = document.querySelector('[data-testid="rank-history-search-button"]') || 
+                         document.querySelector('button[type="submit"]:has-text("Search")');
+          return button && !button.hasAttribute('disabled') && !(button as HTMLButtonElement).disabled;
+        },
+        { timeout }
+      );
+    } catch (error) {
+      // Log button state for debugging
+      const isDisabled = await this.searchButton.isDisabled();
+      const isVisible = await this.searchButton.isVisible().catch(() => false);
+      console.error(`Search button still disabled after ${timeout}ms. Current state: disabled=${isDisabled}, visible=${isVisible}`);
+      throw error;
+    }
   }
 
   /**

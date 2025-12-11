@@ -1,17 +1,16 @@
 /* Import Google Fonts - Inter */
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap");
 
 /* Import Tailwind CSS */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../tailwind.config.js";
 
 /* Custom base styles */
 @layer base {
   :root {
     --color-background: #ffffff;
     --color-foreground: #171717;
-    --color-primary: #4CAF50;
+    --color-primary: #4caf50;
     --color-success: #52c41a;
     --color-warning: #faad14;
     --color-error: #f5222d;
@@ -91,18 +90,19 @@
   .slide-out-to-top-48 {
     @apply -translate-y-1/2;
   }
-.animate-float {
+  .animate-float {
     animation: float 3s ease-in-out infinite;
-}
+  }
 
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0px);
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
     }
     50% {
-        transform: translateY(-10px);
+      transform: translateY(-10px);
     }
-}
+  }
 
   /* Dialog centering utilities */
   .dialog-center {
@@ -110,7 +110,7 @@
   }
 
   .dialog-overlay {
-    @apply fixed inset-0 z-[9998] bg-black/80;
+    @apply fixed inset-0 z-50 bg-black/80;
   }
 
   /* Ensure proper centering on all screen sizes */
@@ -138,16 +138,16 @@
   }
 
   input[type="radio"]:hover {
-    border-color: #4CAF50;
+    border-color: #4caf50;
   }
 
   input[type="radio"]:checked {
-    border-color: #4CAF50;
+    border-color: #4caf50;
     background-color: white;
   }
 
   input[type="radio"]:checked::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 50%;
     top: 50%;
@@ -155,7 +155,7 @@
     width: 0.625rem;
     height: 0.625rem;
     border-radius: 50%;
-    background-color: #4CAF50;
+    background-color: #4caf50;
   }
 
   input[type="radio"]:focus {
@@ -182,16 +182,16 @@
   }
 
   input[type="checkbox"]:hover {
-    border-color: #4CAF50;
+    border-color: #4caf50;
   }
 
   input[type="checkbox"]:checked {
-    background-color: #4CAF50;
-    border-color: #4CAF50;
+    background-color: #4caf50;
+    border-color: #4caf50;
   }
 
   input[type="checkbox"]:checked::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 50%;
     top: 50%;
@@ -269,7 +269,7 @@
   }
 
   .dialog-overlay {
-    @apply fixed inset-0 z-[9998] bg-black/80;
+    @apply fixed inset-0 z-50 bg-black/80;
   }
 
   /* Ensure proper centering on all screen sizes */
@@ -297,16 +297,16 @@
   }
 
   input[type="radio"]:hover {
-    border-color: #4CAF50;
+    border-color: #4caf50;
   }
 
   input[type="radio"]:checked {
-    border-color: #4CAF50;
+    border-color: #4caf50;
     background-color: white;
   }
 
   input[type="radio"]:checked::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 50%;
     top: 50%;
@@ -314,7 +314,7 @@
     width: 0.625rem;
     height: 0.625rem;
     border-radius: 50%;
-    background-color: #4CAF50;
+    background-color: #4caf50;
   }
 
   input[type="radio"]:focus {
@@ -341,16 +341,16 @@
   }
 
   input[type="checkbox"]:hover {
-    border-color: #4CAF50;
+    border-color: #4caf50;
   }
 
   input[type="checkbox"]:checked {
-    background-color: #4CAF50;
-    border-color: #4CAF50;
+    background-color: #4caf50;
+    border-color: #4caf50;
   }
 
   input[type="checkbox"]:checked::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 50%;
     top: 50%;
@@ -372,14 +372,15 @@
 }
 
 .animate-float {
-    animation: float 3s ease-in-out infinite;
+  animation: float 3s ease-in-out infinite;
 }
 
 @keyframes float {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }

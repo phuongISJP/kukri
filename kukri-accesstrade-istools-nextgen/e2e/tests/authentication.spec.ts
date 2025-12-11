@@ -40,11 +40,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD display all required page elements WHEN page loads', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -54,11 +55,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD have sign-in button disabled WHEN fields are empty', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -69,11 +71,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD enable sign-in button WHEN both fields are filled', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -87,11 +90,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD toggle password visibility WHEN toggle button is clicked', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -128,11 +132,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD successfully sign in WHEN valid credentials are provided', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -149,11 +154,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD sync authentication to both cookies and localStorage WHEN sign-in succeeds  ', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -195,11 +201,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD preserve returnUrl parameter WHEN navigating to sign-in page  ', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -212,11 +219,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD redirect to returnUrl WHEN sign-in succeeds with returnUrl parameter  ', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -233,11 +241,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD redirect to /istools WHEN sign-in succeeds without returnUrl parameter  ', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -267,11 +276,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD show error message WHEN invalid credentials are provided  ', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -288,11 +298,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD keep sign-in button disabled WHEN email field is empty  ', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -305,11 +316,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD keep sign-in button disabled WHEN password field is empty  ', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -322,11 +334,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD not set cookies or localStorage WHEN sign-in fails  ', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -354,11 +367,12 @@ test.describe('Authentication Feature', () => {
 
   test.describe('Sign-In: Already Authenticated', () => {
     test('SHOULD redirect to /istools WHEN user is already signed in  ', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -378,11 +392,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD redirect to returnUrl WHEN user is already signed in and returnUrl is specified  ', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -416,11 +431,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD persist authentication WHEN page is reloaded WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -433,7 +449,7 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
       const initialCookies = await signInPage.getAuthCookies();
 
-      await page.reload({ waitUntil: 'networkidle' });
+      await page.reload({ waitUntil: 'domcontentloaded' });
 
       const cookiesAfterReload = await signInPage.getAuthCookies();
       expect(cookiesAfterReload.accountId).toBe(initialCookies.accountId);
@@ -443,11 +459,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD persist authentication WHEN navigating to another page WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -461,7 +478,7 @@ test.describe('Authentication Feature', () => {
       const initialCookies = await signInPage.getAuthCookies();
 
       await page.goto('/istools/click-flood-detection');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
 
       const cookiesAfterNav = await signInPage.getAuthCookies();
       expect(cookiesAfterNav.accountId).toBe(initialCookies.accountId);
@@ -515,11 +532,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD successfully sign in WHEN using valid token in query param WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -540,11 +558,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD redirect to custom returnUrl WHEN successful sign-in completes WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -566,11 +585,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD handle redirectUri parameter (alias for returnUrl) WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -593,11 +613,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD sync authentication to both cookies and localStorage WHEN sign-in succeeds WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -643,11 +664,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD successfully sign in WHEN using valid token in hash WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -669,11 +691,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD redirect to custom returnUrl WHEN returnUrl is in hash WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -696,11 +719,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD clear hash from URL WHEN processing completes WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -738,7 +762,7 @@ test.describe('Authentication Feature', () => {
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -759,7 +783,7 @@ test.describe('Authentication Feature', () => {
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -784,7 +808,7 @@ test.describe('Authentication Feature', () => {
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -807,7 +831,7 @@ test.describe('Authentication Feature', () => {
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -826,11 +850,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD show error WHEN malformed token (missing colon separator) WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -850,11 +875,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD not set authentication state WHEN malformed token WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -873,11 +899,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD display error UI with all required elements WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -889,11 +916,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD allow closing error window WHEN error is displayed WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -915,11 +943,12 @@ test.describe('Authentication Feature', () => {
 
   test.describe('Super Sign-In: Session Behavior', () => {
     test('SHOULD clear existing auth WHEN super sign-in starts WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -967,11 +996,12 @@ test.describe('Authentication Feature', () => {
 
   test.describe('Sign-Out: From Authenticated State', () => {
     test('SHOULD successfully sign out WHEN sign out button is clicked from main dashboard WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -986,7 +1016,7 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
 
       await page.goto('/istools');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
       const cookies = await page.context().cookies();
       expect(cookies.find(c => c.name === 'accountId')).toBeTruthy();
 
@@ -1000,11 +1030,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD clear cookies WHEN sign-out is completed WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1019,7 +1050,7 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
 
       await page.goto('/istools');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
       const cookiesBefore = await page.context().cookies();
       expect(cookiesBefore.find(c => c.name === 'accountId')?.value).toBeTruthy();
 
@@ -1038,11 +1069,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD clear localStorage WHEN sign-out is completed WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1057,7 +1089,7 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
 
       await page.goto('/istools');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
       const localStorageBefore = await page.evaluate(() => {
         return {
           accountId: localStorage.getItem('accountId'),
@@ -1091,11 +1123,12 @@ test.describe('Authentication Feature', () => {
 
   test.describe('Sign-Out: From Different Pages', () => {
     test('SHOULD sign out WHEN on Click Flood Detection page WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1110,7 +1143,7 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
 
       await page.goto('/istools/click-flood-detection');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
       expect(page.url()).toContain('click-flood-detection');
 
       const signOutButton = page.locator('button:has-text("Sign Out")');
@@ -1120,11 +1153,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD sign out WHEN on Rank History Report page WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1139,7 +1173,7 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
 
       await page.goto('/istools/rank-history-report');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
       expect(page.url()).toContain('rank-history-report');
 
       const signOutButton = page.locator('button:has-text("Sign Out")');
@@ -1155,11 +1189,12 @@ test.describe('Authentication Feature', () => {
 
   test.describe('Sign-Out: Post Sign-Out Behavior', () => {
     test('SHOULD not be able to access protected routes WHEN signed out WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1174,7 +1209,7 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
 
       await page.goto('/istools');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
       const signOutButton = page.locator('button:has-text("Sign Out")');
       await signOutButton.click();
       await expect(page).toHaveURL(/\/sign-in/, { timeout: 10000 });
@@ -1187,11 +1222,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD be able to sign in again WHEN after sign-out WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1206,7 +1242,7 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
 
       await page.goto('/istools');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
       const signOutButton = page.locator('button:has-text("Sign Out")');
       await signOutButton.click();
       await expect(page).toHaveURL(/\/sign-in/, { timeout: 10000 });
@@ -1215,11 +1251,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD redirect to protected page WHEN re-signing in with returnUrl WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1247,11 +1284,12 @@ test.describe('Authentication Feature', () => {
 
   test.describe('Sign-Out: Button Visibility', () => {
     test('SHOULD show sign-out button in sidebar WHEN using desktop viewport WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1266,18 +1304,19 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
 
       await page.goto('/istools');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
 
       const signOutButton = page.locator('button:has-text("Sign Out")');
       await expect(signOutButton).toBeVisible({ timeout: 10000 });
     });
 
     test('SHOULD show sign-out button in mobile sidebar WHEN using mobile viewport WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1293,7 +1332,7 @@ test.describe('Authentication Feature', () => {
 
       await page.setViewportSize({ width: 375, height: 667 });
       await page.goto('/istools');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
 
       const hamburgerButton = page.locator('button[aria-label="Open sidebar"]');
       if (await hamburgerButton.isVisible({ timeout: 2000 })) {
@@ -1306,11 +1345,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD not show sign-out button WHEN on sign-in page WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1329,11 +1369,12 @@ test.describe('Authentication Feature', () => {
 
   test.describe('Sign-Out: Error Handling', () => {
     test('SHOULD handle sign-out gracefully WHEN already signed out WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1348,11 +1389,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD handle sign-out WHEN localStorage is corrupted WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1367,7 +1409,7 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
 
       await page.goto('/istools');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
       await page.evaluate(() => {
         localStorage.setItem('accountId', 'corrupted-value');
         localStorage.setItem('userUid', '');
@@ -1393,77 +1435,17 @@ test.describe('Authentication Feature', () => {
   });
 
   // ========================================================================
-  // SIGN-OUT: Session Cleanup
-  // ========================================================================
-
-  test.describe('Sign-Out: Session Cleanup', () => {
-    test('SHOULD clear all authentication data WHEN sign-out is completed WHEN condition is met', async ({
-      // given
-      // No setup required
-
-      // when
-      page
-
-      // then
-      // Add assertions here
-    }) => {
-      test.skip(!hasTestCredentials(), 'Requires TEST_USER_ID and TEST_USER_PASSWORD');
-
-      // Sign in first
-      const signInPage = new SignInPage(page);
-      const credentials = getTestCredentials();
-      await signInPage.goto();
-      await signInPage.signIn(credentials.userId, credentials.password);
-      await signInPage.waitForSignInSuccess();
-
-      await page.goto('/istools');
-      await page.waitForLoadState('networkidle');
-
-      const signOutButton = page.locator('button:has-text("Sign Out")');
-      await signOutButton.click();
-      await expect(page).toHaveURL(/\/sign-in/, { timeout: 10000 });
-
-      const cookies = await page.context().cookies();
-      const localStorage: {
-        accountId: string | null;
-        userUid: string | null;
-        secretKey: string | null;
-        email: string | null;
-        timestampApi: string | null;
-        theMomentOfGettingApiTimestamp: string | null;
-      } = await page.evaluate(() => ({
-        accountId: window.localStorage.getItem('accountId'),
-        userUid: window.localStorage.getItem('userUid'),
-        secretKey: window.localStorage.getItem('secretKey'),
-        email: window.localStorage.getItem('email'),
-        timestampApi: window.localStorage.getItem('timestampApi'),
-        theMomentOfGettingApiTimestamp: window.localStorage.getItem('theMomentOfGettingApiTimestamp'),
-      }));
-
-      expect(cookies.find(c => c.name === 'accountId')?.value || '').toBe('');
-      expect(cookies.find(c => c.name === 'userUid')?.value || '').toBe('');
-      expect(cookies.find(c => c.name === 'secretKey')?.value || '').toBe('');
-
-      expect(localStorage.accountId).toBeNull();
-      expect(localStorage.userUid).toBeNull();
-      expect(localStorage.secretKey).toBeNull();
-      expect(localStorage.email).toBeNull();
-      expect(localStorage.timestampApi).toBeNull();
-      expect(localStorage.theMomentOfGettingApiTimestamp).toBeNull();
-    });
-  });
-
-  // ========================================================================
   // ROUTE PROTECTION: Authentication Required
   // ========================================================================
 
   test.describe('Route Protection: Authentication Required', () => {
     test('SHOULD redirect to sign-in page WHEN accessing protected route without authentication WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1477,11 +1459,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD access CFD page WHEN authenticated WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1506,11 +1489,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD persist authentication WHEN page is reloaded WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1527,18 +1511,19 @@ test.describe('Authentication Feature', () => {
       await page.goto('/istools/click-flood-detection');
       await expect(page.getByRole('heading', { name: 'Click Flood Detection' })).toBeVisible();
 
-      await page.reload({ waitUntil: 'networkidle' });
+      await page.reload({ waitUntil: 'domcontentloaded' });
 
       await expect(page).toHaveURL(/\/istools\/click-flood-detection/);
       await expect(page.getByRole('heading', { name: 'Click Flood Detection' })).toBeVisible();
     });
 
     test('SHOULD navigate to CFD WHEN selecting from sidebar menu WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1553,7 +1538,7 @@ test.describe('Authentication Feature', () => {
       await signInPage.waitForSignInSuccess();
 
       await page.goto('/istools');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
 
       const viewport = page.viewportSize();
       const isMobile = viewport ? viewport.width < 768 : false;
@@ -1579,11 +1564,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD handle expired authentication gracefully WHEN auth expires WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here
@@ -1598,11 +1584,12 @@ test.describe('Authentication Feature', () => {
     });
 
     test('SHOULD maintain returnUrl WHEN successful sign-in completes WHEN condition is met', async ({
+      page,
       // given
       // No setup required
 
       // when
-      page
+      // Test actions
 
       // then
       // Add assertions here

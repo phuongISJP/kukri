@@ -38,7 +38,7 @@ jest.mock('@/utils/cfdTransformers', () => ({
 // Test wrapper component
 const createWrapper = (store: ReturnType<typeof makeStore>) => {
   return ({ children }: { children: React.ReactNode }) => {
-    return React.createElement(Provider, { store }, children);
+    return React.createElement(Provider, { store, children });
   };
 };
 
@@ -188,7 +188,7 @@ describe('CFD API', () => {
       // given
       const error = { status: 500, data: null, error: 'Internal Server Error' };
       mockApiServiceBaseQuery.mockRejectedValueOnce(error);
-      
+
       const { result } = renderHook(() => useGetConfigurationsQuery(), {
         wrapper: createWrapper(store),
       });
@@ -571,7 +571,7 @@ describe('CFD API', () => {
     });
   });
 
-    describe('toggleStatus mutation (bulk)', () => {
+  describe('toggleStatus mutation (bulk)', () => {
     it('SHOULD toggle status for multiple configurations WHEN mutation is executed', async () => {
       // given
       const toggleParams = {
@@ -683,7 +683,7 @@ describe('CFD API', () => {
     });
   });
 
-    describe('toggleStatus mutation (single)', () => {
+  describe('toggleStatus mutation (single)', () => {
     it('SHOULD toggle status for single configuration WHEN mutation is executed', async () => {
       // given
       const toggleParams = {
@@ -803,7 +803,7 @@ describe('CFD API', () => {
 
       // when
       const [trigger] = result.current;
-      
+
       // This should compile without TypeScript errors
       const configurationData: Partial<CFDConfiguration> = {
         configLevel: 'CAMPAIGN',
@@ -832,7 +832,7 @@ describe('CFD API', () => {
 
       // when
       const [trigger] = result.current;
-      
+
       // This should compile without TypeScript errors
       const updateParams = {
         id: 123,
@@ -855,7 +855,7 @@ describe('CFD API', () => {
 
       // when
       const [trigger] = result.current;
-      
+
       // This should compile without TypeScript errors
       const bulkToggleParams = {
         configurationIds: [1, 2, 3],
@@ -875,7 +875,7 @@ describe('CFD API', () => {
 
       // when
       const [trigger] = result.current;
-      
+
       // This should compile without TypeScript errors
       const singleToggleParams = {
         configurationIds: [123],
@@ -944,50 +944,7 @@ describe('CFD API', () => {
       consoleSpy.mockRestore();
     });
 
-    it.skip('SHOULD log raw API response WHEN getConfigurations is called', async () => {
-      // NOTE: This test is skipped as the console.log was removed from getConfigurations transformResponse
-      // given
-      const { result } = renderHook(() => useGetConfigurationsQuery(), {
-        wrapper: createWrapper(store),
-      });
 
-      // when
-      await waitFor(() => {
-        expect(result.current.isLoading).toBe(false);
-      });
-
-      // then
-      expect(consoleSpy).toHaveBeenCalledWith(
-        '[CFD API] Raw API response for getConfigurations:',
-        mockApiResponse
-      );
-      expect(consoleSpy).toHaveBeenCalledWith(
-        '[CFD API] Transformed configurations:',
-        mockTransformedConfigurations
-      );
-    });
-
-    it.skip('SHOULD log updateConfiguration response WHEN mutation is called', async () => {
-      // NOTE: This test is skipped as the console.log was removed from updateConfiguration
-      // given
-      mockApiServiceBaseQuery.mockResolvedValueOnce({ data: mockApiResponse[0] });
-      mockFromApiResponseFormat.mockReturnValueOnce(mockTransformedConfigurations[0]);
-
-      const { result } = renderHook(() => useUpdateConfigurationMutation(), {
-        wrapper: createWrapper(store),
-      });
-
-      // when
-      await act(async () => {
-        await result.current[0]({ id: 1, data: {} }).unwrap();
-      });
-
-      // then
-      expect(consoleSpy).toHaveBeenCalledWith(
-        '[CFD API] updateConfiguration response:',
-        mockApiResponse[0]
-      );
-    });
 
     it('SHOULD log toggleStatus call for multiple configurations WHEN mutation is called', async () => {
       // given

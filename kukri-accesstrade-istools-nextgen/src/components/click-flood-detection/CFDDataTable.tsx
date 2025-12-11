@@ -200,9 +200,9 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
     const handleSelectAll = useCallback((selected: boolean) => {
         setTableState(prev => ({
             ...prev,
-            selectedConfigurations: selected ? new Set(paginatedData.filter(rule => rule.configLevel !== 'GLOBAL').map(rule => rule.id)) : new Set()
+            selectedConfigurations: selected ? new Set(filteredAndSortedData.filter(rule => rule.configLevel !== 'GLOBAL').map(rule => rule.id)) : new Set()
         }));
-    }, [paginatedData]);
+    }, [filteredAndSortedData]);
 
     const handleStatusToggle = useCallback(async (ruleId: number, status: boolean) => {
         if (isBulkActionInProgress || updatingRulesRef.current.has(ruleId) || isLocalBulkProcessing) {
@@ -679,9 +679,12 @@ const CFDDataTable: React.FC<CFDDataTableProps> = ({
                                                 <th className="px-3 py-3 text-left">
                                                     <input
                                                         type="checkbox"
-                                                        checked={paginatedData.filter(rule => rule.configLevel !== 'GLOBAL').length > 0 && paginatedData.filter(rule => rule.configLevel !== 'GLOBAL').every(rule => tableState.selectedConfigurations.has(rule.id))}
+                                                        checked={(() => {
+                                                            const selectableRules = filteredAndSortedData.filter(rule => rule.configLevel !== 'GLOBAL');
+                                                            return selectableRules.length > 0 && selectableRules.every(rule => tableState.selectedConfigurations.has(rule.id));
+                                                        })()}
                                                         onChange={(e) => handleSelectAll(e.target.checked)}
-                                                        disabled={paginatedData.filter(rule => rule.configLevel !== 'GLOBAL').length === 0}
+                                                        disabled={filteredAndSortedData.filter(rule => rule.configLevel !== 'GLOBAL').length === 0}
                                                         className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 disabled:bg-gray-200 disabled:cursor-not-allowed"
                                                     />
                                                 </th>
