@@ -21,7 +21,7 @@ test.describe('Navigation & Layout Tests', () => {
     test.skip(!hasAuthState, 'Requires valid test credentials');
 
     await authenticatedPage.goto('/istools');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
   });
 
   test('SHOULD navigate to all pages via sidebar links WHEN user clicks on navigation items', async ({ authenticatedPage }) => {
@@ -71,19 +71,19 @@ test.describe('Navigation & Layout Tests', () => {
 
     // when
     await authenticatedPage.goto('/istools/click-flood-detection');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     // then
     await expect(cfdTitle).toBeVisible({ timeout: 5000 });
 
     // when
     await authenticatedPage.goto('/istools/rank-history-report');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     // then
     await expect(rankTitle).toBeVisible({ timeout: 5000 });
 
     // when
     await authenticatedPage.goto('/istools');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     // then
     await expect(dashboardContent).toBeVisible({ timeout: 5000 });
   });
@@ -100,20 +100,20 @@ test.describe('Navigation & Layout Tests', () => {
   }) => {
     // given
     await authenticatedPage.goto('/istools/click-flood-detection');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await authenticatedPage.goto('/istools/rank-history-report');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // when
     await authenticatedPage.goBack();
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then
     expect(authenticatedPage.url()).toContain('click-flood-detection');
 
     // when
     await authenticatedPage.goForward();
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then
     expect(authenticatedPage.url()).toContain('rank-history-report');
@@ -121,7 +121,7 @@ test.describe('Navigation & Layout Tests', () => {
     // when
     await authenticatedPage.goBack();
     await authenticatedPage.goBack();
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then
     expect(authenticatedPage.url()).toMatch(/\/istools\/?$/);
@@ -150,15 +150,15 @@ test.describe('Navigation & Layout Tests', () => {
 
     // when
     await authenticatedPage.goto('/istools/click-flood-detection');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     const cfdCookies = await getAuthCookies();
 
     await authenticatedPage.goto('/istools/rank-history-report');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     const rankCookies = await getAuthCookies();
 
     await authenticatedPage.goto('/istools');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     const finalCookies = await getAuthCookies();
 
     // then
@@ -182,14 +182,14 @@ test.describe('Navigation & Layout Tests', () => {
 
     // when
     await authenticatedPage.goto('/istools/click-flood-detection');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then
     expect(authenticatedPage.url()).toContain('click-flood-detection');
 
     // when
     await authenticatedPage.goto('/istools/rank-history-report');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then
     expect(authenticatedPage.url()).toContain('rank-history-report');
@@ -213,7 +213,7 @@ test.describe('Navigation & Layout Tests', () => {
 
     // when
     await authenticatedPage.goto('/istools');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     const isUserInfoVisible = await userInfo.isVisible({ timeout: 5000 });
 
     if (isUserInfoVisible) {
@@ -251,7 +251,7 @@ test.describe('Mobile Responsive Sidebar', () => {
     // when
     await authenticatedPage.setViewportSize({ width: 375, height: 667 });
     await authenticatedPage.goto('/istools/click-flood-detection');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then
     await expect(pageTitle).toBeVisible({ timeout: 5000 });
@@ -273,17 +273,17 @@ test.describe('Mobile Responsive Sidebar', () => {
 
     // when
     await authenticatedPage.goto('/istools');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     await authenticatedPage.goto('/istools/click-flood-detection');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then
     expect(authenticatedPage.url()).toContain('click-flood-detection');
 
     // when
     await authenticatedPage.goto('/istools/rank-history-report');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then
     expect(authenticatedPage.url()).toContain('rank-history-report');

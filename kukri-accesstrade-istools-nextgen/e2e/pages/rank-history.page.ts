@@ -99,7 +99,7 @@ export class RankHistoryPage {
    */
   async goto() {
     await this.page.goto('/istools/rank-history-report');
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState('domcontentloaded');
   }
 
   /**
@@ -107,7 +107,7 @@ export class RankHistoryPage {
    */
   async waitForLoad() {
     await expect(this.pageTitle).toBeVisible({ timeout: 10000 });
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState('domcontentloaded');
   }
 
   /**
@@ -249,7 +249,7 @@ export class RankHistoryPage {
    */
   async goToNextPage() {
     await this.nextPageButton.click();
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState('domcontentloaded');
   }
 
   /**
@@ -257,7 +257,7 @@ export class RankHistoryPage {
    */
   async goToPreviousPage() {
     await this.prevPageButton.click();
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState('domcontentloaded');
   }
 
   /**
@@ -279,7 +279,7 @@ export class RankHistoryPage {
    */
   async changePageSize(size: number) {
     await this.pageSizeSelect.selectOption(size.toString());
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState('domcontentloaded');
   }
 
   /**

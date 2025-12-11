@@ -1,11 +1,11 @@
 'use client';
 
-import type {DependencyList} from 'react';
-import {useCallback, useEffect, useRef, useState} from 'react';
-import {ApiRequestConfig, ApiResponse, HttpMethod} from '@/types/api';
-import {ApiError} from '@/lib/api-error';
-import {getApiService} from '@/lib/api-instance';
-import {isAuthenticated} from '@/lib/auth-helpers';
+import type { DependencyList } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ApiRequestConfig, ApiResponse, HttpMethod } from '@/types/api';
+import { ApiError } from '@/lib/api-error';
+import { getApiService } from '@/lib/api-instance';
+import { isAuthenticated } from '@/lib/auth-helpers';
 
 export interface UseApiOptions<T = unknown> {
   immediate?: boolean;
@@ -63,6 +63,12 @@ export function useApi<T = unknown>(
 
     try {
       const response: ApiResponse<T> = await apiService.request<T>(finalConfig);
+
+      // Check if aborted
+      if (abortControllerRef.current?.signal.aborted) {
+        return response.data;
+      }
+
       setData(response.data);
 
       if (options?.onSuccess) {
@@ -71,6 +77,10 @@ export function useApi<T = unknown>(
 
       return response.data;
     } catch (err: unknown) {
+      if (abortControllerRef.current?.signal.aborted) {
+        throw err;
+      }
+
       let message = 'An unknown error occurred';
       if (typeof err === 'object' && err !== null && 'message' in err) {
         const maybeMessage = (err as { message?: unknown }).message;
@@ -87,8 +97,13 @@ export function useApi<T = unknown>(
 
       throw apiError;
     } finally {
-      setLoading(false);
-      abortControllerRef.current = null;
+      // Only reset if active
+      if (abortControllerRef.current === null || abortControllerRef.current.signal === finalConfig.signal) {
+        setLoading(false);
+        if (abortControllerRef.current?.signal === finalConfig.signal) {
+          abortControllerRef.current = null;
+        }
+      }
     }
   }, [config, options, apiService]);
 
@@ -273,6 +288,11 @@ export function useApiWithMock<T = unknown>(
         response = await apiService.requestWithOverride<T>(finalConfig);
       }
 
+      // Check if this request was aborted/superseded
+      if (abortControllerRef.current?.signal.aborted) {
+        return response.data; // Or throw? If aborted, we usually don't want to update state
+      }
+
       setData(response.data);
 
       if (options?.onSuccess) {
@@ -281,6 +301,11 @@ export function useApiWithMock<T = unknown>(
 
       return response.data;
     } catch (err: unknown) {
+      if (abortControllerRef.current?.signal.aborted) {
+        // Ignore errors from aborted requests
+        throw err;
+      }
+
       let message = 'An unknown error occurred';
       if (typeof err === 'object' && err !== null && 'message' in err) {
         const maybeMessage = (err as { message?: unknown }).message;
@@ -297,8 +322,13 @@ export function useApiWithMock<T = unknown>(
 
       throw apiError;
     } finally {
-      setLoading(false);
-      abortControllerRef.current = null;
+      // Only reset loading if this is the ACTIVE request (not superseded)
+      if (abortControllerRef.current === null || abortControllerRef.current.signal === finalConfig.signal) {
+        setLoading(false);
+        if (abortControllerRef.current?.signal === finalConfig.signal) {
+          abortControllerRef.current = null;
+        }
+      }
     }
   }, [config, options, apiService]);
 
@@ -318,7 +348,10 @@ export function useApiWithMock<T = unknown>(
 
   useEffect(() => {
     if (options?.immediate && config) {
-      execute();
+      execute().catch(() => {
+        // Error is already handled in execute() via setError and onError option
+        // Prevent unhandled promise rejection in useEffect
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [options?.immediate, config, execute, ...(options?.dependencies ?? [])]); // Dynamic dependencies spread is intentional

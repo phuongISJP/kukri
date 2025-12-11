@@ -15,7 +15,7 @@ import type { SessionSearchRequest, SessionSearchResponse, SessionData } from '@
 import { apiServiceBaseQuery } from '../../../api/baseQuery';
 
 // Mock the base query
-const mockApiServiceBaseQuery = apiServiceBaseQuery as jest.MockedFunction<typeof apiServiceBaseQuery>;
+const mockApiServiceBaseQuery = apiServiceBaseQuery as unknown as jest.Mock;
 jest.mock('../../../api/baseQuery', () => ({
   apiServiceBaseQuery: jest.fn(),
 }));
@@ -80,7 +80,7 @@ describe('Session API', () => {
   });
 
   describe('API Configuration', () => {
-    it('SHOULD have correct reducer path WHEN sessionApi is created', () => {
+    it('SHOULD have correct reducer path WHEN sessionApi is initialized', () => {
       // given
       // sessionApi already created
 
@@ -91,7 +91,7 @@ describe('Session API', () => {
       expect(reducerPath).toBe('sessionApi');
     });
 
-    it('SHOULD have Session tag type WHEN sessionApi is created', () => {
+    it('SHOULD have Session tag type WHEN sessionApi is initialized', () => {
       // given
       // sessionApi already created
 
@@ -101,7 +101,7 @@ describe('Session API', () => {
       expect(sessionApi.reducerPath).toBe('sessionApi');
     });
 
-    it('SHOULD use correct base query WHEN sessionApi is created', () => {
+    it('SHOULD use correct base query WHEN sessionApi is initialized', () => {
       // given
       // sessionApi already created with baseQuery
 
@@ -159,7 +159,7 @@ describe('Session API', () => {
       expect(callArgs.body).toEqual(mockSearchRequest);
     });
 
-    it('SHOULD transform response correctly WHEN mutation returns data', async () => {
+    it('SHOULD transform response correctly WHEN API returns valid data', async () => {
       // given
       mockApiServiceBaseQuery.mockResolvedValueOnce({ data: mockSearchResponse });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
@@ -178,7 +178,7 @@ describe('Session API', () => {
       expect(response).toHaveLength(2);
     });
 
-    it('SHOULD handle empty search results WHEN API returns empty array', async () => {
+    it('SHOULD return empty array WHEN API returns empty list', async () => {
       // given
       mockApiServiceBaseQuery.mockResolvedValueOnce({ data: [] });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
@@ -199,8 +199,8 @@ describe('Session API', () => {
 
     it('SHOULD handle API error gracefully WHEN API call fails', async () => {
       // given
-      const error = new Error('API Error');
-      mockApiServiceBaseQuery.mockRejectedValueOnce(error);
+      const error = { status: 500, data: { message: 'API Error' } };
+      mockApiServiceBaseQuery.mockResolvedValueOnce({ error });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
         wrapper: createWrapper(store),
       });
@@ -224,8 +224,8 @@ describe('Session API', () => {
 
     it('SHOULD handle network error WHEN network request fails', async () => {
       // given
-      const networkError = new Error('Network Error');
-      mockApiServiceBaseQuery.mockRejectedValueOnce(networkError);
+      const networkError = { status: 'FETCH_ERROR', error: 'Network Error' };
+      mockApiServiceBaseQuery.mockResolvedValueOnce({ error: networkError });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
         wrapper: createWrapper(store),
       });
@@ -247,7 +247,7 @@ describe('Session API', () => {
       expect(errorCaught).toBeDefined();
     });
 
-    it('SHOULD provide loading state during request WHEN mutation is in progress', async () => {
+    it('SHOULD set loading state to true WHEN mutation is in progress', async () => {
       // given
       const { result } = renderHook(() => useSearchSessionsMutation(), {
         wrapper: createWrapper(store),
@@ -271,7 +271,7 @@ describe('Session API', () => {
       expect(result.current[1].isLoading).toBe(false);
     });
 
-    it('SHOULD set success state after completion WHEN mutation succeeds', async () => {
+    it('SHOULD set success state to true WHEN mutation completes successfully', async () => {
       // given
       mockApiServiceBaseQuery.mockResolvedValueOnce({ data: mockSearchResponse });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
@@ -310,7 +310,7 @@ describe('Session API', () => {
       expect(response?.[0].clickTime).toBe('2024-11-10 10:30:00');
     });
 
-    it('SHOULD preserve additional parameters WHEN response contains parameters', async () => {
+    it('SHOULD preserve additional parameters WHEN response contains them', async () => {
       // given
       mockApiServiceBaseQuery.mockResolvedValueOnce({ data: [mockSessionData] });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
@@ -329,7 +329,7 @@ describe('Session API', () => {
       expect(response?.[0].additionalParameters?.[0].value).toBe('https://example.com');
     });
 
-    it('SHOULD handle empty additional parameters WHEN session has no additional parameters', async () => {
+    it('SHOULD handle empty additional parameters WHEN none are provided', async () => {
       // given
       mockApiServiceBaseQuery.mockResolvedValueOnce({ data: [mockSessionData2] });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
@@ -346,7 +346,7 @@ describe('Session API', () => {
       expect(response?.[0].additionalParameters).toEqual([]);
     });
 
-    it('SHOULD handle multiple sessions in response WHEN mutation returns multiple results', async () => {
+    it('SHOULD handle multiple sessions WHEN response contains multiple items', async () => {
       // given
       mockApiServiceBaseQuery.mockResolvedValueOnce({ data: mockSearchResponse });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
@@ -365,7 +365,7 @@ describe('Session API', () => {
       expect(response?.[1].sessionId).toBe('session-124');
     });
 
-    it('SHOULD handle request with single session ID WHEN request contains one ID', async () => {
+    it('SHOULD handle single session ID request WHEN one ID is provided', async () => {
       // given
       const singleIdRequest: SessionSearchRequest = {
         ids: ['session-123'],
@@ -390,7 +390,7 @@ describe('Session API', () => {
       );
     });
 
-    it('SHOULD handle request with maximum 100 session IDs WHEN request contains 100 IDs', async () => {
+    it('SHOULD handle many session IDs request WHEN 100 IDs are provided', async () => {
       // given
       const manyIds = Array.from({ length: 100 }, (_, i) => `session-${i}`);
       const manyIdsRequest: SessionSearchRequest = { ids: manyIds };
@@ -414,7 +414,7 @@ describe('Session API', () => {
       );
     });
 
-    it('SHOULD handle invalid response structure gracefully WHEN API returns non-array', async () => {
+    it('SHOULD return empty array WHEN API response is not an array', async () => {
       // given
       mockApiServiceBaseQuery.mockResolvedValueOnce({ data: null });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
@@ -535,9 +535,8 @@ describe('Session API', () => {
       const error = {
         status: 400,
         data: { message: 'Invalid request parameters' },
-        message: 'Bad Request',
       };
-      mockApiServiceBaseQuery.mockRejectedValueOnce(error);
+      mockApiServiceBaseQuery.mockResolvedValueOnce({ error });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
         wrapper: createWrapper(store),
       });
@@ -564,9 +563,8 @@ describe('Session API', () => {
       const error = {
         status: 404,
         data: { message: 'Session not found' },
-        message: 'Not Found',
       };
-      mockApiServiceBaseQuery.mockRejectedValueOnce(error);
+      mockApiServiceBaseQuery.mockResolvedValueOnce({ error });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
         wrapper: createWrapper(store),
       });
@@ -593,9 +591,8 @@ describe('Session API', () => {
       const error = {
         status: 500,
         data: null,
-        message: 'Internal Server Error',
       };
-      mockApiServiceBaseQuery.mockRejectedValueOnce(error);
+      mockApiServiceBaseQuery.mockResolvedValueOnce({ error });
       const { result } = renderHook(() => useSearchSessionsMutation(), {
         wrapper: createWrapper(store),
       });

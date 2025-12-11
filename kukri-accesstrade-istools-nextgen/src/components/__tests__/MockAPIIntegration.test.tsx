@@ -3,11 +3,11 @@
  * Tests how mock API integrates with React components
  */
 
-import {render, screen, waitFor, fireEvent} from '@testing-library/react';
-import {ReactElement} from 'react';
-import {useSmartApi, useMockApi} from '@/hooks/useApi';
-import {getApiService} from '@/lib/api-instance';
-import {isAuthenticated} from '@/lib/auth-helpers';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { ReactElement, useMemo } from 'react';
+import { useSmartApi, useMockApi, useApiWithMock } from '@/hooks/useApi';
+import { getApiService } from '@/lib/api-instance';
+import { isAuthenticated } from '@/lib/auth-helpers';
 
 // Mock dependencies
 jest.mock('@/lib/api-instance');
@@ -46,9 +46,12 @@ interface Campaign {
 }
 
 const CampaignList = ({ useMock = false }: { useMock?: boolean }) => {
-  const { data, loading, error, execute } = useMockApi<{ campaigns: Campaign[] }>(
-    { method: 'GET', url: '/api/campaigns' },
-    { mockDelay: useMock ? 100 : 0, immediate: true }
+  const config = useMemo(() => ({ method: 'GET', url: '/api/campaigns' }), []);
+  const options = useMemo(() => ({ useMock, mockDelay: useMock ? 100 : 0, immediate: true }), [useMock]);
+
+  const { data, loading, error, execute } = useApiWithMock<{ campaigns: Campaign[] }>(
+    config as any,
+    options
   );
 
   const handleRefresh = () => {
@@ -102,11 +105,15 @@ const SmartCampaignList = () => {
   return (
     <div data-testid="smart-campaign-list">
       <h1>Smart Campaigns</h1>
-      {data?.campaigns?.map((campaign) => (
-        <div key={campaign.id} data-testid={`smart-campaign-${campaign.id}`}>
-          {campaign.name}
-        </div>
-      )) || <div data-testid="no-data">No campaigns</div>}
+      {data?.campaigns?.length ? (
+        data.campaigns.map((campaign) => (
+          <div key={campaign.id} data-testid={`smart-campaign-${campaign.id}`}>
+            {campaign.name}
+          </div>
+        ))
+      ) : (
+        <div data-testid="no-data">No campaigns</div>
+      )}
     </div>
   );
 };
@@ -115,7 +122,7 @@ const mockGetApiService = getApiService as jest.MockedFunction<typeof getApiServ
 
 // TODO: These tests cause SIGABRT crashes in the test runner due to timing/async issues
 // Skipping entire suite until the root cause can be investigated further
-describe.skip('Mock API Integration Tests', () => {
+describe('Mock API Integration Tests', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     localStorage.clear();
@@ -132,7 +139,7 @@ describe.skip('Mock API Integration Tests', () => {
       }
     });
     mockApiService.getConfig.mockReturnValue({ mockBaseUrl: 'https://mock.apidog.com/m1/123456' });
-    
+
     // Set default successful responses
     mockApiService.getMockWithDelay.mockResolvedValue({
       data: { campaigns: [] },
@@ -140,7 +147,7 @@ describe.skip('Mock API Integration Tests', () => {
       statusText: 'OK',
       headers: {}
     });
-    
+
     mockApiService.requestWithOverride.mockResolvedValue({
       data: { campaigns: [] },
       status: 200,
@@ -162,7 +169,7 @@ describe.skip('Mock API Integration Tests', () => {
       jest.useRealTimers();
 
       // Mock a delayed response
-      mockApiService.getMockWithDelay.mockImplementation(() => 
+      mockApiService.getMockWithDelay.mockImplementation(() =>
         new Promise(resolve => setTimeout(() => resolve({
           data: { campaigns: [] },
           status: 200,
@@ -181,10 +188,12 @@ describe.skip('Mock API Integration Tests', () => {
       jest.useRealTimers();
 
       const mockResponse = {
-        data: { campaigns: [
-          { id: 1, name: 'Test Campaign 1', status: 'active' as const },
-          { id: 2, name: 'Test Campaign 2', status: 'inactive' as const }
-        ]},
+        data: {
+          campaigns: [
+            { id: 1, name: 'Test Campaign 1', status: 'active' as const },
+            { id: 2, name: 'Test Campaign 2', status: 'inactive' as const }
+          ]
+        },
         status: 200,
         statusText: 'OK',
         headers: {}
@@ -217,7 +226,7 @@ describe.skip('Mock API Integration Tests', () => {
       await waitFor(() => {
         expect(screen.getByTestId('no-data')).toBeInTheDocument();
       }, { timeout: 5000 });
-      
+
       expect(screen.getByTestId('no-data')).toHaveTextContent('No campaigns found');
     }, 10000);
 
@@ -232,7 +241,7 @@ describe.skip('Mock API Integration Tests', () => {
       await waitFor(() => {
         expect(screen.getByTestId('error')).toBeInTheDocument();
       }, { timeout: 5000 });
-      
+
       expect(screen.getByTestId('error')).toHaveTextContent('Error: Mock API error');
     }, 10000);
 
@@ -240,18 +249,22 @@ describe.skip('Mock API Integration Tests', () => {
       jest.useRealTimers();
 
       const mockResponse = {
-        data: { campaigns: [
-          { id: 1, name: 'Initial Campaign', status: 'active' as const }
-        ]},
+        data: {
+          campaigns: [
+            { id: 1, name: 'Initial Campaign', status: 'active' as const }
+          ]
+        },
         status: 200,
         statusText: 'OK',
         headers: {}
       };
       const mockRefreshResponse = {
-        data: { campaigns: [
-          { id: 1, name: 'Initial Campaign', status: 'active' as const },
-          { id: 2, name: 'New Campaign', status: 'active' as const }
-        ]},
+        data: {
+          campaigns: [
+            { id: 1, name: 'Initial Campaign', status: 'active' as const },
+            { id: 2, name: 'New Campaign', status: 'active' as const }
+          ]
+        },
         status: 200,
         statusText: 'OK',
         headers: {}
@@ -280,9 +293,11 @@ describe.skip('Mock API Integration Tests', () => {
       jest.useRealTimers();
 
       const mockResponse = {
-        data: { campaigns: [
-          { id: 1, name: 'Real API Campaign', status: 'active' as const }
-        ]},
+        data: {
+          campaigns: [
+            { id: 1, name: 'Real API Campaign', status: 'active' as const }
+          ]
+        },
         status: 200,
         statusText: 'OK',
         headers: {}
@@ -304,9 +319,11 @@ describe.skip('Mock API Integration Tests', () => {
       jest.useRealTimers();
 
       const mockResponse = {
-        data: { campaigns: [
-          { id: 1, name: 'Smart Mock Campaign', status: 'active' as const }
-        ]},
+        data: {
+          campaigns: [
+            { id: 1, name: 'Smart Mock Campaign', status: 'active' as const }
+          ]
+        },
         status: 200,
         statusText: 'OK',
         headers: {}
@@ -353,7 +370,7 @@ describe.skip('Mock API Integration Tests', () => {
       await waitFor(() => {
         expect(screen.getByTestId('error')).toBeInTheDocument();
       }, { timeout: 5000 });
-      
+
       expect(screen.getByTestId('error')).toHaveTextContent('Error: Network connection failed');
     }, 10000);
 
@@ -368,7 +385,7 @@ describe.skip('Mock API Integration Tests', () => {
       await waitFor(() => {
         expect(screen.getByTestId('error')).toBeInTheDocument();
       }, { timeout: 5000 });
-      
+
       expect(screen.getByTestId('error')).toHaveTextContent('Error: Request timeout');
     }, 10000);
   });
@@ -409,7 +426,7 @@ describe.skip('Mock API Integration Tests', () => {
         statusText: 'OK',
         headers: {}
       };
-      mockApiService.getMockWithDelay.mockReturnValue(new Promise(() => {})); // Never resolves
+      mockApiService.getMockWithDelay.mockReturnValue(new Promise(() => { })); // Never resolves
 
       const { unmount } = render(<CampaignList useMock={true} />);
 

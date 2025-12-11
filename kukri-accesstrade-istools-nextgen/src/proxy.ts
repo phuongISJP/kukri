@@ -12,7 +12,7 @@ const STATIC_FILE_EXTENSIONS = [
   '.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.css', '.js', '.woff', '.woff2', '.ttf', '.eot'
 ];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   if (STATIC_FILE_EXTENSIONS.some((ext: string) => pathname.endsWith(ext))) {

@@ -58,7 +58,7 @@ test.describe('Rank History Report - CSV Export', () => {
 
     // when
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();
 
@@ -89,7 +89,7 @@ test.describe('Rank History Report - CSV Export', () => {
     const filterPage = new RankHistoryFilterPage(authenticatedPage);
 
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();
 
@@ -119,7 +119,7 @@ test.describe('Rank History Report - CSV Export', () => {
     const filterPage = new RankHistoryFilterPage(authenticatedPage);
 
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();
 
@@ -178,7 +178,7 @@ test.describe('Rank History Report - CSV Export', () => {
     const filterPage = new RankHistoryFilterPage(authenticatedPage);
 
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();
 
@@ -213,7 +213,7 @@ test.describe('Rank History Report - CSV Export', () => {
     const filterPage = new RankHistoryFilterPage(authenticatedPage);
 
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();
 
@@ -255,7 +255,7 @@ test.describe('Rank History Report - CSV Export', () => {
     const filterPage = new RankHistoryFilterPage(authenticatedPage);
 
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();
 
@@ -308,7 +308,7 @@ test.describe('Rank History Report - CSV Export', () => {
     const filterPage = new RankHistoryFilterPage(authenticatedPage);
 
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();
 
@@ -341,7 +341,7 @@ test.describe('Rank History Report - CSV Export', () => {
     const filterPage = new RankHistoryFilterPage(authenticatedPage);
 
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();
 
@@ -375,7 +375,7 @@ test.describe('Rank History Report - CSV Export', () => {
 
     // when
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.fillPublisherIds('9999999');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();
@@ -429,7 +429,7 @@ test.describe('Rank History Report - CSV Export', () => {
     const filterPage = new RankHistoryFilterPage(authenticatedPage);
 
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();
 
@@ -469,7 +469,7 @@ test.describe('Rank History Report - CSV Export', () => {
     const filterPage = new RankHistoryFilterPage(authenticatedPage);
 
     await filterPage.selectCampaign('test', true);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
     await filterPage.fillPublisherIds('100, 200');
     await filterPage.clickSearch();
     await rankHistoryPage.waitForLoading();

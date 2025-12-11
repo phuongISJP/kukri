@@ -332,7 +332,7 @@ export class CFDFilterPanelPage {
     await this.page.waitForTimeout(300);
 
     // Wait for UI to be idle
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState('domcontentloaded');
 
     // Additional wait for search results to render and any animations
     await this.page.waitForTimeout(200);
@@ -458,7 +458,7 @@ export class CFDFilterPanelPage {
    */
   async waitForSearchComplete() {
     // Wait for network to be idle (auto-search completed)
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState('domcontentloaded');
     await this.page.waitForTimeout(500);
   }
 }

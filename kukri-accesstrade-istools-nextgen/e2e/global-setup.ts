@@ -57,21 +57,123 @@ async function globalSetup(config: FullConfig) {
       const maxRetries = 3;
       
       for (let attempt = 1; attempt <= maxRetries && !authSuccess; attempt++) {
+        // Declare variables outside try block so they're accessible in catch block
+        let pageClosed = false;
+        const consoleErrors: string[] = [];
+        
         try {
           if (attempt > 1) {
             console.log(`🔄 Retry attempt ${attempt}/${maxRetries}...`);
           }
 
+          // Set up error handlers to catch page closures and console errors
+          
+          page.on('close', () => {
+            pageClosed = true;
+            console.log('⚠️  Page was closed during authentication');
+          });
+
+          page.on('console', (msg) => {
+            if (msg.type() === 'error') {
+              const text = msg.text();
+              consoleErrors.push(text);
+              console.log(`🔴 Console error: ${text}`);
+            }
+          });
+
+          page.on('pageerror', (error) => {
+            consoleErrors.push(error.message);
+            console.log(`🔴 Page error: ${error.message}`);
+          });
+
           // Navigate to sign-in page
-          await page.goto(`${baseURL}/sign-in`, { waitUntil: 'networkidle' });
+          await page.goto(`${baseURL}/sign-in`, { waitUntil: 'domcontentloaded' });
+
+          // Check if page was closed during navigation
+          if (pageClosed || page.isClosed()) {
+            throw new Error('Page was closed during navigation to sign-in page');
+          }
 
           // Wait for form to be visible
           await page.waitForSelector('[data-testid="user-id-input"]', { timeout: 10000 });
 
+          // Check for any error messages on the page
+          const errorMessage = await page.locator('[role="alert"], .error, [class*="error"]').first().textContent().catch(() => null);
+          if (errorMessage) {
+            console.log(`⚠️  Error message found on page: ${errorMessage}`);
+          }
+
           // Fill sign-in form
           await page.fill('[data-testid="user-id-input"]', userId);
           await page.fill('[data-testid="password-input"]', password);
-          await page.click('[data-testid="sign-in-button"]');
+
+          // Wait for sign-in button to be enabled
+          const signInButton = page.locator('[data-testid="sign-in-button"]');
+          await signInButton.waitFor({ state: 'visible', timeout: 5000 });
+          
+          // Check if button is disabled
+          const isDisabled = await signInButton.isDisabled().catch(() => false);
+          if (isDisabled) {
+            console.log('⚠️  Sign-in button is disabled, waiting...');
+            await page.waitForTimeout(1000);
+          }
+
+          // Set up response listener to catch authentication response
+          let authResponseReceived = false;
+          let authResponseStatus = 0;
+          const responsePromise = page.waitForResponse(
+            (response) => {
+              const url = response.url();
+              return url.includes('/api/auth/sign-in') || url.includes('/sign-in') || url.includes('/authenticate');
+            },
+            { timeout: 15000 }
+          ).then((response) => {
+            authResponseReceived = true;
+            authResponseStatus = response.status();
+            console.log(`📡 Auth API response received: ${response.status()} ${response.statusText()}`);
+            return response;
+          }).catch(() => {
+            // Response might not be intercepted, continue
+          });
+
+          // Click sign-in button
+          await signInButton.click();
+
+          // Wait a moment for form submission to start
+          await page.waitForTimeout(500);
+
+          // Check if page is still open
+          if (pageClosed || page.isClosed()) {
+            throw new Error('Page was closed immediately after clicking sign-in');
+          }
+
+          // Check for validation errors that might prevent submission
+          const validationErrors = await page.locator('[role="alert"], .error-message, [class*="error"]').all();
+          for (const errorEl of validationErrors) {
+            const errorText = await errorEl.textContent().catch(() => null);
+            if (errorText && errorText.trim()) {
+              console.log(`⚠️  Validation error: ${errorText}`);
+            }
+          }
+
+          // Wait for response or navigation
+          await Promise.race([
+            responsePromise,
+            page.waitForURL(`${baseURL}/istools`, { timeout: 15000 }).catch(() => null),
+            page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => null)
+          ]).catch(() => {
+            // Continue even if all time out
+          });
+
+          // Check if page is still open after waiting
+          if (pageClosed || page.isClosed()) {
+            throw new Error('Page was closed while waiting for authentication response');
+          }
+
+          // Check if page was closed
+          if (pageClosed || page.isClosed()) {
+            throw new Error('Page was closed during sign-in process');
+          }
 
           // Wait for successful authentication - try multiple approaches
           try {
@@ -80,13 +182,31 @@ async function globalSetup(config: FullConfig) {
           } catch (urlError) {
             // If URL wait fails, try waiting for navigation to complete
             console.log('URL wait failed, trying navigation wait...');
-            await page.waitForLoadState('networkidle', { timeout: 10000 });
+            
+            // Check if page is still open
+            if (pageClosed || page.isClosed()) {
+              throw new Error('Page was closed during navigation wait');
+            }
+
+            await page.waitForLoadState('domcontentloaded', { timeout: 10000 });
             
             // Check if we're on the right page
             const currentUrl = page.url();
             if (!currentUrl.includes('/istools')) {
+              // Check for error messages
+              const errorText = await page.locator('text=/error|invalid|failed/i').first().textContent().catch(() => null);
+              if (errorText) {
+                throw new Error(`Authentication error: ${errorText}`);
+              }
+              
               // Try waiting a bit more and check again
               await page.waitForTimeout(2000);
+              
+              // Check if page is still open
+              if (pageClosed || page.isClosed()) {
+                throw new Error('Page was closed during final URL check');
+              }
+              
               const finalUrl = page.url();
               if (!finalUrl.includes('/istools')) {
                 throw new Error(`Expected to be redirected to /istools, but current URL is: ${finalUrl}`);
@@ -95,7 +215,17 @@ async function globalSetup(config: FullConfig) {
           }
           
           // Wait a bit more to ensure cookies are set
+          // Check if page is still open before waiting
+          if (pageClosed || page.isClosed()) {
+            throw new Error('Page was closed after successful authentication');
+          }
+          
           await page.waitForTimeout(1000);
+          
+          // Final check before saving state
+          if (pageClosed || page.isClosed()) {
+            throw new Error('Page was closed before saving auth state');
+          }
 
           // Save authenticated state
           console.log(`💾 Saving auth state to: ${authStatePath}`);
@@ -140,10 +270,43 @@ async function globalSetup(config: FullConfig) {
           }
           
           // Log current page state
-          const currentUrl = page.url();
-          const pageTitle = await page.title().catch(() => 'Unknown');
+          let currentUrl = 'Unknown';
+          let pageTitle = 'Unknown';
+          
+          try {
+            if (!page.isClosed()) {
+              currentUrl = page.url();
+              pageTitle = await page.title().catch(() => 'Unknown');
+            }
+          } catch (e) {
+            // Page might be closed
+          }
+          
           console.log(`📍 Current URL: ${currentUrl}`);
           console.log(`📄 Page title: ${pageTitle}`);
+          
+          // Log console errors if any
+          if (consoleErrors.length > 0) {
+            console.log(`🔴 Console errors encountered:`);
+            consoleErrors.forEach((error: string, index: number) => {
+              console.log(`   ${index + 1}. ${error}`);
+            });
+          }
+          
+          // Check for error messages on the page
+          try {
+            if (!page.isClosed()) {
+              const errorElements = await page.locator('[role="alert"], .error, [class*="error"], [data-testid*="error"]').all();
+              for (const errorEl of errorElements) {
+                const errorText = await errorEl.textContent().catch(() => null);
+                if (errorText) {
+                  console.log(`⚠️  Page error message: ${errorText}`);
+                }
+              }
+            }
+          } catch (e) {
+            // Ignore errors when checking for error messages
+          }
           
           if (attempt === maxRetries) {
             console.error('\n❌ All authentication attempts failed. Auth state file was NOT created.');
@@ -155,8 +318,21 @@ async function globalSetup(config: FullConfig) {
             console.error(`   5. Current credentials: userId=${userId}`);
             console.error(`   6. Check screenshots in test-results/ directory`);
           } else {
-            // Wait before retry
-            await page.waitForTimeout(2000);
+            // Wait before retry, but check if page is still open
+            if (!page.isClosed() && !pageClosed) {
+              try {
+                await page.waitForTimeout(2000);
+              } catch (timeoutError) {
+                if (timeoutError instanceof Error && timeoutError.message.includes('closed')) {
+                  console.log('⚠️  Page was closed during wait, cannot retry');
+                  break;
+                }
+                throw timeoutError;
+              }
+            } else {
+              console.log('⚠️  Page is closed, cannot retry');
+              break;
+            }
           }
         }
       }

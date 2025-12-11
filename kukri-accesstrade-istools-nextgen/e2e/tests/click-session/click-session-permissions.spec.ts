@@ -51,7 +51,7 @@ test.describe('Click Session Permission - Menu Visibility', () => {
     // when: User navigates to dashboard
     await authenticatedPage.goto('/istools');
     await waitForSidebar(authenticatedPage);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then: Click Session menu item should be visible
     const clickSessionMenuItem = authenticatedPage.locator('[data-testid="nav-click-session"]').or(
@@ -70,7 +70,7 @@ test.describe('Click Session Permission - Menu Visibility', () => {
     // when: User navigates to dashboard
     await authenticatedPage.goto('/istools');
     await waitForSidebar(authenticatedPage);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // Wait a bit for permission check to complete
     await authenticatedPage.waitForTimeout(2000);
@@ -92,7 +92,7 @@ test.describe('Click Session Permission - Menu Visibility', () => {
     // when: User navigates to dashboard
     await authenticatedPage.goto('/istools');
     await waitForSidebar(authenticatedPage);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then: Other menu items should still be visible
     const dashboardMenuItem = authenticatedPage.locator('[data-testid="nav-dashboard"]').or(
@@ -138,7 +138,7 @@ test.describe('Click Session Permission - Route Protection', () => {
 
     // when: User navigates directly to Click Session page
     await authenticatedPage.goto('/istools/click-session');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then: Should stay on Click Session page and show page title
     expect(authenticatedPage.url()).toContain('/istools/click-session');
@@ -157,7 +157,7 @@ test.describe('Click Session Permission - Route Protection', () => {
 
     // when: User tries to access Click Session page directly
     await authenticatedPage.goto('/istools/click-session');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // Wait for redirect
     await authenticatedPage.waitForURL('**/istools', { timeout: 10000 });
@@ -251,7 +251,7 @@ test.describe('Click Session Permission - Route Protection', () => {
 
     // when: User tries to access Click Session page
     await authenticatedPage.goto('/istools/click-session');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // Wait a bit for console message
     await authenticatedPage.waitForTimeout(1000);
@@ -347,7 +347,7 @@ test.describe('Click Session Permission - Integration with Other Features', () =
     // when: User clicks on Click Session menu item
     await authenticatedPage.goto('/istools');
     await waitForSidebar(authenticatedPage);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     const clickSessionMenuItem = authenticatedPage.locator('[data-testid="nav-click-session"]').or(
       authenticatedPage.locator('button:has-text("Click Session")')
@@ -371,7 +371,7 @@ test.describe('Click Session Permission - Integration with Other Features', () =
 
     // when: User navigates to dashboard
     await authenticatedPage.goto('/istools');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then: User should still be able to access other features
     const dashboardTitle = authenticatedPage.locator('h1:has-text("Dashboard")').or(
@@ -410,7 +410,7 @@ test.describe('Click Session Permission - Integration with Other Features', () =
     // when: User navigates to dashboard
     await authenticatedPage.goto('/istools');
     await waitForSidebar(authenticatedPage);
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then: Click Session should be visible, CFD should not
     const clickSessionMenuItem = authenticatedPage.locator('[data-testid="nav-click-session"]').or(
@@ -449,7 +449,7 @@ test.describe('Click Session Permission - Error Handling', () => {
 
     // when: User tries to access Click Session page
     await authenticatedPage.goto('/istools/click-session');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.waitForLoadState('domcontentloaded');
 
     // then: Should handle gracefully (either show error or redirect)
     const currentUrl = authenticatedPage.url();
