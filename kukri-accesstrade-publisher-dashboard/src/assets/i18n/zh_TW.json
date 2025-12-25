@@ -31,7 +31,7 @@
   "Email is not correct": "電子信箱無效",
   "URL is not correct": "網址無效",
   "URL is not accessible.": "無法訪問該網址",
-  "Lazada url is not valid, please try another link": "链接 URL 无效，请尝试其他链接。",
+  "URL is not valid, please try another link": "链接 URL 无效，请尝试其他链接。",
 
    "__REPORT TABLE HEADER NAME__": "",
   "date": "日期",

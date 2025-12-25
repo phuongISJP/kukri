@@ -27,7 +27,7 @@
   "Email is not correct": "อีเมล์ไม่ถูกต้อง",
   "URL is not correct": "URL ไม่ถูกต้อง",
   "URL is not accessible.": "URL นี้ไม่สามารถเข้าถึงได้",
-  "Lazada url is not valid, please try another link": "ลิงก์ URL ไม่ถูกต้อง โปรดลองลิงก์อื่น",
+  "URL is not valid, please try another link": "ลิงก์ URL ไม่ถูกต้อง โปรดลองลิงก์อื่น",
 
   "__REPORT TABLE HEADER NAME__": "",
   "date": "วัน",

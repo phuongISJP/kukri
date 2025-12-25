@@ -27,7 +27,7 @@
   "Email is not correct": "Eメールアドレスが正しくありません。",
   "URL is not correct": "URLが正しくありません。",
   "URL is not accessible.": "URLはアクセスできません。",
-  "Lazada url is not valid, please try another link": "リンクのURLが無効です。別のリンクを試してください。",
+  "URL is not valid, please try another link": "リンクのURLが無効です。別のリンクを試してください。",
 
   "__REPORT TABLE HEADER NAME__": "",
   "date": "日",
