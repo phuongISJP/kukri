@@ -195,8 +195,8 @@ describe('ReportService Test', () => {
     it('Method getConversionProducts SHOULD get conversion products WHEN called with parameters', () => {
         // given
         apiService.getData.and.returnValue(of([]));
-        const conversionTime = new Date('2023-01-15');
-        const confirmationTime = new Date('2023-01-16');
+        const conversionTime = '2023-01-15';
+        const confirmationTime = '2023-01-16';
         const transactionId = 'VER123';
         const status = 'approved';
         const campaignId = 100;
@@ -215,7 +215,7 @@ describe('ReportService Test', () => {
     it('Method getConversionProducts SHOULD handle missing confirmation time WHEN null is provided', () => {
         // given
         apiService.getData.and.returnValue(of([]));
-        const conversionTime = new Date('2023-01-15');
+        const conversionTime = '2023-01-15';
         const transactionId = 'VER123';
         const status = 'approved';
         const campaignId = 100;
@@ -289,7 +289,7 @@ describe('ReportService Test', () => {
     it('Method getConversionProducts SHOULD encode special characters in transaction ID WHEN called', () => {
         // given
         apiService.getData.and.returnValue(of([]));
-        const conversionTime = new Date('2023-01-15');
+        const conversionTime = '2023-01-15';
         const transactionId = 'VER-123/456 (test)';
         const status = 'approved';
         const campaignId = 100;

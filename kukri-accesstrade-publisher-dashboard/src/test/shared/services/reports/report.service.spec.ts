@@ -296,14 +296,14 @@ describe( 'ReportService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/payment/find-pay-date?invoiceId=ATTH202109-9' );
     });
 
-    it( 'Method getConversionProducts SHOULD call correct API request and return correct data WHEN called', () => {
+    it( 'Method getConversionProducts SHOULD get conversion products WHEN called with parameters', () => {
         // given
         const zoneId = "Asia/Jakarta";
         const transactionId = 'dddfhhghhy';
         const status = conversionStatus.approved;
         const campaignId = 123;
-        const confirmationTime = new Date('2021-09-27 00:00:00');
-        const conversionTime = new Date('2021-09-27 00:00:00');
+        const confirmationTime = '2021-09-27';
+        const conversionTime = '2021-09-27';
         const expected: ConversionProduct[] = createConversionProducts();
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2021-09-27' );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
@@ -324,8 +324,8 @@ describe( 'ReportService Test', () => {
         const transactionId = '233002590749_Kosmetik+Mata';
         const status = conversionStatus.approved;
         const campaignId = 123;
-        const confirmationTime = new Date('2021-09-27 00:00:00');
-        const conversionTime = new Date('2021-09-27 00:00:00');
+        const confirmationTime = '2021-09-27';
+        const conversionTime = '2021-09-27';
         const expected: ConversionProduct[] = createConversionProducts();
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2021-09-27' );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );

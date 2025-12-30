@@ -223,7 +223,7 @@ export class ReportService {
     }
 
     getConversionProducts(verificationId: string, status: string, campaignId: number,
-                          confirmationTime: Date, conversionTime: Date,
+                          confirmationtime: string, conversionTime: string,
                           zoneId: string): Observable<ConversionProduct[]> {
         const conversionTimeDate = this.createDateParameterForDays(conversionTime, zoneId);
         const parameters: string[] = [
@@ -232,8 +232,8 @@ export class ReportService {
             `campaignId=${campaignId}`,
             `conversionTime=${conversionTimeDate}`
         ];
-        if (confirmationTime) {
-            const date = this.createDateParameterForDays(confirmationTime, zoneId);
+        if (confirmationtime) {
+            const date = this.createDateParameterForDays(confirmationtime, zoneId);
             parameters.push(`confirmationTime=${date}`);
         }
 

@@ -107,10 +107,9 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
   showConversionDetails(campaignName: string, conversionReport: ConversionReportDetail,
     campaignId: number) {
     this.isLoadingPopup = true;
-    let confirmationTime = conversionReport.confirmationTime ? new Date(conversionReport.confirmationTime) : null;
     this.reportService.getConversionProducts(conversionReport.verificationId,
-      conversionReport.status, campaignId, confirmationTime,
-      new Date(conversionReport.conversionTime), this.zoneId)
+      conversionReport.status, campaignId, conversionReport.confirmationTime,
+      conversionReport.conversionTime, this.zoneId)
       .subscribe({
         next: (conversionProducts: ConversionProduct[]) => {
           const dialogConfig = {
