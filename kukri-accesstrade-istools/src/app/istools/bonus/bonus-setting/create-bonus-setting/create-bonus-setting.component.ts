@@ -100,7 +100,7 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
             calculationType: new FormControl( this.calculateTypes[0].value, [Validators.required] ),
             bonusOn: new FormControl( this.bonusOns[0].value, [Validators.required] ),
             budgetCap: new FormControl( null, [Validators.required] ),
-            siteIds: new FormControl( null, [Validators.required] ),
+            siteIds: new FormControl( null ),
             paymentBy: new FormControl( this.paymentBy[0].value, [Validators.required] ),
             rewardTargetMonthFrom: new FormControl( null ),
             rewardTargetMonthTo: new FormControl( null ),
