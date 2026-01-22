@@ -156,7 +156,7 @@ export default function CFDFilterPanel({ searchHook }: CFDFilterPanelProps = {})
                                 id="siteIds"
                                 value={siteIds}
                                 onChange={(e) => setSiteIds(e.target.value)}
-                                placeholder="e.g., 1234, 5678, ..."
+                                placeholder="e.g., 107353, 34360, 6238 ..."
                                 error={!!errors.siteIds}
                                 inputSize="lg"
                             />
