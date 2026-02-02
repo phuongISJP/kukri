@@ -63,7 +63,7 @@ const { container
       );
 
 
-      const spinner = container.querySelector('svg.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
       expect(spinner).toBeInTheDocument();
     });
 

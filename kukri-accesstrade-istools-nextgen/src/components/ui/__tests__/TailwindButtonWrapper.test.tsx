@@ -48,9 +48,12 @@ describe('TailwindButton wrapper (ui/Button.tsx)', () => {
       </TailwindButton>
     );
     // when
-    render(underTest);
+    const { container } = render(underTest);
     // then
-    const btn = screen.getByRole('button', { name: 'Big' });
+    const btn = container.querySelector('button');
     expect(btn).toBeDisabled();
+    expect(btn).toHaveTextContent('Big');
+    // Check for loading indicator
+    expect(container.querySelector('svg[role="img"][aria-label="Loading animation"]')).toBeInTheDocument();
   });
 });

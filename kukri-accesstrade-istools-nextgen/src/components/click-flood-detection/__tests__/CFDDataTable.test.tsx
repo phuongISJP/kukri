@@ -149,7 +149,7 @@ describe('CFDDataTable', () => {
       );
 
       // when
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
       expect(spinner).toBeInTheDocument();

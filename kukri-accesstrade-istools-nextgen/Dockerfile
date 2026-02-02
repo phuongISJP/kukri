@@ -28,7 +28,7 @@ RUN apk add --no-cache \
 WORKDIR /app
 
 # Copy package files
-COPY package*.json bun.lockb* ./
+COPY package.json bun.lock ./
 
 # Install dependencies using Bun
 RUN bun install --frozen-lockfile

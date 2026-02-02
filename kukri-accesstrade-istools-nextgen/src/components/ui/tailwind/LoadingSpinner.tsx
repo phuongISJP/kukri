@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {cn} from '@/lib/utils';
-import {Loader2} from 'lucide-react';
+import {PulseRings3} from './PulseRings3';
 
 interface LoadingSpinnerProps {
   size?: 'sm' | 'md' | 'lg';
@@ -20,18 +20,6 @@ const LoadingSpinner = React.forwardRef<HTMLDivElement, LoadingSpinnerProps>(
     center = true,
     inline = false
   }, ref) => {
-    const getSizeClasses = () => {
-      switch (size) {
-        case 'sm':
-          return 'h-4 w-4';
-        case 'lg':
-          return 'h-8 w-8';
-        case 'md':
-        default:
-          return 'h-6 w-6';
-      }
-    };
-
     const getTextSizeClass = () => {
       switch (size) {
         case 'sm':
@@ -50,7 +38,7 @@ const LoadingSpinner = React.forwardRef<HTMLDivElement, LoadingSpinnerProps>(
           ref={ref}
           className={cn('inline-flex items-center gap-2', className)}
         >
-          <Loader2 className={cn('animate-spin text-primary', getSizeClasses())} />
+          <PulseRings3 size={size} className="text-primary" />
           {message && (
             <span className={cn('text-gray-600', getTextSizeClass())}>
               {message}
@@ -73,7 +61,7 @@ const LoadingSpinner = React.forwardRef<HTMLDivElement, LoadingSpinnerProps>(
         role="status"
         aria-live="polite"
       >
-        <Loader2 className={cn('animate-spin text-primary', getSizeClasses())} />
+        <PulseRings3 size={size} className="text-primary" />
         {message && (
           <span className={cn('text-gray-600', getTextSizeClass())}>
             {message}

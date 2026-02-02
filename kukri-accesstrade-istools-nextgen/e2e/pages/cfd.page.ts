@@ -687,6 +687,16 @@ export class CFDPage {
   }
 
   /**
+   * Get the current status of a rule by row index
+   */
+  async getRuleStatus(index: number): Promise<boolean> {
+    const statusToggle = this.getStatusToggle(index);
+    await statusToggle.waitFor({ state: 'visible', timeout: 5000 });
+    const ariaChecked = await statusToggle.getAttribute('aria-checked');
+    return ariaChecked === 'true';
+  }
+
+  /**
    * Get all status toggles on the page
    */
   getAllStatusToggles(): Locator {

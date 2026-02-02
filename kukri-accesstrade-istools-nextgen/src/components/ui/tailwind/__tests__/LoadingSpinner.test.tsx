@@ -15,7 +15,7 @@ describe('LoadingSpinner', () => {
 
       // when
       const { container } = render(<LoadingSpinner />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
       expect(spinner).toBeInTheDocument();
@@ -55,7 +55,7 @@ describe('LoadingSpinner', () => {
 
       // when
       const { container } = render(<LoadingSpinner />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
       expect(spinner).toBeInTheDocument();
@@ -67,7 +67,7 @@ describe('LoadingSpinner', () => {
 
       // when
       const { container } = render(<LoadingSpinner size="sm" />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
       expect(spinner).toBeInTheDocument();
@@ -79,7 +79,7 @@ describe('LoadingSpinner', () => {
 
       // when
       const { container } = render(<LoadingSpinner size="md" />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
       expect(spinner).toBeInTheDocument();
@@ -91,7 +91,7 @@ describe('LoadingSpinner', () => {
 
       // when
       const { container } = render(<LoadingSpinner size="lg" />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
       expect(spinner).toBeInTheDocument();
@@ -185,7 +185,7 @@ describe('LoadingSpinner', () => {
 
       // when
       const { container } = render(<LoadingSpinner />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
       expect(spinner).toBeInTheDocument();
@@ -197,7 +197,7 @@ describe('LoadingSpinner', () => {
 
       // when
       const { container } = render(<LoadingSpinner />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
       expect(spinner).toBeInTheDocument();
@@ -235,7 +235,7 @@ describe('LoadingSpinner', () => {
       );
 
       // then
-      const spinner = document.querySelector('.animate-spin');
+      const spinner = document.querySelector('svg[role="img"][aria-label="Loading animation"]');
       expect(spinner).toBeInTheDocument();
 
       expect(screen.getByText('Processing your request...')).toBeInTheDocument();
@@ -252,7 +252,7 @@ describe('LoadingSpinner', () => {
       const { container } = render(<LoadingSpinner />);
 
       // then
-      expect(container.querySelector('.animate-spin')).toBeInTheDocument();
+      expect(container.querySelector('svg[role="img"][aria-label="Loading animation"]')).toBeInTheDocument();
       expect(screen.getByText('Loading...')).toBeInTheDocument();
     });
   });

@@ -47,3 +47,6 @@ tmp
 test-results
 playwright-report
 e2e/.auth
+.mcp.json
+.claude-flow
+.swarm
