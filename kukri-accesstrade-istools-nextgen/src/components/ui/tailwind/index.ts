@@ -22,6 +22,12 @@ export type { TooltipProps, WhisperProps } from './Tooltip';
 export { LoadingSpinner } from './LoadingSpinner';
 export type { LoadingSpinnerProps } from './LoadingSpinner';
 
+export { PulseRings3 } from './PulseRings3';
+export type { PulseRings3Props } from './PulseRings3';
+
+export { RingWithBg } from './RingWithBg';
+export type { RingWithBgProps } from './RingWithBg';
+
 export { default as MonthRangePicker } from './MonthRangePicker';
 export type { MonthRange } from './MonthRangePicker';
 

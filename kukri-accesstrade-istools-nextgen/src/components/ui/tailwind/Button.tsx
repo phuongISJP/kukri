@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {cn} from '@/lib/utils';
-import {Loader2} from 'lucide-react';
+import {RingWithBg} from './RingWithBg';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   appearance?: 'default' | 'primary' | 'secondary' | 'link' | 'ghost' | 'subtle';
@@ -81,7 +81,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {loading ? (
           <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <RingWithBg size="sm" className="mr-2" />
             {children}
           </>
         ) : (

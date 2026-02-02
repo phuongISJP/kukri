@@ -15,7 +15,7 @@ describe('LoadingSpinner (UI)', () => {
 
       // when
       const { container } = render(<LoadingSpinner />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
       expect(spinner).toBeInTheDocument();
@@ -55,11 +55,12 @@ describe('LoadingSpinner (UI)', () => {
 
       // when
       const { container } = render(<LoadingSpinner />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
-      expect(spinner?.className).toContain('w-8');
-      expect(spinner?.className).toContain('h-8');
+      expect(spinner).toBeInTheDocument();
+      expect(spinner?.getAttribute('width')).toBe('24');
+      expect(spinner?.getAttribute('height')).toBe('24');
     });
 
     it('SHOULD render small size WHEN size is sm WHEN condition is met', () => {
@@ -68,11 +69,12 @@ describe('LoadingSpinner (UI)', () => {
 
       // when
       const { container } = render(<LoadingSpinner size="sm" />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
-      expect(spinner?.className).toContain('w-4');
-      expect(spinner?.className).toContain('h-4');
+      expect(spinner).toBeInTheDocument();
+      expect(spinner?.getAttribute('width')).toBe('16');
+      expect(spinner?.getAttribute('height')).toBe('16');
     });
 
     it('SHOULD render large size WHEN size is lg WHEN condition is met', () => {
@@ -81,11 +83,12 @@ describe('LoadingSpinner (UI)', () => {
 
       // when
       const { container } = render(<LoadingSpinner size="lg" />);
-      const spinner = container.querySelector('.animate-spin');
+      const spinner = container.querySelector('svg[role="img"][aria-label="Loading animation"]');
 
       // then
-      expect(spinner?.className).toContain('w-12');
-      expect(spinner?.className).toContain('h-12');
+      expect(spinner).toBeInTheDocument();
+      expect(spinner?.getAttribute('width')).toBe('32');
+      expect(spinner?.getAttribute('height')).toBe('32');
     });
   });
 

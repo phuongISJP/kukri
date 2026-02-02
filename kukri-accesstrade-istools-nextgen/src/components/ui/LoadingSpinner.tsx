@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import {PulseRings3} from './tailwind/PulseRings3';
 
 interface LoadingSpinnerProps {
   size?: 'sm' | 'md' | 'lg';
@@ -8,20 +9,17 @@ interface LoadingSpinnerProps {
   className?: string;
 }
 
-export default function LoadingSpinner({ 
-  size = 'md', 
-  message = 'Loading...', 
-  className = '' 
+/**
+ * @deprecated Use LoadingSpinner from '@/components/ui/tailwind' instead
+ */
+export default function LoadingSpinner({
+  size = 'md',
+  message = 'Loading...',
+  className = ''
 }: LoadingSpinnerProps) {
-  const sizeClasses = {
-    sm: 'w-4 h-4',
-    md: 'w-8 h-8',
-    lg: 'w-12 h-12'
-  };
-
   return (
     <div className={`flex flex-col items-center justify-center p-4 ${className}`}>
-      <div className={`animate-spin rounded-full border-2 border-gray-300 border-t-blue-600 ${sizeClasses[size]}`}></div>
+      <PulseRings3 size={size} className="text-blue-600" />
       {message && (
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{message}</p>
       )}

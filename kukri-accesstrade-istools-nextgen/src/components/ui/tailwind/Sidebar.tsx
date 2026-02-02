@@ -2,7 +2,7 @@
 
 import React, {useMemo, useState} from 'react';
 import {usePathname, useRouter} from 'next/navigation';
-import {BarChart3, ChevronLeft, Home, LogOut, Menu, Search, Shield, X,} from 'lucide-react';
+import {BarChart3, ChevronLeft, Home, LogOut, Menu, RefreshCw, Search, Shield, X,} from 'lucide-react';
 import {useAuth} from '@/hooks/useAuth';
 import {useSidebar} from '@/contexts/SidebarContext';
 import {getTestId} from '@/utils/testId';
@@ -52,6 +52,13 @@ const defaultNavigationItems: NavigationItem[] = [
     icon: Search,
     href: "/istools/click-session",
     description: "Search and view click session data"
+  },
+  {
+    id: "refresh-status",
+    name: "Refresh Status",
+    icon: RefreshCw,
+    href: "/istools/refresh-status",
+    description: "View summary refresh data status"
   },
 
 ];
