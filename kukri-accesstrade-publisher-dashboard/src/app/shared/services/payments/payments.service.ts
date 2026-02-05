@@ -66,11 +66,9 @@ export class PaymentsService {
     /**
      * Made public for testing.
      */
-    createExcelFileName(targetDate: string): string {
-        let date = this.momentService.formatDate(
-                this.momentService.getMomentDate( targetDate ), this.momentService.dateFormat );
+    createExcelFileName(invoiceNumber: string): string {
         let accountId = this.localStorageService.getStringItem( 'accountId' );
-        return `Invoice_Receipt_${date}_publisher_${accountId}.xls`;
+        return `Invoice_Receipt_${invoiceNumber}_publisher_${accountId}.xls`;
     }
 
     /**

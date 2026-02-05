@@ -151,16 +151,14 @@ describe("PaymentsService Test", () => {
     it("Method createExcelFileName SHOULD return correct file name WHEN called", () => {
         // given
         const accountId = "12345";
-        const targetMonth = "2019-11-15";
-        spyOn(mockMomentService, 'getMomentDate').and.returnValue(now);
-        spyOn(mockMomentService, 'formatDate').and.returnValue('20191115');
+        const invoiceNumber = "ATMY202507-252";
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(accountId);
 
         // when
-        const actual = underTest.createExcelFileName(targetMonth);
+        const actual = underTest.createExcelFileName(invoiceNumber);
 
         // then
-        Assert.assertSame('Invoice_Receipt_20191115_publisher_12345.xls', actual);
+        Assert.assertSame('Invoice_Receipt_ATMY202507-252_publisher_12345.xls', actual);
     });
 
     it("Method getPaymentSummary SHOULD return correct data WHEN called", () => {
