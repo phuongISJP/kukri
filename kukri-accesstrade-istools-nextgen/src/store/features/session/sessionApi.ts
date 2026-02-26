@@ -31,9 +31,6 @@ export const sessionApi = createApi({
         };
       },
       transformResponse: (response: SessionSearchResponse) => {
-        console.log('[Session API] searchSessions response:', {
-          count: response?.length || 0,
-        });
 
         if (!Array.isArray(response)) {
           console.error('[Session API] Invalid response structure:', response);

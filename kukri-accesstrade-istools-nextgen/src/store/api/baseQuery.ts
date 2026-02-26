@@ -17,6 +17,8 @@ interface CustomBaseQueryArgs {
   params?: Record<string, unknown>;
   headers?: Record<string, string>;
   retries?: number;
+  /** When true, calls getMock() using NEXT_PUBLIC_MOCK_API_URL as baseURL */
+  useMock?: boolean;
 }
 
 interface CustomBaseQueryError {
@@ -35,7 +37,7 @@ export const apiServiceBaseQuery: BaseQueryFn<
   CustomBaseQueryError
 > = async (args) => {
   const apiService = getApiService();
-  const { url, method = 'GET', body, params, headers, retries } = args;
+  const { url, method = 'GET', body, params, headers, retries, useMock } = args;
   try {
     let response;
 
@@ -45,24 +47,46 @@ export const apiServiceBaseQuery: BaseQueryFn<
       ...(params && { params }),
     };
 
-    switch (method) {
-      case 'GET':
-        response = await apiService.get(url, config);
-        break;
-      case 'POST':
-        response = await apiService.post(url, body, config);
-        break;
-      case 'PUT':
-        response = await apiService.put(url, body, config);
-        break;
-      case 'PATCH':
-        response = await apiService.patch(url, body, config);
-        break;
-      case 'DELETE':
-        response = await apiService.delete(url, config);
-        break;
-      default:
-        throw new Error(`Unsupported method: ${method}`);
+    if (useMock) {
+      switch (method) {
+        case 'GET':
+          response = await apiService.getMock(url, config);
+          break;
+        case 'POST':
+          response = await apiService.postMock(url, body, config);
+          break;
+        case 'PUT':
+          response = await apiService.putMock(url, body, config);
+          break;
+        case 'PATCH':
+          response = await apiService.patchMock(url, body, config);
+          break;
+        case 'DELETE':
+          response = await apiService.deleteMock(url, config);
+          break;
+        default:
+          throw new Error(`Unsupported method: ${method}`);
+      }
+    } else {
+      switch (method) {
+        case 'GET':
+          response = await apiService.get(url, config);
+          break;
+        case 'POST':
+          response = await apiService.post(url, body, config);
+          break;
+        case 'PUT':
+          response = await apiService.put(url, body, config);
+          break;
+        case 'PATCH':
+          response = await apiService.patch(url, body, config);
+          break;
+        case 'DELETE':
+          response = await apiService.delete(url, config);
+          break;
+        default:
+          throw new Error(`Unsupported method: ${method}`);
+      }
     }
 
     return { data: response.data };

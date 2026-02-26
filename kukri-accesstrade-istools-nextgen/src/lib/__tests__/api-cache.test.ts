@@ -466,7 +466,7 @@ describe('ApiCache', () => {
 
     it('SHOULD update size correctly after deletions WHEN delete is called WHEN condition is met', async () => {
       // given
-      const config = { method: 'GET' as const as const, url: '/api/test' };
+      const config = { method: 'GET' as const, url: '/api/test' };
       await cache.set(config, 'data');
       expect(cache.size()).toBe(1);
 

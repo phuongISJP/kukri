@@ -41,7 +41,6 @@ export const cfdApi = createApi({
           return [];
         }
         
-        console.log('[CFD API] getConfigurations transforming data:', { count: data.length });
         return fromApiResponseArrayFormat(data);
       },
     }),
@@ -174,7 +173,6 @@ export const cfdApi = createApi({
         return undefined;
       },
       async onQueryStarted({ configurationIds, status }, { dispatch, queryFulfilled }) {
-        console.log('[CFD API] toggleStatus onQueryStarted - applying optimistic update', { configurationIds, status });
         
         const patchResult = dispatch(
           cfdApi.util.updateQueryData('getConfigurations', undefined, (draft) => {

@@ -155,7 +155,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       expect(screen.getByTestId('cfd-filter-panel')).toBeInTheDocument();
     });
@@ -166,7 +166,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();
     });
@@ -177,7 +177,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       expect(screen.queryByTestId('cfd-form-modal')).not.toBeInTheDocument();
     });
@@ -190,7 +190,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -205,7 +205,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -221,7 +221,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -236,7 +236,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -252,7 +252,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -271,7 +271,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -294,7 +294,7 @@ describe('ClickFloodDetectionClient', () => {
       const mockCreateFn = mockCreateMutation[0];
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -313,7 +313,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -332,7 +332,7 @@ describe('ClickFloodDetectionClient', () => {
       // RTK Query automatically refetches via cache invalidation
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const addButton = screen.getByText('Add Rule');
       fireEvent.click(addButton);
@@ -361,7 +361,7 @@ describe('ClickFloodDetectionClient', () => {
       (useUpdateConfigurationMutation as jest.Mock).mockReturnValue(mockUpdateWithError);
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -388,7 +388,7 @@ describe('ClickFloodDetectionClient', () => {
       (useUpdateConfigurationMutation as jest.Mock).mockReturnValue(mockUpdateWithError);
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -407,7 +407,7 @@ describe('ClickFloodDetectionClient', () => {
       const mockUpdateFn = mockUpdateMutation[0];
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       const editButton = screen.getByText('Edit Rule');
       fireEvent.click(editButton);
@@ -455,7 +455,7 @@ describe('ClickFloodDetectionClient', () => {
 
       });
 
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
 
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();
@@ -478,7 +478,7 @@ describe('ClickFloodDetectionClient', () => {
         }],
       });
 
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();
     });
@@ -501,7 +501,7 @@ describe('ClickFloodDetectionClient', () => {
         },
       });
 
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       expect(screen.getByTestId('alert-dialog')).toBeInTheDocument();
       expect(screen.getByText('Test Alert')).toBeInTheDocument();
@@ -513,7 +513,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       expect(screen.queryByTestId('alert-dialog')).not.toBeInTheDocument();
     });
@@ -527,7 +527,7 @@ describe('ClickFloodDetectionClient', () => {
       (useCreateConfigurationMutation as jest.Mock).mockReturnValue(mockCreateWithLoading);
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       // then
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();
@@ -540,7 +540,7 @@ describe('ClickFloodDetectionClient', () => {
       (useUpdateConfigurationMutation as jest.Mock).mockReturnValue(mockUpdateWithLoading);
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
       // then
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();
@@ -554,7 +554,7 @@ describe('ClickFloodDetectionClient', () => {
       // No setup required
 
       // when
-      render(<ClickFloodDetectionClient />);
+      render(<ClickFloodDetectionClient hasWritePermission={true} />);
 
 
       expect(screen.getByTestId('cfd-data-table')).toBeInTheDocument();

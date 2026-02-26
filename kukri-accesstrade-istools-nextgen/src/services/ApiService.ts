@@ -382,6 +382,26 @@ export class ApiService implements ApiServiceInstance {
   }
 
   /**
+   * Mock API HEAD method
+   */
+  public headMock<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (!this.config.mockBaseUrl) {
+      throw new ApiError('Mock API URL not configured. Set NEXT_PUBLIC_MOCK_API_URL in environment variables.');
+    }
+    return this.request<T>({ ...config, method: 'HEAD', url, baseURL: this.config.mockBaseUrl });
+  }
+
+  /**
+   * Mock API OPTIONS method
+   */
+  public optionsMock<T = unknown>(url: string, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+    if (!this.config.mockBaseUrl) {
+      throw new ApiError('Mock API URL not configured. Set NEXT_PUBLIC_MOCK_API_URL in environment variables.');
+    }
+    return this.request<T>({ ...config, method: 'OPTIONS', url, baseURL: this.config.mockBaseUrl });
+  }
+
+  /**
    * Enhanced Mock API GET method with delay and error simulation
    */
   public async getMockWithDelay<T = unknown>(url: string, config?: ApiRequestConfig & { mockDelay?: number }): Promise<ApiResponse<T>> {

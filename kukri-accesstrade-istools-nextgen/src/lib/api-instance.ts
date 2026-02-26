@@ -134,6 +134,17 @@ export const api = {
   head: <T = unknown>(url: string, config?: ApiRequestConfig) => getApiService().head<T>(url, config),
   options: <T = unknown>(url: string, config?: ApiRequestConfig) => getApiService().options<T>(url, config),
   request: <T = unknown>(config: ApiRequestConfig) => getApiService().request<T>(config),
+
+  /** Mock API methods for testing and development */
+  getMock: <T = unknown>(url: string, config?: ApiRequestConfig) => getApiService().getMock<T>(url, config),
+  postMock: <T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig) => getApiService().postMock<T>(url, data, config),
+  putMock: <T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig) => getApiService().putMock<T>(url, data, config),
+  patchMock: <T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig) => getApiService().patchMock<T>(url, data, config),
+  deleteMock: <T = unknown>(url: string, config?: ApiRequestConfig) => getApiService().deleteMock<T>(url, config),
+  headMock: <T = unknown>(url: string, config?: ApiRequestConfig) => getApiService().headMock<T>(url, config),
+  optionsMock: <T = unknown>(url: string, config?: ApiRequestConfig) => getApiService().optionsMock<T>(url, config),
+  getWithDelay: <T = unknown>(url: string, config?: ApiRequestConfig & { mockDelay?: number }) => getApiService().getMockWithDelay<T>(url, config),
+  postWithDelay: <T = unknown>(url: string, data?: unknown, config?: ApiRequestConfig & { mockDelay?: number }) => getApiService().postMockWithDelay<T>(url, data, config),
 };
 
 export default getApiService;

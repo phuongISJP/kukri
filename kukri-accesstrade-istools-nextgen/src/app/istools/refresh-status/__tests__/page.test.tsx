@@ -298,8 +298,8 @@ describe('RefreshStatusPage', () => {
 
       // then
       expect(screen.getByTestId('month-status-table')).toBeInTheDocument();
-      expect(screen.getByTestId('active-tab')).toHaveTextContent('conversionConfirmed');
-      expect(screen.getByText('Table - 4 items')).toBeInTheDocument();
+      expect(screen.getByTestId('active-tab')).toHaveTextContent('all');
+      expect(screen.getByText('Table - 12 items')).toBeInTheDocument();
     });
 
     it('SHOULD render page container', () => {
@@ -392,8 +392,8 @@ describe('RefreshStatusPage', () => {
       });
       render(<RefreshStatusPage />);
 
-      // Initial state: conversionConfirmed (4 items)
-      expect(screen.getByText('Table - 4 items')).toBeInTheDocument();
+      // Initial state: all (12 items = 4+4+4 combined)
+      expect(screen.getByText('Table - 12 items')).toBeInTheDocument();
 
       // when switching to conversionOccurred
       fireEvent.click(screen.getByTestId('tab-conversionOccurred'));

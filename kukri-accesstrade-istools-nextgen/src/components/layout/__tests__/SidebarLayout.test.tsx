@@ -373,13 +373,15 @@ mockUseAuth.mockReturnValue({
         authState: {
           loading: false,
           isAuthenticated: true,
-          isSignedIn: true,
           user: null,
-          error: null
+          error: null,
+          accountId: null,
+          userUid: null,
+          secretKey: null,
 
       // then
       // Add assertions here
-    
+
         },
         signIn: jest.fn(),
         signOut: jest.fn(),
@@ -542,13 +544,15 @@ mockUseAuth.mockReturnValue({
         authState: {
           loading: false,
           isAuthenticated: false,
-          isSignedIn: false,
           user: null,
-          error: null
+          error: null,
+          accountId: null,
+          userUid: null,
+          secretKey: null,
 
       // then
       // Add assertions here
-    
+
         },
         signIn: jest.fn(),
         signOut: jest.fn(),

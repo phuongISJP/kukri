@@ -191,10 +191,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       const { container } = renderWithProviders(<Sidebar />);
@@ -280,10 +281,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       renderWithProviders(<Sidebar navigationItems={mockNavigationItems} />);
@@ -401,10 +403,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       renderWithProviders(<Sidebar navigationItems={mockNavigationItems} />);
@@ -442,10 +445,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       const { container } = renderWithProviders(<Sidebar />);
@@ -482,10 +486,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       renderWithProviders(<Sidebar navigationItems={mockNavigationItems} />);
@@ -509,10 +514,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       renderWithProviders(<Sidebar />);
@@ -534,10 +540,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       renderWithProviders(<Sidebar />);
@@ -560,10 +567,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       const { container } = renderWithProviders(<Sidebar />);
@@ -585,10 +593,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       const { container } = renderWithProviders(<Sidebar />);
@@ -611,10 +620,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       renderWithProviders(<Sidebar />);
@@ -636,10 +646,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       renderWithProviders(<Sidebar />);
@@ -662,10 +673,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       renderWithProviders(<Sidebar />);
@@ -686,10 +698,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       renderWithProviders(<Sidebar />);
@@ -797,10 +810,11 @@ mockUseSidebar.mockReturnValue({
         toggleCollapse: mockToggleCollapse,
         closeSidebar: mockCloseSidebar,
         openSidebar: jest.fn(),
+        setCollapsed: mockSetCollapsed,
 
       // then
       // Add assertions here
-    
+
       });
 
       const { container } = renderWithProviders(<Sidebar />);

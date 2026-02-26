@@ -45,6 +45,15 @@ describe('api-instance', () => {
       head: jest.fn(),
       options: jest.fn(),
       request: jest.fn(),
+      getMock: jest.fn(),
+      postMock: jest.fn(),
+      putMock: jest.fn(),
+      patchMock: jest.fn(),
+      deleteMock: jest.fn(),
+      headMock: jest.fn(),
+      optionsMock: jest.fn(),
+      getMockWithDelay: jest.fn(),
+      postMockWithDelay: jest.fn(),
     } as unknown as jest.Mocked<ApiService>;
 
     (ApiService as jest.MockedClass<typeof ApiService>).mockImplementation(() => mockApiService);
@@ -549,6 +558,31 @@ describe('api-instance', () => {
       // when/then
       await expect(responseInterceptor.onRejected?.(error)).rejects.toEqual(error);
     });
+
+    it('SHOULD handle dispatchEvent error gracefully WHEN handleAuthError throws WHEN condition is met', async () => {
+      // given
+      const originalWindow = global.window;
+      const originalDispatch = window.dispatchEvent;
+      const originalConsole = console.error;
+      const consoleErrorSpy = jest.fn();
+      console.error = consoleErrorSpy;
+
+      const dispatchError = new Error('dispatchEvent failed');
+      window.dispatchEvent = jest.fn(() => { throw dispatchError; });
+      (global as any).window = window;
+
+      getApiService();
+      const responseInterceptor = mockApiService.addResponseInterceptor.mock.calls[0][0];
+      const error = { name: 'ApiError' as const, status: 401, message: 'Unauthorized' };
+
+      // when/then
+      await expect(responseInterceptor.onRejected?.(error)).rejects.toEqual(error);
+      expect(consoleErrorSpy).toHaveBeenCalledWith('Failed to handle auth error:', dispatchError);
+
+      window.dispatchEvent = originalDispatch;
+      global.window = originalWindow;
+      console.error = originalConsole;
+    });
   });
 
   describe('request interceptor - auth headers', () => {
@@ -675,6 +709,129 @@ describe('api-instance', () => {
 
       global.window = originalWindow;
       global.document = originalDocument;
+    });
+  });
+
+  describe('api mock convenience methods', () => {
+    const mockResponse = { data: 'test', status: 200, statusText: 'OK', headers: {}, config: {} };
+
+    beforeEach(() => {
+      resetApiService();
+    });
+
+    it('SHOULD call service getMock method WHEN api.getMock is called', async () => {
+      // given
+      const url = '/api/test';
+      const config = { headers: { 'X-Test': 'value' } };
+      mockApiService.getMock.mockResolvedValue(mockResponse);
+
+      // when
+      await api.getMock(url, config);
+
+      // then
+      expect(mockApiService.getMock).toHaveBeenCalledWith(url, config);
+    });
+
+    it('SHOULD call service postMock method WHEN api.postMock is called', async () => {
+      // given
+      const url = '/api/test';
+      const data = { test: 'data' };
+      mockApiService.postMock.mockResolvedValue(mockResponse);
+
+      // when
+      await api.postMock(url, data);
+
+      // then
+      expect(mockApiService.postMock).toHaveBeenCalledWith(url, data, undefined);
+    });
+
+    it('SHOULD call service putMock method WHEN api.putMock is called', async () => {
+      // given
+      const url = '/api/test';
+      const data = { test: 'data' };
+      mockApiService.putMock.mockResolvedValue(mockResponse);
+
+      // when
+      await api.putMock(url, data);
+
+      // then
+      expect(mockApiService.putMock).toHaveBeenCalledWith(url, data, undefined);
+    });
+
+    it('SHOULD call service patchMock method WHEN api.patchMock is called', async () => {
+      // given
+      const url = '/api/test';
+      const data = { test: 'data' };
+      mockApiService.patchMock.mockResolvedValue(mockResponse);
+
+      // when
+      await api.patchMock(url, data);
+
+      // then
+      expect(mockApiService.patchMock).toHaveBeenCalledWith(url, data, undefined);
+    });
+
+    it('SHOULD call service deleteMock method WHEN api.deleteMock is called', async () => {
+      // given
+      const url = '/api/test';
+      mockApiService.deleteMock.mockResolvedValue(mockResponse);
+
+      // when
+      await api.deleteMock(url);
+
+      // then
+      expect(mockApiService.deleteMock).toHaveBeenCalledWith(url, undefined);
+    });
+
+    it('SHOULD call service headMock method WHEN api.headMock is called', async () => {
+      // given
+      const url = '/api/test';
+      mockApiService.headMock.mockResolvedValue(mockResponse);
+
+      // when
+      await api.headMock(url);
+
+      // then
+      expect(mockApiService.headMock).toHaveBeenCalledWith(url, undefined);
+    });
+
+    it('SHOULD call service optionsMock method WHEN api.optionsMock is called', async () => {
+      // given
+      const url = '/api/test';
+      mockApiService.optionsMock.mockResolvedValue(mockResponse);
+
+      // when
+      await api.optionsMock(url);
+
+      // then
+      expect(mockApiService.optionsMock).toHaveBeenCalledWith(url, undefined);
+    });
+
+    it('SHOULD call service getMockWithDelay method WHEN api.getWithDelay is called', async () => {
+      // given
+      const url = '/api/test';
+      const config = { mockDelay: 1000 };
+      mockApiService.getMockWithDelay.mockResolvedValue(mockResponse);
+
+      // when
+      await api.getWithDelay(url, config);
+
+      // then
+      expect(mockApiService.getMockWithDelay).toHaveBeenCalledWith(url, config);
+    });
+
+    it('SHOULD call service postMockWithDelay method WHEN api.postWithDelay is called', async () => {
+      // given
+      const url = '/api/test';
+      const data = { test: 'data' };
+      const config = { mockDelay: 1000 };
+      mockApiService.postMockWithDelay.mockResolvedValue(mockResponse);
+
+      // when
+      await api.postWithDelay(url, data, config);
+
+      // then
+      expect(mockApiService.postMockWithDelay).toHaveBeenCalledWith(url, data, config);
     });
   });
 

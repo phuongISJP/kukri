@@ -1,8 +1,13 @@
 import React from "react";
 
-type TabType = "conversionConfirmed" | "conversionOccurred" | "clickLog";
+type TabType =
+  | "all"
+  | "conversionConfirmed"
+  | "conversionOccurred"
+  | "clickLog";
 
 type TabCounts = {
+  all?: number;
   conversionConfirmed?: number;
   conversionOccurred?: number;
   clickLog?: number;
@@ -23,7 +28,7 @@ export default function RefreshStatusTabs({
 }: RefreshStatusTabsProps) {
   const getTabClassName = (tab: TabType) => {
     const baseClass =
-      "p-2 px-3 font-medium text-sm rounded-lg transition-colors";
+      "p-2 px-3 font-medium text-sm rounded-lg transition-colors flex";
     const activeClass =
       activeTab === tab
         ? "bg-black/80 text-white"
@@ -45,12 +50,24 @@ export default function RefreshStatusTabs({
   };
 
   return (
-    <div className={`flex gap-4 items-center ${className}`}>
+    <div
+      className={`flex gap-4 items-center flex-wrap sm:flex-nowrap ${className}`}
+    >
+      <button
+        className={getTabClassName("all")}
+        onClick={() => onTabChange("all")}
+      >
+        All
+        {renderBadge(counts?.all, activeTab === "all")}
+      </button>
       <button
         className={getTabClassName("conversionConfirmed")}
         onClick={() => onTabChange("conversionConfirmed")}
       >
-        Conversion Confirmed
+        <span className="flex shrink-0 gap-1">
+          <span className="hidden md:block">Conversion</span>{" "}
+          <span>Confirmed</span>
+        </span>
         {renderBadge(
           counts?.conversionConfirmed,
           activeTab === "conversionConfirmed",
@@ -60,7 +77,10 @@ export default function RefreshStatusTabs({
         className={getTabClassName("conversionOccurred")}
         onClick={() => onTabChange("conversionOccurred")}
       >
-        Conversion Occurred
+        <p className="flex shrink-0 gap-1">
+          <span className="hidden md:block">Conversion</span>{" "}
+          <span>Occurred</span>
+        </p>
         {renderBadge(
           counts?.conversionOccurred,
           activeTab === "conversionOccurred",
@@ -70,7 +90,9 @@ export default function RefreshStatusTabs({
         className={getTabClassName("clickLog")}
         onClick={() => onTabChange("clickLog")}
       >
-        Click Log
+        <p className="flex shrink-0 gap-1">
+          <span>Click</span> <span className="hidden md:block">Log</span>
+        </p>
         {renderBadge(counts?.clickLog, activeTab === "clickLog")}
       </button>
     </div>

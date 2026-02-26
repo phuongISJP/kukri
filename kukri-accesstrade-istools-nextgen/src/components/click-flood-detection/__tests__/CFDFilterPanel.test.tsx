@@ -41,6 +41,7 @@ describe('CFDFilterPanel', () => {
       search: mockSearch,
       setFilters: jest.fn(),
       clearResults: mockClearResults,
+      hasActiveFilters: false,
     });
   });
 
@@ -412,6 +413,7 @@ const user = userEvent.setup();
         search: mockSearch,
         setFilters: mockSetFilters,
         clearResults: mockClearResults,
+        hasActiveFilters: false,
       });
 
       // when
@@ -446,6 +448,7 @@ const user = userEvent.setup();
         search: mockSearch,
         setFilters: mockSetFilters,
         clearResults: mockClearResults,
+        hasActiveFilters: false,
       });
 
       // when
@@ -476,6 +479,7 @@ const user = userEvent.setup();
         search: mockSearch,
         setFilters: mockSetFilters,
         clearResults: mockClearResults,
+        hasActiveFilters: false,
       });
 
       // when
@@ -525,6 +529,7 @@ render(<CFDFilterPanel />);
         search: mockSearch,
         setFilters: jest.fn(),
         clearResults: mockClearResults,
+        hasActiveFilters: false,
       });
 
       render(<CFDFilterPanel />);
@@ -547,6 +552,7 @@ mockuseCFDConfigurationSearch.mockReturnValue({
         search: mockSearch,
         setFilters: jest.fn(),
         clearResults: mockClearResults,
+        hasActiveFilters: false,
       });
 
       const { container } = render(<CFDFilterPanel />);
@@ -571,6 +577,7 @@ mockuseCFDConfigurationSearch.mockReturnValue({
         search: mockSearch,
         setFilters: jest.fn(),
         clearResults: mockClearResults,
+        hasActiveFilters: false,
       });
 
       const { container } = render(<CFDFilterPanel />);
@@ -599,6 +606,7 @@ const customSearch = jest.fn();
         search: customSearch,
         setFilters: customSetFilters,
         clearResults: customClearResults,
+        hasActiveFilters: false,
 
       // then
       // Add assertions here
@@ -646,6 +654,7 @@ render(<CFDFilterPanel />);
         search: mockSearch,
         setFilters: mockSetFilters,
         clearResults: mockClearResults,
+        hasActiveFilters: false,
       });
 
       // when
@@ -717,6 +726,7 @@ mockuseCFDConfigurationSearch.mockReturnValue({
         search: mockSearch,
         setFilters: jest.fn(),
         clearResults: mockClearResults,
+        hasActiveFilters: false,
       });
 
       render(<CFDFilterPanel />);

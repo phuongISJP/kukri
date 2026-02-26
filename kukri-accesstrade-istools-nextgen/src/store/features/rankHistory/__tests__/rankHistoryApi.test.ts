@@ -26,7 +26,7 @@ jest.mock('../../../api/baseQuery', () => ({
 // Test wrapper component
 const createWrapper = (store: ReturnType<typeof makeStore>) => {
   return ({ children }: { children: React.ReactNode }) => {
-    return React.createElement(Provider, { store }, children);
+    return React.createElement(Provider, { store, children });
   };
 };
 

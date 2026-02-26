@@ -20,11 +20,8 @@ export interface MonthStatus {
   month: string; // "2026/01"
   yearMonth: string; // "202601"
   status: RefreshStatus;
-}
-
-export interface CurrentProcessing {
-  month: string;
-  type: ProcessingType;
+  startTime?: string;
+  endTime?: string;
 }
 
 export interface Summary {
@@ -33,6 +30,11 @@ export interface Summary {
   inProgress: number;
   pending: number;
   percentage: number;
+}
+
+export interface CurrentProcessing {
+  type: string;
+  month: string;
 }
 
 export interface RefreshStatusData {

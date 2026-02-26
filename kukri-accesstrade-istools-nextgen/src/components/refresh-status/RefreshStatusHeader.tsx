@@ -69,6 +69,7 @@ export default function RefreshStatusHeader({
         <div className="w-full h-56">
           <ArcProgress
             value={data.summary.percentage}
+            // subtitle={data.currentProcessing?.type}
           />
         </div>
         <div className="mt-2 space-y-1">

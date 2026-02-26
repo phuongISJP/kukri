@@ -8,11 +8,15 @@ import { LoadingSpinner } from "@/components/ui/tailwind";
 import { useRefreshStatus } from "@/hooks/useRefreshStatus";
 import React, { useState } from "react";
 
-type TabType = "conversionConfirmed" | "conversionOccurred" | "clickLog";
+type TabType =
+  | "all"
+  | "conversionConfirmed"
+  | "conversionOccurred"
+  | "clickLog";
 
 export default function RefreshStatusPage() {
   const { data, isLoading, isError, error } = useRefreshStatus();
-  const [activeTab, setActiveTab] = useState<TabType>("conversionConfirmed");
+  const [activeTab, setActiveTab] = useState<TabType>("all");
 
   if (isLoading) {
     return <LoadingSpinner message="Loading refresh status data..." />;
@@ -28,6 +32,12 @@ export default function RefreshStatusPage() {
 
   const getTabData = () => {
     switch (activeTab) {
+      case "all":
+        return [
+          ...data.conversionConfirmed.map((item) => ({ ...item, type: "Conversion Confirmed" as const })),
+          ...data.conversionOccurred.map((item) => ({ ...item, type: "Conversion Occurred" as const })),
+          ...data.clickLog.map((item) => ({ ...item, type: "Click Log" as const })),
+        ];
       case "conversionConfirmed":
         return data.conversionConfirmed;
       case "conversionOccurred":
@@ -35,7 +45,7 @@ export default function RefreshStatusPage() {
       case "clickLog":
         return data.clickLog;
       default:
-        return data.conversionConfirmed;
+        return [];
     }
   };
 
@@ -48,6 +58,7 @@ export default function RefreshStatusPage() {
           activeTab={activeTab}
           onTabChange={setActiveTab}
           counts={{
+            all:data.summary.total,
             conversionConfirmed: data.conversionConfirmed.length,
             conversionOccurred: data.conversionOccurred.length,
             clickLog: data.clickLog.length,

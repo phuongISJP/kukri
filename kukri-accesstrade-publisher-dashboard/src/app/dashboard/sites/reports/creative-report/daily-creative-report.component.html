@@ -1,111 +1,329 @@
-<div class="col-md-12">
-  <div class="panel background mb20 table-responsive">
-    <div class="panel-heading">
-      <h4 class="col-xs-11 d-inline-block mb5 left"><a href="javascript:;" routerLink="/dashboard/sites/reports/creative">{{"Creative Report" | translate}}</a> > {{"Daily" | translate}}</h4>
-      <div class="col-xs-1 display-mobile-only mt5">
-        <a (click)="isSearchingConditionExpanded = !isSearchingConditionExpanded;" class="icon-font24 ion" [class.ion-search]="!isSearchingConditionExpanded" [class.ion-android-close]="isSearchingConditionExpanded"></a>
+<div class="creative-report-container first-panel">
+  <div class="creative-page-header">
+    <a routerLink="/dashboard/sites/reports/creative">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+        <path
+          d="M73.4 297.4C60.9 309.9 60.9 330.2 73.4 342.7L233.4 502.7C245.9 515.2 266.2 515.2 278.7 502.7C291.2 490.2 291.2 469.9 278.7 457.4L173.3 352L544 352C561.7 352 576 337.7 576 320C576 302.3 561.7 288 544 288L173.3 288L278.7 182.6C291.2 170.1 291.2 149.8 278.7 137.3C266.2 124.8 245.9 124.8 233.4 137.3L73.4 297.3z"
+        />
+      </svg>
+    </a>
+    <span class="creative-page-header__title">{{ selectedCreative.name }}</span>
+  </div>
+  <div class="creative-report-search-wrapper">
+    <app-conversion-report-search
+      [conditions]="conditions"
+      [campaignsForSelector]="campaignsForSelector"
+      [conversionStatuses]="conversionStatuses"
+      (updateConditions)="onUpdateConditions($event)"
+      (showReport)="showReport()"
+    ></app-conversion-report-search>
+  </div>
+  <ng-container *ngIf="!isFindingReport">
+    <div *ngIf="report && report.length == 0" class="panel-body">
+      {{
+        "No report data is available for these criteria at the moment."
+          | translate
+      }}
+    </div>
+    <div class="chart-container">
+      <!-- Chart Header -->
+      <div class="metrics-header">
+        <div class="title-group">
+          <h3>Daily Metrics Comparison Chart</h3>
+          <span>{{ getSelectedPeriodText() | translate }}</span>
+        </div>
+
+        <div class="controls" *ngIf="chartSeriesNames">
+          <!-- Dropdown Chart Series -->
+          <div class="filter-item metrics-header-dropdown" ngbDropdown>
+            <button
+              class="filter-pill-btn"
+              [class.filter-pill-btn--selected]="chartSeriesName"
+              ngbDropdownToggle
+            >
+              <span>{{ chartSeriesName | translate }}</span>
+              <span class="material-symbols-outlined chevron-icon">
+                keyboard_arrow_down
+              </span>
+            </button>
+            <div ngbDropdownMenu class="filter-dropdown-menu status-dropdown">
+              <div class="filter-dropdown-content">
+                <div class="filter-section">
+                  <div class="dropdown-options">
+                    <div
+                      class="dropdown-option"
+                      *ngFor="let name of chartSeriesNames"
+                      [class.selected]="chartSeriesName === name"
+                      (click)="onChartSeriesChanged(name)"
+                    >
+                      <span class="option-label">{{ name | translate }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <span class="vs">vs</span>
+
+          <!-- Dropdown Comparison Chart Series -->
+          <div class="filter-item metrics-header-dropdown" ngbDropdown>
+            <button
+              class="filter-pill-btn"
+              [class.filter-pill-btn--selected]="chartSeriesName"
+              ngbDropdownToggle
+            >
+              <span>{{ comparisonChartSeriesName | translate }}</span>
+              <span class="material-symbols-outlined chevron-icon">
+                keyboard_arrow_down
+              </span>
+            </button>
+            <div
+              ngbDropdownMenu
+              class="filter-dropdown-menu status-dropdown filter-dropdown-menu-right"
+            >
+              <div class="filter-dropdown-content">
+                <div class="filter-section">
+                  <div class="dropdown-options">
+                    <div
+                      class="dropdown-option"
+                      *ngFor="let name of chartSeriesNames"
+                      [class.selected]="comparisonChartSeriesName === name"
+                      (click)="onComparisonChartSeriesChanged(name)"
+                    >
+                      <span class="option-label">{{ name | translate }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <highcharts-chart
+        *ngIf="
+          chartOptions && chartOptions.series && chartOptions.series.length > 0
+        "
+        [Highcharts]="Highcharts"
+        [options]="chartOptions"
+        style="width: 100%; height: 400px; display: block"
+      >
+      </highcharts-chart>
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="tableData && tableData.length > 0">
+      <!-- Table Header -->
+      <div class="cv-table-header">
+        <span class="table-header-title">Daily Creative</span>
+        <div class="table-actions-right">
+          <button
+            [showLoading]="showLoadingBtn"
+            [disabled]="showLoadingBtn"
+            type="button"
+            #downloadButton
+            class="cv-download-btn"
+            (click)="onDownloadButtonClick($event)"
+          >
+            <span *ngIf="!showLoadingBtn" class="material-symbols-outlined">
+              download
+            </span>
+            {{ "Download" | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div class="unified-content-container">
+        <!-- Desktop -->
+        <div class="cv-table-wrapper">
+          <div class="cv-table-container">
+            <table class="cv-table">
+              <thead>
+                <tr class="table-header-row">
+                  <th>
+                    {{ "Date" | translate }}
+                  </th>
+                  <th>
+                    {{ "Impressions" | translate }}
+                  </th>
+                  <th>
+                    {{ "Clicks" | translate }}
+                  </th>
+                  <th class="right-col">
+                    {{ "CTR" | translate }}
+                  </th>
+                  <th class="right-col">
+                    {{ "Conversions" | translate }}
+                  </th>
+                  <th class="right-col">
+                    {{ "CVR" | translate }}
+                  </th>
+                  <th class="right-col">
+                    {{ "Transaction Items" | translate }}
+                  </th>
+                  <th class="right-col">
+                    {{ "Transaction Amount" | translate }}
+                  </th>
+                  <th class="right-col">
+                    {{ "Reward" | translate }}
+                  </th>
+                  <th class="right-col">
+                    {{ "EPC" | translate }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let creativeItem of tableData; let i = index"
+                  class="table-row"
+                >
+                  <td>
+                    {{ creativeItem.date | customDate: "MMM DD, YYYY" }}
+                  </td>
+
+                  <td>
+                    {{ creativeItem.impressions | thousandsSeparator }}
+                  </td>
+
+                  <td>
+                    {{ creativeItem.clicks | thousandsSeparator }}
+                  </td>
+
+                  <td class="right-cell">
+                    {{ creativeItem.clickThroughRate | percentage }}
+                  </td>
+
+                  <td class="right-cell">
+                    {{ creativeItem.conversions | thousandsSeparator }}
+                  </td>
+
+                  <td class="right-cell">
+                    {{ creativeItem.conversionRate | percentage }}
+                  </td>
+
+                  <td class="right-cell">
+                    {{ creativeItem.transactionItems | thousandsSeparator }}
+                  </td>
+
+                  <td class="right-cell">
+                    {{ creativeItem.transactionAmount | thousandsSeparator }}
+                  </td>
+
+                  <td class="right-cell">
+                    {{ creativeItem.reward | thousandsSeparator }}
+                  </td>
+
+                  <td class="right-cell">
+                    {{ creativeItem.earningsPerClick | thousandsSeparator }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Mobile -->
+        <div class="report-list">
+          <div
+            *ngFor="let creativeItem of tableData; let i = index"
+            class="report-item"
+          >
+            <span class="report-title">
+              {{ creativeItem.date | customDate: "MMM DD, YYYY" }}
+            </span>
+
+            <div class="report-grid">
+              <div class="report-cell">
+                <span class="report-label">{{
+                  "Impressions" | translate
+                }}</span>
+                <span class="report-value">
+                  {{ creativeItem.impressions | thousandsSeparator }}
+                </span>
+              </div>
+
+              <div class="report-cell">
+                <span class="report-label">{{ "Clicks" | translate }}</span>
+                <span class="report-value">
+                  {{ creativeItem.clicks | thousandsSeparator }}
+                </span>
+              </div>
+
+              <div class="report-cell">
+                <span class="report-label">{{ "CTR" | translate }}</span>
+                <span class="report-value">
+                  {{ creativeItem.clickThroughRate | percentage }}
+                </span>
+              </div>
+
+              <div class="report-cell">
+                <span class="report-label">{{
+                  "Conversions" | translate
+                }}</span>
+                <span class="report-value">
+                  {{ creativeItem.conversions | thousandsSeparator }}
+                </span>
+              </div>
+
+              <div class="report-cell">
+                <span class="report-label">{{ "CVR" | translate }}</span>
+                <span class="report-value">
+                  {{ creativeItem.conversionRate | percentage }}
+                </span>
+              </div>
+
+              <div class="report-cell">
+                <span class="report-label">{{
+                  "Transaction Items" | translate
+                }}</span>
+                <span class="report-value">
+                  {{ creativeItem.transactionItems | thousandsSeparator }}
+                </span>
+              </div>
+
+              <div class="report-cell">
+                <span class="report-label">{{
+                  "Transaction Amount" | translate
+                }}</span>
+                <span class="report-value">
+                  {{ creativeItem.transactionAmount | thousandsSeparator }}
+                </span>
+              </div>
+
+              <div class="report-cell">
+                <span class="report-label">{{ "Reward" | translate }}</span>
+                <span class="report-value">
+                  {{ creativeItem.reward | thousandsSeparator }}
+                </span>
+              </div>
+
+              <div class="report-cell">
+                <span class="report-label">{{ "EPC" | translate }}</span>
+                <span class="report-value">
+                  {{ creativeItem.earningsPerClick | thousandsSeparator }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Pagination -->
+        <div class="pagination-section">
+          <custom-pagination
+            *ngIf="allItemsCount > 0"
+            [currentPage]="currentPage"
+            [totalItems]="allItemsCount"
+            [pageSize]="currentPageSize"
+            [itemLabel]="'campaigns'"
+            (pageChange)="onPageChanged($event)"
+            (pageSizeChange)="onPageSizeChanged($event)"
+          >
+          </custom-pagination>
+        </div>
       </div>
     </div>
-    <br>
-    <hr>
-    <div *ngIf="isSearchingConditionExpanded" class="panel-body">
-      <form role="form" class="form-horizontal ng-pristine ng-valid">
-        <div class="row">
-          <div class="form-group">
-            <label class="col-md-1 control-label">{{"Period" | translate}}</label>
-            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <input appDateRangePicker
-                     customDateRangePicker
-                     name="dateRangePicker"
-                     class="form-control"
-                     [options]="dateRangePicker.options"
-                     [ngModel]="dateRangePicker.range"
-                     (selected)="onDateRangeSelected($event)"
-                     readonly="readonly" />
-            </div>
-            <label class="col-md-2 control-label">{{"Conversion status" | translate}}</label>
-            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group">
-            <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
-            <div class="col-md-3">
-              <single-autocomplete name="campaign" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
-            </div>
-            <label class="col-md-2 control-label">{{"Creative" | translate}}</label>
-            <div class="col-md-3">
-              <single-autocomplete name="campaign" [hasChildren]="hasCreativeChildren" [selectedItem]="selectedCreative" [itemGroups]="creativesForSelector" (onItemChanged)="onCreativeChanged($event)"></single-autocomplete>
-            </div>
-            <div class="col-md-1 control-label mt20-xs">
-              <button class="btn btn-primary w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
-            </div>
-          </div>
-        </div>
-      </form>
-    </div>
-      <ng-container *ngIf="!isFindingReport">
-        <div class="panel-body table-responsive scroll-y-auto-xs">
-          <div *ngIf="report && report.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
-          <label class="control-label dropdown dropdown-legend">
-            <div *ngIf="chartOptions && chartSeriesNames">
-              <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-default]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-                {{chartSeriesName | translate}}
-                <span class="caret"></span>
-              </button>
-              <ul class="dropdown-menu">
-                <li *ngFor="let name of chartSeriesNames">
-                  <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name | translate}}</a>
-                </li>
-              </ul>
-            </div>
-          </label>
-          <label *ngIf="chartOptions && !isInDateRangeComparison" class="ml5 mr5">VS</label>
-          <label *ngIf="!isInDateRangeComparison" class="control-label dropdown dropdown-legend">
-            <div *ngIf="chartOptions && chartSeriesNames">
-              <button *ngIf="comparisonChartSeriesName" class="btn btn-info btn-legend" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-                {{comparisonChartSeriesName | translate}}
-                <span class="caret"></span>
-              </button>
-              <ul class="dropdown-menu">
-                <li *ngFor="let comparisonName of chartSeriesNames">
-                  <a href="javascript:;" (click)="onComparisonChartSeriesChanged(comparisonName)">{{comparisonName | translate}}</a>
-                </li>
-              </ul>
-            </div>
-          </label>
-          <div class="w500px-xs">
-            <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawComparisonChart()"></google-chart>
-          </div>
-        </div>
-        <div class="report-controller-container" *ngIf="tableOptions">
-          <div class="page-size-controller">
-            <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-              <li  class="floating-sidebar dropdown">
-                <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
-                  {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
-                </button>
-                <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
-                  <li>
-                    <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="download-btn-container">
-            <button [showLoading]="showLoadingBtn" class="btn" type="button" (click)="exportTableToCSV(report, dailyCreativeReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.creativeDailyReport)"><i *ngIf="!showLoadingBtn"  class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
-          </div>
-        </div>
-        <div class="panel-body">
-          <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
-        </div>
-      </ng-container>
-      <div class="loading" *ngIf="isFindingReport">
-          <ngx-loading [show]="true"></ngx-loading>
-      </div>
+  </ng-container>
+  <div class="loading" *ngIf="isFindingReport">
+    <ngx-loading [show]="true"></ngx-loading>
   </div>
 </div>
 <app-loader [isLoaderVisible]="isLoading"></app-loader>

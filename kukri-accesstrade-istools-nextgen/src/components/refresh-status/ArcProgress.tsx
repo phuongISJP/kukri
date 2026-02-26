@@ -16,7 +16,6 @@ export function ArcProgress({ value, className, subtitle }: ArcProgressProps) {
   return (
     <svg viewBox="0 0 220 140" className={`w-full h-full ${className}`}>
       <defs>
-        {/* Diagonal stripe pattern */}
         <pattern
           id="diagonal"
           patternUnits="userSpaceOnUse"
@@ -28,7 +27,6 @@ export function ArcProgress({ value, className, subtitle }: ArcProgressProps) {
         </pattern>
       </defs>
 
-      {/* Background */}
       <path
         d="M20 110 A90 90 0 0 1 200 110"
         stroke="url(#diagonal)"
@@ -37,7 +35,6 @@ export function ArcProgress({ value, className, subtitle }: ArcProgressProps) {
         strokeLinecap="round"
       />
 
-      {/* Progress */}
       <path
         d="M20 110 A90 90 0 0 1 200 110"
         stroke="#1f7a4f"
@@ -48,7 +45,6 @@ export function ArcProgress({ value, className, subtitle }: ArcProgressProps) {
         strokeLinecap="round"
       />
 
-      {/* Text */}
       <text
         x="110"
         y="95"

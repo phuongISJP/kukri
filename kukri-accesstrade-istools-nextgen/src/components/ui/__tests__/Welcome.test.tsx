@@ -406,9 +406,9 @@ describe('WelcomePage', () => {
       const textSection = container.querySelector('.flex.flex-col.gap-5.pt-12.lg\\:pt-0.max-w-md.lg\\:max-w-lg.flex-1.lg\\:text-left.text-center');
       const imageContainer = container.querySelector('.flex-shrink-0.animate-float');
 
-      expect(mainWrapper).toContainElement(contentContainer as Element);
-      expect(contentContainer).toContainElement(textSection as Element);
-      expect(contentContainer).toContainElement(imageContainer as Element);
+      expect(mainWrapper).toContainElement(contentContainer as HTMLElement);
+      expect(contentContainer).toContainElement(textSection as HTMLElement);
+      expect(contentContainer).toContainElement(imageContainer as HTMLElement);
     });
   });
 

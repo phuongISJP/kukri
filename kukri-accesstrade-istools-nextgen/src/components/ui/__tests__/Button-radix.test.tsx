@@ -269,7 +269,7 @@ describe('TailwindButton', () => {
 
       // when
       render(
-        <TailwindButton variant="primary">Button</TailwindButton>
+        <TailwindButton variant="default">Button</TailwindButton>
       );
 
       // then
@@ -282,7 +282,7 @@ describe('TailwindButton', () => {
 
       // when
       render(
-        <TailwindButton variant="success">Button</TailwindButton>
+        <TailwindButton variant="secondary">Button</TailwindButton>
       );
 
       // then
@@ -295,7 +295,7 @@ describe('TailwindButton', () => {
 
       // when
       render(
-        <TailwindButton variant="danger">Button</TailwindButton>
+        <TailwindButton variant="destructive">Button</TailwindButton>
       );
 
       // then

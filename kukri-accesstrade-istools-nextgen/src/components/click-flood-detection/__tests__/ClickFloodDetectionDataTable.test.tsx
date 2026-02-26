@@ -185,7 +185,7 @@ render(<ClickFloodDetectionDataTable />);
         createMockRule(2),
       ];
 
-      render(<ClickFloodDetectionDataTable initialData={initialData} />);
+      render(<ClickFloodDetectionDataTable data={initialData} />);
 
       const updateButton = screen.getByText('Update Rule');
       
@@ -231,7 +231,7 @@ render(<ClickFloodDetectionDataTable />);
         createMockRule(3),
       ];
 
-      render(<ClickFloodDetectionDataTable initialData={initialData} />);
+      render(<ClickFloodDetectionDataTable data={initialData} />);
 
       const bulkButton = screen.getByText('Bulk Action');
       

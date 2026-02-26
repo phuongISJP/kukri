@@ -681,7 +681,7 @@ describe('ApiService Mock Methods', () => {
       try {
         // Mock fetch to capture the signal
         mockFetch.mockImplementation((url, options) => {
-          capturedSignal = options?.signal;
+          capturedSignal = options?.signal ?? undefined;
           return Promise.resolve(createMockResponse({
             json: () => Promise.resolve({ data: 'test' }),
           }));

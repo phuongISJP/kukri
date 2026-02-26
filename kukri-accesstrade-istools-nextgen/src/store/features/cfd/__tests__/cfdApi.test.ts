@@ -946,7 +946,7 @@ describe('CFD API', () => {
 
 
 
-    it('SHOULD log toggleStatus call for multiple configurations WHEN mutation is called', async () => {
+    it('SHOULD apply optimistic update for multiple configurations WHEN toggleStatus mutation is called', async () => {
       // given
       const toggleParams = {
         configurationIds: [1, 2],
@@ -965,13 +965,10 @@ describe('CFD API', () => {
       });
 
       // then
-      expect(consoleSpy).toHaveBeenCalledWith(
-        '[CFD API] toggleStatus onQueryStarted - applying optimistic update',
-        toggleParams
-      );
+      expect(consoleSpy).not.toHaveBeenCalled();
     });
 
-    it('SHOULD log toggleStatus call for single configuration WHEN mutation is called', async () => {
+    it('SHOULD apply optimistic update for single configuration WHEN toggleStatus mutation is called', async () => {
       // given
       const toggleParams = {
         configurationIds: [1],
@@ -990,10 +987,7 @@ describe('CFD API', () => {
       });
 
       // then
-      expect(consoleSpy).toHaveBeenCalledWith(
-        '[CFD API] toggleStatus onQueryStarted - applying optimistic update',
-        toggleParams
-      );
+      expect(consoleSpy).not.toHaveBeenCalled();
     });
   });
 

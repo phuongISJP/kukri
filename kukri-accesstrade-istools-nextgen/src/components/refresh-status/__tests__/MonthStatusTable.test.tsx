@@ -607,7 +607,7 @@ describe('MonthStatusTable', () => {
 
       // then
       const columnHeaders = screen.getAllByRole('columnheader');
-      expect(columnHeaders).toHaveLength(2);
+      expect(columnHeaders).toHaveLength(4);
     });
 
     it('SHOULD use td elements for data cells', () => {
@@ -619,7 +619,7 @@ describe('MonthStatusTable', () => {
 
       // then
       const cells = screen.getAllByRole('cell');
-      expect(cells).toHaveLength(2); // Month cell + Status cell
+      expect(cells).toHaveLength(4); // Month + Status + Start time + End time
     });
 
     it('SHOULD have properly structured rows for screen readers', () => {
@@ -634,11 +634,11 @@ describe('MonthStatusTable', () => {
       expect(rows).toHaveLength(3); // 1 header + 2 data rows
 
       // Header row should have columnheaders
-      expect(within(rows[0]).getAllByRole('columnheader')).toHaveLength(2);
+      expect(within(rows[0]).getAllByRole('columnheader')).toHaveLength(4);
 
       // Data rows should have cells
-      expect(within(rows[1]).getAllByRole('cell')).toHaveLength(2);
-      expect(within(rows[2]).getAllByRole('cell')).toHaveLength(2);
+      expect(within(rows[1]).getAllByRole('cell')).toHaveLength(4);
+      expect(within(rows[2]).getAllByRole('cell')).toHaveLength(4);
     });
   });
 

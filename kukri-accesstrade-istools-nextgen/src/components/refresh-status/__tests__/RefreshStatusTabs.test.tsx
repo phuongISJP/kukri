@@ -15,7 +15,7 @@ describe('RefreshStatusTabs', () => {
   });
 
   describe('Basic rendering', () => {
-    it('SHOULD render all three tabs WHEN component mounts', () => {
+    it('SHOULD render all four tabs WHEN component mounts', () => {
       // given
       // No setup required
 
@@ -28,12 +28,13 @@ describe('RefreshStatusTabs', () => {
       );
 
       // then
-      expect(screen.getByText('Conversion Confirmed')).toBeInTheDocument();
-      expect(screen.getByText('Conversion Occurred')).toBeInTheDocument();
-      expect(screen.getByText('Click Log')).toBeInTheDocument();
+      expect(screen.getByText('All')).toBeInTheDocument();
+      expect(screen.getByText('Confirmed')).toBeInTheDocument();
+      expect(screen.getByText('Occurred')).toBeInTheDocument();
+      expect(screen.getByText('Click')).toBeInTheDocument();
     });
 
-    it('SHOULD render three button elements WHEN component mounts', () => {
+    it('SHOULD render four button elements WHEN component mounts', () => {
       // given
       // No setup required
 
@@ -47,7 +48,7 @@ describe('RefreshStatusTabs', () => {
 
       // then
       const buttons = screen.getAllByRole('button');
-      expect(buttons).toHaveLength(3);
+      expect(buttons).toHaveLength(4);
     });
   });
 
@@ -65,7 +66,7 @@ describe('RefreshStatusTabs', () => {
       );
 
       // then
-      const activeButton = screen.getByText('Conversion Confirmed').closest('button');
+      const activeButton = screen.getByText('Confirmed').closest('button');
       expect(activeButton?.className).toContain('bg-black/80');
       expect(activeButton?.className).toContain('text-white');
     });
@@ -83,7 +84,7 @@ describe('RefreshStatusTabs', () => {
       );
 
       // then
-      const activeButton = screen.getByText('Conversion Occurred').closest('button');
+      const activeButton = screen.getByText('Occurred').closest('button');
       expect(activeButton?.className).toContain('bg-black/80');
       expect(activeButton?.className).toContain('text-white');
     });
@@ -101,7 +102,7 @@ describe('RefreshStatusTabs', () => {
       );
 
       // then
-      const activeButton = screen.getByText('Click Log').closest('button');
+      const activeButton = screen.getByText('Click').closest('button');
       expect(activeButton?.className).toContain('bg-black/80');
       expect(activeButton?.className).toContain('text-white');
     });
@@ -119,8 +120,8 @@ describe('RefreshStatusTabs', () => {
       );
 
       // then
-      const inactiveButton1 = screen.getByText('Conversion Occurred').closest('button');
-      const inactiveButton2 = screen.getByText('Click Log').closest('button');
+      const inactiveButton1 = screen.getByText('Occurred').closest('button');
+      const inactiveButton2 = screen.getByText('Click').closest('button');
 
       expect(inactiveButton1?.className).toContain('bg-gray-100');
       expect(inactiveButton1?.className).toContain('text-gray-700');
@@ -140,7 +141,7 @@ describe('RefreshStatusTabs', () => {
       );
 
       // when
-      const conversionConfirmedButton = screen.getByText('Conversion Confirmed');
+      const conversionConfirmedButton = screen.getByText('Confirmed').closest('button')!;
       fireEvent.click(conversionConfirmedButton);
 
       // then
@@ -158,7 +159,7 @@ describe('RefreshStatusTabs', () => {
       );
 
       // when
-      const conversionOccurredButton = screen.getByText('Conversion Occurred');
+      const conversionOccurredButton = screen.getByText('Occurred').closest('button')!;
       fireEvent.click(conversionOccurredButton);
 
       // then
@@ -176,7 +177,7 @@ describe('RefreshStatusTabs', () => {
       );
 
       // when
-      const clickLogButton = screen.getByText('Click Log');
+      const clickLogButton = screen.getByText('Click').closest('button')!;
       fireEvent.click(clickLogButton);
 
       // then
@@ -194,7 +195,7 @@ describe('RefreshStatusTabs', () => {
       );
 
       // when
-      const activeButton = screen.getByText('Conversion Confirmed');
+      const activeButton = screen.getByText('Confirmed').closest('button')!;
       fireEvent.click(activeButton);
 
       // then
@@ -450,7 +451,7 @@ describe('RefreshStatusTabs', () => {
       );
 
       // Verify initial state
-      const conversionConfirmedButton = screen.getByText('Conversion Confirmed').closest('button');
+      const conversionConfirmedButton = screen.getByText('Confirmed').closest('button');
       expect(conversionConfirmedButton?.className).toContain('bg-black/80');
 
       // when
@@ -462,11 +463,11 @@ describe('RefreshStatusTabs', () => {
       );
 
       // then
-      const clickLogButton = screen.getByText('Click Log').closest('button');
+      const clickLogButton = screen.getByText('Click').closest('button');
       expect(clickLogButton?.className).toContain('bg-black/80');
       expect(clickLogButton?.className).toContain('text-white');
 
-      const updatedConversionConfirmedButton = screen.getByText('Conversion Confirmed').closest('button');
+      const updatedConversionConfirmedButton = screen.getByText('Confirmed').closest('button');
       expect(updatedConversionConfirmedButton?.className).toContain('bg-gray-100');
       expect(updatedConversionConfirmedButton?.className).toContain('text-gray-700');
     });
@@ -553,7 +554,7 @@ describe('RefreshStatusTabs', () => {
       expect(screen.getByText('5')).toBeInTheDocument();
       // No other badges should be rendered
       const buttons = screen.getAllByRole('button');
-      expect(buttons).toHaveLength(3);
+      expect(buttons).toHaveLength(4);
     });
 
     it('SHOULD handle empty counts object', () => {

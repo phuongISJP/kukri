@@ -358,7 +358,7 @@ describe('InterceptorManager', () => {
       // given
       const onFulfilled = jest.fn((response: ApiResponse) => ({
         ...(response as any),
-        data: { ...response.data, modified: true },
+        data: { ...(response.data as Record<string, unknown>), modified: true },
       }));
       manager.addResponseInterceptor({ onFulfilled });
       const response: ApiResponse = {
@@ -381,11 +381,11 @@ describe('InterceptorManager', () => {
       // given
       const interceptor1 = jest.fn((response: ApiResponse) => ({
         ...(response as any),
-        data: { ...response.data, first: true },
+        data: { ...(response.data as Record<string, unknown>), first: true },
       }));
       const interceptor2 = jest.fn((response: ApiResponse) => ({
         ...(response as any),
-        data: { ...response.data, second: true },
+        data: { ...(response.data as Record<string, unknown>), second: true },
       }));
       manager.addResponseInterceptor({ onFulfilled: interceptor1 });
       manager.addResponseInterceptor({ onFulfilled: interceptor2 });

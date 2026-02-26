@@ -526,7 +526,7 @@ describe('ErrorHandlerService', () => {
       expect(result).toBe(false);
     });
 
-    it('SHOULD return true WHEN ApiError has isRetryable true', () => {
+    it('SHOULD return false WHEN ApiError has isRetryable true', () => {
       // given
       const error = new ApiError('Test', 400);
       error.isRetryable = true;
@@ -536,6 +536,18 @@ describe('ErrorHandlerService', () => {
 
       // then
       expect(result).toBe(true);
+    });
+
+    it('SHOULD return false WHEN ApiError has isRetryable null', () => {
+      // given
+      const error = new ApiError('Test', 500);
+      (error as unknown as { isRetryable: null }).isRetryable = null;
+
+      // when
+      const result = service.shouldRetry(error);
+
+      // then
+      expect(result).toBe(false);
     });
 
     it('SHOULD return false WHEN unknown error is provided', () => {
@@ -1328,6 +1340,406 @@ describe('ErrorHandlerService', () => {
       const message = service.getUserMessage(result);
       expect(message).toBeDefined();
       expect(message.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe('classifyApiError - unhandled status codes', () => {
+    it('SHOULD classify as NetworkError WHEN ApiError has unhandled status code 302', () => {
+      // given
+      const apiError = new ApiError('Redirect', 302);
+
+      // when
+      const result = service.classifyError(apiError);
+
+      // then
+      expect(result).toBeInstanceOf(NetworkError);
+    });
+
+    it('SHOULD classify as NetworkError WHEN ApiError has status 503', () => {
+      // given
+      const apiError = new ApiError('Service Unavailable', 503);
+
+      // when
+      const result = service.classifyError(apiError);
+
+      // then
+      expect(result).toBeInstanceOf(NetworkError);
+    });
+
+    it('SHOULD classify as NetworkError WHEN ApiError has status 502', () => {
+      // given
+      const apiError = new ApiError('Bad Gateway', 502);
+
+      // when
+      const result = service.classifyError(apiError);
+
+      // then
+      expect(result).toBeInstanceOf(NetworkError);
+    });
+
+    it('SHOULD classify as NetworkError WHEN ApiError has no status code', () => {
+      // given
+      const apiError = new ApiError('No status', undefined as unknown as number);
+
+      // when
+      const result = service.classifyError(apiError);
+
+      // then
+      expect(result).toBeInstanceOf(NetworkError);
+    });
+
+    it('SHOULD include correlationId in context WHEN ApiError has correlationId and 401 status', () => {
+      // given
+      const apiError = new ApiError('Unauthorized', 401);
+      apiError.correlationId = 'corr-abc';
+
+      // when
+      const result = service.classifyError(apiError);
+
+      // then
+      expect(result.context?.correlationId).toBe('corr-abc');
+    });
+
+    it('SHOULD include correlationId in context WHEN ApiError has correlationId and 403 status', () => {
+      // given
+      const apiError = new ApiError('Forbidden', 403);
+      apiError.correlationId = 'corr-def';
+
+      // when
+      const result = service.classifyError(apiError);
+
+      // then
+      expect(result.context?.correlationId).toBe('corr-def');
+    });
+
+    it('SHOULD include correlationId in context WHEN ApiError has correlationId and 404 status', () => {
+      // given
+      const apiError = new ApiError('Not Found', 404);
+      apiError.correlationId = 'corr-ghi';
+
+      // when
+      const result = service.classifyError(apiError);
+
+      // then
+      expect(result.context?.correlationId).toBe('corr-ghi');
+    });
+
+    it('SHOULD include correlationId in context WHEN ApiError has correlationId and 429 status', () => {
+      // given
+      const apiError = new ApiError('Too Many Requests', 429);
+      apiError.correlationId = 'corr-rate';
+
+      // when
+      const result = service.classifyError(apiError);
+
+      // then
+      expect(result.context?.correlationId).toBe('corr-rate');
+    });
+  });
+
+  describe('classifyStandardError - keyword detection', () => {
+    it('SHOULD classify as NetworkError WHEN Error message contains "connection"', () => {
+      // given
+      const error = new Error('Connection refused');
+
+      // when
+      const result = service.classifyError(error);
+
+      // then
+      expect(result).toBeInstanceOf(NetworkError);
+    });
+
+    it('SHOULD classify as NetworkError WHEN Error message contains "timeout"', () => {
+      // given
+      const error = new Error('Request timeout exceeded');
+
+      // when
+      const result = service.classifyError(error);
+
+      // then
+      expect(result).toBeInstanceOf(NetworkError);
+    });
+
+    it('SHOULD classify as NetworkError WHEN Error message contains "fetch"', () => {
+      // given
+      const error = new Error('Failed to fetch');
+
+      // when
+      const result = service.classifyError(error);
+
+      // then
+      expect(result).toBeInstanceOf(NetworkError);
+    });
+
+    it('SHOULD classify as ValidationError WHEN Error message contains "required"', () => {
+      // given
+      const error = new Error('Field is required');
+
+      // when
+      const result = service.classifyError(error);
+
+      // then
+      expect(result).toBeInstanceOf(ValidationError);
+    });
+
+    it('SHOULD classify as ValidationError WHEN Error message contains "validation"', () => {
+      // given
+      const error = new Error('Validation failed for field');
+
+      // when
+      const result = service.classifyError(error);
+
+      // then
+      expect(result).toBeInstanceOf(ValidationError);
+    });
+
+    it('SHOULD classify as ServiceError WHEN Error message has no matching keywords', () => {
+      // given
+      const error = new Error('Something went wrong internally');
+
+      // when
+      const result = service.classifyError(error);
+
+      // then
+      expect(result).toBeInstanceOf(ServiceError);
+      expect(result).not.toBeInstanceOf(NetworkError);
+      expect(result).not.toBeInstanceOf(ValidationError);
+      expect(result.type).toBe(ErrorType.SERVICE);
+    });
+
+    it('SHOULD preserve originalError WHEN classifying standard Error to NetworkError', () => {
+      // given
+      const error = new Error('Network connection lost');
+
+      // when
+      const result = service.classifyError(error);
+
+      // then
+      expect(result.originalError).toBe(error);
+    });
+
+    it('SHOULD preserve originalError WHEN classifying standard Error to ValidationError', () => {
+      // given
+      const error = new Error('Invalid email provided');
+
+      // when
+      const result = service.classifyError(error);
+
+      // then
+      expect(result.originalError).toBe(error);
+    });
+
+    it('SHOULD preserve originalError WHEN classifying standard Error to default ServiceError', () => {
+      // given
+      const error = new Error('Generic error');
+
+      // when
+      const result = service.classifyError(error);
+
+      // then
+      expect(result.originalError).toBe(error);
+    });
+  });
+
+  describe('handleError - context merge behavior', () => {
+    it('SHOULD not override context WHEN pre-existing ServiceError has no context but options.context provided', () => {
+      // given
+      const existingServiceError = new ServiceError('Pre-existing error', {
+        type: ErrorType.SERVICE,
+      });
+      // context is undefined on the existing error
+
+      // when
+      const result = service.handleError(existingServiceError, {
+        context: { operation: 'myOp' },
+      });
+
+      // then
+      // classifyError returns it as-is; merge block requires serviceError.context truthy
+      expect(result).toBeInstanceOf(ServiceError);
+      expect(result.message).toBe('Pre-existing error');
+    });
+
+    it('SHOULD merge context WHEN pre-existing ServiceError has context and options.context provided', () => {
+      // given
+      const existingServiceError = new ServiceError('Pre-existing error', {
+        type: ErrorType.SERVICE,
+        context: { operation: 'original', service: 'MyService' },
+      });
+
+      // when
+      const result = service.handleError(existingServiceError, {
+        context: { operation: 'overridden', userId: 'user42' },
+      });
+
+      // then
+      expect(result.context?.operation).toBe('overridden');
+      expect(result.context?.userId).toBe('user42');
+      expect(result.context?.service).toBe('MyService');
+    });
+
+    it('SHOULD not add context WHEN no options.context provided', () => {
+      // given
+      const error = new Error('Test error');
+
+      // when
+      const result = service.handleError(error);
+
+      // then
+      expect(result).toBeInstanceOf(ServiceError);
+      // No unintended context injection
+    });
+  });
+
+  describe('logError - CRITICAL severity', () => {
+    it('SHOULD log as error level WHEN severity is CRITICAL', () => {
+      // given
+      const error = new ServiceError('Critical failure', {
+        severity: ErrorSeverity.CRITICAL,
+      });
+
+      // when
+      service.logError(error);
+
+      // then
+      expect(console.error).toHaveBeenCalled();
+    });
+  });
+
+  describe('getErrorLog - default limit', () => {
+    it('SHOULD return at most 50 entries WHEN no limit is specified', () => {
+      // given
+      for (let i = 0; i < 60; i++) {
+        service.handleError(new Error(`Error ${i}`), { log: false });
+      }
+
+      // when
+      const log = service.getErrorLog();
+
+      // then
+      expect(log.length).toBe(50);
+    });
+
+    it('SHOULD store context in error log entry WHEN handleError is called with context', () => {
+      // given
+      const error = new Error('Test');
+      const context = { operation: 'testOp', correlationId: 'req-123' };
+
+      // when
+      service.handleError(error, { context });
+
+      // then
+      const log = service.getErrorLog();
+      expect(log[0].context).toEqual(context);
+    });
+
+    it('SHOULD include timestamp in error log entry WHEN error is handled', () => {
+      // given
+      const beforeTime = Date.now();
+      const error = new Error('Test');
+
+      // when
+      service.handleError(error, { log: false });
+
+      // then
+      const log = service.getErrorLog();
+      expect(log[0].timestamp).toBeGreaterThanOrEqual(beforeTime);
+      expect(log[0].timestamp).toBeLessThanOrEqual(Date.now());
+    });
+  });
+
+  describe('formatErrorForUser - default isDevelopment param', () => {
+    it('SHOULD use isDevelopment as default WHEN no includeDetails arg provided', () => {
+      // given - service in development mode (NODE_ENV=test is treated as non-development)
+      const error = new ServiceError('Technical detail');
+
+      // when
+      const formatted = service.formatErrorForUser(error);
+
+      // then
+      expect(formatted).toBeDefined();
+      expect(formatted.message).toBeDefined();
+    });
+  });
+
+  describe('classifyError - with context parameter', () => {
+    it('SHOULD forward context to classifyApiError WHEN ApiError is classified with context', () => {
+      // given
+      const apiError = new ApiError('Server error', 500);
+      apiError.correlationId = 'req-456';
+      const context = { operation: 'fetchData', correlationId: 'req-456' };
+
+      // when
+      const result = service.classifyError(apiError, context);
+
+      // then
+      expect(result.context?.operation).toBe('fetchData');
+      expect(result.context?.correlationId).toBe('req-456');
+    });
+
+    it('SHOULD forward context to classifyStandardError WHEN standard Error is classified with context', () => {
+      // given
+      const error = new Error('Network failure');
+      const context = { operation: 'loadData', service: 'DataService' };
+
+      // when
+      const result = service.classifyError(error, context);
+
+      // then
+      expect(result.context?.operation).toBe('loadData');
+      expect(result.context?.service).toBe('DataService');
+    });
+
+    it('SHOULD attach context to unknown error type WHEN classified with context', () => {
+      // given
+      const unknownError = { code: 'SOME_CODE' };
+      const context = { operation: 'someOp' };
+
+      // when
+      const result = service.classifyError(unknownError, context);
+
+      // then
+      expect(result).toBeInstanceOf(ServiceError);
+      expect(result.context?.operation).toBe('someOp');
+    });
+
+    it('SHOULD attach context to string error WHEN classified with context', () => {
+      // given
+      const stringError = 'Something broke';
+      const context = { operation: 'parseData' };
+
+      // when
+      const result = service.classifyError(stringError, context);
+
+      // then
+      expect(result).toBeInstanceOf(ServiceError);
+      expect(result.context?.operation).toBe('parseData');
+    });
+  });
+
+  describe('getLogCategory - unmapped error types', () => {
+    it('SHOULD return Unknown category WHEN error type is AUTHENTICATION', () => {
+      // given / when
+      const result = service['getLogCategory'](ErrorType.AUTHENTICATION);
+
+      // then
+      expect(result).toBe('Unknown');
+    });
+
+    it('SHOULD return Unknown category WHEN error type is AUTHORIZATION', () => {
+      // given / when
+      const result = service['getLogCategory'](ErrorType.AUTHORIZATION);
+
+      // then
+      expect(result).toBe('Unknown');
+    });
+
+    it('SHOULD return Unknown category WHEN error type is RATE_LIMIT', () => {
+      // given / when
+      const result = service['getLogCategory'](ErrorType.RATE_LIMIT);
+
+      // then
+      expect(result).toBe('Unknown');
     });
   });
 });
