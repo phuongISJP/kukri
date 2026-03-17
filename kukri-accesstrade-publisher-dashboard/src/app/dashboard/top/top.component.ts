@@ -464,7 +464,29 @@ export class TopComponent extends TutorialContainingPageBaseComponent implements
 
     resendActivationLinkEmail() {
         this.isLoading = true;
-        this.authService.resendActivationLinkBy(this.emailCountryCode).subscribe(
+        this.getEmailCountryCodeAndResendActivationLink();
+    }
+
+    private getEmailCountryCodeAndResendActivationLink() {
+        forkJoin([
+            this.countryService.getPublisherCountryCode(),
+            this.publisherAccountService.getEmail(),
+        ]).subscribe({
+            next: ([countryCode, email]) => {
+                this.emailCountryCode = new EmailCountryCode(email, countryCode);
+                this.sendResendActivationLinkRequest(this.emailCountryCode);
+            },
+            error: () => {
+                this.isBadRequest = true;
+                this.isLoading = false;
+                this.isShowEmailVerificationPopup = false;
+                this.enableScrollingForBody();
+            },
+        });
+    }
+
+    private sendResendActivationLinkRequest(emailCountryCode: EmailCountryCode) {
+        this.authService.resendActivationLinkBy(emailCountryCode).subscribe(
             success => {
                 this.isResendActivationLinkSuccess = true;
                 this.isLoading = false;
