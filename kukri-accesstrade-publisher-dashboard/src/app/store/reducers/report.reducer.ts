@@ -1,6 +1,6 @@
 import { createReducer, on } from '@ngrx/store';
 
-import { updateIsLoadedReport, updateIsLoadingLargeReport } from '../actions/report.actions';
+import { updateIsLoadedReport, updateIsLoadingLargeReport, setCreativeReport, clearCreativeReport } from '../actions/report.actions';
 import { ReportState, initialState } from '../states/report.state';
 
 const _reportReducer = createReducer(
@@ -12,6 +12,16 @@ const _reportReducer = createReducer(
   on(updateIsLoadedReport, (state, payload) => ({
     ...state,
     isLoadedReport: payload.isLoadedReport,
+  })),
+  on(setCreativeReport, (state, payload) => ({
+    ...state,
+    creativeReport: payload.creativeReport,
+    creativeReportConditions: payload.conditions,
+  })),
+  on(clearCreativeReport, (state) => ({
+    ...state,
+    creativeReport: null,
+    creativeReportConditions: null,
   })),
 );
 

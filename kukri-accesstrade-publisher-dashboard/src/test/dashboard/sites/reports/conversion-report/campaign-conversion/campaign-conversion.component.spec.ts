@@ -181,12 +181,12 @@ describe('CampaignConversionComponent Test', () => {
         // Avoid manipulating Jasmine clock here; it interferes with Zone.js async tests
     });
 
-    it('SHOULD create component WHEN instantiated', () => {
+    it('Method constructor SHOULD create component when instantiated', () => {
         // then
         expect(underTest).toBeTruthy();
     });
 
-    it('SHOULD initialize with correct default values WHEN component is created', () => {
+    it('Method constructor SHOULD initialize with correct default values when component is created', () => {
         // then
         expect(underTest.groupFilterTabs).toEqual(CAMPAIGN_CONVERSION_FILTER_TAB_GROUPS);
         expect(underTest.sessionStorageName).toBe(sessionStorageName);
@@ -194,7 +194,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.isClearingFilters).toBe(false);
     });
 
-    it('Method ngOnInit SHOULD call setPage and loadZoneId WHEN called', () => {
+    it('Method ngOnInit SHOULD call setPage and loadZoneId when called', () => {
         // given
         spyOn(underTest, 'setPage').and.stub();
         spyOn(underTest, 'loadZoneId').and.stub();
@@ -207,7 +207,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.loadZoneId).toHaveBeenCalled();
     });
 
-    it('Method onClearFilters SHOULD clear filter preferences and reset filter tabs WHEN called', () => {
+    it('Method onClearFilters SHOULD clear filter preferences and reset filter tabs when called', () => {
         // given
         spyOn(mockFilterPreferencesService, 'clearFiltersButtonClicked').and.stub();
         // Set up groupFilterTabs with some selected items
@@ -238,7 +238,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.dynamicColumns).toEqual([]);
     });
 
-    it('Method onSaveFilters SHOULD open save filter modal and handle save operation WHEN called', () => {
+    it('Method onSaveFilters SHOULD open save filter modal and handle save operation when called', () => {
         // given
         spyOn(mockDialog, 'open').and.returnValue({
             afterClosed: () => of(true)
@@ -264,7 +264,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(mockAccessibilityService.configureAccessibleDialog).toHaveBeenCalled();
     });
 
-    it('Method onSaveFilters SHOULD create correct modal data with selected filters WHEN called', () => {
+    it('Method onSaveFilters SHOULD create correct modal data with selected filters when called', () => {
         // given
         const mockDialogRef = {
             afterClosed: () => of(true)
@@ -297,7 +297,7 @@ describe('CampaignConversionComponent Test', () => {
         }));
     });
 
-    it('Method onSaveFilters SHOULD handle dialog close result WHEN dialog is closed', () => {
+    it('Method onSaveFilters SHOULD handle dialog close result when dialog is closed', () => {
         // given
         const dialogRef = {
             afterClosed: jasmine.createSpy('afterClosed').and.returnValue(of(true))
@@ -321,7 +321,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(dialogRef.afterClosed).toHaveBeenCalled();
     });
 
-    it('Method onSaveFilters SHOULD call deleteFilterPreferences WHEN no filters are selected', async () => {
+    it('Method onSaveFilters SHOULD call deleteFilterPreferences when no filters are selected', async () => {
         // given
         let capturedModalData: any;
         const dialogRef = {
@@ -356,7 +356,7 @@ describe('CampaignConversionComponent Test', () => {
         expect((underTest as any).serverFieldNames).toEqual([]);
     });
 
-    it('Method onSaveFilters SHOULD call updateFilterPreferences WHEN filters are selected', async () => {
+    it('Method onSaveFilters SHOULD call updateFilterPreferences when filters are selected', async () => {
         // given
         let capturedModalData: any;
         const dialogRef = {
@@ -397,7 +397,7 @@ describe('CampaignConversionComponent Test', () => {
         expect((underTest as any).serverFieldNames).toEqual(jasmine.any(Array));
     });
 
-    it('Method onSaveFilters SHOULD NOT call saveFilterPreferences anymore WHEN saving filters', async () => {
+    it('Method onSaveFilters SHOULD NOT call saveFilterPreferences anymore when saving filters', async () => {
         // given
         let capturedModalData: any;
         const dialogRef = {
@@ -431,7 +431,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(mockFilterPreferencesService.updateFilterPreferences).toHaveBeenCalledWith(ReportType.CONVERSION_REPORT, jasmine.any(Array));
     });
 
-    it('Method getColumnValue SHOULD return direct value WHEN report has the property', () => {
+    it('Method getColumnValue SHOULD return direct value when report has the property', () => {
         // given
         const report: ConversionReportDetail = {
             verificationId: 'test-verification-id',
@@ -468,7 +468,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(result).toBe('Chrome');
     });
 
-    it('Method getColumnValue SHOULD return empty string WHEN report is null', () => {
+    it('Method getColumnValue SHOULD return empty string when report is null', () => {
         // given
         underTest.data = null;
 
@@ -479,7 +479,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(result).toBe('');
     });
 
-    it('Method getColumnValue SHOULD return empty string WHEN property does not exist', () => {
+    it('Method getColumnValue SHOULD return empty string when property does not exist', () => {
         // given
         const report: ConversionReportDetail = {
             verificationId: 'test-verification-id',
@@ -518,7 +518,7 @@ describe('CampaignConversionComponent Test', () => {
 
 
 
-    it('Method restoreSelectionFromFieldNames SHOULD update filter tabs selection WHEN called', () => {
+    it('Method restoreSelectionFromFieldNames SHOULD update filter tabs selection when called', () => {
         // given
         // Set up groupFilterTabs with no selected items
         underTest.groupFilterTabs.forEach(group => {
@@ -556,7 +556,7 @@ describe('CampaignConversionComponent Test', () => {
 
 
 
-    it('Method onFilterTabClick SHOULD emit filter tab click event WHEN called', () => {
+    it('Method onFilterTabClick SHOULD emit filter tab click event when called', () => {
         // given
         const filterTab = { name: 'Browser', key: 'browser', selected: false };
         spyOn(underTest, 'onFilterTabClick').and.stub();
@@ -568,7 +568,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.onFilterTabClick).toHaveBeenCalledWith(filterTab);
     });
 
-    it('Method setPage SHOULD update conditions page and call setCurrentPageData WHEN called', () => {
+    it('Method setPage SHOULD update conditions page and call setCurrentPageData when called', () => {
         // given
         spyOn(underTest, 'setCurrentPageData').and.stub();
         const page = 2;
@@ -581,7 +581,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.setCurrentPageData).toHaveBeenCalled();
     });
 
-    it('Method loadZoneId SHOULD set zoneId WHEN getZoneId is successful', () => {
+    it('Method loadZoneId SHOULD set zoneId when getZoneId is successful', () => {
         // given
         const expectedZoneId = 'test-zone-123';
         spyOn(mockCountryService, 'getZoneId').and.returnValue(of(expectedZoneId));
@@ -595,7 +595,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.isFailed).toBeFalsy();
     });
 
-    it('Method loadZoneId SHOULD set isFailed to true WHEN getZoneId fails', () => {
+    it('Method loadZoneId SHOULD set isFailed to true when getZoneId fails', () => {
         // given
         spyOn(mockCountryService, 'getZoneId').and.returnValue(throwError(() => new Error('Zone ID error')));
         underTest.isFailed = false;
@@ -608,7 +608,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.isFailed).toBe(true);
     });
 
-    it('Method onBackPage SHOULD emit backPage event WHEN called', () => {
+    it('Method onBackPage SHOULD emit backPage event when called', () => {
         // given
         spyOn(underTest.backPage, 'emit').and.stub();
 
@@ -619,7 +619,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.backPage.emit).toHaveBeenCalledWith(false);
     });
 
-    it('Method showConversionDetails SHOULD open conversion details dialog WHEN called', () => {
+    it('Method showConversionDetails SHOULD open conversion details dialog when called', () => {
         // given
         const conversionReport: ConversionReportDetail = {
             verificationId: '123',
@@ -660,7 +660,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(mockDialog.open).toHaveBeenCalled();
     });
 
-    it('Method getColumnValue SHOULD return number value WHEN report property is a number', () => {
+    it('Method getColumnValue SHOULD return number value when report property is a number', () => {
         // given
         const report: ConversionReportDetail = {
             verificationId: 'test-verification-id',
@@ -697,7 +697,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(result).toBe(100);
     });
 
-    it('Method getColumnValue SHOULD return string value WHEN report property is a string', () => {
+    it('Method getColumnValue SHOULD return string value when report property is a string', () => {
         // given
         const report: ConversionReportDetail = {
             verificationId: 'test-verification-id',
@@ -734,7 +734,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(result).toBe('Firefox');
     });
 
-    it('Method restoreSelectionFromFieldNames SHOULD update groupFilterTabs selection WHEN called', () => {
+    it('Method restoreSelectionFromFieldNames SHOULD update groupFilterTabs selection when called', () => {
         // given
         const fieldNames = ['browser', 'city'];
         // Set initial state
@@ -764,7 +764,7 @@ describe('CampaignConversionComponent Test', () => {
         });
     });
 
-    it('Method restoreSelectionFromFieldNames SHOULD handle missing filterTabsComponent gracefully WHEN filterTabsComponent is null', () => {
+    it('Method restoreSelectionFromFieldNames SHOULD handle missing filterTabsComponent gracefully when filterTabsComponent is null', () => {
         // given
         underTest.filterTabsComponent = null;
         const fieldNames = ['browser', 'city'];
@@ -777,7 +777,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(true).toBe(true);
     });
 
-    it('Method selectedFiltersCount SHOULD return correct count WHEN some filters are selected', () => {
+    it('Method selectedFiltersCount SHOULD return correct count when some filters are selected', () => {
         // given
         // Set up groupFilterTabs with some selected items
         underTest.groupFilterTabs.forEach(group => {
@@ -801,7 +801,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(result).toBeGreaterThan(0);
     });
 
-    it('Method selectedFiltersCount SHOULD return 0 WHEN no filters are selected', () => {
+    it('Method selectedFiltersCount SHOULD return 0 when no filters are selected', () => {
         // given
         // Set up groupFilterTabs with no selected items
         underTest.groupFilterTabs.forEach(group => {
@@ -819,7 +819,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(result).toBe(0);
     });
 
-    it('Method selectedFilterTabs SHOULD return only selected filter tabs WHEN called', () => {
+    it('Method selectedFilterTabs SHOULD return only selected filter tabs when called', () => {
         // given
         // Set up groupFilterTabs with some selected items
         underTest.groupFilterTabs.forEach(group => {
@@ -847,7 +847,7 @@ describe('CampaignConversionComponent Test', () => {
         });
     });
 
-    it('Method selectedFilterTabs SHOULD return empty array WHEN no filters are selected', () => {
+    it('Method selectedFilterTabs SHOULD return empty array when no filters are selected', () => {
         // given
         // Set up groupFilterTabs with no selected items
         underTest.groupFilterTabs.forEach(group => {
@@ -865,7 +865,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(result).toEqual([]);
     });
 
-    it('Method onFilterTabClick SHOULD handle filter tab click without additional logic WHEN called', () => {
+    it('Method onFilterTabClick SHOULD handle filter tab click without additional logic when called', () => {
         // given
         const filterTab = { name: 'Browser', key: 'browser', selected: false };
 
@@ -877,7 +877,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(true).toBe(true);
     });
 
-    it('Method ngOnInit SHOULD set correct campaign conversion reports WHEN called', () => {
+    it('Method ngOnInit SHOULD set correct campaign conversion reports when called', () => {
         // given
         spyOn(underTest, 'loadZoneId').and.stub();
         spyOn(underTest, 'setPage').and.stub();
@@ -892,7 +892,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.setPage).toHaveBeenCalled();
     });
 
-    it('Method setCurrentPageData SHOULD set correct campaign conversion reports and call method setPagination WHEN get conversions report successfully', (done) => {
+    it('Method setCurrentPageData SHOULD set correct campaign conversion reports and call method setPagination when get conversions report successfully', (done) => {
         // given
         underTest.isLoading = true;
         const siteId = 123;
@@ -966,7 +966,7 @@ describe('CampaignConversionComponent Test', () => {
         });
     });
 
-    it('Method onPageSizeChanged SHOULD update page size and reset to first page WHEN called', () => {
+    it('Method onPageSizeChanged SHOULD update page size and reset to first page when called', () => {
         // given
         const newPageSize = 25;
         underTest.currentPage = 3;
@@ -986,7 +986,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.setPage).toHaveBeenCalledWith(1);
     });
 
-    it('Method onClearFilters SHOULD call filterPreferencesService and clear local filter state WHEN called', () => {
+    it('Method onClearFilters SHOULD call filterPreferencesService and clear local filter state when called', () => {
         // given
         // Set up groupFilterTabs with some selected items
         underTest.groupFilterTabs.forEach(group => {
@@ -1027,7 +1027,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(underTest.dynamicColumns).toEqual([]);
     });
 
-    it('Method onSaveFilters SHOULD open save filter modal and handle save operation WHEN called', () => {
+    it('Method onSaveFilters SHOULD open save filter modal and handle save operation when called', () => {
         // given
         spyOn(mockDialog, 'open').and.returnValue({
             afterClosed: () => of(true)
@@ -1056,7 +1056,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(mockAccessibilityService.configureAccessibleDialog).toHaveBeenCalled();
     });
 
-    it('Getter selectedFiltersCount SHOULD return correct count of selected filters WHEN called', () => {
+    it('Getter selectedFiltersCount SHOULD return correct count of selected filters when called', () => {
         // given
         // Set up groupFilterTabs with some selected items
         underTest.groupFilterTabs.forEach(group => {
@@ -1083,7 +1083,7 @@ describe('CampaignConversionComponent Test', () => {
         expect(result).toBeGreaterThan(0);
     });
 
-    it('Getter selectedFilterTabs SHOULD return only selected filters WHEN called', () => {
+    it('Getter selectedFilterTabs SHOULD return only selected filters when called', () => {
         // given
         // Set up groupFilterTabs with some selected items
         underTest.groupFilterTabs.forEach(group => {

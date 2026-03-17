@@ -12,11 +12,10 @@ import {
     MomentService,
     PublisherAccountService,
     ReportService,
-    SiteService
+    SiteService,
+    ChartJsService
 } from "../../../../../app/shared/services";
 import {
-    googleChartsTable,
-    GoogleTableOptions,
     localStorageName
 } from "../../../../../app/shared/";
 import {
@@ -94,6 +93,10 @@ class MockPublisherAccountService {
     }
 }
 
+class MockChartJsService {
+    createChartOptions() { return null; }
+}
+
 describe('Test SubIdReportComponent: ', () => {
     let underTest: SubIdReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -108,6 +111,7 @@ describe('Test SubIdReportComponent: ', () => {
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     let mockTranslateService: MockTranslateService = new MockTranslateService();
+    let mockChartJsService: MockChartJsService = new MockChartJsService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -123,12 +127,13 @@ describe('Test SubIdReportComponent: ', () => {
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: ChartJsService, useValue: mockChartJsService }
             ]
         });
     });
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, TranslateService],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, TranslateService, ChartJsService],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -140,7 +145,8 @@ describe('Test SubIdReportComponent: ', () => {
           fileService: FileService,
           countryService: CountryService,
           publisherAccountService: PublisherAccountService,
-          translate: TranslateService
+          translate: TranslateService,
+          chartJsService: ChartJsService
         ) => {
             underTest = new SubIdReportComponent(
                 dateRangePickerService,
@@ -149,6 +155,7 @@ describe('Test SubIdReportComponent: ', () => {
                 campaignService,
                 creativeService,
                 translate,
+                chartJsService,
                 googleChartsService,
                 reportService,
                 localizationService,
@@ -158,7 +165,7 @@ describe('Test SubIdReportComponent: ', () => {
             );
         } ) );
 
-    it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
+    it('Method initConditions SHOULD set value to from date and to date when called', () => {
         // given
         const fromDate = '2018-10-01';
         const toDate = '2018-10-17';
@@ -180,7 +187,7 @@ describe('Test SubIdReportComponent: ', () => {
         expect(underTest.conditions).toEqual(conditions);
     });
 
-    it('Method ngOnInit SHOULD set report items WHEN called', () => {
+    it('Method ngOnInit SHOULD set report items when called', () => {
         // given
         const fromDate = '2021-10-01';
         const toDate = '2021-10-17';
@@ -189,8 +196,8 @@ describe('Test SubIdReportComponent: ', () => {
         spyOn(underTest, 'initDateRangePicker').and.stub();
         spyOn(underTest, 'loadConditions').and.stub();
         spyOn(underTest, 'loadCampaigns').and.stub();
-        spyOn(underTest, 'updateReportTableAndChartOnLanguageChange').and.stub();
         spyOn(underTest, 'loadZoneId').and.stub();
+        spyOn(underTest, 'showReport').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -201,10 +208,10 @@ describe('Test SubIdReportComponent: ', () => {
         expect(underTest.initDateRangePicker).toHaveBeenCalledWith(fromDate, toDate);
         expect(underTest.loadZoneId).toHaveBeenCalled();
         expect(underTest.loadCampaigns).toHaveBeenCalled();
-        expect(underTest.updateReportTableAndChartOnLanguageChange).toHaveBeenCalled();
+        expect(underTest.showReport).toHaveBeenCalled();
     });
 
-    it('Method showReport SHOULD respond correct sub id reports table and chart WHEN get sub id report successfully', () => {
+    it('Method showReport SHOULD respond correct sub id reports table and chart when get sub id report successfully', () => {
         // given
         const subIdReportItem1: SubIdReport = createSubIdReport("google ads", 361, 345);
         const subIdReportItem2: SubIdReport = createSubIdReport("facebook ads", 361, 500);
@@ -234,7 +241,7 @@ describe('Test SubIdReportComponent: ', () => {
         expect(underTest.isLoading).toBeFalsy();
     });
 
-    it('Method showReport SHOULD respond no report data is available WHEN get sub id report is empty', () => {
+    it('Method showReport SHOULD respond no report data is available when get sub id report is empty', () => {
         // given
         const expected: SubIdReport[] = [];
         const response: Observable<SubIdReport[]> = of(expected);
@@ -262,7 +269,7 @@ describe('Test SubIdReportComponent: ', () => {
         expect(underTest.isLoading).toBeFalsy();
     });
 
-    it('Method onChartSeriesChanged SHOULD draw bar chart WHEN  sub id type is changed', () => {
+    it('Method onChartSeriesChanged SHOULD draw bar chart when sub id type is changed', () => {
         // given
         const selectedChartSeriesName = 'clicks';
         spyOn(underTest, 'drawBarChart').and.stub();
@@ -275,7 +282,7 @@ describe('Test SubIdReportComponent: ', () => {
         expect(underTest.drawBarChart).toHaveBeenCalled();
     });
 
-    it('Method showFullChart SHOULD draw bar chart WHEN choose bar number option all', () => {
+    it('Method showFullChart SHOULD draw bar chart when choose bar number option all', () => {
         // given
         spyOn(underTest, 'drawBarChart').and.stub();
 
@@ -287,7 +294,7 @@ describe('Test SubIdReportComponent: ', () => {
         expect(underTest.drawBarChart).toHaveBeenCalled();
     });
 
-    it('Method showTopChart SHOULD draw bar chart WHEN choose bar number option top', () => {
+    it('Method showTopChart SHOULD draw bar chart when choose bar number option top', () => {
         // given
         spyOn(underTest, 'drawBarChart').and.stub();
 
@@ -299,44 +306,24 @@ describe('Test SubIdReportComponent: ', () => {
         expect(underTest.drawBarChart).toHaveBeenCalled();
     });
 
-    it('Method setTablePageSize SHOULD set size for table page and draw table depend on page size WHEN size is specified', () => {
+    it('Method drawTable SHOULD create correct tableData and allItemsCount when called', () => {
         // given
-        const expectedSize = 10;
-        const googleTableOptions = new GoogleTableOptions();
-        googleTableOptions.options = [];
-        underTest.tableOptions = googleTableOptions;
-        spyOn(underTest, 'drawTable').and.stub();
-
-        // when
-        underTest.setTablePageSize(expectedSize);
-
-        // then
-        expect(underTest.tableOptions.options.pageSize).toBe(expectedSize);
-        expect(underTest.drawTable).toHaveBeenCalled();
-    });
-
-    it('Method drawTable SHOULD create correct tableOptions and set currentPageSize WHEN called', () => {
-        // given
-        const reportItems: SubIdReport[] = [];
+        const subIdReportItem1: SubIdReport = createSubIdReport("google ads", 361, 345);
+        const subIdReportItem2: SubIdReport = createSubIdReport("facebook ads", 361, 500);
+        const reportItems: SubIdReport[] = [subIdReportItem1, subIdReportItem2];
         underTest.report = reportItems;
-        const subIdReportTableColumnNames: string[] = [];
-        underTest.subIdReportTableColumnNames = subIdReportTableColumnNames;
-        const subIdReportTableColumnNamesDispayed: string[] = [];
-        underTest.subIdReportTableColumnNamesDispayed = subIdReportTableColumnNamesDispayed;
-        const googleTableOptions = new GoogleTableOptions();
-        googleTableOptions.options = googleChartsTable.options;
-        spyOn(mockGoogleChartsService, 'getSubIdTableOptions').and.returnValue(googleTableOptions);
+        underTest.currentPage = 1;
+        underTest.currentPageSize = 10;
 
         // when
         underTest.drawTable();
 
         // then
-        expect(underTest.tableOptions).toBe(googleTableOptions);
-        expect(underTest.currentTablePageSize).toBe(googleChartsTable.options.pageSize);
-        expect(mockGoogleChartsService.getSubIdTableOptions).toHaveBeenCalledWith(reportItems, subIdReportTableColumnNames, subIdReportTableColumnNamesDispayed);
+        expect(underTest.tableData).toEqual(reportItems);
+        expect(underTest.allItemsCount).toBe(2);
     })
 
-    it('Method drawBarChart SHOULD create correct chartOptions and set maxBarNumber and set subIdDisplayedName WHEN called', () => {
+    it('Method drawBarChart SHOULD create correct chartOptions and set maxBarNumber and set subIdDisplayedName when called', () => {
         // given
         const isColumnPercentageType = false;
         underTest.isFullChartShown = true;
@@ -356,44 +343,11 @@ describe('Test SubIdReportComponent: ', () => {
         underTest.drawBarChart();
 
         // then
-        expect(underTest.chartOptions).toBe(googleTableOptions);
+        expect(underTest.chartOptions).toBe(googleTableOptions as any);
         expect(mockGoogleChartsService.getBarChartOptions).toHaveBeenCalledWith(reportItems, chartMajorAxis, chartSeriesName, isColumnPercentageType, maxBarNumber);
     })
 
-    it('Method updateReportTableAndChartOnLanguageChange SHOULD respond correct changed language  and drawTable and drawBarChart WHEN tableOptions is not null', () => {
-        // given
-
-        const googleTableOptions = new GoogleTableOptions();
-        googleTableOptions.options = googleChartsTable.options;
-        underTest.tableOptions = googleTableOptions;
-        spyOn(underTest, 'drawTable').and.stub();
-        spyOn(underTest, 'drawBarChart').and.stub();
-        mockTranslateService.onLangChange = of({ lang: 'en' });
-
-        // when
-        underTest.updateReportTableAndChartOnLanguageChange();
-
-        // then
-        expect(underTest.drawTable).toHaveBeenCalled();
-        expect(underTest.drawBarChart).toHaveBeenCalled();
-    })
-
-    it('Method updateReportTableAndChartOnLanguageChange SHOULD do not update table and chart WHEN tableOptions is null', () => {
-        // given
-        mockTranslateService.onLangChange = of({ lang: 'en' });
-        underTest.tableOptions = null;
-        spyOn(underTest, 'drawTable').and.stub();
-        spyOn(underTest, 'drawBarChart').and.stub();
-
-        // when
-        underTest.updateReportTableAndChartOnLanguageChange();
-
-        // then
-        expect(underTest.drawTable).not.toHaveBeenCalled();
-        expect(underTest.drawBarChart).not.toHaveBeenCalled();
-    })
-
-    it('Method initDateRangePicker SHOULD generate date range picker options WHEN fromDate and toDate have been selected ', () => {
+    it('Method initDateRangePicker SHOULD generate date range picker options when fromDate and toDate have been selected', () => {
         // given
         const fromDate = '2018-10-01';
         const toDate = '2018-10-17';
@@ -409,8 +363,8 @@ describe('Test SubIdReportComponent: ', () => {
         expect(underTest.dateRangePicker).toBe(1);
     });
 
-    it('Method exportSubIdTableToCSV SHOULD call exportSubIdTableToCSV WHEN called', () => {
-        // give
+    it('Method exportSubIdTableToCSV SHOULD call exportSubIdTableToCSV when called', () => {
+        // given
         const reportItems: SubIdReport[] = [createSubIdReport('facebook', 1, 200), createSubIdReport('email', 2, 300)];
         const expectedJsonDataTable: any[][] = [['facebook', 1, 200], ['email', 2, 300]];
         underTest.report = reportItems;

@@ -189,7 +189,7 @@ describe('Test CampaignSummaryComponent: ', () => {
             );
         }));
 
-    it('Method ngOnInit SHOULD set correct data WHEN called', () => {
+    it('Method ngOnInit SHOULD set correct data when called', () => {
         // given
         spyOn(underTest, 'setPage').and.stub();
         spyOn(underTest, 'loadZoneId').and.stub();
@@ -204,7 +204,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.setPage).toHaveBeenCalled();
     });
 
-    it('Method setCurrentPageData SHOULD set correct conversion campaign summary reports and call method setPagination WHEN get conversions report successfully', () => {
+    it('Method setCurrentPageData SHOULD set correct conversion campaign summary reports and call method setPagination when get conversions report successfully', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.page = 1;
@@ -238,7 +238,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(localStorage.setItem).toHaveBeenCalledWith(localStorageName.conversionReport, JSON.stringify(underTest.conditions));
     });
 
-    it('Method onDownloadAll SHOULD open download confirmation dialog and emit downloadAllReport WHEN confirmed', (done) => {
+    it('Method onDownloadAll SHOULD open download confirmation dialog and emit downloadAllReport when confirmed', (done) => {
         // given
         underTest.email = 'test@email.com';
         underTest.campaignCount = 1;
@@ -273,7 +273,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         }, 0);
     });
 
-    it('Method onDownloadAll SHOULD open download confirmation dialog and not emit downloadAllReport WHEN canceled', (done) => {
+    it('Method onDownloadAll SHOULD open download confirmation dialog and not emit downloadAllReport when canceled', (done) => {
         // given
         underTest.email = 'test@email.com';
         underTest.campaignCount = 1;
@@ -308,7 +308,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         }, 0);
     });
 
-    it('Method onSendLink SHOULD set update isLoading and emit downloadAllReport WHEN called', () => {
+    it('Method onSendLink SHOULD set update isLoading and emit downloadAllReport when called', () => {
         // given
         underTest.isLoading = true;
         spyOn(underTest.downloadAllReport, 'emit').and.stub();
@@ -321,7 +321,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.downloadAllReport.emit).toHaveBeenCalled();
     });
 
-    it('Method exportConversionReportData SHOULD set showLoadingBtn to false WHEN successful export', () => {
+    it('Method exportConversionReportData SHOULD set showLoadingBtn to false when successful export', () => {
         // given
         spyOn(mockReportService, 'exportConversionReportData').and.returnValue(of({}));
 
@@ -338,7 +338,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.isFailed).toBeFalsy();
     });
 
-    it('Method exportConversionReportData SHOULD set isFailed to true WHEN TimeoutError', () => {
+    it('Method exportConversionReportData SHOULD set isFailed to true when TimeoutError', () => {
         // given
         const timeoutError = { name: 'TimeoutError' };
         spyOn(mockReportService, 'exportConversionReportData').and.returnValue(throwError(() => timeoutError));
@@ -356,7 +356,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.isFailed).toBe(true);
     });
 
-    it('Method exportConversionReportData SHOULD set isFailed to true WHEN generic error', () => {
+    it('Method exportConversionReportData SHOULD set isFailed to true when generic error', () => {
         // given
         const genericError = { name: 'HttpErrorResponse' };
         spyOn(mockReportService, 'exportConversionReportData').and.returnValue(throwError(() => genericError));
@@ -375,7 +375,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.isFailed).toBe(true);
     });
 
-    it('Method getSelectedCount SHOULD return correct count of completed campaigns WHEN called', () => {
+    it('Method getSelectedCount SHOULD return correct count of completed campaigns when called', () => {
         // given
         const campaign1 = createConversionCampaignSummary(100);
         campaign1.completed = true;
@@ -392,7 +392,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(2);
     });
 
-    it('Method getSelectedCount SHOULD return 0 WHEN currentPageData is null', () => {
+    it('Method getSelectedCount SHOULD return 0 when currentPageData is null', () => {
         // given
         underTest.currentPageData = null;
 
@@ -403,7 +403,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(0);
     });
 
-    it('Method getTotalConversions SHOULD return sum of conversion counts for completed campaigns WHEN called', () => {
+    it('Method getTotalConversions SHOULD return sum of conversion counts for completed campaigns when called', () => {
         // given
         const campaign1 = createConversionCampaignSummary(100);
         campaign1.completed = true;
@@ -423,7 +423,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(25);
     });
 
-    it('Method getTotalReward SHOULD return sum of total rewards for completed campaigns WHEN called', () => {
+    it('Method getTotalReward SHOULD return sum of total rewards for completed campaigns when called', () => {
         // given
         const campaign1 = createConversionCampaignSummary(100);
         campaign1.completed = true;
@@ -440,7 +440,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(400);
     });
 
-    it('Method clearAllSelections SHOULD set all campaigns completed to false WHEN called', () => {
+    it('Method clearAllSelections SHOULD set all campaigns completed to false when called', () => {
         // given
         const campaign1 = createConversionCampaignSummary(100);
         campaign1.completed = true;
@@ -458,7 +458,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.updateAllComplete).toHaveBeenCalled();
     });
 
-    it('Method downloadSingleCampaign SHOULD call exportLocalCampaignToCSV and stop event propagation WHEN called', () => {
+    it('Method downloadSingleCampaign SHOULD call exportLocalCampaignToCSV and stop event propagation when called', () => {
         // given
         const campaign = createConversionCampaignSummary(100);
         campaign.completed = false;
@@ -473,7 +473,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.exportSingleCampaignToCSV).toHaveBeenCalledWith(campaign);
     });
 
-    it('Method trackByCampaignId SHOULD return campaign ID WHEN called', () => {
+    it('Method trackByCampaignId SHOULD return campaign ID when called', () => {
         // given
         const campaign = createConversionCampaignSummary(100);
         campaign.campaignId = 123;
@@ -485,7 +485,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(123);
     });
 
-    it('Method exportSingleCampaignToCSV SHOULD call localization and exportConversionReportData WHEN called', () => {
+    it('Method exportSingleCampaignToCSV SHOULD call localization and exportConversionReportData when called', () => {
         // given
         const campaign = createConversionCampaignSummary(100);
         campaign.campaignId = 123;
@@ -513,7 +513,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(mockReportService.exportConversionReportData).toHaveBeenCalled();
     });
 
-    it('Method exportSingleCampaignToCSV SHOULD return early WHEN campaign has null campaignId', () => {
+    it('Method exportSingleCampaignToCSV SHOULD return early when campaign has null campaignId', () => {
         // given
         const campaign = new CampaignSummary();
         campaign.campaignId = null;
@@ -534,7 +534,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(mockReportService.exportConversionReportData).not.toHaveBeenCalled();
     });
 
-    it('Method pageChanged SHOULD update conditions page and call setPage WHEN called', () => {
+    it('Method pageChanged SHOULD update conditions page and call setPage when called', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         spyOn(underTest, 'setPage').and.stub();
@@ -548,7 +548,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.setPage).toHaveBeenCalledWith(newPage);
     });
 
-    it('Method onPageSizeChanged SHOULD update page size and reset to page 1 WHEN called', () => {
+    it('Method onPageSizeChanged SHOULD update page size and reset to page 1 when called', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.page = 5;
@@ -566,7 +566,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.setPage).toHaveBeenCalledWith(1);
     });
 
-    it('Method ngOnDestroy SHOULD complete the component destruction WHEN called', () => {
+    it('Method ngOnDestroy SHOULD complete the component destruction when called', () => {
         // given
         // ngOnDestroy is currently empty but should be tested for future cleanup
 
@@ -579,7 +579,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(true).toBe(true);
     });
 
-    it('Method redirectTo SHOULD set campaign details and emit onDetails event WHEN called', () => {
+    it('Method redirectTo SHOULD set campaign details and emit onDetails event when called', () => {
         // given
         const campaignId = 123;
         const customerType = 'INDIVIDUAL';
@@ -599,7 +599,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.onDetails.emit).toHaveBeenCalledWith({ campaignId, customerType });
     });
 
-    it('Method loadZoneId SHOULD set zoneId WHEN getZoneId is successful', () => {
+    it('Method loadZoneId SHOULD set zoneId when getZoneId is successful', () => {
         // given
         const expectedZoneId = 'test-zone-123';
         spyOn(mockCountryService, 'getZoneId').and.returnValue(of(expectedZoneId));
@@ -613,7 +613,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.isFailed).toBeFalsy();
     });
 
-    it('Method loadZoneId SHOULD set isFailed to true WHEN getZoneId fails', () => {
+    it('Method loadZoneId SHOULD set isFailed to true when getZoneId fails', () => {
         // given
         spyOn(mockCountryService, 'getZoneId').and.returnValue(throwError(() => new Error('Zone ID error')));
         underTest.isFailed = false;
@@ -626,7 +626,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.isFailed).toBe(true);
     });
 
-    it('Method setCurrentPageData SHOULD set isFailed to true and isLoading to false WHEN API call fails', () => {
+    it('Method setCurrentPageData SHOULD set isFailed to true and isLoading to false when API call fails', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.page = 1;
@@ -645,7 +645,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.isLoading).toBe(false);
     });
 
-    it('Method setCurrentPageData SHOULD emit isEmptyData with true WHEN data is empty', () => {
+    it('Method setCurrentPageData SHOULD emit isEmptyData with true when data is empty', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         const expectedReportDetails = new ConversionReportDetails([], 0, 0, false, 0, 'USD');
@@ -662,7 +662,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.currentPageData).toEqual([]);
     });
 
-    it('Method ngOnInit SHOULD subscribe to store selectors and publisher email WHEN called', () => {
+    it('Method ngOnInit SHOULD subscribe to store selectors and publisher email when called', () => {
         // given
         const testEmail = 'test@example.com';
         spyOn(mockReportService, 'onTriggerCampaignSummary').and.returnValue(of(false));
@@ -680,7 +680,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.email).toBe(testEmail);
     });
 
-    it('Method setCurrentPageData SHOULD dispatch store actions WHEN successful', () => {
+    it('Method setCurrentPageData SHOULD dispatch store actions when successful', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         const expectedReportDetails = new ConversionReportDetails([], 0, 0, false, 0, 'USD');
@@ -694,7 +694,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(mockStore.dispatch).toHaveBeenCalledTimes(2); // updateIsLoadedReport and updateIsLoadingLargeReport
     });
 
-    it('Method getTotalConversions SHOULD return 0 WHEN currentPageData is null or undefined', () => {
+    it('Method getTotalConversions SHOULD return 0 when currentPageData is null or undefined', () => {
         // given
         underTest.currentPageData = null;
 
@@ -708,7 +708,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(resultWithUndefined).toBe(0);
     });
 
-    it('Method getTotalReward SHOULD return 0 WHEN currentPageData is null or undefined', () => {
+    it('Method getTotalReward SHOULD return 0 when currentPageData is null or undefined', () => {
         // given
         underTest.currentPageData = null;
 
@@ -722,7 +722,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(resultWithUndefined).toBe(0);
     });
 
-    it('Method getTotalConversions SHOULD handle null conversionCount values WHEN campaigns have null counts', () => {
+    it('Method getTotalConversions SHOULD handle null conversionCount values when campaigns have null counts', () => {
         // given
         const campaign1 = createConversionCampaignSummary(100);
         campaign1.completed = true;
@@ -742,7 +742,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(15); // Only campaign3's count should be included
     });
 
-    it('Method getTotalReward SHOULD handle null totalReward values WHEN campaigns have null rewards', () => {
+    it('Method getTotalReward SHOULD handle null totalReward values when campaigns have null rewards', () => {
         // given
         const campaign1 = createConversionCampaignSummary(100);
         campaign1.completed = true;
@@ -762,7 +762,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(250); // Only campaign3's reward should be included
     });
 
-    it('Method clearAllSelections SHOULD handle null currentPageData gracefully WHEN currentPageData is null', () => {
+    it('Method clearAllSelections SHOULD handle null currentPageData gracefully when currentPageData is null', () => {
         // given
         underTest.currentPageData = null;
         spyOn(underTest, 'updateAllComplete').and.stub();
@@ -776,7 +776,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(true).toBe(true);
     });
 
-    it('Method exportConversionReportDataToCSV SHOULD return early and set showLoadingBtn to false WHEN data is null', () => {
+    it('Method exportConversionReportDataToCSV SHOULD return early and set showLoadingBtn to false when data is null', () => {
         // given
         underTest.data = null;
         underTest.showLoadingBtn = true;
@@ -790,7 +790,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(mockReportService.exportConversionReportData).not.toHaveBeenCalled();
     });
 
-    it('Method getSelectedCount SHOULD return correct count of completed campaigns WHEN called', () => {
+    it('Method getSelectedCount SHOULD return correct count of completed campaigns when called', () => {
         // given
         const campaign1 = createConversionCampaignSummary(100);
         campaign1.completed = true;
@@ -807,7 +807,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(2);
     });
 
-    it('Method getSelectedCount SHOULD return 0 WHEN currentPageData is null', () => {
+    it('Method getSelectedCount SHOULD return 0 when currentPageData is null', () => {
         // given
         underTest.currentPageData = null;
 
@@ -818,7 +818,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(0);
     });
 
-    it('Method getTotalConversions SHOULD return sum of conversion counts for completed campaigns WHEN called', () => {
+    it('Method getTotalConversions SHOULD return sum of conversion counts for completed campaigns when called', () => {
         // given
         const campaign1 = createConversionCampaignSummary(100);
         campaign1.completed = true;
@@ -838,7 +838,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(25);
     });
 
-    it('Method getTotalReward SHOULD return sum of total rewards for completed campaigns WHEN called', () => {
+    it('Method getTotalReward SHOULD return sum of total rewards for completed campaigns when called', () => {
         // given
         const campaign1 = createConversionCampaignSummary(100);
         campaign1.completed = true;
@@ -855,7 +855,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(result).toBe(400);
     });
 
-    it('Method clearAllSelections SHOULD set all campaigns completed to false WHEN called', () => {
+    it('Method clearAllSelections SHOULD set all campaigns completed to false when called', () => {
         // given
         const campaign1 = createConversionCampaignSummary(100);
         campaign1.completed = true;
@@ -873,7 +873,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(underTest.updateAllComplete).toHaveBeenCalled();
     });
 
-    it('Method downloadSingleCampaign SHOULD export single campaign and restore original state WHEN called', () => {
+    it('Method downloadSingleCampaign SHOULD export single campaign and restore original state when called', () => {
         // given
         const campaign = createConversionCampaignSummary(100);
         campaign.completed = false;
@@ -895,7 +895,7 @@ describe('Test CampaignSummaryComponent: ', () => {
         expect(campaign.completed).toBe(false);
     });
 
-    it('Method trackByCampaignId SHOULD return campaign ID WHEN called', () => {
+    it('Method trackByCampaignId SHOULD return campaign ID when called', () => {
         // given
         const campaign = createConversionCampaignSummary(100);
         campaign.campaignId = 123;

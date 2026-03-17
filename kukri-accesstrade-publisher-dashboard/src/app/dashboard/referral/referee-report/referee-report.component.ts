@@ -303,7 +303,7 @@ export class RefereeReportComponent extends DateBasedReportComponent implements 
 
         let maxBarNumber = Math.min( googleChartsBarChart.defaultBarNumber, this.campaignReport.length );
         if ( this.isFullChartShown ) {
-            maxBarNumber = this.campaignReport.length;
+            maxBarNumber = Math.min( googleChartsBarChart.top15BarNumber, this.campaignReport.length );
         }
         this.campaignReport.forEach( campaign =>
             campaign.campaignDisplayedName = this.getCampaignDisplayedName( campaign ) );

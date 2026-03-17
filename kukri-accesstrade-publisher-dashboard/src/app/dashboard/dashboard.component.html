@@ -168,68 +168,11 @@
               </li>
             </ul>
           </li>
-          <li *ngIf="hasApprovedSite" class="dropdown menu-item">
-            <a [id]="menuItemIds.REPORTS" href="javascript:;" data-toggle="dropdown" class="parent-link">
+          <li *ngIf="hasApprovedSite" class="menu-item">
+            <a [id]="menuItemIds.REPORTS" routerLink="/dashboard/sites/reports/conversion" class="parent-link" data-toggle="dropdown" (click)="closeMenu()">
               <span class="material-symbols-outlined">pie_chart</span>
               <span class="text-menu">{{"Reports" | translate}}</span>
-              <span class="material-symbols-outlined arrow-right">chevron_right</span>
             </a>
-            <ul class="inner-drop list-unstyled">
-              <li class="sub-menu-item">
-                <a [id]="menuItemIds.REPORT_CONVERSION" routerLink="/dashboard/sites/reports/conversion" class="sub-link">
-                  <span class="material-symbols-outlined">shopping_cart</span>
-                  {{"Conversion" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a [id]="menuItemIds.REPORT_DAILY" routerLink="/dashboard/sites/reports/daily" class="sub-link">
-                  <span class="material-symbols-outlined">event</span>
-                  {{"Daily" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a [id]="menuItemIds.REPORT_MONTHLY" routerLink="/dashboard/sites/reports/monthly" class="sub-link">
-                  <span class="material-symbols-outlined">calendar_month</span>
-                  {{"Monthly" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a [id]="menuItemIds.REPORT_CAMPAIGN" routerLink="/dashboard/sites/reports/campaign" class="sub-link">
-                  <span class="material-symbols-outlined">campaign</span>
-                  {{"Campaign" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a [id]="menuItemIds.REPORT_CREATIVE" routerLink="/dashboard/sites/reports/creative" class="sub-link">
-                  <span class="material-symbols-outlined">emoji_objects</span>
-                  {{"Creative" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a [id]="menuItemIds.REPORT_SUB_ID" routerLink="/dashboard/sites/reports/sub-id" class="sub-link">
-                  <span class="material-symbols-outlined">pin</span>
-                  {{"Sub ID" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a [id]="menuItemIds.REPORT_MONTHLY_DEVICE" routerLink="/dashboard/sites/reports/device/monthly" class="sub-link">
-                  <span class="material-symbols-outlined">devices</span>
-                  {{"Monthly Device" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a  [id]="menuItemIds.REPORT_DAILY_DEVICE" routerLink="/dashboard/sites/reports/device/daily" class="sub-link">
-                  <span class="material-symbols-outlined">devices</span>
-                  {{"Daily Device" | translate}}
-                </a>
-              </li>
-              <li class="sub-menu-item">
-                <a  [id]="menuItemIds.REPORT_CUSTOM" routerLink="/dashboard/sites/reports/custom" class="sub-link">
-                  <span class="material-symbols-outlined">settings_account_box</span>
-                  {{"Custom" | translate}}
-                </a>
-              </li>
-            </ul>
           </li>
           <li class="menu-item">
             <a  [id]="menuItemIds.PAYMENTS" routerLink="/dashboard/payments" class="parent-link" data-toggle="dropdown" (click)="closeMenu()">

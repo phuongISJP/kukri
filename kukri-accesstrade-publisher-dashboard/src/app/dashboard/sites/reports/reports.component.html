@@ -1,1 +1,16 @@
-<router-outlet></router-outlet>
+<div class="border-radius-10" style="overflow: hidden">
+  <div class="navigation-section">
+    <!-- <div class="navigation-link">aaaa</div> -->
+    <!-- <div class="navigation-link active">aaaa1</div> -->
+    <ng-container *ngFor="let navigateLink of navigateLinks">
+      <a
+        [routerLink]="navigateLink.url"
+        class="navigation-link"
+        [class.active]="currentPath.startsWith(navigateLink.url)"
+      >
+        {{ navigateLink.label | translate }}
+      </a>
+    </ng-container>
+  </div>
+  <router-outlet></router-outlet>
+</div>

@@ -41,3 +41,8 @@ RemoteSystemsTempFiles/
 
 # Environment variables
 .env.local
+
+.mcp.json
+.swarm
+.claude
+.gitnexus

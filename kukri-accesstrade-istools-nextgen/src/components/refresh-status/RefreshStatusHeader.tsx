@@ -9,11 +9,14 @@ import IconPlus from "../ui/icons/icon-plus";
 function formatDate(date?: string | number | Date) {
   if (!date) return "--";
 
+  const parsed = new Date(date);
+  if (isNaN(parsed.getTime())) return "--";
+
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
-  }).format(new Date(date));
+  }).format(parsed);
 }
 
 interface RefreshStatusHeaderProps {

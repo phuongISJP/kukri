@@ -17,11 +17,11 @@ import {
   CustomDateRangePickerDirective,
   DateRangePickerDirective,
 } from "../../../../shared/directives/daterangepicker";
-import { ConversionReportSearchModule } from "src/app/shared/modules/conversion-report-search.module";
+import { ReportSearchFiltersModule } from "src/app/shared/modules/report-search-filters.module";
 import { DownloadMenuModule } from "src/app/shared/components/download-menu/download-menu.module";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { NgbDropdownModule } from "@ng-bootstrap/ng-bootstrap";
-import { HighchartsChartModule } from "highcharts-angular";
+import { NgChartsModule } from "ng2-charts";
 
 @NgModule({
   imports: [
@@ -36,13 +36,13 @@ import { HighchartsChartModule } from "highcharts-angular";
     CommonModule,
     DateRangePickerDirective,
     CustomDateRangePickerDirective,
-    ConversionReportSearchModule,
+    ReportSearchFiltersModule,
     CustomPaginationModule,
     PipesModule,
     DownloadMenuModule,
     MatProgressSpinnerModule,
     NgbDropdownModule,
-    HighchartsChartModule,
+    NgChartsModule,
   ],
   declarations: [CreativeReportComponent],
   exports: [CreativeReportComponent],

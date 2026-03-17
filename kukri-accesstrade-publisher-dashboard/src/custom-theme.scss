@@ -26,3 +26,43 @@ $kukri-accesstrade-publisher-dashboard-theme: mat-light-theme($kukri-accesstrade
 // that you are using.
 @include angular-material-theme($kukri-accesstrade-publisher-dashboard-theme);
 
+// Global dropdown styles for dropdowns rendered in <body> via container="body"
+// These styles can't live in component SCSS because Angular view encapsulation
+// doesn't reach elements appended to <body> by ng-bootstrap.
+.filter-dropdown-menu .dropdown-option {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #374151;
+  font-weight: 500;
+  white-space: nowrap;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+
+  &:hover:not(.selected),
+  &:focus:not(.selected) {
+    background-color: rgba(255, 181, 34, 0.08);
+  }
+
+  &:active:not(.selected) {
+    background-color: rgba(255, 181, 34, 0.08);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &.selected {
+    background-color: #ffd89b;
+    border-color: #ffd89b;
+    color: #374151;
+  }
+}
+

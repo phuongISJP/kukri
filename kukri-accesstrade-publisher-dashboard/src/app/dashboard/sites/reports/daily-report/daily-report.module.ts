@@ -1,36 +1,50 @@
-import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Ng2GoogleChartsModule } from 'ng2-google-charts';
-import { DailyReportComponent } from './daily-report.component';
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { Ng2GoogleChartsModule } from "ng2-google-charts";
+import { DailyReportComponent } from "./daily-report.component";
 import {
-    BaseModule,
-    DateRangePickerModule,
-    SingleAutocompleteModule,
-    SingleSelectorModule
-} from '../../../../shared/modules';
-import { DirectivesModule } from "../../../../shared/modules";
+  BaseModule,
+  CustomPaginationModule,
+  DateRangePickerModule,
+  DirectivesModule,
+  PipesModule,
+  SingleAutocompleteModule,
+  SingleSelectorModule,
+} from "../../../../shared/modules";
 import { NgxLoadingModule } from "ngx-loading";
+import { CommonModule } from "@angular/common";
 import {
-    CustomDateRangePickerDirective,
-    DateRangePickerDirective
+  CustomDateRangePickerDirective,
+  DateRangePickerDirective,
 } from "../../../../shared/directives/daterangepicker";
+import { ReportSearchFiltersModule } from "src/app/shared/modules/report-search-filters.module";
+import { DownloadMenuModule } from "src/app/shared/components/download-menu/download-menu.module";
+import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { NgbDropdownModule } from "@ng-bootstrap/ng-bootstrap";
+import { NgChartsModule } from "ng2-charts";
 
-@NgModule( {
-    imports: [
-        BaseModule,
-        FormsModule,
-        Ng2GoogleChartsModule,
-        SingleAutocompleteModule,
-        DateRangePickerModule,
-        SingleSelectorModule,
-        DirectivesModule,
-        NgxLoadingModule,
-        CustomDateRangePickerDirective,
-        DateRangePickerDirective
-    ],
-    declarations: [DailyReportComponent],
-    exports: [DailyReportComponent]
+@NgModule({
+  imports: [
+    BaseModule,
+    FormsModule,
+    Ng2GoogleChartsModule,
+    SingleAutocompleteModule,
+    DateRangePickerModule,
+    SingleSelectorModule,
+    DirectivesModule,
+    NgxLoadingModule,
+    CommonModule,
+    CustomDateRangePickerDirective,
+    DateRangePickerDirective,
+    ReportSearchFiltersModule,
+    CustomPaginationModule,
+    PipesModule,
+    DownloadMenuModule,
+    MatProgressSpinnerModule,
+    NgbDropdownModule,
+    NgChartsModule,
+  ],
+  declarations: [DailyReportComponent],
+  exports: [DailyReportComponent],
 })
-
-export class DailyReportModule {
-}
+export class DailyReportModule {}

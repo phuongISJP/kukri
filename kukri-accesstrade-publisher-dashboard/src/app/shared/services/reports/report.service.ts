@@ -1,35 +1,7 @@
 import { Injectable } from "@angular/core";
 
-import { BehaviorSubject, Observable, throwError, of } from "rxjs";
-import { catchError, timeout, map } from "rxjs/operators";
-import { ApiService, LocalizationService, MomentService } from "../common";
-import {
-  CampaignDetails,
-  CampaignReport,
-  CampaignReportConditions,
-  ConversionProduct,
-  ConversionReportConditions,
-  ConversionReportDetails,
-  ConversionReportDetailsResponse,
-  CreativeReport,
-  CreativeReportConditions,
-  CustomReportConditions,
-  CustomReports,
-  DailyCreativeReportConditions,
-  DailyCreativeReports,
-  DailyDeviceReport,
-  DailyDeviceReportConditions,
-  DailyReportConditions,
-  DailyReports,
-  MonthlyDeviceReport,
-  MonthlyDeviceReportConditions,
-  MonthlyReportConditions,
-  MonthlyReports,
-  RefereeReportConditions,
-  RefereeReportDetails,
-  SummaryReportConditions,
-  SummaryReports,
-} from "../../models";
+import { BehaviorSubject, Observable, of, throwError } from "rxjs";
+import { catchError, timeout } from "rxjs/operators";
 import {
   apiParamSeparator,
   apiParamValueSeparator,
@@ -40,10 +12,31 @@ import {
   periodBase,
   refereeType,
 } from "../../constants";
+import { SUB_ID_TYPE_ALL } from "../../constants/reports/sub-id-report";
+import {
+  CampaignDetails,
+  CampaignReport,
+  ConversionProduct,
+  ConversionReportConditions,
+  ConversionReportDetails,
+  ConversionReportDetailsResponse,
+  CreativeReport,
+  CustomReports,
+  DailyCreativeReports,
+  DailyDeviceReport,
+  DailyReports,
+  MonthlyDeviceReport,
+  MonthlyReports,
+  RefereeReportConditions,
+  RefereeReportDetails,
+  SummaryReportConditions,
+  SummaryReports,
+} from "../../models";
 import { ConversionReportAsyncExport } from "../../models/reports/conversion-report/conversion-report-async-export.model";
-import { SubIdReport } from "../../models/reports/sub-report/sub-id-report.model";
-import { SubIdReportConditions } from "../../models/reports/sub-report/sub-id-report-conditions.model";
 import { ConversionSummary } from "../../models/reports/conversion-report/conversion-summary.model";
+import { SubIdReport } from "../../models/reports/sub-report/sub-id-report.model";
+import { ApiService, LocalizationService, MomentService } from "../common";
+import { subIdTypes } from "../../constants/reports/sub-id-report";
 
 @Injectable()
 export class ReportService {
@@ -64,7 +57,7 @@ export class ReportService {
 
   getDailyReport(
     siteId: number,
-    conditions: DailyReportConditions,
+    conditions: ConversionReportConditions,
     isInDateRangeComparison: boolean,
     zoneId: string,
   ): Observable<DailyReports> {
@@ -101,7 +94,7 @@ export class ReportService {
       );
       parameters.push(
         `compareToDate=` +
-          this.createDateParameterForDays(conditions.compareToDate, zoneId),
+          this.createDateParameterForDays(conditions.compareToDate, zoneId, 1),
       );
     }
 
@@ -119,7 +112,7 @@ export class ReportService {
 
   getMonthlyReport(
     siteId: number,
-    conditions: MonthlyReportConditions,
+    conditions: ConversionReportConditions,
     isInMonthRangeComparison: boolean,
     zoneId: string,
   ): Observable<MonthlyReports> {
@@ -182,7 +175,7 @@ export class ReportService {
 
   getCustomReport(
     siteId: number,
-    conditions: CustomReportConditions,
+    conditions: ConversionReportConditions,
     isInDateRangeComparison: boolean,
     zoneId: string,
   ): Observable<CustomReports> {
@@ -212,7 +205,10 @@ export class ReportService {
       }
     }
 
-    if (conditions.selectedDeviceType != deviceType.all) {
+    if (
+      conditions.selectedDeviceType &&
+      conditions.selectedDeviceType != deviceType.all
+    ) {
       parameters.push(`deviceType=${conditions.selectedDeviceType}`);
     }
 
@@ -223,7 +219,7 @@ export class ReportService {
       );
       parameters.push(
         `compareToDate=` +
-          this.createDateParameterForDays(conditions.compareToDate, zoneId),
+          this.createDateParameterForDays(conditions.compareToDate, zoneId, 1),
       );
     }
 
@@ -295,8 +291,13 @@ export class ReportService {
       }
     }
 
-    if (conditions.selectedCampaignIds) {
+    if (
+      conditions.selectedCampaignIds &&
+      conditions.selectedCampaignIds.trim() !== ""
+    ) {
       parameters.push(`campaignIds=${conditions.selectedCampaignIds}`);
+    } else if (conditions.selectedCampaignId) {
+      parameters.push(`campaignId=${conditions.selectedCampaignId}`);
     }
 
     if (conditions.invoiceNumber) {
@@ -562,7 +563,7 @@ export class ReportService {
 
   getCampaignReport(
     siteId: number,
-    conditions: CampaignReportConditions,
+    conditions: ConversionReportConditions,
     zoneId: string,
   ): Observable<CampaignReport[]> {
     let parameters: string[] = [
@@ -598,7 +599,7 @@ export class ReportService {
 
   getMonthlyDeviceReport(
     siteId: number,
-    conditions: MonthlyDeviceReportConditions,
+    conditions: ConversionReportConditions,
     zoneId: string,
   ): Observable<MonthlyDeviceReport[]> {
     let parameters: string[] = [
@@ -642,7 +643,7 @@ export class ReportService {
 
   getDailyDeviceReport(
     siteId: number,
-    conditions: DailyDeviceReportConditions,
+    conditions: ConversionReportConditions,
     zoneId: string,
   ): Observable<DailyDeviceReport[]> {
     let parameters: string[] = [
@@ -715,8 +716,12 @@ export class ReportService {
     }
 
     if (isInDateRangeComparison) {
-      parameters.push(`compareFromDate=${conditions.compareFromDate}`);
-      parameters.push(`compareToDate=${conditions.compareToDate}`);
+      parameters.push(
+        `compareFromDate=${this.createDateParameterForDays(conditions.compareFromDate, zoneId)}`,
+      );
+      parameters.push(
+        `compareToDate=${this.createDateParameterForDays(conditions.compareToDate, zoneId, 1)}`,
+      );
     }
 
     if (
@@ -724,13 +729,13 @@ export class ReportService {
       Number(conditions.selectedCampaignId) > 0
     ) {
       parameters.push(`campaignId=${conditions.selectedCampaignId}`);
+    }
 
-      if (
-        conditions.selectedCreativeId &&
-        Number(conditions.selectedCreativeId) > 0
-      ) {
-        parameters.push(`creativeId=${conditions.selectedCreativeId}`);
-      }
+    if (
+      conditions.selectedCreativeId &&
+      Number(conditions.selectedCreativeId) > 0
+    ) {
+      parameters.push(`creativeId=${conditions.selectedCreativeId}`);
     }
 
     return this.apiService.getData(
@@ -843,7 +848,7 @@ export class ReportService {
 
   getSubIdReport(
     siteId: number,
-    conditions: SubIdReportConditions,
+    conditions: ConversionReportConditions,
     zoneId: string,
   ): Observable<SubIdReport[]> {
     let parameters: string[] = [
@@ -851,9 +856,17 @@ export class ReportService {
       `fromDate=` +
         this.createDateParameterForDays(conditions.fromDate, zoneId),
       `toDate=` + this.createDateParameterForDays(conditions.toDate, zoneId),
-      `subIdType=${conditions.selectedSubIdType}`,
     ];
+
+    if (
+      conditions.selectedSubIdType &&
+      conditions.selectedSubIdType !== SUB_ID_TYPE_ALL
+    ) {
+      parameters.push(`subIdType=${conditions.selectedSubIdType}`);
+    }
+
     parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+
     if (
       conditions.selectedCampaignId &&
       Number(conditions.selectedCampaignId) > 0

@@ -55,7 +55,7 @@ test.describe('Conversion Report - Desktop Viewport', () => {
       await conversionReportPage.waitForPageLoad();
 
       // when
-      const filterContainer = authenticatedPage.locator('.filter-container, .search-filters, app-conversion-report-search');
+      const filterContainer = authenticatedPage.locator('.filter-container, .search-filters, app-report-search-filters');
       const containerVisible = await filterContainer.first().isVisible().catch(() => false);
 
       // then
@@ -112,7 +112,7 @@ test.describe('Conversion Report - Tablet Viewport', () => {
       await conversionReportPage.waitForPageLoad();
 
       // when
-      const filterContainer = authenticatedPage.locator('.filter-container, app-conversion-report-search');
+      const filterContainer = authenticatedPage.locator('.filter-container, app-report-search-filters');
       const containerVisible = await filterContainer.first().isVisible().catch(() => false);
 
       // then

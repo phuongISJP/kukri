@@ -14,7 +14,7 @@ import {
     PublisherAccountService,
     CountryService
 } from '../../../../app';
-import { ConversionReportSearchComponent } from '../../../../app';
+import { ReportSearchFiltersComponent } from '../../../../app';
 import { ItemValuesPipe } from '../../../../app';
 
 class MockMatDialog {
@@ -91,8 +91,8 @@ class MockItemValuesPipe {
     }
 }
 
-describe('ConversionReportSearchComponent Test', () => {
-    let underTest: ConversionReportSearchComponent;
+describe('ReportSearchFiltersComponent Test', () => {
+    let underTest: ReportSearchFiltersComponent;
     const mockDialog = new MockMatDialog();
     const mockDateRangePickerService = new MockDateRangePickerService();
     const mockDeviceService = new MockDeviceService();
@@ -140,7 +140,7 @@ describe('ConversionReportSearchComponent Test', () => {
         countryService: CountryService,
         itemValuesPipe: ItemValuesPipe
     ) => {
-        underTest = new ConversionReportSearchComponent(
+        underTest = new ReportSearchFiltersComponent(
             localStorageService,
             publisherAccountService,
             deviceService,
@@ -246,7 +246,7 @@ describe('ConversionReportSearchComponent Test', () => {
 
     it('Method onDateRangeSelected SHOULD update conditions with selected range WHEN called', () => {
         // given
-        const momentRange = {
+        const momentRange: any = {
             start: { format: () => '2024-01-01' },
             end: { format: () => '2024-01-31' }
         };
@@ -261,9 +261,11 @@ describe('ConversionReportSearchComponent Test', () => {
         expect(underTest.updateConditions.emit).toHaveBeenCalled();
     });
 
-    it('Method onOpenConversionReportSearchMobileDialog SHOULD open mobile dialog with correct data WHEN called', () => {
+    it('Method onOpenReportSearchFiltersMobileDialog SHOULD open mobile dialog with correct data WHEN called', () => {
         // given
-        underTest.selectedCampaigns = [new ItemGroup('Campaign 1', 1)];
+        const campaign = new ItemGroup('Campaign 1', 1);
+        campaign.checked = true;
+        underTest.campaignsForSelector = [campaign];
         underTest.selectedDateType = new ItemGroup('CONVERSION_DATE', 'CONVERSION_DATE');
         underTest.selectedConversionStatus = new ItemGroup('APPROVED', 'APPROVED');
         underTest.invoiceNumber = 'INV-123';
@@ -274,7 +276,7 @@ describe('ConversionReportSearchComponent Test', () => {
         spyOn(mockDialog, 'open').and.returnValue(mockDialogRef);
 
         // when
-        underTest.onOpenConversionReportSearchMobileDialog();
+        underTest.onOpenReportSearchFiltersMobileDialog();
 
         // then
         expect(mockDialog.open).toHaveBeenCalled();
@@ -337,16 +339,19 @@ describe('ConversionReportSearchComponent Test', () => {
     it('Method onRemoveSelectedItem SHOULD remove item from selected campaigns WHEN called', () => {
         // given
         const itemToRemove = new ItemGroup('Campaign 1', 1);
+        itemToRemove.checked = true;
         const itemToKeep = new ItemGroup('Campaign 2', 2);
-        underTest.selectedCampaigns = [itemToRemove, itemToKeep];
-        underTest.searchedCampaigns = [itemToRemove, itemToKeep]; // Initialize searchedCampaigns
-        spyOn(underTest, 'change').and.stub();
+        itemToKeep.checked = true;
+        underTest.campaignsForSelector = [itemToRemove, itemToKeep];
+        underTest.searchedCampaigns = [itemToRemove, itemToKeep];
+        spyOn(underTest, 'onMultiSelectCampaignChanged').and.stub();
 
         // when
         underTest.onRemoveSelectedItem(itemToRemove);
 
         // then
-        expect(underTest.change).toHaveBeenCalledWith(itemToRemove);
+        expect(itemToRemove.checked).toBe(false);
+        expect(underTest.onMultiSelectCampaignChanged).toHaveBeenCalled();
     });
 
     it('Method ngOnDestroy SHOULD clear pendingOpenTimeout WHEN called', () => {

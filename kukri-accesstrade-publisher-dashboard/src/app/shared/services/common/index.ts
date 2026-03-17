@@ -19,3 +19,4 @@ export * from './currency.service';
 export * from './device.service';
 export * from './pages.service';
 export * from './accessibility.service';
+export * from './chart-js.service';

@@ -30,7 +30,7 @@ export module performanceBy {
 
 export const deviceTypes: string[] = [deviceType.all, deviceType.desktop, deviceType.android, deviceType.iphone, deviceType.androidTab, deviceType.ipad];
 
-export const defaultPeriodForDailyReport: number = 6;
+export const defaultPeriodForDailyReport: number = 7;
 
 export const defaultPeriodForMonthlyReport: number = 30;
 export const dailyReportMaxDays: number = 180;

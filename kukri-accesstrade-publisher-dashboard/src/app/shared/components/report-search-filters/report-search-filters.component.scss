@@ -1,4 +1,3 @@
-
 .filters-section {
   overflow: visible;
   position: relative;
@@ -10,6 +9,7 @@
     gap: 12px;
     flex-wrap: wrap;
     overflow: visible;
+    justify-content: flex-start;
 
     .filters-group {
       display: flex;
@@ -17,6 +17,76 @@
       gap: 12px;
       flex-wrap: wrap;
       overflow: visible;
+
+      .date-range-wrapper {
+        display: flex;
+        align-items: center;
+        position: relative;
+        background: rgba(255, 181, 34, 0.05);
+        border: 1px solid rgba(255, 181, 34, 0.3);
+        border-radius: 9999px;
+        padding: 0 12px 0 10px;
+        height: 38px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: rgba(255, 181, 34, 0.08);
+        }
+
+        &:focus-within {
+          border-color: rgba(255, 181, 34, 0.5);
+          box-shadow: 0 0 0 2px rgba(255, 181, 34, 0.1);
+        }
+
+        .calendar-icon {
+          font-size: 18px;
+          color: #767676;
+          margin-right: 8px;
+          pointer-events: none;
+        }
+
+        .date-range-display {
+          font-weight: 500;
+          font-size: 14px;
+          color: #767676;
+          white-space: nowrap;
+          pointer-events: none;
+        }
+
+        .date-range-input-hidden {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          opacity: 0;
+          cursor: pointer;
+          border: none;
+          background: transparent;
+        }
+
+        .date-range-input {
+          border: none;
+          background: transparent;
+          font-weight: 500;
+          font-size: 14px;
+          color: #767676;
+          cursor: pointer;
+          white-space: nowrap;
+          width: auto;
+          min-width: 160px;
+          max-width: 200px;
+          padding: 0;
+          height: auto;
+          outline: none;
+
+          &:focus {
+            outline: none;
+            box-shadow: none;
+          }
+        }
+      }
     }
 
     .filter-item {
@@ -57,35 +127,40 @@
           opacity: 0.7;
         }
 
+        .calendar-icon {
+          font-size: 18px;
+          line-height: 1;
+        }
+
         &[aria-expanded="true"] .chevron-icon {
           transform: rotate(180deg);
         }
       }
 
-
-
       .filter-dropdown-menu {
         min-width: 320px;
         max-width: 400px;
-        background: white;
-        border: 1px solid #f2f2f2;
-        border-radius: 10px;
-        box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -2px rgba(0, 0, 0, 0.05);
-        padding: 0;
-        margin-top: 4px;
-        position: fixed !important;
-        z-index: 999999 !important;
+        background: white !important;
+        border: 1px solid #f2f2f2 !important;
+        border-radius: 10px !important;
+        box-shadow:
+          0px 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0px 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+        padding: 0 !important;
+        margin-top: 4px !important;
+        position: absolute !important;
+        z-index: 10 !important;
         max-height: 400px;
         overflow-y: auto;
-        transform: none !important;
         animation: fadeInDropdown 0.12s cubic-bezier(0.16, 1, 0.3, 1);
         opacity: 1;
         will-change: opacity;
         backface-visibility: hidden;
-        isolation: isolate;
-
-        contain: layout style paint;
-        pointer-events: auto;
+        left: 0 !important;
+        right: auto !important;
+        top: 100% !important;
+        transform: none !important;
+        inset: auto !important;
       }
 
       .date-type-dropdown,
@@ -94,8 +169,6 @@
         width: max-content !important;
 
         .filter-dropdown-content {
-          padding: 12px;
-
           .filter-section {
             margin-bottom: 0;
           }
@@ -103,8 +176,6 @@
       }
 
       .filter-dropdown-content {
-        padding: 16px;
-
         .filter-section {
           margin-bottom: 16px;
 
@@ -152,7 +223,6 @@
           .dropdown-options {
             display: flex;
             flex-direction: column;
-            gap: 8px;
 
             .dropdown-option {
               display: flex;
@@ -163,8 +233,16 @@
               transition: all 0.2s ease;
               white-space: nowrap;
               border: 1px solid transparent;
+              background: none;
+              width: 100%;
+              text-align: left;
 
-              &:hover:not(.selected) {
+              &:hover:not(.selected),
+              &:focus:not(.selected) {
+                background-color: rgba(255, 181, 34, 0.08);
+              }
+
+              &:active:not(.selected) {
                 background-color: rgba(255, 181, 34, 0.08);
               }
 
@@ -208,6 +286,7 @@
             }
           }
 
+          .campaign-options,
           .checkbox-options,
           .radio-options {
             display: flex;
@@ -215,9 +294,52 @@
             gap: 12px;
             max-height: 200px;
             overflow-y: auto;
+            padding: 0;
+            padding-left: 12px;
 
             &.campaigns-list {
               max-height: 250px;
+            }
+
+            .campain-option {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 8px 12px;
+              margin: 0;
+              cursor: pointer;
+              transition: background-color 0.2s ease;
+              border-radius: 4px;
+
+              &--selected {
+                background: rgba(255, 181, 34, 0.3);
+                border-color: rgba(255, 181, 34, 0.3);
+              }
+
+              &:hover:not(.selected),
+              &:focus:not(.selected) {
+                background-color: rgba(255, 181, 34, 0.08);
+              }
+
+              &:active:not(.selected) {
+                background-color: rgba(255, 181, 34, 0.08);
+              }
+
+              &.selected {
+                background-color: #ffd89b;
+                border-color: #ffd89b;
+
+                .option-label {
+                  color: #374151;
+                  font-weight: 500;
+                }
+              }
+
+              .option-label {
+                font-size: 14px;
+                color: #374151;
+                font-weight: 500;
+              }
             }
 
             .checkbox-option,
@@ -225,8 +347,8 @@
               display: flex;
               align-items: center;
               justify-content: space-between;
-              padding: 8px 8px;
-              margin: 0 -8px;
+              padding: 8px 12px;
+              margin: 0;
               cursor: pointer;
               transition: background-color 0.2s ease;
               border-radius: 4px;
@@ -260,7 +382,7 @@
                   border-color: #ffb522;
 
                   &::after {
-                    content: '✓';
+                    content: "✓";
                     position: absolute;
                     top: 50%;
                     left: 50%;
@@ -302,7 +424,7 @@
                   border-color: #ffb522;
 
                   &::after {
-                    content: '';
+                    content: "";
                     position: absolute;
                     top: 50%;
                     left: 50%;
@@ -334,10 +456,11 @@
           .search-box {
             position: relative;
             margin-bottom: 16px;
+            padding: 12px;
 
             .search-icon {
               position: absolute;
-              left: 10px;
+              left: 22px;
               top: 50%;
               transform: translateY(-50%);
               color: #9ca3af;
@@ -417,33 +540,6 @@
     }
   }
 
-  .reset-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 38px;
-    padding: 9px 12px;
-    background: transparent;
-    border: none;
-    border-radius: 9999px;
-    font-family: 'Metropolis', sans-serif;
-    font-weight: 500;
-    font-size: 14px;
-    color: #ef6507;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover:not(:disabled) {
-      background: rgba(0, 0, 0, 0.05);
-    }
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-  }
-
   .search-btn {
     display: flex;
     align-items: center;
@@ -454,12 +550,13 @@
     background: #ef6507;
     border: none;
     border-radius: 9999px;
-    font-family: 'Metropolis', sans-serif;
+    font-family: "Metropolis", sans-serif;
     font-weight: 500;
     font-size: 14px;
     color: white;
     cursor: pointer;
     transition: all 0.2s ease;
+    margin-left: auto;
 
     &:hover:not(:disabled) {
       background: #d55b06;
@@ -468,6 +565,89 @@
     &:disabled {
       opacity: 0.5;
       cursor: not-allowed;
+    }
+  }
+
+  .clear-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 9999px;
+    font-family: "Metropolis", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #ef6507;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(239, 101, 7, 0.1);
+    }
+  }
+
+  .selected-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+
+    .selected-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px 6px 12px;
+      background: rgba(255, 181, 34, 0.15);
+      border: 1px solid rgba(255, 181, 34, 0.4);
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      transition: all 0.2s ease;
+
+      .tag-label {
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .tag-remove-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        padding: 0;
+        background: rgba(0, 0, 0, 0.1);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        .material-symbols-outlined {
+          font-size: 12px;
+          color: #6b7280;
+        }
+
+        &:hover {
+          background: rgba(239, 101, 7, 0.2);
+
+          .material-symbols-outlined {
+            color: #ef6507;
+          }
+        }
+      }
+
+      &:hover {
+        background: rgba(255, 181, 34, 0.25);
+        border-color: rgba(255, 181, 34, 0.6);
+      }
     }
   }
 }
@@ -479,6 +659,20 @@
 
       .filters-group {
         gap: 8px;
+
+        .date-range-wrapper {
+          padding: 0 10px 0 8px;
+          height: 34px;
+
+          .calendar-icon {
+            font-size: 16px;
+            margin-right: 6px;
+          }
+
+          .date-range-display {
+            font-size: 13px;
+          }
+        }
       }
 
       .filter-item {
@@ -532,8 +726,6 @@
         }
 
         .filter-dropdown-content {
-          padding: 12px;
-
           .filter-section {
             margin-bottom: 12px;
 
@@ -565,8 +757,6 @@
               }
             }
 
-
-
             .search-box {
               .search-icon {
                 font-size: 16px;
@@ -585,11 +775,35 @@
       }
     }
 
-    .reset-btn,
+    .clear-btn,
     .search-btn {
       padding: 7px 10px;
       font-size: 13px;
       height: 34px;
+    }
+
+    .selected-tags-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      gap: 6px;
+
+      .selected-tag {
+        padding: 4px 8px 4px 10px;
+        font-size: 12px;
+
+        .tag-label {
+          max-width: 120px;
+        }
+
+        .tag-remove-btn {
+          width: 16px;
+          height: 16px;
+
+          .material-symbols-outlined {
+            font-size: 10px;
+          }
+        }
+      }
     }
   }
 }
@@ -619,14 +833,20 @@
           width: 100%;
           min-width: auto;
           max-width: none;
-
-
         }
       }
 
-      .reset-btn,
+      .clear-btn,
       .search-btn {
         width: 100%;
+      }
+
+      .selected-tags-row {
+        .selected-tag {
+          .tag-label {
+            max-width: 100px;
+          }
+        }
       }
     }
   }
@@ -636,7 +856,9 @@
   z-index: 99999 !important;
   border: 1px solid #e5e7eb !important;
   border-radius: 10px !important;
-  box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  box-shadow:
+    0px 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0px 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
   margin-top: 0 !important;
   transform: none !important;
 
@@ -731,8 +953,6 @@
     margin-top: 2px !important;
     transform: translateY(-2px) !important;
 
-
-
     .ranges {
       width: 100% !important;
       float: none !important;
@@ -764,8 +984,6 @@
   position: relative;
 }
 
-
-
 .ui-checkbox {
   margin-bottom: 0px;
 }
@@ -777,12 +995,18 @@
 }
 
 .dropdown-panel {
-  max-height: calc(100vh /2);
+  max-height: calc(100vh / 2);
   overflow-y: auto;
 }
 
 .ui-checkbox-item-title {
-  font-family: Metropolis, Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+  font-family:
+    Metropolis,
+    Roboto,
+    Helvetica Neue,
+    Helvetica,
+    Arial,
+    sans-serif;
   font-size: 14px;
   font-weight: normal;
   cursor: pointer;
@@ -847,45 +1071,41 @@
 
 :host ::ng-deep {
   .dropdown-menu {
-    position: fixed !important;
+    position: absolute !important;
     z-index: 999999 !important;
+    left: 0 !important;
+    right: auto !important;
+    top: 100% !important;
     transform: none !important;
+    inset: auto !important;
 
     &.show {
-      position: fixed !important;
+      position: absolute !important;
       z-index: 999999 !important;
-      transform: none !important;
-      inset: auto !important;
-    }
-
-    &[data-bs-popper] {
-      position: fixed !important;
-      z-index: 999999 !important;
+      left: 0 !important;
+      right: auto !important;
+      top: 100% !important;
       transform: none !important;
       inset: auto !important;
     }
   }
 
   .filter-dropdown-menu {
-    position: fixed !important;
+    position: absolute !important;
     z-index: 999999 !important;
-    isolation: isolate !important;
-    contain: layout style paint !important;
-
-    &.show,
-    &.showing {
-      transform: none !important;
-    }
+    left: 0 !important;
+    right: auto !important;
+    top: 100% !important;
+    transform: none !important;
+    inset: auto !important;
   }
 
   .dropdown {
     position: relative;
-    z-index: auto;
   }
 
   .btn-group.dropdown {
     position: relative;
-    z-index: auto;
   }
 
   .dropdown-backdrop {
@@ -902,12 +1122,62 @@
   }
 }
 
-
-
 ::ng-deep .filter-item.dropdown {
   z-index: auto !important;
 }
 
 ::ng-deep .filters-section {
   z-index: auto !important;
+}
+
+// Override daterangepicker colors from blue to orange
+// Using ::ng-deep without :host to target global daterangepicker
+::ng-deep .daterangepicker {
+  // Selected date background
+  td.active,
+  td.active:hover {
+    background-color: #ef6507 !important;
+    border-color: transparent !important;
+    color: #fff !important;
+  }
+
+  // Date in range background
+  td.in-range {
+    background-color: rgba(239, 101, 7, 0.15) !important;
+    color: #374151 !important;
+  }
+
+  // Start and end date
+  td.start-date,
+  td.end-date {
+    background-color: #ef6507 !important;
+    border-color: transparent !important;
+    color: #fff !important;
+    border-radius: 4px !important;
+  }
+
+  // Hover state
+  td.available:hover,
+  th.available:hover {
+    background-color: rgba(255, 181, 34, 0.3) !important;
+    color: #374151 !important;
+  }
+
+  // Today
+  td.today {
+    color: #ef6507 !important;
+    font-weight: 600 !important;
+  }
+
+  td.today.active {
+    color: #fff !important;
+  }
+
+  // Week day hover
+  td.off,
+  td.off.start-date,
+  td.off.end-date {
+    background-color: transparent !important;
+    color: #ccc !important;
+  }
 }

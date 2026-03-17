@@ -1,40 +1,48 @@
-import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Ng2GoogleChartsModule } from 'ng2-google-charts';
-import { CampaignReportComponent } from './campaign-report.component';
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { Ng2GoogleChartsModule } from "ng2-google-charts";
+import { CampaignReportComponent } from "./campaign-report.component";
 import {
-    AtPaginationModule,
-    BaseModule,
-    DateRangePickerModule,
-    DirectivesModule,
-    SingleAutocompleteModule,
-    SingleSelectorModule
-} from '../../../../shared/modules';
+  AtPaginationModule,
+  BaseModule,
+  CustomPaginationModule,
+  DateRangePickerModule,
+  DirectivesModule,
+  PipesModule,
+  SingleAutocompleteModule,
+  SingleSelectorModule,
+} from "../../../../shared/modules";
 import { NgxLoadingModule } from "ngx-loading";
 import { CommonModule } from "@angular/common";
 import {
-    CustomDateRangePickerDirective,
-    DateRangePickerDirective
+  CustomDateRangePickerDirective,
+  DateRangePickerDirective,
 } from "../../../../shared/directives/daterangepicker";
+import { NgChartsModule } from "ng2-charts";
+import { ReportSearchFiltersModule } from "src/app/shared/modules/report-search-filters.module";
+import { NgbDropdownModule } from "@ng-bootstrap/ng-bootstrap";
 
-@NgModule( {
-    imports: [
-        BaseModule,
-        FormsModule,
-        Ng2GoogleChartsModule,
-        SingleAutocompleteModule,
-        DateRangePickerModule,
-        SingleSelectorModule,
-        DirectivesModule,
-        NgxLoadingModule,
-        CommonModule,
-        AtPaginationModule,
-        DateRangePickerDirective,
-        CustomDateRangePickerDirective
-    ],
-    declarations: [CampaignReportComponent],
-    exports: [CampaignReportComponent]
+@NgModule({
+  imports: [
+    BaseModule,
+    FormsModule,
+    Ng2GoogleChartsModule,
+    SingleAutocompleteModule,
+    DateRangePickerModule,
+    SingleSelectorModule,
+    DirectivesModule,
+    NgxLoadingModule,
+    CommonModule,
+    AtPaginationModule,
+    DateRangePickerDirective,
+    CustomDateRangePickerDirective,
+    NgChartsModule,
+    ReportSearchFiltersModule,
+    NgbDropdownModule,
+    CustomPaginationModule,
+    PipesModule,
+  ],
+  declarations: [CampaignReportComponent],
+  exports: [CampaignReportComponent],
 })
-
-export class CampaignReportModule {
-}
+export class CampaignReportModule {}

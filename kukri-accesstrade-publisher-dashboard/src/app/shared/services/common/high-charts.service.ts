@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import * as Highcharts from "highcharts";
 import { ChartColorService } from "./chart-color.service";
 
 export interface ChartSeries {

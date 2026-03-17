@@ -82,12 +82,12 @@ describe('ConversionDetailsComponent Test', () => {
         underTest = new ConversionDetailsComponent(data, mockFilterPreferencesService);
     }));
 
-    it('SHOULD create component WHEN instantiated', () => {
+    it('Method constructor SHOULD create component when instantiated', () => {
         // then
         expect(underTest).toBeTruthy();
     });
 
-    it('SHOULD initialize with correct default values WHEN component is created', () => {
+    it('Method constructor SHOULD initialize with correct default values when component is created', () => {
         // then
         expect(underTest.conversionProducts).toEqual(mockData.conversionProducts);
         expect(underTest.campaignName).toBe(mockData.campaignName);
@@ -99,7 +99,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(underTest.selectedFilterTabs).toEqual([]);
     });
 
-    it('Method ngOnInit SHOULD call loadSelectedTabsFromSessionStorage WHEN called', () => {
+    it('Method ngOnInit SHOULD call loadSelectedTabsFromSessionStorage when called', () => {
         // given
         spyOn(underTest as any, 'loadSelectedTabsFromSessionStorage').and.stub();
         spyOn(underTest, 'updateFilterTabsDisabledState').and.stub();
@@ -112,7 +112,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect((underTest as any).loadSelectedTabsFromSessionStorage).toHaveBeenCalled();
     });
 
-    it('Method paginatedProducts SHOULD return correct slice of products WHEN called', () => {
+    it('Method paginatedProducts SHOULD return correct slice of products when called', () => {
         // given
         underTest.currentPage = 1;
         underTest.pageSize = 1;
@@ -125,7 +125,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result[0]).toEqual(mockData.conversionProducts[0]);
     });
 
-    it('Method paginatedProducts SHOULD return correct slice for second page WHEN currentPage is 2', () => {
+    it('Method paginatedProducts SHOULD return correct slice for second page when currentPage is 2', () => {
         // given
         underTest.currentPage = 2;
         underTest.pageSize = 1;
@@ -138,7 +138,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result[0]).toEqual(mockData.conversionProducts[1]);
     });
 
-    it('Method onPageChange SHOULD update currentPage WHEN called', () => {
+    it('Method onPageChange SHOULD update currentPage when called', () => {
         // given
         const newPage = 3;
 
@@ -305,7 +305,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result).toBe('');
     });
 
-    it('Method getColumnValue SHOULD return empty string WHEN parameters array is null', () => {
+    it('Method getColumnValue SHOULD return empty string when parameters array is null', () => {
         // given
         underTest.conversionReport.utmSubId = null;
         const key = 'custom_field';
@@ -317,7 +317,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result).toBe('');
     });
 
-    it('Method getColumnValue SHOULD return empty string WHEN parameters array is undefined', () => {
+    it('Method getColumnValue SHOULD return empty string when parameters array is undefined', () => {
         // given
         underTest.conversionReport.utmSubId = undefined;
         const key = 'custom_field';
@@ -329,7 +329,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result).toBe('');
     });
 
-    it('Method getColumnValue SHOULD return number value WHEN property is a number', () => {
+    it('Method getColumnValue SHOULD return number value when property is a number', () => {
         // given
         underTest.conversionReport = {
             conversionCount: 5
@@ -343,7 +343,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result).toBe(5);
     });
 
-    it('Method getColumnValue SHOULD return string value WHEN property is a string', () => {
+    it('Method getColumnValue SHOULD return string value when property is a string', () => {
         // given
         const key = 'browser';
 
@@ -354,7 +354,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result).toBe('Chrome');
     });
 
-    it('Method getColumnValue SHOULD return string value WHEN parameter value is a string', () => {
+    it('Method getColumnValue SHOULD return string value when parameter value is a string', () => {
         // given
         underTest.conversionReport.utmSubId = [
             { name: 'object_field', value: 'complex_object' }
@@ -368,7 +368,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result).toBe('complex_object');
     });
 
-    it('Method getColumnValue SHOULD return empty string WHEN parameter value is null', () => {
+    it('Method getColumnValue SHOULD return empty string when parameter value is null', () => {
         // given
         underTest.conversionReport.utmSubId = [
             { name: 'null_field', value: '' }
@@ -382,7 +382,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result).toBe('');
     });
 
-    it('Method getColumnValue SHOULD return empty string WHEN parameter value is undefined', () => {
+    it('Method getColumnValue SHOULD return empty string when parameter value is undefined', () => {
         // given
         underTest.conversionReport.utmSubId = [
             { name: 'undefined_field', value: '' }
@@ -414,7 +414,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(underTest.selectedFilterTabs[2].key).toBe('city');
     });
 
-    it('Method loadSelectedTabsFromSessionStorage SHOULD handle empty string sessionStorage gracefully WHEN sessionStorage contains empty string', () => {
+    it('Method loadSelectedTabsFromSessionStorage SHOULD handle empty string sessionStorage gracefully when sessionStorage contains empty string', () => {
         // given
         spyOn(sessionStorage, 'getItem').and.returnValue('');
 
@@ -425,7 +425,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(underTest.selectedFilterTabs).toEqual([]);
     });
 
-    it('Method loadSelectedTabsFromSessionStorage SHOULD handle whitespace-only sessionStorage gracefully WHEN sessionStorage contains only whitespace', () => {
+    it('Method loadSelectedTabsFromSessionStorage SHOULD handle whitespace-only sessionStorage gracefully when sessionStorage contains only whitespace', () => {
         // given
         spyOn(sessionStorage, 'getItem').and.returnValue('   ');
 
@@ -436,7 +436,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(underTest.selectedFilterTabs).toEqual([]);
     });
 
-    it('Method paginatedProducts SHOULD return empty array WHEN currentPage is beyond available data', () => {
+    it('Method paginatedProducts SHOULD return empty array when currentPage is beyond available data', () => {
         // given
         underTest.currentPage = 10;
         underTest.pageSize = 10;
@@ -448,7 +448,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result).toEqual([]);
     });
 
-    it('Method paginatedProducts SHOULD return all products WHEN pageSize is larger than total items', () => {
+    it('Method paginatedProducts SHOULD return all products when pageSize is larger than total items', () => {
         // given
         underTest.currentPage = 1;
         underTest.pageSize = 100;
@@ -461,7 +461,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(result).toEqual(mockData.conversionProducts);
     });
 
-    it('Method onPageSizeChange SHOULD handle zero page size gracefully WHEN pageSize is 0', () => {
+    it('Method onPageSizeChange SHOULD handle zero page size gracefully when pageSize is 0', () => {
         // given
         underTest.currentPage = 3;
         const newPageSize = 0;
@@ -474,7 +474,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(underTest.currentPage).toBe(1);
     });
 
-    it('Method onPageSizeChange SHOULD handle negative page size gracefully WHEN pageSize is negative', () => {
+    it('Method onPageSizeChange SHOULD handle negative page size gracefully when pageSize is negative', () => {
         // given
         underTest.currentPage = 3;
         const newPageSize = -5;
@@ -487,7 +487,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(underTest.currentPage).toBe(1);
     });
 
-    it('Method onPageChange SHOULD handle zero page gracefully WHEN currentPage is 0', () => {
+    it('Method onPageChange SHOULD handle zero page gracefully when currentPage is 0', () => {
         // given
         const newPage = 0;
 
@@ -498,7 +498,7 @@ describe('ConversionDetailsComponent Test', () => {
         expect(underTest.currentPage).toBe(0);
     });
 
-    it('Method onPageChange SHOULD handle negative page gracefully WHEN currentPage is negative', () => {
+    it('Method onPageChange SHOULD handle negative page gracefully when currentPage is negative', () => {
         // given
         const newPage = -1;
 
@@ -651,357 +651,338 @@ describe('ConversionDetailsComponent - Enhanced Tests', () => {
         expect(component.totalItems).toBe(mockConversionProducts.length);
     });
 
-    describe('Pagination Functionality', () => {
-        it('should return correct paginated products for first page', () => {
-            component.currentPage = 1;
-            component.pageSize = 2;
+    it('should return correct paginated products for first page', () => {
+        component.currentPage = 1;
+        component.pageSize = 2;
 
-            const result = component.paginatedProducts;
+        const result = component.paginatedProducts;
 
-            expect(result.length).toBe(2);
-            expect(result[0]).toEqual(mockConversionProducts[0]);
-            expect(result[1]).toEqual(mockConversionProducts[1]);
-        });
-
-        it('should return correct paginated products for second page', () => {
-            component.currentPage = 2;
-            component.pageSize = 2;
-
-            const result = component.paginatedProducts;
-
-            expect(result.length).toBe(1);
-            expect(result[0]).toEqual(mockConversionProducts[2]);
-        });
-
-        it('should return empty array when page is beyond available data', () => {
-            component.currentPage = 5;
-            component.pageSize = 10;
-
-            const result = component.paginatedProducts;
-
-            expect(result).toEqual([]);
-        });
-
-        it('should handle page size larger than total items', () => {
-            component.currentPage = 1;
-            component.pageSize = 100;
-
-            const result = component.paginatedProducts;
-
-            expect(result.length).toBe(3);
-            expect(result).toEqual(mockConversionProducts);
-        });
-
-        it('should update current page correctly', () => {
-            const newPage = 3;
-
-            component.onPageChange(newPage);
-
-            expect(component.currentPage).toBe(newPage);
-        });
-
-        it('should update page size and reset to first page', () => {
-            component.currentPage = 5;
-            const newPageSize = 25;
-
-            component.onPageSizeChange(newPageSize);
-
-            expect(component.pageSize).toBe(newPageSize);
-            expect(component.currentPage).toBe(1);
-        });
+        expect(result.length).toBe(2);
+        expect(result[0]).toEqual(mockConversionProducts[0]);
+        expect(result[1]).toEqual(mockConversionProducts[1]);
     });
 
-    describe('Session Storage Management', () => {
-        beforeEach(() => {
-            spyOn(sessionStorage, 'getItem').and.returnValue(null);
-            spyOn(console, 'warn');
-        });
+    it('should return correct paginated products for second page', () => {
+        component.currentPage = 2;
+        component.pageSize = 2;
 
-        it('should load valid field names from session storage', () => {
-            const fieldNames = ['browser', 'city', 'country'];
-            sessionStorage.getItem = jasmine.createSpy().and.returnValue(JSON.stringify(fieldNames));
+        const result = component.paginatedProducts;
 
-            component['loadSelectedTabsFromSessionStorage']();
-
-            expect(component.selectedFilterTabs.length).toBe(3);
-            expect(component.selectedFilterTabs[0].key).toBe('browser');
-            expect(component.selectedFilterTabs[0].selected).toBeTruthy();
-        });
-
-        it('should handle empty session storage gracefully', () => {
-            sessionStorage.getItem = jasmine.createSpy().and.returnValue(null);
-
-            component['loadSelectedTabsFromSessionStorage']();
-
-            expect(component.selectedFilterTabs).toEqual([]);
-        });
-
-        it('should handle invalid JSON in session storage', () => {
-            sessionStorage.getItem = jasmine.createSpy().and.returnValue('invalid json');
-
-            component['loadSelectedTabsFromSessionStorage']();
-
-            expect(component.selectedFilterTabs).toEqual([]);
-            expect(console.warn).toHaveBeenCalledWith(
-                'Failed to load filter tabs from sessionStorage:',
-                jasmine.any(Error)
-            );
-        });
-
-        it('should handle non-array data in session storage', () => {
-            sessionStorage.getItem = jasmine.createSpy().and.returnValue(JSON.stringify('not an array'));
-
-            component['loadSelectedTabsFromSessionStorage']();
-
-            expect(component.selectedFilterTabs).toEqual([]);
-        });
-
-        it('should handle array with non-string elements', () => {
-            const invalidData = [123, 'browser', null, undefined];
-            sessionStorage.getItem = jasmine.createSpy().and.returnValue(JSON.stringify(invalidData));
-
-            component['loadSelectedTabsFromSessionStorage']();
-
-            expect(component.selectedFilterTabs).toEqual([]);
-        });
-
-        it('should handle legacy FilterTab format', () => {
-            const legacyTabs = [
-                { name: 'Browser', key: 'browser', selected: true },
-                { name: 'City', key: 'city', selected: false },
-                { name: 'Country', key: 'country', selected: true }
-            ];
-            sessionStorage.getItem = jasmine.createSpy().and.returnValue(JSON.stringify(legacyTabs));
-
-            component['loadSelectedTabsFromSessionStorage']();
-
-            expect(component.selectedFilterTabs.length).toBe(2); // Only selected ones
-            expect(component.selectedFilterTabs[0].key).toBe('browser');
-            expect(component.selectedFilterTabs[1].key).toBe('country');
-        });
-
-        it('should handle empty string and whitespace-only session storage', () => {
-            sessionStorage.getItem = jasmine.createSpy().and.returnValue('   ');
-
-            component['loadSelectedTabsFromSessionStorage']();
-
-            expect(component.selectedFilterTabs).toEqual([]);
-        });
-
-        it('should map field names to filter tabs with fallback names', () => {
-            const fieldNames = ['browser', 'nonexistent_field', 'city'];
-            sessionStorage.getItem = jasmine.createSpy().and.returnValue(JSON.stringify(fieldNames));
-
-            component['loadSelectedTabsFromSessionStorage']();
-
-            expect(component.selectedFilterTabs.length).toBe(3);
-            expect(component.selectedFilterTabs[0].name).toBe('Browser');
-            expect(component.selectedFilterTabs[1].name).toBe('nonexistent_field'); // Fallback to key
-            expect(component.selectedFilterTabs[2].name).toBe('City');
-        });
+        expect(result.length).toBe(1);
+        expect(result[0]).toEqual(mockConversionProducts[2]);
     });
 
-    describe('Column Value Retrieval', () => {
-        it('should return direct property values from conversion report', () => {
-            expect(component.getColumnValue('browser')).toBe('Safari');
-            expect(component.getColumnValue('city')).toBe('New York');
-            expect(component.getColumnValue('country')).toBe('United States');
-            expect(component.getColumnValue('reward')).toBe(70.75);
-        });
+    it('should return empty array when page is beyond available data', () => {
+        component.currentPage = 5;
+        component.pageSize = 10;
 
-        it('should return values from UTM SubID parameters', () => {
-            expect(component.getColumnValue('utm_source')).toBe('google');
-            expect(component.getColumnValue('utm_medium')).toBe('cpc');
-            expect(component.getColumnValue('utm_campaign')).toBe('summer_sale');
-        });
+        const result = component.paginatedProducts;
 
-        it('should return values from Target SubID parameters', () => {
-            expect(component.getColumnValue('target_audience')).toBe('mobile_users');
-        });
-
-        it('should return values from Opt SubID parameters', () => {
-            expect(component.getColumnValue('opt_param')).toBe('test_value');
-        });
-
-        it('should return values from Custom SubID parameters', () => {
-            expect(component.getColumnValue('custom_tracking')).toBe('campaign_123');
-        });
-
-        it('should return empty string for non-existent properties', () => {
-            expect(component.getColumnValue('nonexistent')).toBe('');
-        });
-
-        it('should handle null conversion report', () => {
-            component.conversionReport = null;
-
-            expect(component.getColumnValue('browser')).toBe('');
-        });
-
-        it('should handle null parameter arrays', () => {
-            component.conversionReport.utmSubId = null;
-            component.conversionReport.targetSubId = null;
-            component.conversionReport.optSubId = null;
-            component.conversionReport.customSubId = null;
-
-            expect(component.getColumnValue('utm_source')).toBe('');
-        });
-
-        it('should handle undefined parameter arrays', () => {
-            component.conversionReport.utmSubId = undefined;
-            component.conversionReport.targetSubId = undefined;
-            component.conversionReport.optSubId = undefined;
-            component.conversionReport.customSubId = undefined;
-
-            expect(component.getColumnValue('utm_source')).toBe('');
-        });
-
-        it('should prioritize direct properties over parameter values', () => {
-            // Ensure utmSubId is initialized as an array
-            component.conversionReport.utmSubId = component.conversionReport.utmSubId || [];
-            // Add a parameter with the same name as a direct property
-            component.conversionReport.utmSubId.push({ name: 'browser', value: 'Chrome' });
-
-            // Should return the direct property value, not the parameter value
-            expect(component.getColumnValue('browser')).toBe('Safari');
-        });
+        expect(result).toEqual([]);
     });
 
-    describe('Dynamic Columns Generation', () => {
-        it('should generate dynamic columns for array fields', () => {
-            const mockColumns = [
-                { name: 'UTM Source', key: 'utm_source', sourceField: 'utmSubId' },
-                { name: 'UTM Medium', key: 'utm_medium', sourceField: 'utmSubId' }
-            ];
+    it('should handle page size larger than total items', () => {
+        component.currentPage = 1;
+        component.pageSize = 100;
 
-            component.selectedFilterTabs = [
-                { name: 'UTM SubID', key: 'utmSubId', selected: true }
-            ] as FilterTab[];
+        const result = component.paginatedProducts;
 
-            mockFilterPreferencesService.isArrayField.and.returnValue(true);
-            mockFilterPreferencesService.generateDynamicColumns.and.returnValue(mockColumns);
-
-            component.generateDynamicColumns();
-
-            expect(component.dynamicColumns).toEqual(mockColumns);
-            expect(mockFilterPreferencesService.generateDynamicColumns).toHaveBeenCalledWith(
-                component.conversionReport,
-                component.selectedFilterTabs
-            );
-        });
-
-        it('should handle empty conversion report in dynamic columns generation', () => {
-            component.conversionReport = null;
-
-            component.generateDynamicColumns();
-
-            expect(component.dynamicColumns).toEqual([]);
-        });
-
-        it('should filter out non-array fields from dynamic columns generation', () => {
-            component.selectedFilterTabs = [
-                { name: 'Browser', key: 'browser', selected: true },
-                { name: 'UTM SubID', key: 'utmSubId', selected: true }
-            ] as FilterTab[];
-
-            mockFilterPreferencesService.isArrayField.and.callFake((key: string) => key === 'utmSubId');
-            mockFilterPreferencesService.generateDynamicColumns.and.returnValue([]);
-
-            component.generateDynamicColumns();
-
-            expect(mockFilterPreferencesService.generateDynamicColumns).toHaveBeenCalledWith(
-                component.conversionReport,
-                [{ name: 'UTM SubID', key: 'utmSubId', selected: true }]
-            );
-        });
+        expect(result.length).toBe(3);
+        expect(result).toEqual(mockConversionProducts);
     });
 
-    describe('Filter Tabs Management', () => {
-        it('should update filter tabs disabled state', () => {
-            // Set up initial selectedFilterTabs
-            component.selectedFilterTabs = [
-                { name: 'Browser', key: 'browser', selected: false, disabled: false },
-                { name: 'City', key: 'city', selected: false, disabled: true }
-            ] as FilterTab[];
+    it('should update current page correctly', () => {
+        const newPage = 3;
 
-            const updatedTabs = [
-                { name: 'Browser', key: 'browser', selected: false, disabled: false },
-                { name: 'City', key: 'city', selected: false, disabled: true }
-            ] as FilterTab[];
+        component.onPageChange(newPage);
 
-            mockFilterPreferencesService.updateFilterTabsDisabledState.and.returnValue(updatedTabs);
-
-            component.updateFilterTabsDisabledState();
-
-            expect(mockFilterPreferencesService.updateFilterTabsDisabledState).toHaveBeenCalledWith(
-                component.selectedFilterTabs,
-                [component.conversionReport]
-            );
-            expect(component.selectedFilterTabs).toEqual(updatedTabs);
-        });
-
-        it('should handle null conversion report in filter tabs update', () => {
-            component.conversionReport = null;
-
-            component.updateFilterTabsDisabledState();
-
-            expect(mockFilterPreferencesService.updateFilterTabsDisabledState).toHaveBeenCalledWith(
-                component.selectedFilterTabs,
-                null
-            );
-        });
+        expect(component.currentPage).toBe(newPage);
     });
 
-    describe('Component Lifecycle', () => {
-        it('should call all initialization methods on ngOnInit', () => {
-            spyOn(component, 'loadSelectedTabsFromSessionStorage' as any);
-            spyOn(component, 'updateFilterTabsDisabledState');
-            spyOn(component, 'generateDynamicColumns');
+    it('should update page size and reset to first page', () => {
+        component.currentPage = 5;
+        const newPageSize = 25;
 
-            component.ngOnInit();
+        component.onPageSizeChange(newPageSize);
 
-            expect(component['loadSelectedTabsFromSessionStorage']).toHaveBeenCalled();
-            expect(component.updateFilterTabsDisabledState).toHaveBeenCalled();
-            expect(component.generateDynamicColumns).toHaveBeenCalled();
-        });
+        expect(component.pageSize).toBe(newPageSize);
+        expect(component.currentPage).toBe(1);
     });
 
-    describe('Edge Cases and Boundary Conditions', () => {
-        it('should handle zero page size in pagination', () => {
-            component.currentPage = 1;
-            component.pageSize = 0;
+    it('should load valid field names from session storage', () => {
+        const fieldNames = ['browser', 'city', 'country'];
+        sessionStorage.getItem = jasmine.createSpy().and.returnValue(JSON.stringify(fieldNames));
 
-            const result = component.paginatedProducts;
+        component['loadSelectedTabsFromSessionStorage']();
 
-            expect(result).toEqual([]);
-        });
+        expect(component.selectedFilterTabs.length).toBe(3);
+        expect(component.selectedFilterTabs[0].key).toBe('browser');
+        expect(component.selectedFilterTabs[0].selected).toBeTruthy();
+    });
 
-        it('should handle negative page size in pagination', () => {
-            component.currentPage = 1;
-            component.pageSize = -5;
+    it('should handle empty session storage gracefully', () => {
+        sessionStorage.getItem = jasmine.createSpy().and.returnValue(null);
 
-            const result = component.paginatedProducts;
+        component['loadSelectedTabsFromSessionStorage']();
 
-            expect(result).toEqual([]);
-        });
+        expect(component.selectedFilterTabs).toEqual([]);
+    });
 
-        it('should handle zero current page in pagination', () => {
-            component.currentPage = 0;
-            component.pageSize = 10;
+    it('should handle invalid JSON in session storage', () => {
+        sessionStorage.getItem = jasmine.createSpy().and.returnValue('invalid json');
 
-            const result = component.paginatedProducts;
+        component['loadSelectedTabsFromSessionStorage']();
 
-            expect(result.length).toBe(0); // Should return empty array when start index is negative
-        });
+        expect(component.selectedFilterTabs).toEqual([]);
+        expect(console.warn).toHaveBeenCalledWith(
+            'Failed to load filter tabs from sessionStorage:',
+            jasmine.any(Error)
+        );
+    });
 
-        it('should handle empty conversion products array', () => {
-            component.conversionProducts = [];
-            component.totalItems = 0;
-            component.currentPage = 1;
-            component.pageSize = 10;
+    it('should handle non-array data in session storage', () => {
+        sessionStorage.getItem = jasmine.createSpy().and.returnValue(JSON.stringify('not an array'));
 
-            const result = component.paginatedProducts;
+        component['loadSelectedTabsFromSessionStorage']();
 
-            expect(result).toEqual([]);
-        });
+        expect(component.selectedFilterTabs).toEqual([]);
+    });
+
+    it('should handle array with non-string elements', () => {
+        const invalidData = [123, 'browser', null, undefined];
+        sessionStorage.getItem = jasmine.createSpy().and.returnValue(JSON.stringify(invalidData));
+
+        component['loadSelectedTabsFromSessionStorage']();
+
+        expect(component.selectedFilterTabs).toEqual([]);
+    });
+
+    it('should handle legacy FilterTab format', () => {
+        const legacyTabs = [
+            { name: 'Browser', key: 'browser', selected: true },
+            { name: 'City', key: 'city', selected: false },
+            { name: 'Country', key: 'country', selected: true }
+        ];
+        sessionStorage.getItem = jasmine.createSpy().and.returnValue(JSON.stringify(legacyTabs));
+
+        component['loadSelectedTabsFromSessionStorage']();
+
+        expect(component.selectedFilterTabs.length).toBe(2); // Only selected ones
+        expect(component.selectedFilterTabs[0].key).toBe('browser');
+        expect(component.selectedFilterTabs[1].key).toBe('country');
+    });
+
+    it('should handle empty string and whitespace-only session storage', () => {
+        sessionStorage.getItem = jasmine.createSpy().and.returnValue('   ');
+
+        component['loadSelectedTabsFromSessionStorage']();
+
+        expect(component.selectedFilterTabs).toEqual([]);
+    });
+
+    it('should map field names to filter tabs with fallback names', () => {
+        const fieldNames = ['browser', 'nonexistent_field', 'city'];
+        sessionStorage.getItem = jasmine.createSpy().and.returnValue(JSON.stringify(fieldNames));
+
+        component['loadSelectedTabsFromSessionStorage']();
+
+        expect(component.selectedFilterTabs.length).toBe(3);
+        expect(component.selectedFilterTabs[0].name).toBe('Browser');
+        expect(component.selectedFilterTabs[1].name).toBe('nonexistent_field'); // Fallback to key
+        expect(component.selectedFilterTabs[2].name).toBe('City');
+    });
+
+    it('should return direct property values from conversion report', () => {
+        expect(component.getColumnValue('browser')).toBe('Safari');
+        expect(component.getColumnValue('city')).toBe('New York');
+        expect(component.getColumnValue('country')).toBe('United States');
+        expect(component.getColumnValue('reward')).toBe(70.75);
+    });
+
+    it('should return values from UTM SubID parameters', () => {
+        expect(component.getColumnValue('utm_source')).toBe('google');
+        expect(component.getColumnValue('utm_medium')).toBe('cpc');
+        expect(component.getColumnValue('utm_campaign')).toBe('summer_sale');
+    });
+
+    it('should return values from Target SubID parameters', () => {
+        expect(component.getColumnValue('target_audience')).toBe('mobile_users');
+    });
+
+    it('should return values from Opt SubID parameters', () => {
+        expect(component.getColumnValue('opt_param')).toBe('test_value');
+    });
+
+    it('should return values from Custom SubID parameters', () => {
+        expect(component.getColumnValue('custom_tracking')).toBe('campaign_123');
+    });
+
+    it('should return empty string for non-existent properties', () => {
+        expect(component.getColumnValue('nonexistent')).toBe('');
+    });
+
+    it('should handle null conversion report', () => {
+        component.conversionReport = null;
+
+        expect(component.getColumnValue('browser')).toBe('');
+    });
+
+    it('should handle null parameter arrays', () => {
+        component.conversionReport.utmSubId = null;
+        component.conversionReport.targetSubId = null;
+        component.conversionReport.optSubId = null;
+        component.conversionReport.customSubId = null;
+
+        expect(component.getColumnValue('utm_source')).toBe('');
+    });
+
+    it('should handle undefined parameter arrays', () => {
+        component.conversionReport.utmSubId = undefined;
+        component.conversionReport.targetSubId = undefined;
+        component.conversionReport.optSubId = undefined;
+        component.conversionReport.customSubId = undefined;
+
+        expect(component.getColumnValue('utm_source')).toBe('');
+    });
+
+    it('should prioritize direct properties over parameter values', () => {
+        // Ensure utmSubId is initialized as an array
+        component.conversionReport.utmSubId = component.conversionReport.utmSubId || [];
+        // Add a parameter with the same name as a direct property
+        component.conversionReport.utmSubId.push({ name: 'browser', value: 'Chrome' });
+
+        // Should return the direct property value, not the parameter value
+        expect(component.getColumnValue('browser')).toBe('Safari');
+    });
+
+    it('should generate dynamic columns for array fields', () => {
+        const mockColumns = [
+            { name: 'UTM Source', key: 'utm_source', sourceField: 'utmSubId' },
+            { name: 'UTM Medium', key: 'utm_medium', sourceField: 'utmSubId' }
+        ];
+
+        component.selectedFilterTabs = [
+            { name: 'UTM SubID', key: 'utmSubId', selected: true }
+        ] as FilterTab[];
+
+        mockFilterPreferencesService.isArrayField.and.returnValue(true);
+        mockFilterPreferencesService.generateDynamicColumns.and.returnValue(mockColumns);
+
+        component.generateDynamicColumns();
+
+        expect(component.dynamicColumns).toEqual(mockColumns);
+        expect(mockFilterPreferencesService.generateDynamicColumns).toHaveBeenCalledWith(
+            component.conversionReport,
+            component.selectedFilterTabs
+        );
+    });
+
+    it('should handle empty conversion report in dynamic columns generation', () => {
+        component.conversionReport = null;
+
+        component.generateDynamicColumns();
+
+        expect(component.dynamicColumns).toEqual([]);
+    });
+
+    it('should filter out non-array fields from dynamic columns generation', () => {
+        component.selectedFilterTabs = [
+            { name: 'Browser', key: 'browser', selected: true },
+            { name: 'UTM SubID', key: 'utmSubId', selected: true }
+        ] as FilterTab[];
+
+        mockFilterPreferencesService.isArrayField.and.callFake((key: string) => key === 'utmSubId');
+        mockFilterPreferencesService.generateDynamicColumns.and.returnValue([]);
+
+        component.generateDynamicColumns();
+
+        expect(mockFilterPreferencesService.generateDynamicColumns).toHaveBeenCalledWith(
+            component.conversionReport,
+            [{ name: 'UTM SubID', key: 'utmSubId', selected: true }]
+        );
+    });
+
+    it('should update filter tabs disabled state', () => {
+        // Set up initial selectedFilterTabs
+        component.selectedFilterTabs = [
+            { name: 'Browser', key: 'browser', selected: false, disabled: false },
+            { name: 'City', key: 'city', selected: false, disabled: true }
+        ] as FilterTab[];
+
+        const updatedTabs = [
+            { name: 'Browser', key: 'browser', selected: false, disabled: false },
+            { name: 'City', key: 'city', selected: false, disabled: true }
+        ] as FilterTab[];
+
+        mockFilterPreferencesService.updateFilterTabsDisabledState.and.returnValue(updatedTabs);
+
+        component.updateFilterTabsDisabledState();
+
+        expect(mockFilterPreferencesService.updateFilterTabsDisabledState).toHaveBeenCalledWith(
+            component.selectedFilterTabs,
+            [component.conversionReport]
+        );
+        expect(component.selectedFilterTabs).toEqual(updatedTabs);
+    });
+
+    it('should handle null conversion report in filter tabs update', () => {
+        component.conversionReport = null;
+
+        component.updateFilterTabsDisabledState();
+
+        expect(mockFilterPreferencesService.updateFilterTabsDisabledState).toHaveBeenCalledWith(
+            component.selectedFilterTabs,
+            null
+        );
+    });
+
+    it('should call all initialization methods on ngOnInit', () => {
+        spyOn(component, 'loadSelectedTabsFromSessionStorage' as any);
+        spyOn(component, 'updateFilterTabsDisabledState');
+        spyOn(component, 'generateDynamicColumns');
+
+        component.ngOnInit();
+
+        expect(component['loadSelectedTabsFromSessionStorage']).toHaveBeenCalled();
+        expect(component.updateFilterTabsDisabledState).toHaveBeenCalled();
+        expect(component.generateDynamicColumns).toHaveBeenCalled();
+    });
+
+    it('should handle zero page size in pagination', () => {
+        component.currentPage = 1;
+        component.pageSize = 0;
+
+        const result = component.paginatedProducts;
+
+        expect(result).toEqual([]);
+    });
+
+    it('should handle negative page size in pagination', () => {
+        component.currentPage = 1;
+        component.pageSize = -5;
+
+        const result = component.paginatedProducts;
+
+        expect(result).toEqual([]);
+    });
+
+    it('should handle zero current page in pagination', () => {
+        component.currentPage = 0;
+        component.pageSize = 10;
+
+        const result = component.paginatedProducts;
+
+        expect(result.length).toBe(0); // Should return empty array when start index is negative
+    });
+
+    it('should handle empty conversion products array', () => {
+        component.conversionProducts = [];
+        component.totalItems = 0;
+        component.currentPage = 1;
+        component.pageSize = 10;
+
+        const result = component.paginatedProducts;
+
+        expect(result).toEqual([]);
     });
 });

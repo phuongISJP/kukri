@@ -193,6 +193,7 @@ export class DateRangePickerService {
             options: {
                 parentEl: '#' + parentElement,
                 autoApply: true,
+                monthOnly: true,
                 startDate: this.momentService.getMomentDate( startDate ),
                 endDate: this.momentService.getMomentDate( endDate ),
                 minDate: this.momentService.getMomentDate( reportMinDate ),
@@ -397,7 +398,7 @@ export class DateRangePickerService {
         return {
             options: {
                 parentEl: '#' + parentElement,
-                autoApply: true,
+                autoApply: false,
                 startDate: this.momentService.getMomentDate( startDate ),
                 endDate: this.momentService.getMomentDate( endDate ),
                 minDate: this.momentService.getMomentDate( reportMinDate ),

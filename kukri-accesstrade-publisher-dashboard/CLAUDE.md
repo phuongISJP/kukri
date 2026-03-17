@@ -1,311 +1,188 @@
-# CLAUDE.md
+# Claude Code Configuration - Claude Flow V3
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+## Behavioral Rules (Always Enforced)
 
-## Project Overview
+- Do what has been asked; nothing more, nothing less
+- NEVER create files unless they're absolutely necessary for achieving your goal
+- ALWAYS prefer editing an existing file to creating a new one
+- NEVER proactively create documentation files (*.md) or README files unless explicitly requested
+- NEVER save working files, text/mds, or tests to the root folder
+- Never continuously check status after spawning a swarm — wait for results
+- ALWAYS read a file before editing it
+- NEVER commit secrets, credentials, or .env files
 
-The Kukri AccessTrade Publisher Dashboard is an Angular 14 application that provides affiliate marketing tools for publishers across multiple regions (Vietnam, Indonesia, Thailand). The application supports real-time reporting, campaign management, conversion tracking, and payment processing for publishers in the AccessTrade affiliate network.
+## File Organization
 
-## Development Commands
+- NEVER save to root folder — use the directories below
+- Use `/src` for source code files
+- Use `/tests` for test files
+- Use `/docs` for documentation and markdown files
+- Use `/config` for configuration files
+- Use `/scripts` for utility scripts
+- Use `/examples` for example code
 
-**Note:** This project uses [Bun](https://bun.sh) as the package manager and runtime. All commands use `bun run` instead of `npm run`.
+## Project Architecture
 
-### Starting the Development Server
+- Follow Domain-Driven Design with bounded contexts
+- Keep files under 500 lines
+- Use typed interfaces for all public APIs
+- Prefer TDD London School (mock-first) for new code
+- Use event sourcing for state changes
+- Ensure input validation at system boundaries
 
-The application is multi-region, with each region running on a different port:
+### Project Config
 
-```bash
-# Vietnam (port 4200)
-bun run "start VN dev"
+- **Topology**: hierarchical-mesh
+- **Max Agents**: 15
+- **Memory**: hybrid
+- **HNSW**: Enabled
+- **Neural**: Enabled
 
-# Indonesia (port 4300)
-bun run "start ID dev"
-
-# Thailand (port 4400)
-bun run "start TH dev"
-```
-
-For staging environments:
-```bash
-bun run "start VN staging"  # port 4201
-bun run "start ID staging"  # port 4301
-bun run "start TH staging"  # port 4401
-```
-
-### Building
-
-```bash
-# Staging builds
-bun run build.staging.vn
-bun run build.staging.id
-bun run build.staging.th
-
-# Production builds
-bun run build.production.vn
-bun run build.production.id
-bun run build.production.th
-```
-
-### Testing
+## Build & Test
 
 ```bash
-# Unit tests (Karma + Jasmine)
-bun test              # Watch mode
-bun run test.once     # Run once in headless Chrome
-bun run test.coverage # Generate coverage report
+# Build
+npm run build
 
-# E2E tests (Playwright) - Local
-bun run test:e2e           # Run all E2E tests
-bun run test:e2e:ui        # Run with Playwright UI
-bun run test:e2e:debug     # Run in debug mode
-bun run test:e2e:headed    # Run with visible browser
-bun run test:e2e:vn        # Run tests for Vietnam region
-bun run test:e2e:id        # Run tests for Indonesia region
-bun run test:e2e:th        # Run tests for Thailand region
+# Test
+npm test
 
-# E2E tests (Playwright) - Docker
-bun run docker:e2e         # Run all E2E tests in Docker
-bun run docker:e2e:id      # Run Indonesia tests in Docker
-bun run docker:e2e:vn      # Run Vietnam tests in Docker
-bun run docker:e2e:th      # Run Thailand tests in Docker
-bun run docker:e2e:build   # Build Docker images
-bun run docker:e2e:cleanup # Run tests and cleanup containers
-bun run docker:e2e:down    # Stop Docker containers
-bun run docker:e2e:logs    # View logs from all containers
+# Lint
+npm run lint
 ```
 
-Coverage thresholds are set to 40% for statements, branches, functions, and lines.
+- ALWAYS run tests after making code changes
+- ALWAYS verify build succeeds before committing
 
-### Linting
+## Security Rules
+
+- NEVER hardcode API keys, secrets, or credentials in source files
+- NEVER commit .env files or any file containing secrets
+- Always validate user input at system boundaries
+- Always sanitize file paths to prevent directory traversal
+- Run `npx @claude-flow/cli@latest security scan` after security-related changes
+
+## Concurrency: 1 MESSAGE = ALL RELATED OPERATIONS
+
+- All operations MUST be concurrent/parallel in a single message
+- Use Claude Code's Task tool for spawning agents, not just MCP
+- ALWAYS batch ALL todos in ONE TodoWrite call (5-10+ minimum)
+- ALWAYS spawn ALL agents in ONE message with full instructions via Task tool
+- ALWAYS batch ALL file reads/writes/edits in ONE message
+- ALWAYS batch ALL Bash commands in ONE message
+
+## Swarm Orchestration
+
+- MUST initialize the swarm using CLI tools when starting complex tasks
+- MUST spawn concurrent agents using Claude Code's Task tool
+- Never use CLI tools alone for execution — Task tool agents do the actual work
+- MUST call CLI tools AND Task tool in ONE message for complex work
+
+### 3-Tier Model Routing (ADR-026)
+
+| Tier | Handler | Latency | Cost | Use Cases |
+|------|---------|---------|------|-----------|
+| **1** | Agent Booster (WASM) | <1ms | $0 | Simple transforms (var→const, add types) — Skip LLM |
+| **2** | Haiku | ~500ms | $0.0002 | Simple tasks, low complexity (<30%) |
+| **3** | Sonnet/Opus | 2-5s | $0.003-0.015 | Complex reasoning, architecture, security (>30%) |
+
+- Always check for `[AGENT_BOOSTER_AVAILABLE]` or `[TASK_MODEL_RECOMMENDATION]` before spawning agents
+- Use Edit tool directly when `[AGENT_BOOSTER_AVAILABLE]`
+
+## Swarm Configuration & Anti-Drift
+
+- ALWAYS use hierarchical topology for coding swarms
+- Keep maxAgents at 6-8 for tight coordination
+- Use specialized strategy for clear role boundaries
+- Use `raft` consensus for hive-mind (leader maintains authoritative state)
+- Run frequent checkpoints via `post-task` hooks
+- Keep shared memory namespace for all agents
 
 ```bash
-bun run lint
+npx @claude-flow/cli@latest swarm init --topology hierarchical --max-agents 8 --strategy specialized
 ```
 
-## Architecture
+## Swarm Execution Rules
 
-### State Management (NgRx)
+- ALWAYS use `run_in_background: true` for all agent Task calls
+- ALWAYS put ALL agent Task calls in ONE message for parallel execution
+- After spawning, STOP — do NOT add more tool calls or check status
+- Never poll TaskOutput or check swarm status — trust agents to return
+- When agent results arrive, review ALL results before proceeding
 
-The application uses NgRx for centralized state management with a structured store pattern:
+## V3 CLI Commands
 
-**Store Structure:**
-- `src/app/store/states/` - State interfaces defining the shape of each slice
-- `src/app/store/actions/` - Action creators for dispatching events
-- `src/app/store/reducers/` - Pure functions handling state transitions
-- `src/app/store/effects/` - Side effects for async operations (API calls)
-- `src/app/store/selectors/` - Memoized state selection functions
+### Core Commands
 
-**Main State Slices:**
-- `devices` - Device-related data (desktop, mobile, tablet)
-- `account` - Publisher account information
-- `properties` - Publisher sites/properties
-- `country` - Country-specific data and settings
-- `report` - Reporting data (conversions, clicks, revenue)
-- `campaigns` - Campaign data and status
-- `filterPreferences` - User filter preferences for reports
+| Command | Subcommands | Description |
+|---------|-------------|-------------|
+| `init` | 4 | Project initialization |
+| `agent` | 8 | Agent lifecycle management |
+| `swarm` | 6 | Multi-agent swarm coordination |
+| `memory` | 11 | AgentDB memory with HNSW search |
+| `task` | 6 | Task creation and lifecycle |
+| `session` | 7 | Session state management |
+| `hooks` | 17 | Self-learning hooks + 12 workers |
+| `hive-mind` | 6 | Byzantine fault-tolerant consensus |
 
-The root state is defined in `src/app/store/app.state.ts` and combined in `src/app/store/app.reducer.ts`.
-
-### Service Layer Organization
-
-Services are organized by domain in `src/app/shared/services/`:
-
-**Common Services** (`common/`):
-- `api.service.ts` - HTTP client wrapper with JWT authentication and error handling using correlation IDs
-- `auth.service.ts` - Authentication and session management
-- `local-storage.service.ts` - Browser storage abstraction
-- `localization.service.ts` - Multi-language support (works with ngx-translate)
-- `date-range-picker.service.ts` - Date range selection utilities
-- `crypto.service.ts` - Cryptographic operations
-- `jwt.service.ts` - JWT token generation and validation
-- `guard.service.ts` - Route protection
-
-**Domain Services:**
-- `account-settings/` - Publisher account, bank accounts, sites management
-- `campaigns/` - Campaign operations and creative management
-- `reports/` - Report generation and filter preferences
-- `payments/` - Payment processing and invoices
-- `alerts/` - Alert/notification system
-- `notification.service.ts` - Toast notifications (uses ngx-toastr)
-
-### Multi-Region Configuration
-
-Each region has separate environment files in `src/environments/`:
-- `environment.dev.{vn|id|th}.ts` - Development
-- `environment.staging.{vn|id|th}.ts` - Staging
-- `environment.prod.{vn|id|th}.ts` - Production
-
-Environment configuration includes:
-- API URLs (production and mock)
-- Country code
-- Feature flags (bank passbook, ID card, VAT, chat, tools menu)
-- Google Analytics/Tag Manager IDs
-- Regional settings and available languages
-- External service links (influencer dashboard, bonus pages)
-
-Angular's file replacement mechanism swaps `environment.ts` at build time based on the configuration.
-
-### Routing Structure
-
-The application uses hash-based routing with the following hierarchy:
-
-```
-/ (redirects to dashboard)
-├── sign-in/
-├── sign-up/
-├── account-activation/
-├── brand-bidding-keywords/
-└── dashboard/
-    ├── (protected by GuardService)
-    ├── sites/
-    │   ├── campaigns/
-    │   ├── reports/ (daily, monthly, campaign, creative, device, conversion, sub-id)
-    │   ├── creatives/
-    │   ├── ai-optimizer/
-    │   ├── custom-creative/
-    │   └── smart-link-tag/
-    ├── account-settings/
-    │   ├── publisher-account/
-    │   ├── bank-account/
-    │   └── sites/
-    ├── payments/
-    ├── referral/
-    ├── support/
-    ├── faq/
-    ├── about-us/
-    ├── notification-listing/
-    └── quick-questions/
-```
-
-Routes are defined in separate `.routes.ts` files per feature module and composed in `app.routes.ts`.
-
-### Module Structure
-
-The application uses Angular's modular architecture with lazy-loaded feature modules. Each major feature has its own module, following the pattern:
-- `*.module.ts` - NgModule definition with imports/declarations
-- `*.routes.ts` - Route configuration
-- `*.component.ts/html/scss` - Component files
-
-Shared components live in `src/app/shared/components/` and include reusable UI elements like:
-- Pagination components (`pagination`, `at-pagination`, `custom-pagination`)
-- Search components (`campaigns-search`, `conversion-report-search`, `search-checkbox`, `search-radio`)
-- Filter components (`filter-tabs`, `quick-date-range-selector`, `multi-selector`, `single-selector`)
-- Dialog/modal components (various mobile dialogs for responsive design)
-- Tutorial system (`tutorial-base`, `tutorial-overlay`, `tutorial-tooltip`)
-
-### Internationalization
-
-The app uses `@ngx-translate` with JSON translation files in `src/assets/i18n/`:
-- `en.json` - English
-- `vi.json` - Vietnamese
-- `id.json` - Indonesian
-- `th.json` - Thai
-- `ja.json` - Japanese
-- `zh.json` - Chinese
-
-Translation loader is configured in `app.module.ts` to load from `/assets/i18n/{lang}.json`.
-
-## Key Patterns and Conventions
-
-### API Communication
-
-All API calls should go through `ApiService` which:
-- Automatically adds JWT authentication headers via `JwtService`
-- Generates correlation IDs for request tracking
-- Handles HTTP methods (GET, POST, PUT, DELETE)
-- Provides centralized error handling via `ErrorLogService`
-- Extracts response bodies and handles errors consistently
-
-Base API URL is determined by environment configuration using `getBaseApiUrl()`.
-
-### Error Handling
-
-The application uses a custom error handler (`CustomErrorHandler`) registered globally that:
-- Logs errors via `ErrorLogService`
-- Displays user-friendly error messages via `AlertsService`
-- Captures console errors (configurable in karma.conf.js)
-
-### Component Base Classes
-
-Several base classes exist for common patterns:
-- `BasePaginationComponent` - Shared pagination logic
-- `TutorialBaseComponent` - Tutorial overlay system
-- `TutorialElementBaseComponent` - Individual tutorial step elements
-
-### Responsive Design
-
-The application has desktop and mobile variants for many components, with mobile-specific dialog components for filters and search interfaces. Detect device type using `DeviceService`.
-
-## Testing Patterns
-
-### Unit Tests (Jasmine)
-
-Tests use:
-- `jasmine-marbles` for testing Observable streams
-- Karma with mocha reporter for better console output
-- ChromeHeadless for CI/CD environments
-- Coverage reports in HTML, LCOV, and text formats
-
-The test runner is configured with:
-- 3-minute timeout for operations
-- Retry limit of 3 for flaky tests
-- Non-random test execution order (`random: false`)
-
-### E2E Tests (Playwright)
-
-Playwright is configured for:
-- Multi-region testing (separate projects per region)
-- Screenshot capture on failure
-- Video recording on failure
-- Trace collection on first retry
-- HTML, JSON, and list reporters
-- Docker environment support
-
-The webServer configuration automatically starts the Angular dev servers for local E2E test runs.
-
-### E2E Testing in Docker
-
-The application supports running E2E tests in Docker for consistent testing environments:
+### Quick CLI Examples
 
 ```bash
-# Run all E2E tests in Docker
-npm run docker:e2e
-
-# Run tests for specific region
-npm run docker:e2e:id
-npm run docker:e2e:vn
-npm run docker:e2e:th
-
-# View logs
-npm run docker:e2e:logs
+npx @claude-flow/cli@latest init --wizard
+npx @claude-flow/cli@latest agent spawn -t coder --name my-coder
+npx @claude-flow/cli@latest swarm init --v3-mode
+npx @claude-flow/cli@latest memory search --query "authentication patterns"
+npx @claude-flow/cli@latest doctor --fix
 ```
 
-The Docker setup includes:
-- Three Angular dev servers (VN, ID, TH) running simultaneously
-- Playwright test runner in isolated container
-- Automatic health checks and service dependencies
-- Volume mounts for test results and source code
+## Available Agents (60+ Types)
 
-For detailed documentation, see [documents/DOCKER_E2E_TESTING.md](documents/DOCKER_E2E_TESTING.md).
+### Core Development
+`coder`, `reviewer`, `tester`, `planner`, `researcher`
 
-**Setup required:**
-1. Copy `.env.test.docker.example` to `.env.test`
-2. Fill in test credentials and environment data
-3. Run `npm run docker:e2e:build` for first-time setup
+### Specialized
+`security-architect`, `security-auditor`, `memory-specialist`, `performance-engineer`
 
-Docker testing is recommended for CI/CD pipelines and pre-commit validation.
+### Swarm Coordination
+`hierarchical-coordinator`, `mesh-coordinator`, `adaptive-coordinator`
 
-## Git Workflow
+### GitHub & Repository
+`pr-manager`, `code-review-swarm`, `issue-tracker`, `release-manager`
 
-- Main branch: `master`
-- Feature branches: `feature/{TICKET-ID}/{description}`
-- Current branch example: `feature/PD-138/Conversion-report-Update-UI-to-Match-Design`
+### SPARC Methodology
+`sparc-coord`, `sparc-coder`, `specification`, `pseudocode`, `architecture`
 
-Commit messages should reference ticket IDs (e.g., "PD-138: Add conversion report filters").
+## Memory Commands Reference
 
-## Build Configuration Notes
+```bash
+# Store (REQUIRED: --key, --value; OPTIONAL: --namespace, --ttl, --tags)
+npx @claude-flow/cli@latest memory store --key "pattern-auth" --value "JWT with refresh" --namespace patterns
 
-- Bundle size budgets: 20-25MB for initial bundle, 1-2MB for component styles
-- CommonJS dependencies are explicitly allowed in `angular.json` (moment, crypto-js, etc.)
-- Production builds use optimization, output hashing, and disable source maps
-- Hash routing is enabled (`useHash: true`) for compatibility with server environments
+# Search (REQUIRED: --query; OPTIONAL: --namespace, --limit, --threshold)
+npx @claude-flow/cli@latest memory search --query "authentication patterns"
+
+# List (OPTIONAL: --namespace, --limit)
+npx @claude-flow/cli@latest memory list --namespace patterns --limit 10
+
+# Retrieve (REQUIRED: --key; OPTIONAL: --namespace)
+npx @claude-flow/cli@latest memory retrieve --key "pattern-auth" --namespace patterns
+```
+
+## Quick Setup
+
+```bash
+claude mcp add claude-flow -- npx -y @claude-flow/cli@latest
+npx @claude-flow/cli@latest daemon start
+npx @claude-flow/cli@latest doctor --fix
+```
+
+## Claude Code vs CLI Tools
+
+- Claude Code's Task tool handles ALL execution: agents, file ops, code generation, git
+- CLI tools handle coordination via Bash: swarm init, memory, hooks, routing
+- NEVER use CLI tools as a substitute for Task tool agents
+
+## Support
+
+- Documentation: https://github.com/ruvnet/claude-flow
+- Issues: https://github.com/ruvnet/claude-flow/issues

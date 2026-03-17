@@ -123,7 +123,7 @@ export class ConversionDateRangePicker implements OnInit, OnDestroy, OnChanges {
 
     private adjustArrowPosition(): void {
         setTimeout(() => {
-            const conversionReportElement = this.el.nativeElement.closest('app-conversion-report-search');
+            const conversionReportElement = this.el.nativeElement.closest('app-report-search-filters');
             if (conversionReportElement) {
                 const daterangepicker = document.querySelector('.daterangepicker.opensleft');
                 if (daterangepicker) {
@@ -167,7 +167,7 @@ export class ConversionDateRangePicker implements OnInit, OnDestroy, OnChanges {
     }
 
     private preInjectConversionReportStyles(): void {
-        const conversionReportElement = this.el.nativeElement.closest('app-conversion-report-search');
+        const conversionReportElement = this.el.nativeElement.closest('app-report-search-filters');
         if (conversionReportElement) {
             const existingStyle = document.getElementById('conversion-report-immediate-positioning');
             if (!existingStyle) {
@@ -190,7 +190,7 @@ export class ConversionDateRangePicker implements OnInit, OnDestroy, OnChanges {
     }
 
     private applyImmediatePositioning(): void {
-        const conversionReportElement = this.el.nativeElement.closest('app-conversion-report-search');
+        const conversionReportElement = this.el.nativeElement.closest('app-report-search-filters');
         if (conversionReportElement) {
             const daterangepicker = document.querySelector('.daterangepicker.opensleft') as HTMLElement;
             if (daterangepicker) {

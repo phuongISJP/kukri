@@ -10,13 +10,13 @@
     <span class="creative-page-header__title">{{ selectedCreative.name }}</span>
   </div>
   <div class="creative-report-search-wrapper">
-    <app-conversion-report-search
+    <app-report-search-filters
       [conditions]="conditions"
       [campaignsForSelector]="campaignsForSelector"
       [conversionStatuses]="conversionStatuses"
       (updateConditions)="onUpdateConditions($event)"
       (showReport)="showReport()"
-    ></app-conversion-report-search>
+    ></app-report-search-filters>
   </div>
   <ng-container *ngIf="!isFindingReport">
     <div *ngIf="report && report.length == 0" class="panel-body">
@@ -29,13 +29,18 @@
       <!-- Chart Header -->
       <div class="metrics-header">
         <div class="title-group">
-          <h3>Daily Metrics Comparison Chart</h3>
+          <h3>{{ "Daily Metrics Comparison Chart" | translate }}</h3>
           <span>{{ getSelectedPeriodText() | translate }}</span>
         </div>
 
         <div class="controls" *ngIf="chartSeriesNames">
           <!-- Dropdown Chart Series -->
-          <div class="filter-item metrics-header-dropdown" ngbDropdown>
+          <div
+            class="filter-item metrics-header-dropdown"
+            ngbDropdown
+            container="body"
+            placement="bottom-right"
+          >
             <button
               class="filter-pill-btn"
               [class.filter-pill-btn--selected]="chartSeriesName"
@@ -67,7 +72,12 @@
           <span class="vs">vs</span>
 
           <!-- Dropdown Comparison Chart Series -->
-          <div class="filter-item metrics-header-dropdown" ngbDropdown>
+          <div
+            class="filter-item metrics-header-dropdown"
+            ngbDropdown
+            container="body"
+            placement="bottom-right"
+          >
             <button
               class="filter-pill-btn"
               [class.filter-pill-btn--selected]="chartSeriesName"
@@ -78,10 +88,7 @@
                 keyboard_arrow_down
               </span>
             </button>
-            <div
-              ngbDropdownMenu
-              class="filter-dropdown-menu status-dropdown filter-dropdown-menu-right"
-            >
+            <div ngbDropdownMenu class="filter-dropdown-menu status-dropdown">
               <div class="filter-dropdown-content">
                 <div class="filter-section">
                   <div class="dropdown-options">
@@ -101,22 +108,31 @@
         </div>
       </div>
 
-      <highcharts-chart
+      <div
         *ngIf="
-          chartOptions && chartOptions.series && chartOptions.series.length > 0
+          chartOptions &&
+          chartOptions.data &&
+          chartOptions.data.datasets.length > 0
         "
-        [Highcharts]="Highcharts"
-        [options]="chartOptions"
-        style="width: 100%; height: 400px; display: block"
+        style="position: relative; height: 400px; width: 100%"
       >
-      </highcharts-chart>
+        <canvas
+          baseChart
+          [type]="chartOptions.type"
+          [data]="chartOptions.data"
+          [options]="chartOptions.options"
+        >
+        </canvas>
+      </div>
     </div>
 
     <!-- Table -->
-    <div *ngIf="tableData && tableData.length > 0">
+    <div *ngIf="report && report.length > 0">
       <!-- Table Header -->
       <div class="cv-table-header">
-        <span class="table-header-title">Daily Creative</span>
+        <span class="table-header-title">{{
+          "Daily Performance" | translate
+        }}</span>
         <div class="table-actions-right">
           <button
             [showLoading]="showLoadingBtn"
@@ -175,7 +191,7 @@
               </thead>
               <tbody>
                 <tr
-                  *ngFor="let creativeItem of tableData; let i = index"
+                  *ngFor="let creativeItem of report; let i = index"
                   class="table-row"
                 >
                   <td>
@@ -225,7 +241,7 @@
         <!-- Mobile -->
         <div class="report-list">
           <div
-            *ngFor="let creativeItem of tableData; let i = index"
+            *ngFor="let creativeItem of report; let i = index"
             class="report-item"
           >
             <span class="report-title">

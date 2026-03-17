@@ -1,0 +1,383 @@
+<ng-container *ngIf="isMobile; else desktopReportSearchFilters">
+  <div class="circle-icon-button">
+    <span
+      class="material-symbols-outlined tooltip-sm"
+      [atTooltip]="'Search' | translate"
+      (click)="onOpenReportSearchFiltersMobileDialog()"
+      >search</span
+    >
+  </div>
+</ng-container>
+<ng-template #desktopReportSearchFilters>
+  <div class="filters-section">
+    <div class="filters-row">
+      <div class="filters-group">
+        <div class="date-range-wrapper">
+          <span class="material-symbols-outlined calendar-icon"
+            >calendar_today</span
+          >
+          <span class="date-range-display">{{ getSelectedPeriodText() }}</span>
+          <input
+            appDateRangePicker
+            customDateRangePicker
+            name="dateRangePicker"
+            class="date-range-input-hidden"
+            [options]="dateRangePicker.options"
+            [ngModel]="dateRangePicker.range"
+            (selected)="onDateRangeSelected($event)"
+            readonly="readonly"
+            #dateRangeInput
+          />
+        </div>
+
+        <div class="filter-item" ngbDropdown *ngIf="showComparison()">
+          <button
+            class="filter-pill-btn"
+            [class.filter-pill-btn--selected]="compareSelectedPeriodOption"
+            ngbDropdownToggle
+          >
+            <span
+              *ngIf="!compareSelectedPeriodOption"
+              class="material-symbols-outlined calendar-icon"
+              >calendar_today</span
+            >
+            <span>{{ getSelectedComparisonText() }}</span>
+            <span class="material-symbols-outlined chevron-icon">
+              keyboard_arrow_down
+            </span>
+          </button>
+          <div ngbDropdownMenu class="filter-dropdown-menu comparison-dropdown">
+            <div class="filter-dropdown-content">
+              <div class="filter-section">
+                <div class="dropdown-options">
+                  <button
+                    class="dropdown-option"
+                    *ngFor="let option of comparisonOptions"
+                    [class.selected]="
+                      compareSelectedPeriodOption === option.value
+                    "
+                    (click)="selectComparisonPeriod(option.value)"
+                    ngbDropdownItem
+                    type="button"
+                  >
+                    <span class="option-label">{{
+                      option.labelKey | translate
+                    }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub id -->
+        <div class="filter-item" ngbDropdown *ngIf="enableSubId">
+          <button
+            class="filter-pill-btn"
+            [class.filter-pill-btn--selected]="conditions.selectedSubIdType"
+            ngbDropdownToggle
+          >
+            <span>{{ conditions.selectedSubIdType | translate }}</span>
+            <span class="material-symbols-outlined chevron-icon">
+              keyboard_arrow_down
+            </span>
+          </button>
+          <div ngbDropdownMenu class="filter-dropdown-menu status-dropdown">
+            <div class="filter-dropdown-content">
+              <div class="filter-section">
+                <div class="dropdown-options">
+                  <div
+                    class="dropdown-option"
+                    *ngFor="let subIdType of subIdTypes"
+                    [class.selected]="
+                      conditions.selectedSubIdType === subIdType.name
+                    "
+                    (click)="onSubIdTypeChanged(subIdType.name)"
+                  >
+                    <span class="option-label">{{
+                      subIdType.name | translate
+                    }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-item" ngbDropdown *ngIf="!enableSubId">
+          <button
+            class="filter-pill-btn"
+            [class.filter-pill-btn--selected]="hasSelectedDateType()"
+            ngbDropdownToggle
+          >
+            <span>{{ getSelectedDateTypeText() }}</span>
+            <span class="material-symbols-outlined chevron-icon">
+              keyboard_arrow_down
+            </span>
+          </button>
+          <div ngbDropdownMenu class="filter-dropdown-menu date-type-dropdown">
+            <div class="filter-dropdown-content">
+              <div class="filter-section">
+                <div class="dropdown-options">
+                  <button
+                    class="dropdown-option"
+                    *ngFor="let dateType of dateTypes"
+                    [class.selected]="
+                      conditions.selectedPeriodBase === dateType.value
+                    "
+                    (click)="onDateTypeChanged(dateType)"
+                    ngbDropdownItem
+                    type="button"
+                  >
+                    <span class="option-label">{{
+                      dateType.name | translate
+                    }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-item" ngbDropdown *ngIf="isStatusFilterVisible">
+          <button
+            class="filter-pill-btn"
+            [class.filter-pill-btn--selected]="hasSelectedStatus()"
+            ngbDropdownToggle
+          >
+            <span>{{ getSelectedStatusText() }}</span>
+            <span class="material-symbols-outlined chevron-icon">
+              keyboard_arrow_down
+            </span>
+          </button>
+          <div ngbDropdownMenu class="filter-dropdown-menu status-dropdown">
+            <div class="filter-dropdown-content">
+              <div class="filter-section">
+                <div class="dropdown-options">
+                  <button
+                    class="dropdown-option"
+                    *ngFor="let status of conversionStatuses"
+                    [class.selected]="
+                      selectedConversionStatusValue === status.name
+                    "
+                    (click)="onConversionStatusChanged(status.name)"
+                    ngbDropdownItem
+                    type="button"
+                  >
+                    <span class="option-label">{{
+                      status.name | translate
+                    }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-item invoice-filter-item" *ngIf="isPaidDateSelected">
+          <div class="invoice-pill-container">
+            <span class="invoice-label">{{
+              "Invoice Number" | translate
+            }}</span>
+            <input
+              type="text"
+              class="invoice-pill-input"
+              [(ngModel)]="invoiceNumber"
+              (input)="onInvoiceChanged($event)"
+              [placeholder]="'Enter invoice number' | translate"
+            />
+          </div>
+        </div>
+
+        <!-- Campaign Select -->
+        <div
+          class="filter-item"
+          *ngIf="enableCampaignOptions"
+          ngbDropdown
+          #campaignDropdown
+        >
+          <button
+            class="filter-pill-btn"
+            [class.filter-pill-btn--selected]="hasSelectedCampaign()"
+            ngbDropdownToggle
+            #campaignTrigger
+            (click)="onCampaignDropdownToggle()"
+          >
+            <span>{{ getSelectedCampaignsText() }}</span>
+            <span class="material-symbols-outlined chevron-icon">
+              keyboard_arrow_down
+            </span>
+          </button>
+          <div
+            ngbDropdownMenu
+            class="filter-dropdown-menu"
+            #campaignDropdownMenu
+          >
+            <div class="filter-dropdown-content">
+              <div class="filter-section">
+                <div class="search-box">
+                  <span class="material-symbols-outlined search-icon"
+                    >search</span
+                  >
+                  <input
+                    type="text"
+                    [(ngModel)]="keyword"
+                    (input)="searchCampaign()"
+                    [placeholder]="'Search campaign' | translate"
+                    class="search-input"
+                  />
+                </div>
+                <ng-container
+                  *ngIf="multiSelectCampaign; else singleSelectCampaign"
+                >
+                  <div class="checkbox-options campaigns-list">
+                    <label
+                      class="checkbox-option"
+                      *ngFor="let campaign of searchedCampaigns"
+                    >
+                      <span class="checkbox-label">{{ campaign.name }}</span>
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="campaign.checked"
+                        (change)="onMultiSelectCampaignChanged()"
+                      />
+                    </label>
+                  </div>
+                </ng-container>
+                <ng-template #singleSelectCampaign>
+                  <div class="campaign-options campaigns-list">
+                    <label
+                      class="campain-option"
+                      *ngFor="let campaign of searchedCampaigns"
+                      (click)="selectCampaign(campaign)"
+                      [class.selected]="
+                        conditions.selectedCampaignId &&
+                        conditions.selectedCampaignId.toString() ===
+                          campaign.value.toString()
+                      "
+                    >
+                      <span class="option-label">{{ campaign.name }}</span>
+                    </label>
+                  </div>
+                </ng-template>
+              </div>
+              <div class="dropdown-footer" *ngIf="multiSelectCampaign">
+                <button
+                  class="clear-selection-btn"
+                  (click)="onClearAllCampaigns()"
+                  *ngIf="getSelectedCampaignsCount() > 0"
+                >
+                  {{ "Clear selection" | translate }}
+                </button>
+                <span class="selection-count">
+                  {{ getSelectedCampaignsCount() }} {{ "of" | translate }}
+                  {{ searchedCampaigns.length }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Creative -->
+        <div class="filter-item" ngbDropdown *ngIf="isCreativeFilterVisible">
+          <button
+            class="filter-pill-btn"
+            [class.filter-pill-btn--selected]="hasSelectedCreative()"
+            ngbDropdownToggle
+          >
+            <span>{{ getSelectedCreativeText() }}</span>
+            <span class="material-symbols-outlined chevron-icon">
+              keyboard_arrow_down
+            </span>
+          </button>
+          <div ngbDropdownMenu class="filter-dropdown-menu status-dropdown">
+            <div class="filter-dropdown-content">
+              <div class="filter-section">
+                <div class="dropdown-options">
+                  <button
+                    class="dropdown-option"
+                    *ngFor="let creative of creativesForSelector"
+                    [class.selected]="
+                      this.conditions.selectedCreativeId &&
+                      this.conditions.selectedCreativeId.toString() ===
+                        creative.value.toString()
+                    "
+                    (click)="selectCreative(creative)"
+                    ngbDropdownItem
+                    type="button"
+                  >
+                    <span class="option-label">{{ creative.name }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-item" ngbDropdown *ngIf="enableDevice">
+          <button
+            class="filter-pill-btn"
+            [class.filter-pill-btn--selected]="hasSelectedDevice()"
+            ngbDropdownToggle
+          >
+            <span>{{ getSelectedDeviceText() }}</span>
+            <span class="material-symbols-outlined chevron-icon">
+              keyboard_arrow_down
+            </span>
+          </button>
+          <div ngbDropdownMenu class="filter-dropdown-menu status-dropdown">
+            <div class="filter-dropdown-content">
+              <div class="filter-section">
+                <div class="dropdown-options">
+                  <div
+                    class="dropdown-option"
+                    *ngFor="let deviceType of deviceTypes"
+                    [class.selected]="
+                      conditions.selectedDeviceType === deviceType.name
+                    "
+                    (click)="onDeviceChanged(deviceType.name)"
+                  >
+                    <span class="option-label">{{
+                      deviceType.name | translate
+                    }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="clear-btn"
+          *ngIf="!isDisabledClearAllAdvancedFormButton"
+          (click)="onClearAllAdvancedForm()"
+        >
+          {{ "Clear" | translate }}
+        </button>
+      </div>
+
+      <button
+        class="search-btn"
+        [disabled]="isDisabledSearchButton"
+        (click)="search()"
+      >
+        {{ "Search" | translate }}
+      </button>
+    </div>
+
+    <!-- Selected Campaign Tags Row -->
+    <div
+      class="selected-tags-row"
+      *ngIf="
+        multiSelectCampaign && selectedCampaigns && selectedCampaigns.length > 0
+      "
+    >
+      <div class="selected-tag" *ngFor="let campaign of selectedCampaigns">
+        <span class="tag-label">{{ campaign.name }}</span>
+        <button class="tag-remove-btn" (click)="onRemoveSelectedItem(campaign)">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

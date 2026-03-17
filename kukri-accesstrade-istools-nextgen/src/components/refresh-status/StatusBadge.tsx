@@ -32,7 +32,7 @@ export default function StatusBadge({
   const config = STATUS_CONFIG[status];
   return (
     <span
-      className={`${config.bgClass} ${config.textClass} px-3 py-1.5 rounded ${className}`}
+      className={`${config.bgClass} ${config.textClass} px-3 py-1.5 rounded ${className ?? ""}`}
     >
       {config.icon} {config.label}
     </span>

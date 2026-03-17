@@ -25,7 +25,7 @@ import {ThousandsSeparatorPipe, FilterPreferencesService} from '../../../../shar
 import {ConversionDetailsComponent} from './conversion-details/conversion-details.component';
 import {CampaignConversionComponent} from './campaign-conversion/campaign-conversion.component';
 import {CampaignSummaryModule} from './campaign-summary/campaign-summary.module';
-import {ConversionReportSearchModule} from '../../../../shared/modules/conversion-report-search.module';
+import {ReportSearchFiltersModule} from '../../../../shared/modules/report-search-filters.module';
 import {MatCheckboxModule} from "@angular/material/checkbox";
 import {MatDialogModule} from "@angular/material/dialog";
 
@@ -49,7 +49,7 @@ import {MatDialogModule} from "@angular/material/dialog";
         CustomPaginationModule,
         DirectivesModule,
         CampaignsSearchModule,
-        ConversionReportSearchModule,
+        ReportSearchFiltersModule,
         FilterTabsModule,
         ItemTagsModule,
         SaveFilterModalModule,

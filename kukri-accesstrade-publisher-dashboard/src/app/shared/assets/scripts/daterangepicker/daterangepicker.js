@@ -47,6 +47,7 @@
         this.showWeekNumbers = false;
         this.showISOWeekNumbers = false;
         this.showCustomRangeLabel = true;
+        this.monthOnly = false;
         this.timePicker = false;
         this.timePicker24Hour = false;
         this.timePickerIncrement = 1;
@@ -242,6 +243,9 @@
         if (typeof options.showCustomRangeLabel === 'boolean')
             this.showCustomRangeLabel = options.showCustomRangeLabel;
 
+        if (typeof options.monthOnly === 'boolean')
+            this.monthOnly = options.monthOnly;
+
         if (typeof options.singleDatePicker === 'boolean') {
             this.singleDatePicker = options.singleDatePicker;
             if (this.singleDatePicker)
@@ -397,6 +401,10 @@
 
         this.container.addClass('opens' + this.opens);
 
+        if (this.monthOnly) {
+            this.container.addClass('month-only');
+        }
+
         //apply CSS classes and labels to buttons
         this.container.find('.applyBtn, .cancelBtn').addClass(this.buttonClasses);
         if (this.applyButtonClasses.length)
@@ -415,6 +423,8 @@
             .on('click.daterangepicker', '.next', $.proxy(this.clickNext, this))
             .on('mousedown.daterangepicker', 'td.available', $.proxy(this.clickDate, this))
             .on('mouseenter.daterangepicker', 'td.available', $.proxy(this.hoverDate, this))
+            .on('mousedown.daterangepicker', 'td.month-cell.available', $.proxy(this.clickMonth, this))
+            .on('mouseenter.daterangepicker', 'td.month-cell.available', $.proxy(this.hoverMonth, this))
             .on('change.daterangepicker', 'select.yearselect', $.proxy(this.monthOrYearChanged, this))
             .on('change.daterangepicker', 'select.monthselect', $.proxy(this.monthOrYearChanged, this))
             .on('change.daterangepicker', 'select.hourselect,select.minuteselect,select.secondselect,select.ampmselect', $.proxy(this.timeChanged, this));
@@ -542,7 +552,17 @@
             if (this.endDate) {
 
                 //if both dates are visible already, do nothing
-                if (!this.singleDatePicker && this.leftCalendar.month && this.rightCalendar.month &&
+                if (this.monthOnly) {
+                    var leftYear = this.leftCalendar.month && this.leftCalendar.month.year();
+                    var rightYear = this.rightCalendar.month && this.rightCalendar.month.year();
+                    var startYear = this.startDate.year();
+                    var endYear = this.endDate.year();
+                    if (!this.singleDatePicker && this.leftCalendar.month && this.rightCalendar.month &&
+                        (startYear == leftYear || startYear == rightYear) &&
+                        (endYear == leftYear || endYear == rightYear)) {
+                        return;
+                    }
+                } else if (!this.singleDatePicker && this.leftCalendar.month && this.rightCalendar.month &&
                     (this.startDate.format('YYYY-MM') == this.leftCalendar.month.format('YYYY-MM') || this.startDate.format('YYYY-MM') == this.rightCalendar.month.format('YYYY-MM'))
                     &&
                     (this.endDate.format('YYYY-MM') == this.leftCalendar.month.format('YYYY-MM') || this.endDate.format('YYYY-MM') == this.rightCalendar.month.format('YYYY-MM'))
@@ -554,18 +574,21 @@
                 if (!this.linkedCalendars && (this.endDate.month() != this.startDate.month() || this.endDate.year() != this.startDate.year())) {
                     this.rightCalendar.month = this.endDate.clone().date(2);
                 } else {
-                    this.rightCalendar.month = this.startDate.clone().date(2).add(1, 'month');
+                    var nextUnit = this.monthOnly ? 'year' : 'month';
+                    this.rightCalendar.month = this.startDate.clone().date(2).add(1, nextUnit);
                 }
 
             } else {
                 if (this.leftCalendar.month.format('YYYY-MM') != this.startDate.format('YYYY-MM') && this.rightCalendar.month.format('YYYY-MM') != this.startDate.format('YYYY-MM')) {
                     this.leftCalendar.month = this.startDate.clone().date(2);
-                    this.rightCalendar.month = this.startDate.clone().date(2).add(1, 'month');
+                    var nextUnit = this.monthOnly ? 'year' : 'month';
+                    this.rightCalendar.month = this.startDate.clone().date(2).add(1, nextUnit);
                 }
             }
             if (this.maxDate && this.linkedCalendars && !this.singleDatePicker && this.rightCalendar.month > this.maxDate) {
               this.rightCalendar.month = this.maxDate.clone().date(2);
-              this.leftCalendar.month = this.maxDate.clone().date(2).subtract(1, 'month');
+              var prevUnit = this.monthOnly ? 'year' : 'month';
+              this.leftCalendar.month = this.maxDate.clone().date(2).subtract(1, prevUnit);
             }
         },
 
@@ -617,6 +640,14 @@
         },
 
         renderCalendar: function(side) {
+
+            //
+            // Month-only mode: render a grid of months instead of days
+            //
+            if (this.monthOnly) {
+                this.renderMonthCalendar(side);
+                return;
+            }
 
             //
             // Build the matrix of dates that will populate the calendar
@@ -848,6 +879,92 @@
 
             this.container.find('.drp-calendar.' + side + ' .calendar-table').html(html);
 
+        },
+
+        renderMonthCalendar: function(side) {
+            var calendar = side == 'left' ? this.leftCalendar : this.rightCalendar;
+            var year = calendar.month.year();
+            var minDate = this.minDate;
+            var maxDate = this.maxDate;
+            var selected = side == 'left' ? this.startDate : this.endDate;
+            var arrow = this.locale.direction == 'ltr' ? {left: 'chevron-left', right: 'chevron-right'} : {left: 'chevron-right', right: 'chevron-left'};
+
+            var html = '<table class="table-condensed month-grid">';
+            html += '<thead>';
+            html += '<tr>';
+
+            // Previous year arrow
+            if ((!minDate || minDate.year() < year) && (!this.linkedCalendars || side == 'left')) {
+                html += '<th class="prev available"><span></span></th>';
+            } else {
+                html += '<th></th>';
+            }
+
+            html += '<th colspan="2" class="month">' + year + '</th>';
+
+            // Next year arrow
+            if ((!maxDate || maxDate.year() > year) && (!this.linkedCalendars || side == 'right' || this.singleDatePicker)) {
+                html += '<th class="next available"><span></span></th>';
+            } else {
+                html += '<th></th>';
+            }
+
+            html += '</tr>';
+            html += '</thead>';
+            html += '<tbody>';
+
+            var monthNames = this.locale.monthNames;
+
+            for (var row = 0; row < 4; row++) {
+                html += '<tr>';
+                for (var col = 0; col < 3; col++) {
+                    var m = row * 3 + col;
+                    var monthDate = moment([year, m, 1]);
+                    var classes = ['month-cell'];
+
+                    // Check if month is before minDate
+                    if (minDate && monthDate.isBefore(minDate, 'month')) {
+                        classes.push('off', 'disabled');
+                    }
+
+                    // Check if month is after maxDate
+                    if (maxDate && monthDate.isAfter(maxDate, 'month')) {
+                        classes.push('off', 'disabled');
+                    }
+
+                    // Highlight selected start month
+                    if (this.startDate && monthDate.isSame(this.startDate, 'month')) {
+                        classes.push('active', 'start-date');
+                    }
+
+                    // Highlight selected end month
+                    if (this.endDate != null && monthDate.isSame(this.endDate, 'month')) {
+                        classes.push('active', 'end-date');
+                    }
+
+                    // Highlight months in range
+                    if (this.endDate != null && monthDate.isAfter(this.startDate, 'month') && monthDate.isBefore(this.endDate, 'month')) {
+                        classes.push('in-range');
+                    }
+
+                    var cname = '', disabled = false;
+                    for (var i = 0; i < classes.length; i++) {
+                        cname += classes[i] + ' ';
+                        if (classes[i] == 'disabled')
+                            disabled = true;
+                    }
+                    if (!disabled)
+                        cname += 'available';
+
+                    html += '<td class="' + cname.replace(/^\s+|\s+$/g, '') + '" data-month="' + m + '" data-year="' + year + '">' + monthNames[m] + '</td>';
+                }
+                html += '</tr>';
+            }
+
+            html += '</tbody>';
+            html += '</table>';
+
+            this.container.find('.drp-calendar.' + side + ' .calendar-table').html(html);
         },
 
         renderTimePicker: function(side) {
@@ -1226,29 +1343,87 @@
 
         clickPrev: function(e) {
             var cal = $(e.target).parents('.drp-calendar');
+            var unit = this.monthOnly ? 'year' : 'month';
             if (cal.hasClass('left')) {
-                this.leftCalendar.month.subtract(1, 'month');
+                this.leftCalendar.month.subtract(1, unit);
                 if (this.linkedCalendars)
-                    this.rightCalendar.month.subtract(1, 'month');
+                    this.rightCalendar.month.subtract(1, unit);
             } else {
-                this.rightCalendar.month.subtract(1, 'month');
+                this.rightCalendar.month.subtract(1, unit);
             }
             this.updateCalendars();
         },
 
         clickNext: function(e) {
             var cal = $(e.target).parents('.drp-calendar');
+            var unit = this.monthOnly ? 'year' : 'month';
             if (cal.hasClass('left')) {
-                this.leftCalendar.month.add(1, 'month');
+                this.leftCalendar.month.add(1, unit);
             } else {
-                this.rightCalendar.month.add(1, 'month');
+                this.rightCalendar.month.add(1, unit);
                 if (this.linkedCalendars)
-                    this.leftCalendar.month.add(1, 'month');
+                    this.leftCalendar.month.add(1, unit);
             }
             this.updateCalendars();
         },
 
+        clickMonth: function(e) {
+            if (!$(e.target).hasClass('available')) return;
+            e.stopPropagation();
+
+            var monthNum = parseInt($(e.target).attr('data-month'), 10);
+            var yearNum = parseInt($(e.target).attr('data-year'), 10);
+            var date = moment([yearNum, monthNum, 1]);
+
+            if (this.endDate || date.isBefore(this.startDate, 'month')) {
+                // Picking start
+                this.endDate = null;
+                this.setStartDate(date.clone().startOf('month'));
+            } else {
+                // Picking end
+                this.setEndDate(date.clone().endOf('month'));
+                if (this.autoApply) {
+                    this.calculateChosenLabel();
+                    this.clickApply();
+                }
+            }
+
+            if (this.singleDatePicker) {
+                this.setEndDate(this.startDate.clone().endOf('month'));
+                if (this.autoApply)
+                    this.clickApply();
+            }
+
+            this.updateView();
+        },
+
+        hoverMonth: function(e) {
+            if (!$(e.target).hasClass('available')) return;
+
+            var monthNum = parseInt($(e.target).attr('data-month'), 10);
+            var yearNum = parseInt($(e.target).attr('data-year'), 10);
+            var date = moment([yearNum, monthNum, 1]);
+
+            var startDate = this.startDate;
+            if (!this.endDate) {
+                this.container.find('.drp-calendar tbody td.month-cell').each(function(index, el) {
+                    var m = parseInt($(el).attr('data-month'), 10);
+                    var y = parseInt($(el).attr('data-year'), 10);
+                    var dt = moment([y, m, 1]);
+
+                    if ((dt.isAfter(startDate, 'month') && dt.isBefore(date, 'month')) || dt.isSame(date, 'month')) {
+                        $(el).addClass('in-range');
+                    } else {
+                        $(el).removeClass('in-range');
+                    }
+                });
+            }
+        },
+
         hoverDate: function(e) {
+
+            //ignore month cells in month-only mode (handled by hoverMonth)
+            if ($(e.target).hasClass('month-cell')) return;
 
             //ignore dates that can't be selected
             if (!$(e.target).hasClass('available')) return;
@@ -1287,6 +1462,9 @@
         },
 
         clickDate: function(e) {
+
+            //ignore month cells in month-only mode (handled by clickMonth)
+            if ($(e.target).hasClass('month-cell')) return;
 
             if (!$(e.target).hasClass('available')) return;
 

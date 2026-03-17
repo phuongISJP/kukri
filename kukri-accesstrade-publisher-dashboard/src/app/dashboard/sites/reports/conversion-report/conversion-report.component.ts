@@ -210,7 +210,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     initConditions() {
-        const fromDate: string = this.momentService.getDateDaysBefore(defaultPeriodForDailyReport);
+        const fromDate: string = this.momentService.getDateDaysBefore(defaultPeriodForDailyReport - 1);
         const toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions();
         this.conditions.fromDate = fromDate;

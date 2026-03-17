@@ -408,3 +408,77 @@
     clear: none !important;
   }
 }
+
+/* Month-only picker styles */
+.daterangepicker.month-only .month-grid {
+  width: 100%;
+  border-spacing: 4px;
+  border-collapse: separate;
+}
+
+.daterangepicker.month-only .month-grid thead th {
+  padding: 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.daterangepicker.month-only .month-grid thead th.month {
+  font-size: 16px;
+}
+
+.daterangepicker.month-only .month-grid tbody td.month-cell {
+  text-align: center;
+  padding: 10px 8px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.daterangepicker.month-only .month-grid tbody td.month-cell:hover {
+  background-color: #eee;
+}
+
+.daterangepicker.month-only .month-grid tbody td.month-cell.available:hover {
+  background-color: #eee;
+}
+
+.daterangepicker.month-only .month-grid tbody td.month-cell.active {
+  background-color: #357ebd;
+  border-color: transparent;
+  color: #fff;
+  border-radius: 6px;
+}
+
+.daterangepicker.month-only .month-grid tbody td.month-cell.in-range {
+  background-color: #ebf4f8;
+  border-color: transparent;
+  color: #000;
+  border-radius: 0;
+}
+
+.daterangepicker.month-only .month-grid tbody td.month-cell.start-date {
+  border-radius: 6px 0 0 6px;
+}
+
+.daterangepicker.month-only .month-grid tbody td.month-cell.end-date {
+  border-radius: 0 6px 6px 0;
+}
+
+.daterangepicker.month-only .month-grid tbody td.month-cell.start-date.end-date {
+  border-radius: 6px;
+}
+
+.daterangepicker.month-only .month-grid tbody td.month-cell.off,
+.daterangepicker.month-only .month-grid tbody td.month-cell.disabled {
+  color: #999;
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+.daterangepicker.month-only .month-grid tbody td.month-cell.off:hover,
+.daterangepicker.month-only .month-grid tbody td.month-cell.disabled:hover {
+  background-color: transparent;
+}

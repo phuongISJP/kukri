@@ -1,5 +1,7 @@
 import { Component } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
+import { ChartConfiguration } from "chart.js";
+import { ChartJsService } from "src/app/shared/services/common/chart-js.service";
 import {
   CampaignService,
   ConversionReportConditions,
@@ -27,34 +29,31 @@ import {
   SiteService,
 } from "../../../../shared";
 import { DateBasedReportComponent } from "../date-based-report.component";
-import { TranslateService } from "@ngx-translate/core";
-import * as Highcharts from "highcharts";
-import { HighChartService } from "src/app/shared/services/common/high-charts.service";
 
 @Component({
   templateUrl: "daily-creative-report.component.html",
   styleUrls: ["./daily-creative-report.component.scss"],
 })
 export class DailyCreativeReportComponent extends DateBasedReportComponent {
-  Highcharts: typeof Highcharts = Highcharts;
-
   conditions: ConversionReportConditions;
 
-  // Goolge charts table
+  // Google charts table
   report: DailyCreativeReport[];
+  allReportData: DailyCreativeReport[];
   comparisonReport: DailyCreativeReport[];
   tableData: DailyCreativeReport[];
+  tableOptions: any;
   currentPageSize: number = this.tablePageSizes[0];
   currentPage: number = 1;
   allItemsCount: number;
 
-  // Goolge charts chart
+  // Chart.js chart
   chartMajorAxis: string;
   chartSeriesName: string;
   chartSeriesNames: string[];
   comparisonChartSeriesName: string;
   // chartOptions: any;
-  chartOptions: Highcharts.Options | null = null;
+  chartOptions: ChartConfiguration | null = null;
   dailyCreativeReportTableColumnNames = dailyCreativeReportTableColumnNames;
   exportFileLocalizationNames = exportFileLocalizationNames;
 
@@ -65,8 +64,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     campaignService: CampaignService,
     dateRangePickerService: DateRangePickerService,
     momentService: MomentService,
-    private chartService: HighChartService,
-    private translate: TranslateService,
+    private chartService: ChartJsService,
     protected googleChartsService: GoogleChartsService,
     protected reportService: ReportService,
     protected localizationService: LocalizationService,
@@ -111,6 +109,9 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
         let selectedCreative: Item = new Item(creativeName, creativeId);
 
         this.loadConditions(localStorageName.creativeReport);
+        this.conditions.selectedCampaignId = campaignId;
+
+        console.log("campaignId", campaignId, "CampainName", campaignName);
         this.initDateRangePicker(
           this.conditions.fromDate,
           this.conditions.toDate,
@@ -126,6 +127,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
           this.conditions.toDate,
         );
       }
+      console.log("conditions", this.conditions);
     });
   }
 
@@ -144,6 +146,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
 
   onChartSeriesChanged(selectedChartSeriesName: string) {
     this.chartSeriesName = selectedChartSeriesName;
+    this.comparisonChartSeriesName = selectedChartSeriesName;
     this.drawComparisonChart();
   }
 
@@ -159,17 +162,20 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
       )
       .subscribe(
         (dailyCreativeReports: DailyCreativeReports) => {
-          this.report = dailyCreativeReports.report;
+          this.allReportData = dailyCreativeReports.report || [];
           this.saveConditions(localStorageName.dailyCreativeReport);
-          if (!this.report || this.report.length == 0) {
+          if (!this.allReportData || this.allReportData.length == 0) {
+            this.report = [];
             this.isFindingReport = false;
             return;
           }
-          this.allItemsCount = this.report.length; // Change to allItemsCount from AIP
-          this.comparisonReport = dailyCreativeReports.report;
+          this.allItemsCount = this.allReportData.length;
+          this.currentPage = 1;
+          this.comparisonReport = this.allReportData;
           this.comparisonChartSeriesName =
             reportColumnName[reportColumnName.clicks];
 
+          this.updatePaginatedReport();
           this.drawTable();
           this.drawComparisonChart();
 
@@ -182,21 +188,36 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
       );
   }
 
+  updatePaginatedReport() {
+    const startIndex = (this.currentPage - 1) * this.currentPageSize;
+    const endIndex = startIndex + this.currentPageSize;
+    this.report = this.allReportData.slice(startIndex, endIndex);
+  }
+
   drawTable() {
-    const offset = (this.currentPage - 1) * this.currentPageSize;
-    const tableData = this.report.slice(offset, offset + this.currentPageSize);
-    this.tableData = tableData;
+    this.tableOptions = this.googleChartsService.getTableOptions(
+      this.report,
+      dailyCreativeReportTableColumnNames,
+    );
+    this.currentPageSize = this.tableOptions.options.pageSize;
+  }
+
+  setTablePageSize(size: number): void {
+    this.tableOptions.options.pageSize = size;
+    this.drawTable();
   }
 
   onPageChanged($event) {
+    this.conditions.page = $event;
     this.currentPage = $event;
-    this.drawTable();
+    this.updatePaginatedReport();
   }
 
   onPageSizeChanged($event: number) {
     this.currentPageSize = $event;
     this.currentPage = 1;
-    this.drawTable();
+    this.conditions.page = 1;
+    this.updatePaginatedReport();
   }
 
   drawComparisonChart() {
@@ -205,17 +226,17 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     let isComparisonColumnPercentageType: boolean =
       reportColumnType.percentage.indexOf(this.comparisonChartSeriesName) >= 0;
     const chartSeries = this.convertToChartSeries(
-      this.report,
+      this.allReportData,
       this.chartSeriesName,
       isColumnPercentageType,
-      this.report.length,
+      this.allReportData.length,
     );
 
     const comparisonChartSeries = this.convertToChartSeries(
-      this.report,
+      this.allReportData,
       this.comparisonChartSeriesName,
       isComparisonColumnPercentageType,
-      this.report.length,
+      this.allReportData.length,
     );
     this.chartOptions = this.chartService.createChartOptions({
       title: undefined,
@@ -225,8 +246,8 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
       showLegend: true,
       data: [
         {
-          name: this.chartSeriesName,
-          type: "spline",
+          name: this.localizationService.translate(this.chartSeriesName),
+          type: "line",
           data: chartSeries,
           lineWidth: 2,
           marker: {
@@ -237,8 +258,10 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
           },
         },
         {
-          name: this.comparisonChartSeriesName,
-          type: "spline",
+          name: this.localizationService.translate(
+            this.comparisonChartSeriesName,
+          ),
+          type: "line",
           data: comparisonChartSeries,
           lineWidth: 2,
           marker: {
@@ -279,10 +302,8 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
       return [utcTime, value];
     });
 
-    // Sort data in descending order by value
     data.sort((a, b) => b[1] - a[1]);
 
-    // Limit the number of bars
     return data.slice(0, maxBarNumber);
   }
 
@@ -377,7 +398,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     event.preventDefault();
     event.stopPropagation();
     this.exportTableToCSV(
-      this.report,
+      this.allReportData,
       dailyCreativeReportTableColumnNames,
       this.conditions.fromDate,
       this.conditions.toDate,

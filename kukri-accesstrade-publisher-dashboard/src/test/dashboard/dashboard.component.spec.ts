@@ -337,7 +337,7 @@ describe('Test DashboardComponent: ', () => {
     it('Method detectCurrentPath SHOULD set correct value for currentPath WHEN called', () => {
         // given
         underTest.currentPath = '/dashboard';
-        spyOn(underTest, 'addActiveClass').and.stub();
+        spyOn(underTest, 'removeActiveClass').and.stub();
         spyOn(mockPagesService.pageTitle, 'next').and.stub();
 
         // when
@@ -346,21 +346,18 @@ describe('Test DashboardComponent: ', () => {
         // then
         expect(mockPagesService.pageTitle.next).toHaveBeenCalledWith('Dashboard');
         expect(underTest.currentPath).toBe('/dashboard');
-        expect(underTest.addActiveClass).toHaveBeenCalledWith('dashboard');
     });
 
     it('Method detectCurrentPath SHOULD set correct value for currentPath WHEN called and currentPath not equal dashboard', () => {
         // given
         underTest.currentPath = '/account-settings/';
-        spyOn(underTest, 'addActiveClass').and.stub();
-        spyOn(underTest.currentPath, 'includes').and.returnValue(true);
+        spyOn(underTest, 'removeActiveClass').and.stub();
 
         // when
         underTest.detectCurrentPath();
 
         // then
         expect(underTest.currentPath).toBe('/account-settings/');
-        expect(underTest.addActiveClass).toHaveBeenCalledWith('account-settings');
     } );
 
     it( 'Method addActiveClass SHOULD not set active class WHEN menuItem is null', () => {

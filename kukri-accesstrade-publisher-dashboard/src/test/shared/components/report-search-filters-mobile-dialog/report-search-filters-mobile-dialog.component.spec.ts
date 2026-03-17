@@ -10,8 +10,8 @@ import {
 import { Observable, of } from 'rxjs';
 
 import {
-    ConversionReportSearchMobileDialogComponent,
-    ConversionReportSearchMobileDialogData,
+    ReportSearchFiltersMobileDialogComponent,
+    ReportSearchFiltersMobileDialogData,
     conversionStatus,
     LocalizationService,
     MomentService,
@@ -49,8 +49,8 @@ class MockMomentService {
   }
 }
 
-describe('ConversionReportSearchMobileDialogComponent Test', () => {
-  let underTest: ConversionReportSearchMobileDialogComponent;
+describe('ReportSearchFiltersMobileDialogComponent Test', () => {
+  let underTest: ReportSearchFiltersMobileDialogComponent;
   const mockDialogData = {
     keyword: 'keyword',
     campaigns: [ { name: 'name', value: 1, checked: true } ],
@@ -89,15 +89,15 @@ describe('ConversionReportSearchMobileDialogComponent Test', () => {
   });
   beforeEach(
     inject([ MAT_DIALOG_DATA, MatDialogRef, MatDialog, UntypedFormBuilder, LocalizationService, MomentService ], (
-        data: ConversionReportSearchMobileDialogData,
-        dialogRef: MatDialogRef<ConversionReportSearchMobileDialogComponent>,
+        data: ReportSearchFiltersMobileDialogData,
+        dialogRef: MatDialogRef<ReportSearchFiltersMobileDialogComponent>,
         dialog: MatDialog,
         formBuilder: UntypedFormBuilder,
         localizationService: LocalizationService,
         momentService: MomentService,
       ) => {
         dialogRef.close = jasmine.createSpy('close');
-        underTest = new ConversionReportSearchMobileDialogComponent(
+        underTest = new ReportSearchFiltersMobileDialogComponent(
           data,
           dialogRef,
           dialog,
@@ -113,7 +113,7 @@ describe('ConversionReportSearchMobileDialogComponent Test', () => {
             checked: new UntypedFormControl(false),
           }),
         ]);
-        underTest.conversionReportSearchForm = new UntypedFormGroup({
+        underTest.reportSearchFiltersForm = new UntypedFormGroup({
           campaigns: formArray,
           dateType: new UntypedFormControl(periodBase.confirmationDate),
           fromDate: new UntypedFormControl('2024-09-01'),
@@ -124,17 +124,17 @@ describe('ConversionReportSearchMobileDialogComponent Test', () => {
       },
     ));
 
-  it('Method onReset SHOULD reset value for conversionReportSearchForm WHEN called', () => {
+  it('Method onReset SHOULD reset value for reportSearchFiltersForm WHEN called', () => {
     // when
     underTest.onReset();
 
     // then
-    expect(underTest.conversionReportSearchForm.controls['campaigns'].value[0].checked).toBeFalsy();
-    expect(underTest.conversionReportSearchForm.controls['dateType'].value).toEqual(periodBase.conversionDate);
-    expect(underTest.conversionReportSearchForm.controls['fromDate'].value).toEqual('2024-10-01');
-    expect(underTest.conversionReportSearchForm.controls['toDate'].value).toEqual('2024-10-07');
-    expect(underTest.conversionReportSearchForm.controls['conversionStatus'].value).toEqual(conversionStatus.all);
-    expect(underTest.conversionReportSearchForm.controls['invoiceNumber'].value).toEqual('');
+    expect(underTest.reportSearchFiltersForm.controls['campaigns'].value[0].checked).toBeFalsy();
+    expect(underTest.reportSearchFiltersForm.controls['dateType'].value).toEqual(periodBase.conversionDate);
+    expect(underTest.reportSearchFiltersForm.controls['fromDate'].value).toEqual('2024-10-01');
+    expect(underTest.reportSearchFiltersForm.controls['toDate'].value).toEqual('2024-10-07');
+    expect(underTest.reportSearchFiltersForm.controls['conversionStatus'].value).toEqual(conversionStatus.all);
+    expect(underTest.reportSearchFiltersForm.controls['invoiceNumber'].value).toEqual('');
   });
 
   it('Method onSubmit SHOULD call dialogRef.close WHEN called', () => {

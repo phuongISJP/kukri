@@ -68,8 +68,6 @@ describe( 'DateBasedReportComponent Test', () => {
     const mockFileService = new MockFileService()
 
     beforeEach( () => {
-
-
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
@@ -105,7 +103,7 @@ describe( 'DateBasedReportComponent Test', () => {
                 fileService, countryService, publisherAccountService );
         } ) );
 
-    it( 'Method initDateRangePickerWithoutShowCalendar SHOULD called correct method WHEN called', () => {
+    it( 'Method initDateRangePickerWithoutShowCalendar SHOULD called correct method when called', () => {
         // given
         const startDate = '2018-01-01';
         const endDate = '2018-01-31';

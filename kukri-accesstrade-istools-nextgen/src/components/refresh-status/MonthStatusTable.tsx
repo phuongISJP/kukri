@@ -30,7 +30,7 @@ export default function MonthStatusTable({
 
   return data.length > 0 ? (
     <div
-      className={`${className} overflow-x-auto border border-gray-300 rounded-lg overflow-hidden`}
+      className={`${className ?? ""} overflow-x-auto border border-gray-300 rounded-lg overflow-hidden`}
     >
       <table className="min-w-full divide-y divide-gray-200 border border-gray-300 rounded-lg overflow-hidden">
         <thead>

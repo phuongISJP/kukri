@@ -1,252 +1,539 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
+import { ChartConfiguration } from "chart.js";
+import { ChartJsService } from "src/app/shared/services/common/chart-js.service";
 import {
-    DailyReports,
-    DailyReport,
-    DailyReportConditions,
-    GoogleTableOptions,
-    BaseReport,
-    Item,
-    ItemGroup
-} from '../../../../shared/models';
+  columnNameForChangeTitle,
+  conversionStatus,
+  dailyReportChartSeriesNames,
+  dailyReportTableColumnNames,
+  dailyReportTableColumnNamesByConfirmationDate,
+  defaultPeriodForDailyReport,
+  exportFileLocalizationNames,
+  localStorageName,
+  periodBase,
+  reportChartSeriesByConfirmationDate,
+  reportColumnName,
+} from "../../../../shared/constants";
 import {
-    dailyReportChartSeriesNames,
-    reportChartSeriesByConfirmationDate,
-    reportColumnName,
-    reportColumnType,
-    dailyReportTableColumnNames,
-    dailyReportTableColumnNamesByConfirmationDate,
-    localStorageName,
-    defaultPeriodForDailyReport,
-    exportFileLocalizationNames,
-    columnNameForChangeTitle,
-    tablePageSizes,
-    numberOfElementComparisonReportGroup,
-    periodBase,
-    conversionStatus
-} from '../../../../shared/constants';
+  BaseReport,
+  ConversionReportConditions,
+  DailyReport,
+  DailyReportConditions,
+  DailyReports,
+  Item,
+  ItemGroup,
+  comparisonOptions,
+} from "../../../../shared/models";
 import {
-    ReportService,
-    CampaignService,
-    CreativeService,
-    SiteService,
-    GoogleChartsService,
-    DateRangePickerService,
-    MomentService,
-    LocalizationService,
-    FileService,
-    CountryService,
-    PublisherAccountService
-} from '../../../../shared/services';
-import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from '@ngx-translate/core';
+  CampaignService,
+  CountryService,
+  CreativeService,
+  DateRangePickerService,
+  FileService,
+  GoogleChartsService,
+  LocalizationService,
+  MomentService,
+  PublisherAccountService,
+  ReportService,
+  SiteService,
+} from "../../../../shared/services";
+import { DateBasedReportComponent } from "../date-based-report.component";
 
-@Component( {
-templateUrl: 'daily-report.component.html',
-styleUrls: ['./daily-report.component.css']
-} )
+@Component({
+  templateUrl: "daily-report.component.html",
+  styleUrls: ["./daily-report.component.scss"],
+})
 export class DailyReportComponent extends DateBasedReportComponent {
-    conditions: DailyReportConditions;
-    periodBase = periodBase;
-    dailyReportTableColumnNames: string[] = [];
-    exportFileLocalizationNames = exportFileLocalizationNames;
-    isDisplaySearchResult: boolean;
+  conditions: ConversionReportConditions;
+  periodBase = periodBase;
+  dailyReportTableColumnNames: string[] = [];
+  exportFileLocalizationNames = exportFileLocalizationNames;
+  isDisplaySearchResult: boolean;
 
-    // Google charts table
-    report: DailyReport[];
-    bothReportAndComparedReport: DailyReport[];
-    changeAmount: BaseReport[] = [];
-    changeRate: BaseReport[] = [];
-    reportForDownloading: any[];
-    comparisonReport: DailyReport[];
-    tableOptions: GoogleTableOptions;
+  report: DailyReport[];
+  bothReportAndComparedReport: DailyReport[];
+  changeAmount: BaseReport[] = [];
+  changeRate: BaseReport[] = [];
+  reportForDownloading: any[];
+  comparisonReport: DailyReport[];
 
-    // Google charts chart
-    chartMajorAxis: string;
-    chartSeriesName: string;
-    chartSeriesNames: string[];
-    comparisonChartSeriesName: string;
-    chartOptions: GoogleTableOptions;
-    currentTablePageSize: number;
-    constructor( creativeService: CreativeService,
-        siteService: SiteService,
-        campaignService: CampaignService,
-                 dateRangePickerService: DateRangePickerService,
-                 momentService: MomentService,
-                 private translateService: TranslateService,
-                 protected googleChartsService: GoogleChartsService,
-                 protected reportService: ReportService,
-                 protected localizationService: LocalizationService,
-                 protected fileService: FileService,
-                 protected countryService: CountryService,
-                 protected publisherAccountService: PublisherAccountService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
+  tableData: DailyReport[];
+  comparisonTableRows: {
+    type: "report" | "comparison";
+    data: DailyReport;
+    groupIndex: number;
+  }[] = [];
+  currentPageSize: number = this.tablePageSizes[0];
+  currentPage: number = 1;
+  allItemsCount: number;
 
-        this.chartMajorAxis = reportColumnName[reportColumnName.date];
-        this.chartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
-        this.dateTypeForSelector = [
-            new ItemGroup(periodBase.conversionDate),
-            new ItemGroup(periodBase.confirmationDate)
-        ];
-        this.selectedConversionStatus = new Item(conversionStatus.all) ;
-        this.selectedDateType = new Item(periodBase.conversionDate);
+  // Chart data
+  chartMajorAxis: string;
+  chartSeriesName: string;
+  chartSeriesNames: string[];
+  comparisonChartSeriesName: string;
+  chartOptions: ChartConfiguration | null = null;
+  currentTablePageSize: number;
+
+  constructor(
+    creativeService: CreativeService,
+    siteService: SiteService,
+    campaignService: CampaignService,
+    dateRangePickerService: DateRangePickerService,
+    momentService: MomentService,
+    private chartService: ChartJsService,
+    private translateService: TranslateService,
+    protected googleChartsService: GoogleChartsService,
+    protected reportService: ReportService,
+    protected localizationService: LocalizationService,
+    protected fileService: FileService,
+    protected countryService: CountryService,
+    protected publisherAccountService: PublisherAccountService,
+  ) {
+    super(
+      creativeService,
+      siteService,
+      campaignService,
+      dateRangePickerService,
+      momentService,
+      googleChartsService,
+      reportService,
+      localizationService,
+      fileService,
+      countryService,
+      publisherAccountService,
+    );
+
+    this.chartMajorAxis = reportColumnName[reportColumnName.date];
+    this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+    this.dateTypeForSelector = [
+      new ItemGroup(periodBase.conversionDate),
+      new ItemGroup(periodBase.confirmationDate),
+    ];
+    this.selectedConversionStatus = new Item(conversionStatus.all);
+    this.selectedDateType = new Item(periodBase.conversionDate);
+  }
+
+  ngOnInit() {
+    this.initConditions();
+    this.loadConditions(localStorageName.dailyReport);
+    this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate);
+    this.initComparisonDateRangePicker(
+      this.conditions.compareFromDate,
+      this.conditions.compareToDate,
+    );
+    this.loadCampaigns();
+    this.loadZoneId();
+    this.initConversionStatus();
+    this.updateReportTableAndChartOnLanguageChange();
+
+    this.showReport();
+  }
+
+  initConditions() {
+    let fromDate: string = this.momentService.getDateDaysBefore(
+      defaultPeriodForDailyReport - 1,
+    );
+    let toDate: string = this.momentService.getDateToday();
+    this.conditions = new DailyReportConditions(fromDate, toDate);
+  }
+
+  onComparisonChartSeriesChanged(selectedChartComparisonSeriesName: string) {
+    if (selectedChartComparisonSeriesName === this.chartSeriesName) {
+      this.chartSeriesName = this.comparisonChartSeriesName;
+    }
+    this.comparisonChartSeriesName = selectedChartComparisonSeriesName;
+    this.drawChart();
+  }
+
+  onChartSeriesChanged(selectedChartSeriesName: string) {
+    if (selectedChartSeriesName === this.comparisonChartSeriesName) {
+      this.comparisonChartSeriesName = this.chartSeriesName;
+    }
+    this.chartSeriesName = selectedChartSeriesName;
+    this.drawChart();
+  }
+
+  showReport() {
+    this.isFindingReport = true;
+    this.isDisplaySearchResult = true;
+    if (
+      this.conditions.selectedPeriodBase == this.periodBase.confirmationDate
+    ) {
+      this.dailyReportTableColumnNames =
+        dailyReportTableColumnNamesByConfirmationDate;
+      this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+      this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+      this.comparisonChartSeriesName =
+        reportColumnName[reportColumnName.reward];
+    } else {
+      this.dailyReportTableColumnNames = dailyReportTableColumnNames;
+      this.chartSeriesNames = dailyReportChartSeriesNames;
     }
 
-    ngOnInit() {
-        this.initConditions();
-        this.loadConditions( localStorageName.dailyReport );
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
-        this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
-        this.loadCampaigns();
-        this.updateReportTableAndChartOnLanguageChange();
-        this.loadZoneId();
-        this.initConversionStatus();
-    }
+    this.reportService
+      .getDailyReport(
+        this.siteService.getCurrentSiteId(),
+        this.conditions,
+        this.conditions.isDateRangeComparison,
+        this.zoneId,
+      )
+      .subscribe(
+        (dailyReports: DailyReports) => {
+          this.report = dailyReports.report;
+          this.saveConditions(localStorageName.dailyReport);
+          if (!this.report || this.report.length == 0) {
+            this.isFindingReport = false;
+            return;
+          }
 
-    initConditions() {
-        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
-        let toDate: string = this.momentService.getDateToday();
-        this.conditions = new DailyReportConditions( fromDate, toDate );
-    }
+          this.isInDateRangeComparison =
+            Object.keys(dailyReports.comparisonReport).length > 0
+              ? this.conditions.isDateRangeComparison
+              : false;
+          if (this.isInDateRangeComparison) {
+            this.comparisonReport = dailyReports.comparisonReport;
+            this.changeAmount = dailyReports.changeAmount;
+            this.changeRate = dailyReports.changeRate;
+            this.bothReportAndComparedReport =
+              this.googleChartsService.createComparisonReportDataTable(
+                this.report,
+                this.comparisonReport,
+                this.changeAmount,
+                this.changeRate,
+                columnNameForChangeTitle.date,
+              );
+            this.reportForDownloading =
+              this.googleChartsService.createComparisonReportForDownloadingFromDataTable(
+                this.bothReportAndComparedReport.slice(),
+              );
+          } else {
+            this.reportForDownloading = this.comparisonReport =
+              dailyReports.report;
+          }
 
-    onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
-        this.comparisonChartSeriesName = selectedChartComparisonSeriesName;
-        this.drawComparisonChart();
-    }
+          this.drawTable();
+          this.drawChart();
+          this.isFindingReport = false;
+        },
+        (error) => {
+          this.isFailed = true;
+          this.isFindingReport = false;
+        },
+      );
+  }
 
-    onChartSeriesChanged( selectedChartSeriesName: string ) {
-        this.chartSeriesName = selectedChartSeriesName;
+  drawTable() {
+    const report = this.report ?? [];
 
-        if ( this.conditions.isDateRangeComparison ) {
-            this.comparisonChartSeriesName = selectedChartSeriesName;
+    const offset = (this.currentPage - 1) * this.currentPageSize;
+    if (this.isInDateRangeComparison) {
+      const comparisonReport = this.comparisonReport ?? [];
+      const maxLen = Math.max(report.length, comparisonReport.length);
+      const allGroups: {
+        type: "report" | "comparison";
+        data: DailyReport;
+        groupIndex: number;
+      }[] = [];
+      for (let i = 0; i < maxLen; i++) {
+        if (report[i]) {
+          allGroups.push({ type: "report", data: report[i], groupIndex: i });
         }
+        if (comparisonReport[i]) {
+          allGroups.push({
+            type: "comparison",
+            data: comparisonReport[i],
+            groupIndex: i,
+          });
+        }
+      }
+      this.comparisonTableRows = allGroups.slice(
+        offset,
+        offset + this.currentPageSize,
+      );
+      this.allItemsCount = allGroups.length;
+      this.tableData = [];
+    } else {
+      this.tableData = report.slice(offset, offset + this.currentPageSize);
+      this.allItemsCount = report.length;
+      this.comparisonTableRows = [];
+    }
+  }
 
-        this.drawComparisonChart();
+  onPageChanged($event) {
+    this.conditions.page = $event;
+    this.currentPage = $event;
+    this.drawTable();
+  }
+
+  onPageSizeChanged($event: number) {
+    this.currentPageSize = $event;
+    this.currentPage = 1;
+    this.conditions.page = 1;
+    this.drawTable();
+  }
+
+  // Percentage metrics that need values multiplied by 100 for display
+  private readonly PERCENTAGE_METRICS = [
+    "conversionRate",
+    "clickThroughRate",
+  ];
+
+  private isPercentageMetric(metricName: string): boolean {
+    if (!metricName) return false;
+    return this.PERCENTAGE_METRICS.includes(metricName);
+  }
+
+  drawChart() {
+    if (!this.report || this.report.length === 0) {
+      return;
     }
 
-    showReport() {
-        this.isFindingReport = true;
-        this.isDisplaySearchResult = true;
-        if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
-            this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
-            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
-            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
-            this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
-        } else {
-            this.dailyReportTableColumnNames = dailyReportTableColumnNames;
-            this.chartSeriesNames = dailyReportChartSeriesNames;
-        }
-
-        this.reportService.getDailyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison, this.zoneId ).subscribe(
-            ( dailyReports: DailyReports ) => {
-                this.report = dailyReports.report;
-                this.saveConditions( localStorageName.dailyReport );
-                if ( !this.report || this.report.length == 0 ) {
-                    this.isFindingReport = false;
-                    return;
-                }
-
-                this.isInDateRangeComparison = Object.keys( dailyReports.comparisonReport ).length > 0 ? this.conditions.isDateRangeComparison : false;
-                if ( this.isInDateRangeComparison ) {
-                    this.comparisonReport = dailyReports.comparisonReport;
-                    this.changeAmount = dailyReports.changeAmount;
-                    this.changeRate = dailyReports.changeRate;
-                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
-                    this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.date );
-                    this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
-                } else {
-                    this.reportForDownloading = this.comparisonReport = dailyReports.report;
-                }
-                this.drawComparisonChart();
-                this.drawTable();
-                this.setTablePageSize( tablePageSizes[0] );
-                this.isFindingReport = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isFindingReport = false;
-            }
-        );
+    if (this.isInDateRangeComparison) {
+      this.drawComparisonChart();
+    } else {
+      this.drawTimeSeriesChart();
     }
+  }
 
-    drawTable() {
-        if ( this.isInDateRangeComparison ) {
-            this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, this.dailyReportTableColumnNames, this.isInDateRangeComparison );
-        } else {
-            this.tableOptions = this.googleChartsService.getTableOptions( this.report, this.dailyReportTableColumnNames );
-        }
-    }
+  private drawComparisonChart() {
+    // When comparing periods, use the SAME metric for both periods
+    const isPercentage = this.isPercentageMetric(this.chartSeriesName);
+    const multiplier = isPercentage ? 100 : 1;
 
-    setTablePageSize( size: number ): void {
-        if ( this.isInDateRangeComparison ) {
-            if ( this.changeRate && size > this.changeRate.length ) {
-                this.tableOptions.options.pageSize = (this.changeRate.length * numberOfElementComparisonReportGroup) + (size - this.changeRate.length);
-            } else {
-                this.tableOptions.options.pageSize = (size * numberOfElementComparisonReportGroup);
-            }
-        } else {
-            this.tableOptions.options.pageSize = size;
+    const data = this.report.map((item) => {
+      const value = Number(item[this.chartSeriesName as keyof DailyReport]) || 0;
+      return [
+        new Date(item.date).getTime(),
+        value * multiplier,
+      ] as [number, number];
+    });
+    const compareData = this.comparisonReport?.map((item) => {
+      const value = Number(item[this.chartSeriesName as keyof DailyReport]) || 0;
+      return [
+        new Date(item.date).getTime(),
+        value * multiplier,
+      ] as [number, number];
+    });
+
+    // Create series names with only period labels (without metric name)
+    const periodLabel = this.getSelectedPeriodText();
+    const comparisonLabel = this.getSelectedComparisonText();
+
+    this.chartOptions = this.chartService.createDateRangeComparisonChart({
+      data: data,
+      dataCompare: compareData,
+      series1Name: periodLabel,
+      series2Name: comparisonLabel,
+      chartType: "line",
+      formatLargeNumbers: !isPercentage,
+      xformat: this.momentService.mediumDateFormat,
+    });
+  }
+
+  private drawTimeSeriesChart() {
+    const isPercentage1 = this.isPercentageMetric(this.chartSeriesName);
+    const isPercentage2 = this.isPercentageMetric(this.comparisonChartSeriesName);
+    const multiplier1 = isPercentage1 ? 100 : 1;
+    const multiplier2 = isPercentage2 ? 100 : 1;
+
+    const data = this.report.map((item) => {
+      const value = Number(item[this.chartSeriesName as keyof DailyReport]) || 0;
+      return [
+        new Date(item.date).getTime(),
+        value * multiplier1,
+      ] as [number, number];
+    });
+
+    const comparisonData = this.report.map((item) => {
+      const value = Number(item[this.comparisonChartSeriesName as keyof DailyReport]) || 0;
+      return [
+        new Date(item.date).getTime(),
+        value * multiplier2,
+      ] as [number, number];
+    });
+
+    const series = [
+      {
+        seriesData: data,
+        seriesName: this.localizationService.translate(this.chartSeriesName),
+      },
+      {
+        seriesData: comparisonData,
+        seriesName: this.localizationService.translate(
+          this.comparisonChartSeriesName,
+        ),
+      },
+    ];
+
+    // Disable formatLargeNumbers if either metric is percentage
+    const shouldFormatLargeNumbers = !isPercentage1 && !isPercentage2;
+
+    this.chartOptions = this.chartService.createChartOptions({
+      title: undefined,
+      xAxisType: "datetime",
+      yAxisTitle: undefined,
+      showYAxisTitle: false,
+      showLegend: true,
+      xAxisLabels: {
+        format: this.momentService.mediumDateFormat,
+      },
+      formatLargeNumbers: shouldFormatLargeNumbers,
+      data: series.map((s) => ({
+        name: s.seriesName,
+        type: "line",
+        data: s.seriesData,
+        lineWidth: 2,
+        marker: {
+          enabled: true,
+          radius: 6,
+          lineColor: "#FFFFFF",
+          lineWidth: 1,
+        },
+      })),
+    });
+  }
+
+  updateReportTableAndChartOnLanguageChange() {
+    this.translateService.onLangChange.subscribe(() => {
+      if (this.report && this.report.length > 0) {
+        if (this.isInDateRangeComparison) {
+          this.bothReportAndComparedReport =
+            this.googleChartsService.createComparisonReportDataTable(
+              this.report,
+              this.comparisonReport,
+              this.changeAmount,
+              this.changeRate,
+              columnNameForChangeTitle.date,
+            );
+          this.reportForDownloading =
+            this.googleChartsService.createComparisonReportForDownloadingFromDataTable(
+              this.bothReportAndComparedReport.slice(),
+            );
         }
-        this.currentTablePageSize = size;
         this.drawTable();
+        this.drawChart();
+      }
+    });
+  }
+
+  private detectPredefinedPeriod(
+    fromDate: string,
+    toDate: string,
+  ): string | null {
+    const ranges = this.dateRangePickerService.getDateRanges();
+
+    for (const periodName of Object.keys(ranges)) {
+      const [rangeMomentFrom, rangeMomentTo] = ranges[periodName];
+      const rangeFromFormatted = this.momentService.formatDate(rangeMomentFrom);
+      const rangeToFormatted = this.momentService.formatDate(rangeMomentTo);
+
+      if (rangeFromFormatted === fromDate && rangeToFormatted === toDate) {
+        return periodName;
+      }
     }
 
-    drawComparisonChart() {
-        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
-        let isComparisonColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.comparisonChartSeriesName ) >= 0;
-        this.chartOptions = this.googleChartsService.getComparisonChartOptions(
-            this.report,
-            this.comparisonReport,
-            this.conditions.fromDate,
-            this.conditions.toDate,
-            this.conditions.compareFromDate,
-            this.conditions.compareToDate,
-            this.momentService.mediumDateFormat,
-            this.chartMajorAxis,
-            this.chartSeriesName,
-            this.comparisonChartSeriesName,
-            isColumnPercentageType,
-            isComparisonColumnPercentageType,
-            this.isInDateRangeComparison );
+    return null;
+  }
+
+  getSelectedPeriodText(): string {
+    if (this.conditions.fromDate && this.conditions.toDate) {
+      const predefinedPeriod = this.detectPredefinedPeriod(
+        this.conditions.fromDate,
+        this.conditions.toDate,
+      );
+      if (predefinedPeriod) {
+        return this.localizationService.translate(predefinedPeriod);
+      }
+
+      const fromDate = this.momentService.formatDate(
+        this.momentService.getMomentDate(this.conditions.fromDate),
+        "MMM DD, YYYY",
+      );
+      const toDate = this.momentService.formatDate(
+        this.momentService.getMomentDate(this.conditions.toDate),
+        "MMM DD, YYYY",
+      );
+      return `${fromDate} - ${toDate}`;
     }
 
-    updateReportTableAndChartOnLanguageChange() {
-        this.translateService.onLangChange.subscribe( () => {
-            if ( this.tableOptions ) {
-                if(this.isInDateRangeComparison){
-                    this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.date );
-                    this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
-                }
-                this.drawTable();
-                this.drawComparisonChart();
-            }
-        } );
+    return this.localizationService.translate("Custom Period");
+  }
+
+  getSelectedComparisonText(): string {
+    if (!this.conditions.comparisonPeriodOption) {
+      return "";
     }
 
-    changePendingStatusToAll() {
-        if ( this.conditions.selectedConversionStatus == conversionStatus.pending ) {
-            this.conditions.selectedConversionStatus = conversionStatus.all;
-            this.selectedConversionStatus = new Item(conversionStatus.all);
-        }
-    }
+    const selectedOption = comparisonOptions.find(
+      (option) => option.value === this.conditions.comparisonPeriodOption,
+    );
 
-    onStatusChanged( selectedStatus: Item ) {
-        this.selectedConversionStatus = selectedStatus;
-        this.conditions.selectedConversionStatus = selectedStatus.name;
-    }
-    
-    onDateTypeChanged(selectedDateType : Item){
-        this.selectedDateType = selectedDateType;
-        this.conditions.selectedPeriodBase = selectedDateType.name;
-        this.changeConversionStatusSelector();
-    }
+    return selectedOption
+      ? this.localizationService.translate(selectedOption.labelKey)
+      : "";
+  }
 
-    changeConversionStatusSelector(){
-        if( this.conditions.selectedPeriodBase == periodBase.conversionDate){
-            this.changeConversionStatusSelectorForConversionDate();
-        } else if( this.conditions.selectedPeriodBase == periodBase.confirmationDate){
-            this.changeConversionStatusSelectorForConfirmationDate();
-             this.changePendingStatusToAll();
-        }
+  onDownloadButtonClick(event: Event): void {
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.exportTableToCSV(
+      this.reportForDownloading,
+      dailyReportTableColumnNames,
+      this.conditions.fromDate,
+      this.conditions.toDate,
+      exportFileLocalizationNames.dailyReport,
+    );
+  }
+
+  changePendingStatusToAll() {
+    if (this.conditions.selectedConversionStatus == conversionStatus.pending) {
+      this.conditions.selectedConversionStatus = conversionStatus.all;
+      this.selectedConversionStatus = new Item(conversionStatus.all);
     }
+  }
+
+  onStatusChanged(selectedStatus: Item) {
+    this.selectedConversionStatus = selectedStatus;
+    this.conditions.selectedConversionStatus = selectedStatus.name;
+  }
+
+  onDateTypeChanged(selectedDateType: Item) {
+    this.selectedDateType = selectedDateType;
+    this.conditions.selectedPeriodBase = selectedDateType.name;
+    this.changeConversionStatusSelector();
+  }
+
+  changeConversionStatusSelector() {
+    if (this.conditions.selectedPeriodBase == periodBase.conversionDate) {
+      this.changeConversionStatusSelectorForConversionDate();
+    } else if (
+      this.conditions.selectedPeriodBase == periodBase.confirmationDate
+    ) {
+      this.changeConversionStatusSelectorForConfirmationDate();
+      this.changePendingStatusToAll();
+    }
+  }
+
+  onUpdateConditions(conditions: ConversionReportConditions) {
+    const oldSelectedPeriodBase = this.conditions.selectedPeriodBase;
+    this.conditions = conditions;
+    if (oldSelectedPeriodBase !== this.conditions.selectedPeriodBase) {
+      this.resetConversionStatusSelector();
+    }
+    this.changeConversionStatusSelector();
+  }
+
+  resetConversionStatusSelector() {
+    if (this.conditions.selectedPeriodBase == periodBase.paidDate) {
+      this.conditions.selectedConversionStatus = null;
+      this.selectedConversionStatus = null;
+    } else {
+      this.conditions.selectedConversionStatus = this.conversionStatus.all;
+      this.selectedConversionStatus = new Item(this.conversionStatus.all);
+    }
+  }
 }

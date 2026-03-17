@@ -155,14 +155,31 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent impl
     }
 
     detectCurrentPath() {
+        this.removeActiveClass();
+        
         if ( this.currentPath === menuItemPath.DASHBOARD_PATH ) {
-            this.addActiveClass( menuItemIds.DASHBOARD );
+            const menuItem = document.getElementById( menuItemIds.DASHBOARD );
+            if ( menuItem ) {
+                menuItem.classList.add( 'active' );
+            }
             this.pageTitle = 'Dashboard'
             this.pagesService.pageTitle.next( this.pageTitle );
         }
+        
+        const isReportPath = this.currentPath.includes( '/sites/reports/' );
+        if ( isReportPath ) {
+            const reportsMenuItem = document.getElementById( menuItemIds.REPORTS );
+            if ( reportsMenuItem ) {
+                reportsMenuItem.classList.add( 'active' );
+            }
+        }
+        
         for ( const [itemPath, elementId] of Object.entries( this.pathToClassMap ) ) {
             if ( this.currentPath.includes( itemPath ) ) {
-                this.addActiveClass( elementId );
+                const menuItem = document.getElementById( elementId );
+                if ( menuItem ) {
+                    menuItem.classList.add( 'active' );
+                }
             }
         }
         this.cdr.detectChanges();

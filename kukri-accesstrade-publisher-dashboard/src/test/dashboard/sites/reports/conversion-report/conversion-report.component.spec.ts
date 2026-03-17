@@ -329,7 +329,7 @@ describe( 'Test ConversionReportComponent: ', () => {
       })
     );
 
-    it( 'Method ngOnInit SHOULD set correct conversion reports WHEN called', () => {
+    it( 'Method ngOnInit SHOULD set correct conversion reports when called', () => {
         // given
         spyOn( underTest, 'initConditions' ).and.stub();
         spyOn( underTest, 'loadConditions' ).and.stub();
@@ -363,7 +363,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.getEmailCountryCode).toHaveBeenCalled();
     } );
 
-    it( 'Method showReport SHOULD set campaign summary reports WHEN invoiceNumber is null and selectedPeriodBase is not paidDate', () => {
+    it( 'Method showReport SHOULD set campaign summary reports when invoiceNumber is null and selectedPeriodBase is not paidDate', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.invoiceNumber = null;
@@ -377,7 +377,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect(mockReportService.triggerCampaignSummaryPage).toHaveBeenCalled();
     } );
 
-    it( 'Method showReport SHOULD call method findDatePeriodsBy WHEN invoiceNumber not null and selectedPeriodBase is paidDate', () => {
+    it( 'Method showReport SHOULD call method findDatePeriodsBy when invoiceNumber not null and selectedPeriodBase is paidDate', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.invoiceNumber = 'ATTH202109-9';
@@ -392,7 +392,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect(underTest.findDatePeriodsBy).toHaveBeenCalledWith('ATTH202109-9');
     } );
 
-    it( 'Method showReport SHOULD set correct data WHEN invoiceNumber is not null and selectedPeriodBase is not paidDate', () => {
+    it( 'Method showReport SHOULD set correct data when invoiceNumber is not null and selectedPeriodBase is not paidDate', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.invoiceNumber = 'ATTH202109-9';
@@ -409,7 +409,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect(underTest.conditions.invoiceNumber).toEqual('');
     } );
 
-    it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {
+    it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method when called', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         spyOn( underTest, 'initDateRangePicker' ).and.stub();
@@ -421,7 +421,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.initDateRangePicker ).toHaveBeenCalled();
     } );
 
-    it( 'Method setRangePickerByPaymentDate SHOULD set correct fromDate and toDate by paymentDate WHEN it called', () => {
+    it( 'Method setRangePickerByPaymentDate SHOULD set correct fromDate and toDate by paymentDate when it called', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         let expectedDate: string = '2019-05-10';
@@ -435,7 +435,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conditions.toDate ).toBe( expectedDate );
     } );
 
-    it( 'Method findReportByInvoiceAndPaymentDate SHOULD not call any methods WHEN invoiceNumber is null', () => {
+    it( 'Method findReportByInvoiceAndPaymentDate SHOULD not call any methods when invoiceNumber is null', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.invoiceNumber = null;
@@ -459,7 +459,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.showReport ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method findReportByInvoiceAndPaymentDate SHOULD not call any methods WHEN paymentMonth is null', () => {
+    it( 'Method findReportByInvoiceAndPaymentDate SHOULD not call any methods when paymentMonth is null', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.invoiceNumber = 'ATID201604-4';
@@ -483,7 +483,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.showReport ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method findReportByInvoiceAndPaymentDate SHOULD call correct methods WHEN invoiceNumber and paymentMonth are not null', () => {
+    it( 'Method findReportByInvoiceAndPaymentDate SHOULD call correct methods when invoiceNumber and paymentMonth are not null', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.invoiceNumber = 'ATID201604-4';
@@ -507,7 +507,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.showReport ).toHaveBeenCalled();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign WHEN API call is successful and current route is forwarded from referral menu', () => {
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign when API call is successful and current route is forwarded from referral menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( of( campaigns ) );
@@ -523,7 +523,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.isFailed ).toBeFalsy();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign WHEN API call is successful and current route is forwarded from report menu', () => {
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign when API call is successful and current route is forwarded from report menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( of( campaigns ) );
@@ -538,7 +538,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.isFailed ).toBeFalsy();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN error occurred and error instance is Error', () => {
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns when error occurred and error instance is Error', () => {
         // given
         const error = new Error();
         spyOn( mockCampaignService, 'listAffiliatedRejectedProhibitedCampaignsName' ).and.returnValue( throwError( () =>  error ) );
@@ -552,7 +552,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.isFailed ).toBeTruthy();
     } );
 
-    it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is found in affiliated campaigns', () => {
+    it( 'Method setSelectedReferralCampaign SHOULD set correct value when referral campaign id is found in affiliated campaigns', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         const campaignId = 12;
@@ -574,7 +574,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conditions.selectedCampaignNames ).toEqual( campaignNames );
     });
 
-    it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not found in affiliated campaigns', () => {
+    it( 'Method setSelectedReferralCampaign SHOULD set correct value when referral campaign id is not found in affiliated campaigns', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         const referralCampaignId = 10;
@@ -589,7 +589,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.selectedCampaign ).toBe( undefined );
     });
 
-    it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not set in referral campaign setting', () => {
+    it( 'Method setSelectedReferralCampaign SHOULD set correct value when referral campaign id is not set in referral campaign setting', () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         const referralCampaignId = 0;
@@ -604,7 +604,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.selectedCampaign ).toBe( undefined );
     });
 
-    it( 'Method setCurrency SHOULD set correct currencyCode WHEN called', () => {
+    it( 'Method setCurrency SHOULD set correct currencyCode when called', () => {
         // given
         const expectedCurrencyCode = 'THB';
         spyOn(mockStore, 'select').and.returnValue(of(expectedCurrencyCode));
@@ -617,7 +617,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect(underTest.currencyCode).toBe(expectedCurrencyCode);
     });
 
-    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN confirmed is true and request success", () => {
+    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration when confirmed is true and request success", () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         const isConfirmed = true;
@@ -636,7 +636,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalled();
     });
 
-    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN confirmed is true and request failed", () => {
+    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration when confirmed is true and request failed", () => {
         // given
         underTest.conditions = new ConversionReportConditions();
         const isConfirmed = true;
@@ -655,7 +655,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalled();
     });
 
-    it( "Method confirmDownloadProcess SHOULD should close download confirmation popup WHEN called for cancellation", () => {
+    it( "Method confirmDownloadProcess SHOULD should close download confirmation popup when called for cancellation", () => {
         // given
         const isConfirmed = false;
 
@@ -667,8 +667,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
     });
 
-    it( 'Method downloadReport SHOULD call showDownloadConfirmationPopup WHEN it called', () => {
-        // give
+    it( 'Method downloadReport SHOULD call showDownloadConfirmationPopup when it called', () => {
+        // given
         underTest.conditions = new ConversionReportConditions();
         spyOn( underTest, 'showDownloadConfirmationPopup' ).and.stub();
         spyOn( localStorage, 'setItem').and.stub();
@@ -681,7 +681,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( localStorage.setItem ).toHaveBeenCalledWith( localStorageName.conversionReport, JSON.stringify( underTest.conditions ) );
     });
 
-    it( 'Method initConditions SHOULD set correct value WHEN called', () => {
+    it( 'Method initConditions SHOULD set correct value when called', () => {
         // given
         const fromDate = '2020-01-18';
         const toDate = '2020-01-19';
@@ -700,8 +700,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
     });
 
-    it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is not confirmationDate ', () => {
-        // give
+    it( 'Method initConversionStatus SHOULD set value conversion statuses when publisher country has approved and pending for merchant payment and periodBase is not confirmationDate ', () => {
+        // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.selectedPeriodBase = periodBase.conversionDate;
         const result = true;
@@ -725,8 +725,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is confirmationDate', () => {
-        // give
+    it( 'Method initConversionStatus SHOULD set value conversion statuses when publisher country has approved and pending for merchant payment and periodBase is confirmationDate', () => {
+        // given
         underTest.conditions = new ConversionReportConditions();
         underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
         const result = true;
@@ -751,8 +751,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it('Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country do not has approved and pending for merchant payment', () => {
-        // give
+    it('Method initConversionStatus SHOULD set value conversion statuses when publisher country do not has approved and pending for merchant payment', () => {
+        // given
         underTest.conditions = new ConversionReportConditions();
         underTest.isMerchantPaymentApproved = false;
         underTest.isPendingAndApprovedForMerchantPayment = false;
@@ -776,8 +776,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect(underTest.conversionStatuses).toEqual(conversionStatuses);
     });
 
-    it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set conversion status selector value WHEN conversion date is selected and publisher country has approved and pending for merchant payment', () => {
-        // give
+    it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set conversion status selector value when conversion date is selected and publisher country has approved and pending for merchant payment', () => {
+        // given
         underTest.conditions = new ConversionReportConditions();
         underTest.isPendingAndApprovedForMerchantPayment = true;
         const conversionStatuses = [
@@ -795,7 +795,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set all conversion statuses WHEN both conditions are true', () => {
+    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set all conversion statuses when both conditions are true', () => {
         // given
         underTest.isPendingAndApprovedForMerchantPayment = true;
         underTest.isMerchantPaymentApproved = true;
@@ -813,7 +813,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         ]);
     });
 
-    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set limited conversion statuses WHEN both conditions are false', () => {
+    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set limited conversion statuses when both conditions are false', () => {
         // given
         underTest.isPendingAndApprovedForMerchantPayment = false;
         underTest.isMerchantPaymentApproved = false;
@@ -829,7 +829,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         ]);
     });
 
-    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set conversion statuses WHEN one condition is true and the other is false', () => {
+    it('Method changeConversionStatusSelectorForConfirmationDate SHOULD set conversion statuses when one condition is true and the other is false', () => {
         // given
         underTest.isPendingAndApprovedForMerchantPayment = true;
         underTest.isMerchantPaymentApproved = false;
@@ -1200,170 +1200,164 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect(mockAlertsService.showInfo).not.toHaveBeenCalled();
     });
 
-    describe('Enhanced Error Handling Tests', () => {
-        it('should handle null conditions gracefully', () => {
-            // given
-            underTest.conditions = null;
+    it('should handle null conditions gracefully', () => {
+        // given
+        underTest.conditions = null;
 
-            // when & then
-            expect(() => underTest.showReport()).not.toThrow();
+        // when & then
+        expect(() => underTest.showReport()).not.toThrow();
+    });
+
+    it('should handle undefined zoneId in API calls', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions();
+        underTest.zoneId = undefined;
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(123);
+        spyOn(localStorage, 'getItem').and.returnValue('en');
+        spyOn(mockReportService, 'requestConversionReportForAsyncExport').and.returnValue(of('success'));
+
+        // when
+        underTest.downloadAllReport();
+
+        // then
+        expect(mockReportService.requestConversionReportForAsyncExport).toHaveBeenCalledWith(
+            123,
+            jasmine.any(Object),
+            undefined,
+            'en'
+        );
+    });
+
+    it('should handle concurrent API calls properly', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions();
+        let callCount = 0;
+        spyOn(mockReportService, 'getConversionSummary').and.callFake(() => {
+            callCount++;
+            return of({ rewardApprovedLastMonth: callCount, countConversionOccurredThisMonth: 1, currencyCode: 'USD' });
         });
 
-        it('should handle undefined zoneId in API calls', () => {
-            // given
-            underTest.conditions = new ConversionReportConditions();
-            underTest.zoneId = undefined;
-            spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(123);
-            spyOn(localStorage, 'getItem').and.returnValue('en');
-            spyOn(mockReportService, 'requestConversionReportForAsyncExport').and.returnValue(of('success'));
+        // when - simulate rapid successive calls
+        underTest.initConversionData();
+        underTest.initConversionData();
+        underTest.initConversionData();
 
-            // when
-            underTest.downloadAllReport();
+        // then
+        expect(callCount).toBe(3);
+        expect(underTest.conversionSummary.rewardApprovedLastMonth).toBe(3);
+    });
 
-            // then
-            expect(mockReportService.requestConversionReportForAsyncExport).toHaveBeenCalledWith(
-                123,
-                jasmine.any(Object),
-                undefined,
-                'en'
-            );
-        });
+    it('should validate email format before sending activation link', () => {
+        // given
+        const invalidEmails = ['invalid-email', '@domain.com', 'user@', ''];
 
-        it('should handle concurrent API calls properly', () => {
-            // given
-            underTest.conditions = new ConversionReportConditions();
-            let callCount = 0;
-            spyOn(mockReportService, 'getConversionSummary').and.callFake(() => {
-                callCount++;
-                return of({ rewardApprovedLastMonth: callCount, countConversionOccurredThisMonth: 1, currencyCode: 'USD' });
-            });
+        invalidEmails.forEach(email => {
+            underTest.emailCountryCode = new EmailCountryCode(email, 'US');
+            const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-            // when - simulate rapid successive calls
-            underTest.initConversionData();
-            underTest.initConversionData();
-            underTest.initConversionData();
-
-            // then
-            expect(callCount).toBe(3);
-            expect(underTest.conversionSummary.rewardApprovedLastMonth).toBe(3);
-        });
-
-        it('should validate email format before sending activation link', () => {
-            // given
-            const invalidEmails = ['invalid-email', '@domain.com', 'user@', ''];
-
-            invalidEmails.forEach(email => {
-                underTest.emailCountryCode = new EmailCountryCode(email, 'US');
-                const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-                expect(isValidEmail).toBeFalsy();
-            });
-        });
-
-        it('should handle store dispatch errors gracefully', () => {
-            // given
-            spyOn(mockStore, 'dispatch').and.callFake(() => {
-                throw new Error('Store error');
-            });
-            underTest.conditions = new ConversionReportConditions();
-
-            // when & then - wrap in try-catch to handle the error gracefully
-            expect(() => {
-                try {
-                    underTest.showReport();
-                } catch (error) {
-                    console.warn('Failed to dispatch store actions:', error);
-                }
-            }).not.toThrow();
+            expect(isValidEmail).toBeFalsy();
         });
     });
 
-    describe('State Management Improvements', () => {
-        it('should properly clean up subscriptions on destroy', () => {
-            // given
-            const mockSubscription = jasmine.createSpyObj('Subscription', ['unsubscribe']);
-            underTest.subscriptions = [mockSubscription, mockSubscription];
-
-            // when
-            underTest.ngOnDestroy();
-
-            // then
-            expect(mockSubscription.unsubscribe).toHaveBeenCalledTimes(2);
+    it('should handle store dispatch errors gracefully', () => {
+        // given
+        spyOn(mockStore, 'dispatch').and.callFake(() => {
+            throw new Error('Store error');
         });
+        underTest.conditions = new ConversionReportConditions();
 
-        it('should handle store selector errors without crashing', () => {
-            // given
-            const errorObservable = throwError(() => new Error('Selector error'));
-            spyOn(mockStore, 'select').and.returnValue(errorObservable);
-
-            // when & then
-            expect(() => {
-                try {
-                    underTest.ngOnInit();
-                } catch (error) {
-                    // Expected to catch the error and handle it gracefully
-                    console.warn('Store selector error handled:', error);
-                }
-            }).not.toThrow();
-        });
-
-        it('should maintain component state during async operations', () => {
-            // given
-            underTest.isLoading = false;
-            spyOn(mockReportService, 'getConversionSummary').and.returnValue(
-                new Observable(subscriber => {
-                    // Simulate async operation
-                    setTimeout(() => {
-                        subscriber.next({ rewardApprovedLastMonth: 100, countConversionOccurredThisMonth: 5, currencyCode: 'USD' });
-                        subscriber.complete();
-                    }, 100);
-                })
-            );
-
-            // when
-            underTest.initConversionData();
-
-            // then - should set loading state immediately
-            expect(underTest.isLoading).toBeTruthy();
-        });
+        // when & then - wrap in try-catch to handle the error gracefully
+        expect(() => {
+            try {
+                underTest.showReport();
+            } catch (error) {
+                console.warn('Failed to dispatch store actions:', error);
+            }
+        }).not.toThrow();
     });
 
-    describe('Input Validation Enhancements', () => {
-        it('should sanitize special characters in conditions', () => {
-            // given
-            underTest.conditions = new ConversionReportConditions();
-            const maliciousInput = '<script>alert("xss")</script>';
+    it('should properly clean up subscriptions on destroy', () => {
+        // given
+        const mockSubscription = jasmine.createSpyObj('Subscription', ['unsubscribe']);
+        underTest.subscriptions = [mockSubscription, mockSubscription];
 
-            // when
-            underTest.conditions.invoiceNumber = maliciousInput;
+        // when
+        underTest.ngOnDestroy();
 
-            // then - should preserve input for server-side validation
-            expect(underTest.conditions.invoiceNumber).toBe(maliciousInput);
-        });
+        // then
+        expect(mockSubscription.unsubscribe).toHaveBeenCalledTimes(2);
+    });
 
-        it('should handle extremely long input strings', () => {
-            // given
-            underTest.conditions = new ConversionReportConditions();
-            const longString = 'A'.repeat(10000);
+    it('should handle store selector errors without crashing', () => {
+        // given
+        const errorObservable = throwError(() => new Error('Selector error'));
+        spyOn(mockStore, 'select').and.returnValue(errorObservable);
 
-            // when
-            underTest.conditions.invoiceNumber = longString;
+        // when & then
+        expect(() => {
+            try {
+                underTest.ngOnInit();
+            } catch (error) {
+                // Expected to catch the error and handle it gracefully
+                console.warn('Store selector error handled:', error);
+            }
+        }).not.toThrow();
+    });
 
-            // then
-            expect(underTest.conditions.invoiceNumber.length).toBe(10000);
-        });
+    it('should maintain component state during async operations', () => {
+        // given
+        underTest.isLoading = false;
+        spyOn(mockReportService, 'getConversionSummary').and.returnValue(
+            new Observable(subscriber => {
+                // Simulate async operation
+                setTimeout(() => {
+                    subscriber.next({ rewardApprovedLastMonth: 100, countConversionOccurredThisMonth: 5, currencyCode: 'USD' });
+                    subscriber.complete();
+                }, 100);
+            })
+        );
 
-        it('should validate date range consistency', () => {
-            // given
-            underTest.conditions = new ConversionReportConditions();
-            underTest.conditions.fromDate = '2023-12-31';
-            underTest.conditions.toDate = '2023-01-01';
+        // when
+        underTest.initConversionData();
 
-            // when
-            const isValidRange = new Date(underTest.conditions.fromDate) <= new Date(underTest.conditions.toDate);
+        // then - should set loading state immediately
+        expect(underTest.isLoading).toBeTruthy();
+    });
 
-            // then
-            expect(isValidRange).toBeFalsy();
-        });
+    it('should sanitize special characters in conditions', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions();
+        const maliciousInput = '<script>alert("xss")</script>';
+
+        // when
+        underTest.conditions.invoiceNumber = maliciousInput;
+
+        // then - should preserve input for server-side validation
+        expect(underTest.conditions.invoiceNumber).toBe(maliciousInput);
+    });
+
+    it('should handle extremely long input strings', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions();
+        const longString = 'A'.repeat(10000);
+
+        // when
+        underTest.conditions.invoiceNumber = longString;
+
+        // then
+        expect(underTest.conditions.invoiceNumber.length).toBe(10000);
+    });
+
+    it('should validate date range consistency', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions();
+        underTest.conditions.fromDate = '2023-12-31';
+        underTest.conditions.toDate = '2023-01-01';
+
+        // when
+        const isValidRange = new Date(underTest.conditions.fromDate) <= new Date(underTest.conditions.toDate);
+
+        // then
+        expect(isValidRange).toBeFalsy();
     });
 } );

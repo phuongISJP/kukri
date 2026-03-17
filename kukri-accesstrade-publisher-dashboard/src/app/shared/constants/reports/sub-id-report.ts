@@ -1,8 +1,11 @@
 import {ItemGroup} from "../../models";
 import {reportChartSeriesBySubID, reportColumnName} from "./report-columns";
 
+export const SUB_ID_TYPE_ALL = 'ALL';
+
 export const subIdTypes: ItemGroup[] = [
-    new ItemGroup("UTM_SOURCE"),
+    new ItemGroup(SUB_ID_TYPE_ALL),
+    new ItemGroup('UTM_SOURCE'),
     new ItemGroup('UTM_MEDIUM'),
     new ItemGroup('UTM_CONTENT'),
     new ItemGroup('UTM_CAMPAIGN'),
