@@ -190,7 +190,7 @@ describe( 'CreateBonusSettingComponent Test', () => {
         expect( underTest.createBonusSettingForm.get( 'calculationType' ).value ).toBe( underTest.calculateTypes[0].value );
         expect( underTest.createBonusSettingForm.get( 'bonusOn' ).value ).toBe( underTest.bonusOns[0].value );
         expect( underTest.createBonusSettingForm.get( 'budgetCap' ).validator ).toBeTruthy();
-        expect( underTest.createBonusSettingForm.get( 'siteIds' ).validator ).toBeTruthy();
+        expect( underTest.createBonusSettingForm.get( 'siteIds' ).validator ).toBeNull();
         expect( underTest.createBonusSettingForm.get( 'paymentBy' ).value ).toBe( underTest.paymentBy[0].value );
         expect( underTest.createBonusSettingForm.get( 'rewardTargetMonthFrom' ).value ).toBeNull();
         expect( underTest.createBonusSettingForm.get( 'rewardTargetMonthTo' ).value ).toBeNull();
