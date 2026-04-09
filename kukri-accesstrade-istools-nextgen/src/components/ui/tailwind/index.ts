@@ -30,7 +30,8 @@ export type { RingWithBgProps } from './RingWithBg';
 
 export { default as MonthRangePicker } from './MonthRangePicker';
 export type { MonthRange } from './MonthRangePicker';
-
+export { default as DateRangePicker } from './DateRangePicker';
+export type { DateRange } from './DateRangePicker';
 
 export { VirtualizedList, VirtualizedSelectList } from './VirtualizedList';
 export type { VirtualizedListProps, VirtualizedSelectListProps } from './VirtualizedList';

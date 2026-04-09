@@ -14,6 +14,9 @@ import { useRouter, usePathname } from 'next/navigation';
 
 jest.mock('@/hooks/useAuth');
 jest.mock('@/contexts/SidebarContext');
+jest.mock('@/hooks/usePermission', () => ({
+  usePermission: jest.fn(),
+}));
 jest.mock('next/navigation', () => ({
   useRouter: jest.fn(),
   usePathname: jest.fn(),
@@ -35,6 +38,10 @@ jest.mock('@/store/features/permission/permissionApi', () => ({
     refetch: jest.fn(),
   })),
 }));
+
+import { usePermission } from '@/hooks/usePermission';
+
+const mockUsePermission = usePermission as jest.MockedFunction<typeof usePermission>;
 
 const mockUseAuth = useAuth as jest.MockedFunction<typeof useAuth>;
 const mockUseSidebar = useSidebar as jest.MockedFunction<typeof useSidebar>;
@@ -83,6 +90,13 @@ describe('Sidebar', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+
+    mockUsePermission.mockImplementation(() => ({
+      hasPermission: true,
+      loading: false,
+      error: null,
+      refetch: jest.fn(),
+    }));
 
     mockUseRouter.mockReturnValue({
       push: mockPush,
@@ -887,27 +901,176 @@ const { container
     });
 
     it('uses custom navigation items', () => {
-      
       // given
-      // No setup required
-
-      // when
-const customItems: NavigationItem[] = [
+      const customItems: NavigationItem[] = [
         {
           id: 'custom',
           name: 'Custom Page',
           icon: () => <div>CustomIcon</div>,
           href: '/custom',
-
-      // then
-      // Add assertions here
-    
         },
       ];
 
+      // when
       renderWithProviders(<Sidebar navigationItems={customItems} />);
+
+      // then
       expect(screen.getByText('Custom Page')).toBeInTheDocument();
       expect(screen.queryByText('Dashboard')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('Permission-Based Item Filtering', () => {
+    it('SHOULD hide postback monitoring WHEN user lacks permission', () => {
+      // given
+      mockUsePermission.mockImplementation((permission: string) => {
+        if (permission === 'postback_summary:view') {
+          return {
+            hasPermission: false,
+            loading: false,
+            error: null,
+            refetch: jest.fn(),
+          };
+        }
+        return {
+          hasPermission: true,
+          loading: false,
+          error: null,
+          refetch: jest.fn(),
+        };
+      });
+
+      // when
+      renderWithProviders(<Sidebar />);
+
+      // then
+      expect(screen.queryByText('Postback Monitoring')).not.toBeInTheDocument();
+      expect(screen.getByText('Dashboard')).toBeInTheDocument();
+    });
+
+    it('SHOULD show postback monitoring WHEN user has permission', () => {
+      // given
+      mockUsePermission.mockImplementation(() => ({
+        hasPermission: true,
+        loading: false,
+        error: null,
+        refetch: jest.fn(),
+      }));
+
+      // when
+      renderWithProviders(<Sidebar />);
+
+      // then
+      expect(screen.getByText('Postback Monitoring')).toBeInTheDocument();
+    });
+
+    it('SHOULD hide postback monitoring WHEN permission is loading', () => {
+      // given
+      mockUsePermission.mockImplementation((permission: string) => {
+        if (permission === 'postback_summary:view') {
+          return {
+            hasPermission: null,
+            loading: true,
+            error: null,
+            refetch: jest.fn(),
+          };
+        }
+        return {
+          hasPermission: true,
+          loading: false,
+          error: null,
+          refetch: jest.fn(),
+        };
+      });
+
+      // when
+      renderWithProviders(<Sidebar />);
+
+      // then
+      expect(screen.queryByText('Postback Monitoring')).not.toBeInTheDocument();
+    });
+
+    it('SHOULD hide postback monitoring WHEN user is not authenticated', () => {
+      // given
+      mockUseAuth.mockReturnValue({
+        authState: {
+          isAuthenticated: false,
+          loading: false,
+          user: null,
+          accountId: null,
+          userUid: null,
+          secretKey: null,
+          error: null,
+        },
+        signOut: mockSignOut,
+        signIn: jest.fn(),
+        authenticate: jest.fn(),
+        superSignIn: jest.fn(),
+        isSignedIn: jest.fn(() => false),
+        generateAuthHeaders: jest.fn(),
+        refreshAuth: jest.fn(),
+      } as any);
+
+      // when
+      renderWithProviders(<Sidebar />);
+
+      // then
+      expect(screen.queryByText('Postback Monitoring')).not.toBeInTheDocument();
+      expect(screen.queryByText('Click Flood Detection')).not.toBeInTheDocument();
+      expect(screen.queryByText('Click Session')).not.toBeInTheDocument();
+      expect(screen.getByText('Dashboard')).toBeInTheDocument();
+    });
+
+    it('SHOULD hide click flood detection WHEN user lacks permission', () => {
+      // given
+      mockUsePermission.mockImplementation((permission: string) => {
+        if (permission === 'click_flood:read') {
+          return {
+            hasPermission: false,
+            loading: false,
+            error: null,
+            refetch: jest.fn(),
+          };
+        }
+        return {
+          hasPermission: true,
+          loading: false,
+          error: null,
+          refetch: jest.fn(),
+        };
+      });
+
+      // when
+      renderWithProviders(<Sidebar />);
+
+      // then
+      expect(screen.queryByText('Click Flood Detection')).not.toBeInTheDocument();
+    });
+
+    it('SHOULD hide click session WHEN user lacks permission', () => {
+      // given
+      mockUsePermission.mockImplementation((permission: string) => {
+        if (permission === 'click_session:view') {
+          return {
+            hasPermission: false,
+            loading: false,
+            error: null,
+            refetch: jest.fn(),
+          };
+        }
+        return {
+          hasPermission: true,
+          loading: false,
+          error: null,
+          refetch: jest.fn(),
+        };
+      });
+
+      // when
+      renderWithProviders(<Sidebar />);
+
+      // then
+      expect(screen.queryByText('Click Session')).not.toBeInTheDocument();
     });
   });
 });

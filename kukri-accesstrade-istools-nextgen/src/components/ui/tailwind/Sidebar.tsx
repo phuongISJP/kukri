@@ -2,7 +2,7 @@
 
 import React, {useMemo, useState} from 'react';
 import {usePathname, useRouter} from 'next/navigation';
-import {BarChart3, ChevronLeft, Home, LogOut, Menu, RefreshCw, Search, Shield, X,} from 'lucide-react';
+import {BarChart3, ChevronLeft, Home, LogOut, Menu, RefreshCw, Search, Shield, X, Activity} from 'lucide-react';
 import {useAuth} from '@/hooks/useAuth';
 import {useSidebar} from '@/contexts/SidebarContext';
 import {getTestId} from '@/utils/testId';
@@ -38,6 +38,13 @@ const defaultNavigationItems: NavigationItem[] = [
     icon: BarChart3,
     href: "/istools/rank-history-report",
     description: "Publisher ranking reports"
+  },
+  {
+    id: "postback-monitoring",
+    name: "Postback Monitoring",
+    icon: Activity,
+    href: "/istools/postback-monitoring",
+    description: "Monitor postback delivery performance"
   },
   {
     id: "click-flood-detection",
@@ -80,14 +87,19 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
     PERMISSIONS.CLICK_SESSION.VIEW,
     { enabled: authState.isAuthenticated && !authState.loading }
   );
+  const { hasPermission: hasPostbackMonitoringPermission, loading: postbackMonitoringPermissionLoading, refetch: refetchPostbackMonitoring } = usePermission(
+    PERMISSIONS.POSTBACK_MONITORING.VIEW,
+    { enabled: authState.isAuthenticated && !authState.loading }
+  );
 
   // Refetch permissions when authentication state becomes ready
   React.useEffect(() => {
     if (authState.isAuthenticated && !authState.loading) {
       refetchClickFlood();
       refetchClickSession();
+      refetchPostbackMonitoring();
     }
-  }, [authState.isAuthenticated, authState.loading, refetchClickFlood, refetchClickSession]);
+  }, [authState.isAuthenticated, authState.loading, refetchClickFlood, refetchClickSession, refetchPostbackMonitoring]);
 
   React.useEffect(() => {
     if (isMobile && isOpen) {
@@ -123,7 +135,7 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
     // If user is not authenticated, hide all permission-based items
     if (!authState.isAuthenticated) {
       return navigationItems.filter(item => 
-        item.id !== 'click-flood-detection' && item.id !== 'click-session'
+        item.id !== 'click-flood-detection' && item.id !== 'click-session' && item.id !== 'postback-monitoring'
       );
     }
 
@@ -143,10 +155,20 @@ export function Sidebar({ className = "", navigationItems = defaultNavigationIte
         }
         return true;
       }
+
+      if (item.id === 'postback-monitoring') {
+        // Hide while loading or if permission not yet determined or explicitly false
+        if (authState.loading || postbackMonitoringPermissionLoading || hasPostbackMonitoringPermission !== true) {
+          return false;
+        }
+        return true;
+      }
       
       return true;
     });
-  }, [navigationItems, hasClickFloodPermission, hasClickSessionPermission, clickFloodPermissionLoading, clickSessionPermissionLoading, authState.loading, authState.isAuthenticated]);
+  }, [navigationItems, hasClickFloodPermission, hasClickSessionPermission, hasPostbackMonitoringPermission,
+    clickFloodPermissionLoading, clickSessionPermissionLoading, postbackMonitoringPermissionLoading,
+    authState.loading, authState.isAuthenticated]);
 
   const filteredItems = permissionFilteredItems.filter(item =>
     item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
