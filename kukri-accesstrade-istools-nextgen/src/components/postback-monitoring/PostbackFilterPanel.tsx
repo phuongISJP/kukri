@@ -1,9 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { PostbackFiltersState } from '@/types/postback';
 import { Filter, Search } from 'lucide-react';
-import { Button, Form, FormGroup, Input, DateRangePicker } from '@/components/ui/tailwind';
+import { Button, Form, FormGroup, Input, DateRangePicker, FormErrorText } from '@/components/ui/tailwind';
 import { type DateRange } from '@/components/ui/tailwind/DateRangePicker';
 import dayjs from 'dayjs';
 
@@ -20,6 +20,28 @@ const PostbackFilterPanel: React.FC<PostbackFilterPanelProps> = ({
   onSearch,
   isLoading = false,
 }) => {
+  const [siteIdsError, setSiteIdsError] = useState<string>('');
+
+  const validateCommaSeparatedIds = (value: string, maxCount: number, fieldName: string) => {
+    if (!value) return '';
+    const ids = value.split(',').map(id => id.trim());
+
+    if (ids.length > maxCount) {
+      return `Maximum of ${maxCount} ${fieldName} allowed.`;
+    }
+
+    for (const id of ids) {
+      if (!/^\d+$/.test(id)) {
+        return `${fieldName} must be comma-separated positive integers.`;
+      }
+
+      const idValue = parseInt(id, 10);
+      if (idValue < 1 || idValue > 9999999) {
+        return `${fieldName} must be between 1 and 9999999.`;
+      }
+    }
+    return '';
+  };
   const dateRange: DateRange | null = 
     filters.reportDateFrom && filters.reportDateTo
       ? [dayjs(filters.reportDateFrom), dayjs(filters.reportDateTo)]
@@ -43,10 +65,22 @@ const PostbackFilterPanel: React.FC<PostbackFilterPanelProps> = ({
     onFilterChange({ siteIds: value || null });
   };
 
+  // Validate Site IDs whenever they change
+  useEffect(() => {
+    const error = validateCommaSeparatedIds(filters.siteIds || '', 100, 'Site IDs');
+    setSiteIdsError(error);
+  }, [filters.siteIds]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // Don't submit if there are validation errors
+    if (siteIdsError) {
+      return;
+    }
     onSearch?.();
   };
+
+  const isSearchDisabled = isLoading || Boolean(siteIdsError);
 
   return (
     <div className="bg-white border border-gray-200 rounded-lg overflow-visible shadow-sm">
@@ -88,7 +122,11 @@ const PostbackFilterPanel: React.FC<PostbackFilterPanelProps> = ({
                 onChange={(e) => handleSiteIdChange(e.target.value)}
                 disabled={isLoading}
                 inputSize="lg"
+                error={Boolean(siteIdsError)}
               />
+              {siteIdsError && (
+                <FormErrorText>{siteIdsError}</FormErrorText>
+              )}
             </FormGroup>
           </div>
 
@@ -98,7 +136,7 @@ const PostbackFilterPanel: React.FC<PostbackFilterPanelProps> = ({
               type="submit"
               appearance="primary"
               size="md"
-              disabled={isLoading}
+              disabled={isSearchDisabled}
               className="sm:w-auto"
             >
               <Search className="h-4 w-4 mr-2" />
