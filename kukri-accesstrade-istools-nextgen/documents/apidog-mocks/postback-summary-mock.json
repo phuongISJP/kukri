@@ -1,0 +1,116 @@
+{
+  "success": true,
+  "data": [
+    {
+      "date": "2026-04-03",
+      "siteId": 1001,
+      "totalPostback": 5420,
+      "totalFailed": 163,
+      "failureRate": 3.01
+    },
+    {
+      "date": "2026-04-03",
+      "siteId": 1002,
+      "totalPostback": 8932,
+      "totalFailed": 0,
+      "failureRate": 0
+    },
+    {
+      "date": "2026-04-03",
+      "siteId": 1003,
+      "totalPostback": 2156,
+      "totalFailed": 287,
+      "failureRate": 13.31
+    },
+    {
+      "date": "2026-04-03",
+      "siteId": 1004,
+      "totalPostback": 9845,
+      "totalFailed": 423,
+      "failureRate": 4.30
+    },
+    {
+      "date": "2026-04-03",
+      "siteId": 1005,
+      "totalPostback": 1234,
+      "totalFailed": 0,
+      "failureRate": 0
+    },
+    {
+      "date": "2026-04-02",
+      "siteId": 1001,
+      "totalPostback": 4821,
+      "totalFailed": 96,
+      "failureRate": 1.99
+    },
+    {
+      "date": "2026-04-02",
+      "siteId": 1002,
+      "totalPostback": 7654,
+      "totalFailed": 534,
+      "failureRate": 6.98
+    },
+    {
+      "date": "2026-04-02",
+      "siteId": 1003,
+      "totalPostback": 3421,
+      "totalFailed": 0,
+      "failureRate": 0
+    },
+    {
+      "date": "2026-04-02",
+      "siteId": 1004,
+      "totalPostback": 8234,
+      "totalFailed": 178,
+      "failureRate": 2.16
+    },
+    {
+      "date": "2026-04-02",
+      "siteId": 1005,
+      "totalPostback": 2987,
+      "totalFailed": 712,
+      "failureRate": 23.84
+    },
+    {
+      "date": "2026-04-01",
+      "siteId": 1001,
+      "totalPostback": 6543,
+      "totalFailed": 0,
+      "failureRate": 0
+    },
+    {
+      "date": "2026-04-01",
+      "siteId": 1002,
+      "totalPostback": 5234,
+      "totalFailed": 289,
+      "failureRate": 5.52
+    },
+    {
+      "date": "2026-04-01",
+      "siteId": 1003,
+      "totalPostback": 9123,
+      "totalFailed": 456,
+      "failureRate": 5.00
+    },
+    {
+      "date": "2026-04-01",
+      "siteId": 1004,
+      "totalPostback": 3456,
+      "totalFailed": 0,
+      "failureRate": 0
+    },
+    {
+      "date": "2026-04-01",
+      "siteId": 1005,
+      "totalPostback": 7891,
+      "totalFailed": 143,
+      "failureRate": 1.81
+    }
+  ],
+  "pagination": {
+    "total": 15,
+    "page": 1,
+    "limit": 50,
+    "pages": 1
+  }
+}

@@ -12,6 +12,7 @@ import { rankHistoryApi } from './features/rankHistory/rankHistoryApi';
 import { sessionApi } from './features/session/sessionApi';
 import { permissionApi } from './features/permission/permissionApi';
 import { refreshStatusApi } from './features/refreshStatus/refreshStatusApi';
+import { postbackApi } from './features/postback/postbackApi';
 
 import authReducer from './features/auth/authSlice';
 
@@ -27,6 +28,7 @@ export const makeStore = () => {
       [sessionApi.reducerPath]: sessionApi.reducer,
       [permissionApi.reducerPath]: permissionApi.reducer,
       [refreshStatusApi.reducerPath]: refreshStatusApi.reducer,
+      [postbackApi.reducerPath]: postbackApi.reducer,
 
       auth: authReducer,
     },
@@ -42,7 +44,8 @@ export const makeStore = () => {
         .concat(rankHistoryApi.middleware)
         .concat(sessionApi.middleware)
         .concat(permissionApi.middleware)
-        .concat(refreshStatusApi.middleware),
+        .concat(refreshStatusApi.middleware)
+        .concat(postbackApi.middleware),
   });
 
   // Setup listeners for refetchOnFocus and refetchOnReconnect behaviors

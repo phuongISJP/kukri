@@ -1,0 +1,156 @@
+{
+  "success": true,
+  "data": [
+    {
+      "conversionId": "CONV-20260403-1001-0001",
+      "postbackUrl": "https://partner-a.com/postback?txid=CONV-20260403-1001-0001&status=approved",
+      "errorMessage": "Connection timeout after 30 seconds",
+      "retryCount": 3
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0002",
+      "postbackUrl": "https://partner-b.net/tracking/postback.php?conversion_id=CONV-20260403-1001-0002",
+      "errorMessage": "HTTP 404: Partner endpoint not found",
+      "retryCount": 2
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0003",
+      "postbackUrl": "https://api.partner-c.io/v1/conversions/CONV-20260403-1001-0003/callback",
+      "errorMessage": "HTTP 500: Internal server error from partner",
+      "retryCount": 4
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0004",
+      "postbackUrl": "https://tracking.partner-d.com/pb?cid=CONV-20260403-1001-0004&action=approve",
+      "errorMessage": "SSL certificate verification failed",
+      "retryCount": 0
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0005",
+      "postbackUrl": "https://partner-e.com/api/postback?transaction=CONV-20260403-1001-0005",
+      "errorMessage": "Network unreachable",
+      "retryCount": 1
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0006",
+      "postbackUrl": "https://partner-a.com/postback?txid=CONV-20260403-1001-0006&status=approved",
+      "errorMessage": "HTTP 403: Forbidden - Invalid API key",
+      "retryCount": 0
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0007",
+      "postbackUrl": "https://partner-b.net/tracking/postback.php?conversion_id=CONV-20260403-1001-0007",
+      "errorMessage": "Request rate limit exceeded",
+      "retryCount": 2
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0008",
+      "postbackUrl": "https://api.partner-c.io/v1/conversions/CONV-20260403-1001-0008/callback",
+      "errorMessage": "Connection timeout after 30 seconds",
+      "retryCount": 3
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0009",
+      "postbackUrl": "https://tracking.partner-d.com/pb?cid=CONV-20260403-1001-0009&action=approve",
+      "errorMessage": "Invalid response format from partner",
+      "retryCount": 1
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0010",
+      "postbackUrl": "https://partner-e.com/api/postback?transaction=CONV-20260403-1001-0010",
+      "errorMessage": "HTTP 500: Internal server error from partner",
+      "retryCount": 4
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0011",
+      "postbackUrl": "https://partner-a.com/postback?txid=CONV-20260403-1001-0011&status=approved",
+      "errorMessage": "Network unreachable",
+      "retryCount": 2
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0012",
+      "postbackUrl": "https://partner-b.net/tracking/postback.php?conversion_id=CONV-20260403-1001-0012",
+      "errorMessage": "SSL certificate verification failed",
+      "retryCount": 0
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0013",
+      "postbackUrl": "https://api.partner-c.io/v1/conversions/CONV-20260403-1001-0013/callback",
+      "errorMessage": "HTTP 403: Forbidden - Invalid API key",
+      "retryCount": 1
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0014",
+      "postbackUrl": "https://tracking.partner-d.com/pb?cid=CONV-20260403-1001-0014&action=approve",
+      "errorMessage": "Request rate limit exceeded",
+      "retryCount": 3
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0015",
+      "postbackUrl": "https://partner-e.com/api/postback?transaction=CONV-20260403-1001-0015",
+      "errorMessage": "Connection timeout after 30 seconds",
+      "retryCount": 2
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0016",
+      "postbackUrl": "https://partner-a.com/postback?txid=CONV-20260403-1001-0016&status=approved",
+      "errorMessage": "HTTP 404: Partner endpoint not found",
+      "retryCount": 1
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0017",
+      "postbackUrl": "https://partner-b.net/tracking/postback.php?conversion_id=CONV-20260403-1001-0017",
+      "errorMessage": "Invalid response format from partner",
+      "retryCount": 4
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0018",
+      "postbackUrl": "https://api.partner-c.io/v1/conversions/CONV-20260403-1001-0018/callback",
+      "errorMessage": "HTTP 500: Internal server error from partner",
+      "retryCount": 3
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0019",
+      "postbackUrl": "https://tracking.partner-d.com/pb?cid=CONV-20260403-1001-0019&action=approve",
+      "errorMessage": "Network unreachable",
+      "retryCount": 0
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0020",
+      "postbackUrl": "https://partner-e.com/api/postback?transaction=CONV-20260403-1001-0020",
+      "errorMessage": "SSL certificate verification failed",
+      "retryCount": 2
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0021",
+      "postbackUrl": "https://partner-a.com/postback?txid=CONV-20260403-1001-0021&status=approved",
+      "errorMessage": "HTTP 403: Forbidden - Invalid API key",
+      "retryCount": 1
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0022",
+      "postbackUrl": "https://partner-b.net/tracking/postback.php?conversion_id=CONV-20260403-1001-0022",
+      "errorMessage": "Request rate limit exceeded",
+      "retryCount": 3
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0023",
+      "postbackUrl": "https://api.partner-c.io/v1/conversions/CONV-20260403-1001-0023/callback",
+      "errorMessage": "Connection timeout after 30 seconds",
+      "retryCount": 4
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0024",
+      "postbackUrl": "https://tracking.partner-d.com/pb?cid=CONV-20260403-1001-0024&action=approve",
+      "errorMessage": "HTTP 404: Partner endpoint not found",
+      "retryCount": 2
+    },
+    {
+      "conversionId": "CONV-20260403-1001-0025",
+      "postbackUrl": "https://partner-e.com/api/postback?transaction=CONV-20260403-1001-0025",
+      "errorMessage": "Invalid response format from partner",
+      "retryCount": 1
+    }
+  ],
+  "total": 25
+}
