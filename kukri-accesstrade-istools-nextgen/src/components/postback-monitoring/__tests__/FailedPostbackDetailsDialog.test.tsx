@@ -3,13 +3,30 @@
  * Tests dialog display, pagination, data rendering, error handling
  */
 
+/**
+ * Unit Tests: FailedPostbackDetailsDialog Component
+ * Tests dialog display, pagination, data rendering, error handling
+ */
+
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { FailedPostbackDetailsDialog } from '../FailedPostbackDetailsDialog';
+import FailedPostbackDetailsDialog from '../FailedPostbackDetailsDialog';
 import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { postbackApi } from '@/store/features/postback/postbackApi';
+
+// Mock the hook before component import
+jest.mock('@/store/features/postback/postbackApi', () => ({
+  ...jest.requireActual('@/store/features/postback/postbackApi'),
+  useGetFailedPostbackDetailsQuery: jest.fn(),
+}));
+
+import { useGetFailedPostbackDetailsQuery } from '@/store/features/postback/postbackApi';
+
+const mockUseGetFailedPostbackDetailsQuery = useGetFailedPostbackDetailsQuery as jest.MockedFunction<
+  typeof useGetFailedPostbackDetailsQuery
+>;
 
 const mockFailedPostbacks = [
   {
@@ -80,12 +97,6 @@ const mockFailedPostbacks = [
   },
 ];
 
-// Mock the RTK Query hook
-const mockUseGetFailedPostbackDetailsQuery = jest.fn();
-jest.mock('@/store/features/postback/postbackApi', () => ({
-  useGetFailedPostbackDetailsQuery: (...args: any[]) => mockUseGetFailedPostbackDetailsQuery(...args),
-}));
-
 const createMockStore = () =>
   configureStore({
     reducer: {
@@ -102,12 +113,11 @@ const renderWithProvider = (component: React.ReactElement) => {
 
 describe('FailedPostbackDetailsDialog', () => {
   const defaultProps = {
-    isOpen: true,
+    open: true,
     onClose: jest.fn(),
-    campaignId: 'CAMP-123',
-    siteId: 'SITE-456',
-    fromDate: '2026-03-01',
-    toDate: '2026-03-31',
+    date: '2026-03-15',
+    siteId: 123,
+    totalFailed: 15,
   };
 
   beforeEach(() => {
@@ -139,7 +149,7 @@ describe('FailedPostbackDetailsDialog', () => {
       });
 
       // when
-      renderWithProvider(<FailedPostbackDetailsDialog {...defaultProps} isOpen={false} />);
+      renderWithProvider(<FailedPostbackDetailsDialog {...defaultProps} open={false} />);
 
       // then
       expect(screen.queryByText('Failed Postback Details')).not.toBeInTheDocument();
@@ -213,7 +223,8 @@ describe('FailedPostbackDetailsDialog', () => {
       expect(screen.getByText('CONV-001')).toBeVisible();
       expect(screen.getByText('https://example.com/postback?id=1')).toBeVisible();
       expect(screen.getByText('Connection timeout')).toBeVisible();
-      expect(screen.getByText('3')).toBeVisible();
+      // Retry count is displayed as "3 retries"
+      expect(screen.getByText('3 retries')).toBeVisible();
     });
 
     it('SHOULD display first 10 items on page 1', () => {
@@ -262,7 +273,14 @@ describe('FailedPostbackDetailsDialog', () => {
       renderWithProvider(<FailedPostbackDetailsDialog {...defaultProps} />);
 
       // then
-      expect(screen.getByText('Page 1 of 2')).toBeVisible();
+      // Pagination renders "Page X of Y" with nested spans
+      expect(screen.getByText(/Page/, { selector: 'span' })).toBeVisible();
+      const paginationText = screen.getByText((content, element) => {
+        const classes = element?.className || '';
+        return typeof classes === 'string' && classes.includes('text-gray-600') && 
+               element?.textContent?.includes('Page 1 of 2');
+      });
+      expect(paginationText).toBeVisible();
     });
 
     it('SHOULD disable Previous button on first page', () => {
@@ -296,7 +314,12 @@ describe('FailedPostbackDetailsDialog', () => {
 
       // then
       await waitFor(() => {
-        expect(screen.getByText('Page 2 of 2')).toBeVisible();
+        const paginationText = screen.getByText((content, element) => {
+          const classes = element?.className || '';
+          return typeof classes === 'string' && classes.includes('text-gray-600') && 
+                 element?.textContent?.includes('Page 2 of 2');
+        });
+        expect(paginationText).toBeVisible();
         expect(screen.getByText('CONV-011')).toBeVisible();
         expect(screen.queryByText('CONV-001')).not.toBeInTheDocument();
       });
@@ -332,7 +355,14 @@ describe('FailedPostbackDetailsDialog', () => {
       
       const nextButton = screen.getByRole('button', { name: /next/i });
       await userEvent.click(nextButton);
-      await waitFor(() => expect(screen.getByText('Page 2 of 2')).toBeVisible());
+      await waitFor(() => {
+        const paginationText = screen.getByText((content, element) => {
+          const classes = element?.className || '';
+          return typeof classes === 'string' && classes.includes('text-gray-600') && 
+                 element?.textContent?.includes('Page 2 of 2');
+        });
+        expect(paginationText).toBeVisible();
+      });
 
       // when
       const prevButton = screen.getByRole('button', { name: /previous/i });
@@ -340,7 +370,12 @@ describe('FailedPostbackDetailsDialog', () => {
 
       // then
       await waitFor(() => {
-        expect(screen.getByText('Page 1 of 2')).toBeVisible();
+        const paginationText = screen.getByText((content, element) => {
+          const classes = element?.className || '';
+          return typeof classes === 'string' && classes.includes('text-gray-600') && 
+                 element?.textContent?.includes('Page 1 of 2');
+        });
+        expect(paginationText).toBeVisible();
         expect(screen.getByText('CONV-001')).toBeVisible();
       });
     });
@@ -358,8 +393,10 @@ describe('FailedPostbackDetailsDialog', () => {
       renderWithProvider(<FailedPostbackDetailsDialog {...defaultProps} onClose={onClose} />);
 
       // when
-      const closeButton = screen.getByRole('button', { name: /close/i });
-      await userEvent.click(closeButton);
+      // There are 2 close buttons: header (sr-only) and footer. Get all and select the footer one
+      const closeButtons = screen.getAllByRole('button', { name: /close/i });
+      const footerCloseButton = closeButtons[closeButtons.length - 1]; // Footer button is the last one
+      await userEvent.click(footerCloseButton);
 
       // then
       expect(onClose).toHaveBeenCalledTimes(1);
@@ -380,26 +417,38 @@ describe('FailedPostbackDetailsDialog', () => {
       // Navigate to page 2
       const nextButton = screen.getByRole('button', { name: /next/i });
       await userEvent.click(nextButton);
-      await waitFor(() => expect(screen.getByText('Page 2 of 2')).toBeVisible());
+      await waitFor(() => {
+        const paginationText = screen.getByText((content, element) => {
+          const classes = element?.className || '';
+          return typeof classes === 'string' && classes.includes('text-gray-600') && 
+                 element?.textContent?.includes('Page 2 of 2');
+        });
+        expect(paginationText).toBeVisible();
+      });
 
       // when
       // Close dialog
       rerender(
         <Provider store={createMockStore()}>
-          <FailedPostbackDetailsDialog {...defaultProps} isOpen={false} />
+          <FailedPostbackDetailsDialog {...defaultProps} open={false} />
         </Provider>
       );
       
       // Reopen dialog
       rerender(
         <Provider store={createMockStore()}>
-          <FailedPostbackDetailsDialog {...defaultProps} isOpen={true} />
+          <FailedPostbackDetailsDialog {...defaultProps} open={true} />
         </Provider>
       );
 
       // then
       await waitFor(() => {
-        expect(screen.getByText('Page 1 of 2')).toBeVisible();
+        const paginationText = screen.getByText((content, element) => {
+          const classes = element?.className || '';
+          return typeof classes === 'string' && classes.includes('text-gray-600') && 
+                 element?.textContent?.includes('Page 1 of 2');
+        });
+        expect(paginationText).toBeVisible();
       });
     });
   });
@@ -419,10 +468,8 @@ describe('FailedPostbackDetailsDialog', () => {
       // then
       expect(mockUseGetFailedPostbackDetailsQuery).toHaveBeenCalledWith(
         {
-          campaignId: 'CAMP-123',
-          siteId: 'SITE-456',
-          fromDate: '2026-03-01',
-          toDate: '2026-03-31',
+          date: '2026-03-15',
+          siteId: 123,
         },
         { skip: false }
       );
@@ -437,7 +484,7 @@ describe('FailedPostbackDetailsDialog', () => {
       });
 
       // when
-      renderWithProvider(<FailedPostbackDetailsDialog {...defaultProps} isOpen={false} />);
+      renderWithProvider(<FailedPostbackDetailsDialog {...defaultProps} open={false} />);
 
       // then
       expect(mockUseGetFailedPostbackDetailsQuery).toHaveBeenCalledWith(

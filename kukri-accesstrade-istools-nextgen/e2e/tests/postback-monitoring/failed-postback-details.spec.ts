@@ -61,7 +61,7 @@ const mockFailedPostbackDetails = {
 
 async function mockPostbackApis(page: Page) {
   // Mock summary API
-  await page.route('**/v2/staff/postback/summary*', async (route) => {
+  await page.route('**/v1/staff/postback/summary*', async (route) => {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -70,7 +70,7 @@ async function mockPostbackApis(page: Page) {
   });
 
   // Mock failed details API
-  await page.route('**/v2/staff/postback/failed-details*', async (route) => {
+  await page.route('**/v1/staff/postback/failed-details*', async (route) => {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',

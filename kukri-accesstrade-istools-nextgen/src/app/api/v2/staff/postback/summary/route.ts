@@ -2,7 +2,7 @@
  * Mock API endpoint for postback metrics summary
  * This is a temporary mock for testing the UI
  * 
- * Endpoint: GET /api/v2/staff/postback/summary?reportDateFrom=YYYY-MM-DD&reportDateTo=YYYY-MM-DD&siteIds=1,2,3
+ * Endpoint: GET /api/v1/staff/postback/summary?reportDateFrom=YYYY-MM-DD&reportDateTo=YYYY-MM-DD&siteIds=1,2,3
  */
 
 import { NextRequest, NextResponse } from 'next/server';

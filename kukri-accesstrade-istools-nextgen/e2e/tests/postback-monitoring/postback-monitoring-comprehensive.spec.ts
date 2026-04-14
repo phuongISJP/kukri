@@ -28,7 +28,7 @@ import { Page } from '@playwright/test';
 const hasAuthState = fs.existsSync(path.resolve(process.cwd(), 'e2e/.auth/user.json'));
 
 async function mockPostbackApi(page: Page, responseData: any = mockPostbackData) {
-  await page.route('**/v2/staff/postback/summary*', async (route) => {
+  await page.route('**/v1/staff/postback/summary*', async (route) => {
     if (route.request().method() === 'GET') {
       await route.fulfill({
         status: 200,
@@ -42,7 +42,7 @@ async function mockPostbackApi(page: Page, responseData: any = mockPostbackData)
 }
 
 async function mockPostbackApiError(page: Page) {
-  await page.route('**/v2/staff/postback/summary*', async (route) => {
+  await page.route('**/v1/staff/postback/summary*', async (route) => {
     if (route.request().method() === 'GET') {
       await route.fulfill({
         status: 500,
@@ -127,7 +127,7 @@ test.describe('Postback Monitoring Dashboard', () => {
       await postbackPage.waitForLoad();
       let apiCalled = false;
       authenticatedPage.on('request', (request) => {
-        if (request.url().includes('/v2/staff/postback/summary')) {
+        if (request.url().includes('/v1/staff/postback/summary')) {
           apiCalled = true;
         }
       });
@@ -337,7 +337,7 @@ test.describe('Postback Monitoring Dashboard', () => {
       await postbackPage.fillSearchFilters('2026-01-01', '2026-01-31');
       let apiCallCount = 0;
       authenticatedPage.on('request', (request) => {
-        if (request.url().includes('/v2/staff/postback/summary')) {
+        if (request.url().includes('/v1/staff/postback/summary')) {
           apiCallCount++;
         }
       });
@@ -362,7 +362,7 @@ test.describe('Postback Monitoring Dashboard', () => {
       await postbackPage.fillSearchFilters('2026-03-01', '2026-03-31');
       const apiCalls: string[] = [];
       authenticatedPage.on('request', (request) => {
-        if (request.url().includes('/v2/staff/postback/summary')) {
+        if (request.url().includes('/v1/staff/postback/summary')) {
           apiCalls.push(request.url());
         }
       });
@@ -414,7 +414,7 @@ test.describe('Postback Monitoring Dashboard', () => {
       await authenticatedPage.waitForTimeout(2000);
       const apiCalls: string[] = [];
       authenticatedPage.on('request', (request) => {
-        if (request.url().includes('/v2/staff/postback/summary')) {
+        if (request.url().includes('/v1/staff/postback/summary')) {
           apiCalls.push(request.url());
         }
       });
@@ -651,7 +651,7 @@ test.describe('Postback Monitoring Dashboard', () => {
       await postbackPage.waitForLoad();
       let apiUrl = '';
       authenticatedPage.on('request', (request) => {
-        if (request.url().includes('/v2/staff/postback/summary')) {
+        if (request.url().includes('/v1/staff/postback/summary')) {
           apiUrl = request.url();
         }
       });
