@@ -8,6 +8,7 @@ import {
   FailedPostbackDetailsResponse,
   FailedPostbackDetail,
 } from '@/types/postback';
+import { transformPostbackMetricsResponse } from './postbackApi.utils';
 
 export const postbackApi = createApi({
   reducerPath: 'postbackApi',
@@ -29,51 +30,11 @@ export const postbackApi = createApi({
           queryParams.append('limit', String(params.limit));
         }
         return {
-          url: `/v2/staff/postback/summary?${queryParams.toString()}`,
+          url: `/v1/staff/postback/summary?${queryParams.toString()}`,
           method: 'GET'
         };
       },
-      transformResponse: (response: any) => {
-        const mapFieldNames = (item: any): PostbackMetricRow => {
-          const dateValue = item.targetdate || item.targetDate || item.date || '';
-          
-          return {
-            date: dateValue,
-            siteId: Number(item.siteId) || 0,
-            totalPostback: Number(item.totalSent ?? item.totalPostback ?? 0),
-            totalFailed: Number(item.totalFailure ?? item.totalFailed ?? 0),
-            failureRate: Number(item.failureRate ?? 0),
-          };
-        };
-
-        if (Array.isArray(response)) {
-          const mappedData = response.map(mapFieldNames);
-          return {
-            data: mappedData,
-            pagination: { total: mappedData.length, page: 1, limit: 50, pages: mappedData.length > 0 ? 1 : 0 },
-            success: true,
-          } as PostbackMetricsSearchResponse;
-        }
-        
-        if ('data' in response && 'pagination' in response && !('success' in response)) {
-          const mappedData = Array.isArray(response.data) ? response.data.map(mapFieldNames) : [];
-          return {
-            data: mappedData,
-            pagination: response.pagination,
-            success: true,
-          } as PostbackMetricsSearchResponse;
-        }
-        
-        if ('data' in response && Array.isArray(response.data)) {
-          const mappedData = response.data.map(mapFieldNames);
-          return {
-            ...response,
-            data: mappedData,
-          } as PostbackMetricsSearchResponse;
-        }
-        
-        return response as PostbackMetricsSearchResponse;
-      },
+      transformResponse: transformPostbackMetricsResponse,
       providesTags: (result) =>
         result
           ? [
@@ -100,7 +61,7 @@ export const postbackApi = createApi({
           queryParams.append('siteIds', params.siteIds);
         }
         return {
-          url: `/v2/staff/postback/metrics/export?${queryParams.toString()}`,
+          url: `/v1/staff/postback/metrics/export?${queryParams.toString()}`,
           method: 'GET',
         };
       },
@@ -112,7 +73,7 @@ export const postbackApi = createApi({
      */
     getFailedPostbackDetails: builder.query<FailedPostbackDetailsResponse, FailedPostbackDetailsRequest>({
       query: (params) => ({
-        url: `/v2/staff/postback/error-details?targetDate=${params.date}&siteId=${params.siteId}`,
+        url: `/v1/staff/postback/error-details?targetDate=${params.date}&siteId=${params.siteId}`,
         method: 'GET'
       }),
       transformResponse: (response: any): FailedPostbackDetailsResponse => {

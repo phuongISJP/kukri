@@ -1,4 +1,4 @@
-import { postbackApi } from '../postbackApi';
+import { transformPostbackMetricsResponse } from '../postbackApi.utils';
 
 describe('postbackApi transformResponse', () => {
   describe('Field Name Mapping', () => {
@@ -13,8 +13,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.data[0].date).toBe('2026-01-01');
     });
@@ -30,8 +29,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.data[0].totalPostback).toBe(1000);
     });
@@ -47,8 +45,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.data[0].totalFailed).toBe(50);
     });
@@ -64,8 +61,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.data[0].failureRate).toBe(5.0);
       expect(result.data[0].siteId).toBe(100);
@@ -82,8 +78,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.data[0].date).toBe('2026-01-01');
       expect(result.data[0].totalPostback).toBe(1000);
@@ -103,8 +98,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.success).toBe(true);
       expect(result.data).toHaveLength(1);
@@ -130,8 +124,7 @@ describe('postbackApi transformResponse', () => {
         pagination: { total: 1, page: 1, limit: 50, pages: 1 },
       };
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.success).toBe(true);
       expect(result.data[0].date).toBe('2026-01-01');
@@ -158,8 +151,7 @@ describe('postbackApi transformResponse', () => {
         success: true,
       };
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.success).toBe(true);
       expect(result.data[0].totalPostback).toBe(1000);
@@ -168,8 +160,7 @@ describe('postbackApi transformResponse', () => {
     it('SHOULD handle empty array response', () => {
       const apiResponse: any[] = [];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.success).toBe(true);
       expect(result.data).toHaveLength(0);
@@ -190,8 +181,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(typeof result.data[0].siteId).toBe('number');
       expect(typeof result.data[0].totalPostback).toBe('number');
@@ -207,8 +197,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.data[0].totalPostback).toBe(0);
       expect(result.data[0].totalFailed).toBe(0);
@@ -242,8 +231,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.data).toHaveLength(3);
       expect(result.data[0].date).toBe('2026-01-01');
@@ -263,8 +251,7 @@ describe('postbackApi transformResponse', () => {
         failureRate: 5.0,
       }));
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.data).toHaveLength(100);
       expect(result.pagination.total).toBe(100);
@@ -284,8 +271,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.data[0].totalPostback).toBe(0);
       expect(result.data[0].totalFailed).toBe(0);
@@ -303,8 +289,7 @@ describe('postbackApi transformResponse', () => {
         },
       ];
 
-      const endpoint = postbackApi.endpoints.searchPostbackMetrics;
-      const result = endpoint.transformResponse!(apiResponse);
+      const result = transformPostbackMetricsResponse(apiResponse);
 
       expect(result.data[0].totalPostback).toBe(1000);
       expect(result.data[0].totalFailed).toBe(50);

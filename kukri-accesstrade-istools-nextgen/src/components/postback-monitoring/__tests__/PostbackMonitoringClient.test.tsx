@@ -52,11 +52,12 @@ describe('PostbackMonitoringClient', () => {
 
       render(<PostbackMonitoringClient />);
 
-      const fromDateInput = screen.getByLabelText(/from date/i) || screen.getAllByRole('textbox')[0];
-      const toDateInput = screen.getByLabelText(/to date/i) || screen.getAllByRole('textbox')[1];
+      // Get the date range button and Site ID input
+      const dateRangeLabel = screen.getByText(/Date Range/i);
+      const siteIdInput = screen.getByPlaceholderText(/e.g., 101, 102, 103/i);
 
-      expect(fromDateInput).toBeTruthy();
-      expect(toDateInput).toBeTruthy();
+      expect(dateRangeLabel).toBeInTheDocument();
+      expect(siteIdInput).toBeInTheDocument();
     });
 
     it('SHOULD have Search button enabled initially', () => {

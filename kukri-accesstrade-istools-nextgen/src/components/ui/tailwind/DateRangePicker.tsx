@@ -60,7 +60,7 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({
       label: 'This Month',
       getValue: () => [
         dayjs().startOf('month'),
-        dayjs().endOf('day')
+        dayjs().endOf('month')
       ] as DateRange
     },
     {

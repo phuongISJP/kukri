@@ -284,7 +284,7 @@ test.describe('DateRangePicker Component', () => {
     test('SHOULD use selected date range in search query', async ({ authenticatedPage }) => {
       // given
       let requestUrl = '';
-      await authenticatedPage.route('**/v2/staff/postback/summary*', async (route) => {
+      await authenticatedPage.route('**/v1/staff/postback/summary*', async (route) => {
         requestUrl = route.request().url();
         await route.fulfill({
           status: 200,
@@ -311,7 +311,7 @@ test.describe('DateRangePicker Component', () => {
 
     test('SHOULD persist date range after search', async ({ authenticatedPage }) => {
       // given
-      await authenticatedPage.route('**/v2/staff/postback/summary*', async (route) => {
+      await authenticatedPage.route('**/v1/staff/postback/summary*', async (route) => {
         await route.fulfill({
           status: 200,
           contentType: 'application/json',

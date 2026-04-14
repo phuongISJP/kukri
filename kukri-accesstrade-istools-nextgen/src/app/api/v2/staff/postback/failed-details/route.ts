@@ -2,7 +2,7 @@
  * Mock API endpoint for failed postback details
  * This is a temporary mock until the real API is implemented
  * 
- * Endpoint: GET /api/v2/staff/postback/failed-details?date=YYYY-MM-DD&siteId=123
+ * Endpoint: GET /api/v1/staff/postback/failed-details?date=YYYY-MM-DD&siteId=123
  */
 
 import { NextRequest, NextResponse } from 'next/server';
