@@ -369,11 +369,13 @@ export class ReportService {
       `status=${status}`,
       `campaignId=${campaignId}`,
       `conversionTime=${conversionTimeDate}`,
-      `customerType=${customerType}`,
     ];
     if (confirmationtime) {
       const date = this.createDateParameterForDays(confirmationtime, zoneId);
       parameters.push(`confirmationTime=${date}`);
+    }
+    if (customerType) {
+      parameters.push(`customerType=${customerType}`);
     }
 
     return this.apiService.getData(
