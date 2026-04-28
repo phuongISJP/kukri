@@ -109,7 +109,7 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
     this.isLoadingPopup = true;
     this.reportService.getConversionProducts(conversionReport.verificationId,
       conversionReport.status, campaignId, conversionReport.confirmationTime,
-      conversionReport.conversionTime, this.zoneId)
+      conversionReport.conversionTime, this.zoneId, conversionReport.customerType)
       .subscribe({
         next: (conversionProducts: ConversionProduct[]) => {
           const dialogConfig = {

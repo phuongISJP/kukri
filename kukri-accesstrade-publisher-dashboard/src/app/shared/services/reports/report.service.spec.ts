@@ -199,10 +199,11 @@ describe('ReportService Test', () => {
         const confirmationTime = '2023-01-16';
         const transactionId = 'VER123';
         const status = 'approved';
+        const customerType = 'New';
         const campaignId = 100;
 
         // when
-        underTest.getConversionProducts(transactionId, status, campaignId, confirmationTime, conversionTime, 'Asia/Tokyo');
+        underTest.getConversionProducts(transactionId, status, campaignId, confirmationTime, conversionTime, 'Asia/Tokyo', customerType);
 
         // then
         expect(apiService.getData).toHaveBeenCalled();
@@ -218,10 +219,11 @@ describe('ReportService Test', () => {
         const conversionTime = '2023-01-15';
         const transactionId = 'VER123';
         const status = 'approved';
+        const customerType = 'New';
         const campaignId = 100;
 
         // when
-        underTest.getConversionProducts(transactionId, status, campaignId, null, conversionTime, 'Asia/Tokyo');
+        underTest.getConversionProducts(transactionId, status, campaignId, null, conversionTime, 'Asia/Tokyo', customerType);
 
         // then
         expect(apiService.getData).toHaveBeenCalled();
@@ -293,9 +295,10 @@ describe('ReportService Test', () => {
         const transactionId = 'VER-123/456 (test)';
         const status = 'approved';
         const campaignId = 100;
+        const customerType = 'New';
 
         // when
-        underTest.getConversionProducts(transactionId, status, campaignId, null, conversionTime, 'Asia/Tokyo');
+        underTest.getConversionProducts(transactionId, status, campaignId, null, conversionTime, 'Asia/Tokyo', customerType);
 
         // then
         expect(apiService.getData).toHaveBeenCalled();

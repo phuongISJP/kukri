@@ -304,12 +304,13 @@ describe( 'ReportService Test', () => {
         const campaignId = 123;
         const confirmationTime = '2021-09-27';
         const conversionTime = '2021-09-27';
+        const customerType = 'New';
         const expected: ConversionProduct[] = createConversionProducts();
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2021-09-27' );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getConversionProducts( transactionId, status, campaignId, confirmationTime, conversionTime, zoneId );
+        const actual = underTest.getConversionProducts( transactionId, status, campaignId, confirmationTime, conversionTime, zoneId, customerType );
 
         // then
         actual.subscribe( value => {
@@ -326,12 +327,13 @@ describe( 'ReportService Test', () => {
         const campaignId = 123;
         const confirmationTime = '2021-09-27';
         const conversionTime = '2021-09-27';
+        const customerType = 'New';
         const expected: ConversionProduct[] = createConversionProducts();
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2021-09-27' );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getConversionProducts( transactionId, status, campaignId, confirmationTime, conversionTime, zoneId );
+        const actual = underTest.getConversionProducts( transactionId, status, campaignId, confirmationTime, conversionTime, zoneId, customerType );
 
         // then
         actual.subscribe( value => {
