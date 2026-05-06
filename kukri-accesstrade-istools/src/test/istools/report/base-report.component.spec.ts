@@ -1,4 +1,4 @@
-import { inject, TestBed } from '@angular/core/testing';
+import { inject, TestBed, fakeAsync, tick, flush } from '@angular/core/testing';
 import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import {
     BaseReportComponent,
@@ -720,65 +720,65 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.resetSearchedList ).toHaveBeenCalled();
     } );
 
-    it( 'Method handlePublisherNameSearch SHOULD return correct data WHEN called', () => {
+    it( 'Method handlePublisherNameSearch SHOULD return correct data WHEN called', fakeAsync(() => {
         // given
         const keyword = 'validKeyword';
         spyOn(underTest, 'loadPublishers').and.stub();
-        underTest.publisherKeyword$.next(keyword);
+        underTest.handlePublisherNameSearch(); // Set up subscription first
 
         // when
-        underTest.handlePublisherNameSearch();
+        underTest.publisherKeyword$.next(keyword); // Then emit value
 
         // then
-        setTimeout(() => {
-            expect(underTest.publisherNameLoading).toBeTruthy();
-        }, underTest.dueTime + 300);
-    } );
+        tick(underTest.dueTime + 300);
+        expect(underTest.publisherNameLoading).toBeTruthy();
+        flush();
+    }) );
 
-    it( 'Method handlePublisherSiteSearch SHOULD return correct data WHEN called', () => {
+    it( 'Method handlePublisherSiteSearch SHOULD return correct data WHEN called', fakeAsync(() => {
         // given
         const mockSiteKeyword = 'mockKeyword';
         spyOn(underTest, 'loadSites').and.stub();
-        underTest.siteKeyword$.next(mockSiteKeyword);
+        underTest.handlePublisherSiteSearch(); // Set up subscription first
 
         // when
-        underTest.handlePublisherSiteSearch();
+        underTest.siteKeyword$.next(mockSiteKeyword); // Then emit value
 
         // then
-        setTimeout(() => {
-            expect(underTest.siteLoading).toBeTruthy();
-        }, underTest.dueTime + 300);
-    } );
+        tick(underTest.dueTime + 300);
+        expect(underTest.siteLoading).toBeTruthy();
+        flush();
+    }) );
 
-    it( 'Method handleMerchantSearch SHOULD return correct data WHEN called', () => {
+    it( 'Method handleMerchantSearch SHOULD return correct data WHEN called', fakeAsync(() => {
         // given
         const mockMerchantKeyword = 'mockKeyword';
         spyOn( underTest, 'loadMerchants' ).and.stub();
-        underTest.merchantKeyword$.next( mockMerchantKeyword );
+        underTest.handleMerchantSearch(); // Set up subscription first
 
         // when
-        underTest.handleMerchantSearch();
+        underTest.merchantKeyword$.next( mockMerchantKeyword ); // Then emit value
 
         // then
-        setTimeout(() => {
-            expect(underTest.merchantNameLoading).toBeTruthy();
-        }, underTest.dueTime + 300);
-    } );
+        tick(underTest.dueTime + 300);
+        expect(underTest.merchantNameLoading).toBeTruthy();
+        flush();
+    }) );
 
-    it( 'Method handleCampaignSearch SHOULD return correct data WHEN called', () => {
+    it( 'Method handleCampaignSearch SHOULD return correct data WHEN called', fakeAsync(() => {
         // given
         const keyword = 'validKeyword';
         spyOn(underTest, 'loadCampaigns').and.stub();
-        underTest.campaignKeyword$.next(keyword);
+        underTest.handleCampaignSearch(); // Set up subscription first
 
         // when
-        underTest.handleCampaignSearch();
+        underTest.campaignKeyword$.next(keyword); // Then emit value
 
         // then
-        setTimeout(() => {
-            expect(underTest.campaignLoading).toBeTruthy();
-        }, underTest.dueTime + 300);
-    } );
+        tick(underTest.dueTime + 300);
+        expect(underTest.campaignLoading).toBeTruthy();
+        flush();
+    }) );
 
     it( 'Method resetSearchedList SHOULD return correct data WHEN called', () => {
         // Given
