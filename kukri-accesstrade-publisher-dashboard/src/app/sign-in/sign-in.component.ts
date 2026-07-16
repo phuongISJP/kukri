@@ -33,6 +33,7 @@ export class SignInComponent {
     isLoading: boolean = false;
     isAccountAuthFailed: boolean = false;
     isSystemError: boolean = false;
+    isInvalidEmailFormat: boolean = false;
     isRemembered: boolean = false;
     systemErrorTime: string = '';
     correlationId: string = '';
@@ -75,9 +76,16 @@ export class SignInComponent {
     signIn() {
         this.isAccountAuthFailed = false;
         this.isSystemError = false;
+        this.isInvalidEmailFormat = false;
         this.isLoading = true;
 
         if ( !this.account.name || !this.account.password ) {
+            this.isLoading = false;
+            return;
+        }
+
+        if ( !this.isValidEmail( this.account.name ) ) {
+            this.isInvalidEmailFormat = true;
             this.isLoading = false;
             return;
         }
@@ -90,7 +98,7 @@ export class SignInComponent {
         this.correlationId = this.getCorrelationId();
         const countryCode = env.countryCode === countryCodes.indonesia ? this.selectedCountry.value.toString() : null;
         const isGlobal = env.countryCode === countryCodes.indonesia ? this.selectedCountry.checked : false;
-        this.authService.signIn( this.account.name, this.account.password, this.correlationId, countryCode, isGlobal ).subscribe(
+        this.authService.signIn( this.account.name.trim(), this.account.password, this.correlationId, countryCode, isGlobal ).subscribe(
             success => {
                 this.isLoading = false;
                 this.jwtService.loadAuthInfo();
@@ -107,6 +115,10 @@ export class SignInComponent {
                 this.isLoading = false;
             }
         );
+    }
+
+    isValidEmail( email: string ): boolean {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( email.trim() );
     }
 
     setCurrentSite() {
