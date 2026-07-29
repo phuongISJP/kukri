@@ -15,6 +15,9 @@
     <div class="col-xs-2 col-sm-1 text-center">
         Target Index
     </div>
+    <div class="col-xs-2 col-sm-1 text-center">
+        Length
+    </div>
 </div>
 <div class="col-xs-12 pd20" *ngIf="fieldMappingItems">
     <div class="row">
@@ -59,10 +62,22 @@
                            [ngModelOptions]="{standalone: true}"
                            value="{{fieldMappingItem.value.isSplit?fieldMappingItem.value.targetIndex:''}}"
                            #targetIndex="ngModel"
-                           [required]="fieldMappingItem.value.isSplit"
-                           [disabled]="!fieldMappingItem.value.isSplit"
+                           [required]="fieldMappingItem.value.isSplit || (fieldMappingItem.key == 'branchCode' && !!fieldMappingItem.value.value)"
+                           [disabled]="(!fieldMappingItem.value.isSplit && fieldMappingItem.key != 'branchCode') || (fieldMappingItem.key == 'branchCode' && !fieldMappingItem.value.value)"
                     />
-                    <p *ngIf="fieldMappingItem.value.isSplit && targetIndex?.errors?.required " class="text-danger text-center xsmall">Required</p>
+                    <p *ngIf="(fieldMappingItem.value.isSplit || fieldMappingItem.key == 'branchCode') && targetIndex?.errors?.required " class="text-danger text-center xsmall">Required</p>
+                </div>
+                <div class="col-xs-2 col-sm-1 text-center">
+                    <input class="form-control sm-no-padding disabled-input w60px label-inline-block" type="number"
+                           min="1"
+                           max="99"
+                           [(ngModel)]="fieldMappingItem.value.length"
+                           [ngModelOptions]="{standalone: true}"
+                           #length="ngModel"
+                           [required]="fieldMappingItem.key == 'branchCode' && !!fieldMappingItem.value.value"
+                           [disabled]="fieldMappingItem.key != 'branchCode' || !fieldMappingItem.value.value"
+                    />
+                    <p *ngIf="fieldMappingItem.key == 'branchCode' && length?.errors?.required" class="text-danger text-center xsmall">Required</p>
                 </div>
             </div>
             <div class="col-xs-12 col-sm-9 col-md-7 pd20 text-right">

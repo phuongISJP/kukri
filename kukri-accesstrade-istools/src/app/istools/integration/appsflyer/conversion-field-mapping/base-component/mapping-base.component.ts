@@ -55,7 +55,10 @@ export class MappingBaseComponent {
 
                 this.fieldMappingItems = fieldMappingItems;
                 if ( this.fieldMappingItems.customerType == undefined ) {
-                    this.fieldMappingItems.customerType = defaultFieldMapping.customerType;;
+                    this.fieldMappingItems.customerType = defaultFieldMapping.customerType;
+                }
+                if ( this.fieldMappingItems.branchCode == undefined ) {
+                    this.fieldMappingItems.branchCode = defaultFieldMapping.branchCode;
                 }
                 this.isLoading = false;
             },
@@ -87,13 +90,22 @@ export class MappingBaseComponent {
     resetInvalidValues( setting: CampaignConversionFieldMappings ) {
         Object.keys( setting ).forEach( key => {
             const item: CampaignConversionFieldMappingItem = setting[key];
-            if ( !item.isSplit || !item.value ) {
+            if ( !item.value ) {
+                item.value = null;
+                item.isSplit = false;
                 item.separator = null;
                 item.targetIndex = null;
-                if (!item.value) {
-                    item.value = null;
-                    item.isSplit = false;
+                item.length = null;
+                return;
+            }
+            if ( !item.isSplit ) {
+                item.separator = null;
+                if ( key != 'branchCode' ) {
+                    item.targetIndex = null;
                 }
+            }
+            if ( key != 'branchCode' ) {
+                item.length = null;
             }
         });
     }
@@ -111,7 +123,9 @@ export class MappingBaseComponent {
     get areFieldMappingItemsInvalid(): boolean {
         return Object.keys( this.fieldMappingItems ).some(key => {
             const item: CampaignConversionFieldMappingItem = this.fieldMappingItems[key];
-            return item.isSplit && ( !item.separator || !item.targetIndex );
+            return ( item.isSplit && ( !item.separator || item.targetIndex == null ) )
+                || ( key == 'branchCode' && !!item.value
+                    && ( item.targetIndex == null || item.length == null ) );
         });
     }
 }

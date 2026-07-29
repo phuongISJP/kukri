@@ -9,5 +9,6 @@ export class CampaignConversionFieldMappings {
     public productQuantity: CampaignConversionFieldMappingItem;
     public productUnitPrice: CampaignConversionFieldMappingItem;
     public transactionDiscount: CampaignConversionFieldMappingItem;
-    public customerType: CampaignConversionFieldMappingItem
+    public customerType: CampaignConversionFieldMappingItem;
+    public branchCode: CampaignConversionFieldMappingItem;
 }

@@ -15,6 +15,9 @@ import {
     DateRangePickerService,
     EmailService,
     FileService,
+    FieldMappingService,
+    CampaignConversionFieldMappings,
+    CampaignConversionFieldMappingItem,
     fixedExportHeaderLabels,
     fixedExportHeaders,
     GoogleChartsService,
@@ -130,6 +133,12 @@ class MockPermissionService {
 
 }
 
+class MockFieldMappingService {
+    getFieldMappings( campaignId: number ): Observable<CampaignConversionFieldMappings> {
+        return of( new CampaignConversionFieldMappings() );
+    }
+}
+
 describe( 'ConversionReportComponent Test', () => {
     let underTest: ConversionReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -150,6 +159,7 @@ describe( 'ConversionReportComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
+    const mockFieldMappingService = new MockFieldMappingService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -172,6 +182,7 @@ describe( 'ConversionReportComponent Test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailService, useValue: mockEmailService },
                 { provide: PermissionService, useValue: mockPermissionService },
+                { provide: FieldMappingService, useValue: mockFieldMappingService },
             ]
         } );
     } );
@@ -180,7 +191,8 @@ describe( 'ConversionReportComponent Test', () => {
         FileService, CheckboxService, CheckboxFilterPipe,  ItemValuesPipe,
         MerchantAccountService, PublisherAccountService,
         CampaignService, SiteService, ReportService,  GoogleChartsService,
-        CategoryService, PublisherAgencyService, CountryService, EmailService, PermissionService],
+        CategoryService, PublisherAgencyService, CountryService, EmailService,
+        PermissionService, FieldMappingService],
         ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService, fileService: FileService,
@@ -193,12 +205,13 @@ describe( 'ConversionReportComponent Test', () => {
           categoryService: CategoryService,
           publisherAgencyService: PublisherAgencyService,
           countryService: CountryService, emailService: EmailService,
-          permissionService: PermissionService) => {
+          permissionService: PermissionService,
+          fieldMappingService: FieldMappingService) => {
             underTest = new ConversionReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe,  itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
                 categoryService, publisherAgencyService, countryService, emailService,
-                permissionService);
+                permissionService, fieldMappingService);
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -327,6 +340,8 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'addAllParametersNameToHeader' ).and.returnValue( [fixedExportHeaders, fixedExportHeaderLabels] );
         spyOn( underTest, 'flattenParametersOf' ).and.returnValue( dataWithFlattenedParameters );
         spyOn( underTest, 'addHeadersToExportData' ).and.returnValue( dataForExport );
+        spyOn( underTest, 'resolveBranchCodeColumnVisibility' ).and.callFake( (
+            conversionItems: ConversionReportItem[], doNext: () => void ) => doNext() );
         spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
         spyOn( underTest, 'setDownloadExceedsPopupConfiguration' ).and.stub();
 
@@ -335,6 +350,7 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( underTest.getConditions ).toHaveBeenCalled();
+        expect( underTest.resolveBranchCodeColumnVisibility ).toHaveBeenCalledWith( reportItems, jasmine.any( Function ) );
         expect( underTest.addAllParametersNameToHeader ).toHaveBeenCalledWith( reportItems );
         expect( underTest.flattenParametersOf ).toHaveBeenCalledWith( reportItems );
         expect( underTest.addHeadersToExportData )
@@ -474,6 +490,76 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[42] ).toBe( '2' );
         expect( exportHeaderLabels[43] ).toBe( 'c3-1' );
         expect( exportHeaderLabels[44] ).toBe( 'c3-2' );
+    } );
+
+    it( 'Method addAllParametersNameToHeader SHOULD include Branch Code WHEN branch code column is shown', () => {
+        // given
+        underTest.showBranchCodeColumn = true;
+
+        // when
+        const [exportHeaders, exportHeaderLabels] = underTest.addAllParametersNameToHeader( [] );
+
+        // then
+        expect( exportHeaders['Branch Code'] ).toBe( 'branchCode' );
+        expect( exportHeaderLabels[3] ).toBe( 'Branch Code' );
+    } );
+
+    it( 'Method collectCampaignIdsForBranchCodeColumn SHOULD collect ids from text and selected campaigns first', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.campaignIds = '100\n101';
+        underTest.selectedCampaignNames = [new Item( '', '102' )];
+        const reportItem = new ConversionReportItem();
+        reportItem.campaignId = 103;
+
+        // when
+        const actual = underTest.collectCampaignIdsForBranchCodeColumn( [reportItem] );
+
+        // then
+        expect( actual ).toEqual( [100, 101, 102] );
+    } );
+
+    it( 'Method collectCampaignIdsForBranchCodeColumn SHOULD collect ids from report items WHEN no campaign condition is specified', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.selectedCampaignNames = [];
+        const reportItem = new ConversionReportItem();
+        reportItem.campaignId = 103;
+
+        // when
+        const actual = underTest.collectCampaignIdsForBranchCodeColumn( [reportItem] );
+
+        // then
+        expect( actual ).toEqual( [103] );
+    } );
+
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD show Branch Code WHEN at least one campaign has branch mapping', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.campaignIds = '100';
+        const mappings = new CampaignConversionFieldMappings();
+        mappings.branchCode = new CampaignConversionFieldMappingItem( 'af_branch' );
+        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.returnValue( of( mappings ) );
+
+        // when
+        underTest.resolveBranchCodeColumnVisibility( [] );
+
+        // then
+        expect( underTest.showBranchCodeColumn ).toBe( true );
+    } );
+
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD hide Branch Code WHEN no campaign has branch mapping', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.campaignIds = '100';
+        spyOn( mockFieldMappingService, 'getFieldMappings' )
+            .and.returnValue( of( new CampaignConversionFieldMappings() ) );
+
+        // when
+        underTest.resolveBranchCodeColumnVisibility( [] );
+
+        // then
+        expect( underTest.showBranchCodeColumn ).toBe( false );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {

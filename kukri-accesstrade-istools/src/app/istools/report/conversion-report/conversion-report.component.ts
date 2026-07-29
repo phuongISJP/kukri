@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {
     apiParamValueSeparator,
     CampaignService,
+    CampaignConversionFieldMappings,
     CategoryService,
     Checkbox,
     CheckboxFilterPipe,
@@ -16,6 +17,7 @@ import {
     deviceTypeNames,
     EmailService,
     FileService,
+    FieldMappingService,
     fixedExportHeaderLabels,
     fixedExportHeaders,
     GoogleChartsService,
@@ -59,7 +61,8 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         protected publisherAgencyService: PublisherAgencyService,
         protected countryService: CountryService,
         protected emailService: EmailService,
-        protected permissionService: PermissionService
+        protected permissionService: PermissionService,
+        protected fieldMappingService: FieldMappingService
     ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
@@ -81,6 +84,8 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     email: string;
     isShowDownloadExceedPopup = false;
     downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
+    showBranchCodeColumn = false;
+    private branchCodeColumnVisibilityRequestId = 0;
 
     protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
     protected readonly maxLines = MAX_LINES;
@@ -112,6 +117,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     showReport(): void {
         this.isFailed = false;
         this.isHide = true;
+        this.showBranchCodeColumn = false;
         this.prepareReportConditions();
         this.conditions.page = 1;
         this.setPage( 1 );
@@ -119,7 +125,12 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     loadData( doNext ) {
-        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), doNext );
+        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), () => {
+            if ( doNext ) {
+                doNext();
+            }
+            this.resolveBranchCodeColumnVisibility( this.reportItems );
+        });
     }
 
     getPageReportData(): void {
@@ -187,14 +198,16 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.isLoading = true;
         this.reportService.getAllConversion( this.conditions, this.findZoneId() ).subscribe(
             ( conversionItems: ConversionReportItem[] ) => {
-                const dataWithFlattenedParameters: object[] = this.flattenParametersOf( conversionItems );
-                const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( conversionItems );
-                const dataForExport: object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
-                const periodFrom = this.getConditions().fromDate;
-                const periodTo = this.getConditions().toDate;
-                const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
-                this.fileService.downloadCSVFile( dataForExport, fileName );
-                this.isLoading = false;
+                this.resolveBranchCodeColumnVisibility( conversionItems, () => {
+                    const dataWithFlattenedParameters: object[] = this.flattenParametersOf( conversionItems );
+                    const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( conversionItems );
+                    const dataForExport: object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
+                    const periodFrom = this.getConditions().fromDate;
+                    const periodTo = this.getConditions().toDate;
+                    const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
+                    this.fileService.downloadCSVFile( dataForExport, fileName );
+                    this.isLoading = false;
+                });
             },
             error => {
                 this.resetReportData();
@@ -205,8 +218,16 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     addAllParametersNameToHeader( conversionReport: ConversionReportItem[] ): any[] {
-        const exportHeaders = Object.assign( {}, fixedExportHeaders );
-        const exportHeaderLabels = [].concat( fixedExportHeaderLabels );
+        const exportHeaders = {};
+        const exportHeaderLabels = [];
+        fixedExportHeaderLabels.forEach( headerLabel => {
+            exportHeaderLabels.push( headerLabel );
+            exportHeaders[headerLabel] = fixedExportHeaders[headerLabel];
+            if ( headerLabel == 'Transaction ID' && this.showBranchCodeColumn ) {
+                exportHeaderLabels.push( 'Branch Code' );
+                exportHeaders['Branch Code'] = 'branchCode';
+            }
+        });
         conversionReport.forEach( r => {
             if ( r.parameters ) {
                 r.parameters.forEach( p => {
@@ -219,6 +240,90 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
             }
         });
         return [exportHeaders, exportHeaderLabels];
+    }
+
+    resolveBranchCodeColumnVisibility( conversionReportItems: ConversionReportItem[], doNext?: () => void ): void {
+        const requestId = ++this.branchCodeColumnVisibilityRequestId;
+        const campaignIds = this.collectCampaignIdsForBranchCodeColumn( conversionReportItems );
+        if ( campaignIds.length == 0 ) {
+            this.showBranchCodeColumn = false;
+            if ( doNext ) {
+                doNext();
+            }
+            return;
+        }
+
+        let hasBranchCodeMapping = false;
+        let pendingRequests = campaignIds.length;
+        const complete = () => {
+            pendingRequests--;
+            if ( pendingRequests == 0 && requestId == this.branchCodeColumnVisibilityRequestId ) {
+                this.showBranchCodeColumn = hasBranchCodeMapping;
+                if ( doNext ) {
+                    doNext();
+                }
+            }
+        };
+        campaignIds.forEach( campaignId => {
+            this.fieldMappingService.getFieldMappings( campaignId ).subscribe(
+                ( mappings: CampaignConversionFieldMappings ) => {
+                    hasBranchCodeMapping = hasBranchCodeMapping || this.hasBranchCodeMapping( mappings );
+                    complete();
+                },
+                () => complete()
+            );
+        });
+    }
+
+    collectCampaignIdsForBranchCodeColumn( conversionReportItems: ConversionReportItem[] ): number[] {
+        const campaignIds = [];
+        this.addCampaignIdsFromText( campaignIds, this.conditions ? this.conditions.campaignIds : null );
+        this.addCampaignIdsFromSelectedCampaigns( campaignIds );
+        if ( campaignIds.length == 0 ) {
+            this.addCampaignIdsFromReportItems( campaignIds, conversionReportItems );
+        }
+        return campaignIds.filter( ( campaignId, index, self ) => {
+            return campaignId > 0 && self.indexOf( campaignId ) == index;
+        });
+    }
+
+    private addCampaignIdsFromText( campaignIds: number[], campaignIdsText: string ): void {
+        if ( !campaignIdsText ) {
+            return;
+        }
+        campaignIdsText.split( /[\s,;|]+/ ).forEach( campaignIdText => {
+            const campaignId = Number( campaignIdText );
+            if ( !isNaN( campaignId ) ) {
+                campaignIds.push( campaignId );
+            }
+        });
+    }
+
+    private addCampaignIdsFromSelectedCampaigns( campaignIds: number[] ): void {
+        if ( !this.selectedCampaignNames ) {
+            return;
+        }
+        this.selectedCampaignNames.forEach( campaign => {
+            const campaignId = Number( campaign.value );
+            if ( !isNaN( campaignId ) ) {
+                campaignIds.push( campaignId );
+            }
+        });
+    }
+
+    private addCampaignIdsFromReportItems( campaignIds: number[], conversionReportItems: ConversionReportItem[] ): void {
+        if ( !conversionReportItems ) {
+            return;
+        }
+        conversionReportItems.forEach( item => {
+            if ( item.campaignId ) {
+                campaignIds.push( item.campaignId );
+            }
+        });
+    }
+
+    private hasBranchCodeMapping( mappings: CampaignConversionFieldMappings ): boolean {
+        return !!( mappings && mappings.branchCode && mappings.branchCode.value );
     }
 
     flattenParametersOf( conversionReportWithFlattenedParameters: ConversionReportItem[] ): {}[] {
