@@ -4,7 +4,6 @@ import {
     AtPaginationModule,
     BaseModule,
     DirectivesModule,
-    FieldMappingService,
     MaxLinesValidatorModule,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
@@ -27,7 +26,6 @@ import { NgSelectModule } from '@ng-select/ng-select';
         AtPaginationModule,
         MaxLinesValidatorModule
     ],
-    providers: [FieldMappingService],
     declarations: [ ConversionReportComponent ]
 })
 

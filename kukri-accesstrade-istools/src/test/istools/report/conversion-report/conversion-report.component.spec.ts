@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, Subject, throwError } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -15,9 +15,6 @@ import {
     DateRangePickerService,
     EmailService,
     FileService,
-    FieldMappingService,
-    CampaignConversionFieldMappings,
-    CampaignConversionFieldMappingItem,
     fixedExportHeaderLabels,
     fixedExportHeaders,
     GoogleChartsService,
@@ -133,12 +130,6 @@ class MockPermissionService {
 
 }
 
-class MockFieldMappingService {
-    getFieldMappings( campaignId: number ): Observable<CampaignConversionFieldMappings> {
-        return of( new CampaignConversionFieldMappings() );
-    }
-}
-
 describe( 'ConversionReportComponent Test', () => {
     let underTest: ConversionReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -159,7 +150,6 @@ describe( 'ConversionReportComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
-    const mockFieldMappingService = new MockFieldMappingService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -182,7 +172,6 @@ describe( 'ConversionReportComponent Test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailService, useValue: mockEmailService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: FieldMappingService, useValue: mockFieldMappingService },
             ]
         } );
     } );
@@ -192,7 +181,7 @@ describe( 'ConversionReportComponent Test', () => {
         MerchantAccountService, PublisherAccountService,
         CampaignService, SiteService, ReportService,  GoogleChartsService,
         CategoryService, PublisherAgencyService, CountryService, EmailService,
-        PermissionService, FieldMappingService],
+        PermissionService],
         ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService, fileService: FileService,
@@ -205,13 +194,12 @@ describe( 'ConversionReportComponent Test', () => {
           categoryService: CategoryService,
           publisherAgencyService: PublisherAgencyService,
           countryService: CountryService, emailService: EmailService,
-          permissionService: PermissionService,
-          fieldMappingService: FieldMappingService) => {
+          permissionService: PermissionService) => {
             underTest = new ConversionReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe,  itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
                 categoryService, publisherAgencyService, countryService, emailService,
-                permissionService, fieldMappingService);
+                permissionService);
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -532,152 +520,43 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[3] ).toBe( 'Branch Code' );
     } );
 
-    it( 'Method collectCampaignIdsForBranchCodeColumn SHOULD collect ids from text and selected campaigns first', () => {
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD show Branch Code WHEN at least one report item has branchCode', () => {
         // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.conditions.campaignIds = '100\n101';
-        underTest.selectedCampaignNames = [new Item( '', '102' )];
-        const reportItem = new ConversionReportItem();
-        reportItem.campaignId = 103;
+        const conversionReportWithoutBranchCode = new ConversionReportItem();
+        const conversionReportWithBranchCode = new ConversionReportItem();
+        conversionReportWithBranchCode.branchCode = '67';
 
         // when
-        const actual = underTest.collectCampaignIdsForBranchCodeColumn( [reportItem] );
-
-        // then
-        expect( actual ).toEqual( [100, 101, 102] );
-    } );
-
-    it( 'Method collectCampaignIdsForBranchCodeColumn SHOULD collect ids from report items WHEN no campaign condition is specified', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.selectedCampaignNames = [];
-        const reportItem = new ConversionReportItem();
-        reportItem.campaignId = 103;
-
-        // when
-        const actual = underTest.collectCampaignIdsForBranchCodeColumn( [reportItem] );
-
-        // then
-        expect( actual ).toEqual( [103] );
-    } );
-
-    it( 'Method resolveBranchCodeColumnVisibility SHOULD show Branch Code WHEN at least one campaign has branch mapping', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.conditions.campaignIds = '100';
-        const mappings = new CampaignConversionFieldMappings();
-        mappings.branchCode = new CampaignConversionFieldMappingItem( 'af_branch' );
-        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.returnValue( of( mappings ) );
-
-        // when
-        underTest.resolveBranchCodeColumnVisibility( [] );
+        underTest.resolveBranchCodeColumnVisibility( [conversionReportWithoutBranchCode, conversionReportWithBranchCode] );
 
         // then
         expect( underTest.showBranchCodeColumn ).toBe( true );
     } );
 
-    it( 'Method resolveBranchCodeColumnVisibility SHOULD hide Branch Code WHEN no campaign has branch mapping', () => {
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD hide Branch Code WHEN no report item has branchCode', () => {
         // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.conditions.campaignIds = '100';
-        spyOn( mockFieldMappingService, 'getFieldMappings' )
-            .and.returnValue( of( new CampaignConversionFieldMappings() ) );
+        const conversionReportWithoutBranchCode = new ConversionReportItem();
 
         // when
-        underTest.resolveBranchCodeColumnVisibility( [] );
+        underTest.resolveBranchCodeColumnVisibility( [conversionReportWithoutBranchCode] );
 
         // then
         expect( underTest.showBranchCodeColumn ).toBe( false );
     } );
 
-    it( 'Method resolveBranchCodeColumnVisibilityForExport SHOULD not update table state WHEN branch mapping exists', () => {
+    it( 'Method resolveBranchCodeColumnVisibilityForExport SHOULD use export data and not update table state', () => {
         // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.conditions.campaignIds = '100';
         underTest.showBranchCodeColumn = false;
-        const mappings = new CampaignConversionFieldMappings();
-        mappings.branchCode = new CampaignConversionFieldMappingItem( 'branch_code' );
-        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.returnValue( of( mappings ) );
+        const conversionReportWithBranchCode = new ConversionReportItem();
+        conversionReportWithBranchCode.branchCode = '67';
         const callback = jasmine.createSpy( 'callback' );
 
         // when
-        underTest.resolveBranchCodeColumnVisibilityForExport( [], callback );
+        underTest.resolveBranchCodeColumnVisibilityForExport( [conversionReportWithBranchCode], callback );
 
         // then
         expect( callback ).toHaveBeenCalledWith( true );
         expect( underTest.showBranchCodeColumn ).toBe( false );
-    } );
-
-    it( 'Method resolveBranchCodeColumnVisibility SHOULD not update state WHEN newer visibility check starts before old one completes', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.conditions.campaignIds = '100';
-        underTest.showBranchCodeColumn = false;
-        const firstRequest = new Subject<CampaignConversionFieldMappings>();
-        const secondRequest = new Subject<CampaignConversionFieldMappings>();
-        const mappingsWithBranchCode = new CampaignConversionFieldMappings();
-        mappingsWithBranchCode.branchCode = new CampaignConversionFieldMappingItem( 'branch_code' );
-        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.callFake( ( campaignId: number ) => {
-            return campaignId == 100 ? firstRequest.asObservable() : secondRequest.asObservable();
-        });
-        // when
-        underTest.resolveBranchCodeColumnVisibility( [] );
-        underTest.conditions.campaignIds = '200';
-        underTest.resolveBranchCodeColumnVisibility( [] );
-        firstRequest.next( mappingsWithBranchCode );
-        firstRequest.complete();
-
-        // then
-        expect( underTest.showBranchCodeColumn ).toBe( false );
-
-        // cleanup
-        secondRequest.next( new CampaignConversionFieldMappings() );
-        secondRequest.complete();
-        expect( underTest.showBranchCodeColumn ).toBe( false );
-    } );
-
-    it( 'Method resolveBranchCodeColumnVisibility SHOULD stop requesting more campaigns WHEN branch mapping is found', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.conditions.campaignIds = '100\n101\n102\n103';
-        const firstRequest = new Subject<CampaignConversionFieldMappings>();
-        const secondRequest = new Subject<CampaignConversionFieldMappings>();
-        const thirdRequest = new Subject<CampaignConversionFieldMappings>();
-        const mappingsWithBranchCode = new CampaignConversionFieldMappings();
-        mappingsWithBranchCode.branchCode = new CampaignConversionFieldMappingItem( 'branch_code' );
-        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.callFake( ( campaignId: number ) => {
-            if ( campaignId == 100 ) {
-                return firstRequest.asObservable();
-            }
-            if ( campaignId == 101 ) {
-                return secondRequest.asObservable();
-            }
-            return thirdRequest.asObservable();
-        });
-        // when
-        underTest.resolveBranchCodeColumnVisibility( [] );
-        secondRequest.next( mappingsWithBranchCode );
-        secondRequest.complete();
-
-        // then
-        expect( underTest.showBranchCodeColumn ).toBe( true );
-        expect( mockFieldMappingService.getFieldMappings ).not.toHaveBeenCalledWith( 103 );
-    } );
-
-    it( 'Method resolveBranchCodeColumnVisibility SHOULD continue resolving WHEN one field mapping request fails', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.conditions.campaignIds = '100\n101';
-        const mappingsWithBranchCode = new CampaignConversionFieldMappings();
-        mappingsWithBranchCode.branchCode = new CampaignConversionFieldMappingItem( 'branch_code' );
-        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.callFake( ( campaignId: number ) => {
-            return campaignId == 100 ? throwError( 'error' ) : of( mappingsWithBranchCode );
-        });
-        // when
-        underTest.resolveBranchCodeColumnVisibility( [] );
-
-        // then
-        expect( underTest.showBranchCodeColumn ).toBe( true );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {

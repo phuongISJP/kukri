@@ -1,10 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { from, Observable, of } from 'rxjs';
-import { catchError, defaultIfEmpty, filter, map, mergeMap, take } from 'rxjs/operators';
 import {
     apiParamValueSeparator,
     CampaignService,
-    CampaignConversionFieldMappings,
     CategoryService,
     Checkbox,
     CheckboxFilterPipe,
@@ -19,7 +16,6 @@ import {
     deviceTypeNames,
     EmailService,
     FileService,
-    FieldMappingService,
     fixedExportHeaderLabels,
     fixedExportHeaders,
     GoogleChartsService,
@@ -44,8 +40,6 @@ import { DateBasedReportComponent } from '../date-based-report.component';
     styleUrls: [ './conversion-report.component.css' ]
 })
 export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions> implements OnInit {
-    private static BRANCH_CODE_MAPPING_REQUEST_CONCURRENCY = 3;
-
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
@@ -64,8 +58,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         protected publisherAgencyService: PublisherAgencyService,
         protected countryService: CountryService,
         protected emailService: EmailService,
-        protected permissionService: PermissionService,
-        protected fieldMappingService: FieldMappingService
+        protected permissionService: PermissionService
     ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
@@ -88,7 +81,6 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     isShowDownloadExceedPopup = false;
     downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
     showBranchCodeColumn = false;
-    private branchCodeColumnVisibilityRequestId = 0;
 
     protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
     protected readonly maxLines = MAX_LINES;
@@ -248,101 +240,16 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     resolveBranchCodeColumnVisibility( conversionReportItems: ConversionReportItem[] ): void {
-        const requestId = ++this.branchCodeColumnVisibilityRequestId;
-        const campaignIds = this.collectCampaignIdsForBranchCodeColumn( conversionReportItems );
-        if ( campaignIds.length == 0 ) {
-            this.completeBranchCodeColumnVisibility( requestId, false );
-            return;
-        }
-
-        this.findBranchCodeColumnVisibility( campaignIds ).subscribe(
-            ( hasBranchCodeMapping: boolean ) => {
-                this.completeBranchCodeColumnVisibility( requestId, hasBranchCodeMapping );
-            }
-        );
+        this.showBranchCodeColumn = this.hasBranchCodeInReportItems( conversionReportItems );
     }
 
     resolveBranchCodeColumnVisibilityForExport( conversionReportItems: ConversionReportItem[],
             doNext: ( showBranchCodeColumn: boolean ) => void ): void {
-        const campaignIds = this.collectCampaignIdsForBranchCodeColumn( conversionReportItems );
-        if ( campaignIds.length == 0 ) {
-            doNext( false );
-            return;
-        }
-
-        this.findBranchCodeColumnVisibility( campaignIds ).subscribe(
-            ( hasBranchCodeMapping: boolean ) => doNext( hasBranchCodeMapping )
-        );
+        doNext( this.hasBranchCodeInReportItems( conversionReportItems ) );
     }
 
-    private findBranchCodeColumnVisibility( campaignIds: number[] ): Observable<boolean> {
-        return from( campaignIds ).pipe(
-            mergeMap( campaignId => this.fieldMappingService.getFieldMappings( campaignId ).pipe(
-                map( ( mappings: CampaignConversionFieldMappings ) => this.hasBranchCodeMapping( mappings ) ),
-                catchError( () => of( false ) )
-            ), ConversionReportComponent.BRANCH_CODE_MAPPING_REQUEST_CONCURRENCY ),
-            filter( ( hasBranchCodeMapping: boolean ) => hasBranchCodeMapping ),
-            take( 1 ),
-            defaultIfEmpty( false )
-        );
-    }
-
-    private completeBranchCodeColumnVisibility( requestId: number,
-            hasBranchCodeMapping: boolean ): void {
-        if ( requestId == this.branchCodeColumnVisibilityRequestId ) {
-            this.showBranchCodeColumn = hasBranchCodeMapping;
-        }
-    }
-
-    collectCampaignIdsForBranchCodeColumn( conversionReportItems: ConversionReportItem[] ): number[] {
-        const campaignIds = [];
-        this.addCampaignIdsFromText( campaignIds, this.conditions ? this.conditions.campaignIds : null );
-        this.addCampaignIdsFromSelectedCampaigns( campaignIds );
-        if ( campaignIds.length == 0 ) {
-            this.addCampaignIdsFromReportItems( campaignIds, conversionReportItems );
-        }
-        return campaignIds.filter( ( campaignId, index, self ) => {
-            return campaignId > 0 && self.indexOf( campaignId ) == index;
-        });
-    }
-
-    private addCampaignIdsFromText( campaignIds: number[], campaignIdsText: string ): void {
-        if ( !campaignIdsText ) {
-            return;
-        }
-        campaignIdsText.split( /[\s,;|]+/ ).forEach( campaignIdText => {
-            const campaignId = Number( campaignIdText );
-            if ( !isNaN( campaignId ) ) {
-                campaignIds.push( campaignId );
-            }
-        });
-    }
-
-    private addCampaignIdsFromSelectedCampaigns( campaignIds: number[] ): void {
-        if ( !this.selectedCampaignNames ) {
-            return;
-        }
-        this.selectedCampaignNames.forEach( campaign => {
-            const campaignId = Number( campaign.value );
-            if ( !isNaN( campaignId ) ) {
-                campaignIds.push( campaignId );
-            }
-        });
-    }
-
-    private addCampaignIdsFromReportItems( campaignIds: number[], conversionReportItems: ConversionReportItem[] ): void {
-        if ( !conversionReportItems ) {
-            return;
-        }
-        conversionReportItems.forEach( item => {
-            if ( item.campaignId ) {
-                campaignIds.push( item.campaignId );
-            }
-        });
-    }
-
-    private hasBranchCodeMapping( mappings: CampaignConversionFieldMappings ): boolean {
-        return !!( mappings && mappings.branchCode && mappings.branchCode.value );
+    private hasBranchCodeInReportItems( conversionReportItems: ConversionReportItem[] ): boolean {
+        return !!conversionReportItems && conversionReportItems.some( item => !!item.branchCode );
     }
 
     flattenParametersOf( conversionReportWithFlattenedParameters: ConversionReportItem[] ): {}[] {
