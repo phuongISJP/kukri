@@ -4,6 +4,9 @@ import { CampaignConversionFieldMappings, CampaignConversionFieldMappingItem } f
 import { CampaignService, FieldMappingService, PermissionService } from '../../../../../shared';
 
 export class MappingBaseComponent {
+    private static BRANCH_CODE_MAPPING_KEY = 'branchCode';
+    private static BRANCH_CODE_MAPPING_VALUE = 'branch_code';
+
     campaignId: number;
     campaignName: string;
     errorMessage = '';
@@ -90,6 +93,10 @@ export class MappingBaseComponent {
     resetInvalidValues( setting: CampaignConversionFieldMappings ) {
         Object.keys( setting ).forEach( key => {
             const item: CampaignConversionFieldMappingItem = setting[key];
+            if ( key == MappingBaseComponent.BRANCH_CODE_MAPPING_KEY ) {
+                this.resetBranchCodeInvalidValues( item );
+                return;
+            }
             if ( !item.value ) {
                 item.value = null;
                 item.isSplit = false;
@@ -100,14 +107,20 @@ export class MappingBaseComponent {
             }
             if ( !item.isSplit ) {
                 item.separator = null;
-                if ( key != 'branchCode' ) {
-                    item.targetIndex = null;
-                }
+                item.targetIndex = null;
             }
-            if ( key != 'branchCode' ) {
-                item.length = null;
-            }
+            item.length = null;
         });
+    }
+
+    resetBranchCodeInvalidValues( item: CampaignConversionFieldMappingItem ) {
+        item.isSplit = false;
+        item.separator = null;
+        if ( item.targetIndex == null && item.length == null ) {
+            item.value = null;
+            return;
+        }
+        item.value = MappingBaseComponent.BRANCH_CODE_MAPPING_VALUE;
     }
 
     protected resetAll(): void {
@@ -123,9 +136,26 @@ export class MappingBaseComponent {
     get areFieldMappingItemsInvalid(): boolean {
         return Object.keys( this.fieldMappingItems ).some(key => {
             const item: CampaignConversionFieldMappingItem = this.fieldMappingItems[key];
+            if ( key == MappingBaseComponent.BRANCH_CODE_MAPPING_KEY ) {
+                return ( item.targetIndex == null && item.length != null )
+                    || ( item.targetIndex != null && item.length == null );
+            }
             return ( item.isSplit && ( !item.separator || item.targetIndex == null ) )
-                || ( key == 'branchCode' && !!item.value
-                    && ( item.targetIndex == null || item.length == null ) );
+                || false;
         });
+    }
+
+    get normalFieldMappingKeys(): string[] {
+        if ( !this.fieldMappingItems ) {
+            return [];
+        }
+        return Object.keys( this.fieldMappingItems )
+            .filter( key => key != MappingBaseComponent.BRANCH_CODE_MAPPING_KEY );
+    }
+
+    get branchCodeMapping(): CampaignConversionFieldMappingItem {
+        return this.fieldMappingItems
+            ? this.fieldMappingItems.branchCode
+            : null;
     }
 }
