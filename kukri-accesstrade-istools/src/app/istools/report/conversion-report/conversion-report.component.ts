@@ -201,9 +201,10 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.isLoading = true;
         this.reportService.getAllConversion( this.conditions, this.findZoneId() ).subscribe(
             ( conversionItems: ConversionReportItem[] ) => {
-                this.resolveBranchCodeColumnVisibility( conversionItems, () => {
+                this.resolveBranchCodeColumnVisibility( conversionItems, ( showBranchCodeColumn: boolean ) => {
                     const dataWithFlattenedParameters: object[] = this.flattenParametersOf( conversionItems );
-                    const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( conversionItems );
+                    const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader(
+                        conversionItems, showBranchCodeColumn );
                     const dataForExport: object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
                     const periodFrom = this.getConditions().fromDate;
                     const periodTo = this.getConditions().toDate;
@@ -220,13 +221,14 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         );
     }
 
-    addAllParametersNameToHeader( conversionReport: ConversionReportItem[] ): any[] {
+    addAllParametersNameToHeader( conversionReport: ConversionReportItem[],
+            showBranchCodeColumn: boolean = this.showBranchCodeColumn ): any[] {
         const exportHeaders = {};
         const exportHeaderLabels = [];
         fixedExportHeaderLabels.forEach( headerLabel => {
             exportHeaderLabels.push( headerLabel );
             exportHeaders[headerLabel] = fixedExportHeaders[headerLabel];
-            if ( headerLabel == 'Transaction ID' && this.showBranchCodeColumn ) {
+            if ( headerLabel == 'Transaction ID' && showBranchCodeColumn ) {
                 exportHeaderLabels.push( 'Branch Code' );
                 exportHeaders['Branch Code'] = 'branchCode';
             }
@@ -245,7 +247,8 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         return [exportHeaders, exportHeaderLabels];
     }
 
-    resolveBranchCodeColumnVisibility( conversionReportItems: ConversionReportItem[], doNext?: () => void ): void {
+    resolveBranchCodeColumnVisibility( conversionReportItems: ConversionReportItem[],
+            doNext?: ( showBranchCodeColumn: boolean ) => void ): void {
         const requestId = ++this.branchCodeColumnVisibilityRequestId;
         const campaignIds = this.collectCampaignIdsForBranchCodeColumn( conversionReportItems );
         if ( campaignIds.length == 0 ) {
@@ -271,12 +274,14 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         );
     }
 
-    private completeBranchCodeColumnVisibility( requestId: number, hasBranchCodeMapping: boolean, doNext?: () => void ): void {
+    private completeBranchCodeColumnVisibility( requestId: number,
+            hasBranchCodeMapping: boolean,
+            doNext?: ( showBranchCodeColumn: boolean ) => void ): void {
         if ( requestId == this.branchCodeColumnVisibilityRequestId ) {
             this.showBranchCodeColumn = hasBranchCodeMapping;
         }
         if ( doNext ) {
-            doNext();
+            doNext( hasBranchCodeMapping );
         }
     }
 

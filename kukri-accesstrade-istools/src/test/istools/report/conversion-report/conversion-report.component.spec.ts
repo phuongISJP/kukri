@@ -341,7 +341,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'flattenParametersOf' ).and.returnValue( dataWithFlattenedParameters );
         spyOn( underTest, 'addHeadersToExportData' ).and.returnValue( dataForExport );
         spyOn( underTest, 'resolveBranchCodeColumnVisibility' ).and.callFake( (
-            conversionItems: ConversionReportItem[], doNext: () => void ) => doNext() );
+            conversionItems: ConversionReportItem[], doNext: ( showBranchCodeColumn: boolean ) => void ) => doNext( true ) );
         spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
         spyOn( underTest, 'setDownloadExceedsPopupConfiguration' ).and.stub();
 
@@ -351,13 +351,41 @@ describe( 'ConversionReportComponent Test', () => {
         // then
         expect( underTest.getConditions ).toHaveBeenCalled();
         expect( underTest.resolveBranchCodeColumnVisibility ).toHaveBeenCalledWith( reportItems, jasmine.any( Function ) );
-        expect( underTest.addAllParametersNameToHeader ).toHaveBeenCalledWith( reportItems );
+        expect( underTest.addAllParametersNameToHeader ).toHaveBeenCalledWith( reportItems, true );
         expect( underTest.flattenParametersOf ).toHaveBeenCalledWith( reportItems );
         expect( underTest.addHeadersToExportData )
             .toHaveBeenCalledWith( dataWithFlattenedParameters, fixedExportHeaders, fixedExportHeaderLabels );
         expect( mockFileService.downloadCSVFile ).toHaveBeenCalledWith( dataForExport, fileName );
         expect( underTest.setDownloadExceedsPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.isShowDownloadExceedPopup ).toBe(false);
+    } );
+
+    it( 'Method exportConversionReportDataToCSV SHOULD use resolved branch code visibility WHEN shared state is stale', () => {
+        // given
+        const fromDate = '2018-01-01';
+        const toDate = '2018-01-02';
+        const conditions: ConversionReportConditions = new ConversionReportConditions( fromDate, toDate );
+        const reportItems: ConversionReportItem[] = [new ConversionReportItem()];
+        const conversionReportItem: ConversionReportItem = new ConversionReportItem();
+        conversionReportItem.conversions = 99;
+        underTest.summary = conversionReportItem;
+        underTest.showBranchCodeColumn = false;
+        spyOn( underTest, 'findZoneId' ).and.returnValue( 'Asia/Jakarta' );
+        spyOn( mockReportService, 'getAllConversion' ).and.returnValue( of( reportItems ) );
+        spyOn( underTest, 'getConditions' ).and.returnValue( conditions );
+        spyOn( underTest, 'resolveBranchCodeColumnVisibility' ).and.callFake( (
+            conversionItems: ConversionReportItem[], doNext: ( showBranchCodeColumn: boolean ) => void ) => doNext( true ) );
+        spyOn( underTest, 'flattenParametersOf' ).and.returnValue( [] );
+        spyOn( underTest, 'addHeadersToExportData' ).and.returnValue( [] );
+        spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
+
+        // when
+        underTest.exportConversionReportDataToCSV();
+
+        // then
+        expect( underTest.addHeadersToExportData ).toHaveBeenCalledWith(
+            [], jasmine.objectContaining( { 'Branch Code': 'branchCode' } ),
+            jasmine.arrayContaining( ['Branch Code'] ) );
     } );
 
     it( 'Method exportConversionReportDataToCSV SHOULD display alert WHEN total conversions larger than 100000', () => {
@@ -585,13 +613,13 @@ describe( 'ConversionReportComponent Test', () => {
         firstRequest.complete();
 
         // then
-        expect( firstCallback ).toHaveBeenCalled();
+        expect( firstCallback ).toHaveBeenCalledWith( true );
         expect( underTest.showBranchCodeColumn ).toBe( false );
 
         // cleanup
         secondRequest.next( new CampaignConversionFieldMappings() );
         secondRequest.complete();
-        expect( secondCallback ).toHaveBeenCalled();
+        expect( secondCallback ).toHaveBeenCalledWith( false );
     } );
 
     it( 'Method resolveBranchCodeColumnVisibility SHOULD stop requesting more campaigns WHEN branch mapping is found', () => {
