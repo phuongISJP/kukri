@@ -292,7 +292,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( actual ).toBe( true );
     } );
 
-    it( 'Method areFieldMappingItemsInvalid SHOULD set isFieldMappingItemsValid to true WHEN fieldMappingItem that targetIndex is Zero is included in fieldMappingItems', () => {
+    it( 'Method areFieldMappingItemsInvalid SHOULD set isFieldMappingItemsValid to false WHEN fieldMappingItem targetIndex is zero', () => {
         // given
         const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
         setting.transactionId = new CampaignConversionFieldMappingItem( 'transactionId', true, '#', 0 );
@@ -303,7 +303,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         const actual = underTest.areFieldMappingItemsInvalid;
 
         // then
-        expect( actual ).toBe( true );
+        expect( actual ).toBe( false );
     } );
 } );
 
