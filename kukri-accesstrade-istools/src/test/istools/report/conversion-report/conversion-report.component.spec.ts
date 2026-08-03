@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -560,6 +560,88 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( underTest.showBranchCodeColumn ).toBe( false );
+    } );
+
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD call callback WHEN newer visibility check starts before old one completes', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.campaignIds = '100';
+        underTest.showBranchCodeColumn = false;
+        const firstRequest = new Subject<CampaignConversionFieldMappings>();
+        const secondRequest = new Subject<CampaignConversionFieldMappings>();
+        const mappingsWithBranchCode = new CampaignConversionFieldMappings();
+        mappingsWithBranchCode.branchCode = new CampaignConversionFieldMappingItem( 'branch_code' );
+        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.callFake( ( campaignId: number ) => {
+            return campaignId == 100 ? firstRequest.asObservable() : secondRequest.asObservable();
+        });
+        const firstCallback = jasmine.createSpy( 'firstCallback' );
+        const secondCallback = jasmine.createSpy( 'secondCallback' );
+
+        // when
+        underTest.resolveBranchCodeColumnVisibility( [], firstCallback );
+        underTest.conditions.campaignIds = '200';
+        underTest.resolveBranchCodeColumnVisibility( [], secondCallback );
+        firstRequest.next( mappingsWithBranchCode );
+        firstRequest.complete();
+
+        // then
+        expect( firstCallback ).toHaveBeenCalled();
+        expect( underTest.showBranchCodeColumn ).toBe( false );
+
+        // cleanup
+        secondRequest.next( new CampaignConversionFieldMappings() );
+        secondRequest.complete();
+        expect( secondCallback ).toHaveBeenCalled();
+    } );
+
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD stop requesting more campaigns WHEN branch mapping is found', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.campaignIds = '100\n101\n102\n103';
+        const firstRequest = new Subject<CampaignConversionFieldMappings>();
+        const secondRequest = new Subject<CampaignConversionFieldMappings>();
+        const thirdRequest = new Subject<CampaignConversionFieldMappings>();
+        const mappingsWithBranchCode = new CampaignConversionFieldMappings();
+        mappingsWithBranchCode.branchCode = new CampaignConversionFieldMappingItem( 'branch_code' );
+        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.callFake( ( campaignId: number ) => {
+            if ( campaignId == 100 ) {
+                return firstRequest.asObservable();
+            }
+            if ( campaignId == 101 ) {
+                return secondRequest.asObservable();
+            }
+            return thirdRequest.asObservable();
+        });
+        const callback = jasmine.createSpy( 'callback' );
+
+        // when
+        underTest.resolveBranchCodeColumnVisibility( [], callback );
+        secondRequest.next( mappingsWithBranchCode );
+        secondRequest.complete();
+
+        // then
+        expect( callback ).toHaveBeenCalled();
+        expect( underTest.showBranchCodeColumn ).toBe( true );
+        expect( mockFieldMappingService.getFieldMappings ).not.toHaveBeenCalledWith( 103 );
+    } );
+
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD continue resolving WHEN one field mapping request fails', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.campaignIds = '100\n101';
+        const mappingsWithBranchCode = new CampaignConversionFieldMappings();
+        mappingsWithBranchCode.branchCode = new CampaignConversionFieldMappingItem( 'branch_code' );
+        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.callFake( ( campaignId: number ) => {
+            return campaignId == 100 ? throwError( 'error' ) : of( mappingsWithBranchCode );
+        });
+        const callback = jasmine.createSpy( 'callback' );
+
+        // when
+        underTest.resolveBranchCodeColumnVisibility( [], callback );
+
+        // then
+        expect( callback ).toHaveBeenCalled();
+        expect( underTest.showBranchCodeColumn ).toBe( true );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {

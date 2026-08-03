@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { from, Observable, of } from 'rxjs';
+import { catchError, defaultIfEmpty, filter, map, mergeMap, take } from 'rxjs/operators';
 import {
     apiParamValueSeparator,
     CampaignService,
@@ -42,6 +44,7 @@ import { DateBasedReportComponent } from '../date-based-report.component';
     styleUrls: [ './conversion-report.component.css' ]
 })
 export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions> implements OnInit {
+    private static BRANCH_CODE_MAPPING_REQUEST_CONCURRENCY = 3;
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -246,33 +249,35 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         const requestId = ++this.branchCodeColumnVisibilityRequestId;
         const campaignIds = this.collectCampaignIdsForBranchCodeColumn( conversionReportItems );
         if ( campaignIds.length == 0 ) {
-            this.showBranchCodeColumn = false;
-            if ( doNext ) {
-                doNext();
-            }
+            this.completeBranchCodeColumnVisibility( requestId, false, doNext );
             return;
         }
 
-        let hasBranchCodeMapping = false;
-        let pendingRequests = campaignIds.length;
-        const complete = () => {
-            pendingRequests--;
-            if ( pendingRequests == 0 && requestId == this.branchCodeColumnVisibilityRequestId ) {
-                this.showBranchCodeColumn = hasBranchCodeMapping;
-                if ( doNext ) {
-                    doNext();
-                }
-            }
-        };
-        campaignIds.forEach( campaignId => {
-            this.fieldMappingService.getFieldMappings( campaignId ).subscribe(
-                ( mappings: CampaignConversionFieldMappings ) => {
-                    hasBranchCodeMapping = hasBranchCodeMapping || this.hasBranchCodeMapping( mappings );
-                    complete();
-                },
-                () => complete()
-            );
-        });
+        this.findBranchCodeColumnVisibility( campaignIds ).subscribe(
+            ( hasBranchCodeMapping: boolean ) => this.completeBranchCodeColumnVisibility(
+                requestId, hasBranchCodeMapping, doNext )
+        );
+    }
+
+    private findBranchCodeColumnVisibility( campaignIds: number[] ): Observable<boolean> {
+        return from( campaignIds ).pipe(
+            mergeMap( campaignId => this.fieldMappingService.getFieldMappings( campaignId ).pipe(
+                map( ( mappings: CampaignConversionFieldMappings ) => this.hasBranchCodeMapping( mappings ) ),
+                catchError( () => of( false ) )
+            ), ConversionReportComponent.BRANCH_CODE_MAPPING_REQUEST_CONCURRENCY ),
+            filter( ( hasBranchCodeMapping: boolean ) => hasBranchCodeMapping ),
+            take( 1 ),
+            defaultIfEmpty( false )
+        );
+    }
+
+    private completeBranchCodeColumnVisibility( requestId: number, hasBranchCodeMapping: boolean, doNext?: () => void ): void {
+        if ( requestId == this.branchCodeColumnVisibilityRequestId ) {
+            this.showBranchCodeColumn = hasBranchCodeMapping;
+        }
+        if ( doNext ) {
+            doNext();
+        }
     }
 
     collectCampaignIdsForBranchCodeColumn( conversionReportItems: ConversionReportItem[] ): number[] {
