@@ -340,7 +340,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'addAllParametersNameToHeader' ).and.returnValue( [fixedExportHeaders, fixedExportHeaderLabels] );
         spyOn( underTest, 'flattenParametersOf' ).and.returnValue( dataWithFlattenedParameters );
         spyOn( underTest, 'addHeadersToExportData' ).and.returnValue( dataForExport );
-        spyOn( underTest, 'resolveBranchCodeColumnVisibility' ).and.callFake( (
+        spyOn( underTest, 'resolveBranchCodeColumnVisibilityForExport' ).and.callFake( (
             conversionItems: ConversionReportItem[], doNext: ( showBranchCodeColumn: boolean ) => void ) => doNext( true ) );
         spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
         spyOn( underTest, 'setDownloadExceedsPopupConfiguration' ).and.stub();
@@ -350,7 +350,7 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( underTest.getConditions ).toHaveBeenCalled();
-        expect( underTest.resolveBranchCodeColumnVisibility ).toHaveBeenCalledWith( reportItems, jasmine.any( Function ) );
+        expect( underTest.resolveBranchCodeColumnVisibilityForExport ).toHaveBeenCalledWith( reportItems, jasmine.any( Function ) );
         expect( underTest.addAllParametersNameToHeader ).toHaveBeenCalledWith( reportItems, true );
         expect( underTest.flattenParametersOf ).toHaveBeenCalledWith( reportItems );
         expect( underTest.addHeadersToExportData )
@@ -373,7 +373,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'findZoneId' ).and.returnValue( 'Asia/Jakarta' );
         spyOn( mockReportService, 'getAllConversion' ).and.returnValue( of( reportItems ) );
         spyOn( underTest, 'getConditions' ).and.returnValue( conditions );
-        spyOn( underTest, 'resolveBranchCodeColumnVisibility' ).and.callFake( (
+        spyOn( underTest, 'resolveBranchCodeColumnVisibilityForExport' ).and.callFake( (
             conversionItems: ConversionReportItem[], doNext: ( showBranchCodeColumn: boolean ) => void ) => doNext( true ) );
         spyOn( underTest, 'flattenParametersOf' ).and.returnValue( [] );
         spyOn( underTest, 'addHeadersToExportData' ).and.returnValue( [] );
@@ -590,7 +590,25 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.showBranchCodeColumn ).toBe( false );
     } );
 
-    it( 'Method resolveBranchCodeColumnVisibility SHOULD call callback WHEN newer visibility check starts before old one completes', () => {
+    it( 'Method resolveBranchCodeColumnVisibilityForExport SHOULD not update table state WHEN branch mapping exists', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.campaignIds = '100';
+        underTest.showBranchCodeColumn = false;
+        const mappings = new CampaignConversionFieldMappings();
+        mappings.branchCode = new CampaignConversionFieldMappingItem( 'branch_code' );
+        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.returnValue( of( mappings ) );
+        const callback = jasmine.createSpy( 'callback' );
+
+        // when
+        underTest.resolveBranchCodeColumnVisibilityForExport( [], callback );
+
+        // then
+        expect( callback ).toHaveBeenCalledWith( true );
+        expect( underTest.showBranchCodeColumn ).toBe( false );
+    } );
+
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD not update state WHEN newer visibility check starts before old one completes', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.conditions.campaignIds = '100';
@@ -602,24 +620,20 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockFieldMappingService, 'getFieldMappings' ).and.callFake( ( campaignId: number ) => {
             return campaignId == 100 ? firstRequest.asObservable() : secondRequest.asObservable();
         });
-        const firstCallback = jasmine.createSpy( 'firstCallback' );
-        const secondCallback = jasmine.createSpy( 'secondCallback' );
-
         // when
-        underTest.resolveBranchCodeColumnVisibility( [], firstCallback );
+        underTest.resolveBranchCodeColumnVisibility( [] );
         underTest.conditions.campaignIds = '200';
-        underTest.resolveBranchCodeColumnVisibility( [], secondCallback );
+        underTest.resolveBranchCodeColumnVisibility( [] );
         firstRequest.next( mappingsWithBranchCode );
         firstRequest.complete();
 
         // then
-        expect( firstCallback ).toHaveBeenCalledWith( true );
         expect( underTest.showBranchCodeColumn ).toBe( false );
 
         // cleanup
         secondRequest.next( new CampaignConversionFieldMappings() );
         secondRequest.complete();
-        expect( secondCallback ).toHaveBeenCalledWith( false );
+        expect( underTest.showBranchCodeColumn ).toBe( false );
     } );
 
     it( 'Method resolveBranchCodeColumnVisibility SHOULD stop requesting more campaigns WHEN branch mapping is found', () => {
@@ -640,15 +654,12 @@ describe( 'ConversionReportComponent Test', () => {
             }
             return thirdRequest.asObservable();
         });
-        const callback = jasmine.createSpy( 'callback' );
-
         // when
-        underTest.resolveBranchCodeColumnVisibility( [], callback );
+        underTest.resolveBranchCodeColumnVisibility( [] );
         secondRequest.next( mappingsWithBranchCode );
         secondRequest.complete();
 
         // then
-        expect( callback ).toHaveBeenCalled();
         expect( underTest.showBranchCodeColumn ).toBe( true );
         expect( mockFieldMappingService.getFieldMappings ).not.toHaveBeenCalledWith( 103 );
     } );
@@ -662,13 +673,10 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockFieldMappingService, 'getFieldMappings' ).and.callFake( ( campaignId: number ) => {
             return campaignId == 100 ? throwError( 'error' ) : of( mappingsWithBranchCode );
         });
-        const callback = jasmine.createSpy( 'callback' );
-
         // when
-        underTest.resolveBranchCodeColumnVisibility( [], callback );
+        underTest.resolveBranchCodeColumnVisibility( [] );
 
         // then
-        expect( callback ).toHaveBeenCalled();
         expect( underTest.showBranchCodeColumn ).toBe( true );
     } );
 
