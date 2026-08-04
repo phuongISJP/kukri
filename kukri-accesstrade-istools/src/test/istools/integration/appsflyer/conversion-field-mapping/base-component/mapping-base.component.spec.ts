@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
 import { MappingBaseComponent } from '../../../../../../app';
 import {
+    CampaignConversionBranchCodeMapping,
     defaultFieldMapping,
     CampaignConversionFieldMappings,
     CampaignConversionFieldMappingItem
@@ -29,6 +30,18 @@ class MockFieldMappingService {
     }
 
     upsert(): Observable<any> {
+        return of( null );
+    }
+
+    getBranchCodeMapping(): Observable<any> {
+        return of( null );
+    }
+
+    upsertBranchCodeMapping(): Observable<any> {
+        return of( null );
+    }
+
+    deleteBranchCodeMapping(): Observable<any> {
         return of( null );
     }
 }
@@ -119,6 +132,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
+        spyOn( underTest, 'setBranchCodeMapping' ).and.stub();
         spyOn( underTest, 'getDefaultFieldMapping' ).and.returnValue( defaultFieldMapping );
 
         // when
@@ -132,6 +146,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.campaignId ).toBe( 123 );
         expect( underTest.fieldMappingItems ).toEqual( defaultFieldMapping );
         expect( underTest.setFieldMappingItems ).not.toHaveBeenCalled();
+        expect( underTest.setBranchCodeMapping ).toHaveBeenCalled();
     } );
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and new flag is false', () => {
@@ -141,6 +156,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
+        spyOn( underTest, 'setBranchCodeMapping' ).and.stub();
 
         // when
         underTest.loadCampaignDetails();
@@ -152,6 +168,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( 123 );
         expect( underTest.setFieldMappingItems ).toHaveBeenCalled();
+        expect( underTest.setBranchCodeMapping ).toHaveBeenCalled();
     } );
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
@@ -166,6 +183,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( throwError( errorResponse ) );
         const setFieldMappingItemsSpy = spyOn( underTest, 'setFieldMappingItems' ).and.stub();
+        const setBranchCodeMappingSpy = spyOn( underTest, 'setBranchCodeMapping' ).and.stub();
 
         // when
         underTest.loadCampaignDetails();
@@ -174,6 +192,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.errorMessage ).toBe( expectedErrorMessage );
         expect(setFieldMappingItemsSpy).not.toHaveBeenCalled();
+        expect(setBranchCodeMappingSpy).not.toHaveBeenCalled();
     } );
 
     it( 'Method setFieldMappingItems SHOULD set correct field mapping items WHEN field mapping setting items found', () => {
@@ -203,6 +222,52 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.fieldMappingItems ).toBe( null );
     } );
 
+    it( 'Method setBranchCodeMapping SHOULD set correct branch code mapping WHEN branch code setting is found', () => {
+        // given
+        underTest.campaignId = 123;
+        const branchCodeMapping =
+            new CampaignConversionBranchCodeMapping( 5, 2 );
+        spyOn( mockFieldMappingService, 'getBranchCodeMapping' )
+            .and.returnValue( of( branchCodeMapping ) );
+
+        // when
+        underTest.setBranchCodeMapping();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.branchCodeMapping ).toBe( branchCodeMapping );
+    } );
+
+    it( 'Method setBranchCodeMapping SHOULD set empty branch code mapping WHEN branch code setting is not found', () => {
+        // given
+        underTest.campaignId = 123;
+        spyOn( mockFieldMappingService, 'getBranchCodeMapping' )
+            .and.returnValue( of( null ) );
+
+        // when
+        underTest.setBranchCodeMapping();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.branchCodeMapping.targetIndex ).toBe( null );
+        expect( underTest.branchCodeMapping.length ).toBe( null );
+    } );
+
+    it( 'Method setBranchCodeMapping SHOULD set empty branch code mapping WHEN error occurred', () => {
+        // given
+        underTest.campaignId = 123;
+        spyOn( mockFieldMappingService, 'getBranchCodeMapping' )
+            .and.returnValue( throwError( 'error' ) );
+
+        // when
+        underTest.setBranchCodeMapping();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.branchCodeMapping.targetIndex ).toBe( null );
+        expect( underTest.branchCodeMapping.length ).toBe( null );
+    } );
+
     it( 'Method resetInvalidValues SHOULD work correctly WHEN called', () => {
         // given
         const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
@@ -225,6 +290,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         spyOn( underTest, 'resetInvalidValues' ).and.stub();
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
         spyOn( mockFieldMappingService, 'upsert' ).and.returnValue( of( null ) );
+        spyOn( mockFieldMappingService, 'upsertBranchCodeMapping' ).and.stub();
 
         // when
         underTest.submitFieldMapping();
@@ -233,6 +299,8 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.resetInvalidValues ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
+        expect( mockFieldMappingService.upsertBranchCodeMapping )
+            .not.toHaveBeenCalled();
     } );
 
     it( 'Method submitFieldMapping SHOULD handle error WHEN an error occurred', () => {
@@ -247,6 +315,119 @@ describe( 'Component: MappingBaseComponent test', () => {
 
         // then
         expect( underTest.resetInvalidValues ).toHaveBeenCalled();
+        expect( underTest.handleError ).toHaveBeenCalled();
+    } );
+
+    it( 'Method submitBranchCodeMapping SHOULD upsert branch code mapping WHEN branch code mapping has index and length', () => {
+        // given
+        underTest.campaignId = 123;
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping( 5, 2 );
+        spyOn( mockFieldMappingService, 'upsertBranchCodeMapping' )
+            .and.returnValue( of( null ) );
+
+        // when
+        underTest.submitBranchCodeMapping();
+
+        // then
+        expect( mockFieldMappingService.upsertBranchCodeMapping )
+            .toHaveBeenCalledWith( 123, underTest.branchCodeMapping );
+        expect( underTest.isLoading ).toBe( false );
+    } );
+
+    it( 'Method submitBranchCodeMapping SHOULD not call API WHEN branch code mapping is invalid', () => {
+        // given
+        underTest.campaignId = 123;
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping( 5, null );
+        spyOn( mockFieldMappingService, 'upsertBranchCodeMapping' ).and.stub();
+
+        // when
+        underTest.submitBranchCodeMapping();
+
+        // then
+        expect( mockFieldMappingService.upsertBranchCodeMapping )
+            .not.toHaveBeenCalled();
+    } );
+
+    it( 'Method submitBranchCodeMapping SHOULD not call API WHEN branch code mapping is empty', () => {
+        // given
+        underTest.campaignId = 123;
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping();
+        spyOn( mockFieldMappingService, 'upsertBranchCodeMapping' ).and.stub();
+
+        // when
+        underTest.submitBranchCodeMapping();
+
+        // then
+        expect( mockFieldMappingService.upsertBranchCodeMapping )
+            .not.toHaveBeenCalled();
+    } );
+
+    it( 'Method submitBranchCodeMapping SHOULD not call API WHEN branch code mapping is zero index and zero length', () => {
+        // given
+        underTest.campaignId = 123;
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping( 0, 0 );
+        spyOn( mockFieldMappingService, 'upsertBranchCodeMapping' ).and.stub();
+
+        // when
+        underTest.submitBranchCodeMapping();
+
+        // then
+        expect( mockFieldMappingService.upsertBranchCodeMapping )
+            .not.toHaveBeenCalled();
+    } );
+
+    it( 'Method submitBranchCodeMapping SHOULD handle error WHEN upsert branch code mapping failed', () => {
+        // given
+        underTest.campaignId = 123;
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping( 5, 2 );
+        spyOn( mockFieldMappingService, 'upsertBranchCodeMapping' )
+            .and.returnValue( throwError( 'error' ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.submitBranchCodeMapping();
+
+        // then
+        expect( underTest.handleError ).toHaveBeenCalled();
+    } );
+
+    it( 'Method deleteBranchCodeMapping SHOULD delete branch code mapping and reset state WHEN called', () => {
+        // given
+        underTest.campaignId = 123;
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping( 5, 2 );
+        spyOn( mockFieldMappingService, 'deleteBranchCodeMapping' )
+            .and.returnValue( of( null ) );
+
+        // when
+        underTest.deleteBranchCodeMapping();
+
+        // then
+        expect( mockFieldMappingService.deleteBranchCodeMapping )
+            .toHaveBeenCalledWith( 123 );
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.branchCodeMapping.targetIndex ).toBe( null );
+        expect( underTest.branchCodeMapping.length ).toBe( null );
+    } );
+
+    it( 'Method deleteBranchCodeMapping SHOULD handle error WHEN delete branch code mapping failed', () => {
+        // given
+        underTest.campaignId = 123;
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping( 5, 2 );
+        spyOn( mockFieldMappingService, 'deleteBranchCodeMapping' )
+            .and.returnValue( throwError( 'error' ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.deleteBranchCodeMapping();
+
+        // then
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
@@ -304,6 +485,54 @@ describe( 'Component: MappingBaseComponent test', () => {
 
         // then
         expect( actual ).toBe( false );
+    } );
+
+    it( 'Method isBranchCodeMappingInvalid SHOULD return false WHEN branch code mapping has index and length', () => {
+        // given
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping( 5, 2 );
+
+        // when
+        const actual = underTest.isBranchCodeMappingInvalid;
+
+        // then
+        expect( actual ).toBe( false );
+    } );
+
+    it( 'Method isBranchCodeMappingInvalid SHOULD return false WHEN branch code mapping is empty', () => {
+        // given
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping();
+
+        // when
+        const actual = underTest.isBranchCodeMappingInvalid;
+
+        // then
+        expect( actual ).toBe( false );
+    } );
+
+    it( 'Method isBranchCodeMappingInvalid SHOULD return true WHEN branch code mapping has only index', () => {
+        // given
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping( 5, null );
+
+        // when
+        const actual = underTest.isBranchCodeMappingInvalid;
+
+        // then
+        expect( actual ).toBe( true );
+    } );
+
+    it( 'Method isBranchCodeMappingInvalid SHOULD return true WHEN branch code mapping has only length', () => {
+        // given
+        underTest.branchCodeMapping =
+            new CampaignConversionBranchCodeMapping( null, 2 );
+
+        // when
+        const actual = underTest.isBranchCodeMappingInvalid;
+
+        // then
+        expect( actual ).toBe( true );
     } );
 } );
 

@@ -68,30 +68,43 @@
                 </div>
             </div>
             <div class="col-xs-5 pd20">
-                <div class="col-xs-12 text-bold margin-bottom-20">
-                    Branch code settings ( optional )
-                </div>
-                <div class="col-xs-5">
-                    <label>Index</label>
-                    <input class="form-control" type="number"
-                           min="0"
-                           max="99"
-                           [(ngModel)]="branchCodeMapping.targetIndex"
-                           [ngModelOptions]="{standalone: true}"
-                           [required]="branchCodeMapping.length != null"
-                           #branchCodeTargetIndex="ngModel"/>
-                    <p *ngIf="branchCodeMapping.length != null && branchCodeTargetIndex?.errors?.required" class="text-danger xsmall">Required</p>
-                </div>
-                <div class="col-xs-5 col-xs-offset-1">
-                    <label>Length</label>
-                    <input class="form-control" type="number"
-                           min="1"
-                           max="99"
-                           [(ngModel)]="branchCodeMapping.length"
-                           [ngModelOptions]="{standalone: true}"
-                           [required]="branchCodeMapping.targetIndex != null"
-                           #branchCodeLength="ngModel"/>
-                    <p *ngIf="branchCodeMapping.targetIndex != null && branchCodeLength?.errors?.required" class="text-danger xsmall">Required</p>
+                <div class="col-xs-12" style="border: 2px solid #333; border-radius: 4px; padding: 20px;">
+                    <div class="col-xs-12 text-bold margin-bottom-20">
+                        Branch code settings ( optional )
+                    </div>
+                    <div class="col-xs-5">
+                        <label>Index</label>
+                        <input class="form-control" type="number"
+                               min="0"
+                               max="99"
+                               [(ngModel)]="branchCodeMapping.targetIndex"
+                               [ngModelOptions]="{standalone: true}"
+                               [required]="branchCodeMapping.length != null"
+                               #branchCodeTargetIndex="ngModel"/>
+                        <p *ngIf="branchCodeMapping.length != null && branchCodeTargetIndex?.errors?.required" class="text-danger xsmall">Required</p>
+                    </div>
+                    <div class="col-xs-5 col-xs-offset-1">
+                        <label>Length</label>
+                        <input class="form-control" type="number"
+                               min="0"
+                               max="99"
+                               [(ngModel)]="branchCodeMapping.length"
+                               [ngModelOptions]="{standalone: true}"
+                               [required]="branchCodeMapping.targetIndex != null"
+                               #branchCodeLength="ngModel"/>
+                        <p *ngIf="branchCodeMapping.targetIndex != null && branchCodeLength?.errors?.required" class="text-danger xsmall">Required</p>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-xs-12 text-center" style="margin-top: 50px;" *ngIf="isCampaignPermissibleToEdit">
+                        <button type="button"
+                                class="btn btn-success"
+                                [disabled]="isBranchCodeMappingInvalid || isBranchCodeMappingEmpty"
+                                (click)="submitBranchCodeMapping()">Save Branch Code</button>
+                        <button type="button"
+                                class="btn btn-danger margin-left-5"
+                                [disabled]="isBranchCodeMappingEmpty"
+                                (click)="deleteBranchCodeMapping()">Delete Branch Code</button>
+                    </div>
                 </div>
             </div>
             <div class="col-xs-12 pd20 text-right">

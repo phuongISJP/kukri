@@ -1,11 +1,13 @@
 import { ActivatedRoute, Router } from '@angular/router';
 import { defaultFieldMapping, FieldMappingNames, Permissions } from '../../../../../shared';
-import { CampaignConversionFieldMappings, CampaignConversionFieldMappingItem } from '../../../../../shared';
+import {
+    CampaignConversionBranchCodeMapping,
+    CampaignConversionFieldMappings,
+    CampaignConversionFieldMappingItem
+} from '../../../../../shared';
 import { CampaignService, FieldMappingService, PermissionService } from '../../../../../shared';
 
 export class MappingBaseComponent {
-    private static BRANCH_CODE_MAPPING_KEY = 'branchCode';
-    private static BRANCH_CODE_MAPPING_VALUE = 'branch_code';
 
     campaignId: number;
     campaignName: string;
@@ -13,6 +15,8 @@ export class MappingBaseComponent {
     doesCampaignExist = true;
     isLoading = false;
     fieldMappingItems: CampaignConversionFieldMappings = null;
+    branchCodeMapping: CampaignConversionBranchCodeMapping =
+        new CampaignConversionBranchCodeMapping();
     isNew = false;
     isCampaignPermissibleToEdit = false;
     fieldMappingNames = FieldMappingNames;
@@ -39,6 +43,7 @@ export class MappingBaseComponent {
                             } else {
                                 this.setFieldMappingItems();
                             }
+                            this.setBranchCodeMapping();
                         },
                         error => {
                             this.handleError( error );
@@ -60,13 +65,26 @@ export class MappingBaseComponent {
                 if ( this.fieldMappingItems.customerType == undefined ) {
                     this.fieldMappingItems.customerType = defaultFieldMapping.customerType;
                 }
-                if ( this.fieldMappingItems.branchCode == undefined ) {
-                    this.fieldMappingItems.branchCode = defaultFieldMapping.branchCode;
-                }
                 this.isLoading = false;
             },
             error => {
                 this.fieldMappingItems = null;
+                this.isLoading = false;
+            }
+        );
+    }
+
+    setBranchCodeMapping(): void {
+        this.isLoading = true;
+        this.fieldMappingService.getBranchCodeMapping( this.campaignId ).subscribe(
+            ( branchCodeMapping: CampaignConversionBranchCodeMapping ) => {
+                this.branchCodeMapping = branchCodeMapping
+                    ? branchCodeMapping
+                    : new CampaignConversionBranchCodeMapping();
+                this.isLoading = false;
+            },
+            error => {
+                this.branchCodeMapping = new CampaignConversionBranchCodeMapping();
                 this.isLoading = false;
             }
         );
@@ -86,6 +104,35 @@ export class MappingBaseComponent {
         );
     }
 
+    submitBranchCodeMapping() {
+        if ( this.isBranchCodeMappingInvalid || this.isBranchCodeMappingEmpty ) {
+            return;
+        }
+        this.isLoading = true;
+        this.fieldMappingService.upsertBranchCodeMapping( this.campaignId,
+            this.branchCodeMapping ).subscribe(
+            () => {
+                this.isLoading = false;
+            },
+            error => {
+                this.handleError( error );
+            }
+        );
+    }
+
+    deleteBranchCodeMapping() {
+        this.isLoading = true;
+        this.fieldMappingService.deleteBranchCodeMapping( this.campaignId ).subscribe(
+            () => {
+                this.branchCodeMapping = new CampaignConversionBranchCodeMapping();
+                this.isLoading = false;
+            },
+            error => {
+                this.handleError( error );
+            }
+        );
+    }
+
     moveToDetailPage() {
         this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
     }
@@ -93,34 +140,18 @@ export class MappingBaseComponent {
     resetInvalidValues( setting: CampaignConversionFieldMappings ) {
         Object.keys( setting ).forEach( key => {
             const item: CampaignConversionFieldMappingItem = setting[key];
-            if ( key == MappingBaseComponent.BRANCH_CODE_MAPPING_KEY ) {
-                this.resetBranchCodeInvalidValues( item );
-                return;
-            }
             if ( !item.value ) {
                 item.value = null;
                 item.isSplit = false;
                 item.separator = null;
                 item.targetIndex = null;
-                item.length = null;
                 return;
             }
             if ( !item.isSplit ) {
                 item.separator = null;
                 item.targetIndex = null;
             }
-            item.length = null;
         });
-    }
-
-    resetBranchCodeInvalidValues( item: CampaignConversionFieldMappingItem ) {
-        item.isSplit = false;
-        item.separator = null;
-        if ( item.targetIndex == null && item.length == null ) {
-            item.value = null;
-            return;
-        }
-        item.value = MappingBaseComponent.BRANCH_CODE_MAPPING_VALUE;
     }
 
     protected resetAll(): void {
@@ -134,28 +165,38 @@ export class MappingBaseComponent {
     }
 
     get areFieldMappingItemsInvalid(): boolean {
+        if ( !this.fieldMappingItems ) {
+            return false;
+        }
         return Object.keys( this.fieldMappingItems ).some(key => {
             const item: CampaignConversionFieldMappingItem = this.fieldMappingItems[key];
-            if ( key == MappingBaseComponent.BRANCH_CODE_MAPPING_KEY ) {
-                return ( item.targetIndex == null && item.length != null )
-                    || ( item.targetIndex != null && item.length == null );
-            }
             return ( item.isSplit && ( !item.separator || item.targetIndex == null ) )
                 || false;
         });
+    }
+
+    get isBranchCodeMappingInvalid(): boolean {
+        return ( !this.isValueSet( this.branchCodeMapping.targetIndex )
+                && this.isValueSet( this.branchCodeMapping.length ) )
+            || ( this.isValueSet( this.branchCodeMapping.targetIndex )
+                && !this.isValueSet( this.branchCodeMapping.length ) );
+    }
+
+    get isBranchCodeMappingEmpty(): boolean {
+        return ( !this.isValueSet( this.branchCodeMapping.targetIndex )
+                && !this.isValueSet( this.branchCodeMapping.length ) )
+            || ( this.branchCodeMapping.targetIndex == 0
+                && this.branchCodeMapping.length == 0 );
     }
 
     get normalFieldMappingKeys(): string[] {
         if ( !this.fieldMappingItems ) {
             return [];
         }
-        return Object.keys( this.fieldMappingItems )
-            .filter( key => key != MappingBaseComponent.BRANCH_CODE_MAPPING_KEY );
+        return Object.keys( this.fieldMappingItems );
     }
 
-    get branchCodeMapping(): CampaignConversionFieldMappingItem {
-        return this.fieldMappingItems
-            ? this.fieldMappingItems.branchCode
-            : null;
+    private isValueSet( value: number ): boolean {
+        return value != null && value.toString() != '';
     }
 }

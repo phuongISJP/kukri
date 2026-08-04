@@ -2,6 +2,7 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignService,
+    CampaignConversionBranchCodeMapping,
     CategoryService,
     Checkbox,
     CheckboxFilterPipe,
@@ -15,6 +16,7 @@ import {
     DateRangePickerService,
     EmailService,
     FileService,
+    FieldMappingService,
     fixedExportHeaderLabels,
     fixedExportHeaders,
     GoogleChartsService,
@@ -130,6 +132,12 @@ class MockPermissionService {
 
 }
 
+class MockFieldMappingService {
+    getBranchCodeMapping(): Observable<any> {
+        return of( null );
+    }
+}
+
 describe( 'ConversionReportComponent Test', () => {
     let underTest: ConversionReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -150,6 +158,7 @@ describe( 'ConversionReportComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
+    const mockFieldMappingService = new MockFieldMappingService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -172,6 +181,7 @@ describe( 'ConversionReportComponent Test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailService, useValue: mockEmailService },
                 { provide: PermissionService, useValue: mockPermissionService },
+                { provide: FieldMappingService, useValue: mockFieldMappingService },
             ]
         } );
     } );
@@ -181,7 +191,7 @@ describe( 'ConversionReportComponent Test', () => {
         MerchantAccountService, PublisherAccountService,
         CampaignService, SiteService, ReportService,  GoogleChartsService,
         CategoryService, PublisherAgencyService, CountryService, EmailService,
-        PermissionService],
+        PermissionService, FieldMappingService],
         ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService, fileService: FileService,
@@ -194,12 +204,13 @@ describe( 'ConversionReportComponent Test', () => {
           categoryService: CategoryService,
           publisherAgencyService: PublisherAgencyService,
           countryService: CountryService, emailService: EmailService,
-          permissionService: PermissionService) => {
+          permissionService: PermissionService,
+          fieldMappingService: FieldMappingService) => {
             underTest = new ConversionReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe,  itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
                 categoryService, publisherAgencyService, countryService, emailService,
-                permissionService);
+                permissionService, fieldMappingService);
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -520,22 +531,50 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[3] ).toBe( 'Branch Code' );
     } );
 
-    it( 'Method resolveBranchCodeColumnVisibility SHOULD show Branch Code WHEN at least one report item has branchCode', () => {
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD show Branch Code WHEN at least one report item has branch code setting', () => {
         // given
         const conversionReportWithoutBranchCode = new ConversionReportItem();
         const conversionReportWithBranchCode = new ConversionReportItem();
-        conversionReportWithBranchCode.branchCode = '67';
+        conversionReportWithBranchCode.campaignId = 123;
+        conversionReportWithBranchCode.verificationId = '123456789';
+        underTest.branchCodeMappingByCampaignId[123] =
+            new CampaignConversionBranchCodeMapping( 5, 2 );
 
         // when
         underTest.resolveBranchCodeColumnVisibility( [conversionReportWithoutBranchCode, conversionReportWithBranchCode] );
 
         // then
         expect( underTest.showBranchCodeColumn ).toBe( true );
+        expect( conversionReportWithBranchCode.branchCode ).toBe( '67' );
     } );
 
-    it( 'Method resolveBranchCodeColumnVisibility SHOULD hide Branch Code WHEN no report item has branchCode', () => {
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD fetch branch code setting and extract from verification ID WHEN cache is empty', () => {
+        // given
+        const conversionReportWithBranchCode = new ConversionReportItem();
+        conversionReportWithBranchCode.campaignId = 123;
+        conversionReportWithBranchCode.verificationId = '123456789';
+        const callback = jasmine.createSpy( 'callback' );
+        spyOn( mockFieldMappingService, 'getBranchCodeMapping' )
+            .and.returnValue( of( new CampaignConversionBranchCodeMapping( 5, 2 ) ) );
+
+        // when
+        underTest.resolveBranchCodeColumnVisibility(
+            [conversionReportWithBranchCode], callback );
+
+        // then
+        expect( mockFieldMappingService.getBranchCodeMapping )
+            .toHaveBeenCalledWith( 123 );
+        expect( conversionReportWithBranchCode.branchCode ).toBe( '67' );
+        expect( underTest.showBranchCodeColumn ).toBe( true );
+        expect( callback ).toHaveBeenCalled();
+    } );
+
+    it( 'Method resolveBranchCodeColumnVisibility SHOULD hide Branch Code WHEN no report item has branch code setting', () => {
         // given
         const conversionReportWithoutBranchCode = new ConversionReportItem();
+        conversionReportWithoutBranchCode.campaignId = 123;
+        conversionReportWithoutBranchCode.verificationId = '123456789';
+        underTest.branchCodeMappingByCampaignId[123] = null;
 
         // when
         underTest.resolveBranchCodeColumnVisibility( [conversionReportWithoutBranchCode] );
@@ -548,7 +587,10 @@ describe( 'ConversionReportComponent Test', () => {
         // given
         underTest.showBranchCodeColumn = false;
         const conversionReportWithBranchCode = new ConversionReportItem();
-        conversionReportWithBranchCode.branchCode = '67';
+        conversionReportWithBranchCode.campaignId = 123;
+        conversionReportWithBranchCode.verificationId = '123456789';
+        underTest.branchCodeMappingByCampaignId[123] =
+            new CampaignConversionBranchCodeMapping( 5, 2 );
         const callback = jasmine.createSpy( 'callback' );
 
         // when
@@ -556,6 +598,7 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( callback ).toHaveBeenCalledWith( true );
+        expect( conversionReportWithBranchCode.branchCode ).toBe( '67' );
         expect( underTest.showBranchCodeColumn ).toBe( false );
     } );
 

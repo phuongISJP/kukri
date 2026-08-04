@@ -13,7 +13,6 @@ export module FieldMappingNames {
     export const productUnitPrice = 'Product Unit Price';
     export const transactionDiscount = 'Transaction Discount';
     export const customerType = 'Customer Type';
-    export const branchCode = 'Branch Code';
 }
 
 export const defaultFieldMapping: CampaignConversionFieldMappings = new CampaignConversionFieldMappings;
@@ -25,4 +24,3 @@ defaultFieldMapping.productQuantity = new CampaignConversionFieldMappingItem('af
 defaultFieldMapping.productUnitPrice = new CampaignConversionFieldMappingItem('af_price');
 defaultFieldMapping.transactionDiscount = new CampaignConversionFieldMappingItem('af_discount');
 defaultFieldMapping.customerType = new CampaignConversionFieldMappingItem('af_customer_type');
-defaultFieldMapping.branchCode = new CampaignConversionFieldMappingItem('');
