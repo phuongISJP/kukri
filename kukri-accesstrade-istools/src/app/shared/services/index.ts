@@ -1,6 +1,7 @@
 export * from './common';
 export * from './conversion';
 export * from './field-mapping';
+export * from './branch-code';
 export * from './email-template';
 export * from './reports';
 export * from './affiliation';

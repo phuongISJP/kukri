@@ -76,7 +76,7 @@
                         <label>Index</label>
                         <input class="form-control" type="number"
                                min="0"
-                               max="99"
+                               max="999"
                                [(ngModel)]="branchCodeMapping.targetIndex"
                                [ngModelOptions]="{standalone: true}"
                                [required]="branchCodeMapping.length != null"
@@ -87,7 +87,7 @@
                         <label>Length</label>
                         <input class="form-control" type="number"
                                min="0"
-                               max="99"
+                               max="999"
                                [(ngModel)]="branchCodeMapping.length"
                                [ngModelOptions]="{standalone: true}"
                                [required]="branchCodeMapping.targetIndex != null"
@@ -95,19 +95,20 @@
                         <p *ngIf="branchCodeMapping.targetIndex != null && branchCodeLength?.errors?.required" class="text-danger xsmall">Required</p>
                     </div>
                     <div class="clearfix"></div>
-                    <div class="col-xs-12 text-center" style="margin-top: 50px;" *ngIf="isCampaignPermissibleToEdit">
+                    <div class="col-xs-12 text-center" style="margin-top: 30px;" *ngIf="isCampaignPermissibleToEdit">
                         <button type="button"
                                 class="btn btn-success"
                                 [disabled]="isBranchCodeMappingInvalid || isBranchCodeMappingEmpty"
-                                (click)="submitBranchCodeMapping()">Save Branch Code</button>
+                                (click)="submitBranchCodeMapping()">Save Branch Code Settings</button>
                         <button type="button"
-                                class="btn btn-danger margin-left-5"
+                                class="btn btn-danger"
+                                style="margin-left: 15px;"
                                 [disabled]="isBranchCodeMappingEmpty"
-                                (click)="deleteBranchCodeMapping()">Delete Branch Code</button>
+                                (click)="deleteBranchCodeMapping()">Remove Branch Code Settings</button>
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12 pd20 text-right">
+            <div class="col-xs-12 pd20 text-center">
                 <button routerLink="/istools/appsflyer/conversion-field-mapping/detail/{{campaignId}}" class="btn btn-danger" >Cancel</button>
                 <button type="submit" [disabled]="areFieldMappingItemsInvalid" class="btn btn-success margin-left-5" *ngIf="isCampaignPermissibleToEdit" >{{buttonName}}</button>
             </div>

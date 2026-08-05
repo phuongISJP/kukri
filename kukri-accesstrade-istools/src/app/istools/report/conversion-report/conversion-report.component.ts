@@ -1,9 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { forkJoin, of } from 'rxjs';
-import { catchError } from 'rxjs/operators';
 import {
     apiParamValueSeparator,
-    CampaignConversionBranchCodeMapping,
+    BranchCodeService,
     CampaignService,
     CategoryService,
     Checkbox,
@@ -19,7 +17,6 @@ import {
     deviceTypeNames,
     EmailService,
     FileService,
-    FieldMappingService,
     fixedExportHeaderLabels,
     fixedExportHeaders,
     GoogleChartsService,
@@ -63,7 +60,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         protected countryService: CountryService,
         protected emailService: EmailService,
         protected permissionService: PermissionService,
-        protected fieldMappingService: FieldMappingService
+        protected branchCodeService: BranchCodeService
     ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
@@ -86,7 +83,6 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     isShowDownloadExceedPopup = false;
     downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
     showBranchCodeColumn = false;
-    branchCodeMappingByCampaignId: { [campaignId: number]: CampaignConversionBranchCodeMapping } = {};
 
     protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
     protected readonly maxLines = MAX_LINES;
@@ -119,6 +115,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.isFailed = false;
         this.isHide = true;
         this.showBranchCodeColumn = false;
+        this.branchCodeService.resetCache();
         this.prepareReportConditions();
         this.conditions.page = 1;
         this.setPage( 1 );
@@ -248,9 +245,11 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
 
     resolveBranchCodeColumnVisibility( conversionReportItems: ConversionReportItem[],
             doNext: () => void = null ): void {
-        this.applyBranchCodeMappings( conversionReportItems,
+        this.isLoading = true;
+        this.branchCodeService.applyBranchCodes( conversionReportItems ).subscribe(
             ( showBranchCodeColumn: boolean ) => {
                 this.showBranchCodeColumn = showBranchCodeColumn;
+                this.isLoading = false;
                 if ( doNext ) {
                     doNext();
                 }
@@ -259,77 +258,12 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
 
     resolveBranchCodeColumnVisibilityForExport( conversionReportItems: ConversionReportItem[],
             doNext: ( showBranchCodeColumn: boolean ) => void ): void {
-        this.applyBranchCodeMappings( conversionReportItems, doNext );
-    }
-
-    private hasBranchCodeInReportItems( conversionReportItems: ConversionReportItem[] ): boolean {
-        return !!conversionReportItems && conversionReportItems.some( item => !!item.branchCode );
-    }
-
-    private applyBranchCodeMappings( conversionReportItems: ConversionReportItem[],
-            doNext: ( showBranchCodeColumn: boolean ) => void ): void {
-        const campaignIds = this.getCampaignIdsFrom( conversionReportItems )
-            .filter( campaignId => this.branchCodeMappingByCampaignId[campaignId] === undefined );
-        if ( campaignIds.length == 0 ) {
-            this.setBranchCodes( conversionReportItems );
-            doNext( this.hasBranchCodeInReportItems( conversionReportItems ) );
-            return;
-        }
         this.isLoading = true;
-        forkJoin( campaignIds.map( campaignId =>
-            this.fieldMappingService.getBranchCodeMapping( campaignId ).pipe(
-                catchError( () => of( null ) )
-            ) ) ).subscribe(
-            ( branchCodeMappings: CampaignConversionBranchCodeMapping[] ) => {
-                campaignIds.forEach( ( campaignId: number, index: number ) => {
-                    this.branchCodeMappingByCampaignId[campaignId] =
-                        branchCodeMappings[index];
-                });
-                this.setBranchCodes( conversionReportItems );
+        this.branchCodeService.applyBranchCodes( conversionReportItems ).subscribe(
+            ( showBranchCodeColumn: boolean ) => {
                 this.isLoading = false;
-                doNext( this.hasBranchCodeInReportItems( conversionReportItems ) );
-            },
-            error => {
-                campaignIds.forEach( campaignId => {
-                    this.branchCodeMappingByCampaignId[campaignId] = null;
-                });
-                this.setBranchCodes( conversionReportItems );
-                this.isLoading = false;
-                doNext( this.hasBranchCodeInReportItems( conversionReportItems ) );
-            }
-        );
-    }
-
-    private getCampaignIdsFrom( conversionReportItems: ConversionReportItem[] ): number[] {
-        if ( !conversionReportItems ) {
-            return [];
-        }
-        return Array.from( new Set( conversionReportItems
-            .filter( item => item.campaignId != null )
-            .map( item => item.campaignId ) ) );
-    }
-
-    private setBranchCodes( conversionReportItems: ConversionReportItem[] ): void {
-        if ( !conversionReportItems ) {
-            return;
-        }
-        conversionReportItems.forEach( item => {
-            item.branchCode = this.extractBranchCode(
-                item.verificationId,
-                this.branchCodeMappingByCampaignId[item.campaignId] );
-        });
-    }
-
-    private extractBranchCode( verificationId: string,
-            branchCodeMapping: CampaignConversionBranchCodeMapping ): string {
-        if ( !verificationId || !branchCodeMapping
-                || branchCodeMapping.targetIndex == null
-                || branchCodeMapping.length == null
-                || branchCodeMapping.length <= 0 ) {
-            return '';
-        }
-        return verificationId.substring( branchCodeMapping.targetIndex,
-            branchCodeMapping.targetIndex + branchCodeMapping.length );
+                doNext( showBranchCodeColumn );
+            });
     }
 
     flattenParametersOf( conversionReportWithFlattenedParameters: ConversionReportItem[] ): {}[] {
@@ -417,3 +351,4 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked(statuses);
     }
 }
+
