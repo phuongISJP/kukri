@@ -9,6 +9,7 @@ import {
     CampaignConversionFieldMappingItem
 } from '../../../../../../app';
 import {
+    AlertService,
     CampaignService,
     FieldMappingService,
     PermissionService
@@ -60,6 +61,13 @@ class MockFieldMappingSetting {
 class MockRouter {
 }
 
+class MockAlertService {
+    showSuccess( msg: string ): void {
+    }
+    showError( msg: string ): void {
+    }
+}
+
 describe( 'Component: MappingBaseComponent test', () => {
 
     let underTest: MappingBaseComponent;
@@ -69,11 +77,13 @@ describe( 'Component: MappingBaseComponent test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockFieldMappingSetting = new MockFieldMappingSetting();
     const mockRouter = new MockRouter();
+    const mockAlertService = new MockAlertService();
     let mockActivatedParameter: ActivatedRoute;
     let mockCampaignParameter: CampaignService;
     let mockFieldMappingParameter: FieldMappingService;
     let mockPermissionParameter: PermissionService;
     let mockRouterParameter: Router;
+    let mockAlertServiceParameter: AlertService;
 
 
     beforeEach( () => {
@@ -87,17 +97,19 @@ describe( 'Component: MappingBaseComponent test', () => {
                     provide: CampaignConversionFieldMappings,
                     useValue: mockFieldMappingSetting
                 },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: AlertService, useValue: mockAlertService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ActivatedRoute, CampaignService, FieldMappingService, PermissionService, Router],
+    beforeEach( inject( [ActivatedRoute, CampaignService, FieldMappingService, PermissionService, Router, AlertService],
         ( activatedRoute: ActivatedRoute,
           campaignService: CampaignService,
           fieldMappingService: FieldMappingService,
           permissionService: PermissionService,
-          router: Router ) => {
+          router: Router,
+          alertService: AlertService ) => {
 
             mockActivatedParameter = activatedRoute;
             mockCampaignParameter = campaignService;
@@ -105,7 +117,8 @@ describe( 'Component: MappingBaseComponent test', () => {
             mockPermissionParameter = permissionService;
             mockPermissionParameter = permissionService;
             mockRouterParameter = router;
-            underTest = new MappingBaseComponent( activatedRoute, campaignService, fieldMappingService, permissionService, router );
+            mockAlertServiceParameter = alertService;
+            underTest = new MappingBaseComponent( activatedRoute, campaignService, fieldMappingService, permissionService, router, alertService );
         }
     ) );
 
@@ -119,7 +132,8 @@ describe( 'Component: MappingBaseComponent test', () => {
             mockCampaignParameter,
             mockFieldMappingParameter,
             mockPermissionParameter,
-            mockRouterParameter );
+            mockRouterParameter,
+            mockAlertServiceParameter );
 
         // then
         expect( mockPermissionParameter.hasPermission ).toHaveBeenCalled();
@@ -325,6 +339,7 @@ describe( 'Component: MappingBaseComponent test', () => {
             new CampaignConversionBranchCodeMapping( 5, 2 );
         spyOn( mockFieldMappingService, 'upsertBranchCodeMapping' )
             .and.returnValue( of( null ) );
+        spyOn( mockAlertService, 'showSuccess' ).and.stub();
 
         // when
         underTest.submitBranchCodeMapping();
@@ -333,6 +348,8 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( mockFieldMappingService.upsertBranchCodeMapping )
             .toHaveBeenCalledWith( 123, underTest.branchCodeMapping );
         expect( underTest.isLoading ).toBe( false );
+        expect( mockAlertService.showSuccess ).toHaveBeenCalledWith(
+            'Branch code settings saved successfully' );
     } );
 
     it( 'Method submitBranchCodeMapping SHOULD not call API WHEN branch code mapping is invalid', () => {
@@ -388,12 +405,15 @@ describe( 'Component: MappingBaseComponent test', () => {
         spyOn( mockFieldMappingService, 'upsertBranchCodeMapping' )
             .and.returnValue( throwError( 'error' ) );
         spyOn( underTest, 'handleError' ).and.stub();
+        spyOn( mockAlertService, 'showError' ).and.stub();
 
         // when
         underTest.submitBranchCodeMapping();
 
         // then
         expect( underTest.handleError ).toHaveBeenCalled();
+        expect( mockAlertService.showError ).toHaveBeenCalledWith(
+            'Failed to save branch code settings. Please try again.' );
     } );
 
     it( 'Method deleteBranchCodeMapping SHOULD delete branch code mapping and reset state WHEN called', () => {
@@ -403,6 +423,7 @@ describe( 'Component: MappingBaseComponent test', () => {
             new CampaignConversionBranchCodeMapping( 5, 2 );
         spyOn( mockFieldMappingService, 'deleteBranchCodeMapping' )
             .and.returnValue( of( null ) );
+        spyOn( mockAlertService, 'showSuccess' ).and.stub();
 
         // when
         underTest.deleteBranchCodeMapping();
@@ -413,6 +434,8 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.branchCodeMapping.targetIndex ).toBe( null );
         expect( underTest.branchCodeMapping.length ).toBe( null );
+        expect( mockAlertService.showSuccess ).toHaveBeenCalledWith(
+            'Branch code settings removed successfully' );
     } );
 
     it( 'Method deleteBranchCodeMapping SHOULD handle error WHEN delete branch code mapping failed', () => {
@@ -423,12 +446,15 @@ describe( 'Component: MappingBaseComponent test', () => {
         spyOn( mockFieldMappingService, 'deleteBranchCodeMapping' )
             .and.returnValue( throwError( 'error' ) );
         spyOn( underTest, 'handleError' ).and.stub();
+        spyOn( mockAlertService, 'showError' ).and.stub();
 
         // when
         underTest.deleteBranchCodeMapping();
 
         // then
         expect( underTest.handleError ).toHaveBeenCalled();
+        expect( mockAlertService.showError ).toHaveBeenCalledWith(
+            'Failed to remove branch code settings. Please try again.' );
     } );
 
     it( 'Method areFieldMappingItemsInvalid SHOULD set isFieldMappingItemsValid to false WHEN fieldMappingItem is valid', () => {

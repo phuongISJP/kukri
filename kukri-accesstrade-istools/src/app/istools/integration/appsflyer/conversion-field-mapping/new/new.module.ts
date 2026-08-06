@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
 import { NewComponent } from "./new.component";
 import { FormsModule } from "@angular/forms";
+import { AlertModule } from "../../../../../shared/modules/alert.module";
 import { BaseModule, PipesModule } from "../../../../../shared/modules/";
 import { KeyValuePipe } from "../../../../../shared/pipes/common/key-value.pipe";
 
@@ -8,7 +9,8 @@ import { KeyValuePipe } from "../../../../../shared/pipes/common/key-value.pipe"
     imports: [
         BaseModule,
         FormsModule,
-        PipesModule
+        PipesModule,
+        AlertModule
     ],
     declarations: [ NewComponent ],
     providers: [KeyValuePipe],

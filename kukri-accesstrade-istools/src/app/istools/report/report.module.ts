@@ -12,7 +12,6 @@ import {
 import {
     ApiService,
     BaseModule,
-    BranchCodeService,
     CampaignService,
     CategoryService,
     CheckboxFilterPipe,
@@ -49,7 +48,7 @@ import { BonusReportModule } from './bonus-report/bonus-report.module';
         CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe, ItemNamesPipe,
         GoogleChartsService, PercentPipe, CategoryService, PermissionService,
         PublisherAgencyService, CountryService, EmailService, FieldMappingService,
-        BranchCodeService, SharedFunctions],
+        SharedFunctions],
     imports: [
         RouterModule,
         ConversionReportModule,

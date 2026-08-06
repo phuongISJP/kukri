@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {
     apiParamValueSeparator,
-    BranchCodeService,
     CampaignService,
     CategoryService,
     Checkbox,
@@ -59,8 +58,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         protected publisherAgencyService: PublisherAgencyService,
         protected countryService: CountryService,
         protected emailService: EmailService,
-        protected permissionService: PermissionService,
-        protected branchCodeService: BranchCodeService
+        protected permissionService: PermissionService
     ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
@@ -115,7 +113,6 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.isFailed = false;
         this.isHide = true;
         this.showBranchCodeColumn = false;
-        this.branchCodeService.resetCache();
         this.prepareReportConditions();
         this.conditions.page = 1;
         this.setPage( 1 );
@@ -124,11 +121,10 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
 
     loadData( doNext ) {
         this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), () => {
-            this.resolveBranchCodeColumnVisibility( this.reportItems, () => {
-                if ( doNext ) {
-                    doNext();
-                }
-            });
+            this.showBranchCodeColumn = this.reportItems.some( item => !!item.branchCode );
+            if ( doNext ) {
+                doNext();
+            }
         });
     }
 
@@ -197,17 +193,16 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.isLoading = true;
         this.reportService.getAllConversion( this.conditions, this.findZoneId() ).subscribe(
             ( conversionItems: ConversionReportItem[] ) => {
-                this.resolveBranchCodeColumnVisibilityForExport( conversionItems, ( showBranchCodeColumn: boolean ) => {
-                    const dataWithFlattenedParameters: object[] = this.flattenParametersOf( conversionItems );
-                    const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader(
-                        conversionItems, showBranchCodeColumn );
-                    const dataForExport: object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
-                    const periodFrom = this.getConditions().fromDate;
-                    const periodTo = this.getConditions().toDate;
-                    const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
-                    this.fileService.downloadCSVFile( dataForExport, fileName );
-                    this.isLoading = false;
-                });
+                const showBranchCodeColumn = conversionItems.some( item => !!item.branchCode );
+                const dataWithFlattenedParameters: object[] = this.flattenParametersOf( conversionItems );
+                const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader(
+                    conversionItems, showBranchCodeColumn );
+                const dataForExport: object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
+                const periodFrom = this.getConditions().fromDate;
+                const periodTo = this.getConditions().toDate;
+                const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
+                this.fileService.downloadCSVFile( dataForExport, fileName );
+                this.isLoading = false;
             },
             error => {
                 this.resetReportData();
@@ -241,29 +236,6 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
             }
         });
         return [exportHeaders, exportHeaderLabels];
-    }
-
-    resolveBranchCodeColumnVisibility( conversionReportItems: ConversionReportItem[],
-            doNext: () => void = null ): void {
-        this.isLoading = true;
-        this.branchCodeService.applyBranchCodes( conversionReportItems ).subscribe(
-            ( showBranchCodeColumn: boolean ) => {
-                this.showBranchCodeColumn = showBranchCodeColumn;
-                this.isLoading = false;
-                if ( doNext ) {
-                    doNext();
-                }
-            });
-    }
-
-    resolveBranchCodeColumnVisibilityForExport( conversionReportItems: ConversionReportItem[],
-            doNext: ( showBranchCodeColumn: boolean ) => void ): void {
-        this.isLoading = true;
-        this.branchCodeService.applyBranchCodes( conversionReportItems ).subscribe(
-            ( showBranchCodeColumn: boolean ) => {
-                this.isLoading = false;
-                doNext( showBranchCodeColumn );
-            });
     }
 
     flattenParametersOf( conversionReportWithFlattenedParameters: ConversionReportItem[] ): {}[] {

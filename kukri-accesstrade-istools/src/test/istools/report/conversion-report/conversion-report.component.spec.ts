@@ -1,7 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import {
-    BranchCodeService,
     CampaignService,
     CategoryService,
     Checkbox,
@@ -131,14 +130,6 @@ class MockPermissionService {
 
 }
 
-class MockBranchCodeService {
-    applyBranchCodes( items: ConversionReportItem[] ): Observable<boolean> {
-        return of( false );
-    }
-    resetCache(): void {
-    }
-}
-
 describe( 'ConversionReportComponent Test', () => {
     let underTest: ConversionReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -159,7 +150,6 @@ describe( 'ConversionReportComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
-    const mockBranchCodeService = new MockBranchCodeService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -182,7 +172,6 @@ describe( 'ConversionReportComponent Test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailService, useValue: mockEmailService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: BranchCodeService, useValue: mockBranchCodeService },
             ]
         } );
     } );
@@ -192,7 +181,7 @@ describe( 'ConversionReportComponent Test', () => {
         MerchantAccountService, PublisherAccountService,
         CampaignService, SiteService, ReportService,  GoogleChartsService,
         CategoryService, PublisherAgencyService, CountryService, EmailService,
-        PermissionService, BranchCodeService],
+        PermissionService],
         ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService, fileService: FileService,
@@ -205,13 +194,12 @@ describe( 'ConversionReportComponent Test', () => {
           categoryService: CategoryService,
           publisherAgencyService: PublisherAgencyService,
           countryService: CountryService, emailService: EmailService,
-          permissionService: PermissionService,
-          branchCodeService: BranchCodeService) => {
+          permissionService: PermissionService) => {
             underTest = new ConversionReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe,  itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
                 categoryService, publisherAgencyService, countryService, emailService,
-                permissionService, branchCodeService);
+                permissionService);
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -330,6 +318,7 @@ describe( 'ConversionReportComponent Test', () => {
         const dataWithFlattenedParameters: any = 'dataWithFlattenedParameters';
         const dataForExport: any = ['dataForExport'];
         const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        reportItems[0].branchCode = 'abcd';
         const conversionReportItem: ConversionReportItem = new ConversionReportItem();
         conversionReportItem.conversions = 99;
         underTest.summary = conversionReportItem;
@@ -340,8 +329,6 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'addAllParametersNameToHeader' ).and.returnValue( [fixedExportHeaders, fixedExportHeaderLabels] );
         spyOn( underTest, 'flattenParametersOf' ).and.returnValue( dataWithFlattenedParameters );
         spyOn( underTest, 'addHeadersToExportData' ).and.returnValue( dataForExport );
-        spyOn( underTest, 'resolveBranchCodeColumnVisibilityForExport' ).and.callFake( (
-            conversionItems: ConversionReportItem[], doNext: ( showBranchCodeColumn: boolean ) => void ) => doNext( true ) );
         spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
         spyOn( underTest, 'setDownloadExceedsPopupConfiguration' ).and.stub();
 
@@ -350,7 +337,6 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( underTest.getConditions ).toHaveBeenCalled();
-        expect( underTest.resolveBranchCodeColumnVisibilityForExport ).toHaveBeenCalledWith( reportItems, jasmine.any( Function ) );
         expect( underTest.addAllParametersNameToHeader ).toHaveBeenCalledWith( reportItems, true );
         expect( underTest.flattenParametersOf ).toHaveBeenCalledWith( reportItems );
         expect( underTest.addHeadersToExportData )
@@ -360,7 +346,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.isShowDownloadExceedPopup ).toBe(false);
     } );
 
-    it( 'Method exportConversionReportDataToCSV SHOULD use resolved branch code visibility WHEN shared state is stale', () => {
+    it( 'Method exportConversionReportDataToCSV SHOULD hide Branch Code column WHEN no exported item has a branch code', () => {
         // given
         const fromDate = '2018-01-01';
         const toDate = '2018-01-02';
@@ -369,12 +355,9 @@ describe( 'ConversionReportComponent Test', () => {
         const conversionReportItem: ConversionReportItem = new ConversionReportItem();
         conversionReportItem.conversions = 99;
         underTest.summary = conversionReportItem;
-        underTest.showBranchCodeColumn = false;
         spyOn( underTest, 'findZoneId' ).and.returnValue( 'Asia/Jakarta' );
         spyOn( mockReportService, 'getAllConversion' ).and.returnValue( of( reportItems ) );
         spyOn( underTest, 'getConditions' ).and.returnValue( conditions );
-        spyOn( underTest, 'resolveBranchCodeColumnVisibilityForExport' ).and.callFake( (
-            conversionItems: ConversionReportItem[], doNext: ( showBranchCodeColumn: boolean ) => void ) => doNext( true ) );
         spyOn( underTest, 'flattenParametersOf' ).and.returnValue( [] );
         spyOn( underTest, 'addHeadersToExportData' ).and.returnValue( [] );
         spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
@@ -383,9 +366,9 @@ describe( 'ConversionReportComponent Test', () => {
         underTest.exportConversionReportDataToCSV();
 
         // then
-        expect( underTest.addHeadersToExportData ).toHaveBeenCalledWith(
-            [], jasmine.objectContaining( { 'Branch Code': 'branchCode' } ),
-            jasmine.arrayContaining( ['Branch Code'] ) );
+        const [, actualHeaders, actualHeaderLabels] = ( underTest.addHeadersToExportData as jasmine.Spy ).calls.mostRecent().args;
+        expect( actualHeaders['Branch Code'] ).toBeUndefined();
+        expect( actualHeaderLabels ).not.toContain( 'Branch Code' );
     } );
 
     it( 'Method exportConversionReportDataToCSV SHOULD display alert WHEN total conversions larger than 100000', () => {
@@ -532,47 +515,37 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[3] ).toBe( 'Branch Code' );
     } );
 
-    it( 'Method resolveBranchCodeColumnVisibility SHOULD set showBranchCodeColumn from BranchCodeService result and invoke callback WHEN called', () => {
+    it( 'Method loadData SHOULD set showBranchCodeColumn WHEN a loaded item has a branch code', () => {
         // given
-        const items = [ new ConversionReportItem() ];
-        const callback = jasmine.createSpy( 'callback' );
-        spyOn( mockBranchCodeService, 'applyBranchCodes' ).and.returnValue( of( true ) );
+        const reportItem = new ConversionReportItem();
+        reportItem.branchCode = 'abcd';
+        spyOn( underTest, 'findZoneId' ).and.returnValue( 'Asia/Jakarta' );
+        spyOn( underTest, 'loadReportItems' ).and.callFake( ( observable: any, doNext: () => void ) => {
+            underTest.reportItems = [reportItem];
+            doNext();
+        } );
+        const doNextSpy = jasmine.createSpy( 'doNext' );
 
         // when
-        underTest.resolveBranchCodeColumnVisibility( items, callback );
+        underTest.loadData( doNextSpy );
 
         // then
-        expect( mockBranchCodeService.applyBranchCodes ).toHaveBeenCalledWith( items );
         expect( underTest.showBranchCodeColumn ).toBe( true );
-        expect( underTest.isLoading ).toBe( false );
-        expect( callback ).toHaveBeenCalled();
+        expect( doNextSpy ).toHaveBeenCalled();
     } );
 
-    it( 'Method resolveBranchCodeColumnVisibility SHOULD hide Branch Code WHEN BranchCodeService resolves false', () => {
+    it( 'Method loadData SHOULD hide showBranchCodeColumn WHEN no loaded item has a branch code', () => {
         // given
-        const items = [ new ConversionReportItem() ];
-        spyOn( mockBranchCodeService, 'applyBranchCodes' ).and.returnValue( of( false ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( 'Asia/Jakarta' );
+        spyOn( underTest, 'loadReportItems' ).and.callFake( ( observable: any, doNext: () => void ) => {
+            underTest.reportItems = [new ConversionReportItem()];
+            doNext();
+        } );
 
         // when
-        underTest.resolveBranchCodeColumnVisibility( items );
+        underTest.loadData( null );
 
         // then
-        expect( underTest.showBranchCodeColumn ).toBe( false );
-    } );
-
-    it( 'Method resolveBranchCodeColumnVisibilityForExport SHOULD use BranchCodeService result and not update table state', () => {
-        // given
-        underTest.showBranchCodeColumn = false;
-        const items = [ new ConversionReportItem() ];
-        const callback = jasmine.createSpy( 'callback' );
-        spyOn( mockBranchCodeService, 'applyBranchCodes' ).and.returnValue( of( true ) );
-
-        // when
-        underTest.resolveBranchCodeColumnVisibilityForExport( items, callback );
-
-        // then
-        expect( mockBranchCodeService.applyBranchCodes ).toHaveBeenCalledWith( items );
-        expect( callback ).toHaveBeenCalledWith( true );
         expect( underTest.showBranchCodeColumn ).toBe( false );
     } );
 
@@ -683,7 +656,6 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
         spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-        spyOn( mockBranchCodeService, 'resetCache' ).and.stub();
 
         // when
         underTest.showReport();
@@ -698,7 +670,6 @@ describe( 'ConversionReportComponent Test', () => {
 
         expect( underTest.prepareReportConditions ).toHaveBeenCalled();
         expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
-        expect( mockBranchCodeService.resetCache ).toHaveBeenCalled();
     } );
 
     it( 'Method showReport SHOULD set true on failed WHEN occurred error and error instance is Error', () => {

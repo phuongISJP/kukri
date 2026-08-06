@@ -5,7 +5,7 @@ import {
     CampaignConversionFieldMappings,
     CampaignConversionFieldMappingItem
 } from '../../../../../shared';
-import { CampaignService, FieldMappingService, PermissionService } from '../../../../../shared';
+import { AlertService, CampaignService, FieldMappingService, PermissionService } from '../../../../../shared';
 
 export class MappingBaseComponent {
 
@@ -21,7 +21,7 @@ export class MappingBaseComponent {
     isCampaignPermissibleToEdit = false;
     fieldMappingNames = FieldMappingNames;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService, protected router: Router ) {
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService, protected router: Router, protected alertService: AlertService ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
                 this.isCampaignPermissibleToEdit = hasPermission;
@@ -113,9 +113,11 @@ export class MappingBaseComponent {
             this.branchCodeMapping ).subscribe(
             () => {
                 this.isLoading = false;
+                this.alertService.showSuccess( 'Branch code settings saved successfully' );
             },
             error => {
                 this.handleError( error );
+                this.alertService.showError( 'Failed to save branch code settings. Please try again.' );
             }
         );
     }
@@ -126,9 +128,11 @@ export class MappingBaseComponent {
             () => {
                 this.branchCodeMapping = new CampaignConversionBranchCodeMapping();
                 this.isLoading = false;
+                this.alertService.showSuccess( 'Branch code settings removed successfully' );
             },
             error => {
                 this.handleError( error );
+                this.alertService.showError( 'Failed to remove branch code settings. Please try again.' );
             }
         );
     }
