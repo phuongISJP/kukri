@@ -67,11 +67,11 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-5 pd20">
-                <div class="col-xs-12" style="border: 2px solid #333; border-radius: 4px; padding: 20px;">
-                    <div class="col-xs-12 text-bold margin-bottom-20">
-                        Branch code settings ( optional )
-                    </div>
+            <div class="col-xs-5 pl20 pr20">
+                <div class="col-xs-12 form-group text-bold">
+                    Branch code setting ( optional )
+                </div>
+                <div class="col-xs-12" style="border: 2px solid #333; border-radius: 4px; padding: 20px; margin-bottom: 20px;">
                     <div class="col-xs-5">
                         <label>Index</label>
                         <input class="form-control" type="number"
@@ -99,12 +99,12 @@
                         <button type="button"
                                 class="btn btn-success"
                                 [disabled]="isBranchCodeMappingInvalid || isBranchCodeMappingEmpty"
-                                (click)="submitBranchCodeMapping()">Save Branch Code Settings</button>
+                                (click)="submitBranchCodeMapping()">Save Branch Code Setting</button>
                         <button type="button"
                                 class="btn btn-danger"
                                 style="margin-left: 15px;"
                                 [disabled]="isBranchCodeMappingEmpty"
-                                (click)="deleteBranchCodeMapping()">Remove Branch Code Settings</button>
+                                (click)="deleteBranchCodeMapping()">Remove Branch Code Setting</button>
                     </div>
                 </div>
             </div>
