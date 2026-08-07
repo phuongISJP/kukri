@@ -45,6 +45,7 @@ export class ConversionReportItem  extends BaseReport {
     public clickUrl: string;
     public clickUserAgent: string;
     public customerType: string;
+    public branchCode: string;
     public parameters: Item[] = [];
     public totalBonus: number;
 }

@@ -20,6 +20,7 @@ import {
     CountryService,
     DateRangePickerService,
     EmailService,
+    FieldMappingService,
     FileService,
     GoogleChartsService,
     ItemNamesPipe,
@@ -46,7 +47,8 @@ import { BonusReportModule } from './bonus-report/bonus-report.module';
         CampaignService, SiteService, ReportService, ApiService, StringService, JwtService,
         CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe, ItemNamesPipe,
         GoogleChartsService, PercentPipe, CategoryService, PermissionService,
-        PublisherAgencyService, CountryService, EmailService, SharedFunctions],
+        PublisherAgencyService, CountryService, EmailService, FieldMappingService,
+        SharedFunctions],
     imports: [
         RouterModule,
         ConversionReportModule,

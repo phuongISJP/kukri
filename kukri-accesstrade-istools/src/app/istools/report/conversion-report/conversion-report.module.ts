@@ -26,7 +26,6 @@ import { NgSelectModule } from '@ng-select/ng-select';
         AtPaginationModule,
         MaxLinesValidatorModule
     ],
-    providers: [],
     declarations: [ ConversionReportComponent ]
 })
 

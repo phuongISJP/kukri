@@ -180,7 +180,8 @@ describe( 'ConversionReportComponent Test', () => {
         FileService, CheckboxService, CheckboxFilterPipe,  ItemValuesPipe,
         MerchantAccountService, PublisherAccountService,
         CampaignService, SiteService, ReportService,  GoogleChartsService,
-        CategoryService, PublisherAgencyService, CountryService, EmailService, PermissionService],
+        CategoryService, PublisherAgencyService, CountryService, EmailService,
+        PermissionService],
         ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService, fileService: FileService,
@@ -317,6 +318,7 @@ describe( 'ConversionReportComponent Test', () => {
         const dataWithFlattenedParameters: any = 'dataWithFlattenedParameters';
         const dataForExport: any = ['dataForExport'];
         const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        reportItems[0].branchCode = 'abcd';
         const conversionReportItem: ConversionReportItem = new ConversionReportItem();
         conversionReportItem.conversions = 99;
         underTest.summary = conversionReportItem;
@@ -335,13 +337,38 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( underTest.getConditions ).toHaveBeenCalled();
-        expect( underTest.addAllParametersNameToHeader ).toHaveBeenCalledWith( reportItems );
+        expect( underTest.addAllParametersNameToHeader ).toHaveBeenCalledWith( reportItems, true );
         expect( underTest.flattenParametersOf ).toHaveBeenCalledWith( reportItems );
         expect( underTest.addHeadersToExportData )
             .toHaveBeenCalledWith( dataWithFlattenedParameters, fixedExportHeaders, fixedExportHeaderLabels );
         expect( mockFileService.downloadCSVFile ).toHaveBeenCalledWith( dataForExport, fileName );
         expect( underTest.setDownloadExceedsPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.isShowDownloadExceedPopup ).toBe(false);
+    } );
+
+    it( 'Method exportConversionReportDataToCSV SHOULD hide Branch Code column WHEN no exported item has a branch code', () => {
+        // given
+        const fromDate = '2018-01-01';
+        const toDate = '2018-01-02';
+        const conditions: ConversionReportConditions = new ConversionReportConditions( fromDate, toDate );
+        const reportItems: ConversionReportItem[] = [new ConversionReportItem()];
+        const conversionReportItem: ConversionReportItem = new ConversionReportItem();
+        conversionReportItem.conversions = 99;
+        underTest.summary = conversionReportItem;
+        spyOn( underTest, 'findZoneId' ).and.returnValue( 'Asia/Jakarta' );
+        spyOn( mockReportService, 'getAllConversion' ).and.returnValue( of( reportItems ) );
+        spyOn( underTest, 'getConditions' ).and.returnValue( conditions );
+        spyOn( underTest, 'flattenParametersOf' ).and.returnValue( [] );
+        spyOn( underTest, 'addHeadersToExportData' ).and.returnValue( [] );
+        spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
+
+        // when
+        underTest.exportConversionReportDataToCSV();
+
+        // then
+        const [, actualHeaders, actualHeaderLabels] = ( underTest.addHeadersToExportData as jasmine.Spy ).calls.mostRecent().args;
+        expect( actualHeaders['Branch Code'] ).toBeUndefined();
+        expect( actualHeaderLabels ).not.toContain( 'Branch Code' );
     } );
 
     it( 'Method exportConversionReportDataToCSV SHOULD display alert WHEN total conversions larger than 100000', () => {
@@ -474,6 +501,52 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[42] ).toBe( '2' );
         expect( exportHeaderLabels[43] ).toBe( 'c3-1' );
         expect( exportHeaderLabels[44] ).toBe( 'c3-2' );
+    } );
+
+    it( 'Method addAllParametersNameToHeader SHOULD include Branch Code WHEN branch code column is shown', () => {
+        // given
+        underTest.showBranchCodeColumn = true;
+
+        // when
+        const [exportHeaders, exportHeaderLabels] = underTest.addAllParametersNameToHeader( [] );
+
+        // then
+        expect( exportHeaders['Branch Code'] ).toBe( 'branchCode' );
+        expect( exportHeaderLabels[3] ).toBe( 'Branch Code' );
+    } );
+
+    it( 'Method loadData SHOULD set showBranchCodeColumn WHEN a loaded item has a branch code', () => {
+        // given
+        const reportItem = new ConversionReportItem();
+        reportItem.branchCode = 'abcd';
+        spyOn( underTest, 'findZoneId' ).and.returnValue( 'Asia/Jakarta' );
+        spyOn( underTest, 'loadReportItems' ).and.callFake( ( observable: any, doNext: () => void ) => {
+            underTest.reportItems = [reportItem];
+            doNext();
+        } );
+        const doNextSpy = jasmine.createSpy( 'doNext' );
+
+        // when
+        underTest.loadData( doNextSpy );
+
+        // then
+        expect( underTest.showBranchCodeColumn ).toBe( true );
+        expect( doNextSpy ).toHaveBeenCalled();
+    } );
+
+    it( 'Method loadData SHOULD hide showBranchCodeColumn WHEN no loaded item has a branch code', () => {
+        // given
+        spyOn( underTest, 'findZoneId' ).and.returnValue( 'Asia/Jakarta' );
+        spyOn( underTest, 'loadReportItems' ).and.callFake( ( observable: any, doNext: () => void ) => {
+            underTest.reportItems = [new ConversionReportItem()];
+            doNext();
+        } );
+
+        // when
+        underTest.loadData( null );
+
+        // then
+        expect( underTest.showBranchCodeColumn ).toBe( false );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {

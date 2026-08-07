@@ -2,7 +2,7 @@ import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from "@angular/router";
 import { Observable, of } from "rxjs";
 import { DetailComponent } from "../../../../../../app/istools/integration/";
-import { CampaignService, FieldMappingService, PermissionService } from "../../../../../../app/shared/services/";
+import { AlertService, CampaignService, FieldMappingService, PermissionService } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
 }
@@ -22,6 +22,13 @@ class MockPermissionService {
 class MockRouter {
 }
 
+class MockAlertService {
+    showSuccess( msg: string ): void {
+    }
+    showError( msg: string ): void {
+    }
+}
+
 describe( 'Component: DetailComponent test', () => {
     let underTest: DetailComponent;
     const mockActivatedRoute = new MockActivatedRoute();
@@ -29,6 +36,7 @@ describe( 'Component: DetailComponent test', () => {
     const mockFieldMappingService = new MockFieldMappingService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
+    const mockAlertService = new MockAlertService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -37,7 +45,8 @@ describe( 'Component: DetailComponent test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: FieldMappingService, useValue: mockFieldMappingService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: AlertService, useValue: mockAlertService }
             ]
         } );
     } );

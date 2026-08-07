@@ -362,6 +362,7 @@
                               <th class="text-left">{{"Conversion ID" | translate}}</th>
                               <th class="text-left">{{"Status" | translate}}</th>
                               <th class="text-left">{{"Transaction ID" | translate}}</th>
+                              <th *ngIf="showBranchCodeColumn" class="text-left">{{"Branch Code" | translate}}</th>
                               <th class="text-left" style="min-width: 120px;">{{"Click Time" | translate}}</th>
                               <th class="text-left" style="min-width: 120px;">{{"Conversion Time" | translate}}</th>
                               <th class="text-left" style="min-width: 120px;">{{"Confirmation Time" | translate}}</th>
@@ -409,6 +410,7 @@
                                   <td class="text-left">{{conversionReport.conversionId}}</td>
                                   <td class="text-left">{{conversionStatusNames[conversionReport.status]}}</td>
                                   <td class="text-left">{{conversionReport.verificationId}}</td>
+                                  <td *ngIf="showBranchCodeColumn" class="text-left">{{conversionReport.branchCode}}</td>
                                   <td class="text-left">{{conversionReport.clickTime}}</td>
                                   <td class="text-left">{{conversionReport.conversionTime}}</td>
                                   <td class="text-left">{{conversionReport.confirmationTime}}</td>

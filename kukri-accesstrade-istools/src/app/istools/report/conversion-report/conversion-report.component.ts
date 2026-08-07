@@ -40,7 +40,6 @@ import { DateBasedReportComponent } from '../date-based-report.component';
     styleUrls: [ './conversion-report.component.css' ]
 })
 export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions> implements OnInit {
-
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
@@ -81,6 +80,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     email: string;
     isShowDownloadExceedPopup = false;
     downloadExceedsConfirmationPopupConfiguration = new PopupConfiguration();
+    showBranchCodeColumn = false;
 
     protected readonly summaryReportDecimalFormat = summaryReportDecimalFormat;
     protected readonly maxLines = MAX_LINES;
@@ -112,6 +112,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     showReport(): void {
         this.isFailed = false;
         this.isHide = true;
+        this.showBranchCodeColumn = false;
         this.prepareReportConditions();
         this.conditions.page = 1;
         this.setPage( 1 );
@@ -119,7 +120,12 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     loadData( doNext ) {
-        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), doNext );
+        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), () => {
+            this.showBranchCodeColumn = this.reportItems.some( item => !!item.branchCode );
+            if ( doNext ) {
+                doNext();
+            }
+        });
     }
 
     getPageReportData(): void {
@@ -187,8 +193,10 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.isLoading = true;
         this.reportService.getAllConversion( this.conditions, this.findZoneId() ).subscribe(
             ( conversionItems: ConversionReportItem[] ) => {
+                const showBranchCodeColumn = conversionItems.some( item => !!item.branchCode );
                 const dataWithFlattenedParameters: object[] = this.flattenParametersOf( conversionItems );
-                const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( conversionItems );
+                const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader(
+                    conversionItems, showBranchCodeColumn );
                 const dataForExport: object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
                 const periodFrom = this.getConditions().fromDate;
                 const periodTo = this.getConditions().toDate;
@@ -204,9 +212,18 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         );
     }
 
-    addAllParametersNameToHeader( conversionReport: ConversionReportItem[] ): any[] {
-        const exportHeaders = Object.assign( {}, fixedExportHeaders );
-        const exportHeaderLabels = [].concat( fixedExportHeaderLabels );
+    addAllParametersNameToHeader( conversionReport: ConversionReportItem[],
+            showBranchCodeColumn: boolean = this.showBranchCodeColumn ): any[] {
+        const exportHeaders = {};
+        const exportHeaderLabels = [];
+        fixedExportHeaderLabels.forEach( headerLabel => {
+            exportHeaderLabels.push( headerLabel );
+            exportHeaders[headerLabel] = fixedExportHeaders[headerLabel];
+            if ( headerLabel == 'Transaction ID' && showBranchCodeColumn ) {
+                exportHeaderLabels.push( 'Branch Code' );
+                exportHeaders['Branch Code'] = 'branchCode';
+            }
+        });
         conversionReport.forEach( r => {
             if ( r.parameters ) {
                 r.parameters.forEach( p => {
@@ -306,3 +323,4 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked(statuses);
     }
 }
+

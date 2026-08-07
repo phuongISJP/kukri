@@ -1,46 +1,63 @@
 <alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
-<div class="col-xs-12 pd20 text-bold">
-    <div class="col-xs-3 col-md-2">
-        ACCESSTRADE Conversion Field
-    </div>
-    <div class="col-xs-3 col-md-2">
-        Field Name
-    </div>
-    <div class="col-xs-2 col-sm-1 text-center">
-        Split values
-    </div>
-    <div class="col-xs-2 col-sm-1 text-center">
-        Separator
-    </div>
-    <div class="col-xs-2 col-sm-1 text-center">
-        Target Index
-    </div>
-</div>
 <div class="col-xs-12 pd20" *ngIf="fieldMappingItems">
     <div class="row">
-        <div class="col-xs-12 form-group" *ngFor="let fieldMappingItem of (fieldMappingItems | keyValue)" >
-            <div class="col-xs-3 col-md-2">
-                <span class="text-bold">{{fieldMappingNames[fieldMappingItem.key]}}</span>
-            </div>
-            <div class="col-xs-3 col-md-2">
-                <span>{{fieldMappingItem.value.value}}</span>
-            </div>
-            <div class="col-xs-2 col-sm-1">
-                <div class="ui-checkbox ui-checkbox-success text-center">
-                    <label class="ui-checkbox cursor-default">
-                        <input type="checkbox" name="" [(ngModel)]="fieldMappingItem.value.isSplit" disabled>
-                        <span></span>
-                    </label>
+        <div class="col-xs-7">
+            <div class="col-xs-12 form-group text-bold">
+                <div class="col-xs-3">
+                    ACCESSTRADE Conversion Field
+                </div>
+                <div class="col-xs-4">
+                    Field Name
+                </div>
+                <div class="col-xs-2 text-center">
+                    Split values
+                </div>
+                <div class="col-xs-1 text-center">
+                    Separator
+                </div>
+                <div class="col-xs-2 text-center">
+                    Target Index
                 </div>
             </div>
-            <div class="col-xs-2 col-sm-1 text-center">
-                <span >{{fieldMappingItem.value.separator}}</span>
-            </div>
-            <div class="col-xs-2 col-sm-1 text-center">
-                <span >{{fieldMappingItem.value.targetIndex}}</span>
+            <div class="col-xs-12 form-group" *ngFor="let fieldMappingKey of normalFieldMappingKeys" >
+                <div class="col-xs-3">
+                    <span class="text-bold">{{fieldMappingNames[fieldMappingKey]}}</span>
+                </div>
+                <div class="col-xs-4">
+                    <span>{{fieldMappingItems[fieldMappingKey].value}}</span>
+                </div>
+                <div class="col-xs-2">
+                    <div class="ui-checkbox ui-checkbox-success text-center">
+                        <label class="ui-checkbox cursor-default">
+                            <input type="checkbox" name="" [(ngModel)]="fieldMappingItems[fieldMappingKey].isSplit" disabled>
+                            <span></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-1 text-center">
+                    <span >{{fieldMappingItems[fieldMappingKey].separator}}</span>
+                </div>
+                <div class="col-xs-2 text-center">
+                    <span >{{fieldMappingItems[fieldMappingKey].targetIndex}}</span>
+                </div>
             </div>
         </div>
-        <div class="col-xs-12 col-sm-9 col-md-7 pd20 text-right">
+        <div class="col-xs-5 pl20 pr20">
+            <div class="col-xs-12 form-group text-bold">
+                Branch code setting ( optional )
+            </div>
+            <div class="col-xs-12" style="border: 2px solid #333; border-radius: 4px; padding: 20px; margin-bottom: 20px;">
+                <div class="col-xs-5">
+                    <label>Index</label>
+                    <div>{{branchCodeMapping?.targetIndex}}</div>
+                </div>
+                <div class="col-xs-5 col-xs-offset-1">
+                    <label>Length</label>
+                    <div>{{branchCodeMapping?.length}}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 pd20 text-right">
             <button routerLink="/istools/appsflyer/conversion-field-mapping/edit/{{campaignId}}" *ngIf="isCampaignPermissibleToEdit" class="btn btn-success">Edit</button>
         </div>
     </div>
